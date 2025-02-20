@@ -248,12 +248,13 @@ class AccessInfoFactory final {
       ZoneVector<ElementAccessInfo>* access_infos) const;
 
   PropertyAccessInfo ComputePropertyAccessInfo(MapRef map, NameRef name,
-                                               AccessMode access_mode) const;
+                                               AccessMode access_mode,
+                                               bool depend_on_constness) const;
 
   PropertyAccessInfo ComputeDictionaryProtoAccessInfo(
       MapRef receiver_map, NameRef name, JSObjectRef holder,
-      InternalIndex dict_index, AccessMode access_mode,
-      PropertyDetails details) const;
+      InternalIndex dict_index, AccessMode access_mode, PropertyDetails details,
+      bool depend_on_constness) const;
 
   // Merge as many of the given {infos} as possible and record any dependencies.
   // Return false iff any of them was invalid, in which case no dependencies are
@@ -275,15 +276,18 @@ class AccessInfoFactory final {
   PropertyAccessInfo LookupSpecialFieldAccessor(MapRef map, NameRef name) const;
   PropertyAccessInfo LookupTransition(MapRef map, NameRef name,
                                       OptionalJSObjectRef holder,
-                                      PropertyAttributes attrs) const;
+                                      PropertyAttributes attrs,
+                                      bool depend_on_constness) const;
   PropertyAccessInfo ComputeDataFieldAccessInfo(MapRef receiver_map, MapRef map,
                                                 NameRef name,
                                                 OptionalJSObjectRef holder,
                                                 InternalIndex descriptor,
-                                                AccessMode access_mode) const;
+                                                AccessMode access_mode,
+                                                bool depend_on_constness) const;
   PropertyAccessInfo ComputeAccessorDescriptorAccessInfo(
       MapRef receiver_map, NameRef name, MapRef map, OptionalJSObjectRef holder,
-      InternalIndex descriptor, AccessMode access_mode) const;
+      InternalIndex descriptor, AccessMode access_mode,
+      bool depend_on_constness) const;
 
   PropertyAccessInfo Invalid() const {
     return PropertyAccessInfo::Invalid(zone());
