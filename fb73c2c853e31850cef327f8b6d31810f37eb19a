@@ -33,6 +33,24 @@
       "message": "Michael: Does this line make sense to you?\nI was hitting a DCHECK before adding it, something about an unexpected freelist entry during evacuation of the EPT.\nI assumed it was because the host object was still live at this point so the GC would potentially try to visit the entry again after having already zapped it. So I added this line to clear the ExternalPointer field and it does seem to resolve the issue.",
       "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c88035_53aa5fa2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3881,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-20T07:53:15Z",
+      "side": 1,
+      "message": "I understand that you want to eagerly zap here because ownership changes.\n\nHowever, concurrent marking may look at the `continuation` host object while this is happening and try to mark the table entry. IIUC there\u0027s no synchronization here so the marker may \n1.  Mark an entry that is then zapped -\u003e good\n2.  See a zapped entry between L3881 and L3880. There\u0027s no synchronization here and we will still try to either mark a zapped entry or do something unexpected.\n\nDo you think 2. would work? How?",
+      "parentUuid": "033955a9_106c6437",
+      "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
