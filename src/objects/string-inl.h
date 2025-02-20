@@ -33,6 +33,7 @@
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
+#include "third_party/simdutf/simdutf.h"
 
 namespace v8::internal {
 
@@ -1074,19 +1075,16 @@ size_t String::Utf8Length(Isolate* isolate, DirectHandle<String> string) {
   DisallowGarbageCollection no_gc;
   FlatContent content = string->GetFlatContent(no_gc);
   DCHECK(content.IsFlat());
-  size_t utf8_length = 0;
+
   if (content.IsOneByte()) {
-    for (uint8_t c : content.ToOneByteVector()) {
-      utf8_length += unibrow::Utf8::LengthOneByte(c);
-    }
-  } else {
-    uint16_t last_character = unibrow::Utf16::kNoPreviousCharacter;
-    for (uint16_t c : content.ToUC16Vector()) {
-      utf8_length += unibrow::Utf8::Length(c, last_character);
-      last_character = c;
-    }
+    auto vec = content.ToOneByteVector();
+    return simdutf::utf8_length_from_latin1(
+        reinterpret_cast<const char*>(vec.begin()), vec.size());
   }
-  return utf8_length;
+
+  auto vec = content.ToUC16Vector();
+  return simdutf::utf8_length_from_utf16(
+      reinterpret_cast<const char16_t*>(vec.begin()), vec.size());
 }
 
 bool String::IsWellFormedUnicode(Isolate* isolate,
