@@ -15144,11 +15144,21 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
 
         BIND(&if_right_receiver);
         {
+          // FIXME: add a test for 0 == document.all
+          Label if_right_undetectable(this);    
+          GotoIf(IsUndetectableMap(right_map), &if_right_undetectable);
+          
           CombineFeedback(var_type_feedback,
                           CompareOperationFeedback::kReceiver);
           var_right = CallBuiltin(Builtins::NonPrimitiveToPrimitive(),
                                   context(), right);
           Goto(&loop);
+          BIND(&if_right_undetectable);
+          {
+            CombineFeedback(var_type_feedback,
+                            CompareOperationFeedback::kAny);
+            Goto(&if_notequal);
+          }
         }
       }
     }
@@ -15294,62 +15304,66 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
       {
         Label if_left_boolean(this), if_left_not_boolean(this);
         GotoIf(IsBooleanMap(left_map), &if_left_boolean);
-        if (var_type_feedback != nullptr) {
-          CombineFeedback(var_type_feedback,
-                          CompareOperationFeedback::kNullOrUndefined);
-          GotoIf(IsUndetectableMap(left_map), &if_left_not_boolean);
-        }
-        Goto(&if_left_not_boolean);
+        CombineFeedback(var_type_feedback,
+                        CompareOperationFeedback::kNullOrUndefined);
 
-        BIND(&if_left_not_boolean);
+        // {left} is either Null or Undefined. Check if {right} is
+        // undetectable (which includes Null and Undefined).
+        Label if_right_undetectable(this), if_right_number(this),
+            if_right_oddball(this),
+            if_right_not_number_or_oddball_or_undetectable(this);
+        GotoIf(IsUndetectableMap(right_map), &if_right_undetectable);
+        GotoIf(IsHeapNumberInstanceType(right_type), &if_right_number);
+        GotoIf(IsOddballInstanceType(right_type), &if_right_oddball);
+        Goto(&if_right_not_number_or_oddball_or_undetectable);
+
+        BIND(&if_right_undetectable);
+        // FIXME: also need to make sure document.all doesn't pass the "is this a receiver" checks on ML/TS/TF side!!!!!!!
         {
-          // {left} is either Null or Undefined. Check if {right} is
-          // undetectable (which includes Null and Undefined).
-          Label if_right_undetectable(this), if_right_number(this),
-              if_right_oddball(this),
-              if_right_not_number_or_oddball_or_undetectable(this);
-          GotoIf(IsUndetectableMap(right_map), &if_right_undetectable);
-          GotoIf(IsHeapNumberInstanceType(right_type), &if_right_number);
-          GotoIf(IsOddballInstanceType(right_type), &if_right_oddball);
-          Goto(&if_right_not_number_or_oddball_or_undetectable);
+          // If {right} is undetectable, it must be either also
+          // Null or Undefined, or a Receiver (aka document.all).
+          Label if_right_null_or_undefined(this);
+          GotoIf(IsOddballInstanceType(right_type), &if_right_null_or_undefined);
+          CombineFeedback(
+                var_type_feedback,
+                CompareOperationFeedback::kAny);
+          Goto(&if_equal);
 
-          BIND(&if_right_undetectable);
+          BIND(&if_right_null_or_undefined);
           {
-            // If {right} is undetectable, it must be either also
-            // Null or Undefined, or a Receiver (aka document.all).
+            CombineFeedback(
+                var_type_feedback,
+                CompareOperationFeedback::kNullOrUndefined);
+            Goto(&if_equal);
+          }
+        }
+
+        BIND(&if_right_number);
+        {
+          CombineFeedback(var_type_feedback,
+                          CompareOperationFeedback::kNumber);
+          Goto(&if_notequal);
+        }
+
+        BIND(&if_right_oddball);
+        {
+          CombineFeedback(var_type_feedback,
+                          CompareOperationFeedback::kOddball);
+          Goto(&if_notequal);
+        }
+
+        BIND(&if_right_not_number_or_oddball_or_undetectable);
+        {
+          if (var_type_feedback != nullptr) {
+            // Track whether {right} is Null, Undefined or Receiver.
             CombineFeedback(
                 var_type_feedback,
                 CompareOperationFeedback::kReceiverOrNullOrUndefined);
-            Goto(&if_equal);
-          }
-
-          BIND(&if_right_number);
-          {
+            GotoIf(IsJSReceiverInstanceType(right_type), &if_notequal);
             CombineFeedback(var_type_feedback,
-                            CompareOperationFeedback::kNumber);
-            Goto(&if_notequal);
+                            CompareOperationFeedback::kAny);
           }
-
-          BIND(&if_right_oddball);
-          {
-            CombineFeedback(var_type_feedback,
-                            CompareOperationFeedback::kOddball);
-            Goto(&if_notequal);
-          }
-
-          BIND(&if_right_not_number_or_oddball_or_undetectable);
-          {
-            if (var_type_feedback != nullptr) {
-              // Track whether {right} is Null, Undefined or Receiver.
-              CombineFeedback(
-                  var_type_feedback,
-                  CompareOperationFeedback::kReceiverOrNullOrUndefined);
-              GotoIf(IsJSReceiverInstanceType(right_type), &if_notequal);
-              CombineFeedback(var_type_feedback,
-                              CompareOperationFeedback::kAny);
-            }
-            Goto(&if_notequal);
-          }
+          Goto(&if_notequal);
         }
 
         BIND(&if_left_boolean);
@@ -15400,11 +15414,24 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
       }
 
       BIND(&if_left_receiver);
-      {
+      {        
         CSA_DCHECK(this, IsJSReceiverInstanceType(left_type));
-        Label if_right_receiver(this), if_right_not_receiver(this);
+        Label if_right_receiver(this), if_right_not_receiver(this), if_left_undetectable(this);
+
+        // Avoid producing the "Receiver" feedback if left is the undetectable receiver.
+        GotoIf(IsUndetectableMap(left_map), &if_left_undetectable);
+
         Branch(IsJSReceiverInstanceType(right_type), &if_right_receiver,
                &if_right_not_receiver);
+
+        BIND(&if_left_undetectable);
+        {
+          // Left is receiver & undetectable (aka document.all).
+          CombineFeedback(var_type_feedback,
+                          CompareOperationFeedback::kAny);
+          Branch(IsUndetectableMap(right_map), &if_equal,
+                 &if_notequal);
+        }
 
         BIND(&if_right_receiver);
         {
@@ -15431,7 +15458,8 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
               *var_type_feedback = SmiConstant(
                   CompareOperationFeedback::kReceiverOrNullOrUndefined);
             }
-            Branch(IsUndetectableMap(left_map), &if_equal, &if_notequal);
+            // Left is not undetectable, since it was checked before.
+            Goto(&if_notequal);
           }
 
           BIND(&if_right_not_undetectable);
