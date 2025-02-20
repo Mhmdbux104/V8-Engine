@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "117f1539_2e0091ad",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-20T20:27:13Z",
+      "side": 1,
+      "message": "Looks like we\u0027re missing the corresponding additions for kContShared and kNoContShared in `is_abstract_shared` and `representation_non_shared` above.\n\nDoes V8 compile with `-Wswitch`? In Binaryen we are able to make similar switches exhaustive, so the compiler errors out when we forget to add things like this. I would be nice if this were possible in V8 as well.",
+      "revId": "1dc8dc5c2a77763b7065248a1199dbac3ed4e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
