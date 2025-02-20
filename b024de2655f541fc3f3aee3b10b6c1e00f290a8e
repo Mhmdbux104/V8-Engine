@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83009a36_8e0c5c5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-20T16:10:06Z",
+      "side": 1,
+      "message": "PTAL (Dominik for domain knowledge, Michael as owner).",
+      "revId": "b024de2655f541fc3f3aee3b10b6c1e00f290a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
