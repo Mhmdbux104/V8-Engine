@@ -6,6 +6,7 @@
 #define V8_COMPILER_BACKEND_INSTRUCTION_SELECTOR_IMPL_H_
 
 #include "src/codegen/macro-assembler.h"
+#include "src/codegen/reglist.h"
 #include "src/compiler/backend/instruction-selector.h"
 #include "src/compiler/backend/instruction.h"
 #include "src/compiler/common-operator.h"
@@ -205,12 +206,20 @@ class OperandGeneratorT : public TurboshaftAdapter {
   }
 
   InstructionOperand UseFixed(node_t node, Register reg) {
+    // The register allocator assumes that fixed registers are allocatable. This
+    // ensures that it is a valid hint for the corresponding vreg, and that it
+    // won't be clobbered by the code generator
+    DCHECK(kAllocatableGeneralRegisters.has(reg));
     return Use(node, UnallocatedOperand(UnallocatedOperand::FIXED_REGISTER,
                                         reg.code(), GetVReg(node)));
   }
 
   template <typename FPRegType>
   InstructionOperand UseFixed(node_t node, FPRegType reg) {
+    // The register allocator assumes that fixed registers are allocatable. This
+    // ensures that it is a valid hint for the corresponding vreg, and that it
+    // won't be clobbered by the code generator
+    DCHECK(kAllocatableDoubleRegisters.has(reg));
     return Use(node, UnallocatedOperand(UnallocatedOperand::FIXED_FP_REGISTER,
                                         reg.code(), GetVReg(node)));
   }

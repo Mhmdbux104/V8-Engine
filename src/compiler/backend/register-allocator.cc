@@ -103,7 +103,6 @@ bool UsePosition::HasHint(const RegisterConfiguration* config,
 bool UsePosition::HintRegister(const RegisterConfiguration* config,
                                RegisterKind mode, int* register_code) const {
   if (hint_ == nullptr) return false;
-  int code = *register_code;
   switch (HintTypeField::decode(flags_)) {
     case UsePositionHintType::kNone:
     case UsePositionHintType::kUnresolved:
@@ -112,13 +111,13 @@ bool UsePosition::HintRegister(const RegisterConfiguration* config,
       UsePosition* use_pos = reinterpret_cast<UsePosition*>(hint_);
       int assigned_register = AssignedRegisterField::decode(use_pos->flags_);
       if (assigned_register == kUnassignedRegister) return false;
-      code = assigned_register;
+      *register_code = assigned_register;
       break;
     }
     case UsePositionHintType::kOperand: {
       InstructionOperand* operand =
           reinterpret_cast<InstructionOperand*>(hint_);
-      code = LocationOperand::cast(operand)->register_code();
+      *register_code = LocationOperand::cast(operand)->register_code();
       break;
     }
     case UsePositionHintType::kPhi: {
@@ -126,23 +125,17 @@ bool UsePosition::HintRegister(const RegisterConfiguration* config,
           reinterpret_cast<RegisterAllocationData::PhiMapValue*>(hint_);
       int assigned_register = phi->assigned_register();
       if (assigned_register == kUnassignedRegister) return false;
-      code = assigned_register;
+      *register_code = assigned_register;
       break;
     }
   }
-  // This verification is needed at least on ia32, where xmm0 can be used as a
-  // fixed register but is not allocatable. Conservatively check this on all
-  // platforms and for all register kinds.
-  if ((mode == RegisterKind::kGeneral &&
-       config->IsAllocatableGeneralCode(code)) ||
-      (mode == RegisterKind::kDouble &&
-       config->IsAllocatableDoubleCode(code)) ||
-      (mode == RegisterKind::kSimd128 &&
-       config->IsAllocatableSimd128Code(code))) {
-    *register_code = code;
-    return true;
-  }
-  return false;
+  DCHECK((mode == RegisterKind::kGeneral &&
+          config->IsAllocatableGeneralCode(*register_code)) ||
+         (mode == RegisterKind::kDouble &&
+          config->IsAllocatableDoubleCode(*register_code)) ||
+         (mode == RegisterKind::kSimd128 &&
+          config->IsAllocatableSimd128Code(*register_code)));
+  return true;
 }
 
 UsePositionHintType UsePosition::HintTypeForOperand(
