@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83393459_60dfa342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-21T16:48:59Z",
+      "side": 1,
+      "message": "lgtm with a couple of nits",
+      "revId": "2d2c70fda10b1c923c84d5051ace202c0d6c62b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d73a5ff_512d2ca3",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-21T16:48:59Z",
+      "side": 1,
+      "message": "```\n// Returns page allocator that\u0027s supposed to be used for allocating pages\n// for V8 heap. In case pointer compression is enabled it allocates pages\n// within the pointer compression cage.\n```",
+      "revId": "2d2c70fda10b1c923c84d5051ace202c0d6c62b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ad373d_2e0c593d",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-21T16:48:59Z",
+      "side": 1,
+      "message": "```\n// Unlike page_allocator() this one is supposed to be used for allocation\n// of memory for array backing stores or Wasm memory. When pointer compression\n// is enabled it allocates memory outside of the pointer compression\n// cage. When sandbox is enabled, it allocates memory within the sandbox.\n```",
+      "range": {
+        "startLine": 211,
+        "startChar": 5,
+        "endLine": 211,
+        "endChar": 37
+      },
+      "revId": "2d2c70fda10b1c923c84d5051ace202c0d6c62b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2e8c82_fb33f591",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-21T16:48:59Z",
+      "side": 1,
+      "message": "Please use `//` style comments to be uniform with the rest of the file.",
+      "revId": "2d2c70fda10b1c923c84d5051ace202c0d6c62b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
