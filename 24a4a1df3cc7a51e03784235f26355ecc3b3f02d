@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b23d3cb_ff762ec2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-21T21:53:25Z",
+      "side": 1,
+      "message": "```suggestion\nThis CL fixes the async disposal from sync methods that return\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "24a4a1df3cc7a51e03784235f26355ecc3b3f02d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "be8240d2_a84ed9f6",
@@ -14,6 +37,57 @@
       "writtenOn": "2025-02-21T21:08:12Z",
       "side": 1,
       "message": "PTAL, thanks!",
+      "revId": "24a4a1df3cc7a51e03784235f26355ecc3b3f02d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a037173c_9b964888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-21T21:53:25Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "24a4a1df3cc7a51e03784235f26355ecc3b3f02d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c59439_6d04a959",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-21T21:53:25Z",
+      "side": 1,
+      "message": "You can remove `result_handle` as well.\n```suggestion\n  if (!result.is_null()) {\n```",
+      "revId": "24a4a1df3cc7a51e03784235f26355ecc3b3f02d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff20c3a_85caefdd",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-21T21:53:25Z",
+      "side": 1,
+      "message": "Interestingly, this `ToHandleChecked()` is incorrect _unless_ we pass a non-object here, in case someone messed with `Promise.prototype.then` to throw.",
       "revId": "24a4a1df3cc7a51e03784235f26355ecc3b3f02d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
