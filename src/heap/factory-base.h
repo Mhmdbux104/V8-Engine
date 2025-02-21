@@ -138,6 +138,9 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   template <AllocationType allocation>
   Handle<HeapNumber> NewHeapNumber();
 
+  Handle<ContextCell> NewContextCell(Tagged<Smi> state,
+                                     DirectHandle<JSAny> value);
+
   Handle<Struct> NewStruct(InstanceType type,
                            AllocationType allocation = AllocationType::kYoung);
 

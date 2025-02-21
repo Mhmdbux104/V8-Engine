@@ -136,6 +136,7 @@ class Reducer;
   IF_WASM(V, WasmAllocateInOldGenerationStub, InstructionStream)   \
   V(BigIntMap, Map)                                                \
   V(BooleanMap, Map)                                               \
+  V(ContextCellMap, Map)                                           \
   V(EmptyString, String)                                           \
   V(ExternalObjectMap, Map)                                        \
   V(False, Boolean)                                                \

@@ -771,6 +771,17 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
   inline void LoadHeapNumberOrOddballValue(DoubleRegister result,
                                            Register object);
 
+  inline void LoadContextCellState(Register result, Register cell);
+
+  inline void LoadContextCellTaggedValue(Register result, Register cell);
+  inline void StoreContextCellTaggedSignedValue(Register value, Register cell);
+
+  inline void LoadContextCellInt32Value(Register result, Register cell);
+  inline void StoreContextCellInt32Value(Register value, Register cell);
+
+  inline void LoadContextCellNumberValue(DoubleRegister result, Register cell);
+  inline void StoreContextCellNumberValue(DoubleRegister value, Register cell);
+
   void LoadDataField(const PolymorphicAccessInfo& access_info, Register result,
                      Register object, Register scratch);
 
@@ -778,9 +789,6 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
                                   Label* eager_deopt_entry,
                                   size_t lazy_deopt_count,
                                   Label* lazy_deopt_entry);
-
-  void GenerateCheckConstTrackingLetCellFooter(Register context, Register data,
-                                               int index, Label* done);
 
   void TryMigrateInstance(Register object, RegisterSnapshot& register_snapshot,
                           Label* fail);

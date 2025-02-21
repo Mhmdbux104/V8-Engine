@@ -556,9 +556,6 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
 
     // These slots hold values in debug evaluate contexts.
     WRAPPED_CONTEXT_INDEX = MIN_CONTEXT_EXTENDED_SLOTS,
-
-    // This slot holds the const tracking let side data.
-    CONTEXT_SIDE_TABLE_PROPERTY_INDEX = MIN_CONTEXT_SLOTS,
   };
 
   static const int kExtensionSize =
@@ -680,12 +677,9 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
 
   inline Tagged<Map> GetInitialJSArrayMap(ElementsKind kind) const;
 
-  static Tagged<ContextSidePropertyCell> GetOrCreateContextSidePropertyCell(
+  static Tagged<ContextCell> GetContextCell(
       DirectHandle<Context> context, size_t index,
       ContextSidePropertyCell::Property property, Isolate* isolate);
-
-  std::optional<ContextSidePropertyCell::Property> GetScriptContextSideProperty(
-      size_t index) const;
 
   static DirectHandle<Object> LoadScriptContextElement(
       DirectHandle<Context> script_context, int index,
@@ -859,6 +853,64 @@ class ScriptContextTable
 };
 
 using ContextField = Context::Field;
+
+// ContextCell is a base class for wrappers around values stored in contexts
+// which are used for tracking value types and code dependencies.
+V8_OBJECT class ContextCell : public HeapObjectLayout {
+ public:
+  inline Tagged<Smi> state() const;
+  inline void set_state(Tagged<Smi> value);
+
+  // [dependent code]: list of optimized codes that depend on properties of
+  // respective context entry.
+  inline Tagged<DependentCode> dependent_code() const;
+  inline void set_dependent_code(Tagged<DependentCode> value,
+                                 WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  inline Tagged<JSAny> tagged_value() const;
+  inline void set_tagged_value(Tagged<Smi> value);
+  inline void set_tagged_value(Tagged<JSAny> value,
+                               WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  inline int32_t int32_value() const;
+  inline void set_int32_value(int32_t value);
+
+  inline double double_value() const;
+  inline void set_double_value(double value);
+
+  inline uint64_t double_value_as_bits() const;
+  inline void set_double_value_as_bits(uint64_t bits);
+
+  // Dispatched behavior.
+  DECL_VERIFIER(ContextCell)
+  DECL_PRINTER(ContextCell)
+
+ private:
+  friend struct ObjectTraits<ContextCell>;
+  friend struct OffsetsForDebug;
+  friend class CodeStubAssembler;
+  friend class maglev::MaglevAssembler;
+  friend class maglev::MaglevGraphBuilder;
+  friend class compiler::AccessBuilder;
+  template <class Next>
+  friend class compiler::turboshaft::MaglevEarlyLoweringReducer;
+
+  friend class TorqueGeneratedContextCellAsserts;
+
+  TaggedMember<Smi> state_;
+  TaggedMember<DependentCode> dependent_code_;
+  TaggedMember<JSAny> tagged_value_;
+  UnalignedDoubleMember double_value_;
+  // int32_t int32_value_;
+} V8_OBJECT_END;
+
+template <>
+struct ObjectTraits<ContextCell> {
+  using BodyDescriptor =
+      FixedBodyDescriptor<offsetof(ContextCell, dependent_code_),
+                          offsetof(ContextCell, double_value_),
+                          sizeof(ContextCell)>;
+};
 
 }  // namespace internal
 }  // namespace v8

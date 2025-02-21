@@ -1005,25 +1005,26 @@ OptionalObjectRef ContextRef::get(JSHeapBroker* broker, int index) const {
   return TryMakeRef(broker, object()->get(index));
 }
 
-OptionalObjectRef ContextRef::TryGetSideData(JSHeapBroker* broker,
-                                             int index) const {
+OptionalContextCellRef ContextRef::TryGetContextCell(JSHeapBroker* broker,
+                                                     int index) const {
   if (!object()->IsScriptContext()) {
     return {};
   }
 
-  // No side data for slots which are not variables in the context.
-  if (index < Context::MIN_CONTEXT_EXTENDED_SLOTS) {
-    return {};
-  }
+  OptionalObjectRef maybe_context_cell = get(broker, index);
+  if (!maybe_context_cell.has_value()) return {};
+  if (!maybe_context_cell.value().IsContextCell()) return {};
+  // The ContextCell itself will stay constant, but its contents may change
+  // while we compile in the background.
+  return maybe_context_cell.value().AsContextCell();
+}
 
-  OptionalObjectRef maybe_side_data =
-      get(broker, Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
-  if (!maybe_side_data.has_value()) return {};
-  // The FixedArray itself will stay constant, but its contents may change while
-  // we compile in the background.
-  FixedArrayRef side_data_fixed_array = maybe_side_data.value().AsFixedArray();
-  return side_data_fixed_array.TryGet(
-      broker, index - Context::MIN_CONTEXT_EXTENDED_SLOTS);
+ContextSidePropertyCell::Property ContextCellRef::state() const {
+  return ContextSidePropertyCell::FromSmi(object()->state());
+}
+
+OptionalObjectRef ContextCellRef::tagged_value(JSHeapBroker* broker) const {
+  return TryMakeRef(broker, object()->tagged_value());
 }
 
 void JSHeapBroker::InitializeAndStartSerializing(

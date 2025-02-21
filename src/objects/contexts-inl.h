@@ -304,6 +304,48 @@ Tagged<Map> NativeContext::TypedArrayElementsKindToRabGsabCtorMap(
 
 OBJECT_CONSTRUCTORS_IMPL(NativeContext, Context)
 
+Tagged<Smi> ContextCell::state() const { return state_.load(); }
+void ContextCell::set_state(Tagged<Smi> value) { state_.store(this, value); }
+
+Tagged<DependentCode> ContextCell::dependent_code() const {
+  return dependent_code_.load();
+}
+void ContextCell::set_dependent_code(Tagged<DependentCode> value,
+                                     WriteBarrierMode mode) {
+  dependent_code_.store(this, value, mode);
+}
+
+Tagged<JSAny> ContextCell::tagged_value() const { return tagged_value_.load(); }
+void ContextCell::set_tagged_value(Tagged<Smi> value) {
+  tagged_value_.store(this, value);
+}
+void ContextCell::set_tagged_value(Tagged<JSAny> value, WriteBarrierMode mode) {
+  tagged_value_.store(this, value, mode);
+}
+
+int32_t ContextCell::int32_value() const {
+  const int32_t& int32_value =
+      *reinterpret_cast<const int32_t*>(&double_value_);
+  return int32_value;
+}
+void ContextCell::set_int32_value(int32_t value) {
+  int32_t& int32_value = *reinterpret_cast<int32_t*>(&double_value_);
+  int32_value = value;
+}
+
+double ContextCell::double_value() const { return double_value_.value(); }
+void ContextCell::set_double_value(double value) {
+  double_value_.set_value(value);
+}
+
+uint64_t ContextCell::double_value_as_bits() const {
+  return double_value_.value_as_bits();
+}
+
+void ContextCell::set_double_value_as_bits(uint64_t bits) {
+  double_value_.set_value_as_bits(bits);
+}
+
 }  // namespace internal
 }  // namespace v8
 

@@ -110,6 +110,7 @@ namespace internal {
   V(ConsString)                                 \
   V(ContextSidePropertyCell)                    \
   V(Context)                                    \
+  V(ContextCell)                                \
   V(CoverageInfo)                               \
   V(DataHandler)                                \
   V(DeoptimizationData)                         \

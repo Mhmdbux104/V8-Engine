@@ -328,6 +328,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   HEAP_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_TEST)
 #undef HEAP_CONSTANT_TEST
 
+  TNode<WeakArrayList> EmptyDependentCodeConstant();
+  TNode<BoolT> IsEmptyDependentCode(TNode<Object> value);
+  TNode<BoolT> IsNotEmptyDependentCode(TNode<Object> value);
+
   TNode<BInt> BIntConstant(int value);
 
   template <typename TIndex>
@@ -1293,6 +1297,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Float64T> LoadHeapNumberValue(TNode<HeapObject> object);
   TNode<Int32T> LoadHeapInt32Value(TNode<HeapObject> object);
   void StoreHeapInt32Value(TNode<HeapObject> object, TNode<Int32T> value);
+
+  TNode<Int32T> LoadContextCellInt32Value(TNode<HeapObject> object);
+  void StoreContextCellInt32Value(TNode<HeapObject> object,
+                                  TNode<Int32T> value);
+
   // Load the Map of an HeapObject.
   TNode<Map> LoadMap(TNode<HeapObject> object);
   // Load the instance type of an HeapObject.
@@ -1977,6 +1986,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return AllocateHeapNumberWithValue(Float64Constant(value));
   }
   TNode<HeapNumber> AllocateHeapInt32WithValue(TNode<Int32T> value);
+
+  TNode<ContextCell> AllocateContextCell(TNode<Smi> state, TNode<Object> value);
 
   // Allocate a BigInt with {length} digits. Sets the sign bit to {false}.
   // Does not initialize the digits.
@@ -2898,6 +2909,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> HasSharedStringTableFlag() {
     return LoadRuntimeFlag(
         ExternalReference::address_of_shared_string_table_flag());
+  }
+
+  TNode<BoolT> IsScriptContextConstTrackingLetFlag() {
+    return LoadRuntimeFlag(ExternalReference::const_tracking_let_flag());
   }
 
   TNode<BoolT> IsScriptContextMutableHeapNumberFlag() {

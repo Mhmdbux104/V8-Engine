@@ -924,28 +924,30 @@ void Context::ContextVerify(Isolate* isolate) {
   for (int i = 0; i < length(); i++) {
     VerifyObjectField(isolate, OffsetOfElementAt(i));
   }
-  if (IsScriptContext()) {
-    Tagged<Object> side_data = get(CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
-    CHECK(IsFixedArray(side_data));
-    Tagged<FixedArray> side_data_array = Cast<FixedArray>(side_data);
-    // The array might not be empty if the script context is deserialized from
-    // snapshot. However, as long as the flags are enabled the feedback slots
-    // must be initialized properly.
-    if (v8_flags.script_context_mutable_heap_number ||
-        v8_flags.const_tracking_let) {
-      for (int i = 0; i < side_data_array->length(); i++) {
-        Tagged<Object> element = side_data_array->get(i);
-        if (IsSmi(element)) {
-          int value = element.ToSmi().value();
-          CHECK(ContextSidePropertyCell::kOther <= value);
-          CHECK(value <= ContextSidePropertyCell::kMutableHeapNumber);
-        } else {
-          // The slot contains `undefined` before the variable is initialized.
-          CHECK(IsUndefined(element) || IsContextSidePropertyCell(element));
-        }
-      }
-    }
-  }
+  // if (IsScriptContext()) {
+  //   Tagged<Object> side_data = get(CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
+  //   CHECK(IsFixedArray(side_data));
+  //   Tagged<FixedArray> side_data_array = Cast<FixedArray>(side_data);
+  //   // The array might not be empty if the script context is deserialized
+  //   from
+  //   // snapshot. However, as long as the flags are enabled the feedback slots
+  //   // must be initialized properly.
+  //   if (v8_flags.script_context_mutable_heap_number ||
+  //       v8_flags.const_tracking_let) {
+  //     for (int i = 0; i < side_data_array->length(); i++) {
+  //       Tagged<Object> element = side_data_array->get(i);
+  //       if (IsSmi(element)) {
+  //         int value = element.ToSmi().value();
+  //         CHECK(ContextSidePropertyCell::kOther <= value);
+  //         CHECK(value <= ContextSidePropertyCell::kMutableHeapNumber);
+  //       } else {
+  //         // The slot contains `undefined` before the variable is
+  //         initialized. CHECK(IsUndefined(element) ||
+  //         IsContextSidePropertyCell(element));
+  //       }
+  //     }
+  //   }
+  // }
 }
 
 void NativeContext::NativeContextVerify(Isolate* isolate) {
@@ -953,6 +955,12 @@ void NativeContext::NativeContextVerify(Isolate* isolate) {
   CHECK(retained_maps() == Smi::zero() || IsWeakArrayList(retained_maps()));
   CHECK_EQ(length(), NativeContext::NATIVE_CONTEXT_SLOTS);
   CHECK_EQ(kVariableSizeSentinel, map()->instance_size());
+}
+
+void ContextCell::ContextCellVerify(Isolate* isolate) {
+  Tagged<Object> dep_code = dependent_code();
+  CHECK(IsDependentCode(dep_code));
+  Object::VerifyPointer(isolate, dep_code);
 }
 
 void FeedbackMetadata::FeedbackMetadataVerify(Isolate* isolate) {

@@ -398,6 +398,24 @@ struct v_traits<Simd256> {
       : std::bool_constant<std::is_base_of_v<Simd256, U>> {};
 };
 
+/*
+template <>
+struct v_traits<Smi> {
+  static constexpr bool is_abstract_tag = false;
+  using rep_type = RegisterRepresentation;
+  static constexpr auto rep = RegisterRepresentation::Tagged();
+  using constexpr_type = Tagged<Smi>;
+  static constexpr bool allows_representation(
+      RegisterRepresentation maybe_allowed_rep) {
+    return maybe_allowed_rep == RegisterRepresentation::Tagged();
+  }
+
+  template <typename U>
+  struct implicitly_constructible_from
+      : std::bool_constant<std::is_base_of_v<Smi, U>> {};
+};
+//*/
+
 template <typename T>
 struct v_traits<T, std::enable_if_t<is_taggable_v<T> && !is_union_v<T>>> {
   static constexpr bool is_abstract_tag = false;

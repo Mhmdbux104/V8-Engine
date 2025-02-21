@@ -50,6 +50,7 @@ enum InstanceType : uint16_t;
   V(CodeWrapper)                      \
   V(ConsString)                       \
   V(ContextSidePropertyCell)          \
+  V(ContextCell)                      \
   V(DataHandler)                      \
   V(DebugInfo)                        \
   V(EmbedderDataArray)                \

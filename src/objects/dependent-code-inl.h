@@ -18,6 +18,11 @@ namespace internal {
 
 OBJECT_CONSTRUCTORS_IMPL(DependentCode, WeakArrayList)
 
+inline bool IsEmptyDependentCode(Tagged<DependentCode> value,
+                                 Isolate* isolate) {
+  return value == DependentCode::empty_dependent_code(ReadOnlyRoots(isolate));
+}
+
 // static
 template <typename ObjectT>
 void DependentCode::DeoptimizeDependencyGroups(Isolate* isolate, ObjectT object,
@@ -34,7 +39,9 @@ void DependentCode::DeoptimizeDependencyGroups(Isolate* isolate,
   // Shared objects are designed to never invalidate code.
   DCHECK(!HeapLayout::InAnySharedSpace(object) &&
          !HeapLayout::InReadOnlySpace(object));
-  object->dependent_code()->DeoptimizeDependencyGroups(isolate, groups);
+  auto dep_code = object->dependent_code();
+  if (IsEmptyDependentCode(dep_code, isolate)) return;
+  dep_code->DeoptimizeDependencyGroups(isolate, groups);
 }
 
 // static
@@ -45,7 +52,9 @@ bool DependentCode::MarkCodeForDeoptimization(Isolate* isolate,
   // Shared objects are designed to never invalidate code.
   DCHECK(!HeapLayout::InAnySharedSpace(object) &&
          !HeapLayout::InReadOnlySpace(object));
-  return object->dependent_code()->MarkCodeForDeoptimization(isolate, groups);
+  auto dep_code = object->dependent_code();
+  if (IsEmptyDependentCode(dep_code, isolate)) return false;
+  return dep_code->MarkCodeForDeoptimization(isolate, groups);
 }
 
 }  // namespace internal

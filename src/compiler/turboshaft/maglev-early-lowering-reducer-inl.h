@@ -147,116 +147,114 @@ class MaglevEarlyLoweringReducer : public Next {
     return result;
   }
 
-  V<Object> LoadScriptContextSideData(V<Context> script_context, int index) {
-    V<FixedArray> side_table = __ template LoadTaggedField<FixedArray>(
-        script_context,
-        Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-    return __ LoadTaggedField(side_table,
-                              FixedArray::OffsetOfElementAt(
-                                  index - Context::MIN_CONTEXT_EXTENDED_SLOTS));
-  }
-
-  V<Object> LoadScriptContextPropertyFromSideData(V<Object> side_data) {
-    ScopedVar<Object> property(this, side_data);
-    IF_NOT (__ IsSmi(side_data)) {
-      property = __ LoadTaggedField(
-          side_data, ContextSidePropertyCell::kPropertyDetailsRawOffset);
-    }
-    return property;
-  }
-
-  V<Object> LoadHeapNumberFromScriptContext(V<Context> script_context,
-                                            int index,
-                                            V<HeapNumber> heap_number) {
-    V<Object> data = __ LoadScriptContextSideData(script_context, index);
-    V<Object> property = __ LoadScriptContextPropertyFromSideData(data);
-    ScopedVar<HeapNumber> result(this, heap_number);
+  V<Object> LoadValueFromContextCell(V<ContextCell> context_cell) {
+    V<Smi> property = __ template LoadTaggedField<Smi>(
+        context_cell, offsetof(ContextCell, state_));
+    V<Object> tagged_value =
+        __ LoadTaggedField(context_cell, offsetof(ContextCell, tagged_value_));
+    ScopedVar<Object> result(this);
     Label<> done(this);
+    IF (__ SmiLessThan(
+            property,
+            __ SmiConstant(ContextSidePropertyCell::MutableInt32()))) {
+      result = __ LoadTaggedField(context_cell,
+                                  offsetof(ContextCell, tagged_value_));
+
+      GOTO(done);
+    }
     if (v8_flags.script_context_mutable_heap_int32) {
       IF (__ TaggedEqual(
               property,
               __ SmiConstant(ContextSidePropertyCell::MutableInt32()))) {
+        V<Word32> int32_value = __ template LoadField<Word32>(
+            context_cell, AccessBuilderTS::ForContextCellInt32Value());
         result = __ AllocateHeapNumberWithValue(
-            __ ChangeInt32ToFloat64(__ LoadHeapInt32Value(heap_number)),
-            isolate_->factory());
+            __ ChangeInt32ToFloat64(int32_value), isolate_->factory());
         GOTO(done);
       }
     }
-    IF (__ TaggedEqual(
-            property,
-            __ SmiConstant(ContextSidePropertyCell::MutableHeapNumber()))) {
-      result = __ AllocateHeapNumberWithValue(
-          __ LoadHeapNumberValue(heap_number), isolate_->factory());
+    // IF (__ TaggedEqual(
+    //         property,
+    //         __ SmiConstant(ContextSidePropertyCell::MutableHeapNumber())))
+    {
+      V<Float64> double_value = __ template LoadField<Float64>(
+          context_cell, AccessBuilderTS::ForContextCellNumberValue());
+      result =
+          __ AllocateHeapNumberWithValue(double_value, isolate_->factory());
+      GOTO(done);
     }
-    GOTO(done);
     BIND(done);
     return result;
   }
 
   void StoreScriptContextSlowPath(V<Context> script_context,
-                                  V<Object> old_value, V<Object> new_value,
-                                  V<Object> side_data,
+                                  V<ContextCell> context_cell,
+                                  V<Object> new_value,
                                   V<FrameState> frame_state,
                                   const FeedbackSource& feedback,
                                   Label<>& done) {
-    // Check if Undefined.
-    __ DeoptimizeIf(
-        __ RootEqual(side_data, RootIndex::kUndefinedValue, isolate_),
-        frame_state, DeoptimizeReason::kWrongValue, feedback);
-    V<Object> property = __ LoadScriptContextPropertyFromSideData(side_data);
-    // Check for const case.
-    __ DeoptimizeIf(
-        __ TaggedEqual(property,
-                       __ SmiConstant(ContextSidePropertyCell::Const())),
-        frame_state, DeoptimizeReason::kWrongValue, feedback);
-    if (v8_flags.script_context_mutable_heap_number) {
+    V<Smi> property = __ template LoadTaggedField<Smi>(
+        context_cell, offsetof(ContextCell, state_));
+
+    IF (__ SmiLessThan(
+            property,
+            __ SmiConstant(ContextSidePropertyCell::MutableInt32()))) {
+      // Check for const case.
+      // TODO: compare values before deoptimizing
+      __ DeoptimizeIf(
+          __ TaggedEqual(property,
+                         __ SmiConstant(ContextSidePropertyCell::Const())),
+          frame_state, DeoptimizeReason::kWrongValue, feedback);
+
       // Check for smi case.
+      __ DeoptimizeIfNot(__ IsSmi(new_value), frame_state,
+                         DeoptimizeReason::kWrongValue, feedback);
+      __ StoreField(context_cell, AccessBuilder::ForContextCellSmiValue(),
+                    new_value);
+      GOTO(done);
+    }
+    if (v8_flags.script_context_mutable_heap_int32) {
+      // Check for mutable heap int32 case.
       IF (__ TaggedEqual(
-              property, __ SmiConstant(ContextSidePropertyCell::SmiMarker()))) {
-        __ DeoptimizeIfNot(__ IsSmi(new_value), frame_state,
-                           DeoptimizeReason::kWrongValue, feedback);
-      } ELSE {
-        if (v8_flags.script_context_mutable_heap_int32) {
-          // Check for mutable heap int32 case.
-          IF (__ TaggedEqual(
-                  property,
-                  __ SmiConstant(ContextSidePropertyCell::MutableInt32()))) {
-            ScopedVar<Word32> number_value(this);
-            IF (__ IsSmi(new_value)) {
-              number_value = __ UntagSmi(V<Smi>::Cast(new_value));
-            } ELSE {
-              V<i::Map> map = __ LoadMapField(new_value);
-              __ DeoptimizeIfNot(
-                  __ TaggedEqual(map,
-                                 __ HeapConstant(factory_->heap_number_map())),
-                  frame_state, DeoptimizeReason::kWrongValue, feedback);
-              number_value = __ ChangeFloat64ToInt32OrDeopt(
-                  __ LoadHeapNumberValue(V<HeapNumber>::Cast(new_value)),
-                  frame_state, CheckForMinusZeroMode::kCheckForMinusZero,
-                  feedback);
-            }
-            __ StoreField(old_value, AccessBuilder::ForHeapInt32Value(),
-                          number_value);
-            GOTO(done);
-          }
-        }
-        // It must be a mutable heap number case.
-        ScopedVar<Float64> number_value(this);
+              property,
+              __ SmiConstant(ContextSidePropertyCell::MutableInt32()))) {
+        ScopedVar<Word32> number_value(this);
         IF (__ IsSmi(new_value)) {
-          number_value =
-              __ ChangeInt32ToFloat64(__ UntagSmi(V<Smi>::Cast(new_value)));
+          number_value = __ UntagSmi(V<Smi>::Cast(new_value));
         } ELSE {
           V<i::Map> map = __ LoadMapField(new_value);
           __ DeoptimizeIfNot(
               __ TaggedEqual(map, __ HeapConstant(factory_->heap_number_map())),
               frame_state, DeoptimizeReason::kWrongValue, feedback);
-          number_value = __ LoadHeapNumberValue(V<HeapNumber>::Cast(new_value));
+          number_value = __ ChangeFloat64ToInt32OrDeopt(
+              __ LoadHeapNumberValue(V<HeapNumber>::Cast(new_value)),
+              frame_state, CheckForMinusZeroMode::kCheckForMinusZero, feedback);
         }
-        __ StoreField(old_value, AccessBuilder::ForHeapNumberValue(),
+        __ StoreField(context_cell, AccessBuilder::ForContextCellInt32Value(),
                       number_value);
         GOTO(done);
       }
     }
+    // IF (__ TaggedEqual(
+    //         property,
+    //         __ SmiConstant(ContextSidePropertyCell::MutableHeapNumber())))
+    {
+      // It must be a mutable heap number case.
+      ScopedVar<Float64> number_value(this);
+      IF (__ IsSmi(new_value)) {
+        number_value =
+            __ ChangeInt32ToFloat64(__ UntagSmi(V<Smi>::Cast(new_value)));
+      } ELSE {
+        V<i::Map> map = __ LoadMapField(new_value);
+        __ DeoptimizeIfNot(
+            __ TaggedEqual(map, __ HeapConstant(factory_->heap_number_map())),
+            frame_state, DeoptimizeReason::kWrongValue, feedback);
+        number_value = __ LoadHeapNumberValue(V<HeapNumber>::Cast(new_value));
+      }
+      __ StoreField(context_cell, AccessBuilder::ForContextCellNumberValue(),
+                    number_value);
+    }
+    GOTO(done);
   }
 
   void CheckDerivedConstructResult(V<Object> construct_result,

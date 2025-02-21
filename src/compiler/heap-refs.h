@@ -133,6 +133,7 @@ enum class RefSerializationKind {
   NEVER_SERIALIZED(Cell)                                                      \
   NEVER_SERIALIZED(Code)                                                      \
   NEVER_SERIALIZED(Context)                                                   \
+  NEVER_SERIALIZED(ContextCell)                                               \
   NEVER_SERIALIZED(DescriptorArray)                                           \
   NEVER_SERIALIZED(FeedbackCell)                                              \
   NEVER_SERIALIZED(FeedbackVector)                                            \
@@ -719,7 +720,19 @@ class ContextRef : public HeapObjectRef {
   ScopeInfoRef scope_info(JSHeapBroker* broker) const;
 
   // Only returns a value if the index is valid for this ContextRef.
-  OptionalObjectRef TryGetSideData(JSHeapBroker* broker, int index) const;
+  OptionalContextCellRef TryGetContextCell(JSHeapBroker* broker,
+                                           int index) const;
+};
+
+class ContextCellRef : public HeapObjectRef {
+ public:
+  DEFINE_REF_CONSTRUCTOR(ContextCell, HeapObjectRef)
+
+  IndirectHandle<ContextCell> object() const;
+
+  ContextSidePropertyCell::Property state() const;
+
+  OptionalObjectRef tagged_value(JSHeapBroker* broker) const;
 };
 
 #define BROKER_NATIVE_CONTEXT_FIELDS(V)          \

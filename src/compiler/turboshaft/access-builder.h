@@ -61,6 +61,11 @@ class AccessBuilderTS : public AllStatic {
   using HeapNumberOrOddballOrHole = Union<HeapNumber, Oddball, Hole>;
   TF_FIELD_ACCESS(HeapNumberOrOddballOrHole, Float64,
                   ForHeapNumberOrOddballOrHoleValue)
+  TF_FIELD_ACCESS(ContextCell, Smi, ForContextCellState)
+  TF_FIELD_ACCESS(ContextCell, Object, ForContextCellTaggedValue)
+  TF_FIELD_ACCESS(ContextCell, Smi, ForContextCellSmiValue)
+  TF_FIELD_ACCESS(ContextCell, Word32, ForContextCellInt32Value)
+  TF_FIELD_ACCESS(ContextCell, Float64, ForContextCellNumberValue)
 #undef TF_ACCESS
   static FieldAccessTS<Object, Map> ForMap(
       WriteBarrierKind write_barrier = kMapWriteBarrier) {
