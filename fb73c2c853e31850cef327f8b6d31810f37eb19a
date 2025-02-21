@@ -87,6 +87,24 @@
       "parentUuid": "36eb0a04_2f3046e4",
       "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcbd892_010660ff",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3881,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-21T13:51:43Z",
+      "side": 1,
+      "message": "I am not sure that\u0027s easily doable as the marker may read the spointer before anything on this thread here happens. \n\nI think the fundamental issue is that you are manually clearing a resource that\u0027s otherwise managed by the GC. There\u0027s a similar concept with eager freeing in Oilpan which we disabled during marking because of historically causing too many issues during marking.\n\nInstead of zapping: Can we pull a nullptr in the entry + set the stack to nullptr? This will in the worst case keep the entry alive for the current cycle and automatically get rid of it on next GC.",
+      "parentUuid": "d68f15e1_e7386d1d",
+      "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
