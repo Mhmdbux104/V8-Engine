@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd82802_5a97b2cd",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-21T15:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28691736_c7cab5da",
+      "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "243f4021_18041c46",
@@ -65,6 +83,30 @@
       "writtenOn": "2025-02-20T11:13:23Z",
       "side": 1,
       "message": "Same here: `backing_store_page_allocator()`, then we can remove `#ifdef V8_ENABLE_SANDBOX`.",
+      "range": {
+        "startLine": 332,
+        "startChar": 42,
+        "endLine": 332,
+        "endChar": 67
+      },
+      "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae658ed_e02ae49e",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-21T15:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "243f4021_18041c46",
       "range": {
         "startLine": 332,
         "startChar": 42,
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a452ee_dbb294b5",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-21T15:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8b21ca7_8e1c5174",
+      "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0c30424_c1465546",
@@ -115,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9821f1e0_2b9f224e",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-21T15:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c30424_c1465546",
+      "range": {
+        "startLine": 691,
+        "startChar": 33,
+        "endLine": 691,
+        "endChar": 62
+      },
+      "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eca1335_918d0928",
@@ -128,6 +212,30 @@
       "writtenOn": "2025-02-20T11:13:23Z",
       "side": 1,
       "message": "Same here, empty backing store destructor shouldn\u0027t access page allocator as it\u0027s not clear which one should be used in this case.",
+      "range": {
+        "startLine": 711,
+        "startChar": 33,
+        "endLine": 711,
+        "endChar": 62
+      },
+      "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67b55ac_8cd73284",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-21T15:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eca1335_918d0928",
       "range": {
         "startLine": 711,
         "startChar": 33,
