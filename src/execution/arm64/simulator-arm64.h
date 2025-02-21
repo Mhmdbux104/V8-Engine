@@ -20,8 +20,11 @@
 #include "src/codegen/assembler.h"
 #include "src/diagnostics/arm64/disasm-arm64.h"
 #include "src/execution/simulator-base.h"
+#include "src/heap/base/stack.h"
 #include "src/utils/allocation.h"
 #include "src/utils/utils.h"
+
+using StackVisitor = heap::base::StackVisitor;
 
 namespace v8 {
 namespace internal {
@@ -761,10 +764,13 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
   // Accessor to the internal simulator stack area. Adds a safety
   // margin to prevent overflows (kAdditionalStackMargin).
   uintptr_t StackLimit(uintptr_t c_limit) const;
+  uintptr_t StackBase() const;
   void SetStackLimit(uintptr_t limit);
   // Return central stack view, without additional safety margins.
   // Users, for example wasm::StackMemory, can add their own.
   base::Vector<uint8_t> GetCentralStackView() const;
+
+  void IterateRegistersAndStack(StackVisitor* visitor);
 
   V8_EXPORT_PRIVATE void ResetState();
 
