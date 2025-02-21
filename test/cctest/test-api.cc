@@ -13471,6 +13471,48 @@ UNINITIALIZED_TEST(TwoIsolateGroups) {
 }
 #endif
 
+UNINITIALIZED_TEST(HeterogenousSnapshotsWithIsolateGroups) {
+  if (!v8::IsolateGroup::CanCreateNewGroups()) return;
+
+  {
+    v8::StartupData blob;
+
+    {
+      v8::Isolate::CreateParams params;
+      v8::SnapshotCreator creator(params);
+      CompileRun("globalThis.val = '1';");
+      blob =
+          creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kKeep);
+    }
+
+    v8::IsolateGroup group = v8::IsolateGroup::Create();
+    v8::Isolate::CreateParams params = CreateTestParams();
+    params.snapshot_blob = &blob;
+    v8::Isolate* isolate = v8::Isolate::New(group, params);
+
+    isolate->Dispose();
+  }
+
+  {
+    v8::StartupData blob;
+
+    {
+      v8::Isolate::CreateParams params;
+      v8::SnapshotCreator creator(params);
+      CompileRun("globalThis.val = '2';");
+      blob =
+          creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kKeep);
+    }
+
+    v8::IsolateGroup group = v8::IsolateGroup::Create();
+    v8::Isolate::CreateParams params = CreateTestParams();
+    params.snapshot_blob = &blob;
+    v8::Isolate* isolate = v8::Isolate::New(group, params);
+
+    isolate->Dispose();
+  }
+}
+
 unsigned ApiTestFuzzer::linear_congruential_generator;
 std::vector<std::unique_ptr<ApiTestFuzzer>> ApiTestFuzzer::fuzzers_;
 bool ApiTestFuzzer::fuzzing_ = false;
