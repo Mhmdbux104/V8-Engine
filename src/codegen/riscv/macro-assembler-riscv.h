@@ -1100,7 +1100,7 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
 #endif
   // MulOverflow32 sets overflow register to zero if no overflow occured
   void MulOverflow32(Register dst, Register left, const Operand& right,
-                     Register overflow);
+                     Register overflow, bool sign_extend_inputs = true);
   // MulOverflow64 sets overflow register to zero if no overflow occured
   void MulOverflow64(Register dst, Register left, const Operand& right,
                      Register overflow);

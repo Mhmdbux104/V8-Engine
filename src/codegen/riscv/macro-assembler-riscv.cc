@@ -6173,27 +6173,43 @@ void MacroAssembler::SubOverflow64(Register dst, Register left,
 }
 
 void MacroAssembler::MulOverflow32(Register dst, Register left,
-                                   const Operand& right, Register overflow) {
+                                   const Operand& right, Register overflow,
+                                   bool sign_extend_inputs) {
   ASM_CODE_COMMENT(this);
   UseScratchRegisterScope temps(this);
   BlockTrampolinePoolScope block_trampoline_pool(this);
   Register right_reg = no_reg;
   Register scratch = temps.Acquire();
-  Register scratch2 = temps.Acquire();
   if (!right.is_reg()) {
     li(scratch, Operand(right));
     right_reg = scratch;
   } else {
     right_reg = right.rm();
   }
-
-  DCHECK(left != scratch2 && right_reg != scratch2 && dst != scratch2 &&
-         overflow != scratch2);
+  Register rs1 = no_reg;
+  Register rs2 = no_reg;
   DCHECK(overflow != left && overflow != right_reg);
-  sext_w(overflow, left);
-  sext_w(scratch2, right_reg);
-
-  mul(overflow, overflow, scratch2);
+  if (sign_extend_inputs) {
+    sext_w(overflow, left);
+    // if right operand wasn't a register then we can overwrite right_reg
+    if (!right.is_reg()) {
+      rs2 = right_reg;
+      sext_w(right_reg, right_reg);
+    } else {
+      rs2 = scratch;
+      sext_w(scratch, right_reg);
+    }
+    rs1 = overflow;
+  } else {
+    // when callers need no check on inputs, then we can skip sext_w on
+    // register inputs
+    rs1 = left;
+    rs2 = right_reg;
+    if (!right.is_reg()) {
+      sext_w(right_reg, right_reg);
+    }
+  }
+  mul(overflow, rs1, rs2);
   sext_w(dst, overflow);
   xor_(overflow, overflow, dst);
 }
@@ -6292,7 +6308,8 @@ void MacroAssembler::SubOverflow(Register dst, Register left,
 }
 
 void MacroAssembler::MulOverflow32(Register dst, Register left,
-                                   const Operand& right, Register overflow) {
+                                   const Operand& right, Register overflow,
+                                   bool sign_extend_inputs) {
   ASM_CODE_COMMENT(this);
   UseScratchRegisterScope temps(this);
   BlockTrampolinePoolScope block_trampoline_pool(this);
