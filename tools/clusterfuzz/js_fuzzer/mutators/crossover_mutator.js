@@ -85,7 +85,12 @@ class CrossOverMutator extends mutator.Mutator {
   constructor(settings, db) {
     super();
     this.settings = settings;
-    this.db = db;
+    this._db = db;
+  }
+
+  // For testing.
+  db() {
+    return this._db;
   }
 
   get visitor() {
@@ -98,7 +103,7 @@ class CrossOverMutator extends mutator.Mutator {
         }
 
         const canHaveSuper = Boolean(path.findParent(x => x.isClassMethod()));
-        const randomExpression = thisMutator.db.getRandomStatement(
+        const randomExpression = thisMutator.db().getRandomStatement(
             {canHaveSuper: canHaveSuper});
 
         if (randomExpression.needsSuper &&
