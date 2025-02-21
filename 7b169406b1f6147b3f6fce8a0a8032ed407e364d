@@ -50,6 +50,24 @@
       "message": "Given this, it might make sense to add `Extensible` to the method name.",
       "revId": "7b169406b1f6147b3f6fce8a0a8032ed407e364d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3032cd_4c2a3446",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-21T12:10:11Z",
+      "side": 1,
+      "message": "Maybe I should actually move this to `IsJSArrayWithWritableFastElements`, the cases which use just `IsJSArrayWithFastElements` don\u0027t add elements (it\u0027s pop and shift) so maybe non-extensibility is not a problem?",
+      "parentUuid": "afa2a3e7_445d25ea",
+      "revId": "7b169406b1f6147b3f6fce8a0a8032ed407e364d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
