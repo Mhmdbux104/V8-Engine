@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54739a6a_9fd29d23",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-21T16:57:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "219d45c9_79aa0c70",
+      "revId": "1dc8dc5c2a77763b7065248a1199dbac3ed4e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e337e75_3367291b",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-02-21T15:22:52Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "1dc8dc5c2a77763b7065248a1199dbac3ed4e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ffaa32_2a4b2bae",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-21T16:57:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0e337e75_3367291b",
       "revId": "1dc8dc5c2a77763b7065248a1199dbac3ed4e9ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da99820_ef1186c3",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-21T16:57:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "873041a9_2430ad0c",
+      "revId": "1dc8dc5c2a77763b7065248a1199dbac3ed4e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d629e4b1_60694e46",
@@ -99,6 +153,30 @@
       "writtenOn": "2025-02-21T15:22:52Z",
       "side": 1,
       "message": "nit: the style guide recommends against unnecessary abbrevations, in particular \"Do not abbreviate by deleting letters within a word\":\nhttps://google.github.io/styleguide/cppguide.html#General_Naming_Rules\n(Same below).",
+      "range": {
+        "startLine": 325,
+        "startChar": 18,
+        "endLine": 325,
+        "endChar": 23
+      },
+      "revId": "1dc8dc5c2a77763b7065248a1199dbac3ed4e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f451f86b_e88a96f8",
+        "filename": "src/wasm/struct-types.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-21T16:57:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d629e4b1_60694e46",
       "range": {
         "startLine": 325,
         "startChar": 18,
@@ -175,6 +253,30 @@
       "writtenOn": "2025-02-21T15:22:52Z",
       "side": 1,
       "message": "Mostly for my own understanding, the tests below would work just as well with `SIG_ENTRY_i_i`, right?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "1dc8dc5c2a77763b7065248a1199dbac3ed4e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "792c0f83_a4b451ad",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-21T16:57:12Z",
+      "side": 1,
+      "message": "Possibly. However, IMO, many cont type definitions will reference function types that themselves reference continuation types.",
+      "parentUuid": "61ace578_e95dbc14",
       "range": {
         "startLine": 48,
         "startChar": 0,
