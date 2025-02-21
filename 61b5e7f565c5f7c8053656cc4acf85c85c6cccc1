@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504664be_0e3e8d94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-21T13:43:12Z",
+      "side": 1,
+      "message": "ptal, the evaluation is still ongoing but I think it\u0027s otherwise ready",
+      "revId": "61b5e7f565c5f7c8053656cc4acf85c85c6cccc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
