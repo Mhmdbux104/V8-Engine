@@ -59,12 +59,6 @@ BUILTIN(DisposableStackPrototypeUse) {
   CHECK_RECEIVER(JSSyncDisposableStack, disposable_stack, kMethodName);
   DirectHandle<JSAny> value = args.at<JSAny>(1);
 
-  // use(value) does nothing when the value is null or undefined, so return
-  // early.
-  if (IsNullOrUndefined(*value)) {
-    return *value;
-  }
-
   // 3. If disposableStack.[[DisposableState]] is disposed, throw a
   //    ReferenceError exception.
   if (disposable_stack->state() == DisposableStackState::kDisposed) {
@@ -73,6 +67,12 @@ BUILTIN(DisposableStackPrototypeUse) {
         NewReferenceError(
             MessageTemplate::kDisposableStackIsDisposed,
             isolate->factory()->NewStringFromAsciiChecked(kMethodName)));
+  }
+
+  // use(value) does nothing when the value is null or undefined, so return
+  // early.
+  if (IsNullOrUndefined(*value)) {
+    return *value;
   }
 
   DirectHandle<Object> method;
