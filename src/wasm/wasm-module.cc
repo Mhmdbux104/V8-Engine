@@ -811,7 +811,7 @@ int JumpTableOffset(const WasmModule* module, int func_index) {
 
 size_t GetWireBytesHash(base::Vector<const uint8_t> wire_bytes) {
   return StringHasher::HashSequentialString(
-      reinterpret_cast<const char*>(wire_bytes.begin()), wire_bytes.length(),
+      uint8_to_char_cast(wire_bytes.begin()), wire_bytes.length(),
       kZeroHashSeed);
 }
 

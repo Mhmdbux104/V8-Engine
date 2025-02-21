@@ -7583,7 +7583,7 @@ inline int StringLength(const char* string) {
 }
 
 inline int StringLength(const uint8_t* string) {
-  return StringLength(reinterpret_cast<const char*>(string));
+  return StringLength(internal::uint8_to_char_cast(string));
 }
 
 inline int StringLength(const uint16_t* string) {

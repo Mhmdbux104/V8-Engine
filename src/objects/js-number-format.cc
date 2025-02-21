@@ -1492,7 +1492,7 @@ icu::number::FormattedNumber FormatDecimalString(
   int32_t length = static_cast<int32_t>(string->length());
   if (flat.IsOneByte()) {
     const char* char_buffer =
-        reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
+        uint8_to_char_cast(flat.ToOneByteVector().begin());
     return number_format.formatDecimal({char_buffer, length}, status);
   }
   return number_format.formatDecimal({string->ToCString().get(), length},
@@ -1535,7 +1535,7 @@ Maybe<icu::number::FormattedNumber> IcuFormatNumber(
     int32_t length = static_cast<int32_t>(big_int_string->length());
     DCHECK(flat.IsOneByte());
     const char* char_buffer =
-        reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
+        uint8_to_char_cast(flat.ToOneByteVector().begin());
     formatted = number_format.formatDecimal({char_buffer, length}, status);
   } else {
     if (IsString(*numeric_obj)) {
@@ -1548,7 +1548,7 @@ Maybe<icu::number::FormattedNumber> IcuFormatNumber(
       int32_t length = static_cast<int32_t>(string->length());
       if (flat.IsOneByte()) {
         const char* char_buffer =
-            reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
+            uint8_to_char_cast(flat.ToOneByteVector().begin());
         formatted = number_format.formatDecimal({char_buffer, length}, status);
       } else {
         // We may have two bytes string such as "漢 123456789".substring(2)
@@ -1785,9 +1785,7 @@ Maybe<icu::Formattable> IntlMathematicalValue::ToFormattable(
     int32_t length = static_cast<int32_t>(string->length());
     if (flat.IsOneByte()) {
       icu::Formattable result(
-          {reinterpret_cast<const char*>(flat.ToOneByteVector().begin()),
-           length},
-          status);
+          {uint8_to_char_cast(flat.ToOneByteVector().begin()), length}, status);
       if (U_SUCCESS(status)) return Just(result);
     } else {
       icu::Formattable result({string->ToCString().get(), length}, status);

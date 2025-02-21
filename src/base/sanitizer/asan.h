@@ -26,12 +26,11 @@
 // `__asan_region_is_poisoned()` which only requires a single byte in the region
 // to be poisoned. Please note that the macro only works if both start and size
 // are multiple of asan's shadow memory granularity.
-#define ASAN_CHECK_WHOLE_MEMORY_REGION_IS_POISONED(start, size)               \
-  do {                                                                        \
-    for (size_t i = 0; i < size; i++) {                                       \
-      CHECK(__asan_address_is_poisoned(reinterpret_cast<const char*>(start) + \
-                                       i));                                   \
-    }                                                                         \
+#define ASAN_CHECK_WHOLE_MEMORY_REGION_IS_POISONED(start, size)         \
+  do {                                                                  \
+    for (size_t i = 0; i < size; i++) {                                 \
+      CHECK(__asan_address_is_poisoned(uint8_to_char_cast(start) + i)); \
+    }                                                                   \
   } while (0)
 
 class AsanUnpoisonScope final {

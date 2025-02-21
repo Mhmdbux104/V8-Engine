@@ -83,7 +83,7 @@ inline WireBytesRef consume_string(Decoder* decoder,
       tracer->Bytes(decoder->pc(), length);
       tracer->Description(name);
       tracer->Description(": ");
-      tracer->Description(reinterpret_cast<const char*>(decoder->pc()), length);
+      tracer->Description(uint8_to_char_cast(decoder->pc()), length);
       tracer->NextLine();
     }
     decoder->consume_bytes(length, name);

@@ -363,7 +363,7 @@ class V8_EXPORT_PRIVATE Scanner {
     if (peek_location().length() != N + 1) return false;
 
     base::Vector<const uint8_t> next = next_literal_one_byte_string();
-    const char* chars = reinterpret_cast<const char*>(next.begin());
+    const char* chars = uint8_to_char_cast(next.begin());
     return next.length() == N - 1 && strncmp(s, chars, N - 1) == 0;
   }
 
@@ -373,7 +373,7 @@ class V8_EXPORT_PRIVATE Scanner {
     if (!is_literal_one_byte()) return false;
 
     base::Vector<const uint8_t> current = literal_one_byte_string();
-    const char* chars = reinterpret_cast<const char*>(current.begin());
+    const char* chars = uint8_to_char_cast(current.begin());
     return current.length() == N - 1 && strncmp(s, chars, N - 1) == 0;
   }
 

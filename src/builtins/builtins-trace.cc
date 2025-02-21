@@ -30,11 +30,11 @@ class MaybeUtf8 {
     size_t len = String::Utf8Length(isolate, string) + 1;
     AllocateSufficientSpace(len);
     size_t written_length =
-        String::WriteUtf8(isolate, string, reinterpret_cast<char*>(buf_), len,
+        String::WriteUtf8(isolate, string, uint8_to_char_cast(buf_), len,
                           String::Utf8EncodingFlag::kNullTerminate);
     CHECK_EQ(written_length, len);
   }
-  const char* operator*() const { return reinterpret_cast<const char*>(buf_); }
+  const char* operator*() const { return uint8_to_char_cast(buf_); }
 
  private:
   void AllocateSufficientSpace(size_t len) {

@@ -344,7 +344,7 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
     bool is_one_byte = true;
     const AstRawString* string = function_name.string_;
     if (string != nullptr) {
-      name = reinterpret_cast<const char*>(string->raw_data());
+      name = uint8_to_char_cast(string->raw_data());
       name_byte_length = string->byte_length();
       is_one_byte = string->is_one_byte();
     }

@@ -19,6 +19,7 @@
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
 #include "src/trap-handler/trap-handler.h"
+#include "src/utils/utils.h"
 #include "src/wasm/branch-hint-map.h"
 #include "src/wasm/constant-expression.h"
 #include "src/wasm/struct-types.h"
@@ -1095,7 +1096,7 @@ class TruncatedUserString {
       : TruncatedUserString(name.begin(), name.length()) {}
 
   TruncatedUserString(const uint8_t* start, size_t len)
-      : TruncatedUserString(reinterpret_cast<const char*>(start), len) {}
+      : TruncatedUserString(uint8_to_char_cast(start), len) {}
 
   TruncatedUserString(const char* start, size_t len)
       : start_(start), length_(std::min(kMaxLen, static_cast<int>(len))) {

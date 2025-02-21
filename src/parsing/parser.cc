@@ -2805,8 +2805,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
             : "full-parse";
     v8_file_logger_->FunctionEvent(
         event_name, flags().script_id(), ms, scope->start_position(),
-        scope->end_position(),
-        reinterpret_cast<const char*>(function_name->raw_data()),
+        scope->end_position(), uint8_to_char_cast(function_name->raw_data()),
         function_name->byte_length(), function_name->is_one_byte());
   }
 #ifdef V8_RUNTIME_CALL_STATS

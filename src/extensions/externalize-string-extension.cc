@@ -120,7 +120,7 @@ void ExternalizeStringExtension::Externalize(
     uint8_t* data = new uint8_t[string->length()];
     String::WriteToFlat(*string, data, 0, string->length());
     SimpleOneByteStringResource* resource = new SimpleOneByteStringResource(
-        reinterpret_cast<char*>(data), string->length());
+        uint8_to_char_cast(data), string->length());
     result = Utils::ToLocal(string)->MakeExternal(info.GetIsolate(), resource);
     if (!result) delete resource;
   } else {

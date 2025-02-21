@@ -258,7 +258,7 @@ void ProcessPerFunctionCompileHints(const base::Vector<const uint8_t>& data,
   // Compile hints are relative to the position of the comment end.
   int last_position = current_position;
   size_t pos = 0;
-  const char* char_data = reinterpret_cast<const char*>(data.data());
+  const char* char_data = uint8_to_char_cast(data.data());
   while (pos < static_cast<size_t>(data.length())) {
     int32_t delta = base::VLQBase64Decode(char_data, data.length(), &pos);
     if (delta == std::numeric_limits<int32_t>::min()) {

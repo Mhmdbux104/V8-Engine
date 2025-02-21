@@ -1023,9 +1023,8 @@ class ParserBase {
       ReportUnexpectedToken(scanner()->current_token());
     }
     if (V8_UNLIKELY(scanner()->literal_contains_escapes())) {
-      const char* full = fullname == nullptr
-                             ? reinterpret_cast<const char*>(name->raw_data())
-                             : fullname;
+      const char* full =
+          fullname == nullptr ? uint8_to_char_cast(name->raw_data()) : fullname;
       int start = pos == -1 ? position() : pos;
       impl()->ReportMessageAt(Scanner::Location(start, end_position()),
                               MessageTemplate::kInvalidEscapedMetaProperty,

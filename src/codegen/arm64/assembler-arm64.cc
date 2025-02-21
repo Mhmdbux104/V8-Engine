@@ -815,8 +815,8 @@ int Assembler::ConstantPoolSizeAt(Instruction* instr) {
   // disassembling the constants.
   if ((instr->Mask(ExceptionMask) == HLT) &&
       (instr->ImmException() == kImmExceptionIsDebug)) {
-    const char* message = reinterpret_cast<const char*>(
-        instr->InstructionAtOffset(kDebugMessageOffset));
+    const char* message =
+        uint8_to_char_cast(instr->InstructionAtOffset(kDebugMessageOffset));
     int size = static_cast<int>(kDebugMessageOffset + strlen(message) + 1);
     return RoundUp(size, kInstrSize) / kInstrSize;
   }

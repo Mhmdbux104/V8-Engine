@@ -1913,7 +1913,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringAsWtf8) {
   auto utf8_variant = unibrow::Utf8Variant::kWtf8;
   auto get_writable_bytes =
       [&](const DisallowGarbageCollection&) -> base::Vector<char> {
-    return {reinterpret_cast<char*>(array->begin()),
+    return {uint8_to_char_cast(array->begin()),
             static_cast<size_t>(wtf8_length)};
   };
   EncodeWtf8(isolate, utf8_variant, string, get_writable_bytes, 0,
@@ -1966,7 +1966,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringViewWtf8Encode) {
   for (size_t surrogate : surrogates) {
     DCHECK_LT(surrogate, length);
     DCHECK_EQ(utf8_variant, unibrow::Utf8Variant::kLossyUtf8);
-    unibrow::Utf8::Encode(reinterpret_cast<char*>(dst + surrogate),
+    unibrow::Utf8::Encode(uint8_to_char_cast(dst + surrogate),
                           unibrow::Utf8::kBadChar, 0, false);
   }
 

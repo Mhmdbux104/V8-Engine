@@ -2780,8 +2780,7 @@ TEST(CodeSerializerLargeExternalString) {
       base::StaticCharVector(""), base::StaticCharVector("abcdef"),
       base::StaticCharVector(""), 999999);
   Handle<String> name = f->NewStringFromUtf8(string).ToHandleChecked();
-  SerializerOneByteResource one_byte_resource(
-      reinterpret_cast<const char*>(string.begin()), string.length());
+  SerializerOneByteResource one_byte_resource(string.begin(), string.length());
   name = f->InternalizeString(name);
   name->MakeExternal(isolate, &one_byte_resource);
   CHECK(IsExternalOneByteString(*name));

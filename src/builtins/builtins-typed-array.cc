@@ -530,8 +530,7 @@ BUILTIN(Uint8ArrayFromBase64) {
       input_length = input_content.ToOneByteVector().size();
       MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
           isolate, simd_result,
-          ArrayBufferFromBase64(isolate,
-                                reinterpret_cast<const char*>(input_vector),
+          ArrayBufferFromBase64(isolate, uint8_to_char_cast(input_vector),
                                 input_length, output_length, alphabet,
                                 last_chunk_handling, buffer));
     } else {
@@ -675,7 +674,7 @@ BUILTIN(Uint8ArrayPrototypeToBase64) {
     // simdutf library got updated. Also, add a test for it.
     size_t simd_result_size = simdutf::binary_to_base64(
         std::bit_cast<const char*>(uint8array->GetBuffer()->backing_store()),
-        length, reinterpret_cast<char*>(output->GetChars(no_gc)), alphabet);
+        length, uint8_to_char_cast(output->GetChars(no_gc)), alphabet);
     DCHECK_EQ(simd_result_size, output_length);
     USE(simd_result_size);
   }

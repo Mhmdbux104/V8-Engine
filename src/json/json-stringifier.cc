@@ -575,7 +575,7 @@ MaybeDirectHandle<Object> JsonStringifier::Stringify(Handle<JSAny> object,
     if (encoding_ == String::ONE_BYTE_ENCODING) {
       return isolate_->factory()
           ->NewStringFromOneByte(base::OneByteVector(
-              reinterpret_cast<char*>(one_byte_ptr_), current_index_))
+              uint8_to_char_cast(one_byte_ptr_), current_index_))
           .ToHandleChecked();
     } else {
       return isolate_->factory()->NewStringFromTwoByte(

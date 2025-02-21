@@ -122,7 +122,7 @@ const char* V8NameConverter::NameOfAddress(uint8_t* pc) const {
 const char* V8NameConverter::NameInCode(uint8_t* addr) const {
   // The V8NameConverter is used for well known code, so we can "safely"
   // dereference pointers in generated code.
-  return code_.is_null() ? "" : reinterpret_cast<const char*>(addr);
+  return code_.is_null() ? "" : uint8_to_char_cast(addr);
 }
 
 const char* V8NameConverter::RootRelativeName(int offset) const {

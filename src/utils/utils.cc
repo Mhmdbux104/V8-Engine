@@ -200,7 +200,7 @@ int WriteChars(const char* filename, const char* str, int size, bool verbose) {
 
 int WriteBytes(const char* filename, const uint8_t* bytes, int size,
                bool verbose) {
-  const char* str = reinterpret_cast<const char*>(bytes);
+  const char* str = uint8_to_char_cast(bytes);
   return WriteChars(filename, str, size, verbose);
 }
 

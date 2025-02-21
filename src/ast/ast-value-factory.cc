@@ -103,8 +103,7 @@ bool AstRawString::IsOneByteEqualTo(const char* data) const {
   size_t length = literal_bytes_.size();
   if (length != strlen(data)) return false;
 
-  return 0 == strncmp(reinterpret_cast<const char*>(literal_bytes_.begin()),
-                      data, length);
+  return 0 == strncmp(uint8_to_char_cast(literal_bytes_.begin()), data, length);
 }
 
 uint16_t AstRawString::FirstCharacter() const {

@@ -5242,7 +5242,7 @@ EVALUATE(EX) {
       reinterpret_cast<const uint8_t*>(b2_val + x2_val + d2_val));
 
   char new_instr_buf[8];
-  char* addr = reinterpret_cast<char*>(&new_instr_buf[0]);
+  char* addr = &new_instr_buf[0];
   the_instr |= static_cast<SixByteInstr>(r1_val & 0xFF)
                << (8 * inst_length - 16);
   Instruction::SetInstructionBits<SixByteInstr>(

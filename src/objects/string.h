@@ -568,8 +568,7 @@ V8_OBJECT class String : public Name {
   }
 
   static inline bool IsAscii(const uint8_t* chars, uint32_t length) {
-    return simdutf::validate_ascii(reinterpret_cast<const char*>(chars),
-                                   length);
+    return simdutf::validate_ascii(uint8_to_char_cast(chars), length);
   }
 
   static inline uint32_t NonOneByteStart(const base::uc16* chars,
