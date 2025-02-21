@@ -52,6 +52,7 @@ class VariableMutator extends mutator.Mutator {
             common.isVariableIdentifier(path.node.left.name) &&
             thisMutator.context.loopVariables.has(path.node.left.name) &&
             random.choose(module.exports.SKIP_LOOP_VAR_PROB)) {
+          console.log("skip");
           path.skip();
         }
       },
