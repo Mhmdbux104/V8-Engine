@@ -13,6 +13,7 @@ function create_closure(v) {
 
 %PrepareFunctionForOptimization(create_closure);
 create_closure(7);
+create_closure(8);
 %OptimizeFunctionOnNextCall(create_closure);
 let o = create_closure(7);
 assertEquals(7+4+2+2, o.x(2));
