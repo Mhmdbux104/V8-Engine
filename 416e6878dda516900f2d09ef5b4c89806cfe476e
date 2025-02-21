@@ -87,6 +87,30 @@
       },
       "revId": "416e6878dda516900f2d09ef5b4c89806cfe476e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87fdec0e_216eebd7",
+        "filename": "BUILD.gn",
+        "patchSetId": 17
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-21T09:56:16Z",
+      "side": 1,
+      "message": "Looks like we have an explicit check elsewhere for `defined(build_with_node) \u0026\u0026 build_with_node`, can you use this instead?",
+      "parentUuid": "4f6c4994_d2afa8f2",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 40
+      },
+      "revId": "416e6878dda516900f2d09ef5b4c89806cfe476e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
