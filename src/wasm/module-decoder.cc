@@ -425,7 +425,7 @@ void DecodeCanonicalTypeNames(
   bool fields_done = false;
   Decoder decoder(wire_bytes);
   if (!FindNameSection(&decoder)) return;
-  const char* base = reinterpret_cast<const char*>(wire_bytes.begin());
+  const char* base = uint8_to_char_cast(wire_bytes.begin());
   while (decoder.ok() && decoder.more()) {
     uint8_t name_type = decoder.consume_u8("name type");
     if (name_type & 0x80) break;  // no varuint7

@@ -99,8 +99,7 @@ constexpr bool IsKeywordStart(char c) {
 V8_INLINE Token::Value KeywordOrIdentifierToken(const uint8_t* input,
                                                 int input_length) {
   DCHECK_GE(input_length, 1);
-  return PerfectKeywordHash::GetToken(reinterpret_cast<const char*>(input),
-                                      input_length);
+  return PerfectKeywordHash::GetToken(uint8_to_char_cast(input), input_length);
 }
 
 // Recursive constexpr template magic to check if a character is in a given

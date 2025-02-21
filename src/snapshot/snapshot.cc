@@ -563,7 +563,7 @@ v8::StartupData SnapshotImpl::CreateSnapshotBlob(
   uint32_t payload_length =
       static_cast<uint32_t>(startup_snapshot->RawData().length());
   CopyBytes(data + payload_offset,
-            reinterpret_cast<const char*>(startup_snapshot->RawData().begin()),
+            uint8_to_char_cast(startup_snapshot->RawData().begin()),
             payload_length);
   if (v8_flags.serialization_statistics) {
     // These prints must match the regexp in test/memory/Memory.json
@@ -576,10 +576,9 @@ v8::StartupData SnapshotImpl::CreateSnapshotBlob(
   SnapshotImpl::SetHeaderValue(data, SnapshotImpl::kReadOnlyOffsetOffset,
                                payload_offset);
   payload_length = read_only_snapshot->RawData().length();
-  CopyBytes(
-      data + payload_offset,
-      reinterpret_cast<const char*>(read_only_snapshot->RawData().begin()),
-      payload_length);
+  CopyBytes(data + payload_offset,
+            uint8_to_char_cast(read_only_snapshot->RawData().begin()),
+            payload_length);
   SnapshotImpl::SetHeaderValue(
       data, SnapshotImpl::kReadOnlySnapshotChecksumOffset,
       Checksum(base::VectorOf(
@@ -595,10 +594,9 @@ v8::StartupData SnapshotImpl::CreateSnapshotBlob(
   SnapshotImpl::SetHeaderValue(data, SnapshotImpl::kSharedHeapOffsetOffset,
                                payload_offset);
   payload_length = shared_heap_snapshot->RawData().length();
-  CopyBytes(
-      data + payload_offset,
-      reinterpret_cast<const char*>(shared_heap_snapshot->RawData().begin()),
-      payload_length);
+  CopyBytes(data + payload_offset,
+            uint8_to_char_cast(shared_heap_snapshot->RawData().begin()),
+            payload_length);
   if (v8_flags.serialization_statistics) {
     // These prints must match the regexp in test/memory/Memory.json
     PrintF("%10d bytes for shared heap\n", payload_length);
@@ -611,10 +609,9 @@ v8::StartupData SnapshotImpl::CreateSnapshotBlob(
         data, SnapshotImpl::ContextSnapshotOffsetOffset(i), payload_offset);
     SnapshotData* context_snapshot = (*context_snapshots)[i];
     payload_length = context_snapshot->RawData().length();
-    CopyBytes(
-        data + payload_offset,
-        reinterpret_cast<const char*>(context_snapshot->RawData().begin()),
-        payload_length);
+    CopyBytes(data + payload_offset,
+              uint8_to_char_cast(context_snapshot->RawData().begin()),
+              payload_length);
     if (v8_flags.serialization_statistics) {
       // These prints must match the regexp in test/memory/Memory.json
       PrintF("%10d bytes for context #%d\n", payload_length, i);

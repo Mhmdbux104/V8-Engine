@@ -894,7 +894,7 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate,
                  .ToHandleChecked();
     chars_written = chars_allocated;
     DisallowGarbageCollection no_gc;
-    char* characters = reinterpret_cast<char*>(result->GetChars(no_gc));
+    char* characters = uint8_to_char_cast(result->GetChars(no_gc));
     bigint::Status status = isolate->bigint_processor()->ToString(
         characters, &chars_written, bigint->digits(), radix, sign);
     if (status == bigint::Status::kInterrupted) {
@@ -941,7 +941,7 @@ DirectHandle<String> BigInt::NoSideEffectsToString(
           .ToHandleChecked();
   uint32_t chars_written = chars_allocated;
   DisallowGarbageCollection no_gc;
-  char* characters = reinterpret_cast<char*>(result->GetChars(no_gc));
+  char* characters = uint8_to_char_cast(result->GetChars(no_gc));
   std::unique_ptr<bigint::Processor, bigint::Processor::Destroyer>
       non_interruptible_processor(
           bigint::Processor::New(new bigint::Platform()));

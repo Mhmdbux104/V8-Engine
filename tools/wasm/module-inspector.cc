@@ -914,8 +914,7 @@ class FormatConverter {
     for (WasmSectionIterator it(&decoder, ITracer::NoTrace); it.more();
          it.advance(true)) {
       if (it.section_code() == kNameSectionCode) continue;
-      out_.write(reinterpret_cast<const char*>(it.section_start()),
-                 it.section_length());
+      out_.write(uint8_to_char_cast(it.section_start()), it.section_length());
     }
   }
 

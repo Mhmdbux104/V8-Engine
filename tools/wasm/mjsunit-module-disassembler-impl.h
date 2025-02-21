@@ -1723,7 +1723,7 @@ class MjsunitModuleDis {
 
  private:
   base::Vector<const char> V(WireBytesRef ref) {
-    return {reinterpret_cast<const char*>(wire_bytes_.start()) + ref.offset(),
+    return {uint8_to_char_cast(wire_bytes_.start()) + ref.offset(),
             ref.length()};
   }
   void PrintName(WireBytesRef ref) {

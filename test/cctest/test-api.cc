@@ -9123,9 +9123,10 @@ THREADED_TEST(Utf16MissingTrailing) {
 
   // Now invoke the decoder without last 3 bytes
   v8::Local<v8::String> str =
-      v8::String::NewFromUtf8(
-          context->GetIsolate(), reinterpret_cast<char*>(buffer),
-          v8::NewStringType::kNormal, size - 3).ToLocalChecked();
+      v8::String::NewFromUtf8(context->GetIsolate(),
+                              i::uint8_to_char_cast(buffer),
+                              v8::NewStringType::kNormal, size - 3)
+          .ToLocalChecked();
   USE(str);
   delete[] buffer;
 }
@@ -9148,7 +9149,7 @@ THREADED_TEST(Utf16Trailing3Byte_Value) {
 
   // Now invoke the decoder without last 3 bytes
   v8::Local<v8::String> str =
-      v8::String::NewFromUtf8(isolate, reinterpret_cast<char*>(buffer),
+      v8::String::NewFromUtf8(isolate, i::uint8_to_char_cast(buffer),
                               v8::NewStringType::kNormal, size)
           .ToLocalChecked();
 
@@ -9177,7 +9178,7 @@ THREADED_TEST(Utf16Trailing3Byte_ValueView) {
 
   // Now invoke the decoder without last 3 bytes
   v8::Local<v8::String> str =
-      v8::String::NewFromUtf8(isolate, reinterpret_cast<char*>(buffer),
+      v8::String::NewFromUtf8(isolate, i::uint8_to_char_cast(buffer),
                               v8::NewStringType::kNormal, size)
           .ToLocalChecked();
 

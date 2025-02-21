@@ -251,8 +251,7 @@ icu::StringPiece ToICUStringPiece(Isolate* isolate, DirectHandle<String> string,
   if (!flat.IsOneByte()) return icu::StringPiece();
 
   int32_t length = string->length();
-  const char* char_buffer =
-      reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
+  const char* char_buffer = uint8_to_char_cast(flat.ToOneByteVector().begin());
   if (!String::IsAscii(char_buffer, length)) {
     return icu::StringPiece();
   }
@@ -325,10 +324,9 @@ Tagged<String> Intl::ConvertOneByteToLower(Tagged<String> src,
     const uint8_t* src_data = src_flat.ToOneByteVector().begin();
 
     bool has_changed_character = false;
-    int index_to_first_unprocessed =
-        FastAsciiConvert<true>(reinterpret_cast<char*>(dst_data),
-                               reinterpret_cast<const char*>(src_data), length,
-                               &has_changed_character);
+    int index_to_first_unprocessed = FastAsciiConvert<true>(
+        uint8_to_char_cast(dst_data), uint8_to_char_cast(src_data), length,
+        &has_changed_character);
 
     if (index_to_first_unprocessed == length) {
       return has_changed_character ? dst : src;
@@ -408,9 +406,8 @@ MaybeDirectHandle<String> Intl::ConvertToUpper(Isolate* isolate,
         base::Vector<const uint8_t> src = flat.ToOneByteVector();
         bool has_changed_character = false;
         int index_to_first_unprocessed = FastAsciiConvert<false>(
-            reinterpret_cast<char*>(result->GetChars(no_gc)),
-            reinterpret_cast<const char*>(src.begin()), length,
-            &has_changed_character);
+            uint8_to_char_cast(result->GetChars(no_gc)),
+            uint8_to_char_cast(src.begin()), length, &has_changed_character);
         if (index_to_first_unprocessed == length) {
           return has_changed_character ? result : indirect_handle(s, isolate);
         }

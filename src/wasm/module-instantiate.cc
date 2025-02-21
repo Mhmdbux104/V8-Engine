@@ -883,7 +883,7 @@ class InstanceBuilder {
 
   std::string ImportName(uint32_t index) {
     const WasmImport& import = module_->import_table[index];
-    const char* wire_bytes_start = reinterpret_cast<const char*>(
+    const char* wire_bytes_start = uint8_to_char_cast(
         module_object_->native_module()->wire_bytes().data());
     std::ostringstream oss;
     oss << "Import #" << index << " \"";

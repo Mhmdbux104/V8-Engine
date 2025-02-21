@@ -856,6 +856,18 @@ inline bool RoundUpToPageSize(size_t byte_length, size_t page_size,
   return true;
 }
 
+// For casting uint8_t to char when using APIs that expect char.  This is
+// preferred to a reinterpret_cast because it makes the intent more clear
+// and reduces the number of reinterpret_casts in the source. reinterpret_casts
+// can cast absolutely anything to anything, and therefore warrant an extra
+// look, whereas these casts are harmless.
+inline char* uint8_to_char_cast(uint8_t* p) {
+  return reinterpret_cast<char*>(p);
+}
+inline const char* uint8_to_char_cast(const uint8_t* p) {
+  return reinterpret_cast<const char*>(p);
+}
+
 }  // namespace internal
 }  // namespace v8
 

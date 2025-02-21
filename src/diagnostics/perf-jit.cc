@@ -298,7 +298,7 @@ void LinuxPerfJitLogger::WriteJitCodeLoadEntry(const uint8_t* code_pointer,
   LogWriteBytes(reinterpret_cast<const char*>(&code_load), sizeof(code_load));
   LogWriteBytes(name, name_length);
   LogWriteBytes(kStringTerminator, sizeof(kStringTerminator));
-  LogWriteBytes(reinterpret_cast<const char*>(code_pointer), code_size);
+  LogWriteBytes(uint8_to_char_cast(code_pointer), code_size);
 }
 
 namespace {
@@ -316,7 +316,7 @@ base::Vector<const char> GetScriptName(Tagged<Object> maybeScript,
         Cast<Script>(maybeScript)->GetNameOrSourceURL();
     if (IsSeqOneByteString(name_or_url)) {
       Tagged<SeqOneByteString> str = Cast<SeqOneByteString>(name_or_url);
-      return {reinterpret_cast<char*>(str->GetChars(no_gc)),
+      return {uint8_to_char_cast(str->GetChars(no_gc)),
               static_cast<size_t>(str->length())};
     } else if (IsString(name_or_url)) {
       size_t length;
