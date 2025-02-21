@@ -242,7 +242,7 @@ void OptimizingCompileDispatcher::FlushOutputQueue() {
   for (;;) {
     std::unique_ptr<TurbofanCompilationJob> job = output_queue_.Dequeue();
     if (!job) break;
-    Compiler::DisposeTurbofanCompilationJob(isolate_, job.get());
+    job->Dispose();
   }
 }
 
@@ -307,13 +307,13 @@ void OptimizingCompileDispatcher::InstallOptimizedFunctions() {
         ShortPrint(*function);
         PrintF(" as it has already been optimized.\n");
       }
-      Compiler::DisposeTurbofanCompilationJob(isolate_, job.get());
+      job->Dispose();
       continue;
     }
     // Discard code compiled for a discarded native context without
     // finalization.
     if (function->native_context()->global_object()->IsDetached()) {
-      Compiler::DisposeTurbofanCompilationJob(isolate_, job.get());
+      job->Dispose();
       continue;
     }
 
@@ -366,7 +366,7 @@ void OptimizingCompileInputQueue::FlushJobsForIsolate(Isolate* isolate) {
     TurbofanCompilationJob* job = queue_[QueueIndex(i)];
     DCHECK_NOT_NULL(job);
     if (job->isolate() == isolate) {
-      Compiler::DisposeTurbofanCompilationJob(isolate, job);
+      job->Dispose();
       delete job;
       length_--;
       queue_[QueueIndex(target)] = nullptr;
@@ -378,7 +378,6 @@ void OptimizingCompileInputQueue::FlushJobsForIsolate(Isolate* isolate) {
 }
 
 bool OptimizingCompileInputQueue::HasJobForIsolate(Isolate* isolate) {
-  mutex_.AssertHeld();
   for (int i = 0; i < length_; i++) {
     TurbofanCompilationJob* job = queue_[QueueIndex(i)];
     DCHECK_NOT_NULL(job);
@@ -391,24 +390,31 @@ bool OptimizingCompileInputQueue::HasJobForIsolate(Isolate* isolate) {
 
 TurbofanCompilationJob* OptimizingCompileInputQueue::Dequeue(
     OptimizingCompileTaskState& task_state) {
-  base::MutexGuard access(&mutex_);
   DCHECK_NULL(task_state.isolate);
-  if (length_ == 0) return nullptr;
-  TurbofanCompilationJob* job = queue_[QueueIndex(0)];
-  DCHECK_NOT_NULL(job);
-  shift_ = QueueIndex(1);
-  length_--;
-  task_state.isolate = job->isolate();
-  return job;
+  return Dequeue([&task_state](TurbofanCompilationJob* job) {
+    task_state.isolate = job->isolate();
+    return true;
+  });
 }
 
 TurbofanCompilationJob* OptimizingCompileInputQueue::DequeueIfIsolateMatches(
     Isolate* isolate) {
+  return Dequeue([isolate](TurbofanCompilationJob* job) {
+    return job->isolate() == isolate;
+  });
+}
+
+TurbofanCompilationJob* OptimizingCompileInputQueue::DequeueForTesting() {
+  return Dequeue([](TurbofanCompilationJob* job) { return true; });
+}
+
+TurbofanCompilationJob* OptimizingCompileInputQueue::Dequeue(
+    std::function<bool(TurbofanCompilationJob*)> callback) {
   base::MutexGuard access(&mutex_);
   if (length_ == 0) return nullptr;
   TurbofanCompilationJob* job = queue_[QueueIndex(0)];
   DCHECK_NOT_NULL(job);
-  if (job->isolate() != isolate) return nullptr;
+  if (!callback(job)) return nullptr;
   shift_ = QueueIndex(1);
   length_--;
   return job;

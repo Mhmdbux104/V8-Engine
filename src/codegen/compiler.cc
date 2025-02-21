@@ -645,6 +645,10 @@ void TurbofanCompilationJob::RecordFunctionCompilation(
       time_taken_ms);
 }
 
+void TurbofanCompilationJob::Dispose() {
+  Compiler::DisposeTurbofanCompilationJob(isolate(), this);
+}
+
 uint64_t TurbofanCompilationJob::trace_id() const {
   // Xor together the this pointer and the optimization id, to try to make the
   // id more unique on platforms where just the `this` pointer is likely to be

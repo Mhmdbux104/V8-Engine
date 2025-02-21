@@ -486,6 +486,8 @@ class TurbofanCompilationJob : public OptimizedCompilationJob {
   // deterministic and reproducible.
   virtual int FinalizeOrder() const { UNREACHABLE(); }
 
+  virtual void Dispose();
+
   // Intended for use as a globally unique id in trace events.
   uint64_t trace_id() const;
 

@@ -52,6 +52,7 @@ class V8_EXPORT OptimizingCompileInputQueue {
 
   TurbofanCompilationJob* Dequeue(OptimizingCompileTaskState& task_state);
   TurbofanCompilationJob* DequeueIfIsolateMatches(Isolate* isolate);
+  TurbofanCompilationJob* DequeueForTesting();
 
   bool Enqueue(std::unique_ptr<TurbofanCompilationJob>& job);
 
@@ -61,6 +62,9 @@ class V8_EXPORT OptimizingCompileInputQueue {
   void Prioritize(Tagged<SharedFunctionInfo> function);
 
  private:
+  TurbofanCompilationJob* Dequeue(
+      std::function<bool(TurbofanCompilationJob*)> func);
+
   inline int QueueIndex(int i) {
     int result = (i + shift_) % capacity_;
     DCHECK_LE(0, result);
