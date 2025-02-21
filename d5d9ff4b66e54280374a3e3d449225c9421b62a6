@@ -39,6 +39,30 @@
       },
       "revId": "d5d9ff4b66e54280374a3e3d449225c9421b62a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af2398eb_813db30e",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-02-21T11:42:36Z",
+      "side": 1,
+      "message": "Thanks, good suggestion.",
+      "parentUuid": "e7427840_93d6c734",
+      "range": {
+        "startLine": 1103,
+        "startChar": 45,
+        "endLine": 1103,
+        "endChar": 57
+      },
+      "revId": "d5d9ff4b66e54280374a3e3d449225c9421b62a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
