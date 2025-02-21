@@ -68,6 +68,24 @@
       "parentUuid": "afa2a3e7_445d25ea",
       "revId": "7b169406b1f6147b3f6fce8a0a8032ed407e364d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf998dc_cde1a465",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-21T12:43:42Z",
+      "side": 1,
+      "message": "Leaving for a followup as discussed.",
+      "parentUuid": "db3032cd_4c2a3446",
+      "revId": "7b169406b1f6147b3f6fce8a0a8032ed407e364d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
