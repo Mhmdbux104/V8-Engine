@@ -433,6 +433,47 @@ inline void MaglevAssembler::StoreHeapNumberValue(DoubleRegister value,
                value);
 }
 
+inline void MaglevAssembler::LoadContextCellState(Register result,
+                                                  Register cell) {
+  LoadTaggedSignedField(result,
+                        FieldMemOperand(cell, offsetof(ContextCell, state_)));
+  AssertSmi(result);
+}
+
+inline void MaglevAssembler::LoadContextCellTaggedValue(Register result,
+                                                        Register cell) {
+  LoadTaggedField(result,
+                  FieldMemOperand(cell, offsetof(ContextCell, tagged_value_)));
+}
+inline void MaglevAssembler::StoreContextCellTaggedSignedValue(Register value,
+                                                               Register cell) {
+  AssertSmi(value);
+  StoreTaggedSignedField(cell, offsetof(ContextCell, tagged_value_), value);
+}
+
+inline void MaglevAssembler::LoadContextCellInt32Value(Register result,
+                                                       Register cell) {
+  LoadInt32(result, FieldMemOperand(cell, offsetof(ContextCell, double_value_) +
+                                              kIeeeDoubleMantissaWordOffset));
+}
+inline void MaglevAssembler::StoreContextCellInt32Value(Register value,
+                                                        Register cell) {
+  StoreInt32(FieldMemOperand(cell, offsetof(ContextCell, double_value_) +
+                                       kIeeeDoubleMantissaWordOffset),
+             value);
+}
+
+inline void MaglevAssembler::LoadContextCellNumberValue(DoubleRegister result,
+                                                        Register cell) {
+  LoadFloat64(result,
+              FieldMemOperand(cell, offsetof(ContextCell, double_value_)));
+}
+inline void MaglevAssembler::StoreContextCellNumberValue(DoubleRegister value,
+                                                         Register cell) {
+  StoreFloat64(FieldMemOperand(cell, offsetof(ContextCell, double_value_)),
+               value);
+}
+
 namespace detail {
 
 #ifdef DEBUG

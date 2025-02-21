@@ -405,6 +405,12 @@ class V8_EXPORT_PRIVATE AccessBuilder final
 
   static FieldAccess ForContextSideProperty();
 
+  static FieldAccess ForContextCellState();
+  static FieldAccess ForContextCellSmiValue();
+  static FieldAccess ForContextCellTaggedValue();
+  static FieldAccess ForContextCellInt32Value();
+  static FieldAccess ForContextCellNumberValue();
+
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(AccessBuilder);
 };

@@ -54,6 +54,7 @@ class MaybeObjectSize final {
   V(CodeWrapper)                      \
   V(ConsString)                       \
   V(ContextSidePropertyCell)          \
+  V(ContextCell)                      \
   V(CoverageInfo)                     \
   V(DataHandler)                      \
   V(DebugInfo)                        \

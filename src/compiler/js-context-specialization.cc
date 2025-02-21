@@ -207,12 +207,7 @@ Reduction JSContextSpecialization::ReduceJSLoadContext(Node* node) {
         node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
   }
 
-  if (!access.immutable() &&
-      !broker()->dependencies()->DependOnScriptContextSlotProperty(
-          concrete, access.index(), ContextSidePropertyCell::kConst,
-          broker())) {
-    // We found the requested context object but since the context slot is
-    // mutable we can only partially reduce the load.
+  if (!access.immutable()) {
     return SimplifyJSLoadContext(
         node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
   }
@@ -275,103 +270,77 @@ Reduction JSContextSpecialization::ReduceJSLoadScriptContext(Node* node) {
   }
 
   DCHECK(concrete.object()->IsScriptContext());
-  auto maybe_property =
-      concrete.object()->GetScriptContextSideProperty(access.index());
-  if (!maybe_property) {
-    return SimplifyJSLoadScriptContext(
-        node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
-  }
-  auto property = maybe_property.value();
-  switch (property) {
-    case ContextSidePropertyCell::kConst: {
-      OptionalObjectRef maybe_value =
-          concrete.get(broker(), static_cast<int>(access.index()));
-      if (!maybe_value.has_value()) {
-        TRACE_BROKER_MISSING(broker(), "slot value " << access.index()
-                                                     << " for context "
-                                                     << concrete);
-        return SimplifyJSLoadScriptContext(
-            node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
-      }
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          concrete, access.index(), property, broker());
-      Node* constant = jsgraph_->ConstantNoHole(*maybe_value, broker());
-      ReplaceWithValue(node, constant, effect, control);
-      return Changed(node);
-    }
-    case ContextSidePropertyCell::kSmi: {
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          concrete, access.index(), property, broker());
-      Node* load = effect = jsgraph_->graph()->NewNode(
-          jsgraph_->simplified()->LoadField(
-              AccessBuilder::ForContextSlotSmi(access.index())),
-          jsgraph_->ConstantNoHole(concrete, broker()), effect, control);
-      ReplaceWithValue(node, load, effect, control);
-      return Changed(node);
-    }
-    case ContextSidePropertyCell::kMutableInt32: {
-      Node* mutable_heap_number;
-      if (auto concrete_heap_number =
-              concrete.get(broker(), static_cast<int>(access.index()))) {
-        if (!concrete_heap_number->IsHeapNumber()) {
+
+  auto maybe_context_cell =
+      concrete.TryGetContextCell(broker(), static_cast<int>(access.index()));
+  if (  //(false) &&
+      maybe_context_cell) {
+    auto context_cell = maybe_context_cell.value();
+    auto property = context_cell.state();
+
+    switch (property) {
+      case ContextSidePropertyCell::kConst: {
+        compiler::OptionalObjectRef maybe_value =
+            context_cell.tagged_value(broker());
+        if (!maybe_value.has_value()) {
           // TODO(victorgomes): In case the tag is out of date by now we could
           // retry this reduction.
-          return NoChange();
+          // Fallback to dynamic mode.
+          break;
         }
-        mutable_heap_number = jsgraph_->ConstantMutableHeapNumber(
-            concrete_heap_number->AsHeapNumber(), broker());
-      } else {
-        mutable_heap_number = effect = jsgraph_->graph()->NewNode(
+        broker()->dependencies()->DependOnContextCellState(context_cell,
+                                                           property, broker());
+        Node* constant = jsgraph_->ConstantNoHole(*maybe_value, broker());
+        ReplaceWithValue(node, constant, effect, control);
+        return Changed(node);
+      }
+      case ContextSidePropertyCell::kSmi: {
+        broker()->dependencies()->DependOnContextCellState(context_cell,
+                                                           property, broker());
+        Node* load = effect = jsgraph_->graph()->NewNode(
+            jsgraph_->simplified()->LoadField(
+                AccessBuilder::ForContextCellSmiValue()),
+            jsgraph_->ConstantNoHole(context_cell, broker()), effect, control);
+        ReplaceWithValue(node, load, effect, control);
+        return Changed(node);
+      }
+      case ContextSidePropertyCell::kMutableInt32: {
+        broker()->dependencies()->DependOnContextCellState(context_cell,
+                                                           property, broker());
+        Node* int32_load = effect = jsgraph_->graph()->NewNode(
+            jsgraph_->simplified()->LoadField(
+                AccessBuilder::ForContextCellInt32Value()),
+            jsgraph_->ConstantNoHole(context_cell, broker()), effect, control);
+        ReplaceWithValue(node, int32_load, effect, control);
+        return Changed(node);
+      }
+      case ContextSidePropertyCell::kMutableHeapNumber: {
+        broker()->dependencies()->DependOnContextCellState(context_cell,
+                                                           property, broker());
+        Node* double_load = effect = jsgraph_->graph()->NewNode(
+            jsgraph_->simplified()->LoadField(
+                AccessBuilder::ForContextCellNumberValue()),
+            jsgraph_->ConstantNoHole(context_cell, broker()), effect, control);
+        ReplaceWithValue(node, double_load, effect, control);
+        return Changed(node);
+      }
+      case ContextSidePropertyCell::kOther: {
+        // The context slot must have been migrated to a generic state while
+        // we were compiling.
+        // Do a normal context load.
+        Node* load = effect = jsgraph_->graph()->NewNode(
             jsgraph_->simplified()->LoadField(
                 AccessBuilder::ForContextSlot(access.index())),
             jsgraph_->ConstantNoHole(concrete, broker()), effect, control);
+        ReplaceWithValue(node, load, effect, control);
+        return Changed(node);
       }
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          concrete, access.index(), property, broker());
-      Node* int32_load = effect = jsgraph_->graph()->NewNode(
-          jsgraph_->simplified()->LoadField(AccessBuilder::ForHeapInt32Value()),
-          mutable_heap_number, effect, control);
-      ReplaceWithValue(node, int32_load, effect, control);
-      return Changed(node);
+      default:
+        UNREACHABLE();
     }
-    case ContextSidePropertyCell::kMutableHeapNumber: {
-      Node* mutable_heap_number;
-      if (auto concrete_heap_number =
-              concrete.get(broker(), static_cast<int>(access.index()))) {
-        if (!concrete_heap_number->IsHeapNumber()) {
-          // TODO(victorgomes): In case the tag is out of date by now we could
-          // retry this reduction.
-          return NoChange();
-        }
-        mutable_heap_number = jsgraph_->ConstantMutableHeapNumber(
-            concrete_heap_number->AsHeapNumber(), broker());
-      } else {
-        mutable_heap_number = effect = jsgraph_->graph()->NewNode(
-            jsgraph_->simplified()->LoadField(
-                AccessBuilder::ForContextSlot(access.index())),
-            jsgraph_->ConstantNoHole(concrete, broker()), effect, control);
-      }
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          concrete, access.index(), property, broker());
-      Node* double_load = effect =
-          jsgraph_->graph()->NewNode(jsgraph_->simplified()->LoadField(
-                                         AccessBuilder::ForHeapNumberValue()),
-                                     mutable_heap_number, effect, control);
-      ReplaceWithValue(node, double_load, effect, control);
-      return Changed(node);
-    }
-    case ContextSidePropertyCell::kOther: {
-      // Do a normal context load.
-      Node* load = effect = jsgraph_->graph()->NewNode(
-          jsgraph_->simplified()->LoadField(
-              AccessBuilder::ForContextSlot(access.index())),
-          jsgraph_->ConstantNoHole(concrete, broker()), effect, control);
-      ReplaceWithValue(node, load, effect, control);
-      return Changed(node);
-    }
-    default:
-      UNREACHABLE();
   }
+  return SimplifyJSLoadScriptContext(
+      node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
 }
 
 Reduction JSContextSpecialization::ReduceJSStoreContext(Node* node) {
@@ -437,24 +406,27 @@ Reduction JSContextSpecialization::ReduceJSStoreScriptContext(Node* node) {
         node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
   }
   DCHECK(concrete.object()->IsScriptContext());
-  auto maybe_property =
-      concrete.object()->GetScriptContextSideProperty(access.index());
-  if (!maybe_property) {
+
+  auto maybe_context_cell =
+      concrete.TryGetContextCell(broker(), static_cast<int>(access.index()));
+  if (!maybe_context_cell) {
     return SimplifyJSStoreScriptContext(
         node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
   }
-  auto property = maybe_property.value();
+  //  if ((false) && maybe_context_cell) {
+  auto context_cell = maybe_context_cell.value();
+  auto property = context_cell.state();
+
   PropertyAccessBuilder access_builder(jsgraph(), broker());
   if (property == ContextSidePropertyCell::kConst) {
-    compiler::OptionalObjectRef constant =
-        concrete.get(broker(), static_cast<int>(access.index()));
+    compiler::OptionalObjectRef constant = context_cell.tagged_value(broker());
     if (!constant.has_value() ||
         (constant->IsString() && !constant->IsInternalizedString())) {
       return SimplifyJSStoreScriptContext(
           node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
     }
-    broker()->dependencies()->DependOnScriptContextSlotProperty(
-        concrete, access.index(), property, broker());
+    broker()->dependencies()->DependOnContextCellState(context_cell, property,
+                                                       broker());
     access_builder.BuildCheckValue(value, &effect, control, *constant);
     ReplaceWithValue(node, effect, effect, control);
     return Changed(node);
@@ -474,74 +446,46 @@ Reduction JSContextSpecialization::ReduceJSStoreScriptContext(Node* node) {
     case ContextSidePropertyCell::kConst:
       UNREACHABLE();
     case ContextSidePropertyCell::kSmi: {
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          concrete, access.index(), property, broker());
+      broker()->dependencies()->DependOnContextCellState(context_cell, property,
+                                                         broker());
       Node* smi_value = access_builder.BuildCheckSmi(value, &effect, control);
       Node* smi_store = jsgraph()->graph()->NewNode(
           jsgraph()->simplified()->StoreField(
-              AccessBuilder::ForContextSlotSmi(access.index())),
-          jsgraph()->ConstantNoHole(concrete, broker()), smi_value, effect,
+              AccessBuilder::ForContextCellSmiValue()),
+          jsgraph()->ConstantNoHole(context_cell, broker()), smi_value, effect,
           control);
       ReplaceWithValue(node, smi_store, smi_store, control);
       return Changed(node);
     }
     case ContextSidePropertyCell::kMutableInt32: {
-      Node* mutable_heap_number;
-      if (auto concrete_heap_number =
-              concrete.get(broker(), static_cast<int>(access.index()))) {
-        if (!concrete_heap_number->IsHeapNumber()) {
-          // TODO(victorgomes): In case the tag is out of date by now we could
-          // retry this reduction.
-          return NoChange();
-        }
-        mutable_heap_number = jsgraph_->ConstantMutableHeapNumber(
-            concrete_heap_number->AsHeapNumber(), broker());
-      } else {
-        mutable_heap_number = effect = jsgraph_->graph()->NewNode(
-            jsgraph_->simplified()->LoadField(
-                AccessBuilder::ForContextSlot(access.index())),
-            jsgraph_->ConstantNoHole(concrete, broker()), effect, control);
-      }
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          concrete, access.index(), property, broker());
+      broker()->dependencies()->DependOnContextCellState(context_cell, property,
+                                                         broker());
       Node* input_number =
           access_builder.BuildCheckNumberFitsInt32(value, &effect, control);
       Node* double_store = jsgraph()->graph()->NewNode(
           jsgraph()->simplified()->StoreField(
-              AccessBuilder::ForHeapInt32Value()),
-          mutable_heap_number, input_number, effect, control);
+              AccessBuilder::ForContextCellInt32Value()),
+          jsgraph()->ConstantNoHole(context_cell, broker()), input_number,
+          effect, control);
       ReplaceWithValue(node, double_store, double_store, control);
       return Changed(node);
     }
     case ContextSidePropertyCell::kMutableHeapNumber: {
-      Node* mutable_heap_number;
-      if (auto concrete_heap_number =
-              concrete.get(broker(), static_cast<int>(access.index()))) {
-        if (!concrete_heap_number->IsHeapNumber()) {
-          // TODO(victorgomes): In case the tag is out of date by now we could
-          // retry this reduction.
-          return NoChange();
-        }
-        mutable_heap_number = jsgraph_->ConstantMutableHeapNumber(
-            concrete_heap_number->AsHeapNumber(), broker());
-      } else {
-        mutable_heap_number = effect = jsgraph_->graph()->NewNode(
-            jsgraph_->simplified()->LoadField(
-                AccessBuilder::ForContextSlot(access.index())),
-            jsgraph_->ConstantNoHole(concrete, broker()), effect, control);
-      }
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          concrete, access.index(), property, broker());
+      broker()->dependencies()->DependOnContextCellState(context_cell, property,
+                                                         broker());
       Node* input_number =
           access_builder.BuildCheckNumber(value, &effect, control);
       Node* double_store = jsgraph()->graph()->NewNode(
           jsgraph()->simplified()->StoreField(
-              AccessBuilder::ForHeapNumberValue()),
-          mutable_heap_number, input_number, effect, control);
+              AccessBuilder::ForContextCellNumberValue()),
+          jsgraph()->ConstantNoHole(context_cell, broker()), input_number,
+          effect, control);
       ReplaceWithValue(node, double_store, double_store, control);
       return Changed(node);
     }
     case ContextSidePropertyCell::kOther: {
+      // The context slot must have been migrated to a generic state while
+      // we were compiling.
       // Do a normal context store.
       Node* store = jsgraph()->graph()->NewNode(
           jsgraph()->simplified()->StoreField(

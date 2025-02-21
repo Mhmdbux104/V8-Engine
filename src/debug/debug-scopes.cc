@@ -852,6 +852,13 @@ bool ScopeIterator::VisitContextLocals(const Visitor& visitor,
     if (ScopeInfo::VariableIsSynthetic(*name)) continue;
     int context_index = scope_info->ContextHeaderLength() + it->index();
     Handle<Object> value(context->get(context_index), isolate_);
+    if ((v8_flags.script_context_mutable_heap_number ||
+         v8_flags.const_tracking_let) &&
+        context->IsScriptContext()) {
+      value = indirect_handle(Context::LoadScriptContextElement(
+                                  context, it->index(), value, isolate_),
+                              isolate_);
+    }
     if (visitor(name, value, scope_type)) return true;
   }
   return false;
@@ -964,8 +971,16 @@ bool ScopeIterator::VisitLocals(const Visitor& visitor, Mode mode,
         // about this variable.
         if (context_->scope_info()->ContextSlotIndex(var->name()) != index) {
           value = isolate_->factory()->undefined_value();
+
         } else {
           value = handle(context_->get(index), isolate_);
+          if ((v8_flags.script_context_mutable_heap_number ||
+               v8_flags.const_tracking_let) &&
+              current_scope_->is_script_scope()) {
+            value = indirect_handle(Context::LoadScriptContextElement(
+                                        context_, index, value, isolate_),
+                                    isolate_);
+          }
         }
         break;
 

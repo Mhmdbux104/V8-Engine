@@ -167,6 +167,9 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
     case CONTEXT_SIDE_PROPERTY_CELL_TYPE:
       return kVisitContextSidePropertyCell;
 
+    case CONTEXT_CELL_TYPE:
+      return kVisitContextCell;
+
     case TRANSITION_ARRAY_TYPE:
       return kVisitTransitionArray;
 

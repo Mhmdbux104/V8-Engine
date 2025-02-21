@@ -124,6 +124,21 @@ Handle<HeapNumber> FactoryBase<Impl>::NewHeapInt32(int32_t value) {
 }
 
 template <typename Impl>
+Handle<ContextCell> FactoryBase<Impl>::NewContextCell(
+    Tagged<Smi> state, DirectHandle<JSAny> value) {
+  Tagged<Map> map = read_only_roots().context_cell_map();
+  Tagged<ContextCell> result = Cast<ContextCell>(AllocateRawWithImmortalMap(
+      sizeof(ContextCell), AllocationType::kOld, map));
+  result->set_state(state);
+  result->set_dependent_code(
+      DependentCode::empty_dependent_code(read_only_roots()));
+  result->set_tagged_value(*value);
+  result->set_double_value_as_bits(0);
+  result->set_int32_value(0);
+  return handle(result, isolate());
+}
+
+template <typename Impl>
 template <typename StructType>
 Tagged<StructType> FactoryBase<Impl>::NewStructInternal(
     InstanceType type, AllocationType allocation) {
