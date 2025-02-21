@@ -19,6 +19,9 @@ Address TaggedMember<T, CompressionScheme>::tagged_to_full(
     Tagged_t tagged_value) {
 #ifdef V8_COMPRESS_POINTERS
   if constexpr (std::is_same_v<Smi, T>) {
+    if (!HAS_SMI_TAG(tagged_value)) {
+      printf("%s %s %d\n", __FILE__, __func__, __LINE__);
+    }
     V8_ASSUME(HAS_SMI_TAG(tagged_value));
     return CompressionScheme::DecompressTaggedSigned(tagged_value);
   } else {

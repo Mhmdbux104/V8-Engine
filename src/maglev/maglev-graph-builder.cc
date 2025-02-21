@@ -7880,7 +7880,7 @@ ReduceResult MaglevGraphBuilder::BuildInlineFunction(ValueNode* context,
   }
 
   graph()->add_inlined_bytecode_size(bytecode.length());
-  graph()->inlined_functions().push_back(
+  compilation_unit_->info()->inlined_functions().push_back(
       OptimizedCompilationInfo::InlinedFunctionHolder(
           shared.object(), bytecode.object(),
           caller_details_->call_site_positiion));
@@ -7888,7 +7888,8 @@ ReduceResult MaglevGraphBuilder::BuildInlineFunction(ValueNode* context,
       v8_flags.invocation_count_for_early_optimization) {
     compilation_unit_->info()->set_could_not_inline_all_candidates();
   }
-  inlining_id_ = static_cast<int>(graph()->inlined_functions().size() - 1);
+  inlining_id_ = static_cast<int>(
+      compilation_unit_->info()->inlined_functions().size() - 1);
 
   DCHECK_NE(inlining_id_, SourcePosition::kNotInlined);
   current_source_position_ = SourcePosition(
