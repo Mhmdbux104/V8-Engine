@@ -8,3 +8,9 @@ include_rules = [
   "+src/base",
   "+src/heap/base",
 ]
+
+specific_include_rules = {
+  "stack.cc": [
+    "+src/execution/simulator.h"
+  ],
+}

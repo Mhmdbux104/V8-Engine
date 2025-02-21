@@ -6884,6 +6884,7 @@ v8_source_set("v8_heap_base") {
 
   public_deps = [
     ":v8_heap_base_headers",
+    ":v8_internal_headers",
     ":v8_libbase",
   ]
 }

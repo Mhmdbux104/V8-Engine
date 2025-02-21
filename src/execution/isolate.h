@@ -664,7 +664,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   V8_INLINE static PerIsolateThreadData* CurrentPerIsolateThreadData();
 
   // Returns the isolate inside which the current thread is running or nullptr.
-  V8_TLS_DECLARE_GETTER(TryGetCurrent, Isolate*, g_current_isolate_)
+  V8_EXPORT_PRIVATE V8_TLS_DECLARE_GETTER(TryGetCurrent, Isolate*,
+                                          g_current_isolate_)
 
   // Returns the isolate inside which the current thread is running.
   V8_INLINE static Isolate* Current();
