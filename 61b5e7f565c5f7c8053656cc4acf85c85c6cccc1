@@ -16,6 +16,23 @@
       "message": "ptal, the evaluation is still ongoing but I think it\u0027s otherwise ready",
       "revId": "61b5e7f565c5f7c8053656cc4acf85c85c6cccc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae9be14_ae5c3589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-02-21T14:30:26Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "61b5e7f565c5f7c8053656cc4acf85c85c6cccc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
