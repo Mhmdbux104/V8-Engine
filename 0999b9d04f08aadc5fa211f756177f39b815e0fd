@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac24624_891b37aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2025-02-22T20:27:59Z",
+      "side": 1,
+      "message": "Thanks!\n\nI lost CQ:+2, because I am not a v8 committer.",
+      "revId": "0999b9d04f08aadc5fa211f756177f39b815e0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
