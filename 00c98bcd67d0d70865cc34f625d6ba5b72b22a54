@@ -1,0 +1,570 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa756d4e_f94e6554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Super cool stuff, thanks for sharing :)",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87446b21_7e113d25",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Alternatively, `Exactness` to match `Nullability` and `kInexact` instead of `kAnySubtype`.",
+      "fixSuggestions": [
+        {
+          "fixId": "791bebb7_7e27c213",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "enum Exactness : bool { kInexact, kExact };\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "using IsExactField \u003d IsNullableField::Next\u003cExactness, 1\u003e;\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 302,
+                "endChar": 0
+              },
+              "replacement": "      : ValueTypeBase(GenericKind::kVoid, kNonNullable, Exactness::kInexact,\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 565,
+                "startChar": 0,
+                "endLine": 566,
+                "endChar": 0
+              },
+              "replacement": "                             Exactness::kInexact, false);\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 619,
+                "startChar": 0,
+                "endLine": 620,
+                "endChar": 0
+              },
+              "replacement": "                                   Exactness exact, bool is_shared)\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 628,
+                "startChar": 0,
+                "endLine": 629,
+                "endChar": 0
+              },
+              "replacement": "                                   Exactness exact, bool shared,\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 654,
+                "startChar": 0,
+                "endLine": 655,
+                "endChar": 0
+              },
+              "replacement": "        ValueTypeBase(kind, kNullable, Exactness::kInexact, shared)};\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 659,
+                "startChar": 0,
+                "endLine": 660,
+                "endChar": 0
+              },
+              "replacement": "        ValueTypeBase(index, kNullable, Exactness::kInexact, shared, kind)};\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 815,
+                "startChar": 0,
+                "endLine": 816,
+                "endChar": 0
+              },
+              "replacement": "        ValueTypeBase(kind, nullable, Exactness::kInexact, shared)};\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 819,
+                "startChar": 0,
+                "endLine": 820,
+                "endChar": 0
+              },
+              "replacement": "    return ValueType{ValueTypeBase(index, kNonNullable, Exactness::kInexact,\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 828,
+                "startChar": 0,
+                "endLine": 829,
+                "endChar": 0
+              },
+              "replacement": "        ValueTypeBase(index, kNullable, Exactness::kInexact, shared, kind)};\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 837,
+                "startChar": 0,
+                "endLine": 838,
+                "endChar": 0
+              },
+              "replacement": "        ValueTypeBase(index, nullable, Exactness::kInexact, shared, kind)};\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 942,
+                "startChar": 0,
+                "endLine": 943,
+                "endChar": 0
+              },
+              "replacement": "        index, kNonNullable, Exactness::kInexact, shared, kind)};\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 947,
+                "startChar": 0,
+                "endLine": 948,
+                "endChar": 0
+              },
+              "replacement": "        ValueTypeBase(index, kNullable, Exactness::kInexact, shared, kind)};\n"
+            },
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 1008,
+                "startChar": 0,
+                "endLine": 1009,
+                "endChar": 0
+              },
+              "replacement": "      : ValueTypeBase(kind, nullable, Exactness::kInexact, shared) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e33b886_d6c24164",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Amazing. I\u0027ve never seen this pattern before.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 12
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "950e6b83_98ca4511",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "I\u0027m having a hard time wrapping my head around this because the \"generic\" types are all heap types, but the \"numeric\" types are obviously value types. I guess the generic types also represent their shorthand, nullable, inexact reference types? In Binaryen I\u0027ve found it useful to not treat these shorthands specially internally. As far as the compiler is concerned, there\u0027s nothing special about (ref null any) over (ref any), for example. This prevents bugs where we remember to handle (ref null any) because it is in the main enum, but we forget to handle (ref any) because it is not. Does V8 have an extra reason to treat the shorthand types specially, or am I misunderstanding what\u0027s going on here?",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 0
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135a5740_c5f656a5",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "So this updates the referenced abstract heap type and keeps the nullability and exactness the same? How is it used? It seems more specific than I would expect, given the name.",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 71
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f35720bd_29051db7",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "I would expect this to look more similar to `is_nullable()` and `is_non_nullable()`.",
+      "range": {
+        "startLine": 345,
+        "startChar": 2,
+        "endLine": 347,
+        "endChar": 3
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b3c98bd_0aafbb53",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Can add a TODO to handle uninhabited exact types as well.",
+      "range": {
+        "startLine": 404,
+        "startChar": 3,
+        "endLine": 405,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bbcac2e4_a5f03220",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 405,
+                "startChar": 0,
+                "endLine": 405,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(jkummerow): Handle exact types as well.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b31fc5_f61b3f72",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Interesting, I would have done this with a switch. Is there a reason to prefer array lookup instead?",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 37
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7533542f_fbf87359",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Would it make sense to `DCHECK(is_valid())` here?",
+      "range": {
+        "startLine": 610,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6f13c493_7f4bbadd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/wasm/value-type.h",
+              "range": {
+                "startLine": 611,
+                "startChar": 0,
+                "endLine": 612,
+                "endChar": 0
+              },
+              "replacement": "      : bit_field_(bit_field) {\n    DCHECK(is_valid());\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006ef4a0_b7502056",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Would it make sense to differentiate between `HeapType` and `CanonicalHeapType` at the type level as well, to avoid bugs where non-canonical heap types are used to construct canonical value types?",
+      "range": {
+        "startLine": 949,
+        "startChar": 1,
+        "endLine": 950,
+        "endChar": 74
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2133a5af_4fde7568",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Something like `NotInSubtypeRelation` might be a clearer name. It took a me a bit to puzzle out what was going on here. To me, \"trivial subtype\" refers to the fact that a type is its own subtype, so every type is a trivial subtype (of itself).",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 51
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0259e2cc_dfe400a2",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Similarly, something like `kNotRelatedSentinel` might be clearer.",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a74cc7f_cde5d649",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Maybe there should be a FOREACH macro for these as well. I\u0027m sure we\u0027ll add more eventually.",
+      "range": {
+        "startLine": 328,
+        "startChar": 5,
+        "endLine": 329,
+        "endChar": 49
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733ab531_9bad8aff",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "How do you look up v8 bug numbers like this? They don\u0027t seem to match b/ or crbug/ numbers.",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106582cf_59a02602",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Out of curiosity, how do you determine if something should be V8_NOINLINE or V8_EXPORT_PRIVATE?",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b63a6e_9ebad1f7",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Doesn\u0027t this walk up the supertype chain work even if the modules are different? The canonical indices you\u0027re comparing would still be the same.",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92185b2_2bb447cd",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "I guess you should check exactness here as well.",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18128fb3_69e4d3b2",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-02-22T01:10:02Z",
+      "side": 1,
+      "message": "Out of curiosity, why traverse the supertype chain rather than using the constant-time casting trick used to implement casts?",
+      "range": {
+        "startLine": 494,
+        "startChar": 3,
+        "endLine": 496,
+        "endChar": 15
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
