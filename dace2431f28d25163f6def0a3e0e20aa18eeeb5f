@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2271e2_afe17505",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_regressions.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-22T10:26:15Z",
+      "side": 1,
+      "message": "Just borrowing this from another test to not make yet another fake db with some statements inside.",
+      "range": {
+        "startLine": 390,
+        "startChar": 8,
+        "endLine": 390,
+        "endChar": 52
+      },
+      "revId": "dace2431f28d25163f6def0a3e0e20aa18eeeb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a38cc8e_ddb6ee68",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/regress/large_loops/expected.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-22T10:26:15Z",
+      "side": 1,
+      "message": "The huge amount of mutations in patch 4 is just due to the artificially high prob in the test for using the mutators in the first place. In practice it\u0027d be much lower, but that\u0027s not useful for demonstrating the reduction.",
+      "revId": "dace2431f28d25163f6def0a3e0e20aa18eeeb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

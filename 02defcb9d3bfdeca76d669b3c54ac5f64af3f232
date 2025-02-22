@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "623adbd9_9c292220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-22T10:26:15Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "02defcb9d3bfdeca76d669b3c54ac5f64af3f232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7dc5d5d_79f67635",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/loop_mutations_expected.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-22T10:26:15Z",
+      "side": 1,
+      "message": "This is just a demo test. The changes in this file are just due to the pseudo-random seed that alters randomness slighly due to the extra random.choose call in these mutators.",
+      "revId": "02defcb9d3bfdeca76d669b3c54ac5f64af3f232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
