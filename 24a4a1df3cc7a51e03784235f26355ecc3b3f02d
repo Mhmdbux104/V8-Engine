@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "952ffca3_22813f35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-22T00:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b23d3cb_ff762ec2",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "24a4a1df3cc7a51e03784235f26355ecc3b3f02d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "be8240d2_a84ed9f6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -77,6 +101,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "52fe04f3_97dc913c",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-22T00:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87c59439_6d04a959",
+      "revId": "24a4a1df3cc7a51e03784235f26355ecc3b3f02d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aff20c3a_85caefdd",
         "filename": "src/builtins/builtins-async-disposable-stack.cc",
         "patchSetId": 1
@@ -88,6 +130,24 @@
       "writtenOn": "2025-02-21T21:53:25Z",
       "side": 1,
       "message": "Interestingly, this `ToHandleChecked()` is incorrect _unless_ we pass a non-object here, in case someone messed with `Promise.prototype.then` to throw.",
+      "revId": "24a4a1df3cc7a51e03784235f26355ecc3b3f02d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7417a1_592cadec",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-22T00:57:43Z",
+      "side": 1,
+      "message": "So shouldn\u0027t we fix it? (I am asking because you resolved this comment).",
+      "parentUuid": "aff20c3a_85caefdd",
       "revId": "24a4a1df3cc7a51e03784235f26355ecc3b3f02d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
