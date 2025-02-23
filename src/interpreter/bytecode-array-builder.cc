@@ -785,7 +785,8 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadContextSlot(
     }
   } else {
     DCHECK_EQ(kMutableSlot, mutability);
-    if (v8_flags.script_context_mutable_heap_number &&
+    if ((v8_flags.script_context_mutable_heap_number ||
+         v8_flags.const_tracking_let) &&
         variable->scope()->is_script_scope()) {
       if (context.is_current_context() && depth == 0) {
         OutputLdaCurrentScriptContextSlot(slot_index);
@@ -807,7 +808,11 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreContextSlot(Register context,
                                                              Variable* variable,
                                                              int depth) {
   int slot_index = variable->index();
-  if ((v8_flags.script_context_mutable_heap_number ||
+
+  bool is_immutable = (variable->maybe_assigned() == kNotAssigned);
+
+  if (!is_immutable &&
+      (v8_flags.script_context_mutable_heap_number ||
        (v8_flags.const_tracking_let &&
         variable->mode() == VariableMode::kLet)) &&
       variable->scope()->is_script_scope()) {
@@ -846,7 +851,8 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupContextSlot(
   size_t name_index = GetConstantPoolEntry(name);
   switch (typeof_mode) {
     case TypeofMode::kInside:
-      if (v8_flags.script_context_mutable_heap_number &&
+      if ((v8_flags.script_context_mutable_heap_number ||
+           v8_flags.const_tracking_let) &&
           context_kind == ContextKind::kScriptContext) {
         OutputLdaLookupScriptContextSlotInsideTypeof(name_index, slot_index,
                                                      depth);
@@ -855,7 +861,8 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupContextSlot(
       }
       break;
     case TypeofMode::kNotInside:
-      if (v8_flags.script_context_mutable_heap_number &&
+      if ((v8_flags.script_context_mutable_heap_number ||
+           v8_flags.const_tracking_let) &&
           context_kind == ContextKind::kScriptContext) {
         OutputLdaLookupScriptContextSlot(name_index, slot_index, depth);
       } else {

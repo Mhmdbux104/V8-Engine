@@ -3536,7 +3536,7 @@ void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
         Signed(DecodeWord<FeedbackNexus::SlotIndexBits>(lexical_handler));
     TNode<Context> context = lazy_context();
     TNode<Context> script_context = LoadScriptContext(context, context_index);
-    TNode<Object> result = LoadContextElement(script_context, slot_index);
+    TNode<Object> result = LoadScriptContextElement(script_context, slot_index);
     exit_point->Return(result);
   }
 }
@@ -3597,9 +3597,8 @@ void AccessorAssembler::ScriptContextTableLookup(
     TNode<IntPtrT> context_local_index =
         IndexOfLocalName(scope_info, name, &loop);
 
-    TNode<IntPtrT> var_index =
-        IntPtrAdd(IntPtrConstant(Context::MIN_CONTEXT_EXTENDED_SLOTS),
-                  context_local_index);
+    TNode<IntPtrT> var_index = IntPtrAdd(
+        IntPtrConstant(Context::MIN_CONTEXT_SLOTS), context_local_index);
     TNode<Object> result = LoadScriptContextElement(script_context, var_index);
     GotoIf(IsTheHole(result), found_hole);
     Return(result);

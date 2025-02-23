@@ -118,6 +118,7 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
   V(ArrayConstructorStubConstant, Code)                       \
   V(BigIntMapConstant, Map)                                   \
   V(BooleanMapConstant, Map)                                  \
+  V(ContextCellMapConstant, Map)                              \
   V(ToNumberBuiltinConstant, Code)                            \
   V(PlainPrimitiveToNumberBuiltinConstant, Code)              \
   V(EmptyFixedArrayConstant, FixedArray)                      \

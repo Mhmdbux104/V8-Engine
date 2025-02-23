@@ -214,6 +214,9 @@ DEFINE_GETTER(BigIntMapConstant, Map,
 DEFINE_GETTER(BooleanMapConstant, Map,
               HeapConstantNoHole(factory()->boolean_map()))
 
+DEFINE_GETTER(ContextCellMapConstant, Map,
+              HeapConstantNoHole(factory()->context_cell_map()))
+
 DEFINE_GETTER(ToNumberBuiltinConstant, Code,
               HeapConstantNoHole(BUILTIN_CODE(isolate(), ToNumber)))
 

@@ -823,7 +823,8 @@ MaybeDirectHandle<Object> LoadLookupSlot(
     }
     DCHECK(!IsTheHole(*value, isolate));
     if (receiver_return) *receiver_return = receiver;
-    if (v8_flags.script_context_mutable_heap_number &&
+    if ((v8_flags.script_context_mutable_heap_number ||
+         v8_flags.const_tracking_let) &&
         holder_context->IsScriptContext()) {
       return direct_handle(*Context::LoadScriptContextElement(
                                holder_context, index, value, isolate),

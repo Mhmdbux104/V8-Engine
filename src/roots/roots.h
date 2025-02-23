@@ -99,6 +99,7 @@ class RootVisitor;
   V(Hole, hash_table_hole_value, HashTableHoleValue)                           \
   V(Hole, promise_hole_value, PromiseHoleValue)                                \
   /* Maps */                                                                   \
+  V(Map, context_cell_map, ContextCellMap)                                     \
   V(Map, script_context_table_map, ScriptContextTableMap)                      \
   V(Map, closure_feedback_cell_array_map, ClosureFeedbackCellArrayMap)         \
   V(Map, feedback_metadata_map, FeedbackMetadataArrayMap)                      \

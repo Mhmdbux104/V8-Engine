@@ -1336,13 +1336,6 @@ DirectHandle<Context> Factory::NewScriptContext(
   DCHECK(scope_info->is_script_scope());
   int variadic_part_length = scope_info->ContextLength();
 
-  DirectHandle<FixedArray> side_data;
-  if (v8_flags.const_tracking_let ||
-      v8_flags.script_context_mutable_heap_number) {
-    side_data = NewFixedArray(scope_info->ContextLocalCount());
-  } else {
-    side_data = empty_fixed_array();
-  }
   Tagged<Context> context =
       NewContextInternal(direct_handle(outer->script_context_map(), isolate()),
                          Context::SizeFor(variadic_part_length),
@@ -1350,7 +1343,6 @@ DirectHandle<Context> Factory::NewScriptContext(
   DisallowGarbageCollection no_gc;
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
-  context->set(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX, *side_data);
   DCHECK(context->IsScriptContext());
   return direct_handle(context, isolate());
 }

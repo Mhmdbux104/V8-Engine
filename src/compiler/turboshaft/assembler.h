@@ -1873,6 +1873,29 @@ class TurboshaftAssemblerOpInterface
                                Float64)
 #undef DECL_SINGLE_REP_COMPARISON_V
 
+#define DECL_SMI_COMPARISON_V(name)                                            \
+  V<Word32> Smi##name(ConstOrV<Smi> left, ConstOrV<Smi> right) {               \
+    if (COMPRESS_POINTERS_BOOL) {                                              \
+      return Int32##name(BitcastSmiToWord32(left), BitcastSmiToWord32(right)); \
+    } else {                                                                   \
+      return IntPtr##name(BitcastSmiToWordPtr(left),                           \
+                          BitcastSmiToWordPtr(right));                         \
+    }                                                                          \
+  }
+
+  //  DECL_SMI_COMPARISON_V(LessThan)
+
+  V<Word32> SmiLessThan(V<Smi> left, V<Smi> right) {
+    if (COMPRESS_POINTERS_BOOL) {
+      return Int32LessThan(BitcastSmiToWord32(left), BitcastSmiToWord32(right));
+    } else {
+      return IntPtrLessThan(BitcastSmiToWordPtr(left),
+                            BitcastSmiToWordPtr(right));
+    }
+  }
+
+#undef DECL_SMI_COMPARISON_V
+
   V<Word32> Comparison(OpIndex left, OpIndex right, ComparisonOp::Kind kind,
                        RegisterRepresentation rep) {
     return ReduceIfReachableComparison(left, right, kind, rep);

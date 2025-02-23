@@ -309,6 +309,20 @@ HEAP_IMMUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR)
 HEAP_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_TEST)
 #undef HEAP_CONSTANT_TEST
 
+TNode<WeakArrayList> CodeStubAssembler::EmptyDependentCodeConstant() {
+  static_assert(RootIndex::kEmptyWeakArrayList ==
+                DependentCode::kEmptyDependentCode);
+  return EmptyWeakArrayListConstant();
+}
+
+TNode<BoolT> CodeStubAssembler::IsEmptyDependentCode(TNode<Object> value) {
+  return TaggedEqual(value, EmptyDependentCodeConstant());
+}
+
+TNode<BoolT> CodeStubAssembler::IsNotEmptyDependentCode(TNode<Object> value) {
+  return TaggedNotEqual(value, EmptyDependentCodeConstant());
+}
+
 TNode<BInt> CodeStubAssembler::BIntConstant(int value) {
 #if defined(BINT_IS_SMI)
   return SmiConstant(value);
@@ -2141,6 +2155,20 @@ void CodeStubAssembler::StoreHeapInt32Value(TNode<HeapObject> object,
                                             TNode<Int32T> value) {
   StoreObjectFieldNoWriteBarrier(
       object, offsetof(HeapNumber, value_) + kIeeeDoubleMantissaWordOffset,
+      value);
+}
+
+TNode<Int32T> CodeStubAssembler::LoadContextCellInt32Value(
+    TNode<HeapObject> object) {
+  return LoadObjectField<Int32T>(object, offsetof(ContextCell, double_value_) +
+                                             kIeeeDoubleMantissaWordOffset);
+}
+
+void CodeStubAssembler::StoreContextCellInt32Value(TNode<HeapObject> object,
+                                                   TNode<Int32T> value) {
+  StoreObjectFieldNoWriteBarrier(
+      object,
+      offsetof(ContextCell, double_value_) + kIeeeDoubleMantissaWordOffset,
       value);
 }
 
@@ -4242,6 +4270,35 @@ TNode<HeapNumber> CodeStubAssembler::AllocateHeapInt32WithValue(
       result, offsetof(HeapNumber, value_) + kIeeeDoubleExponentWordOffset,
       Int32Constant(kHoleNanUpper32));
   return result;
+}
+
+TNode<ContextCell> CodeStubAssembler::AllocateContextCell(TNode<Smi> state,
+                                                          TNode<Object> value) {
+  CSA_DCHECK(this, IsJSAny(value));
+  TNode<HeapObject> result =
+      Allocate(sizeof(ContextCell), AllocationFlag::kPretenured);
+  StoreMapNoWriteBarrier(result, RootIndex::kContextCellMap);
+  StoreObjectFieldNoWriteBarrier(result, offsetof(ContextCell, state_), state);
+  StoreObjectFieldNoWriteBarrier(result, offsetof(ContextCell, dependent_code_),
+                                 EmptyDependentCodeConstant());
+  StoreObjectField(result, offsetof(ContextCell, tagged_value_), value);
+  // TODO(ishell): init double with one store if possible
+  // if (Is64()) {
+  // } else {
+  // }
+  StoreObjectFieldNoWriteBarrier(
+      result,
+      offsetof(ContextCell, double_value_) + kIeeeDoubleMantissaWordOffset,
+      Int32Constant(0));
+  StoreObjectFieldNoWriteBarrier(
+      result,
+      offsetof(ContextCell, double_value_) + kIeeeDoubleExponentWordOffset,
+      Int32Constant(0));
+  StoreObjectFieldNoWriteBarrier(
+      result,
+      offsetof(ContextCell, double_value_) + kIeeeDoubleMantissaWordOffset,
+      Int32Constant(0));
+  return UncheckedCast<ContextCell>(result);
 }
 
 TNode<Object> CodeStubAssembler::CloneIfMutablePrimitive(TNode<Object> object) {

@@ -25,6 +25,7 @@ namespace compiler {
 #define DEPENDENCY_LIST(V)              \
   V(ConsistentJSFunctionView)           \
   V(ConstantInDictionaryPrototypeChain) \
+  V(ContextCellState)                   \
   V(ElementsKind)                       \
   V(EmptyContextExtension)              \
   V(FieldConstness)                     \
@@ -41,7 +42,6 @@ namespace compiler {
   V(PretenureMode)                      \
   V(Protector)                          \
   V(PrototypeProperty)                  \
-  V(ScriptContextSlotProperty)          \
   V(StableMap)                          \
   V(Transition)                         \
   V(ObjectSlotValue)
@@ -906,50 +906,41 @@ class GlobalPropertyDependency final : public CompilationDependency {
   const bool read_only_;
 };
 
-class ScriptContextSlotPropertyDependency final : public CompilationDependency {
+class ContextCellStateDependency final : public CompilationDependency {
  public:
-  ScriptContextSlotPropertyDependency(
-      ContextRef script_context, size_t index,
-      ContextSidePropertyCell::Property property)
-      : CompilationDependency(kScriptContextSlotProperty),
-        script_context_(script_context),
-        index_(index),
-        property_(property) {
+  ContextCellStateDependency(ContextCellRef context_cell,
+                             ContextSidePropertyCell::Property state)
+      : CompilationDependency(kContextCellState),
+        context_cell_(context_cell),
+        state_(state) {
     DCHECK(v8_flags.script_context_mutable_heap_number ||
            v8_flags.const_tracking_let);
   }
 
   bool IsValid(JSHeapBroker* broker) const override {
-    return script_context_.object()->GetScriptContextSideProperty(index_) ==
-           property_;
+    return context_cell_.state() == state_;
   }
 
   void Install(JSHeapBroker* broker, PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid(broker));
-    Isolate* isolate = broker->isolate();
-    deps->Register(
-        handle(Context::GetOrCreateContextSidePropertyCell(
-                   script_context_.object(), index_, property_, isolate),
-               isolate),
-        DependentCode::kScriptContextSlotPropertyChangedGroup);
+    // Isolate* isolate = broker->isolate();
+    deps->Register(context_cell_.object(),
+                   DependentCode::kScriptContextSlotPropertyChangedGroup);
   }
 
  private:
   size_t Hash() const override {
     ObjectRef::Hash h;
-    return base::hash_combine(h(script_context_), index_);
+    return base::hash_combine(h(context_cell_), state_);
   }
 
   bool Equals(const CompilationDependency* that) const override {
-    const ScriptContextSlotPropertyDependency* const zat =
-        that->AsScriptContextSlotProperty();
-    return script_context_.equals(zat->script_context_) &&
-           index_ == zat->index_ && property_ == zat->property_;
+    const ContextCellStateDependency* const zat = that->AsContextCellState();
+    return context_cell_.equals(zat->context_cell_) && state_ == zat->state_;
   }
 
-  const ContextRef script_context_;
-  size_t index_;
-  ContextSidePropertyCell::Property property_;
+  const ContextCellRef context_cell_;
+  ContextSidePropertyCell::Property state_;
 };
 
 class EmptyContextExtensionDependency final : public CompilationDependency {
@@ -1304,16 +1295,14 @@ void CompilationDependencies::DependOnGlobalProperty(PropertyCellRef cell) {
   RecordDependency(zone_->New<GlobalPropertyDependency>(cell, type, read_only));
 }
 
-bool CompilationDependencies::DependOnScriptContextSlotProperty(
-    ContextRef script_context, size_t index,
-    ContextSidePropertyCell::Property property, JSHeapBroker* broker) {
+bool CompilationDependencies::DependOnContextCellState(
+    ContextCellRef context_cell, ContextSidePropertyCell::Property state,
+    JSHeapBroker* broker) {
   if ((v8_flags.const_tracking_let ||
        v8_flags.script_context_mutable_heap_number) &&
-      script_context.object()->IsScriptContext() &&
-      script_context.object()->GetScriptContextSideProperty(index) ==
-          property) {
-    RecordDependency(zone_->New<ScriptContextSlotPropertyDependency>(
-        script_context, index, property));
+      context_cell.state() == state) {
+    RecordDependency(
+        zone_->New<ContextCellStateDependency>(context_cell, state));
     return true;
   }
   return false;
