@@ -1071,9 +1071,6 @@
   'intl402/DateTimeFormat/timezone-not-canonicalized': [FAIL],
 
   # https://issues.chromium.org/u/0/issues/42204365
-  'language/module-code/source-phase-import/import-source-binding-name': [FAIL],
-  'language/module-code/source-phase-import/import-source-binding-name-2': [FAIL],
-  'language/module-code/source-phase-import/import-source-newlines': [FAIL],
 
   # https://issues.chromium.org/u/1/issues/368208157
   'built-ins/RegExp/property-escapes/generated/Alphabetic': [FAIL],
@@ -2495,7 +2492,6 @@
   'staging/sm/extensions/DataView-construct-arguments-detaching': [FAIL],
   'staging/sm/extensions/DataView-set-arguments-detaching': [FAIL],
   'staging/sm/extensions/element-setting-ToNumber-detaches': [FAIL],
-  'staging/sm/extensions/inc-dec-functioncall': [FAIL],
   'staging/sm/extensions/recursion': [FAIL],
   'staging/sm/extensions/regress-650753': [FAIL],
   'staging/sm/extensions/typedarray-copyWithin-arguments-detaching': [FAIL],
@@ -2517,7 +2513,6 @@
   'staging/sm/regress/regress-563221': [FAIL],
   'staging/sm/regress/regress-592556-c35': [FAIL],
   'staging/sm/regress/regress-596103': [FAIL],
-  'staging/sm/regress/regress-609617': [FAIL],
   'staging/sm/statements/for-in-with-gc-and-unvisited-deletion': [FAIL],
   'staging/sm/statements/property-reference-self-assignment': [FAIL],
   'staging/sm/Temporal/Calendar/compare-to-datetimeformat': [FAIL],
