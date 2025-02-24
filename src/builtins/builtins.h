@@ -49,7 +49,7 @@ enum class Builtin : int32_t {
   kNoBuiltinId = -1,
 #define DEF_ENUM(Name, ...) k##Name,
   BUILTIN_LIST(DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM,
-               DEF_ENUM, DEF_ENUM, DEF_ENUM)
+               DEF_ENUM, DEF_ENUM, DEF_ENUM, IGNORE_BUILTIN)
 #undef DEF_ENUM
 #define EXTRACT_NAME(Name, ...) k##Name,
   // Define kFirstBytecodeHandler,
@@ -71,6 +71,14 @@ V8_INLINE bool IsValidTieringBuiltin(TieringBuiltin builtin) {
 #undef CASE
   return false;
 }
+
+// This enum contains all builtin id which we would like to add an ISX version
+// for it. For example ISX_Builtin::kBuiltin_A equals to Builtin::kBuiltin_A.
+enum class ISX_Builtin : int32_t {
+#define DEF_ENUM(Name, ...) k##Name = static_cast<int32_t>(Builtin::k##Name),
+  BUILTIN_LIST_ISX(DEF_ENUM)
+#undef DEF_ENUM
+};
 
 V8_INLINE constexpr bool operator<(Builtin a, Builtin b) {
   using type = typename std::underlying_type<Builtin>::type;
@@ -104,7 +112,7 @@ class Builtins {
 #define ADD_ONE(Name, ...) +1
   static constexpr int kBuiltinCount =
       0 BUILTIN_LIST(ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE,
-                     ADD_ONE, ADD_ONE, ADD_ONE);
+                     ADD_ONE, ADD_ONE, ADD_ONE, IGNORE_BUILTIN);
   static constexpr int kBuiltinTier0Count = 0 BUILTIN_LIST_TIER0(
       ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE);
 #undef ADD_ONE
@@ -124,6 +132,24 @@ class Builtins {
   static constexpr bool kBytecodeHandlersAreSortedLast =
       kLastBytecodeHandlerPlusOne == kBuiltinCount;
   static_assert(kBytecodeHandlersAreSortedLast);
+
+#if V8_ENABLE_ISX_BUILTIN
+  static constexpr Builtin ToISXBuiltinId(Builtin builtin) {
+    switch (builtin) {
+#define DEF_ENUM(Name, ...)                        \
+  case static_cast<Builtin>(ISX_Builtin::k##Name): \
+    return Builtin::k##Name;
+      BUILTIN_LIST_ISX(DEF_ENUM)
+      default:
+        return Builtin::kNoBuiltinId;
+    }
+#undef DEF_ENUM
+  }
+
+  static constexpr bool IsISXBuiltinId(Builtin builtin) {
+    return ToISXBuiltinId(builtin) != Builtin::kNoBuiltinId;
+  }
+#endif  // V8_ENABLE_ISX_BUILTIN
 
   static constexpr bool IsBuiltinId(Builtin builtin) {
     return builtin != Builtin::kNoBuiltinId;
@@ -408,7 +434,8 @@ class Builtins {
                               compiler::turboshaft::Graph& graph, Zone* zone);
 
   BUILTIN_LIST(IGNORE_BUILTIN, DECLARE_TS, DECLARE_TF, DECLARE_TS, DECLARE_TF,
-               DECLARE_TF, DECLARE_TF, IGNORE_BUILTIN, DECLARE_ASM)
+               DECLARE_TF, DECLARE_TF, IGNORE_BUILTIN, DECLARE_ASM,
+               IGNORE_BUILTIN)
 
 #undef DECLARE_ASM
 #undef DECLARE_TF

@@ -125,6 +125,10 @@ class V8_EXPORT_PRIVATE CpuFeatures : public AllStatic {
     return (supported_ & (1u << f)) != 0;
   }
 
+#if V8_ENABLE_ISX_BUILTIN
+  static bool IsISXSupported() { return IsSupported(SSE4_1); }
+#endif  // V8_ENABLE_ISX_BUILTIN
+
   static void SetSupported(CpuFeature f) { supported_ |= 1u << f; }
   static void SetUnsupported(CpuFeature f) { supported_ &= ~(1u << f); }
 
@@ -140,6 +144,16 @@ class V8_EXPORT_PRIVATE CpuFeatures : public AllStatic {
   static inline unsigned dcache_line_size() {
     DCHECK_NE(dcache_line_size_, 0);
     return dcache_line_size_;
+  }
+
+  static inline unsigned supported_features() {
+    DCHECK(initialized_);
+    return supported_;
+  }
+
+  static inline void set_supported_features(unsigned features) {
+    DCHECK(initialized_);
+    supported_ = features;
   }
 
   static void PrintTarget();
