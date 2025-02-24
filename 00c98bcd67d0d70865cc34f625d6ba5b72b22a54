@@ -193,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7ad759_39e42bf8",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "I like `Exactness`. I\u0027m not so sure about `kInexact`.",
+      "parentUuid": "87446b21_7e113d25",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e33b886_d6c24164",
@@ -206,6 +224,30 @@
       "writtenOn": "2025-02-22T01:10:02Z",
       "side": 1,
       "message": "Amazing. I\u0027ve never seen this pattern before.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 12
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1789deb0_3020a137",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "I didn\u0027t invent it: https://source.chromium.org/search?q\u003d%22%23define%20COUNT%22%20f:v8",
+      "parentUuid": "3e33b886_d6c24164",
       "range": {
         "startLine": 212,
         "startChar": 0,
@@ -239,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "841f8a3b_60592681",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "I introduced this for the generic ancestor lookup tables in `wasm-subtyping.cc`. It\u0027s also handy for the non-overlapping definitions of `GenericKind` and `NumericKind` below, where I previously used an uglier solution.\n\nGenerally speaking, we have a variety of needs in V8 for typesystem-related code, so we need an implementation that can accommodate all of them. Sometimes nullability matters, and sometimes it doesn\u0027t.",
+      "parentUuid": "950e6b83_98ca4511",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 0
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "135a5740_c5f656a5",
@@ -262,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48b0f3d_d66769bf",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "Added a comment.\nIt\u0027s specifically for the needs of the decoder: e.g. `$struct0` could have a field of type `(ref 123)`, so when decoding that we don\u0027t know anything about type 123 yet. We need to fill in those details after having decoded the entire type section (or more specifically: the entire recgroup). I would have called it \"Finalize\" but that term already has a different meaning.\n\nI would have liked to express this with a C++ type, perhaps a superclass `IncompleteValueTypeBase`. But that\u0027s highly inconvenient, because we store these things in structs, which would then need to have two differently-typed fields.\nWe could consider using one of the reserved bits to mark incomplete types, and then add DCHECKs to make sure we don\u0027t forget to call `Update`; not sure whether that\u0027d be worth it.",
+      "parentUuid": "135a5740_c5f656a5",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 71
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f35720bd_29051db7",
@@ -275,6 +365,30 @@
       "writtenOn": "2025-02-22T01:10:02Z",
       "side": 1,
       "message": "I would expect this to look more similar to `is_nullable()` and `is_non_nullable()`.",
+      "range": {
+        "startLine": 345,
+        "startChar": 2,
+        "endLine": 347,
+        "endChar": 3
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb03f516_7bc2c8d8",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "Perhaps some day it will. The implementation of exact refs is obviously far from complete in this CL, it\u0027s just sketching out where/how exactness will be stored in the data structure, and I didn\u0027t think too hard about the API.\n\nAlso, some of the other API choices here are driven by the needs of incremental compatibility: I don\u0027t want this CL to be even bigger. So as far as possible the new `ValueType` implementation emulates the old implementation\u0027s API; in some cases I definitely want to clean that up in follow-up CLs, in other cases it\u0027s less clear whether that\u0027d be an improvement. At any rate, the exact (hehe) shape of the `exact()` API will be determined by the future needs of code using it.",
+      "parentUuid": "f35720bd_29051db7",
       "range": {
         "startLine": 345,
         "startChar": 2,
@@ -326,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dd2520_a07db47c",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "Done; but as I wrote in my other comment, implementing exact types will be a project of its own anyway, and these `TODO` comments aren\u0027t claiming completeness of their coverage.",
+      "parentUuid": "6b3c98bd_0aafbb53",
+      "range": {
+        "startLine": 404,
+        "startChar": 3,
+        "endLine": 405,
+        "endChar": 38
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39b31fc5_f61b3f72",
@@ -339,6 +477,30 @@
       "writtenOn": "2025-02-22T01:10:02Z",
       "side": 1,
       "message": "Interesting, I would have done this with a switch. Is there a reason to prefer array lookup instead?",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 37
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a8b7026_5736116c",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "It\u0027s always been done this way (see old code line 541), and I didn\u0027t have a reason to second-guess that choice in this CL.\n\nUpdate: I got curious and asked godbolt. Looks like Clang (nowadays?) emits the same code for both patterns: https://godbolt.org/z/ed1Pfn9Gx\nSo we could change that, but it doesn\u0027t matter much (it\u0027s debatable whether either version is more readable than the other).",
+      "parentUuid": "39b31fc5_f61b3f72",
       "range": {
         "startLine": 421,
         "startChar": 0,
@@ -390,6 +552,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32d67c15_1c9fc7ff",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7533542f_fbf87359",
+      "range": {
+        "startLine": 610,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 32
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "006ef4a0_b7502056",
@@ -403,6 +589,30 @@
       "writtenOn": "2025-02-22T01:10:02Z",
       "side": 1,
       "message": "Would it make sense to differentiate between `HeapType` and `CanonicalHeapType` at the type level as well, to avoid bugs where non-canonical heap types are used to construct canonical value types?",
+      "range": {
+        "startLine": 949,
+        "startChar": 1,
+        "endLine": 950,
+        "endChar": 74
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d77abf_e3664055",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "Good catch, this shouldn\u0027t be here. Changed.\n(We currently don\u0027t have a `CanonicalHeapType` because we don\u0027t need it often enough, but you\u0027re absolutely right that this is a place where we _would_ use it.)",
+      "parentUuid": "006ef4a0_b7502056",
       "range": {
         "startLine": 949,
         "startChar": 1,
@@ -436,6 +646,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06255b3_80213839",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "Well, \"every type is a subtype of \u003ctop\u003e\" is also quite trivial in my book 😊\nBut sure, renamed.",
+      "parentUuid": "2133a5af_4fde7568",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 51
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0259e2cc_dfe400a2",
@@ -449,6 +683,24 @@
       "writtenOn": "2025-02-22T01:10:02Z",
       "side": 1,
       "message": "Similarly, something like `kNotRelatedSentinel` might be clearer.",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfecf1a9_706be6ed",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0259e2cc_dfe400a2",
       "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -476,6 +728,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a33de4d_22776d37",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "Done, good idea.",
+      "parentUuid": "4a74cc7f_cde5d649",
+      "range": {
+        "startLine": 328,
+        "startChar": 5,
+        "endLine": 329,
+        "endChar": 49
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "733ab531_9bad8aff",
@@ -489,6 +765,24 @@
       "writtenOn": "2025-02-22T01:10:02Z",
       "side": 1,
       "message": "How do you look up v8 bug numbers like this? They don\u0027t seem to match b/ or crbug/ numbers.",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8825176_48f86672",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "crbug.com/v8/12868\n\nWe should probably update them to refer to new buganizer numbers, but that should be a separate change (and has low priority because crbug.com forwarding is expected to work forever): there is utility in finding all TODOs related to a given project by grepping for the _same_ ID.",
+      "parentUuid": "733ab531_9bad8aff",
       "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -510,6 +804,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9386f6f4_cd280e3c",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "`V8_NOINLINE` is a performance annotation and (supposed to be) determined by manual investigation. It typically comes in pairs: a tiny fast path with `V8_INLINE` to force inlining, and the slow path in a separate function with explicit `V8_NOINLINE` to ensure that the compiler doesn\u0027t undo the manual outlining.\n\n`V8_EXPORT_PRIVATE` is needed for shared-library builds of our unittest binaries when they need to access internal functions that aren\u0027t usually exposed by `libv8.so`. You add it when you get linker errors about unittest binaries not finding the symbol in question.\n\nIn this particular case, I just kept what was there without second-guessing its necessity. (I have a suspicion that the `V8_NOINLINE` isn\u0027t necessary here and is just cargo-culting the pattern, but it also doesn\u0027t hurt and I don\u0027t want to increase the risk of spurious performance regressions in this CL.)",
+      "parentUuid": "106582cf_59a02602",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11b63a6e_9ebad1f7",
@@ -523,6 +835,24 @@
       "writtenOn": "2025-02-22T01:10:02Z",
       "side": 1,
       "message": "Doesn\u0027t this walk up the supertype chain work even if the modules are different? The canonical indices you\u0027re comparing would still be the same.",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a0e402_fa7eed3d",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "Huh, good point. I guess the idea to special-case identical modules dates back to the times before there were recgroups...\nI thought I took this from the old implementation, but looking at the left-hand side of the uploaded CL now I can\u0027t quite pinpoint which line exactly inspired it.\nAnyway, dropped the check. It\u0027s great that we can avoid acquiring the TypeCanonicalizer lock in yet another case 😊",
+      "parentUuid": "11b63a6e_9ebad1f7",
       "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -544,6 +874,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a8d364_eb73551c",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "Future work.",
+      "parentUuid": "e92185b2_2bb447cd",
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18128fb3_69e4d3b2",
@@ -557,6 +905,30 @@
       "writtenOn": "2025-02-22T01:10:02Z",
       "side": 1,
       "message": "Out of curiosity, why traverse the supertype chain rather than using the constant-time casting trick used to implement casts?",
+      "range": {
+        "startLine": 494,
+        "startChar": 3,
+        "endLine": 496,
+        "endChar": 15
+      },
+      "revId": "00c98bcd67d0d70865cc34f625d6ba5b72b22a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6874b954_e44e6f1a",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T15:56:37Z",
+      "side": 1,
+      "message": "Because this code favors simplicity (and memory savings). We don\u0027t keep supertype lists in our static implementation of types. This is based on an assumption that only runtime type checks are performance-critical. (We may or may not change this in the future; we recently considered changing it for the benefit of sandbox-safe `call_indirect` type checks, but then found another solution for that, so there\u0027s currently no urgent reason to change it.)",
+      "parentUuid": "18128fb3_69e4d3b2",
       "range": {
         "startLine": 494,
         "startChar": 3,
