@@ -33,6 +33,24 @@
       "message": "So `use(value)` does nothing when value is null or undefined because of Step 1.a of the AddDisposableResource AO. Please move this comment up above the `if (IsNullOrUndefined(*value))` check above.",
       "revId": "9a06400c489f858da7781ab6210a22dd137d04b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5d6ed6_493b30ef",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-24T19:57:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abba8126_16b25879",
+      "revId": "9a06400c489f858da7781ab6210a22dd137d04b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
