@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1f5d6b_311fa4c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-24T14:52:53Z",
+      "side": 1,
+      "message": "Right now Heap::ShouldResizeNewSpace decides whether to grow or shrink but by how much is in a completely different part of the code base and completey decoupled from it. Computing a dynamic growing factor is much more tricky like this. Heap is also where most of our heuristics live.",
+      "parentUuid": "84dc9dbc_2cadec54",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "c2beb934a471dc40cd9b095e057d67882443943e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "454259c6_42b5d953",
