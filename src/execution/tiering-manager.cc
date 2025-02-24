@@ -151,6 +151,10 @@ void TieringManager::MarkForTurboFanOptimization(Tagged<JSFunction> function) {
   Optimize(function, OptimizationDecision::TurbofanHotAndStable());
 }
 
+void TieringManager::MarkForMaglevOptimization(Tagged<JSFunction> function) {
+  Optimize(function, OptimizationDecision::Maglev());
+}
+
 namespace {
 
 // Returns true when |function| should be enqueued for sparkplug compilation for

@@ -558,9 +558,13 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   // Some eager deopts also don't invalidate InstructionStream (e.g. when
   // preparing for OSR from Maglev to Turbofan).
   if (IsDeoptimizationWithoutCodeInvalidation(deopt_reason)) {
-    if (deopt_reason == DeoptimizeReason::kPrepareForOnStackReplacement &&
-        function->ActiveTierIsMaglev(isolate)) {
-      isolate->tiering_manager()->MarkForTurboFanOptimization(*function);
+    if (deopt_reason == DeoptimizeReason::kPrepareForOnStackReplacement) {
+      if ((function->ActiveTierIsMaglev(isolate) || !v8_flags.maglev) &&
+          v8_flags.turbofan) {
+        isolate->tiering_manager()->MarkForTurboFanOptimization(*function);
+      } else if (v8_flags.maglev) {
+        isolate->tiering_manager()->MarkForMaglevOptimization(*function);
+      }
     }
     return ReadOnlyRoots(isolate).undefined_value();
   }
