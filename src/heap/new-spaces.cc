@@ -460,11 +460,11 @@ SemiSpaceNewSpace::SemiSpaceNewSpace(Heap* heap,
 void SemiSpaceNewSpace::Grow() {
   heap()->safepoint()->AssertActive();
   // Double the semispace size but only up to maximum capacity.
-  DCHECK(TotalCapacity() < MaximumCapacity());
+  DCHECK_LE(TotalCapacity(), MaximumCapacity());
   size_t new_capacity = std::min(
       MaximumCapacity(),
       static_cast<size_t>(v8_flags.semi_space_growth_factor) * TotalCapacity());
-  if (to_space_.GrowTo(new_capacity)) {
+  if (new_capacity > TotalCapacity() && to_space_.GrowTo(new_capacity)) {
     // Only grow from space if we managed to grow to-space.
     if (!from_space_.GrowTo(new_capacity)) {
       // If we managed to grow to-space but couldn't grow from-space,
@@ -914,7 +914,7 @@ PageMetadata* PagedSpaceForNewSpace::InitializePage(
 void PagedSpaceForNewSpace::Grow() {
   heap()->safepoint()->AssertActive();
   // Double the space size but only up to maximum capacity.
-  DCHECK(TotalCapacity() < MaximumCapacity());
+  DCHECK_LE(TotalCapacity(), MaximumCapacity());
   target_capacity_ =
       std::min(MaximumCapacity(),
                RoundUp(static_cast<size_t>(v8_flags.semi_space_growth_factor) *
