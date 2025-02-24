@@ -87,6 +87,24 @@
       "parentUuid": "b98a6f19_d5f36431",
       "revId": "0eacbab0935b03d0304044c95d532fb641a40b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0063d427_465303a1",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6210,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-02-24T16:50:52Z",
+      "side": 1,
+      "message": "Added implementation for AssertSignExtended and added calls to it into mulOverflow32",
+      "parentUuid": "589b9906_51cdb5e2",
+      "revId": "0eacbab0935b03d0304044c95d532fb641a40b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
