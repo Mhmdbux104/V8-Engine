@@ -51,6 +51,24 @@
       ],
       "revId": "0eacbab0935b03d0304044c95d532fb641a40b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98a6f19_d5f36431",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6210,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-02-24T12:17:59Z",
+      "side": 1,
+      "message": "hello, not sure that is correct here. the value in register (rs1/rs2) is supposed to be sign extended here. e.g. we previously unpacked smi with SRAI which shifts right with sign extension",
+      "parentUuid": "996b5278_7aafc977",
+      "revId": "0eacbab0935b03d0304044c95d532fb641a40b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
