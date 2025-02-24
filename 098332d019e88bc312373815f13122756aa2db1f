@@ -56,6 +56,30 @@
       },
       "revId": "098332d019e88bc312373815f13122756aa2db1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43a281a_d677211c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3838,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-24T10:32:10Z",
+      "side": 1,
+      "message": "Leszek had an idea that we should exclude undetectable receivers from the Receiver / ReceiverOrNullOrUndefined feedback types. I tried it out, but it wasn\u0027t any less annoying, since then the check \"is this a receiver\" needs to check for undetectables.",
+      "parentUuid": "669ab5fe_eaf19e97",
+      "range": {
+        "startLine": 3837,
+        "startChar": 0,
+        "endLine": 3838,
+        "endChar": 31
+      },
+      "revId": "098332d019e88bc312373815f13122756aa2db1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
