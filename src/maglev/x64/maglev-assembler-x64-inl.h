@@ -542,6 +542,10 @@ inline void MaglevAssembler::IncrementInt32(Register reg) { incl(reg); }
 
 inline void MaglevAssembler::DecrementInt32(Register reg) { decl(reg); }
 
+inline void MaglevAssembler::AddInt32(Register reg, Register other) {
+  addl(reg, other);
+}
+
 inline void MaglevAssembler::AddInt32(Register reg, int amount) {
   addl(reg, Immediate(amount));
 }

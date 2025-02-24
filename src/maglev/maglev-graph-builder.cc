@@ -4510,6 +4510,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kToBoolean:
     case Opcode::kToBooleanLogicalNot:
     case Opcode::kIntPtrToBoolean:
+    case Opcode::kBuiltinStringPrototypeStartsWith:
       return NodeType::kBoolean;
       // Not value nodes:
 #define GENERATE_CASE(Name) case Opcode::k##Name:
@@ -9079,6 +9080,35 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeIterator(
   // next side effect clear it.
   ClearCurrentAllocationBlock();
   return allocation;
+}
+
+MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeStartsWith(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (!CanSpeculateCall()) return {};
+  ValueNode* receiver = GetValueOrUndefined(args.receiver());
+  if (args.count() == 0) {
+    // "string".startsWith() == false
+    return GetBooleanConstant(false);
+  }
+  ValueNode* prefix = args[0];
+  ValueNode* start;
+  if (args.count() == 1) {
+    start = GetInt32Constant(0);
+  } else {
+    start = GetInt32ElementIndex(args[1]);
+  }
+  // Any other arguments are ignored.
+  // FIXME: constant folding here
+
+  // Ensure that {receiver} and {prefix} are actually Strings.
+  BuildCheckString(receiver);
+  BuildCheckString(prefix);
+  ValueNode* receiver_length = BuildLoadStringLength(receiver);
+  RETURN_IF_ABORT(TryBuildCheckInt32Condition(
+      start, receiver_length, AssertCondition::kUnsignedLessThan,
+      DeoptimizeReason::kOutOfBounds));
+  return AddNewNode<BuiltinStringPrototypeStartsWith>(
+      {receiver, prefix, start});
 }
 
 #ifdef V8_INTL_SUPPORT

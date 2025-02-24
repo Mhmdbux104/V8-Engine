@@ -5146,6 +5146,89 @@ void BuiltinStringPrototypeCharCodeOrCodePointAt::GenerateCode(
   __ bind(*done);
 }
 
+int BuiltinStringPrototypeStartsWith::MaxCallStackArgs() const {
+  // FIXME: does this end up calling some runtime functions?
+  DCHECK_EQ(Runtime::FunctionForId(Runtime::kStringCharCodeAt)->nargs, 2);
+  return 2;
+}
+
+void BuiltinStringPrototypeStartsWith::
+    SetValueLocationConstraints() {
+  UseRegister(string_input());
+  UseRegister(prefix_input());
+  UseRegister(index_input());
+  DefineAsRegister(this);
+  set_temporaries_needed(7);
+}
+
+// FIXME: tests: two byte strings, all different kinds of strings...
+// FIXME: lone surrogates? or not?
+void BuiltinStringPrototypeStartsWith::GenerateCode(
+    MaglevAssembler* masm, const ProcessingState& state) {
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register string = ToRegister(string_input());
+  Register prefix = ToRegister(prefix_input());
+  Register index = ToRegister(index_input());
+
+  Register string_length = temps.Acquire();
+  Register prefix_length = temps.Acquire();
+  Register string_char = temps.Acquire();
+  Register prefix_char = temps.Acquire();
+  Register current_index = temps.Acquire();
+
+  Register string_param = temps.Acquire();
+  Register index_param = temps.Acquire();
+
+  Label done, return_false;
+  RegisterSnapshot save_registers = register_snapshot();
+  // FIXME: need to set some registers there probably?
+
+  __ StringLength(string_length, string);
+  __ StringLength(prefix_length, prefix);
+
+  // If offset + prefix length > string length, the string surely doesn't start with the prefix.
+  __ Move(current_index, prefix_length);
+  __ AddInt32(current_index, index);
+
+  __ CompareInt32AndJumpIf(current_index, string_length, kGreaterThan, &return_false);
+
+  Label loop;
+  Register scratch = string_length;  // string_length not needed any more.
+
+  __ Move(current_index, 0);
+
+  __ bind(&loop);
+  Label got_char1;
+  __ Move(string_param, string);
+  __ Move(index_param, current_index);
+  __ AddInt32(index_param, index);
+  __ StringCharCodeOrCodePointAt(
+      BuiltinStringPrototypeCharCodeOrCodePointAt::kCharCodeAt, save_registers,
+      string_char, string_param, index_param, scratch, Register::no_reg(),
+      &got_char1);
+  __ bind(&got_char1);
+  __ Move(string_param, prefix);
+  __ Move(index_param, current_index);
+  Label got_char2;
+  __ StringCharCodeOrCodePointAt(
+      BuiltinStringPrototypeCharCodeOrCodePointAt::kCharCodeAt, save_registers,
+      prefix_char, string_param, index_param, scratch, Register::no_reg(),
+      &got_char2);
+  __ bind(&got_char2);
+
+  __ CompareInt32AndJumpIf(string_char, prefix_char, kNotEqual, &return_false);
+
+  __ IncrementInt32(current_index);
+  __ CompareInt32AndJumpIf(current_index, prefix_length, kLessThan, &loop);
+
+  __ LoadRoot(ToRegister(result()), RootIndex::kTrueValue);
+
+  __ bind(&return_false);
+  __ LoadRoot(ToRegister(result()), RootIndex::kFalseValue);
+
+  __ bind(&done);
+}
+
 void StringLength::SetValueLocationConstraints() {
   UseRegister(object_input());
   DefineAsRegister(this);
