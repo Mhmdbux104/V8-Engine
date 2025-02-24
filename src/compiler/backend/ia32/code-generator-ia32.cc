@@ -32,7 +32,7 @@ namespace compiler {
 
 #define __ masm()->
 
-#define kScratchDoubleReg xmm0
+#define kScratchDoubleReg xmm7
 
 // Adds IA-32 specific methods for decoding operands.
 class IA32OperandConverter : public InstructionOperandConverter {
