@@ -6,6 +6,7 @@
 #define V8_COMPILER_BACKEND_INSTRUCTION_SELECTOR_IMPL_H_
 
 #include "src/codegen/macro-assembler.h"
+#include "src/codegen/reglist.h"
 #include "src/compiler/backend/instruction-selector.h"
 #include "src/compiler/backend/instruction.h"
 #include "src/compiler/common-operator.h"
