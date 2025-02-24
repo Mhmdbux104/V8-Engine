@@ -16,6 +16,23 @@
       "message": "Not sure if this is the expected behavior though.",
       "revId": "a16367530113c98b924529cb0c26b0c96879ebb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0700f7b_92616e96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-24T18:53:17Z",
+      "side": 1,
+      "message": "lgtm. That GetMethod AO checking for both null and undefined is a source of many gotchas... wonder if we should have something for it in C++.",
+      "revId": "a16367530113c98b924529cb0c26b0c96879ebb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
