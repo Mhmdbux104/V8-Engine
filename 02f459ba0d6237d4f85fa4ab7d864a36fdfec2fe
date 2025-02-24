@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23261a9a_fda540a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-24T14:57:36Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "02f459ba0d6237d4f85fa4ab7d864a36fdfec2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8451183_2ee35513",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-24T14:57:36Z",
+      "side": 1,
+      "message": "`StartShrinking` for MinorMS is essentially doing the same computation. Can you merge that somehow as well?",
+      "range": {
+        "startLine": 3879,
+        "startChar": 11,
+        "endLine": 3879,
+        "endChar": 23
+      },
+      "revId": "02f459ba0d6237d4f85fa4ab7d864a36fdfec2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
