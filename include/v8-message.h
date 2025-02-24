@@ -185,7 +185,11 @@ class V8_EXPORT Message {
   bool IsSharedCrossOrigin() const;
   bool IsOpaque() const;
 
+  using PrintCurrentStackTraceCallback = bool (*)(const char* script_name);
+
   static void PrintCurrentStackTrace(Isolate* isolate, std::ostream& out);
+  static void PrintCurrentStackTrace(Isolate* isolate, std::ostream& out,
+                                     PrintCurrentStackTraceCallback callback);
 
   static const int kNoLineNumberInfo = 0;
   static const int kNoColumnInfo = 0;

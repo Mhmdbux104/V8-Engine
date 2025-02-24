@@ -2868,6 +2868,35 @@ void Isolate::PrintCurrentStackTrace(std::ostream& out) {
   stack_trace->PrintOn(out);
 }
 
+void Isolate::PrintCurrentStackTrace(std::ostream& out,
+                                     PrintCurrentStackTraceCallback callback) {
+  DirectHandle<FixedArray> frames = CaptureSimpleStackTrace(
+      this, FixedArray::kMaxLength, SKIP_NONE, factory()->undefined_value());
+
+  IncrementalStringBuilder builder(this);
+  for (int i = 0; i < frames->length(); ++i) {
+    DirectHandle<CallSiteInfo> frame(Cast<CallSiteInfo>(frames->get(i)), this);
+
+    // Get the script name or source URL.
+    Tagged<Object> script_name_obj = frame->GetScriptNameOrSourceURL();
+    DirectHandle<String> script_name_string =
+        Handle<String>(Cast<String>(script_name_obj), this);
+    auto cstr = script_name_string->ToCString();
+    const char* script_name = cstr.get();
+
+    if (callback && callback(script_name)) {
+      builder.AppendString("<redacted>");
+    } else {
+      SerializeCallSiteInfo(this, frame, &builder);
+    }
+
+    if (i != frames->length() - 1) builder.AppendCharacter('\n');
+  }
+
+  DirectHandle<String> stack_trace = builder.Finish().ToHandleChecked();
+  stack_trace->PrintOn(out);
+}
+
 bool Isolate::ComputeLocation(MessageLocation* target) {
   DebuggableStackFrameIterator it(this);
   if (it.done()) return false;
