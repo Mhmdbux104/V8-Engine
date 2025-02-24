@@ -16,6 +16,24 @@
       "message": "Hi Milad. Please review when you have a chance. The patch affects z/OS only.",
       "revId": "588518b9c10c06b15e771bfa8edc42c5bec581fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4346504_900e884d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-02-24T11:58:27Z",
+      "side": 1,
+      "message": "LGTM, thank you.",
+      "parentUuid": "39a9ba8a_ca90601b",
+      "revId": "588518b9c10c06b15e771bfa8edc42c5bec581fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
