@@ -148,7 +148,8 @@ class ExceptionHandlerInfo;
 
 #define INLINE_BUILTIN_NODE_LIST(V) \
   V(BuiltinStringFromCharCode)      \
-  V(BuiltinStringPrototypeCharCodeOrCodePointAt)
+  V(BuiltinStringPrototypeCharCodeOrCodePointAt) \
+  V(BuiltinStringPrototypeStartsWith)
 
 #define TURBOLEV_VALUE_NODE_LIST(V) \
   V(MapPrototypeGet)                \
@@ -1809,11 +1810,11 @@ class NodeBase : public ZoneObject {
   static_assert(OpcodeField::is_valid(kLastOpcode));
   using OpPropertiesField =
       OpcodeField::Next<OpProperties, OpProperties::kSize>;
-  using NumTemporariesNeededField = OpPropertiesField::Next<uint8_t, 2>;
+  using NumTemporariesNeededField = OpPropertiesField::Next<uint8_t, 3>;
   using NumDoubleTemporariesNeededField =
       NumTemporariesNeededField::Next<uint8_t, 1>;
-  using InputCountField = NumDoubleTemporariesNeededField::Next<size_t, 17>;
-  static_assert(InputCountField::kShift == 32);
+  using InputCountField = NumDoubleTemporariesNeededField::Next<size_t, 16>;
+  static_assert(InputCountField::kShift == 33);
 
  protected:
   // Reserved for intermediate superclasses such as ValueNode.
@@ -7213,6 +7214,36 @@ class BuiltinStringPrototypeCharCodeOrCodePointAt
 
  private:
   Mode mode_;
+};
+
+class BuiltinStringPrototypeStartsWith
+    : public FixedInputValueNodeT<3,
+                                  BuiltinStringPrototypeStartsWith> {
+  using Base =
+      FixedInputValueNodeT<3, BuiltinStringPrototypeStartsWith>;
+
+ public:
+  explicit BuiltinStringPrototypeStartsWith(uint64_t bitfield)
+      : Base(bitfield) {}
+
+  // FIXME: double check
+  static constexpr OpProperties kProperties =
+      OpProperties::CanAllocate() | OpProperties::CanRead() |
+      OpProperties::DeferredCall() | OpProperties::TaggedValue();
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kTagged, ValueRepresentation::kInt32};
+
+  static constexpr int kStringIndex = 0;
+  static constexpr int kPrefixIndex = 1;
+  static constexpr int kIndexIndex = 2;
+  Input& string_input() { return input(kStringIndex); }
+  Input& prefix_input() { return input(kPrefixIndex); }
+  Input& index_input() { return input(kIndexIndex); }
+
+  int MaxCallStackArgs() const;
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class MapPrototypeGet : public FixedInputValueNodeT<2, MapPrototypeGet> {
