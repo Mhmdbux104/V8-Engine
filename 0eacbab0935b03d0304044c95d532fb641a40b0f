@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea1ca60_c8912cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-24T08:39:12Z",
+      "side": 1,
+      "message": "LGTM % adding the asserts.",
+      "revId": "0eacbab0935b03d0304044c95d532fb641a40b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996b5278_7aafc977",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6210,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-24T08:39:12Z",
+      "side": 1,
+      "message": "Add\n```\nAssertZeroExtended(rs1);\nAssertZeroExtended(rs2);\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "285d4a61_59cad71f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/codegen/riscv/macro-assembler-riscv.cc",
+              "range": {
+                "startLine": 6211,
+                "startChar": 0,
+                "endLine": 6211,
+                "endChar": 0
+              },
+              "replacement": "    AssertZeroExtended(rs1);\n    AssertZeroExtended(rs2);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0eacbab0935b03d0304044c95d532fb641a40b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
