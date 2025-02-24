@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "593f1778_917929b5",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-24T20:32:13Z",
+      "side": 1,
+      "message": "Good idea. Replaced them.",
+      "parentUuid": "45178c18_b8d6837f",
+      "range": {
+        "startLine": 1313,
+        "startChar": 2,
+        "endLine": 1313,
+        "endChar": 9
+      },
+      "revId": "59c5e149b5dd25026a16953282396315b44dadbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "569abf5f_61dcbee5",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "927cb364_2d1f93bb",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4676,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-24T20:32:13Z",
+      "side": 1,
+      "message": "Indeed. Fixed.",
+      "parentUuid": "569abf5f_61dcbee5",
+      "range": {
+        "startLine": 4676,
+        "startChar": 10,
+        "endLine": 4676,
+        "endChar": 26
+      },
+      "revId": "59c5e149b5dd25026a16953282396315b44dadbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d99aafff_2e4f577e",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-02-24T18:24:50Z",
       "side": 1,
       "message": "I think multiple views above have a reason to exist even after removing the TF graph, some of them however (like this one) only seem to wrap the turboshaft operation now. Should we remove them (in a follow-up)?",
+      "range": {
+        "startLine": 455,
+        "startChar": 8,
+        "endLine": 455,
+        "endChar": 21
+      },
+      "revId": "59c5e149b5dd25026a16953282396315b44dadbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a837427f_d4c7ceeb",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-24T20:32:13Z",
+      "side": 1,
+      "message": "Yes. I\u0027m planning to inline everything from `TurboshaftAdapter` into the selectors incrementally. Some parts/view could be useful to keep to wrap some shared logic, that would probably go somewhere into the shared parts.",
+      "parentUuid": "d99aafff_2e4f577e",
       "range": {
         "startLine": 455,
         "startChar": 8,
