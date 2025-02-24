@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1509c696_0d100899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-24T21:30:42Z",
+      "side": 1,
+      "message": "Rezvan, PTAL. Discovered this while debugging something else. The cause of this bug is that at the start of re-throw path of finally blocks, the pending message is cleared: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/bytecode-generator.cc;l\u003d2805;drc\u003d05401be858fce13f572977457ff78cea16418569\n\nIf you follow the definitions in the above link, eventually you\u0027ll find a place where the `SetPendingMessage` bytecode is emitted, which returns the current pending message then clears it on the isolate.",
+      "revId": "941f8069374f595db54b347c941f7d0956ea90de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
