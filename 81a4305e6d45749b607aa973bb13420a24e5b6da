@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4afdfe2_7b48b5d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-02-24T09:40:37Z",
+      "side": 1,
+      "message": "Hi Igor, I updated the CL, which implement the dispatch to ISX builtin by modifing the builtin id for general builtin, PTAL, thanks!",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

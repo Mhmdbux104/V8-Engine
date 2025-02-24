@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac1ff6db_fec3b51d",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-02-24T09:40:37Z",
+      "side": 1,
+      "message": "Why I add `ISX_MACRO` here is that I would like to automatically generate a list for ISX builtins, like this [code snipet](https://chromium-review.googlesource.com/c/v8/v8/+/5922604/39/src/builtins/builtins.h#77), otherwise we may have to copy the ISX builtin name for another place if we add multiple ISX builtin in the future..\n\nFor maintatibility, we just need to add one `ISX_MACRO` for all kinds of builtins(like `TFH` and `TFC`), so I guess it\u0027s acceptable, right?",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "ecf6d343cbf11de32dd0b1cdb0793b2feec276b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5490d8ad_685e0901",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 5756,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-02-24T09:40:37Z",
+      "side": 1,
+      "message": "There is a check failed for deserialization, because we may modify the snapshot when we modifing the builtin id, hence I suspose we could store two hashes for snapshot, one for general, and one for ISX, WDYT?",
+      "range": {
+        "startLine": 5756,
+        "startChar": 5,
+        "endLine": 5756,
+        "endChar": 9
+      },
+      "revId": "ecf6d343cbf11de32dd0b1cdb0793b2feec276b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
