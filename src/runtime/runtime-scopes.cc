@@ -308,6 +308,8 @@ RUNTIME_FUNCTION(Runtime_DisposeDisposableStack) {
   Handle<Object> continuation_error = args.at<Object>(2);
   DirectHandle<Smi> has_await_using = args.at<Smi>(3);
 
+  disposable_stack->set_state(DisposableStackState::kDisposed);
+
   DirectHandle<Object> result;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result,
