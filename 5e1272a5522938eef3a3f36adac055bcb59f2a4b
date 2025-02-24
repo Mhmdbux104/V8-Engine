@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c978d40_d2a51d0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-02-24T14:44:13Z",
+      "side": 1,
+      "message": "Hi Marja,\n\nA number of tests allocate `8589934592` byte of memory (~ 8 Gb). I just wanted to confirm if it\u0027s normal for them to fail with `RangeError: Array buffer allocation failed` if the system doesn\u0027t have that much ram? and if so should they just be skipped?",
+      "revId": "5e1272a5522938eef3a3f36adac055bcb59f2a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
