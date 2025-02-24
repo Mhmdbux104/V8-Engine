@@ -4,6 +4,7 @@
 
 #include "src/heap/heap.h"
 
+#include <algorithm>
 #include <atomic>
 #include <cinttypes>
 #include <iomanip>
@@ -3834,11 +3835,40 @@ Heap::ResizeNewSpaceMode Heap::ShouldResizeNewSpace() {
   return should_grow ? ResizeNewSpaceMode::kGrow : ResizeNewSpaceMode::kShrink;
 }
 
+void Heap::AdjustNewSpaceSize() {
+  const ResizeNewSpaceMode mode = ShouldResizeNewSpace();
+  AdjustNewSpaceSizeForMode(mode);
+}
+
+void Heap::AdjustNewSpaceSizeForMode(ResizeNewSpaceMode mode) {
+  switch (mode) {
+    case ResizeNewSpaceMode::kShrink:
+      ReduceNewSpaceSize();
+      break;
+    case ResizeNewSpaceMode::kGrow:
+      ExpandNewSpaceSize();
+      break;
+    case ResizeNewSpaceMode::kNone:
+      break;
+  }
+}
+
+void Heap::ExpandNewSpaceSizeForTesting() { ExpandNewSpaceSize(); }
+
 void Heap::ExpandNewSpaceSize() {
   // Grow the size of new space if there is room to grow, and enough data
   // has survived scavenge since the last expansion.
-  new_space_->Grow();
-  new_lo_space()->SetCapacity(new_space()->TotalCapacity());
+  const size_t suggested_capacity =
+      static_cast<size_t>(v8_flags.semi_space_growth_factor) *
+      new_space_->TotalCapacity();
+  const size_t chosen_capacity =
+      std::min(suggested_capacity, new_space_->MaximumCapacity());
+  DCHECK(IsAligned(chosen_capacity, PageMetadata::kPageSize));
+
+  if (chosen_capacity > new_space_->TotalCapacity()) {
+    new_space_->Grow(chosen_capacity);
+    new_lo_space()->SetCapacity(new_space()->TotalCapacity());
+  }
 }
 
 void Heap::ReduceNewSpaceSize() {
