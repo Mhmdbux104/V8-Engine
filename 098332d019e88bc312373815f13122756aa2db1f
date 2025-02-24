@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b64f0d2_db8fe4af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-24T08:52:03Z",
+      "side": 1,
+      "message": "Nice! src/maglev LGTM!",
+      "revId": "098332d019e88bc312373815f13122756aa2db1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "669ab5fe_eaf19e97",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3838,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-24T08:52:03Z",
+      "side": 1,
+      "message": "That\u0027s so annoying that we need to do this! 😞",
+      "range": {
+        "startLine": 3837,
+        "startChar": 0,
+        "endLine": 3838,
+        "endChar": 31
+      },
+      "revId": "098332d019e88bc312373815f13122756aa2db1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
