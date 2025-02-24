@@ -79,7 +79,8 @@ class JSDisposableStackBase
       Isolate* isolate, DirectHandle<JSAny> value, DisposeMethodHint hint);
   static MaybeDirectHandle<Object> DisposeResources(
       Isolate* isolate, DirectHandle<JSDisposableStackBase> disposable_stack,
-      MaybeHandle<Object> maybe_continuation_error,
+      std::optional<std::pair<Handle<Object>, Handle<Object>>>
+          maybe_continuation_error_and_message,
       DisposableStackResourcesType resources_type);
   static MaybeDirectHandle<JSReceiver> ResolveAPromiseWithValueAndReturnIt(
       Isolate* isolate, DirectHandle<Object> value);

@@ -46,7 +46,8 @@ namespace internal {
 // https://arai-a.github.io/ecma262-compare/?pr=3000&id=sec-disposeresources
 MaybeDirectHandle<Object> JSDisposableStackBase::DisposeResources(
     Isolate* isolate, DirectHandle<JSDisposableStackBase> disposable_stack,
-    MaybeHandle<Object> maybe_continuation_error,
+    std::optional<std::pair<Handle<Object>, Handle<Object>>>
+        maybe_error_and_message,
     DisposableStackResourcesType resources_type) {
   DCHECK(!IsUndefined(disposable_stack->stack()));
 
@@ -59,11 +60,10 @@ MaybeDirectHandle<Object> JSDisposableStackBase::DisposeResources(
   int length = disposable_stack->length();
 
   MaybeDirectHandle<Object> result;
-  Handle<Object> continuation_error;
 
-  if (maybe_continuation_error.ToHandle(&continuation_error)) {
-    disposable_stack->set_error(*continuation_error);
-    disposable_stack->set_error_message(isolate->pending_message());
+  if (maybe_error_and_message) {
+    disposable_stack->set_error(*maybe_error_and_message->first);
+    disposable_stack->set_error_message(*maybe_error_and_message->second);
   }
 
   // 3. For each element resource of
@@ -189,8 +189,8 @@ MaybeDirectHandle<Object> JSDisposableStackBase::DisposeResources(
       *(isolate->factory()->uninitialized_value()));
 
   // 7. Return ? completion.
-  if (!IsUninitialized(*existing_error_handle) &&
-      !(existing_error_handle.equals(continuation_error))) {
+  if (!IsUninitialized(*existing_error_handle) && maybe_error_and_message &&
+      !(existing_error_handle.equals(maybe_error_and_message->first))) {
     if (disposable_stack->suppressed_error_created() == true) {
       // Created SuppressedError is intentionally suppressed here for debug.
       SuppressDebug while_processing(isolate->debug());
@@ -230,9 +230,8 @@ Maybe<bool> JSAsyncDisposableStack::NextDisposeAsyncIteration(
     // 6. Let result be
     //   DisposeResources(asyncDisposableStack.[[DisposeCapability]],
     //   NormalCompletion(undefined)).
-    result =
-        DisposeResources(isolate, async_disposable_stack, MaybeHandle<Object>(),
-                         DisposableStackResourcesType::kAtLeastOneAsync);
+    result = DisposeResources(isolate, async_disposable_stack, std::nullopt,
+                              DisposableStackResourcesType::kAtLeastOneAsync);
 
     DirectHandle<Object> result_handle;
 
