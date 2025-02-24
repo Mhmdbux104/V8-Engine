@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e451028a_ffe7baf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-24T14:34:22Z",
+      "side": 1,
+      "message": "I played around with heuristics and the following seems to work well:\n- Bound tasks by 3\n- Require ~2K nodes (~256 nodes per block; 8 blocks) per task.",
+      "revId": "9ef72fa763cb4aba51736281dd35e9620e4a3011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
