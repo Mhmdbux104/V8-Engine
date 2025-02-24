@@ -290,6 +290,18 @@ class ArrayType : public ArrayTypeBase {
 
   ValueType element_type() const { return rep_; }
 
+  // Only for the ModuleDecoder.
+  void set_element_type(ValueType updated_type) {
+    // Setting the {shared} and {ref_type_kind} bits to their correct
+    // value is OK, anything else is not.
+    static constexpr uint32_t kMask =
+        ~uint32_t{0} & (~value_type_impl::IsSharedField::kMask) &
+        (~value_type_impl::RefTypeKindField::kMask);
+    DCHECK_EQ(rep_.raw_bit_field() & kMask,
+              updated_type.raw_bit_field() & kMask);
+    rep_ = updated_type;
+  }
+
  private:
   ValueType rep_;
 };
@@ -326,6 +338,7 @@ class ContType : public ZoneObject {
   ModuleTypeIndex contfun_typeindex() const { return index_; }
 
  private:
+  // TODO(jkummerow): Consider storing a HeapType instead.
   ModuleTypeIndex index_;
 };
 
