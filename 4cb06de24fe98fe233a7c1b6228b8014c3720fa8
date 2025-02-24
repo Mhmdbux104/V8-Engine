@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47aa6782_d156e90c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-24T23:46:34Z",
+      "side": 1,
+      "message": "The test should not throw. In spec, when `.dispose` is called on a disposed stack, it should return undefined.",
+      "revId": "4cb06de24fe98fe233a7c1b6228b8014c3720fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
