@@ -150,6 +150,24 @@
       "parentUuid": "aff20c3a_85caefdd",
       "revId": "24a4a1df3cc7a51e03784235f26355ecc3b3f02d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518a049b_f78cd490",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-24T19:04:46Z",
+      "side": 1,
+      "message": "I\u0027m saying this CL _is_ the fix.",
+      "parentUuid": "ef7417a1_592cadec",
+      "revId": "24a4a1df3cc7a51e03784235f26355ecc3b3f02d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
