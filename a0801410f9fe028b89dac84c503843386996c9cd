@@ -16,6 +16,40 @@
       "message": "PTAL. This is the CL for disposing the stack before starting the disposal loop.",
       "revId": "a0801410f9fe028b89dac84c503843386996c9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c12f2e6_ee1b284f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-24T23:41:40Z",
+      "side": 1,
+      "message": "lgtm, but please add a test for the reentrancy.",
+      "revId": "a0801410f9fe028b89dac84c503843386996c9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463071c4_566beb2a",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-24T23:41:40Z",
+      "side": 1,
+      "message": "This line is now redundant and should be removed.",
+      "revId": "a0801410f9fe028b89dac84c503843386996c9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
