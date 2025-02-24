@@ -1357,7 +1357,9 @@ class DeoptFrame {
 
   struct InterpretedFrameData {
     const MaglevCompilationUnit& unit;
-    const CompactInterpreterFrameState* frame_state;
+    // TODO: I hope it's fine to remove the "const" from here. Otherwise, we can
+    // just re-create the whole thing, but it feels wasteful.
+    CompactInterpreterFrameState* frame_state;
     ValueNode* closure;
     const BytecodeOffset bytecode_position;
     const SourcePosition source_position;
@@ -1427,7 +1429,7 @@ class DeoptFrame {
 class InterpretedDeoptFrame : public DeoptFrame {
  public:
   InterpretedDeoptFrame(const MaglevCompilationUnit& unit,
-                        const CompactInterpreterFrameState* frame_state,
+                        CompactInterpreterFrameState* frame_state,
                         ValueNode* closure, BytecodeOffset bytecode_position,
                         SourcePosition source_position, DeoptFrame* parent)
       : DeoptFrame(InterpretedFrameData{unit, frame_state, closure,
@@ -1436,6 +1438,9 @@ class InterpretedDeoptFrame : public DeoptFrame {
 
   const MaglevCompilationUnit& unit() const { return data().unit; }
   const CompactInterpreterFrameState* frame_state() const {
+    return data().frame_state;
+  }
+  CompactInterpreterFrameState* mutable_frame_state() {
     return data().frame_state;
   }
   ValueNode*& closure() { return data().closure; }

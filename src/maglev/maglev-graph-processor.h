@@ -61,20 +61,26 @@ enum class ProcessResult {
                // Should not be used when processing Constants.
   kSkipBlock,  // Stop processing this block and skip the remaining nodes (no
                // MultiProcessor support).
+  kRevisitLoop,  // This should only be used for JumpLoop nodes and means that
+                 // the graph processor should start again from the loop header.
 };
 
 class ProcessingState {
  public:
-  explicit ProcessingState(BlockConstIterator block_it,
+  explicit ProcessingState(Graph* graph, int current_block_index_,
                            NodeIterator* node_it = nullptr)
-      : block_it_(block_it), node_it_(node_it) {}
+      : graph_(graph),
+        current_block_index_(current_block_index_),
+        node_it_(node_it) {}
 
   // Disallow copies, since the underlying frame states stay mutable.
   ProcessingState(const ProcessingState&) = delete;
   ProcessingState& operator=(const ProcessingState&) = delete;
 
-  BasicBlock* block() const { return *block_it_; }
-  BasicBlock* next_block() const { return *(block_it_ + 1); }
+  BasicBlock* block() const { return graph_->blocks()[current_block_index_]; }
+  BasicBlock* next_block() const {
+    return graph_->blocks()[current_block_index_ + 1];
+  }
 
   NodeIterator* node_it() const {
     DCHECK_NOT_NULL(node_it_);
@@ -82,7 +88,8 @@ class ProcessingState {
   }
 
  private:
-  BlockConstIterator block_it_;
+  Graph* graph_;
+  int current_block_index_;
   NodeIterator* node_it_;
 };
 
@@ -107,11 +114,13 @@ class GraphProcessor {
             ++it;
             break;
           case ProcessResult::kRemove:
+            // TODO: update uses?
             it = map.erase(it);
             break;
           case ProcessResult::kHoist:
           case ProcessResult::kAbort:
           case ProcessResult::kSkipBlock:
+          case ProcessResult::kRevisitLoop:
             UNREACHABLE();
         }
       }
@@ -126,8 +135,9 @@ class GraphProcessor {
     process_constants(graph->external_references());
     process_constants(graph->trusted_constants());
 
-    for (block_it_ = graph->begin(); block_it_ != graph->end(); ++block_it_) {
-      BasicBlock* block = *block_it_;
+    for (current_block_index_ = 0; current_block_index_ < graph->num_blocks();
+         current_block_index_++) {
+      BasicBlock* block = graph->blocks()[current_block_index_];
 
       BlockProcessResult preprocess_result =
           node_processor_.PreProcessBasicBlock(block);
@@ -149,6 +159,7 @@ class GraphProcessor {
               ++it;
               break;
             case ProcessResult::kRemove:
+              // TODO: remove uses
               it = phis.RemoveAt(it);
               break;
             case ProcessResult::kAbort:
@@ -156,6 +167,7 @@ class GraphProcessor {
             case ProcessResult::kSkipBlock:
               goto skip_block;
             case ProcessResult::kHoist:
+            case ProcessResult::kRevisitLoop:
               UNREACHABLE();
           }
         }
@@ -171,7 +183,11 @@ class GraphProcessor {
           [[likely]] case ProcessResult::kContinue:
             ++node_it_;
             break;
-          case ProcessResult::kRemove:
+          case ProcessResult::kRemove: {
+            for (auto input : *node) {
+              input.node()->remove_use();
+            }
+          }
             node_it_ = block->nodes().RemoveAt(node_it_);
             break;
           case ProcessResult::kHoist: {
@@ -187,6 +203,7 @@ class GraphProcessor {
             break;
           }
           case ProcessResult::kAbort:
+          case ProcessResult::kRevisitLoop:
             return;
           case ProcessResult::kSkipBlock:
             goto skip_block;
@@ -202,6 +219,11 @@ class GraphProcessor {
             break;
           case ProcessResult::kAbort:
             return;
+          case ProcessResult::kRevisitLoop: {
+            JumpLoop* jump = block->control_node()->Cast<JumpLoop>();
+            current_block_index_ = graph->block_id(jump->target()) - 1;
+            break;
+          }
           case ProcessResult::kRemove:
           case ProcessResult::kHoist:
             UNREACHABLE();
@@ -219,7 +241,7 @@ class GraphProcessor {
 
  private:
   ProcessingState GetCurrentState() {
-    return ProcessingState(block_it_, &node_it_);
+    return ProcessingState(graph_, current_block_index_, &node_it_);
   }
 
   ProcessResult ProcessNodeBase(NodeBase* node, const ProcessingState& state) {
@@ -242,7 +264,7 @@ class GraphProcessor {
 
   NodeProcessor node_processor_;
   Graph* graph_;
-  BlockConstIterator block_it_;
+  int current_block_index_;
   NodeIterator node_it_;
 };
 
@@ -289,6 +311,7 @@ class NodeMultiProcessor<Processor, Processors...>
       case ProcessResult::kAbort:
       case ProcessResult::kRemove:
         return res;
+      case ProcessResult::kRevisitLoop:
       case ProcessResult::kHoist:
       case ProcessResult::kSkipBlock:
         // TODO(olivf): How to combine these with multiple processors depends on

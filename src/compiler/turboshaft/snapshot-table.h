@@ -106,6 +106,9 @@ class SnapshotTable {
    public:
     bool operator==(Snapshot other) const { return data_ == other.data_; }
 
+    // TODO: remove.
+    SnapshotData* data() { return data_; }
+
    private:
     friend SnapshotTable;
     friend MaybeSnapshot;

@@ -51,6 +51,7 @@
 #include "src/maglev/maglev-ir.h"
 #include "src/maglev/maglev-phi-representation-selector.h"
 #include "src/maglev/maglev-post-hoc-optimizations-processors.h"
+#include "src/maglev/turbolev-escape-analysis.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/js-array-buffer.h"
@@ -2556,6 +2557,10 @@ class GraphBuildingNodeProcessor {
 
   maglev::ProcessResult Process(maglev::AllocationBlock* node,
                                 const maglev::ProcessingState& state) {
+    if (!node->is_used()) {
+      // TODO: re-run DCE to remove this case.
+      return maglev::ProcessResult::kContinue;
+    }
     DCHECK(
         node->is_used());  // Should have been dead-code eliminated otherwise.
     int size = 0;
@@ -5009,8 +5014,14 @@ class GraphBuildingNodeProcessor {
   void AddDeoptInput(FrameStateData::Builder& builder,
                      const maglev::VirtualObject::List& virtual_objects,
                      const maglev::ValueNode* node) {
+    if (const maglev::VirtualObject* vobj =
+            node->TryCast<maglev::VirtualObject>()) {
+      AddVirtualObjectInput(builder, virtual_objects, vobj);
+      return;
+    }
     if (const maglev::InlinedAllocation* alloc =
             node->TryCast<maglev::InlinedAllocation>()) {
+      // TODO: remove
       DCHECK(alloc->HasBeenAnalysed());
       if (alloc->HasBeenElided()) {
         AddVirtualObjectInput(builder, virtual_objects,
@@ -5182,7 +5193,9 @@ class GraphBuildingNodeProcessor {
         builder.AddRestLength();
         break;
       case maglev::Opcode::kVirtualObject:
-        UNREACHABLE();
+        AddVirtualObjectInput(builder, virtual_objects,
+                              value->Cast<maglev::VirtualObject>());
+        break;
       default:
         AddDeoptInput(builder, virtual_objects, value);
         break;
@@ -5982,11 +5995,13 @@ class NodeProcessorBase : public GraphBuildingNodeProcessor {
     OpIndex end_index_before = graph_.EndIndex();
     maglev::ProcessResult result =
         GraphBuildingNodeProcessor::Process(node, state);
-    DCHECK_IMPLIES(result == maglev::ProcessResult::kContinue &&
-                       !GraphBuildingNodeProcessor::Asm()
-                            .generating_unreachable_operations() &&
-                       maglev::IsValueNode(node->opcode()),
-                   IsMapped(node));
+    // TODO: re-enable this DCHECK (it requires runnign DCE to remove unused
+    // AllocationBlock)
+    // DCHECK_IMPLIES(result == maglev::ProcessResult::kContinue &&
+    //                    !GraphBuildingNodeProcessor::Asm()
+    //                         .generating_unreachable_operations() &&
+    //                    maglev::IsValueNode(node->opcode()),
+    //                IsMapped(node));
 
     // Recording the SourcePositions of the OpIndex that were just created.
     SourcePosition source = labeller_->GetNodeProvenance(node).position;
@@ -6039,7 +6054,7 @@ void PrintMaglevGraph(PipelineData& data,
 void RunMaglevOptimizations(PipelineData* data,
                             maglev::MaglevCompilationInfo* compilation_info,
                             maglev::MaglevGraphBuilder& maglev_graph_builder,
-                            maglev::Graph* maglev_graph) {
+                            maglev::Graph* maglev_graph, Zone* temp_zone) {
   // Phi untagging.
   {
     maglev::GraphProcessor<maglev::MaglevPhiRepresentationSelector> processor(
@@ -6053,24 +6068,28 @@ void RunMaglevOptimizations(PipelineData* data,
   }
 
   // Escape analysis.
-  {
-    maglev::GraphMultiProcessor<maglev::AnyUseMarkingProcessor> processor;
-    processor.ProcessGraph(maglev_graph);
+  // {
+  //   maglev::GraphMultiProcessor<maglev::AnyUseMarkingProcessor> processor;
+  //   processor.ProcessGraph(maglev_graph);
+  // }
+  if (v8_flags.turbolev_escape_analysis) {
+    maglev::EscapeAnalysis::Run(maglev_graph, compilation_info, temp_zone);
   }
 
 #ifdef DEBUG
-  maglev::GraphProcessor<maglev::MaglevGraphVerifier> verifier(
-      compilation_info);
+  maglev::GraphProcessor<maglev::MaglevGraphVerifier,
+                         /* visit_identity_nodes */ true>
+      verifier(compilation_info);
   verifier.ProcessGraph(maglev_graph);
 #endif
 
   // Dead nodes elimination (which, amongst other things, cleans up the left
   // overs of escape analysis).
-  {
-    maglev::GraphMultiProcessor<maglev::DeadNodeSweepingProcessor> processor(
-        maglev::DeadNodeSweepingProcessor{compilation_info});
-    processor.ProcessGraph(maglev_graph);
-  }
+  // {
+  //   maglev::GraphMultiProcessor<maglev::DeadNodeSweepingProcessor> processor(
+  //       maglev::DeadNodeSweepingProcessor{compilation_info});
+  //   processor.ProcessGraph(maglev_graph);
+  // }
 
   if (V8_UNLIKELY(data->info()->trace_turbo_graph())) {
     PrintMaglevGraph(*data, compilation_info, maglev_graph,
@@ -6121,7 +6140,7 @@ std::optional<BailoutReason> MaglevGraphBuildingPhase::Run(PipelineData* data,
   }
 
   RunMaglevOptimizations(data, compilation_info.get(), maglev_graph_builder,
-                         maglev_graph);
+                         maglev_graph, temp_zone);
 
   // TODO(nicohartmann): Should we have source positions here?
   data->InitializeGraphComponent(nullptr);
