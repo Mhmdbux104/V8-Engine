@@ -16,6 +16,23 @@
       "message": "Thanks for the comments!",
       "revId": "766a54cd5fe7dcb1d2c29315658fa179dcf526d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d60cfe_cdb3052e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-24T16:48:36Z",
+      "side": 1,
+      "message": "PTAL. As discussed offline, let me know if you\u0027d prefer me to split up the CL.\n\nReviewers\u0027 guidance:\n- Start in value-type.h, then wasm-subtyping.cc. Those changes are the meat of the CL.\n- {function,module}-decoder: the tricky bit is that when we first parse type indices, we can\u0027t (generally) know yet what kind of type it is, so we have to create an incomplete HeapType/ValueType first and later `Populate()` it. That\u0027s admittedly not super beautiful, but seems difficult to avoid.\n- The majority of the remaining changes (in particular: in the test files) are pretty mechanical adaptations to the new API for constructing ValueTypes.",
+      "revId": "766a54cd5fe7dcb1d2c29315658fa179dcf526d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
