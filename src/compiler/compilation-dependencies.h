@@ -86,10 +86,10 @@ class V8_EXPORT CompilationDependencies : public ZoneObject {
   // {IsReadOnly()} flag of {cell}'s {PropertyDetails}.
   void DependOnGlobalProperty(PropertyCellRef cell);
 
-  // Record a property assumption in the script context slot.
-  bool DependOnScriptContextSlotProperty(
-      ContextRef script_context, size_t index,
-      ContextSidePropertyCell::Property property, JSHeapBroker* broker);
+  // Record assumptions about the context slot cell.
+  bool DependOnContextCellState(ContextCellRef context_cell,
+                                ContextSidePropertyCell::Property state,
+                                JSHeapBroker* broker);
 
   // Record the assumption that respective contexts do not have context
   // extension, if true.

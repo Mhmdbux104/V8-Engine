@@ -46,6 +46,20 @@ namespace v8::internal {
 
 namespace {
 constexpr char kUnavailableString[] = "unavailable";
+
+void PrintDouble(std::ostream& os, double val) {
+  if (i::IsMinusZero(val)) {
+    os << "-0.0";
+  } else if (val == DoubleToInteger(val) && val >= kMinSafeInteger &&
+             val <= kMaxSafeInteger) {
+    // Print integer HeapNumbers in safe integer range with max precision: as
+    // 9007199254740991.0 instead of 9.0072e+15
+    int64_t i = static_cast<int64_t>(val);
+    os << i << ".0";
+  } else {
+    os << val;
+  }
+}
 }  // namespace
 
 #ifdef OBJECT_PRINT
@@ -1253,6 +1267,15 @@ void Context::ContextPrint(std::ostream& os) {
 void NativeContext::NativeContextPrint(std::ostream& os) {
   PrintContextWithHeader(os, *this, "NativeContext");
   os << " - microtask_queue: " << microtask_queue() << "\n";
+}
+
+void ContextCell::ContextCellPrint(std::ostream& os) {
+  PrintHeader(os, "ContextCell");
+  os << "\n - state: " << state()
+     << "\n - dependent_code: " << Brief(dependent_code());
+  os << "\n - tagged_value: " << Brief(tagged_value()) << "\n - double_value: ";
+  PrintDouble(os, double_value());
+  os << "\n - int32_value: " << int32_value() << "\n";
 }
 
 namespace {
@@ -3701,6 +3724,10 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {
       os << '>';
       break;
     }
+    case CONTEXT_CELL_TYPE: {
+      os << "<ContextCell>";
+      break;
+    }
     case CONTEXT_SIDE_PROPERTY_CELL_TYPE: {
       os << "<ContextSidePropertyCell>";
       break;
@@ -3744,18 +3771,7 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {
 }
 
 void HeapNumber::HeapNumberShortPrint(std::ostream& os) {
-  double val = value();
-  if (i::IsMinusZero(val)) {
-    os << "-0.0";
-  } else if (val == DoubleToInteger(val) && val >= kMinSafeInteger &&
-             val <= kMaxSafeInteger) {
-    // Print integer HeapNumbers in safe integer range with max precision: as
-    // 9007199254740991.0 instead of 9.0072e+15
-    int64_t i = static_cast<int64_t>(val);
-    os << i << ".0";
-  } else {
-    os << val;
-  }
+  PrintDouble(os, value());
 }
 
 // TODO(cbruni): remove once the new maptracer is in place.

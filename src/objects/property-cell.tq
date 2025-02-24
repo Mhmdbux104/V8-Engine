@@ -16,10 +16,13 @@ extern class ContextSidePropertyCell extends HeapObject {
   dependent_code: DependentCode;
 }
 
-// TODO(victorgomes): Use constexpr generate to ensure that these values are
-// defined in one place.
-const kContextSidePropertyOther: intptr = 0;
-const kContextSidePropertyConst: intptr = 1;
-const kContextSidePropertySmi: intptr = 2;
-const kContextSidePropertyInt32: intptr = 3;
-const kContextSidePropertyHeapNumber: intptr = 4;
+const kContextSidePropertyOther:
+    constexpr int31 generates 'ContextSidePropertyCell::kOther';
+const kContextSidePropertyConst:
+    constexpr int31 generates 'ContextSidePropertyCell::kConst';
+const kContextSidePropertySmi:
+    constexpr int31 generates 'ContextSidePropertyCell::kSmi';
+const kContextSidePropertyInt32:
+    constexpr int31 generates 'ContextSidePropertyCell::kMutableInt32';
+const kContextSidePropertyHeapNumber: constexpr int31
+    generates 'ContextSidePropertyCell::kMutableHeapNumber';

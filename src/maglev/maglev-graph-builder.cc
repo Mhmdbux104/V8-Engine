@@ -3374,68 +3374,58 @@ ValueNode* MaglevGraphBuilder::TrySpecializeLoadScriptContextSlot(
   compiler::ContextRef context =
       context_node->Cast<Constant>()->ref().AsContext();
   DCHECK(context.object()->IsScriptContext());
-  auto maybe_property = context.object()->GetScriptContextSideProperty(index);
-  if (!maybe_property) return {};
-  auto property = maybe_property.value();
-  int offset = Context::OffsetOfElementAt(index);
-  switch (property) {
-    case ContextSidePropertyCell::kConst: {
-      compiler::OptionalObjectRef constant = context.get(broker(), index);
-      if (!constant.has_value()) {
-        return BuildLoadTaggedField<LoadTaggedFieldForContextSlot>(context_node,
-                                                                   offset);
-      }
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          context, index, property, broker());
-      return GetConstant(*constant);
-    }
-    case ContextSidePropertyCell::kSmi: {
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          context, index, property, broker());
-      ValueNode* value = BuildLoadTaggedField<LoadTaggedFieldForContextSlot>(
-          context_node, offset);
-      EnsureType(value, NodeType::kSmi);
-      return value;
-    }
-    case ContextSidePropertyCell::kMutableInt32:
-      if (auto mutable_heap_number = context.get(broker(), index)) {
-        if (!mutable_heap_number->IsHeapNumber()) {
-          // TODO(victorgomes): In case the tag is out of date by now we could
-          // retry this reduction.
+  auto maybe_context_cell = context.TryGetContextCell(broker(), index);
+  if (maybe_context_cell) {
+    auto context_cell = maybe_context_cell.value();
+    auto property = context_cell.state();
+
+    switch (property) {
+      case ContextSidePropertyCell::kConst: {
+        compiler::OptionalObjectRef constant =
+            context_cell.tagged_value(broker());
+        if (!constant.has_value()) {
+          // Fallback to dynamic mode.
           break;
         }
-        broker()->dependencies()->DependOnScriptContextSlotProperty(
-            context, index, property, broker());
+        broker()->dependencies()->DependOnContextCellState(context_cell,
+                                                           property, broker());
+        return GetConstant(*constant);
+      }
+      case ContextSidePropertyCell::kSmi: {
+        broker()->dependencies()->DependOnContextCellState(context_cell,
+                                                           property, broker());
+        ValueNode* value = BuildLoadTaggedField<LoadTaggedField>(
+            GetConstant(context_cell), offsetof(ContextCell, tagged_value_));
+        EnsureType(value, NodeType::kSmi);
+        return value;
+      }
+      case ContextSidePropertyCell::kMutableInt32:
+        broker()->dependencies()->DependOnContextCellState(context_cell,
+                                                           property, broker());
         return AddNewNode<LoadInt32>(
-            {GetConstant(*mutable_heap_number)},
-            static_cast<int>(offsetof(HeapNumber, value_)));
-      }
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          context, index, property, broker());
-      return AddNewNode<LoadHeapInt32>({context_node}, offset);
-    case ContextSidePropertyCell::kMutableHeapNumber:
-      if (auto mutable_heap_number = context.get(broker(), index)) {
-        if (!mutable_heap_number->IsHeapNumber()) {
-          // TODO(victorgomes): In case the tag is out of date by now we could
-          // retry this reduction.
-          break;
-        }
-        broker()->dependencies()->DependOnScriptContextSlotProperty(
-            context, index, property, broker());
+            {GetConstant(context_cell)},
+            static_cast<int>(offsetof(ContextCell, double_value_) +
+                             kIeeeDoubleMantissaWordOffset));
+
+      case ContextSidePropertyCell::kMutableHeapNumber:
+        broker()->dependencies()->DependOnContextCellState(context_cell,
+                                                           property, broker());
         return AddNewNode<LoadFloat64>(
-            {GetConstant(*mutable_heap_number)},
-            static_cast<int>(offsetof(HeapNumber, value_)));
-      }
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          context, index, property, broker());
-      return AddNewNode<LoadDoubleField>({context_node}, offset);
-    case ContextSidePropertyCell::kOther:
-      break;
-    default:
-      UNREACHABLE();
+            {GetConstant(context_cell)},
+            static_cast<int>(offsetof(ContextCell, double_value_)));
+
+      case ContextSidePropertyCell::kOther:
+        // The context slot must have been migrated to a generic state while
+        // we were compiling.
+        // Do a normal context load.
+        break;
+
+      default:
+        UNREACHABLE();
+    }
   }
-  return BuildLoadTaggedField<LoadTaggedFieldForContextSlot>(context_node,
-                                                             offset);
+  return BuildLoadTaggedField<LoadTaggedFieldForScriptContextSlot>(context_node,
+                                                                   index);
 }
 
 ValueNode* MaglevGraphBuilder::LoadAndCacheContextSlot(
@@ -3500,29 +3490,34 @@ MaybeReduceResult MaglevGraphBuilder::TrySpecializeStoreScriptContextSlot(
   compiler::ContextRef context_ref =
       context->Cast<Constant>()->ref().AsContext();
   DCHECK(context_ref.object()->IsScriptContext());
-  auto maybe_property =
-      context_ref.object()->GetScriptContextSideProperty(index);
-  if (!maybe_property) {
+
+  auto maybe_context_cell = context_ref.TryGetContextCell(broker(), index);
+  // TODO: Distingwish uninitialized state from the final one.
+  if (!maybe_context_cell) {
     *store = AddNewNode<StoreScriptContextSlotWithWriteBarrier>(
         {context, value}, index);
     return ReduceResult::Done();
   }
-  auto property = maybe_property.value();
-  int offset = Context::OffsetOfElementAt(index);
+  // if (maybe_context_cell) {
+  auto context_cell = maybe_context_cell.value();
+  auto property = context_cell.state();
+
+  // int offset = Context::OffsetOfElementAt(index);
   if (property == ContextSidePropertyCell::kConst) {
-    compiler::OptionalObjectRef constant = context_ref.get(broker(), index);
+    compiler::OptionalObjectRef constant = context_cell.tagged_value(broker());
     if (!constant.has_value() ||
         (constant->IsString() && !constant->IsInternalizedString())) {
       *store = AddNewNode<StoreScriptContextSlotWithWriteBarrier>(
           {context, value}, index);
       return ReduceResult::Done();
     }
-    broker()->dependencies()->DependOnScriptContextSlotProperty(
-        context_ref, index, property, broker());
+    broker()->dependencies()->DependOnContextCellState(context_cell, property,
+                                                       broker());
     return BuildCheckValue(value, *constant);
   }
 
   if (!v8_flags.script_context_mutable_heap_number) {
+    int offset = Context::OffsetOfElementAt(index);
     *store = BuildStoreTaggedField(context, value, offset,
                                    StoreTaggedMode::kDefault);
     return ReduceResult::Done();
@@ -3533,49 +3528,42 @@ MaybeReduceResult MaglevGraphBuilder::TrySpecializeStoreScriptContextSlot(
       UNREACHABLE();
     case ContextSidePropertyCell::kSmi:
       RETURN_IF_ABORT(BuildCheckSmi(value));
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          context_ref, index, property, broker());
-      *store = BuildStoreTaggedField(context, value, offset,
-                                     StoreTaggedMode::kDefault);
+      broker()->dependencies()->DependOnContextCellState(context_cell, property,
+                                                         broker());
+      *store = BuildStoreTaggedField(
+          GetConstant(context_cell), value,
+          static_cast<int>(offsetof(ContextCell, tagged_value_)),
+          StoreTaggedMode::kDefault);
       break;
+
     case ContextSidePropertyCell::kMutableInt32:
       EnsureInt32(value, true);
-      if (auto mutable_heap_number = context_ref.get(broker(), index)) {
-        if (!mutable_heap_number->IsHeapNumber()) {
-          // TODO(victorgomes): In case the tag is out of date by now we could
-          // retry this reduction.
-          return {};
-        }
-        *store = AddNewNode<StoreInt32>(
-            {GetConstant(*mutable_heap_number), value},
-            static_cast<int>(offsetof(HeapNumber, value_)));
-      } else {
-        *store = AddNewNode<StoreHeapInt32>({context, value}, offset);
-      }
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          context_ref, index, property, broker());
+      *store = AddNewNode<StoreInt32>(
+          {GetConstant(context_cell), value},
+          static_cast<int>(offsetof(ContextCell, double_value_) +
+                           kIeeeDoubleMantissaWordOffset));
+      broker()->dependencies()->DependOnContextCellState(context_cell, property,
+                                                         broker());
       break;
+
     case ContextSidePropertyCell::kMutableHeapNumber:
       BuildCheckNumber(value);
-      if (auto mutable_heap_number = context_ref.get(broker(), index)) {
-        if (!mutable_heap_number->IsHeapNumber()) {
-          // TODO(victorgomes): In case the tag is out of date by now we could
-          // retry this reduction.
-          return {};
-        }
-        *store = AddNewNode<StoreFloat64>(
-            {GetConstant(*mutable_heap_number), value},
-            static_cast<int>(offsetof(HeapNumber, value_)));
-      } else {
-        *store = AddNewNode<StoreDoubleField>({context, value}, offset);
-      }
-      broker()->dependencies()->DependOnScriptContextSlotProperty(
-          context_ref, index, property, broker());
+      *store = AddNewNode<StoreFloat64>(
+          {GetConstant(context_cell), value},
+          static_cast<int>(offsetof(ContextCell, double_value_)));
+      broker()->dependencies()->DependOnContextCellState(context_cell, property,
+                                                         broker());
       break;
-    case ContextSidePropertyCell::kOther:
+
+    case ContextSidePropertyCell::kOther: {
+      // The context slot must have been migrated to a generic state while
+      // we were compiling.
+      // Do a normal context store.
+      int offset = Context::OffsetOfElementAt(index);
       *store = BuildStoreTaggedField(context, value, offset,
                                      StoreTaggedMode::kDefault);
       break;
+    }
     default:
       UNREACHABLE();
   }

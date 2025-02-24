@@ -23,6 +23,8 @@ Tagged<DependentCode> DependentCode::GetDependentCode(
     return Cast<AllocationSite>(object)->dependent_code();
   } else if (IsContextSidePropertyCell(object)) {
     return Cast<ContextSidePropertyCell>(object)->dependent_code();
+  } else if (IsContextCell(object)) {
+    return Cast<ContextCell>(object)->dependent_code();
   } else if (IsScopeInfo(object)) {
     return Cast<ScopeInfo>(object)->dependent_code();
   }
@@ -39,6 +41,8 @@ void DependentCode::SetDependentCode(DirectHandle<HeapObject> object,
     Cast<AllocationSite>(object)->set_dependent_code(*dep);
   } else if (IsContextSidePropertyCell(*object)) {
     Cast<ContextSidePropertyCell>(object)->set_dependent_code(*dep);
+  } else if (IsContextCell(*object)) {
+    Cast<ContextCell>(object)->set_dependent_code(*dep);
   } else if (IsScopeInfo(*object)) {
     Cast<ScopeInfo>(object)->set_dependent_code(*dep);
   } else {
@@ -184,6 +188,7 @@ void DependentCode::DeoptimizeDependencyGroups(
 // static
 Tagged<DependentCode> DependentCode::empty_dependent_code(
     const ReadOnlyRoots& roots) {
+  static_assert(RootIndex::kEmptyWeakArrayList == kEmptyDependentCode);
   return Cast<DependentCode>(roots.empty_weak_array_list());
 }
 

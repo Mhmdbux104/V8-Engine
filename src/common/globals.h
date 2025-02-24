@@ -1172,9 +1172,14 @@ class Union;
 class Variable;
 namespace maglev {
 class MaglevAssembler;
+class MaglevGraphBuilder;
 }
 namespace compiler {
 class AccessBuilder;
+}
+namespace compiler::turboshaft {
+template <class Next>
+class MaglevEarlyLoweringReducer;
 }
 
 // Number is either a Smi or a HeapNumber.

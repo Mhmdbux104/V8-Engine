@@ -25,6 +25,7 @@
 #include "src/heap/local-heap.h"
 #include "src/heap/parked-scope.h"
 #include "src/interpreter/bytecode-flags-and-tokens.h"
+#include "src/objects/contexts.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/instance-type-inl.h"
 #include "src/objects/instance-type.h"
@@ -2646,57 +2647,58 @@ void LoadTaggedFieldForScriptContextSlot::GenerateCode(
   // Load value from context.
   __ LoadTaggedField(value, script_context, offset());
 
-  // Check side table if HeapNumber.
+  // Check side table if ContextCell.
   __ JumpIfSmi(value, *done);
-  __ CompareMapWithRoot(value, RootIndex::kHeapNumberMap, scratch);
-  __ JumpToDeferredIf(
-      kEqual,
-      [](MaglevAssembler* masm, Register script_context, Register result_reg,
-         Register scratch, LoadTaggedFieldForScriptContextSlot* node,
-         ZoneLabelRef done) {
-        Label property_loaded;
-        Label check_heap_number, allocate;
-        // Load side table.
-        // TODO(victorgomes): Should we hoist the side_table?
-        __ LoadTaggedField(scratch, script_context,
-                           Context::OffsetOfElementAt(
-                               Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-        __ LoadTaggedField(
-            scratch, scratch,
-            FixedArray::OffsetOfElementAt(node->index() -
-                                          Context::MIN_CONTEXT_EXTENDED_SLOTS));
+  __ CompareMapWithRoot(value, RootIndex::kContextCellMap, scratch);
+  __ JumpIf(kNotEqual, *done);
 
-        __ JumpIfSmi(scratch, &property_loaded);
-        __ AssertObjectType(scratch, CONTEXT_SIDE_PROPERTY_CELL_TYPE,
-                            AbortReason::kUnexpectedInstanceType);
-        __ LoadTaggedField(scratch, scratch,
-                           ContextSidePropertyCell::kPropertyDetailsRawOffset);
-        __ bind(&property_loaded);
+  // Unwrap the ContextCell value.
+  __ LoadContextCellState(scratch, value);
+  __ CompareTaggedAndJumpIf(
+      scratch, ContextSidePropertyCell::MutableInt32(), kGreaterThanEqual,
+      __ MakeDeferredCode(
+          // Handle heap number allocation cases in deferred block.
+          [](MaglevAssembler* masm, Register result_reg, Register scratch,
+             LoadTaggedFieldForScriptContextSlot* node, ZoneLabelRef done) {
+            Label check_heap_number, allocate;
 
-        MaglevAssembler::TemporaryRegisterScope temps(masm);
-        DoubleRegister double_value = temps.AcquireDouble();
+            MaglevAssembler::TemporaryRegisterScope temps(masm);
+            DoubleRegister double_value = temps.AcquireDouble();
 
-        if (v8_flags.script_context_mutable_heap_int32) {
-          __ CompareTaggedAndJumpIf(scratch,
-                                    ContextSidePropertyCell::MutableInt32(),
-                                    kNotEqual, &check_heap_number);
-          __ LoadHeapInt32Value(scratch, result_reg);
-          __ Int32ToDouble(double_value, scratch);
-          __ Jump(&allocate, Label::kNear);
-        }
+            if (v8_flags.script_context_mutable_heap_int32) {
+              // __ CompareTaggedAndJumpIf(
+              //        scratch, ContextSidePropertyCell::MutableInt32(),
+              //        kNotEqual, &check_heap_number);
+              // Reuse result of comparison with MutableInt32() on enering
+              // the deferred code.
+              __ JumpIf(kNotEqual, &check_heap_number);
+              if (v8_flags.debug_code) {
+                __ CompareSmiAndAssert(scratch,
+                                       ContextSidePropertyCell::MutableInt32(),
+                                       kEqual, AbortReason::kUnexpectedValue);
+              }
+              __ LoadContextCellInt32Value(scratch, result_reg);
+              __ Int32ToDouble(double_value, scratch);
+              __ Jump(&allocate, Label::kNear);
+            }
 
-        __ bind(&check_heap_number);
-        __ CompareTaggedAndJumpIf(scratch,
-                                  ContextSidePropertyCell::MutableHeapNumber(),
-                                  kNotEqual, *done);
-        __ LoadHeapNumberValue(double_value, result_reg);
+            __ bind(&check_heap_number);
+            if (v8_flags.debug_code) {
+              __ CompareSmiAndAssert(
+                  scratch, ContextSidePropertyCell::MutableHeapNumber(), kEqual,
+                  AbortReason::kUnexpectedValue);
+            }
+            __ LoadContextCellNumberValue(double_value, result_reg);
 
-        __ bind(&allocate);
-        __ AllocateHeapNumber(node->register_snapshot(), result_reg,
-                              double_value);
-        __ Jump(*done);
-      },
-      script_context, value, scratch, this, done);
+            __ bind(&allocate);
+            __ AllocateHeapNumber(node->register_snapshot(), result_reg,
+                                  double_value);
+            __ Jump(*done);
+          },
+          value, scratch, this, done));
+
+  // Simply load tagged value from the ContextCell (kConst, kSmi cases).
+  __ LoadContextCellTaggedValue(value, value);
 
   __ bind(*done);
 }
@@ -3641,105 +3643,97 @@ void StoreScriptContextSlotWithWriteBarrier::GenerateCode(
   __ LoadTaggedField(old_value, context, offset());
   __ CompareTaggedAndJumpIf(old_value, new_value, kEqual, *done);
 
-  // Load property.
-  // TODO(victorgomes): Should we hoist the side_table?
-  __ LoadTaggedField(
-      scratch, context,
-      Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-  __ LoadTaggedField(scratch, scratch,
-                     FixedArray::OffsetOfElementAt(
-                         index() - Context::MIN_CONTEXT_EXTENDED_SLOTS));
+  __ JumpIfSmi(old_value, *do_normal_store);
 
-  __ CompareTaggedAndJumpIf(
-      scratch, ContextSidePropertyCell::Other(), kNotEqual,
-      __ MakeDeferredCode(
-          [](MaglevAssembler* masm, Register context, Register old_value,
-             Register new_value, Register property,
-             StoreScriptContextSlotWithWriteBarrier* node, ZoneLabelRef done,
-             ZoneLabelRef do_normal_store) {
-            Label check_smi, check_mutable_int32, mutable_heap_number;
-            __ CompareRootAndEmitEagerDeoptIf(
-                property, RootIndex::kUndefinedValue, kEqual,
-                DeoptimizeReason::kWrongValue, node);
-            __ JumpIfSmi(property, &check_smi);
-            __ AssertObjectType(property, CONTEXT_SIDE_PROPERTY_CELL_TYPE,
-                                AbortReason::kUnexpectedInstanceType);
-            __ LoadTaggedField(
-                property, property,
-                ContextSidePropertyCell::kPropertyDetailsRawOffset);
-            __ bind(&check_smi);
+  // Handle ContextCell cases in deferred code.
+  __ CompareMapWithRoot(old_value, RootIndex::kContextCellMap, scratch);
+  __ JumpToDeferredIf(
+      kEqual,
+      [](MaglevAssembler* masm, Register old_value, Register new_value,
+         Register property, StoreScriptContextSlotWithWriteBarrier* node,
+         ZoneLabelRef done, ZoneLabelRef do_normal_store) {
+        Label check_smi, check_mutable_int32, mutable_heap_number;
+        __ LoadContextCellState(property, old_value);
+        __ AssertSmi(property);
 
-            // Check for const case.
-            __ CompareTaggedAndJumpIf(
-                property, ContextSidePropertyCell::Const(), kEqual,
-                __ GetDeoptLabel(node, DeoptimizeReason::kWrongValue));
+        // Check for const case.
+        if (v8_flags.const_tracking_let) {
+          __ CompareTaggedAndJumpIf(property, ContextSidePropertyCell::Const(),
+                                    kNotEqual, &check_smi);
+          __ LoadContextCellTaggedValue(property, old_value);
+          __ CompareTaggedAndJumpIf(
+              property, new_value, kNotEqual,
+              __ GetDeoptLabel(node, DeoptimizeReason::kWrongValue));
+          __ Jump(*done);
+        }
 
-            if (v8_flags.script_context_mutable_heap_number) {
-              // Check for smi case
-              __ CompareTaggedAndJumpIf(property,
-                                        ContextSidePropertyCell::SmiMarker(),
-                                        kNotEqual, &check_mutable_int32);
-              __ EmitEagerDeoptIfNotSmi(node, new_value,
-                                        DeoptimizeReason::kWrongValue);
-              __ Jump(*do_normal_store);
+        __ bind(&check_smi);
+        if (v8_flags.script_context_mutable_heap_number) {
+          // Check for smi case
+          __ CompareTaggedAndJumpIf(property,
+                                    ContextSidePropertyCell::SmiMarker(),
+                                    kNotEqual, &check_mutable_int32);
+          __ EmitEagerDeoptIfNotSmi(node, new_value,
+                                    DeoptimizeReason::kWrongValue);
+          __ StoreContextCellTaggedSignedValue(new_value, old_value);
+          __ Jump(*done);
 
-              MaglevAssembler::TemporaryRegisterScope temps(masm);
-              DoubleRegister double_scratch = temps.AcquireDouble();
+          MaglevAssembler::TemporaryRegisterScope temps(masm);
+          DoubleRegister double_scratch = temps.AcquireDouble();
 
-              // Check mutable int32 case.
-              __ bind(&check_mutable_int32);
-              if (v8_flags.script_context_mutable_heap_int32) {
-                __ CompareTaggedAndJumpIf(
-                    property, ContextSidePropertyCell::MutableInt32(),
-                    kNotEqual, &mutable_heap_number);
-                {
-                  Label new_value_is_not_smi;
-                  Register new_value_int32 = property;
-                  __ JumpIfNotSmi(new_value, &new_value_is_not_smi);
-                  __ SmiUntag(new_value_int32, new_value);
-                  __ StoreHeapInt32Value(new_value_int32, old_value);
-                  __ Jump(*done);
+          // Check mutable int32 case.
+          __ bind(&check_mutable_int32);
+          if (v8_flags.script_context_mutable_heap_int32) {
+            __ CompareTaggedAndJumpIf(property,
+                                      ContextSidePropertyCell::MutableInt32(),
+                                      kNotEqual, &mutable_heap_number);
+            {
+              Label new_value_is_not_smi;
+              Register new_value_int32 = property;
+              __ JumpIfNotSmi(new_value, &new_value_is_not_smi);
+              __ SmiUntag(new_value_int32, new_value);
+              __ StoreContextCellInt32Value(new_value_int32, old_value);
+              __ Jump(*done);
 
-                  __ bind(&new_value_is_not_smi);
-                  __ CompareMapWithRoot(new_value, RootIndex::kHeapNumberMap,
-                                        property);
-                  __ EmitEagerDeoptIf(kNotEqual, DeoptimizeReason::kWrongValue,
-                                      node);
+              __ bind(&new_value_is_not_smi);
+              __ CompareMapWithRoot(new_value, RootIndex::kHeapNumberMap,
+                                    property);
+              __ EmitEagerDeoptIf(kNotEqual, DeoptimizeReason::kWrongValue,
+                                  node);
 
-                  __ LoadHeapNumberValue(double_scratch, new_value);
-                  __ TryTruncateDoubleToInt32(
-                      new_value_int32, double_scratch,
-                      __ GetDeoptLabel(node, DeoptimizeReason::kWrongValue));
-                  __ StoreHeapInt32Value(new_value_int32, old_value);
-                  __ Jump(*done);
-                }
-              }
-
-              // Check mutable heap number case.
-              __ bind(&mutable_heap_number);
-              {
-                Label new_value_is_not_smi;
-                Register new_value_int32 = property;
-                __ JumpIfNotSmi(new_value, &new_value_is_not_smi);
-                __ SmiUntag(new_value_int32, new_value);
-                __ Int32ToDouble(double_scratch, new_value_int32);
-                __ StoreHeapNumberValue(double_scratch, old_value);
-                __ Jump(*done);
-
-                __ bind(&new_value_is_not_smi);
-                __ CompareMapWithRoot(new_value, RootIndex::kHeapNumberMap,
-                                      property);
-                __ EmitEagerDeoptIf(kNotEqual, DeoptimizeReason::kWrongValue,
-                                    node);
-                __ LoadHeapNumberValue(double_scratch, new_value);
-                __ StoreHeapNumberValue(double_scratch, old_value);
-                __ Jump(*done);
-              }
-            } else {
-              __ Jump(*do_normal_store);
+              __ LoadHeapNumberValue(double_scratch, new_value);
+              __ TryTruncateDoubleToInt32(
+                  new_value_int32, double_scratch,
+                  __ GetDeoptLabel(node, DeoptimizeReason::kWrongValue));
+              __ StoreContextCellInt32Value(new_value_int32, old_value);
+              __ Jump(*done);
             }
-          },
-          context, old_value, new_value, scratch, this, done, do_normal_store));
+          }
+
+          // Check mutable heap number case.
+          __ bind(&mutable_heap_number);
+          {
+            Label new_value_is_not_smi;
+            Register new_value_int32 = property;
+            __ JumpIfNotSmi(new_value, &new_value_is_not_smi);
+            __ SmiUntag(new_value_int32, new_value);
+            __ Int32ToDouble(double_scratch, new_value_int32);
+            __ StoreContextCellNumberValue(double_scratch, old_value);
+            __ Jump(*done);
+
+            __ bind(&new_value_is_not_smi);
+            __ CompareMapWithRoot(new_value, RootIndex::kHeapNumberMap,
+                                  property);
+            __ EmitEagerDeoptIf(kNotEqual, DeoptimizeReason::kWrongValue, node);
+            __ LoadHeapNumberValue(double_scratch, new_value);
+            __ StoreContextCellNumberValue(double_scratch, old_value);
+            __ Jump(*done);
+          }
+        } else {
+          __ Jump(*do_normal_store);
+        }
+      },
+      old_value, new_value, scratch, this, done, do_normal_store);
 
   __ bind(*do_normal_store);
   __ StoreTaggedFieldWithWriteBarrier(

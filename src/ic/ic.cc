@@ -504,7 +504,8 @@ MaybeDirectHandle<Object> LoadGlobalIC::Load(Handle<Name> name,
       } else if (state() == NO_FEEDBACK) {
         TraceIC("LoadGlobalIC", name);
       }
-      if (v8_flags.script_context_mutable_heap_number) {
+      if (v8_flags.script_context_mutable_heap_number ||
+          v8_flags.const_tracking_let) {
         return direct_handle(
             *Context::LoadScriptContextElement(
                 script_context, lookup_result.slot_index, result, isolate()),

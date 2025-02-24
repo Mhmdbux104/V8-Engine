@@ -2892,10 +2892,10 @@ class GraphBuildingNodeProcessor {
     IF_NOT (__ IsSmi(value)) {
       V<i::Map> value_map = __ LoadMapField(value);
       IF (UNLIKELY(__ TaggedEqual(
-              value_map, __ HeapConstant(local_factory_->heap_number_map())))) {
-        V<HeapNumber> heap_number = V<HeapNumber>::Cast(value);
-        result = __ LoadHeapNumberFromScriptContext(script_context,
-                                                    node->index(), heap_number);
+              value_map,
+              __ HeapConstant(local_factory_->context_cell_map())))) {
+        V<ContextCell> context_cell = V<ContextCell>::Cast(value);
+        result = __ LoadValueFromContextCell(context_cell);
       }
     }
     SetMap(node, result);
@@ -2981,21 +2981,27 @@ class GraphBuildingNodeProcessor {
   maglev::ProcessResult Process(
       maglev::StoreScriptContextSlotWithWriteBarrier* node,
       const maglev::ProcessingState& state) {
-    Label<> done(this);
+    Label<> do_normal_store(this), done(this);
+
     V<Context> context = V<i::Context>::Cast(Map(node->context_input()));
     V<Object> new_value = Map(node->new_value_input());
     V<Object> old_value = __ LoadTaggedField(context, node->offset());
     IF_NOT (__ TaggedEqual(old_value, new_value)) {
-      V<Object> side_data =
-          __ LoadScriptContextSideData(context, node->index());
-      IF_NOT (UNLIKELY(__ TaggedEqual(
-                  side_data,
-                  __ SmiConstant(ContextSidePropertyCell::Other())))) {
+      IF (__ ObjectIsSmi(old_value)) {
+        GOTO(do_normal_store);
+      } ELSE IF_NOT (__ RootEqual(__ LoadMapField(old_value),
+                                 RootIndex::kContextCellMap, isolate_)) {
+        GOTO(do_normal_store);
+      }
+      {
+        V<ContextCell> context_cell = V<ContextCell>::Cast(old_value);
         GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
         __ StoreScriptContextSlowPath(
-            context, old_value, new_value, side_data, frame_state,
+            context, context_cell, new_value, frame_state,
             node->eager_deopt_info()->feedback_to_update(), done);
       }
+      GOTO(do_normal_store);
+      BIND(do_normal_store);
       __ Store(context, new_value, StoreOp::Kind::TaggedBase(),
                MemoryRepresentation::AnyTagged(),
                WriteBarrierKind::kFullWriteBarrier, node->offset(), false);

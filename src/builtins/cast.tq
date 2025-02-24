@@ -119,6 +119,11 @@ macro IsSymbol(o: HeapObject): bool {
   return Is<Symbol>(o);
 }
 
+@export
+macro IsJSAny(o: Object): bool {
+  return Is<JSAny>(o);
+}
+
 extern macro TaggedToHeapObject(Object): HeapObject
     labels CastError;
 extern macro TaggedToSmi(Object): Smi

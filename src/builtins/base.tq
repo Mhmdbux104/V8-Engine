@@ -1427,6 +1427,7 @@ extern macro FixedDoubleArrayMapConstant(): Map;
 extern macro FixedCOWArrayMapConstant(): Map;
 extern macro EmptyByteArrayConstant(): ByteArray;
 extern macro EmptyFixedArrayConstant(): EmptyFixedArray;
+extern macro EmptyDependentCodeConstant(): DependentCode;
 extern macro PromiseCapabilityMapConstant(): Map;
 extern macro SeqOneByteStringMapConstant(): Map;
 extern macro SeqTwoByteStringMapConstant(): Map;
@@ -1438,6 +1439,7 @@ const kFixedDoubleArrayMap: Map = FixedDoubleArrayMapConstant();
 const kCOWMap: Map = FixedCOWArrayMapConstant();
 const kEmptyByteArray: ByteArray = EmptyByteArrayConstant();
 const kEmptyFixedArray: EmptyFixedArray = EmptyFixedArrayConstant();
+const kEmptyDependentCode: DependentCode = EmptyDependentCodeConstant();
 const kPromiseCapabilityMap: Map = PromiseCapabilityMapConstant();
 // The map of a non-internalized internal SeqOneByteString.
 const kSeqOneByteStringMap: Map = SeqOneByteStringMapConstant();
@@ -1462,6 +1464,7 @@ extern macro IsTypedArraySpeciesProtectorCellInvalid(): bool;
 extern macro IsPromiseSpeciesProtectorCellInvalid(): bool;
 extern macro IsMockArrayBufferAllocatorFlag(): bool;
 extern macro HasBuiltinSubclassingFlag(): bool;
+extern macro IsScriptContextConstTrackingLetFlag(): bool;
 extern macro IsScriptContextMutableHeapNumberFlag(): bool;
 extern macro IsScriptContextMutableHeapInt32Flag(): bool;
 extern macro IsPrototypeTypedArrayPrototype(
