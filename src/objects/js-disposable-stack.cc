@@ -49,6 +49,7 @@ MaybeDirectHandle<Object> JSDisposableStackBase::DisposeResources(
     MaybeHandle<Object> maybe_continuation_error,
     DisposableStackResourcesType resources_type) {
   DCHECK(!IsUndefined(disposable_stack->stack()));
+  DCHECK_EQ(disposable_stack->state(), DisposableStackState::kDisposed);
 
   DirectHandle<FixedArray> stack(disposable_stack->stack(), isolate);
 
