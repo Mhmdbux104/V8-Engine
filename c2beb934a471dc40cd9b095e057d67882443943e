@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "84dc9dbc_2cadec54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-24T14:14:21Z",
+      "side": 1,
+      "message": "What is the motivation for this part of the CL? That is unclear to me.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "c2beb934a471dc40cd9b095e057d67882443943e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "454259c6_42b5d953",
@@ -14,6 +37,29 @@
       "writtenOn": "2025-02-24T13:51:23Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "c2beb934a471dc40cd9b095e057d67882443943e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d05e99f_5c97b77c",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-24T14:14:21Z",
+      "side": 1,
+      "message": "nit: `new_capacity` as well?",
+      "range": {
+        "startLine": 660,
+        "startChar": 19,
+        "endLine": 660,
+        "endChar": 23
+      },
       "revId": "c2beb934a471dc40cd9b095e057d67882443943e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
