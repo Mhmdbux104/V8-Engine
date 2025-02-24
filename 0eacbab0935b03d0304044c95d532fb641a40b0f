@@ -69,6 +69,24 @@
       "parentUuid": "996b5278_7aafc977",
       "revId": "0eacbab0935b03d0304044c95d532fb641a40b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589b9906_51cdb5e2",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6210,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-24T12:35:16Z",
+      "side": 1,
+      "message": "Sorry, you\u0027re right. I meant to write `AssertSignExtended(rs1)` or something. Basically I\u0027d like a way to protect calling MulOverflow32 with wrong values.",
+      "parentUuid": "b98a6f19_d5f36431",
+      "revId": "0eacbab0935b03d0304044c95d532fb641a40b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
