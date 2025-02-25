@@ -13005,7 +13005,11 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
                   CreateHeapNumber(node->Cast<Float64Constant>()->value()),
                   allocation_type);
             } else {
-              node = GetTaggedValue(node);
+              ValueNode* new_node = GetTaggedValue(node);
+              if (new_node != node && new_node->properties().can_allocate()) {
+                ClearCurrentAllocationBlock();
+              }
+              node = new_node;
             }
             values.push_back(node);
           });
