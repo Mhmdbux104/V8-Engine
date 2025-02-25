@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362c49a1_47901364",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T11:33:27Z",
+      "side": 1,
+      "message": "Just drop the `v8:` prefix, since the buganizer migration we don\u0027t need that any more.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "da93afba6c76797f25791e876466ceedbb158ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba80f14_f63300d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T11:33:27Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "da93afba6c76797f25791e876466ceedbb158ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9165d609_5acbd311",
+        "filename": "test/mjsunit/regress/wasm/regress-398439335.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T11:33:27Z",
+      "side": 1,
+      "message": "I\u0027d prefer to drop this. The test runner will take care of running the test in a Liftoff-only configuration; additionally we increase test coverage by also letting the test run in other configurations (to make sure other compilers are doing the right thing too).",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 37
+      },
+      "revId": "da93afba6c76797f25791e876466ceedbb158ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753d909a_fd711621",
+        "filename": "test/mjsunit/regress/wasm/regress-398439335.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T11:33:27Z",
+      "side": 1,
+      "message": "I\u0027d be somewhat curious if these two instructions actually make a difference, but it\u0027s not really worth your time to find out.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "da93afba6c76797f25791e876466ceedbb158ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
