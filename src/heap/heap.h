@@ -1798,8 +1798,8 @@ class Heap final {
   enum class ResizeNewSpaceMode { kShrink, kGrow, kNone };
   ResizeNewSpaceMode ShouldResizeNewSpace();
 
+  void StartResizeNewSpace();
   void ResizeNewSpace();
-  void ResizeNewSpaceUsingMode(ResizeNewSpaceMode mode);
   void ExpandNewSpaceSize();
   void ReduceNewSpaceSize();
 
@@ -2060,6 +2060,8 @@ class Heap final {
                ? old_generation_size - old_generation_size_at_last_gc_
                : 0;
   }
+
+  ResizeNewSpaceMode resize_new_space_mode() { return resize_new_space_mode_; }
 
   ExternalMemoryAccounting external_memory_;
 
