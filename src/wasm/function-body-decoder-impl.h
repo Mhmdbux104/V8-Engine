@@ -2321,6 +2321,8 @@ class WasmDecoder : public Decoder {
             (ios.MemoryAccess(imm), ...);
             return length + imm.length;
           }
+            FOREACH_ASMJS_COMPAT_OPCODE(DECLARE_OPCODE_CASE)
+            return length;
           default:
             // This path is only possible if we are validating.
             V8_ASSUME(ValidationTag::validate);
