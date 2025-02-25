@@ -16,6 +16,23 @@
       "message": "Hi @yahan, could you PTAL as riscv expert?",
       "revId": "0987f5161066375108bb796394baa9901402fd94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c61df2c_4311f3fe",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-02-25T11:10:16Z",
+      "side": 1,
+      "message": "Surprisingly, the usage of `t2` register here causes firing below assertion (`x0 !\u003d x1`) in `compressed-pointers` mode, but `t0` does not. \n\nThe `t2`-\u003e`t0` change at `UnalignedFLoadHelper` is done to prevent similar failures \"in future\" even though at the moment there were no such crashes.\n\nThe patch has been tested in both `non-compressed-pointers`/`compressed-pointers` modes.",
+      "revId": "0987f5161066375108bb796394baa9901402fd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
