@@ -1865,8 +1865,8 @@ void MacroAssembler::ByteSwap(Register rd, Register rs, int operand_size,
   if (temps.CanAcquire()) {
     x1 = temps.Acquire();
   } else {
-    push(t2);
-    x1 = t2;
+    push(t0);
+    x1 = t0;
   }
   DCHECK_NE(scratch, rs);
   DCHECK_NE(scratch, rd);
@@ -1925,8 +1925,8 @@ void MacroAssembler::ByteSwap(Register rd, Register rs, int operand_size,
       or_(rd, rd, x2);  // (((x0 & x1) << 8)  | ((x0 & (x1 << 8)) >> 8))
     }
   }
-  if (x1 == t2) {
-    pop(t2);
+  if (x1 == t0) {
+    pop(t0);
   }
   if (x0 == t1) {
     pop(t1);
@@ -2056,14 +2056,15 @@ void MacroAssembler::UnalignedFLoadHelper(FPURegister frd,
   DCHECK(NBYTES == 4 || NBYTES == 8);
   BlockTrampolinePoolScope block_trampoline_pool(this);
   MemOperand source = rs;
-  UseScratchRegisterScope temps(this);
-  Register scratch_base = temps.Acquire();
+  // Adjust offset for two accesses and check if offset + 3 fits into int12.
   if (NeedAdjustBaseAndOffset(rs, OffsetAccessType::TWO_ACCESSES, NBYTES - 1)) {
-    // Adjust offset for two accesses and check if offset + 3 fits into int12.
+    UseScratchRegisterScope temps(this);
+    Register scratch_base = temps.Acquire();
     DCHECK(scratch_base != rs.rm());
     AdjustBaseAndOffset(&source, scratch_base, OffsetAccessType::TWO_ACCESSES,
                         NBYTES - 1);
   }
+  UseScratchRegisterScope temps(this);
   Register scratch = no_reg;
   if (temps.CanAcquire()) {
     scratch = temps.Acquire();
@@ -2075,8 +2076,8 @@ void MacroAssembler::UnalignedFLoadHelper(FPURegister frd,
   if (temps.CanAcquire()) {
     scratch_other = temps.Acquire();
   } else {
-    push(t2);
-    scratch_other = t2;
+    push(t0);
+    scratch_other = t0;
   }
   DCHECK(scratch != rs.rm() && scratch_other != scratch &&
          scratch_other != rs.rm());
@@ -2085,8 +2086,8 @@ void MacroAssembler::UnalignedFLoadHelper(FPURegister frd,
     fmv_w_x(frd, scratch);
   else
     fmv_d_x(frd, scratch);
-  if (scratch_other == t2) {
-    pop(t2);
+  if (scratch_other == t0) {
+    pop(t0);
   }
   if (scratch == t1) {
     pop(t1);
@@ -2099,14 +2100,15 @@ void MacroAssembler::UnalignedFLoadHelper(FPURegister frd,
   DCHECK_EQ(NBYTES, 4);
   BlockTrampolinePoolScope block_trampoline_pool(this);
   MemOperand source = rs;
-  UseScratchRegisterScope temps(this);
-  Register scratch_base = temps.Acquire();
+  // Adjust offset for two accesses and check if offset + 3 fits into int12.
   if (NeedAdjustBaseAndOffset(rs, OffsetAccessType::TWO_ACCESSES, NBYTES - 1)) {
-    // Adjust offset for two accesses and check if offset + 3 fits into int12.
+    UseScratchRegisterScope temps(this);
+    Register scratch_base = temps.Acquire();
     DCHECK(scratch_base != rs.rm());
     AdjustBaseAndOffset(&source, scratch_base, OffsetAccessType::TWO_ACCESSES,
                         NBYTES - 1);
   }
+  UseScratchRegisterScope temps(this);
   Register scratch = temps.Acquire();
   Register scratch_other = no_reg;
   if (temps.CanAcquire()) {
@@ -2128,14 +2130,15 @@ void MacroAssembler::UnalignedDoubleHelper(FPURegister frd,
                                            const MemOperand& rs) {
   BlockTrampolinePoolScope block_trampoline_pool(this);
   MemOperand source = rs;
-  UseScratchRegisterScope temps(this);
-  Register scratch_base = temps.Acquire();
+  // Adjust offset for two accesses and check if offset + 3 fits into int12.
   if (NeedAdjustBaseAndOffset(rs, OffsetAccessType::TWO_ACCESSES, 8 - 1)) {
-    // Adjust offset for two accesses and check if offset + 3 fits into int12.
+    UseScratchRegisterScope temps(this);
+    Register scratch_base = temps.Acquire();
     DCHECK(scratch_base != rs.rm());
     AdjustBaseAndOffset(&source, scratch_base, OffsetAccessType::TWO_ACCESSES,
                         8 - 1);
   }
+  UseScratchRegisterScope temps(this);
   Register scratch = temps.Acquire();
   Register scratch_other = no_reg;
   if (temps.CanAcquire()) {
@@ -2166,16 +2169,17 @@ void MacroAssembler::UnalignedStoreHelper(Register rd, const MemOperand& rs,
   DCHECK(scratch_other != rs.rm());
   DCHECK_LE(NBYTES, 8);
   MemOperand source = rs;
-  UseScratchRegisterScope temps(this);
-  Register scratch_base = temps.Acquire();
   // Adjust offset for two accesses and check if offset + 3 fits into int12.
   if (NeedAdjustBaseAndOffset(rs, OffsetAccessType::TWO_ACCESSES, NBYTES - 1)) {
+    UseScratchRegisterScope temps(this);
+    Register scratch_base = temps.Acquire();
     DCHECK(scratch_base != rd && scratch_base != rs.rm());
     AdjustBaseAndOffset(&source, scratch_base, OffsetAccessType::TWO_ACCESSES,
                         NBYTES - 1);
   }
 
   BlockTrampolinePoolScope block_trampoline_pool(this);
+  UseScratchRegisterScope temps(this);
   if (scratch_other == no_reg) {
     if (temps.CanAcquire()) {
       scratch_other = temps.Acquire();
@@ -7014,10 +7018,12 @@ void MacroAssembler::AssertSmiOrHeapObjectInMainCompressionCage(
   // We may not have any scratch registers so we preserve our input register.
   Push(object, zero_reg);
   Label ok;
-  UseScratchRegisterScope temps(this);
-  Register scratch = temps.Acquire();
-  SmiTst(object, scratch);
-  BranchShort(&ok, kEqual, scratch, Operand(zero_reg));
+  {
+    UseScratchRegisterScope temps(this);
+    Register scratch = temps.Acquire();
+    SmiTst(object, scratch);
+    BranchShort(&ok, kEqual, scratch, Operand(zero_reg));
+  }
   // Clear the lower 32 bits.
   Srl64(object, object, Operand(32));
   Sll64(object, object, Operand(32));
