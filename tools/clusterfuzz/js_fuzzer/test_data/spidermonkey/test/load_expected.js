@@ -13,6 +13,14 @@ if (!ok) throw new Error(`*****tion failed: ${f} did not throw as expected`);
 
 // Original: spidermonkey/test/shell.js
 console.log('/test/shell.js');
+function testFun(test) {
+  if (test) throw Exception();
+}
+testFun(() => {
+  throw Exception(() => {
+    throw Exception();
+  });
+});
 
 // Original: spidermonkey/load1.js
 console.log('load1.js');
@@ -24,4 +32,9 @@ console.log('load2.js');
 console.log('load.js');
 if (!ok) throw new Error(`*****tion failed: Some text`);
 print("*****tion failed: Some text");
+try {
+  if (test) {
+    throw Exception();
+  }
+} catch (e) {}
 check()`\01`;
