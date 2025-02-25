@@ -16,6 +16,24 @@
       "message": "Hi Marja,\n\nA number of tests allocate `8589934592` byte of memory (~ 8 Gb). I just wanted to confirm if it\u0027s normal for them to fail with `RangeError: Array buffer allocation failed` if the system doesn\u0027t have that much ram? and if so should they just be skipped?",
       "revId": "5e1272a5522938eef3a3f36adac055bcb59f2a4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7af765_2c3c9871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-25T10:10:54Z",
+      "side": 1,
+      "message": "Hi, yea, that sounds expected and those tests should be skipped on those systems. Sadly I didn\u0027t isolate the \"and now test for a large buffer\" part of the tests, so for some tests they\u0027re in the same file. If you want to fix that, feel free to submit a CL splits the large-buffer parts of each test into a separate file (foo-.js -\u003e foo-large.js).",
+      "parentUuid": "1c978d40_d2a51d0c",
+      "revId": "5e1272a5522938eef3a3f36adac055bcb59f2a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
