@@ -264,38 +264,38 @@ V8_EXPORT_PRIVATE bool IsJSCompatibleSignature(const CanonicalSig* sig);
 // For compatibility with Asm.js.
 // These opcodes are not spec'ed (or visible) externally; the idea is
 // to use unused ranges for internal purposes.
-#define FOREACH_ASMJS_COMPAT_OPCODE(V)                         \
-  V(F64Acos, 0xdc, d_d, "f64.acos")                            \
-  V(F64Asin, 0xdd, d_d, "f64.asin")                            \
-  V(F64Atan, 0xde, d_d, "f64.atan")                            \
-  V(F64Cos, 0xdf, d_d, "f64.cos")                              \
-  V(F64Sin, 0xe0, d_d, "f64.sin")                              \
-  V(F64Tan, 0xe1, d_d, "f64.tan")                              \
-  V(F64Exp, 0xe2, d_d, "f64.exp")                              \
-  V(F64Log, 0xe3, d_d, "f64.log")                              \
-  V(F64Atan2, 0xe4, d_dd, "f64.atan2")                         \
-  V(F64Pow, 0xe5, d_dd, "f64.pow")                             \
-  V(F64Mod, 0xe6, d_dd, "f64.mod")                             \
-  V(I32AsmjsDivS, 0xe7, i_ii, "i32.asmjs_div_s")               \
-  V(I32AsmjsDivU, 0xe8, i_ii, "i32.asmjs_div_u")               \
-  V(I32AsmjsRemS, 0xe9, i_ii, "i32.asmjs_rem_s")               \
-  V(I32AsmjsRemU, 0xea, i_ii, "i32.asmjs_rem_u")               \
-  V(I32AsmjsLoadMem8S, 0xeb, i_i, "i32.asmjs_load8_s")         \
-  V(I32AsmjsLoadMem8U, 0xec, i_i, "i32.asmjs_load8_u")         \
-  V(I32AsmjsLoadMem16S, 0xed, i_i, "i32.asmjs_load16_s")       \
-  V(I32AsmjsLoadMem16U, 0xee, i_i, "i32.asmjs_load16_u")       \
-  V(I32AsmjsLoadMem, 0xef, i_i, "i32.asmjs_load32")            \
-  V(F32AsmjsLoadMem, 0xf0, f_i, "f32.asmjs_load")              \
-  V(F64AsmjsLoadMem, 0xf1, d_i, "f64.asmjs_load")              \
-  V(I32AsmjsStoreMem8, 0xf2, i_ii, "i32.asmjs_store8")         \
-  V(I32AsmjsStoreMem16, 0xf3, i_ii, "i32.asmjs_store16")       \
-  V(I32AsmjsStoreMem, 0xf4, i_ii, "i32.asmjs_store")           \
-  V(F32AsmjsStoreMem, 0xf5, f_if, "f32.asmjs_store")           \
-  V(F64AsmjsStoreMem, 0xf6, d_id, "f64.asmjs_store")           \
-  V(I32AsmjsSConvertF32, 0xf7, i_f, "i32.asmjs_convert_f32_s") \
-  V(I32AsmjsUConvertF32, 0xf8, i_f, "i32.asmjs_convert_f32_u") \
-  V(I32AsmjsSConvertF64, 0xf9, i_d, "i32.asmjs_convert_f64_s") \
-  V(I32AsmjsUConvertF64, 0xfa, i_d, "i32.asmjs_convert_f64_u")
+#define FOREACH_ASMJS_COMPAT_OPCODE(V)                           \
+  V(F64Acos, 0xfcdc, d_d, "f64.acos")                            \
+  V(F64Asin, 0xfcdd, d_d, "f64.asin")                            \
+  V(F64Atan, 0xfcde, d_d, "f64.atan")                            \
+  V(F64Cos, 0xfcdf, d_d, "f64.cos")                              \
+  V(F64Sin, 0xfce0, d_d, "f64.sin")                              \
+  V(F64Tan, 0xfce1, d_d, "f64.tan")                              \
+  V(F64Exp, 0xfce2, d_d, "f64.exp")                              \
+  V(F64Log, 0xfce3, d_d, "f64.log")                              \
+  V(F64Atan2, 0xfce4, d_dd, "f64.atan2")                         \
+  V(F64Pow, 0xfce5, d_dd, "f64.pow")                             \
+  V(F64Mod, 0xfce6, d_dd, "f64.mod")                             \
+  V(I32AsmjsDivS, 0xfce7, i_ii, "i32.asmjs_div_s")               \
+  V(I32AsmjsDivU, 0xfce8, i_ii, "i32.asmjs_div_u")               \
+  V(I32AsmjsRemS, 0xfce9, i_ii, "i32.asmjs_rem_s")               \
+  V(I32AsmjsRemU, 0xfcea, i_ii, "i32.asmjs_rem_u")               \
+  V(I32AsmjsLoadMem8S, 0xfceb, i_i, "i32.asmjs_load8_s")         \
+  V(I32AsmjsLoadMem8U, 0xfcec, i_i, "i32.asmjs_load8_u")         \
+  V(I32AsmjsLoadMem16S, 0xfced, i_i, "i32.asmjs_load16_s")       \
+  V(I32AsmjsLoadMem16U, 0xfcee, i_i, "i32.asmjs_load16_u")       \
+  V(I32AsmjsLoadMem, 0xfcef, i_i, "i32.asmjs_load32")            \
+  V(F32AsmjsLoadMem, 0xfcf0, f_i, "f32.asmjs_load")              \
+  V(F64AsmjsLoadMem, 0xfcf1, d_i, "f64.asmjs_load")              \
+  V(I32AsmjsStoreMem8, 0xfcf2, i_ii, "i32.asmjs_store8")         \
+  V(I32AsmjsStoreMem16, 0xfcf3, i_ii, "i32.asmjs_store16")       \
+  V(I32AsmjsStoreMem, 0xfcf4, i_ii, "i32.asmjs_store")           \
+  V(F32AsmjsStoreMem, 0xfcf5, f_if, "f32.asmjs_store")           \
+  V(F64AsmjsStoreMem, 0xfcf6, d_id, "f64.asmjs_store")           \
+  V(I32AsmjsSConvertF32, 0xfcf7, i_f, "i32.asmjs_convert_f32_s") \
+  V(I32AsmjsUConvertF32, 0xfcf8, i_f, "i32.asmjs_convert_f32_u") \
+  V(I32AsmjsSConvertF64, 0xfcf9, i_d, "i32.asmjs_convert_f64_s") \
+  V(I32AsmjsUConvertF64, 0xfcfa, i_d, "i32.asmjs_convert_f64_u")
 
 #define FOREACH_SIMD_MEM_OPCODE(V)                     \
   V(S128LoadMem, 0xfd00, s_i, "v128.load")             \
