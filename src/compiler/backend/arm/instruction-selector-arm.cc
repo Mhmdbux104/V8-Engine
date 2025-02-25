@@ -37,8 +37,9 @@ class ArmOperandGeneratorT : public OperandGeneratorT {
   }
 
   bool CanBeImmediate(OpIndex node, InstructionCode opcode) {
-    if (!selector()->is_integer_constant(node)) return false;
-    int64_t value64 = selector()->integer_constant(node);
+    const ConstantOp* constant = selector()->Get(node).TryCast<ConstantOp>();
+    if (!constant || !constant->IsIntegral()) return false;
+    int64_t value64 = constant->signed_integral();
     DCHECK(base::IsInRange(value64, std::numeric_limits<int32_t>::min(),
                            std::numeric_limits<int32_t>::max()));
     int32_t value = static_cast<int32_t>(value64);
@@ -408,13 +409,14 @@ void EmitLoad(InstructionSelectorT* selector, InstructionCode opcode,
   size_t input_count = 2;
 
   const Operation& base_op = selector->Get(base);
-  if (base_op.Is<Opmask::kExternalConstant>() &&
-      selector->is_integer_constant(index)) {
+  const ConstantOp* index_constant = selector->Get(index).TryCast<ConstantOp>();
+  if (base_op.Is<Opmask::kExternalConstant>() && index_constant &&
+      index_constant->IsIntegral()) {
     const ConstantOp& constant_base = base_op.Cast<ConstantOp>();
     if (selector->CanAddressRelativeToRootsRegister(
             constant_base.external_reference())) {
       ptrdiff_t const delta =
-          selector->integer_constant(index) +
+          index_constant->signed_integral() +
           MacroAssemblerBase::RootRegisterOffsetForExternalReference(
               selector->isolate(), constant_base.external_reference());
       input_count = 1;
@@ -820,9 +822,11 @@ void VisitStoreCommon(InstructionSelectorT* selector, OpIndex node,
 
     if (external_base &&
         selector->CanAddressRelativeToRootsRegister(*external_base)) {
-      if (selector->is_integer_constant(index)) {
+      if (const ConstantOp* constant_index =
+              selector->Get(index).TryCast<ConstantOp>();
+          constant_index && constant_index->IsIntegral()) {
         ptrdiff_t const delta =
-            selector->integer_constant(index) +
+            constant_index->signed_integral() +
             MacroAssemblerBase::RootRegisterOffsetForExternalReference(
                 selector->isolate(), *external_base);
         int input_count = 2;
@@ -1078,16 +1082,20 @@ void InstructionSelectorT::VisitWord32And(OpIndex node) {
     }
   }
 
-  if (is_integer_constant(bitwise_and.right())) {
-    uint32_t const value = integer_constant(bitwise_and.right());
+  if (const ConstantOp* constant_right =
+          Get(bitwise_and.right()).TryCast<ConstantOp>();
+      constant_right && constant_right->IsIntegral()) {
+    uint32_t const value = constant_right->signed_integral();
     uint32_t width = base::bits::CountPopulation(value);
     uint32_t leading_zeros = base::bits::CountLeadingZeros32(value);
 
     // Try to merge SHR operations on the left hand input into this AND.
     if (lhs.Is<Opmask::kWord32ShiftRightLogical>()) {
       const ShiftOp& shr = lhs.Cast<ShiftOp>();
-      if (is_integer_constant(shr.right())) {
-        uint32_t const shift = integer_constant(shr.right());
+      if (const ConstantOp* constant_shr_right =
+              Get(shr.right()).TryCast<ConstantOp>();
+          constant_shr_right && constant_shr_right->IsIntegral()) {
+        uint32_t const shift = constant_shr_right->signed_integral();
 
         if (((shift == 8) || (shift == 16) || (shift == 24)) &&
             (value == 0xFF)) {
@@ -1259,14 +1267,17 @@ void InstructionSelectorT::VisitWord32Shr(OpIndex node) {
   ArmOperandGeneratorT g(this);
   const ShiftOp& shr = this->Get(node).template Cast<ShiftOp>();
   const Operation& lhs = this->Get(shr.left());
+  const ConstantOp* constant_right = Get(shr.right()).TryCast<ConstantOp>();
   if (IsSupported(ARMv7) && lhs.Is<Opmask::kWord32BitwiseAnd>() &&
-      this->is_integer_constant(shr.right()) &&
-      base::IsInRange(this->integer_constant(shr.right()), 0, 31)) {
-    uint32_t lsb = this->integer_constant(shr.right());
+      constant_right && constant_right->IsIntegral() &&
+      base::IsInRange(constant_right->signed_integral(), 0, 31)) {
+    uint32_t lsb = constant_right->signed_integral();
     const WordBinopOp& bitwise_and = lhs.Cast<WordBinopOp>();
-    if (this->is_integer_constant(bitwise_and.right())) {
+    const ConstantOp* constant_and_right =
+        Get(bitwise_and.right()).TryCast<ConstantOp>();
+    if (constant_and_right && constant_and_right->IsIntegral()) {
       uint32_t value =
-          static_cast<uint32_t>(this->integer_constant(bitwise_and.right())) >>
+          static_cast<uint32_t>(constant_and_right->signed_integral()) >>
           lsb << lsb;
       uint32_t width = base::bits::CountPopulation(value);
       uint32_t msb = base::bits::CountLeadingZeros32(value);
@@ -1285,10 +1296,14 @@ void InstructionSelectorT::VisitWord32Sar(OpIndex node) {
   const Operation& lhs = this->Get(sar.left());
   if (CanCover(node, sar.left()) && lhs.Is<Opmask::kWord32ShiftLeft>()) {
     const ShiftOp& shl = lhs.Cast<ShiftOp>();
-    if (this->is_integer_constant(sar.right()) &&
-        this->is_integer_constant(shl.right())) {
-      uint32_t sar_by = this->integer_constant(sar.right());
-      uint32_t shl_by = this->integer_constant(shl.right());
+    const ConstantOp* constant_sar_right =
+        Get(sar.right()).TryCast<ConstantOp>();
+    const ConstantOp* constant_shl_right =
+        Get(shl.right()).TryCast<ConstantOp>();
+    if (constant_sar_right && constant_sar_right->IsIntegral() &&
+        constant_shl_right && constant_shl_right->IsIntegral()) {
+      uint32_t sar_by = constant_sar_right->signed_integral();
+      uint32_t shl_by = constant_shl_right->signed_integral();
       if ((sar_by == shl_by) && (sar_by == 16)) {
         Emit(kArmSxth, g.DefineAsRegister(node), g.UseRegister(shl.left()),
              g.TempImmediate(0));
@@ -1391,7 +1406,9 @@ void VisitWord32PairShift(InstructionSelectorT* selector,
   // no register aliasing of input registers with output registers.
   InstructionOperand shift_operand;
   OpIndex shift_by = selector->input_at(node, 2);
-  if (selector->is_integer_constant(shift_by)) {
+  if (const ConstantOp* constant =
+          selector->Get(shift_by).TryCast<ConstantOp>();
+      constant && constant->IsIntegral()) {
     shift_operand = g.UseImmediate(shift_by);
   } else {
     shift_operand = g.UseUniqueRegister(shift_by);
