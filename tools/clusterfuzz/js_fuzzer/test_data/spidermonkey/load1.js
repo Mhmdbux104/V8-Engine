@@ -3,3 +3,9 @@
 // found in the LICENSE file.
 
 console.log('load1.js');
+
+try {
+  if (test) {
+    throw Exception();
+  }
+} catch (e){}
