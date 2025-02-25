@@ -147,11 +147,11 @@ void BaselineAssembler::JumpIfInstanceType(Condition cc, Register map,
                                            Label* target,
                                            Label::Distance distance) {
   if (v8_flags.debug_code) {
-    __ movd(xmm0, eax);
+    __ movd(kScratchDoubleReg, eax);
     __ AssertNotSmi(map);
     __ CmpObjectType(map, MAP_TYPE, eax);
     __ Assert(equal, AbortReason::kUnexpectedValue);
-    __ movd(eax, xmm0);
+    __ movd(eax, kScratchDoubleReg);
   }
   __ CmpInstanceType(map, instance_type);
   __ j(cc, target, distance);
