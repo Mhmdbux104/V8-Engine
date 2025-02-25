@@ -16,6 +16,40 @@
       "message": "PTAL. The test is very similar/almost identical to the failed test in Github repo. Should I reference that test inside our test file?",
       "revId": "ff66a623a9b59e286b58953b5232078da10fec95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0425e653_21d635e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-25T01:23:13Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "ff66a623a9b59e286b58953b5232078da10fec95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34596d18_3a944dd6",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-25T01:23:13Z",
+      "side": 1,
+      "message": "Please add:\n\n- A comment that if the state isn\u0027t `kDisposed`, then we haven\u0027t yet started disposing any resource.\n\n- A `DCHECK` that if the state is `kDisposed`, then `has_await_using` is `kAtLeastOneAsync`, since we can only hit this case when resuming after some async disposable resource.",
+      "revId": "ff66a623a9b59e286b58953b5232078da10fec95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
