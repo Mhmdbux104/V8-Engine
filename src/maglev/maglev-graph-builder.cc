@@ -12469,8 +12469,100 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocationForDoubleFixedArray(
 ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
     VirtualObject* vobject, AllocationType allocation_type) {
   current_interpreter_frame_.add_object(vobject);
+<<<<<<< HEAD   (debba6 Version 13.4.114.14)
   if (vobject->type() == VirtualObject::kHeapNumber) {
     return BuildInlinedAllocationForHeapNumber(vobject, allocation_type);
+||||||| BASE
+  switch (vobject->type()) {
+    case VirtualObject::kHeapNumber:
+      return BuildInlinedAllocationForHeapNumber(vobject, allocation_type);
+    case VirtualObject::kFixedDoubleArray:
+      return BuildInlinedAllocationForDoubleFixedArray(vobject,
+                                                       allocation_type);
+    case VirtualObject::kConsString:
+      return BuildInlinedAllocationForConsString(vobject, allocation_type);
+    case VirtualObject::kDefault: {
+      SmallZoneVector<ValueNode*, 8> values(zone());
+      vobject->ForEachDeoptInputLocation(
+          [&](ValueNode* node, ValueNode*& input) {
+            if (node->Is<VirtualObject>()) {
+              VirtualObject* nested = node->Cast<VirtualObject>();
+              node = BuildInlinedAllocation(nested, allocation_type);
+              input = node;
+            } else if (node->Is<Float64Constant>()) {
+              node = BuildInlinedAllocationForHeapNumber(
+                  CreateHeapNumber(node->Cast<Float64Constant>()->value()),
+                  allocation_type);
+            } else {
+              node = GetTaggedValue(node);
+            }
+            values.push_back(node);
+          });
+      InlinedAllocation* allocation =
+          ExtendOrReallocateCurrentAllocationBlock(allocation_type, vobject);
+      AddNonEscapingUses(allocation, static_cast<int>(values.size()));
+      if (vobject->has_static_map()) {
+        AddNonEscapingUses(allocation, 1);
+        BuildStoreMap(allocation, vobject->map(),
+                      StoreMap::initializing_kind(allocation_type));
+      }
+      for (uint32_t i = 0; i < values.size(); i++) {
+        BuildInitializeStore(allocation, values[i], (i + 1) * kTaggedSize);
+      }
+      if (is_loop_effect_tracking()) {
+        loop_effects_->allocations.insert(allocation);
+      }
+      return allocation;
+    }
+=======
+  switch (vobject->type()) {
+    case VirtualObject::kHeapNumber:
+      return BuildInlinedAllocationForHeapNumber(vobject, allocation_type);
+    case VirtualObject::kFixedDoubleArray:
+      return BuildInlinedAllocationForDoubleFixedArray(vobject,
+                                                       allocation_type);
+    case VirtualObject::kConsString:
+      return BuildInlinedAllocationForConsString(vobject, allocation_type);
+    case VirtualObject::kDefault: {
+      SmallZoneVector<ValueNode*, 8> values(zone());
+      vobject->ForEachDeoptInputLocation(
+          [&](ValueNode* node, ValueNode*& input) {
+            if (node->Is<VirtualObject>()) {
+              VirtualObject* nested = node->Cast<VirtualObject>();
+              node = BuildInlinedAllocation(nested, allocation_type);
+              input = node;
+            } else if (node->Is<Float64Constant>()) {
+              node = BuildInlinedAllocationForHeapNumber(
+                  CreateHeapNumber(node->Cast<Float64Constant>()->value()),
+                  allocation_type);
+            } else {
+              ValueNode* new_node = GetTaggedValue(node);
+              if (new_node != node && new_node->properties().can_allocate()) {
+                // TODO(olivf): Remove this and instead always clear when we
+                // emit an allocating instruction.
+                ClearCurrentAllocationBlock();
+              }
+              node = new_node;
+            }
+            values.push_back(node);
+          });
+      InlinedAllocation* allocation =
+          ExtendOrReallocateCurrentAllocationBlock(allocation_type, vobject);
+      AddNonEscapingUses(allocation, static_cast<int>(values.size()));
+      if (vobject->has_static_map()) {
+        AddNonEscapingUses(allocation, 1);
+        BuildStoreMap(allocation, vobject->map(),
+                      StoreMap::initializing_kind(allocation_type));
+      }
+      for (uint32_t i = 0; i < values.size(); i++) {
+        BuildInitializeStore(allocation, values[i], (i + 1) * kTaggedSize);
+      }
+      if (is_loop_effect_tracking()) {
+        loop_effects_->allocations.insert(allocation);
+      }
+      return allocation;
+    }
+>>>>>>> CHANGE (eb9b25 [maglev] Add missing ClearAllocationBlock)
   }
   if (vobject->type() == VirtualObject::kFixedDoubleArray) {
     return BuildInlinedAllocationForDoubleFixedArray(vobject, allocation_type);
