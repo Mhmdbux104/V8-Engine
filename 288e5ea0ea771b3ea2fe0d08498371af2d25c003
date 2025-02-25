@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6396fde_41dff7f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-25T14:32:32Z",
+      "side": 1,
+      "message": "Daniel, PTAL.\n+Jakob for src/codegen.",
+      "revId": "288e5ea0ea771b3ea2fe0d08498371af2d25c003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca070cb_3971b82d",
+        "filename": "test/cctest/compiler/test-run-native-calls.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-25T14:32:32Z",
+      "side": 1,
+      "message": "The new DCHECK caught this issue: this test would try to use s13 (allocatable) as a float32 register param, but the linkage allocator would actually reinterpret it as the d13 float64 register and return the aliasing s26 register (not allocatable).",
+      "range": {
+        "startLine": 851,
+        "startChar": 0,
+        "endLine": 856,
+        "endChar": 0
+      },
+      "revId": "288e5ea0ea771b3ea2fe0d08498371af2d25c003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
