@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "0125e724f02e811f50bc961cde4dc72b16079c56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005d3bae_38cc5ff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-25T09:15:40Z",
+      "side": 1,
+      "message": "LGTM, good idea :)",
+      "revId": "0125e724f02e811f50bc961cde4dc72b16079c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
