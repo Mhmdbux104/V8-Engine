@@ -13,9 +13,20 @@ if (!ok) throw new Error(`*****tion failed: ${f} did not throw as expected`);
 
 // Original: spidermonkey/test/shell.js
 console.log('/test/shell.js');
+function testFun(test) {
+  if (test) throw Exception();
+}
+testFun(() => {
+  throw Exception();
+});
 
 // Original: spidermonkey/load1.js
 console.log('load1.js');
+try {
+  if (test) {
+    throw Exception();
+  }
+} catch (e) {}
 
 // Original: spidermonkey/test/load2.js
 console.log('load2.js');
