@@ -50,6 +50,24 @@
       "message": "Please add:\n\n- A comment that if the state isn\u0027t `kDisposed`, then we haven\u0027t yet started disposing any resource.\n\n- A `DCHECK` that if the state is `kDisposed`, then `has_await_using` is `kAtLeastOneAsync`, since we can only hit this case when resuming after some async disposable resource.",
       "revId": "ff66a623a9b59e286b58953b5232078da10fec95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3a709c_e7138fad",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-25T21:26:19Z",
+      "side": 1,
+      "message": "I added the comment. But adding the DCHECK is incorrect. When we have `using` declarations, we call this runtime function for the first time from bytecode generator, so we will hit this when there is a continuation error before starting sync disposal as well.",
+      "parentUuid": "34596d18_3a944dd6",
+      "revId": "ff66a623a9b59e286b58953b5232078da10fec95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
