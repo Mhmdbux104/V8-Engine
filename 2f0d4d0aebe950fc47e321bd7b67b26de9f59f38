@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebcd6d2_3b0c9993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-25T14:01:56Z",
+      "side": 1,
+      "message": "PTAL. Fixing this seems more complicated atm than the expected benefit. Since I already worked on the regression test, I\u0027d submit it for posterity. Maybe I get to fixing it at some point, but it might deliver deminishing returns given the complexity with strictness rules.",
+      "revId": "2f0d4d0aebe950fc47e321bd7b67b26de9f59f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
