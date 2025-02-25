@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "5105fabac423ba4015d16e836756f7a4a67af4a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e20ff34_44d65424",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-25T11:00:43Z",
+      "side": 1,
+      "message": "Do you want to remove this flag as it carries no value on its own?",
+      "range": {
+        "startLine": 3436,
+        "startChar": 52,
+        "endLine": 3436,
+        "endChar": 56
+      },
+      "revId": "5105fabac423ba4015d16e836756f7a4a67af4a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
