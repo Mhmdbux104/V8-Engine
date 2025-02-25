@@ -194,7 +194,7 @@ constexpr WasmOpcodeSig GetShortOpcodeSigIndex(uint8_t opcode) {
 }
 
 constexpr WasmOpcodeSig GetAsmJsOpcodeSigIndex(uint8_t opcode) {
-#define CASE(name, opc, sig, ...) opcode == opc ? kSigEnum_##sig:
+#define CASE(name, opc, sig, ...) opcode == (opc & 0xFF) ? kSigEnum_##sig:
   return FOREACH_ASMJS_COMPAT_OPCODE(CASE) kSigEnum_None;
 #undef CASE
 }

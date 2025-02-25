@@ -745,10 +745,10 @@ inline uint16_t ExtractPrefixedOpcodeBytes(WasmOpcode opcode) {
 //------------------------------------------------------------------------------
 // Asmjs Int32 operations
 //------------------------------------------------------------------------------
-#define WASM_I32_ASMJS_DIVS(x, y) x, y, kExprI32AsmjsDivS
-#define WASM_I32_ASMJS_REMS(x, y) x, y, kExprI32AsmjsRemS
-#define WASM_I32_ASMJS_DIVU(x, y) x, y, kExprI32AsmjsDivU
-#define WASM_I32_ASMJS_REMU(x, y) x, y, kExprI32AsmjsRemU
+#define WASM_I32_ASMJS_DIVS(x, y) x, y, WASM_NUMERIC_OP(kExprI32AsmjsDivS)
+#define WASM_I32_ASMJS_REMS(x, y) x, y, WASM_NUMERIC_OP(kExprI32AsmjsRemS)
+#define WASM_I32_ASMJS_DIVU(x, y) x, y, WASM_NUMERIC_OP(kExprI32AsmjsDivU)
+#define WASM_I32_ASMJS_REMU(x, y) x, y, WASM_NUMERIC_OP(kExprI32AsmjsRemU)
 
 //------------------------------------------------------------------------------
 // Int64 operations
