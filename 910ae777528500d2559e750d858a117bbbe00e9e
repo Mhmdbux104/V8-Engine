@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929fe436_b7a3fe69",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-25T00:34:33Z",
+      "side": 0,
+      "message": "What do you think about moving these to `Runtime_AddDisposableValue` and `Runtime_AddAsyncDisposableValue`? In that case, we don\u0027t need the hint checks. It is a suggestion.",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 3
+      },
+      "revId": "910ae777528500d2559e750d858a117bbbe00e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
