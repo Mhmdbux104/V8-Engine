@@ -5075,8 +5075,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceStringPrototypeSlice(node);
     case Builtin::kStringPrototypeSubstr:
       return ReduceStringPrototypeSubstr(node);
-    case Builtin::kStringPrototypeStartsWith:
-      return ReduceStringPrototypeStartsWith(node);
+    // case Builtin::kStringPrototypeStartsWith:
+    //   return ReduceStringPrototypeStartsWith(node);
     case Builtin::kStringPrototypeEndsWith:
       return ReduceStringPrototypeEndsWith(node);
 #ifdef V8_INTL_SUPPORT
