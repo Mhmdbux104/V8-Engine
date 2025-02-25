@@ -2853,14 +2853,32 @@ Tagged<Object> Isolate::ThrowIllegalOperation() {
   return Throw(ReadOnlyRoots(heap()).illegal_access_string());
 }
 
-void Isolate::PrintCurrentStackTrace(std::ostream& out) {
+void Isolate::PrintCurrentStackTrace(std::ostream& out,
+                                     PrintCurrentStackTraceCallback callback) {
   DirectHandle<FixedArray> frames = CaptureSimpleStackTrace(
       this, FixedArray::kMaxLength, SKIP_NONE, factory()->undefined_value());
 
   IncrementalStringBuilder builder(this);
   for (int i = 0; i < frames->length(); ++i) {
     DirectHandle<CallSiteInfo> frame(Cast<CallSiteInfo>(frames->get(i)), this);
-    SerializeCallSiteInfo(this, frame, &builder);
+
+    if (callback) {
+      // Get the script name or source URL.
+      Tagged<Object> script_name_obj = frame->GetScriptNameOrSourceURL();
+      DirectHandle<String> script_name_string =
+          Handle<String>(Cast<String>(script_name_obj), this);
+      v8::Local<v8::String> script_name_v8 =
+          v8::Utils::ToLocal(script_name_string);
+      v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(this);
+      if (callback(isolate, script_name_v8)) {
+        builder.AppendString("<redacted>");
+      } else {
+        SerializeCallSiteInfo(this, frame, &builder);
+      }
+    } else {
+      SerializeCallSiteInfo(this, frame, &builder);
+    }
+
     if (i != frames->length() - 1) builder.AppendCharacter('\n');
   }
 
