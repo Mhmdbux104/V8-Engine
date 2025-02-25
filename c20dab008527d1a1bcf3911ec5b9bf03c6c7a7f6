@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24009f92_703f53a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-25T14:54:09Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "c20dab008527d1a1bcf3911ec5b9bf03c6c7a7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "817a198e_3aa197f5",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/spidermonkey/test/load_expected.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-25T14:54:09Z",
+      "side": 1,
+      "message": "This one stays untouched as it\u0027s in the actual input file, not its dependency.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "c20dab008527d1a1bcf3911ec5b9bf03c6c7a7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
