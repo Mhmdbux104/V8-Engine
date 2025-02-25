@@ -3240,14 +3240,13 @@ template <typename CvtFunc>
 void MacroAssembler::RoundFloatingPointToInteger(Register rd, FPURegister fs,
                                                  Register result,
                                                  CvtFunc fcvt_generator) {
-  // Save csr_fflags to scratch & clear exception flags
   if (result.is_valid()) {
     BlockTrampolinePoolScope block_trampoline_pool(this);
     UseScratchRegisterScope temps(this);
-    Register scratch = temps.Acquire();
 
     int exception_flags = kInvalidOperation;
-    csrrci(scratch, csr_fflags, exception_flags);
+    // clear invalid operation accrued flags, don't preserve old fflags
+    csrrci(zero_reg, csr_fflags, exception_flags);
 
     // actual conversion instruction
     fcvt_generator(this, rd, fs);
@@ -3257,9 +3256,6 @@ void MacroAssembler::RoundFloatingPointToInteger(Register rd, FPURegister fs,
     frflags(result);
     andi(result, result, exception_flags);
     seqz(result, result);  // result <-- 1 (normal), result <-- 0 (abnormal)
-
-    // restore csr_fflags
-    csrw(csr_fflags, scratch);
   } else {
     // actual conversion instruction
     fcvt_generator(this, rd, fs);
