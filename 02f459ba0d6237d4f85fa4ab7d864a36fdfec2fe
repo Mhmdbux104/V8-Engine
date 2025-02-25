@@ -39,6 +39,30 @@
       },
       "revId": "02f459ba0d6237d4f85fa4ab7d864a36fdfec2fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3811ca3d_90bd942e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-25T06:08:32Z",
+      "side": 1,
+      "message": "I think so but I prefer to do it as a follow-up.",
+      "parentUuid": "a8451183_2ee35513",
+      "range": {
+        "startLine": 3879,
+        "startChar": 11,
+        "endLine": 3879,
+        "endChar": 23
+      },
+      "revId": "02f459ba0d6237d4f85fa4ab7d864a36fdfec2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
