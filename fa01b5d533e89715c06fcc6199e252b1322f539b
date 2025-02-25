@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9ca492_b19a2de7",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "self-review: this is incorrect, it should use `StandardType::kExtern`.",
+      "range": {
+        "startLine": 464,
+        "startChar": 30,
+        "endLine": 464,
+        "endChar": 50
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d581bb2_49cc3439",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5266,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "I think with the latest version of this CL I could probably revert this now. I also think it doesn\u0027t matter much either way.",
+      "range": {
+        "startLine": 5266,
+        "startChar": 72,
+        "endLine": 5266,
+        "endChar": 74
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789705db_dc2f528f",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "I believe this is okay because (and as long as) nothing in this file cares about `ref_type_kind()`. If/when that changes, we\u0027ll have to do the equivalent of `function-body-decoder-impl.h`\u0027s `Populate()`. Or change entirely how this fuzzer represents types, to address various subtyping-related TODOs in this file all at once... 😊",
+      "range": {
+        "startLine": 288,
+        "startChar": 33,
+        "endLine": 288,
+        "endChar": 66
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a643b1e_b0379b72",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2511,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "This shuts up clang-tidy. I do wonder why `cpplint.py` isn\u0027t complaining that it doesn\u0027t know what `google-explicit-constructor` is though... it did complain about that in other files where I tried adding this annotation (causing me to revert those changes but not this).",
+      "range": {
+        "startLine": 2511,
+        "startChar": 29,
+        "endLine": 2511,
+        "endChar": 67
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16830c1_f3463a68",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "StandardType",
+      "range": {
+        "startLine": 196,
+        "startChar": 46,
+        "endLine": 196,
+        "endChar": 74
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e93e457c_ea0acedc",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "Unused leftover.",
+      "range": {
+        "startLine": 220,
+        "startChar": 26,
+        "endLine": 220,
+        "endChar": 48
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1939de_974abf1b",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "These can move to the .cc file.",
+      "range": {
+        "startLine": 1208,
+        "startChar": 0,
+        "endLine": 1210,
+        "endChar": 0
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1dc077_14ac6cc2",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "No need for this.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 29
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc7204b_85df6569",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "No need for `static` here.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 6
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f41c1e_d0433997",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "standard",
+      "range": {
+        "startLine": 265,
+        "startChar": 53,
+        "endLine": 265,
+        "endChar": 60
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a1ea44_896da22e",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "No need for `static` here.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 6
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbcbdae1_ee39dcd9",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "Drop the trailing `2`",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 302,
+        "endChar": 29
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09028f5_9ad72d62",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "`standard`",
+      "range": {
+        "startLine": 309,
+        "startChar": 61,
+        "endLine": 309,
+        "endChar": 68
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92e7626_d6054ae8",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-25T14:39:26Z",
+      "side": 1,
+      "message": "Dead code, drop it.",
+      "range": {
+        "startLine": 385,
+        "startChar": 23,
+        "endLine": 385,
+        "endChar": 31
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
