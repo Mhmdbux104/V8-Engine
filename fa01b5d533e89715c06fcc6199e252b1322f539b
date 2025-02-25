@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5aa6d4_eb851885",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Great work, pretty impressive change! 😊\nThanks a lot for spending the time on this, the whole subtyping business is so much better with this!",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e424385_b7011da3",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: Redundant.",
+      "range": {
+        "startLine": 456,
+        "startChar": 37,
+        "endLine": 456,
+        "endChar": 45
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f9ca492_b19a2de7",
@@ -19,6 +59,99 @@
         "startChar": 30,
         "endLine": 464,
         "endChar": 50
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2011600e_abae79ae",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Very unclear to me why that is the case. What about the `GenericKind::kString` below in line 470?",
+      "parentUuid": "7f9ca492_b19a2de7",
+      "range": {
+        "startLine": 464,
+        "startChar": 30,
+        "endLine": 464,
+        "endChar": 50
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f6a904_a185f31f",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: Redundant.",
+      "range": {
+        "startLine": 850,
+        "startChar": 34,
+        "endLine": 850,
+        "endChar": 42
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe2ab687_7ad8e85e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Does this trigger in case of compilation errors (invalid function body) or how can this happen?",
+      "range": {
+        "startLine": 453,
+        "startChar": 2,
+        "endLine": 453,
+        "endChar": 77
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5676b98_ef2b1af8",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we check somewhere that the sharedness of lhs and rhs are consistent?",
+      "range": {
+        "startLine": 4083,
+        "startChar": 33,
+        "endLine": 4083,
+        "endChar": 44
       },
       "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -95,6 +228,161 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e67391b1_e1f77ff5",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "I added a comment somewhere else that I didn\u0027t like the Populate returning a new copy instead of modifying the type inplace which seemed a clearer API. At least in this case it looks like this would also make the usage somewhat cleaner?",
+      "range": {
+        "startLine": 733,
+        "startChar": 12,
+        "endLine": 734,
+        "endChar": 30
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d6281a_7de85f4e",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: This error message is confusing: Let\u0027s say there are 2 returns and 2 params and the first parameter is unshared anyref, the error will be \"actual type anyref for parameter 2\" because we start counting from zero and then also count all the return values.\nThis should probably be sth. like `std::min(j, j - type_def.function_sig-\u003ereturn_count())` (or something slightly more verbose that doesn\u0027t use unsigned wrapping).",
+      "range": {
+        "startLine": 746,
+        "startChar": 76,
+        "endLine": 746,
+        "endChar": 77
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc9e056_018537d5",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Yeah without a pc or any other way of identifying which struct definition the error is about, this error message won\u0027t be very helpful...",
+      "range": {
+        "startLine": 760,
+        "startChar": 21,
+        "endLine": 760,
+        "endChar": 24
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a43efc7_00552454",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: Missing `must`?\nAlso, it might be nice to include the actual type here, just like it is done in the array case above.",
+      "range": {
+        "startLine": 790,
+        "startChar": 36,
+        "endLine": 790,
+        "endChar": 46
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f36d72_fe6af28c",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "If we made the populate an inplace modification as I suggested, maybe here we could just add an optional argument to the `consume_value_type` that takes a `Module*` and if it\u0027s !\u003d nullptr, we directly \"populate\" it internally?",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b37acaf_51258448",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "This seems to be unused?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ad8aec_d06eeeba",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "What\u0027s the reason for continuations to have their own `RefTypeKind` but for e.g. `noexn` to not have it?",
+      "range": {
+        "startLine": 128,
+        "startChar": 26,
+        "endLine": 128,
+        "endChar": 30
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b16830c1_f3463a68",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 3
@@ -141,6 +429,293 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2adf7de_d51441a9",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "And just to confirm, this is ensured because we use the `StandardType` enum when filling the PayloadField, which is why we don\u0027t need to define any specific values for this enum class?",
+      "range": {
+        "startLine": 226,
+        "startChar": 10,
+        "endLine": 227,
+        "endChar": 29
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e4783a_b76bb343",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Just for extra safety, can we add a `DCHECK_GE(PayloadField::decode(static_cast\u003cuint32_t\u003e(kind)), kNumberOfGenericKinds);`?\nor go super safe by doing:\n```\nint index \u003d PayloadField::decode(static_cast\u003cuint32_t\u003e(kind)) - kNumberOfGenericKinds;\nCHECK_GE(index, 0);\nreturn static_cast\u003cuint32_t\u003e(index);\n```",
+      "range": {
+        "startLine": 270,
+        "startChar": 9,
+        "endLine": 271,
+        "endChar": 31
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619f7f8c_34282e19",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: Not sure if it would be easier for the compiler to optimize if it is a switch-case?",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 48
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4762106_413cd094",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I like the combination of name and behavior: `Populate` sounds like it would populate the type with the missing information but instead it returns a new type with the extra bits field while leaving the initial incomplete type untouched.\n\nWhat\u0027s the reason for not making this a modifying setter?",
+      "range": {
+        "startLine": 310,
+        "startChar": 66,
+        "endLine": 310,
+        "endChar": 71
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e29e552a_9cffe6bc",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Why isn\u0027t this\n```suggestion\n    return is_non_nullable() \u0026\u0026 IsNullKind(generic_kind());\n```",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6a7f97_d4470ab3",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: Can we use `std::array` and get bounds-checks by that? (which would then be an argument for making the proposed check on the `ToZeroBasedIndex` a `DCHECK` only.\n(Same below)",
+      "range": {
+        "startLine": 428,
+        "startChar": 22,
+        "endLine": 428,
+        "endChar": 40
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f79571_3bb7faf5",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: (I really dislike the non-brace one-line if. 😊)\n```suggestion\n      return is_nullable()? \u0027n\u0027 : \u0027r\u0027;\n```",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 17
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e039f52_921c951c",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: Can we add a `DCHECK` that this indeed encodes a reference type?",
+      "range": {
+        "startLine": 670,
+        "startChar": 4,
+        "endLine": 670,
+        "endChar": 41
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded586f4_e0479c6f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Should we move this into the enum in `wasm-constants.h`, so it\u0027s more obvious that these values need to be updated when adding new encodings that are outside the existing range?",
+      "range": {
+        "startLine": 674,
+        "startChar": 0,
+        "endLine": 675,
+        "endChar": 42
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23da1266_d7c01679",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Ddin\u0027t we establish that the `HeapType` doesn\u0027t use the bits for \"this is a reference, it is (not) nullable\" etc.?\nOr is it always guaranteed to be set correctly? Just trying to double check that we don\u0027t miss setting any bits here.",
+      "range": {
+        "startLine": 831,
+        "startChar": 11,
+        "endLine": 831,
+        "endChar": 26
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f37563_43590456",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: should we add a\n```suggestion\n    if (bit_field_ \u003d\u003d static_cast\u003cuint32_t\u003e(NumericKind::kF16)) {\n      DCHECK(v8_flags.wasm_fp16);\n```",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b317d614_c1d7aff9",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "This is declared and defined in the header but with an out of line definition, wouldn\u0027t it need to be marked as `inline`?",
+      "range": {
+        "startLine": 1005,
+        "startChar": 29,
+        "endLine": 1005,
+        "endChar": 53
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897ea617_b484a595",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "I\u0027d say implicit conversions that can fail are somewhat of a foot-gun.\nAre there many places where we use this specific conversion? (the other ones aren\u0027t problematic as they don\u0027t fail.)",
+      "range": {
+        "startLine": 1035,
+        "startChar": 2,
+        "endLine": 1038,
+        "endChar": 3
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da1939de_974abf1b",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 3
@@ -164,6 +739,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "357a2928_d437f006",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "I don\u0027t think the semantic is very clear, that `ref 1` can become `ref struct` then. Maybe `UpcastToStandardType`?",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db1dc077_14ac6cc2",
         "filename": "src/wasm/wasm-subtyping.cc",
         "patchSetId": 3
@@ -180,6 +772,29 @@
         "startChar": 2,
         "endLine": 114,
         "endChar": 29
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658f6258_1a2cc4b3",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: Can you please add a comment above the macro about the purpose of the `...Next` enum value? Otherwise it might look like it would provide the next enum value while it provides the \"next enum value - 1\". 😊",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 19
       },
       "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -319,6 +934,86 @@
         "endLine": 385,
         "endChar": 31
       },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1efd9c9a_bfc07d11",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: this is weirdly named and isn\u0027t reused, can we just fold it into the condition?",
+      "range": {
+        "startLine": 486,
+        "startChar": 7,
+        "endLine": 486,
+        "endChar": 18
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ef12da_bcba63d5",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: `kRefCont`. Or, if there is only one usage, kill it and use the `kWasmContRef.AsNonNull()` directly.",
+      "range": {
+        "startLine": 409,
+        "startChar": 24,
+        "endLine": 409,
+        "endChar": 32
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a10aff4_9fe59845",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Nit: We probably also want a negative test that a null type is not a subtype of a non-null reference.\n\n\n```suggestion\n    SUBTYPE(kRefNullNoFuncShared, refNullF(41, kShared));\n    SUBTYPE(kRefNullNoFuncShared, refF(41, kShared));\n```\nBut I guess, these are anyways never close to providing full coverage as the combinatorial explosion is just too large.",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f9f055_08d4a135",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-25T21:13:10Z",
+      "side": 1,
+      "message": "Why is the hexdump the only mode that needs the extra populate?",
       "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
