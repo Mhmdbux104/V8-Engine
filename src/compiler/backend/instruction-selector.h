@@ -632,6 +632,7 @@ class InstructionSelectorT final : public TurboshaftAdapter {
   bool CanUseRootsRegister() const;
 
   Isolate* isolate() const { return sequence()->isolate(); }
+  turboshaft::Graph* schedule() const { return schedule_; }
 
   const ZoneVector<std::pair<int, int>>& instr_origins() const {
     return instr_origins_;
@@ -1151,7 +1152,6 @@ class InstructionSelectorT final : public TurboshaftAdapter {
 
   // ===========================================================================
 
-  turboshaft::Graph* schedule() const { return schedule_; }
   Linkage* linkage() const { return linkage_; }
   InstructionSequence* sequence() const { return sequence_; }
   base::Vector<const turboshaft::OpIndex> turboshaft_uses(

@@ -2685,6 +2685,9 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
       case Kind::kRelocatableWasmCanonicalSignatureId:
         return static_cast<int32_t>(storage.integral);
       case Kind::kWord64:
+      case Kind::kRelocatableWasmCall:
+      case Kind::kRelocatableWasmStubCall:
+      case Kind::kRelocatableWasmIndirectCallTarget:
         return static_cast<int64_t>(storage.integral);
       default:
         UNREACHABLE();
