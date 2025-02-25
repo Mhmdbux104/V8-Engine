@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "219be83448347ab47b94edf30e72829ecdade4d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3534c7_f8e69784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-25T16:03:03Z",
+      "side": 1,
+      "message": "LGTM\n\nFYI, I\u0027m currently working on an escape analysis pass for Turbolev (in Maglev, not in Turboshaft), which would happen sometime after graph building and inlining, and which will thus take care of eliding such allocations if it\u0027s possible.",
+      "revId": "219be83448347ab47b94edf30e72829ecdade4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
