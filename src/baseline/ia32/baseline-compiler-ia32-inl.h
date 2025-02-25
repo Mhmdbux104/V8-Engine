@@ -82,14 +82,14 @@ void BaselineCompiler::PrologueFillFrame() {
 }
 
 void BaselineCompiler::VerifyFrameSize() {
-  __ masm()->movd(xmm0, eax);
+  __ masm() -> movd(kScratchDoubleReg, eax);
   __ Move(eax, esp);
   __ masm()->add(eax,
                  Immediate(InterpreterFrameConstants::kFixedFrameSizeFromFp +
                            bytecode_->frame_size()));
   __ masm()->cmp(eax, ebp);
   __ masm()->Assert(equal, AbortReason::kUnexpectedStackPointer);
-  __ masm()->movd(eax, xmm0);
+  __ masm() -> movd(eax, kScratchDoubleReg);
 }
 
 #undef __
