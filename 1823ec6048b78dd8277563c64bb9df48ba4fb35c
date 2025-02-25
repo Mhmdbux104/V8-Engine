@@ -16,6 +16,23 @@
       "message": "PTALA",
       "revId": "1823ec6048b78dd8277563c64bb9df48ba4fb35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62679c8f_76a568d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-25T09:25:22Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1823ec6048b78dd8277563c64bb9df48ba4fb35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
