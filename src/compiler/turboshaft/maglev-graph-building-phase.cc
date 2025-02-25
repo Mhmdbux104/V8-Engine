@@ -2802,6 +2802,15 @@ class GraphBuildingNodeProcessor {
     }
     return maglev::ProcessResult::kContinue;
   }
+
+  maglev::ProcessResult Process(maglev::BuiltinStringPrototypeStartsWith* node,
+                                const maglev::ProcessingState& state) {
+    // SetMap(node, __ ConvertCharCodeToString(Map(node->code_input())));
+    //  FIXME
+    CHECK(false);
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::ToString* node,
                                 const maglev::ProcessingState& state) {
     ThrowingScope throwing_scope(this, node);
