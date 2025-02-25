@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ef4cde_33af5c75",
+        "filename": "BUILD.gn",
+        "patchSetId": 29
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6392d54_ccb9e5a4",
+      "revId": "2f54abf495926a92a9612c08c5cd25172c0d7c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dd528bc_1e530e90",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-20T18:21:45Z",
       "side": 1,
       "message": "IIUC the constructor is guaranteed to be fully complete and thus this flag will always be true.",
+      "revId": "2f54abf495926a92a9612c08c5cd25172c0d7c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01cfec25_ec531e9d",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd528bc_1e530e90",
       "revId": "2f54abf495926a92a9612c08c5cd25172c0d7c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

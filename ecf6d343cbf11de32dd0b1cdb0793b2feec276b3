@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f541f52_46d24ff4",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "Given that we distinguish regular builtins from ISX versions by name, could you please give the following trick a try:\nwe can use the existing builtins list but detect ISX builtins by checking the suffix of the builtin name. C++20 allows `constexpr std::string` expressions and `constexpr bool ends_with(..)` which we can use.\n```\nconstexpr bool HasISXSuffix(std::string s) {\n  return s.ends_with(\"_ISX\"sv);\n}\nconstexpr bool IsISXBuiltin(Builtin builtin) {\n    switch (builtin) {\n#define DEF_ENUM(Name, ...)                        \\\n  case Builtin::k##Name: return HasISXSuffix(#Name);\n\n    BUILTIN_LIST_ISX(DEF_ENUM)\n#undef DEF_ENUM\n  }\n  return false;\n}\nconstexpr bool HasISXBuiltinVariant(Builtin builtin) {\n  return IsISXBuiltin(builtin + 1);\n}\nconstexpr std::optional\u003cBuiltin\u003e GetISXVariant(Builtin builtin) {\n  ...\n}\n\n```\n\nWould this approach work for all use cases you needed the `ISX_MACRO` for?",
+      "parentUuid": "ac1ff6db_fec3b51d",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "ecf6d343cbf11de32dd0b1cdb0793b2feec276b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5490d8ad_685e0901",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 39
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-24T09:40:37Z",
       "side": 1,
       "message": "There is a check failed for deserialization, because we may modify the snapshot when we modifing the builtin id, hence I suspose we could store two hashes for snapshot, one for general, and one for ISX, WDYT?",
+      "range": {
+        "startLine": 5756,
+        "startChar": 5,
+        "endLine": 5756,
+        "endChar": 9
+      },
+      "revId": "ecf6d343cbf11de32dd0b1cdb0793b2feec276b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be205f7_3d8dd0cd",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 5756,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "I think `Isolate::HashIsolateForEmbeddedBlob()` should just take the builtin updating into account.\n\nWith current approach of copying ISX builtin ID over non-ISX we can\u0027t check that the non-ISX builtins\u0027 Code objects are still valid, but we can workaround that by making the `PostProcessCode` swap ISX\u003c-\u003enon-ISX versions.",
+      "parentUuid": "5490d8ad_685e0901",
       "range": {
         "startLine": 5756,
         "startChar": 5,

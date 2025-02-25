@@ -16,6 +16,154 @@
       "message": "Hi Igor, I updated the CL, which implement the dispatch to ISX builtin by modifing the builtin id for general builtin, PTAL, thanks!",
       "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0824f93a_7888086e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "I think it goes in the right direction. See comments.",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2c3821_497f3366",
+        "filename": "BUILD.gn",
+        "patchSetId": 42
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "Please keep the line length within 80 chars.",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213941e1_a017dd7c",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "I think it\u0027s safer to call `CpuFeatures::SupportedFeatures()` here.",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 53
+      },
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "182f9ffe_6a81fa58",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "Maybe flipping just the `SSE4_1` feature would be nicer? Also DCHECKing that it\u0027 hasn\u0027t changed since constructor of the scope.",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9448af_d5c8cc46",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this field. It\u0027ll be always set to true by the time destructor is called.",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc3173b_f1f681f6",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "Setting the CPU features globally will not work with concurent builtins compilation (see `v8_enable_concurrent_mksnapshot` and TSAN failures). The easiest workaround would be to disable it.\nOnce the ISX feature sticks we could consider making the `CPUFeatures` fields `thread_local`.",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f282890_900e538c",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "I think it would be nicer to have this predicate closer to where the other ISX logic is. How about putting this somewhere to `Builtins`?",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8a7118_7eba33eb",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-25T12:16:22Z",
+      "side": 1,
+      "message": "It would be nice to keep put this logic in one place. Please consider using `std::optional\u003cBuiltin\u003e Builtins::GetISXVariant(Builtin)` or something like that.",
+      "range": {
+        "startLine": 301,
+        "startChar": 62,
+        "endLine": 301,
+        "endChar": 66
+      },
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
