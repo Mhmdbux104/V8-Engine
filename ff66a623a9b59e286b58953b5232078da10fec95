@@ -68,6 +68,24 @@
       "parentUuid": "34596d18_3a944dd6",
       "revId": "ff66a623a9b59e286b58953b5232078da10fec95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe54bd50_a707a0ac",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-25T21:31:11Z",
+      "side": 1,
+      "message": "Not sure I understand. What\u0027s an example where the state is already `kDisposed` when the bytecode calls this?",
+      "parentUuid": "9b3a709c_e7138fad",
+      "revId": "ff66a623a9b59e286b58953b5232078da10fec95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
