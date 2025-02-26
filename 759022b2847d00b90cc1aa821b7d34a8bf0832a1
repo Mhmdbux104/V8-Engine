@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ce027c_35e1f6ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T19:04:53Z",
+      "side": 1,
+      "message": "Alright, let\u0027s see if this sticks.\n\nPaolo: wasm-interpreter.h change FYI. That\u0027ll take some refactoring to fix properly. You can store either the `HeapType` there, or its `raw_bit_field()` as an `uint32_t` if that\u0027s more convenient.",
+      "revId": "759022b2847d00b90cc1aa821b7d34a8bf0832a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
