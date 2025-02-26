@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4461bd_06d22b5b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-26T20:04:39Z",
+      "side": 1,
+      "message": "I feel like we have lost checks for for-in loop here. Previously, we checked for kOf and kIn tokens. If it is not the case, we can have some tests for for-in cases as well to make sure the behaviour is still correct.",
+      "range": {
+        "startLine": 1186,
+        "startChar": 0,
+        "endLine": 1186,
+        "endChar": 6
+      },
+      "revId": "0d88ce8e9b7896577477ee00de9750d17e05c102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798373f5_831fb45e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-26T20:04:39Z",
+      "side": 1,
+      "message": "left over from removed comment?",
+      "range": {
+        "startLine": 1187,
+        "startChar": 4,
+        "endLine": 1187,
+        "endChar": 43
+      },
+      "revId": "0d88ce8e9b7896577477ee00de9750d17e05c102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff5a864_565e19c2",
+        "filename": "test/mjsunit/harmony/for-using-of.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-26T20:04:39Z",
+      "side": 1,
+      "message": "Maybe rename this file to reflect that this is a test for for-using-of and  for-await-using-of cases.",
+      "range": {
+        "startLine": 3,
+        "startChar": 28,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "0d88ce8e9b7896577477ee00de9750d17e05c102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9b88c6_bb0638f7",
+        "filename": "test/mjsunit/harmony/for-using-of.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-26T20:04:39Z",
+      "side": 1,
+      "message": "shouldn\u0027t we have something like `await AsyncLoops();` to actually run this function? something like:\n\n```\nasync function A() {\n...\n}\n\nasync Function B() {\nawait A();\n}\n\nB();\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 4
+      },
+      "revId": "0d88ce8e9b7896577477ee00de9750d17e05c102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
