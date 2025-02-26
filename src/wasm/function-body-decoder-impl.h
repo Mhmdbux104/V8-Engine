@@ -2321,6 +2321,8 @@ class WasmDecoder : public Decoder {
             (ios.MemoryAccess(imm), ...);
             return length + imm.length;
           }
+            FOREACH_ASMJS_COMPAT_OPCODE(DECLARE_OPCODE_CASE)
+            return length;
           default:
             // This path is only possible if we are validating.
             V8_ASSUME(ValidationTag::validate);
@@ -6117,6 +6119,21 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         }
         return DecodeStoreMem(StoreType::kF32StoreF16, 2);
       }
+#define ASMJS_CASE(Op, Code, Sig, Name) case kExpr##Op:
+        FOREACH_ASMJS_COMPAT_OPCODE(ASMJS_CASE)
+#undef ASMJS_CASE
+        {
+          // Deal with special asmjs opcodes.
+          if (!VALIDATE(is_asmjs_module(this->module_))) {
+            this->DecodeError("Invalid opcode 0x%x", opcode);
+            return 0;
+          }
+          const FunctionSig* sig = WasmOpcodes::AsmjsSignature(opcode);
+          DCHECK_NOT_NULL(sig);
+          BuildSimpleOperator(opcode, sig);
+          return opcode_length;
+        }
+
       default:
         this->DecodeError("invalid numeric opcode: 0x%x", opcode);
         return 0;
