@@ -275,6 +275,7 @@ class ExceptionHandlerInfo;
   V(CheckedNumberOrOddballToHoleyFloat64)           \
   V(CheckedHoleyFloat64ToFloat64)                   \
   V(HoleyFloat64ToMaybeNanFloat64)                  \
+  V(HoleyFloat64ToFloat64OrUndefined)               \
   V(HoleyFloat64IsHole)                             \
   V(LogicalNot)                                     \
   V(SetPendingMessage)                              \
@@ -656,7 +657,8 @@ inline constexpr bool IsZeroExtendedRepresentation(ValueRepresentation repr) {
   V(Unknown, 0)                                               \
   V(NumberOrOddball, (1 << 1) | kUnknown)                     \
   V(NumberOrBoolean, (1 << 2) | kNumberOrOddball)             \
-  V(Number, (1 << 3) | kNumberOrBoolean)                      \
+  V(NumberOrUndefined, (1 << 16) | kNumberOrOddball)          \
+  V(Number, (1 << 3) | kNumberOrBoolean | kNumberOrUndefined) \
   V(Smi, (1 << 4) | kNumber)                                  \
   V(AnyHeapObject, (1 << 5) | kUnknown)                       \
   V(HeapNumber, kAnyHeapObject | kNumber)                     \
@@ -755,6 +757,8 @@ inline bool IsInstanceOfNodeType(compiler::MapRef map, NodeType type,
       return true;
     case NodeType::kNumberOrBoolean:
       return map.IsHeapNumberMap() || map.IsBooleanMap(broker);
+    case NodeType::kNumberOrUndefined:
+      return map.IsHeapNumberMap() || map.IsUndefinedMap(broker);
     case NodeType::kNumberOrOddball:
       return map.IsHeapNumberMap() || map.IsOddballMap();
     case NodeType::kSmi:
@@ -4394,6 +4398,26 @@ class HoleyFloat64ToMaybeNanFloat64
   explicit HoleyFloat64ToMaybeNanFloat64(uint64_t bitfield) : Base(bitfield) {}
 
   static constexpr OpProperties kProperties = OpProperties::Float64();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
+
+  Input& input() { return Node::input(0); }
+
+  int MaxCallStackArgs() const { return 0; }
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class HoleyFloat64ToFloat64OrUndefined
+    : public FixedInputValueNodeT<1, HoleyFloat64ToFloat64OrUndefined> {
+  using Base = FixedInputValueNodeT<1, HoleyFloat64ToFloat64OrUndefined>;
+
+ public:
+  explicit HoleyFloat64ToFloat64OrUndefined(uint64_t bitfield)
+      : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::HoleyFloat64();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
