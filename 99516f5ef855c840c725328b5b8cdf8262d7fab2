@@ -22,6 +22,30 @@
       },
       "revId": "99516f5ef855c840c725328b5b8cdf8262d7fab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "332bd0eb_f2c6b90b",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-02-26T18:17:23Z",
+      "side": 1,
+      "message": "Not a problem.",
+      "parentUuid": "31481275_90decc73",
+      "range": {
+        "startLine": 2218,
+        "startChar": 0,
+        "endLine": 2218,
+        "endChar": 43
+      },
+      "revId": "99516f5ef855c840c725328b5b8cdf8262d7fab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
