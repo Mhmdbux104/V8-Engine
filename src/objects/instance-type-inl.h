@@ -10,7 +10,12 @@
 #include "src/base/bounds.h"
 #include "src/execution/isolate-utils-inl.h"
 #include "src/objects/instance-type-checker.h"
+<<<<<<< HEAD   (768448 Version 13.4.114.18)
 #include "src/objects/instance-type.h"
+||||||| BASE
+=======
+#include "src/objects/map-inl.h"
+>>>>>>> CHANGE (8db16e Revert "[string] Remove String::IsOneByteRepresentationUnder)
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
