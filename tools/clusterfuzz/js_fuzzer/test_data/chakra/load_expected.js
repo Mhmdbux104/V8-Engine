@@ -17,7 +17,13 @@ console.log('load3');
 
 // Original: chakra/load1.js
 console.log('load1.js');
+function script() {}
 
 // Original: chakra/load.js
-if (this.WScript && this.WScript.LoadScriptFile) {}
+if (this.WScript && this.WScript.LoadScriptFile) {
+  var {
+    script
+  };
+}
 console.log('load.js');
+script();
