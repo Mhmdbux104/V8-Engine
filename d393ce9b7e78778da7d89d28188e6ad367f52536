@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7242a36_629da9a1",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-02-26T07:57:15Z",
+      "side": 0,
+      "message": "Could you please clarify?\nI\u0027ve intentionally moved:\n```\n  UseScratchRegisterScope temps(this);\n  Register scratch_base \u003d temps.Acquire();\n```\ninto the body of `if (..)` block to allow the destructor of `temps` object being called after `AdjustBaseAndOffset(...)` and get acquired `scratch_base` register *back* into available scratch registers\u0027 list.\n\nIt\u0027s possible to do something similar with:\n```\n  UseScratchRegisterScope temps(this);\n  Register scratch_base \u003d no_reg;\n  if (...) {\n    scratch_base \u003d temps.Acquire();\n    ...\n  }\n  if (no_reg \u003d\u003d scratch_base) temps.Include(scratch_base);\n  ...\n```\nto get the same result, but I am not sure that\u0027s better...",
+      "parentUuid": "1b5feedc_1bc50e44",
+      "revId": "d393ce9b7e78778da7d89d28188e6ad367f52536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "848595fb_41621dff",
         "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
         "patchSetId": 1
