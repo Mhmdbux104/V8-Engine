@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124628e6_be13d168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:39:02Z",
+      "side": 1,
+      "message": "WDYT? This would reduce your review load when I make further refactorings to the way Wasm objects are handled in C++. Please do feel free to reject this if you\u0027d prefer to continue to explicitly approve all changes to those files.",
+      "revId": "2e9571f7c28f51027103434cb06252fb111cc24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
