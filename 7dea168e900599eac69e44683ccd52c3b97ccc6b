@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f46a4a_78277ada",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-26T13:18:47Z",
+      "side": 1,
+      "message": "WDYT about this, for making `Array(N).fill(x)` always PACKED (and optimal for `x`)? Backwards transitions are scary...",
+      "revId": "7dea168e900599eac69e44683ccd52c3b97ccc6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
