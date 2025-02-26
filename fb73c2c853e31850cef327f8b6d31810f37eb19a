@@ -105,6 +105,24 @@
       "parentUuid": "d68f15e1_e7386d1d",
       "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254862c9_a3f10822",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3881,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-26T09:07:18Z",
+      "side": 1,
+      "message": "That sounds like a good idea, putting a nullptr there should still prevent the original UAF regardless of how long the entry stays alive.\nSo IIUC we don\u0027t need the ManagedResource wrapper, and we don\u0027t need to clear the handle, we just need to set the entry to nullptr and wait for the host object to be collected.\nI\u0027ve uploaded a new patchset, please let me know what you think.",
+      "parentUuid": "9fcbd892_010660ff",
+      "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
