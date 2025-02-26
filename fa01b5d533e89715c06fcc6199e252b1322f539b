@@ -1074,6 +1074,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3570df8e_cccd8e44",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-26T15:51:58Z",
+      "side": 1,
+      "message": "No, I wouldn\u0027t... 😄",
+      "parentUuid": "5ebf0aae_0c4fcae9",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 17
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e039f52_921c951c",
@@ -1839,6 +1863,30 @@
       "side": 1,
       "message": "It is reused in lines 515 and 521. And once we make it past line 487, its name is accurate: it indicates whether both `type1` and `type2` are shared.",
       "parentUuid": "1efd9c9a_bfc07d11",
+      "range": {
+        "startLine": 486,
+        "startChar": 7,
+        "endLine": 486,
+        "endChar": 18
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98cf5a4_a33be022",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-26T15:51:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07d054d8_4143af74",
       "range": {
         "startLine": 486,
         "startChar": 7,
