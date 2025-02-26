@@ -16,6 +16,46 @@
       "message": "PTALA",
       "revId": "9b0833fa5100c4597dedce614c8cc268f2df925d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80b3645_c3e10c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-26T10:34:51Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9b0833fa5100c4597dedce614c8cc268f2df925d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a513f4_64ed3f3c",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-26T10:34:51Z",
+      "side": 1,
+      "message": "Thanks for the comment!",
+      "range": {
+        "startLine": 466,
+        "startChar": 5,
+        "endLine": 466,
+        "endChar": 11
+      },
+      "revId": "9b0833fa5100c4597dedce614c8cc268f2df925d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
