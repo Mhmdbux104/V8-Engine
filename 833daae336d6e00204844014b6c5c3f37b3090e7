@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35388371_9147639d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-26T08:57:53Z",
+      "side": 1,
+      "message": "Not sure what the intent behind this CL is, but just one thing to take into account: with non-eager inlining, it\u0027s probably more efficient if the nodes are in a linked list than a vector, given that we\u0027ll want to split basic blocks. \n\nAnd also for phi untagging, as you\u0027ve noticed, we occasionally want to insert nodes at the begining of blocks",
+      "revId": "833daae336d6e00204844014b6c5c3f37b3090e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
