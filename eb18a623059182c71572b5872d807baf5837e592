@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8670c13e_9482e0a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-26T14:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad669dd9_0b3772df",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "eb18a623059182c71572b5872d807baf5837e592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f1ef6bfe_c4fffdec",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -105,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a956bd_550eedbf",
+        "filename": "src/objects/string.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-26T14:18:35Z",
+      "side": 1,
+      "message": "Right, for a flat cons-string we shouldn\u0027t have this inconsistency.\nWill fix in a follow-up.",
+      "parentUuid": "54ecfb50_b2a05f23",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 30
+      },
+      "revId": "eb18a623059182c71572b5872d807baf5837e592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eaae306_2e3074ae",
@@ -118,6 +166,30 @@
       "writtenOn": "2025-02-26T13:25:17Z",
       "side": 1,
       "message": "if we don\u0027t need the one for cons strings, we shouldn\u0027t see more than one iteration of this loop, would this be cleaner (more efficient? idk) with a recursive call to the slice.parent?",
+      "range": {
+        "startLine": 41,
+        "startChar": 10,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "eb18a623059182c71572b5872d807baf5837e592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2359e5cc_7082a06a",
+        "filename": "src/objects/string.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-26T14:18:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0eaae306_2e3074ae",
       "range": {
         "startLine": 41,
         "startChar": 10,
