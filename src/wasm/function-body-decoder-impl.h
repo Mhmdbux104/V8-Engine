@@ -2321,6 +2321,8 @@ class WasmDecoder : public Decoder {
             (ios.MemoryAccess(imm), ...);
             return length + imm.length;
           }
+            FOREACH_ASMJS_COMPAT_OPCODE(DECLARE_OPCODE_CASE)
+            return length;
           default:
             // This path is only possible if we are validating.
             V8_ASSUME(ValidationTag::validate);
@@ -2562,9 +2564,9 @@ class WasmDecoder : public Decoder {
       }
 
         // clang-format off
-      /********** Asmjs opcodes **********/
+      // Asmjs opcodes. Almost certainly redundant as they should be handled as part of Numeric decoding
       FOREACH_ASMJS_COMPAT_OPCODE(DECLARE_OPCODE_CASE)
-        return 1;
+        return 2;
 
       // Prefixed opcodes (already handled, included here for completeness of
       // switch)
@@ -4110,22 +4112,16 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   FOREACH_SIMPLE_PROTOTYPE_OPCODE(SIMPLE_PROTOTYPE_CASE)
 #undef SIMPLE_PROTOTYPE_CASE
 
-  DECODE(UnknownOrAsmJs) {
-    // Deal with special asmjs opcodes.
-    if (!VALIDATE(is_asmjs_module(this->module_))) {
-      this->DecodeError("Invalid opcode 0x%x", opcode);
-      return 0;
-    }
-    const FunctionSig* sig = WasmOpcodes::AsmjsSignature(opcode);
-    DCHECK_NOT_NULL(sig);
-    return BuildSimpleOperator(opcode, sig);
-  }
-
 #undef DECODE
 
   static int NonConstError(WasmFullDecoder* decoder, WasmOpcode opcode) {
     decoder->DecodeError("opcode %s is not allowed in constant expressions",
                          WasmOpcodes::OpcodeName(opcode));
+    return 0;
+  }
+
+  static int UnnownOpcodeError(WasmFullDecoder* decoder, WasmOpcode opcode) {
+    decoder->DecodeError("Invalid opcode 0x%x", opcode);
     return 0;
   }
 
@@ -4219,7 +4215,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 #define SIMPLE_PROTOTYPE_CASE(name, ...) DECODE_IMPL(name);
     FOREACH_SIMPLE_PROTOTYPE_OPCODE(SIMPLE_PROTOTYPE_CASE)
 #undef SIMPLE_PROTOTYPE_CASE
-    return &WasmFullDecoder::DecodeUnknownOrAsmJs;
+    return &WasmFullDecoder::UnnownOpcodeError;
   }
 
 #undef DECODE_IMPL
@@ -6117,6 +6113,21 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         }
         return DecodeStoreMem(StoreType::kF32StoreF16, 2);
       }
+#define ASMJS_CASE(Op, ...) case kExpr##Op:
+        FOREACH_ASMJS_COMPAT_OPCODE(ASMJS_CASE)
+#undef ASMJS_CASE
+        {
+          // Deal with special asmjs opcodes.
+          if (!VALIDATE(is_asmjs_module(this->module_))) {
+            this->DecodeError("Invalid opcode 0x%x", opcode);
+            return 0;
+          }
+          const FunctionSig* asmJsSig = WasmOpcodes::AsmjsSignature(opcode);
+          DCHECK_NOT_NULL(asmJsSig);
+          BuildSimpleOperator(opcode, asmJsSig);
+          return opcode_length;
+        }
+
       default:
         this->DecodeError("invalid numeric opcode: 0x%x", opcode);
         return 0;
