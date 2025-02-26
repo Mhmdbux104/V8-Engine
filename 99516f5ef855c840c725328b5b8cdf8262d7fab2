@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31481275_90decc73",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-02-26T18:16:09Z",
+      "side": 1,
+      "message": "Ops... sorry I missed that.",
+      "range": {
+        "startLine": 2218,
+        "startChar": 0,
+        "endLine": 2218,
+        "endChar": 43
+      },
+      "revId": "99516f5ef855c840c725328b5b8cdf8262d7fab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
