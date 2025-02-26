@@ -356,6 +356,7 @@ void GCTracer::StopObservablePause(GarbageCollector collector,
         BytesAndDuration(current_.survived_young_object_size, duration));
     long_task_stats->gc_young_wall_clock_duration_us +=
         duration.InMicroseconds();
+    RecordYoungMutatorUtilization(current_.end_time, duration);
   } else {
     if (current_.type == Event::Type::INCREMENTAL_MARK_COMPACTOR) {
       RecordIncrementalMarkingSpeed(current_.incremental_marking_bytes,
@@ -1261,6 +1262,29 @@ double GCTracer::AverageMarkCompactMutatorUtilization() const {
 
 double GCTracer::CurrentMarkCompactMutatorUtilization() const {
   return current_mark_compact_mutator_utilization_;
+}
+
+void GCTracer::RecordYoungMutatorUtilization(base::TimeTicks end_time,
+                                             base::TimeDelta duration) {
+  DCHECK_GT(end_time, previous_young_gc_end_time_);
+  DCHECK_GT(duration, base::TimeDelta());
+  const base::TimeTicks minor_gc_start_time = end_time - duration;
+  DCHECK_GT(minor_gc_start_time, previous_young_gc_end_time_);
+  const base::TimeDelta mutator_duration =
+      minor_gc_start_time - previous_young_gc_end_time_;
+  average_young_gc_duration_.Update(duration);
+  average_young_gc_mutator_duration_.Update(mutator_duration);
+  previous_young_gc_end_time_ = end_time;
+}
+
+double GCTracer::AverageYoungMutatorUtilization() const {
+  if (average_young_gc_duration_ && average_young_gc_mutator_duration_) {
+    return average_young_gc_mutator_duration_.InMillisecondsF() /
+           (average_young_gc_mutator_duration_.InMillisecondsF() +
+            average_young_gc_duration_.InMillisecondsF());
+  } else {
+    return 1.0;
+  }
 }
 
 double GCTracer::IncrementalMarkingSpeedInBytesPerMillisecond() const {
