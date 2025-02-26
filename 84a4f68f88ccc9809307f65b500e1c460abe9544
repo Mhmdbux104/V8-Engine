@@ -33,6 +33,41 @@
       "message": "Do we want a transition period supporting both to support ongoing experiments, or just change it? LGTM either way.",
       "revId": "84a4f68f88ccc9809307f65b500e1c460abe9544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9526be3b_b58b73e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-26T10:55:22Z",
+      "side": 1,
+      "message": "Not worth the complexity IMO. The 2 users we have can have a transition on their side (putting both the old and the new comment in; those will be picked up) if they want to.",
+      "parentUuid": "fd6d108e_f9d11889",
+      "revId": "84a4f68f88ccc9809307f65b500e1c460abe9544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a78796_2dc38dea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-26T10:55:22Z",
+      "side": 1,
+      "message": "thx",
+      "revId": "84a4f68f88ccc9809307f65b500e1c460abe9544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
