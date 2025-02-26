@@ -192,7 +192,8 @@ struct Buffer {
           StoreAndGrowFixedArray(this.fixedArray, this.index++, str);
       this.lastString = str;
     }
-    this.isOneByte = IsOneByteStringMap(str.map) & this.isOneByte;
+    this.isOneByte =
+        IsOneByteStringInstanceType(str.instanceType) & this.isOneByte;
   }
 
   macro AddSeparators(
@@ -279,7 +280,7 @@ macro NewBuffer(len: uintptr, sep: String): Buffer {
     fixedArray: AllocateZeroedFixedArray(cappedBufferSize),
     index: 0,
     totalStringLength: 0,
-    isOneByte: IsOneByteStringMap(sep.map),
+    isOneByte: IsOneByteStringInstanceType(sep.instanceType),
     lastString: Null
   };
 }
