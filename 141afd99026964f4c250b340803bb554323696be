@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "141afd99026964f4c250b340803bb554323696be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f010c9e_383661a8",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-26T21:32:03Z",
+      "side": 1,
+      "message": "This is missing a source for the flow events. I suggest adding a `TRACE_GC_NOTE_WITH_FLOW` with `TRACE_EVENT_FLAG_FLOW_OUT` where you create the jobs. Otherwise, you won\u0027t see any flow edges because they have nowhere to come from.\nSee https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/scavenger.cc;drc\u003dc3427ed99916a3cc5f0e4b3df7a186420aabd814;l\u003d845 for example.",
+      "range": {
+        "startLine": 416,
+        "startChar": 10,
+        "endLine": 416,
+        "endChar": 28
+      },
+      "revId": "141afd99026964f4c250b340803bb554323696be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
