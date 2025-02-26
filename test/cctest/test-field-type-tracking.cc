@@ -1845,13 +1845,13 @@ static void TestReconfigureElementsKind_GeneralizeFieldInPlace(
   CHECK(!new_map->is_deprecated());
   CHECK(expectations.Check(*new_map));
 
-  Handle<Map> updated_map = Map::Update(isolate, map);
+  DirectHandle<Map> updated_map = Map::Update(isolate, map);
   CHECK_EQ(*new_map, *updated_map);
 
   // Ensure Map::FindElementsKindTransitionedMap() is able to find the
   // transitioned map.
   {
-    Handle<Map> map_list[1]{updated_map};
+    DirectHandle<Map> map_list[1]{updated_map};
     Tagged<Map> transitioned_map = map2->FindElementsKindTransitionedMap(
         isolate, map_list, ConcurrencyMode::kSynchronous);
     CHECK_EQ(*updated_map, transitioned_map);
@@ -2197,13 +2197,13 @@ static void TestGeneralizeFieldWithSpecialTransition(
   CHECK(!code_field_const->marked_for_deoptimization());
 
   // Create new maps by generalizing representation of propX field.
-  Handle<Map> updated_maps[kPropCount];
+  DirectHandle<Map> updated_maps[kPropCount];
   for (int i = 0; i < kPropCount; i++) {
-    Handle<Map> new_map_a = map_a;
-    Handle<Map> new_map_b = map_b;
-    Handle<Map> map_to_change =
+    DirectHandle<Map> new_map_a = map_a;
+    DirectHandle<Map> new_map_b = map_b;
+    DirectHandle<Map> map_to_change =
         direction == UpdateDirectionCheck::kFwd ? map_a : map_b;
-    Handle<Map> changed_map = ReconfigureProperty(
+    DirectHandle<Map> changed_map = ReconfigureProperty(
         isolate, map_to_change, InternalIndex(i), PropertyKind::kData, NONE,
         to.representation, to.type);
     updated_maps[i] = changed_map;
