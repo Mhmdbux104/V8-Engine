@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "84a4f68f88ccc9809307f65b500e1c460abe9544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6d108e_f9d11889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-26T10:50:33Z",
+      "side": 1,
+      "message": "Do we want a transition period supporting both to support ongoing experiments, or just change it? LGTM either way.",
+      "revId": "84a4f68f88ccc9809307f65b500e1c460abe9544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
