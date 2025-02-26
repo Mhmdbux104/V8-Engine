@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b5feedc_1bc50e44",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-02-26T06:34:57Z",
+      "side": 0,
+      "message": "UseScratchRegisterScope should keep.\nBecause scratch_base maybe used in source by AdjustBaseAndOffset.",
+      "revId": "d393ce9b7e78778da7d89d28188e6ad367f52536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848595fb_41621dff",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-02-26T06:34:57Z",
+      "side": 0,
+      "message": "UseScratchRegisterScope should keep. \nBecause scratch_base maybe used in source by AdjustBaseAndOffset.",
+      "revId": "d393ce9b7e78778da7d89d28188e6ad367f52536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad5daad8_c85f597a",
         "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
         "patchSetId": 1
