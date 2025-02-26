@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81e0fca_f7cae399",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-26T21:21:50Z",
+      "side": 1,
+      "message": "The for-in case is handled by the `default: return false` below.",
+      "parentUuid": "5d4461bd_06d22b5b",
+      "range": {
+        "startLine": 1186,
+        "startChar": 0,
+        "endLine": 1186,
+        "endChar": 6
+      },
+      "revId": "0d88ce8e9b7896577477ee00de9750d17e05c102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "798373f5_831fb45e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-26T20:04:39Z",
       "side": 1,
       "message": "left over from removed comment?",
+      "range": {
+        "startLine": 1187,
+        "startChar": 4,
+        "endLine": 1187,
+        "endChar": 43
+      },
+      "revId": "0d88ce8e9b7896577477ee00de9750d17e05c102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b88634_5e5f176a",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-26T21:21:50Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "798373f5_831fb45e",
       "range": {
         "startLine": 1187,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c582b0_c00f8b8f",
+        "filename": "test/mjsunit/harmony/for-using-of.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-26T21:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ff5a864_565e19c2",
+      "range": {
+        "startLine": 3,
+        "startChar": 28,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "0d88ce8e9b7896577477ee00de9750d17e05c102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e9b88c6_bb0638f7",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-02-26T20:04:39Z",
       "side": 1,
       "message": "shouldn\u0027t we have something like `await AsyncLoops();` to actually run this function? something like:\n\n```\nasync function A() {\n...\n}\n\nasync Function B() {\nawait A();\n}\n\nB();\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 4
+      },
+      "revId": "0d88ce8e9b7896577477ee00de9750d17e05c102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f8cc68_5c52c742",
+        "filename": "test/mjsunit/harmony/for-using-of.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-26T21:21:50Z",
+      "side": 1,
+      "message": "This is to test that the function parses without error, so no need to await. All the `assertThrows` are before the for-of loops, so we know those will run before hitting any await point.",
+      "parentUuid": "8e9b88c6_bb0638f7",
       "range": {
         "startLine": 69,
         "startChar": 2,
