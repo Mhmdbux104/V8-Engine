@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4646e963_646dd4bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-26T14:30:36Z",
+      "side": 1,
+      "message": "Anton, Leszek, PTAL.\nThe core of this CL is quite small, but there\u0027s a huge file with unit tests.",
+      "revId": "2f68d373c588d7b7908e0b3e7ed18796e5f14c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
