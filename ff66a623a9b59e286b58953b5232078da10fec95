@@ -104,6 +104,24 @@
       "parentUuid": "fe54bd50_a707a0ac",
       "revId": "ff66a623a9b59e286b58953b5232078da10fec95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0f9d6e_d51a8693",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-26T00:15:01Z",
+      "side": 1,
+      "message": "Yep, looks right to me, except you should use `DCHECK_IMPLIES`: `DCHECK_IMPLIES(disposable_stack()-\u003estate() \u003d\u003d DisposableStackState::kDisposed, static_cast\u003c...\u003e \u003d\u003d kAtLeastOneAsync);`.",
+      "parentUuid": "41f1b288_83bdfd71",
+      "revId": "ff66a623a9b59e286b58953b5232078da10fec95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
