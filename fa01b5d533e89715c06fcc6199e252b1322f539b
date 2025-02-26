@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf355f8_b48dcd39",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e424385_b7011da3",
+      "range": {
+        "startLine": 456,
+        "startChar": 37,
+        "endLine": 456,
+        "endChar": 45
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f9ca492_b19a2de7",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbd0921_cbff01ce",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "The `GenericKind` enum values include additional bits; the `StandardType` enum matches the contents of the bit field we\u0027re extracting in line 462.\n\nThe same is true for all occurrences of `GenericKind::` in this file, I just didn\u0027t comment on all of them.\n\nAn alternative fix would be to use `const genericKind \u003d targetType \u0026 value_type_impl::kGenericKindMask` in line 461. I don\u0027t have much of a preference between that and switching to `StandardType`.",
+      "parentUuid": "2011600e_abae79ae",
+      "range": {
+        "startLine": 464,
+        "startChar": 30,
+        "endLine": 464,
+        "endChar": 50
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71f6a904_a185f31f",
@@ -101,6 +149,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "Nit: Redundant.",
+      "range": {
+        "startLine": 850,
+        "startChar": 34,
+        "endLine": 850,
+        "endChar": 42
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454719bf_4f96b2f7",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f6a904_a185f31f",
       "range": {
         "startLine": 850,
         "startChar": 34,
@@ -134,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b36f99_1c72fe69",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Nah, we should only call this after validating the heaptype, so this can be a DCHECK.",
+      "parentUuid": "fe2ab687_7ad8e85e",
+      "range": {
+        "startLine": 453,
+        "startChar": 2,
+        "endLine": 453,
+        "endChar": 77
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5676b98_ef2b1af8",
@@ -147,6 +243,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "Shouldn\u0027t we check somewhere that the sharedness of lhs and rhs are consistent?",
+      "range": {
+        "startLine": 4083,
+        "startChar": 33,
+        "endLine": 4083,
+        "endChar": 44
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a80e6a_d644737f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Good point, https://github.com/WebAssembly/shared-everything-threads/blob/main/proposals/shared-everything-threads/Overview.md#instructions says that the sharedness of both operands must match. (FWIW, the old code didn\u0027t check that either.)\n\nWhile I was at it, I also fixed the fact that `lhs` and `rhs` were swapped, and the index in the error message for incorrectly typed `rhs`, and the missing `return 0` on error.",
+      "parentUuid": "f5676b98_ef2b1af8",
       "range": {
         "startLine": 4083,
         "startChar": 33,
@@ -249,6 +369,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7554d27b_c2d0be6f",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "I did it this way because we pass `ValueType` by value everywhere. But sure, I can switch to pass-by-reference; I agree that in-place modification would feel appropriate.",
+      "parentUuid": "e67391b1_e1f77ff5",
+      "range": {
+        "startLine": 733,
+        "startChar": 12,
+        "endLine": 734,
+        "endChar": 30
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76d6281a_7de85f4e",
@@ -262,6 +406,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "Nit: This error message is confusing: Let\u0027s say there are 2 returns and 2 params and the first parameter is unshared anyref, the error will be \"actual type anyref for parameter 2\" because we start counting from zero and then also count all the return values.\nThis should probably be sth. like `std::min(j, j - type_def.function_sig-\u003ereturn_count())` (or something slightly more verbose that doesn\u0027t use unsigned wrapping).",
+      "range": {
+        "startLine": 746,
+        "startChar": 76,
+        "endLine": 746,
+        "endChar": 77
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b3699a_5dfe051d",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Good point, done.\n\n(I\u0027d also like to change the wording to \"...actual type for parameter 0 is anyref\", but that would require updates to test expectations, so I\u0027ve kept it out of this CL.)",
+      "parentUuid": "76d6281a_7de85f4e",
       "range": {
         "startLine": 746,
         "startChar": 76,
@@ -295,6 +463,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0ce91c_724705e6",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Totally agreed, but let\u0027s fix that separately.",
+      "parentUuid": "7dc9e056_018537d5",
+      "range": {
+        "startLine": 760,
+        "startChar": 21,
+        "endLine": 760,
+        "endChar": 24
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a43efc7_00552454",
@@ -308,6 +500,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "Nit: Missing `must`?\nAlso, it might be nice to include the actual type here, just like it is done in the array case above.",
+      "range": {
+        "startLine": 790,
+        "startChar": 36,
+        "endLine": 790,
+        "endChar": 46
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b3ed79_58db5769",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a43efc7_00552454",
       "range": {
         "startLine": 790,
         "startChar": 36,
@@ -335,6 +551,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c646708_f43dfc93",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done. (It\u0027s not really related to in-place modification, and I\u0027m not sure whether doing `Populate()` implicitly or explicitly is preferable, but your wish is my command 😊)",
+      "parentUuid": "a9f36d72_fe6af28c",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b37acaf_51258448",
@@ -348,6 +582,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "This seems to be unused?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e567ddcb_efa2ee7a",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "That seems to be a bug.",
+      "parentUuid": "2b37acaf_51258448",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -381,6 +639,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d04af6a_b25633cb",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "`RefTypeKind` is only defined/useful for types that have custom (i.e. indexed) type definitions. The `exn` hierarchy has no custom types.",
+      "parentUuid": "f4ad8aec_d06eeeba",
+      "range": {
+        "startLine": 128,
+        "startChar": 26,
+        "endLine": 128,
+        "endChar": 30
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b16830c1_f3463a68",
@@ -394,6 +676,30 @@
       "writtenOn": "2025-02-25T14:39:26Z",
       "side": 1,
       "message": "StandardType",
+      "range": {
+        "startLine": 196,
+        "startChar": 46,
+        "endLine": 196,
+        "endChar": 74
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1be276_b93b8d1a",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16830c1_f3463a68",
       "range": {
         "startLine": 196,
         "startChar": 46,
@@ -427,6 +733,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a142e2_291c64f6",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e93e457c_ea0acedc",
+      "range": {
+        "startLine": 220,
+        "startChar": 26,
+        "endLine": 220,
+        "endChar": 48
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2adf7de_d51441a9",
@@ -440,6 +770,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "And just to confirm, this is ensured because we use the `StandardType` enum when filling the PayloadField, which is why we don\u0027t need to define any specific values for this enum class?",
+      "range": {
+        "startLine": 226,
+        "startChar": 10,
+        "endLine": 227,
+        "endChar": 29
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad808444_3b73d5ef",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Right, it\u0027s ensured by `PayloadField::encode(...StandardType::k##kind)` in lines 241 and 250.",
+      "parentUuid": "a2adf7de_d51441a9",
       "range": {
         "startLine": 226,
         "startChar": 10,
@@ -473,6 +827,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4b6f94_b3489c2f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done. Went with a hybrid of your two suggestions that needs neither repetition nor implicit signed/unsigned conversions.",
+      "parentUuid": "72e4783a_b76bb343",
+      "range": {
+        "startLine": 270,
+        "startChar": 9,
+        "endLine": 271,
+        "endChar": 31
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "619f7f8c_34282e19",
@@ -486,6 +864,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "Nit: Not sure if it would be easier for the compiler to optimize if it is a switch-case?",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 48
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f4232f_779741f3",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Not sure either. Changed to a `switch`. We have precedent for both styles.\n\nNow that the `FOREACH_NONE_TYPE` macro ensures that all the none-types are grouped, we could even consider turning this into a range-check. But I\u0027ll leave further micro-optimizations as a future exercise 😊",
+      "parentUuid": "619f7f8c_34282e19",
       "range": {
         "startLine": 278,
         "startChar": 2,
@@ -519,6 +921,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5179ce0e_1da727cc",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "The reason was that we pass ValueType by value everywhere. But I\u0027ve changed it now, in light of your other comments. This feature is certainly a special case, so it\u0027s okay when it deviates a bit from how ValueTypes are handled elsewhere.",
+      "parentUuid": "f4762106_413cd094",
+      "range": {
+        "startLine": 310,
+        "startChar": 66,
+        "endLine": 310,
+        "endChar": 71
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e29e552a_9cffe6bc",
@@ -536,6 +962,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "130c76a4_c428761b",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Because `is_defaultable()` includes `is_nullable()`, see lines 408 and 404.",
+      "parentUuid": "e29e552a_9cffe6bc",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d6a7f97_d4470ab3",
@@ -549,6 +993,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "Nit: Can we use `std::array` and get bounds-checks by that? (which would then be an argument for making the proposed check on the `ToZeroBasedIndex` a `DCHECK` only.\n(Same below)",
+      "range": {
+        "startLine": 428,
+        "startChar": 22,
+        "endLine": 428,
+        "endChar": 40
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d54f14b_a5b56807",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "A mask would be even faster. Done.\n\n(I also think there\u0027s no particular danger here. If we did process corrupted types, incorrect in-bounds accesses would be just as harmful as OOB accesses.)",
+      "parentUuid": "7d6a7f97_d4470ab3",
       "range": {
         "startLine": 428,
         "startChar": 22,
@@ -582,6 +1050,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebf0aae_0c4fcae9",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done.\n\n(I guess you wouldn\u0027t enjoy the sight of\n```\nif (is_ref()) return is_nullable() ? \u0027n\u0027 : \u0027r\u0027;\n```\nthen? 😊)",
+      "parentUuid": "d6f79571_3bb7faf5",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 17
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e039f52_921c951c",
@@ -595,6 +1087,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "Nit: Can we add a `DCHECK` that this indeed encodes a reference type?",
+      "range": {
+        "startLine": 670,
+        "startChar": 4,
+        "endLine": 670,
+        "endChar": 41
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "098e4ced_6ffab075",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e039f52_921c951c",
       "range": {
         "startLine": 670,
         "startChar": 4,
@@ -628,6 +1144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "639b562f_a26a215b",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ded586f4_e0479c6f",
+      "range": {
+        "startLine": 674,
+        "startChar": 0,
+        "endLine": 675,
+        "endChar": 42
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23da1266_d7c01679",
@@ -641,6 +1181,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "Ddin\u0027t we establish that the `HeapType` doesn\u0027t use the bits for \"this is a reference, it is (not) nullable\" etc.?\nOr is it always guaranteed to be set correctly? Just trying to double check that we don\u0027t miss setting any bits here.",
+      "range": {
+        "startLine": 831,
+        "startChar": 11,
+        "endLine": 831,
+        "endChar": 26
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5f73ec_eb5ce833",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "`HeapType`s ignore the bits for \"is_nullable\" and for \"is_exact\". The former is explicitly being set here, the latter is generally not fully implemented yet. All other bits in the `HeapType` are guaranteed to be set correctly.",
+      "parentUuid": "23da1266_d7c01679",
       "range": {
         "startLine": 831,
         "startChar": 11,
@@ -668,6 +1232,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cccdf818_8ec73b1f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "I think such checks belong in the decoder. Once we\u0027re processing existing ValueTypes, it doesn\u0027t really matter which features are enabled.",
+      "parentUuid": "60f37563_43590456",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b317d614_c1d7aff9",
@@ -681,6 +1263,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "This is declared and defined in the header but with an out of line definition, wouldn\u0027t it need to be marked as `inline`?",
+      "range": {
+        "startLine": 1005,
+        "startChar": 29,
+        "endLine": 1005,
+        "endChar": 53
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4780ab32_e3a4688b",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "For functions, `constexpr` implies `inline`. See https://eel.is/c++draft/dcl.constexpr. (Tbh, I didn\u0027t know that either; I only knew that the linker wasn\u0027t complaining about this patch 😊)",
+      "parentUuid": "b317d614_c1d7aff9",
       "range": {
         "startLine": 1005,
         "startChar": 29,
@@ -714,6 +1320,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c156ea_a9371c6e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Yes, we need it a bunch.\nFixed by splitting the class.",
+      "parentUuid": "897ea617_b484a595",
+      "range": {
+        "startLine": 1035,
+        "startChar": 2,
+        "endLine": 1038,
+        "endChar": 3
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da1939de_974abf1b",
@@ -727,6 +1357,30 @@
       "writtenOn": "2025-02-25T14:39:26Z",
       "side": 1,
       "message": "These can move to the .cc file.",
+      "range": {
+        "startLine": 1208,
+        "startChar": 0,
+        "endLine": 1210,
+        "endChar": 0
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ffe705e_5e5564d5",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da1939de_974abf1b",
       "range": {
         "startLine": 1208,
         "startChar": 0,
@@ -754,6 +1408,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95956e50_4b0505ed",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "357a2928_d437f006",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db1dc077_14ac6cc2",
@@ -767,6 +1439,30 @@
       "writtenOn": "2025-02-25T14:39:26Z",
       "side": 1,
       "message": "No need for this.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 29
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d262aa8e_e539cb4b",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db1dc077_14ac6cc2",
       "range": {
         "startLine": 114,
         "startChar": 2,
@@ -800,6 +1496,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a38e31_ff24cfc3",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "658f6258_1a2cc4b3",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 19
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afc7204b_85df6569",
@@ -813,6 +1533,30 @@
       "writtenOn": "2025-02-25T14:39:26Z",
       "side": 1,
       "message": "No need for `static` here.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 6
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b86b49c_a747df8a",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afc7204b_85df6569",
       "range": {
         "startLine": 241,
         "startChar": 0,
@@ -846,6 +1590,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "336ed51c_c3882d75",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f41c1e_d0433997",
+      "range": {
+        "startLine": 265,
+        "startChar": 53,
+        "endLine": 265,
+        "endChar": 60
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49a1ea44_896da22e",
@@ -859,6 +1627,30 @@
       "writtenOn": "2025-02-25T14:39:26Z",
       "side": 1,
       "message": "No need for `static` here.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 6
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde1f007_a133f0e2",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49a1ea44_896da22e",
       "range": {
         "startLine": 285,
         "startChar": 0,
@@ -892,6 +1684,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbafc047_d0c9d4e5",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbcbdae1_ee39dcd9",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 302,
+        "endChar": 29
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d09028f5_9ad72d62",
@@ -905,6 +1721,30 @@
       "writtenOn": "2025-02-25T14:39:26Z",
       "side": 1,
       "message": "`standard`",
+      "range": {
+        "startLine": 309,
+        "startChar": 61,
+        "endLine": 309,
+        "endChar": 68
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88fad1a5_b488b19b",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09028f5_9ad72d62",
       "range": {
         "startLine": 309,
         "startChar": 61,
@@ -938,6 +1778,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "831651bd_949f36d4",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c92e7626_d6054ae8",
+      "range": {
+        "startLine": 385,
+        "startChar": 23,
+        "endLine": 385,
+        "endChar": 31
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1efd9c9a_bfc07d11",
@@ -951,6 +1815,30 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "Nit: this is weirdly named and isn\u0027t reused, can we just fold it into the condition?",
+      "range": {
+        "startLine": 486,
+        "startChar": 7,
+        "endLine": 486,
+        "endChar": 18
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d054d8_4143af74",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "It is reused in lines 515 and 521. And once we make it past line 487, its name is accurate: it indicates whether both `type1` and `type2` are shared.",
+      "parentUuid": "1efd9c9a_bfc07d11",
       "range": {
         "startLine": 486,
         "startChar": 7,
@@ -984,6 +1872,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0c3d9e_09d1032a",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ef12da_bcba63d5",
+      "range": {
+        "startLine": 409,
+        "startChar": 24,
+        "endLine": 409,
+        "endChar": 32
+      },
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a10aff4_9fe59845",
@@ -1001,6 +1913,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc5436f_8c9fc9d7",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a10aff4_9fe59845",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83f9f055_08d4a135",
@@ -1014,6 +1944,24 @@
       "writtenOn": "2025-02-25T21:13:10Z",
       "side": 1,
       "message": "Why is the hexdump the only mode that needs the extra populate?",
+      "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0fac46c_4bc2d459",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-26T15:32:37Z",
+      "side": 1,
+      "message": "Because our disassembling infrastructure reuses the production decoders as much as possible. Hexdumping locals definitions is a rare exception where the disassembler currently needs to duplicate some logic; avoiding this would require adding fairly intrusive hooks to `DecodeLocals` (called on line 242), so I didn\u0027t think that was worth it.",
+      "parentUuid": "83f9f055_08d4a135",
       "revId": "fa01b5d533e89715c06fcc6199e252b1322f539b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
