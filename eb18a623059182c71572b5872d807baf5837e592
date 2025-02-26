@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ef6bfe_c4fffdec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-26T13:16:57Z",
+      "side": 1,
+      "message": "PTAL\n\nPatchset overview for easier review (since this isn\u0027t a plain revert):\nPS #1: Plain revert created by gerrit\nPS #2: Rebase and fix build\nPS #3: Re-add using map to determine 1-byte instead of loading instance type\nPS #4: More include fixes\nPS #6: Forgot to change one occurence of instance type with map",
+      "revId": "eb18a623059182c71572b5872d807baf5837e592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d9b58a_64726716",
+        "filename": "src/objects/string.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-26T13:16:57Z",
+      "side": 1,
+      "message": "This part is a real change. Also using the map instead of the instance type here.",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "eb18a623059182c71572b5872d807baf5837e592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
