@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5731f039_988f6234",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-27T14:21:09Z",
+      "side": 0,
+      "message": "yes, there is a setting in gerrit that allows you to hide whitespace changes, `Ignore Whitespace \u003d All`. With that there are nearly no changes in this file.",
+      "parentUuid": "82340ca7_d19a8c65",
+      "range": {
+        "startLine": 657,
+        "startChar": 0,
+        "endLine": 657,
+        "endChar": 7
+      },
+      "revId": "909fd66826765e32333b5f08448125263667ce3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99331704_46380ed2",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-27T14:09:49Z",
       "side": 0,
       "message": "I assume this buffer is guaranteed to not hold any pointers, right?",
+      "range": {
+        "startLine": 723,
+        "startChar": 21,
+        "endLine": 723,
+        "endChar": 28
+      },
+      "revId": "909fd66826765e32333b5f08448125263667ce3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3480c2_ffa57bd7",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-27T14:21:09Z",
+      "side": 0,
+      "message": "No, it will hold pointers, but it will only hold pointers at a time when no GC can happen.",
+      "parentUuid": "99331704_46380ed2",
       "range": {
         "startLine": 723,
         "startChar": 21,

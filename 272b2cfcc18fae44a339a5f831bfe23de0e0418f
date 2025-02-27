@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ace99301_67f3f176",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-27T14:21:09Z",
+      "side": 1,
+      "message": "Okay. I was wondering if it just adds dead code if I don\u0027t add a use in the same CL as well.",
+      "parentUuid": "93ca9bf0_06439893",
+      "range": {
+        "startLine": 18,
+        "startChar": 39,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "272b2cfcc18fae44a339a5f831bfe23de0e0418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f8fa6534_1965060b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e420c294_9719efea",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-27T14:21:09Z",
+      "side": 1,
+      "message": "Yes, it is still true, because we would have to scan the buffer content conservatively.",
+      "parentUuid": "d2d022a9_97f195e6",
+      "range": {
+        "startLine": 711,
+        "startChar": 9,
+        "endLine": 711,
+        "endChar": 75
+      },
+      "revId": "272b2cfcc18fae44a339a5f831bfe23de0e0418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c7cf6a9_8fbaa39e",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-02-27T13:33:47Z",
       "side": 1,
       "message": "I couldn\u0027t quite figure out where this raw pointer to the buffer is going to be held from. Is it always stored on stack and never stored on heap?\nKeeping it on stack is safe, but holding it elsewhere may be an issue.",
+      "range": {
+        "startLine": 13354,
+        "startChar": 0,
+        "endLine": 13354,
+        "endChar": 14
+      },
+      "revId": "272b2cfcc18fae44a339a5f831bfe23de0e0418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d3bf3f_c85ff7f2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 13354,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-27T14:21:09Z",
+      "side": 1,
+      "message": "I guess there is nothing that would prevent a user of this function to store the pointer in an object. The use introduced in this CL keeps the pointer only on the stack, or at least it is only held in a local variable of the Torque function.",
+      "parentUuid": "1c7cf6a9_8fbaa39e",
       "range": {
         "startLine": 13354,
         "startChar": 0,
