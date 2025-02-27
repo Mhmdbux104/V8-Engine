@@ -246,6 +246,9 @@ extern class WasmMemoryMapDescriptor extends JSObject {
   // An attacker could otherwise change the file descriptor here and thereby
   // access an arbitrary file descriptor.
   file_descriptor: int32;
+  memory: Weak<WasmMemoryObject>;
+  offset: uint32;
+  size: uint32;
   @if(TAGGED_SIZE_8_BYTES) padding: uint32;
 }
 
