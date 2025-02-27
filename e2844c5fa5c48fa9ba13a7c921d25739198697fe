@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd49dc4_760a520e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-27T10:14:43Z",
+      "side": 1,
+      "message": "LGTM, thanks Stephen!",
+      "revId": "e2844c5fa5c48fa9ba13a7c921d25739198697fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a9c28a_ded19092",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-27T10:14:43Z",
+      "side": 1,
+      "message": "Changing the behaviour of the existing one means that the few occurrences in the [inner-pointer resolution unit tests][1] will now acquire the lock. This doesn\u0027t really matter, it\u0027s probably even better.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/heap/inner-pointer-resolution-unittest.cc;drc\u003d645888ea0178c3678d5486e34ce2a84b68254558;l\u003d690",
+      "revId": "e2844c5fa5c48fa9ba13a7c921d25739198697fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
