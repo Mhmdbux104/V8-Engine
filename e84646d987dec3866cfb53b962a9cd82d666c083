@@ -50,6 +50,24 @@
       "message": "Do you have the repro tests (that reverted the CL)? Should we add them to mjsunit?",
       "revId": "e84646d987dec3866cfb53b962a9cd82d666c083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f426076_fdd743c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-27T16:32:50Z",
+      "side": 1,
+      "message": "the bot that caught it was just promoted to the CQ. so I guess we have a test...",
+      "parentUuid": "ad2424b2_fe02f696",
+      "revId": "e84646d987dec3866cfb53b962a9cd82d666c083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
