@@ -16,6 +16,24 @@
       "message": "I\u0027ll take a look after the bots are green (likely on Monday, OOO on Fridays). You could also upload and do a dry-run (either via `git cl upload -d` or `CQ DRY RUN` in the Gerrit UI) in case you cannot locally test Linux, to speed up the process in the future.",
       "revId": "b217a349079365fdea823eb63123ed38d48d9cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "645bb4ca_10274b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-02-27T16:33:04Z",
+      "side": 1,
+      "message": "Perfect, thanks! No hurry.",
+      "parentUuid": "5971fa62_34aac2bf",
+      "revId": "b217a349079365fdea823eb63123ed38d48d9cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
