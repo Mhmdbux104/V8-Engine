@@ -5002,6 +5002,24 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
       v8_flags.max_heap_size > 0,
       v8_flags.max_semi_space_size == 0 || v8_flags.max_old_space_size == 0);
 
+  // Initialize min_semispace_size_.
+  {
+    min_semi_space_size_ = DefaultMinSemiSpaceSize();
+    if (!v8_flags.optimize_for_size) {
+      // Start with at least 1*MB semi-space on machines with a lot of memory.
+      min_semi_space_size_ =
+          std::max(min_semi_space_size_, static_cast<size_t>(1 * MB));
+    }
+    DCHECK_GE(min_semi_space_size_, DefaultMinSemiSpaceSize());
+    if (v8_flags.min_semi_space_size > 0) {
+      min_semi_space_size_ =
+          static_cast<size_t>(v8_flags.min_semi_space_size) * MB;
+    }
+    min_semi_space_size_ = std::min(min_semi_space_size_, max_semi_space_size_);
+    min_semi_space_size_ =
+        RoundDown<PageMetadata::kPageSize>(min_semi_space_size_);
+  }
+
   // Initialize initial_semispace_size_.
   {
     initial_semispace_size_ = DefaultMinSemiSpaceSize();
@@ -5023,12 +5041,10 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
       initial_semispace_size_ =
           SemiSpaceSizeFromYoungGenerationSize(young_generation);
     }
-    if (v8_flags.min_semi_space_size > 0) {
-      initial_semispace_size_ =
-          static_cast<size_t>(v8_flags.min_semi_space_size) * MB;
-    }
     initial_semispace_size_ =
         std::min(initial_semispace_size_, max_semi_space_size_);
+    initial_semispace_size_ =
+        std::max(initial_semispace_size_, min_semi_space_size_);
     initial_semispace_size_ =
         RoundDown<PageMetadata::kPageSize>(initial_semispace_size_);
   }
@@ -5787,10 +5803,12 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
     if (!v8_flags.sticky_mark_bits) {
       if (v8_flags.minor_ms) {
         space_[NEW_SPACE] = std::make_unique<PagedNewSpace>(
-            this, initial_semispace_size_, max_semi_space_size_);
+            this, initial_semispace_size_, min_semi_space_size_,
+            max_semi_space_size_);
       } else {
         space_[NEW_SPACE] = std::make_unique<SemiSpaceNewSpace>(
-            this, initial_semispace_size_, max_semi_space_size_);
+            this, initial_semispace_size_, min_semi_space_size_,
+            max_semi_space_size_);
       }
       new_space_ = static_cast<NewSpace*>(space_[NEW_SPACE].get());
     }
