@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d266f99_ee279134",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5025,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-27T11:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "460ebd1e_dd9104e0",
+      "range": {
+        "startLine": 5025,
+        "startChar": 4,
+        "endLine": 5025,
+        "endChar": 56
+      },
+      "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e26d42b_4e3605f6",
@@ -160,6 +184,30 @@
       "writtenOn": "2025-02-27T10:45:08Z",
       "side": 1,
       "message": "Should store `initial_capacity` in a field (and maybe expose via a getter) as well?\nOne argument could be that if the isolate enters the loading RAIL mode again (which is technically possible), we should again have at least initial capacity. Not sure if it would be useful though. Wdyt?",
+      "range": {
+        "startLine": 66,
+        "startChar": 23,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75b2049_a4f78332",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-27T11:41:55Z",
+      "side": 1,
+      "message": "That\u0027s a good argument imho. I started adding it but then I realized that we anyways have the initial capacity in Heap and we can just use that as well (apart from that I had to add USE statements to fix warnings). That\u0027s why I didn\u0027t add it in the end.",
+      "parentUuid": "0e26d42b_4e3605f6",
       "range": {
         "startLine": 66,
         "startChar": 23,

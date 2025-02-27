@@ -92,6 +92,30 @@
       },
       "revId": "b4cca8a19d41767adedd7c8809dbfae9bd991262",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d72b0b_742cafe4",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-27T11:41:55Z",
+      "side": 0,
+      "message": "I\u0027ve added it back again but with minimum_capacity_.",
+      "parentUuid": "9384daf4_43c53042",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "b4cca8a19d41767adedd7c8809dbfae9bd991262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
