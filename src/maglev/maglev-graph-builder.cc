@@ -941,6 +941,7 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
                       : 0),
       catch_block_stack_(zone()),
       unobserved_context_slot_stores_(zone()) {
+  node_buffer_.reserve(32);
   memset(merge_states_, 0,
          (bytecode().length() + 1) * sizeof(InterpreterFrameState*));
   // Default construct basic block refs.
@@ -8275,6 +8276,8 @@ ReduceResult MaglevGraphBuilder::BuildInlineFunction(ValueNode* context,
     std::cout << "== Finished inlining " << shared.object() << std::endl;
   }
 
+  FlushNodesToBlock();
+
   // Pull the returned accumulator value out of the inlined function's final
   // merged return state.
   return current_interpreter_frame_.accumulator();
@@ -8477,6 +8480,7 @@ ReduceResult MaglevGraphBuilder::BuildEagerInlineCall(
   inner_graph_builder.current_block_ = current_block_;
 
   // Build inline function.
+  FlushNodesToBlock();
   ReduceResult result =
       inner_graph_builder.BuildInlineFunction(context, function, new_target);
   if (result.IsDoneWithAbort()) {
