@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd284d5_452daebf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5009,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-27T09:31:09Z",
+      "side": 0,
+      "message": "We shouldn\u0027t need this here anymore because `initial_semispace_size_` will become at least as large as `min_semi_space_size_`.",
+      "revId": "b4cca8a19d41767adedd7c8809dbfae9bd991262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40677d4b_300edaff",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5026,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-27T09:31:09Z",
+      "side": 0,
+      "message": "Same here.",
+      "revId": "b4cca8a19d41767adedd7c8809dbfae9bd991262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
