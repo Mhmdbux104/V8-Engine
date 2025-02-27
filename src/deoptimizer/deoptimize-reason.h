@@ -80,6 +80,7 @@ namespace internal {
   V(UnoptimizedCatch, "First use of catch block")                              \
   V(ValueMismatch, "value mismatch")                                           \
   V(WrongCallTarget, "wrong call target")                                      \
+  V(WrongConstructor, "wrong call target constructor")                         \
   V(WrongEnumIndices, "wrong enum indices")                                    \
   V(WrongFeedbackCell, "wrong feedback cell")                                  \
   V(WrongInstanceType, "wrong instance type")                                  \
@@ -87,6 +88,7 @@ namespace internal {
   V(DeprecatedMap, "deprecated map")                                           \
   V(WrongName, "wrong name")                                                   \
   V(WrongValue, "wrong value")                                                 \
+  V(UnexpectedContextExtension, "unexpected context extension")                \
   V(NoInitialElement, "no initial element")                                    \
   V(ArrayLengthChanged, "the array length changed")                            \
   V(GreaterThanMaxFastElementArray,                                            \
