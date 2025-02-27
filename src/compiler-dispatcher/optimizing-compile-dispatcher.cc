@@ -345,16 +345,18 @@ bool OptimizingCompileDispatcher::TryQueueForOptimization(
 
 void OptimizingCompileDispatcher::Prioritize(
     Tagged<SharedFunctionInfo> function) {
-  input_queue().Prioritize(function);
+  input_queue().Prioritize(isolate_, function);
 }
 
 void OptimizingCompileInputQueue::Prioritize(
-    Tagged<SharedFunctionInfo> function) {
+    Isolate* isolate, Tagged<SharedFunctionInfo> function) {
   base::MutexGuard access(&mutex_);
-  auto it = std::find_if(
-      queue_.begin(), queue_.end(), [function](TurbofanCompilationJob* job) {
-        return *job->compilation_info()->shared_info() == function;
-      });
+  auto it =
+      std::find_if(queue_.begin(), queue_.end(),
+                   [isolate, function](TurbofanCompilationJob* job) {
+                     if (job->isolate() != isolate) return false;
+                     return *job->compilation_info()->shared_info() == function;
+                   });
 
   if (it != queue_.end()) {
     std::iter_swap(it, queue_.begin());
