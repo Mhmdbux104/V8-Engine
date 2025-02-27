@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82340ca7_d19a8c65",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T13:33:47Z",
+      "side": 0,
+      "message": "Am I correct to understand that, despite what gerrit thinks, the only change in this file is dropping the try block and its accompanying catch and deallocations below?",
+      "range": {
+        "startLine": 657,
+        "startChar": 0,
+        "endLine": 657,
+        "endChar": 7
+      },
+      "revId": "909fd66826765e32333b5f08448125263667ce3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

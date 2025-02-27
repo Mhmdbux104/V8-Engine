@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ca9bf0_06439893",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T13:33:47Z",
+      "side": 1,
+      "message": "Could we land this separately? I think it would make sense.",
+      "range": {
+        "startLine": 18,
+        "startChar": 39,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "272b2cfcc18fae44a339a5f831bfe23de0e0418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f8fa6534_1965060b",
@@ -14,6 +37,52 @@
       "writtenOn": "2025-02-27T12:13:28Z",
       "side": 1,
       "message": "This CL can only land after the branch cut when the deprecated cppgc API has been deleted.",
+      "revId": "272b2cfcc18fae44a339a5f831bfe23de0e0418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d022a9_97f195e6",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T13:33:47Z",
+      "side": 1,
+      "message": "Is this still true now that the buffer is GCed?",
+      "range": {
+        "startLine": 711,
+        "startChar": 9,
+        "endLine": 711,
+        "endChar": 75
+      },
+      "revId": "272b2cfcc18fae44a339a5f831bfe23de0e0418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7cf6a9_8fbaa39e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 13354,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T13:33:47Z",
+      "side": 1,
+      "message": "I couldn\u0027t quite figure out where this raw pointer to the buffer is going to be held from. Is it always stored on stack and never stored on heap?\nKeeping it on stack is safe, but holding it elsewhere may be an issue.",
+      "range": {
+        "startLine": 13354,
+        "startChar": 0,
+        "endLine": 13354,
+        "endChar": 14
+      },
       "revId": "272b2cfcc18fae44a339a5f831bfe23de0e0418f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
