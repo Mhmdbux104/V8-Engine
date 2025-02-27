@@ -10709,8 +10709,7 @@ compiler::HolderLookupResult MaglevGraphBuilder::TryInferApiHolderValue(
 MaybeReduceResult MaglevGraphBuilder::TryReduceCallForTarget(
     ValueNode* target_node, compiler::JSFunctionRef target, CallArguments& args,
     const compiler::FeedbackSource& feedback_source) {
-  RETURN_IF_ABORT(BuildCheckValueByReference(
-      target_node, target, DeoptimizeReason::kWrongCallTarget));
+  RETURN_IF_ABORT(BuildCheckCallTarget(target_node, target));
   return TryReduceCallForConstant(target, args, feedback_source);
 }
 
@@ -10753,8 +10752,8 @@ MaglevGraphBuilder::TryReduceFunctionPrototypeApplyCallWithReceiver(
 
   ValueNode* function = GetValueOrUndefined(args.receiver());
   if (maybe_receiver.has_value()) {
-    RETURN_IF_ABORT(BuildCheckValueByReference(
-        function, maybe_receiver.value(), DeoptimizeReason::kWrongCallTarget));
+    RETURN_IF_ABORT(
+        BuildCheckCallTarget(function, maybe_receiver.value().AsJSFunction()));
     function = GetConstant(maybe_receiver.value());
   }
 
@@ -10808,8 +10807,7 @@ ReduceResult MaglevGraphBuilder::BuildCallWithFeedback(
           broker()->target_native_context();
       compiler::JSFunctionRef apply_function =
           native_context.function_prototype_apply(broker());
-      RETURN_IF_ABORT(BuildCheckValueByReference(
-          target_node, apply_function, DeoptimizeReason::kWrongCallTarget));
+      RETURN_IF_ABORT(BuildCheckCallTarget(target_node, apply_function));
       PROCESS_AND_RETURN_IF_DONE(
           TryReduceFunctionPrototypeApplyCallWithReceiver(feedback_target, args,
                                                           feedback_source),
@@ -10818,13 +10816,27 @@ ReduceResult MaglevGraphBuilder::BuildCallWithFeedback(
     } else {
       DCHECK_EQ(CallFeedbackContent::kTarget, content);
     }
-    RETURN_IF_ABORT(BuildCheckValueByReference(
-        target_node, feedback_target, DeoptimizeReason::kWrongCallTarget));
+    RETURN_IF_ABORT(BuildCheckCallTarget(target_node, feedback_target));
   }
 
   PROCESS_AND_RETURN_IF_DONE(ReduceCall(target_node, args, feedback_source),
                              SetAccumulator);
   UNREACHABLE();
+}
+
+ReduceResult MaglevGraphBuilder::BuildCheckCallTarget(
+    ValueNode* target, compiler::JSFunctionRef feedback_target) {
+  if (feedback_target.context(broker()).equals(
+          broker()->target_native_context()) ||
+      feedback_target.context(broker()).equals(TryGetConstant(GetContext()))) {
+    ValueNode* shared =
+        BuildLoadTaggedField(target, JSFunction::kSharedFunctionInfoOffset);
+    RETURN_IF_ABORT(
+        BuildCheckValueByReference(shared, feedback_target.shared(broker()),
+                                   DeoptimizeReason::kWrongCallTarget));
+  }
+  return BuildCheckValueByReference(target, feedback_target,
+                                    DeoptimizeReason::kWrongCallTarget);
 }
 
 ReduceResult MaglevGraphBuilder::ReduceCallWithArrayLikeForArgumentsObject(

@@ -390,6 +390,7 @@ class V8_EXPORT_PRIVATE ObjectRef {
 
   IndirectHandle<Object> object() const;
 
+  bool equals(OptionalObjectRef other) const;
   bool equals(ObjectRef other) const;
 
   size_t hash_value() const { return base::hash_combine(object().address()); }

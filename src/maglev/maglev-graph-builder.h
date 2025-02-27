@@ -2215,6 +2215,9 @@ class MaglevGraphBuilder {
                                         compiler::ObjectRef ref,
                                         DeoptimizeReason reason);
 
+  ReduceResult BuildCheckCallTarget(ValueNode* target,
+                                    compiler::JSFunctionRef feedback_target);
+
   ValueNode* BuildConvertHoleToUndefined(ValueNode* node);
   ReduceResult BuildCheckNotHole(ValueNode* node);
 

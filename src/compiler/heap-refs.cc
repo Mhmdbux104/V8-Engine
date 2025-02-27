@@ -981,6 +981,12 @@ HEAP_BROKER_OBJECT_LIST(DEFINE_IS)
 HEAP_BROKER_BACKGROUND_SERIALIZED_OBJECT_LIST(DEFINE_AS)
 #undef DEFINE_AS
 
+bool ObjectRef::equals(OptionalObjectRef other) const {
+  if (other.has_value()) {
+    return equals(*other);
+  }
+  return false;
+}
 bool ObjectRef::equals(ObjectRef other) const { return data_ == other.data_; }
 
 ContextRef ContextRef::previous(JSHeapBroker* broker, size_t* depth) const {
