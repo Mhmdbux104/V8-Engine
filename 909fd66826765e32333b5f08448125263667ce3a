@@ -22,6 +22,29 @@
       },
       "revId": "909fd66826765e32333b5f08448125263667ce3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99331704_46380ed2",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T14:09:49Z",
+      "side": 0,
+      "message": "I assume this buffer is guaranteed to not hold any pointers, right?",
+      "range": {
+        "startLine": 723,
+        "startChar": 21,
+        "endLine": 723,
+        "endChar": 28
+      },
+      "revId": "909fd66826765e32333b5f08448125263667ce3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
