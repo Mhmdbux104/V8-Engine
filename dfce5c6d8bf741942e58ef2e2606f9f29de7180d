@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04ac6628_95dbd7ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-27T11:24:44Z",
+      "side": 1,
+      "message": "This looks reasonable if we assume that only backedges can die, but you probably also need to handle non-loop phis.\n\nCan you add mjsunit tests where blocks become unreachable after inlining? (if possible, including one with a loop that becomes non-loop and one with regular blocks becoming unreachable and phis losing inputs)",
+      "parentUuid": "e3918d74_172cc577",
+      "revId": "dfce5c6d8bf741942e58ef2e2606f9f29de7180d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a58c856_9a0eb928",
         "filename": "src/maglev/maglev-inlining.h",
         "patchSetId": 1
