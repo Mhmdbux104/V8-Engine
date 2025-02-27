@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fba3c92_d466a7c8",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2307,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-27T18:14:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "269be2ed_5a2c93f2",
+      "range": {
+        "startLine": 2307,
+        "startChar": 6,
+        "endLine": 2307,
+        "endChar": 42
+      },
+      "revId": "ed1a4116fb962b7a6901283fa3ef7915133c3967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50518740_38d8b997",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f3599c_2db00f5c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2567,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-27T18:14:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "50518740_38d8b997",
+      "range": {
+        "startLine": 2567,
+        "startChar": 24,
+        "endLine": 2567,
+        "endChar": 50
+      },
+      "revId": "ed1a4116fb962b7a6901283fa3ef7915133c3967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e07b9e5_18b6b143",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-02-27T09:55:45Z",
       "side": 1,
       "message": "nit: `Unknown...` with a `k`.",
+      "range": {
+        "startLine": 4123,
+        "startChar": 13,
+        "endLine": 4123,
+        "endChar": 30
+      },
+      "revId": "ed1a4116fb962b7a6901283fa3ef7915133c3967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d87560_dd2c2728",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 4123,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-27T18:14:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9e07b9e5_18b6b143",
       "range": {
         "startLine": 4123,
         "startChar": 13,
