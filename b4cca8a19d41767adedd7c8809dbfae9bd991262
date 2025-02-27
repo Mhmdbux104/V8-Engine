@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "732fd2b5_b1bffebf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5009,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T10:45:08Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "ebd284d5_452daebf",
+      "revId": "b4cca8a19d41767adedd7c8809dbfae9bd991262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40677d4b_300edaff",
@@ -31,6 +49,47 @@
       "writtenOn": "2025-02-27T09:31:09Z",
       "side": 0,
       "message": "Same here.",
+      "revId": "b4cca8a19d41767adedd7c8809dbfae9bd991262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be3ea0a_da15a26e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5026,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T10:45:08Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "40677d4b_300edaff",
+      "revId": "b4cca8a19d41767adedd7c8809dbfae9bd991262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9384daf4_43c53042",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T10:45:08Z",
+      "side": 0,
+      "message": "Did you intentionally drop this DCHECK?\nI\u0027d rather keep it in addition to the DCHECKs you added.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 13
+      },
       "revId": "b4cca8a19d41767adedd7c8809dbfae9bd991262",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

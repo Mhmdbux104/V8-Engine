@@ -87,6 +87,87 @@
       "parentUuid": "06dddef7_e9720a9d",
       "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc12dbf1_4d606fc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T10:45:08Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066263ff_3143ef9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T10:45:08Z",
+      "side": 1,
+      "message": "Ack, thanks",
+      "parentUuid": "bf34ba05_a88ecbaa",
+      "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "460ebd1e_dd9104e0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5025,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T10:45:08Z",
+      "side": 1,
+      "message": "Usually in production `DefaultMinSemiSpaceSize() \u003c min_semi_space_size_` (becuase of the `!v8_flags.optimize_for_size` branch in line 5008 above).\nI think it\u0027s better to use `initial_semispace_size_ \u003d min_semi_space_size_` instead.",
+      "range": {
+        "startLine": 5025,
+        "startChar": 4,
+        "endLine": 5025,
+        "endChar": 56
+      },
+      "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e26d42b_4e3605f6",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T10:45:08Z",
+      "side": 1,
+      "message": "Should store `initial_capacity` in a field (and maybe expose via a getter) as well?\nOne argument could be that if the isolate enters the loading RAIL mode again (which is technically possible), we should again have at least initial capacity. Not sure if it would be useful though. Wdyt?",
+      "range": {
+        "startLine": 66,
+        "startChar": 23,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
