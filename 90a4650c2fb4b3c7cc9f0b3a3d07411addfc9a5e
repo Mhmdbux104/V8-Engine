@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd1c64d_cb855069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-27T19:05:42Z",
+      "side": 1,
+      "message": "lgtm, just some nits and a question.",
+      "revId": "90a4650c2fb4b3c7cc9f0b3a3d07411addfc9a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5849e57_2fd69810",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-27T19:05:42Z",
+      "side": 1,
+      "message": "Nit: seems more idiomatic to use `\u003e 0xff` to check for prefixed opcodes.",
+      "revId": "90a4650c2fb4b3c7cc9f0b3a3d07411addfc9a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f17cda8_048d3f21",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2259,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-27T19:05:42Z",
+      "side": 1,
+      "message": "Any reason for choosing `kNumericPrefix` instead of giving asmjs legacy opcodes its own prefix?",
+      "revId": "90a4650c2fb4b3c7cc9f0b3a3d07411addfc9a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f05f9e_90cd347a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2324,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-27T19:05:42Z",
+      "side": 1,
+      "message": "```suggestion\n          FOREACH_ASMJS_COMPAT_OPCODE(DECLARE_OPCODE_CASE)\n```\n\nNit: weird indent",
+      "revId": "90a4650c2fb4b3c7cc9f0b3a3d07411addfc9a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd81dca8_03a267a4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 6114,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-27T19:05:42Z",
+      "side": 1,
+      "message": "```suggestion\n      FOREACH_ASMJS_COMPAT_OPCODE(ASMJS_CASE)\n```",
+      "revId": "90a4650c2fb4b3c7cc9f0b3a3d07411addfc9a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
