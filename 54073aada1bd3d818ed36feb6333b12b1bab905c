@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8b0418_e85301fa",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-27T10:56:08Z",
+      "side": 1,
+      "message": "I\u0027ll look into using a pointer_buffer (see parser) later instead of preallocating a random size.",
+      "parentUuid": "19ed80b2_b335db40",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6221ee92_50b7e9c7",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-27T08:24:35Z",
       "side": 1,
       "message": "Nit: maybe add a comment that node is not included in both nodes_ and the returned result.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67571fe2_0d10f34c",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-27T10:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6221ee92_50b7e9c7",
       "range": {
         "startLine": 73,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c0b7c1_f0795faa",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-27T10:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9bb7b35_6c45f3cc",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0819a883_b4bfd485",
@@ -94,6 +160,24 @@
       "writtenOn": "2025-02-27T09:53:44Z",
       "side": 1,
       "message": "nit: `std::copy(nodes_.begin()+split, nodes_.end(), result.begin())`",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a780dc_37f6526c",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-27T10:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0819a883_b4bfd485",
       "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +201,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20e0f551_8bb96f7a",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-27T10:56:08Z",
+      "side": 1,
+      "message": "I\u0027ll look into using a pointer_buffer soon after this change, which won\u0027t just change which function we call, but also which object we buffer the values on... I think it\u0027s ok to leave it as is for now since it\u0027s local enough and will change soon anyway. Wdyt.",
+      "parentUuid": "22f042c1_a1cdfab5",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05baf080_710ceea6",
         "filename": "src/maglev/maglev-phi-representation-selector.cc",
         "patchSetId": 3
@@ -128,6 +230,24 @@
       "writtenOn": "2025-02-27T09:53:44Z",
       "side": 1,
       "message": "nit: `std::copy_backward(block-\u003enodes().begin(), block-\u003enodes().begin() + old_size - 1, block-\u003enodes().end())`",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da50d3b_647c1f33",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-27T10:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05baf080_710ceea6",
       "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +269,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a012e8_1aa11e6e",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-27T10:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84e14ec7_0819de4f",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aa16188_2fb37b3c",
@@ -166,6 +304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ceca09_2e99f485",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-27T10:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aa16188_2fb37b3c",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e6dccf3_08a9306f",
@@ -179,6 +335,24 @@
       "writtenOn": "2025-02-27T09:53:44Z",
       "side": 1,
       "message": "```suggestion\n  }\n  UNREACHABLE();\n```",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09bbbc31_3979307a",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-27T10:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e6dccf3_08a9306f",
       "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
