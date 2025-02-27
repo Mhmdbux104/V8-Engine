@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b581331_6baafd4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-27T15:36:18Z",
+      "side": 1,
+      "message": "ptal\n\nthe || is because of noptrcmpr vs default, I didn\u0027t put time into debugging why they differ sometimes (do you happen to know?), since the upcoming fix should make them agree again.",
+      "revId": "baaa3491ac0e220c407c2ed0f6f03486a80049d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
