@@ -173,6 +173,9 @@ constexpr bool CanBeStoreToNonEscapedObject() {
 
 class AnyUseMarkingProcessor {
  public:
+  explicit AnyUseMarkingProcessor(bool run_escape_analysis)
+      : run_escape_analysis_(run_escape_analysis) {}
+
   void PreProcessGraph(Graph* graph) {}
   void PostProcessBasicBlock(BasicBlock* block) {}
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
@@ -209,8 +212,10 @@ class AnyUseMarkingProcessor {
 #endif  // DEBUG
 
   void PostProcessGraph(Graph* graph) {
-    RunEscapeAnalysis(graph);
-    DropUseOfValueInStoresToCapturedAllocations();
+    if (run_escape_analysis_) {
+      RunEscapeAnalysis(graph);
+      DropUseOfValueInStoresToCapturedAllocations();
+    }
   }
 
  private:
@@ -292,11 +297,13 @@ class AnyUseMarkingProcessor {
     DCHECK(!node->properties().can_lazy_deopt());
     node->mark_unused_inputs_visited();
   }
+
+  bool run_escape_analysis_;
 };
 
 class DeadNodeSweepingProcessor {
  public:
-  explicit DeadNodeSweepingProcessor(MaglevCompilationInfo* compilation_info) {
+  explicit DeadNodeSweepingProcessor(MaglevCompilationInfo* compilation_info, bool run_escape_analysis = true) {
     if (V8_UNLIKELY(compilation_info->has_graph_labeller())) {
       labeller_ = compilation_info->graph_labeller();
     }
@@ -313,6 +320,7 @@ class DeadNodeSweepingProcessor {
   ProcessResult Process(AllocationBlock* node, const ProcessingState& state) {
     // Note: this need to be done before ValueLocationConstraintProcessor, since
     // it access the allocation offsets.
+    if (!run_escape_analysis_) return ProcessResult::kContinue;
     int size = 0;
     for (auto alloc : node->allocation_list()) {
       if (alloc->HasEscaped()) {
@@ -330,6 +338,7 @@ class DeadNodeSweepingProcessor {
 
   ProcessResult Process(InlinedAllocation* node, const ProcessingState& state) {
     // Remove inlined allocation that became non-escaping.
+    if (!run_escape_analysis_) return ProcessResult::kContinue;
     if (!node->HasEscaped()) {
       if (v8_flags.trace_maglev_escape_analysis) {
         std::cout << "* Removing allocation node "
@@ -369,6 +378,7 @@ class DeadNodeSweepingProcessor {
 
  private:
   MaglevGraphLabeller* labeller_ = nullptr;
+  bool run_escape_analysis_;
 };
 
 }  // namespace v8::internal::maglev

@@ -105,6 +105,7 @@ class MaglevPrintingVisitor {
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
     return BlockProcessResult::kContinue;
   }
+  void PostProcessBasicBlock(BasicBlock* block) {}
   void PostPhiProcessing() {}
   ProcessResult Process(Phi* phi, const ProcessingState& state) {
     return ProcessResult::kContinue;

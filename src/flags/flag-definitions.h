@@ -1541,6 +1541,10 @@ DEFINE_EXPERIMENTAL_FEATURE(turbolev, "use Maglev as a frontend for Turboshaft")
 // inline_api_calls are not supported by the Turboshaft->Maglev translation.
 DEFINE_NEG_IMPLICATION(turbolev, maglev_inline_api_calls)
 
+DEFINE_EXPERIMENTAL_FEATURE(turbolev_escape_analysis,
+                            "enable escape analysis for Turbolev")
+DEFINE_WEAK_IMPLICATION(turbolev, turbolev_escape_analysis)
+
 DEFINE_BOOL(turboshaft_csa, true, "run the CSA pipeline with turboshaft")
 DEFINE_WEAK_IMPLICATION(turboshaft_csa, turboshaft_load_elimination)
 
