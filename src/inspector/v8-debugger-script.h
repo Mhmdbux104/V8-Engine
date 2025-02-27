@@ -109,6 +109,17 @@ class V8DebuggerScript {
                            std::vector<int>* function_body_offsets) const = 0;
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+  class DeferredMakeWeakScope {
+   public:
+    explicit DeferredMakeWeakScope(V8DebuggerScript& script)
+        : script_(script) {}
+
+    ~DeferredMakeWeakScope() { script_.MakeWeak(); }
+
+   private:
+    V8DebuggerScript& script_;
+  };
+
  protected:
   V8DebuggerScript(v8::Isolate*, String16 id, String16 url,
                    String16 embedderName);
