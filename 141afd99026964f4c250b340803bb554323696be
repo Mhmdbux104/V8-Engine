@@ -39,6 +39,30 @@
       },
       "revId": "141afd99026964f4c250b340803bb554323696be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e99b80e_5a2e4ec7",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-27T07:39:22Z",
+      "side": 1,
+      "message": "Thanks, I used this in Chromium but forgot when I added it to V8.",
+      "parentUuid": "2f010c9e_383661a8",
+      "range": {
+        "startLine": 416,
+        "startChar": 10,
+        "endLine": 416,
+        "endChar": 28
+      },
+      "revId": "141afd99026964f4c250b340803bb554323696be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
