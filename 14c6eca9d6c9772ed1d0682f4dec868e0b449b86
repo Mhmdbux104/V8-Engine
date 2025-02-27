@@ -69,6 +69,24 @@
       "parentUuid": "8e3cba62_3687b7a5",
       "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf34ba05_a88ecbaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-27T10:30:21Z",
+      "side": 1,
+      "message": "It might make sense to have initial\u003eminimum for page load (here we expect lots of activity initially) and once the website has become idle, a memory reducer GC could clean up and shrink back to the minimum again to minimize/bound memory regressions (all live objects are in the old generation so we would trivially go back to the minimum).\n\nBut this is something I still need to figure out and this CL should make it possible to do so.",
+      "parentUuid": "06dddef7_e9720a9d",
+      "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
