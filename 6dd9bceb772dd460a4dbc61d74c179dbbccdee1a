@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21a6ddc_a86fb9d3",
+        "filename": "src/inspector/v8-debugger-script.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-27T10:34:47Z",
+      "side": 1,
+      "message": "why do you define the class here and not in src/inspector/v8-debugger-agent-impl.cc in an anonymous namespace?",
+      "revId": "6dd9bceb772dd460a4dbc61d74c179dbbccdee1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
