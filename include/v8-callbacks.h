@@ -189,6 +189,8 @@ enum GCCallbackFlags {
 using GCCallback = void (*)(GCType type, GCCallbackFlags flags);
 
 using InterruptCallback = void (*)(Isolate* isolate, void* data);
+using PrintCurrentStackTraceCallback = bool (*)(Isolate* isolate,
+                                                Local<String> script_name);
 
 /**
  * This callback is invoked when the heap size is close to the heap limit and
