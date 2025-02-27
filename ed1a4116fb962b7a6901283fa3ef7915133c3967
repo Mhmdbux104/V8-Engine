@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d26e50_e8cedb25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-27T00:12:05Z",
+      "side": 1,
+      "message": "A smallish CL to move the old wasmJS opcodes out of the way.",
+      "revId": "ed1a4116fb962b7a6901283fa3ef7915133c3967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
