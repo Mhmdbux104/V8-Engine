@@ -7502,6 +7502,17 @@ group("v8_fuzzers") {
       ":v8_simple_wasm_module_fuzzer",
       ":v8_simple_wasm_streaming_fuzzer",
     ]
+    if (is_drumbrake_supported) {
+      data_deps += [
+        ":v8_simple_wasm_fast_interpreter_fuzzer",
+        ":v8_simple_wasm_interpreter_all_fuzzer",
+        ":v8_simple_wasm_interpreter_base_fuzzer",
+        ":v8_simple_wasm_interpreter_code_fuzzer",
+        ":v8_simple_wasm_interpreter_init_expr_fuzzer",
+        ":v8_simple_wasm_interpreter_simd_fuzzer",
+        ":v8_simple_wasmgc_interpreter_fuzzer",
+      ]
+    }
   }
 }
 
@@ -7824,6 +7835,133 @@ v8_fuzzer("regexp_fuzzer") {
 if (v8_enable_webassembly) {
   v8_fuzzer("multi_return_fuzzer") {
     sources = [ "test/fuzzer/multi-return.cc" ]
+  }
+
+  if (is_drumbrake_supported) {
+    v8_source_set("wasm_fast_test_common") {
+      sources = [
+        "test/common/flag-utils.h",
+        "test/common/wasm/flag-utils.h",
+        "test/common/wasm/wasm-fast-interpreter-module-runner.cc",
+        "test/common/wasm/wasm-fast-interpreter-module-runner.h",
+        "test/common/wasm/wasm-module-runner.cc",
+        "test/common/wasm/wasm-module-runner.h",
+      ]
+
+      deps = [
+        ":generate_bytecode_builtins_list",
+        ":run_torque",
+        ":v8_abseil",
+        ":v8_internal_headers",
+        ":v8_libbase",
+        ":v8_shared_internal_headers",
+        ":v8_tracing",
+      ]
+
+      public_deps = [ ":v8_maybe_icu" ]
+
+      configs = [
+        ":external_config",
+        ":internal_config_base",
+      ]
+    }
+    v8_source_set("lib_wasm_fast_fuzzer_common") {
+      sources = [
+        "test/fuzzer/wasm/fuzzer-common.cc",
+        "test/fuzzer/wasm/fuzzer-common.h",
+        "test/fuzzer/wasm/interpreter-fuzzer-common.cc",
+        "test/fuzzer/wasm/interpreter-fuzzer-common.h",
+        "tools/wasm/mjsunit-module-disassembler-impl.h",
+      ]
+
+      deps = [
+        ":fuzzer_support",
+        ":generate_bytecode_builtins_list",
+        ":run_torque",
+        ":v8_internal_headers",
+        ":v8_tracing",
+        ":wasm_fast_test_common",
+      ]
+
+      public_deps = [ ":v8_maybe_icu" ]
+
+      configs = [
+        ":external_config",
+        ":internal_config_base",
+      ]
+    }
+
+    v8_fuzzer("wasm_fast_interpreter_fuzzer") {
+      sources = [ "test/fuzzer/wasm/fast-interpreter.cc" ]
+
+      deps = [
+        ":lib_wasm_fast_fuzzer_common",
+        ":wasm_fast_test_common",
+      ]
+    }
+
+    v8_fuzzer("wasm_interpreter_diff_fuzzer") {
+      sources = [ "test/fuzzer/wasm/interpreter-diff.cc" ]
+
+      deps = [
+        ":lib_wasm_fast_fuzzer_common",
+        ":wasm_fast_test_common",
+      ]
+    }
+
+    v8_fuzzer("wasmgc_interpreter_fuzzer") {
+      sources = [ "test/fuzzer/wasm/interpreter-wasmgc.cc" ]
+
+      deps = [
+        ":lib_wasm_fast_fuzzer_common",
+        ":wasm_fast_test_common",
+      ]
+    }
+
+    v8_fuzzer("wasm_interpreter_init_expr_fuzzer") {
+      sources = [ "test/fuzzer/wasm/interpreter-init-expr.cc" ]
+
+      deps = [
+        ":lib_wasm_fast_fuzzer_common",
+        ":wasm_fast_test_common",
+      ]
+    }
+
+    v8_fuzzer("wasm_interpreter_simd_fuzzer") {
+      sources = [ "test/fuzzer/wasm/interpreter-simd.cc" ]
+
+      deps = [
+        ":lib_wasm_fast_fuzzer_common",
+        ":wasm_fast_test_common",
+      ]
+    }
+
+    v8_fuzzer("wasm_interpreter_all_fuzzer") {
+      sources = [ "test/fuzzer/wasm/interpreter-all.cc" ]
+
+      deps = [
+        ":lib_wasm_fast_fuzzer_common",
+        ":wasm_fast_test_common",
+      ]
+    }
+
+    v8_fuzzer("wasm_interpreter_base_fuzzer") {
+      sources = [ "test/fuzzer/wasm/interpreter-base.cc" ]
+
+      deps = [
+        ":lib_wasm_fast_fuzzer_common",
+        ":wasm_fast_test_common",
+      ]
+    }
+
+    v8_fuzzer("wasm_interpreter_code_fuzzer") {
+      sources = [ "test/fuzzer/wasm/interpreter-code.cc" ]
+
+      deps = [
+        ":lib_wasm_fast_fuzzer_common",
+        ":wasm_fast_test_common",
+      ]
+    }
   }
 
   v8_source_set("wasm_test_common") {
