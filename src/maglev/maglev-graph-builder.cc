@@ -941,6 +941,7 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
                       : 0),
       catch_block_stack_(zone()),
       unobserved_context_slot_stores_(zone()) {
+  node_buffer_.reserve(32);
   memset(merge_states_, 0,
          (bytecode().length() + 1) * sizeof(InterpreterFrameState*));
   // Default construct basic block refs.
@@ -13548,6 +13549,22 @@ void MaglevGraphBuilder::PeelLoop() {
     BuildLoopForPeeling();
   }
   allow_loop_peeling_ = true;
+}
+
+BasicBlock* MaglevGraphBuilder::FinishBlock(
+    ControlNode* control_node, ZoneVector<Node*> rem_nodes_in_call_block) {
+  BasicBlock* result = current_block_;
+  current_block_ = nullptr;
+  result->nodes().reserve(node_buffer_.size() + rem_nodes_in_call_block.size());
+  FlushNodesToBlock();
+  for (Node* n : rem_nodes_in_call_block) {
+    n->set_owner(result);
+    result->nodes().push_back(n);
+  }
+  control_node->set_owner(result);
+  CHECK_NULL(result->control_node());
+  result->set_control_node(control_node);
+  return result;
 }
 
 void MaglevGraphBuilder::BuildLoopForPeeling() {
