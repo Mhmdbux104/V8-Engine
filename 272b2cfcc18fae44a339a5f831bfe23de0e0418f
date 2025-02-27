@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5def730_9febba14",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T14:39:40Z",
+      "side": 1,
+      "message": "I see, and the buffer is not on stack so we assume we can handle it precisely. Thanks.",
+      "parentUuid": "e420c294_9719efea",
+      "range": {
+        "startLine": 711,
+        "startChar": 9,
+        "endLine": 711,
+        "endChar": 75
+      },
+      "revId": "272b2cfcc18fae44a339a5f831bfe23de0e0418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c7cf6a9_8fbaa39e",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "I guess there is nothing that would prevent a user of this function to store the pointer in an object. The use introduced in this CL keeps the pointer only on the stack, or at least it is only held in a local variable of the Torque function.",
       "parentUuid": "1c7cf6a9_8fbaa39e",
+      "range": {
+        "startLine": 13354,
+        "startChar": 0,
+        "endLine": 13354,
+        "endChar": 14
+      },
+      "revId": "272b2cfcc18fae44a339a5f831bfe23de0e0418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418bca5e_2a7f6858",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 13354,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T14:39:40Z",
+      "side": 1,
+      "message": "I assume if anyone tries to hold the pointer off stack in the future, the blink gc plugin in chrome will yell at them.",
+      "parentUuid": "01d3bf3f_c85ff7f2",
       "range": {
         "startLine": 13354,
         "startChar": 0,

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa4985f_d184beee",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T14:39:40Z",
+      "side": 0,
+      "message": "Thanks. I forgot I turned it off. Not sure why I even did that.",
+      "parentUuid": "5731f039_988f6234",
+      "range": {
+        "startLine": 657,
+        "startChar": 0,
+        "endLine": 657,
+        "endChar": 7
+      },
+      "revId": "909fd66826765e32333b5f08448125263667ce3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99331704_46380ed2",
@@ -85,6 +109,30 @@
       "side": 0,
       "message": "No, it will hold pointers, but it will only hold pointers at a time when no GC can happen.",
       "parentUuid": "99331704_46380ed2",
+      "range": {
+        "startLine": 723,
+        "startChar": 21,
+        "endLine": 723,
+        "endChar": 28
+      },
+      "revId": "909fd66826765e32333b5f08448125263667ce3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894a4834_35c988f2",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T14:39:40Z",
+      "side": 0,
+      "message": "Are you referring to e.g. `DisallwGarbageCollection` scope? Those prevent GC finalization, but concurrent marking can still run in the meantime. If the buffer is already reachable to GC, it could trace the objects and not see the pointers.\n\nOr are you claiming that because we won\u0027t finalize the GC and the pointers will be gone by then, it is safe since any objects need to reachable from elsewhere? If that\u0027s the argument, we need to guarantee that objects are always reachable elsewhere and can\u0027t be hidden from the GC by temporarily moving them to this buffer.",
+      "parentUuid": "be3480c2_ffa57bd7",
       "range": {
         "startLine": 723,
         "startChar": 21,
