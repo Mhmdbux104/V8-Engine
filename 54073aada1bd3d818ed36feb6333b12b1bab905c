@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e50f8b_5d993110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-27T09:53:44Z",
+      "side": 1,
+      "message": "I like it. looks simple enough. Couple of comments..",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19ed80b2_b335db40",
@@ -43,6 +60,125 @@
         "endLine": 73,
         "endChar": 51
       },
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9bb7b35_6c45f3cc",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-27T09:53:44Z",
+      "side": 1,
+      "message": "nit:\n```suggestion\n    size_t split \u003d 0;\n```",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0819a883_b4bfd485",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-27T09:53:44Z",
+      "side": 1,
+      "message": "nit: `std::copy(nodes_.begin()+split, nodes_.end(), result.begin())`",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f042c1_a1cdfab5",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-27T09:53:44Z",
+      "side": 1,
+      "message": "If we are already making this change I think it could be nice to have a dedicated class for this so we can have a stable api and change how we store the nodes without changing all the callers (i.e., all the places where we now have `push_back` instead of `Add`).",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05baf080_710ceea6",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-27T09:53:44Z",
+      "side": 1,
+      "message": "nit: `std::copy_backward(block-\u003enodes().begin(), block-\u003enodes().begin() + old_size - 1, block-\u003enodes().end())`",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e14ec7_0819de4f",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-27T09:53:44Z",
+      "side": 1,
+      "message": "nit: `std::copy(new_nodes_at_start_.begin(), new_nodes_at_start_.end(), block-\u003enodes().begin())`",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa16188_2fb37b3c",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-27T09:53:44Z",
+      "side": 1,
+      "message": "+1",
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6dccf3_08a9306f",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-27T09:53:44Z",
+      "side": 1,
+      "message": "```suggestion\n  }\n  UNREACHABLE();\n```",
       "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
