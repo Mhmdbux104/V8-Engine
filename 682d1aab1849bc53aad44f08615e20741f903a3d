@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc97f6f_299cc587",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2307,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-27T22:22:16Z",
+      "side": 1,
+      "message": "You\u0027ll need to switch these branches now, since `\u003e 0xff` means it has a prefix.",
+      "revId": "682d1aab1849bc53aad44f08615e20741f903a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
