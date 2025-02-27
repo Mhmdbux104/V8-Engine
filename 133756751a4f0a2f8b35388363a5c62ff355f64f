@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "15baac4c_96d77880",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T14:42:19Z",
+      "side": 1,
+      "message": "Please also had \"heap\" since this applies to the V8 GC as well.",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "133756751a4f0a2f8b35388363a5c62ff355f64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ec2b0a70_dc4d6885",
@@ -14,6 +37,46 @@
       "writtenOn": "2025-02-27T14:21:24Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "133756751a4f0a2f8b35388363a5c62ff355f64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1804a32_a8c7c94c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T14:42:19Z",
+      "side": 1,
+      "message": "lgtm % comment from my end.\nhowever, I\u0027m not an expert on the simulator and how it works so you might want to get another reviewer for that.",
+      "revId": "133756751a4f0a2f8b35388363a5c62ff355f64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6afcfa_f60e5f8f",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T14:42:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be called also for the non-local heap?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 33
+      },
       "revId": "133756751a4f0a2f8b35388363a5c62ff355f64f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
