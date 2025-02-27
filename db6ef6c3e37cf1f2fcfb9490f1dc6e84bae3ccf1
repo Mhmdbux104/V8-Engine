@@ -16,6 +16,24 @@
       "message": "Hmm, this is a bit of a footgun since if you accidentally call this FinishBlock instead of the other FinishBlock during eager graph building, you will get an invalid builder state.\n\nCan we either call this differently, or have a DCHECK that we are not currently graph building eagerly?",
       "revId": "db6ef6c3e37cf1f2fcfb9490f1dc6e84bae3ccf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76c742e_909931d9",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-27T15:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e61d183_e9fca3cd",
+      "revId": "db6ef6c3e37cf1f2fcfb9490f1dc6e84bae3ccf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
