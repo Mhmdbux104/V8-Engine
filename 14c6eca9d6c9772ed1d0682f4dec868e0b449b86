@@ -33,6 +33,24 @@
       "message": "Can you clarify the motivation? When/why would we want to shrink below the initial capacity?",
       "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3cba62_3687b7a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-27T09:55:33Z",
+      "side": 1,
+      "message": "Minimum and initial capacity are generally distinct things in all VMs. It\u0027s often used to help with initial burst/startup performance but allows for more shrinking later when e.g. the app has become idle.\n\nThat said with this CL `minimum\u003d\u003dinitial` still holds.",
+      "parentUuid": "87690582_b4c525db",
+      "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
