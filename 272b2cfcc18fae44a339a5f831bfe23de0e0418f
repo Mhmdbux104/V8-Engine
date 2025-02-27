@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8fa6534_1965060b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-27T12:13:28Z",
+      "side": 1,
+      "message": "This CL can only land after the branch cut when the deprecated cppgc API has been deleted.",
+      "revId": "272b2cfcc18fae44a339a5f831bfe23de0e0418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
