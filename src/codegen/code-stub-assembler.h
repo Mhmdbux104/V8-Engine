@@ -2610,7 +2610,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Float16RawBitsT> RoundInt32ToFloat16(TNode<Int32T> value);
 
   TNode<Float64T> ChangeFloat16ToFloat64(TNode<Float16RawBitsT> value);
-  TNode<Float32T> ChangeFloat16ToFloat32(TNode<Float16RawBitsT> value);
   TNode<Number> ChangeFloat32ToTagged(TNode<Float32T> value);
   TNode<Number> ChangeFloat64ToTagged(TNode<Float64T> value);
   TNode<Number> ChangeInt32ToTagged(TNode<Int32T> value);

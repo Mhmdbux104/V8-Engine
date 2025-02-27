@@ -329,6 +329,7 @@ TNode<Float64T> Float64Add(TNode<Float64T> a, TNode<Float64T> b);
   V(BitcastWordToTaggedSigned, Smi, WordT)                      \
   V(TruncateFloat64ToFloat32, Float32T, Float64T)               \
   V(TruncateFloat64ToFloat16RawBits, Float16RawBitsT, Float64T) \
+  V(ChangeFloat16RawBitsToFloat64, Float64T, Float16RawBitsT)   \
   V(TruncateFloat64ToWord32, Uint32T, Float64T)                 \
   V(TruncateInt64ToInt32, Int32T, Int64T)                       \
   V(ChangeFloat32ToFloat64, Float64T, Float32T)                 \
