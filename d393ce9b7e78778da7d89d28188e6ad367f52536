@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "783bffe1_b6085769",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-02-27T08:42:17Z",
+      "side": 0,
+      "message": "There is a bug in the code above, it should be:\n```\n  if (no_reg !\u003d scratch_base) temps.Include(scratch_base);\n```",
+      "parentUuid": "d7242a36_629da9a1",
+      "revId": "d393ce9b7e78778da7d89d28188e6ad367f52536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "848595fb_41621dff",
         "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
         "patchSetId": 1
@@ -66,6 +84,30 @@
       "writtenOn": "2025-02-25T16:25:49Z",
       "side": 0,
       "message": "can\u0027t you just use scratch_base here twice and avoid creating a UseScratchRegisterScope twice?",
+      "range": {
+        "startLine": 2103,
+        "startChar": 0,
+        "endLine": 2103,
+        "endChar": 42
+      },
+      "revId": "d393ce9b7e78778da7d89d28188e6ad367f52536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e24cea4_286e0539",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-02-27T08:42:17Z",
+      "side": 0,
+      "message": "It\u0027s possible to use an alternative solution, please see my answer to Lu Yahan. If you folks think it\u0027s more appropriate - I\u0027m fine with that.",
+      "parentUuid": "ad5daad8_c85f597a",
       "range": {
         "startLine": 2103,
         "startChar": 0,
