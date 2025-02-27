@@ -8,6 +8,7 @@
 #include "src/base/logging.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/execution/local-isolate.h"
+#include "src/maglev/maglev-basic-block.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-compilation-unit.h"
 #include "src/maglev/maglev-deopt-frame-visitor.h"
@@ -133,11 +134,10 @@ class MaglevInliner {
 
     if (result.IsDoneWithAbort()) {
       // Restore the rest of the graph.
-      // TODO(victorgomes): Some of these basic blocks might be unreachable now.
-      // Remove them in a different pass.
       for (auto bb : saved_bb) {
         graph_->Add(bb);
       }
+      RemoveUnreachableBlocks(inner_graph_builder.zone());
       return nullptr;
     }
 
@@ -252,6 +252,47 @@ class MaglevInliner {
         break;
       }
     }
+  }
+
+  void RemoveUnreachableBlocks(Zone* zone) {
+    absl::flat_hash_set<BasicBlock*> reachable_blocks;
+    absl::flat_hash_set<BasicBlock*> loop_headers_unreachable_by_backegde;
+    std::vector<BasicBlock*> worklist;
+
+    DCHECK(!graph_->blocks().empty());
+    BasicBlock* initial_bb = graph_->blocks().front();
+    worklist.push_back(initial_bb);
+    reachable_blocks.insert(initial_bb);
+    DCHECK(!initial_bb->is_loop());
+
+    while (!worklist.empty()) {
+      BasicBlock* current = worklist.back();
+      worklist.pop_back();
+      if (current->is_loop()) {
+        loop_headers_unreachable_by_backegde.insert(current);
+      }
+      current->ForEachSuccessor([&](BasicBlock* succ) {
+        worklist.push_back(succ);
+        reachable_blocks.insert(succ);
+        if (loop_headers_unreachable_by_backegde.count(succ) > 0) {
+          // This must be the loop back edge.
+          loop_headers_unreachable_by_backegde.erase(succ);
+        }
+      });
+    }
+
+    for (BasicBlock* bb : loop_headers_unreachable_by_backegde) {
+      DCHECK(bb->has_state());
+      bb->state()->ClearDeadLoop();
+    }
+
+    ZoneVector<BasicBlock*> new_blocks(zone);
+    for (BasicBlock* bb : graph_->blocks()) {
+      if (reachable_blocks.count(bb) > 0) {
+        new_blocks.push_back(bb);
+      }
+    }
+    graph_->set_blocks(new_blocks);
   }
 };
 
