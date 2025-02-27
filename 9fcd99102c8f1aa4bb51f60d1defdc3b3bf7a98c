@@ -16,6 +16,29 @@
       "message": "Merging to 13.4, PTAL.",
       "revId": "9fcd99102c8f1aa4bb51f60d1defdc3b3bf7a98c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616dc466_09c85541",
+        "filename": "src/profiler/tick-sample.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-27T15:28:24Z",
+      "side": 1,
+      "message": "I just noticed that we should probably pass in the isolate for some mini speedup here: `IsUndefined(cont_obj, isolate)`",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 31
+      },
+      "revId": "9fcd99102c8f1aa4bb51f60d1defdc3b3bf7a98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
