@@ -145,20 +145,12 @@ class MaglevInliner {
         EnsureTagged(inner_graph_builder, result.value());
 
     // Resume execution using the final block of the inner builder.
-    BasicBlock* final_block = inner_graph_builder.current_block();
-    DCHECK_NOT_NULL(final_block);
 
     // Add remaining nodes to the final block and use the control flow of the
     // old call block.
-    for (Node* n : rem_nodes_in_call_block) {
-      n->set_owner(final_block);
-    }
-    final_block->nodes().insert(final_block->nodes().end(),
-                                rem_nodes_in_call_block.begin(),
-                                rem_nodes_in_call_block.end());
-    CHECK_NULL(final_block->control_node());
-    control_node->set_owner(final_block);
-    final_block->set_control_node(control_node);
+    BasicBlock* final_block =
+        inner_graph_builder.FinishBlock(control_node, rem_nodes_in_call_block);
+    DCHECK_NOT_NULL(final_block);
 
     // Add the final block to the graph.
     graph_->Add(final_block);
@@ -207,8 +199,7 @@ class MaglevInliner {
                                           std::forward<Args>(args)...);
     DCHECK(!node->properties().can_eager_deopt());
     DCHECK(!node->properties().can_lazy_deopt());
-    DCHECK_NOT_NULL(builder.current_block());
-    builder.current_block()->nodes().push_back(node);
+    builder.node_buffer().push_back(node);
     RegisterNode(builder, node);
     return node;
   }
