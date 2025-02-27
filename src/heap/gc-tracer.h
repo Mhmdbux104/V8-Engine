@@ -10,6 +10,7 @@
 #include "include/v8-metrics.h"
 #include "src/base/compiler-specific.h"
 #include "src/base/macros.h"
+#include "src/base/platform/time.h"
 #include "src/base/ring-buffer.h"
 #include "src/common/globals.h"
 #include "src/heap/base/bytes.h"
@@ -101,6 +102,30 @@ enum YoungGenerationSpeedMode {
   } while (0)
 
 using CollectionEpoch = uint32_t;
+
+class AverageDuration {
+ public:
+  AverageDuration() = default;
+
+  void Update(base::TimeDelta duration) {
+    DCHECK_GT(duration, base::TimeDelta());
+    if (duration_ == 0) {
+      duration_ = duration.InMillisecondsF();
+    } else {
+      duration_ = (duration_ + duration.InMillisecondsF()) / 2;
+    }
+  }
+
+  explicit operator bool() const { return duration_ != 0; }
+
+  double InMillisecondsF() const {
+    DCHECK_GT(duration_, 0);
+    return duration_;
+  }
+
+ private:
+  double duration_ = 0;
+};
 
 // GCTracer collects and prints ONE line after each garbage collector
 // invocation IFF --trace_gc is used.
@@ -429,6 +454,9 @@ class V8_EXPORT_PRIVATE GCTracer {
   double AverageMarkCompactMutatorUtilization() const;
   double CurrentMarkCompactMutatorUtilization() const;
 
+  // Returns average mutilization for MinorGCs. This ignores full GCs.
+  double AverageYoungMutatorUtilization() const;
+
   V8_INLINE void AddScopeSample(Scope::ScopeId id, base::TimeDelta duration);
 
   void RecordGCPhasesHistograms(RecordGCPhasesInfo::Mode mode);
@@ -473,6 +501,8 @@ class V8_EXPORT_PRIVATE GCTracer {
   void RecordIncrementalMarkingSpeed(size_t bytes, base::TimeDelta duration);
   void RecordMutatorUtilization(base::TimeTicks mark_compactor_end_time,
                                 base::TimeDelta mark_compactor_duration);
+  void RecordYoungMutatorUtilization(base::TimeTicks minor_gc_end_time,
+                                     base::TimeDelta minor_gc_duration);
 
   // Update counters for an entire full GC cycle. Exact accounting of events
   // within a GC is not necessary which is why the recording takes place at the
@@ -569,6 +599,11 @@ class V8_EXPORT_PRIVATE GCTracer {
   BytesAndDurationBuffer recorded_minor_gc_per_thread_;
   BytesAndDurationBuffer recorded_minor_gc_atomic_pause_;
   base::RingBuffer<double> recorded_survival_ratios_;
+
+  // Used for computing average mutator utilization.
+  AverageDuration average_young_gc_duration_;
+  AverageDuration average_young_gc_mutator_duration_;
+  base::TimeTicks previous_young_gc_end_time_;
 
   // A full GC cycle stops only when both v8 and cppgc (if available) GCs have
   // finished sweeping.
