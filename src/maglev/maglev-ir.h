@@ -152,7 +152,8 @@ class ExceptionHandlerInfo;
 
 #define TURBOLEV_VALUE_NODE_LIST(V) \
   V(MapPrototypeGet)                \
-  V(MapPrototypeGetInt32Key)
+  V(MapPrototypeGetInt32Key)        \
+  V(EscapeAnalysisPhi)
 
 #define VALUE_NODE_LIST(V)                          \
   V(Identity)                                       \
@@ -1357,7 +1358,9 @@ class DeoptFrame {
 
   struct InterpretedFrameData {
     const MaglevCompilationUnit& unit;
-    const CompactInterpreterFrameState* frame_state;
+    // TODO: I hope it's fine to remove the "const" from here. Otherwise, we can
+    // just re-create the whole thing, but it feels wasteful.
+    CompactInterpreterFrameState* frame_state;
     ValueNode* closure;
     const BytecodeOffset bytecode_position;
     const SourcePosition source_position;
@@ -1427,7 +1430,7 @@ class DeoptFrame {
 class InterpretedDeoptFrame : public DeoptFrame {
  public:
   InterpretedDeoptFrame(const MaglevCompilationUnit& unit,
-                        const CompactInterpreterFrameState* frame_state,
+                        CompactInterpreterFrameState* frame_state,
                         ValueNode* closure, BytecodeOffset bytecode_position,
                         SourcePosition source_position, DeoptFrame* parent)
       : DeoptFrame(InterpretedFrameData{unit, frame_state, closure,
@@ -1436,6 +1439,9 @@ class InterpretedDeoptFrame : public DeoptFrame {
 
   const MaglevCompilationUnit& unit() const { return data().unit; }
   const CompactInterpreterFrameState* frame_state() const {
+    return data().frame_state;
+  }
+  CompactInterpreterFrameState* mutable_frame_state() {
     return data().frame_state;
   }
   ValueNode*& closure() { return data().closure; }
@@ -2024,6 +2030,15 @@ class NodeBase : public ZoneObject {
            properties().is_deopt_checkpoint());
     new (eager_deopt_info())
         EagerDeoptInfo(zone, deopt_frame, feedback_to_update);
+  }
+
+  void SetLazyDeoptInfo(Zone* zone, DeoptFrame deopt_frame,
+                        interpreter::Register result_location, int result_size,
+                        compiler::FeedbackSource feedback_to_update =
+                            compiler::FeedbackSource()) {
+    DCHECK(properties().can_lazy_deopt());
+    new (lazy_deopt_info()) LazyDeoptInfo(zone, deopt_frame, result_location,
+                                          result_size, feedback_to_update);
   }
 
   template <typename NodeT>
@@ -9280,6 +9295,19 @@ class Phi : public ValueNodeT<Phi> {
   };
 
   friend base::ThreadedListTraits<Phi>;
+};
+
+class EscapeAnalysisPhi : public ValueNodeT<EscapeAnalysisPhi> {
+  using Base = ValueNodeT<EscapeAnalysisPhi>;
+
+ public:
+  explicit EscapeAnalysisPhi(uint64_t bitfield) : Base(bitfield) {}
+
+  void MarkTaggedInputsAsDecompressing() {}
+  void VerifyInputs(MaglevGraphLabeller* graph_labeller) const {}
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class Call : public ValueNodeT<Call> {

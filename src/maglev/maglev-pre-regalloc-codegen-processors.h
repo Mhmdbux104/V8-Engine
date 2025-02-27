@@ -20,6 +20,7 @@ class ValueLocationConstraintProcessor {
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
     return BlockProcessResult::kContinue;
   }
+  void PostProcessBasicBlock(BasicBlock* block) {}
   void PostPhiProcessing() {}
 
 #define DEF_PROCESS_NODE(NAME)                                      \
@@ -39,6 +40,7 @@ class DecompressedUseMarkingProcessor {
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
     return BlockProcessResult::kContinue;
   }
+  void PostProcessBasicBlock(BasicBlock* block) {}
   void PostPhiProcessing() {}
 
   template <typename NodeT>
@@ -60,6 +62,7 @@ class MaxCallDepthProcessor {
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
     return BlockProcessResult::kContinue;
   }
+  void PostProcessBasicBlock(BasicBlock* block) {}
   void PostPhiProcessing() {}
 
   template <typename NodeT>
@@ -155,6 +158,7 @@ class LiveRangeAndNextUseProcessor {
     }
     return BlockProcessResult::kContinue;
   }
+  void PostProcessBasicBlock(BasicBlock* block) {}
   void PostPhiProcessing() {}
 
   template <typename NodeT>

@@ -30,6 +30,7 @@ class MaglevGraphVerifier {
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
     return BlockProcessResult::kContinue;
   }
+  void PostProcessBasicBlock(BasicBlock* block) {}
   void PostPhiProcessing() {}
 
   ProcessResult Process(Dead* node, const ProcessingState& state) {

@@ -789,6 +789,7 @@ class MaglevCodeGeneratingNodeProcessor {
     __ BindBlock(block);
     return BlockProcessResult::kContinue;
   }
+  void PostProcessBasicBlock(BasicBlock* block) {}
 
   template <typename NodeT>
   ProcessResult Process(NodeT* node, const ProcessingState& state) {
@@ -1111,6 +1112,7 @@ class SafepointingNodeProcessor {
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
     return BlockProcessResult::kContinue;
   }
+  void PostProcessBasicBlock(BasicBlock* block) {}
   void PostPhiProcessing() {}
   ProcessResult Process(NodeBase* node, const ProcessingState& state) {
     local_isolate_->heap()->Safepoint();

@@ -4694,6 +4694,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kConsStringMap:
     case Opcode::kMapPrototypeGet:
     case Opcode::kMapPrototypeGetInt32Key:
+    case Opcode::kEscapeAnalysisPhi:
       return NodeType::kUnknown;
   }
 }
