@@ -34,9 +34,7 @@ class BasicBlock {
         control_node_(nullptr),
         state_(state),
         reload_hints_(0, zone),
-        spill_hints_(0, zone) {
-    nodes_.reserve(16);
-  }
+        spill_hints_(0, zone) {}
 
   NodeIdT first_id() const {
     if (has_phi()) return phis()->first()->id();
@@ -73,6 +71,13 @@ class BasicBlock {
   // Moves all nodes after |node| to the resulting ZoneVector, while keeping all
   // nodes before |node| in the basic block. |node| itself is dropped.
   ZoneVector<Node*> Split(Node* node, Zone* zone) {
+    CHECK_LT(0, nodes_.size());
+    // Split is used for inlining. During eager inlining the node we're
+    // splitting on is the last node in the block.
+    if (nodes_.back() == node) {
+      nodes_.resize(nodes_.size() - 1);
+      return ZoneVector<Node*>(0, zone);
+    }
     size_t split = 0;
     for (; split < nodes_.size(); split++) {
       if (nodes_[split] == node) break;
