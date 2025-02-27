@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ed80b2_b335db40",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-27T08:24:35Z",
+      "side": 1,
+      "message": "Why 16? Maybe add a TODO to investigate an imperative number based on JS2?\n\nI was also wondering if a doubly-linked chunked list would make sense here!",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6221ee92_50b7e9c7",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-27T08:24:35Z",
+      "side": 1,
+      "message": "Nit: maybe add a comment that node is not included in both nodes_ and the returned result.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "54073aada1bd3d818ed36feb6333b12b1bab905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
