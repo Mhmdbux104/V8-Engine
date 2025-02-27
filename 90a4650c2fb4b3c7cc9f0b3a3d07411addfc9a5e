@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49cbb37d_dd9c9d63",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2259,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-27T19:21:31Z",
+      "side": 1,
+      "message": "It\u0027s kind of arbitrary. `kNumericPrefix` has a lot of unused opcode space; it\u0027s less clear which single byte we would pick as their own prefix, and a separate prefix wouldn\u0027t be simpler to implement either.\n\nWe can also move these around whenever they get in the way, so where we put them is never set in stone.",
+      "parentUuid": "4f17cda8_048d3f21",
+      "revId": "90a4650c2fb4b3c7cc9f0b3a3d07411addfc9a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18f05f9e_90cd347a",
