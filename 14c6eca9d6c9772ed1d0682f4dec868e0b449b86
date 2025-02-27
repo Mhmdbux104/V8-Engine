@@ -51,6 +51,24 @@
       "parentUuid": "87690582_b4c525db",
       "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06dddef7_e9720a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-27T10:22:02Z",
+      "side": 1,
+      "message": "I understand that part. I guess my question is whether you expect to ever have different minimum and initial sizes? Do you have a scenario in mind where this will make sense for Chrome?\nOr do you want to land this simply to facilitate testing and evaluating different values?\nI\u0027m trying to understand what the plan is.",
+      "parentUuid": "8e3cba62_3687b7a5",
+      "revId": "14c6eca9d6c9772ed1d0682f4dec868e0b449b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
