@@ -6423,8 +6423,9 @@ class CheckValue : public FixedInputNodeT<1, CheckValue> {
   using Base = FixedInputNodeT<1, CheckValue>;
 
  public:
-  explicit CheckValue(uint64_t bitfield, const compiler::HeapObjectRef value)
-      : Base(bitfield), value_(value) {}
+  explicit CheckValue(uint64_t bitfield, const compiler::HeapObjectRef value,
+                      DeoptimizeReason reason)
+      : Base(bitfield), value_(value), deoptimize_reason_(reason) {}
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
@@ -6445,18 +6446,20 @@ class CheckValue : public FixedInputNodeT<1, CheckValue> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  auto options() const { return std::tuple{value_}; }
+  auto options() const { return std::tuple{value_, deoptimize_reason_}; }
 
  private:
   const compiler::HeapObjectRef value_;
+  DeoptimizeReason deoptimize_reason_;
 };
 
 class CheckValueEqualsInt32 : public FixedInputNodeT<1, CheckValueEqualsInt32> {
   using Base = FixedInputNodeT<1, CheckValueEqualsInt32>;
 
  public:
-  explicit CheckValueEqualsInt32(uint64_t bitfield, int32_t value)
-      : Base(bitfield), value_(value) {}
+  explicit CheckValueEqualsInt32(uint64_t bitfield, int32_t value,
+                                 DeoptimizeReason reason)
+      : Base(bitfield), value_(value), deoptimize_reason_(reason) {}
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
@@ -6471,10 +6474,11 @@ class CheckValueEqualsInt32 : public FixedInputNodeT<1, CheckValueEqualsInt32> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  auto options() const { return std::tuple{value_}; }
+  auto options() const { return std::tuple{value_, deoptimize_reason_}; }
 
  private:
   const int32_t value_;
+  DeoptimizeReason deoptimize_reason_;
 };
 
 class CheckValueEqualsFloat64
@@ -6482,8 +6486,9 @@ class CheckValueEqualsFloat64
   using Base = FixedInputNodeT<1, CheckValueEqualsFloat64>;
 
  public:
-  explicit CheckValueEqualsFloat64(uint64_t bitfield, Float64 value)
-      : Base(bitfield), value_(value) {
+  explicit CheckValueEqualsFloat64(uint64_t bitfield, Float64 value,
+                                   DeoptimizeReason reason)
+      : Base(bitfield), value_(value), deoptimize_reason_(reason) {
     DCHECK(!value.is_nan());
   }
 
@@ -6500,17 +6505,19 @@ class CheckValueEqualsFloat64
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  auto options() const { return std::tuple{value_}; }
+  auto options() const { return std::tuple{value_, deoptimize_reason_}; }
 
  private:
   const Float64 value_;
+  DeoptimizeReason deoptimize_reason_;
 };
 
 class CheckFloat64IsNan : public FixedInputNodeT<1, CheckFloat64IsNan> {
   using Base = FixedInputNodeT<1, CheckFloat64IsNan>;
 
  public:
-  explicit CheckFloat64IsNan(uint64_t bitfield) : Base(bitfield) {}
+  explicit CheckFloat64IsNan(uint64_t bitfield, DeoptimizeReason reason)
+      : Base(bitfield), deoptimize_reason_(reason) {}
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
@@ -6522,6 +6529,11 @@ class CheckFloat64IsNan : public FixedInputNodeT<1, CheckFloat64IsNan> {
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+  auto options() const { return std::tuple{deoptimize_reason_}; }
+
+ private:
+  DeoptimizeReason deoptimize_reason_;
 };
 
 class CheckValueEqualsString
@@ -6530,8 +6542,9 @@ class CheckValueEqualsString
 
  public:
   explicit CheckValueEqualsString(uint64_t bitfield,
-                                  compiler::InternalizedStringRef value)
-      : Base(bitfield), value_(value) {}
+                                  compiler::InternalizedStringRef value,
+                                  DeoptimizeReason reason)
+      : Base(bitfield), value_(value), deoptimize_reason_(reason) {}
 
   // Can allocate if strings are flattened for comparison.
   static constexpr OpProperties kProperties = OpProperties::CanAllocate() |
@@ -6550,17 +6563,19 @@ class CheckValueEqualsString
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  auto options() const { return std::tuple{value_}; }
+  auto options() const { return std::tuple{value_, deoptimize_reason_}; }
 
  private:
   const compiler::InternalizedStringRef value_;
+  DeoptimizeReason deoptimize_reason_;
 };
 
 class CheckDynamicValue : public FixedInputNodeT<2, CheckDynamicValue> {
   using Base = FixedInputNodeT<2, CheckDynamicValue>;
 
  public:
-  explicit CheckDynamicValue(uint64_t bitfield) : Base(bitfield) {}
+  explicit CheckDynamicValue(uint64_t bitfield, DeoptimizeReason reason)
+      : Base(bitfield), deoptimize_reason_(reason) {}
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr typename Base::InputTypes kInputTypes{
@@ -6580,6 +6595,11 @@ class CheckDynamicValue : public FixedInputNodeT<2, CheckDynamicValue> {
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+  auto options() const { return std::tuple{deoptimize_reason_}; }
+
+ private:
+  DeoptimizeReason deoptimize_reason_;
 };
 
 class CheckSmi : public FixedInputNodeT<1, CheckSmi> {
