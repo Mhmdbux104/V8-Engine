@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec2da140_4f6b13db",
+        "filename": "include/v8-message.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2025-02-27T20:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe256d29_88df6d4a",
+      "revId": "c8be206a6aee67f4dc9bd1b4af42707458fe6794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8081ba2d_0ab04e9b",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-02-25T23:02:17Z",
       "side": 1,
       "message": "This behavior is the opposite of what I expected: I thought that true would mean include the frame, similar to [Array.prototype.filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter). Either is okay, though, as long as it\u0027s documented in the public API header.",
+      "range": {
+        "startLine": 2873,
+        "startChar": 0,
+        "endLine": 2873,
+        "endChar": 46
+      },
+      "revId": "c8be206a6aee67f4dc9bd1b4af42707458fe6794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f50f875_e239cde7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2873,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2025-02-27T20:17:29Z",
+      "side": 1,
+      "message": "Good point, i would like to make it more intuitive. True to include frame now.",
+      "parentUuid": "8081ba2d_0ab04e9b",
       "range": {
         "startLine": 2873,
         "startChar": 0,
