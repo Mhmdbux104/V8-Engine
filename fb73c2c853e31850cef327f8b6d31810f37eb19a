@@ -123,6 +123,24 @@
       "parentUuid": "9fcbd892_010660ff",
       "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "392ff090_a3c93ce4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3881,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-27T13:41:27Z",
+      "side": 1,
+      "message": "I guess this is trivially GC-safe now since this does not zap the entry anymore. Marking as resolved.",
+      "parentUuid": "254862c9_a3f10822",
+      "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

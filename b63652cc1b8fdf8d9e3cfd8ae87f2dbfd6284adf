@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a51c99_8ff6f19a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-27T13:41:27Z",
+      "side": 1,
+      "message": "Jakob, can you PTAL since Clemens is out?",
+      "revId": "b63652cc1b8fdf8d9e3cfd8ae87f2dbfd6284adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
