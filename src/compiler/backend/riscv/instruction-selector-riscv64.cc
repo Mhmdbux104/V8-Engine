@@ -161,13 +161,12 @@ void EmitLoad(InstructionSelectorT* selector, OpIndex node,
   output_op = g.DefineAsRegister(output.valid() ? output : node);
 
   const Operation& base_op = selector->Get(base);
-  if (base_op.Is<Opmask::kExternalConstant>() &&
-      selector->is_integer_constant(index)) {
+  if (base_op.Is<Opmask::kExternalConstant>() && g.IsIntegerConstant(index)) {
     const ConstantOp& constant_base = base_op.Cast<ConstantOp>();
     if (selector->CanAddressRelativeToRootsRegister(
             constant_base.external_reference())) {
       ptrdiff_t const delta =
-          selector->integer_constant(index) +
+          *g.GetOptionalIntegerConstant(index) +
           MacroAssemblerBase::RootRegisterOffsetForExternalReference(
               selector->isolate(), constant_base.external_reference());
       input_count = 1;
@@ -183,9 +182,9 @@ void EmitLoad(InstructionSelectorT* selector, OpIndex node,
   }
 
   if (base_op.Is<LoadRootRegisterOp>()) {
-    DCHECK(selector->is_integer_constant(index));
+    DCHECK(g.IsIntegerConstant(index));
     input_count = 1;
-    inputs[0] = g.UseImmediate64(selector->integer_constant(index));
+    inputs[0] = g.UseImmediate64(*g.GetOptionalIntegerConstant(index));
     opcode |= AddressingModeField::encode(kMode_Root);
     selector->Emit(opcode, 1, &output_op, input_count, inputs);
     return;
@@ -654,8 +653,8 @@ void InstructionSelectorT::VisitInt32Mul(OpIndex node) {
     if (left_op.Is<Opmask::kWord64ShiftRightLogical>() &&
         right_op.Is<Opmask::kWord64ShiftRightLogical>()) {
       RiscvOperandGeneratorT g(this);
-      if (this->integer_constant(this->input_at(left, 1)) == 32 &&
-          this->integer_constant(this->input_at(right, 1)) == 32) {
+      if (g.GetOptionalIntegerConstant(this->input_at(left, 1)) == 32 &&
+          g.GetOptionalIntegerConstant(this->input_at(right, 1)) == 32) {
         // Combine untagging shifts with Dmul high.
         Emit(kRiscvMulHigh64, g.DefineSameAsFirst(node),
              g.UseRegister(this->input_at(left, 0)),
@@ -1050,14 +1049,13 @@ void InstructionSelectorT::VisitTruncateInt64ToInt32(OpIndex node) {
           TryEmitExtendingLoad(this, value, node)) {
         return;
       } else if (g.IsIntegerConstant(shift_value)) {
-        auto constant = constant_view(shift_value);
-        if (constant.is_int64()) {
-          if (constant.int64_value() <= 63 && constant.int64_value() >= 32) {
-            // After smi untagging no need for truncate. Combine sequence.
-            Emit(kRiscvSar64, g.DefineSameAsFirst(node),
-                 g.UseRegister(input_at(value, 0)), g.UseImmediate(constant));
-            return;
-          }
+        int64_t constant = *g.GetOptionalIntegerConstant(shift_value);
+        if (constant <= 63 && constant >= 32) {
+          // After smi untagging no need for truncate. Combine sequence.
+          Emit(kRiscvSar64, g.DefineSameAsFirst(node),
+               g.UseRegister(input_at(value, 0)),
+               g.UseImmediate(static_cast<int>(constant)));
+          return;
         }
       }
     }
