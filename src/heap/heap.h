@@ -663,6 +663,9 @@ class Heap final {
         std::min(max_old_generation_size(), std::max(heap_limit, min_limit)));
   }
 
+#if V8_ENABLE_DRUMBRAKE
+  V8_EXPORT_PRIVATE void ClearJsToWasmWrappersForTesting();
+#endif  // V8_ENABLE_DRUMBRAKE
   // ===========================================================================
   // Initialization. ===========================================================
   // ===========================================================================
