@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e29cde_c701f186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-28T15:54:29Z",
+      "side": 1,
+      "message": "Thanks for the fix. LGTM (not an owner of src/json though).\n+Igor for owner +1.",
+      "revId": "11804704dbf6aa6c6dbfae78ccb408a0a48ffdbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
