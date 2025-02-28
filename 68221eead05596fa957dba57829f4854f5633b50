@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba80906_b89776bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447167
+      },
+      "writtenOn": "2025-02-28T00:10:58Z",
+      "side": 1,
+      "message": "hey Benedikt, because a diff is worth a million words, I prepared this prototype of the proposal at  go/cpq:console-timestamp-numbers. It leads to a chain of CLs in blink and back. I just wanted to know your high level thoughts, before properly sending it out for review. Please let me know what you think, thanks!:)",
+      "revId": "68221eead05596fa957dba57829f4854f5633b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
