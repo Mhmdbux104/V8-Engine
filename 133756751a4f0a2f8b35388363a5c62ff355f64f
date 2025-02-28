@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8a2c0e84_287b81b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-28T10:07:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15baac4c_96d77880",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "133756751a4f0a2f8b35388363a5c62ff355f64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ec2b0a70_dc4d6885",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2025-02-27T14:42:19Z",
       "side": 1,
       "message": "Shouldn\u0027t this be called also for the non-local heap?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "133756751a4f0a2f8b35388363a5c62ff355f64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d192398c_a2af2fbb",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-28T10:07:06Z",
+      "side": 1,
+      "message": "As far as I understand only `LocalHeap` and `CppHeap` own a `Stack`. `Heap` does not own a `Stack` directly, it has a `main_thread_local_heap_`, which owns the `Stack`.",
+      "parentUuid": "cd6afcfa_f60e5f8f",
       "range": {
         "startLine": 99,
         "startChar": 9,
