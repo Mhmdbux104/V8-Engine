@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f38c61_787f7965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-02-28T15:51:41Z",
+      "side": 1,
+      "message": "Hi Thibaud,\n\nI noticed this CL isn\u0027t ported to Arm/Arm64, since we mainly follow these two platforms would you think we need to port it to ppc/s390x or it\u0027s not needed?",
+      "revId": "970f83aa882ed3ff78e20936a5d522973fab4831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
