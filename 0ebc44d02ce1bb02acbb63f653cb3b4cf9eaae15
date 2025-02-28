@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3203c6cc_8e3a89cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-28T16:29:24Z",
+      "side": 1,
+      "message": "PTAL again, lost your +1 after a rebase",
+      "revId": "0ebc44d02ce1bb02acbb63f653cb3b4cf9eaae15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
