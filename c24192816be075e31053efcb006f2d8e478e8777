@@ -16,6 +16,29 @@
       "message": "ptal, it ain\u0027t pretty, but it\u0027s working...",
       "revId": "c24192816be075e31053efcb006f2d8e478e8777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2e3ad4_544d7587",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-28T09:59:11Z",
+      "side": 1,
+      "message": "you only need to check one of these (and can DCHECK the other) right?",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 58
+      },
+      "revId": "c24192816be075e31053efcb006f2d8e478e8777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
