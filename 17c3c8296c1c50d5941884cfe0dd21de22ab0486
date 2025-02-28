@@ -112,6 +112,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5c0fedf_bb5bf08f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 6148,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-28T11:12:27Z",
+      "side": 1,
+      "message": "I see that you copied this from `DecodeNumericOpcode`, but man, this is a weird design choice. We only call this function after seeing that prefix anyway. I guess this should be a `V8_ASSUME` instead. Not urgent to fix, but at least add a TODO please.",
+      "range": {
+        "startLine": 6142,
+        "startChar": 4,
+        "endLine": 6148,
+        "endChar": 5
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca8d71cd_442584d2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 6150,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-28T11:12:27Z",
+      "side": 1,
+      "message": "Is there a reason this happens before the `switch`? Couldn\u0027t it just be moved to line 6161?",
+      "range": {
+        "startLine": 6150,
+        "startChar": 4,
+        "endLine": 6150,
+        "endChar": 70
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a7e663_c197c93d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 6167,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-28T11:12:27Z",
+      "side": 1,
+      "message": "This should have the exact same spelling as line 6158, to avoid making these internal implementation shenanigans observable.\n\nSuggestion: replace lines 6158-6159 with `break;`, and 6167-6168 with another `break;`, and put a single copy of `this-\u003eDecodeError(\"Invalid opcode 0x%x\", opcode); return 0;` after the `switch`.",
+      "range": {
+        "startLine": 6167,
+        "startChar": 27,
+        "endLine": 6167,
+        "endChar": 53
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57e94163_558e12ea",
         "filename": "src/wasm/wasm-opcodes-inl.h",
         "patchSetId": 16
@@ -123,6 +192,52 @@
       "writtenOn": "2025-02-28T10:16:18Z",
       "side": 1,
       "message": "The failing tests on the bots are hitting this `UNREACHABLE`. This needs to handle the new AsmJs prefix (or revert to using Numeric, I don\u0027t have a strong preference here).",
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1d83ab_d9b3067a",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-28T11:12:27Z",
+      "side": 1,
+      "message": "Not that it matters, but is there a particular reason to start at `3c`?",
+      "range": {
+        "startLine": 268,
+        "startChar": 17,
+        "endLine": 268,
+        "endChar": 19
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8abaf679_b504616a",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-28T11:12:27Z",
+      "side": 1,
+      "message": "Why is this better than reusing the \"Numeric\" prefix as you did before? `0xfa` is the next obvious prefix, so this has a very high likelihood of getting in the way soon (the next time a proposal comes along that uses a new prefix). As I said before, we _can_ always move the AsmJs instructions again, so it\u0027s not a big deal; I just fail to see why it\u0027s an improvement over earlier patch sets.",
+      "range": {
+        "startLine": 891,
+        "startChar": 11,
+        "endLine": 891,
+        "endChar": 15
+      },
       "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
