@@ -513,6 +513,9 @@ DEFINE_BOOL(scavenger_promote_quarantined_pages, true,
             "Quarantined pages in the intermediate generation will be promoted "
             "to old space")
 
+DEFINE_BOOL(scavenger_no_evacuation_from_quarantined_pages, true,
+            "Don't evacaute object away from quarantined pages.")
+
 #ifdef V8_ENABLE_LOCAL_OFF_STACK_CHECK
 #define V8_ENABLE_LOCAL_OFF_STACK_CHECK_BOOL true
 #else
