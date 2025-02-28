@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ad3e8a_ac91800d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-28T10:16:18Z",
+      "side": 1,
+      "message": "The bots are unhappy after the last change, see my last comment.\nOtherwise just a few more nits.",
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089f5baa_0656d1cd",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-28T10:16:18Z",
+      "side": 1,
+      "message": "```suggestion\n    if (op \u003c\u003d 0xff) {                               \\\n```",
+      "range": {
+        "startLine": 2306,
+        "startChar": 0,
+        "endLine": 2306,
+        "endChar": 54
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01def571_800cab37",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 4140,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-28T10:16:18Z",
+      "side": 1,
+      "message": "```suggestion\n  static int UnknownOpcodeError(WasmFullDecoder* decoder, WasmOpcode opcode) {\n```",
+      "range": {
+        "startLine": 4140,
+        "startChar": 13,
+        "endLine": 4140,
+        "endChar": 30
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad11ca9_2ca45084",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 4236,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-28T10:16:18Z",
+      "side": 1,
+      "message": "```suggestion\n    return \u0026WasmFullDecoder::UnknownOpcodeError;\n```",
+      "range": {
+        "startLine": 4236,
+        "startChar": 0,
+        "endLine": 4236,
+        "endChar": 47
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9f0e6b_29b41e13",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 6135,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-28T10:16:18Z",
+      "side": 1,
+      "message": "```suggestion\n      }\n      default:\n```",
+      "range": {
+        "startLine": 6133,
+        "startChar": 0,
+        "endLine": 6135,
+        "endChar": 14
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e94163_558e12ea",
+        "filename": "src/wasm/wasm-opcodes-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-28T10:16:18Z",
+      "side": 1,
+      "message": "The failing tests on the bots are hitting this `UNREACHABLE`. This needs to handle the new AsmJs prefix (or revert to using Numeric, I don\u0027t have a strong preference here).",
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
