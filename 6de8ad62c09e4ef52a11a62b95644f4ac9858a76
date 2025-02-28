@@ -39,6 +39,30 @@
       },
       "revId": "6de8ad62c09e4ef52a11a62b95644f4ac9858a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19206d3a_f711b129",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-28T14:21:36Z",
+      "side": 1,
+      "message": "Includes are allowed in [1]. The culprit that makes the actual connection is [2], where `marking-worklist.h` includes `\"src/heap/cppgc-js/cpp-marking-state.h\". `marking-worklist.h` is included indirectly in `heap.h`, and therefore included everywhere in V8.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc-js/DEPS;l\u003d2;drc\u003def84e57e1d4d3713dfde71f495355f832a2efdc5\n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/marking-worklist.h;l\u003d14;drc\u003d74941e12b40786675cf1e3a6c0097b02e131f060",
+      "parentUuid": "7b863114_0196021a",
+      "range": {
+        "startLine": 728,
+        "startChar": 24,
+        "endLine": 728,
+        "endChar": 44
+      },
+      "revId": "6de8ad62c09e4ef52a11a62b95644f4ac9858a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
