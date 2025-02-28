@@ -16,6 +16,24 @@
       "message": "Hi Thibaud,\n\nI noticed this CL isn\u0027t ported to Arm/Arm64, since we mainly follow these two platforms would you think we need to port it to ppc/s390x or it\u0027s not needed?",
       "revId": "970f83aa882ed3ff78e20936a5d522973fab4831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a394ef_497baf3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-28T17:34:10Z",
+      "side": 1,
+      "message": "Hi Milad,\n\nThe problem was that on intel the return address is normally pushed by the caller, but in this builtin we are creating a frame at the beginning of a new stack, so the caller slot is missing. The frame itself does not use it, and it longjmps to the parent stack instead of returning normally, but the profiler would attempt to read it and it would be out of bounds.\n\nThere is no change on arm/arm64 because on these platforms, it is already the responsibility of `MacroAssembler::EnterFrame` to push the return address (from the link register) so the initial frame is already complete and the profiler should not read past the stack start.\n\nFrom a quick look, ppc/s390 are similar in that regard so I don\u0027t think this needs to be ported on these platforms either.",
+      "parentUuid": "e1f38c61_787f7965",
+      "revId": "970f83aa882ed3ff78e20936a5d522973fab4831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
