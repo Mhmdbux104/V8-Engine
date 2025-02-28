@@ -16,6 +16,29 @@
       "message": "lgtm % requrest for comments",
       "revId": "6de8ad62c09e4ef52a11a62b95644f4ac9858a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b863114_0196021a",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-28T13:17:46Z",
+      "side": 1,
+      "message": "I wonder where that is included because you are not supposed to be able to use this without a DEPS change :) \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/DEPS;l\u003d91?q\u003dv8%2Fsrc%2FDEPS\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 728,
+        "startChar": 24,
+        "endLine": 728,
+        "endChar": 44
+      },
+      "revId": "6de8ad62c09e4ef52a11a62b95644f4ac9858a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
