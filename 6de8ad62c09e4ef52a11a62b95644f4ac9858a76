@@ -87,6 +87,30 @@
       },
       "revId": "6de8ad62c09e4ef52a11a62b95644f4ac9858a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cefdf507_815423cb",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-28T15:26:36Z",
+      "side": 1,
+      "message": "`src/heap/cppgc-js//cpp-marking-state.h` \u003e `src/heap/cppgc-js/cpp-heap.h` \u003e `src/heap/cppgc/heap-base.h` \u003e `src/heap/cppgc/object-allocator.h` \u003e `include/cppgc/allocation.h`",
+      "parentUuid": "58cf971e_4fdf592e",
+      "range": {
+        "startLine": 728,
+        "startChar": 24,
+        "endLine": 728,
+        "endChar": 44
+      },
+      "revId": "6de8ad62c09e4ef52a11a62b95644f4ac9858a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
