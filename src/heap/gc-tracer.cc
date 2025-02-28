@@ -510,10 +510,7 @@ void GCTracer::StopFullCycleIfNeeded() {
 void GCTracer::StopYoungCycleIfNeeded() {
   DCHECK(Event::IsYoungGenerationEvent(current_.type));
   if (current_.state != Event::State::SWEEPING) return;
-  if ((current_.type == Event::Type::MINOR_MARK_SWEEPER ||
-       current_.type == Event::Type::INCREMENTAL_MINOR_MARK_SWEEPER) &&
-      !notified_young_sweeping_completed_)
-    return;
+  if (!notified_young_sweeping_completed_) return;
   // Check if young cppgc was scheduled but hasn't completed yet.
   if (heap_->cpp_heap() && notified_young_cppgc_running_ &&
       !notified_young_cppgc_completed_)
@@ -565,21 +562,27 @@ void GCTracer::NotifyFullSweepingCompleted() {
   StopFullCycleIfNeeded();
 }
 
-void GCTracer::NotifyYoungSweepingCompleted() {
-  if (!Event::IsYoungGenerationEvent(current_.type)) return;
+void GCTracer::NotifyYoungSweepingCompletedNoStop() {
+  DCHECK(Event::IsYoungGenerationEvent(current_.type));
   if (v8_flags.verify_heap) {
     // If heap verification is enabled, sweeping finalization can also be
     // triggered from inside a full GC cycle's atomic pause.
     DCHECK(current_.type == Event::Type::MINOR_MARK_SWEEPER ||
-           current_.type == Event::Type::INCREMENTAL_MINOR_MARK_SWEEPER);
+           current_.type == Event::Type::INCREMENTAL_MINOR_MARK_SWEEPER ||
+           current_.type == Event::Type::SCAVENGER);
     DCHECK(current_.state == Event::State::SWEEPING ||
            current_.state == Event::State::ATOMIC);
   } else {
-    DCHECK(IsSweepingInProgress());
+    DCHECK(IsSweepingInProgress() || (current_.type == Event::Type::SCAVENGER));
   }
 
   DCHECK(!notified_young_sweeping_completed_);
   notified_young_sweeping_completed_ = true;
+}
+
+void GCTracer::NotifyYoungSweepingCompleted() {
+  if (!Event::IsYoungGenerationEvent(current_.type)) return;
+  NotifyYoungSweepingCompletedNoStop();
   StopYoungCycleIfNeeded();
 }
 
@@ -848,6 +851,8 @@ void GCTracer::PrintNVP() const {
           "scavenge.weak_global_handles.process=%.2f "
           "scavenge.parallel=%.2f "
           "scavenge.update_refs=%.2f "
+          "scavenge.pin_objects=%.2f "
+          "scavenge.restore_pinned=%.2f "
           "scavenge.sweep_array_buffers=%.2f "
           "background.scavenge.parallel=%.2f "
           "incremental.steps_count=%d "
@@ -889,6 +894,8 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS),
           current_scope(Scope::SCAVENGER_SCAVENGE_PARALLEL),
           current_scope(Scope::SCAVENGER_SCAVENGE_UPDATE_REFS),
+          current_scope(Scope::SCAVENGER_SCAVENGE_PIN_OBJECTS),
+          current_scope(Scope::SCAVENGER_SCAVENGE_RESTORE_PINNED),
           current_scope(Scope::SCAVENGER_SWEEP_ARRAY_BUFFERS),
           current_scope(Scope::SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL),
           incremental_scope(GCTracer::Scope::MC_INCREMENTAL).steps,
