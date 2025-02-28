@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50356b82_3e558190",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-02-28T06:38:13Z",
+      "side": 0,
+      "message": "```\nvoid Assembler::AdjustBaseAndOffset(MemOperand* src, Register scratch,\n                                    OffsetAccessType access_type,\n                                    int second_Access_add_to_offset) {\n  ....\n  src-\u003erm_ \u003d scratch;\n}\n```\n\nIn AdjustBaseAndOffset, scratch be used in src-\u003erm_.  The UseScratchRegisterScope cannot be destroyed. Otherwise, the scratch register will be back into available scratch registers\u0027 list.(The case `scratch_other \u003d\u003d rs.rm()` will be possibility)",
+      "parentUuid": "783bffe1_b6085769",
+      "revId": "d393ce9b7e78778da7d89d28188e6ad367f52536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "848595fb_41621dff",
         "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
         "patchSetId": 1
