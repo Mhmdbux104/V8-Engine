@@ -16,6 +16,23 @@
       "message": "Omer: PTAL\nAndreas: This CL should require that you remove the DEPS entry in your CL.",
       "revId": "dacf960a7e3d54851879a8d51bf38268a5403f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9011e5_326c7c52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-28T15:47:47Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "dacf960a7e3d54851879a8d51bf38268a5403f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
