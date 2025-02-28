@@ -16,6 +16,23 @@
       "message": "The event was supposed to be per task and not per block. The trace looks funny though :)",
       "revId": "67ff2830bb4320e739fcfc3dcc8d91e7a7c0e1f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f40c813_80f8bfc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-28T08:14:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "67ff2830bb4320e739fcfc3dcc8d91e7a7c0e1f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
