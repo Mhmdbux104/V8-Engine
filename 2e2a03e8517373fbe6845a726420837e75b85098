@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744da7bd_8227ad9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-28T13:19:19Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "2e2a03e8517373fbe6845a726420837e75b85098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cf73fe_9e44f489",
+        "filename": "test/mjsunit/regress/wasm/regress-399402814.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-28T13:19:19Z",
+      "side": 1,
+      "message": "This is faster than loading `wasm-module-builder.js`. Faster is better.",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "2e2a03e8517373fbe6845a726420837e75b85098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
