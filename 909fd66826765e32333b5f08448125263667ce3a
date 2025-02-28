@@ -141,6 +141,30 @@
       },
       "revId": "909fd66826765e32333b5f08448125263667ce3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5221b3ba_000c6c56",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-28T07:11:15Z",
+      "side": 0,
+      "message": "No, I\u0027m not referring to a DisallowGarbageCollection scope.\n\nLet me give you some background on the js-to-wasm wrapper. The js-to-wasm wrapper gets called from JavaScript with JS calling conventions, then converts JS parameters into wasm types, and then calls a wasm function with the converted parameters with wasm calling conventions.\n\nDepending on the type of a parameter, parameters get passed through GP or FP registers, or on the stack, where the size and location of the stack slot also depends on the type of the parameter.\n\nThe generic js-to-wasm wrapper, which gets modified in this CL, is a Torque builtin that does the parameter conversion and call to wasm by interpreting the signature of the wasm function. In an interpreter loop the wrapper iterates over the signature and converts each parameter. Once all parameters are converted, an assembly builtin is called with the converted parameters which puts the parameters into the right registers and stack slots and then calls to wasm.\n\nThe byte buffer we are discussing in this CL is the buffer where converted parameters get stored. The byte buffer is then passed to the assembly builtin.\n\nThe conversion of parameters may execute arbitrary JS code and can therefore trigger GCs. That\u0027s why converted reference parameters don\u0027t get written into the byte buffer immediately, but they get written into a FixedArray, where they can get scanned by the GC. The converted reference parameters get copied into the byte buffer only after all parameters have been converted and no GC can be triggered anymore.\n\nThis is the reason why no GC gets triggered when references are stored in the byte buffer. Later in the assembly builtin the references get copied into registers or on the stack, where they can be scanned again as part of the wasm frame.",
+      "parentUuid": "894a4834_35c988f2",
+      "range": {
+        "startLine": 723,
+        "startChar": 21,
+        "endLine": 723,
+        "endChar": 28
+      },
+      "revId": "909fd66826765e32333b5f08448125263667ce3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
