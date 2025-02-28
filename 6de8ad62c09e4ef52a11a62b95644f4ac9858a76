@@ -63,6 +63,30 @@
       },
       "revId": "6de8ad62c09e4ef52a11a62b95644f4ac9858a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58cf971e_4fdf592e",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-28T15:21:34Z",
+      "side": 1,
+      "message": "Yeah, I am wondering about `MakeGarbageCollected()` though which is available through `v8/include/cppgc/allocation.h`. Where does this come from? :)",
+      "parentUuid": "19206d3a_f711b129",
+      "range": {
+        "startLine": 728,
+        "startChar": 24,
+        "endLine": 728,
+        "endChar": 44
+      },
+      "revId": "6de8ad62c09e4ef52a11a62b95644f4ac9858a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
