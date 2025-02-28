@@ -1166,7 +1166,6 @@ WasmMemoryMapDescriptor::NewFromAnonymous(Isolate* isolate, size_t length) {
       isolate->factory()->NewJSObject(descriptor_ctor, AllocationType::kOld));
 
   int file_descriptor = memfd_create("wasm_memory_map_descriptor", MFD_CLOEXEC);
-  printf("Create file descriptor: %d\n", file_descriptor);
   if (file_descriptor == -1) {
     return {};
   }
@@ -1178,6 +1177,9 @@ WasmMemoryMapDescriptor::NewFromAnonymous(Isolate* isolate, size_t length) {
       static_cast<v8::WasmMemoryMapDescriptor::WasmFileDescriptor>(
           file_descriptor);
   descriptor_object->set_file_descriptor(wasm_fd);
+  descriptor_object->set_memory(ClearedValue(isolate));
+  descriptor_object->set_offset(0);
+  descriptor_object->set_size(0);
 
   return descriptor_object;
 #else   // V8_TARGET_OS_LINUX
@@ -1197,15 +1199,18 @@ WasmMemoryMapDescriptor::NewFromFileDescriptor(Isolate* isolate,
       isolate->factory()->NewJSObject(descriptor_ctor, AllocationType::kOld));
 
   descriptor_object->set_file_descriptor(file_descriptor);
+  descriptor_object->set_memory(ClearedValue(isolate));
+  descriptor_object->set_offset(0);
+  descriptor_object->set_size(0);
 
   return descriptor_object;
 }
 
-size_t WasmMemoryObject::MapDescriptor(
-    DirectHandle<WasmMemoryMapDescriptor> descriptor, size_t offset) {
+size_t WasmMemoryMapDescriptor::MapDescriptor(
+    DirectHandle<WasmMemoryObject> memory, size_t offset) {
 #if V8_TARGET_OS_LINUX
   CHECK(v8_flags.experimental_wasm_memory_control);
-  if (this->array_buffer()->is_shared()) {
+  if (memory->array_buffer()->is_shared()) {
     // TODO(ahaas): Handle concurrent calls to `MapDescriptor`. To prevent
     // concurrency issues, we disable `MapDescriptor` for shared wasm memories
     // so far.
@@ -1213,11 +1218,11 @@ size_t WasmMemoryObject::MapDescriptor(
   }
 
   uint8_t* target =
-      reinterpret_cast<uint8_t*>(this->array_buffer()->backing_store()) +
+      reinterpret_cast<uint8_t*>(memory->array_buffer()->backing_store()) +
       offset;
 
   struct stat stat_for_size;
-  if (fstat(descriptor->file_descriptor(), &stat_for_size) == -1) {
+  if (fstat(this->file_descriptor(), &stat_for_size) == -1) {
     // Could not determine file size.
     return 0;
   }
@@ -1228,13 +1233,12 @@ size_t WasmMemoryObject::MapDescriptor(
     // Overflow
     return 0;
   }
-  if (size + offset > this->array_buffer()->byte_length()) {
+  if (size + offset > memory->array_buffer()->byte_length()) {
     return 0;
   }
 
-  void* ret_val =
-      mmap(target, size, PROT_READ | PROT_WRITE, MAP_FIXED | MAP_SHARED,
-           descriptor->file_descriptor(), 0);
+  void* ret_val = mmap(target, size, PROT_READ | PROT_WRITE,
+                       MAP_FIXED | MAP_SHARED, this->file_descriptor(), 0);
   if (ret_val == MAP_FAILED) {
     printf("%s\n", strerror(errno));
     return 0;
@@ -1243,6 +1247,49 @@ size_t WasmMemoryObject::MapDescriptor(
   return size;
 #else
   return 0;
+#endif
+}
+
+bool WasmMemoryMapDescriptor::UnmapDescriptor() {
+#if V8_TARGET_OS_LINUX
+  CHECK(v8_flags.experimental_wasm_memory_control);
+  DisallowGarbageCollection no_gc;
+
+  i::Tagged<i::WasmMemoryObject> memory =
+      Cast<i::WasmMemoryObject>(MakeStrong(this->memory()));
+  if (memory.is_null()) {
+    return true;
+  }
+  uint32_t offset = this->offset();
+  uint32_t size = this->size();
+
+  if (size % GetArrayBufferPageAllocator()->AllocatePageSize() != 0) {
+    // Invalid size.
+    return false;
+  }
+
+  uint8_t* target =
+      reinterpret_cast<uint8_t*>(memory->array_buffer()->backing_store()) +
+      offset;
+
+  if (size + offset < size) {
+    // Overflow
+    return false;
+  }
+  if (size + offset > memory->array_buffer()->byte_length()) {
+    return false;
+  }
+
+  void* ret_val = mmap(target, size, PROT_READ | PROT_WRITE,
+                       MAP_FIXED | MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+  if (ret_val == MAP_FAILED) {
+    printf("%s\n", strerror(errno));
+    return 0;
+  }
+  DCHECK_EQ(ret_val, target);
+  return size;
+#else
+  return false;
 #endif
 }
 
