@@ -173,6 +173,21 @@ class DifferentialScriptMutator extends ScriptMutator {
   }
 }
 
+/**
+ * Script mutator that only outputs single Fuzzilli cases without random
+ * mutations and without try-catch. I.e. mostly a pass-through of Fuzzilli
+ * cases for differential fuzzing, but with random fuzz experiments and flags.
+ */
+class FuzzilliDifferentialScriptMutator extends DifferentialScriptMutator {
+  get runnerClass() {
+    return runner.RandomFuzzilliNoCrashCorpusRunner;
+  }
+
+  // Pure pass-through behavior without mutations.
+  mutate() {}
+}
+
 module.exports = {
   DifferentialScriptMutator: DifferentialScriptMutator,
+  FuzzilliDifferentialScriptMutator: FuzzilliDifferentialScriptMutator,
 };
