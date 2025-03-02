@@ -1865,8 +1865,8 @@ void MacroAssembler::ByteSwap(Register rd, Register rs, int operand_size,
   if (temps.CanAcquire()) {
     x1 = temps.Acquire();
   } else {
-    push(t2);
-    x1 = t2;
+    push(t0);
+    x1 = t0;
   }
   DCHECK_NE(scratch, rs);
   DCHECK_NE(scratch, rd);
@@ -1925,8 +1925,8 @@ void MacroAssembler::ByteSwap(Register rd, Register rs, int operand_size,
       or_(rd, rd, x2);  // (((x0 & x1) << 8)  | ((x0 & (x1 << 8)) >> 8))
     }
   }
-  if (x1 == t2) {
-    pop(t2);
+  if (x1 == t0) {
+    pop(t0);
   }
   if (x0 == t1) {
     pop(t1);
@@ -2057,8 +2057,8 @@ void MacroAssembler::UnalignedFLoadHelper(FPURegister frd,
   BlockTrampolinePoolScope block_trampoline_pool(this);
   MemOperand source = rs;
   UseScratchRegisterScope temps(this);
-  Register scratch_base = temps.Acquire();
   if (NeedAdjustBaseAndOffset(rs, OffsetAccessType::TWO_ACCESSES, NBYTES - 1)) {
+    Register scratch_base = temps.Acquire();
     // Adjust offset for two accesses and check if offset + 3 fits into int12.
     DCHECK(scratch_base != rs.rm());
     AdjustBaseAndOffset(&source, scratch_base, OffsetAccessType::TWO_ACCESSES,
@@ -2075,8 +2075,8 @@ void MacroAssembler::UnalignedFLoadHelper(FPURegister frd,
   if (temps.CanAcquire()) {
     scratch_other = temps.Acquire();
   } else {
-    push(t2);
-    scratch_other = t2;
+    push(t0);
+    scratch_other = t0;
   }
   DCHECK(scratch != rs.rm() && scratch_other != scratch &&
          scratch_other != rs.rm());
@@ -2085,8 +2085,8 @@ void MacroAssembler::UnalignedFLoadHelper(FPURegister frd,
     fmv_w_x(frd, scratch);
   else
     fmv_d_x(frd, scratch);
-  if (scratch_other == t2) {
-    pop(t2);
+  if (scratch_other == t0) {
+    pop(t0);
   }
   if (scratch == t1) {
     pop(t1);
@@ -2100,8 +2100,8 @@ void MacroAssembler::UnalignedFLoadHelper(FPURegister frd,
   BlockTrampolinePoolScope block_trampoline_pool(this);
   MemOperand source = rs;
   UseScratchRegisterScope temps(this);
-  Register scratch_base = temps.Acquire();
   if (NeedAdjustBaseAndOffset(rs, OffsetAccessType::TWO_ACCESSES, NBYTES - 1)) {
+    Register scratch_base = temps.Acquire();
     // Adjust offset for two accesses and check if offset + 3 fits into int12.
     DCHECK(scratch_base != rs.rm());
     AdjustBaseAndOffset(&source, scratch_base, OffsetAccessType::TWO_ACCESSES,
@@ -2129,8 +2129,8 @@ void MacroAssembler::UnalignedDoubleHelper(FPURegister frd,
   BlockTrampolinePoolScope block_trampoline_pool(this);
   MemOperand source = rs;
   UseScratchRegisterScope temps(this);
-  Register scratch_base = temps.Acquire();
   if (NeedAdjustBaseAndOffset(rs, OffsetAccessType::TWO_ACCESSES, 8 - 1)) {
+    Register scratch_base = temps.Acquire();
     // Adjust offset for two accesses and check if offset + 3 fits into int12.
     DCHECK(scratch_base != rs.rm());
     AdjustBaseAndOffset(&source, scratch_base, OffsetAccessType::TWO_ACCESSES,
@@ -2167,9 +2167,9 @@ void MacroAssembler::UnalignedStoreHelper(Register rd, const MemOperand& rs,
   DCHECK_LE(NBYTES, 8);
   MemOperand source = rs;
   UseScratchRegisterScope temps(this);
-  Register scratch_base = temps.Acquire();
-  // Adjust offset for two accesses and check if offset + 3 fits into int12.
   if (NeedAdjustBaseAndOffset(rs, OffsetAccessType::TWO_ACCESSES, NBYTES - 1)) {
+    Register scratch_base = temps.Acquire();
+    // Adjust offset for two accesses and check if offset + 3 fits into int12.
     DCHECK(scratch_base != rd && scratch_base != rs.rm());
     AdjustBaseAndOffset(&source, scratch_base, OffsetAccessType::TWO_ACCESSES,
                         NBYTES - 1);
@@ -7015,10 +7015,12 @@ void MacroAssembler::AssertSmiOrHeapObjectInMainCompressionCage(
   // We may not have any scratch registers so we preserve our input register.
   Push(object, zero_reg);
   Label ok;
-  UseScratchRegisterScope temps(this);
-  Register scratch = temps.Acquire();
-  SmiTst(object, scratch);
-  BranchShort(&ok, kEqual, scratch, Operand(zero_reg));
+  {
+    UseScratchRegisterScope temps(this);
+    Register scratch = temps.Acquire();
+    SmiTst(object, scratch);
+    BranchShort(&ok, kEqual, scratch, Operand(zero_reg));
+  }
   // Clear the lower 32 bits.
   Srl64(object, object, Operand(32));
   Sll64(object, object, Operand(32));
