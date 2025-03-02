@@ -404,6 +404,8 @@ TEST_F(SharedHeapTest, ConcurrentAllocationInSharedMapSpace) {
 }
 
 TEST_F(SharedHeapNoClientsTest, SharedCollectionWithoutClients) {
+  ::v8::Isolate::Scope isolate_scope(
+      reinterpret_cast<v8::Isolate*>(i_shared_space_isolate()));
   ::v8::internal::InvokeMajorGC(i_shared_space_isolate());
 }
 

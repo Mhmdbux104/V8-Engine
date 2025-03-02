@@ -4068,23 +4068,24 @@ void MacroAssembler::LoadCodeEntrypointViaCodePointer(Register destination,
 }
 
 void MacroAssembler::LoadCodePointerTableBase(Register destination) {
-#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
-  if (!options().isolate_independent_code && isolate()) {
+  if constexpr (IsolateGroup::CanCreateNewGroups()) {
+    if (!options().isolate_independent_code && isolate()) {
+      // Embed the code pointer table address into the code.
+      Mov(destination,
+          ExternalReference::code_pointer_table_base_address(isolate()));
+    } else {
+      // Force indirect load via root register as a workaround for
+      // isolate-independent code (for example, for Wasm).
+      Ldr(destination,
+          ExternalReferenceAsOperand(
+              ExternalReference::address_of_code_pointer_table_base_address(),
+              destination));
+    }
+  } else {
     // Embed the code pointer table address into the code.
     Mov(destination,
-        ExternalReference::code_pointer_table_base_address(isolate()));
-  } else {
-    // Force indirect load via root register as a workaround for
-    // isolate-independent code (for example, for Wasm).
-    Ldr(destination,
-        ExternalReferenceAsOperand(
-            ExternalReference::address_of_code_pointer_table_base_address(),
-            destination));
+        ExternalReference::global_code_pointer_table_base_address());
   }
-#else
-  // Embed the code pointer table address into the code.
-  Mov(destination, ExternalReference::global_code_pointer_table_base_address());
-#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 }
 #endif  // V8_ENABLE_SANDBOX
 
