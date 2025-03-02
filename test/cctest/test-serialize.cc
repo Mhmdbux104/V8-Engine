@@ -6409,6 +6409,7 @@ UNINITIALIZED_TEST(NoStackFrameCacheSerialization) {
 
 namespace {
 void CheckObjectsAreInSharedHeap(Isolate* isolate) {
+  v8::Isolate::Scope isolate_scope(reinterpret_cast<v8::Isolate*>(isolate));
   Heap* heap = isolate->heap();
   HeapObjectIterator iterator(heap);
   DisallowGarbageCollection no_gc;
