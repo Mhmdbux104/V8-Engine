@@ -55,7 +55,7 @@ namespace internal {
   V(v24) V(v25) V(v26) V(v27) V(v28) V(v29) V(v30) V(v31)
 
 #define ALLOCATABLE_SIMD128_REGISTERS(V)            \
-  V(v1)  V(v2)  V(v3)  V(v4)  V(v5)  V(v6)  V(v7)   \
+  V(v0) V(v1)  V(v2)  V(v3)  V(v4)  V(v5)  V(v6)  V(v7)   \
   V(v10) V(v11) V(v12) V(v13) V(v14) V(v15) V(v16)  \
   V(v17) V(v18) V(v19) V(v20) V(v21) V(v22) V(v26)  \
   V(v27) V(v28) V(v29) V(v30) V(v31)
