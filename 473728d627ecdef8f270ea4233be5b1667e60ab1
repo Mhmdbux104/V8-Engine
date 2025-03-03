@@ -22,6 +22,30 @@
       },
       "revId": "473728d627ecdef8f270ea4233be5b1667e60ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90aa3249_72994aa8",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-03T17:28:53Z",
+      "side": 0,
+      "message": "As discussed offline, I readded it here and kept it removed in the `dec_used` based on the discussion (although I did find this comment https://chromium-review.googlesource.com/c/v8/v8/+/6250139/comment/70354a9c_915dd896/, so it seems like this `DCHECK` is somewhat controversial).",
+      "parentUuid": "cd8d2c4a_2affc276",
+      "range": {
+        "startLine": 293,
+        "startChar": 6,
+        "endLine": 293,
+        "endChar": 22
+      },
+      "revId": "473728d627ecdef8f270ea4233be5b1667e60ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
