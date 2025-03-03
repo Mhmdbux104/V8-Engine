@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab186cc_cd40f628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T19:29:07Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "7521a60158e556f1246ec659e3203b565bd0bd54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0569bae_fadba731",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T19:29:07Z",
+      "side": 1,
+      "message": "The update to this line adopts the new `ValueType` API: we can now check `has_index()` without first checking `is_ref()`.",
+      "range": {
+        "startLine": 1815,
+        "startChar": 6,
+        "endLine": 1815,
+        "endChar": 23
+      },
+      "revId": "7521a60158e556f1246ec659e3203b565bd0bd54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3168ee82_de446e0d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T19:29:07Z",
+      "side": 1,
+      "message": "This line is what the whole CL is about.",
+      "range": {
+        "startLine": 1816,
+        "startChar": 2,
+        "endLine": 1816,
+        "endChar": 40
+      },
+      "revId": "7521a60158e556f1246ec659e3203b565bd0bd54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c87a1ce_7f9ddc55",
+        "filename": "test/mjsunit/wasm/imported-strings-invalid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T19:29:07Z",
+      "side": 1,
+      "message": "This test relied on previously-allowed, now-disallowed behavior.",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "7521a60158e556f1246ec659e3203b565bd0bd54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1552056_02fe31f8",
+        "filename": "test/mjsunit/wasm/imported-strings-invalid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T19:29:07Z",
+      "side": 1,
+      "message": "This is the intentional new test for the behavior change.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 57
+      },
+      "revId": "7521a60158e556f1246ec659e3203b565bd0bd54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
