@@ -4,6 +4,7 @@
 
 #include "src/snapshot/read-only-deserializer.h"
 
+#include "src/codegen/cpu-features.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/read-only-heap.h"
@@ -292,6 +293,19 @@ class ObjectPostProcessor final {
     // attached InstructionStream.
     DCHECK(o->is_builtin());
     DCHECK(!o->has_instruction_stream());
+#if V8_ENABLE_ISX_BUILTIN
+    if (Builtins::IsCPUSupportISX()) {
+      auto maybe_isx = Builtins::GetISXVariant(o->builtin_id());
+      if (maybe_isx.has_value()) {
+        o->set_builtin_id(maybe_isx.value());
+      } else {
+        auto maybe_general = Builtins::GetGeneralVariant(o->builtin_id());
+        if (maybe_general.has_value()) {
+          o->set_builtin_id(maybe_general.value());
+        }
+      }
+    }
+#endif  // V8_ENABLE_ISX_BUILTIN
     o->SetInstructionStartForOffHeapBuiltin(
         isolate_,
         EmbeddedData::FromBlob(isolate_).InstructionStartOf(o->builtin_id()));
