@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e894234_140f890c",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2025-03-03T21:58:22Z",
+      "side": 1,
+      "message": "How can I best consolidate this line with the identical one in v8-message.h?",
+      "revId": "32586492c9d22d49714e6d3587d7884e937cfce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
