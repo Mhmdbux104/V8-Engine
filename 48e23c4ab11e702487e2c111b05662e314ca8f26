@@ -16,6 +16,23 @@
       "message": "PTAL! It is _safe_ to keep the catch block even if it is essentially unreachable. With this, we\u0027re green! All tests passed!",
       "revId": "48e23c4ab11e702487e2c111b05662e314ca8f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a736772_ac8ced9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-03T17:05:26Z",
+      "side": 1,
+      "message": "Ah indeed, I also forgot about those! LGTM :)",
+      "revId": "48e23c4ab11e702487e2c111b05662e314ca8f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
