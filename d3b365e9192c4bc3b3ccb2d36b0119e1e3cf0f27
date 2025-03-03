@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520c35eb_7e1b6273",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-03T18:21:48Z",
+      "side": 1,
+      "message": "This CL is ready for review. PTAL. Thanks",
+      "revId": "d3b365e9192c4bc3b3ccb2d36b0119e1e3cf0f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
