@@ -1812,7 +1812,8 @@ void PublishDetectedFeatures(WasmDetectedFeatures detected_features,
 namespace {
 
 bool IsI16Array(wasm::ValueType type, const WasmModule* module) {
-  if (!type.is_object_reference() || !type.has_index()) return false;
+  if (!type.has_index()) return false;
+  if (!type.is_nullable()) return false;
   ModuleTypeIndex reftype = type.ref_index();
   if (!module->has_array(reftype)) return false;
   return module->canonical_type_id(reftype) ==
@@ -1820,9 +1821,9 @@ bool IsI16Array(wasm::ValueType type, const WasmModule* module) {
 }
 
 bool IsI8Array(wasm::ValueType type, const WasmModule* module,
-               bool allow_nullable) {
-  if (!type.is_object_reference() || !type.has_index()) return false;
-  if (!allow_nullable && type.is_nullable()) return false;
+               Nullability required_nullability) {
+  if (!type.has_index()) return false;
+  if (required_nullability != type.nullability()) return false;
   ModuleTypeIndex reftype = type.ref_index();
   if (!module->has_array(reftype)) return false;
   return module->canonical_type_id(reftype) ==
@@ -1981,9 +1982,9 @@ WasmError ValidateAndSetBuiltinImports(const WasmModule* module,
       } else if (name ==
                  base::StaticOneByteVector("encodeStringIntoUTF8Array")) {
         if (sig->parameter_count() != 3 || sig->return_count() != 1 ||
-            sig->GetParam(0) != kExternRef ||              // --
-            !IsI8Array(sig->GetParam(1), module, true) ||  // --
-            sig->GetParam(2) != kI32 ||                    // --
+            sig->GetParam(0) != kExternRef ||                   // --
+            !IsI8Array(sig->GetParam(1), module, kNullable) ||  // --
+            sig->GetParam(2) != kI32 ||                         // --
             sig->GetReturn() != kI32) {
           RETURN_ERROR("text-encoder", "encodeStringIntoUTF8Array");
         }
@@ -1992,7 +1993,7 @@ WasmError ValidateAndSetBuiltinImports(const WasmModule* module,
       } else if (name == base::StaticOneByteVector("encodeStringToUTF8Array")) {
         if (sig->parameter_count() != 1 || sig->return_count() != 1 ||
             sig->GetParam(0) != kExternRef ||
-            !IsI8Array(sig->GetReturn(), module, false)) {
+            !IsI8Array(sig->GetReturn(), module, kNonNullable)) {
           RETURN_ERROR("text-encoder", "encodeStringToUTF8Array");
         }
         status = WellKnownImport::kStringToUtf8Array;
@@ -2002,9 +2003,9 @@ WasmError ValidateAndSetBuiltinImports(const WasmModule* module,
                imports.contains(CompileTimeImport::kTextDecoder)) {
       if (name == base::StaticOneByteVector("decodeStringFromUTF8Array")) {
         if (sig->parameter_count() != 3 || sig->return_count() != 1 ||
-            !IsI8Array(sig->GetParam(0), module, true) ||  // --
-            sig->GetParam(1) != kI32 ||                    // --
-            sig->GetParam(2) != kI32 ||                    // --
+            !IsI8Array(sig->GetParam(0), module, kNullable) ||  // --
+            sig->GetParam(1) != kI32 ||                         // --
+            sig->GetParam(2) != kI32 ||                         // --
             sig->GetReturn() != kRefExtern) {
           RETURN_ERROR("text-decoder", "decodeStringFromUTF8Array");
         }
