@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efa83d9e_0d7f3cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-03T16:32:14Z",
+      "side": 1,
+      "message": "borrowing +1 back for a while",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e2a6851_aa1d594b",
@@ -105,6 +122,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33a3966b_53b02dbf",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-03T16:32:14Z",
+      "side": 1,
+      "message": "IIUC it\u0027s fine as long as we enable it by default only for PC+multi-cage.",
+      "parentUuid": "a1eff8a6_47e3e112",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf5413b0_b711ff33",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 20
@@ -116,6 +151,24 @@
       "writtenOn": "2025-03-03T16:14:24Z",
       "side": 1,
       "message": "see the test above, this params should belong to the newly created group, it should be \n`\nv8::Isolate::CreateParams create_params;      \ncreate_params.array_buffer_allocator \u003d\n      v8::ArrayBuffer::Allocator::NewDefaultAllocator(group);`",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8b202a_3e6dba45",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 13499,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-03T16:32:14Z",
+      "side": 1,
+      "message": "Good point, thanks!\n\nBut since this has to work for both PC and non-PC configurations, the right way should be something like:\n```\n  v8::Isolate::CreateParams params \u003d CreateTestParams();\n#if defined(V8_COMPRESS_POINTERS) \u0026\u0026 \\\n    !defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)\n  create_params.array_buffer_allocator \u003d\n      v8::ArrayBuffer::Allocator::NewDefaultAllocator(group);\n#endif\n```",
+      "parentUuid": "cf5413b0_b711ff33",
       "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
