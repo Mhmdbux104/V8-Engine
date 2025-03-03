@@ -490,8 +490,7 @@ DirectHandle<EmbedderDataArray> Factory::NewEmbedderDataArray(int length) {
 
   if (length > 0) {
     for (int i = 0; i < length; i++) {
-      // TODO(v8): consider initializing embedded data array with Smi::zero().
-      EmbedderDataSlot(array, i).Initialize(*undefined_value());
+      EmbedderDataSlot(array, i).Initialize(Smi::zero());
     }
   }
   return direct_handle(array, isolate());
@@ -2580,13 +2579,6 @@ void initialize_length<PropertyArray>(Tagged<PropertyArray> array, int length) {
   array->initialize_length(length);
 }
 
-inline void InitEmbedderFields(Tagged<JSObject> obj,
-                               Tagged<Object> initial_value) {
-  for (int i = 0; i < obj->GetEmbedderFieldCount(); i++) {
-    EmbedderDataSlot(obj, i).Initialize(initial_value);
-  }
-}
-
 }  // namespace
 
 template <typename T>
@@ -3630,8 +3622,6 @@ Handle<JSArrayBufferView> Factory::NewJSArrayBufferView(
   raw->set_byte_offset(byte_offset);
   raw->set_byte_length(byte_length);
   raw->set_bit_field(0);
-  // TODO(v8) remove once embedder data slots are always zero-initialized.
-  InitEmbedderFields(raw, Smi::zero());
   DCHECK_EQ(raw->GetEmbedderFieldCount(),
             v8::ArrayBufferView::kEmbedderFieldCount);
   return array_buffer_view;
@@ -4501,8 +4491,6 @@ Handle<JSPromise> Factory::NewJSPromiseWithoutHook() {
   Tagged<JSPromise> raw = *promise;
   raw->set_reactions_or_result(Smi::zero(), SKIP_WRITE_BARRIER);
   raw->set_flags(0);
-  // TODO(v8) remove once embedder data slots are always zero-initialized.
-  InitEmbedderFields(*promise, Smi::zero());
   DCHECK_EQ(raw->GetEmbedderFieldCount(), v8::Promise::kEmbedderFieldCount);
   return promise;
 }

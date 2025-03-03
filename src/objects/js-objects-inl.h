@@ -589,8 +589,7 @@ void JSObject::InitializeBody(Tagged<Map> map, int start_offset,
     // initialize embedder data slots
     DCHECK_EQ(offset, embedder_field_start);
     for (int i = 0; i < embedder_field_count; i++) {
-      // TODO(v8): consider initializing embedded data slots with Smi::zero().
-      EmbedderDataSlot(Tagged<JSObject>(*this), i).Initialize(undefined_filler);
+      EmbedderDataSlot(Tagged<JSObject>(*this), i).Initialize(Smi::zero());
       offset += kEmbedderDataSlotSize;
     }
   } else {
