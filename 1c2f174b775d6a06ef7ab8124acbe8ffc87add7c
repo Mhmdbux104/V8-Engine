@@ -16,6 +16,24 @@
       "message": "+CC Michael: besides the version bump, the generated files contain a new builder \"V8 Linux64 - arm64 - no pointer compression - builder\". I assume that\u0027s WAI?",
       "revId": "1c2f174b775d6a06ef7ab8124acbe8ffc87add7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b45bc8_9142c1c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-03T17:29:23Z",
+      "side": 1,
+      "message": "Yes, we have builders that run on multiple branches. When they get introduced, they are marked with the branch from that time (because dependent files on main or the feature they are testing don\u0027t exit on older branches). Once, branches are bumped, those builders start to exist on those as well...",
+      "parentUuid": "2c8883d4_ce36d42a",
+      "revId": "1c2f174b775d6a06ef7ab8124acbe8ffc87add7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
