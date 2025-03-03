@@ -70,6 +70,30 @@
       },
       "revId": "dca830faffa141729181c6831c953bce5c41180c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146f0674_75aceb94",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1296743
+      },
+      "writtenOn": "2025-03-03T19:47:31Z",
+      "side": 0,
+      "message": "I don\u0027t see anything relying on undefined in Node or Electron either.\n\nElectron specifically has a patch to ScriptState::MaybeFrom to work around this issue: https://github.com/electron/electron/blob/64158114aa2ac23433ad121263ff1e179c02cdca/patches/chromium/fix_harden_blink_scriptstate_maybefrom.patch\n\nThe pattern that seems to be used there and in Node is to have two embedder fields, check one for a known value, and then use that to determine that the other field was set to a value that can be used.",
+      "parentUuid": "9116c70f_da5c5052",
+      "range": {
+        "startLine": 592,
+        "startChar": 16,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "dca830faffa141729181c6831c953bce5c41180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
