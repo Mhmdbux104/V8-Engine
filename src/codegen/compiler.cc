@@ -578,6 +578,127 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
   counters->turbofan_ticks()->AddSample(static_cast<int>(
       compilation_info()->tick_counter().CurrentTicks() / 1000));
 
+  if (v8_flags.trace_feedback_serialization) {
+    static int count = 0, kProfiling_count = 0, kRightNowMaglev_count = 0,
+               kRightNowTurbofan_count = 0, kNormal_count = 0;
+    static int bytecode_size = 0, kProfiling_bytecode_size = 0,
+               kRightNowMaglev_bytecode_size = 0,
+               kRightNowTurbofan_bytecode_size = 0, kNormal_bytecode_size = 0;
+    count++;
+    bytecode_size += shared->GetBytecodeArray(isolate)->length() +
+                     compilation_info()->inlined_bytecode_size();
+    printf("Turbofan ");
+    CachedTieringDecisionBySerialization decision =
+        shared->cached_tiering_decision_by_serialization();
+    if (compilation_info()->closure()->feedback_vector()->profiling()) {
+      kProfiling_count++;
+      kProfiling_bytecode_size += shared->GetBytecodeArray(isolate)->length() +
+                                  compilation_info()->inlined_bytecode_size();
+      printf("kProfiling");
+    } else if (decision ==
+               CachedTieringDecisionBySerialization::kRightNowMaglev) {
+      kRightNowMaglev_count++;
+      kRightNowMaglev_bytecode_size +=
+          shared->GetBytecodeArray(isolate)->length() +
+          compilation_info()->inlined_bytecode_size();
+      printf("kRightNowMaglev");
+    } else if (decision ==
+               CachedTieringDecisionBySerialization::kRightNowTurbofan) {
+      kRightNowTurbofan_count++;
+      kRightNowTurbofan_bytecode_size +=
+          shared->GetBytecodeArray(isolate)->length() +
+          compilation_info()->inlined_bytecode_size();
+      printf("kRightNowTurbofan");
+    } else {
+      kNormal_count++;
+      kNormal_bytecode_size += shared->GetBytecodeArray(isolate)->length() +
+                               compilation_info()->inlined_bytecode_size();
+      printf("kNormal");
+    }
+    printf(
+        " count %d %d %d %d %d bytecode_size %d %d %d %d %d %s %s %d %zu %d %d "
+        "%d\n",
+        count, kProfiling_count, kRightNowMaglev_count, kRightNowTurbofan_count,
+        kNormal_count, bytecode_size, kProfiling_bytecode_size,
+        kRightNowMaglev_bytecode_size, kRightNowTurbofan_bytecode_size,
+        kNormal_bytecode_size,
+        (IsScript(shared->script()) &&
+         IsString(Cast<Script>(shared->script())->name()))
+            ? Cast<String>(Cast<Script>(shared->script())->name())
+                  ->ToCString()
+                  .get()
+            : "",
+        shared->DebugNameCStr().get(), shared->StartPosition(),
+        compilation_info()->inlined_functions().size(),
+        compilation_info()->inlined_bytecode_size(),
+        compilation_info()->code()->instruction_size(),
+        compilation_info()->is_osr());
+  }
+
+  if (compilation_info()->closure()->feedback_vector()->profiling()) {
+    if (compilation_info()->closure()->feedback_vector()->Serialize(
+            isolate, compilation_info()->closure(),
+            compilation_info()->inlined_functions(),
+            compilation_info()->code()->instruction_size(),
+            compilation_info()->osr_offset().ToInt())) {
+      Tagged<FixedUInt32Array> feedback_data =
+          Cast<FixedUInt32Array>(shared->feedback_data());
+      feedback_data->set(0, feedback_data->get(0) & 0xFFEFFFFF);
+      feedback_data->set(1, feedback_data->get(1) |
+                                (compilation_info()->is_osr() ? 2 : 1) << 28);
+      shared->set_cached_tiering_decision_by_serialization(
+          CachedTieringDecisionBySerialization::kRightNowTurbofan);
+    } else {
+      compilation_info()->closure()->feedback_vector()->set_profiling(false);
+      shared->set_cached_tiering_decision_by_serialization(
+          CachedTieringDecisionBySerialization::kNormal);
+      shared->set_feedback_data(*isolate->factory()->undefined_value(),
+                                kReleaseStore);
+    }
+  } else if (shared->cached_tiering_decision_by_serialization() ==
+             CachedTieringDecisionBySerialization::kRightNowMaglev) {
+    Tagged<FixedUInt32Array> feedback_data =
+        Cast<FixedUInt32Array>(shared->feedback_data());
+    feedback_data->set(1, (feedback_data->get(1) & 0xF8000000) |
+                              (compilation_info()->is_osr() ? 2 : 1) << 28 |
+                              compilation_info()->code()->instruction_size());
+    shared->set_cached_tiering_decision_by_serialization(
+        CachedTieringDecisionBySerialization::kRightNowTurbofan);
+  } else if (v8_flags.trace_feedback_serialization &&
+             shared->cached_tiering_decision_by_serialization() ==
+                 CachedTieringDecisionBySerialization::kRightNowTurbofan) {
+    uint32_t tmp_data = Cast<FixedUInt32Array>(shared->feedback_data())->get(1);
+    if (compilation_info()->code()->instruction_size() !=
+        (tmp_data & 0x7FFFFFF)) {
+      static int count = 0;
+      count++;
+      printf("%s %s %d count %d", __FILE__, __func__, __LINE__, count);
+      if (IsScript(shared->script())) {
+        Tagged<Script> script = Cast<Script>(shared->script());
+        if (IsString(script->name())) {
+          printf(" %s", Cast<String>(script->name())->ToCString().get());
+        }
+      }
+      printf(
+          " %s %d %d %d %d %d %d %d %d %zu %d %d\n",
+          compilation_info()->closure()->DebugNameCStr().get(),
+          shared->StartPosition(),
+          compilation_info()->closure()->ActiveTierIsIgnition(isolate),
+          compilation_info()->closure()->ActiveTierIsBaseline(isolate),
+          compilation_info()->closure()->ActiveTierIsMaglev(isolate),
+          compilation_info()->closure()->ActiveTierIsTurbofan(isolate),
+          compilation_info()
+              ->closure()
+              ->raw_feedback_cell()
+              ->interrupt_budget(),
+          compilation_info()->code()->instruction_size(),
+          Cast<FixedUInt32Array>(shared->feedback_data())->get(1) & 0x7FFFFFF,
+          compilation_info()->inlined_functions().size(),
+          Cast<FixedUInt32Array>(shared->feedback_data())->get(3),
+          static_cast<int>(shared->cached_tiering_decision()));
+    }
+  }
+
   if (compilation_info()->is_osr()) {
     counters->turbofan_osr_prepare()->AddSample(
         static_cast<int>(time_taken_to_prepare_.InMicroseconds()));
@@ -4511,10 +4632,150 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     RecordMaglevFunctionCompilation(isolate, function,
                                     Cast<AbstractCode>(code));
     job->RecordCompilationStats(isolate);
+    if (v8_flags.trace_feedback_serialization) {
+      static int count = 0, kRightNowMaglev_count = 0,
+                 kRightNowTurbofan_count = 0, kProfiling_count = 0,
+                 kNormal_count = 0;
+      static int bytecode_size = 0, kRightNowMaglev_bytecode_size = 0,
+                 kRightNowTurbofan_bytecode_size = 0,
+                 kProfiling_bytecode_size = 0, kNormal_bytecode_size = 0;
+      count++;
+      bytecode_size += shared->GetBytecodeArray(isolate)->length();
+      for (int i = 0, size = static_cast<int>(job->inlined_functions().size());
+           i < size; i++) {
+        bytecode_size += job->inlined_functions()[i]
+                             .shared_info->GetBytecodeArray(isolate)
+                             ->length();
+      }
+      printf("Maglev ");
+      CachedTieringDecisionBySerialization decision =
+          shared->cached_tiering_decision_by_serialization();
+      if (function->feedback_vector()->profiling()) {
+        kProfiling_count++;
+        kProfiling_bytecode_size += shared->GetBytecodeArray(isolate)->length();
+        for (int i = 0,
+                 size = static_cast<int>(job->inlined_functions().size());
+             i < size; i++) {
+          kProfiling_bytecode_size +=
+              job->inlined_functions()[i]
+                  .shared_info->GetBytecodeArray(isolate)
+                  ->length();
+        }
+        printf("kProfiling");
+      } else if (decision ==
+                 CachedTieringDecisionBySerialization::kRightNowMaglev) {
+        kRightNowMaglev_count++;
+        kRightNowMaglev_bytecode_size +=
+            shared->GetBytecodeArray(isolate)->length();
+        for (int i = 0,
+                 size = static_cast<int>(job->inlined_functions().size());
+             i < size; i++) {
+          kRightNowMaglev_bytecode_size +=
+              job->inlined_functions()[i]
+                  .shared_info->GetBytecodeArray(isolate)
+                  ->length();
+        }
+        printf("kRightNowMaglev");
+      } else if (decision ==
+                 CachedTieringDecisionBySerialization::kRightNowTurbofan) {
+        kRightNowTurbofan_count++;
+        kRightNowTurbofan_bytecode_size +=
+            shared->GetBytecodeArray(isolate)->length();
+        for (int i = 0,
+                 size = static_cast<int>(job->inlined_functions().size());
+             i < size; i++) {
+          kRightNowTurbofan_bytecode_size +=
+              job->inlined_functions()[i]
+                  .shared_info->GetBytecodeArray(isolate)
+                  ->length();
+        }
+        printf("kRightNowTurbofan");
+      } else {
+        kNormal_count++;
+        kNormal_bytecode_size += shared->GetBytecodeArray(isolate)->length();
+        for (int i = 0,
+                 size = static_cast<int>(job->inlined_functions().size());
+             i < size; i++) {
+          kNormal_bytecode_size += job->inlined_functions()[i]
+                                       .shared_info->GetBytecodeArray(isolate)
+                                       ->length();
+        }
+        printf("kNormal");
+      }
+      printf(
+          " count %d %d %d %d %d bytecode_size %d %d %d %d %d %s %s %d %zu %d "
+          "%d\n",
+          count, kProfiling_count, kRightNowMaglev_count,
+          kRightNowTurbofan_count, kNormal_count, bytecode_size,
+          kProfiling_bytecode_size, kRightNowMaglev_bytecode_size,
+          kRightNowTurbofan_bytecode_size, kNormal_bytecode_size,
+          (IsScript(shared->script()) &&
+           IsString(Cast<Script>(shared->script())->name()))
+              ? Cast<String>(Cast<Script>(shared->script())->name())
+                    ->ToCString()
+                    .get()
+              : "",
+          shared->DebugNameCStr().get(), shared->StartPosition(),
+          job->inlined_functions().size(), code->instruction_size(),
+          job->is_osr());
+    }
     if (v8_flags.profile_guided_optimization &&
         shared->cached_tiering_decision() <=
             CachedTieringDecision::kEarlySparkplug) {
       shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyMaglev);
+    }
+    if (function->feedback_vector()->profiling()) {
+      if (function->feedback_vector()->Serialize(
+              isolate, function, job->inlined_functions(),
+              code->instruction_size(), osr_offset.ToInt())) {
+        Tagged<FixedUInt32Array> feedback_data =
+            Cast<FixedUInt32Array>(shared->feedback_data());
+        feedback_data->set(0, feedback_data->get(0) & 0xFFEFFFFF);
+        feedback_data->set(1, feedback_data->get(1) | (job->is_osr() ? 0 : 1)
+                                                          << 27);
+        if (shared->cached_tiering_decision_by_serialization() !=
+            CachedTieringDecisionBySerialization::kRightNowTurbofan) {
+          shared->set_cached_tiering_decision_by_serialization(
+              CachedTieringDecisionBySerialization::kRightNowMaglev);
+        }
+      } else {
+        function->feedback_vector()->set_profiling(false);
+        shared->set_cached_tiering_decision_by_serialization(
+            CachedTieringDecisionBySerialization::kNormal);
+        shared->set_feedback_data(*isolate->factory()->undefined_value(),
+                                  kReleaseStore);
+      }
+    } else if (v8_flags.trace_feedback_serialization &&
+               shared->cached_tiering_decision_by_serialization() ==
+                   CachedTieringDecisionBySerialization::kRightNowMaglev) {
+      uint32_t tmp_data =
+          Cast<FixedUInt32Array>(shared->feedback_data())->get(1);
+      if (code->instruction_size() != (tmp_data & 0x7FFFFFF)) {
+        static int count = 0;
+        count++;
+        printf("%s %s %d count %d", __FILE__, __func__, __LINE__, count);
+        if (IsScript(shared->script())) {
+          Tagged<Script> script = Cast<Script>(shared->script());
+          if (IsString(script->name())) {
+            printf(" %s", Cast<String>(script->name())->ToCString().get());
+          }
+        }
+        printf(
+            " %s %d %d %d %d %d %d %d %d %zu %d %d\n",
+            function->DebugNameCStr().get(), shared->StartPosition(),
+            function->ActiveTierIsIgnition(isolate),
+            function->ActiveTierIsBaseline(isolate),
+            function->ActiveTierIsMaglev(isolate),
+            function->ActiveTierIsTurbofan(isolate),
+            function->raw_feedback_cell()->interrupt_budget(),
+            code->instruction_size(),
+            Cast<FixedUInt32Array>(function->shared()->feedback_data())
+                    ->get(1) &
+                0x7FFFFFF,
+            job->inlined_functions().size(),
+            Cast<FixedUInt32Array>(function->shared()->feedback_data())->get(3),
+            static_cast<int>(shared->cached_tiering_decision()));
+      }
     }
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),

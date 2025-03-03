@@ -299,6 +299,9 @@ V8_OBJECT class Symbol : public Name {
 
   void SymbolShortPrint(std::ostream& os);
 
+  uint32_t flags() const { return flags_; }
+  void set_flags(uint32_t value) { flags_ = value; }
+
  private:
   friend class Factory;
   friend struct ObjectTraits<Symbol>;
@@ -310,9 +313,6 @@ V8_OBJECT class Symbol : public Name {
 
   // TODO(cbruni): remove once the new maptracer is in place.
   friend class Name;  // For PrivateSymbolToName.
-
-  uint32_t flags() const { return flags_; }
-  void set_flags(uint32_t value) { flags_ = value; }
 
   const char* PrivateSymbolToName() const;
 

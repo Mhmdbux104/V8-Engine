@@ -1564,10 +1564,11 @@ DEFINE_BOOL_READONLY(turboshaft_trace_intermediate_reductions, false,
 #endif  // DEBUG
 
 DEFINE_BOOL(profile_guided_optimization, true, "profile guided optimization")
-DEFINE_BOOL(profile_guided_optimization_for_empty_feedback_vector, true,
-            "profile guided optimization for empty feedback vector")
 DEFINE_INT(invocation_count_for_early_optimization, 30,
            "invocation count threshold for early optimization")
+DEFINE_INT(delay_deserialize_retry_count, 3,
+           "delay deserialization retry count")
+DEFINE_BOOL(trace_feedback_serialization, false, "trace feedback serialization")
 DEFINE_INT(invocation_count_for_maglev_with_delay, 600,
            "invocation count for maglev for functions which according to "
            "profile_guided_optimization are likely to deoptimize before "
