@@ -50,6 +50,108 @@
       "message": "lgtm with nits, updated reviewer list",
       "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2a6851_aa1d594b",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-03-03T16:14:24Z",
+      "side": 1,
+      "message": "I would consider to have just one config, like `V8_ENABLE_MULTIPLE_ISOLATE_GROUPS` and remove `V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES` and this will became `V8_ENABLE_MULTIPLE_ISOLATE_GROUPS \u0026\u0026 V8_POINTER_COMPRESSION`",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0678a70_80680a5e",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-03-03T16:14:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is needed",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1eff8a6_47e3e112",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-03-03T16:14:24Z",
+      "side": 1,
+      "message": "Be aware that you are changing _behaviour_ for all !pc V8 users, I would prefer to see a separate config for that, !pc \u0026 multi-groups",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5413b0_b711ff33",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 13499,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-03-03T16:14:24Z",
+      "side": 1,
+      "message": "see the test above, this params should belong to the newly created group, it should be \n`\nv8::Isolate::CreateParams create_params;      \ncreate_params.array_buffer_allocator \u003d\n      v8::ArrayBuffer::Allocator::NewDefaultAllocator(group);`",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70255bb2_047a3ac4",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 6412,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-03-03T16:14:24Z",
+      "side": 1,
+      "message": "could you show a stack trace for this?",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c69e1f_7f780b33",
+        "filename": "test/unittests/heap/shared-heap-unittest.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-03-03T16:14:24Z",
+      "side": 1,
+      "message": "could you show a stack trace for this?",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
