@@ -339,6 +339,30 @@
       },
       "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ff75ef_1e28fbdb",
+        "filename": "test/mjsunit/maglev/maglev-inlining-dead.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-03T15:44:04Z",
+      "side": 1,
+      "message": "I\u0027ve put an `UNREACHABLE()` right after `if (result.IsDoneWithAbort())` in maglev-inling.h, and it never triggers on your tests.\n\nTo reach the UNREACHABLE(), I need to call `%ClearFunctionFeedback(bar);` right after all `%OptimizeMaglevOnNextCall()` so that we get an unconditional deopt when inlining `bar` because we lack feedback.\n\nAm I missing something?",
+      "parentUuid": "b6a9c834_da3583aa",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 1
+      },
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
