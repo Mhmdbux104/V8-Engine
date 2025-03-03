@@ -132,9 +132,12 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   // Emplace a copy of the call node into the graph at current effect/control.
   TNode<Object> CopyNode();
 
-  // Used in special cases in which we are certain CreateArray does not throw.
+  // FIXME: the TransitionAndStore thingy needs to be updated to allow non-holey
+  // kinds Used in special cases in which we are certain CreateArray does not
+  // throw.
   TNode<JSArray> CreateArrayNoThrow(TNode<Object> ctor, TNode<Number> size,
-                                    FrameState frame_state);
+                                    FrameState frame_state,
+                                    ElementsKind elements_kind);
 
   TNode<JSArray> AllocateEmptyJSArray(ElementsKind kind,
                                       NativeContextRef native_context);
@@ -873,10 +876,11 @@ TNode<Object> JSCallReducerAssembler::CopyNode() {
 }
 
 TNode<JSArray> JSCallReducerAssembler::CreateArrayNoThrow(
-    TNode<Object> ctor, TNode<Number> size, FrameState frame_state) {
-  return AddNode<JSArray>(
-      graph()->NewNode(javascript()->CreateArray(1, std::nullopt), ctor, ctor,
-                       size, ContextInput(), frame_state, effect(), control()));
+    TNode<Object> ctor, TNode<Number> size, FrameState frame_state,
+    ElementsKind elements_kind) {
+  return AddNode<JSArray>(graph()->NewNode(
+      javascript()->CreateArray(1, elements_kind, std::nullopt), ctor, ctor,
+      size, ContextInput(), frame_state, effect(), control()));
 }
 
 TNode<JSArray> JSCallReducerAssembler::AllocateEmptyJSArray(
@@ -1826,9 +1830,10 @@ TNode<JSArray> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeMap(
       jsgraph(), shared,     context,  target,       outer_frame_state,
       receiver,  fncallback, this_arg, {} /* TBD */, original_length};
 
-  TNode<JSArray> a =
-      CreateArrayNoThrow(array_ctor, original_length,
-                         MapPreLoopLazyFrameState(frame_state_params));
+  // FIXME: change the elements kind here.
+  TNode<JSArray> a = CreateArrayNoThrow(
+      array_ctor, original_length, MapPreLoopLazyFrameState(frame_state_params),
+      HOLEY_SMI_ELEMENTS);
   frame_state_params.a = a;
 
   ThrowIfNotCallable(fncallback,
@@ -2711,8 +2716,8 @@ Reduction JSCallReducer::ReduceArrayConstructor(Node* node) {
   node->RemoveInput(n.FeedbackVectorIndex());
   NodeProperties::ReplaceValueInput(node, target, 0);
   NodeProperties::ReplaceValueInput(node, target, 1);
-  NodeProperties::ChangeOp(node,
-                           javascript()->CreateArray(arity, std::nullopt));
+  NodeProperties::ChangeOp(
+      node, javascript()->CreateArray(arity, HOLEY_SMI_ELEMENTS, std::nullopt));
   return Changed(node);
 }
 
@@ -5347,7 +5352,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       node->ReplaceInput(n.NewTargetIndex(), array_function);
       node->RemoveInput(n.FeedbackVectorIndex());
       NodeProperties::ChangeOp(
-          node, javascript()->CreateArray(arity,
+          node, javascript()->CreateArray(arity, HOLEY_SMI_ELEMENTS,
                                           feedback_target->AsAllocationSite()));
       return Changed(node);
     } else if (feedback_target.has_value() &&
@@ -5415,7 +5420,8 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
           node->ReplaceInput(n.NewTargetIndex(), new_target);
           node->RemoveInput(n.FeedbackVectorIndex());
           NodeProperties::ChangeOp(
-              node, javascript()->CreateArray(arity, std::nullopt));
+              node, javascript()->CreateArray(arity, HOLEY_SMI_ELEMENTS,
+                                              std::nullopt));
           return Changed(node);
         }
         case Builtin::kObjectConstructor: {

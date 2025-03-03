@@ -630,6 +630,7 @@ Reduction JSCreateLowering::ReduceNewArray(
   return Changed(node);
 }
 
+// FIXME
 Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCreateArray, node->opcode());
   CreateArrayParameters const& p = CreateArrayParametersOf(node->op());
@@ -637,8 +638,10 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
   OptionalAllocationSiteRef site_ref = p.site();
   AllocationType allocation = AllocationType::kYoung;
 
+  // FIXME: what's this?
   OptionalMapRef initial_map = NodeProperties::GetJSCreateMap(broker(), node);
   if (!initial_map.has_value()) return NoChange();
+  // FIXME: when do we end up here actually?
 
   Node* new_target = NodeProperties::GetValueInput(node, 1);
   JSFunctionRef original_constructor =

@@ -157,6 +157,7 @@ Callable CodeFactory::ArrayNoArgumentConstructor(
     }
   } else {
     DCHECK(override_mode == DISABLE_ALLOCATION_SITES ||
+           override_mode == FORCE_ELEMENTS_KIND ||
            !AllocationSite::ShouldTrack(kind));
     switch (kind) {
       CASE(PACKED_SMI_ELEMENTS, PackedSmi, DisableAllocationSites);
@@ -173,6 +174,7 @@ Callable CodeFactory::ArrayNoArgumentConstructor(
 }
 
 // static
+// FIXME: we do need to change this, right?
 Callable CodeFactory::ArraySingleArgumentConstructor(
     Isolate* isolate, ElementsKind kind,
     AllocationSiteOverrideMode override_mode) {
@@ -191,6 +193,7 @@ Callable CodeFactory::ArraySingleArgumentConstructor(
     }
   } else {
     DCHECK(override_mode == DISABLE_ALLOCATION_SITES ||
+           override_mode == FORCE_ELEMENTS_KIND ||
            !AllocationSite::ShouldTrack(kind));
     switch (kind) {
       CASE(PACKED_SMI_ELEMENTS, PackedSmi, DisableAllocationSites);

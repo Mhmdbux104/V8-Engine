@@ -1917,6 +1917,7 @@ class ArrayConstructorDescriptor
 
   DECLARE_JS_COMPATIBLE_DESCRIPTOR(ArrayConstructorDescriptor)
 };
+// FIXME: add here?
 
 class ArrayNArgumentsConstructorDescriptor
     : public StaticCallInterfaceDescriptor<

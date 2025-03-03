@@ -16,6 +16,7 @@ namespace internal {
 // For ArrayNoArgumentConstructor and ArraySingleArgumentConstructor.
 enum AllocationSiteOverrideMode {
   DONT_OVERRIDE,
+  FORCE_ELEMENTS_KIND,
   DISABLE_ALLOCATION_SITES,
 };
 
