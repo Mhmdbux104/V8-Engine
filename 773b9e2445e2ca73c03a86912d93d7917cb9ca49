@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "088214b4_0b37d1ea",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-03T15:16:16Z",
+      "side": 1,
+      "message": "Thanks! I should check the predecessor at index 1. Done.",
+      "parentUuid": "b1d4773b_e6354bba",
+      "range": {
+        "startLine": 247,
+        "startChar": 11,
+        "endLine": 247,
+        "endChar": 35
+      },
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "926dd0fa_667d0442",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f78dd5_ff1895a7",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-03T15:16:16Z",
+      "side": 1,
+      "message": "Maybe... I guess we could iterate only the saved_bbs? I\u0027ll add a TODO. In any case, I do think this is an edge case, we shouldn\u0027t be completing aborting inside an inlined call. The only edge case I could come up was a throw inside a try-catch block.",
+      "parentUuid": "926dd0fa_667d0442",
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f8b9ae9_d676f1e7",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-03-03T14:45:09Z",
       "side": 1,
       "message": "I agree, but maybe DCHECK it?",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 45
+      },
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f68086_e38e9d25",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-03T15:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f8b9ae9_d676f1e7",
       "range": {
         "startLine": 279,
         "startChar": 0,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9624c3ea_68a0c789",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-03T15:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fcbe517_192c604e",
+      "range": {
+        "startLine": 877,
+        "startChar": 5,
+        "endLine": 877,
+        "endChar": 16
+      },
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2dd619b_9721bbf4",
@@ -117,6 +207,30 @@
       "writtenOn": "2025-03-03T14:45:09Z",
       "side": 1,
       "message": "I don\u0027t particularly like the name: from the name alone, I was expecting this function to kill the loop entirely. \nWhat about `TurnLoopIntoRegularBlock`?",
+      "range": {
+        "startLine": 878,
+        "startChar": 7,
+        "endLine": 878,
+        "endChar": 20
+      },
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ab642c_879a351b",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-03T15:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2dd619b_9721bbf4",
       "range": {
         "startLine": 878,
         "startChar": 7,
@@ -144,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d464236_205ad945",
+        "filename": "test/mjsunit/maglev/maglev-inlining-dead.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-03T15:16:16Z",
+      "side": 1,
+      "message": "It\u0027s already there!",
+      "parentUuid": "52c46be0_73dd9940",
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c19bece1_7531d1b6",
@@ -157,6 +289,30 @@
       "writtenOn": "2025-03-03T14:45:09Z",
       "side": 1,
       "message": "I don\u0027t think that this is enough to make the inlining finish with DoneWithAbort. Instead, you probably just need `fail()` and the try-catch on the outer caller, or something like that.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 1
+      },
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a9c834_da3583aa",
+        "filename": "test/mjsunit/maglev/maglev-inlining-dead.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-03T15:16:16Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand what you mean here. Currently, it **will** finish with abort. And if the try-catch is in the caller, we won\u0027t inline the call.",
+      "parentUuid": "c19bece1_7531d1b6",
       "range": {
         "startLine": 8,
         "startChar": 0,
