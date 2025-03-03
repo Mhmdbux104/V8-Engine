@@ -1560,14 +1560,16 @@ MaybeDirectHandle<String> String::GetSubstitution(
           const uint16_t next_peek = replacement->Get(peek_ix + 1);
           if (next_peek >= '0' && next_peek <= '9') {
             const int new_scaled_index = scaled_index * 10 + (next_peek - '0');
-            if (new_scaled_index < captures_length) {
+            if (new_scaled_index < captures_length + 1) {
               scaled_index = new_scaled_index;
               advance = 2;
             }
           }
         }
 
-        if (scaled_index == 0 || scaled_index >= captures_length) {
+        scaled_index -= 1;
+
+        if (scaled_index == -1 || scaled_index >= captures_length) {
           builder.AppendCharacter('$');
           continue_from_ix = peek_ix;
           break;
