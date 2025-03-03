@@ -16,6 +16,23 @@
       "message": "Shu, I think for `DisposableStack` and `AsyncDisposableStack` it is enough to add to the counter in their constructors. Also, I added one counter for all cases (`using`, `await using`, `DisposableStack` and `AsyncDisposableStack`). If you disagree whith any of these, please let me know.",
       "revId": "23d01a3dcf823173a64579723f27b3d0d3549fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9273278_97edb027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-03T19:53:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "23d01a3dcf823173a64579723f27b3d0d3549fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
