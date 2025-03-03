@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99107c4_e755b4c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-03T16:12:53Z",
+      "side": 1,
+      "message": "Please format the comment to max string length of 72 chars.",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443fb761_f6f03d58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-03T16:12:53Z",
+      "side": 1,
+      "message": "Please add `Bug: 42204573`.",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e38930_a3526e0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-03T16:12:53Z",
+      "side": 1,
+      "message": "lgtm with nits, updated reviewer list",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
