@@ -16,6 +16,24 @@
       "message": "How can I best consolidate this line with the identical one in v8-message.h?",
       "revId": "32586492c9d22d49714e6d3587d7884e937cfce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ced4e82_4ae09b78",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-03-03T22:01:25Z",
+      "side": 1,
+      "message": "are we not allowed to import v8-callback.h there?",
+      "parentUuid": "1e894234_140f890c",
+      "revId": "32586492c9d22d49714e6d3587d7884e937cfce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
