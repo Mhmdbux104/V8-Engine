@@ -420,7 +420,7 @@ class ParallelWeakHandlesProcessor {
       }
       const auto blocks_left =
           derived_.num_young_blocks_ - processed_young_blocks;
-      constexpr size_t kMaxParallelTasks = 3;
+      constexpr size_t kMaxParallelTasks = 8;
       constexpr size_t kBlocksPerTask = 8;
       const auto wanted_tasks =
           (blocks_left + (kBlocksPerTask - 1)) / kBlocksPerTask;
