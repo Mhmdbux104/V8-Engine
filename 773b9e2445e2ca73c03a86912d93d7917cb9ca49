@@ -16,6 +16,155 @@
       "message": "PTAL again!",
       "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d4773b_e6354bba",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-03T14:45:09Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 247,
+        "startChar": 11,
+        "endLine": 247,
+        "endChar": 35
+      },
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926dd0fa_667d0442",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-03T14:45:09Z",
+      "side": 1,
+      "message": "Instead of iterating the whole graph, this could probably just iterate the successors of `control_node`, no? Maybe add a TODO to do this, to speed up things.\n\nEDIT: maybe it\u0027s a bit annoying when removing loop backedges though...",
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8b9ae9_d676f1e7",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-03T14:45:09Z",
+      "side": 1,
+      "message": "I agree, but maybe DCHECK it?",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 45
+      },
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fcbe517_192c604e",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-03T14:45:09Z",
+      "side": 1,
+      "message": "just `Clears` maybe?",
+      "range": {
+        "startLine": 877,
+        "startChar": 5,
+        "endLine": 877,
+        "endChar": 16
+      },
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2dd619b_9721bbf4",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-03T14:45:09Z",
+      "side": 1,
+      "message": "I don\u0027t particularly like the name: from the name alone, I was expecting this function to kill the loop entirely. \nWhat about `TurnLoopIntoRegularBlock`?",
+      "range": {
+        "startLine": 878,
+        "startChar": 7,
+        "endLine": 878,
+        "endChar": 20
+      },
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c46be0_73dd9940",
+        "filename": "test/mjsunit/maglev/maglev-inlining-dead.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-03T14:45:09Z",
+      "side": 1,
+      "message": "You also need `--max-maglev-inlined-bytecode-size-small\u003d0`, otherwise `bar` gets greedily inlined (because of `ShouldEagerInlineCall`).",
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19bece1_7531d1b6",
+        "filename": "test/mjsunit/maglev/maglev-inlining-dead.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-03T14:45:09Z",
+      "side": 1,
+      "message": "I don\u0027t think that this is enough to make the inlining finish with DoneWithAbort. Instead, you probably just need `fail()` and the try-catch on the outer caller, or something like that.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 1
+      },
+      "revId": "773b9e2445e2ca73c03a86912d93d7917cb9ca49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
