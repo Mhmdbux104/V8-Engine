@@ -56,6 +56,30 @@
       },
       "revId": "b94ee4e540d5d0acc638e66a31ccf80104718901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4aba7c0_2f3fd660",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-03T10:35:14Z",
+      "side": 1,
+      "message": "Good point. It should also be quite easy to just switch with the first job for that isolate instead. I will do this as a follow-up.",
+      "parentUuid": "9acc4145_9260ffd6",
+      "range": {
+        "startLine": 368,
+        "startChar": 9,
+        "endLine": 368,
+        "endChar": 18
+      },
+      "revId": "b94ee4e540d5d0acc638e66a31ccf80104718901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
