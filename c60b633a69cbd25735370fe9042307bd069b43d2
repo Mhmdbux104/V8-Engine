@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98b55f1_169fa483",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T16:20:12Z",
+      "side": 1,
+      "message": "PTAL.\nNote that the stack trace on the bug is bogus; but running the reproducer locally made it quite obvious what the problem is.\nI don\u0027t think we need to check in a regression test for this.",
+      "revId": "c60b633a69cbd25735370fe9042307bd069b43d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
