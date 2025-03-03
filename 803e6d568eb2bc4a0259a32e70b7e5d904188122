@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05be79e_ece6c1ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T14:15:44Z",
+      "side": 1,
+      "message": "Matthias: PTAL.\n\nClemens: FYI when you get back.",
+      "revId": "803e6d568eb2bc4a0259a32e70b7e5d904188122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99db6f19_10d2068a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T14:15:44Z",
+      "side": 1,
+      "message": "This function\u0027s implementation remains here for `#include` reasons: `wasm-code-manager.h` doesn\u0027t know what `GetWasmEngine()` is.",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 562,
+        "endChar": 48
+      },
+      "revId": "803e6d568eb2bc4a0259a32e70b7e5d904188122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5dd9d13_81b54a61",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T14:15:44Z",
+      "side": 1,
+      "message": "I believe it is impossible for another thread to get to line 277 while this thread is between here and line 294, because the refcount wouldn\u0027t be 1 (i.e. line 276 would make the other thread take the other path).",
+      "range": {
+        "startLine": 284,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 24
+      },
+      "revId": "803e6d568eb2bc4a0259a32e70b7e5d904188122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
