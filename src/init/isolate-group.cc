@@ -22,7 +22,7 @@
 namespace v8 {
 namespace internal {
 
-#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#ifdef V8_ENABLE_MULTIPLE_ISOLATE_GROUPS
 thread_local IsolateGroup* IsolateGroup::current_ = nullptr;
 
 // static
@@ -51,7 +51,7 @@ class IsolateGroupAccessScope final {
 
   ~IsolateGroupAccessScope() {}
 };
-#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#endif  // V8_ENABLE_MULTIPLE_ISOLATE_GROUPS
 
 IsolateGroup* IsolateGroup::default_isolate_group_ = nullptr;
 
@@ -200,9 +200,9 @@ void IsolateGroup::InitializeOncePerProcess() {
   // the code cage base will be set accordingly.
   ExternalCodeCompressionScheme::InitBase(V8HeapCompressionScheme::base());
 #endif  // V8_EXTERNAL_CODE_SPACE
-#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#ifdef V8_ENABLE_MULTIPLE_ISOLATE_GROUPS
   IsolateGroup::set_current(group);
-#endif
+#endif  // V8_ENABLE_MULTIPLE_ISOLATE_GROUPS
 }
 
 // static

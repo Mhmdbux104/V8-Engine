@@ -197,6 +197,7 @@ void ArrayBufferSweeper::SweepingState::SweepingJob::Run(
     JobDelegate* delegate) {
   const ThreadKind thread_kind =
       delegate->IsJoiningThread() ? ThreadKind::kMain : ThreadKind::kBackground;
+  PtrComprCageAccessScope ptr_compr_cage_access_scope(heap_->isolate());
   if (treat_all_young_as_promoted_ == TreatAllYoungAsPromoted::kNo) {
     // Waiting for promoted page iteration is only needed when not all young
     // array buffers are promoted.
