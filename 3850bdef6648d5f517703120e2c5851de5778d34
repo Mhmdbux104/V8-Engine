@@ -33,6 +33,24 @@
       "message": "Can you also add a test where a phi has 3 inputs but only 2 after inlining? Bonus points if you make 3 versions so that we can see each inputs going away :)",
       "revId": "3850bdef6648d5f517703120e2c5851de5778d34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda0c513_2a8e4960",
+        "filename": "test/mjsunit/maglev/maglev-inlining-dead.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-03T11:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b6f4a0_08feba8a",
+      "revId": "3850bdef6648d5f517703120e2c5851de5778d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
