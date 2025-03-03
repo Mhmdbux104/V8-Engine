@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2171df7_ecec639f",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-03T19:19:50Z",
+      "side": 0,
+      "message": "As you can see by this TODO, this is very old. What about all the embedders out there that are relying on this being undefined basically since its inception?\n\nI wonder if we should accept this behavior which is also in line with all the other fields that are also undefined and change the call sites appropriately.",
+      "range": {
+        "startLine": 592,
+        "startChar": 16,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "dca830faffa141729181c6831c953bce5c41180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
