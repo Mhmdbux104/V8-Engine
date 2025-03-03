@@ -16,6 +16,69 @@
       "message": "@jkummerow@chromium.org: Could you please take a look, I\u0027d like to get the current state landed as it fixes most trap locations. There are still a few cases left but those are much harder to fix in my opinion.",
       "revId": "28ca9bc6b339bb8583cc4a009fc21e9dbf9c75c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba335bf_24a1c650",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T15:06:47Z",
+      "side": 1,
+      "message": "LGTM with a nit (and a comment we\u0027ve already discussed offline).",
+      "revId": "28ca9bc6b339bb8583cc4a009fc21e9dbf9c75c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0a5e3c_293622e2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8681,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T15:06:47Z",
+      "side": 1,
+      "message": "This does look funky. Arguably it\u0027d be nice to move it to line 8660; and drop line 8763 for deduplication. But that would regress the debugging experience if the `sig_mismatch` trap is taken. So I\u0027m fine with keeping this as-is, at least for now.",
+      "range": {
+        "startLine": 8681,
+        "startChar": 6,
+        "endLine": 8681,
+        "endChar": 23
+      },
+      "revId": "28ca9bc6b339bb8583cc4a009fc21e9dbf9c75c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6abba10f_227a7e45",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8690,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T15:06:47Z",
+      "side": 1,
+      "message": "nit: you can drop this, and use `sig_mismatch.frozen()` on line 8692.",
+      "range": {
+        "startLine": 8690,
+        "startChar": 8,
+        "endLine": 8690,
+        "endChar": 29
+      },
+      "revId": "28ca9bc6b339bb8583cc4a009fc21e9dbf9c75c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

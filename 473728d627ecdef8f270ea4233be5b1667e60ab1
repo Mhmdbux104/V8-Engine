@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd8d2c4a_2affc276",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T15:06:47Z",
+      "side": 0,
+      "message": "Is it really necessary to drop this check (and the one in line 306)?\n\nPerhaps they were overly conservative and it\u0027s fine to drop them. But technically, increasing a register\u0027s use count is a state change (and can at least in theory cause trouble later, even if current code never creates the right circumstances), so a thing called \"freeze state\" shouldn\u0027t allow this to happen.",
+      "range": {
+        "startLine": 293,
+        "startChar": 6,
+        "endLine": 293,
+        "endChar": 22
+      },
+      "revId": "473728d627ecdef8f270ea4233be5b1667e60ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
