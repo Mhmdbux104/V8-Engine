@@ -1071,12 +1071,12 @@ class MatchInfoBackedMatch : public String::Match {
   bool HasNamedCaptures() override { return has_named_captures_; }
 
   int CaptureCount() override {
-    return match_info_->number_of_capture_registers() / 2;
+    return match_info_->number_of_capture_registers() / 2 - 1;
   }
 
   MaybeDirectHandle<String> GetCapture(int i, bool* capture_exists) override {
     DirectHandle<Object> capture_obj = RegExpUtils::GenericCaptureGetter(
-        isolate_, match_info_, i, capture_exists);
+        isolate_, match_info_, i + 1, capture_exists);
     return (*capture_exists) ? Object::ToString(isolate_, capture_obj)
                              : isolate_->factory()->empty_string();
   }
@@ -1977,8 +1977,11 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, captures_length_obj,
         Object::ToLength(isolate, captures_length_obj));
-    const uint32_t captures_length =
+    const uint32_t captures_length_temp =
         PositiveNumberToUint32(*captures_length_obj);
+
+    const uint32_t captures_length =
+        captures_length_temp > 0 ? captures_length_temp - 1 : 0;
 
     DirectHandle<Object> match_obj;
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, match_obj,
@@ -2003,7 +2006,7 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
     // Do not reserve capacity since captures_length is user-controlled.
     DirectHandleSmallVector<Object, kStaticVectorSlots> captures(isolate);
 
-    for (uint32_t n = 0; n < captures_length; n++) {
+    for (uint32_t n = 1; n <= captures_length; n++) {
       DirectHandle<Object> capture;
       ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
           isolate, capture, Object::GetElement(isolate, result, n));
@@ -2025,7 +2028,7 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
     DirectHandle<String> replacement;
     if (functional_replace) {
       const uint32_t argc =
-          GetArgcForReplaceCallable(captures_length, has_named_captures);
+          GetArgcForReplaceCallable(captures_length + 1, has_named_captures);
       if (argc == static_cast<uint32_t>(-1)) {
         THROW_NEW_ERROR_RETURN_FAILURE(
             isolate, NewRangeError(MessageTemplate::kTooManyArguments));
@@ -2034,6 +2037,7 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
       DirectHandleVector<Object> call_args(isolate, argc);
 
       int cursor = 0;
+      call_args[cursor++] = match;
       for (uint32_t j = 0; j < captures_length; j++) {
         call_args[cursor++] = captures[j];
       }
