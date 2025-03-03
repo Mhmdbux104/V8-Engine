@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d682b5_5c8bf577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-03T17:02:19Z",
+      "side": 1,
+      "message": "PTAL! It is _safe_ to keep the catch block even if it is essentially unreachable. With this, we\u0027re green! All tests passed!",
+      "revId": "48e23c4ab11e702487e2c111b05662e314ca8f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
