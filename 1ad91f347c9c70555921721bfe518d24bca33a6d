@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98d2467d_083824eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-03-03T14:05:23Z",
+      "side": 1,
+      "message": "Hi Alex, thanks for this CL, but we had merged the earlier pushed one https://chromium-review.googlesource.com/c/v8/v8/+/6308441. And it passed build for RV32. (Although CI failed some cases, still working on it) .",
+      "revId": "1ad91f347c9c70555921721bfe518d24bca33a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
