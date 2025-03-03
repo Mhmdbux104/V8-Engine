@@ -16,6 +16,165 @@
       "message": "Anton, Leszek, PTAL.\nThe core of this CL is quite small, but there\u0027s a huge file with unit tests.",
       "revId": "2f68d373c588d7b7908e0b3e7ed18796e5f14c99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c340844d_b94b2287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-03-03T14:18:56Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "2f68d373c588d7b7908e0b3e7ed18796e5f14c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a0763a_127476f6",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-03-03T14:18:56Z",
+      "side": 1,
+      "message": "nit: I guess we don\u0027t need to expose it? (also, perhaps `kHasTrivialElementType`).",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3df7076_7e33459b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/small-vector.h",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/base/small-vector.h",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "    } else if constexpr (kHasTrivialElement) {\n"
+            },
+            {
+              "path": "src/base/small-vector.h",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "      if constexpr (kHasTrivialElement) {\n"
+            },
+            {
+              "path": "src/base/small-vector.h",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "    if constexpr (!kHasTrivialElement) {\n"
+            },
+            {
+              "path": "src/base/small-vector.h",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 317,
+                "endChar": 0
+              },
+              "replacement": "    if constexpr (!kHasTrivialElement) {\n"
+            },
+            {
+              "path": "src/base/small-vector.h",
+              "range": {
+                "startLine": 343,
+                "startChar": 0,
+                "endLine": 343,
+                "endChar": 0
+              },
+              "replacement": "\n  static constexpr bool kHasTrivialElement \u003d\n      is_trivially_copyable\u003cT\u003e::value \u0026\u0026 is_trivially_destructible\u003cT\u003e::value;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f68d373c588d7b7908e0b3e7ed18796e5f14c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040b392b_ed2baf24",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-03-03T14:18:56Z",
+      "side": 1,
+      "message": "nit: fwiw, this can be omitted (or made a dcheck), since the range may be empty for `std::copy`.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2afd0b1f_405a2b1e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/small-vector.h",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "      std::copy(other.begin_, other.begin_ + to_copy, begin_);\n"
+            },
+            {
+              "path": "src/base/small-vector.h",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "        std::move(other.begin_, other.begin_ + to_move, begin_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f68d373c588d7b7908e0b3e7ed18796e5f14c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
