@@ -138,6 +138,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fabfa512_85f7a33b",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-03-03T16:40:38Z",
+      "side": 1,
+      "message": "ah, now I see that in this change it is still possible to have !pc \u0026\u0026 !many-groups config",
+      "parentUuid": "33a3966b_53b02dbf",
+      "revId": "d94da5da3ec0b1116dcea1a28a259ec8bec0ecfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf5413b0_b711ff33",
