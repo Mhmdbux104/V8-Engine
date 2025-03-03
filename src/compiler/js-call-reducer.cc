@@ -4830,8 +4830,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceReflectHas(node);
     case Builtin::kArrayForEach:
       return ReduceArrayForEach(node, shared);
-    case Builtin::kArrayMap:
-      return ReduceArrayMap(node, shared);
+    // case Builtin::kArrayMap:
+    //   return ReduceArrayMap(node, shared);
     case Builtin::kArrayFilter:
       return ReduceArrayFilter(node, shared);
     case Builtin::kArrayReduce:

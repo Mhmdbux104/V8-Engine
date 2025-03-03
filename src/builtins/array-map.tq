@@ -103,16 +103,16 @@ struct Vector {
     const length: Smi = this.fixedArray.length;
     dcheck(validLength <= length);
     let kind: ElementsKind = ElementsKind::PACKED_SMI_ELEMENTS;
-    if (!this.onlySmis) {
-      if (this.onlyNumbers) {
-        kind = ElementsKind::PACKED_DOUBLE_ELEMENTS;
-      } else if (this.onlyNumbersAndUndefined) {
-        dcheck(kEnableExperimentalUndefinedDouble);
-        kind = ElementsKind::HOLEY_DOUBLE_ELEMENTS;
-      } else {
-        kind = ElementsKind::PACKED_ELEMENTS;
-      }
+    // if (!this.onlySmis) {
+    if (this.onlyNumbers) {
+      kind = ElementsKind::PACKED_DOUBLE_ELEMENTS;
+    } else if (this.onlyNumbersAndUndefined) {
+      dcheck(kEnableExperimentalUndefinedDouble);
+      kind = ElementsKind::HOLEY_DOUBLE_ELEMENTS;
+    } else {
+      kind = ElementsKind::PACKED_ELEMENTS;
     }
+    //}
 
     if (this.skippedElements || validLength < length) {
       // We also need to create a holey output array if we are
