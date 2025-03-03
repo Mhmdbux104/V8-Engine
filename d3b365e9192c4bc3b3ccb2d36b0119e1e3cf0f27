@@ -16,6 +16,57 @@
       "message": "This CL is ready for review. PTAL. Thanks",
       "revId": "d3b365e9192c4bc3b3ccb2d36b0119e1e3cf0f27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f060a351_bf2429b4",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-03T19:50:09Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure it\u0027s possible to have a 2-byte string that nevertheless only contains characters that can be represented as 1-byte. That is I don\u0027t think it\u0027s right to always throw here, and instead you should process the characters.",
+      "revId": "d3b365e9192c4bc3b3ccb2d36b0119e1e3cf0f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81bb7af_66e42301",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-03T19:50:09Z",
+      "side": 1,
+      "message": "Hm, I feel like the `kInvalidStringLength` message is too vague to point developers in the right direction. I\u0027d either broaden the `kInvalidHexString` message to also cover the non-even case or make a new error message.",
+      "revId": "d3b365e9192c4bc3b3ccb2d36b0119e1e3cf0f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35645244_15de2574",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-03T19:50:09Z",
+      "side": 1,
+      "message": "Please write directly into the backing store here.",
+      "revId": "d3b365e9192c4bc3b3ccb2d36b0119e1e3cf0f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
