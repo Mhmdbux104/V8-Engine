@@ -1338,13 +1338,15 @@ void MapUpdater::GeneralizeField(Isolate* isolate, DirectHandle<Map> map,
                                 isolate);
   DirectHandle<DescriptorArray> descriptors(
       field_owner->instance_descriptors(isolate), isolate);
-  DCHECK_EQ(*old_field_type, descriptors->GetFieldType(modify_index));
+  if (*old_field_type == descriptors->GetFieldType(modify_index)) {
+    new_field_type =
+        GeneralizeFieldType(old_representation, old_field_type,
+                            new_representation, new_field_type, isolate);
+  }
 
-  new_field_type =
-      GeneralizeFieldType(old_representation, old_field_type,
-                          new_representation, new_field_type, isolate);
-
-  new_constness = GeneralizeConstness(old_constness, new_constness);
+  if (old_constness != new_constness) {
+    new_constness = GeneralizeConstness(old_constness, new_constness);
+  }
 
   PropertyDetails details = descriptors->GetDetails(modify_index);
   DirectHandle<Name> name(descriptors->GetKey(modify_index), isolate);

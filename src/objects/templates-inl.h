@@ -299,6 +299,37 @@ Isolate* TemplateInfo::GetIsolateChecked() const {
 
 // static
 template <typename ReturnType>
+MaybeHandle<ReturnType> TemplateInfo::ProbeFunctionTemplatesCache(
+    Isolate* isolate, DirectHandle<NativeContext> native_context,
+    int serial_number, CachingMode caching_mode) {
+  DCHECK_NE(serial_number, TemplateInfo::kDoNotCache);
+  if (serial_number == TemplateInfo::kUncached) {
+    return {};
+  }
+
+  if (serial_number < TemplateInfo::kFastTemplateInstantiationsCacheSize) {
+    Tagged<FixedArray> fast_cache =
+        native_context->fast_template_instantiations_cache();
+    Handle<Object> object{fast_cache->get(serial_number * 2), isolate};
+    if (IsTheHole(*object, isolate)) {
+      return {};
+    }
+    return Cast<ReturnType>(object);
+  }
+  if (caching_mode == CachingMode::kUnlimited ||
+      (serial_number < TemplateInfo::kSlowTemplateInstantiationsCacheSize)) {
+    Tagged<SimpleNumberDictionary> slow_cache =
+        native_context->slow_template_instantiations_cache();
+    InternalIndex entry = slow_cache->FindEntry(isolate, serial_number * 2);
+    if (entry.is_found()) {
+      return handle(Cast<ReturnType>(slow_cache->ValueAt(entry)), isolate);
+    }
+  }
+  return {};
+}
+
+// static
+template <typename ReturnType>
 MaybeHandle<ReturnType> TemplateInfo::ProbeInstantiationsCache(
     Isolate* isolate, DirectHandle<NativeContext> native_context,
     int serial_number, CachingMode caching_mode) {
@@ -310,7 +341,7 @@ MaybeHandle<ReturnType> TemplateInfo::ProbeInstantiationsCache(
   if (serial_number < TemplateInfo::kFastTemplateInstantiationsCacheSize) {
     Tagged<FixedArray> fast_cache =
         native_context->fast_template_instantiations_cache();
-    Handle<Object> object{fast_cache->get(serial_number), isolate};
+    Handle<Object> object{fast_cache->get(serial_number * 2 + 1), isolate};
     if (IsTheHole(*object, isolate)) {
       return {};
     }
@@ -320,7 +351,7 @@ MaybeHandle<ReturnType> TemplateInfo::ProbeInstantiationsCache(
       (serial_number < TemplateInfo::kSlowTemplateInstantiationsCacheSize)) {
     Tagged<SimpleNumberDictionary> slow_cache =
         native_context->slow_template_instantiations_cache();
-    InternalIndex entry = slow_cache->FindEntry(isolate, serial_number);
+    InternalIndex entry = slow_cache->FindEntry(isolate, serial_number * 2 + 1);
     if (entry.is_found()) {
       return handle(Cast<ReturnType>(slow_cache->ValueAt(entry)), isolate);
     }
@@ -344,8 +375,10 @@ void TemplateInfo::CacheTemplateInstantiation(
   if (serial_number < TemplateInfo::kFastTemplateInstantiationsCacheSize) {
     Handle<FixedArray> fast_cache =
         handle(native_context->fast_template_instantiations_cache(), isolate);
-    DirectHandle<FixedArray> new_cache =
-        FixedArray::SetAndGrow(isolate, fast_cache, serial_number, object);
+    DirectHandle<FixedArray> temp_cache =
+        FixedArray::SetAndGrow(isolate, fast_cache, serial_number * 2, data);
+    DirectHandle<FixedArray> new_cache = FixedArray::SetAndGrow(
+        isolate, temp_cache, serial_number * 2 + 1, object);
     if (*new_cache != *fast_cache) {
       native_context->set_fast_template_instantiations_cache(*new_cache);
     }
@@ -355,8 +388,10 @@ void TemplateInfo::CacheTemplateInstantiation(
               TemplateInfo::kSlowTemplateInstantiationsCacheSize)) {
     Handle<SimpleNumberDictionary> cache =
         handle(native_context->slow_template_instantiations_cache(), isolate);
-    auto new_cache =
-        SimpleNumberDictionary::Set(isolate, cache, serial_number, object);
+    auto temp_cache =
+        SimpleNumberDictionary::Set(isolate, cache, serial_number * 2, data);
+    auto new_cache = SimpleNumberDictionary::Set(isolate, temp_cache,
+                                                 serial_number * 2 + 1, object);
     if (*new_cache != *cache) {
       native_context->set_slow_template_instantiations_cache(*new_cache);
     }

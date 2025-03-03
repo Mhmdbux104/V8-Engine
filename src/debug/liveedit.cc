@@ -1073,7 +1073,12 @@ void LiveEdit::PatchScript(Isolate* isolate, Handle<Script> script,
 #endif
 
   int script_id = script->id();
+  isolate->native_context()->all_closures()->set(
+      script_id,
+      isolate->native_context()->all_closures()->get(new_script->id()));
   script->set_id(new_script->id());
+  isolate->native_context()->all_closures()->set(
+      new_script->id(), ReadOnlyRoots(isolate).empty_weak_fixed_array());
   new_script->set_id(script_id);
   result->status = debug::LiveEditResult::OK;
   result->script = ToApiHandle<v8::debug::Script>(new_script);
