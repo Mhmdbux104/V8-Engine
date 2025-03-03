@@ -33,6 +33,29 @@
       "message": "Gentle ping",
       "revId": "b94ee4e540d5d0acc638e66a31ccf80104718901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9acc4145_9260ffd6",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-03T10:25:04Z",
+      "side": 1,
+      "message": "it\u0027s awkward that the shared queue now means that prioritising a job in one Isolate could deprioritise a prioritised job in another. Maybe something for a followup?",
+      "range": {
+        "startLine": 368,
+        "startChar": 9,
+        "endLine": 368,
+        "endChar": 18
+      },
+      "revId": "b94ee4e540d5d0acc638e66a31ccf80104718901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
