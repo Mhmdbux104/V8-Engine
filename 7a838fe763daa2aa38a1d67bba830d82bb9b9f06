@@ -56,6 +56,30 @@
       },
       "revId": "7a838fe763daa2aa38a1d67bba830d82bb9b9f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850b1053_de90a8d0",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-03T09:25:22Z",
+      "side": 1,
+      "message": "Let me do that as a part of `CallOptimization` machinery cleanup in a follow-up CL.",
+      "parentUuid": "c0e5d70b_f3c6a72d",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 34
+      },
+      "revId": "7a838fe763daa2aa38a1d67bba830d82bb9b9f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
