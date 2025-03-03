@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca32ae7a_a2e788ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-03T08:10:53Z",
+      "side": 1,
+      "message": "I\u0027d like to also have some verification in the serializer that we don\u0027t serialize code objects, and link the two with a static assert or something of the sort, since this is an implicit requirement at-a-distance",
+      "revId": "6c2e2e8101fbcf5792a6efb7ae1de63f2d7d80a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
