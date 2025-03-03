@@ -34,6 +34,24 @@
       "parentUuid": "00f871b8_583190da",
       "revId": "65aaa3b1442bacc32a0105a597ecd6040b03544a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d1132a_e3db85e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-03T20:08:02Z",
+      "side": 1,
+      "message": "Thanks for doing the measurements! Since it\u0027s a very small performance loss and the code is already there, my preference is to leave the built-ins as is.\n\nSince we can\u0027t do CPU feature sniffing at builtin-generation time, the call overhead still matters, since the builtins will be most likely use software emulation for the medium-term future. We should revisit this decision if we change our CPU feature sniffing strategy, or if we change the minimum supported feature set for CPUs to include fp16 support.",
+      "parentUuid": "f159e74b_1ddf53ce",
+      "revId": "65aaa3b1442bacc32a0105a597ecd6040b03544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
