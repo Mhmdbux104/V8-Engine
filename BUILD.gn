@@ -1161,6 +1161,9 @@ config("features") {
   if (v8_enable_pointer_compression &&
       !v8_enable_pointer_compression_shared_cage) {
     defines += [ "V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES" ]
+    defines += [ "V8_ENABLE_ISOLATE_GROUPS" ]
+  } else if (!v8_enable_pointer_compression) {
+    defines += [ "V8_ENABLE_ISOLATE_GROUPS" ]
   }
 
   if (v8_embedder_string != "") {

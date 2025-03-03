@@ -346,12 +346,12 @@ ExternalReference ExternalReference::code_pointer_table_base_address(
   return ExternalReference(isolate->code_pointer_table_base_address());
 }
 
-#ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#ifndef V8_ENABLE_ISOLATE_GROUPS
 ExternalReference ExternalReference::global_code_pointer_table_base_address() {
   return ExternalReference(
       IsolateGroup::current()->code_pointer_table()->base_address());
 }
-#endif
+#endif  // V8_ENABLE_ISOLATE_GROUPS
 
 ExternalReference ExternalReference::memory_chunk_metadata_table_address() {
   return ExternalReference(

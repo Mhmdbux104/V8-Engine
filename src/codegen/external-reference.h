@@ -489,7 +489,7 @@ enum class IsolateFieldId : uint8_t;
 #endif  // V8_INTL_SUPPORT
 
 #ifdef V8_ENABLE_SANDBOX
-#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#ifdef V8_ENABLE_ISOLATE_GROUPS
 #define EXTERNAL_REFERENCE_LIST_SANDBOX(V)                   \
   V(sandbox_base_address, "Sandbox::base()")                 \
   V(sandbox_end_address, "Sandbox::end()")                   \
@@ -503,7 +503,7 @@ enum class IsolateFieldId : uint8_t;
   V(memory_chunk_metadata_table_address, "MemoryChunkMetadata::Table()") \
   V(global_code_pointer_table_base_address,                              \
     "IsolateGroup::current()->code_pointer_table()")
-#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#endif  // V8_ENABLE_ISOLATE_GROUPS
 #else
 #define EXTERNAL_REFERENCE_LIST_SANDBOX(V)
 #endif  // V8_ENABLE_SANDBOX

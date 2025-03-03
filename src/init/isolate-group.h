@@ -117,10 +117,11 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   // process-wide group.
   static IsolateGroup* AcquireDefault() { return GetDefault()->Acquire(); }
 
-  // Return true if we can create additional isolate groups: only the case if
-  // multiple pointer cages were configured in at build-time.
+  // Return true if we can create additional isolate groups:
+  // - pointer compression is disabled
+  // - pointer compression is enabled with multiple cages
   static constexpr bool CanCreateNewGroups() {
-    return COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL;
+    return V8_ENABLE_ISOLATE_GROUPS_BOOL;
   }
 
   // Create a new isolate group, allocating a fresh pointer cage if pointer
@@ -163,7 +164,7 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   CodeRange* EnsureCodeRange(size_t requested_size);
   CodeRange* GetCodeRange() const { return code_range_.get(); }
 
-#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#ifdef V8_ENABLE_ISOLATE_GROUPS
 #ifdef USING_V8_SHARED_PRIVATE
   static IsolateGroup* current() { return current_non_inlined(); }
   static void set_current(IsolateGroup* group) {
@@ -173,9 +174,9 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   static IsolateGroup* current() { return current_; }
   static void set_current(IsolateGroup* group) { current_ = group; }
 #endif  // USING_V8_SHARED_PRIVATE
-#else   // !V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#else   // !V8_ENABLE_ISOLATE_GROUPS
   static IsolateGroup* current() { return GetDefault(); }
-#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#endif  // V8_ENABLE_ISOLATE_GROUPS
 
   MemorySpan<Address> external_ref_table() { return external_ref_table_; }
 
@@ -260,10 +261,10 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   void Initialize(bool process_wide);
 #endif  // V8_ENABLE_SANDBOX
 
-#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#ifdef V8_ENABLE_ISOLATE_GROUPS
   static IsolateGroup* current_non_inlined();
   static void set_current_non_inlined(IsolateGroup* group);
-#endif
+#endif  // V8_ENABLE_ISOLATE_GROUPS
 
   std::atomic<int> reference_count_{1};
   int isolate_count_{0};
@@ -275,9 +276,9 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   VirtualMemoryCage reservation_;
 #endif  // V8_COMPRESS_POINTERS
 
-#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#ifdef V8_ENABLE_ISOLATE_GROUPS
   thread_local static IsolateGroup* current_;
-#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#endif  // V8_ENABLE_ISOLATE_GROUPS
 
   base::OnceType init_code_range_ = V8_ONCE_INIT;
   std::unique_ptr<CodeRange> code_range_;

@@ -2055,7 +2055,7 @@ TNode<RawPtrT> CodeStubAssembler::LoadCodeEntryFromIndirectPointerHandle(
 }
 
 TNode<RawPtrT> CodeStubAssembler::LoadCodePointerTableBase() {
-#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#ifdef V8_ENABLE_ISOLATE_GROUPS
   // Embed the code pointer table address into the code.
   return ExternalConstant(
       ExternalReference::code_pointer_table_base_address(isolate()));
@@ -2063,7 +2063,7 @@ TNode<RawPtrT> CodeStubAssembler::LoadCodePointerTableBase() {
   // Embed the code pointer table address into the code.
   return ExternalConstant(
       ExternalReference::global_code_pointer_table_base_address());
-#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#endif  // V8_ENABLE_ISOLATE_GROUPS
 }
 #endif  // V8_ENABLE_SANDBOX
 
