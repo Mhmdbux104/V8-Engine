@@ -73,6 +73,30 @@
       },
       "revId": "4544fd5647b84681e6ebea45dfb43133601c9370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a1e4e4_a78de0c9",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-03T10:28:00Z",
+      "side": 1,
+      "message": "No, insert was called with a 0, but it should be a pointer, so it segfaulted.\n\nEven if we call with `result.begin()` is wrong, since it inserts the object at the begining and increases the size by the number of inserted objects We have already a vector with size `node_.size() - after_split`. So the call would create a vector result with a larger size than the expected filled with nullptrs.",
+      "parentUuid": "59207729_39750492",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 5
+      },
+      "revId": "4544fd5647b84681e6ebea45dfb43133601c9370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
