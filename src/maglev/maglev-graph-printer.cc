@@ -316,7 +316,7 @@ void MaglevPrintingVisitor::PreProcessGraph(Graph* graph) {
                      [](BasicBlock* block) { return block == nullptr; }));
 }
 
-BlockProcessResult MaglevPrintingVisitor::PreProcessBasicBlock(
+BlockPreProcessResult MaglevPrintingVisitor::PreProcessBasicBlock(
     BasicBlock* block) {
   size_t loop_position = static_cast<size_t>(-1);
   if (loop_headers_.erase(block) > 0) {
@@ -400,7 +400,7 @@ BlockProcessResult MaglevPrintingVisitor::PreProcessBasicBlock(
   os_ << "\n";
 
   MaglevPrintingVisitorOstream::cast(os_for_additional_info_)->set_padding(1);
-  return BlockProcessResult::kContinue;
+  return BlockPreProcessResult::kContinue;
 }
 
 namespace {

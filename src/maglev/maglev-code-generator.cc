@@ -775,10 +775,10 @@ class MaglevCodeGeneratingNodeProcessor {
   }
 
   void PostProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) { return BlockPostProcessResult::kContinue; }
   void PostPhiProcessing() {}
 
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
     if (block->is_loop()) {
       __ LoopHeaderAlign();
     }
@@ -788,7 +788,7 @@ class MaglevCodeGeneratingNodeProcessor {
       __ RecordComment(ss.str());
     }
     __ BindBlock(block);
-    return BlockProcessResult::kContinue;
+    return BlockPreProcessResult::kContinue;
   }
 
   template <typename NodeT>
@@ -1109,9 +1109,9 @@ class SafepointingNodeProcessor {
 
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    return BlockProcessResult::kContinue;
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) { return BlockPostProcessResult::kContinue; }
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockPreProcessResult::kContinue;
   }
   void PostPhiProcessing() {}
   ProcessResult Process(NodeBase* node, const ProcessingState& state) {
@@ -1595,6 +1595,10 @@ class MaglevFrameTranslationBuilder {
         object->ForEachDeoptInput([&](ValueNode* node) {
           BuildNestedValue(node, input_location, virtual_objects);
         });
+        return;
+      case VirtualObject::kNonConstFixedDoubleArray:
+        // Only in Turbolev.
+        UNREACHABLE();
     }
   }
 

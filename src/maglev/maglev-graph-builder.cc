@@ -4439,6 +4439,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
           case VirtualObject::kDefault:
           case VirtualObject::kHeapNumber:
           case VirtualObject::kFixedDoubleArray:
+          case VirtualObject::kNonConstFixedDoubleArray:
             UNREACHABLE();
         }
       }
@@ -4680,6 +4681,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kConsStringMap:
     case Opcode::kMapPrototypeGet:
     case Opcode::kMapPrototypeGetInt32Key:
+    case Opcode::kEscapeAnalysisPhi:
       return NodeType::kUnknown;
   }
 }
@@ -13062,6 +13064,8 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
       }
       return allocation;
     }
+    case VirtualObject::kNonConstFixedDoubleArray:
+      UNREACHABLE();
   }
 }
 
