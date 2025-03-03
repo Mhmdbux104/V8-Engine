@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8883d4_ce36d42a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-03T10:33:01Z",
+      "side": 1,
+      "message": "+CC Michael: besides the version bump, the generated files contain a new builder \"V8 Linux64 - arm64 - no pointer compression - builder\". I assume that\u0027s WAI?",
+      "revId": "1c2f174b775d6a06ef7ab8124acbe8ffc87add7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
