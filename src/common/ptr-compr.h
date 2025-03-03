@@ -216,13 +216,8 @@ static inline void WriteMaybeUnalignedValue(Address p, V value) {
 // For all other configurations this scope object is a no-op.
 class PtrComprCageAccessScope final {
  public:
-#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
   V8_INLINE explicit PtrComprCageAccessScope(Isolate* isolate);
   V8_INLINE ~PtrComprCageAccessScope();
-#else
-  V8_INLINE explicit PtrComprCageAccessScope(Isolate* isolate) {}
-  V8_INLINE ~PtrComprCageAccessScope() {}
-#endif
 
  private:
 #ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
@@ -230,11 +225,13 @@ class PtrComprCageAccessScope final {
 #ifdef V8_EXTERNAL_CODE_SPACE
   const Address code_cage_base_;
 #endif  // V8_EXTERNAL_CODE_SPACE
-  IsolateGroup* saved_current_isolate_group_;
 #ifdef V8_ENABLE_SANDBOX
   Sandbox* saved_current_sandbox_;
 #endif
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#ifdef V8_ENABLE_MULTIPLE_ISOLATE_GROUPS
+  IsolateGroup* saved_current_isolate_group_;
+#endif  // V8_ENABLE_MULTIPLE_ISOLATE_GROUPS
 };
 
 V8_INLINE PtrComprCageBase GetPtrComprCageBase();

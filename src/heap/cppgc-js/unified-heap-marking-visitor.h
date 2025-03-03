@@ -95,9 +95,9 @@ class V8_EXPORT_PRIVATE ConcurrentUnifiedHeapMarkingVisitor
   std::unique_ptr<MarkingWorklists::Local> local_marking_worklist_;
   UnifiedHeapMarkingState concurrent_unified_heap_marking_state_;
 
-#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#ifdef V8_ENABLE_MULTIPLE_ISOLATE_GROUPS
   IsolateGroup* saved_isolate_group_ = nullptr;
-#endif
+#endif  // V8_ENABLE_MULTIPLE_ISOLATE_GROUPS
 };
 
 }  // namespace internal

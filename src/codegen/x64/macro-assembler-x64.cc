@@ -688,7 +688,7 @@ void MacroAssembler::LoadCodeEntrypointViaCodePointer(Register destination,
 }
 
 void MacroAssembler::LoadCodePointerTableBase(Register destination) {
-#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#ifdef V8_ENABLE_MULTIPLE_ISOLATE_GROUPS
   if (!options().isolate_independent_code && isolate()) {
     // Embed the code pointer table address into the code.
     LoadAddress(destination,
@@ -703,7 +703,7 @@ void MacroAssembler::LoadCodePointerTableBase(Register destination) {
   // Embed the code pointer table address into the code.
   LoadAddress(destination,
               ExternalReference::global_code_pointer_table_base_address());
-#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#endif  // V8_ENABLE_MULTIPLE_ISOLATE_GROUPS
 }
 #endif  // V8_ENABLE_SANDBOX
 
