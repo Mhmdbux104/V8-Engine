@@ -9,6 +9,7 @@ import("//build/config/dcheck_always_on.gni")
 import("//build/config/host_byteorder.gni")
 import("//build/config/mips.gni")
 import("//build/config/riscv.gni")
+import("//build/config/rust.gni")
 import("//build/config/sanitizers/sanitizers.gni")
 import("//build_overrides/build.gni")
 import("//third_party/icu/config.gni")
@@ -655,6 +656,8 @@ if (v8_enable_static_roots == "") {
       v8_enable_pointer_compression && v8_enable_external_code_space &&
       v8_enable_webassembly && v8_enable_i18n_support
 }
+
+enable_rust = v8_enable_i18n_support
 
 assert(!v8_enable_static_roots ||
            (v8_enable_pointer_compression && v8_enable_external_code_space &&
@@ -6195,6 +6198,7 @@ v8_source_set("v8_base_without_compiler") {
 
   if (v8_enable_i18n_support) {
     deps += [ ":run_gen-regexp-special-case" ]
+    deps += [ "//third_party/rust/icu_capi/v2:lib" ]
     sources += [ "$target_gen_dir/src/regexp/special-case.cc" ]
     if (is_win) {
       deps += [ "$v8_icu_path:icudata" ]
