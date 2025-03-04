@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c36cd55_a1ae94ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T19:23:06Z",
+      "side": 1,
+      "message": "Thanks everyone.\nThe new rules require a new LGTM after any (no matter how small) code changes.",
+      "revId": "9ce8f8cfd80ad66715e12df9dc7096885228789d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
