@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf907c2c_4a6d91b9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 6159,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-04T18:31:46Z",
+      "side": 1,
+      "message": "This is the specific word that needs to disappear.",
+      "range": {
+        "startLine": 6159,
+        "startChar": 31,
+        "endLine": 6159,
+        "endChar": 36
+      },
+      "revId": "3cdaa09dbcf4de331e60310b03b8f682c7c48f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
