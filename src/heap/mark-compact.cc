@@ -2528,6 +2528,13 @@ void MarkCompactCollector::MarkLiveObjects() {
     RetainMaps();
   }
 
+  if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap())) {
+    // Mark strong cross-thread roots early to avoid long single-threaded
+    // marking phases. The process-global mutex will only be locked for the
+    // duration of this method.
+    cpp_heap->MarkStrongCrossThreadRoots();
+  }
+
   if (v8_flags.parallel_marking && UseBackgroundThreadsInCycle()) {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_FULL_CLOSURE_PARALLEL);
     parallel_marking_ = true;
@@ -2556,6 +2563,8 @@ void MarkCompactCollector::MarkLiveObjects() {
     // multiple threads when processing weak maps and embedder heaps.
     CHECK(heap_->concurrent_marking()->IsStopped());
     if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap())) {
+      // Lock the process-global mutex here and mark cross-thread roots again.
+      // This is done as late as possible to keep locking durations short.
       cpp_heap->EnterProcessGlobalAtomicPause();
     }
     MarkTransitiveClosure();

@@ -531,6 +531,13 @@ void MarkerBase::VisitCrossThreadRoots() {
   visited_cross_thread_persistents_in_atomic_pause_ = true;
 }
 
+void MarkerBase::MarkStrongCrossThreadRoots() {
+  ProcessGlobalLock::Lock<ProcessGlobalLock::Reason::kForGC>();
+  RootMarkingVisitor root_marking_visitor(mutator_marking_state_);
+  heap().GetStrongCrossThreadPersistentRegion().Iterate(root_marking_visitor);
+  ProcessGlobalLock::Unlock<ProcessGlobalLock::Reason::kForGC>();
+}
+
 void MarkerBase::ScheduleIncrementalMarkingTask() {
   DCHECK(platform_);
   if (!foreground_task_runner_ || incremental_marking_handle_) return;
