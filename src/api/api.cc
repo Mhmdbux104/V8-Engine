@@ -7427,9 +7427,14 @@ void v8::Signature::CheckCast(Data* that) {
                   "Value is not a Signature");
 }
 
-MaybeLocal<v8::Function> FunctionTemplate::GetFunction(Local<Context> context) {
+MaybeLocal<v8::Function> FunctionTemplate::GetFunction(Local<Context> context,
+                                                       Local<Value> data) {
   PREPARE_FOR_EXECUTION(context, FunctionTemplate, GetFunction);
   auto self = Utils::OpenDirectHandle(this);
+  if (!data.IsEmpty()) {
+    self->set_callback_data(*Utils::OpenDirectHandle(*data), kReleaseStore);
+  }
+
   Local<Function> result;
   has_exception =
       !ToLocal<Function>(i::ApiNatives::InstantiateFunction(

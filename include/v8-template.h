@@ -600,7 +600,7 @@ class V8_EXPORT FunctionTemplate : public Template {
 
   /** Returns the unique function instance in the current execution context.*/
   V8_WARN_UNUSED_RESULT MaybeLocal<Function> GetFunction(
-      Local<Context> context);
+      Local<Context> context, Local<Value> data = Local<Value>());
 
   /**
    * Similar to Context::NewRemoteContext, this creates an instance that
