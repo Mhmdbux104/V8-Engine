@@ -16,6 +16,24 @@
       "message": "I\u0027d like to also have some verification in the serializer that we don\u0027t serialize code objects, and link the two with a static assert or something of the sort, since this is an implicit requirement at-a-distance",
       "revId": "6c2e2e8101fbcf5792a6efb7ae1de63f2d7d80a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e37ce0_d98ced80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374169
+      },
+      "writtenOn": "2025-03-04T01:56:46Z",
+      "side": 1,
+      "message": "Looked into this a little, I\u0027m not super familiar with the abstractions in the compiler / v8 but I found the following:\n\n`Code` object serialization was removed from `CodeSerializer` in crrev.com/c/1470110, which added the static `CHECK(!obj-\u003eIsCode())` in `CodeSerializer::SerializeObject()`.\n\n`Code` was renamed to `InstructionStream` in crrev.com/c/4171628.\n\nThe`CHECK(!InstanceTypeChecker::IsInstructionStream(instance_type))` still exists in `CodeSerializer::SerializeObjectImpl()` [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/snapshot/code-serializer.cc;l\u003d133;drc\u003de71cafaddfaa5850b906bf4c78b5289a2fa2d81a).\n\nIs this suffifient to guard against serializing code objects? Or should more asserts be added elsewhere / the existing assert be updated (perhaps the type is not correct though I assume `InstructionStream` corresponds to the generated assembly).",
+      "parentUuid": "ca32ae7a_a2e788ad",
+      "revId": "6c2e2e8101fbcf5792a6efb7ae1de63f2d7d80a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
