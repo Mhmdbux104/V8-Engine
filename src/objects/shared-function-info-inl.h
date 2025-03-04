@@ -194,6 +194,13 @@ bool SharedFunctionInfo::has_script(AcquireLoadTag tag) const {
   return IsScript(script(tag));
 }
 
+RELEASE_ACQUIRE_ACCESSORS(SharedFunctionInfo, feedback_data, Tagged<HeapObject>,
+                          kFeedbackDataOffset)
+
+DEF_GETTER(SharedFunctionInfo, feedback_data, Tagged<HeapObject>) {
+  return feedback_data(cage_base, kAcquireLoad);
+}
+
 RENAME_TORQUE_ACCESSORS(SharedFunctionInfo,
                         raw_outer_scope_info_or_feedback_metadata,
                         outer_scope_info_or_feedback_metadata,

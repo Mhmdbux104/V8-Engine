@@ -180,7 +180,9 @@ bool TiersUpToMaglev(std::optional<CodeKind> code_kind) {
 int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
                        Tagged<JSFunction> function,
                        CachedTieringDecision cached_tiering_decision,
-                       int bytecode_length) {
+                       CachedTieringDecisionBySerialization
+                           cached_tiering_decision_by_serialization,
+                       bool profiling, int bytecode_length) {
   // Avoid interrupts while we're already tiering.
   if (function->tiering_in_progress()) return INT_MAX / 2;
 
@@ -194,6 +196,12 @@ int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
     return v8_flags.invocation_count_for_maglev_osr * bytecode_length;
   }
 
+  if (!profiling && cached_tiering_decision_by_serialization !=
+                        CachedTieringDecisionBySerialization::kNormal) {
+    return (v8_flags.minimum_invocations_after_ic_update +
+            v8_flags.invocation_count_for_turbofan) *
+           bytecode_length;
+  }
   if (TiersUpToMaglev(code_kind) &&
       !function->IsTieringRequestedOrInProgress()) {
     if (v8_flags.profile_guided_optimization) {
@@ -247,7 +255,9 @@ int TieringManager::InterruptBudgetFor(
       isolate,
       override_active_tier ? override_active_tier
                            : function->GetActiveTier(isolate),
-      function, function->shared()->cached_tiering_decision(), bytecode_length);
+      function, function->shared()->cached_tiering_decision(),
+      function->shared()->cached_tiering_decision_by_serialization(),
+      function->feedback_vector()->profiling(), bytecode_length);
 }
 
 namespace {
@@ -516,9 +526,10 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
         shared->set_cached_tiering_decision(CachedTieringDecision::kNormal);
       }
     }
-    if (!v8_flags.profile_guided_optimization ||
-        ShouldResetInterruptBudgetByICChange(
-            shared->cached_tiering_decision())) {
+    if ((!v8_flags.profile_guided_optimization ||
+         ShouldResetInterruptBudgetByICChange(
+             shared->cached_tiering_decision())) &&
+        !vector->delay_deserialize()) {
       if (new_budget > current_budget) {
         if (v8_flags.trace_opt_verbose) {
           PrintF("[delaying optimization of %s, IC changed]\n",
@@ -579,6 +590,54 @@ void TieringManager::OnInterruptTick(DirectHandle<JSFunction> function,
   DCHECK(function->has_feedback_vector());
   DCHECK(function->shared()->is_compiled());
   DCHECK(function->shared()->HasBytecodeArray());
+
+  if ((function->shared()->cached_tiering_decision_by_serialization() ==
+           CachedTieringDecisionBySerialization::kRightNowMaglev ||
+       function->shared()->cached_tiering_decision_by_serialization() ==
+           CachedTieringDecisionBySerialization::kRightNowTurbofan) &&
+      function->feedback_vector()->delay_deserialize()) {
+    Handle<FixedUInt32Array> array = handle(
+        Cast<FixedUInt32Array>(function->shared()->feedback_data()), isolate_);
+    if (!function->feedback_vector()->Deserialize(isolate_, function)) {
+      int32_t first_data = array->get(0);
+      if (((first_data >> 4) & 0xF) ||
+          (first_data & 0xF) >= v8_flags.delay_deserialize_retry_count) {
+        if (v8_flags.trace_feedback_serialization) {
+          static int count = 0;
+          count++;
+          printf("Delay deserialize fail count %d", count);
+          if (IsScript(function->shared()->script())) {
+            Tagged<Script> script = Cast<Script>(function->shared()->script());
+            if (IsString(script->name())) {
+              printf(" %s", Cast<String>(script->name())->ToCString().get());
+            }
+          }
+          printf(" %s %d\n", function->DebugNameCStr().get(),
+                 function->shared()->StartPosition());
+        }
+        function->feedback_vector()->set_delay_deserialize(false);
+        function->shared()->set_cached_tiering_decision_by_serialization(
+            CachedTieringDecisionBySerialization::kNormal);
+        function->shared()->set_feedback_data(
+            *isolate_->factory()->undefined_value(), kReleaseStore);
+        function->SetInterruptBudget(isolate_, BudgetModification::kReset);
+      } else {
+        function->raw_feedback_cell()->set_interrupt_budget(
+            5 * (1 << ((first_data & 0xF) + ((first_data >> 31) & 1))) *
+            function->shared()->GetBytecodeArray(isolate_)->length());
+      }
+    } else {
+      int32_t first_data = array->get(0);
+      if ((first_data >> 4) & 0xF) {
+        array->set(0, first_data & 0xFFFFFFF0);
+      } else {
+        array->set(0, (first_data + ((first_data & 0xF) << 4)) & 0xFFFFFFF0);
+      }
+      function->feedback_vector()->set_delay_deserialize(false);
+      function->SetInterruptBudget(isolate_, BudgetModification::kReset);
+    }
+    return;
+  }
 
   // TODO(jgruber): Consider integrating this into a linear tiering system
   // controlled by TieringState in which the order is always
