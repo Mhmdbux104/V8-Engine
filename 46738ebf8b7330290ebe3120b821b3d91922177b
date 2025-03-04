@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd977051_54b9499e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T23:31:27Z",
+      "side": 1,
+      "message": "lgtm % small comments",
+      "revId": "46738ebf8b7330290ebe3120b821b3d91922177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680f74aa_1038c6b8",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T23:31:27Z",
+      "side": 1,
+      "message": "Style: put out parameters last.",
+      "range": {
+        "startLine": 456,
+        "startChar": 51,
+        "endLine": 456,
+        "endChar": 64
+      },
+      "revId": "46738ebf8b7330290ebe3120b821b3d91922177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c57a5f18_9e451db5",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T23:31:27Z",
+      "side": 1,
+      "message": "`input_length` can be a local variable since you\u0027re passing the `base::Vector`, which already contains the length.",
+      "range": {
+        "startLine": 456,
+        "startChar": 29,
+        "endLine": 456,
+        "endChar": 41
+      },
+      "revId": "46738ebf8b7330290ebe3120b821b3d91922177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea34a133_59b9be86",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T23:31:27Z",
+      "side": 1,
+      "message": "If this `const T` is just `T`, I feel like the template system would deduce it to `const char` or whatever, then `const T higher` below would just be `T higher`, no?",
+      "range": {
+        "startLine": 457,
+        "startChar": 17,
+        "endLine": 457,
+        "endChar": 22
+      },
+      "revId": "46738ebf8b7330290ebe3120b821b3d91922177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
