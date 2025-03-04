@@ -148,6 +148,7 @@ class V8_EXPORT_PRIVATE CppHeap final
                       size_t marked_bytes_limit);
   bool IsMarkingDone() const;
   void ProcessCrossThreadWeakness();
+  void MarkStrongCrossThreadRoots();
   void FinishMarkingAndProcessWeakness();
   void CompactAndSweep();
   void EnterFinalPause(cppgc::EmbedderStackState stack_state);

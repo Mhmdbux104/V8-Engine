@@ -859,6 +859,15 @@ void CppHeap::EnterProcessGlobalAtomicPause() {
   marker_->To<UnifiedHeapMarker>().EnterProcessGlobalAtomicPause();
 }
 
+void CppHeap::MarkStrongCrossThreadRoots() {
+  if (!TracingInitialized()) {
+    return;
+  }
+
+  DCHECK(in_atomic_pause_);
+  marker_->To<UnifiedHeapMarker>().MarkStrongCrossThreadRoots();
+}
+
 void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
   CHECK(!IsGCForbidden());
   // Enter atomic pause even if tracing is not initialized. This is needed to

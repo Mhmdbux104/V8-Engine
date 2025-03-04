@@ -114,6 +114,8 @@ class V8_EXPORT_PRIVATE MarkerBase {
   // - LeaveAtomicPause()
   void FinishMarking(StackState);
 
+  void MarkStrongCrossThreadRoots();
+
   void ProcessCrossThreadWeaknessIfNeeded();
   void ProcessWeakness();
 
