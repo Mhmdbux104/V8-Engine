@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4507046_4e9064fa",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-04T18:33:21Z",
+      "side": 1,
+      "message": "Fair enough regarding the parenthesis. I was also suggesting to replace `\u003c` with `\u003c\u003d`, I guess 0xff should be included in the unprefixed opcodes.",
+      "parentUuid": "10066cea_f0ffb46b",
+      "range": {
+        "startLine": 2306,
+        "startChar": 0,
+        "endLine": 2306,
+        "endChar": 54
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01def571_800cab37",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 16
