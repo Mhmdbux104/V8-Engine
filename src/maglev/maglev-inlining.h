@@ -24,9 +24,9 @@ class UpdateInputsProcessor {
 
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    return BlockProcessResult::kContinue;
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) { return BlockPostProcessResult::kContinue; }
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockPreProcessResult::kContinue;
   }
   void PostPhiProcessing() {}
 
