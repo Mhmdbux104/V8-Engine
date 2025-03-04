@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1b111a9e_0fa3048b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-04T12:47:20Z",
+      "side": 1,
+      "message": "Holding off on this at the request of the Dart team: Dart2Wasm has been emitting non-nullable reference types, so there is a concern that this might break existing Dart2Wasm-produced modules.\n\nSetting CR-1 to prevent accidental submit.",
+      "revId": "7521a60158e556f1246ec659e3203b565bd0bd54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c0569bae_fadba731",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
