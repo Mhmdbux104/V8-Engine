@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "155b6ff4_17563604",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T18:37:22Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "f4507046_4e9064fa",
+      "range": {
+        "startLine": 2306,
+        "startChar": 0,
+        "endLine": 2306,
+        "endChar": 54
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01def571_800cab37",
