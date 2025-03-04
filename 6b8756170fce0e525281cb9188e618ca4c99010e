@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22680f96_2c4956f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T00:41:06Z",
+      "side": 1,
+      "message": "lgtm after de-templatizing `ArrayBufferFromHex`.",
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66c8435_5e9f99d4",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T00:41:06Z",
+      "side": 1,
+      "message": "```suggestion\n    base::uc16 higher \u003d input_content.Get(i);\n    base::uc16 lower \u003d input_content.Get(i + 1);\n```\n\nSince you\u0027re always passing a `FlatContent` here, `FlatContent::Get` always returns a `base::uc16`. In the 1-byte case, it\u0027ll inflate the uint8 into a `uc16` before returning. So both `higher` and `lower` don\u0027t need to be templatized.\n\n...which also means then that `HexToUint8` doesn\u0027t need to be templatized, since `T` is always `uc16`, and then this function also doesn\u0027t need to be templatized.",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 39
+      },
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9709d805_af3ad2c2",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T00:41:06Z",
+      "side": 1,
+      "message": "You shouldn\u0027t be `Throw`ing any value here AFAICT, since `HexToUint8` already throws.\n\n`ro_roots.exception()` is a special hole value to be returned to signal an exception is being thrown. This code is actually throwing the hole value as the exception to user code JS.",
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e42bca_e3cea5c2",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T00:41:06Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb065d4_4554f00c",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T00:41:06Z",
+      "side": 1,
+      "message": "`input_length` can be refactored out above the 1-byte/2-byte checks and get the length from the string directly. No need to first make a vector from the flat contents.",
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbea6f6b_a92fc42f",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T00:41:06Z",
+      "side": 1,
+      "message": "```suggestion\n            ArrayBufferFromHex\u003cbase::uc16\u003e(isolate, input_length, output_length,\n```\n\nnit: To match up with other FlatContent code.",
+      "range": {
+        "startLine": 793,
+        "startChar": 31,
+        "endLine": 793,
+        "endChar": 39
+      },
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a5d195_f54e771e",
+        "filename": "test/mjsunit/harmony/base64-from-hex-with-two-byte-strings.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T00:41:06Z",
+      "side": 1,
+      "message": "```suggestion\n    var twoByteString \u003d createExternalizableTwoByteString(\u0027666f6f626172\u0027);\n```",
+      "range": {
+        "startLine": 8,
+        "startChar": 24,
+        "endLine": 8,
+        "endChar": 50
+      },
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
