@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de0de7d_b95a4ecf",
+        "filename": "include/v8-template.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2025-03-04T21:56:31Z",
+      "side": 1,
+      "message": "Should the variant that takes a `data` param be a separate function? If so, `GetFunction()` or some other name?",
+      "revId": "b704d3295d8cd8b1c8bcbc5b0a253aec1257d478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a29bb890_07bbbfb5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7435,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2025-03-04T21:56:31Z",
+      "side": 1,
+      "message": "Caveat: `data` is being stored on the FunctionTemplate, so we\u0027ll crash if this is not the first invocation of `GetFunction()` for this template. Do we need an explicit CHECK for that case, so that we crash in a clear way?",
+      "revId": "b704d3295d8cd8b1c8bcbc5b0a253aec1257d478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
