@@ -1941,7 +1941,9 @@ TNode<Code> CodeStubAssembler::LoadCodeObjectFromJSDispatchTable(
   // The LSB is used as marking bit by the js dispatch table, so here we have
   // to set it using a bitwise OR as it may or may not be set.
   value = UncheckedCast<UintPtrT>(WordOr(
-      WordShr(value, UintPtrConstant(JSDispatchEntry::kObjectPointerShift)),
+      UintPtrAdd(
+          WordShr(value, UintPtrConstant(JSDispatchEntry::kObjectPointerShift)),
+          UintPtrConstant(JSDispatchEntry::kObjectPointerOffset)),
       UintPtrConstant(kHeapObjectTag)));
   return CAST(BitcastWordToTagged(value));
 }
