@@ -2174,6 +2174,9 @@ DEFINE_BOOL(
     "External memory limits are computed as part of global limits in v8 Heap.")
 DEFINE_BOOL(gc_speed_uses_counters, false,
             "Old gen GC speed is computed directly from gc tracer counters.")
+DEFINE_BOOL(gc_global_limit_only, false,
+            "Only global (combined old gen and embedded) limit is applied.")
+DEFINE_IMPLICATION(gc_speed_uses_counters, gc_global_limit_only)
 DEFINE_INT(heap_growing_percent, 0,
            "specifies heap growing factor as (1 + heap_growing_percent/100)")
 DEFINE_INT(v8_os_page_size, 0, "override OS page size (in KBytes)")
