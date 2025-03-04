@@ -16,6 +16,23 @@
       "message": "Nice! Thanks! LGTM!",
       "revId": "7ea6909c27f5a23dd713165afa05faf59a3d3c72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbdc75e_1806d680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-03-04T01:50:44Z",
+      "side": 1,
+      "message": "It\u0027s clean and efficient！LGTM！",
+      "revId": "7ea6909c27f5a23dd713165afa05faf59a3d3c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
