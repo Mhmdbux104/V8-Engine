@@ -142,6 +142,30 @@
       },
       "revId": "dca830faffa141729181c6831c953bce5c41180c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c86d83f_d008f6e9",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-04T17:13:53Z",
+      "side": 0,
+      "message": "Let me chime in. I think we are fine with this CL from V8 internals perspective but it changes the V8 Api and we should follow the Api change process: https://docs.google.com/document/d/1g8JFi8T_oAE_7uAri7Njtig7fKaPDfotU6huOa1alds/edit?tab\u003dt.0#heading\u003dh.5sdh6r67jxey \n\nI think the right steps would be to\n1) start deprecation of internal fields accessors for `v8::Value` in `v8::Object` and `v8::Context`,\n2) as a temporary mean convert undefined to null pointer on embedder side.",
+      "parentUuid": "9480109f_f367b5ec",
+      "range": {
+        "startLine": 592,
+        "startChar": 16,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "dca830faffa141729181c6831c953bce5c41180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
