@@ -34,6 +34,24 @@
       "parentUuid": "ca32ae7a_a2e788ad",
       "revId": "6c2e2e8101fbcf5792a6efb7ae1de63f2d7d80a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611f2ade_cbea8dbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-04T10:41:50Z",
+      "side": 1,
+      "message": "This is sufficient, you\u0027re right -- and I see that the CL that removed code serialization also removed CpuFeatures from the code cache header (https://chromium-review.googlesource.com/c/v8/v8/+/1470110), so keeping it here must have just been an oversight.",
+      "parentUuid": "f1e37ce0_d98ced80",
+      "revId": "6c2e2e8101fbcf5792a6efb7ae1de63f2d7d80a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
