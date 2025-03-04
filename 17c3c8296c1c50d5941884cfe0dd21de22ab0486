@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10066cea_f0ffb46b",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T16:58:13Z",
+      "side": 1,
+      "message": "I have always understood that it is good practice to parenthesize macro parameters in replacement text: it ensures that the replacement is \u0027clean\u0027.",
+      "parentUuid": "089f5baa_0656d1cd",
+      "range": {
+        "startLine": 2306,
+        "startChar": 0,
+        "endLine": 2306,
+        "endChar": 54
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01def571_800cab37",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-28T10:16:18Z",
       "side": 1,
       "message": "```suggestion\n  static int UnknownOpcodeError(WasmFullDecoder* decoder, WasmOpcode opcode) {\n```",
+      "range": {
+        "startLine": 4140,
+        "startChar": 13,
+        "endLine": 4140,
+        "endChar": 30
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce08510a_c804bb5a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 4140,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T16:58:13Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "01def571_800cab37",
       "range": {
         "startLine": 4140,
         "startChar": 13,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26215407_477d3e62",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 4236,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T16:58:13Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7ad11ca9_2ca45084",
+      "range": {
+        "startLine": 4236,
+        "startChar": 0,
+        "endLine": 4236,
+        "endChar": 47
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a9f0e6b_29b41e13",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-02-28T10:16:18Z",
       "side": 1,
       "message": "```suggestion\n      }\n      default:\n```",
+      "range": {
+        "startLine": 6133,
+        "startChar": 0,
+        "endLine": 6135,
+        "endChar": 14
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b71b1ec_f7f2cff9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 6135,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T16:58:13Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9a9f0e6b_29b41e13",
       "range": {
         "startLine": 6133,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c744b9_b5affacd",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 6148,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T16:58:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b5c0fedf_bb5bf08f",
+      "range": {
+        "startLine": 6142,
+        "startChar": 4,
+        "endLine": 6148,
+        "endChar": 5
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca8d71cd_442584d2",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-02-28T11:12:27Z",
       "side": 1,
       "message": "Is there a reason this happens before the `switch`? Couldn\u0027t it just be moved to line 6161?",
+      "range": {
+        "startLine": 6150,
+        "startChar": 4,
+        "endLine": 6150,
+        "endChar": 70
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9516fa3_0cd56d34",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 6150,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T16:58:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca8d71cd_442584d2",
       "range": {
         "startLine": 6150,
         "startChar": 4,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc24dfab_4af80226",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 6167,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T16:58:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e7a7e663_c197c93d",
+      "range": {
+        "startLine": 6167,
+        "startChar": 27,
+        "endLine": 6167,
+        "endChar": 53
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57e94163_558e12ea",
@@ -192,6 +360,24 @@
       "writtenOn": "2025-02-28T10:16:18Z",
       "side": 1,
       "message": "The failing tests on the bots are hitting this `UNREACHABLE`. This needs to handle the new AsmJs prefix (or revert to using Numeric, I don\u0027t have a strong preference here).",
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f028218_8c7b9f92",
+        "filename": "src/wasm/wasm-opcodes-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T16:58:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "57e94163_558e12ea",
       "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -219,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644de163_5280ea2c",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T16:58:13Z",
+      "side": 1,
+      "message": "Not really. Originally, 0x3c was a little bit above the last used Numeric instruction. I also wanted to see if this move into into own opcode space could be made to work with limited effort.",
+      "parentUuid": "2a1d83ab_d9b3067a",
+      "range": {
+        "startLine": 268,
+        "startChar": 17,
+        "endLine": 268,
+        "endChar": 19
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8abaf679_b504616a",
@@ -232,6 +442,30 @@
       "writtenOn": "2025-02-28T11:12:27Z",
       "side": 1,
       "message": "Why is this better than reusing the \"Numeric\" prefix as you did before? `0xfa` is the next obvious prefix, so this has a very high likelihood of getting in the way soon (the next time a proposal comes along that uses a new prefix). As I said before, we _can_ always move the AsmJs instructions again, so it\u0027s not a big deal; I just fail to see why it\u0027s an improvement over earlier patch sets.",
+      "range": {
+        "startLine": 891,
+        "startChar": 11,
+        "endLine": 891,
+        "endChar": 15
+      },
+      "revId": "17c3c8296c1c50d5941884cfe0dd21de22ab0486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377a4be2_6271ceef",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-03-04T16:58:13Z",
+      "side": 1,
+      "message": "It *is* marginal...\nHowever, moving the prefix would be a single line change.",
+      "parentUuid": "8abaf679_b504616a",
       "range": {
         "startLine": 891,
         "startChar": 11,
