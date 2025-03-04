@@ -52,6 +52,24 @@
       "parentUuid": "f159e74b_1ddf53ce",
       "revId": "65aaa3b1442bacc32a0105a597ecd6040b03544a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c761a179_0a8998e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-03-04T03:31:23Z",
+      "side": 1,
+      "message": "Sounds reasonable :) \n\u003e  We should revisit this decision if we change our CPU feature sniffing strategy, or if we change the minimum supported feature set for CPUs to include fp16 support.\n\nHmm, should we abandon this CL or just keep it open?",
+      "parentUuid": "32d1132a_e3db85e0",
+      "revId": "65aaa3b1442bacc32a0105a597ecd6040b03544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
