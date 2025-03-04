@@ -39,6 +39,30 @@
       },
       "revId": "fc0915da7073a87b7e67a85bd62e629c314c8f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06bbca4_c3e693a1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-04T18:31:20Z",
+      "side": 1,
+      "message": "Basically, somewhere around here? \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/marker.cc;l\u003d272;drc\u003de08c8c1d9caefd98e6b2c7b13d562137c7ee877a;bpv\u003d1",
+      "parentUuid": "7d6c6720_a1d3c446",
+      "range": {
+        "startLine": 2535,
+        "startChar": 14,
+        "endLine": 2535,
+        "endChar": 40
+      },
+      "revId": "fc0915da7073a87b7e67a85bd62e629c314c8f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
