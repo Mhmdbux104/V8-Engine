@@ -118,6 +118,30 @@
       },
       "revId": "dca830faffa141729181c6831c953bce5c41180c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9480109f_f367b5ec",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1296743
+      },
+      "writtenOn": "2025-03-04T14:10:08Z",
+      "side": 0,
+      "message": "v8::Context has APIs for both void* and Local\u003cValue\u003e.  It\u0027s backed by an EmbedderDataArray, which is the change made to Factory::NewEmbedderDataArray.  I\u0027m guessing both APIs use the same backing storage, so zeroing the values will affect both APIs.\n\nv8::Object has APIs for both void* and Local\u003cData\u003e.  This doesn\u0027t use EmbedderDataArray as far as I can tell.  The change here in JSObject::InitializeBody will affect both of these v8::Object APIs.  There does seem to be at least one test that will fail with this change: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-api.cc;l\u003d3060-3061?q\u003dGetInternalField\u0026ss\u003dchromium\n\nFor the most part, with v8::Object, you only have internal fields if you configure the ObjectTemplate appropriately, in which case you create objects via the template, and have a clear spot to initialize internal fields to nullptr, so I didn\u0027t see anything from Chromium/Node/Electron that looked like it might break with this change, but I also think it\u0027s less important to change this version because you can manage object creation.  That\u0027s not true of v8::Context where anyone can create them.  So I can make this CL only affect the v8::Context APIs if you\u0027d prefer, and we can leave the other TODOs as they are.",
+      "parentUuid": "3fdd8745_5426a9e7",
+      "range": {
+        "startLine": 592,
+        "startChar": 16,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "dca830faffa141729181c6831c953bce5c41180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

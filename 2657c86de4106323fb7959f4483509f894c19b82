@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d94099_98e3b5f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1296743
+      },
+      "writtenOn": "2025-03-04T14:10:08Z",
+      "side": 1,
+      "message": "Indeed.  GetEmbedderData claims it can only be called if there was a previous call to SetEmbedderData with the same index.  GetAlignedPointerFromEmbedderData claims it can only be called if there was a previous call to SetAlignedPointerInEmbedderData with the same index.  That leaves no way to check whether the field was set, which is by all accounts a necessary operation (see Chromium\u0027s ScriptState::MaybeFrom).",
+      "parentUuid": "6d0229a9_785b3494",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 47
+      },
+      "revId": "2657c86de4106323fb7959f4483509f894c19b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "da97e0fd_bbfbe043",
