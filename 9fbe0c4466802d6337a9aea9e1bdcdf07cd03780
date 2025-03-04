@@ -24,6 +24,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b82c20e_0fbfc847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-04T11:49:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the correct way to update this DCHECK, it defeats its purpose which is to disallow non-allocatable registers for fixed uses.\nBut using them as fixed temporaries does look ok since it does not interfere with other registers. So I think we just need to enable the DCHECK conditionally on the fixed use type, something like: `DCHECK_IMPLIES(is_input || is_output, ...IsAllocatableSimd128Code(...))`.\n\"is_output\" does not exist yet but we just need to pass it from the call site, like \"is_input\". And then we can even skip the platform guards and use this version of the DCHECK by default.\n\nJust as a concrete example of why fixed inputs are not allowed, if v24 was used as a fixed input and the parallel move that precedes it is (v24\u003dv1, v2\u003dv3, v3\u003dv2) for example (i.e. moving v1 to the fixed input, and swapping v2 and v3), a valid sequence to emit from the perspective of the gap resolver (in pseudocode) would be `v24\u003dv1; kSimd128ScratchReg\u003dv2; v2\u003dv3; v3\u003dkSimd128ScratchReg`. But since kSimd128ScratchReg is v24, this is invalid.",
+      "revId": "9fbe0c4466802d6337a9aea9e1bdcdf07cd03780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c242fedd_0659c0fd",
