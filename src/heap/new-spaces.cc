@@ -70,7 +70,7 @@ bool SemiSpace::EnsureCapacity(size_t capacity) {
       id_ == kToSpace ? quarantined_pages_count_ : 0;
   const int num_pages =
       static_cast<int>((capacity / PageMetadata::kPageSize) -
-                       memory_chunk_list_.size() + quarantined_pages);
+                       memory_chunk_list_.size() - quarantined_pages);
   if (num_pages >= 0) {
     for (int pages_added = 0; pages_added < num_pages; pages_added++) {
       if (!AllocateFreshPage()) {
@@ -457,13 +457,10 @@ SemiSpaceNewSpace::SemiSpaceNewSpace(Heap* heap,
   ResetCurrentSpace();
 }
 
-void SemiSpaceNewSpace::Grow() {
+void SemiSpaceNewSpace::Grow(size_t new_capacity) {
   heap()->safepoint()->AssertActive();
-  // Double the semispace size but only up to maximum capacity.
-  DCHECK(TotalCapacity() < MaximumCapacity());
-  size_t new_capacity = std::min(
-      MaximumCapacity(),
-      static_cast<size_t>(v8_flags.semi_space_growth_factor) * TotalCapacity());
+  DCHECK_LT(TotalCapacity(), MaximumCapacity());
+  DCHECK_LE(new_capacity, MaximumCapacity());
   if (to_space_.GrowTo(new_capacity)) {
     // Only grow from space if we managed to grow to-space.
     if (!from_space_.GrowTo(new_capacity)) {
@@ -479,15 +476,12 @@ void SemiSpaceNewSpace::set_age_mark_to_top() {
   to_space_.set_age_mark(allocation_top());
 }
 
-void SemiSpaceNewSpace::Shrink() {
-  size_t new_capacity = std::max(InitialTotalCapacity(), 2 * Size());
-  size_t rounded_new_capacity =
-      ::RoundUp(new_capacity, PageMetadata::kPageSize);
-  if (rounded_new_capacity < TotalCapacity()) {
-    to_space_.ShrinkTo(rounded_new_capacity);
+void SemiSpaceNewSpace::Shrink(size_t new_capacity) {
+  if (new_capacity < TotalCapacity()) {
+    to_space_.ShrinkTo(new_capacity);
     // Only shrink from-space if we managed to shrink to-space.
     if (from_space_.IsCommitted()) from_space_.Reset();
-    from_space_.ShrinkTo(rounded_new_capacity);
+    from_space_.ShrinkTo(new_capacity);
   }
   DCHECK_SEMISPACE_ALLOCATION_TOP(allocation_top(), to_space_);
   if (!from_space_.IsCommitted()) return;
@@ -511,6 +505,7 @@ bool SemiSpaceNewSpace::EnsureCurrentCapacity() {
 
 void SemiSpaceNewSpace::ResetCurrentSpace() {
   to_space_.Reset();
+  quarantined_size_ = 0;
   // Clear all mark-bits in the to-space.
   for (PageMetadata* p : to_space_) {
     if (!v8_flags.separate_gc_phases) {
@@ -720,7 +715,8 @@ size_t SemiSpaceNewSpace::Size() const {
   size_t top = allocation_top();
 
   DCHECK_GE(top, to_space_.page_low());
-  return (to_space_.current_capacity() - PageMetadata::kPageSize) /
+  return QuarantinedSize() +
+         (to_space_.current_capacity() - PageMetadata::kPageSize) /
              PageMetadata::kPageSize *
              MemoryChunkLayout::AllocatableMemoryInDataPage() +
          static_cast<size_t>(top - to_space_.page_low());
@@ -909,21 +905,15 @@ PageMetadata* PagedSpaceForNewSpace::InitializePage(
   return page;
 }
 
-void PagedSpaceForNewSpace::Grow() {
+void PagedSpaceForNewSpace::Grow(size_t new_capacity) {
   heap()->safepoint()->AssertActive();
-  // Double the space size but only up to maximum capacity.
-  DCHECK(TotalCapacity() < MaximumCapacity());
-  target_capacity_ =
-      std::min(MaximumCapacity(),
-               RoundUp(static_cast<size_t>(v8_flags.semi_space_growth_factor) *
-                           TotalCapacity(),
-                       PageMetadata::kPageSize));
+  DCHECK_LT(TotalCapacity(), MaximumCapacity());
+  DCHECK_LE(new_capacity, MaximumCapacity());
+  target_capacity_ = new_capacity;
 }
 
-bool PagedSpaceForNewSpace::StartShrinking() {
+bool PagedSpaceForNewSpace::StartShrinking(size_t new_target_capacity) {
   DCHECK(heap()->tracer()->IsInAtomicPause());
-  size_t new_target_capacity =
-      RoundUp(std::max(initial_capacity_, 2 * Size()), PageMetadata::kPageSize);
   if (new_target_capacity > target_capacity_) return false;
   target_capacity_ = new_target_capacity;
   return true;

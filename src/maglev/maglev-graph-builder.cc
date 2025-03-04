@@ -1306,15 +1306,6 @@ DeoptFrame* MaglevGraphBuilder::GetDeoptFrameForCall(
 
 DeoptFrame* MaglevGraphBuilder::GetCallerDeoptFrame() {
   if (!is_inline()) return nullptr;
-  if (caller_details_->deopt_frame == nullptr) {
-    // TODO(victorgomes): Do we even benefit from lazily computing this deopt
-    // frame for eagerly inline functions?
-    DCHECK(!v8_flags.maglev_non_eager_inlining ||
-           ShouldEagerInlineCall(compilation_unit_->shared_function_info()));
-    caller_details_->deopt_frame =
-        caller_details()->builder->GetDeoptFrameForCall(
-            compilation_unit_, GetClosure(), caller_details_->arguments);
-  }
   return caller_details_->deopt_frame;
 }
 
@@ -3271,8 +3262,20 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
     case CompareOperationHint::kAny:
     case CompareOperationHint::kBigInt64:
     case CompareOperationHint::kBigInt:
-    case CompareOperationHint::kReceiverOrNullOrUndefined:
       break;
+    case CompareOperationHint::kReceiverOrNullOrUndefined: {
+      if (kOperation == Operation::kEqual) {
+        break;
+      }
+      DCHECK_EQ(kOperation, Operation::kStrictEqual);
+
+      ValueNode* left = LoadRegister(0);
+      ValueNode* right = GetAccumulator();
+      BuildCheckJSReceiverOrNullOrUndefined(left);
+      BuildCheckJSReceiverOrNullOrUndefined(right);
+      SetAccumulator(BuildTaggedEqual(left, right));
+      return ReduceResult::Done();
+    }
     case CompareOperationHint::kReceiver: {
       DCHECK(kOperation == Operation::kEqual ||
              kOperation == Operation::kStrictEqual);
@@ -3519,7 +3522,7 @@ MaybeReduceResult MaglevGraphBuilder::TrySpecializeStoreScriptContextSlot(
     }
     broker()->dependencies()->DependOnScriptContextSlotProperty(
         context_ref, index, property, broker());
-    return BuildCheckValue(value, *constant);
+    return BuildCheckNumericalValueOrByReference(value, *constant);
   }
 
   if (!v8_flags.script_context_mutable_heap_number) {
@@ -4033,16 +4036,11 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyCellStore(
     case PropertyCellType::kUndefined:
       return {};
     case PropertyCellType::kConstant: {
-      // TODO(victorgomes): Support non-internalized string.
-      if (property_cell_value.IsString() &&
-          !property_cell_value.IsInternalizedString()) {
-        return {};
-      }
       // Record a code dependency on the cell, and just deoptimize if the new
       // value doesn't match the previous value stored inside the cell.
       broker()->dependencies()->DependOnGlobalProperty(property_cell);
       ValueNode* value = GetAccumulator();
-      return BuildCheckValue(value, property_cell_value);
+      return BuildCheckNumericalValueOrByReference(value, property_cell_value);
     }
     case PropertyCellType::kConstantType: {
       // We rely on stability further below.
@@ -4890,6 +4888,16 @@ void MaglevGraphBuilder::BuildCheckJSReceiver(ValueNode* object) {
   if (EnsureType(object, NodeType::kJSReceiver, &known_type)) return;
   AddNewNode<CheckInstanceType>({object}, GetCheckType(known_type),
                                 FIRST_JS_RECEIVER_TYPE, LAST_JS_RECEIVER_TYPE);
+}
+
+void MaglevGraphBuilder::BuildCheckJSReceiverOrNullOrUndefined(
+    ValueNode* object) {
+  NodeType known_type;
+  if (EnsureType(object, NodeType::kJSReceiverOrNullOrUndefined, &known_type)) {
+    return;
+  }
+  AddNewNode<CheckJSReceiverOrNullOrUndefined>({object},
+                                               GetCheckType(known_type));
 }
 
 namespace {
@@ -5829,6 +5837,29 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildStoreField(
     }
   } else if (access_info.IsFastDataConstant() &&
              access_mode == compiler::AccessMode::kStore) {
+    compiler::OptionalJSObjectRef constant_holder =
+        TryGetConstantDataFieldHolder(access_info, receiver);
+    if (constant_holder) {
+      auto constant_value = constant_holder.value();
+      if (access_info.field_representation().IsDouble()) {
+        std::optional<Float64> constant =
+            TryFoldLoadConstantDoubleField(constant_value, access_info);
+        if (constant.has_value()) {
+          if (!constant->is_nan()) {
+            AddNewNode<CheckValueEqualsFloat64>({GetAccumulator()},
+                                                constant.value());
+            return ReduceResult::Done();
+          }
+        }
+      } else {
+        compiler::OptionalObjectRef constant =
+            TryFoldLoadConstantDataField(constant_value, access_info);
+        if (constant.has_value()) {
+          return BuildCheckNumericalValueOrByReference(GetAccumulator(),
+                                                       constant.value());
+        }
+      }
+    }
     return EmitUnconditionalDeopt(DeoptimizeReason::kStoreToConstant);
   }
 
@@ -6113,9 +6144,6 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
   ZoneVector<compiler::PropertyAccessInfo> access_infos(zone());
   ZoneVector<compiler::PropertyAccessInfo> access_infos_for_feedback(zone());
 
-  auto depend_on_constness = access_mode == compiler::AccessMode::kLoad
-                                 ? compiler::RequestConstDependency::kYes
-                                 : compiler::RequestConstDependency::kNo;
   for (compiler::MapRef map : inferred_maps) {
     if (map.is_deprecated()) continue;
 
@@ -6127,8 +6155,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
       return {};
     }
 
-    compiler::PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
-        map, feedback.name(), access_mode, depend_on_constness);
+    compiler::PropertyAccessInfo access_info =
+        broker()->GetPropertyAccessInfo(map, feedback.name(), access_mode);
     access_infos_for_feedback.push_back(access_info);
   }
 
@@ -7295,7 +7323,10 @@ ValueNode* MaglevGraphBuilder::BuildLoadStringLength(ValueNode* string) {
     }
   }
   if (auto wrapper = string->TryCast<UnwrapThinString>()) {
-    return BuildLoadStringLength(wrapper->value_input().node());
+    ValueNode* input = wrapper->value_input().node();
+    if (NodeTypeIs(GetType(input), NodeType::kString)) {
+      return BuildLoadStringLength(input);
+    }
   }
   if (MaybeReduceResult result = TryFindLoadedProperty(
           known_node_aspects().loaded_constant_properties, string,
@@ -7505,7 +7536,8 @@ ReduceResult MaglevGraphBuilder::BuildGetKeyedProperty(
     case compiler::ProcessedFeedback::kNamedAccess: {
       ValueNode* key = GetAccumulator();
       compiler::NameRef name = processed_feedback.AsNamedAccess().name();
-      RETURN_IF_ABORT(BuildCheckValue(key, name));
+      RETURN_IF_ABORT(
+          BuildCheckInternalizedStringValueOrByReference(key, name));
 
       MaybeReduceResult result = TryReuseKnownPropertyLoad(object, name);
       PROCESS_AND_RETURN_IF_DONE(result, SetAccumulator);
@@ -8311,13 +8343,8 @@ bool MaglevGraphBuilder::CanInlineCall(compiler::SharedFunctionInfoRef shared,
   return true;
 }
 
-MaglevCompilationUnit* MaglevGraphBuilder::GetTopLevelCompilationUnit() const {
-  if (!is_inline()) return compilation_unit_;
-  return caller_details()->builder->GetTopLevelCompilationUnit();
-}
-
 bool MaglevGraphBuilder::TopLevelFunctionPassMaglevPrintFilter() {
-  return GetTopLevelCompilationUnit()
+  return compilation_unit_->GetTopLevelCompilationUnit()
       ->shared_function_info()
       .object()
       ->PassesFilter(v8_flags.maglev_print_filter);
@@ -8397,14 +8424,12 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
   DeoptFrame* deopt_frame =
       GetDeoptFrameForCall(inner_unit, function, arguments);
   MaglevCallerDetails* caller_details = zone()->New<MaglevCallerDetails>(
-      this, inner_unit, BytecodeOffset(iterator_.current_offset()),
-      current_source_position_, arguments, deopt_frame,
+      inner_unit, current_source_position_, arguments, deopt_frame,
       zone()->New<KnownNodeAspects>(zone()),
       current_interpreter_frame_.virtual_objects(),
       /* loop effects */ nullptr,
       ZoneUnorderedMap<KnownNodeAspects::LoadedContextSlotsKey, Node*>(zone()),
-      CatchBlockDetails{}, CatchBlockDeoptFrameDistance() + 1, IsInsideLoop(),
-      call_frequency, generic_call);
+      CatchBlockDetails{}, IsInsideLoop(), call_frequency, generic_call);
   graph()->inlineable_calls().push_back(caller_details);
   return generic_call;
 }
@@ -8422,9 +8447,10 @@ ReduceResult MaglevGraphBuilder::BuildEagerInlineCall(
       catch_block_details.state->exception_handler_was_used()) {
     // Merge the current state into the handler state.
     catch_block_details.state->MergeThrow(
-        GetCurrentCatchBlockGraphBuilder(), catch_block_details.unit,
+        catch_block_details.builder, catch_block_details.unit,
         *current_interpreter_frame_.known_node_aspects(),
         current_interpreter_frame_.virtual_objects());
+    catch_block_details.deopt_frame_distance++;
   }
 
   // Create a new compilation unit.
@@ -8433,26 +8459,19 @@ ReduceResult MaglevGraphBuilder::BuildEagerInlineCall(
 
   // Propagate details.
   auto arguments_vector = GetArgumentsAsArrayOfValueNodes(shared, args);
-  MaglevCallerDetails caller_details{
-      this,
-      inner_unit,
-      BytecodeOffset(iterator_.current_offset()),
-      current_source_position_,
-      arguments_vector,
-      /* deopt_frame */ nullptr,
+  DeoptFrame* deopt_frame =
+      GetDeoptFrameForCall(inner_unit, function, arguments_vector);
+  MaglevCallerDetails* caller_details = zone()->New<MaglevCallerDetails>(
+      inner_unit, current_source_position_, arguments_vector, deopt_frame,
       current_interpreter_frame_.known_node_aspects(),
-      current_interpreter_frame_.virtual_objects(),
-      loop_effects_,
-      unobserved_context_slot_stores_,
-      catch_block_details,
-      CatchBlockDeoptFrameDistance() + 1,
-      IsInsideLoop(),
+      current_interpreter_frame_.virtual_objects(), loop_effects_,
+      unobserved_context_slot_stores_, catch_block_details, IsInsideLoop(),
       call_frequency,
-      /* generic_call_node */ nullptr};
+      /* generic_call_node */ nullptr);
 
   // Create a new graph builder for the inlined function.
   MaglevGraphBuilder inner_graph_builder(local_isolate_, inner_unit, graph_,
-                                         &caller_details);
+                                         caller_details);
 
   // Set the inner graph builder to build in the current block.
   inner_graph_builder.current_block_ = current_block_;
@@ -8467,12 +8486,15 @@ ReduceResult MaglevGraphBuilder::BuildEagerInlineCall(
   }
 
   // Propagate information back to the caller.
+  latest_checkpointed_frame_.reset();
   current_interpreter_frame_.set_known_node_aspects(
       inner_graph_builder.current_interpreter_frame_.known_node_aspects());
   unobserved_context_slot_stores_ =
       inner_graph_builder.unobserved_context_slot_stores_;
   current_interpreter_frame_.set_virtual_objects(
       inner_graph_builder.current_interpreter_frame_.virtual_objects());
+  current_for_in_state.receiver_needs_map_check =
+      inner_graph_builder.current_for_in_state.receiver_needs_map_check;
 
   // Resume execution using the final block of the inner builder.
   current_block_ = inner_graph_builder.current_block_;
@@ -10478,8 +10500,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
                                   shared, feedback_cell, args, feedback_source);
 }
 
-ReduceResult MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
-                                                 compiler::HeapObjectRef ref) {
+ReduceResult MaglevGraphBuilder::BuildCheckValueByReference(
+    ValueNode* node, compiler::HeapObjectRef ref) {
   DCHECK(!ref.IsSmi());
   DCHECK(!ref.IsHeapNumber());
 
@@ -10492,24 +10514,28 @@ ReduceResult MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
     }
     return EmitUnconditionalDeopt(DeoptimizeReason::kUnknown);
   }
-  if (ref.IsString()) {
-    DCHECK(ref.IsInternalizedString());
-    AddNewNode<CheckValueEqualsString>({node}, ref.AsInternalizedString());
-    SetKnownValue(node, ref, NodeType::kString);
-  } else {
-    AddNewNode<CheckValue>({node}, ref);
-    SetKnownValue(node, ref, StaticTypeForConstant(broker(), ref));
-  }
+  AddNewNode<CheckValue>({node}, ref);
+  SetKnownValue(node, ref, StaticTypeForConstant(broker(), ref));
 
   return ReduceResult::Done();
 }
 
-ReduceResult MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
-                                                 compiler::ObjectRef ref) {
+ReduceResult MaglevGraphBuilder::BuildCheckNumericalValueOrByReference(
+    ValueNode* node, compiler::ObjectRef ref) {
   if (ref.IsHeapObject() && !ref.IsHeapNumber()) {
-    return BuildCheckValue(node, ref.AsHeapObject());
+    return BuildCheckValueByReference(node, ref.AsHeapObject());
   }
   return BuildCheckNumericalValue(node, ref);
+}
+
+ReduceResult MaglevGraphBuilder::BuildCheckInternalizedStringValueOrByReference(
+    ValueNode* node, compiler::HeapObjectRef ref) {
+  if (!IsConstantNode(node->opcode()) && ref.IsInternalizedString()) {
+    AddNewNode<CheckValueEqualsString>({node}, ref.AsInternalizedString());
+    SetKnownValue(node, ref, NodeType::kString);
+    return ReduceResult::Done();
+  }
+  return BuildCheckValueByReference(node, ref);
 }
 
 ReduceResult MaglevGraphBuilder::BuildCheckNumericalValue(
@@ -10681,7 +10707,7 @@ compiler::HolderLookupResult MaglevGraphBuilder::TryInferApiHolderValue(
 MaybeReduceResult MaglevGraphBuilder::TryReduceCallForTarget(
     ValueNode* target_node, compiler::JSFunctionRef target, CallArguments& args,
     const compiler::FeedbackSource& feedback_source) {
-  RETURN_IF_ABORT(BuildCheckValue(target_node, target));
+  RETURN_IF_ABORT(BuildCheckValueByReference(target_node, target));
   return TryReduceCallForConstant(target, args, feedback_source);
 }
 
@@ -10724,7 +10750,8 @@ MaglevGraphBuilder::TryReduceFunctionPrototypeApplyCallWithReceiver(
 
   ValueNode* function = GetValueOrUndefined(args.receiver());
   if (maybe_receiver.has_value()) {
-    RETURN_IF_ABORT(BuildCheckValue(function, maybe_receiver.value()));
+    RETURN_IF_ABORT(
+        BuildCheckValueByReference(function, maybe_receiver.value()));
     function = GetConstant(maybe_receiver.value());
   }
 
@@ -10778,7 +10805,7 @@ ReduceResult MaglevGraphBuilder::BuildCallWithFeedback(
           broker()->target_native_context();
       compiler::JSFunctionRef apply_function =
           native_context.function_prototype_apply(broker());
-      RETURN_IF_ABORT(BuildCheckValue(target_node, apply_function));
+      RETURN_IF_ABORT(BuildCheckValueByReference(target_node, apply_function));
       PROCESS_AND_RETURN_IF_DONE(
           TryReduceFunctionPrototypeApplyCallWithReceiver(feedback_target, args,
                                                           feedback_source),
@@ -10787,7 +10814,7 @@ ReduceResult MaglevGraphBuilder::BuildCallWithFeedback(
     } else {
       DCHECK_EQ(CallFeedbackContent::kTarget, content);
     }
-    RETURN_IF_ABORT(BuildCheckValue(target_node, feedback_target));
+    RETURN_IF_ABORT(BuildCheckValueByReference(target_node, feedback_target));
   }
 
   PROCESS_AND_RETURN_IF_DONE(ReduceCall(target_node, args, feedback_source),
@@ -11534,7 +11561,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructBuiltin(
       // If no value is passed, we can immediately lower to a simple
       // constructor.
       if (args.count() == 0) {
-        RETURN_IF_ABORT(BuildCheckValue(target, builtin));
+        RETURN_IF_ABORT(BuildCheckValueByReference(target, builtin));
         ValueNode* result = BuildInlinedAllocation(CreateJSConstructor(builtin),
                                                    AllocationType::kYoung);
         // TODO(leszeks): Don't eagerly clear the raw allocation, have the
@@ -11555,7 +11582,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructGeneric(
     compiler::SharedFunctionInfoRef shared_function_info, ValueNode* target,
     ValueNode* new_target, CallArguments& args,
     compiler::FeedbackSource& feedback_source) {
-  RETURN_IF_ABORT(BuildCheckValue(target, function));
+  RETURN_IF_ABORT(BuildCheckValueByReference(target, function));
 
   int construct_arg_count = static_cast<int>(args.count());
   base::Vector<ValueNode*> construct_arguments_without_receiver =
@@ -11696,7 +11723,7 @@ ReduceResult MaglevGraphBuilder::BuildConstruct(
     // for the resulting arrays.
     compiler::JSFunctionRef array_function =
         broker()->target_native_context().array_function(broker());
-    RETURN_IF_ABORT(BuildCheckValue(target, array_function));
+    RETURN_IF_ABORT(BuildCheckValueByReference(target, array_function));
     PROCESS_AND_RETURN_IF_DONE(
         TryReduceConstructArrayConstructor(array_function, args,
                                            feedback_target->AsAllocationSite()),
@@ -12022,7 +12049,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
     ValueNode* callable_node;
     if (callable_node_if_not_constant) {
       // Check that {callable_node_if_not_constant} is actually {callable}.
-      RETURN_IF_ABORT(BuildCheckValue(callable_node_if_not_constant, callable));
+      RETURN_IF_ABORT(
+          BuildCheckValueByReference(callable_node_if_not_constant, callable));
       callable_node = callable_node_if_not_constant;
     } else {
       callable_node = GetConstant(callable);
@@ -13005,7 +13033,13 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
                   CreateHeapNumber(node->Cast<Float64Constant>()->value()),
                   allocation_type);
             } else {
-              node = GetTaggedValue(node);
+              ValueNode* new_node = GetTaggedValue(node);
+              if (new_node != node && new_node->properties().can_allocate()) {
+                // TODO(olivf): Remove this and instead always clear when we
+                // emit an allocating instruction.
+                ClearCurrentAllocationBlock();
+              }
+              node = new_node;
             }
             values.push_back(node);
           });

@@ -1276,12 +1276,11 @@ PropertyConstness CompilationDependencies::DependOnFieldConstness(
   return PropertyConstness::kConst;
 }
 
-std::optional<CompilationDependency const*>
-CompilationDependencies::TryFieldConstnessDependencyOffTheRecord(
+CompilationDependency const*
+CompilationDependencies::FieldConstnessDependencyOffTheRecord(
     MapRef map, MapRef owner, InternalIndex descriptor) {
-  PropertyConstness constness =
-      map.GetPropertyDetails(broker_, descriptor).constness();
-  if (constness == PropertyConstness::kMutable) return {};
+  DCHECK_EQ(map.GetPropertyDetails(broker_, descriptor).constness(),
+            PropertyConstness::kConst);
 
   // If the map can have fast elements transitions, then the field can be only
   // considered constant if the map does not transition.
@@ -1294,7 +1293,6 @@ CompilationDependencies::TryFieldConstnessDependencyOffTheRecord(
     DependOnStableMap(map);
   }
 
-  DCHECK_EQ(constness, PropertyConstness::kConst);
   return zone_->New<FieldConstnessDependency>(map, owner, descriptor);
 }
 

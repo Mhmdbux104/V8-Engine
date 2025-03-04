@@ -4,6 +4,7 @@
 
 #include "src/heap/heap.h"
 
+#include <algorithm>
 #include <atomic>
 #include <cinttypes>
 #include <iomanip>
@@ -1365,11 +1366,16 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
   isolate()->ClearSerializerData();
   isolate()->compilation_cache()->Clear();
 
-  const GCFlags gc_flags =
-      GCFlag::kReduceMemoryFootprint |
-      (gc_reason == GarbageCollectionReason::kLowMemoryNotification
-           ? GCFlag::kForced
-           : GCFlag::kNoFlags);
+  GCFlags gc_flags = GCFlag::kReduceMemoryFootprint;
+
+  if (gc_reason == GarbageCollectionReason::kLastResort) {
+    gc_flags |= GCFlag::kLastResort;
+  }
+
+  if (gc_reason == GarbageCollectionReason::kLowMemoryNotification) {
+    gc_flags |= GCFlag::kForced;
+  }
+
   for (int attempt = 0; attempt < kMaxNumberOfAttempts; attempt++) {
     const size_t roots_before = num_roots();
     current_gc_flags_ = gc_flags;
@@ -1556,6 +1562,7 @@ void Heap::CollectGarbage(AllocationSpace space,
                           GarbageCollectionReason gc_reason,
                           const v8::GCCallbackFlags gc_callback_flags) {
   CHECK(isolate_->IsOnCentralStack());
+  DCHECK_EQ(resize_new_space_mode_, ResizeNewSpaceMode::kNone);
 
   if (V8_UNLIKELY(!deserialization_complete_)) {
     // During isolate initialization heap always grows. GC is only requested
@@ -3834,18 +3841,70 @@ Heap::ResizeNewSpaceMode Heap::ShouldResizeNewSpace() {
   return should_grow ? ResizeNewSpaceMode::kGrow : ResizeNewSpaceMode::kShrink;
 }
 
+namespace {
+size_t ComputeReducedNewSpaceSize(NewSpace* new_space) {
+  size_t new_capacity =
+      std::max(new_space->MinimumCapacity(), 2 * new_space->Size());
+  size_t rounded_new_capacity =
+      ::RoundUp(new_capacity, PageMetadata::kPageSize);
+  return rounded_new_capacity;
+}
+}  // anonymous namespace
+
+void Heap::StartResizeNewSpace() {
+  DCHECK_EQ(ResizeNewSpaceMode::kNone, resize_new_space_mode_);
+  DCHECK(v8_flags.minor_ms);
+  resize_new_space_mode_ = ShouldResizeNewSpace();
+  if (resize_new_space_mode_ == ResizeNewSpaceMode::kShrink) {
+    size_t reduced_capacity = ComputeReducedNewSpaceSize(new_space());
+    paged_new_space()->StartShrinking(reduced_capacity);
+  }
+}
+
+void Heap::ResizeNewSpace() {
+  DCHECK_IMPLIES(!v8_flags.minor_ms,
+                 resize_new_space_mode_ == ResizeNewSpaceMode::kNone);
+  const ResizeNewSpaceMode mode =
+      v8_flags.minor_ms ? resize_new_space_mode_ : ShouldResizeNewSpace();
+  resize_new_space_mode_ = ResizeNewSpaceMode::kNone;
+
+  switch (mode) {
+    case ResizeNewSpaceMode::kShrink:
+      ReduceNewSpaceSize();
+      break;
+    case ResizeNewSpaceMode::kGrow:
+      ExpandNewSpaceSize();
+      break;
+    case ResizeNewSpaceMode::kNone:
+      break;
+  }
+}
+
+void Heap::ReduceNewSpaceSizeForTesting() { ReduceNewSpaceSize(); }
+void Heap::ExpandNewSpaceSizeForTesting() { ExpandNewSpaceSize(); }
+
 void Heap::ExpandNewSpaceSize() {
   // Grow the size of new space if there is room to grow, and enough data
   // has survived scavenge since the last expansion.
-  new_space_->Grow();
-  new_lo_space()->SetCapacity(new_space()->TotalCapacity());
+  const size_t suggested_capacity =
+      static_cast<size_t>(v8_flags.semi_space_growth_factor) *
+      new_space_->TotalCapacity();
+  const size_t chosen_capacity =
+      std::min(suggested_capacity, new_space_->MaximumCapacity());
+  DCHECK(IsAligned(chosen_capacity, PageMetadata::kPageSize));
+
+  if (chosen_capacity > new_space_->TotalCapacity()) {
+    new_space_->Grow(chosen_capacity);
+    new_lo_space()->SetCapacity(new_space()->TotalCapacity());
+  }
 }
 
 void Heap::ReduceNewSpaceSize() {
-  // MinorMS shrinks new space as part of sweeping.
   if (!v8_flags.minor_ms) {
-    SemiSpaceNewSpace::From(new_space())->Shrink();
+    const size_t reduced_capacity = ComputeReducedNewSpaceSize(new_space());
+    semi_space_new_space()->Shrink(reduced_capacity);
   } else {
+    // MinorMS starts shrinking new space as part of sweeping.
     paged_new_space()->FinishShrinking();
   }
   new_lo_space_->SetCapacity(new_space()->TotalCapacity());

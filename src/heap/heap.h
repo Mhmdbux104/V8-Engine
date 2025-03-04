@@ -185,6 +185,7 @@ enum class GCFlag : uint8_t {
   // GCs that are forced, either through testing configurations (requiring
   // --expose-gc) or through DevTools (using LowMemoryNotification).
   kForced = 1 << 1,
+  kLastResort = 1 << 2,
 };
 
 using GCFlags = base::Flags<GCFlag, uint8_t>;
@@ -570,6 +571,9 @@ class Heap final {
   V8_EXPORT_PRIVATE void ResizeArrayBufferExtension(
       ArrayBufferExtension* extension, int64_t delta);
   void DetachArrayBufferExtension(ArrayBufferExtension* extension);
+
+  V8_EXPORT_PRIVATE void ExpandNewSpaceSizeForTesting();
+  V8_EXPORT_PRIVATE void ReduceNewSpaceSizeForTesting();
 
   IsolateSafepoint* safepoint() { return safepoint_.get(); }
 
@@ -1612,6 +1616,8 @@ class Heap final {
     return current_gc_flags_ & GCFlag::kReduceMemoryFootprint;
   }
 
+  bool IsLastResortGC() { return current_gc_flags_ & GCFlag::kLastResort; }
+
   MarkingState* marking_state() { return &marking_state_; }
 
   NonAtomicMarkingState* non_atomic_marking_state() {
@@ -1794,6 +1800,9 @@ class Heap final {
 
   enum class ResizeNewSpaceMode { kShrink, kGrow, kNone };
   ResizeNewSpaceMode ShouldResizeNewSpace();
+
+  void StartResizeNewSpace();
+  void ResizeNewSpace();
   void ExpandNewSpaceSize();
   void ReduceNewSpaceSize();
 
