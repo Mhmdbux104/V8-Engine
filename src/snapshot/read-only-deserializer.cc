@@ -4,6 +4,7 @@
 
 #include "src/snapshot/read-only-deserializer.h"
 
+#include "src/codegen/cpu-features.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/read-only-heap.h"
@@ -292,6 +293,35 @@ class ObjectPostProcessor final {
     // attached InstructionStream.
     DCHECK(o->is_builtin());
     DCHECK(!o->has_instruction_stream());
+#if V8_ENABLE_ISX_BUILTIN
+    if (Builtins::IsCPUSupportISX()) {
+      // previous kind includes 3 kinds: 0 for general, 1 for general with ISX
+      // variant, 2 for ISX variant.
+      // This mechanism also not support two adjacent ISX builtins, because we
+      // only switch general-ISX builtin after previous kind as 0.
+      static int previous_kind = 0;
+      if (Builtins::ToInt(o->builtin_id()) == 0) {
+        // we should make sure the first builtin is not general with ISX.
+        DCHECK(!Builtins::GetISXVariant(o->builtin_id()).has_value());
+        previous_kind = 0;
+      }
+      auto maybe_isx = Builtins::GetISXVariant(o->builtin_id());
+      auto maybe_general = Builtins::GetGeneralVariant(o->builtin_id());
+      if (maybe_isx.has_value()) {
+        if (previous_kind == 0) {
+          o->set_builtin_id(maybe_isx.value());
+        }
+        previous_kind = 1;
+      } else if (maybe_general.has_value()) {
+        if (previous_kind == 1) {
+          o->set_builtin_id(maybe_general.value());
+        }
+        previous_kind = 2;
+      } else {
+        previous_kind = 0;
+      }
+    }
+#endif  // V8_ENABLE_ISX_BUILTIN
     o->SetInstructionStartForOffHeapBuiltin(
         isolate_,
         EmbeddedData::FromBlob(isolate_).InstructionStartOf(o->builtin_id()));
