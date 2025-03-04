@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45583490_310e7bbe",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T00:13:40Z",
+      "side": 1,
+      "message": "Makes sense, done.",
+      "parentUuid": "f060a351_bf2429b4",
+      "revId": "d3b365e9192c4bc3b3ccb2d36b0119e1e3cf0f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e81bb7af_66e42301",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbf33f1_11837c81",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T00:13:40Z",
+      "side": 1,
+      "message": "I updated `kInvalidHexString` message.",
+      "parentUuid": "e81bb7af_66e42301",
+      "revId": "d3b365e9192c4bc3b3ccb2d36b0119e1e3cf0f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35645244_15de2574",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-03-03T19:50:09Z",
       "side": 1,
       "message": "Please write directly into the backing store here.",
+      "revId": "d3b365e9192c4bc3b3ccb2d36b0119e1e3cf0f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3856eb_77c8ee4c",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T00:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35645244_15de2574",
       "revId": "d3b365e9192c4bc3b3ccb2d36b0119e1e3cf0f27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
