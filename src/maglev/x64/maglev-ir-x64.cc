@@ -7,6 +7,7 @@
 #include "src/codegen/x64/assembler-x64-inl.h"
 #include "src/codegen/x64/assembler-x64.h"
 #include "src/codegen/x64/register-x64.h"
+#include "src/common/globals.h"
 #include "src/maglev/maglev-assembler-inl.h"
 #include "src/maglev/maglev-graph-processor.h"
 #include "src/maglev/maglev-graph.h"
@@ -715,8 +716,22 @@ void HoleyFloat64ToMaybeNanFloat64::GenerateCode(MaglevAssembler* masm,
   DoubleRegister value = ToDoubleRegister(input());
   // The hole value is a signalling NaN, so just silence it to get the float64
   // value.
+  // __ DebugBreak();
   __ Xorpd(kScratchDoubleReg, kScratchDoubleReg);
   __ Subsd(value, kScratchDoubleReg);
+}
+
+void HoleyFloat64ToFloat64OrUndefined::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineSameAsFirst(this);
+}
+void HoleyFloat64ToFloat64OrUndefined::GenerateCode(
+    MaglevAssembler* masm, const ProcessingState& state) {
+  DoubleRegister value = ToDoubleRegister(input());
+  Label done;
+  __ JumpIfNotHoleNan(value, kScratchRegister, &done);
+  __ Move(value, UndefinedNan());
+  __ bind(&done);
 }
 
 namespace {

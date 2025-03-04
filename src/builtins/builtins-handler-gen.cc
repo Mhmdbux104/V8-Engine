@@ -291,6 +291,7 @@ void HandlerBuiltinsAssembler::Generate_StoreFastElementIC(
   auto vector = Parameter<HeapObject>(Descriptor::kVector);
   auto context = Parameter<Context>(Descriptor::kContext);
 
+  // Print("Generate_StoreFastElementIC", value);
   Comment("StoreFastElementStub: store_mode=", store_mode);
 
   Label miss(this);
@@ -303,6 +304,8 @@ void HandlerBuiltinsAssembler::Generate_StoreFastElementIC(
   DispatchByElementsKind(
       LoadElementsKind(receiver),
       [=, this, &miss, &maybe_converted_value](ElementsKind elements_kind) {
+        // Print("DispatchByElementsKind: ",
+        // Uint32Constant(static_cast<uint32_t>(elements_kind)));
         EmitElementStore(receiver, key, value, elements_kind, store_mode, &miss,
                          context, &maybe_converted_value);
       },
@@ -310,6 +313,7 @@ void HandlerBuiltinsAssembler::Generate_StoreFastElementIC(
   Return(value);
 
   BIND(&miss);
+  // Print("DispatchByElementsKind [miss]");
   TailCallRuntime(Runtime::kKeyedStoreIC_Miss, context,
                   maybe_converted_value.value(), slot, vector, receiver, key);
 }
