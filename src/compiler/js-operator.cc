@@ -402,7 +402,7 @@ CreateArgumentsType const& CreateArgumentsTypeOf(const Operator* op) {
 
 bool operator==(CreateArrayParameters const& lhs,
                 CreateArrayParameters const& rhs) {
-  return lhs.arity() == rhs.arity() &&
+  return lhs.arity() == rhs.arity() && lhs.kind() == rhs.kind() &&
          AddressOrNull(lhs.site_) == AddressOrNull(rhs.site_);
 }
 
@@ -414,12 +414,12 @@ bool operator!=(CreateArrayParameters const& lhs,
 
 
 size_t hash_value(CreateArrayParameters const& p) {
-  return base::hash_combine(p.arity(), AddressOrNull(p.site_));
+  return base::hash_combine(p.arity(), p.kind(), AddressOrNull(p.site_));
 }
 
 
 std::ostream& operator<<(std::ostream& os, CreateArrayParameters const& p) {
-  os << p.arity();
+  os << p.arity() << ", " << p.kind();
   if (p.site_.has_value()) {
     os << ", " << Brief(*p.site_->object());
   }
@@ -1306,11 +1306,11 @@ const Operator* JSOperatorBuilder::CreateArguments(CreateArgumentsType type) {
       type);                                                  // parameter
 }
 
-const Operator* JSOperatorBuilder::CreateArray(size_t arity,
+const Operator* JSOperatorBuilder::CreateArray(size_t arity, ElementsKind kind,
                                                OptionalAllocationSiteRef site) {
   // constructor, new_target, arg1, ..., argN
   int const value_input_count = static_cast<int>(arity) + 2;
-  CreateArrayParameters parameters(arity, site);
+  CreateArrayParameters parameters(arity, kind, site);
   return zone()->New<Operator1<CreateArrayParameters>>(   // --
       IrOpcode::kJSCreateArray, Operator::kNoProperties,  // opcode
       "JSCreateArray",                                    // name

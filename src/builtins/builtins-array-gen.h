@@ -77,17 +77,18 @@ class ArrayBuiltinsAssembler : public CodeStubAssembler {
   void GenerateDispatchToArrayStub(
       TNode<Context> context, TNode<JSFunction> target, TNode<Int32T> argc,
       AllocationSiteOverrideMode mode,
-      std::optional<TNode<AllocationSite>> allocation_site = std::nullopt);
+      std::optional<TNode<Object>> allocation_site = std::nullopt);
 
   void CreateArrayDispatchNoArgument(
       TNode<Context> context, TNode<JSFunction> target, TNode<Int32T> argc,
       AllocationSiteOverrideMode mode,
-      std::optional<TNode<AllocationSite>> allocation_site);
+      std::optional<TNode<Object>> allocation_site);
 
+  // FIXME: this needs a version which doesn't force holey
   void CreateArrayDispatchSingleArgument(
       TNode<Context> context, TNode<JSFunction> target, TNode<Int32T> argc,
       AllocationSiteOverrideMode mode,
-      std::optional<TNode<AllocationSite>> allocation_site);
+      std::optional<TNode<Object>> allocation_site_or_elements_kind);
 
   void GenerateConstructor(TNode<Context> context,
                            TNode<JSAnyNotSmi> array_function,

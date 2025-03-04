@@ -627,7 +627,7 @@ void JSGenericLowering::LowerJSCreateArguments(Node* node) {
   }
 }
 
-
+// FIXME: here
 void JSGenericLowering::LowerJSCreateArray(Node* node) {
   CreateArrayParameters const& p = CreateArrayParametersOf(node->op());
   int const arity = static_cast<int>(p.arity());
@@ -639,12 +639,15 @@ void JSGenericLowering::LowerJSCreateArray(Node* node) {
   // to ensure that the additional arguments passed via stack are pushed
   // between top of stack and JS arguments.
   DCHECK_EQ(interface_descriptor.GetStackParameterCount(), 0);
+  // FIXME: we'd need to change this!
   Node* stub_code = jsgraph()->ArrayConstructorStubConstant();
   Node* stub_arity = jsgraph()->Int32Constant(JSParameterCount(arity));
   OptionalAllocationSiteRef const site = p.site();
   Node* type_info = site.has_value()
                         ? jsgraph()->ConstantNoHole(site.value(), broker())
                         : jsgraph()->UndefinedConstant();
+  // FIXME: do we hack the elements kind via the allocation site...
+  // Could also make it "allocation site or elements kind" and pass a smi?
   Node* receiver = jsgraph()->UndefinedConstant();
   node->InsertInput(zone(), 0, stub_code);
   node->InsertInput(zone(), 3, stub_arity);

@@ -546,13 +546,31 @@ Type ValueTypeParameterOf(const Operator* op) {
 }
 
 MapRef FastMapParameterOf(const Operator* op) {
-  if (op->opcode() == IrOpcode::kTransitionAndStoreElement) {
-    return OpParameter<TransitionAndStoreElementParameters>(op).fast_map();
-  } else if (op->opcode() == IrOpcode::kTransitionAndStoreNonNumberElement) {
-    return OpParameter<TransitionAndStoreNonNumberElementParameters>(op)
-        .fast_map();
-  }
-  UNREACHABLE();
+  CHECK_EQ(op->opcode(), IrOpcode::kTransitionAndStoreNonNumberElement);
+  return OpParameter<TransitionAndStoreNonNumberElementParameters>(op)
+      .fast_map();
+}
+
+MapRef PackedMapParameterOf(const Operator* op) {
+  CHECK_EQ(op->opcode(), IrOpcode::kTransitionAndStoreElement);
+  return OpParameter<TransitionAndStoreElementParameters>(op).packed_map();
+}
+
+MapRef HoleyMapParameterOf(const Operator* op) {
+  CHECK_EQ(op->opcode(), IrOpcode::kTransitionAndStoreElement);
+  return OpParameter<TransitionAndStoreElementParameters>(op).holey_map();
+}
+
+MapRef PackedDoubleMapParameterOf(const Operator* op) {
+  CHECK_EQ(op->opcode(), IrOpcode::kTransitionAndStoreElement);
+  return OpParameter<TransitionAndStoreElementParameters>(op)
+      .packed_double__map();
+}
+
+MapRef HoleyDoubleMapParameterOf(const Operator* op) {
+  CHECK_EQ(op->opcode(), IrOpcode::kTransitionAndStoreElement);
+  return OpParameter<TransitionAndStoreElementParameters>(op)
+      .holey_double_map();
 }
 
 std::ostream& operator<<(std::ostream& os, BigIntOperationHint hint) {

@@ -5992,8 +5992,10 @@ struct TransitionAndStoreArrayElementOp
     kSignedSmallElement,
   };
   Kind kind;
-  MaybeIndirectHandle<Map> fast_map;
-  MaybeIndirectHandle<Map> double_map;
+  MaybeIndirectHandle<Map> packed_map;
+  MaybeIndirectHandle<Map> holey_map;
+  MaybeIndirectHandle<Map> packed_double_map;
+  MaybeIndirectHandle<Map> holey_double_map;
 
   static constexpr OpEffects effects =
       OpEffects()
@@ -6017,13 +6019,16 @@ struct TransitionAndStoreArrayElementOp
 
   TransitionAndStoreArrayElementOp(V<JSArray> array, V<WordPtr> index,
                                    V<Any> value, Kind kind,
-                                   MaybeIndirectHandle<Map> fast_map,
-                                   MaybeIndirectHandle<Map> double_map)
+                                   MaybeIndirectHandle<Map> packed_map,
+                                   MaybeIndirectHandle<Map> holey_map,
+                                   MaybeIndirectHandle<Map> packed_double_map,
+                                   MaybeIndirectHandle<Map> holey_double_map)
       : Base(array, index, value),
         kind(kind),
-        fast_map(fast_map),
-        double_map(double_map) {}
-
+        packed_map(packed_map),
+        holey_map(holey_map),
+        packed_double_map(packed_double_map),
+        holey_double_map(holey_double_map) {}
 
   RegisterRepresentation value_representation() const {
     switch (kind) {
@@ -6045,11 +6050,16 @@ struct TransitionAndStoreArrayElementOp
   }
 
   bool operator==(const TransitionAndStoreArrayElementOp& other) const {
-    return kind == other.kind && fast_map.equals(other.fast_map) &&
-           double_map.equals(other.double_map);
+    return kind == other.kind && packed_map.equals(other.packed_map) &&
+           holey_map.equals(other.holey_map) &&
+           packed_double_map.equals(other.packed_double_map) &&
+           holey_double_map.equals(other.holey_double_map);
   }
 
-  auto options() const { return std::tuple{kind, fast_map, double_map}; }
+  auto options() const {
+    return std::tuple{kind, packed_map, holey_map, packed_double_map,
+                      holey_double_map};
+  }
 };
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(
