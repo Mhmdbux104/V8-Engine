@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c0953c_707d3cbe",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T23:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "680f74aa_1038c6b8",
+      "range": {
+        "startLine": 456,
+        "startChar": 51,
+        "endLine": 456,
+        "endChar": 64
+      },
+      "revId": "46738ebf8b7330290ebe3120b821b3d91922177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2ba625_a92346db",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T23:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c57a5f18_9e451db5",
+      "range": {
+        "startLine": 456,
+        "startChar": 29,
+        "endLine": 456,
+        "endChar": 41
+      },
+      "revId": "46738ebf8b7330290ebe3120b821b3d91922177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea34a133_59b9be86",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-03-04T23:31:27Z",
       "side": 1,
       "message": "If this `const T` is just `T`, I feel like the template system would deduce it to `const char` or whatever, then `const T higher` below would just be `T higher`, no?",
+      "range": {
+        "startLine": 457,
+        "startChar": 17,
+        "endLine": 457,
+        "endChar": 22
+      },
+      "revId": "46738ebf8b7330290ebe3120b821b3d91922177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4929385_742ed88e",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T23:52:24Z",
+      "side": 1,
+      "message": "yeah, makes sense.",
+      "parentUuid": "ea34a133_59b9be86",
       "range": {
         "startLine": 457,
         "startChar": 17,
