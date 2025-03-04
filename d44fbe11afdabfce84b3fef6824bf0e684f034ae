@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1e953c_2f18afb3",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-03-04T15:46:17Z",
+      "side": 1,
+      "message": "I\u0027m almost a bit sad you didn\u0027t go for nested ifs :P",
+      "range": {
+        "startLine": 1557,
+        "startChar": 4,
+        "endLine": 1557,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2fd8146_81c28000",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/d8/d8.cc",
+              "range": {
+                "startLine": 1557,
+                "startChar": 0,
+                "endLine": 1570,
+                "endChar": 0
+              },
+              "replacement": "  if (!module_resolution_data-\u003eSetPrototypeV2(realm, v8::Null(isolate))\n           .IsJust() ||\n      !module_resolution_data\n           -\u003eSet(realm, ModuleResolutionDataIndex::kResolver, resolver)\n           .IsJust() ||\n      !module_resolution_data\n           -\u003eSet(realm, ModuleResolutionDataIndex::kNamespaceOrSource,\n                 namespace_or_source)\n           .IsJust()) {\n"
+            },
+            {
+              "path": "src/d8/d8.cc",
+              "range": {
+                "startLine": 1572,
+                "startChar": 0,
+                "endLine": 1572,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "src/d8/d8.cc",
+              "range": {
+                "startLine": 1585,
+                "startChar": 0,
+                "endLine": 1587,
+                "endChar": 0
+              },
+              "replacement": "\n  if (!result_promise-\u003eThen(realm, callback_success, callback_failure)\n           .IsJust()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d44fbe11afdabfce84b3fef6824bf0e684f034ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
