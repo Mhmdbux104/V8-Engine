@@ -16,6 +16,29 @@
       "message": "Thanks everyone.\nThe new rules require a new LGTM after any (no matter how small) code changes.",
       "revId": "9ce8f8cfd80ad66715e12df9dc7096885228789d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc370d3_2cf7a20f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-04T22:50:09Z",
+      "side": 1,
+      "message": "I imagine this also needs to be just \"invalid opcode\", given Jakob\u0027s other comments.",
+      "range": {
+        "startLine": 2341,
+        "startChar": 46,
+        "endLine": 2341,
+        "endChar": 51
+      },
+      "revId": "9ce8f8cfd80ad66715e12df9dc7096885228789d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
