@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afb200e_0c6ea5e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-04T10:43:10Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "125843b2c54f28e127c7c60166786b382f2a2994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b776b3a_af55c8bf",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz_fuzzilli/fuzzilli/fuzzdir-1/corpus/program_3.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-04T10:43:10Z",
+      "side": 1,
+      "message": "We pseudo-randomly select 3 of these 6 input test cases here. I added some extra code to the 3 that get selected, to demonstrate the extra pringing and exception tracking (also applied pseudo-randomly here).",
+      "revId": "125843b2c54f28e127c7c60166786b382f2a2994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
