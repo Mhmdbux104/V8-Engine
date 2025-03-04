@@ -94,6 +94,30 @@
       },
       "revId": "dca830faffa141729181c6831c953bce5c41180c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fdd8745_5426a9e7",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-04T07:40:57Z",
+      "side": 0,
+      "message": "Sorry for the confusion, I mistakenly thought this is about the v8::Object version of this API which is named similar and support v8::Value _and_ void*. The API there is old and embedders could rely on the fact that an uninitialized field returns undefined. \n\nIIUC for v8::Context the API always returns `void*`, right? In that case the change can work.",
+      "parentUuid": "146f0674_75aceb94",
+      "range": {
+        "startLine": 592,
+        "startChar": 16,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "dca830faffa141729181c6831c953bce5c41180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
