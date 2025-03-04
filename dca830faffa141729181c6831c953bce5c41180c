@@ -166,6 +166,30 @@
       },
       "revId": "dca830faffa141729181c6831c953bce5c41180c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36616c2d_e55ff8f2",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1296743
+      },
+      "writtenOn": "2025-03-04T18:50:17Z",
+      "side": 0,
+      "message": "I don\u0027t think you could deprecate the APIs that take/return a v8::Value/v8::Data, as those are used.  You could do one of:\n\n* Update the GetAlignedPointerFrom(Internal/Embedder)Field APIs to handle the slot being undefined, and return nullptr in that case -- I don\u0027t think anyone is ever going to SetAlignedPointer with the undefined object\u0027s address.\n* Introduce new APIs with the new behavior, deprecate old APIs, switch users over.  This seems like a lot of churn when it seems like no one is really relying on these APIs returning undefined anyway.\n* Do what\u0027s in this CL right now.",
+      "parentUuid": "7c86d83f_d008f6e9",
+      "range": {
+        "startLine": 592,
+        "startChar": 16,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "dca830faffa141729181c6831c953bce5c41180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
