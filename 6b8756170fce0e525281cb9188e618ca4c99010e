@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa93f272_7bdada9f",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T23:12:18Z",
+      "side": 1,
+      "message": "Based on our discussion, I passed a vector here. But I de-templized `HexToUint8` as you sugegsted.",
+      "parentUuid": "a66c8435_5e9f99d4",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 39
+      },
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9709d805_af3ad2c2",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-03-04T00:41:06Z",
       "side": 1,
       "message": "You shouldn\u0027t be `Throw`ing any value here AFAICT, since `HexToUint8` already throws.\n\n`ro_roots.exception()` is a special hole value to be returned to signal an exception is being thrown. This code is actually throwing the hole value as the exception to user code JS.",
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30acfbe5_3c2f9ffb",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T23:12:18Z",
+      "side": 1,
+      "message": "Sure, removed",
+      "parentUuid": "9709d805_af3ad2c2",
       "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9f69b4_1254885c",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T23:12:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88e42bca_e3cea5c2",
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fb065d4_4554f00c",
@@ -88,6 +148,24 @@
       "writtenOn": "2025-03-04T00:41:06Z",
       "side": 1,
       "message": "`input_length` can be refactored out above the 1-byte/2-byte checks and get the length from the string directly. No need to first make a vector from the flat contents.",
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a21922_1e3c4fde",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T23:12:18Z",
+      "side": 1,
+      "message": "Based on our discussion, I think we can keep them here.",
+      "parentUuid": "7fb065d4_4554f00c",
       "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7a5137_57472395",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T23:12:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbea6f6b_a92fc42f",
+      "range": {
+        "startLine": 793,
+        "startChar": 31,
+        "endLine": 793,
+        "endChar": 39
+      },
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a5d195_f54e771e",
@@ -128,6 +230,30 @@
       "writtenOn": "2025-03-04T00:41:06Z",
       "side": 1,
       "message": "```suggestion\n    var twoByteString \u003d createExternalizableTwoByteString(\u0027666f6f626172\u0027);\n```",
+      "range": {
+        "startLine": 8,
+        "startChar": 24,
+        "endLine": 8,
+        "endChar": 50
+      },
+      "revId": "6b8756170fce0e525281cb9188e618ca4c99010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7060415_f7187732",
+        "filename": "test/mjsunit/harmony/base64-from-hex-with-two-byte-strings.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-04T23:12:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a5d195_f54e771e",
       "range": {
         "startLine": 8,
         "startChar": 24,
