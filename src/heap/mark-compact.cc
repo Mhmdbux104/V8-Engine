@@ -2528,6 +2528,10 @@ void MarkCompactCollector::MarkLiveObjects() {
     RetainMaps();
   }
 
+  if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap())) {
+    cpp_heap->MarkStrongCrossThreadRoots();
+  }
+
   if (v8_flags.parallel_marking && UseBackgroundThreadsInCycle()) {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_FULL_CLOSURE_PARALLEL);
     parallel_marking_ = true;
