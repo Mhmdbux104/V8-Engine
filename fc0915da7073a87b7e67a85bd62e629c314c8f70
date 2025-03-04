@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "fc0915da7073a87b7e67a85bd62e629c314c8f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6c6720_a1d3c446",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-04T17:10:47Z",
+      "side": 1,
+      "message": "This could move into `CppHeap::EnterFinalPause()` somewhere in cppgcs mark roots?",
+      "range": {
+        "startLine": 2535,
+        "startChar": 14,
+        "endLine": 2535,
+        "endChar": 40
+      },
+      "revId": "fc0915da7073a87b7e67a85bd62e629c314c8f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
