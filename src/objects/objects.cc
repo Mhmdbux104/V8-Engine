@@ -44,6 +44,7 @@
 #include "src/heap/read-only-heap.h"
 #include "src/ic/ic.h"
 #include "src/init/bootstrapper.h"
+#include "src/inspector/v8-inspector-impl.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/logging/runtime-call-stats-scope.h"
@@ -4418,8 +4419,8 @@ void Script::TraceScriptRundown() {
   auto value = v8::tracing::TracedValue::Create();
   value->SetInteger("scriptId", this->id());
   value->SetInteger("executionContextId", contextId);
-  value->SetString("isolate",
-                   std::to_string(reinterpret_cast<size_t>(isolate)));
+  v8_inspector::V8Inspector* inspector = isolate->inspector();
+  value->SetUnsignedInteger("isolate", inspector->isolateId());
   value->SetBoolean("isModule", this->origin_options().IsModule());
   value->SetBoolean("hasSourceUrl", this->HasSourceURLComment());
   if (this->HasValidSource()) {
