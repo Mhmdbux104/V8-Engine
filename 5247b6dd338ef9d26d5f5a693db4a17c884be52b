@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7bfcf943_4febf295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-05T16:33:44Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "5247b6dd338ef9d26d5f5a693db4a17c884be52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1f2f3879_5421875d",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 1
@@ -76,6 +93,29 @@
         "startChar": 0,
         "endLine": 3848,
         "endChar": 0
+      },
+      "revId": "5247b6dd338ef9d26d5f5a693db4a17c884be52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe6e3b1_29fabadc",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-05T16:33:44Z",
+      "side": 1,
+      "message": "nit: `checks` (to keep with the grammar of the sentence)",
+      "range": {
+        "startLine": 2333,
+        "startChar": 9,
+        "endLine": 2333,
+        "endChar": 14
       },
       "revId": "5247b6dd338ef9d26d5f5a693db4a17c884be52b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
