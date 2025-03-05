@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dfcb05_eeae0cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-05T11:46:09Z",
+      "side": 1,
+      "message": "Thanks for the review! As discussed offline, I\u0027ll land it as-is.",
+      "revId": "429aaa933d279653e0e7e35cac0e9935a0385271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56dedb97_bba120b4",
@@ -48,6 +65,24 @@
       "writtenOn": "2025-03-05T11:22:10Z",
       "side": 1,
       "message": "The second branch is equivalent to the first one in the CSS build (minus some slow DCHECK that comes with explicit handle dereference that you probably don\u0027t care about). For documentation purposes, maybe even the following, instead of the constructor:\n```\n  auto x \u003d DirectHandle\u003cString\u003e::New(*args.at\u003cString\u003e(0), isolate);\n  auto y \u003d DirectHandle\u003cString\u003e::New(*args.at\u003cString\u003e(1), isolate);\n```\nI suppose you still want to mention CSS in the comment, but I think it\u0027s not necessary to use an `#ifdef` here, unless you want to stress the point.\n\nI\u0027m leaving it up to you, it\u0027s good in all cases.",
+      "revId": "429aaa933d279653e0e7e35cac0e9935a0385271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a6b67a_1fe10b64",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-05T11:46:09Z",
+      "side": 1,
+      "message": "Thanks for pointing that out; I wasn\u0027t aware that the `Handle(Tagged, Isolate*)` constructor will compile to a no-op with CSS.\nThat said, I\u0027m still inclined to leave it as is, just to make it super obvious that once CSS is enabled for good, we can simply drop the more verbose version here and go back to a simple `x \u003d args.at\u003cString\u003e(0)`.",
+      "parentUuid": "56dedb97_bba120b4",
       "revId": "429aaa933d279653e0e7e35cac0e9935a0385271",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
