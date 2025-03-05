@@ -1891,7 +1891,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // particular, the embedded blob requires builtin InstructionStream object
   // layout and the builtins constants table to remain unchanged from
   // build-time.
-  size_t HashIsolateForEmbeddedBlob();
+  size_t HashIsolateForEmbeddedBlob(bool switch4ISX = false);
 
   static const uint8_t* CurrentEmbeddedBlobCode();
   static uint32_t CurrentEmbeddedBlobCodeSize();
