@@ -187,6 +187,7 @@ class V8_EXPORT_PRIVATE MarkerBase {
   void AdvanceMarkingOnAllocation();
 
   void HandleNotFullyConstructedObjects();
+  void MarkStrongCrossThreadRoots();
 
   HeapBase& heap_;
   MarkingConfig config_ = MarkingConfig::Default();
