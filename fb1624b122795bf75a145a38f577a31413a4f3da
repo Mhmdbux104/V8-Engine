@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2019c209_24d688dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-05T17:54:20Z",
+      "side": 1,
+      "message": "This is a fix to https://crrev.com/c/6298363 that broke the mac-rel build.",
+      "revId": "fb1624b122795bf75a145a38f577a31413a4f3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
