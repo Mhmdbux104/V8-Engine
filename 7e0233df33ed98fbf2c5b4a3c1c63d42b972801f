@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4d9861_5dbf0d9d",
+        "filename": "include/v8-message.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-03-05T14:37:34Z",
+      "side": 1,
+      "message": "nit: maybe add \"filter\" to the callback name ?\n`PrintCurrentStackTraceCallback` \u003d\u003e `PrintCurrentStackTraceFilterCallback`",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 195,
+        "endChar": 36
+      },
+      "revId": "7e0233df33ed98fbf2c5b4a3c1c63d42b972801f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f41cfa35_68abcd3e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5284,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-03-05T14:37:34Z",
+      "side": 1,
+      "message": "nit: you could use multi-line string literals herem, see [1]\n\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-api.cc;l\u003d474?q\u003dtest%2Fcctest%2Ftest-api.cc%20-path:(%5E%7C%2F)gen%20-path:third_party%2F.*%2Fthird_party",
+      "range": {
+        "startLine": 5279,
+        "startChar": 0,
+        "endLine": 5284,
+        "endChar": 11
+      },
+      "revId": "7e0233df33ed98fbf2c5b4a3c1c63d42b972801f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
