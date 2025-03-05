@@ -33,6 +33,24 @@
       "message": "Caveat: `data` is being stored on the FunctionTemplate, so we\u0027ll crash if this is not the first invocation of `GetFunction()` for this template. Do we need an explicit CHECK for that case, so that we crash in a clear way?",
       "revId": "b704d3295d8cd8b1c8bcbc5b0a253aec1257d478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cdf68e0_bf53adb4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7435,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-05T13:58:09Z",
+      "side": 1,
+      "message": "We do but I think it\u0027s a little bit more complicated. I created a CL with all \"data\" related Api changes, let\u0027s proceed there: https://crrev.com/c/6328300",
+      "parentUuid": "a29bb890_07bbbfb5",
+      "revId": "b704d3295d8cd8b1c8bcbc5b0a253aec1257d478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
