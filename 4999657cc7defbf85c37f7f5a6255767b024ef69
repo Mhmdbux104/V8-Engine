@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "4999657cc7defbf85c37f7f5a6255767b024ef69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eebeaaaf_d4853035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-05T14:28:45Z",
+      "side": 1,
+      "message": "lgtm with comment. nice! ))",
+      "revId": "4999657cc7defbf85c37f7f5a6255767b024ef69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6712fbfd_abda5cd3",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3017,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-05T14:28:45Z",
+      "side": 1,
+      "message": "For strings longer than 4 it might still be cheaper to handle the last 1..3 chars by repeating the procedure for \n```\n  PackedT packed \u003d *reinterpret_cast\u003cconst PackedT*\u003e(chars + length - stride);\n```\nalthough we should be careful with unaligned reads here.\nBTW, we pad on-heap strings with zeros so we should be fine reading a bit of OOB.",
+      "revId": "4999657cc7defbf85c37f7f5a6255767b024ef69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
