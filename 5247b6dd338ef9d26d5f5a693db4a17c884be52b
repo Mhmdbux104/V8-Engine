@@ -20,6 +20,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1f2f3879_5421875d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3497,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-05T16:20:58Z",
+      "side": 1,
+      "message": "I just noticed that I can factor this out of the if/else now that both calls have the same prototype, I\u0027ll do that in the next patch set.",
+      "range": {
+        "startLine": 3494,
+        "startChar": 0,
+        "endLine": 3497,
+        "endChar": 0
+      },
+      "revId": "5247b6dd338ef9d26d5f5a693db4a17c884be52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4e3074da_a7b78cbe",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 1
