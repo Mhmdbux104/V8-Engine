@@ -16,6 +16,23 @@
       "message": "Hi Olivier,\n\nStatus Update:\n\nI rebuilt with DCHECKs enabled by setting: `v8_enable_debugging_features \u003d true`\n\nThis revealed a DCHECK error while running `mksnapshot` at: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/js-dispatch-table-inl.h;l\u003d24\n\n```\n./mksnapshot --turbo_instruction_scheduling --stress-turbo-late-spilling --target_os\u003daix --target_arch\u003dppc64 --embedded_src gen/embedded.S --predictable --no-use-ic --embedded_variant Default --random-seed 314159265 --startup_blob snapshot_blob.bin --native-code-counters --concurrent-builtin-generation --concurrent-turbofan-max-threads\u003d0 --verify-heap\n\n# Fatal error in ../../src/sandbox/js-dispatch-table-inl.h, line 24\n# Debug check failed: (object \u003c\u003c kObjectPointerShift) \u003e\u003e kObjectPointerShift \u003d\u003d object (557137616 vs. 720575940936416976).\n```\n\nIn the DCHECK above looks like kObjectPointerShift is set to 16  and purpose of the check is to ensure the top 16 bits (2 bytes) are empty.\nFrom what I understand mmap will give you back an address in 0x0A.... segment on AIX\n\n0x0A00000000000000 - 0x0AFFFFFFFFFFFFFFF\n\nSo there will be something set in the upper bits there leading to garbage results once the bits get shuffled around.\n\nI did some additional investigation and its looks like golang ran into a similar problem on AIX and uses offsets\n\nhttps://github.com/golang/go/blob/28d7eec3a23c04fb74863d032d499b76c3c3d4c3/src/runtime/malloc.go#L300-L304\n\nPerhaps we can do something similar with address object here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/js-dispatch-table-inl.h;l\u003d27",
       "revId": "241e5316581cbe724727246a1a1e3818e02a6ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3e80e2_d99f9761",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-03-05T04:04:31Z",
+      "side": 1,
+      "message": "FYI\nI\u0027ve opened a new CL that that fixes the mksnapshot crash:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6320599",
+      "revId": "241e5316581cbe724727246a1a1e3818e02a6ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
