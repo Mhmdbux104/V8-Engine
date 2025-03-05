@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "387cd1cb_eef8e65b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-05T02:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "499e5fc9_3c9da310",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "9fbe0c4466802d6337a9aea9e1bdcdf07cd03780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6b82c20e_0fbfc847",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-04T09:50:38Z",
       "side": 1,
       "message": "I\u0027m not convinced that being able to write this DCHECK in this way justifies the complexity of the rest of this CL. How about defining a standalone function `IsSpecialSimd128Register(int register_index)` in `register-riscv.h`? As long as it\u0027s only used for a DCHECK it isn\u0027t even performance sensitive, so you don\u0027t need to bother with precomputed masks, it could simply be implemented as `return index \u003d\u003d 0 || index \u003d\u003d 8 || index \u003d\u003d 23 || index \u003d\u003d 24` (or you can macro-generate something similar if you prefer).",
+      "range": {
+        "startLine": 1516,
+        "startChar": 13,
+        "endLine": 1517,
+        "endChar": 49
+      },
+      "revId": "9fbe0c4466802d6337a9aea9e1bdcdf07cd03780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90a378d_b50d4295",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-05T02:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c242fedd_0659c0fd",
       "range": {
         "startLine": 1516,
         "startChar": 13,
