@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax
+// Flags: --expose-gc
 
 let {session, contextGroup, Protocol} = InspectorTest.start(
     'Checks if we keep alive breakpoint information for top-level functions when calling getPossibleBreakpoints.');
@@ -10,11 +10,11 @@ let {session, contextGroup, Protocol} = InspectorTest.start(
 session.setupScriptMap();
 var executionContextId;
 
+// We need to invoke GC asynchronously so that it doesn't need to scan the
+// stack. Otherwise, the objects may not be reclaimed because of conservative
+// stack scanning and the test may not work as intended.
 const callGarbageCollector = `
-  %CollectGarbage("");
-  %CollectGarbage("");
-  %CollectGarbage("");
-  %CollectGarbage("");
+  gc({ type: 'major', execution: 'async' });
 `;
 
 const moduleFunction =
