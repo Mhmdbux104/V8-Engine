@@ -16,6 +16,24 @@
       "message": "Hi Nikolaos,\n\nCurrent implementation is causing many link errors with gcc, here is a sample to reproduce:\n```\n#include \u003ciostream\u003e\n#include \u003cinitializer_list\u003e\n\ntemplate \u003csize_t n, int start, int... I\u003e\nconstexpr std::initializer_list\u003cint\u003e make_int_list_impl(\n    std::integer_sequence\u003cint, I...\u003e s) {\n  constexpr auto lambda \u003d [] {\n    static constexpr std::initializer_list\u003cint\u003e result{(start + I)...};\n    return std::integral_constant\u003cconst std::initializer_list\u003cint\u003e*, \u0026result\u003e{};\n  };\n  return *decltype(lambda())::value;\n}\n\nint main(){\n  auto a \u003d make_int_list_impl\u003c7, 0\u003e(std::make_integer_sequence\u003cint, 7\u003e());\n\n return 0;\n}\n```\n\nWhich says:\n```\nundefined reference to `reference temporary #0 for make_int_list_impl\u003c7ul, 0, 0, 1, 2, 3, 4, 5, 6\u003e(std::integer_sequence\u003cint, 0, 1, 2, 3, 4, 5, 6\u003e)::{lambda()#1}::operator()() const::result\u0027\n```\n\nNot sure if this is hitting undefined behavior or clang is more forgiving but removing the lambda solves it.",
       "revId": "5ddaee5f539f30928fad48b20be8a1cb3357db24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77957d6b_c732a91c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-05T18:30:46Z",
+      "side": 1,
+      "message": "The reason I had the overly complicated version is that the simpler one did not work when I tried it. Not sure what made the trick here, it could be that now everything is a template parameter and, when I first tried it, it wasn\u0027t.\n\nIn any case, thanks Milad!",
+      "parentUuid": "f398b87b_cf1f57f0",
+      "revId": "5ddaee5f539f30928fad48b20be8a1cb3357db24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
