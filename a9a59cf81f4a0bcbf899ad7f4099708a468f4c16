@@ -22,6 +22,30 @@
       },
       "revId": "a9a59cf81f4a0bcbf899ad7f4099708a468f4c16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f11615_bd32908c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5383,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-05T17:56:57Z",
+      "side": 1,
+      "message": "Yes, because it needs to survive until line 5413, after the stackless GC.",
+      "parentUuid": "e53a234d_78d0b9a4",
+      "range": {
+        "startLine": 5383,
+        "startChar": 2,
+        "endLine": 5383,
+        "endChar": 16
+      },
+      "revId": "a9a59cf81f4a0bcbf899ad7f4099708a468f4c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
