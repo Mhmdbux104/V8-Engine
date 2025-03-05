@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2503a4_d5de5ed7",
+        "filename": "BUILD.gn",
+        "patchSetId": 42
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-05T07:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d2c3821_497f3366",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "213941e1_a017dd7c",
@@ -65,6 +83,30 @@
       "writtenOn": "2025-02-25T12:16:22Z",
       "side": 1,
       "message": "I think it\u0027s safer to call `CpuFeatures::SupportedFeatures()` here.",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 53
+      },
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ae87ae_bfdf2d6e",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-05T07:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "213941e1_a017dd7c",
       "range": {
         "startLine": 24,
         "startChar": 20,
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7287131e_7e352e85",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-05T07:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "182f9ffe_6a81fa58",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a9448af_d5c8cc46",
@@ -105,6 +165,24 @@
       "writtenOn": "2025-02-25T12:16:22Z",
       "side": 1,
       "message": "I don\u0027t think we need this field. It\u0027ll be always set to true by the time destructor is called.",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c634f549_23ca7830",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-05T07:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a9448af_d5c8cc46",
       "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "522d75ae_0d6694a5",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-05T07:43:47Z",
+      "side": 1,
+      "message": "Disabled concurrent mksnapshot in `Build.gn`.",
+      "parentUuid": "cdc3173b_f1f681f6",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f282890_900e538c",
@@ -143,6 +239,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11d0e15_55b3d61d",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-05T07:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f282890_900e538c",
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec8a7118_7eba33eb",
@@ -156,6 +270,30 @@
       "writtenOn": "2025-02-25T12:16:22Z",
       "side": 1,
       "message": "It would be nice to keep put this logic in one place. Please consider using `std::optional\u003cBuiltin\u003e Builtins::GetISXVariant(Builtin)` or something like that.",
+      "range": {
+        "startLine": 301,
+        "startChar": 62,
+        "endLine": 301,
+        "endChar": 66
+      },
+      "revId": "81a4305e6d45749b607aa973bb13420a24e5b6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68c1ec3_97990c31",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-05T07:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec8a7118_7eba33eb",
       "range": {
         "startLine": 301,
         "startChar": 62,

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a3f922_e67d3696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-05T07:43:47Z",
+      "side": 1,
+      "message": "Hi Igor,\n\nI tried to swap the `general` and `ISX` builtin object\u0027s id, but it seems violate some `serialization` cctest, the details are in other comments, PTAL, thank!",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99c972c_a9edf348",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-05T07:43:47Z",
+      "side": 1,
+      "message": "We will swap `ISX` and `general` builtin in `PostProcessCode` if ISX is enabled, so in the hash calculation, we have to swap it again to make the hash same, and the swap should only happen when we initialize v8 with a existed snapshot blob, if we create blob(like `mksnapshot` or some `serialized` cctest), we shouldn\u0027t switch them.\n\nlike `out/opt.release/cctest test-serialize/StartupSerializerOnce --random-seed\u003d2040113048 --nohard-abort --testing-d8-test-runner`.",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d5053c_143f1bec",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-05T07:43:47Z",
+      "side": 1,
+      "message": "In this code snippet, we planed to swap the `ISX` and `general` builtins, but for some test, like: `out/opt.release/cctest test-serialize/BreakPointAccessorContextSnapshot --random-seed\u003d2040113048 --nohard-abort --testing-d8-test-runner --turbo-stress-instruction-scheduling`:\n1. it first create an isolate at [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-serialize.cc;l\u003d6499?q\u003dBreakPointAccessorContextSnapshot).\n2. then it will use this isolate to create a snapshot blob at [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-serialize.cc;l\u003d6520?q\u003dBreakPointAccessorContextSnapshot).\n3. then it use this blob to create another isolate again at [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-serialize.cc;l\u003d6529?q\u003dBreakPointAccessorContextSnapshot).\n\nTherefore, at step 3, it will swap the `ISX` and `general` builtin again, to avoid this swap, I have to use `previous_kind` variable, but I understand it\u0027s not an elegant solution, is there any suggestions for this?\n\nDue to change of builtin object\u0027s id, there are still some `serialization` cctest failed, I guess we could store two hashes in this embeded blob:\n1. One store the hash for `..., Builtin::A, Builtin::A_ISX, ...`.\n2. Another one store the hash for `..., Builtin::A_ISX, Builtin::A_ISX,...`\n\nWith this approach, I gusees we could just set the `ISX` for general builtin without the additional logic to handle the order when we calculating hash, and pass the failed tests, WDYT?",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

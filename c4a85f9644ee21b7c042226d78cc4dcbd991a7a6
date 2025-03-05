@@ -68,6 +68,24 @@
       "message": "We dispatch to ISX builtin at here.",
       "revId": "c4a85f9644ee21b7c042226d78cc4dcbd991a7a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03410413_baa280d9",
+        "filename": "src/snapshot/embedded/embedded-data-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-05T07:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15d2e457_0da0bc59",
+      "revId": "c4a85f9644ee21b7c042226d78cc4dcbd991a7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
