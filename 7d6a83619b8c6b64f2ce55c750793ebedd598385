@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c96440e_e7b730bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2025-03-05T11:24:07Z",
+      "side": 1,
+      "message": "The patch demostrates ~1% boost by Octane for the build with enabled pointer compression\n\n                |   base   |   fixed  |    %%\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nrichards        |  4502.5  |  4778.0  |  106.12\ndeltablue       |  7085.2  |  7487.1  |  105.67\ncrypto          |  6100.0  |  6151.4  |  100.84\nearleyboyer     |  6618.8  |  6634.3  |  100.23\nnavierstokes    |  7948.8  |  7924.9  |   99.70\npdfjs           |  5897.7  |  5897.7  |  100.00\nmandreel        |  6292.4  |  6214.3  |   98.76\ngameboy         | 13217.6  | 13200.7  |   99.87\nzlib            | 16365.1  | 16313.4  |   99.68\nbox2d           | 10522.6  | 10526.7  |  100.04\ntypescript      |  5342.6  |  5397.2  |  101.02\nregexp          |   980.2  |   971.5  |   99.11\nraytrace        | 9809.8   | 10270.8  |  104.70\ncodeload        | 4822.6   | 4716.1   |   97.79\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nOctane          | 6446.9   |  6507.3  |  100.94",
+      "revId": "7d6a83619b8c6b64f2ce55c750793ebedd598385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
