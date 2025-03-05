@@ -16,6 +16,23 @@
       "message": "Jakob, PTAL, in case I\u0027ve broken anything in the test. Thanks!",
       "revId": "0635078dc2f4257ace3c4b071a3978381c932fdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed736aa_1ebb079d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-05T17:11:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0635078dc2f4257ace3c4b071a3978381c932fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
