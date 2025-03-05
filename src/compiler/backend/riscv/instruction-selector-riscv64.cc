@@ -1386,19 +1386,27 @@ bool CanUseOptimizedWord32Compare(InstructionSelectorT* selector,
 
 void VisitFullWord32Compare(InstructionSelectorT* selector, OpIndex node,
                             InstructionCode opcode, FlagsContinuationT* cont) {
-  RiscvOperandGeneratorT g(selector);
-  InstructionOperand leftOp = g.TempRegister();
-  InstructionOperand rightOp = g.TempRegister();
-
-  selector->Emit(kRiscvShl64, leftOp,
-                 g.UseRegister(selector->input_at(node, 0)),
-                 g.TempImmediate(32));
-  selector->Emit(kRiscvShl64, rightOp,
-                 g.UseRegister(selector->input_at(node, 1)),
-                 g.TempImmediate(32));
-
-  Instruction* instr = VisitCompare(selector, opcode, leftOp, rightOp, cont);
-  selector->UpdateSourcePosition(instr, node);
+  DCHECK_EQ(opcode, kRiscvCmp);
+  switch (cont->condition()) {
+    case kEqual:
+    case kNotEqual:
+    case kSignedLessThan:
+    case kSignedLessThanOrEqual:
+    case kSignedGreaterThanOrEqual:
+    case kSignedGreaterThan:
+    case kUnsignedLessThan:
+    case kUnsignedLessThanOrEqual:
+    case kUnsignedGreaterThanOrEqual:
+    case kUnsignedGreaterThan: {
+      RiscvOperandGeneratorT g(selector);
+      Instruction* instr = VisitCompare(
+          selector, kRiscvCmp32, g.UseRegister(selector->input_at(node, 0)),
+          g.UseRegisterOrImmediateZero(selector->input_at(node, 1)), cont);
+      selector->UpdateSourcePosition(instr, node);
+    } break;
+    default:
+      UNREACHABLE();
+  }
 }
 
 void VisitOptimizedWord32Compare(InstructionSelectorT* selector, OpIndex node,
