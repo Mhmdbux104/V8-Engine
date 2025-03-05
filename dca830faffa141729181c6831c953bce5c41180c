@@ -190,6 +190,30 @@
       },
       "revId": "dca830faffa141729181c6831c953bce5c41180c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deda5e33_2860196d",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-05T11:32:19Z",
+      "side": 0,
+      "message": "1) Right! Another option would be to let embedder initialize the `void*` embedder fields explicitly with `nullptr` to avoid the overhead of handling the \"undefined\" state.\n\n2) That\u0027s what I had in mind. If `v8::Value/Data` versions are not used that often it should be relatively easy to switch them over to `void*` versions or `Get/SetPrivate` Apis. I think this is a cleanup worth considering.\n\n3) The obvious drawback of this approach is that embedders would not be enforced to revisit their code to align with this change. As a result there might be surprises which we don\u0027t want to deal with.",
+      "parentUuid": "36616c2d_e55ff8f2",
+      "range": {
+        "startLine": 592,
+        "startChar": 16,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "dca830faffa141729181c6831c953bce5c41180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
