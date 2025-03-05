@@ -4093,16 +4093,20 @@ class RepresentationSelector {
         } else if (value_type.Is(Type::Number())) {
           ProcessInput<T>(node, 2, UseInfo::TruncatingFloat64());  // value
           if (lower<T>()) {
-            MapRef double_map = DoubleMapParameterOf(node->op());
-            ChangeOp(node,
-                     simplified()->TransitionAndStoreNumberElement(double_map));
+            // FIXME: make sure tests hit this code path
+            MapRef packed_double_map = PackedDoubleMapParameterOf(node->op());
+            MapRef holey_double_map = HoleyDoubleMapParameterOf(node->op());
+            ChangeOp(node, simplified()->TransitionAndStoreNumberElement(
+                               packed_double_map, holey_double_map));
           }
         } else if (value_type.Is(Type::NonNumber())) {
           ProcessInput<T>(node, 2, UseInfo::AnyTagged());  // value
           if (lower<T>()) {
-            MapRef fast_map = FastMapParameterOf(node->op());
+            // FIXME: make sure tests hit this code path
+            MapRef packed_map = PackedMapParameterOf(node->op());
+            MapRef holey_map = HoleyMapParameterOf(node->op());
             ChangeOp(node, simplified()->TransitionAndStoreNonNumberElement(
-                               fast_map, value_type));
+                               packed_map, holey_map, value_type));
           }
         } else {
           ProcessInput<T>(node, 2, UseInfo::AnyTagged());  // value

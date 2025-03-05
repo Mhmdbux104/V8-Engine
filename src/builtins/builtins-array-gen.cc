@@ -1614,17 +1614,22 @@ void ArrayBuiltinsAssembler::TailCallArrayConstructorStub(
 void ArrayBuiltinsAssembler::CreateArrayDispatchNoArgument(
     TNode<Context> context, TNode<JSFunction> target, TNode<Int32T> argc,
     AllocationSiteOverrideMode mode,
-    std::optional<TNode<AllocationSite>> allocation_site) {
+    std::optional<TNode<Object>> allocation_site_or_elements_kind) {
   if (mode == DISABLE_ALLOCATION_SITES) {
     Callable callable = CodeFactory::ArrayNoArgumentConstructor(
         isolate(), GetInitialFastElementsKind(), mode);
 
     TailCallArrayConstructorStub(callable, context, target, UndefinedConstant(),
                                  argc);
+  } else if (mode == FORCE_ELEMENTS_KIND) {
+    // This code path doesn't occur in practice.
+    Unreachable();
   } else {
     DCHECK_EQ(mode, DONT_OVERRIDE);
-    DCHECK(allocation_site);
-    TNode<Int32T> elements_kind = LoadElementsKind(*allocation_site);
+    DCHECK(allocation_site_or_elements_kind);
+    TNode<AllocationSite> allocation_site =
+        CAST(*allocation_site_or_elements_kind);
+    TNode<Int32T> elements_kind = LoadElementsKind(allocation_site);
 
     // TODO(ishell): Compute the builtin index dynamically instead of
     // iterating over all expected elements kinds.
@@ -1638,7 +1643,7 @@ void ArrayBuiltinsAssembler::CreateArrayDispatchNoArgument(
       Callable callable =
           CodeFactory::ArrayNoArgumentConstructor(isolate(), kind, mode);
 
-      TailCallArrayConstructorStub(callable, context, target, *allocation_site,
+      TailCallArrayConstructorStub(callable, context, target, allocation_site,
                                    argc);
 
       BIND(&next);
@@ -1649,10 +1654,11 @@ void ArrayBuiltinsAssembler::CreateArrayDispatchNoArgument(
   }
 }
 
+// FIXME: don't force holey
 void ArrayBuiltinsAssembler::CreateArrayDispatchSingleArgument(
     TNode<Context> context, TNode<JSFunction> target, TNode<Int32T> argc,
     AllocationSiteOverrideMode mode,
-    std::optional<TNode<AllocationSite>> allocation_site) {
+    std::optional<TNode<Object>> allocation_site_or_elements_kind) {
   if (mode == DISABLE_ALLOCATION_SITES) {
     ElementsKind initial = GetInitialFastElementsKind();
     ElementsKind holey_initial = GetHoleyElementsKind(initial);
@@ -1661,10 +1667,32 @@ void ArrayBuiltinsAssembler::CreateArrayDispatchSingleArgument(
 
     TailCallArrayConstructorStub(callable, context, target, UndefinedConstant(),
                                  argc);
+  } else if (mode == FORCE_ELEMENTS_KIND) {  // FIXME: make sure no dictionary
+    // TODO(ishell): Compute the builtin index dynamically instead of
+    // iterating over all expected elements kinds.
+    TNode<Smi> elements_kind = CAST(*allocation_site_or_elements_kind);
+    int last_index =
+        GetSequenceIndexFromFastElementsKind(TERMINAL_FAST_ELEMENTS_KIND);
+    for (int i = 0; i <= last_index; ++i) {
+      Label next(this);
+      ElementsKind kind = GetFastElementsKindFromSequenceIndex(i);
+      GotoIfNot(SmiEqual(elements_kind, SmiConstant(kind)), &next);
+
+      Callable callable =
+          CodeFactory::ArraySingleArgumentConstructor(isolate(), kind, mode);
+
+      TailCallArrayConstructorStub(callable, context, target,
+                                   UndefinedConstant(), argc);
+
+      BIND(&next);
+    }
+    Abort(AbortReason::kUnexpectedElementsKindInArrayConstructor);
   } else {
     DCHECK_EQ(mode, DONT_OVERRIDE);
-    DCHECK(allocation_site);
-    TNode<Smi> transition_info = LoadTransitionInfo(*allocation_site);
+    DCHECK(allocation_site_or_elements_kind);
+    TNode<AllocationSite> allocation_site =
+        CAST(*allocation_site_or_elements_kind);
+    TNode<Smi> transition_info = LoadTransitionInfo(allocation_site);
 
     // Least significant bit in fast array elements kind means holeyness.
     static_assert(PACKED_SMI_ELEMENTS == 0);
@@ -1687,7 +1715,7 @@ void ArrayBuiltinsAssembler::CreateArrayDispatchSingleArgument(
       // Make elements kind holey and update elements kind in the type info.
       var_elements_kind = Word32Or(var_elements_kind.value(), Int32Constant(1));
       StoreObjectFieldNoWriteBarrier(
-          *allocation_site, AllocationSite::kTransitionInfoOrBoilerplateOffset,
+          allocation_site, AllocationSite::kTransitionInfoOrBoilerplateOffset,
           SmiOr(transition_info, SmiConstant(fast_elements_kind_holey_mask)));
       Goto(&normal_sequence);
     }
@@ -1708,7 +1736,7 @@ void ArrayBuiltinsAssembler::CreateArrayDispatchSingleArgument(
       Callable callable =
           CodeFactory::ArraySingleArgumentConstructor(isolate(), kind, mode);
 
-      TailCallArrayConstructorStub(callable, context, target, *allocation_site,
+      TailCallArrayConstructorStub(callable, context, target, allocation_site,
                                    argc);
 
       BIND(&next);
@@ -1722,18 +1750,19 @@ void ArrayBuiltinsAssembler::CreateArrayDispatchSingleArgument(
 void ArrayBuiltinsAssembler::GenerateDispatchToArrayStub(
     TNode<Context> context, TNode<JSFunction> target, TNode<Int32T> argc,
     AllocationSiteOverrideMode mode,
-    std::optional<TNode<AllocationSite>> allocation_site) {
+    std::optional<TNode<Object>> allocation_site_or_elements_kind) {
   CodeStubArguments args(this, argc);
   Label check_one_case(this), fallthrough(this);
   GotoIfNot(IntPtrEqual(args.GetLengthWithoutReceiver(), IntPtrConstant(0)),
             &check_one_case);
-  CreateArrayDispatchNoArgument(context, target, argc, mode, allocation_site);
+  CreateArrayDispatchNoArgument(context, target, argc, mode,
+                                allocation_site_or_elements_kind);
 
   BIND(&check_one_case);
   GotoIfNot(IntPtrEqual(args.GetLengthWithoutReceiver(), IntPtrConstant(1)),
             &fallthrough);
   CreateArrayDispatchSingleArgument(context, target, argc, mode,
-                                    allocation_site);
+                                    allocation_site_or_elements_kind);
 
   BIND(&fallthrough);
 }
@@ -1742,16 +1771,21 @@ TF_BUILTIN(ArrayConstructorImpl, ArrayBuiltinsAssembler) {
   auto target = Parameter<JSFunction>(Descriptor::kTarget);
   auto new_target = Parameter<Object>(Descriptor::kNewTarget);
   auto argc = UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
-  auto maybe_allocation_site =
+  auto maybe_allocation_site_or_elements_kind =
       Parameter<HeapObject>(Descriptor::kAllocationSite);
 
   // Initial map for the builtin Array functions should be Map.
   CSA_DCHECK(this, IsMap(CAST(LoadObjectField(
                        target, JSFunction::kPrototypeOrInitialMapOffset))));
 
-  // We should either have undefined or a valid AllocationSite
-  CSA_DCHECK(this, Word32Or(IsUndefined(maybe_allocation_site),
-                            IsAllocationSite(maybe_allocation_site)));
+  // We should either have undefined or a valid AllocationSite or a Smi elements
+  // kind.
+  CSA_DCHECK(
+      this,
+      Word32Or(
+          Word32Or(IsUndefined(maybe_allocation_site_or_elements_kind),
+                   IsAllocationSite(maybe_allocation_site_or_elements_kind)),
+          TaggedIsSmi(maybe_allocation_site_or_elements_kind)));
 
   // "Enter" the context of the Array function.
   TNode<Context> context =
@@ -1760,22 +1794,31 @@ TF_BUILTIN(ArrayConstructorImpl, ArrayBuiltinsAssembler) {
   Label runtime(this, Label::kDeferred);
   GotoIf(TaggedNotEqual(target, new_target), &runtime);
 
-  Label no_info(this);
-  // If the feedback vector is the undefined value call an array constructor
-  // that doesn't use AllocationSites.
-  GotoIf(IsUndefined(maybe_allocation_site), &no_info);
+  Label no_info(this), force_elements_kind(this);
+  GotoIf(TaggedIsSmi(maybe_allocation_site_or_elements_kind),
+         &force_elements_kind);
+  GotoIfNot(IsAllocationSite(maybe_allocation_site_or_elements_kind), &no_info);
 
   GenerateDispatchToArrayStub(context, target, argc, DONT_OVERRIDE,
-                              CAST(maybe_allocation_site));
+                              maybe_allocation_site_or_elements_kind);
   Goto(&runtime);
 
   BIND(&no_info);
   GenerateDispatchToArrayStub(context, target, argc, DISABLE_ALLOCATION_SITES);
   Goto(&runtime);
 
+  BIND(&force_elements_kind);
+  GenerateDispatchToArrayStub(context, target, argc, FORCE_ELEMENTS_KIND,
+                              maybe_allocation_site_or_elements_kind);
+  Goto(&runtime);
+
   BIND(&runtime);
+  // This branch doesn't support transmitting ElementKinds as a Smi.
+  CSA_DCHECK(
+      this, Word32Or(IsUndefined(maybe_allocation_site_or_elements_kind),
+                     IsAllocationSite(maybe_allocation_site_or_elements_kind)));
   GenerateArrayNArgumentsConstructor(context, target, new_target, argc,
-                                     maybe_allocation_site);
+                                     maybe_allocation_site_or_elements_kind);
 }
 
 void ArrayBuiltinsAssembler::GenerateConstructor(
