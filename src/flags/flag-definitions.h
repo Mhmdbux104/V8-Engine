@@ -2007,6 +2007,8 @@ DEFINE_INT(stress_sampling_allocation_profiler, 0,
 // Garbage collections flags.
 DEFINE_BOOL(lazy_new_space_shrinking, false,
             "Enables the lazy new space shrinking strategy")
+DEFINE_BOOL(allocation_rate_based_new_space_growing, true,
+            "Enables new space growing heuristic based on allocation rate.")
 DEFINE_SIZE_T(min_semi_space_size, 0,
               "min size of a semi-space (in MBytes), the new space consists of "
               "two semi-spaces")
