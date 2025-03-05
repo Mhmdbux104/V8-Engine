@@ -352,8 +352,7 @@ TEST_F(LogTest, LogCallbacks) {
     v8::Local<v8::ObjectTemplate> proto = obj->PrototypeTemplate();
     v8::Local<v8::Signature> signature = v8::Signature::New(isolate(), obj);
     proto->Set(NewString("method1"),
-               v8::FunctionTemplate::New(isolate(), ObjMethod1,
-                                         v8::Local<v8::Value>(), signature),
+               v8::FunctionTemplate::New(isolate(), ObjMethod1, signature),
                static_cast<v8::PropertyAttribute>(v8::DontDelete));
 
     logger.env()

@@ -572,7 +572,15 @@ class V8_EXPORT FunctionTemplate : public Template {
   /** Creates a function template.*/
   static Local<FunctionTemplate> New(
       Isolate* isolate, FunctionCallback callback = nullptr,
-      Local<Value> data = Local<Value>(),
+      Local<Signature> signature = Local<Signature>(), int length = 0,
+      ConstructorBehavior behavior = ConstructorBehavior::kAllow,
+      SideEffectType side_effect_type = SideEffectType::kHasSideEffect,
+      const CFunction* c_function = nullptr, uint16_t instance_type = 0,
+      uint16_t allowed_receiver_instance_type_range_start = 0,
+      uint16_t allowed_receiver_instance_type_range_end = 0);
+  V8_DEPRECATE_SOON("Use version without data parameter.")
+  static Local<FunctionTemplate> New(
+      Isolate* isolate, FunctionCallback callback, Local<Value> data,
       Local<Signature> signature = Local<Signature>(), int length = 0,
       ConstructorBehavior behavior = ConstructorBehavior::kAllow,
       SideEffectType side_effect_type = SideEffectType::kHasSideEffect,
@@ -583,7 +591,13 @@ class V8_EXPORT FunctionTemplate : public Template {
   /** Creates a function template for multiple overloaded fast API calls.*/
   static Local<FunctionTemplate> NewWithCFunctionOverloads(
       Isolate* isolate, FunctionCallback callback = nullptr,
-      Local<Value> data = Local<Value>(),
+      Local<Signature> signature = Local<Signature>(), int length = 0,
+      ConstructorBehavior behavior = ConstructorBehavior::kAllow,
+      SideEffectType side_effect_type = SideEffectType::kHasSideEffect,
+      const MemorySpan<const CFunction>& c_function_overloads = {});
+  V8_DEPRECATE_SOON("Use version without data parameter.")
+  static Local<FunctionTemplate> NewWithCFunctionOverloads(
+      Isolate* isolate, FunctionCallback callback, Local<Value> data,
       Local<Signature> signature = Local<Signature>(), int length = 0,
       ConstructorBehavior behavior = ConstructorBehavior::kAllow,
       SideEffectType side_effect_type = SideEffectType::kHasSideEffect,
@@ -594,13 +608,26 @@ class V8_EXPORT FunctionTemplate : public Template {
    */
   static Local<FunctionTemplate> NewWithCache(
       Isolate* isolate, FunctionCallback callback,
-      Local<Private> cache_property, Local<Value> data = Local<Value>(),
+      Local<Private> cache_property,
+      Local<Signature> signature = Local<Signature>(), int length = 0,
+      SideEffectType side_effect_type = SideEffectType::kHasSideEffect);
+  V8_DEPRECATE_SOON("Use version without data parameter.")
+  static Local<FunctionTemplate> NewWithCache(
+      Isolate* isolate, FunctionCallback callback,
+      Local<Private> cache_property, Local<Value> data,
       Local<Signature> signature = Local<Signature>(), int length = 0,
       SideEffectType side_effect_type = SideEffectType::kHasSideEffect);
 
-  /** Returns the unique function instance in the current execution context.*/
+  /**
+   * Returns the unique function instance in the current execution context.
+   * The data is provided can be read from the FunctionCallback via
+   * v8::FunctionCallbackInfo::Data().
+   *
+   * Note that if the function was already instantiated in given context then
+   * the data value will not be updated.
+   */
   V8_WARN_UNUSED_RESULT MaybeLocal<Function> GetFunction(
-      Local<Context> context);
+      Local<Context> context, Local<Value> data = Local<Value>());
 
   /**
    * Similar to Context::NewRemoteContext, this creates an instance that
@@ -618,7 +645,12 @@ class V8_EXPORT FunctionTemplate : public Template {
    * API call, see the comment above the class declaration.
    */
   void SetCallHandler(
-      FunctionCallback callback, Local<Value> data = Local<Value>(),
+      FunctionCallback callback,
+      SideEffectType side_effect_type = SideEffectType::kHasSideEffect,
+      const MemorySpan<const CFunction>& c_function_overloads = {});
+  V8_DEPRECATE_SOON("Use version without data parameter.")
+  void SetCallHandler(
+      FunctionCallback callback, Local<Value> data,
       SideEffectType side_effect_type = SideEffectType::kHasSideEffect,
       const MemorySpan<const CFunction>& c_function_overloads = {});
 

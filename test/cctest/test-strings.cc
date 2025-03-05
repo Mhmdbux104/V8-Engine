@@ -2158,11 +2158,21 @@ TEST(CheckIntlSegmentIteratorTerminateExecutionInterrupt) {
         v8::HandleScope handle_scope(isolate);
         v8::Local<v8::ObjectTemplate> global = ObjectTemplate::New(isolate);
         v8::Local<v8::Value> wrapper = v8::External::New(isolate, this);
-        global->Set(isolate, "notifyCV",
-                    v8::FunctionTemplate::New(
-                        isolate, (v8::FunctionCallback)&NotifyCallback, wrapper,
-                        Local<v8::Signature>(), 0, ConstructorBehavior::kThrow,
-                        SideEffectType::kHasNoSideEffect));
+
+        // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+        // v8::FunctionTemplate::New.
+        START_ALLOW_USE_DEPRECATED()
+
+        global->Set(
+            isolate, "notifyCV",
+            v8::FunctionTemplate::New(
+                isolate, &NotifyCallback, wrapper, Local<v8::Signature>(), 0,
+                ConstructorBehavior::kThrow, SideEffectType::kHasNoSideEffect));
+
+        // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+        // v8::FunctionTemplate::New.
+        END_ALLOW_USE_DEPRECATED()
+
         LocalContext context(isolate, nullptr, global);
         v8::TryCatch try_catch(isolate);
         auto result = CompileRun(

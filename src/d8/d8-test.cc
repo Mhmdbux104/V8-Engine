@@ -1483,7 +1483,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "throw_no_fallback",
         FunctionTemplate::New(
-            isolate, FastCApiObject::ThrowFallbackSlowCallback, Local<Value>(),
+            isolate, FastCApiObject::ThrowFallbackSlowCallback,
             Local<Signature>(), 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &throw_no_fallback_func));
 
@@ -1493,8 +1493,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "copy_string",
         FunctionTemplate::New(isolate, FastCApiObject::CopyStringSlowCallback,
-                              Local<Value>(), signature, 1,
-                              ConstructorBehavior::kThrow,
+                              signature, 1, ConstructorBehavior::kThrow,
                               SideEffectType::kHasSideEffect, &copy_str_func));
 
     CFunction add_all_c_func =
@@ -1503,8 +1502,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all",
         FunctionTemplate::New(isolate, FastCApiObject::AddAllSlowCallback,
-                              Local<Value>(), signature, 1,
-                              ConstructorBehavior::kThrow,
+                              signature, 1, ConstructorBehavior::kThrow,
                               SideEffectType::kHasSideEffect, &add_all_c_func));
 
     CFunction fast_setter = CFunction::Make(
@@ -1516,14 +1514,14 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
 
     api_obj_ctor->PrototypeTemplate()->SetAccessorProperty(
         String::NewFromUtf8(isolate, "fast_attribute").ToLocalChecked(),
-        FunctionTemplate::New(
-            isolate, FastCApiObject::AttributeGetterSlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &fast_getter),
-        FunctionTemplate::New(
-            isolate, FastCApiObject::AttributeSetterSlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &fast_setter),
+        FunctionTemplate::New(isolate,
+                              FastCApiObject::AttributeGetterSlowCallback,
+                              signature, 1, ConstructorBehavior::kThrow,
+                              SideEffectType::kHasSideEffect, &fast_getter),
+        FunctionTemplate::New(isolate,
+                              FastCApiObject::AttributeSetterSlowCallback,
+                              signature, 1, ConstructorBehavior::kThrow,
+                              SideEffectType::kHasSideEffect, &fast_setter),
         v8::PropertyAttribute::None);
 
     CFunction add_all_seq_c_func = CFunction::Make(
@@ -1532,9 +1530,9 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_sequence",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAllSequenceSlowCallback, Local<Value>(),
-            signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &add_all_seq_c_func));
+            isolate, FastCApiObject::AddAllSequenceSlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &add_all_seq_c_func));
 
     CFunction add_all_uint8_typed_array_c_func = CFunction::Make(
         FastCApiObject::AddAllTypedArrayFastCallback<uint8_t>
@@ -1544,9 +1542,9 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_uint8_typed_array",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAllTypedArraySlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &add_all_uint8_typed_array_c_func));
+            isolate, FastCApiObject::AddAllTypedArraySlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &add_all_uint8_typed_array_c_func));
 
     CFunction add_all_int32_typed_array_c_func = CFunction::Make(
         FastCApiObject::AddAllTypedArrayFastCallback<int32_t>
@@ -1556,9 +1554,9 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_int32_typed_array",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAllTypedArraySlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &add_all_int32_typed_array_c_func));
+            isolate, FastCApiObject::AddAllTypedArraySlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &add_all_int32_typed_array_c_func));
 
     CFunction add_all_int64_typed_array_c_func = CFunction::Make(
         FastCApiObject::AddAllTypedArrayFastCallback<int64_t>
@@ -1567,9 +1565,9 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_int64_typed_array",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAllTypedArraySlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &add_all_int64_typed_array_c_func));
+            isolate, FastCApiObject::AddAllTypedArraySlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &add_all_int64_typed_array_c_func));
 
     CFunction add_all_uint64_typed_array_c_func = CFunction::Make(
         FastCApiObject::AddAllTypedArrayFastCallback<uint64_t>
@@ -1578,9 +1576,8 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_uint64_typed_array",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAllTypedArraySlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect,
+            isolate, FastCApiObject::AddAllTypedArraySlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
             &add_all_uint64_typed_array_c_func));
 
     CFunction add_all_uint32_typed_array_c_func = CFunction::Make(
@@ -1590,9 +1587,8 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_uint32_typed_array",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAllTypedArraySlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect,
+            isolate, FastCApiObject::AddAllTypedArraySlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
             &add_all_uint32_typed_array_c_func));
 
     CFunction add_all_float32_typed_array_c_func = CFunction::Make(
@@ -1601,9 +1597,8 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_float32_typed_array",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAllTypedArraySlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect,
+            isolate, FastCApiObject::AddAllTypedArraySlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
             &add_all_float32_typed_array_c_func));
 
     CFunction add_all_no_options_c_func = CFunction::Make(
@@ -1613,9 +1608,9 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_no_options",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAllSlowCallback, Local<Value>(),
-            Local<Signature>(), 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &add_all_no_options_c_func));
+            isolate, FastCApiObject::AddAllSlowCallback, Local<Signature>(), 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &add_all_no_options_c_func));
 
     CFunction add_all_float64_typed_array_c_func = CFunction::Make(
         FastCApiObject::AddAllTypedArrayFastCallback<double>
@@ -1624,9 +1619,8 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_float64_typed_array",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAllTypedArraySlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect,
+            isolate, FastCApiObject::AddAllTypedArraySlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
             &add_all_float64_typed_array_c_func));
 
     const CFunction add_all_overloads[] = {
@@ -1636,9 +1630,9 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_overload",
         FunctionTemplate::NewWithCFunctionOverloads(
-            isolate, FastCApiObject::AddAllSequenceSlowCallback, Local<Value>(),
-            signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, {add_all_overloads, 2}));
+            isolate, FastCApiObject::AddAllSequenceSlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            {add_all_overloads, 2}));
 
     CFunction add_all_32bit_int_8args_c_func = CFunction::Make(
         FastCApiObject::AddAll32BitIntFastCallback_8Args V8_IF_USE_SIMULATOR(
@@ -1655,21 +1649,21 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "overloaded_add_all_32bit_int",
         FunctionTemplate::NewWithCFunctionOverloads(
-            isolate, FastCApiObject::AddAll32BitIntSlowCallback, Local<Value>(),
-            signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, {c_function_overloads, 2}));
+            isolate, FastCApiObject::AddAll32BitIntSlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            {c_function_overloads, 2}));
 
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "overloaded_add_all_8args",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAll32BitIntSlowCallback, Local<Value>(),
-            signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &add_all_32bit_int_8args_c_func));
+            isolate, FastCApiObject::AddAll32BitIntSlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &add_all_32bit_int_8args_c_func));
 
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "overloaded_add_all_32bit_int_no_sig",
         FunctionTemplate::NewWithCFunctionOverloads(
-            isolate, FastCApiObject::AddAll32BitIntSlowCallback, Local<Value>(),
+            isolate, FastCApiObject::AddAll32BitIntSlowCallback,
             Local<Signature>(), 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, {c_function_overloads, 2}));
 
@@ -1678,10 +1672,10 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
             FastCApiObject::Add32BitIntFastCallbackPatch));
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_32bit_int",
-        FunctionTemplate::New(
-            isolate, FastCApiObject::Add32BitIntSlowCallback, Local<Value>(),
-            signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &add_32bit_int_c_func));
+        FunctionTemplate::New(isolate, FastCApiObject::Add32BitIntSlowCallback,
+                              signature, 1, ConstructorBehavior::kThrow,
+                              SideEffectType::kHasSideEffect,
+                              &add_32bit_int_c_func));
 
     CFunction add_all_annotate_c_func = CFunction::Make(
         FastCApiObject::AddAllAnnotateFastCallback<
@@ -1691,9 +1685,9 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_annotate_enforce_range",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAllAnnotateSlowCallback, Local<Value>(),
-            signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &add_all_annotate_c_func));
+            isolate, FastCApiObject::AddAllAnnotateSlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &add_all_annotate_c_func));
 
     // Testing enforce range annotation.
 
@@ -1709,7 +1703,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
         isolate, "enforce_range_compare_i32",
         FunctionTemplate::New(
             isolate, FastCApiObject::EnforceRangeCompareSlowCallback<int32_t>,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &enforce_range_compare_i32_c_func));
 
     CFunction enforce_range_compare_u32_c_func =
@@ -1724,7 +1718,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
         isolate, "enforce_range_compare_u32",
         FunctionTemplate::New(
             isolate, FastCApiObject::EnforceRangeCompareSlowCallback<uint32_t>,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &enforce_range_compare_u32_c_func));
 
     CFunction enforce_range_compare_i64_c_func =
@@ -1739,7 +1733,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
         isolate, "enforce_range_compare_i64",
         FunctionTemplate::New(
             isolate, FastCApiObject::EnforceRangeCompareSlowCallback<int64_t>,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &enforce_range_compare_i64_c_func));
 
     CFunction enforce_range_compare_u64_c_func =
@@ -1754,7 +1748,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
         isolate, "enforce_range_compare_u64",
         FunctionTemplate::New(
             isolate, FastCApiObject::EnforceRangeCompareSlowCallback<uint64_t>,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &enforce_range_compare_u64_c_func));
 
     // Testing clamp annotation.
@@ -1771,7 +1765,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
         isolate, "clamp_compare_i32",
         FunctionTemplate::New(
             isolate, FastCApiObject::ClampCompareSlowCallback<int32_t>,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &clamp_compare_i32_c_func));
 
     CFunction clamp_compare_u32_c_func =
@@ -1786,7 +1780,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
         isolate, "clamp_compare_u32",
         FunctionTemplate::New(
             isolate, FastCApiObject::ClampCompareSlowCallback<uint32_t>,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &clamp_compare_u32_c_func));
 
     CFunction clamp_compare_i64_c_func =
@@ -1801,7 +1795,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
         isolate, "clamp_compare_i64",
         FunctionTemplate::New(
             isolate, FastCApiObject::ClampCompareSlowCallback<int64_t>,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &clamp_compare_i64_c_func));
 
     CFunction clamp_compare_u64_c_func =
@@ -1816,7 +1810,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
         isolate, "clamp_compare_u64",
         FunctionTemplate::New(
             isolate, FastCApiObject::ClampCompareSlowCallback<uint64_t>,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &clamp_compare_u64_c_func));
 
     CFunction is_valid_api_object_c_func =
@@ -1824,66 +1818,65 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "is_fast_c_api_object",
         FunctionTemplate::New(
-            isolate, FastCApiObject::IsFastCApiObjectSlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &is_valid_api_object_c_func));
+            isolate, FastCApiObject::IsFastCApiObjectSlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &is_valid_api_object_c_func));
 
     CFunction test_wasm_memory_c_func =
         CFunction::Make(FastCApiObject::TestWasmMemoryFastCallback);
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "test_wasm_memory",
         FunctionTemplate::New(
-            isolate, FastCApiObject::TestWasmMemorySlowCallback, Local<Value>(),
+            isolate, FastCApiObject::TestWasmMemorySlowCallback,
             Local<Signature>(), 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &test_wasm_memory_c_func));
 
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "assert_is_external",
         FunctionTemplate::New(isolate, FastCApiObject::AssertIsExternal,
-                              Local<Value>(), signature, 1,
-                              ConstructorBehavior::kThrow,
+                              signature, 1, ConstructorBehavior::kThrow,
                               SideEffectType::kHasSideEffect, nullptr));
 
     CFunction get_pointer_c_func =
         CFunction::Make(FastCApiObject::GetPointerFastCallback);
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "get_pointer",
-        FunctionTemplate::New(
-            isolate, FastCApiObject::GetPointerSlowCallback, Local<Value>(),
-            signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &get_pointer_c_func));
+        FunctionTemplate::New(isolate, FastCApiObject::GetPointerSlowCallback,
+                              signature, 1, ConstructorBehavior::kThrow,
+                              SideEffectType::kHasSideEffect,
+                              &get_pointer_c_func));
     CFunction get_null_pointer_c_func =
         CFunction::Make(FastCApiObject::GetNullPointerFastCallback);
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "get_null_pointer",
         FunctionTemplate::New(
-            isolate, FastCApiObject::GetNullPointerSlowCallback, Local<Value>(),
-            signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &get_null_pointer_c_func));
+            isolate, FastCApiObject::GetNullPointerSlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &get_null_pointer_c_func));
     CFunction pass_pointer_c_func =
         CFunction::Make(FastCApiObject::PassPointerFastCallback);
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "pass_pointer",
-        FunctionTemplate::New(
-            isolate, FastCApiObject::PassPointerSlowCallback, Local<Value>(),
-            signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &pass_pointer_c_func));
+        FunctionTemplate::New(isolate, FastCApiObject::PassPointerSlowCallback,
+                              signature, 1, ConstructorBehavior::kThrow,
+                              SideEffectType::kHasSideEffect,
+                              &pass_pointer_c_func));
     CFunction compare_pointers_c_func =
         CFunction::Make(FastCApiObject::ComparePointersFastCallback);
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "compare_pointers",
         FunctionTemplate::New(
-            isolate, FastCApiObject::ComparePointersSlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &compare_pointers_c_func));
+            isolate, FastCApiObject::ComparePointersSlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &compare_pointers_c_func));
     CFunction sum_int64_as_number_c_func =
         CFunctionBuilder().Fn(FastCApiObject::sumInt64FastCallback).Build();
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "sum_int64_as_number",
         FunctionTemplate::New(
-            isolate, FastCApiObject::sumInt64AsNumberSlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &sum_int64_as_number_c_func));
+            isolate, FastCApiObject::sumInt64AsNumberSlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &sum_int64_as_number_c_func));
     CFunction sum_int64_as_bigint_c_func =
         CFunctionBuilder()
             .Fn(FastCApiObject::sumInt64FastCallback)
@@ -1891,17 +1884,17 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "sum_int64_as_bigint",
         FunctionTemplate::New(
-            isolate, FastCApiObject::sumInt64AsBigIntSlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &sum_int64_as_bigint_c_func));
+            isolate, FastCApiObject::sumInt64AsBigIntSlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &sum_int64_as_bigint_c_func));
     CFunction sum_uint64_as_number_c_func =
         CFunctionBuilder().Fn(FastCApiObject::sumUint64FastCallback).Build();
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "sum_uint64_as_number",
         FunctionTemplate::New(
-            isolate, FastCApiObject::sumUint64AsNumberSlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &sum_uint64_as_number_c_func));
+            isolate, FastCApiObject::sumUint64AsNumberSlowCallback, signature,
+            1, ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &sum_uint64_as_number_c_func));
     CFunction sum_uint64_as_bigint_c_func =
         CFunctionBuilder()
             .Fn(FastCApiObject::sumUint64FastCallback)
@@ -1909,25 +1902,24 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "sum_uint64_as_bigint",
         FunctionTemplate::New(
-            isolate, FastCApiObject::sumUint64AsBigIntSlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &sum_uint64_as_bigint_c_func));
+            isolate, FastCApiObject::sumUint64AsBigIntSlowCallback, signature,
+            1, ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect,
+            &sum_uint64_as_bigint_c_func));
 
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "fast_call_count",
-        FunctionTemplate::New(
-            isolate, FastCApiObject::FastCallCount, Local<Value>(), signature,
-            1, ConstructorBehavior::kThrow, SideEffectType::kHasNoSideEffect));
+        FunctionTemplate::New(isolate, FastCApiObject::FastCallCount, signature,
+                              1, ConstructorBehavior::kThrow,
+                              SideEffectType::kHasNoSideEffect));
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "slow_call_count",
-        FunctionTemplate::New(
-            isolate, FastCApiObject::SlowCallCount, Local<Value>(), signature,
-            1, ConstructorBehavior::kThrow, SideEffectType::kHasNoSideEffect));
+        FunctionTemplate::New(isolate, FastCApiObject::SlowCallCount, signature,
+                              1, ConstructorBehavior::kThrow,
+                              SideEffectType::kHasNoSideEffect));
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "reset_counts",
-        FunctionTemplate::New(isolate, FastCApiObject::ResetCounts,
-                              Local<Value>(), signature, 1,
-                              ConstructorBehavior::kThrow));
+        FunctionTemplate::New(isolate, FastCApiObject::ResetCounts, signature,
+                              1, ConstructorBehavior::kThrow));
 
     CFunction add_all_32bit_int_5args_enforce_range_c_func =
         CFunctionBuilder()
@@ -1941,9 +1933,8 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_5args_enforce_range",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAll32BitIntSlowCallback, Local<Value>(),
-            signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasNoSideEffect,
+            isolate, FastCApiObject::AddAll32BitIntSlowCallback, signature, 1,
+            ConstructorBehavior::kThrow, SideEffectType::kHasNoSideEffect,
             &add_all_32bit_int_5args_enforce_range_c_func));
   }
   api_obj_ctor->InstanceTemplate()->SetInternalFieldCount(

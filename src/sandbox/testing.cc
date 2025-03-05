@@ -418,7 +418,7 @@ Handle<FunctionTemplateInfo> NewFunctionTemplate(
   // Use the API functions here as they are more convenient to use.
   v8::Isolate* api_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   Local<FunctionTemplate> function_template =
-      FunctionTemplate::New(api_isolate, func, {}, {}, 0, constructor_behavior,
+      FunctionTemplate::New(api_isolate, func, {}, 0, constructor_behavior,
                             SideEffectType::kHasSideEffect);
   return v8::Utils::OpenHandle(*function_template);
 }

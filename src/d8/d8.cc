@@ -3790,10 +3790,10 @@ enum class JSApiInstanceType : uint16_t {
 
 Local<FunctionTemplate> NewDOMFunctionTemplate(
     Isolate* isolate, JSApiInstanceType instance_type) {
-  return FunctionTemplate::New(
-      isolate, nullptr, Local<Value>(), Local<Signature>(), 0,
-      ConstructorBehavior::kAllow, SideEffectType::kHasSideEffect, nullptr,
-      static_cast<uint16_t>(instance_type));
+  return FunctionTemplate::New(isolate, nullptr, Local<Signature>(), 0,
+                               ConstructorBehavior::kAllow,
+                               SideEffectType::kHasSideEffect, nullptr,
+                               static_cast<uint16_t>(instance_type));
 }
 
 Local<FunctionTemplate> Shell::CreateEventTargetTemplate(Isolate* isolate) {
@@ -3814,8 +3814,8 @@ Local<FunctionTemplate> Shell::CreateNodeTemplates(
   Local<ObjectTemplate> proto_template = node->PrototypeTemplate();
   Local<Signature> signature = v8::Signature::New(isolate, node);
   Local<FunctionTemplate> nodeType = FunctionTemplate::New(
-      isolate, NodeTypeCallback, Local<Value>(), signature, 0,
-      ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect, nullptr,
+      isolate, NodeTypeCallback, signature, 0, ConstructorBehavior::kThrow,
+      SideEffectType::kHasSideEffect, nullptr,
       static_cast<uint16_t>(JSApiInstanceType::kGenericApiObject),
       static_cast<uint16_t>(JSApiInstanceType::kElement),
       static_cast<uint16_t>(JSApiInstanceType::kHTMLDivElement));
@@ -3914,27 +3914,21 @@ Local<FunctionTemplate> Shell::CreateWorkerTemplate(Isolate* isolate) {
   worker_fun_template->ReadOnlyPrototype();
   worker_fun_template->PrototypeTemplate()->Set(
       isolate, "terminate",
-      FunctionTemplate::New(isolate, WorkerTerminate, Local<Value>(),
-                            worker_signature));
+      FunctionTemplate::New(isolate, WorkerTerminate, worker_signature));
   worker_fun_template->PrototypeTemplate()->Set(
       isolate, "terminateAndWait",
-      FunctionTemplate::New(isolate, WorkerTerminateAndWait, Local<Value>(),
-                            worker_signature));
+      FunctionTemplate::New(isolate, WorkerTerminateAndWait, worker_signature));
   worker_fun_template->PrototypeTemplate()->Set(
       isolate, "postMessage",
-      FunctionTemplate::New(isolate, WorkerPostMessage, Local<Value>(),
-                            worker_signature));
+      FunctionTemplate::New(isolate, WorkerPostMessage, worker_signature));
   worker_fun_template->PrototypeTemplate()->Set(
       isolate, "getMessage",
-      FunctionTemplate::New(isolate, WorkerGetMessage, Local<Value>(),
-                            worker_signature));
+      FunctionTemplate::New(isolate, WorkerGetMessage, worker_signature));
   worker_fun_template->PrototypeTemplate()->SetAccessorProperty(
       String::NewFromUtf8(isolate, "onmessage", NewStringType::kInternalized)
           .ToLocalChecked(),
-      FunctionTemplate::New(isolate, WorkerOnMessageGetter, Local<Value>(),
-                            worker_signature),
-      FunctionTemplate::New(isolate, WorkerOnMessageSetter, Local<Value>(),
-                            worker_signature));
+      FunctionTemplate::New(isolate, WorkerOnMessageGetter, worker_signature),
+      FunctionTemplate::New(isolate, WorkerOnMessageSetter, worker_signature));
   worker_fun_template->InstanceTemplate()->SetInternalFieldCount(1);
   return worker_fun_template;
 }
@@ -4078,20 +4072,17 @@ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
     Local<ObjectTemplate> promise_template = ObjectTemplate::New(isolate);
     promise_template->Set(
         isolate, "setHooks",
-        FunctionTemplate::New(isolate, SetPromiseHooks, Local<Value>(),
-                              Local<Signature>(), 4));
+        FunctionTemplate::New(isolate, SetPromiseHooks, Local<Signature>(), 4));
     d8_template->Set(isolate, "promise", promise_template);
   }
   {
     Local<ObjectTemplate> debugger_template = ObjectTemplate::New(isolate);
     debugger_template->Set(
         isolate, "enable",
-        FunctionTemplate::New(isolate, EnableDebugger, Local<Value>(),
-                              Local<Signature>(), 0));
+        FunctionTemplate::New(isolate, EnableDebugger, Local<Signature>(), 0));
     debugger_template->Set(
         isolate, "disable",
-        FunctionTemplate::New(isolate, DisableDebugger, Local<Value>(),
-                              Local<Signature>(), 0));
+        FunctionTemplate::New(isolate, DisableDebugger, Local<Signature>(), 0));
     d8_template->Set(isolate, "debugger", debugger_template);
   }
   {
@@ -4101,7 +4092,7 @@ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
         FunctionTemplate::New(isolate, SerializerSerialize));
     serializer_template->Set(
         isolate, "deserialize",
-        FunctionTemplate::New(isolate, SerializerDeserialize, Local<Value>(),
+        FunctionTemplate::New(isolate, SerializerDeserialize,
                               Local<Signature>(), 1));
     d8_template->Set(isolate, "serializer", serializer_template);
   }
@@ -5370,11 +5361,10 @@ void Worker::ExecuteInThread() {
           Local<Value> this_value = External::New(isolate_, this);
 
           Local<FunctionTemplate> postmessage_fun_template =
-              FunctionTemplate::New(isolate_, Worker::PostMessageOut,
-                                    this_value);
+              FunctionTemplate::New(isolate_, Worker::PostMessageOut);
           Local<Function> postmessage_fun;
-          if (postmessage_fun_template->GetFunction(context).ToLocal(
-                  &postmessage_fun)) {
+          if (postmessage_fun_template->GetFunction(context, this_value)
+                  .ToLocal(&postmessage_fun)) {
             global
                 ->Set(
                     context,
@@ -5385,9 +5375,10 @@ void Worker::ExecuteInThread() {
           }
 
           Local<FunctionTemplate> close_fun_template =
-              FunctionTemplate::New(isolate_, Worker::Close, this_value);
+              FunctionTemplate::New(isolate_, Worker::Close);
           Local<Function> close_fun;
-          if (close_fun_template->GetFunction(context).ToLocal(&close_fun)) {
+          if (close_fun_template->GetFunction(context, this_value)
+                  .ToLocal(&close_fun)) {
             global
                 ->Set(context,
                       v8::String::NewFromUtf8Literal(
@@ -5397,11 +5388,10 @@ void Worker::ExecuteInThread() {
           }
 
           Local<FunctionTemplate> importScripts_fun_template =
-              FunctionTemplate::New(isolate_, Worker::ImportScripts,
-                                    this_value);
+              FunctionTemplate::New(isolate_, Worker::ImportScripts);
           Local<Function> importScripts_fun;
-          if (importScripts_fun_template->GetFunction(context).ToLocal(
-                  &importScripts_fun)) {
+          if (importScripts_fun_template->GetFunction(context, this_value)
+                  .ToLocal(&importScripts_fun)) {
             global
                 ->Set(context,
                       v8::String::NewFromUtf8Literal(

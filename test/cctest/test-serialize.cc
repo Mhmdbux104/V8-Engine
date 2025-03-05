@@ -4043,12 +4043,16 @@ UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
       v8::Local<v8::External> external =
           v8::External::New(isolate, &serialized_static_field);
       v8::Local<v8::FunctionTemplate> callback =
-          v8::FunctionTemplate::New(isolate, SerializedCallback, external);
+          v8::FunctionTemplate::New(isolate, SerializedCallback);
       global_template->Set(isolate, "f", callback);
       v8::Local<v8::Context> context =
           v8::Context::New(isolate, no_extension, global_template);
       creator.SetDefaultContext(context);
       context = v8::Context::New(isolate, no_extension, global_template);
+      context->Global()
+          ->Set(context, v8_str("f"),
+                callback->GetFunction(context, external).ToLocalChecked())
+          .ToChecked();
       v8::Local<v8::ObjectTemplate> object_template =
           v8::ObjectTemplate::New(isolate);
       object_template->SetInternalFieldCount(3);
@@ -4981,9 +4985,8 @@ UNINITIALIZED_TEST(SnapshotCreatorIncludeGlobalProxy) {
       v8::Local<v8::Private> priv =
           v8::Private::ForApi(isolate, v8_str("cached"));
       global_template->SetAccessorProperty(
-          v8_str("cached"),
-          v8::FunctionTemplate::NewWithCache(isolate, SerializedCallback, priv,
-                                             v8::Local<v8::Value>()));
+          v8_str("cached"), v8::FunctionTemplate::NewWithCache(
+                                isolate, SerializedCallback, priv));
       v8::Local<v8::Context> context =
           v8::Context::New(isolate, nullptr, global_template);
       v8::Context::Scope context_scope(context);
