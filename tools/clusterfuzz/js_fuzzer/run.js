@@ -26,6 +26,7 @@ const SCRIPT_MUTATORS = {
   default: scriptMutator.ScriptMutator,
   foozzie: differentialScriptMutator.DifferentialScriptMutator,
   foozzie_fuzzilli: differentialScriptMutator.FuzzilliDifferentialScriptMutator,
+  v8_wasm: scriptMutator.V8WasmScriptMutator,
 };
 
 function collect(value, total) {
