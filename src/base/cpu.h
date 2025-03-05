@@ -75,16 +75,72 @@ class V8_BASE_EXPORT CPU final {
   // x86 features
   bool has_cmov() const { return has_cmov_; }
   bool has_sahf() const { return has_sahf_; }
-  bool has_mmx() const { return has_mmx_; }
-  bool has_sse() const { return has_sse_; }
-  bool has_sse2() const { return has_sse2_; }
-  bool has_sse3() const { return has_sse3_; }
-  bool has_ssse3() const { return has_ssse3_; }
-  bool has_sse41() const { return has_sse41_; }
-  bool has_sse42() const { return has_sse42_; }
+  bool has_mmx() const {
+#if defined(__MMX__)
+    return true;
+#else
+    return has_mmx_;
+#endif  // defined(__MMX__)
+  }
+  bool has_sse() const {
+#if defined(__SSE__)
+    return true;
+#else
+    return has_sse_;
+#endif  // defined(__SSE__)
+  }
+  bool has_sse2() const {
+#if defined(__SSE2__)
+    return true;
+#else
+    return has_sse2_;
+#endif  // defined(__SSE2__)
+  }
+  bool has_sse3() const {
+#if defined(__SSE3__)
+    return true;
+#else
+    return has_sse3_;
+#endif  // defined(__SSE3__)
+  }
+  bool has_ssse3() const {
+#if defined(__SSSE3__)
+    return true;
+#else
+    return has_ssse3_;
+#endif  // defined(__SSSE3__)
+  }
+  bool has_sse41() const {
+#if defined(__SSE_4_1__)
+    return true;
+#else
+    return has_sse41_;
+#endif  // defined(__SSE_4_1__)
+  }
+  bool has_sse42() const {
+#if defined(__SSE_4_2__)
+    return true;
+#else
+    return has_sse42_;
+#endif  // defined(__SSE_4_2__)
+  }
+  // TODO(pbos): compile-time detect osxsave.
   bool has_osxsave() const { return has_osxsave_; }
-  bool has_avx() const { return has_avx_; }
-  bool has_avx2() const { return has_avx2_; }
+  bool has_avx() const {
+#if defined(__AVX__)
+    return true;
+#else
+    return has_avx_;
+#endif  // defined(__AVX__)
+  }
+  bool has_avx2() const {
+#if defined(__AVX2__)
+    return true;
+#else
+    return has_avx2_;
+#endif  // defined(__AVX2__)
+  }
+  // TODO(pbos): Continue compile-time detection here and below.
   bool has_avx_vnni() const { return has_avx_vnni_; }
   bool has_avx_vnni_int8() const { return has_avx_vnni_int8_; }
   bool has_fma3() const { return has_fma3_; }
