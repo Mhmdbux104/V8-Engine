@@ -16,6 +16,29 @@
       "message": "PTAL. As discussed offline and in the code comments, I think this can be refactored to avoid the duplication of the linked list, but this is meant as a minimal working change that can be backmerged without too many conflicts. Also I think this opens the door for some cleanup, e.g. more platform dependent code can be moved inside the C call, but I\u0027m also keeping that as a follow-up.\nI have only included the x64 changes in case there are any comments to address in the platform-specific parts, and I will do the ports in the next patchset.",
       "revId": "5247b6dd338ef9d26d5f5a693db4a17c884be52b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1377268a_c135f8f2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3848,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-05T15:40:02Z",
+      "side": 1,
+      "message": "+Francis, this is what we discussed on monday, the check that this CL introduces will be too strict for core stack-switching and we will need to adapt it to allow the suspension of multiple stacks in a single switch.",
+      "range": {
+        "startLine": 3844,
+        "startChar": 0,
+        "endLine": 3848,
+        "endChar": 0
+      },
+      "revId": "5247b6dd338ef9d26d5f5a693db4a17c884be52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
