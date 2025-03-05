@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53a234d_78d0b9a4",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5383,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-05T16:46:50Z",
+      "side": 1,
+      "message": "This is indirect because we want to check the cleared state, right?",
+      "range": {
+        "startLine": 5383,
+        "startChar": 2,
+        "endLine": 5383,
+        "endChar": 16
+      },
+      "revId": "a9a59cf81f4a0bcbf899ad7f4099708a468f4c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
