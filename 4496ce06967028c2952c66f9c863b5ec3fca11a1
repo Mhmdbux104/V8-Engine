@@ -33,6 +33,24 @@
       "message": "lgtm, but why does it timeout?",
       "revId": "4496ce06967028c2952c66f9c863b5ec3fca11a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5bb90a_a3965038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-05T16:38:54Z",
+      "side": 1,
+      "message": "it does a bunch of slow inserts on the slow path once the fast path bails out, I guess. I reduced the size of the array to the minimum required for the slow path.",
+      "parentUuid": "bb969bf4_fedb1db4",
+      "revId": "4496ce06967028c2952c66f9c863b5ec3fca11a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
