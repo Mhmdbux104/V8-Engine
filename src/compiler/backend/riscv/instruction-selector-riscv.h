@@ -396,7 +396,7 @@ static Instruction* VisitCompare(InstructionSelectorT* selector,
                                  InstructionOperand left,
                                  InstructionOperand right,
                                  FlagsContinuationT* cont) {
-#ifdef V8_COMPRESS_POINTERS
+#ifdef V8_TARGET_ARCH_RISCV64
   if (opcode == kRiscvCmp32) {
     RiscvOperandGeneratorT g(selector);
     InstructionOperand inputs[] = {left, right};

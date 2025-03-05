@@ -341,6 +341,40 @@ FPUCondition FlagsConditionToConditionCmpFPU(bool* predicate,
   UNREACHABLE();
 }
 
+[[maybe_unused]] const char* FlagsConditionToString(FlagsCondition condition) {
+  switch (condition) {
+    case kEqual: return "kEqual";
+    case kNotEqual: return "kNotEqual";
+    case kSignedLessThan: return "kSignedLessThan";
+    case kSignedGreaterThanOrEqual: return "kSignedGreaterThanOrEqual";
+    case kSignedLessThanOrEqual: return "kSignedLessThanOrEqual";
+    case kSignedGreaterThan: return "kSignedGreaterThan";
+    case kUnsignedLessThan: return "kUnsignedLessThan";
+    case kUnsignedGreaterThanOrEqual: return "kUnsignedGreaterThanOrEqual";
+    case kUnsignedLessThanOrEqual: return "kUnsignedLessThanOrEqual";
+    case kUnsignedGreaterThan: return "kUnsignedGreaterThan";
+    case kFloatLessThanOrUnordered: return "kFloatLessThanOrUnordered";
+    case kFloatGreaterThanOrEqual: return "kFloatGreaterThanOrEqual";
+    case kFloatLessThanOrEqual: return "kFloatLessThanOrEqual";
+    case kFloatGreaterThanOrUnordered: return "kFloatGreaterThanOrUnordered";
+    case kFloatLessThan: return "kFloatLessThan";
+    case kFloatGreaterThanOrEqualOrUnordered:
+      return "kFloatGreaterThanOrEqualOrUnordered";
+    case kFloatLessThanOrEqualOrUnordered:
+      return "kFloatLessThanOrEqualOrUnordered";
+    case kFloatGreaterThan: return "kFloatGreaterThan";
+    case kUnorderedEqual: return "kUnorderedEqual";
+    case kUnorderedNotEqual: return "kUnorderedNotEqual";
+    case kOverflow: return "kOverflow";
+    case kNotOverflow: return "kNotOverflow";
+    case kPositiveOrZero: return "kPositiveOrZero";
+    case kNegative: return "kNegative";
+    case kIsNaN: return "kIsNaN";
+    case kIsNotNaN: return "kIsNotNaN";
+    default: UNREACHABLE();
+  }
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 class WasmOutOfLineTrap : public OutOfLineCode {
  public:
@@ -3904,29 +3938,64 @@ void AssembleBranchToLabels(CodeGenerator* gen, MacroAssembler* masm,
       default:
         UNSUPPORTED_COND(instr->arch_opcode(), condition);
     }
-#if V8_TARGET_ARCH_RISCV64
-  } else if (instr->arch_opcode() == kRiscvCmp ||
-             instr->arch_opcode() == kRiscvCmp32) {
-#elif V8_TARGET_ARCH_RISCV32
   } else if (instr->arch_opcode() == kRiscvCmp) {
-#endif
-    Condition cc = FlagsConditionToConditionCmp(condition);
-    Register left = i.InputRegister(0);
-    Operand right = i.InputOperand(1);
-    // Word32Compare has two temp registers.
+     Condition cc = FlagsConditionToConditionCmp(condition);
+     Register left = i.InputRegister(0);
+     Operand right = i.InputOperand(1);
+    __ Branch(tlabel, cc, left, right);
 #if V8_TARGET_ARCH_RISCV64
-    if (COMPRESS_POINTERS_BOOL && (instr->arch_opcode() == kRiscvCmp32)) {
-      Register temp0 = i.TempRegister(0);
-      Register temp1 = right.is_reg() ? i.TempRegister(1) : no_reg;
-      __ slliw(temp0, left, 0);
-      left = temp0;
-      if (temp1 != no_reg) {
-        __ slliw(temp1, right.rm(), 0);
-        right = Operand(temp1);
-      }
+  } else if (instr->arch_opcode() == kRiscvCmp32) {
+    ASM_CODE_COMMENT_STRING(masm, "kRiscvCmp32");
+    ASM_CODE_COMMENT_STRING(masm, FlagsConditionToString(condition));
+    Condition cc = FlagsConditionToConditionCmp(condition);
+    Register lhs = i.InputRegister(0);
+    DCHECK(i.InputOperand(1).is_reg() || i.InputOperand(1).immediate() == 0);
+    Register rhs = i.InputOrZeroRegister(1);
+    switch (condition) {
+      case kEqual:
+      case kNotEqual: {
+        Register tmp = i.TempRegister(0);
+        if (rhs != zero_reg) {
+          __ Xor(tmp, lhs, rhs);
+          __ Sll64(tmp, tmp, 32);
+          __ Branch(tlabel, cc, tmp, Operand(zero_reg));
+        } else {
+          __ Sll64(tmp, lhs, 32);
+          __ Branch(tlabel, cc, tmp, Operand(zero_reg));
+        }
+      } break;
+      case kSignedLessThan:
+      case kSignedLessThanOrEqual:
+      case kSignedGreaterThanOrEqual:
+      case kSignedGreaterThan:
+      case kUnsignedLessThan:
+      case kUnsignedLessThanOrEqual:
+      case kUnsignedGreaterThanOrEqual:
+      case kUnsignedGreaterThan: {
+        if (rhs != zero_reg) {
+          Register tmp_lhs = i.TempRegister(0);
+          Register tmp_rhs = i.TempRegister(1);
+          // there is not a guarantee that inputs and temporaries do not share
+          // same regs, therefore we must ensure that LHS normalization does
+          // not touch RHS input value
+          DCHECK_NE(tmp_lhs, tmp_rhs);
+          if (tmp_lhs == rhs) {
+            std::swap(tmp_lhs, tmp_rhs);
+          }
+          DCHECK_NE(tmp_lhs, rhs);
+          __ Sll64(tmp_lhs, lhs, 32);
+          __ Sll64(tmp_rhs, rhs, 32);
+          __ Branch(tlabel, cc, tmp_lhs, Operand(tmp_rhs));
+        } else {
+          Register tmp_lhs = i.TempRegister(0);
+          __ Sll64(tmp_lhs, lhs, 32);
+          __ Branch(tlabel, cc, tmp_lhs, Operand(zero_reg));
+        }
+      } break;
+      default:
+        UNREACHABLE();
     }
 #endif
-    __ Branch(tlabel, cc, left, right);
   } else if (instr->arch_opcode() == kRiscvCmpZero) {
     Condition cc = FlagsConditionToConditionCmp(condition);
     if (i.InputOrZeroRegister(0) == zero_reg && IsInludeEqual(cc)) {
@@ -4087,26 +4156,72 @@ void CodeGenerator::AssembleArchBoolean(Instruction* instr,
     // Overflow occurs if overflow register is not zero
     __ Sgtu(result, kScratchReg, zero_reg);
 #if V8_TARGET_ARCH_RISCV64
-  } else if (instr->arch_opcode() == kRiscvCmp ||
-             instr->arch_opcode() == kRiscvCmp32) {
-#elif V8_TARGET_ARCH_RISCV32
-  } else if (instr->arch_opcode() == kRiscvCmp) {
+  } else if (instr->arch_opcode() == kRiscvCmp32) {
+    ASM_CODE_COMMENT_STRING(masm(), "kRiscvCmp32");
+    ASM_CODE_COMMENT_STRING(masm(), FlagsConditionToString(condition));
+    Register lhs = i.InputRegister(0);
+    DCHECK(i.InputOperand(1).is_reg() || i.InputOperand(1).immediate() == 0);
+    Register rhs = i.InputOrZeroRegister(1);
+    switch (condition) {
+      case kEqual:
+      case kNotEqual: {
+        if (rhs != zero_reg) {
+          __ Xor(result, lhs, rhs);
+          __ Sll64(result, result, 32);
+        } else {
+          __ Sll64(result, rhs, 32);
+        }
+        (condition == kEqual) ? __ Seqz(result, result)
+                              : __ Snez(result, result);
+      } return; // we're done, do not fallthrough
+      case kSignedLessThan:
+      case kSignedLessThanOrEqual:
+      case kSignedGreaterThanOrEqual:
+      case kSignedGreaterThan:
+      case kUnsignedLessThan:
+      case kUnsignedLessThanOrEqual:
+      case kUnsignedGreaterThanOrEqual:
+      case kUnsignedGreaterThan: {
+        if (rhs != zero_reg) {
+          Register tmp_lhs = i.TempRegister(0);
+          Register tmp_rhs = i.TempRegister(1);
+          // there is not a guarantee that inputs and temporaries do not share
+          // same regs, therefore we must ensure that LHS normalization does
+          // not touch RHS input value
+          DCHECK_NE(tmp_lhs, tmp_rhs);
+          if (tmp_lhs == rhs) {
+            std::swap(tmp_lhs, tmp_rhs);
+          }
+          DCHECK_NE(tmp_lhs, rhs);
+          __ Sll64(tmp_lhs, lhs, 32);
+          __ Sll64(tmp_rhs, rhs, 32);
+          lhs = tmp_lhs;
+          rhs = tmp_rhs;
+        } else {
+          Register tmp_lhs = i.TempRegister(0);
+          __ Sll64(tmp_lhs, lhs, 32);
+          lhs = tmp_lhs;
+        }
+      } break;
+      default:
+        UNREACHABLE();
+    }
+    switch (condition) {
+      case kSignedLessThan:             __ Slt(result, lhs, rhs); break;
+      case kSignedGreaterThanOrEqual:   __ Sge(result, lhs, rhs); break;
+      case kSignedGreaterThan:          __ Sgt(result, lhs, rhs); break;
+      case kSignedLessThanOrEqual:      __ Sle(result, lhs, rhs); break;
+      case kUnsignedLessThan:           __ Sltu(result, lhs, rhs); break;
+      case kUnsignedGreaterThanOrEqual: __ Sgeu(result, lhs, rhs); break;
+      case kUnsignedGreaterThan:        __ Sgtu(result, lhs, rhs); break;
+      case kUnsignedLessThanOrEqual:    __ Sleu(result, lhs, rhs); break;
+      default: UNREACHABLE();
+    }
 #endif
+  } else if (instr->arch_opcode() == kRiscvCmp) {
     Condition cc = FlagsConditionToConditionCmp(condition);
     Register left = i.InputRegister(0);
     Operand right = i.InputOperand(1);
-#if V8_TARGET_ARCH_RISCV64
-    if (COMPRESS_POINTERS_BOOL && (instr->arch_opcode() == kRiscvCmp32)) {
-      Register temp0 = i.TempRegister(0);
-      Register temp1 = right.is_reg() ? i.TempRegister(1) : no_reg;
-      __ slliw(temp0, left, 0);
-      left = temp0;
-      if (temp1 != no_reg) {
-        __ slliw(temp1, right.rm(), 0);
-        right = Operand(temp1);
-      }
-    }
-#endif
     switch (cc) {
       case eq:
       case ne: {
