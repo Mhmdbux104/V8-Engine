@@ -1924,18 +1924,22 @@ OpIndex GraphBuilder::Process(
                               Map(node->InputAt(4)),
                               ExternalArrayTypeOf(node->op()));
       return OpIndex::Invalid();
+    // FIXME: change this
     case IrOpcode::kTransitionAndStoreElement:
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
           TransitionAndStoreArrayElementOp::Kind::kElement,
-          FastMapParameterOf(node->op()).object(),
-          DoubleMapParameterOf(node->op()).object());
+          PackedMapParameterOf(node->op()).object(),
+          HoleyMapParameterOf(node->op()).object(),
+          PackedDoubleMapParameterOf(node->op()).object(),
+          HoleyDoubleMapParameterOf(node->op()).object());
       return OpIndex::Invalid();
     case IrOpcode::kTransitionAndStoreNumberElement:
+      // FIXME: does this need to change
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
-          TransitionAndStoreArrayElementOp::Kind::kNumberElement, {},
-          DoubleMapParameterOf(node->op()).object());
+          TransitionAndStoreArrayElementOp::Kind::kNumberElement, {}, {}, {},
+          HoleyDoubleMapParameterOf(node->op()).object());
       return OpIndex::Invalid();
     case IrOpcode::kTransitionAndStoreNonNumberElement: {
       auto kind =
@@ -1943,9 +1947,10 @@ OpIndex GraphBuilder::Process(
                   .Is(compiler::Type::BooleanOrNullOrUndefined())
               ? TransitionAndStoreArrayElementOp::Kind::kOddballElement
               : TransitionAndStoreArrayElementOp::Kind::kNonNumberElement;
+      // FIXME: ditto
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
-          kind, FastMapParameterOf(node->op()).object(), {});
+          kind, {}, HoleyMapParameterOf(node->op()).object(), {}, {});
       return OpIndex::Invalid();
     }
     case IrOpcode::kStoreSignedSmallElement:

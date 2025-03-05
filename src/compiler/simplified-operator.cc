@@ -425,34 +425,52 @@ namespace {
 // Parameters for the TransitionAndStoreElement opcode.
 class TransitionAndStoreElementParameters final {
  public:
-  TransitionAndStoreElementParameters(MapRef double_map, MapRef fast_map);
+  TransitionAndStoreElementParameters(MapRef packed_map, MapRef holey_map,
+                                      MapRef packed_double_map,
+                                      MapRef holey_double_map);
 
-  MapRef double_map() const { return double_map_; }
-  MapRef fast_map() const { return fast_map_; }
+  MapRef packed_map() const { return packed_map_; }
+  MapRef holey_map() const { return holey_map_; }
+  MapRef packed_double_map() const { return packed_double_map_; }
+  MapRef holey_double_map() const { return holey_double_map_; }
 
  private:
-  MapRef const double_map_;
-  MapRef const fast_map_;
+  MapRef const packed_map_;
+  MapRef const holey_map_;
+  MapRef const packed_double_map_;
+  MapRef const holey_double_map_;
 };
 
 TransitionAndStoreElementParameters::TransitionAndStoreElementParameters(
-    MapRef double_map, MapRef fast_map)
-    : double_map_(double_map), fast_map_(fast_map) {}
+    MapRef packed_map, MapRef holey_map, MapRef packed_double_map,
+    MapRef holey_double_map)
+    : packed_map_(packed_map),
+      holey_map_(holey_map),
+      packed_double_map_(packed_double_map),
+      holey_double_map_(holey_double_map) {}
 
 bool operator==(TransitionAndStoreElementParameters const& lhs,
                 TransitionAndStoreElementParameters const& rhs) {
-  return lhs.fast_map() == rhs.fast_map() &&
-         lhs.double_map() == rhs.double_map();
+  return lhs.packed_map() == rhs.packed_map() &&
+         lhs.holey_map() == rhs.holey_map() &&
+         lhs.packed_double_map() == rhs.packed_double_map() &&
+         lhs.holey_double_map() == rhs.holey_double_map();
 }
 
 size_t hash_value(TransitionAndStoreElementParameters parameters) {
-  return base::hash_combine(parameters.fast_map(), parameters.double_map());
+  return base::hash_combine(parameters.packed_map(), parameters.holey_map(),
+                            parameters.packed_double_map(),
+                            parameters.holey_double_map());
 }
 
 std::ostream& operator<<(std::ostream& os,
                          TransitionAndStoreElementParameters parameters) {
-  return os << "fast-map" << Brief(*parameters.fast_map().object())
-            << " double-map" << Brief(*parameters.double_map().object());
+  return os << "packed-map" << Brief(*parameters.packed_map().object())
+            << " holey-map" << Brief(*parameters.holey_map().object())
+            << " packed-double-map"
+            << Brief(*parameters.packed_double_map().object())
+            << " holey-double-map"
+            << Brief(*parameters.holey_double_map().object());
 }
 
 }  // namespace
@@ -530,13 +548,9 @@ std::ostream& operator<<(std::ostream& os,
 }  // namespace
 
 MapRef DoubleMapParameterOf(const Operator* op) {
-  if (op->opcode() == IrOpcode::kTransitionAndStoreElement) {
-    return OpParameter<TransitionAndStoreElementParameters>(op).double_map();
-  } else if (op->opcode() == IrOpcode::kTransitionAndStoreNumberElement) {
-    return OpParameter<TransitionAndStoreNumberElementParameters>(op)
-        .double_map();
-  }
-  UNREACHABLE();
+  CHECK_EQ(op->opcode(), IrOpcode::kTransitionAndStoreNumberElement);
+  return OpParameter<TransitionAndStoreNumberElementParameters>(op)
+      .double_map();
 }
 
 Type ValueTypeParameterOf(const Operator* op) {
@@ -546,13 +560,31 @@ Type ValueTypeParameterOf(const Operator* op) {
 }
 
 MapRef FastMapParameterOf(const Operator* op) {
-  if (op->opcode() == IrOpcode::kTransitionAndStoreElement) {
-    return OpParameter<TransitionAndStoreElementParameters>(op).fast_map();
-  } else if (op->opcode() == IrOpcode::kTransitionAndStoreNonNumberElement) {
-    return OpParameter<TransitionAndStoreNonNumberElementParameters>(op)
-        .fast_map();
-  }
-  UNREACHABLE();
+  CHECK_EQ(op->opcode(), IrOpcode::kTransitionAndStoreNonNumberElement);
+  return OpParameter<TransitionAndStoreNonNumberElementParameters>(op)
+      .fast_map();
+}
+
+MapRef PackedMapParameterOf(const Operator* op) {
+  CHECK_EQ(op->opcode(), IrOpcode::kTransitionAndStoreElement);
+  return OpParameter<TransitionAndStoreElementParameters>(op).packed_map();
+}
+
+MapRef HoleyMapParameterOf(const Operator* op) {
+  CHECK_EQ(op->opcode(), IrOpcode::kTransitionAndStoreElement);
+  return OpParameter<TransitionAndStoreElementParameters>(op).holey_map();
+}
+
+MapRef PackedDoubleMapParameterOf(const Operator* op) {
+  CHECK_EQ(op->opcode(), IrOpcode::kTransitionAndStoreElement);
+  return OpParameter<TransitionAndStoreElementParameters>(op)
+      .packed_double_map();
+}
+
+MapRef HoleyDoubleMapParameterOf(const Operator* op) {
+  CHECK_EQ(op->opcode(), IrOpcode::kTransitionAndStoreElement);
+  return OpParameter<TransitionAndStoreElementParameters>(op)
+      .holey_double_map();
 }
 
 std::ostream& operator<<(std::ostream& os, BigIntOperationHint hint) {
@@ -2394,8 +2426,10 @@ const Operator* SimplifiedOperatorBuilder::LoadStackArgument() {
 }
 
 const Operator* SimplifiedOperatorBuilder::TransitionAndStoreElement(
-    MapRef double_map, MapRef fast_map) {
-  TransitionAndStoreElementParameters parameters(double_map, fast_map);
+    MapRef packed_map, MapRef holey_map, MapRef packed_double_map,
+    MapRef holey_double_map) {
+  TransitionAndStoreElementParameters parameters(
+      packed_map, holey_map, packed_double_map, holey_double_map);
   return zone()->New<Operator1<TransitionAndStoreElementParameters>>(
       IrOpcode::kTransitionAndStoreElement,
       Operator::kNoDeopt | Operator::kNoThrow, "TransitionAndStoreElement", 3,

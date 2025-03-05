@@ -1007,7 +1007,9 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
                      Node* value);
   Node* ClearPendingMessage();
 
-  void TransitionAndStoreElement(MapRef double_map, MapRef fast_map,
+  void TransitionAndStoreElement(MapRef packed_map, MapRef holey_map,
+                                 MapRef packed_double_map,
+                                 MapRef holey_double_map,
                                  TNode<HeapObject> object, TNode<Number> index,
                                  TNode<Object> value);
   TNode<Number> StringLength(TNode<String> string);
