@@ -67,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c454b25_7a944287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-05T10:01:56Z",
+      "side": 1,
+      "message": "You have not addressed this comment. I will trigger the autosubmit to unblock you and avoid the DCHECK failure on this platform, but I would recommend changing the DCHECK as suggested above as a follow-up to make it more useful and avoid platform-specific code in the register allocator.",
+      "parentUuid": "6b82c20e_0fbfc847",
+      "revId": "9fbe0c4466802d6337a9aea9e1bdcdf07cd03780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c242fedd_0659c0fd",
         "filename": "src/compiler/backend/register-allocator.cc",
         "patchSetId": 7
