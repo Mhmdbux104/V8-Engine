@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa8d909_a6d04154",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2025-03-05T21:29:36Z",
+      "side": 1,
+      "message": "I guess this is the most conservative (and correct) approach, alternatively we could just look for the full `WASM_LOAD_LINE` in `data`? Currently we might return that it doesn\u0027t need it, although it actually needs it. On the other hand, just looking for that string in data doesn\u0027t mean it gets executed. Maybe that is just something to clarify in the docstring?",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "d3ee19a88bfe03327cf36dfc5efbda21ea8ea816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "03bf33a9_2aae996a",
