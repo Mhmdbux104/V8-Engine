@@ -16,6 +16,23 @@
       "message": "Maybe add to footers:\nCq-Include-Trybots: luci.v8.try:v8_ios_simulator",
       "revId": "7fb5c144ffd9f889d4458f8e89b0403bdbe1a0d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8dfd78f_08cbd417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-05T08:30:18Z",
+      "side": 1,
+      "message": "Requires another vote.",
+      "revId": "7fb5c144ffd9f889d4458f8e89b0403bdbe1a0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
