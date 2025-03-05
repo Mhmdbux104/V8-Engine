@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4e3074da_a7b78cbe",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2335,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-05T16:13:10Z",
+      "side": 1,
+      "message": "Note: this is somewhat unrelated to the main change, but is also necessary for sandbox safety: we do this check when we start, suspend, resume or return from a stack, but this was missing here, for the exceptional return.",
+      "revId": "5247b6dd338ef9d26d5f5a693db4a17c884be52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1377268a_c135f8f2",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 1
