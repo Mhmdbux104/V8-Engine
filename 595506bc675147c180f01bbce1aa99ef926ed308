@@ -104,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "214df9d8_d091a4dd",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-03-05T19:29:45Z",
+      "side": 1,
+      "message": "Is the size mostly the toolchain, or the rust crates? The rust crates can definitely be pruned down (we need a small fraction of them), I\u0027m just not sure if there\u0027s a mechanism for a partial repo clone here.",
+      "parentUuid": "e427a0af_228ac4da",
+      "revId": "595506bc675147c180f01bbce1aa99ef926ed308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9134427_40444aa3",
