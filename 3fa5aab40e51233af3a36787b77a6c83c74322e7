@@ -16,6 +16,263 @@
       "message": "PTAL",
       "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f09ea0_3a86f479",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-05T12:53:30Z",
+      "side": 1,
+      "message": "Outdated comment, rename to `MemoryMapDescriptor`?",
+      "range": {
+        "startLine": 2750,
+        "startChar": 15,
+        "endLine": 2750,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d93868d0_5350d722",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/wasm/wasm-js.cc",
+              "range": {
+                "startLine": 2750,
+                "startChar": 0,
+                "endLine": 2751,
+                "endChar": 0
+              },
+              "replacement": "// WebAssembly.MemoryMapDescriptor.map()\n"
+            },
+            {
+              "path": "src/wasm/wasm-js.cc",
+              "range": {
+                "startLine": 2754,
+                "startChar": 0,
+                "endLine": 2755,
+                "endChar": 0
+              },
+              "replacement": "  WasmJSApiScope js_api_scope{info, \"WebAssembly.MemoryMapDescriptor.map()\"};\n"
+            },
+            {
+              "path": "src/wasm/wasm-js.cc",
+              "range": {
+                "startLine": 2790,
+                "startChar": 0,
+                "endLine": 2791,
+                "endChar": 0
+              },
+              "replacement": "  WasmJSApiScope js_api_scope{info, \"WebAssembly.MemoryMapDescriptor.unmap()\"};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98fb8b2_5056c278",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2790,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-05T12:53:30Z",
+      "side": 1,
+      "message": "MemoryMapDescriptor?",
+      "range": {
+        "startLine": 2790,
+        "startChar": 49,
+        "endLine": 2790,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc442960_7c30e413",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/wasm/wasm-js.cc",
+              "range": {
+                "startLine": 2790,
+                "startChar": 0,
+                "endLine": 2791,
+                "endChar": 0
+              },
+              "replacement": "  WasmJSApiScope js_api_scope{info, \"WebAssembly.MemoryMapDescriptor.unmap()\"};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a3d50a_2cb11989",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-05T12:53:30Z",
+      "side": 1,
+      "message": "nit: Could this call out to `NewFromFileDescriptor` instead, by first creating it via `memfd_create`, then `ftruncate`, then `NewFromFileDescriptor(isolate, file_descriptor)`? (For less duplication)",
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29961dbe_fcb765bc",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-05T12:53:30Z",
+      "side": 1,
+      "message": "Is it possible for legitimate code to reach here? If no, this could be a `CHECK` instead.",
+      "fixSuggestions": [
+        {
+          "fixId": "e54485b2_5a0fe444",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/wasm/wasm-objects.cc",
+              "range": {
+                "startLine": 1266,
+                "startChar": 0,
+                "endLine": 1270,
+                "endChar": 0
+              },
+              "replacement": "  // Invalid size.\n  CHECK_EQ(size % GetArrayBufferPageAllocator()-\u003eAllocatePageSize(), 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe0bc7f_9b72ca5c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-05T12:53:30Z",
+      "side": 1,
+      "message": "Same question here: IIUC, the only way to `set_size` and `set_offset` on the descriptor is by mapping it, right? So this is not a \"regular\" user error and should be `CHECK`s instead?",
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce28b812_e43722fa",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-05T12:53:30Z",
+      "side": 1,
+      "message": "Some `return`s produce an `int`, some a `bool`. What\u0027s the intended semantics of the return value here? Should it be something like `std::optional\u003csize_t\u003e`, with `std::nullopt` in case of an error?",
+      "range": {
+        "startLine": 1287,
+        "startChar": 11,
+        "endLine": 1287,
+        "endChar": 12
+      },
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3564cd08_df6c09c5",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-05T12:53:30Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1290,
+        "startChar": 9,
+        "endLine": 1290,
+        "endChar": 13
+      },
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58623260_41a8c3ed",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-05T12:53:30Z",
+      "side": 1,
+      "message": "Can you add a comment explaining the return value? (See also comments on the implementation below, which sometimes returns an int.)",
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b7b2e1_46367750",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-05T12:53:30Z",
+      "side": 1,
+      "message": "Is `uint32` sufficient? IIUC, we don\u0027t plan on supporting memory64 + memory control in the prototype, so maybe add an explicit `TODO(339678654,ahaas): Support memory64` and add DCHECKs above that the memory is 32-bit.",
+      "range": {
+        "startLine": 250,
+        "startChar": 10,
+        "endLine": 250,
+        "endChar": 16
+      },
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
