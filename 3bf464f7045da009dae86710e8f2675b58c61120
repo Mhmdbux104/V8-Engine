@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612c294d_77e29834",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-03-05T08:38:11Z",
+      "side": 1,
+      "message": "Any reason why we didn\u0027t implement this on the inspector side in `v8-inspector-profiler-agent-impl.cc`?\n\nWe already have a `GetLoadedScripts` method on the debug interface in-place: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/debug/debug-interface.cc;l\u003d972;drc\u003de08c8c1d9caefd98e6b2c7b13d562137c7ee877a\n\nThat does exactly the same, just via the `ScriptIterator` (which also walks `script_list()`.",
+      "range": {
+        "startLine": 650,
+        "startChar": 4,
+        "endLine": 664,
+        "endChar": 5
+      },
+      "revId": "3bf464f7045da009dae86710e8f2675b58c61120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
