@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "836ede6d_c52c906b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7517,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-05T13:58:20Z",
+      "side": 1,
+      "message": "I\u0027ll be able to implement the \"set data value only once per-context\" logic in the next days by adding a per-context FunctionTemplateInfo-to-data side table.\n\nIn the mean time let\u0027s see if the above ApiCheck will fail in Chrome.",
+      "revId": "a1aa79cef17f609d22c04b21da762a20a5feb958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
