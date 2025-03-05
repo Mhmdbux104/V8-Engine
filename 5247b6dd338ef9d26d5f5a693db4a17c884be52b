@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c863e2_0fa1a903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-05T15:28:33Z",
+      "side": 1,
+      "message": "PTAL. As discussed offline and in the code comments, I think this can be refactored to avoid the duplication of the linked list, but this is meant as a minimal working change that can be backmerged without too many conflicts. Also I think this opens the door for some cleanup, e.g. more platform dependent code can be moved inside the C call, but I\u0027m also keeping that as a follow-up.\nI have only included the x64 changes in case there are any comments to address in the platform-specific parts, and I will do the ports in the next patchset.",
+      "revId": "5247b6dd338ef9d26d5f5a693db4a17c884be52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
