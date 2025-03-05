@@ -16,6 +16,23 @@
       "message": "PTAL, this fixes the test in the other CL being slow.",
       "revId": "b46a50c949eb26e2026bc2a7e6811238d0f88364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbcffd80_5f6e15ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-05T16:44:28Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b46a50c949eb26e2026bc2a7e6811238d0f88364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
