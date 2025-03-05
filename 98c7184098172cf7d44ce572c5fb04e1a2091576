@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ca835d_09dcab32",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-05T14:22:35Z",
+      "side": 1,
+      "message": "We open all test files up-front in this mode. This currently costs 10-20 seconds at startup. Overall for a fuzzing session this is negligible. It\u0027s just a bit annoying during testing and development.\n\nIf we wanted to speed this up we could maybe at some point have wasm cases in the fuzzilli corpus in a separate folder. That\u0027d make things faster here. In mjsunit most things are in a wasm subfolder. Need to check if really all cases. I think there are some exceptions.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "98c7184098172cf7d44ce572c5fb04e1a2091576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf808be_86a9f09a",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/input_archive/WebKit/JSTests/jsc_test_2.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-05T14:22:35Z",
+      "side": 1,
+      "message": "The pseudo-random loading at some point during development tried to load from the jsc corpus here. And it ran into an assert that it needs as many test cases as we want to select files (WAI). Therefore I added another dummy file here. Though in my final version things shifted again (due to also adding a fuzzilli case) and this file is not really used.",
+      "revId": "98c7184098172cf7d44ce572c5fb04e1a2091576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
