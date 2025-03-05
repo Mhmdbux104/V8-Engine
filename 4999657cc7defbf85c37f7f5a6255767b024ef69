@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a828a76f_45cb8610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-05T16:12:04Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "4999657cc7defbf85c37f7f5a6255767b024ef69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6712fbfd_abda5cd3",
@@ -83,6 +100,24 @@
       "side": 1,
       "message": "I acutally tried that and it wasn\u0027t worth it due to the extra branch (Just FYI I tried a couple of things in another CL. This was the version with your suggestion https://crrev.com/c/6289106/5)\nAlso considered that heaps are 4-byte aligned but there are two problems:\n1) Would neeed to have two versions of this function, 1 for on-heap and 1 for external strings\n2) padding is 0, which is a character that needs escaping, so we would need special handling for this.",
       "parentUuid": "6712fbfd_abda5cd3",
+      "revId": "4999657cc7defbf85c37f7f5a6255767b024ef69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822c0c71_8d720210",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3017,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-05T16:12:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a9ebbe26_10c378c4",
       "revId": "4999657cc7defbf85c37f7f5a6255767b024ef69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
