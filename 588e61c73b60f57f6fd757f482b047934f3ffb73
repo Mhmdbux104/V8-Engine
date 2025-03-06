@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61dfc211_99511cf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-06T22:52:27Z",
+      "side": 1,
+      "message": "Turned out we did need to check an AsmJs opcode is well formed.",
+      "revId": "588e61c73b60f57f6fd757f482b047934f3ffb73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
