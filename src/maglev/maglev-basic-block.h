@@ -153,8 +153,12 @@ class BasicBlock {
   }
 
   int predecessor_count() const {
-    DCHECK(has_state());
-    return state()->predecessor_count();
+    if (type_ == kEdgeSplit || type_ == kOther) {
+      return 1;
+    } else {
+      DCHECK(has_state());
+      return state()->predecessor_count();
+    }
   }
 
   BasicBlock* predecessor_at(int i) const {
