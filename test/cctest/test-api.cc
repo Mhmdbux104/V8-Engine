@@ -17249,6 +17249,73 @@ TEST(SetStackLimitInThread) {
   }
 }
 
+static bool TestStackOverflow(v8::Isolate* isolate) {
+  v8::Isolate::Scope isolate_scope(isolate);
+  v8::HandleScope scope(isolate);
+  LocalContext context(isolate);
+  v8::TryCatch try_catch(isolate);
+  const char* code =
+      "function genGarbage() { globalThis.foo = new Array(10).fill(1).map(() "
+      "=> new Array(10).fill(1)); }"
+      "function fn(...args) {"
+      "  genGarbage();"
+      "  fn(...args);"
+      "}"
+      "try {"
+      "  fn.apply(null, new Array(10).fill(1).map(() => {}));"
+      "  false;"
+      "} catch (e) {"
+      "  e.name === 'RangeError'"  // StackOverflow is a RangeError
+      "}";
+  Local<Value> value = CompileRun(code);
+
+  return value->IsTrue();
+}
+
+class StackOverflowThread : public v8::base::Thread {
+ public:
+  explicit StackOverflowThread(int stack_size = 0)
+      : Thread(Options("StackOverflowThread", stack_size)),
+        stack_size_(stack_size),
+        result_(false) {}
+
+  void Run() override {
+    void* stack_v;
+    const uintptr_t stack_top = reinterpret_cast<uintptr_t>(&stack_v);
+    uintptr_t stack_base = stack_top - stack_size_ + kStackBufferSize;
+    v8::Isolate::CreateParams create_params = CreateTestParams();
+    v8::Isolate* isolate = v8::Isolate::New(create_params);
+    isolate->SetStackLimit(stack_base);
+    result_ = TestStackOverflow(isolate);
+    isolate->Dispose();
+  }
+
+  int result() { return result_; }
+
+ private:
+  // Stack buffer size that is not available to the JS engine.
+  static constexpr size_t kStackBufferSize = 100 * v8::internal::KB;
+
+  int stack_size_;
+  bool result_;
+};
+
+TEST(SetStackLimitInThreadAndStackOverflow) {
+  // Set a small --stack-size flag.
+  i::FlagScope<int> f(&i::v8_flags.stack_size, 100);
+  // Trigger GC aggressively to verify that GC does not crash with stack litmit.
+  i::FlagScope<size_t> f_heap_size(&i::v8_flags.max_heap_size, 4);
+
+  // Spawn an Isolate on a thread with larger stack limits.
+  StackOverflowThread thread1(2 * v8::internal::MB);
+
+  CHECK(thread1.Start());
+
+  thread1.Join();
+
+  CHECK(thread1.result());
+}
+
 THREADED_TEST(GetHeapStatistics) {
   LocalContext c1;
   v8::HandleScope scope(c1->GetIsolate());
