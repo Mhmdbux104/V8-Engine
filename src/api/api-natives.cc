@@ -487,7 +487,7 @@ ApiNatives::CreateAccessorFunctionTemplateInfo(
   // TODO(v8:5962): move FunctionTemplateNew() from api.cc here.
   auto isolate = reinterpret_cast<v8::Isolate*>(i_isolate);
   Local<FunctionTemplate> func_template = FunctionTemplate::New(
-      isolate, callback, v8::Local<Value>{}, v8::Local<v8::Signature>{}, length,
+      isolate, callback, v8::Local<v8::Signature>{}, length,
       v8::ConstructorBehavior::kThrow, side_effect_type);
   return Utils::OpenDirectHandle(*func_template);
 }

@@ -215,6 +215,10 @@ v8::Intercepted GenericInterceptorSetter(
   return v8::Intercepted::kYes;
 }
 
+// Allow usages of the deprecated v8::FunctionTemplate::New() for now.
+// TODO(ishell, https://crbug.com/399393891): rewrite the test to name.
+START_ALLOW_USE_DEPRECATED()
+
 void AddAccessor(v8::Isolate* isolate, Local<FunctionTemplate> templ,
                  Local<Name> name, v8::FunctionCallback getter,
                  v8::FunctionCallback setter) {
@@ -226,6 +230,10 @@ void AddAccessor(v8::Isolate* isolate, Local<FunctionTemplate> templ,
   templ->PrototypeTemplate()->SetAccessorProperty(name, getter_templ,
                                                   setter_templ);
 }
+
+// Allow usages of the deprecated v8::FunctionTemplate::New() for now.
+// TODO(ishell, https://crbug.com/399393891): rewrite the test to name.
+END_ALLOW_USE_DEPRECATED()
 
 void AddStringOnlyInterceptor(Local<FunctionTemplate> templ,
                               v8::NamedPropertyGetterCallback getter,

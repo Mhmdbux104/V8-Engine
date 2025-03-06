@@ -1078,10 +1078,22 @@ i::DirectHandle<i::FunctionTemplateInfo> FunctionTemplateNew(
       raw->set_remove_prototype(true);
     }
   }
+
+  // Allow usages of the deprecated v8::FunctionTemplate::SetCallHandler() for
+  // now to avoid code duplication.
+  // TODO(ishell, https://crbug.com/399393891): remove data parameter.
+  START_ALLOW_USE_DEPRECATED()
+
   if (callback != nullptr) {
     Utils::ToLocal(obj)->SetCallHandler(callback, data, side_effect_type,
                                         c_function_overloads);
   }
+
+  // Allow usages of the deprecated v8::FunctionTemplate::SetCallHandler() for
+  // now to avoid code duplication.
+  // TODO(ishell, https://crbug.com/399393891): remove data parameter.
+  END_ALLOW_USE_DEPRECATED()
+
   return obj;
 }
 }  // namespace
@@ -1201,6 +1213,48 @@ Local<FunctionTemplate> FunctionTemplate::NewWithCache(
   return Utils::ToLocal(templ);
 }
 
+// Allow usages of the deprecated v8::FunctionTemplate::NewXXX() for now to
+// avoid code duplication.
+// TODO(ishell, https://crbug.com/399393891): implement and remove the
+// deprecated version.
+START_ALLOW_USE_DEPRECATED()
+
+Local<FunctionTemplate> FunctionTemplate::New(
+    Isolate* v8_isolate, FunctionCallback callback,
+    v8::Local<Signature> signature, int length, ConstructorBehavior behavior,
+    SideEffectType side_effect_type, const CFunction* c_function,
+    uint16_t instance_type, uint16_t allowed_receiver_instance_type_range_start,
+    uint16_t allowed_receiver_instance_type_range_end) {
+  return New(v8_isolate, callback, Local<Value>(), signature, length, behavior,
+             side_effect_type, c_function, instance_type,
+             allowed_receiver_instance_type_range_start,
+             allowed_receiver_instance_type_range_end);
+}
+
+Local<FunctionTemplate> FunctionTemplate::NewWithCFunctionOverloads(
+    Isolate* v8_isolate, FunctionCallback callback,
+    v8::Local<Signature> signature, int length, ConstructorBehavior behavior,
+    SideEffectType side_effect_type,
+    const MemorySpan<const CFunction>& c_function_overloads) {
+  return NewWithCFunctionOverloads(v8_isolate, callback, Local<Value>(),
+                                   signature, length, behavior,
+                                   side_effect_type, c_function_overloads);
+}
+
+Local<FunctionTemplate> FunctionTemplate::NewWithCache(
+    Isolate* v8_isolate, FunctionCallback callback,
+    Local<Private> cache_property, Local<Signature> signature, int length,
+    SideEffectType side_effect_type) {
+  return NewWithCache(v8_isolate, callback, cache_property, Local<Value>(),
+                      signature, length, side_effect_type);
+}
+
+// Allow usages of the deprecated v8::FunctionTemplate::NewXXX() for now to
+// avoid code duplication.
+// TODO(ishell, https://crbug.com/399393891): implement and remove the
+// deprecated version.
+END_ALLOW_USE_DEPRECATED()
+
 Local<Signature> Signature::New(Isolate* v8_isolate,
                                 Local<FunctionTemplate> receiver) {
   return Local<Signature>::Cast(receiver);
@@ -1256,6 +1310,25 @@ void FunctionTemplate::SetCallHandler(
                                                    function_overloads);
   }
 }
+
+// Allow usages of the deprecated v8::FunctionTemplate::SetCallHandler() for
+// now to avoid code duplication.
+// TODO(ishell, https://crbug.com/399393891): implement and remove the
+// deprecated version.
+START_ALLOW_USE_DEPRECATED()
+
+void FunctionTemplate::SetCallHandler(
+    FunctionCallback callback, SideEffectType side_effect_type,
+    const MemorySpan<const CFunction>& c_function_overloads) {
+  return SetCallHandler(callback, Local<Value>(), side_effect_type,
+                        c_function_overloads);
+}
+
+// Allow usages of the deprecated v8::FunctionTemplate::SetCallHandler() for
+// now to avoid code duplication.
+// TODO(ishell, https://crbug.com/399393891): implement and remove the
+// deprecated version.
+END_ALLOW_USE_DEPRECATED()
 
 namespace {
 
@@ -1688,7 +1761,17 @@ void ObjectTemplate::SetCallAsFunctionHandler(FunctionCallback callback,
   i::DirectHandle<i::FunctionTemplateInfo> templ =
       i_isolate->factory()->NewFunctionTemplateInfo(length, do_not_cache);
   templ->set_is_object_template_call_handler(true);
+
+  // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+  // v8::FunctionTemplate::New.
+  START_ALLOW_USE_DEPRECATED()
+
   Utils::ToLocal(templ)->SetCallHandler(callback, data);
+
+  // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+  // v8::FunctionTemplate::New.
+  END_ALLOW_USE_DEPRECATED()
+
   i::FunctionTemplateInfo::SetInstanceCallHandler(i_isolate, cons, templ);
 }
 
@@ -5378,10 +5461,10 @@ MaybeLocal<Function> Function::New(Local<Context> context,
   i::Isolate* i_isolate = Utils::OpenDirectHandle(*context)->GetIsolate();
   API_RCS_SCOPE(i_isolate, Function, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
-  auto templ =
-      FunctionTemplateNew(i_isolate, callback, data, Local<Signature>(), length,
-                          behavior, true, Local<Private>(), side_effect_type);
-  return Utils::ToLocal(templ)->GetFunction(context);
+  auto templ = FunctionTemplateNew(i_isolate, callback, Local<Value>(),
+                                   Local<Signature>(), length, behavior, true,
+                                   Local<Private>(), side_effect_type);
+  return Utils::ToLocal(templ)->GetFunction(context, data);
 }
 
 MaybeLocal<Object> Function::NewInstance(Local<Context> context, int argc,
@@ -7426,9 +7509,36 @@ void v8::Signature::CheckCast(Data* that) {
                   "Value is not a Signature");
 }
 
-MaybeLocal<v8::Function> FunctionTemplate::GetFunction(Local<Context> context) {
+MaybeLocal<v8::Function> FunctionTemplate::GetFunction(Local<Context> context,
+                                                       Local<Value> data) {
   PREPARE_FOR_EXECUTION(context, FunctionTemplate, GetFunction);
   auto self = Utils::OpenDirectHandle(this);
+
+  if (!self->is_cacheable()) {
+    // For a one-shot not-yet published function template we can just overwrite
+    // the template's callback data.
+    DCHECK(!self->published());
+    if (!data.IsEmpty()) {
+      self->set_callback_data(*Utils::OpenDirectHandle(*data), kReleaseStore);
+    }
+
+  } else if (!data.IsEmpty()) {
+    if (self->published()) {
+      // This is a cacheable function template and it was already published,
+      // ensure that callback data wasn't set yet.
+      bool no_callback_data =
+          i::IsUndefined(self->callback_data(kAcquireLoad), i_isolate);
+      if (!Utils::ApiCheck(
+              no_callback_data, "FunctionTemplate::GetFunction",
+              "Function is allowed to have an associated data only if the "
+              "FunctionTemplate's CallHandler doesn't have it.")) {
+        return MaybeLocal<Function>();
+      }
+    }
+    // TODO(ishell): fix overwriting the data value for all contexts.
+    self->set_callback_data(*Utils::OpenDirectHandle(*data), kReleaseStore);
+  }
+
   Local<Function> result;
   has_exception =
       !ToLocal<Function>(i::ApiNatives::InstantiateFunction(
