@@ -4142,7 +4142,8 @@ Isolate::Isolate(IsolateGroup* isolate_group)
       next_unique_sfi_id_(0),
       next_module_async_evaluation_ordinal_(
           SourceTextModule::kFirstAsyncEvaluationOrdinal),
-      cancelable_task_manager_(new CancelableTaskManager())
+      cancelable_task_manager_(new CancelableTaskManager()),
+      stack_size_(v8_flags.stack_size * KB)
 #if defined(V8_ENABLE_ETW_STACK_WALKING)
       ,
       etw_tracing_enabled_(false),
