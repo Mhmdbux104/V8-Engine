@@ -63,6 +63,30 @@
       },
       "revId": "4908109f979d18ddcb83c63db12c5f1ea297c9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c859858b_1efec24e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6475,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-06T09:55:55Z",
+      "side": 1,
+      "message": "It won\u0027t get called in Chrome because the process never dies :) \n\nI am not sure it\u0027s \"Platform\" related though? It\u0027s more general for cppgc (unfortunately).",
+      "parentUuid": "4c746dda_c824f56b",
+      "range": {
+        "startLine": 6475,
+        "startChar": 11,
+        "endLine": 6475,
+        "endChar": 28
+      },
+      "revId": "4908109f979d18ddcb83c63db12c5f1ea297c9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
