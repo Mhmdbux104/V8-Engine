@@ -16,6 +16,23 @@
       "message": "PTAL again (had to adjust the status file)",
       "revId": "15d0bafbd0bba70c4a8d5d0a7e64277b3056650e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94b8f08_80d85eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-06T17:15:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "15d0bafbd0bba70c4a8d5d0a7e64277b3056650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
