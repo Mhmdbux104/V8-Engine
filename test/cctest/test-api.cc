@@ -21908,8 +21908,6 @@ THREADED_TEST(FunctionNew) {
                     ->shared()
                     ->api_func_data();
     CHECK(!info->is_cacheable());
-    CHECK_EQ(info->serial_number(),
-             i::TemplateInfo::kUninitializedSerialNumber);
   }
   // Verify that each Function::New creates a new function instance
   Local<Object> data2 = v8::Object::New(isolate);

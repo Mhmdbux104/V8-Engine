@@ -3,8 +3,8 @@
 // found in the LICENSE file.
 
 bitfield struct TemplateInfoFlags extends uint31 {
+  hash: uint32: 30 bit;
   is_cacheable: bool: 1 bit;
-  serial_number: uint32: 30 bit;
 }
 
 @abstract

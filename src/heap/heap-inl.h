@@ -383,11 +383,8 @@ uint32_t Heap::GetNextTemplateSerialNumber() {
   if (next_serial_number < Smi::kMaxValue) {
     ++next_serial_number;
   } else {
-    // In case of overflow, restart from a range where it's ok for serial
-    // numbers to be non-unique.
-    next_serial_number = TemplateInfo::kFirstNonUniqueSerialNumber;
+    next_serial_number = 0;
   }
-  DCHECK_NE(next_serial_number, TemplateInfo::kUninitializedSerialNumber);
   set_next_template_serial_number(Smi::FromInt(next_serial_number));
   return next_serial_number;
 }
