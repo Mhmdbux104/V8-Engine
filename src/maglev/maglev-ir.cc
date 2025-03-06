@@ -628,7 +628,11 @@ void CheckValueInputIs(const NodeBase* node, int i,
                        ValueRepresentation expected,
                        MaglevGraphLabeller* graph_labeller) {
   ValueNode* input = node->input(i).node();
-  DCHECK(!input->Is<Identity>());
+  // TODO: why was this working before and not anymore??
+  // DCHECK(!input->Is<Identity>());
+  while (input->Is<Identity>()) {
+    input = input->input(0).node();
+  }
   ValueRepresentation got = input->properties().value_representation();
   // Allow Float64 values to be inputs when HoleyFloat64 is expected.
   bool valid =

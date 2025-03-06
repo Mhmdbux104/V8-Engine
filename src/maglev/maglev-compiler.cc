@@ -192,7 +192,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
     //   - Cleaning up identity nodes
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                  "V8.Maglev.DeadCodeMarking");
-    GraphMultiProcessor<AnyUseMarkingProcessor> processor;
+    GraphProcessor<AnyUseMarkingProcessor> processor(true);
     processor.ProcessGraph(graph);
   }
 
@@ -223,7 +223,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
                         ValueLocationConstraintProcessor, MaxCallDepthProcessor,
                         LiveRangeAndNextUseProcessor,
                         DecompressedUseMarkingProcessor>
-        processor(DeadNodeSweepingProcessor{compilation_info},
+        processor(DeadNodeSweepingProcessor{compilation_info, true},
                   LiveRangeAndNextUseProcessor{compilation_info});
     processor.ProcessGraph(graph);
   }
