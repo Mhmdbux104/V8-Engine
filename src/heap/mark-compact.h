@@ -81,7 +81,8 @@ class MarkCompactCollector final {
 
   std::pair<size_t, size_t> ProcessMarkingWorklist(
       v8::base::TimeDelta max_duration, size_t max_bytes_to_process,
-      MarkingWorklistProcessingMode mode);
+      MarkingWorklistProcessingMode mode =
+          MarkingWorklistProcessingMode::kDefault);
 
   void TearDown();
 
@@ -251,6 +252,7 @@ class MarkCompactCollector final {
 
   // Implements ephemeron semantics: Marks value if key is already reachable.
   // Returns true if value was actually marked.
+  template <bool push_into_next = true>
   bool ProcessEphemeron(Tagged<HeapObject> key, Tagged<HeapObject> value);
 
   // Marks the transitive closure by draining the marking worklist iteratively,
