@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa348e9_a8f1b2b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3397972
+      },
+      "writtenOn": "2025-03-06T15:34:50Z",
+      "side": 1,
+      "message": "Hi Jakob, would you mind taking a look at this? Thank you very much! The issue is explained at https://issues.chromium.org/issues/400996806",
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
