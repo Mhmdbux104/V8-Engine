@@ -39,6 +39,30 @@
       },
       "revId": "4908109f979d18ddcb83c63db12c5f1ea297c9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c746dda_c824f56b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6475,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-06T09:53:15Z",
+      "side": 1,
+      "message": "We could put it into `V8::DisposePlatform()`. Interestingly, this never gets called in Chrome, as far as I can tell.",
+      "parentUuid": "7d634a52_8c1ab0db",
+      "range": {
+        "startLine": 6475,
+        "startChar": 11,
+        "endLine": 6475,
+        "endChar": 28
+      },
+      "revId": "4908109f979d18ddcb83c63db12c5f1ea297c9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
