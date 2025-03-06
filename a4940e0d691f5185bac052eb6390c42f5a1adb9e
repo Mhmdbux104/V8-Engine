@@ -123,6 +123,24 @@
       "parentUuid": "a7b1711c_7f3c1ba0",
       "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf3b009_60af0f99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-06T11:30:25Z",
+      "side": 1,
+      "message": "AssembleOutputGraph is indeed in between REDUCE_INPUT_GRAPH and REDUCE (and it is what links the 2: it explodes the operation and maps the inputs before passing them to REDUCE).\n\nAnd yes, we call the first reducer rather than the AssemblerOpInterface. Performance-wise, it\u0027s probably desirable to keep things like that, because the AssemblerOpInterface always calls ReduceIfReachable rather than just Reduce, which, in many case, will just add a useless indirection between AssembleOutputGraph and the bottom of the stack Reduce (since most operations are typically not reduced in a stack).\nFor Parameter, it makes sense to make an exception though. Or, alternatively, move the caching logic to a reducer that\u0027s always added to all stacks automatically.",
+      "parentUuid": "9235ce22_1bda4f4f",
+      "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
