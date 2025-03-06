@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47818d2b_28b9fd2d",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-06T18:35:57Z",
+      "side": 0,
+      "message": "How is the concurrent marker visiting ephemerons now?",
+      "range": {
+        "startLine": 467,
+        "startChar": 8,
+        "endLine": 467,
+        "endChar": 12
+      },
+      "revId": "6367a36a179d1ed98ca05b45b1f0ef87b5acfecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
