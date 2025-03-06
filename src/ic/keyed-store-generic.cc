@@ -413,6 +413,7 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
     TNode<FixedArrayBase> elements, TNode<Word32T> elements_kind,
     TNode<IntPtrT> index, TNode<Object> value, TNode<Context> context,
     Label* slow, UpdateLength update_length) {
+  // Print("StoreElementWithCapacity: ", value);
   if (update_length != kDontChangeLength) {
     CSA_DCHECK(this, IsJSArrayMap(receiver_map));
     // Check if the length property is writable. The fast check is only
@@ -470,6 +471,8 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
       MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
 
       BIND(&non_smi_value);
+      // // Print("KeyedStoreGenericAssembler::StoreElementWithCapacity
+      // [non_smi_value]");
     }
 
     // Check if we already have object elements; just do the store if so.
@@ -497,16 +500,30 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
       GotoIf(IsHeapNumber(CAST(value)), &transition_to_double);
       GotoIfNot(IsUndefined(value), &transition_to_object);
-      TryRewriteElements(receiver, receiver_map, elements, native_context,
-                         PACKED_SMI_ELEMENTS, HOLEY_DOUBLE_ELEMENTS, slow);
-      // Reload migrated elements.
-      TNode<FixedArrayBase> double_elements = LoadElements(receiver);
-      TNode<IntPtrT> double_offset =
-          ElementOffsetFromIndex(index, PACKED_DOUBLE_ELEMENTS, kHeaderSize);
-      // Make sure we do not store signalling NaNs into double arrays.
-      StoreNoWriteBarrier(MachineRepresentation::kWord64, double_elements,
-                          double_offset, Uint64Constant(kUndefinedNanInt64));
-      MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
+      {
+        TryRewriteElements(receiver, receiver_map, elements, native_context,
+                           PACKED_SMI_ELEMENTS, HOLEY_DOUBLE_ELEMENTS, slow);
+        // Reload migrated elements.
+        TNode<FixedArrayBase> double_elements = LoadElements(receiver);
+        TNode<IntPtrT> double_offset =
+            ElementOffsetFromIndex(index, PACKED_DOUBLE_ELEMENTS, kHeaderSize);
+        // Make sure we do not store signalling NaNs into double arrays.
+        if (Is64()) {
+          StoreNoWriteBarrier(MachineRepresentation::kWord64, double_elements,
+                              double_offset,
+                              Uint64Constant(kUndefinedNanInt64));
+        } else {
+          static_assert(kUndefinedNanLower32 == kUndefinedNanUpper32);
+          StoreNoWriteBarrier(MachineRepresentation::kWord32, double_elements,
+                              double_offset,
+                              Uint32Constant(kUndefinedNanLower32));
+          StoreNoWriteBarrier(
+              MachineRepresentation::kWord32, double_elements,
+              IntPtrAdd(double_offset, IntPtrConstant(kInt32Size)),
+              Uint32Constant(kUndefinedNanLower32));
+        }
+        MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
+      }
 #else
       Branch(IsHeapNumber(CAST(value)), &transition_to_double,
              &transition_to_object);
@@ -565,8 +582,9 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
         // can skip the hole check (and always assume the hole).
         if (update_length == kDontChangeLength) {
           Label found_hole(this);
-          LoadDoubleWithHoleCheck(elements, offset, &found_hole,
-                                  MachineType::None());
+          LoadDoubleWithUndefinedAndHoleCheck(elements, offset,
+                                              &hole_check_passed, &found_hole,
+                                              MachineType::None());
           Goto(&hole_check_passed);
           BIND(&found_hole);
         }
@@ -580,6 +598,8 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
     {
       Label non_number_value(this);
       Label undefined_value(this);
+      // // Print("KeyedStoreGenericAssembler::StoreElementWithCapacity
+      // [hole_check_passed]");
       TNode<Float64T> double_value = TryTaggedToFloat64(value,
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
                                                         &undefined_value,
@@ -601,15 +621,27 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
       BIND(&undefined_value);
       // FIXME(nicohartmann): Unify with above.
+      //      // Print("KeyedStoreGenericAssembler::StoreElementWithCapacity
+      //      [undefined_value]");
 
       // If we're about to introduce holes, ensure holey elements.
-      if (update_length == kBumpLengthWithGap) {
-        TryChangeToHoleyMap(receiver, receiver_map, elements_kind, context,
-                            PACKED_DOUBLE_ELEMENTS, slow);
+      //      if (update_length == kBumpLengthWithGap) {
+      //        // Print("KeyedStoreGenericAssembler::StoreElementWithCapacity
+      //        [update_length == kBumpLengthWithGap]");
+      TryChangeToHoleyMap(receiver, receiver_map, elements_kind, context,
+                          PACKED_DOUBLE_ELEMENTS, slow);
+      //      }
+      if (Is64()) {
+        StoreNoWriteBarrier(MachineRepresentation::kWord64, elements, offset,
+                            Uint64Constant(kUndefinedNanInt64));
+      } else {
+        static_assert(kUndefinedNanLower32 == kUndefinedNanUpper32);
+        StoreNoWriteBarrier(MachineRepresentation::kWord32, elements, offset,
+                            Uint32Constant(kUndefinedNanLower32));
+        StoreNoWriteBarrier(MachineRepresentation::kWord32, elements,
+                            IntPtrAdd(offset, IntPtrConstant(kInt32Size)),
+                            Uint32Constant(kUndefinedNanLower32));
       }
-      StoreNoWriteBarrier(MachineRepresentation::kWord64, elements, offset,
-                          Uint64Constant(kUndefinedNanInt64));
-      // double_value);
       MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
@@ -644,6 +676,7 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
     TNode<JSObject> receiver, TNode<Map> receiver_map,
     TNode<Uint16T> instance_type, TNode<IntPtrT> index, TNode<Object> value,
     TNode<Context> context, Label* slow) {
+  // Print("EmitGenericElementStore: ", value);
   Label if_fast(this), if_in_bounds(this), if_increment_length_by_one(this),
       if_bump_length_with_gap(this), if_grow(this), if_nonfast(this),
       if_typed_array(this), if_dictionary(this), if_shared_array(this);
@@ -1195,11 +1228,15 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
     TNode<Object> value, Maybe<LanguageMode> language_mode,
     UseStubCache use_stub_cache, TNode<TaggedIndex> slot,
     TNode<HeapObject> maybe_vector) {
+  // Print("KeyedStoreGeneric: ", value);
+  // DebugBreak();
   DCHECK_IMPLIES(use_stub_cache == kUseStubCache, IsSet());
   TVARIABLE(IntPtrT, var_index);
   TVARIABLE(Name, var_unique);
   Label if_index(this, &var_index), if_unique_name(this),
       not_internalized(this), slow(this);
+
+  // Print("KeyedStoreGenericAssembler::KeyedStoreGeneric [1]");
 
   GotoIf(TaggedIsSmi(receiver_maybe_smi), &slow);
   TNode<JSAnyNotSmi> receiver = CAST(receiver_maybe_smi);
@@ -1207,13 +1244,18 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
   TNode<Uint16T> instance_type = LoadMapInstanceType(receiver_map);
   // Receivers requiring non-standard element accesses (interceptors, access
   // checks, strings and string wrappers, proxies) are handled in the runtime.
+  // Print("KeyedStoreGenericAssembler.instance_type = ", instance_type);
   GotoIf(IsCustomElementsReceiverInstanceType(instance_type), &slow);
+
+  // Print("KeyedStoreGenericAssembler UNREACHABLE");
 
   TryToName(key, &if_index, &var_index, &if_unique_name, &var_unique, &slow,
             &not_internalized);
 
   BIND(&if_index);
   {
+    // Print("KeyedStoreGenericAssembler::KeyedStoreGeneric [2]");
+
     Comment("integer index");
     EmitGenericElementStore(CAST(receiver), receiver_map, instance_type,
                             var_index.value(), value, context, &slow);
@@ -1243,16 +1285,24 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
 
   BIND(&slow);
   {
+    // Print("KeyedStoreGenericAssembler::KeyedStoreGeneric [3]");
+
     if (IsSet() || IsDefineNamedOwn()) {
+      // Print("KeyedStoreGenericAssembler::KeyedStoreGeneric [3a]");
+
       // The DefineNamedOwnIC hacky reuse should never reach here.
       CSA_DCHECK(this, BoolConstant(!IsDefineNamedOwn()));
       Comment("KeyedStoreGeneric_slow");
       TailCallRuntime(Runtime::kSetKeyedProperty, context, receiver, key,
                       value);
     } else if (IsDefineKeyedOwn()) {
+      // Print("KeyedStoreGenericAssembler::KeyedStoreGeneric [3b]");
+
       TailCallRuntime(Runtime::kDefineObjectOwnProperty, context, receiver, key,
                       value);
     } else {
+      // Print("KeyedStoreGenericAssembler::KeyedStoreGeneric [3c]");
+
       DCHECK(IsDefineKeyedOwnInLiteral());
       TNode<Smi> flags =
           SmiConstant(DefineKeyedOwnPropertyInLiteralFlag::kNoFlags);
