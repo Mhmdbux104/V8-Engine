@@ -89,6 +89,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "50218c6c_1c62f94e",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-03-06T00:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "263bfe2a_d6995f9a",
+      "revId": "595506bc675147c180f01bbce1aa99ef926ed308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e427a0af_228ac4da",
         "filename": "DEPS",
         "patchSetId": 4
@@ -135,6 +153,30 @@
       "writtenOn": "2025-03-05T14:54:19Z",
       "side": 1,
       "message": "This one should have a .gitignore entry. For the one below it\u0027s not needed as all things in third_party (unless allowlisted) have one already.",
+      "range": {
+        "startLine": 474,
+        "startChar": 2,
+        "endLine": 475,
+        "endChar": 104
+      },
+      "revId": "595506bc675147c180f01bbce1aa99ef926ed308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09a93ae_cba65256",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-03-06T00:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9134427_40444aa3",
       "range": {
         "startLine": 474,
         "startChar": 2,
