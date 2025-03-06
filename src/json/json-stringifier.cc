@@ -27,8 +27,6 @@
 namespace v8 {
 namespace internal {
 
-static constexpr char kJsonStringifierZoneName[] = "json-stringifier-zone";
-
 class JsonStringifier {
  public:
   explicit JsonStringifier(Isolate* isolate);
@@ -1791,16 +1789,10 @@ class OutBuffer {
   }
   size_t length() const {
     if (ZoneUsed()) {
-      DCHECK_GT(segments_->length(), 0);
-      const size_t full_segments = segments_->length() - 1;
+      DCHECK_GT(segments_->size(), 0);
+      const size_t full_segments = segments_->size() - 1;
       size_t length = kStackBufferSize;
-      if (full_segments < kNumVariableSegments) {
-        length += ((1u << full_segments) - 1) << kInitialSegmentSizeHighestBit;
-      } else {
-        length += ((1u << kNumVariableSegments) - 1)
-                  << kInitialSegmentSizeHighestBit;
-        length += (full_segments - kNumVariableSegments) * kMaxSegmentSize;
-      }
+      length += ((1u << full_segments) - 1) << kInitialSegmentSizeHighestBit;
       length += CurSegmentLength();
       return length;
     } else {
@@ -1814,17 +1806,16 @@ class OutBuffer {
       CopyChars(dst, stack_buffer_, kStackBufferSize);
       dst += kStackBufferSize;
       // Copy full segments.
-      DCHECK_GT(segments_->length(), 0);
-      for (int i = 0; i < segments_->length() - 1; i++) {
-        base::Vector<Char> segment = segments_.value()[i];
-        size_t segment_length = segment.size();
-        DCHECK_EQ(segment_length, SegmentCapacity(i));
-        CopyChars(dst, segment.begin(), segment_length);
+      DCHECK_GT(segments_->size(), 0);
+      for (size_t i = 0; i < segments_->size() - 1; i++) {
+        Char* segment = segments_.value()[i].get();
+        size_t segment_length = SegmentCapacity(i);
+        CopyChars(dst, segment, segment_length);
         dst += segment_length;
       }
       // Copy last (partially filled) segment.
-      base::Vector<Char> segment = segments_->last();
-      CopyChars(dst, segment.begin(), CurSegmentLength());
+      Char* segment = segments_->back().get();
+      CopyChars(dst, segment, CurSegmentLength());
     } else {
       // Copy (partially filled) stack segment.
       CopyChars(dst, stack_buffer_, StackBufferLength());
@@ -1833,27 +1824,19 @@ class OutBuffer {
 
  private:
   static constexpr uint32_t kInitialSegmentSize = 2 * KB;
-  static constexpr uint32_t kMaxSegmentSize = 32 * KB;
   static_assert(base::bits::IsPowerOfTwo(kInitialSegmentSize));
-  static_assert(base::bits::IsPowerOfTwo(kMaxSegmentSize));
   static constexpr uint8_t kInitialSegmentSizeHighestBit =
       kBitsPerInt - base::bits::CountLeadingZeros32(kInitialSegmentSize) - 1;
-  static constexpr uint8_t kMaxSegmentSizeHighestBit =
-      kBitsPerInt - base::bits::CountLeadingZeros32(kMaxSegmentSize) - 1;
-  static constexpr uint8_t kNumVariableSegments =
-      kMaxSegmentSizeHighestBit - kInitialSegmentSizeHighestBit;
   static constexpr size_t kStackBufferSize = 256;
 
   void Extend() {
     if (!ZoneUsed()) {
-      zone_.emplace(allocator_, kJsonStringifierZoneName);
-      segments_.emplace(1, &zone_.value());
+      segments_.emplace();
     }
-    const size_t new_segment_size = SegmentCapacity(segments_->length());
-    segments_->Add(zone_->AllocateVector<Char>(new_segment_size),
-                   &zone_.value());
-    cur_ = segments_->last().begin();
-    segment_end_ = segments_->last().end();
+    const size_t new_segment_size = SegmentCapacity(segments_->size());
+    segments_->emplace_back(NewArray<Char>(new_segment_size));
+    cur_ = segments_->back().get();
+    segment_end_ = cur_ + new_segment_size;
   }
   V8_INLINE size_t SegmentFreeChars() const { return segment_end_ - cur_; }
   V8_INLINE size_t StackBufferLength() const {
@@ -1862,25 +1845,23 @@ class OutBuffer {
   }
   V8_INLINE size_t CurSegmentLength() const {
     DCHECK(ZoneUsed());
-    return cur_ - segments_->last().begin();
+    return cur_ - segments_->back().get();
   }
   V8_INLINE size_t SegmentCapacity(size_t segment) {
-    return 1u << std::min<size_t>(segment + kInitialSegmentSizeHighestBit,
-                                  kMaxSegmentSizeHighestBit);
+    return 1u << (segment + kInitialSegmentSizeHighestBit);
   }
   V8_INLINE size_t CurSegmentCapacity() {
     DCHECK(ZoneUsed());
-    DCHECK_GT(segments_->length(), 0);
-    return SegmentCapacity(segments_->length() - 1);
+    DCHECK_GT(segments_->size(), 0);
+    return SegmentCapacity(segments_->size() - 1);
   }
-  V8_INLINE bool ZoneUsed() const { return zone_.has_value(); }
+  V8_INLINE bool ZoneUsed() const { return segments_.has_value(); }
 
   AccountingAllocator* allocator_;
   Char stack_buffer_[kStackBufferSize];
   Char* cur_;
   Char* segment_end_;
-  std::optional<Zone> zone_;
-  std::optional<ZoneList<base::Vector<Char>>> segments_;
+  std::optional<std::vector<ArrayUniquePtr<Char>>> segments_;
 };
 
 struct ContinuationRecord {
