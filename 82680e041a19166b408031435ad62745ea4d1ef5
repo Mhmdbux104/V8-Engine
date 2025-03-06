@@ -22,6 +22,30 @@
       },
       "revId": "82680e041a19166b408031435ad62745ea4d1ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2eb6814_d44dc2c8",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2025-03-06T15:36:20Z",
+      "side": 1,
+      "message": "If we tell RegionAllocator that this is no longer ours, then I\u0027m worried that there is a race condition, where the same range gets reallocated to someone else, and we are touching memory that we don\u0027t own anymore. Which is why I am changing permissions, then acquiring the lock and telling RegionAllocator.\n\nPerhaps this is not a concern right now, but it may become one?",
+      "parentUuid": "f8abcf88_d8e5aa24",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 12
+      },
+      "revId": "82680e041a19166b408031435ad62745ea4d1ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
