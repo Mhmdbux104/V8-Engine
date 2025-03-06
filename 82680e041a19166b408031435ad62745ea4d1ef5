@@ -46,6 +46,30 @@
       },
       "revId": "82680e041a19166b408031435ad62745ea4d1ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe5a798_6286969e",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-06T15:44:35Z",
+      "side": 1,
+      "message": "Thanks for explaining, that\u0027s probably a fair concern. The case is probably a bit contrived and hard to create but there\u0027s so many different uses of these allocators that I cannot rule it out.",
+      "parentUuid": "c2eb6814_d44dc2c8",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 12
+      },
+      "revId": "82680e041a19166b408031435ad62745ea4d1ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
