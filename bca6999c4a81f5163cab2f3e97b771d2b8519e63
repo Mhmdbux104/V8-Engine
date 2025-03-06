@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71645355_bd778569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-06T02:32:23Z",
+      "side": 1,
+      "message": "Have you considered integrating this logic into VisitInt32LessThan/VisitUint32LessThan?\n\nWe had the similar logic in VisitWord32Equal:\n```\nvoid InstructionSelectorT::VisitWord32Equal(OpIndex node) {\n  ....\n\n  if (MatchZero(right)) {\n    return VisitWordCompareZero(user, left, \u0026cont);\n  }\n```",
+      "revId": "bca6999c4a81f5163cab2f3e97b771d2b8519e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
