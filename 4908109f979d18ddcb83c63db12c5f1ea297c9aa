@@ -87,6 +87,30 @@
       },
       "revId": "4908109f979d18ddcb83c63db12c5f1ea297c9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37767448_e7ffe80f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6475,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-06T10:17:55Z",
+      "side": 1,
+      "message": "As discussed offline, I think it\u0027s better not to call `ShutdownProcess()` implicitly somewhere.\n\n`ShutdownProcess()` only has to be called if the embedder wants to change the page allocator of oilpan. When we call `InitializeProcess(..)` implicitly, the embedder apparently does not care about which page allocator is used. So resetting the page allocator would only be needed if the embedder switches the used V8 platform, because we initialize Oilpan with the platform page allocator. This doesn\u0027t happen typically, though, and if an embedder does it, then they just have to call `ShutdownProcess()` as well.",
+      "parentUuid": "c859858b_1efec24e",
+      "range": {
+        "startLine": 6475,
+        "startChar": 11,
+        "endLine": 6475,
+        "endChar": 28
+      },
+      "revId": "4908109f979d18ddcb83c63db12c5f1ea297c9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
