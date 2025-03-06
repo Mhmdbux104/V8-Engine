@@ -95,6 +95,8 @@ class ConsoleDelegate;
 class AsyncEventDelegate;
 }  // namespace debug
 
+using StackVisitor = heap::base::StackVisitor;
+
 namespace internal {
 
 void DefaultWasmAsyncResolvePromiseCallback(
@@ -2418,6 +2420,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
           Heap::SweepingForcedFinalizationMode::kUnifiedHeap);
     }
   }
+
+  static void IterateRegistersAndStackOfSimulator(StackVisitor* visitor);
 
  private:
   explicit Isolate(IsolateGroup* isolate_group);
