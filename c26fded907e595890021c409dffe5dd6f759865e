@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328c6dbd_febaa0e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-06T11:57:18Z",
+      "side": 1,
+      "message": "Merging the recent fix to 13.5. PTAL.",
+      "revId": "c26fded907e595890021c409dffe5dd6f759865e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
