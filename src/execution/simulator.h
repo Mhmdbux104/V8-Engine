@@ -96,9 +96,10 @@ class SimulatorStack : public v8::internal::AllStatic {
   static inline base::Vector<uint8_t> GetCentralStackView(
       v8::internal::Isolate* isolate) {
     uintptr_t upper_bound = base::Stack::GetStackStart();
-    size_t size =
-        v8_flags.stack_size * KB + wasm::StackMemory::kJSLimitOffsetKB * KB;
-    uintptr_t lower_bound = upper_bound - size;
+    uintptr_t limit = isolate->stack_guard()->real_jslimit();
+    DCHECK_LE(limit, upper_bound);
+    uintptr_t lower_bound = limit - wasm::StackMemory::kJSLimitOffsetKB * KB;
+    size_t size = upper_bound - lower_bound;
     return base::VectorOf(reinterpret_cast<uint8_t*>(lower_bound), size);
   }
 #endif
