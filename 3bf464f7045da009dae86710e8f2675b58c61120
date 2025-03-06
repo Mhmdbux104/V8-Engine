@@ -46,6 +46,30 @@
       },
       "revId": "3bf464f7045da009dae86710e8f2675b58c61120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb784310_312930e0",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-03-06T05:33:51Z",
+      "side": 1,
+      "message": "I\u0027m saying to call `GetLoadedScripts` yourself in the profiler agent when we start profiling.\n\nIt doesn\u0027t create the `V8DebuggerScript` instances. That happens one call up the chain. `GetLoadedScripts` just returns a bunch of persistent handles on the scripts, but those we can throw away after the rundown. (or even refactor that we return local handles from `GetLoadedScripts` and only the debugger agent turns them into global handles).",
+      "parentUuid": "a845b802_7bb4fb92",
+      "range": {
+        "startLine": 650,
+        "startChar": 4,
+        "endLine": 664,
+        "endChar": 5
+      },
+      "revId": "3bf464f7045da009dae86710e8f2675b58c61120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
