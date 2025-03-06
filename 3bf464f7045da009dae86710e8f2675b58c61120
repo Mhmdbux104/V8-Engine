@@ -22,6 +22,30 @@
       },
       "revId": "3bf464f7045da009dae86710e8f2675b58c61120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a845b802_7bb4fb92",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-03-06T05:20:17Z",
+      "side": 1,
+      "message": "It seems like `GetLoadedScripts` is called from v8-debugger-agent-impl.cc when the debugger is being enabled. iirc when we start profiling the debugger will be disabled and re-enabled after the the profiling ends, so we won\u0027t be able to collec the rundown information if we put the trace here. Lemme verify it and get back to you on this",
+      "parentUuid": "612c294d_77e29834",
+      "range": {
+        "startLine": 650,
+        "startChar": 4,
+        "endLine": 664,
+        "endChar": 5
+      },
+      "revId": "3bf464f7045da009dae86710e8f2675b58c61120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
