@@ -22,6 +22,47 @@
       },
       "revId": "6367a36a179d1ed98ca05b45b1f0ef87b5acfecf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012812ee_a1c72fb2",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-06T19:37:11Z",
+      "side": 0,
+      "message": "Same as the main thread. 1) happens only on the main thread. For 2) see the ProcessEphemeron above.",
+      "parentUuid": "47818d2b_28b9fd2d",
+      "range": {
+        "startLine": 467,
+        "startChar": 8,
+        "endLine": 467,
+        "endChar": 12
+      },
+      "revId": "6367a36a179d1ed98ca05b45b1f0ef87b5acfecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ad5df0_73a72e7e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-06T19:37:11Z",
+      "side": 0,
+      "message": "Not necessary anymore because we pushed directly into next_ephemerons and have another iteration.",
+      "revId": "6367a36a179d1ed98ca05b45b1f0ef87b5acfecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
