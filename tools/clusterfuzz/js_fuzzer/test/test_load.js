@@ -17,9 +17,9 @@ const { ScriptMutator } = require('../script_mutator.js');
 
 const sandbox = sinon.createSandbox();
 
-function testLoad(testPath, expectedPath) {
+function testLoad(testPath, expectedPath, loadFun=helpers.loadTestData) {
   const mutator = new ScriptMutator({}, helpers.DB_DIR);
-  const source = helpers.loadTestData(testPath);
+  const source = loadFun(testPath);
   const dependencies = mutator.resolveInputDependencies([source]);
   const code = sourceHelpers.generateCode(source, dependencies);
   helpers.assertExpectedResult(expectedPath, code);
@@ -40,7 +40,8 @@ describe('V8 dependencies', () => {
   it('loads mjsunit dependencies also from another corpus', () => {
     testLoad(
         'load/fuzzilli_scenario/fuzzilli/fuzzdir-1/corpus/program_x.js',
-        'load/fuzzilli_scenario/test_load_expected.js');
+        'load/fuzzilli_scenario/test_load_expected.js',
+        helpers.loadFuzzilliTestData);
   });
 });
 
