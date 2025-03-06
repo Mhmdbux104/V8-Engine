@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe71125_a9f03050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-06T15:48:05Z",
+      "side": 1,
+      "message": "PTAL. Sadly this was still broken for a while now. But I saw it quickly now when testing a bit with the new wasm-only mode.",
+      "revId": "2aeb2e64279fa03f8234bf6a08f3c27b6e5c5445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609ff9f0_349ae996",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_load.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-06T15:48:05Z",
+      "side": 1,
+      "message": "This test needed a bit better setup, to really simulate the v8 side by side with fuzzilli scenario, which the default method above didn\u0027t provide.",
+      "revId": "2aeb2e64279fa03f8234bf6a08f3c27b6e5c5445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d28902_3ae389fe",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz_fuzzilli/v8/test/mjsunit/dummy.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-06T15:48:05Z",
+      "side": 1,
+      "message": "The test scenario is Fuzzilli only, but now points to a V8 corpus side-by-side, which needs to be initialized.",
+      "revId": "2aeb2e64279fa03f8234bf6a08f3c27b6e5c5445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b98ff6_6c96cfc3",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/load/fuzzilli_scenario/fuzzilli/fuzzdir-1/settings.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-06T15:48:05Z",
+      "side": 1,
+      "message": "Previously the loading wasn\u0027t hooked up correctly and didn\u0027t use the fuzzilli corpus. Now that it uses it, it requires the settings file to be placed correctly for the flag loading logic.",
+      "revId": "2aeb2e64279fa03f8234bf6a08f3c27b6e5c5445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

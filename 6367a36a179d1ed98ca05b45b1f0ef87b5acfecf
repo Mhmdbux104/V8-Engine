@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37660902_114baab2",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-06T15:48:05Z",
+      "side": 0,
+      "message": "This temporary measurement code snuk in in the last CL. Also below.",
+      "revId": "6367a36a179d1ed98ca05b45b1f0ef87b5acfecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e33ccb_a659ffb9",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/load/fuzzilli_scenario/test_load_expected.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-06T15:48:05Z",
+      "side": 0,
+      "message": "This weird prefix was actually not correct. The new version is correct, where the paths are relative paths to the test input dir.",
+      "range": {
+        "startLine": 5,
+        "startChar": 13,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "6367a36a179d1ed98ca05b45b1f0ef87b5acfecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
