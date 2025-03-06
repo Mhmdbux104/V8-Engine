@@ -16,6 +16,23 @@
       "message": "ping :)",
       "revId": "2d0880546a9d71885e20706e5b9b803b2a06e2e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6451a161_45fdd01d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-06T13:24:22Z",
+      "side": 1,
+      "message": "Could you please put all interpreter-only fuzzers in a subdirectory `test/wasm/interpreter/` and add an `OWNERS` file mirroring `src/wasm/interpreter/OWNERS`?\nThat makes it more explicit that we will not review the interpreter-only fuzzers in-depth, and that you are the main authors/OWNERs for it.",
+      "revId": "2d0880546a9d71885e20706e5b9b803b2a06e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
