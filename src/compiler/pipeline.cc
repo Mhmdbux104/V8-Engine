@@ -1856,7 +1856,6 @@ CompilationJob::Status WasmTurboshaftWrapperCompilationJob::ExecuteJobImpl(
   turboshaft::Pipeline turboshaft_pipeline(&turboshaft_data_);
   // Skip the LoopUnrolling, WasmGCOptimize and WasmLowering phases for
   // wrappers.
-  // TODO(14108): Do we need value numbering if wasm_opt is turned off?
   if (v8_flags.wasm_opt) {
     turboshaft_pipeline.Run<turboshaft::WasmOptimizePhase>();
   }
@@ -2715,7 +2714,6 @@ Pipeline::GenerateCodeForWasmNativeStubFromTurboshaft(
 
     // Skip the LoopUnrolling, WasmGCOptimize and WasmLowering phases for
     // wrappers.
-    // TODO(14108): Do we need value numbering if wasm_opt is turned off?
     turboshaft::Pipeline turboshaft_pipeline(&turboshaft_data);
     if (v8_flags.wasm_opt) {
       turboshaft_pipeline.Run<turboshaft::WasmOptimizePhase>();
@@ -2945,7 +2943,6 @@ wasm::WasmCompilationResult Pipeline::GenerateWasmCode(
   }
 #endif  // V8_TARGET_ARCH_ARM64
 
-  // TODO(14108): Do we need value numbering if wasm_opt is turned off?
   const bool is_asm_js = is_asmjs_module(module);
   if (v8_flags.wasm_opt || is_asm_js) {
     turboshaft_pipeline.Run<turboshaft::WasmOptimizePhase>();
