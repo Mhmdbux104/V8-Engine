@@ -397,6 +397,9 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) ObjectHashTableBase
                              DirectHandle<Object> value);
   static Handle<Derived> Put(Isolate* isolate, Handle<Derived> table,
                              DirectHandle<Object> key,
+                             DirectHandle<Object> value);
+  static Handle<Derived> Put(Isolate* isolate, Handle<Derived> table,
+                             DirectHandle<Object> key,
                              DirectHandle<Object> value, int32_t hash);
 
   // Returns an ObjectHashTable (possibly |table|) where |key| has been removed.

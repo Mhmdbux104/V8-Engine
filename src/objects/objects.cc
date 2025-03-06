@@ -6072,14 +6072,19 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(
     Handle<Derived> table, DirectHandle<Object> key,
     DirectHandle<Object> value) {
   Isolate* isolate = Heap::FromWritableHeapObject(*table)->isolate();
+  return Put(isolate, table, key, value);
+}
+
+template <typename Derived, typename Shape>
+Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(
+    Isolate* isolate, Handle<Derived> table, DirectHandle<Object> key,
+    DirectHandle<Object> value) {
   DCHECK(table->IsKey(ReadOnlyRoots(isolate), *key));
   DCHECK(!IsTheHole(*value, ReadOnlyRoots(isolate)));
 
   // Make sure the key object has an identity hash code.
   int32_t hash = Object::GetOrCreateHash(*key, isolate).value();
-
-  return ObjectHashTableBase<Derived, Shape>::Put(isolate, table, key, value,
-                                                  hash);
+  return Put(isolate, table, key, value, hash);
 }
 
 namespace {
