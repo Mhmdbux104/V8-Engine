@@ -16,8 +16,9 @@ namespace v8::internal::compiler::turboshaft {
 
 // Extra phase to allow running the wasm Turboshaft pipeline without
 // optimizations (--no-wasm-opt) which is currently the
-// MemoryOptimizationReducer. Normally this reducer runs as part of the
-// WasmOptimizePhase.
+// MemoryOptimizationReducer and the ValueNumberingReducer, the latter being
+// needed by the former to GVN the __ WasmInstanceDataParameter() properly.
+// Normally these reducers runs as part of the WasmOptimizePhase.
 struct WasmDebugMemoryLoweringPhase {
   DECL_TURBOSHAFT_PHASE_CONSTANTS(WasmDebugMemoryLowering)
 

@@ -7,13 +7,15 @@
 
 #include "src/compiler/turboshaft/memory-optimization-reducer.h"
 #include "src/compiler/turboshaft/phase.h"
+#include "src/compiler/turboshaft/value-numbering-reducer.h"
 
 namespace v8::internal::compiler::turboshaft {
 
 void WasmDebugMemoryLoweringPhase::Run(PipelineData* data, Zone* temp_zone) {
   UnparkedScopeIfNeeded scope(data->broker(),
                               v8_flags.turboshaft_trace_reduction);
-  CopyingPhase<MemoryOptimizationReducer>::Run(data, temp_zone);
+  CopyingPhase<MemoryOptimizationReducer, ValueNumberingReducer>::Run(
+      data, temp_zone);
 }
 
 }  // namespace v8::internal::compiler::turboshaft
