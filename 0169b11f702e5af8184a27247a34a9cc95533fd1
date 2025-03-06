@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35078d6_ff8ce99e",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-03-06T13:11:20Z",
+      "side": 1,
+      "message": "Hi Nico, \nI just wanted to ask the difference between this approach and using `this-\u003einput_at(node, 0);`, is it safe to use the latter?",
+      "revId": "0169b11f702e5af8184a27247a34a9cc95533fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
