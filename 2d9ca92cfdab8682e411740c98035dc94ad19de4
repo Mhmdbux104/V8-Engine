@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a71e42_ccb94d99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-06T18:16:29Z",
+      "side": 1,
+      "message": "I wonder if this array kMaxLength could be lowered on our new builder mode testing lower limits? CC marja",
+      "revId": "2d9ca92cfdab8682e411740c98035dc94ad19de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf493ef_cc7d96c3",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-06T18:16:29Z",
+      "side": 1,
+      "message": "This test is indeed extremely slow, see e.g.:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8721127529975237345/+/u/Check/slowest_tests\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8721127449416225169/+/u/Mjsunit_-_default/slowest_tests\n\nMaybe it can be skipped on even more configurations? E.g. add NO_VARIANTS as well, as some tests above. And maybe skip with sandbox testing as well as it caused a timeout there:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20sandbox%20testing/5309/overview",
+      "revId": "2d9ca92cfdab8682e411740c98035dc94ad19de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
