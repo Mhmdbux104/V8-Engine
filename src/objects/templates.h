@@ -30,27 +30,17 @@ namespace internal {
 class TemplateInfo
     : public TorqueGeneratedTemplateInfo<TemplateInfo, HeapObject> {
  public:
-  static const int kFastTemplateInstantiationsCacheSize = 1 * KB;
+  // Bit position in the template_info_base_flags, from least significant bit
+  // position.
+  DEFINE_TORQUE_GENERATED_TEMPLATE_INFO_FLAGS()
 
-  // While we could grow the slow cache until we run out of memory, we put
+  // While we could grow the cache until we run out of memory, we put
   // a limit on it anyway to not crash for embedders that re-create templates
   // instead of caching them.
-  static const int kSlowTemplateInstantiationsCacheSize = 1 * MB;
-
-  // Initial serial number value.
-  static const int kUninitializedSerialNumber = 0;
-
-  // Serial numbers less than this must not be reused.
-  static const int kFirstNonUniqueSerialNumber =
-      kSlowTemplateInstantiationsCacheSize;
+  static constexpr int kMaxTemplateInstantiationsCacheSize = 1 * MB;
 
   DECL_BOOLEAN_ACCESSORS(is_cacheable)
-  DECL_PRIMITIVE_ACCESSORS(serial_number, uint32_t)
-
-  inline bool has_serial_number() const;
-
-  // Initializes serial number if necessary and returns it.
-  inline uint32_t EnsureHasSerialNumber(Isolate* isolate);
+  DECL_PRIMITIVE_ACCESSORS(hash, uint32_t)
 
   inline bool TryGetIsolate(Isolate** isolate) const;
   inline Isolate* GetIsolateChecked() const;
@@ -85,10 +75,6 @@ class TemplateInfo
   inline static void UncacheTemplateInstantiation(
       Isolate* isolate, DirectHandle<NativeContext> native_context,
       DirectHandle<TemplateInfo> info, CachingMode caching_mode);
-
-  // Bit position in the template_info_base_flags, from least significant bit
-  // position.
-  DEFINE_TORQUE_GENERATED_TEMPLATE_INFO_FLAGS()
 
   TQ_OBJECT_CONSTRUCTORS(TemplateInfo)
 };

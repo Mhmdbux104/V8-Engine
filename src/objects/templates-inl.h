@@ -302,25 +302,11 @@ void TemplateInfo::set_is_cacheable(bool is_cacheable) {
       IsCacheableBit::update(template_info_flags(), is_cacheable));
 }
 
-uint32_t TemplateInfo::serial_number() const {
-  return SerialNumberBits::decode(template_info_flags());
+uint32_t TemplateInfo::hash() const {
+  return HashBits::decode(template_info_flags());
 }
-void TemplateInfo::set_serial_number(uint32_t value) {
-  set_template_info_flags(
-      SerialNumberBits::update(template_info_flags(), value));
-}
-
-bool TemplateInfo::has_serial_number() const {
-  return serial_number() != kUninitializedSerialNumber;
-}
-
-uint32_t TemplateInfo::EnsureHasSerialNumber(Isolate* isolate) {
-  uint32_t ser_number = serial_number();
-  if (ser_number == kUninitializedSerialNumber) {
-    ser_number = isolate->heap()->GetNextTemplateSerialNumber();
-    set_serial_number(ser_number);
-  }
-  return ser_number;
+void TemplateInfo::set_hash(uint32_t value) {
+  set_template_info_flags(HashBits::update(template_info_flags(), value));
 }
 
 // static
@@ -329,28 +315,14 @@ MaybeHandle<Object> TemplateInfo::ProbeInstantiationsCache(
     DirectHandle<TemplateInfo> info, CachingMode caching_mode) {
   DCHECK(info->is_cacheable());
 
-  uint32_t serial_number = info->serial_number();
-  if (serial_number == kUninitializedSerialNumber) {
-    return {};
-  }
-
-  if (serial_number < kFastTemplateInstantiationsCacheSize) {
-    Tagged<FixedArray> fast_cache =
-        native_context->fast_template_instantiations_cache();
-    Tagged<Object> object = fast_cache->get(serial_number);
-    if (IsTheHole(object, isolate)) {
-      return {};
-    }
-    return handle(object, isolate);
-  }
-  if (caching_mode == CachingMode::kUnlimited ||
-      (serial_number < kSlowTemplateInstantiationsCacheSize)) {
-    Tagged<SimpleNumberDictionary> slow_cache =
-        native_context->slow_template_instantiations_cache();
-    InternalIndex entry = slow_cache->FindEntry(isolate, serial_number);
-    if (entry.is_found()) {
-      return handle(slow_cache->ValueAt(entry), isolate);
-    }
+  Tagged<EphemeronHashTable> cache =
+      native_context->template_instantiations_cache();
+  ReadOnlyRoots roots(isolate);
+  // Instead of detouring via Object::GetHash() load the hash directly.
+  uint32_t hash = info->hash();
+  InternalIndex entry = cache->FindEntry(isolate, roots, info, hash);
+  if (entry.is_found()) {
+    return handle(cache->ValueAt(entry), isolate);
   }
   return {};
 }
@@ -362,30 +334,15 @@ void TemplateInfo::CacheTemplateInstantiation(
     DirectHandle<Object> object) {
   DCHECK(info->is_cacheable());
 
-  uint32_t serial_number = info->EnsureHasSerialNumber(isolate);
+  Handle<EphemeronHashTable> cache =
+      handle(native_context->template_instantiations_cache(), isolate);
 
-  if (serial_number < kFastTemplateInstantiationsCacheSize) {
-    Handle<FixedArray> fast_cache =
-        handle(native_context->fast_template_instantiations_cache(), isolate);
-    DirectHandle<FixedArray> new_cache =
-        FixedArray::SetAndGrow(isolate, fast_cache, serial_number, object);
-    if (*new_cache != *fast_cache) {
-      native_context->set_fast_template_instantiations_cache(*new_cache);
+  if (caching_mode == CachingMode::kUnlimited ||
+      (cache->NumberOfElements() < kMaxTemplateInstantiationsCacheSize)) {
+    auto new_cache = EphemeronHashTable::Put(isolate, cache, info, object);
+    if (!new_cache.is_identical_to(cache)) {
+      native_context->set_template_instantiations_cache(*new_cache);
     }
-
-  } else if (caching_mode == CachingMode::kUnlimited ||
-             (serial_number < kSlowTemplateInstantiationsCacheSize)) {
-    Handle<SimpleNumberDictionary> cache =
-        handle(native_context->slow_template_instantiations_cache(), isolate);
-    auto new_cache =
-        SimpleNumberDictionary::Set(isolate, cache, serial_number, object);
-    if (*new_cache != *cache) {
-      native_context->set_slow_template_instantiations_cache(*new_cache);
-    }
-
-  } else {
-    // we've overflowed the cache limit, no more caching
-    info->set_is_cacheable(false);
   }
 }
 
@@ -393,24 +350,17 @@ void TemplateInfo::CacheTemplateInstantiation(
 void TemplateInfo::UncacheTemplateInstantiation(
     Isolate* isolate, DirectHandle<NativeContext> native_context,
     DirectHandle<TemplateInfo> info, CachingMode caching_mode) {
-  int serial_number = info->serial_number();
-  if (serial_number == kUninitializedSerialNumber) return;
+  DCHECK(info->is_cacheable());
 
-  if (serial_number < kFastTemplateInstantiationsCacheSize) {
-    Tagged<FixedArray> fast_cache =
-        native_context->fast_template_instantiations_cache();
-    DCHECK(!IsUndefined(fast_cache->get(serial_number), isolate));
-    fast_cache->set(serial_number, ReadOnlyRoots{isolate}.the_hole_value(),
-                    SKIP_WRITE_BARRIER);
+  Handle<EphemeronHashTable> cache =
+      handle(native_context->template_instantiations_cache(), isolate);
 
-  } else if (caching_mode == CachingMode::kUnlimited ||
-             (serial_number < kSlowTemplateInstantiationsCacheSize)) {
-    Handle<SimpleNumberDictionary> cache =
-        handle(native_context->slow_template_instantiations_cache(), isolate);
-    InternalIndex entry = cache->FindEntry(isolate, serial_number);
-    DCHECK(entry.is_found());
-    cache = SimpleNumberDictionary::DeleteEntry(isolate, cache, entry);
-    native_context->set_slow_template_instantiations_cache(*cache);
+  bool was_present = false;
+  auto new_cache =
+      EphemeronHashTable::Remove(isolate, cache, info, &was_present);
+  DCHECK(was_present);
+  if (!new_cache.is_identical_to(cache)) {
+    native_context->set_template_instantiations_cache(*new_cache);
   }
 }
 
