@@ -209,6 +209,8 @@ V8DebuggerId V8InspectorImpl::uniqueDebuggerId(int contextId) {
   return unique_id.toV8DebuggerId();
 }
 
+uint64_t V8InspectorImpl::isolateId() { return m_isolateId; }
+
 void V8InspectorImpl::contextCreated(const V8ContextInfo& info) {
   int contextId = ++m_lastContextId;
   auto* context = new InspectedContext(this, info, contextId);
