@@ -51,6 +51,24 @@
       "parentUuid": "aebb7237_52f482e4",
       "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac228e68_2619af71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-06T10:53:14Z",
+      "side": 1,
+      "message": "I don\u0027t really see how GVN is helping there. Because GVN is at the bottom of the stack, which means that with or without GVN, we should still be reusing the 1st cached parameter (which is an issue if it\u0027s created inside of a branch, I agree).\n(that being said, you have a testcase where GVN fixed the issue, so obviously it\u0027s helping, but I don\u0027t see how)\n\nI\u0027m guessing that it\u0027s possible that `Parameter[0]` has no other uses before this phase and thus gets eliminated before this phase? If so, we should figure out a fix that\u0027s simpler than adding GVN to the MemoryOptimizationReducer phase :)",
+      "parentUuid": "93770ea4_779b44fc",
+      "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
