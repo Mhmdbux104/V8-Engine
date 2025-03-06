@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e2b1b0_bd35674e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-06T14:34:56Z",
+      "side": 1,
+      "message": "PTAL again (had to adjust the status file)",
+      "revId": "15d0bafbd0bba70c4a8d5d0a7e64277b3056650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
