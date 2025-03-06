@@ -971,7 +971,7 @@
       'pool': 'v8.tests',
     },
     'tests': [
-      {'name': 'v8testing', 'variant': 'default'},
+      {'name': 'v8testing', 'variant': 'default', 'test_args': ['--extra-flags', '--no-cet-compatible']},
     ],
   },
   'v8_win64_dbg': {
