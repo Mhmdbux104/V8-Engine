@@ -286,8 +286,8 @@ THREADED_TEST(ReceiverSignature) {
   // Setup templates.
   v8::Local<v8::FunctionTemplate> fun = v8::FunctionTemplate::New(isolate);
   v8::Local<v8::Signature> sig = v8::Signature::New(isolate, fun);
-  v8::Local<v8::FunctionTemplate> callback_sig = v8::FunctionTemplate::New(
-      isolate, IncrementingSignatureCallback, Local<Value>(), sig);
+  v8::Local<v8::FunctionTemplate> callback_sig =
+      v8::FunctionTemplate::New(isolate, IncrementingSignatureCallback, sig);
   v8::Local<v8::FunctionTemplate> callback =
       v8::FunctionTemplate::New(isolate, IncrementingSignatureCallback);
   v8::Local<v8::FunctionTemplate> sub_fun = v8::FunctionTemplate::New(isolate);
@@ -399,6 +399,11 @@ THREADED_TEST(Regress1188563) {
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope scope(isolate);
 
+  // TODO(ishell, https://crbug.com/399393891): Once we remove callback_data
+  // field from FunctionTemplateInfo this regression test will no longer be
+  // relevant.
+  START_ALLOW_USE_DEPRECATED()
+
   // Set up some data for function template.
   v8::Local<v8::FunctionTemplate> data_constructor_templ =
       v8::FunctionTemplate::New(isolate);
@@ -411,6 +416,14 @@ THREADED_TEST(Regress1188563) {
   v8::Local<v8::FunctionTemplate> fun = v8::FunctionTemplate::New(isolate);
   v8::Local<v8::FunctionTemplate> callback =
       v8::FunctionTemplate::New(isolate, DoNothingCallback, data);
+
+  // Allow usages of the deprecated v8::FunctionTemplate::NewXXX() for now to
+  // avoid code duplication.
+  // TODO(ishell, https://crbug.com/399393891): Once we remove callback_data
+  // field from FunctionTemplateInfo this regression test will no longer be
+  // relevant.
+  END_ALLOW_USE_DEPRECATED()
+
   v8::Local<v8::ObjectTemplate> instance_templ = fun->InstanceTemplate();
   instance_templ->SetAccessorProperty(v8_str("accessor"), callback, callback);
   Local<Value> test_object =
@@ -1525,9 +1538,8 @@ THREADED_TEST(FunctionTemplateSetLength) {
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope scope(isolate);
   {
-    Local<v8::FunctionTemplate> fun_templ =
-        v8::FunctionTemplate::New(isolate, handle_callback, Local<v8::Value>(),
-                                  Local<v8::Signature>(), 23);
+    Local<v8::FunctionTemplate> fun_templ = v8::FunctionTemplate::New(
+        isolate, handle_callback, Local<v8::Signature>(), 23);
     Local<Function> fun = fun_templ->GetFunction(env.local()).ToLocalChecked();
     CHECK(env->Global()->Set(env.local(), v8_str("obj"), fun).FromJust());
     Local<Script> script = v8_compile("obj.length");
@@ -1575,8 +1587,8 @@ static void TestExternalPointerWrapping() {
 
   v8::Local<v8::Object> obj = v8::Object::New(isolate);
   CHECK(obj->Set(env.local(), v8_str("func"),
-                 v8::FunctionTemplate::New(isolate, callback, data)
-                     ->GetFunction(env.local())
+                 v8::FunctionTemplate::New(isolate, callback)
+                     ->GetFunction(env.local(), data)
                      .ToLocalChecked())
             .FromJust());
   CHECK(env->Global()->Set(env.local(), v8_str("obj"), obj).FromJust());
@@ -7926,6 +7938,9 @@ class FunctionExtension : public Extension {
       v8::Isolate* isolate, v8::Local<String> name) override;
 };
 
+// TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+// v8::FunctionTemplate::New.
+START_ALLOW_USE_DEPRECATED()
 
 static int lookup_count = 0;
 v8::Local<v8::FunctionTemplate> FunctionExtension::GetNativeFunctionTemplate(
@@ -7945,6 +7960,9 @@ v8::Local<v8::FunctionTemplate> FunctionExtension::GetNativeFunctionTemplate(
   }
 }
 
+// TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+// v8::FunctionTemplate::New.
+END_ALLOW_USE_DEPRECATED()
 
 THREADED_TEST(FunctionLookup) {
   v8::RegisterExtension(std::make_unique<FunctionExtension>());
@@ -10882,8 +10900,7 @@ THREADED_TEST(ShadowObject) {
   Local<ObjectTemplate> instance = t->InstanceTemplate();
 
   proto->Set(isolate, "f",
-             v8::FunctionTemplate::New(isolate, ShadowFunctionCallback,
-                                       Local<Value>()));
+             v8::FunctionTemplate::New(isolate, ShadowFunctionCallback));
   proto->Set(isolate, "x", v8_num(12));
 
   instance->SetNativeDataProperty(v8_str("y"), ShadowYGetter, ShadowYSetter);
@@ -12156,6 +12173,10 @@ THREADED_TEST(LoadICFastApi_DirectCall_Throw) {
   CHECK(v8_str("ggggg")->Equals(context.local(), result).FromJust());
 }
 
+// Allow usages of v8::Object::GetPrototype() for now.
+// TODO(https://crbug.com/333672197): remove.
+START_ALLOW_USE_DEPRECATED()
+
 THREADED_PROFILED_TEST(InterceptorCallICFastApi_TrivialSignature) {
   int interceptor_call_count = 0;
   v8::Isolate* isolate = CcTest::isolate();
@@ -12224,6 +12245,10 @@ THREADED_PROFILED_TEST(CallICFastApi_TrivialSignature) {
                    ->Int32Value(context.local())
                    .FromJust());
 }
+
+// Allow usages of v8::Object::GetPrototype() for now.
+// TODO(https://crbug.com/333672197): remove.
+END_ALLOW_USE_DEPRECATED()
 
 static void ThrowingGetter(Local<Name> name,
                            const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -12737,8 +12762,7 @@ TEST(CallHandlerHasNoSideEffect) {
 
   // Side-effect-free version.
   Local<v8::FunctionTemplate> templ2 = v8::FunctionTemplate::New(isolate);
-  templ2->SetCallHandler(EmptyHandler, v8::Local<Value>(),
-                         v8::SideEffectType::kHasNoSideEffect);
+  templ2->SetCallHandler(EmptyHandler, v8::SideEffectType::kHasNoSideEffect);
   CHECK(context->Global()
             ->Set(context.local(), v8_str("f2"),
                   templ2->GetFunction(context.local()).ToLocalChecked())
@@ -12776,7 +12800,7 @@ TEST(FunctionTemplateNewHasNoSideEffect) {
 
   // Side-effect-free version.
   Local<v8::FunctionTemplate> templ2 = v8::FunctionTemplate::New(
-      isolate, EmptyHandler, v8::Local<Value>(), v8::Local<v8::Signature>(), 0,
+      isolate, EmptyHandler, v8::Local<v8::Signature>(), 0,
       v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasNoSideEffect);
   CHECK(context->Global()
             ->Set(context.local(), v8_str("f2"),
@@ -12817,8 +12841,8 @@ TEST(FunctionTemplateNewWithCacheHasNoSideEffect) {
 
   // Side-effect-free version.
   Local<v8::FunctionTemplate> templ2 = v8::FunctionTemplate::NewWithCache(
-      isolate, EmptyHandler, priv, v8::Local<Value>(),
-      v8::Local<v8::Signature>(), 0, v8::SideEffectType::kHasNoSideEffect);
+      isolate, EmptyHandler, priv, v8::Local<v8::Signature>(), 0,
+      v8::SideEffectType::kHasNoSideEffect);
   CHECK(context->Global()
             ->Set(context.local(), v8_str("f2"),
                   templ2->GetFunction(context.local()).ToLocalChecked())
@@ -21609,6 +21633,9 @@ class RequestInterruptTestBaseWithSimpleInterrupt
   InterruptThread i_thread;
 };
 
+// TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+// v8::FunctionTemplate::New.
+START_ALLOW_USE_DEPRECATED()
 
 class RequestInterruptTestWithFunctionCall
     : public RequestInterruptTestBaseWithSimpleInterrupt {
@@ -21782,6 +21809,10 @@ class RequestInterruptTestWithMathAbs
     info.GetReturnValue().Set(test->should_continue());
   }
 };
+
+// TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+// v8::FunctionTemplate::New.
+END_ALLOW_USE_DEPRECATED()
 
 TEST(RequestInterruptTestWithFunctionCall) {
   RequestInterruptTestWithFunctionCall().RunTest();
@@ -22216,8 +22247,18 @@ class ApiCallOptimizationChecker {
         Local<Object>::Cast(context->Global()->GetPrototype());
     Local<Object> new_object = Object::New(isolate);
     data.Reset(isolate, new_object);
+
+    // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+    // v8::FunctionTemplate::New.
+    START_ALLOW_USE_DEPRECATED()
+
     Local<FunctionTemplate> function_template = FunctionTemplate::New(
         isolate, OptimizationCallback, new_object, signature);
+
+    // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+    // v8::FunctionTemplate::New.
+    END_ALLOW_USE_DEPRECATED()
+
     Local<Function> function =
         function_template->GetFunction(context).ToLocalChecked();
     Local<Object> global_holder = inner_global;
@@ -22432,7 +22473,7 @@ TEST(SimpleSignatureCheck) {
   auto global = context->Global();
   auto sig_obj = FunctionTemplate::New(isolate);
   auto sig = v8::Signature::New(isolate, sig_obj);
-  auto x = FunctionTemplate::New(isolate, Returns42, Local<Value>(), sig);
+  auto x = FunctionTemplate::New(isolate, Returns42, sig);
   global->Set(context.local(), v8_str("sig_obj"),
               sig_obj->GetFunction(context.local()).ToLocalChecked())
       .FromJust();
@@ -22477,7 +22518,7 @@ TEST(ChainSignatureCheck) {
     temp->Inherit(sig_obj);
     sig_obj = temp;
   }
-  auto x = FunctionTemplate::New(isolate, Returns42, Local<Value>(), sig);
+  auto x = FunctionTemplate::New(isolate, Returns42, sig);
   global->Set(context.local(), v8_str("sig_obj"),
               sig_obj->GetFunction(context.local()).ToLocalChecked())
       .FromJust();
@@ -25455,8 +25496,7 @@ TEST(CompatibleReceiverCheckOnCachedICHandler) {
   v8::HandleScope scope(isolate);
   v8::Local<v8::FunctionTemplate> parent = FunctionTemplate::New(isolate);
   v8::Local<v8::Signature> signature = v8::Signature::New(isolate, parent);
-  auto returns_42 =
-      v8::FunctionTemplate::New(isolate, Returns42, Local<Value>(), signature);
+  auto returns_42 = v8::FunctionTemplate::New(isolate, Returns42, signature);
   parent->PrototypeTemplate()->SetAccessorProperty(v8_str("age"), returns_42);
   v8::Local<v8::FunctionTemplate> child = v8::FunctionTemplate::New(isolate);
   child->Inherit(parent);
@@ -28466,11 +28506,20 @@ bool SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
   }
   CHECK_EQ(c_func.ArgumentInfo(0).GetType(), v8::CTypeInfo::Type::kV8Value);
 
+  // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+  // v8::FunctionTemplate::New.
+  START_ALLOW_USE_DEPRECATED()
+
   Local<v8::FunctionTemplate> checker_templ = v8::FunctionTemplate::New(
       isolate, BasicApiChecker<Value, Impl, Ret>::SlowCallback,
       v8::Number::New(isolate, 42.5), v8::Local<v8::Signature>(), 1,
       v8::ConstructorBehavior::kThrow, v8::SideEffectType::kHasSideEffect,
       &c_func);
+
+  // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+  // v8::FunctionTemplate::New.
+  END_ALLOW_USE_DEPRECATED()
+
   if (!accept_any_receiver) {
     checker_templ->SetAcceptAnyReceiver(false);
   }
@@ -28715,7 +28764,7 @@ void CheckFastCallsWithConstructor() {
   v8::CFunction c_func_ctor =
       v8::CFunction::Make(ApiObjectChecker::FastCallback);
   v8::FunctionTemplate::New(isolate, ApiObjectChecker::SlowCallback,
-                            Local<v8::Value>(), v8::Local<v8::Signature>(), 1,
+                            v8::Local<v8::Signature>(), 1,
                             v8::ConstructorBehavior::kAllow,
                             v8::SideEffectType::kHasSideEffect, &c_func_ctor);
   CHECK_NOT_NULL(fast_calls_error_message);
@@ -28728,9 +28777,9 @@ void CheckFastCallsWithConstructor() {
   fast_calls_error_message = nullptr;
   const v8::CFunction c_func_ctor_overloads[] = {c_func_ctor};
   v8::FunctionTemplate::NewWithCFunctionOverloads(
-      isolate, ApiObjectChecker::SlowCallback, Local<v8::Value>(),
-      v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kAllow,
-      v8::SideEffectType::kHasSideEffect, {c_func_ctor_overloads, 1});
+      isolate, ApiObjectChecker::SlowCallback, v8::Local<v8::Signature>(), 1,
+      v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasSideEffect,
+      {c_func_ctor_overloads, 1});
   CHECK_NOT_NULL(fast_calls_error_message);
   CHECK_EQ(
       0, strcmp(fast_calls_error_message,
@@ -29742,7 +29791,7 @@ struct SeqOneByteStringChecker {
     static v8::CFunction c_function =
         v8::CFunction::Make(FastCallback, Int64Repr);
     v8::Local<v8::FunctionTemplate> checker_templ = v8::FunctionTemplate::New(
-        isolate, SlowCallback, {}, {}, 1, v8::ConstructorBehavior::kThrow,
+        isolate, SlowCallback, {}, 1, v8::ConstructorBehavior::kThrow,
         v8::SideEffectType::kHasSideEffect, &c_function);
 
     v8::Local<v8::ObjectTemplate> object_template =
@@ -30434,27 +30483,26 @@ TEST(EmbedderInstanceTypes) {
   };
 
   Local<FunctionTemplate> nodeType = v8::FunctionTemplate::New(
-      isolate, NodeTypeCallback, Local<Value>(),
-      v8::Signature::New(isolate, node), 0, v8::ConstructorBehavior::kThrow,
-      v8::SideEffectType::kHasSideEffect, nullptr, kGenericApiObject, kElement,
-      kHTMLDivElement);
+      isolate, NodeTypeCallback, v8::Signature::New(isolate, node), 0,
+      v8::ConstructorBehavior::kThrow, v8::SideEffectType::kHasSideEffect,
+      nullptr, kGenericApiObject, kElement, kHTMLDivElement);
   proto_template->SetAccessorProperty(
       String::NewFromUtf8Literal(isolate, "nodeType"), nodeType);
 
   Local<FunctionTemplate> element = FunctionTemplate::New(
-      isolate, nullptr, Local<Value>(), Local<v8::Signature>(), 0,
+      isolate, nullptr, Local<v8::Signature>(), 0,
       v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasSideEffect,
       nullptr, kElement);
   element->Inherit(node);
 
   Local<FunctionTemplate> html_element = FunctionTemplate::New(
-      isolate, nullptr, Local<Value>(), Local<v8::Signature>(), 0,
+      isolate, nullptr, Local<v8::Signature>(), 0,
       v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasSideEffect,
       nullptr, kHTMLElement);
   html_element->Inherit(element);
 
   Local<FunctionTemplate> div_element = FunctionTemplate::New(
-      isolate, nullptr, Local<Value>(), Local<v8::Signature>(), 0,
+      isolate, nullptr, Local<v8::Signature>(), 0,
       v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasSideEffect,
       nullptr, kHTMLDivElement);
   div_element->Inherit(html_element);
@@ -30938,6 +30986,10 @@ class HiddenDataDelegate : public v8::Context::DeepFreezeDelegate {
 
 }  // namespace
 
+// TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+// v8::FunctionTemplate::New.
+START_ALLOW_USE_DEPRECATED()
+
 TEST(DeepFreezeDoesntFreezeJSApiObjectFunctionData) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
@@ -30978,6 +31030,10 @@ TEST(DeepFreezeDoesntFreezeJSApiObjectFunctionData) {
   CHECK(!result.IsEmpty());
   CHECK(result.ToLocalChecked()->IsFalse());
 }
+
+// TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+// v8::FunctionTemplate::New.
+END_ALLOW_USE_DEPRECATED()
 
 TEST(DeepFreezeForbidsJSApiObjectWithoutDelegate) {
   v8::Isolate* isolate = CcTest::isolate();

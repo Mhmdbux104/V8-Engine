@@ -45,8 +45,7 @@ TEST_F(AccessorTest, CachedAccessor) {
 
   foo->SetAccessorProperty(
       NewString("draft"),
-      v8::FunctionTemplate::NewWithCache(isolate, UnreachableCallback, priv,
-                                         v8::Local<v8::Value>()));
+      v8::FunctionTemplate::NewWithCache(isolate, UnreachableCallback, priv));
 
   // Create 'obj', instance of 'foo'.
   v8::Local<v8::Object> obj = foo->NewInstance(context()).ToLocalChecked();
@@ -93,8 +92,7 @@ TEST_F(AccessorTest, CachedAccessorTurboFan) {
 
   foo->SetAccessorProperty(
       NewString("draft"),
-      v8::FunctionTemplate::NewWithCache(isolate, UnreachableCallback, priv,
-                                         v8::Local<v8::Value>()));
+      v8::FunctionTemplate::NewWithCache(isolate, UnreachableCallback, priv));
 
   // Create 'obj', instance of 'foo'.
   v8::Local<v8::Object> obj = foo->NewInstance(context()).ToLocalChecked();
@@ -172,8 +170,7 @@ TEST_F(AccessorTest, CachedAccessorOnGlobalObject) {
 
   object_template->SetAccessorProperty(
       NewString("draft"),
-      v8::FunctionTemplate::NewWithCache(isolate(), UnreachableCallback, priv,
-                                         v8::Local<v8::Value>()));
+      v8::FunctionTemplate::NewWithCache(isolate(), UnreachableCallback, priv));
 
   v8::Local<v8::Context> ctx =
       v8::Context::New(isolate(), nullptr, object_template);
@@ -347,14 +344,13 @@ TEST_F(AccessorTest, AccessorsWithSideEffects) {
 
   v8::Local<v8::FunctionTemplate> templ_with_sideffect =
       v8::FunctionTemplate::New(
-          isolate(), EmptyCallback, v8::Local<v8::Value>(),
-          v8::Local<v8::Signature>(), 0, v8::ConstructorBehavior::kAllow,
-          v8::SideEffectType::kHasSideEffect);
+          isolate(), EmptyCallback, v8::Local<v8::Signature>(), 0,
+          v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasSideEffect);
   v8::Local<v8::FunctionTemplate> templ_no_sideffect =
-      v8::FunctionTemplate::New(
-          isolate(), EmptyCallback, v8::Local<v8::Value>(),
-          v8::Local<v8::Signature>(), 0, v8::ConstructorBehavior::kAllow,
-          v8::SideEffectType::kHasNoSideEffect);
+      v8::FunctionTemplate::New(isolate(), EmptyCallback,
+                                v8::Local<v8::Signature>(), 0,
+                                v8::ConstructorBehavior::kAllow,
+                                v8::SideEffectType::kHasNoSideEffect);
 
   // Install non-native properties with side effects
   obj->SetAccessorProperty(
@@ -384,14 +380,13 @@ TEST_F(AccessorTest, TemplateAccessorsWithSideEffects) {
 
   v8::Local<v8::FunctionTemplate> templ_with_sideffect =
       v8::FunctionTemplate::New(
-          isolate(), EmptyCallback, v8::Local<v8::Value>(),
-          v8::Local<v8::Signature>(), 0, v8::ConstructorBehavior::kAllow,
-          v8::SideEffectType::kHasSideEffect);
+          isolate(), EmptyCallback, v8::Local<v8::Signature>(), 0,
+          v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasSideEffect);
   v8::Local<v8::FunctionTemplate> templ_no_sideffect =
-      v8::FunctionTemplate::New(
-          isolate(), EmptyCallback, v8::Local<v8::Value>(),
-          v8::Local<v8::Signature>(), 0, v8::ConstructorBehavior::kAllow,
-          v8::SideEffectType::kHasNoSideEffect);
+      v8::FunctionTemplate::New(isolate(), EmptyCallback,
+                                v8::Local<v8::Signature>(), 0,
+                                v8::ConstructorBehavior::kAllow,
+                                v8::SideEffectType::kHasNoSideEffect);
 
   v8::Local<v8::ObjectTemplate> templ = v8::ObjectTemplate::New(isolate());
   templ->SetAccessorProperty(NewString("get"), templ_with_sideffect);
@@ -542,9 +537,8 @@ TEST_F(AccessorTest, SetNativeDataPropertySetSideEffectReceiverCheck2) {
   i_isolate->debug()->SetDebugDelegate(&delegate);
 
   v8::Local<v8::FunctionTemplate> templ = v8::FunctionTemplate::New(
-      isolate(), ConstructCallback, v8::Local<v8::Value>(),
-      v8::Local<v8::Signature>(), 0, v8::ConstructorBehavior::kAllow,
-      v8::SideEffectType::kHasNoSideEffect);
+      isolate(), ConstructCallback, v8::Local<v8::Signature>(), 0,
+      v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasNoSideEffect);
   templ->InstanceTemplate()->SetNativeDataProperty(
       NewString("bar"), Getter, Setter, v8::Local<v8::Value>(),
       v8::PropertyAttribute::None, v8::SideEffectType::kHasSideEffectToReceiver,

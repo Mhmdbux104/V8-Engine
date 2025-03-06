@@ -599,11 +599,19 @@ v8::Local<v8::ObjectTemplate> V8Console::taskTemplate() {
     return m_taskTemplate.Get(isolate);
   }
 
+  // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+  // v8::FunctionTemplate::New.
+  START_ALLOW_USE_DEPRECATED()
+
   v8::Local<v8::External> data = v8::External::New(isolate, this);
   v8::Local<v8::ObjectTemplate> taskTemplate = v8::ObjectTemplate::New(isolate);
   v8::Local<v8::FunctionTemplate> funcTemplate = v8::FunctionTemplate::New(
       isolate, &V8Console::call<&V8Console::runTask>, data);
   taskTemplate->Set(isolate, "run", funcTemplate);
+
+  // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+  // v8::FunctionTemplate::New.
+  END_ALLOW_USE_DEPRECATED()
 
   m_taskTemplate.Reset(isolate, taskTemplate);
   return taskTemplate;

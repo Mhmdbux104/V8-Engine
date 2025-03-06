@@ -1146,6 +1146,10 @@ TEST(NativeMethodUninitializedIC) {
   TestApiCallbacks callbacks(100);
   v8::Local<v8::External> data = v8::External::New(isolate, &callbacks);
 
+  // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+  // v8::FunctionTemplate::New.
+  START_ALLOW_USE_DEPRECATED()
+
   v8::Local<v8::FunctionTemplate> func_template =
       v8::FunctionTemplate::New(isolate);
   func_template->SetClassName(v8_str("Test_InstanceConstructor"));
@@ -1157,6 +1161,10 @@ TEST(NativeMethodUninitializedIC) {
       isolate, "fooMethod",
       v8::FunctionTemplate::New(isolate, &TestApiCallbacks::Callback, data,
                                 signature, 0));
+
+  // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+  // v8::FunctionTemplate::New.
+  END_ALLOW_USE_DEPRECATED()
 
   v8::Local<v8::Function> func =
       func_template->GetFunction(env.local()).ToLocalChecked();
@@ -1187,6 +1195,10 @@ TEST(NativeMethodMonomorphicIC) {
   TestApiCallbacks callbacks(1);
   v8::Local<v8::External> data = v8::External::New(isolate, &callbacks);
 
+  // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+  // v8::FunctionTemplate::New.
+  START_ALLOW_USE_DEPRECATED()
+
   v8::Local<v8::FunctionTemplate> func_template =
       v8::FunctionTemplate::New(isolate);
   func_template->SetClassName(v8_str("Test_InstanceCostructor"));
@@ -1198,6 +1210,10 @@ TEST(NativeMethodMonomorphicIC) {
       isolate, "fooMethod",
       v8::FunctionTemplate::New(isolate, &TestApiCallbacks::Callback, data,
                                 signature, 0));
+
+  // TODO(ishell, https://crbug.com/399393891): avoid using deprecated
+  // v8::FunctionTemplate::New.
+  END_ALLOW_USE_DEPRECATED()
 
   v8::Local<v8::Function> func =
       func_template->GetFunction(env.local()).ToLocalChecked();
@@ -4519,8 +4535,8 @@ TEST(NoProfilingProtectorCPUProfiler) {
         // various platforms and protects it from flakyness.
         v8::base::OS::Sleep(v8::base::TimeDelta::FromMilliseconds(100));
       },
-      v8::Local<v8::Value>(), v8::Local<v8::Signature>(), 1,
-      v8::ConstructorBehavior::kThrow, v8::SideEffectType::kHasSideEffect);
+      v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kThrow,
+      v8::SideEffectType::kHasSideEffect);
 
   v8::Local<v8::ObjectTemplate> object_template =
       v8::ObjectTemplate::New(isolate);
@@ -4630,9 +4646,9 @@ TEST(FastApiCPUProfiler) {
   v8::CFunction c_func = v8::CFunction::Make(FastApiReceiver::FastCallback);
 
   Local<v8::FunctionTemplate> receiver_templ = v8::FunctionTemplate::New(
-      isolate, FastApiReceiver::SlowCallback, v8::Local<v8::Value>(),
-      v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kThrow,
-      v8::SideEffectType::kHasSideEffect, &c_func);
+      isolate, FastApiReceiver::SlowCallback, v8::Local<v8::Signature>(), 1,
+      v8::ConstructorBehavior::kThrow, v8::SideEffectType::kHasSideEffect,
+      &c_func);
 
   v8::Local<v8::ObjectTemplate> object_template =
       v8::ObjectTemplate::New(isolate);

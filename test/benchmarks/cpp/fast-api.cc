@@ -60,8 +60,7 @@ class FastApiBenchmark : public v8::benchmarking::BenchmarkWithIsolate {
           isolate, "fastApiCall",
           v8::FunctionTemplate::New(
               isolate, FastApiBenchmark::RegularCallback,
-              v8::Local<v8::Value>(), v8::Local<v8::Signature>(), 1,
-              v8::ConstructorBehavior::kThrow,
+              v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kThrow,
               v8::SideEffectType::kHasSideEffect, &fast_callback));
     }
     {
@@ -76,7 +75,7 @@ class FastApiBenchmark : public v8::benchmarking::BenchmarkWithIsolate {
       object_template->Set(
           isolate, "fastOneByteString",
           v8::FunctionTemplate::New(
-              isolate, FastApiBenchmark::RegularString, v8::Local<v8::Value>(),
+              isolate, FastApiBenchmark::RegularString,
               v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kThrow,
               v8::SideEffectType::kHasSideEffect, &fast_callback));
     }
@@ -87,7 +86,7 @@ class FastApiBenchmark : public v8::benchmarking::BenchmarkWithIsolate {
       object_template->Set(
           isolate, "fastStringValueView",
           v8::FunctionTemplate::New(
-              isolate, FastApiBenchmark::RegularString, v8::Local<v8::Value>(),
+              isolate, FastApiBenchmark::RegularString,
               v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kThrow,
               v8::SideEffectType::kHasSideEffect, &fast_callback));
     }

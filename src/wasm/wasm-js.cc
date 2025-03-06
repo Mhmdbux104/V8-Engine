@@ -3184,8 +3184,8 @@ static i::DirectHandle<i::FunctionTemplateInfo> NewFunctionTemplate(
   Isolate* isolate = reinterpret_cast<Isolate*>(i_isolate);
   ConstructorBehavior behavior =
       has_prototype ? ConstructorBehavior::kAllow : ConstructorBehavior::kThrow;
-  Local<FunctionTemplate> templ = FunctionTemplate::New(
-      isolate, func, {}, {}, 0, behavior, side_effect_type);
+  Local<FunctionTemplate> templ =
+      FunctionTemplate::New(isolate, func, {}, 0, behavior, side_effect_type);
   if (has_prototype) templ->ReadOnlyPrototype();
   return v8::Utils::OpenDirectHandle(*templ);
 }

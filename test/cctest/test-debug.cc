@@ -4191,12 +4191,15 @@ class ArchiveRestoreThread : public v8::base::Thread,
             v8::Local<v8::External>::Cast(value)->Value());
         art->MaybeSpawnChildThread();
       };
-      v8::Local<v8::FunctionTemplate> fun = v8::FunctionTemplate::New(
-          isolate_, callback, v8::External::New(isolate_, this));
-      CHECK(context->Global()
-                ->Set(context, v8_str("maybeSpawnChildThread"),
-                      fun->GetFunction(context).ToLocalChecked())
-                .FromJust());
+      v8::Local<v8::FunctionTemplate> fun =
+          v8::FunctionTemplate::New(isolate_, callback);
+
+      CHECK(
+          context->Global()
+              ->Set(context, v8_str("maybeSpawnChildThread"),
+                    fun->GetFunction(context, v8::External::New(isolate_, this))
+                        .ToLocalChecked())
+              .FromJust());
 
       v8::Local<v8::Function> test =
           CompileFunction(isolate_,
