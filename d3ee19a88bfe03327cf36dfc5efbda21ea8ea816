@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "86837c49_86bcbe8d",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-06T09:00:24Z",
+      "side": 1,
+      "message": "I removed the optimization now. It wasn\u0027t necessary and only brought a few millis. Also clarified the doc string more.",
+      "parentUuid": "baa8d909_a6d04154",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "d3ee19a88bfe03327cf36dfc5efbda21ea8ea816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "03bf33a9_2aae996a",
         "filename": "tools/clusterfuzz/js_fuzzer/test/test_runner.js",
         "patchSetId": 7
