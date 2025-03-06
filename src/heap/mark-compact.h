@@ -64,10 +64,7 @@ class MarkCompactCollector final {
     kAtomic,
   };
 
-  enum class MarkingWorklistProcessingMode {
-    kDefault,
-    kTrackNewlyDiscoveredObjects
-  };
+  enum class MarkingWorklistProcessingMode { kDefault, kKeyToValuesLookup };
 
   enum class CallOrigin {
     kIncrementalMarkingStep,
@@ -79,9 +76,10 @@ class MarkCompactCollector final {
   static bool IsUnmarkedHeapObject(Heap* heap, FullObjectSlot p);
   static bool IsUnmarkedSharedHeapObject(Heap* heap, FullObjectSlot p);
 
+  template <MarkingWorklistProcessingMode mode =
+                MarkingWorklistProcessingMode::kKeyToValuesLookup>
   std::pair<size_t, size_t> ProcessMarkingWorklist(
-      v8::base::TimeDelta max_duration, size_t max_bytes_to_process,
-      MarkingWorklistProcessingMode mode);
+      v8::base::TimeDelta max_duration, size_t max_bytes_to_process);
 
   void TearDown();
 
@@ -170,22 +168,6 @@ class MarkCompactCollector final {
   WeakObjects* weak_objects() { return &weak_objects_; }
   WeakObjects::Local* local_weak_objects() { return local_weak_objects_.get(); }
 
-  void AddNewlyDiscovered(Tagged<HeapObject> object) {
-    if (ephemeron_marking_.newly_discovered_overflowed) return;
-
-    if (ephemeron_marking_.newly_discovered.size() <
-        ephemeron_marking_.newly_discovered_limit) {
-      ephemeron_marking_.newly_discovered.push_back(object);
-    } else {
-      ephemeron_marking_.newly_discovered_overflowed = true;
-    }
-  }
-
-  void ResetNewlyDiscovered() {
-    ephemeron_marking_.newly_discovered_overflowed = false;
-    ephemeron_marking_.newly_discovered.clear();
-  }
-
   bool UseBackgroundThreadsInCycle() const {
     return use_background_threads_in_cycle_;
   }
@@ -252,6 +234,8 @@ class MarkCompactCollector final {
   // Implements ephemeron semantics: Marks value if key is already reachable.
   // Returns true if value was actually marked.
   bool ProcessEphemeron(Tagged<HeapObject> key, Tagged<HeapObject> value);
+  void AddEphemeronToKeyToValuesMap(Tagged<HeapObject> key,
+                                    Tagged<HeapObject> value);
 
   // Marks the transitive closure by draining the marking worklist iteratively,
   // applying ephemerons semantics and invoking embedder tracing until a
@@ -422,7 +406,6 @@ class MarkCompactCollector final {
   std::unique_ptr<MarkingWorklists::Local> local_marking_worklists_;
 
   WeakObjects weak_objects_;
-  EphemeronMarking ephemeron_marking_;
 
   std::unique_ptr<MainMarkingVisitor> marking_visitor_;
   std::unique_ptr<WeakObjects::Local> local_weak_objects_;
@@ -463,6 +446,10 @@ class MarkCompactCollector final {
   std::vector<PageMetadata*> empty_new_space_pages_to_be_swept_;
 
   bool use_background_threads_in_cycle_ = false;
+
+  std::unordered_multimap<Tagged<HeapObject>, Tagged<HeapObject>,
+                          Object::Hasher, Object::KeyEqualSafe>
+      key_to_values_;
 
   friend class Evacuator;
   friend class RecordMigratedSlotVisitor;

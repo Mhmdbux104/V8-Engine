@@ -906,8 +906,7 @@ void MarkCompactCollector::Finish() {
   native_context_stats_.Clear();
 
   CHECK(weak_objects_.current_ephemerons.IsEmpty());
-  CHECK(weak_objects_.discovered_ephemerons.IsEmpty());
-  local_weak_objects_->next_ephemerons_local.Publish();
+  CHECK(weak_objects_.next_ephemerons.IsEmpty());
   local_weak_objects_.reset();
   weak_objects_.next_ephemerons.Clear();
 
@@ -2053,12 +2052,12 @@ bool MarkCompactCollector::MarkTransitiveClosureUntilFixpoint() {
   bool another_ephemeron_iteration_main_thread;
 
   do {
-    PerformWrapperTracing();
-
     if (iterations >= max_iterations) {
       // Give up fixpoint iteration and switch to linear algorithm.
       return false;
     }
+
+    PerformWrapperTracing();
 
     // Move ephemerons from next_ephemerons into current_ephemerons to
     // drain them in this iteration.
@@ -2076,7 +2075,7 @@ bool MarkCompactCollector::MarkTransitiveClosureUntilFixpoint() {
     // Can only check for local emptiness here as parallel marking tasks may
     // still be running. The caller performs the CHECKs for global emptiness.
     CHECK(local_weak_objects()->current_ephemerons_local.IsLocalEmpty());
-    CHECK(local_weak_objects()->discovered_ephemerons_local.IsLocalEmpty());
+    CHECK(local_weak_objects()->next_ephemerons_local.IsLocalEmpty());
 
     ++iterations;
   } while (another_ephemeron_iteration_main_thread ||
@@ -2103,22 +2102,12 @@ bool MarkCompactCollector::ProcessEphemerons() {
   // discovered_ephemerons.
   size_t objects_processed;
   std::tie(std::ignore, objects_processed) =
-      ProcessMarkingWorklist(v8::base::TimeDelta::Max(), SIZE_MAX,
-                             MarkingWorklistProcessingMode::kDefault);
+      ProcessMarkingWorklist(v8::base::TimeDelta::Max(), SIZE_MAX);
 
   // As soon as a single object was processed and potentially marked another
   // object we need another iteration. Otherwise we might miss to apply
   // ephemeron semantics on it.
   if (objects_processed > 0) another_ephemeron_iteration = true;
-
-  // Drain discovered_ephemerons (filled in the drain MarkingWorklist-phase
-  // before) and push ephemerons where key and value are still unreachable into
-  // next_ephemerons.
-  while (local_weak_objects()->discovered_ephemerons_local.Pop(&ephemeron)) {
-    if (ProcessEphemeron(ephemeron.key, ephemeron.value)) {
-      another_ephemeron_iteration = true;
-    }
-  }
 
   // Flush local ephemerons for main task to global pool.
   local_weak_objects()->ephemeron_hash_tables_local.Publish();
@@ -2134,82 +2123,32 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
   DCHECK(heap_->concurrent_marking()->IsStopped());
   // We must use the full pointer comparison here as this map will be queried
   // with objects from different cages (e.g. code- or trusted cage).
-  std::unordered_multimap<Tagged<HeapObject>, Tagged<HeapObject>,
-                          Object::Hasher, Object::KeyEqualSafe>
-      key_to_values;
+
+  DCHECK(key_to_values_.empty());
+  DCHECK(!parallel_marking_);
   Ephemeron ephemeron;
 
   DCHECK(
       local_weak_objects()->current_ephemerons_local.IsLocalAndGlobalEmpty());
   weak_objects_.current_ephemerons.Merge(weak_objects_.next_ephemerons);
   while (local_weak_objects()->current_ephemerons_local.Pop(&ephemeron)) {
-    ProcessEphemeron(ephemeron.key, ephemeron.value);
-
-    if (MarkingHelper::IsUnmarkedAndNotAlwaysLive(
-            heap_, non_atomic_marking_state_, ephemeron.value)) {
-      key_to_values.insert(std::make_pair(ephemeron.key, ephemeron.value));
-    }
+    AddEphemeronToKeyToValuesMap(ephemeron.key, ephemeron.value);
   }
 
-  ephemeron_marking_.newly_discovered_limit = key_to_values.size();
   bool work_to_do = true;
 
   while (work_to_do) {
     PerformWrapperTracing();
 
-    ResetNewlyDiscovered();
-    ephemeron_marking_.newly_discovered_limit = key_to_values.size();
-
     {
       TRACE_GC(heap_->tracer(),
                GCTracer::Scope::MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING);
-      // Drain marking worklist and push all discovered objects into
-      // newly_discovered.
-      ProcessMarkingWorklist(
-          v8::base::TimeDelta::Max(), SIZE_MAX,
-          MarkingWorklistProcessingMode::kTrackNewlyDiscoveredObjects);
+      ProcessMarkingWorklist<MarkingWorklistProcessingMode::kKeyToValuesLookup>(
+          v8::base::TimeDelta::Max(), SIZE_MAX);
     }
 
-    while (local_weak_objects()->discovered_ephemerons_local.Pop(&ephemeron)) {
-      ProcessEphemeron(ephemeron.key, ephemeron.value);
-
-      if (MarkingHelper::IsUnmarkedAndNotAlwaysLive(
-              heap_, non_atomic_marking_state_, ephemeron.value)) {
-        key_to_values.insert(std::make_pair(ephemeron.key, ephemeron.value));
-      }
-    }
-
-    if (ephemeron_marking_.newly_discovered_overflowed) {
-      // If newly_discovered was overflowed just visit all ephemerons in
-      // next_ephemerons.
-      local_weak_objects()->next_ephemerons_local.Publish();
-      weak_objects_.next_ephemerons.Iterate([&](Ephemeron ephemeron) {
-        if (MarkingHelper::IsMarkedOrAlwaysLive(
-                heap_, non_atomic_marking_state_, ephemeron.key)) {
-          if (MarkingHelper::ShouldMarkObject(heap_, ephemeron.value)) {
-            MarkingHelper::TryMarkAndPush(
-                heap_, local_marking_worklists_.get(),
-                non_atomic_marking_state_,
-                MarkingHelper::WorklistTarget::kRegular, ephemeron.value);
-          }
-        }
-      });
-
-    } else {
-      // This is the good case: newly_discovered stores all discovered
-      // objects. Now use key_to_values to see if discovered objects keep more
-      // objects alive due to ephemeron semantics.
-      for (Tagged<HeapObject> object : ephemeron_marking_.newly_discovered) {
-        auto range = key_to_values.equal_range(object);
-        for (auto it = range.first; it != range.second; ++it) {
-          Tagged<HeapObject> value = it->second;
-          const auto target_worklist =
-              MarkingHelper::ShouldMarkObject(heap_, value);
-          if (target_worklist) {
-            MarkObject(object, value, target_worklist.value());
-          }
-        }
-      }
+    while (local_weak_objects()->next_ephemerons_local.Pop(&ephemeron)) {
+      AddEphemeronToKeyToValuesMap(ephemeron.key, ephemeron.value);
     }
 
     // Do NOT drain marking worklist here, otherwise the current checks
@@ -2219,21 +2158,16 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
     work_to_do =
         !local_marking_worklists_->IsEmpty() ||
         !IsCppHeapMarkingFinished(heap_, local_marking_worklists_.get());
-    CHECK(local_weak_objects()
-              ->discovered_ephemerons_local.IsLocalAndGlobalEmpty());
+    CHECK(local_weak_objects()->next_ephemerons_local.IsLocalAndGlobalEmpty());
   }
-
-  ResetNewlyDiscovered();
-  ephemeron_marking_.newly_discovered.shrink_to_fit();
 
   CHECK(local_marking_worklists_->IsEmpty());
 
   CHECK(weak_objects_.current_ephemerons.IsEmpty());
-  CHECK(weak_objects_.discovered_ephemerons.IsEmpty());
+  CHECK(weak_objects_.next_ephemerons.IsEmpty());
 
   // Flush local ephemerons for main task to global pool.
   local_weak_objects()->ephemeron_hash_tables_local.Publish();
-  local_weak_objects()->next_ephemerons_local.Publish();
 }
 
 void MarkCompactCollector::PerformWrapperTracing() {
@@ -2250,9 +2184,9 @@ constexpr size_t kDeadlineCheckInterval = 128u;
 
 }  // namespace
 
+template <MarkCompactCollector::MarkingWorklistProcessingMode mode>
 std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
-    v8::base::TimeDelta max_duration, size_t max_bytes_to_process,
-    MarkingWorklistProcessingMode mode) {
+    v8::base::TimeDelta max_duration, size_t max_bytes_to_process) {
   Tagged<HeapObject> object;
   size_t bytes_processed = 0;
   size_t objects_processed = 0;
@@ -2275,10 +2209,6 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
     DCHECK_EQ(HeapUtils::GetOwnerHeap(object), heap_);
     DCHECK(heap_->Contains(object));
     DCHECK(!(marking_state_->IsUnmarked(object)));
-    if (mode == MarkCompactCollector::MarkingWorklistProcessingMode::
-                    kTrackNewlyDiscoveredObjects) {
-      AddNewlyDiscovered(object);
-    }
     Tagged<Map> map = object->map(cage_base);
     if (is_per_context_mode) {
       Address context;
@@ -2286,6 +2216,23 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
         local_marking_worklists_->SwitchToContext(context);
       }
     }
+
+    if constexpr (mode == MarkCompactCollector::MarkingWorklistProcessingMode::
+                              kKeyToValuesLookup) {
+      if (key_to_values_.contains(object)) {
+        auto range = key_to_values_.equal_range(object);
+        for (auto it = range.first; it != range.second; ++it) {
+          Tagged<HeapObject> value = it->second;
+          const auto target_worklist =
+              MarkingHelper::ShouldMarkObject(heap_, value);
+          if (target_worklist) {
+            MarkObject(object, value, target_worklist.value());
+          }
+        }
+        key_to_values_.erase(range.first, range.second);
+      }
+    }
+
     const auto visited_size = marking_visitor_->Visit(map, object);
     if (visited_size) {
       MutablePageMetadata::FromHeapObject(object)->IncrementLiveBytesAtomically(
@@ -2336,6 +2283,31 @@ bool MarkCompactCollector::ProcessEphemeron(Tagged<HeapObject> key,
     local_weak_objects()->next_ephemerons_local.Push(Ephemeron{key, value});
   }
   return false;
+}
+
+void MarkCompactCollector::AddEphemeronToKeyToValuesMap(
+    Tagged<HeapObject> key, Tagged<HeapObject> value) {
+  // Objects in the shared heap are prohibited from being used as keys in
+  // WeakMaps and WeakSets and therefore cannot be ephemeron keys, because that
+  // would enable thread local -> shared heap edges.
+  DCHECK(!HeapLayout::InWritableSharedSpace(key));
+
+  // Usually values that should not be marked are not added to the ephemeron
+  // worklist. However, minor collection during incremental marking may promote
+  // strings from the younger generation into the shared heap. This
+  // ShouldMarkObject call catches those cases.
+  const auto target_worklist = MarkingHelper::ShouldMarkObject(heap_, value);
+  if (!target_worklist) {
+    return;
+  }
+
+  if (MarkingHelper::IsMarkedOrAlwaysLive(heap_, marking_state_, key)) {
+    MarkingHelper::TryMarkAndPush(heap_, local_marking_worklists_.get(),
+                                  marking_state_, target_worklist.value(),
+                                  value);
+  } else if (marking_state_->IsUnmarked(value)) {
+    key_to_values_.insert(std::make_pair(key, value));
+  }
 }
 
 void MarkCompactCollector::VerifyEphemeronMarking() {
@@ -2564,8 +2536,7 @@ void MarkCompactCollector::MarkLiveObjects() {
     CHECK(local_marking_worklists_->IsEmpty());
     CHECK(
         local_weak_objects()->current_ephemerons_local.IsLocalAndGlobalEmpty());
-    CHECK(local_weak_objects()
-              ->discovered_ephemerons_local.IsLocalAndGlobalEmpty());
+    CHECK(local_weak_objects()->next_ephemerons_local.IsLocalAndGlobalEmpty());
     CHECK(IsCppHeapMarkingFinished(heap_, local_marking_worklists_.get()));
     VerifyEphemeronMarking();
   }
