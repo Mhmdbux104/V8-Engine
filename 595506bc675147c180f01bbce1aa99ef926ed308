@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0643e6_c5dc31f2",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-06T08:13:37Z",
+      "side": 1,
+      "message": "It\u0027s mostly the toolchain with 760MB, so not much we can do I guess...",
+      "parentUuid": "214df9d8_d091a4dd",
+      "revId": "595506bc675147c180f01bbce1aa99ef926ed308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9134427_40444aa3",
