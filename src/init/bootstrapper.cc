@@ -6131,16 +6131,10 @@ DirectHandle<JSFunction> Genesis::CreateArrayBuffer(
 bool Genesis::InstallABunchOfRandomThings() {
   HandleScope scope(isolate());
 
-  auto fast_template_instantiations_cache =
-      isolate()->factory()->NewFixedArrayWithHoles(
-          TemplateInfo::kFastTemplateInstantiationsCacheSize);
-  native_context()->set_fast_template_instantiations_cache(
-      *fast_template_instantiations_cache);
-
-  auto slow_template_instantiations_cache = SimpleNumberDictionary::New(
-      isolate(), ApiNatives::kInitialFunctionCacheSize);
-  native_context()->set_slow_template_instantiations_cache(
-      *slow_template_instantiations_cache);
+  auto template_instantiations_cache =
+      EphemeronHashTable::New(isolate(), ApiNatives::kInitialFunctionCacheSize);
+  native_context()->set_template_instantiations_cache(
+      *template_instantiations_cache);
 
   auto wasm_debug_maps = isolate()->factory()->empty_fixed_array();
   native_context()->set_wasm_debug_maps(*wasm_debug_maps);
