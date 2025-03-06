@@ -752,7 +752,7 @@ static LazyMutex rng_mutex = LAZY_MUTEX_INITIALIZER;
 
 namespace {
 
-bool UserShadowStackEnabled() {
+int UserShadowStackEnabled() {
   auto is_user_cet_available_in_environment =
       reinterpret_cast<decltype(&IsUserCetAvailableInEnvironment)>(
           ::GetProcAddress(::GetModuleHandleW(L"kernel32.dll"),
@@ -762,22 +762,22 @@ bool UserShadowStackEnabled() {
           ::GetModuleHandle(L"Kernel32.dll"), "GetProcessMitigationPolicy"));
 
   if (!is_user_cet_available_in_environment || !get_process_mitigation_policy) {
-    return false;
+    return 1;
   }
 
   if (!is_user_cet_available_in_environment(
           USER_CET_ENVIRONMENT_WIN32_PROCESS)) {
-    return false;
+    return 2;
   }
 
   PROCESS_MITIGATION_USER_SHADOW_STACK_POLICY uss_policy;
   if (!get_process_mitigation_policy(GetCurrentProcess(),
                                      ProcessUserShadowStackPolicy, &uss_policy,
                                      sizeof(uss_policy))) {
-    return false;
+    return 3;
   }
 
-  return uss_policy.EnableUserShadowStack;
+  return uss_policy.EnableUserShadowStack ? 0 : 4;
 }
 
 }  // namespace
@@ -816,8 +816,12 @@ void OS::EnsureWin32MemoryAPILoaded() {
 
 // static
 bool OS::IsHardwareEnforcedShadowStacksEnabled() {
-  static bool cet_enabled = UserShadowStackEnabled();
-  return cet_enabled;
+  static int cet_enabled_status = UserShadowStackEnabled();
+  return cet_enabled_status == 0;
+}
+
+int OS::HardwareEnforcedShadowStacksStatus() {
+  return UserShadowStackEnabled();
 }
 
 // static

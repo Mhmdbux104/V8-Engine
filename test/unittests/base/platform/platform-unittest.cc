@@ -45,6 +45,10 @@ alignas(kMaxPageSize) const char kArray[kMaxPageSize] =
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod "
     "tempor incididunt ut labore et dolore magna aliqua.";
 
+TEST(OS, ShadowStack) {
+  EXPECT_EQ(0, OS::HardwareEnforcedShadowStacksStatus());
+}
+
 TEST(OS, GetCurrentProcessId) {
 #ifdef V8_OS_POSIX
   EXPECT_EQ(static_cast<int>(getpid()), OS::GetCurrentProcessId());

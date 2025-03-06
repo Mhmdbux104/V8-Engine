@@ -162,6 +162,7 @@ class V8_BASE_EXPORT OS {
 
   // Check whether CET shadow stack is enabled.
   static bool IsHardwareEnforcedShadowStacksEnabled();
+  static int HardwareEnforcedShadowStacksStatus();
 
   // Returns the accumulated user time for thread. This routine
   // can be used for profiling. The implementation should

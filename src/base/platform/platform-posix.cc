@@ -272,6 +272,8 @@ void OS::Initialize(AbortMode abort_mode, const char* const gc_fake_mmap) {
 
 bool OS::IsHardwareEnforcedShadowStacksEnabled() { return false; }
 
+int OS::HardwareEnforcedShadowStacksStatus() { return 5; }
+
 int OS::ActivationFrameAlignment() {
 #if V8_TARGET_ARCH_ARM
   // On EABI ARM targets this is required for fp correctness in the
