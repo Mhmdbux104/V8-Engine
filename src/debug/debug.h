@@ -505,6 +505,8 @@ class V8_EXPORT_PRIVATE Debug {
   void SetMutedWasmLocation(DirectHandle<Script> script, int position);
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+  uint64_t IsolateId() const { return isolate_id_; }
+
  private:
   explicit Debug(Isolate* isolate);
   ~Debug();
@@ -716,6 +718,7 @@ class V8_EXPORT_PRIVATE Debug {
       ignore_side_effects_for_function_template_info_;
 
   Isolate* isolate_;
+  uint64_t isolate_id_;
 
   friend class Isolate;
   friend class DebugScope;
