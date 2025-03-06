@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "0560ec20b9156af25381a58d6c8db7468bd99e1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "339cdd75_6a465b16",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6346,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-06T08:10:49Z",
+      "side": 1,
+      "message": "Here and below (L6370, also from `CompactRetainedMaps()`): Let\u0027s refer to this as `kRetainMapEntrySize \u003d 2`",
+      "range": {
+        "startLine": 6346,
+        "startChar": 54,
+        "endLine": 6346,
+        "endChar": 55
+      },
+      "revId": "0560ec20b9156af25381a58d6c8db7468bd99e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
