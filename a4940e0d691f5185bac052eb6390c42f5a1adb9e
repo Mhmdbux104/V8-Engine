@@ -141,6 +141,24 @@
       "parentUuid": "9235ce22_1bda4f4f",
       "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00769c1f_daf76079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-06T11:32:26Z",
+      "side": 1,
+      "message": "Thanks for the details! Let\u0027s not add a mandatory reducer for that, that doesn\u0027t really make it easier to understand what\u0027s happening. 😊",
+      "parentUuid": "4bf3b009_60af0f99",
+      "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
