@@ -4763,6 +4763,8 @@ void CppClassGenerator::EmitStoreFieldStatement(
   } else {
     bool strong_pointer = field_type->IsSubtypeOf(TypeOracle::GetObjectType());
     bool is_smi = field_type->IsSubtypeOf(TypeOracle::GetSmiType());
+    // bool is_smi_bitfield =
+    // field_type->IsSubtypeOf(TypeOracle::GetSmiTaggedGeneric());
     const char* write_macro;
     if (!strong_pointer) {
       if (class_field.synchronization ==
@@ -4783,7 +4785,14 @@ void CppClassGenerator::EmitStoreFieldStatement(
           break;
       }
     }
-    const std::string value_to_write = is_smi ? "Smi::FromInt(value)" : "value";
+    std::string value_to_write;
+    if (const auto type_wrapped_in_smi = Type::MatchUnaryGeneric(
+            field_type, TypeOracle::GetSmiTaggedGeneric())) {
+      DCHECK(is_smi);
+      value_to_write = "Smi::From31BitPattern(value)";
+    } else {
+      value_to_write = is_smi ? "Smi::FromInt(value)" : "value";
+    }
 
     if (!is_smi) {
       // Don't DCHECK types if the roots aren't initialized, so that we don't
