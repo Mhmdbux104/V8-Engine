@@ -87,6 +87,24 @@
       "parentUuid": "ac228e68_2619af71",
       "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b1711c_7f3c1ba0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-06T11:14:52Z",
+      "side": 1,
+      "message": "Ah, of course, makes sense.\n\nThe fix, then: in copying-phase.h, add a method\n```\nOpIndex AssembleOutputGraphParameter(const ParameterOp\u0026 param) {\n  // Calling the AssemblerOpInterface rather than the first Reduce method\n  // in order to make use of the Parameter cache.\n  return Asm().Parameter(param.parameter_index, param.rep, param.debug_name);\n}\n```",
+      "parentUuid": "102ddbe5_c4f58359",
+      "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
