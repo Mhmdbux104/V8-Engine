@@ -69,6 +69,24 @@
       "parentUuid": "93770ea4_779b44fc",
       "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102ddbe5_c4f58359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-06T11:09:31Z",
+      "side": 1,
+      "message": "The issue is that when `Parameter[0]` gets copied over in the copying-phase, it doesn\u0027t seem to call `Parameter()` on the `assembler.h` but it calls the `Emit`.\nThis causes the `Assembler` not to cache the taken over parameters.\nOnce the reducer calls the assembler to emit `Parameter[0]` then, without GVN this emits a new `OpIndex` in an arbitrary block (the first allocation) but it gets cached by the assembler because that one assumes that all Parameters are emitted once at the beginning of the first block and it doesn\u0027t have any cached entries for this parameter, yet.\n\nNot sure how this is supposed to be done correctly.",
+      "parentUuid": "ac228e68_2619af71",
+      "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
