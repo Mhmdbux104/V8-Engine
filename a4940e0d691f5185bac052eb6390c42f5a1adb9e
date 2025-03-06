@@ -105,6 +105,24 @@
       "parentUuid": "102ddbe5_c4f58359",
       "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9235ce22_1bda4f4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-06T11:22:38Z",
+      "side": 1,
+      "message": "Too long ago... The `AssembleOutputGraph...` was between `REDUCE_INPUT_GRAPH` and `REDUCE`, correct?\nAnd the default is then to call the first reducer instead of starting with the `Assembler` that otherwise is on top of all reducers for newly created nodes? 😊",
+      "parentUuid": "a7b1711c_7f3c1ba0",
+      "revId": "a4940e0d691f5185bac052eb6390c42f5a1adb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
