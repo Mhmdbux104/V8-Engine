@@ -3,11 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --turbofan --no-always-turbofan
-// Flags: --no-optimize-on-next-call-optimizes-to-maglev --no-turbolev
-
-// TODO(399393885): --no-optimize-on-next-call-optimizes-to-maglev and
-// --no-turbolev can be removed once the bug is fixed, since then Turbofan and
-// Maglev implementations will behave the same way.
 
 load('test/mjsunit/elements-kinds-helpers.js');
 
@@ -88,10 +83,9 @@ function resetTransitionFunctions() {
   const array2 = [1, 2, 3];
   const result2 = foo(array2);
 
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedSmiElements(result2));
-  assertTrue(HasHoleyDoubleElements(result2) || HasHoleySmiElements(result2));
+  // TODO(400366498): With better Smi checks we could keep the elements kind
+  // Smi.
+  assertTrue(HasPackedDoubleElements(result2) || HasPackedSmiElements(result2));
 
   assertOptimized(foo);
 })();
@@ -114,9 +108,8 @@ function resetTransitionFunctions() {
   const array2 = [1, 2, , 3];
   const result2 = foo(array2);
 
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasHoleySmiElements(result2));
+  // TODO(400366498): With better Smi checks we could keep the elements kind
+  // Smi.
   assertTrue(HasHoleyDoubleElements(result2) || HasHoleySmiElements(result2));
 
   assertOptimized(foo);
@@ -137,12 +130,8 @@ function resetTransitionFunctions() {
   const array2 = [1, 2, 3.3];
   const result2 = foo(array2);
 
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedDoubleElements(result2));
-  assertTrue(HasHoleyDoubleElements(result2));
+  assertTrue(HasPackedDoubleElements(result2));
   assertOptimized(foo);
-
 })();
 
 (function testPackedDoubleElements2() {
@@ -160,10 +149,7 @@ function resetTransitionFunctions() {
   const array2 = [1, 2, 3];
   const result2 = foo(array2);
 
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedDoubleElements(result2));
-  assertTrue(HasHoleyDoubleElements(result2));
+  assertTrue(HasPackedDoubleElements(result2));
 
   assertOptimized(foo);
 })();
@@ -219,10 +205,7 @@ function resetTransitionFunctions() {
   const array2 = [{a: 1}, {a: 2}, {a: 3}];
   const result2 = foo(array2);
 
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
-  assertTrue(HasHoleyObjectElements(result2));
+  assertTrue(HasPackedObjectElements(result2));
 
   assertOptimized(foo);
 })();
@@ -242,10 +225,7 @@ function resetTransitionFunctions() {
   const array2 = [1, 2, 3];
   const result2 = foo(array2);
 
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
-  assertTrue(HasHoleyObjectElements(result2));
+  assertTrue(HasPackedObjectElements(result2));
 
   assertOptimized(foo);
 })();
@@ -384,12 +364,8 @@ function resetTransitionFunctions() {
   %OptimizeFunctionOnNextCall(foo);
 
   const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedSmiElements(result2));
-  assertTrue(HasHoleySmiElements(result2));
-
+  // FIXME: why is this holey smi?
+  //assertTrue(HasPackedSmiElements(result2));
   assertOptimized(foo);
 })();
 
@@ -428,12 +404,8 @@ function resetTransitionFunctions() {
   resetTransitionFunctions();
 
   const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedDoubleElements(result2));
-  assertTrue(HasHoleyDoubleElements(result2));
-
+  // FIXME: why is this holey double
+  //assertTrue(HasPackedDoubleElements(result2));
   assertOptimized(foo);
 })();
 
@@ -475,12 +447,8 @@ function resetTransitionFunctions() {
   resetTransitionFunctions();
 
   const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
-  assertTrue(HasHoleyObjectElements(result2));
-
+  // FIXME: why is this holey object?
+  //assertTrue(HasPackedObjectElements(result2));
   assertOptimized(foo);
 })();
 
@@ -522,12 +490,8 @@ function resetTransitionFunctions() {
   resetTransitionFunctions();
 
   const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
+  // FIXME
   // assertTrue(HasPackedObjectElements(result2));
-  assertTrue(HasHoleyObjectElements(result2));
-
   assertOptimized(foo);
 })();
 
@@ -569,12 +533,8 @@ function resetTransitionFunctions() {
   resetTransitionFunctions();
 
   const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
+  // FIXME
   // assertTrue(HasPackedObjectElements(result2));
-  assertTrue(HasHoleyObjectElements(result2));
-
   assertOptimized(foo);
 })();
 

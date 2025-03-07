@@ -419,8 +419,12 @@ void CopyPackedSmiToDoubleElements(Tagged<FixedArrayBase> from_base,
   for (uint32_t from_end = from_start + static_cast<uint32_t>(packed_size);
        from_start < from_end; from_start++, to_start++) {
     Tagged<Object> smi = from->get(from_start);
-    DCHECK(!IsTheHole(smi));
-    to->set(to_start, Smi::ToInt(smi));
+    // PACKED_SMI arrays can still contain holes, if the element transition
+    // happens already when we're initializing the array (before it's been made
+    // accessible).
+    if (!IsTheHole(smi)) {
+      to->set(to_start, Smi::ToInt(smi));
+    }
   }
 }
 

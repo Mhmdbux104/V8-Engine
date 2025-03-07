@@ -72,7 +72,7 @@ class V8_EXPORT_PRIVATE JSCreateLowering final
   Reduction ReduceJSGetTemplateObject(Node* node);
   Reduction ReduceNewArray(
       Node* node, Node* length, MapRef initial_map, ElementsKind elements_kind,
-      AllocationType allocation,
+      bool force_holey_elements, AllocationType allocation,
       const SlackTrackingPrediction& slack_tracking_prediction);
   Reduction ReduceNewArray(
       Node* node, Node* length, int capacity, MapRef initial_map,
