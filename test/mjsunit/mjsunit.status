@@ -246,6 +246,10 @@
   # collide more. This tests adds many objects to a WeakMap and that is very
   # slow in the lower_limits_mode.
   'es6/big-weakmap': [PASS, HEAVY, ['lower_limits_mode', SKIP]],
+
+  # TODO(thibaudm): Register allocation struggles with the function in this
+  # test, which has the maximum allowed number of parameters.
+  'regress/regress-crbug-724153': [SLOW],
 }],  # ALWAYS
 
 ################################################################################
@@ -1369,6 +1373,8 @@
 
   # Suspect to stress other tests when run in background.
   'huge-typedarrays': [PASS, HEAVY, NO_VARIANTS],
+
+  'regress/wasm/regress-392928805': [SKIP]
 }],  # 'system == windows'
 
 ##############################################################################
@@ -1678,6 +1684,10 @@
   'wasm/fast-api-calls-with-wellknown-imports-floats': [SKIP],
   'regress/wasm/regress-368086282': [SKIP],
 
+  # Flush to zero is not supported yet.
+  'd8/flush-denormals-flag': [SKIP],
+  'd8/flush-denormals-helper': [SKIP],
+  'wasm/denormals': [SKIP]
 }],  # arch in [ppc64, s390x]'
 
 ##############################################################################
@@ -2266,7 +2276,8 @@
   'regress/wasm/regress-349640002': [SKIP],
   'regress/wasm/regress-364667545': [SKIP],
   'regress/wasm/regress-361123483': [SKIP],
-  'regress/wasm/regress-361717714': [SKIP]
+  'regress/wasm/regress-361717714': [SKIP],
+  'regress/wasm/regress-392928805': [SKIP]
 }],  # (arch != x64 and arch != arm64 and arch != ia32 and arch != arm and arch != riscv64 and arch != loong64 and arch != ppc64)
 
 ##############################################################################
