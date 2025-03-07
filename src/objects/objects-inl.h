@@ -1822,6 +1822,9 @@ Tagged<Object> Object::GetSimpleHash(Tagged<Object> object) {
   } else if (InstanceTypeChecker::IsScript(instance_type)) {
     int id = Cast<Script>(object)->id();
     return Smi::FromInt(ComputeUnseededHash(id) & Smi::kMaxValue);
+  } else if (InstanceTypeChecker::IsTemplateInfo(instance_type)) {
+    uint32_t hash = Cast<TemplateInfo>(object)->hash();
+    return Smi::FromInt(hash & Smi::kMaxValue);
   }
 
   DCHECK(!InstanceTypeChecker::IsHole(instance_type));

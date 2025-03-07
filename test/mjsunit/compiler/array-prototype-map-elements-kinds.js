@@ -5,6 +5,10 @@
 // Flags: --allow-natives-syntax --turbofan --no-always-turbofan
 // Flags: --no-optimize-on-next-call-optimizes-to-maglev --no-turbolev
 
+// ShouldConvertToSlowElements() depends on heap state, use gc() to make test
+// test results more predictable.
+// Flags: --expose-gc
+
 // TODO(399393885): --no-optimize-on-next-call-optimizes-to-maglev and
 // --no-turbolev can be removed once the bug is fixed, since then Turbofan and
 // Maglev implementations will behave the same way.
@@ -244,6 +248,10 @@ function wrapInObject(x) {
   assertOptimized(foo);
 })();
 
+// ShouldConvertToSlowElements() depends on heap state, this gc() call
+// is supposed to make test results more predictable. See comments below.
+gc();
+
 (function testDictionaryElements1() {
   function foo(a) {
     return a.map(plusOne);
@@ -260,6 +268,8 @@ function wrapInObject(x) {
     }
   }
   assertTrue(%HasDictionaryElements(array));
+  // This check might fail because ShouldConvertToSlowElements() depends
+  // on heap state. Try adding gc() call before the test.
   assertTrue(%HasDictionaryElements(array2));
 
   const result = foo(array);
@@ -288,6 +298,8 @@ function wrapInObject(x) {
     }
   }
   assertTrue(%HasDictionaryElements(array));
+  // This check might fail because ShouldConvertToSlowElements() depends
+  // on heap state. Try adding gc() call before the test.
   assertTrue(%HasDictionaryElements(array2));
 
   const result = foo(array);
@@ -316,6 +328,8 @@ function wrapInObject(x) {
     }
   }
   assertTrue(%HasDictionaryElements(array));
+  // This check might fail because ShouldConvertToSlowElements() depends
+  // on heap state. Try adding gc() call before the test.
   assertTrue(%HasDictionaryElements(array2));
 
   const result = foo(array);
