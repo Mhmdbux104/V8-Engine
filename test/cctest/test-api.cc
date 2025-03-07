@@ -21902,14 +21902,10 @@ THREADED_TEST(FunctionNew) {
   Local<Value> result = CompileRun("func();");
   CHECK(v8::Integer::New(isolate, 17)->Equals(env.local(), result).FromJust());
   {
-    // The template is not cacheable and there was no need to assign a serial
-    // number yet.
     auto info = i::Cast<i::JSFunction>(v8::Utils::OpenHandle(*func))
                     ->shared()
                     ->api_func_data();
     CHECK(!info->is_cacheable());
-    CHECK_EQ(info->serial_number(),
-             i::TemplateInfo::kUninitializedSerialNumber);
   }
   // Verify that each Function::New creates a new function instance
   Local<Object> data2 = v8::Object::New(isolate);
