@@ -73,6 +73,41 @@
       "message": "I don\u0027t see a Merge-Approved-132 tag or similar on the bug, is that normal?",
       "revId": "ea692ba17896ded99421c4defbfcc089046722fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3453b6_ddfba5f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-07T15:44:59Z",
+      "side": 1,
+      "message": "Nevermind, it\u0027s there",
+      "parentUuid": "1ea6011a_4a3c54ae",
+      "revId": "ea692ba17896ded99421c4defbfcc089046722fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c105f378_48a03eff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-07T15:44:59Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "ea692ba17896ded99421c4defbfcc089046722fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
