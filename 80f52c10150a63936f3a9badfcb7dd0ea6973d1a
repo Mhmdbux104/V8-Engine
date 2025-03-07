@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5bfa2a_001c2345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-07T14:26:33Z",
+      "side": 1,
+      "message": "ptal - I realized I need tests where the elements kind gets transitioned during mapping, too, since I don\u0027t trust I\u0027ll get it right!",
+      "revId": "80f52c10150a63936f3a9badfcb7dd0ea6973d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
