@@ -16,6 +16,24 @@
       "message": "this is only for loong64 -- is there a loong64 reviewer who could review this instead?",
       "revId": "8fbd36dd3dddeec14518901234092c9ea261469d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29603b95_83bd6432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2025-03-07T08:45:14Z",
+      "side": 1,
+      "message": "Thanks for your opinion!\n\nI think I\u0027m the only active loong64 port maintainer now, @liyao@loongson.cn is my colleague, but she doesn\u0027t have v8 reviewer permission.",
+      "parentUuid": "c8309757_3bc4d6ac",
+      "revId": "8fbd36dd3dddeec14518901234092c9ea261469d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
