@@ -8,6 +8,7 @@
 
 'use strict';
 
+const { ClosureRemover } = require('../mutators/closure_remover.js');
 const helpers = require('./helpers.js');
 const normalizer = require('../mutators/normalizer.js');
 const sourceHelpers = require('../source_helpers.js');
@@ -38,5 +39,19 @@ describe('Normalize', () => {
     const normalized = sourceHelpers.generateCode(source);
     helpers.assertExpectedResult(
         'simple_test_expected.js', normalized);
+  });
+
+  it('test closure transformation', () => {
+    const source = helpers.loadTestData('closures.js');
+
+    const mutator = new normalizer.IdentifierNormalizer();
+    mutator.mutate(source);
+
+    const closures = new ClosureRemover();
+    closures.mutate(source);
+
+    const normalized = sourceHelpers.generateCode(source);
+    helpers.assertExpectedResult(
+        'closures_expected.js', normalized);
   });
 });
