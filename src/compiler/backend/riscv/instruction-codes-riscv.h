@@ -83,7 +83,6 @@ namespace compiler {
   V(RiscvUlwu)                                       \
   V(RiscvBitcastDL)                                  \
   V(RiscvBitcastLD)                                  \
-  V(RiscvByteSwap64)                                 \
   V(RiscvWord64AtomicAddUint64)                      \
   V(RiscvWord64AtomicSubUint64)                      \
   V(RiscvWord64AtomicAndUint64)                      \
@@ -241,7 +240,6 @@ namespace compiler {
   V(RiscvFloat64SilenceNaN)               \
   V(RiscvPush)                            \
   V(RiscvPeek)                            \
-  V(RiscvByteSwap32)                      \
   V(RiscvStoreToStackSlot)                \
   V(RiscvStackClaim)                      \
   V(RiscvSignExtendByte)                  \
