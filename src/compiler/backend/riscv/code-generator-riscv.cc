@@ -2175,16 +2175,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       break;
     }
-#if V8_TARGET_ARCH_RISCV64
-    case kRiscvByteSwap64: {
-      __ ByteSwap(i.OutputRegister(0), i.InputRegister(0), 8, kScratchReg);
-      break;
-    }
-#endif
-    case kRiscvByteSwap32: {
-      __ ByteSwap(i.OutputRegister(0), i.InputRegister(0), 4, kScratchReg);
-      break;
-    }
     case kAtomicLoadInt8:
 #if V8_TARGET_ARCH_RISCV64
       DCHECK_EQ(AtomicWidthField::decode(opcode), AtomicWidth::kWord32);
