@@ -52,6 +52,24 @@
       "parentUuid": "832ae035_1931998d",
       "revId": "7f9aa3d8cc70f31a957caca8481473a0ef5a10bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15edf072_39e70ba8",
+        "filename": "tools/dev/clean-up-feature-flags-in-tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-07T18:29:28Z",
+      "side": 1,
+      "message": "Nvm. I guess the \\n is usually not necessary. Here I think you could just remove it. I think \"single line mode\" is off by default, so dot doesn\u0027t match new line.\n\nThe only difference would be if the // Flags line appeared at the end of the file and didn\u0027t have another new line, but the newline would be required for some reason...",
+      "parentUuid": "d2c8de2c_ad35372d",
+      "revId": "7f9aa3d8cc70f31a957caca8481473a0ef5a10bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
