@@ -374,14 +374,14 @@ Node* JSGraphAssembler::StoreElement(ElementAccess const& access, Node* object,
                                   index, value, effect(), control()));
 }
 
-void JSGraphAssembler::TransitionAndStoreElement(MapRef double_map,
-                                                 MapRef fast_map,
-                                                 TNode<HeapObject> object,
-                                                 TNode<Number> index,
-                                                 TNode<Object> value) {
+void JSGraphAssembler::TransitionAndStoreElement(
+    MapRef packed_map, MapRef holey_map, MapRef packed_double_map,
+    MapRef holey_double_map, TNode<HeapObject> object, TNode<Number> index,
+    TNode<Object> value) {
   AddNode(graph()->NewNode(
-      simplified()->TransitionAndStoreElement(double_map, fast_map), object,
-      index, value, effect(), control()));
+      simplified()->TransitionAndStoreElement(
+          packed_map, holey_map, packed_double_map, holey_double_map),
+      object, index, value, effect(), control()));
 }
 
 TNode<Number> JSGraphAssembler::StringLength(TNode<String> string) {

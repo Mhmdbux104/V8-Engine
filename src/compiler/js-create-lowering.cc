@@ -466,7 +466,7 @@ Reduction JSCreateLowering::ReduceJSCreateGeneratorObject(Node* node) {
 // is known for the capacity.
 Reduction JSCreateLowering::ReduceNewArray(
     Node* node, Node* length, MapRef initial_map, ElementsKind elements_kind,
-    AllocationType allocation,
+    bool force_holey_elements, AllocationType allocation,
     const SlackTrackingPrediction& slack_tracking_prediction) {
   DCHECK_EQ(IrOpcode::kJSCreateArray, node->opcode());
   Node* effect = NodeProperties::GetEffectInput(node);
@@ -474,10 +474,12 @@ Reduction JSCreateLowering::ReduceNewArray(
 
   // Constructing an Array via new Array(N) where N is an unsigned
   // integer, always creates a holey backing store.
-  OptionalMapRef maybe_initial_map =
-      initial_map.AsElementsKind(broker(), GetHoleyElementsKind(elements_kind));
-  if (!maybe_initial_map.has_value()) return NoChange();
-  initial_map = maybe_initial_map.value();
+  if (force_holey_elements) {
+    OptionalMapRef maybe_initial_map = initial_map.AsElementsKind(
+        broker(), GetHoleyElementsKind(elements_kind));
+    if (!maybe_initial_map.has_value()) return NoChange();
+    initial_map = maybe_initial_map.value();
+  }
 
   // Because CheckBounds performs implicit conversion from string to number, an
   // additional CheckNumber is required to behave correctly for calls with a
@@ -630,6 +632,7 @@ Reduction JSCreateLowering::ReduceNewArray(
   return Changed(node);
 }
 
+// FIXME
 Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCreateArray, node->opcode());
   CreateArrayParameters const& p = CreateArrayParametersOf(node->op());
@@ -666,6 +669,7 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
                       Protectors::kProtectorValid;
   }
 
+  // FIXME: maybe the builtin changes are unnecessary
   if (arity == 0) {
     Node* length = jsgraph()->ZeroConstant();
     int capacity = JSArray::kPreallocatedArrayElements;
@@ -675,6 +679,10 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
     Node* length = NodeProperties::GetValueInput(node, 2);
     Type length_type = NodeProperties::GetType(length);
     if (!length_type.Maybe(Type::Number())) {
+      // This branch is only used for Array(n) use cases, so we always want
+      // holey elements.
+      DCHECK(p.force_holey_elements());
+
       // Handle the single argument case, where we know that the value
       // cannot be a valid Array length.
       elements_kind = GetMoreGeneralElementsKind(
@@ -687,6 +695,9 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
     if (length_type.Is(Type::SignedSmall()) && length_type.Min() >= 0 &&
         length_type.Max() <= kElementLoopUnrollLimit &&
         length_type.Min() == length_type.Max()) {
+      // This branch is only used for Array(n) use cases, so we always want
+      // holey elements.
+      DCHECK(p.force_holey_elements());
       int capacity = static_cast<int>(length_type.Max());
       // Replace length with a constant in order to protect against a potential
       // typer bug leading to length > capacity.
@@ -696,9 +707,14 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
     }
     if (length_type.Maybe(Type::UnsignedSmall()) && can_inline_call) {
       return ReduceNewArray(node, length, *initial_map, elements_kind,
-                            allocation, slack_tracking_prediction);
+                            p.force_holey_elements(), allocation,
+                            slack_tracking_prediction);
     }
   } else if (arity <= JSArray::kInitialMaxFastElementArray) {
+    // This branch is only used for Array(n) use cases, so we always want holey
+    // elements.
+    DCHECK(p.force_holey_elements());
+
     // Gather the values to store into the newly created array.
     bool values_all_smis = true, values_all_numbers = true,
          values_any_nonnumber = false;
