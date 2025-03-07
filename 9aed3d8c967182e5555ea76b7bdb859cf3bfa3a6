@@ -16,6 +16,24 @@
       "message": "Just to always have the same number of cppgc/js marking phases.",
       "revId": "9aed3d8c967182e5555ea76b7bdb859cf3bfa3a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "552be39e_ca3a1327",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-07T11:26:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "97a28986_1c3bdbd0",
+      "revId": "9aed3d8c967182e5555ea76b7bdb859cf3bfa3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

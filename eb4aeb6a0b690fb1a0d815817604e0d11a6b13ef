@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ab53e0_93a027fe",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-07T11:26:40Z",
+      "side": 1,
+      "message": "How would we merge `next` -\u003e `current` if there\u0027s only concurrent markers running? I am a bit surprised that this never happened (even in just a probabilistic way), also in our current version. Am I missing something?",
+      "range": {
+        "startLine": 392,
+        "startChar": 32,
+        "endLine": 392,
+        "endChar": 56
+      },
+      "revId": "eb4aeb6a0b690fb1a0d815817604e0d11a6b13ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
