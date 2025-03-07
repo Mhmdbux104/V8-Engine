@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3c09e6_39b289a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-07T20:08:49Z",
+      "side": 1,
+      "message": "LGTM % `lea`/`mov` confusion.",
+      "revId": "2c72f0292f9075397f65c4bbd2da208c0f487006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a0544f6_093cd384",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2998,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-07T20:08:49Z",
+      "side": 1,
+      "message": "x64 correctly uses `leaq` to compute the address of the embedded `JumpBuffer` object, so the other platforms should use something equivalent. I suppose `add` would do the trick.",
+      "range": {
+        "startLine": 2998,
+        "startChar": 5,
+        "endLine": 2998,
+        "endChar": 8
+      },
+      "revId": "2c72f0292f9075397f65c4bbd2da208c0f487006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
