@@ -20,7 +20,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kRiscvAdd32:
     case kRiscvBitcastDL:
     case kRiscvBitcastLD:
-    case kRiscvByteSwap64:
     case kRiscvCvtDL:
     case kRiscvCvtDUl:
     case kRiscvCvtSL:
@@ -118,7 +117,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kRiscvAssertEqual:
     case kRiscvBitcastInt32ToFloat32:
     case kRiscvBitcastFloat32ToInt32:
-    case kRiscvByteSwap32:
     case kRiscvCeilWD:
     case kRiscvCeilWS:
     case kRiscvClz32:
@@ -1488,8 +1486,6 @@ int InstructionScheduler::GetInstructionLatency(const Instruction* instr) {
       return UldLatency();
     case kRiscvUsd:
       return UsdLatency();
-    case kRiscvByteSwap64:
-      return ByteSwapSignedLatency();
 #endif
     case kRiscvUlw:
       return UlwLatency();
@@ -1548,8 +1544,6 @@ int InstructionScheduler::GetInstructionLatency(const Instruction* instr) {
       }
       return latency;
     }
-    case kRiscvByteSwap32:
-      return ByteSwapSignedLatency();
     case kAtomicLoadInt8:
     case kAtomicLoadUint8:
     case kAtomicLoadInt16:
