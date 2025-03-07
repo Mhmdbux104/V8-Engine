@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad4954c4_3327b34d",
+        "filename": "src/execution/simulator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-07T17:59:10Z",
+      "side": 0,
+      "message": "I see 25 other occurrences of `v8_flags.stack_size` in `src/`. Why is it okay to leave all of those as they are, and only replace this one to use a subtly different mechanism? How should any code written in the future decide whether to use `isolate-\u003estack_size()` or `v8_flags.stack_size`?",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "dc5aa5b979522150463395976439a9f51516f989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

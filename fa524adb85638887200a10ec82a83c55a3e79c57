@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d6a4b1_a12bfc5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-07T17:59:10Z",
+      "side": 1,
+      "message": "That strikes me as a way of asking for trouble. What\u0027s wrong with simply using `--stack-size` to configure the stack size you want?",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bfa348e9_a8f1b2b2",
@@ -31,6 +54,52 @@
       "writtenOn": "2025-03-07T14:48:40Z",
       "side": 1,
       "message": "```suggestion\n#endif  // V8_ENABLE_ETW_STACK_WALKING\n```",
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b282c207_cb8f97ef",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 17259,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-07T17:59:10Z",
+      "side": 1,
+      "message": "Instead of this (and lines 17261, 17303, 17304), wouldn\u0027t it also work to simply add a manual `gc()` call to the `catch` block (i.e. near line 17268)? You\u0027ll also need a `FlagScope` for `v8_flags.expose_gc`.",
+      "range": {
+        "startLine": 17258,
+        "startChar": 6,
+        "endLine": 17259,
+        "endChar": 36
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87af87c_b3db117a",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 17284,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-07T17:59:10Z",
+      "side": 1,
+      "message": "What does that mean?",
+      "range": {
+        "startLine": 17284,
+        "startChar": 27,
+        "endLine": 17284,
+        "endChar": 65
+      },
       "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
