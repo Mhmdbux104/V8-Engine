@@ -16,6 +16,24 @@
       "message": "Hi Nico, \nI just wanted to ask the difference between this approach and using `this-\u003einput_at(node, 0);`, is it safe to use the latter?",
       "revId": "0169b11f702e5af8184a27247a34a9cc95533fd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c6c4a58_392dcd74",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-03-07T07:07:04Z",
+      "side": 1,
+      "message": "Hi Milad,\n\nTLDR: There is no significant difference, use whatever is more convenient.\n\nThe `this-\u003einput_at(node, 0)` is the abstraction through the adapter, which I will move or remove eventually. For Turboshaft the underlying implementation is `graph_-\u003eGet(node).input(index)` which might be a bit too cumbersome to write every time, so we might want to keep such a helper (probably on the selector itself then), so feel free to stick with this for now. The `Inputs\u003cOp\u003e()` is primarily used to destructure into all inputs without having to use the matcher (in cases where we know the exact operation already). One small benefit is that it has static information about the number of inputs (it only works for fixed-arity operations) so we will get a compiler error if number of inputs would change, which - I admit - is very unlikely in the case of a `WordBinopOp`.\n\nMy current recommendation (which is subject to change once all the adapter is removed): Use `input_at(node, index)` if you just need a single input. If you need all inputs, e.g. `auto [cond, vtrue, vfalse] \u003d Inputs\u003cSelectOp\u003e(node)` might be a good option over\n```\nOpIndex cond \u003d input_at(node, 0);\nOpIndex vtrue \u003d input_at(node, 1);\nOpIndex vfalse \u003d input_at(node, 2);\n```\n\nHope that helps!\nCheers",
+      "parentUuid": "a35078d6_ff8ce99e",
+      "revId": "0169b11f702e5af8184a27247a34a9cc95533fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
