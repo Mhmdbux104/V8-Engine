@@ -1065,10 +1065,29 @@ static inline bool ShouldConvertToSlowElements(Tagged<JSObject> object,
   if (index - capacity >= JSObject::kMaxGap) return true;
   *new_capacity = JSObject::NewElementsCapacity(index + 1);
   DCHECK_LT(index, *new_capacity);
-  if (*new_capacity <= JSObject::kMaxUncheckedOldFastElementsLength ||
-      (*new_capacity <= JSObject::kMaxUncheckedFastElementsLength &&
-       HeapLayout::InYoungGeneration(object))) {
+  if (*new_capacity <= JSObject::kMaxUncheckedOldFastElementsLength) {
     return false;
+  }
+  switch (v8_flags.dictionary_elements_mode) {
+    case 0:
+      if (*new_capacity <= JSObject::kMaxUncheckedFastElementsLength &&
+          HeapLayout::InYoungGeneration(object)) {
+        return false;
+      }
+      break;
+    case 1:
+      if (*new_capacity <= JSObject::kMaxUncheckedFastElementsLength) {
+        return false;
+      }
+      break;
+    case 2:
+      return true;
+    default:
+      if (*new_capacity <=
+          static_cast<uint32_t>(v8_flags.dictionary_elements_mode)) {
+        return false;
+      }
+      break;
   }
   return ShouldConvertToSlowElements(object->GetFastElementsUsage(),
                                      *new_capacity);

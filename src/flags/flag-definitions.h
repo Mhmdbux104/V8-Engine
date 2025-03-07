@@ -791,6 +791,9 @@ DEFINE_INT(efficiency_mode_delay_turbofan, 15000,
            "Delay tier-up to turbofan to a certain invocation count while in "
            "efficiency mode.")
 
+DEFINE_INT(dictionary_elements_mode, 0,
+           "select heuristics for migrating holey elements to dictionary mode")
+
 // Flag to select wasm trace mark type
 DEFINE_STRING(
     wasm_trace_native, nullptr,
