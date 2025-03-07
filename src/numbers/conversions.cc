@@ -10,6 +10,7 @@
 #include <cmath>
 #include <optional>
 
+#include "src/base/fpu.h"
 #include "src/base/numbers/dtoa.h"
 #include "src/base/numbers/strtod.h"
 #include "src/base/small-vector.h"
@@ -342,7 +343,7 @@ class StringToIntHelper {
   bool IsOneByte() const {
     if (raw_two_byte_subject_ != nullptr) return false;
     return raw_one_byte_subject_ != nullptr ||
-           subject_->IsOneByteRepresentation();
+           String::IsOneByteRepresentationUnderneath(*subject_);
   }
 
   base::Vector<const uint8_t> GetOneByteVector(
@@ -1250,9 +1251,19 @@ std::string_view DoubleToRadixStringView(double value, int radix,
   double fraction = value - integer;
   // We only compute fractional digits up to the input double's precision.
   double delta = 0.5 * (base::Double(value).NextDouble() - value);
-  delta = std::max(base::Double(0.0).NextDouble(), delta);
-  DCHECK_GT(delta, 0.0);
-  if (fraction >= delta) {
+  bool delta_is_positive = true;
+  // If the delta rounded down to zero, use the minimum (denormal) delta
+  // value. Be careful around denormal flushing when doing so.
+  if (delta <= 0) {
+    if (base::FPU::GetFlushDenormals()) {
+      // We're flushing the delta value to zero, so the loop below won't
+      // make progress. Skip it instead.
+      delta_is_positive = false;
+    } else {
+      delta = base::Double(0.0).NextDouble();
+    }
+  }
+  if (delta_is_positive && fraction >= delta) {
     // Insert decimal point.
     buffer[fraction_cursor++] = '.';
     do {
@@ -1353,7 +1364,7 @@ std::optional<double> TryStringToInt(LocalIsolate* isolate,
     return std::nullopt;
   }
 
-  if (object->IsOneByteRepresentation()) {
+  if (String::IsOneByteRepresentationUnderneath(*object)) {
     uint8_t buffer[kMaxLengthForConversion];
     SharedStringAccessGuardIfNeeded access_guard(isolate);
     String::WriteToFlat(*object, buffer, 0, length, access_guard);
