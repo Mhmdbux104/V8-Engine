@@ -22,6 +22,30 @@
       },
       "revId": "dc5aa5b979522150463395976439a9f51516f989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4261f943_7a42ce62",
+        "filename": "src/execution/simulator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2025-03-07T18:19:36Z",
+      "side": 0,
+      "message": "AFAICT, these occurrences are in wasm, and preferrably should use `isolate-\u003estack_size()`.\n\nI only replaced this one because https://chromium-review.googlesource.com/c/v8/v8/+/6097775 checks the stack size in GC, even if wasm is not used.",
+      "parentUuid": "ad4954c4_3327b34d",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "dc5aa5b979522150463395976439a9f51516f989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

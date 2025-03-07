@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b465a5_625c1d50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2025-03-07T18:19:36Z",
+      "side": 1,
+      "message": "`--stack-size` is a flag value shared across all isolates.\n\nAt the meantime, there are APIs like `v8::Isolate::CreateParams::ResourceConstraints.set_stack_limit`, and `v8::Isolate::SetStackLimit` can alter the stack size of a single isolate, allowing embedders to adjust an Isolate stack size on a thread created with different stack size, like shown in the newly added cctest.",
+      "parentUuid": "b2d6a4b1_a12bfc5f",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bfa348e9_a8f1b2b2",
