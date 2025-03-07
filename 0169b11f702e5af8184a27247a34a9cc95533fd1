@@ -34,6 +34,24 @@
       "parentUuid": "a35078d6_ff8ce99e",
       "revId": "0169b11f702e5af8184a27247a34a9cc95533fd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ebc2768_5840d28a",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-03-07T12:20:48Z",
+      "side": 1,
+      "message": "Thank you so much for the detailed information Nico.",
+      "parentUuid": "5c6c4a58_392dcd74",
+      "revId": "0169b11f702e5af8184a27247a34a9cc95533fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
