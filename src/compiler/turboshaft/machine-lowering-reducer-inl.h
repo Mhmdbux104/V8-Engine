@@ -2586,8 +2586,9 @@ class MachineLoweringReducer : public Next {
 
   V<None> REDUCE(TransitionAndStoreArrayElement)(
       V<JSArray> array, V<WordPtr> index, OpIndex value,
-      TransitionAndStoreArrayElementOp::Kind kind, MaybeHandle<Map> fast_map,
-      MaybeHandle<Map> double_map) {
+      TransitionAndStoreArrayElementOp::Kind kind, MaybeHandle<Map> packed_map,
+      MaybeHandle<Map> holey_map, MaybeHandle<Map> packed_double_map,
+      MaybeHandle<Map> holey_double_map) {
     V<Map> map = __ LoadMapField(array);
     V<Word32> bitfield2 =
         __ template LoadField<Word32>(map, AccessBuilder::ForMapBitField2());
@@ -2602,13 +2603,26 @@ class MachineLoweringReducer : public Next {
         //   -- TRANSITION PHASE -----------------
         //   kind = ElementsKind(array)
         //   if value is not smi {
-        //     if kind == HOLEY_SMI_ELEMENTS {
+        //     if kind == PACKED_SMI_ELEMENTS {
+        //       if value is heap number {
+        //         Transition array to PACKED_DOUBLE_ELEMENTS
+        //         kind = PACKED_DOUBLE_ELEMENTS
+        //       } else {
+        //         Transition array to PACKED_ELEMENTS
+        //         kind = PACKED_ELEMENTS
+        //       }
+        //     } else if kind == HOLEY_SMI_ELEMENTS {
         //       if value is heap number {
         //         Transition array to HOLEY_DOUBLE_ELEMENTS
         //         kind = HOLEY_DOUBLE_ELEMENTS
         //       } else {
         //         Transition array to HOLEY_ELEMENTS
         //         kind = HOLEY_ELEMENTS
+        //       }
+        //     } else if kind == PACKED_DOUBLE_ELEMENTS {
+        //       if value is not heap number {
+        //         Transition array to PACKED_ELEMENTS
+        //         kind = PACKED_ELEMENTS
         //       }
         //     } else if kind == HOLEY_DOUBLE_ELEMENTS {
         //       if value is not heap number {
@@ -2620,7 +2634,8 @@ class MachineLoweringReducer : public Next {
         //
         //   -- STORE PHASE ----------------------
         //   [make sure {kind} is up-to-date]
-        //   if kind == HOLEY_DOUBLE_ELEMENTS {
+        //   if kind == PACKED_DOUBLE_ELEMENTS || kind == HOLEY_DOUBLE_ELEMENTS
+        //   {
         //     if value is smi {
         //       float_value = convert smi to float
         //       Store array[index] = float_value
@@ -2629,7 +2644,8 @@ class MachineLoweringReducer : public Next {
         //       Store array[index] = float_value
         //     }
         //   } else {
-        //     // kind is HOLEY_SMI_ELEMENTS or HOLEY_ELEMENTS
+        //     // kind is PACKED_SMI_ELEMENTS or HOLEY_SMI_ELEMENTS or
+        //     // PACKED_ELEMENTS or HOLEY_ELEMENTS
         //     Store array[index] = value
         //   }
         //
@@ -2638,6 +2654,23 @@ class MachineLoweringReducer : public Next {
         GOTO_IF(__ ObjectIsSmi(value), do_store, elements_kind);
 
         // {value} is a HeapObject.
+        IF_NOT (LIKELY(__ Int32LessThan(PACKED_SMI_ELEMENTS, elements_kind))) {
+          // Transition {array} from PACKED_SMI_ELEMENTS to
+          // PACKED_DOUBLE_ELEMENTS or to PACKED_ELEMENTS.
+          V<Map> value_map = __ LoadMapField(value);
+          IF (__ TaggedEqual(value_map,
+                             __ HeapConstant(factory_->heap_number_map()))) {
+            // {value} is a HeapNumber.
+            TransitionElementsTo(array, PACKED_SMI_ELEMENTS,
+                                 PACKED_DOUBLE_ELEMENTS,
+                                 packed_double_map.ToHandleChecked());
+            GOTO(do_store, PACKED_DOUBLE_ELEMENTS);
+          } ELSE {
+            TransitionElementsTo(array, PACKED_SMI_ELEMENTS, PACKED_ELEMENTS,
+                                 packed_map.ToHandleChecked());
+            GOTO(do_store, PACKED_ELEMENTS);
+          }
+        }
         IF_NOT (LIKELY(__ Int32LessThan(HOLEY_SMI_ELEMENTS, elements_kind))) {
           // Transition {array} from HOLEY_SMI_ELEMENTS to HOLEY_DOUBLE_ELEMENTS
           // or to HOLEY_ELEMENTS.
@@ -2647,11 +2680,11 @@ class MachineLoweringReducer : public Next {
             // {value} is a HeapNumber.
             TransitionElementsTo(array, HOLEY_SMI_ELEMENTS,
                                  HOLEY_DOUBLE_ELEMENTS,
-                                 double_map.ToHandleChecked());
+                                 holey_double_map.ToHandleChecked());
             GOTO(do_store, HOLEY_DOUBLE_ELEMENTS);
           } ELSE {
             TransitionElementsTo(array, HOLEY_SMI_ELEMENTS, HOLEY_ELEMENTS,
-                                 fast_map.ToHandleChecked());
+                                 holey_map.ToHandleChecked());
             GOTO(do_store, HOLEY_ELEMENTS);
           }
         }
@@ -2664,8 +2697,13 @@ class MachineLoweringReducer : public Next {
         V<Map> value_map = __ LoadMapField(value);
         IF_NOT (UNLIKELY(__ TaggedEqual(
                     value_map, __ HeapConstant(factory_->heap_number_map())))) {
+          IF_NOT (__ Int32LessThan(PACKED_ELEMENTS, elements_kind)) {
+            TransitionElementsTo(array, PACKED_DOUBLE_ELEMENTS, PACKED_ELEMENTS,
+                                 packed_map.ToHandleChecked());
+            GOTO(do_store, PACKED_ELEMENTS);
+          }
           TransitionElementsTo(array, HOLEY_DOUBLE_ELEMENTS, HOLEY_ELEMENTS,
-                               fast_map.ToHandleChecked());
+                               holey_map.ToHandleChecked());
           GOTO(do_store, HOLEY_ELEMENTS);
         }
 
@@ -2675,7 +2713,7 @@ class MachineLoweringReducer : public Next {
         V<Object> elements = __ template LoadField<Object>(
             array, AccessBuilder::ForJSObjectElements());
         IF (__ Int32LessThan(HOLEY_ELEMENTS, store_kind)) {
-          // Our ElementsKind is HOLEY_DOUBLE_ELEMENTS.
+          // Our ElementsKind is PACKED_DOUBLE_ELEMENTS / HOLEY_DOUBLE_ELEMENTS.
           IF (__ ObjectIsSmi(value)) {
             V<Float64> float_value =
                 __ ChangeInt32ToFloat64(__ UntagSmi(value));
@@ -2690,7 +2728,8 @@ class MachineLoweringReducer : public Next {
                 __ Float64SilenceNaN(float_value));
           }
         } ELSE {
-          // Our ElementsKind is HOLEY_SMI_ELEMENTS or HOLEY_ELEMENTS.
+          // Our ElementsKind is PACKED_SMI_ELEMENTS / HOLEY_SMI_ELEMENTS /
+          // PACKED_ELEMENTS / HOLEY_ELEMENTS.
           __ StoreNonArrayBufferElement(
               elements, AccessBuilder::ForFixedArrayElement(HOLEY_ELEMENTS),
               index, value);
@@ -2704,10 +2743,13 @@ class MachineLoweringReducer : public Next {
         //
         //   -- TRANSITION PHASE -----------------
         //   kind = ElementsKind(array)
-        //   if kind == HOLEY_SMI_ELEMENTS {
+        //   if kind == PACKED_SMI_ELEMENTS {
+        //     Transition array to PACKED_DOUBLE_ELEMENTS
+        //   } else if kind == HOLEY_SMI_ELEMENTS {
         //     Transition array to HOLEY_DOUBLE_ELEMENTS
-        //   } else if kind != HOLEY_DOUBLE_ELEMENTS {
-        //     if kind == HOLEY_ELEMENTS {
+        //   } else if kind != PACKED_DOUBLE_ELEMENTS && kind !=
+        //   HOLEY_DOUBLE_ELEMENTS {
+        //     if kind == PACKED_ELEMENTS || kind == HOLEY_ELEMENTS {
         //       Store value as a HeapNumber in array[index].
         //     } else {
         //       This is UNREACHABLE, execute a debug break.
@@ -2718,19 +2760,37 @@ class MachineLoweringReducer : public Next {
         //   Store array[index] = value (it's a float)
         //
         // {value} is a float64.
-        IF_NOT (LIKELY(__ Int32LessThan(HOLEY_SMI_ELEMENTS, elements_kind))) {
+        IF_NOT (LIKELY(__ Int32LessThan(PACKED_SMI_ELEMENTS, elements_kind))) {
+          // Transition {array} from PACKED_SMI_ELEMENTS to
+          // PACKED_DOUBLE_ELEMENTS.
+          TransitionElementsTo(array, PACKED_SMI_ELEMENTS,
+                               PACKED_DOUBLE_ELEMENTS,
+                               packed_double_map.ToHandleChecked());
+        } ELSE IF_NOT (LIKELY(__ Int32LessThan(HOLEY_SMI_ELEMENTS,
+                                              elements_kind))) {
           // Transition {array} from HOLEY_SMI_ELEMENTS to
           // HOLEY_DOUBLE_ELEMENTS.
           TransitionElementsTo(array, HOLEY_SMI_ELEMENTS, HOLEY_DOUBLE_ELEMENTS,
-                               double_map.ToHandleChecked());
+                               holey_double_map.ToHandleChecked());
         } ELSE {
-          // We expect that our input array started at HOLEY_SMI_ELEMENTS, and
-          // climbs the lattice up to HOLEY_DOUBLE_ELEMENTS. However, loop
+          // We expect that our input array started at *_SMI_ELEMENTS, and
+          // climbs the lattice up to *_DOUBLE_ELEMENTS. However, loop
           // peeling can break this assumption, because in the peeled iteration,
-          // the array might have transitioned to HOLEY_ELEMENTS kind, so we
+          // the array might have transitioned to *_ELEMENTS kind, so we
           // handle this as well.
-          IF_NOT (LIKELY(
-                      __ Word32Equal(elements_kind, HOLEY_DOUBLE_ELEMENTS))) {
+          IF_NOT (LIKELY(__ Word32BitwiseOr(
+                      __ Word32Equal(elements_kind, PACKED_DOUBLE_ELEMENTS),
+                      __ Word32Equal(elements_kind, HOLEY_DOUBLE_ELEMENTS)))) {
+            IF (__ Word32Equal(elements_kind, PACKED_ELEMENTS)) {
+              V<Object> elements = __ template LoadField<Object>(
+                  array, AccessBuilder::ForJSObjectElements());
+              // Our ElementsKind is PACKED_ELEMENTS.
+              __ StoreNonArrayBufferElement(
+                  elements,
+                  AccessBuilder::ForFixedArrayElement(PACKED_ELEMENTS), index,
+                  AllocateHeapNumber(value));
+              GOTO(done);
+            }
             IF (__ Word32Equal(elements_kind, HOLEY_ELEMENTS)) {
               V<Object> elements = __ template LoadField<Object>(
                   array, AccessBuilder::ForJSObjectElements());
@@ -2761,8 +2821,12 @@ class MachineLoweringReducer : public Next {
         //
         //   -- TRANSITION PHASE -----------------
         //   kind = ElementsKind(array)
-        //   if kind == HOLEY_SMI_ELEMENTS {
+        //   if kind == PACKED_SMI_ELEMENTS {
+        //     Transition array to PACKED_ELEMENTS
+        //   } else if kind == HOLEY_SMI_ELEMENTS {
         //     Transition array to HOLEY_ELEMENTS
+        //   } else if kind == PACKED_DOUBLE_ELEMENTS {
+        //     Transition array to PACKED_ELEMENTS
         //   } else if kind == HOLEY_DOUBLE_ELEMENTS {
         //     Transition array to HOLEY_ELEMENTS
         //   }
@@ -2771,13 +2835,22 @@ class MachineLoweringReducer : public Next {
         //   // kind is HOLEY_ELEMENTS
         //   Store array[index] = value
         //
-        IF_NOT (LIKELY(__ Int32LessThan(HOLEY_SMI_ELEMENTS, elements_kind))) {
+        IF_NOT (LIKELY(__ Int32LessThan(PACKED_SMI_ELEMENTS, elements_kind))) {
+          // Transition {array} from PACKED_SMI_ELEMENTS to PACKED_ELEMENTS.
+          TransitionElementsTo(array, PACKED_SMI_ELEMENTS, PACKED_ELEMENTS,
+                               packed_map.ToHandleChecked());
+        } ELSE IF_NOT (LIKELY(__ Int32LessThan(HOLEY_SMI_ELEMENTS,
+                                              elements_kind))) {
           // Transition {array} from HOLEY_SMI_ELEMENTS to HOLEY_ELEMENTS.
           TransitionElementsTo(array, HOLEY_SMI_ELEMENTS, HOLEY_ELEMENTS,
-                               fast_map.ToHandleChecked());
-        } ELSE IF (UNLIKELY(__ Int32LessThan(HOLEY_ELEMENTS, elements_kind))) {
+                               holey_map.ToHandleChecked());
+        } ELSE IF (UNLIKELY(__ Int32LessThan(PACKED_DOUBLE_ELEMENTS,
+                                            elements_kind))) {
           TransitionElementsTo(array, HOLEY_DOUBLE_ELEMENTS, HOLEY_ELEMENTS,
-                               fast_map.ToHandleChecked());
+                               holey_map.ToHandleChecked());
+        } ELSE IF (UNLIKELY(__ Int32LessThan(HOLEY_ELEMENTS, elements_kind))) {
+          TransitionElementsTo(array, PACKED_DOUBLE_ELEMENTS, PACKED_ELEMENTS,
+                               holey_map.ToHandleChecked());
         }
 
         V<Object> elements = __ template LoadField<Object>(
@@ -3876,7 +3949,8 @@ class MachineLoweringReducer : public Next {
   void TransitionElementsTo(V<JSArray> array, ElementsKind from,
                             ElementsKind to, Handle<Map> target_map) {
     DCHECK(IsMoreGeneralElementsKindTransition(from, to));
-    DCHECK(to == HOLEY_ELEMENTS || to == HOLEY_DOUBLE_ELEMENTS);
+    DCHECK(to == PACKED_ELEMENTS || to == PACKED_DOUBLE_ELEMENTS ||
+           to == HOLEY_ELEMENTS || to == HOLEY_DOUBLE_ELEMENTS);
 
     if (IsSimpleMapChangeTransition(from, to)) {
       __ StoreField(array, AccessBuilder::ForMap(),

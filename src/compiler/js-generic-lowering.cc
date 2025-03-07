@@ -627,7 +627,6 @@ void JSGenericLowering::LowerJSCreateArguments(Node* node) {
   }
 }
 
-
 void JSGenericLowering::LowerJSCreateArray(Node* node) {
   CreateArrayParameters const& p = CreateArrayParametersOf(node->op());
   int const arity = static_cast<int>(p.arity());
