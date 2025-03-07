@@ -51,6 +51,24 @@
       "message": "LGTM",
       "revId": "8fbd36dd3dddeec14518901234092c9ea261469d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb38829_5145162a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-07T08:47:45Z",
+      "side": 1,
+      "message": "Thanks, with her lgtm I\u0027m happy to stamp.",
+      "parentUuid": "29603b95_83bd6432",
+      "revId": "8fbd36dd3dddeec14518901234092c9ea261469d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
