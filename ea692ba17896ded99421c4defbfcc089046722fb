@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f31523e_a712f3ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-03-07T00:43:45Z",
+      "side": 1,
+      "message": "This CL got an approval to be merged to M132 LTS. PTAL.",
+      "revId": "ea692ba17896ded99421c4defbfcc089046722fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
