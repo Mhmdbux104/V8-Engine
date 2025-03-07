@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc78b14_37ba06df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-07T18:21:34Z",
+      "side": 1,
+      "message": "`and simulator registers`?",
+      "revId": "9dd90d56ec00338753cc513a643e8f77f67cdd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f8c2d0_a56838b4",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-07T18:21:34Z",
+      "side": 1,
+      "message": "Nit: here and elsewhere, please don\u0027t pollute global namespace with short names, just use the fully qualified name where necessary.\nYou could also forward-declare it to avoid inclusion of the full \"src/heap/base/stack.h\" header.",
+      "revId": "9dd90d56ec00338753cc513a643e8f77f67cdd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75900b00_d8569f6a",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-07T18:21:34Z",
+      "side": 1,
+      "message": "I wonder, wouldn\u0027t it be simpler to just call \n`Isolate::IterateRegistersAndStackOfSimulator(visitor)` here directly? Why does it have to go via the callback which is always going to be set?",
+      "revId": "9dd90d56ec00338753cc513a643e8f77f67cdd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
