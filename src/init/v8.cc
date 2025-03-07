@@ -132,13 +132,6 @@ void V8::InitializePlatformForTesting(v8::Platform* platform) {
   V8::InitializePlatform(platform);
 }
 
-#define DISABLE_FLAG(flag)                                                    \
-  if (v8_flags.flag) {                                                        \
-    PrintF(stderr,                                                            \
-           "Warning: disabling flag --" #flag " due to conflicting flags\n"); \
-    v8_flags.flag = false;                                                    \
-  }
-
 void V8::Initialize() {
   AdvanceStartupState(V8StartupState::kV8Initializing);
   CHECK(platform_);
