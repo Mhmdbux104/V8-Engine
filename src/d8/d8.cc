@@ -4141,6 +4141,14 @@ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
         FunctionTemplate::New(isolate, ProfilerTriggerSample));
     d8_template->Set(isolate, "profiler", profiler_template);
   }
+  {
+    Local<ObjectTemplate> constants_template = ObjectTemplate::New(isolate);
+    constants_template->Set(
+        String::NewFromUtf8Literal(isolate, "maxFixedArrayCapacity",
+                                   NewStringType::kInternalized),
+        Number::New(isolate, internal::kMaxFixedArrayCapacity));
+    d8_template->Set(isolate, "constants", constants_template);
+  }
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
   d8_template->Set(
       isolate, "getContinuationPreservedEmbedderDataViaAPIForTesting",
