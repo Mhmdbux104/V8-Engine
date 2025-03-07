@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9573e61f_a28a42c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-07T11:05:21Z",
+      "side": 1,
+      "message": "Igor, PTAL d8 and new limits\nMichael, PTAL whether I\u0027m holding the lower_limits_mode correctly",
+      "revId": "a8f95a82cfadec31e4abafcd86a93853f0ebb9ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
