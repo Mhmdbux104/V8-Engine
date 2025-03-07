@@ -39,4 +39,15 @@ describe('Normalize', () => {
     helpers.assertExpectedResult(
         'simple_test_expected.js', normalized);
   });
+
+  it('test closure transformation', () => {
+    const source = helpers.loadTestData('closures.js');
+
+    const mutator = new normalizer.IdentifierNormalizer();
+    mutator.mutate(source);
+
+    const normalized = sourceHelpers.generateCode(source);
+    helpers.assertExpectedResult(
+        'closures_expected.js', normalized);
+  });
 });
