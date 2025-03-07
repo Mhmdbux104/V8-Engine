@@ -75,6 +75,30 @@
       },
       "revId": "4d0d31f41b8b4ff35ccbb1d0b5a1f4b51e270d8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44613431_9ab917d2",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-03-07T13:14:17Z",
+      "side": 1,
+      "message": "Thanks for the reminder. I see that it\u0027s still unfixed so I\u0027ve sent https://chromium-review.googlesource.com/c/v8/v8/+/6333622 - not exactly following the suggestion though because I think throwing an error on all non-JSReceiver types probably makes more sense. The error formatter should be able to handle the other types as far as I can tell.",
+      "parentUuid": "1aac3409_04bf628c",
+      "range": {
+        "startLine": 1691,
+        "startChar": 6,
+        "endLine": 1691,
+        "endChar": 42
+      },
+      "revId": "4d0d31f41b8b4ff35ccbb1d0b5a1f4b51e270d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
