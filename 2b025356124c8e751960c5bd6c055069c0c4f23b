@@ -16,6 +16,24 @@
       "message": "So, for documentation purposes...  \nIt turned out that this optimization breaks inner-pointer resolution.  \nRemoving this line fixes the issue.\n\nDuring conservative stack scanning, if we are trying to decompress a value that looks like a SMI (i.e., it\u0027s not tagged), we always need to add the cage base.",
       "revId": "2b025356124c8e751960c5bd6c055069c0c4f23b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f703d858_1fbdc91e",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-07T14:23:36Z",
+      "side": 1,
+      "message": "Thanks! I\u0027m addressing this in a reland.",
+      "parentUuid": "d182d112_deb0fc0c",
+      "revId": "2b025356124c8e751960c5bd6c055069c0c4f23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
