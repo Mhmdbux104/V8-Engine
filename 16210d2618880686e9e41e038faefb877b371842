@@ -16,6 +16,24 @@
       "message": "This feature shipped in M99. What\u0027s the web compat risk of removing this property?",
       "revId": "16210d2618880686e9e41e038faefb877b371842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb18f79_fd8e1ff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2025-03-07T21:54:50Z",
+      "side": 1,
+      "message": "we belive it is very low. The reason it got remove is mainly because we believe there are no good use case for this information. And for what ever code read the return value of getWeekInfo().minimalDays , the return value is changing from reurning 1..7 to undefined",
+      "parentUuid": "b3e06d41_4f337e5a",
+      "revId": "16210d2618880686e9e41e038faefb877b371842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
