@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d572818_6dd05403",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-07T11:22:55Z",
+      "side": 1,
+      "message": "I also triggered the trybot which is opt-in. I wonder though if some test constraints might get violated in other tests when this limit changes. You could add this to the CL footers here:\nCq-Include-Trybots: luci.v8.try:v8_linux64_lower_limits_rel",
+      "revId": "a8f95a82cfadec31e4abafcd86a93853f0ebb9ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9573e61f_a28a42c9",
@@ -31,6 +48,23 @@
       "writtenOn": "2025-03-07T11:09:10Z",
       "side": 1,
       "message": "lgtm",
+      "revId": "a8f95a82cfadec31e4abafcd86a93853f0ebb9ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4e606c_6bad906c",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-07T11:22:55Z",
+      "side": 1,
+      "message": "For some reason testing chokes on this line. But lower_limits_mode works in a different line below... Not sure yet what\u0027s the reason...",
       "revId": "a8f95a82cfadec31e4abafcd86a93853f0ebb9ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
