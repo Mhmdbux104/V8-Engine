@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "451d866c_29bb6d44",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-08T18:18:07Z",
+      "side": 0,
+      "message": "This has previously executed the getter twice. The code in these getters is non-trivial in most cases though.",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 34
+      },
+      "revId": "e77e2de5751a9b4cd83eabac98b69834a0799f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

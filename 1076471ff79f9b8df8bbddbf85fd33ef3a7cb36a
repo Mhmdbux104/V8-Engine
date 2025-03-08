@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aadfa5da_4ce8b1f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-08T18:18:07Z",
+      "side": 1,
+      "message": "PTAL. Prepares/simplifies a follow up.",
+      "revId": "1076471ff79f9b8df8bbddbf85fd33ef3a7cb36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
