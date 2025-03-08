@@ -19,12 +19,6 @@
 namespace v8 {
 namespace internal {
 
-struct EphemeronMarking {
-  std::vector<Tagged<HeapObject>> newly_discovered;
-  bool newly_discovered_overflowed;
-  size_t newly_discovered_limit;
-};
-
 // The base class for all marking visitors (main and concurrent marking) but
 // also for e.g. the reference summarizer. It implements marking logic with
 // support for bytecode flushing, embedder tracing and weak references.
