@@ -292,32 +292,37 @@ BUILTIN(DatePrototypeSetHours) {
                                      Object::ToNumber(isolate, hour));
   double h = Object::NumberValue(*hour);
   double time_val = date->value();
+  double m = 0;
+  double s = 0;
+  double milli = 0;
+
+  if (argc >= 2) {
+    DirectHandle<Object> min = args.at(2);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, min,
+                                       Object::ToNumber(isolate, min));
+    m = Object::NumberValue(*min);
+    if (argc >= 3) {
+      DirectHandle<Object> sec = args.at(3);
+      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
+                                         Object::ToNumber(isolate, sec));
+      s = Object::NumberValue(*sec);
+      if (argc >= 4) {
+        DirectHandle<Object> ms = args.at(4);
+        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
+                                           Object::ToNumber(isolate, ms));
+        milli = Object::NumberValue(*ms);
+      }
+    }
+  }
+
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
     int day = isolate->date_cache()->DaysFromTime(local_time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(local_time_ms, day);
-    double m = (time_within_day / (60 * 1000)) % 60;
-    double s = (time_within_day / 1000) % 60;
-    double milli = time_within_day % 1000;
-    if (argc >= 2) {
-      DirectHandle<Object> min = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, min,
-                                         Object::ToNumber(isolate, min));
-      m = Object::NumberValue(*min);
-      if (argc >= 3) {
-        DirectHandle<Object> sec = args.at(3);
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
-                                           Object::ToNumber(isolate, sec));
-        s = Object::NumberValue(*sec);
-        if (argc >= 4) {
-          DirectHandle<Object> ms = args.at(4);
-          ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                             Object::ToNumber(isolate, ms));
-          milli = Object::NumberValue(*ms);
-        }
-      }
-    }
+    if (argc < 2) m = (time_within_day / (60 * 1000)) % 60;
+    if (argc < 3) s = (time_within_day / 1000) % 60;
+    if (argc < 4) milli = time_within_day % 1000;
     time_val = MakeDate(day, MakeTime(h, m, s, milli));
   }
   return SetLocalDateValue(isolate, date, time_val);
@@ -353,6 +358,22 @@ BUILTIN(DatePrototypeSetMinutes) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, min,
                                      Object::ToNumber(isolate, min));
   double time_val = date->value();
+  double s = 0;
+  double milli = 0;
+
+  if (argc >= 2) {
+    DirectHandle<Object> sec = args.at(2);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
+                                       Object::ToNumber(isolate, sec));
+    s = Object::NumberValue(*sec);
+    if (argc >= 3) {
+      DirectHandle<Object> ms = args.at(3);
+      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
+                                         Object::ToNumber(isolate, ms));
+      milli = Object::NumberValue(*ms);
+    }
+  }
+
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
@@ -360,20 +381,8 @@ BUILTIN(DatePrototypeSetMinutes) {
     int time_within_day = isolate->date_cache()->TimeInDay(local_time_ms, day);
     int h = time_within_day / (60 * 60 * 1000);
     double m = Object::NumberValue(*min);
-    double s = (time_within_day / 1000) % 60;
-    double milli = time_within_day % 1000;
-    if (argc >= 2) {
-      DirectHandle<Object> sec = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
-                                         Object::ToNumber(isolate, sec));
-      s = Object::NumberValue(*sec);
-      if (argc >= 3) {
-        DirectHandle<Object> ms = args.at(3);
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                           Object::ToNumber(isolate, ms));
-        milli = Object::NumberValue(*ms);
-      }
-    }
+    if (argc < 2) s = (time_within_day / 1000) % 60;
+    if (argc < 3) milli = time_within_day % 1000;
     time_val = MakeDate(day, MakeTime(h, m, s, milli));
   }
   return SetLocalDateValue(isolate, date, time_val);
@@ -388,6 +397,15 @@ BUILTIN(DatePrototypeSetMonth) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, month,
                                      Object::ToNumber(isolate, month));
   double time_val = this_date->value();
+  double dt = 0;
+
+  if (argc >= 2) {
+    DirectHandle<Object> date = args.at(2);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, date,
+                                       Object::ToNumber(isolate, date));
+    dt = Object::NumberValue(*date);
+  }
+
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
@@ -396,13 +414,7 @@ BUILTIN(DatePrototypeSetMonth) {
     int year, unused, day;
     isolate->date_cache()->YearMonthDayFromDays(days, &year, &unused, &day);
     double m = Object::NumberValue(*month);
-    double dt = day;
-    if (argc >= 2) {
-      DirectHandle<Object> date = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, date,
-                                         Object::ToNumber(isolate, date));
-      dt = Object::NumberValue(*date);
-    }
+    if (argc < 2) dt = day;
     time_val = MakeDate(MakeDay(year, m, dt), time_within_day);
   }
   return SetLocalDateValue(isolate, this_date, time_val);
@@ -417,6 +429,15 @@ BUILTIN(DatePrototypeSetSeconds) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
                                      Object::ToNumber(isolate, sec));
   double time_val = date->value();
+  double milli = 0;
+
+  if (argc >= 2) {
+    DirectHandle<Object> ms = args.at(2);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
+                                       Object::ToNumber(isolate, ms));
+    milli = Object::NumberValue(*ms);
+  }
+
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
@@ -425,13 +446,7 @@ BUILTIN(DatePrototypeSetSeconds) {
     int h = time_within_day / (60 * 60 * 1000);
     double m = (time_within_day / (60 * 1000)) % 60;
     double s = Object::NumberValue(*sec);
-    double milli = time_within_day % 1000;
-    if (argc >= 2) {
-      DirectHandle<Object> ms = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                         Object::ToNumber(isolate, ms));
-      milli = Object::NumberValue(*ms);
-    }
+    if (argc < 2) milli = time_within_day % 1000;
     time_val = MakeDate(day, MakeTime(h, m, s, milli));
   }
   return SetLocalDateValue(isolate, date, time_val);
@@ -529,32 +544,37 @@ BUILTIN(DatePrototypeSetUTCHours) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, hour,
                                      Object::ToNumber(isolate, hour));
   double h = Object::NumberValue(*hour);
+  double m = 0;
+  double s = 0;
+  double milli = 0;
+
+  if (argc >= 2) {
+    DirectHandle<Object> min = args.at(2);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, min,
+                                       Object::ToNumber(isolate, min));
+    m = Object::NumberValue(*min);
+    if (argc >= 3) {
+      DirectHandle<Object> sec = args.at(3);
+      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
+                                         Object::ToNumber(isolate, sec));
+      s = Object::NumberValue(*sec);
+      if (argc >= 4) {
+        DirectHandle<Object> ms = args.at(4);
+        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
+                                           Object::ToNumber(isolate, ms));
+        milli = Object::NumberValue(*ms);
+      }
+    }
+  }
+
   double time_val = date->value();
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
     int day = isolate->date_cache()->DaysFromTime(time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(time_ms, day);
-    double m = (time_within_day / (60 * 1000)) % 60;
-    double s = (time_within_day / 1000) % 60;
-    double milli = time_within_day % 1000;
-    if (argc >= 2) {
-      DirectHandle<Object> min = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, min,
-                                         Object::ToNumber(isolate, min));
-      m = Object::NumberValue(*min);
-      if (argc >= 3) {
-        DirectHandle<Object> sec = args.at(3);
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
-                                           Object::ToNumber(isolate, sec));
-        s = Object::NumberValue(*sec);
-        if (argc >= 4) {
-          DirectHandle<Object> ms = args.at(4);
-          ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                             Object::ToNumber(isolate, ms));
-          milli = Object::NumberValue(*ms);
-        }
-      }
-    }
+    if (argc < 2) m = (time_within_day / (60 * 1000)) % 60;
+    if (argc < 3) s = (time_within_day / 1000) % 60;
+    if (argc < 4) milli = time_within_day % 1000;
     time_val = MakeDate(day, MakeTime(h, m, s, milli));
   }
   return SetDateValue(isolate, date, time_val);
@@ -589,26 +609,30 @@ BUILTIN(DatePrototypeSetUTCMinutes) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, min,
                                      Object::ToNumber(isolate, min));
   double time_val = date->value();
+  double s = 0;
+  double milli = 0;
+
+  if (argc >= 2) {
+    DirectHandle<Object> sec = args.at(2);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
+                                       Object::ToNumber(isolate, sec));
+    s = Object::NumberValue(*sec);
+    if (argc >= 3) {
+      DirectHandle<Object> ms = args.at(3);
+      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
+                                         Object::ToNumber(isolate, ms));
+      milli = Object::NumberValue(*ms);
+    }
+  }
+
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
     int day = isolate->date_cache()->DaysFromTime(time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(time_ms, day);
     int h = time_within_day / (60 * 60 * 1000);
     double m = Object::NumberValue(*min);
-    double s = (time_within_day / 1000) % 60;
-    double milli = time_within_day % 1000;
-    if (argc >= 2) {
-      DirectHandle<Object> sec = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
-                                         Object::ToNumber(isolate, sec));
-      s = Object::NumberValue(*sec);
-      if (argc >= 3) {
-        DirectHandle<Object> ms = args.at(3);
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                           Object::ToNumber(isolate, ms));
-        milli = Object::NumberValue(*ms);
-      }
-    }
+    if (argc < 2) s = (time_within_day / 1000) % 60;
+    if (argc < 3) milli = time_within_day % 1000;
     time_val = MakeDate(day, MakeTime(h, m, s, milli));
   }
   return SetDateValue(isolate, date, time_val);
@@ -623,6 +647,14 @@ BUILTIN(DatePrototypeSetUTCMonth) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, month,
                                      Object::ToNumber(isolate, month));
   double time_val = this_date->value();
+  double dt = 0;
+  if (argc >= 2) {
+    DirectHandle<Object> date = args.at(2);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, date,
+                                       Object::ToNumber(isolate, date));
+    dt = Object::NumberValue(*date);
+  }
+
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
     int days = isolate->date_cache()->DaysFromTime(time_ms);
@@ -630,13 +662,7 @@ BUILTIN(DatePrototypeSetUTCMonth) {
     int year, unused, day;
     isolate->date_cache()->YearMonthDayFromDays(days, &year, &unused, &day);
     double m = Object::NumberValue(*month);
-    double dt = day;
-    if (argc >= 2) {
-      DirectHandle<Object> date = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, date,
-                                         Object::ToNumber(isolate, date));
-      dt = Object::NumberValue(*date);
-    }
+    if (argc < 2) dt = day;
     time_val = MakeDate(MakeDay(year, m, dt), time_within_day);
   }
   return SetDateValue(isolate, this_date, time_val);
@@ -651,6 +677,13 @@ BUILTIN(DatePrototypeSetUTCSeconds) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
                                      Object::ToNumber(isolate, sec));
   double time_val = date->value();
+  double milli = 0;
+  if (argc >= 2) {
+    DirectHandle<Object> ms = args.at(2);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
+                                       Object::ToNumber(isolate, ms));
+    milli = Object::NumberValue(*ms);
+  }
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
     int day = isolate->date_cache()->DaysFromTime(time_ms);
@@ -658,13 +691,7 @@ BUILTIN(DatePrototypeSetUTCSeconds) {
     int h = time_within_day / (60 * 60 * 1000);
     double m = (time_within_day / (60 * 1000)) % 60;
     double s = Object::NumberValue(*sec);
-    double milli = time_within_day % 1000;
-    if (argc >= 2) {
-      DirectHandle<Object> ms = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                         Object::ToNumber(isolate, ms));
-      milli = Object::NumberValue(*ms);
-    }
+    if (argc < 2) milli = time_within_day % 1000;
     time_val = MakeDate(day, MakeTime(h, m, s, milli));
   }
   return SetDateValue(isolate, date, time_val);
