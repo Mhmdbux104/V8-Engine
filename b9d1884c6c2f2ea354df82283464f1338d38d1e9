@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e073cf4e_56506bb0",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-10T11:57:39Z",
+      "side": 1,
+      "message": "Food for thought: In `CppHeap` we started using `IncrementalMarkingSchedule::ShouldFlushEphemeronPairs()` to flush them every now and then. We could add that here as well.",
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63310de_876f6bc7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-10T11:57:39Z",
+      "side": 1,
+      "message": "Are we _always_ going through here now?",
+      "range": {
+        "startLine": 2371,
+        "startChar": 28,
+        "endLine": 2371,
+        "endChar": 55
+      },
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ad6952_4f5b7c2c",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-10T11:57:39Z",
+      "side": 1,
+      "message": "nit: I would just call it `EphemeronResult`",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 37
+      },
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40d76fd_f6401a63",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-10T11:57:39Z",
+      "side": 1,
+      "message": "I found this hard to understand (without the comment): Maybe `kUnresolved`?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 9
+      },
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8917ee_fa70f0f4",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-10T11:57:39Z",
+      "side": 1,
+      "message": "I find it a bit hard to see when we need to call `ProcessEphemeron()` vs `ApplyEphemeronSemantics()`.\n\nMaybe a comment on top of `ApplyEphemeronSemantics()` saying that this should only be called during resolving in the linear phase?",
+      "range": {
+        "startLine": 264,
+        "startChar": 7,
+        "endLine": 264,
+        "endChar": 23
+      },
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8f828d_70d706f7",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-10T11:57:39Z",
+      "side": 1,
+      "message": "Can you move the ephemeron methods here?",
+      "range": {
+        "startLine": 282,
+        "startChar": 7,
+        "endLine": 282,
+        "endChar": 24
+      },
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
