@@ -39,6 +39,30 @@
       },
       "revId": "b069e2e0636fbdd935a16373f0fbe16247d6b239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dafb1c06_da7cff9d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-10T15:43:53Z",
+      "side": 1,
+      "message": "The whole linear algorithm is only run in single-threaded mode by now - this allows us to modify key_to_values without thinking about concurrency now. In the default case when we do not overflow the \"newly discovered\" vector, we perform the exact same amount of work (\u003dhash table lookups). The only difference is that before this CL we push objects into an intermediate vector first but then have the exact same amount of hash table lookups.\n\nI think there is only a meaningful difference with this CL when the \"newly discovered\" vector overflows. In this case we need to iterate all of key_to_values. With this CL this case doesn\u0027t exist anymore because we perform the key_to_values lookup right away without going through the intermediate vector.\n\nWe could also choose the other option and just always fully iterate key_to_values on each iteration instead. Depending on the object graph one or the other might make more sense.\n\nI think the solution I\u0027ve picked works better when we have many iterations and each iteration only discovers a few new objects (Because we don\u0027t need to re-iterate key_to_values fully on each iteration). It may be worse if each iteration discovers many new objects but only very few iterations or very few unresolved ephemerons (due to the key_to_values_ lookup).\n\nI\u0027ve run Jetstream+Speedometer with linear mode only and didn\u0027t see any improvements/regressions.\n\nMy assumption was that once we\u0027ve had at least 20 iterations already (10 parallel + 10 serial + 1 for concurrent marking), we likely have quite a few more iterations. It also matches the default case on ToT. I would really like to get rid of the corner case in the corner case.\n\nWe could even change the main thread marker relatively easily now to add all new ephemerons directly to key_to_values as well. That way we would get rid of the need for \"iterations\" in `MarkTransitiveClosureLinear` for ephemeron handling completely because `ProcessMarkingWorklist` would do all of that internally.",
+      "parentUuid": "6866b92d_a6fa1905",
+      "range": {
+        "startLine": 2225,
+        "startChar": 31,
+        "endLine": 2225,
+        "endChar": 35
+      },
+      "revId": "b069e2e0636fbdd935a16373f0fbe16247d6b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
