@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75d9e2d_50d4292e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-10T08:12:57Z",
+      "side": 1,
+      "message": "LGTM. Please be aware that V8\u0027s Bazel files are considered unstable and used only for testing purposes. We do not provide any guarantees regarding their future stability.",
+      "revId": "d94b4fa1080c3a622b96e8809e86b8507fd9c81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dedb4c30_37afe151",
