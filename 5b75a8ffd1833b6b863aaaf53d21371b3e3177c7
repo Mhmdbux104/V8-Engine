@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26c2e16_0173ab5a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4862,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-10T12:04:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909e049b_2e599b0a",
+      "revId": "5b75a8ffd1833b6b863aaaf53d21371b3e3177c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c6ffa6a_a9adb905",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-10T10:06:05Z",
       "side": 1,
       "message": "I suppose this is required because of `::heap::base::StackVisitor`.  \nAs only a pointer is used in this header file, it could be forward declared to avoid the `#include` here.",
+      "revId": "5b75a8ffd1833b6b863aaaf53d21371b3e3177c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06daee9e_f399a67e",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-10T12:04:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c6ffa6a_a9adb905",
       "revId": "5b75a8ffd1833b6b863aaaf53d21371b3e3177c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6736d110_e9a94418",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-10T12:04:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5331816d_af14b28f",
+      "range": {
+        "startLine": 1003,
+        "startChar": 19,
+        "endLine": 1003,
+        "endChar": 32
+      },
+      "revId": "5b75a8ffd1833b6b863aaaf53d21371b3e3177c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c55ba972_3364b830",
@@ -88,6 +148,30 @@
       "writtenOn": "2025-03-10T10:06:05Z",
       "side": 1,
       "message": "```suggestion\n      ::heap::base::StackVisitor* stack_visitor,\n```",
+      "range": {
+        "startLine": 1006,
+        "startChar": 34,
+        "endLine": 1006,
+        "endChar": 35
+      },
+      "revId": "5b75a8ffd1833b6b863aaaf53d21371b3e3177c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "780d247d_2e8663d7",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-10T12:04:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55ba972_3364b830",
       "range": {
         "startLine": 1006,
         "startChar": 34,
