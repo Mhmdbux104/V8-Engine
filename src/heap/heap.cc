@@ -5075,6 +5075,9 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
                  ? initial_heap_size - young_generation_size
                  : 0;
     }
+    if (v8_flags.preconfigure_old_gen) {
+      return static_cast<size_t>(32 * MB);
+    }
     return std::nullopt;
   }();
   if (initial_old_generation_size.has_value()) {
