@@ -1,0 +1,45 @@
+// Copyright 2024 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/wasm/fuzzing/random-module-generation.h"
+#include "src/wasm/wasm-module-builder.h"
+#include "src/zone/zone.h"
+#include "test/fuzzer/wasm/interpreter/interpreter-fuzzer-common.h"
+
+#ifndef V8_ENABLE_DRUMBRAKE
+#define V8_ENABLE_DRUMBRAKE true
+#else
+#undef V8_ENABLE_DRUMBRAKE
+#define V8_ENABLE_DRUMBRAKE true
+#endif
+
+namespace v8 {
+namespace internal {
+namespace wasm {
+namespace fuzzing {
+
+bool GenerateModule(Isolate* isolate, Zone* zone,
+                    base::Vector<const uint8_t> data, ZoneBuffer* buffer) {
+  ValueType kIntTypes4[4];
+  FunctionSig sig_i_iii{1, 3, kIntTypes4};
+  WasmModuleBuilder builder(zone);
+  WasmFunctionBuilder* f = builder.AddFunction(&sig_i_iii);
+  f->EmitCode(data.begin(), static_cast<uint32_t>(data.size()));
+  uint8_t end_opcode = kExprEnd;
+  f->EmitCode(&end_opcode, 1);
+  builder.AddExport(base::CStrVector("main"), f);
+
+  builder.AddMemory(0, 32);
+  builder.WriteTo(buffer);
+  return true;
+}
+
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
+  return LLVMFuzzerTestOneInputCommon(data, size);
+}
+
+}  // namespace fuzzing
+}  // namespace wasm
+}  // namespace internal
+}  // namespace v8
