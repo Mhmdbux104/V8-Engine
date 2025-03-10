@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4d3cc0_9041bed1",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-03-10T00:43:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d38d76b_5339b81c",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 11
+      },
+      "revId": "436c3bb3f4a0b661f8eb71e7b79de182fee47c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54414bf9_40029243",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-02-26T10:25:03Z",
       "side": 1,
       "message": "`int32_t`.",
+      "range": {
+        "startLine": 102,
+        "startChar": 28,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "436c3bb3f4a0b661f8eb71e7b79de182fee47c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8829aa1d_77e44f9c",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-03-10T00:43:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54414bf9_40029243",
       "range": {
         "startLine": 102,
         "startChar": 28,
