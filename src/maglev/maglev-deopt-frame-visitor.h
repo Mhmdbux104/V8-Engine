@@ -5,231 +5,284 @@
 #ifndef V8_MAGLEV_MAGLEV_DEOPT_FRAME_VISITOR_H_
 #define V8_MAGLEV_MAGLEV_DEOPT_FRAME_VISITOR_H_
 
+#include <type_traits>
+
+#include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
 
 namespace v8 {
 namespace internal {
 namespace maglev {
 
-// TODO(victorgomes): Do we need this namespace detail?
-namespace detail {
-
-enum class DeoptFrameVisitMode {
-  kDefault,
-  kRemoveIdentities,
-  kOther,
-};
-
-template <DeoptFrameVisitMode mode, typename T>
-using const_if_default =
-    std::conditional_t<mode == DeoptFrameVisitMode::kDefault, const T, T>;
-
-template <DeoptFrameVisitMode mode>
-using ValueNodeT = std::conditional_t<mode == DeoptFrameVisitMode::kDefault,
-                                      ValueNode*, ValueNode*&>;
-
-template <DeoptFrameVisitMode mode, typename Function>
-void DeepForEachInputSingleFrameImpl(
-    const_if_default<mode, DeoptFrame>& frame, InputLocation*& input_location,
-    Function&& f,
-    std::function<bool(interpreter::Register)> is_result_register) {
-  switch (frame.type()) {
-    case DeoptFrame::FrameType::kInterpretedFrame:
-      f(frame.as_interpreted().closure(), input_location);
-      frame.as_interpreted().frame_state()->ForEachValue(
-          frame.as_interpreted().unit(),
-          [&](ValueNodeT<mode> node, interpreter::Register reg) {
-            // Skip over the result location for lazy deopts, since it is
-            // irrelevant for lazy deopts (unoptimized code will recreate the
-            // result).
-            if (is_result_register(reg)) return;
-            f(node, input_location);
-          });
-      break;
-    case DeoptFrame::FrameType::kInlinedArgumentsFrame: {
-      // The inlined arguments frame can never be the top frame.
-      f(frame.as_inlined_arguments().closure(), input_location);
-      for (ValueNodeT<mode> node : frame.as_inlined_arguments().arguments()) {
-        f(node, input_location);
-      }
-      break;
-    }
-    case DeoptFrame::FrameType::kConstructInvokeStubFrame: {
-      f(frame.as_construct_stub().receiver(), input_location);
-      f(frame.as_construct_stub().context(), input_location);
-      break;
-    }
-    case DeoptFrame::FrameType::kBuiltinContinuationFrame:
-      for (ValueNodeT<mode> node :
-           frame.as_builtin_continuation().parameters()) {
-        f(node, input_location);
-      }
-      f(frame.as_builtin_continuation().context(), input_location);
-      break;
+template <typename DeoptInfoT>
+class DeoptInfoVisitor {
+ public:
+  template <typename Function>
+  static void ForEager(DeoptInfoT* deopt_info, Function&& f) {
+    DeoptInfoVisitor<DeoptInfoT> visitor(deopt_info);
+    visitor.Visit(deopt_info->top_frame(), f);
   }
-}
 
-template <DeoptFrameVisitMode mode, typename Function>
-void DeepForVirtualObject(VirtualObject* vobject,
-                          InputLocation*& input_location,
-                          const VirtualObject::List& virtual_objects,
-                          Function&& f) {
-  vobject->ForEachDeoptInputLocation([&](ValueNode* value, ValueNode*& input) {
-    if (IsConstantNode(value->opcode())) {
-      // No location assigned to constants.
-      return;
-    }
-    if constexpr (mode == DeoptFrameVisitMode::kRemoveIdentities) {
-      if (value->Is<Identity>()) {
-        value = value->input(0).node();
-        input = value;
-      }
-    }
-    // Special nodes.
-    switch (value->opcode()) {
-      case Opcode::kArgumentsElements:
-      case Opcode::kArgumentsLength:
-      case Opcode::kRestLength:
-        // No location assigned to these opcodes.
-        break;
-      case Opcode::kVirtualObject:
-        UNREACHABLE();
-      case Opcode::kInlinedAllocation: {
-        InlinedAllocation* alloc = value->Cast<InlinedAllocation>();
-        VirtualObject* inner_vobject = virtual_objects.FindAllocatedWith(alloc);
-        CHECK_NOT_NULL(inner_vobject);
-        // Check if it has escaped.
-        if (alloc->HasBeenAnalysed() && alloc->HasBeenElided()) {
-          input_location++;  // Reserved for the inlined allocation.
-          DeepForVirtualObject<mode>(inner_vobject, input_location,
-                                     virtual_objects, f);
-        } else {
-          f(value, input_location);
-          input_location +=
-              inner_vobject->InputLocationSizeNeeded(virtual_objects) + 1;
-        }
-        break;
-      }
-      default:
-        f(value, input_location);
-        input_location++;
-        break;
-    }
-  });
-}
+  template <typename Function>
+  static void ForEagerWithInputLocations(DeoptInfoT* deopt_info, Function&& f) {
+    DeoptInfoVisitor<DeoptInfoT> visitor(deopt_info);
+    InputLocation* input_location = deopt_info->input_locations();
+    visitor.Visit(deopt_info->top_frame(), f, input_location);
+  }
 
-template <DeoptFrameVisitMode mode, typename Function>
-void DeepForEachInputAndVirtualObject(
-    const_if_default<mode, DeoptFrame>& frame, InputLocation*& input_location,
-    const VirtualObject::List& virtual_objects, Function&& f,
-    std::function<bool(interpreter::Register)> is_result_register =
-        [](interpreter::Register) { return false; }) {
-  auto update_node = [&f, &virtual_objects](ValueNodeT<mode> node,
-                                            InputLocation*& input_location) {
-    DCHECK(!node->template Is<VirtualObject>());
-    if constexpr (mode == DeoptFrameVisitMode::kRemoveIdentities) {
+  template <typename Function>
+  static void ForLazy(DeoptInfoT* deopt_info, Function&& f) {
+    DeoptInfoVisitor<DeoptInfoT> visitor(deopt_info);
+    if (deopt_info->top_frame().parent()) {
+      visitor.Visit(*deopt_info->top_frame().parent(), f);
+    }
+    const bool kSkipResultLocation = true;
+    visitor.VisitSingleFrame<kSkipResultLocation>(deopt_info->top_frame(), f);
+  }
+
+  template <typename Function>
+  static void ForLazyWithInputLocations(DeoptInfoT* deopt_info, Function&& f) {
+    DeoptInfoVisitor<DeoptInfoT> visitor(deopt_info);
+    InputLocation* input_location = deopt_info->input_locations();
+    if (deopt_info->top_frame().parent()) {
+      visitor.Visit(*deopt_info->top_frame().parent(), f, input_location);
+    }
+    const bool kSkipResultLocation = true;
+    visitor.VisitSingleFrame<kSkipResultLocation>(deopt_info->top_frame(), f,
+                                                  input_location);
+  }
+
+ private:
+  const DeoptInfoT* deopt_info_;
+  const VirtualObject::List virtual_objects_;
+
+  using DeoptFrameT = std::conditional_t<std::is_const_v<DeoptInfoT>,
+                                         const DeoptFrame, DeoptFrame>;
+
+  explicit DeoptInfoVisitor(DeoptInfoT* deopt_info)
+      : deopt_info_(deopt_info),
+        virtual_objects_(GetVirtualObjects(deopt_info->top_frame())) {}
+
+  template <typename Function, typename... Args>
+  void Visit(DeoptFrameT& frame, Function&& f, Args&&... args) {
+    if (frame.parent()) {
+      Visit(*frame.parent(), f, std::forward<Args>(args)...);
+    }
+    VisitSingleFrame(frame, f, std::forward<Args>(args)...);
+  }
+
+  template <bool skip_frame_result = false, typename Function>
+  void VisitSingleFrame(DeoptFrameT& frame, Function&& f) {
+    auto updated_f = [&](ValueNode*& node) {
+      DCHECK(!node->template Is<VirtualObject>());
       if (node->template Is<Identity>()) {
         node = node->input(0).node();
       }
-    }
-    if (auto alloc = node->template TryCast<InlinedAllocation>()) {
-      VirtualObject* vobject = virtual_objects.FindAllocatedWith(alloc);
-      if (vobject) {
-        if (alloc->HasBeenAnalysed() && alloc->HasBeenElided()) {
-          input_location++;  // Reserved for the inlined allocation.
-          return DeepForVirtualObject<mode>(vobject, input_location,
-                                            virtual_objects, f);
-        } else {
-          f(node, input_location);
-          input_location +=
-              vobject->InputLocationSizeNeeded(virtual_objects) + 1;
+      if (auto alloc = node->template TryCast<InlinedAllocation>()) {
+        VirtualObject* vobject = virtual_objects_.FindAllocatedWith(alloc);
+        if (vobject && alloc->HasBeenAnalysed() && alloc->HasBeenElided()) {
+          return VisitVirtualObject(vobject, f);
         }
+      }
+      f(node);
+    };
+    VisitSingleFrameHelper<skip_frame_result>(frame, updated_f);
+  }
+
+  template <bool skip_frame_result = false, typename Function>
+  void VisitSingleFrame(DeoptFrameT& frame, Function&& f,
+                        InputLocation*& input_location) {
+    auto updated_f = [&](auto node, InputLocation*& input_location) {
+      DCHECK(!node->template Is<VirtualObject>());
+      if (node->template Is<Identity>()) {
+        node = node->input(0).node();
+      }
+      if (auto alloc = node->template TryCast<InlinedAllocation>()) {
+        VirtualObject* vobject = virtual_objects_.FindAllocatedWith(alloc);
+        if (vobject) {
+          if (alloc->HasBeenAnalysed() && alloc->HasBeenElided()) {
+            input_location++;  // Reserved for the inlined allocation.
+            return VisitVirtualObject(vobject, f, input_location);
+          } else {
+            f(node, input_location);
+            input_location +=
+                vobject->InputLocationSizeNeeded(virtual_objects_) + 1;
+          }
+          return;
+        }
+        // If the allocation isn't in the virtual object list, it's the
+        // return value from an (non-eager) inlined call. The value is escaping,
+        // as we don't have enough information for object materialization during
+        // deoptimization.
+        // TODO(victorgomes): Support eliding VOs returned by a non-eager
+        // inlined call.
+        DCHECK_NULL(vobject);
+        DCHECK(v8_flags.maglev_non_eager_inlining);
+        DCHECK((alloc->HasBeenAnalysed() && alloc->HasEscaped()) ||
+               alloc->IsEscaping());
+        DCHECK(alloc->is_returned_value_from_inline_call());
+      }
+      f(node, input_location);
+      input_location++;
+    };
+    VisitSingleFrameHelper<skip_frame_result>(frame, updated_f, input_location);
+  }
+
+  template <typename Function>
+  void VisitVirtualObject(VirtualObject* vobject, Function&& f) {
+    vobject->ForEachObjectField([&](ValueNode*& value) {
+      if (value->Is<Identity>()) {
+        value = value->input(0).node();
+      }
+      if (IsConstantNode(value->opcode())) {
+        // No location assigned to constants.
         return;
       }
-      // If the allocation isn't in the virtual object list, it's the
-      // return value from an (non-eager) inlined call. The value is escaping,
-      // as we don't have enough information for object materialization during
-      // deoptimization.
-      // TODO(victorgomes): Support eliding VOs returned by a non-eager
-      // inlined call.
-      DCHECK_NULL(vobject);
-      DCHECK(v8_flags.maglev_non_eager_inlining);
-      DCHECK((alloc->HasBeenAnalysed() && alloc->HasEscaped()) ||
-             alloc->IsEscaping());
-      DCHECK(alloc->is_returned_value_from_inline_call());
+      // Special nodes.
+      switch (value->opcode()) {
+        case Opcode::kArgumentsElements:
+        case Opcode::kArgumentsLength:
+        case Opcode::kRestLength:
+          // No location assigned to these opcodes.
+          break;
+        case Opcode::kVirtualObject:
+          UNREACHABLE();
+        case Opcode::kInlinedAllocation: {
+          InlinedAllocation* alloc = value->Cast<InlinedAllocation>();
+          VirtualObject* inner_vobject =
+              virtual_objects_.FindAllocatedWith(alloc);
+          CHECK_NOT_NULL(inner_vobject);
+          // Check if it has escaped.
+          if (alloc->HasBeenAnalysed() && alloc->HasBeenElided()) {
+            VisitVirtualObject(inner_vobject, f);
+          } else {
+            f(value);
+          }
+          break;
+        }
+        default:
+          f(value);
+          break;
+      }
+    });
+  }
+
+  template <typename Function>
+  void VisitVirtualObject(VirtualObject* vobject, Function&& f,
+                          InputLocation*& input_location) {
+    vobject->ForEachObjectField([&](ValueNode*& value) {
+      if (value->Is<Identity>()) {
+        value = value->input(0).node();
+      }
+      if (IsConstantNode(value->opcode())) {
+        // No location assigned to constants.
+        return;
+      }
+      // Special nodes.
+      switch (value->opcode()) {
+        case Opcode::kArgumentsElements:
+        case Opcode::kArgumentsLength:
+        case Opcode::kRestLength:
+          // No location assigned to these opcodes.
+          break;
+        case Opcode::kVirtualObject:
+          UNREACHABLE();
+        case Opcode::kInlinedAllocation: {
+          InlinedAllocation* alloc = value->Cast<InlinedAllocation>();
+          VirtualObject* inner_vobject =
+              virtual_objects_.FindAllocatedWith(alloc);
+          CHECK_NOT_NULL(inner_vobject);
+          // Check if it has escaped.
+          if (alloc->HasBeenAnalysed() && alloc->HasBeenElided()) {
+            input_location++;  // Reserved for the inlined allocation.
+            VisitVirtualObject(inner_vobject, f, input_location);
+          } else {
+            f(value, input_location);
+            input_location +=
+                inner_vobject->InputLocationSizeNeeded(virtual_objects_) + 1;
+          }
+          break;
+        }
+        default:
+          f(value, input_location);
+          input_location++;
+          break;
+      }
+    });
+  }
+
+  template <bool skip_result_location, typename Function, typename... Args>
+  void VisitSingleFrameHelper(DeoptFrameT& frame, Function&& f,
+                              Args&&... args) {
+    switch (frame.type()) {
+      case DeoptFrame::FrameType::kInterpretedFrame:
+        f(frame.as_interpreted().closure(), std::forward<Args>(args)...);
+        frame.as_interpreted().frame_state()->ForEachValue(
+            frame.as_interpreted().unit(),
+            [&](ValueNode*& node, interpreter::Register reg) {
+              if constexpr (std::is_same_v<DeoptInfoT, LazyDeoptInfo>) {
+                // Skip over the result location for lazy deopts, since it is
+                // irrelevant for lazy deopts (unoptimized code will recreate
+                // the result).
+                if (skip_result_location && deopt_info_->IsResultRegister(reg))
+                  return;
+              }
+              f(node, std::forward<Args>(args)...);
+            });
+        break;
+      case DeoptFrame::FrameType::kInlinedArgumentsFrame: {
+        // The inlined arguments frame can never be the top frame.
+        f(frame.as_inlined_arguments().closure(), std::forward<Args>(args)...);
+        for (ValueNode*& node : frame.as_inlined_arguments().arguments()) {
+          f(node, std::forward<Args>(args)...);
+        }
+        break;
+      }
+      case DeoptFrame::FrameType::kConstructInvokeStubFrame: {
+        f(frame.as_construct_stub().receiver(), std::forward<Args>(args)...);
+        f(frame.as_construct_stub().context(), std::forward<Args>(args)...);
+        break;
+      }
+      case DeoptFrame::FrameType::kBuiltinContinuationFrame:
+        for (ValueNode*& node : frame.as_builtin_continuation().parameters()) {
+          f(node, std::forward<Args>(args)...);
+        }
+        f(frame.as_builtin_continuation().context(),
+          std::forward<Args>(args)...);
+        break;
     }
-    f(node, input_location);
-    input_location++;
-  };
-  DeepForEachInputSingleFrameImpl<mode>(frame, input_location, update_node,
-                                        is_result_register);
-}
-
-template <DeoptFrameVisitMode mode, typename Function>
-void DeepForEachInputImpl(const_if_default<mode, DeoptFrame>& frame,
-                          InputLocation*& input_location,
-                          const VirtualObject::List& virtual_objects,
-                          Function&& f) {
-  if (frame.parent()) {
-    DeepForEachInputImpl<mode>(*frame.parent(), input_location, virtual_objects,
-                               f);
   }
-  DeepForEachInputAndVirtualObject<mode>(frame, input_location, virtual_objects,
-                                         f);
-}
+};
 
-template <DeoptFrameVisitMode mode, typename Function>
-void DeepForEachInputForEager(
-    const_if_default<mode, EagerDeoptInfo>* deopt_info, Function&& f) {
-  InputLocation* input_location = deopt_info->input_locations();
-  const VirtualObject::List& virtual_objects =
-      GetVirtualObjects(deopt_info->top_frame());
-  DeepForEachInputImpl<mode>(deopt_info->top_frame(), input_location,
-                             virtual_objects, std::forward<Function>(f));
-}
-
-template <DeoptFrameVisitMode mode, typename Function>
-void DeepForEachInputForLazy(const_if_default<mode, LazyDeoptInfo>* deopt_info,
-                             Function&& f) {
-  InputLocation* input_location = deopt_info->input_locations();
-  auto& top_frame = deopt_info->top_frame();
-  const VirtualObject::List& virtual_objects = GetVirtualObjects(top_frame);
-  if (top_frame.parent()) {
-    DeepForEachInputImpl<mode>(*top_frame.parent(), input_location,
-                               virtual_objects, f);
-  }
-  DeepForEachInputAndVirtualObject<mode>(
-      top_frame, input_location, virtual_objects, f,
-      [deopt_info](interpreter::Register reg) {
-        return deopt_info->IsResultRegister(reg);
-      });
+template <typename Function>
+void EagerDeoptInfo::Visit(Function&& f) {
+  DeoptInfoVisitor<EagerDeoptInfo>::ForEager(this, f);
 }
 
 template <typename Function>
-void DeepForEachInput(const EagerDeoptInfo* deopt_info, Function&& f) {
-  return DeepForEachInputForEager<DeoptFrameVisitMode::kDefault>(deopt_info, f);
+void EagerDeoptInfo::VisitForEachInput(Function&& f) {
+  DeoptInfoVisitor<EagerDeoptInfo>::ForEagerWithInputLocations(this, f);
 }
 
 template <typename Function>
-void DeepForEachInput(const LazyDeoptInfo* deopt_info, Function&& f) {
-  return DeepForEachInputForLazy<DeoptFrameVisitMode::kDefault>(deopt_info, f);
+void EagerDeoptInfo::VisitForEachInput(Function&& f) const {
+  DeoptInfoVisitor<const EagerDeoptInfo>::ForEagerWithInputLocations(this, f);
 }
 
 template <typename Function>
-void DeepForEachInputRemovingIdentities(EagerDeoptInfo* deopt_info,
-                                        Function&& f) {
-  return DeepForEachInputForEager<DeoptFrameVisitMode::kRemoveIdentities>(
-      deopt_info, f);
+void LazyDeoptInfo::Visit(Function&& f) {
+  DeoptInfoVisitor<LazyDeoptInfo>::ForLazy(this, f);
 }
 
 template <typename Function>
-void DeepForEachInputRemovingIdentities(LazyDeoptInfo* deopt_info,
-                                        Function&& f) {
-  return DeepForEachInputForLazy<DeoptFrameVisitMode::kRemoveIdentities>(
-      deopt_info, f);
+void LazyDeoptInfo::VisitForEachInput(Function&& f) {
+  DeoptInfoVisitor<LazyDeoptInfo>::ForLazyWithInputLocations(this, f);
 }
 
-}  // namespace detail
+template <typename Function>
+void LazyDeoptInfo::VisitForEachInput(Function&& f) const {
+  DeoptInfoVisitor<const LazyDeoptInfo>::ForLazyWithInputLocations(this, f);
+}
 
 }  // namespace maglev
 }  // namespace internal

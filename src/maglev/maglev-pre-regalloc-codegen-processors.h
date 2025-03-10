@@ -343,23 +343,38 @@ class LiveRangeAndNextUseProcessor {
     }
   }
 
+  void InitializeInputLocations(DeoptInfo* deopt_info) {
+    size_t count = deopt_info->top_frame().GetInputLocationsArraySize();
+    InputLocation* input_locations =
+        compilation_info_->zone()->AllocateArray<InputLocation>(count);
+    // Initialise locations so that they correctly don't have a next use id.
+    for (size_t i = 0; i < count; ++i) {
+      new (&input_locations[i]) InputLocation();
+    }
+    deopt_info->set_input_locations(input_locations, count);
+  }
+
   void MarkCheckpointNodes(NodeBase* node, EagerDeoptInfo* deopt_info,
                            LoopUsedNodes* loop_used_nodes,
                            const ProcessingState& state) {
     int use_id = node->id();
-    detail::DeepForEachInputRemovingIdentities(
-        deopt_info, [&](ValueNode* node, InputLocation* input) {
-          MarkUse(node, use_id, input, loop_used_nodes);
-        });
+    if (!deopt_info->has_input_locations()) {
+      InitializeInputLocations(deopt_info);
+    }
+    deopt_info->VisitForEachInput([&](ValueNode* node, InputLocation* input) {
+      MarkUse(node, use_id, input, loop_used_nodes);
+    });
   }
   void MarkCheckpointNodes(NodeBase* node, LazyDeoptInfo* deopt_info,
                            LoopUsedNodes* loop_used_nodes,
                            const ProcessingState& state) {
     int use_id = node->id();
-    detail::DeepForEachInputRemovingIdentities(
-        deopt_info, [&](ValueNode* node, InputLocation* input) {
-          MarkUse(node, use_id, input, loop_used_nodes);
-        });
+    if (!deopt_info->has_input_locations()) {
+      InitializeInputLocations(deopt_info);
+    }
+    deopt_info->VisitForEachInput([&](ValueNode* node, InputLocation* input) {
+      MarkUse(node, use_id, input, loop_used_nodes);
+    });
   }
 
   MaglevCompilationInfo* compilation_info_;

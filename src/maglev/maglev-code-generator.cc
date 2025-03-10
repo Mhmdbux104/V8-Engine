@@ -1592,7 +1592,7 @@ class MaglevFrameTranslationBuilder {
         DCHECK(object->has_static_map());
         translation_array_builder_->StoreLiteral(
             GetDeoptLiteral(*object->map().object()));
-        object->ForEachDeoptInput([&](ValueNode* node) {
+        object->ForEachObjectField([&](ValueNode* node) {
           BuildNestedValue(node, input_location, virtual_objects);
         });
     }

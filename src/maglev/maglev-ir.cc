@@ -375,7 +375,7 @@ size_t GetInputLocationSizeForVirtualObjectSlot(
 size_t VirtualObject::InputLocationSizeNeeded(
     VirtualObject::List virtual_objects) const {
   size_t size = 0;
-  ForEachDeoptInput([&](ValueNode* value_node) {
+  ForEachObjectField([&](ValueNode* value_node) {
     size +=
         GetInputLocationSizeForVirtualObjectSlot(virtual_objects, value_node);
   });
@@ -464,20 +464,8 @@ void Input::clear() {
 }
 
 DeoptInfo::DeoptInfo(Zone* zone, const DeoptFrame top_frame,
-                     compiler::FeedbackSource feedback_to_update,
-                     size_t input_locations_size)
-    : top_frame_(top_frame),
-      feedback_to_update_(feedback_to_update),
-      input_locations_(
-          zone->AllocateArray<InputLocation>(input_locations_size)) {
-  // Initialise InputLocations so that they correctly don't have a next use id.
-  for (size_t i = 0; i < input_locations_size; ++i) {
-    new (&input_locations_[i]) InputLocation();
-  }
-#ifdef DEBUG
-  input_location_count_ = input_locations_size;
-#endif  // DEBUG
-}
+                     compiler::FeedbackSource feedback_to_update)
+    : top_frame_(top_frame), feedback_to_update_(feedback_to_update) {}
 
 bool LazyDeoptInfo::IsResultRegister(interpreter::Register reg) const {
   if (top_frame().type() == DeoptFrame::FrameType::kConstructInvokeStubFrame) {
@@ -915,7 +903,7 @@ void AllocationBlock::Pretenure() {
   if (allocation_type_ == AllocationType::kOld) return;
   allocation_type_ = AllocationType::kOld;
   for (auto alloc : allocation_list_) {
-    alloc->object()->ForEachDeoptInput([&](ValueNode* value) {
+    alloc->object()->ForEachObjectField([&](ValueNode* value) {
       if (auto next_alloc = value->TryCast<InlinedAllocation>()) {
         next_alloc->allocation_block()->Pretenure();
       } else if (auto phi = value->TryCast<Phi>()) {
