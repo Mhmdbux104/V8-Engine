@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ac6d03_6914b869",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2025-03-10T03:40:55Z",
+      "side": 1,
+      "message": "hi, Darius, ptal!\nWe embed V8 and use v8-gn.h in our build process.",
+      "revId": "908ad1a808d496cfd31ce9683a913858128229c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
