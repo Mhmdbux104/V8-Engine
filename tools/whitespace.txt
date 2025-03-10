@@ -20,7 +20,7 @@ Off-course, this is wrong ...
 
 # LINT.IfChange(Foo)
 Some
-lines
+lines (change)
 of
 code
 # LINT.ThenChange(//DEPS)
@@ -28,7 +28,7 @@ code
 # LINT.IfChange(Bar)
 Some
 lines
-of
+of (change)
 code
 # LINT.ThenChange(/test/mjsunit/mjsunit.js)
 
@@ -36,7 +36,7 @@ code
 Some
 lines
 of
-code
+code (change)
 # LINT.ThenChange(bazel/.gitignore)
 
 Test b/319667336
