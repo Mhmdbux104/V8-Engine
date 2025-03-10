@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3d148d_38815ea0",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-10T13:13:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4fd81253_50cd155c",
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f63310de_876f6bc7",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "You mean whether we always invoke `MarkTransitiveClosureLinear`? In this case the answer should be no. We only enter this method if `MarkTransitiveClosureUntilFixpoint` and in the final single-threaded phase needs too many iterations.",
       "parentUuid": "f63310de_876f6bc7",
+      "range": {
+        "startLine": 2371,
+        "startChar": 28,
+        "endLine": 2371,
+        "endChar": 55
+      },
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4f8d1c_69a5a608",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-10T13:13:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "82492abc_efd987b5",
       "range": {
         "startLine": 2371,
         "startChar": 28,
