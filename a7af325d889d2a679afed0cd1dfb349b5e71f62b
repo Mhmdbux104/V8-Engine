@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "631f9be0_4b475ccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2025-03-10T19:48:50Z",
+      "side": 1,
+      "message": "Updated the bug id, thanks.",
+      "revId": "a7af325d889d2a679afed0cd1dfb349b5e71f62b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
