@@ -1605,8 +1605,7 @@ inline bool DeoptFrame::IsJsFrame() const {
 class DeoptInfo {
  protected:
   DeoptInfo(Zone* zone, const DeoptFrame top_frame,
-            compiler::FeedbackSource feedback_to_update,
-            size_t input_locations_size);
+            compiler::FeedbackSource feedback_to_update);
 
  public:
   DeoptFrame& top_frame() { return top_frame_; }
@@ -1615,7 +1614,21 @@ class DeoptInfo {
     return feedback_to_update_;
   }
 
-  InputLocation* input_locations() const { return input_locations_; }
+  bool has_input_locations() const { return input_locations_ != nullptr; }
+  InputLocation* input_locations() const {
+    DCHECK_NOT_NULL(input_locations_);
+    return input_locations_;
+  }
+  void set_input_locations(InputLocation* input_locations,
+                           size_t input_location_count) {
+    DCHECK_NULL(input_locations_);
+    DCHECK_NOT_NULL(input_locations);
+    input_locations_ = input_locations;
+#ifdef DEBUG
+    input_location_count_ = input_location_count;
+#endif  // DEBUG
+  }
+
   Label* deopt_entry_label() { return &deopt_entry_label_; }
 
   int translation_index() const { return translation_index_; }
@@ -1628,9 +1641,9 @@ class DeoptInfo {
  private:
   DeoptFrame top_frame_;
   const compiler::FeedbackSource feedback_to_update_;
-  InputLocation* const input_locations_;
+  InputLocation* input_locations_;
 #ifdef DEBUG
-  size_t input_location_count_;
+  size_t input_location_count_ = 0;
 #endif  // DEBUG
   Label deopt_entry_label_;
   int translation_index_ = -1;
@@ -1646,11 +1659,24 @@ class EagerDeoptInfo : public DeoptInfo {
  public:
   EagerDeoptInfo(Zone* zone, const DeoptFrame top_frame,
                  compiler::FeedbackSource feedback_to_update)
-      : DeoptInfo(zone, top_frame, feedback_to_update,
-                  top_frame.GetInputLocationsArraySize()) {}
+      : DeoptInfo(zone, top_frame, feedback_to_update) {}
 
   DeoptimizeReason reason() const { return reason_; }
   void set_reason(DeoptimizeReason reason) { reason_ = reason; }
+
+  template <typename Function>
+  void Visit(Function&& f);
+
+  // Replaces Identity nodes by their inputs.
+  void RemoveIdentities() {
+    // An empty visit will already force that.
+    Visit([&](ValueNode*&) {});
+  }
+
+  template <typename Function>
+  void VisitForEachInput(Function&& f);
+  template <typename Function>
+  void VisitForEachInput(Function&& f) const;
 
  private:
   DeoptimizeReason reason_ = DeoptimizeReason::kUnknown;
@@ -1661,8 +1687,7 @@ class LazyDeoptInfo : public DeoptInfo {
   LazyDeoptInfo(Zone* zone, const DeoptFrame top_frame,
                 interpreter::Register result_location, int result_size,
                 compiler::FeedbackSource feedback_to_update)
-      : DeoptInfo(zone, top_frame, feedback_to_update,
-                  top_frame.GetInputLocationsArraySize()),
+      : DeoptInfo(zone, top_frame, feedback_to_update),
         result_location_(result_location),
         bitfield_(
             DeoptingCallReturnPcField::encode(kUninitializedCallReturnPc) |
@@ -1709,6 +1734,20 @@ class LazyDeoptInfo : public DeoptInfo {
   static bool InReturnValues(interpreter::Register reg,
                              interpreter::Register result_location,
                              int result_size);
+
+  template <typename Function>
+  void Visit(Function&& f);
+
+  // Replaces Identity nodes by their inputs.
+  void RemoveIdentities() {
+    // An empty visit will already force that.
+    Visit([&](ValueNode*&) {});
+  }
+
+  template <typename Function>
+  void VisitForEachInput(Function&& f);
+  template <typename Function>
+  void VisitForEachInput(Function&& f) const;
 
  private:
 #ifdef DEBUG
@@ -5630,16 +5669,16 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   void Snapshot() { snapshotted_ = true; }
 
   template <typename Function>
-  inline void ForEachDeoptInputLocation(Function&& callback) {
+  inline void ForEachObjectField(Function&& callback) {
     switch (type_) {
       case kDefault:
         for (uint32_t i = 0; i < slot_count(); i++) {
-          callback(get_by_index(i), slots_.data[i]);
+          callback(slots_.data[i]);
         }
         break;
       case kConsString:
         for (ValueNode*& val : cons_string_.data) {
-          callback(static_cast<ValueNode*>(val), val);
+          callback(val);
         }
         break;
       case kHeapNumber:
@@ -5650,7 +5689,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   }
 
   template <typename Function>
-  inline void ForEachDeoptInput(Function&& callback) const {
+  inline void ForEachObjectField(Function&& callback) const {
     switch (type_) {
       case kDefault:
         for (uint32_t i = 0; i < slot_count(); i++) {
