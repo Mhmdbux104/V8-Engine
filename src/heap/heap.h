@@ -2106,6 +2106,10 @@ class Heap final {
   // first full GC this field is only ever reset for top context disposals.
   std::atomic<bool> using_initial_limit_ = true;
 
+  // True if the old generation allocation limit should be preconfigured. This
+  // skips the `unconfigured` mode before the first full GC.
+  bool preconfigure_old_gen_allocation_limit_ = false;
+
   // True if initial heap size was provided by the embedder.
   bool initial_size_overwritten_ = false;
 

@@ -1552,9 +1552,18 @@ void Heap::SetOldGenerationAndGlobalAllocationLimit(
 }
 
 void Heap::ResetOldGenerationAndGlobalAllocationLimit() {
+  size_t new_old_gen_size;
+
+  if (preconfigure_old_gen_allocation_limit_) {
+    size_t current_size = (configured_ ? OldGenerationConsumedBytes() : 0);
+    new_old_gen_size = current_size + static_cast<size_t>(32 * MB);
+    DCHECK(initial_size_overwritten_);
+  } else {
+    new_old_gen_size = initial_old_generation_size_;
+  }
+
   SetOldGenerationAndGlobalAllocationLimit(
-      initial_old_generation_size_,
-      GlobalMemorySizeFromV8Size(initial_old_generation_size_));
+      new_old_gen_size, GlobalMemorySizeFromV8Size(new_old_gen_size));
   set_using_initial_limit(true);
 }
 
@@ -3141,6 +3150,7 @@ void Heap::ShrinkOldGenerationAllocationLimitIfNotConfigured() {
         std::min(new_global_allocation_limit, global_allocation_limit());
     SetOldGenerationAndGlobalAllocationLimit(
         new_old_generation_allocation_limit, new_global_allocation_limit);
+    CHECK(false);
   }
 }
 
@@ -5080,6 +5090,10 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
   if (initial_old_generation_size.has_value()) {
     initial_size_overwritten_ = true;
     initial_old_generation_size_ = *initial_old_generation_size;
+  } else if (v8_flags.preconfigure_old_gen) {
+    initial_size_overwritten_ = true;
+    preconfigure_old_gen_allocation_limit_ = true;
+    initial_old_generation_size = static_cast<size_t>(32 * MB);
   } else {
     initial_old_generation_size_ = kMaxInitialOldGenerationSize;
     if (constraints.initial_old_generation_size_in_bytes() > 0) {
