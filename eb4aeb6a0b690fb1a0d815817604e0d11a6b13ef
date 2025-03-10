@@ -22,6 +22,30 @@
       },
       "revId": "eb4aeb6a0b690fb1a0d815817604e0d11a6b13ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf77d69_24838fe6",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-10T08:31:22Z",
+      "side": 1,
+      "message": "No, I don\u0027t think you are missing something here. I guess we are saved here because we usually have a few iterations on the main thread, which should suffice for most cases. I suspect this changed when we stopped joining concurrent markers for each iteration.",
+      "parentUuid": "56ab53e0_93a027fe",
+      "range": {
+        "startLine": 392,
+        "startChar": 32,
+        "endLine": 392,
+        "endChar": 56
+      },
+      "revId": "eb4aeb6a0b690fb1a0d815817604e0d11a6b13ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
