@@ -16,6 +16,23 @@
       "message": "Achuith Bhandarkar: Could you please take a look at this CL as a sheriff?",
       "revId": "b0378f88ec70c6d4cce48ddb3ce288d3c2e1278d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b04ca51_67ae6374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000623
+      },
+      "writtenOn": "2025-03-10T04:55:22Z",
+      "side": 1,
+      "message": "I don\u0027t have permission to vote, but lgtm from me (I beleive you\u0027re already eligible to submit)",
+      "revId": "b0378f88ec70c6d4cce48ddb3ce288d3c2e1278d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
