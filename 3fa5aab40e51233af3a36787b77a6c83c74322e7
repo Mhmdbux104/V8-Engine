@@ -79,6 +79,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50ebafb_8eda7c2b",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-10T08:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40f09ea0_3a86f479",
+      "range": {
+        "startLine": 2750,
+        "startChar": 15,
+        "endLine": 2750,
+        "endChar": 21
+      },
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b98fb8b2_5056c278",
@@ -120,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e913762f_57e6e612",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2790,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-10T08:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b98fb8b2_5056c278",
+      "range": {
+        "startLine": 2790,
+        "startChar": 49,
+        "endLine": 2790,
+        "endChar": 55
+      },
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07a3d50a_2cb11989",
@@ -133,6 +181,24 @@
       "writtenOn": "2025-03-05T12:53:30Z",
       "side": 1,
       "message": "nit: Could this call out to `NewFromFileDescriptor` instead, by first creating it via `memfd_create`, then `ftruncate`, then `NewFromFileDescriptor(isolate, file_descriptor)`? (For less duplication)",
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d152f4f_3b43e6e2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-10T08:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a3d50a_2cb11989",
       "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +238,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0231264_94be9e99",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-10T08:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29961dbe_fcb765bc",
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fe0bc7f_9b72ca5c",
@@ -189,6 +273,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e109a47_d19a20c6",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-10T08:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fe0bc7f_9b72ca5c",
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce28b812_e43722fa",
@@ -202,6 +304,30 @@
       "writtenOn": "2025-03-05T12:53:30Z",
       "side": 1,
       "message": "Some `return`s produce an `int`, some a `bool`. What\u0027s the intended semantics of the return value here? Should it be something like `std::optional\u003csize_t\u003e`, with `std::nullopt` in case of an error?",
+      "range": {
+        "startLine": 1287,
+        "startChar": 11,
+        "endLine": 1287,
+        "endChar": 12
+      },
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b09433_e68f71e1",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-10T08:48:08Z",
+      "side": 1,
+      "message": "Sorry, that was by accident, I copied the code from `UnmapDescriptor`, but I forgot to change the return values.",
+      "parentUuid": "ce28b812_e43722fa",
       "range": {
         "startLine": 1287,
         "startChar": 11,
@@ -235,6 +361,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d05197d_ed3b10c7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-10T08:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3564cd08_df6c09c5",
+      "range": {
+        "startLine": 1290,
+        "startChar": 9,
+        "endLine": 1290,
+        "endChar": 13
+      },
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58623260_41a8c3ed",
@@ -252,6 +402,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "175f6e0e_02e12bbb",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-10T08:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58623260_41a8c3ed",
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9b7b2e1_46367750",
@@ -265,6 +433,30 @@
       "writtenOn": "2025-03-05T12:53:30Z",
       "side": 1,
       "message": "Is `uint32` sufficient? IIUC, we don\u0027t plan on supporting memory64 + memory control in the prototype, so maybe add an explicit `TODO(339678654,ahaas): Support memory64` and add DCHECKs above that the memory is 32-bit.",
+      "range": {
+        "startLine": 250,
+        "startChar": 10,
+        "endLine": 250,
+        "endChar": 16
+      },
+      "revId": "3fa5aab40e51233af3a36787b77a6c83c74322e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc350f7a_702fbd19",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-10T08:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b7b2e1_46367750",
       "range": {
         "startLine": 250,
         "startChar": 10,
