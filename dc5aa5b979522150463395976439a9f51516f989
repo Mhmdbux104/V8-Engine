@@ -46,6 +46,30 @@
       },
       "revId": "dc5aa5b979522150463395976439a9f51516f989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6904994c_51886e9b",
+        "filename": "src/execution/simulator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-10T16:08:29Z",
+      "side": 0,
+      "message": "Some of them are in the compiler, which produces code that\u0027s shared across all isolates, and is absolutely not prepared to deal with different isolates having different stack heights. See what I mean by \"asking for trouble\"?\n\nOthers are in various places related to background threads, where they\u0027re precisely _not_ doing what an embedder _wants_ to happen by setting per-isolate stack limits.",
+      "parentUuid": "4261f943_7a42ce62",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "dc5aa5b979522150463395976439a9f51516f989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

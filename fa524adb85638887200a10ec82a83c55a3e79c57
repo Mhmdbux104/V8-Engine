@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff827a34_156fc980",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-10T16:08:29Z",
+      "side": 1,
+      "message": "Yes, I can see that we have that API, and Chrome uses it too, and from a quick look it likely can\u0027t stop doing so. I\u0027m still rather uneasy about it, because V8\u0027s internals definitely don\u0027t consistently deal with per-isolate stack sizes. I won\u0027t block this CL since it\u0027s a workaround, but it does seem like it\u0027s only the first step towards fixing this mess.",
+      "parentUuid": "59b465a5_625c1d50",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bfa348e9_a8f1b2b2",
