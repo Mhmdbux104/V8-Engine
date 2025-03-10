@@ -68,6 +68,23 @@
       "message": "Hello Thibaud. Can you please review this CL.",
       "revId": "588518b9c10c06b15e771bfa8edc42c5bec581fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "810a8a88_f73f5db8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-10T17:33:45Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "588518b9c10c06b15e771bfa8edc42c5bec581fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
