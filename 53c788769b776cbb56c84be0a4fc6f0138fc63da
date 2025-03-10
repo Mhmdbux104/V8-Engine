@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baaff3f7_4a1a836d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-10T15:54:32Z",
+      "side": 1,
+      "message": "lgtm. super nice cleanup in the end. thanks!",
+      "revId": "53c788769b776cbb56c84be0a4fc6f0138fc63da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
