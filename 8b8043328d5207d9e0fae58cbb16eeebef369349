@@ -16,6 +16,176 @@
       "message": "Just noticed Darius is OOO. Oli, PTAL!",
       "revId": "8b8043328d5207d9e0fae58cbb16eeebef369349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73686585_b4355f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-10T13:14:24Z",
+      "side": 1,
+      "message": "I like the direction here but it is still hard to read code. And since you already started refactoring I think it makes sense to also make it easier to read in the same go. As said, e.g., I would prefer it if the code was written such that all the `InputLocation*\u0026` arguments are actually `InputLocation*` and the incrementing is always done by the respective callers.",
+      "revId": "8b8043328d5207d9e0fae58cbb16eeebef369349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ae88fe_60e69825",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-10T13:14:24Z",
+      "side": 1,
+      "message": "```suggestion\n  void ForEachInput(Function\u0026\u0026 f);\n```",
+      "revId": "8b8043328d5207d9e0fae58cbb16eeebef369349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670f12ec_a5c02d89",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-10T13:14:24Z",
+      "side": 1,
+      "message": "Mixing `Visit` and `ForEach` is a bit strange. I would suggest to stick with just `ForEach` for these kind of methods. Thus the suggested edits...",
+      "revId": "8b8043328d5207d9e0fae58cbb16eeebef369349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49f003e_7f9c1c89",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-10T13:14:24Z",
+      "side": 1,
+      "message": "```suggestion\n  void ForEachInputWithLocation(Function\u0026\u0026 f);\n```",
+      "revId": "8b8043328d5207d9e0fae58cbb16eeebef369349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02275d5_c552ac53",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-10T13:14:24Z",
+      "side": 1,
+      "message": "```suggestion\n  void ForEachInputWithLocation(Function\u0026\u0026 f) const;\n```",
+      "revId": "8b8043328d5207d9e0fae58cbb16eeebef369349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ebed992_0bc3113e",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-10T13:14:24Z",
+      "side": 1,
+      "message": "```suggestion\n  void ForEachInput(Function\u0026\u0026 f);\n```",
+      "revId": "8b8043328d5207d9e0fae58cbb16eeebef369349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c24301_ff81fb66",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-10T13:14:24Z",
+      "side": 1,
+      "message": "```suggestion\n  void ForEachInputWithLocation(Function\u0026\u0026 f);\n```",
+      "revId": "8b8043328d5207d9e0fae58cbb16eeebef369349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616f4e4f_3fdab861",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-10T13:14:24Z",
+      "side": 1,
+      "message": "```suggestion\n  void ForEachInputWithLocation(Function\u0026\u0026 f) const;\n```",
+      "revId": "8b8043328d5207d9e0fae58cbb16eeebef369349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b4c389_faabcbe8",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5692,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-10T13:14:24Z",
+      "side": 1,
+      "message": "nit: not convinced this is the better name. We do not iterate every object field. E.g., the payload of a number (which we call a field in many places) is skipped.",
+      "revId": "8b8043328d5207d9e0fae58cbb16eeebef369349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e302dddf_78a94799",
+        "filename": "src/maglev/maglev-pre-regalloc-codegen-processors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-10T13:14:24Z",
+      "side": 1,
+      "message": "This whole method seems a bit out of place here. Can we move it to `DeoptInfo::InitializeInputLocations` instead of adding the `DeoptInfo::set_input_locations` api.",
+      "revId": "8b8043328d5207d9e0fae58cbb16eeebef369349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
