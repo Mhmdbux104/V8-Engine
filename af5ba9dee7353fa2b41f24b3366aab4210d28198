@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ea512a_7f45e0bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-10T16:19:24Z",
+      "side": 1,
+      "message": "You mean \"createExternalizable..\"?",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "af5ba9dee7353fa2b41f24b3366aab4210d28198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407fd77f_690a8022",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-10T16:19:24Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "af5ba9dee7353fa2b41f24b3366aab4210d28198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "92dad22b_856cbd47",
@@ -14,6 +60,46 @@
       "writtenOn": "2025-03-10T15:41:34Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "af5ba9dee7353fa2b41f24b3366aab4210d28198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "602ea4bc_0baabe1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-10T16:19:24Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "af5ba9dee7353fa2b41f24b3366aab4210d28198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfd8c78_fb8a9d28",
+        "filename": "src/extensions/externalize-string-extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-10T16:19:24Z",
+      "side": 1,
+      "message": "Should this also check that if encoding is ONE_BYTE, then both inputs need to be one byte?",
+      "range": {
+        "startLine": 157,
+        "startChar": 40,
+        "endLine": 157,
+        "endChar": 57
+      },
       "revId": "af5ba9dee7353fa2b41f24b3366aab4210d28198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
