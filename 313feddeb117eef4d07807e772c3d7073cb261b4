@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bffc0791_74f3c5f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-10T19:01:50Z",
+      "side": 1,
+      "message": "Semantically lgtm, just some style comments.",
+      "revId": "313feddeb117eef4d07807e772c3d7073cb261b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51f5cc1_51f69efb",
+        "filename": "src/builtins/builtins-date.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-10T19:01:50Z",
+      "side": 1,
+      "message": "Here and below, these feel better as `std::optional\u003cdouble\u003e` instead of always initialized to 0. I think we can afford a few branches here. If you change these to `std::optional`, then when you use them below, you can use `value_or`.",
+      "revId": "313feddeb117eef4d07807e772c3d7073cb261b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad505ac4_c537f730",
+        "filename": "src/builtins/builtins-date.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-10T19:01:50Z",
+      "side": 1,
+      "message": "```suggestion\n    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, min,\n                                       Object::ToNumber(isolate, args.at(2)));\n```\n\nStyle nit: here and below.",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 554,
+        "endChar": 71
+      },
+      "revId": "313feddeb117eef4d07807e772c3d7073cb261b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec639cd5_f0c50c9c",
+        "filename": "src/builtins/builtins-date.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-10T19:01:50Z",
+      "side": 1,
+      "message": "Continuing the comment from above, with `std::optional` you can do `m.value_or(time_within_day / (60 * 1000)) % 60)`.",
+      "revId": "313feddeb117eef4d07807e772c3d7073cb261b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
