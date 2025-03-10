@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123a5444_95f625d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-10T11:48:59Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "cda4c560774eb3fd222257a6a1ba63a6637ff16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a3dfec_65668491",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-10T11:48:59Z",
+      "side": 1,
+      "message": "nit: Could you also add an early return here for memory64.",
+      "revId": "cda4c560774eb3fd222257a6a1ba63a6637ff16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb946584_45b20f2a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-10T11:48:59Z",
+      "side": 1,
+      "message": "Could you add `CHECK`s here that the memory is not shared and not memory64?",
+      "fixSuggestions": [
+        {
+          "fixId": "991acc93_f2431ef1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/wasm/wasm-objects.cc",
+              "range": {
+                "startLine": 1253,
+                "startChar": 0,
+                "endLine": 1253,
+                "endChar": 0
+              },
+              "replacement": "  CHECK(!memory-\u003earray_buffer()-\u003eis_shared());\n  CHECK(!memory-\u003eis_memory64());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cda4c560774eb3fd222257a6a1ba63a6637ff16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
