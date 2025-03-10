@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82492abc_efd987b5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-10T12:11:17Z",
+      "side": 1,
+      "message": "You mean whether we always invoke `MarkTransitiveClosureLinear`? In this case the answer should be no. We only enter this method if `MarkTransitiveClosureUntilFixpoint` and in the final single-threaded phase needs too many iterations.",
+      "parentUuid": "f63310de_876f6bc7",
+      "range": {
+        "startLine": 2371,
+        "startChar": 28,
+        "endLine": 2371,
+        "endChar": 55
+      },
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3ad6952_4f5b7c2c",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 17
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-10T11:57:39Z",
       "side": 1,
       "message": "nit: I would just call it `EphemeronResult`",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 37
+      },
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb32fcc_05d3f6af",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-10T12:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ad6952_4f5b7c2c",
       "range": {
         "startLine": 77,
         "startChar": 13,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37853cf0_fb075f64",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-10T12:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e40d76fd_f6401a63",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 9
+      },
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a8917ee_fa70f0f4",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c2402b_af730b06",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-10T12:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8917ee_fa70f0f4",
+      "range": {
+        "startLine": 264,
+        "startChar": 7,
+        "endLine": 264,
+        "endChar": 23
+      },
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad8f828d_70d706f7",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-03-10T11:57:39Z",
       "side": 1,
       "message": "Can you move the ephemeron methods here?",
+      "range": {
+        "startLine": 282,
+        "startChar": 7,
+        "endLine": 282,
+        "endChar": 24
+      },
+      "revId": "b9d1884c6c2f2ea354df82283464f1338d38d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d1420e7_9c033e8b",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-10T12:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad8f828d_70d706f7",
       "range": {
         "startLine": 282,
         "startChar": 7,
