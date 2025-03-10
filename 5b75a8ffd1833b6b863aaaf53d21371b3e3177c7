@@ -16,6 +16,86 @@
       "message": "ptal",
       "revId": "5b75a8ffd1833b6b863aaaf53d21371b3e3177c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909e049b_2e599b0a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4862,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-10T10:06:05Z",
+      "side": 1,
+      "message": "So, the marking verifier for minor MS uses the full CSS visitor.  \nI guess it\u0027s OK, if it works, but let\u0027s document it somewhere.",
+      "revId": "5b75a8ffd1833b6b863aaaf53d21371b3e3177c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6ffa6a_a9adb905",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-10T10:06:05Z",
+      "side": 1,
+      "message": "I suppose this is required because of `::heap::base::StackVisitor`.  \nAs only a pointer is used in this header file, it could be forward declared to avoid the `#include` here.",
+      "revId": "5b75a8ffd1833b6b863aaaf53d21371b3e3177c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5331816d_af14b28f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-10T10:06:05Z",
+      "side": 1,
+      "message": "```suggestion\n      RootVisitor* root_visitor,\n```",
+      "range": {
+        "startLine": 1003,
+        "startChar": 19,
+        "endLine": 1003,
+        "endChar": 32
+      },
+      "revId": "5b75a8ffd1833b6b863aaaf53d21371b3e3177c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55ba972_3364b830",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-10T10:06:05Z",
+      "side": 1,
+      "message": "```suggestion\n      ::heap::base::StackVisitor* stack_visitor,\n```",
+      "range": {
+        "startLine": 1006,
+        "startChar": 34,
+        "endLine": 1006,
+        "endChar": 35
+      },
+      "revId": "5b75a8ffd1833b6b863aaaf53d21371b3e3177c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
