@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "bf668174563a65b55b94e9723d02e10a4be8da6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7fb6a6_78222d9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-10T15:11:35Z",
+      "side": 1,
+      "message": "LGTM but the shared flag seems to cause an issue.",
+      "revId": "bf668174563a65b55b94e9723d02e10a4be8da6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
