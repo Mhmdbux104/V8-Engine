@@ -50,6 +50,24 @@
       "message": "In this code snippet, we planed to swap the `ISX` and `general` builtins, but for some test, like: `out/opt.release/cctest test-serialize/BreakPointAccessorContextSnapshot --random-seed\u003d2040113048 --nohard-abort --testing-d8-test-runner --turbo-stress-instruction-scheduling`:\n1. it first create an isolate at [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-serialize.cc;l\u003d6499?q\u003dBreakPointAccessorContextSnapshot).\n2. then it will use this isolate to create a snapshot blob at [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-serialize.cc;l\u003d6520?q\u003dBreakPointAccessorContextSnapshot).\n3. then it use this blob to create another isolate again at [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-serialize.cc;l\u003d6529?q\u003dBreakPointAccessorContextSnapshot).\n\nTherefore, at step 3, it will swap the `ISX` and `general` builtin again, to avoid this swap, I have to use `previous_kind` variable, but I understand it\u0027s not an elegant solution, is there any suggestions for this?\n\nDue to change of builtin object\u0027s id, there are still some `serialization` cctest failed, I guess we could store two hashes in this embeded blob:\n1. One store the hash for `..., Builtin::A, Builtin::A_ISX, ...`.\n2. Another one store the hash for `..., Builtin::A_ISX, Builtin::A_ISX,...`\n\nWith this approach, I gusees we could just set the `ISX` for general builtin without the additional logic to handle the order when we calculating hash, and pass the failed tests, WDYT?",
       "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd1138c_cdfc9153",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-10T18:58:17Z",
+      "side": 1,
+      "message": "What if we track whether we switched builtins to the ISX state? Then the read-only serializer could switch it back to default state and then hash computation function could unswap only when necessary.\n\nIt gets more complicated but still feels easier than trying to compute two hases. WDYT?",
+      "parentUuid": "58d5053c_143f1bec",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
