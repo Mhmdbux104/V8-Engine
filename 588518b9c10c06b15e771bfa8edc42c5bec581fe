@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5bec7b_a3e3f869",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-10T17:38:09Z",
+      "side": 1,
+      "message": "nit:\n```suggestion\nBug: 42202153\n```\nThe bug ID has changed after the migration to buganizer.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "588518b9c10c06b15e771bfa8edc42c5bec581fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "39a9ba8a_ca90601b",
