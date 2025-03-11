@@ -69,6 +69,24 @@
       "message": "Hi Alex, several related cases failed in CI. Perhaps need some check.",
       "revId": "bca6999c4a81f5163cab2f3e97b771d2b8519e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e822c90_19c72176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2025-03-11T08:24:43Z",
+      "side": 1,
+      "message": "Yes, I\u0027m working exactly on that and I\u0027ve already fixed all of them but got single new failure. BTW, guys, any idea about why we have VisitOptimizedWord32Compare()? it seems it does nothing different from original VisitFullWord32Compare() but only generates some additional debug code that only checks if we can do 32-bit compare without Sll.",
+      "parentUuid": "5c3e0161_ee5a19ef",
+      "revId": "bca6999c4a81f5163cab2f3e97b771d2b8519e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
