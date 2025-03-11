@@ -243,6 +243,8 @@ class MarkCompactCollector final {
   void MarkObjectsFromClientHeaps();
   void MarkObjectsFromClientHeap(Isolate* client);
 
+  void PinPreciseRootsIfNeeded();
+
   // Updates pointers to shared objects from client heaps.
   void UpdatePointersInClientHeaps();
   void UpdatePointersInClientHeap(Isolate* client);
@@ -390,8 +392,8 @@ class MarkCompactCollector final {
   size_t PostProcessAbortedEvacuationCandidates();
   void ReportAbortedEvacuationCandidateDueToOOM(Address failed_start,
                                                 PageMetadata* page);
-  void ReportAbortedEvacuationCandidateDueToFlags(Address failed_start,
-                                                  PageMetadata* page);
+  void ReportAbortedEvacuationCandidateDueToFlags(PageMetadata* page);
+  void ReportAbortedEvacuationCandidateDueToPinning(MemoryChunk* chunk);
 
   static const int kEphemeronChunkSize = 8 * KB;
 
@@ -456,6 +458,8 @@ class MarkCompactCollector final {
       aborted_evacuation_candidates_due_to_oom_;
   std::vector<std::pair<Address, PageMetadata*>>
       aborted_evacuation_candidates_due_to_flags_;
+  std::vector<std::pair<Address, PageMetadata*>>
+      aborted_evacuation_candidates_due_to_pinning_;
   std::vector<LargePageMetadata*> promoted_large_pages_;
 
   MarkingState* const marking_state_;
@@ -482,6 +486,7 @@ class MarkCompactCollector final {
   friend class Evacuator;
   friend class RecordMigratedSlotVisitor;
   friend class RootMarkingVisitor;
+  friend class PrecisePagePinningVisitor;
 };
 
 }  // namespace internal
