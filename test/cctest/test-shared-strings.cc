@@ -871,6 +871,7 @@ UNINITIALIZED_TEST(PromotionScavenge) {
   v8_flags.stress_concurrent_allocation = false;  // For SealCurrentObjects.
   v8_flags.shared_string_table = true;
   v8_flags.scavenger_precise_pinning_objects = false;
+  v8_flags.precise_pinning_objects = false;
   i::FlagList::EnforceFlagImplications();
 
   MultiClientIsolateTest test;
@@ -918,6 +919,7 @@ UNINITIALIZED_TEST(PromotionScavengeOldToShared) {
 
   v8_flags.shared_string_table = true;
   v8_flags.scavenger_precise_pinning_objects = false;
+  v8_flags.precise_pinning_objects = false;
   i::FlagList::EnforceFlagImplications();
 
   MultiClientIsolateTest test;
