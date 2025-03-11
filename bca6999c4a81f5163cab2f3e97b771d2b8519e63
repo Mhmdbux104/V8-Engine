@@ -87,6 +87,23 @@
       "parentUuid": "5c3e0161_ee5a19ef",
       "revId": "bca6999c4a81f5163cab2f3e97b771d2b8519e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8450c282_4f517ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2025-03-11T08:40:25Z",
+      "side": 1,
+      "message": "And one more question: why can\u0027t I select Try Jobs for CQ Dry Run? Currently it allows me to run only x64/arm64 bots",
+      "revId": "bca6999c4a81f5163cab2f3e97b771d2b8519e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
