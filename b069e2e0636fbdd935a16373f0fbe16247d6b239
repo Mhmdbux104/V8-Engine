@@ -63,6 +63,30 @@
       },
       "revId": "b069e2e0636fbdd935a16373f0fbe16247d6b239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f688e28e_e52adac1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-11T07:00:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dafb1c06_da7cff9d",
+      "range": {
+        "startLine": 2225,
+        "startChar": 31,
+        "endLine": 2225,
+        "endChar": 35
+      },
+      "revId": "b069e2e0636fbdd935a16373f0fbe16247d6b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
