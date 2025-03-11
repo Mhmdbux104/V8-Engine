@@ -23,6 +23,9 @@
 #include "test/fuzzer/fuzzer-support.h"
 #include "test/fuzzer/wasm/fuzzer-common.h"
 
+#ifdef V8_ENABLE_DRUMBRAKE
+#include "test/fuzzer/wasm/interpreter/interpreter-fuzzer-common.h"
+#endif  // V8_ENABLE_DRUMBRAKE
 // This fuzzer fuzzes initializer expressions used e.g. in globals.
 // The fuzzer creates a set of globals with initializer expressions and a set of
 // functions containing the same body as these initializer expressions.
@@ -201,6 +204,10 @@ void CheckEquivalent(const WasmValue& init_lhs, const WasmValue& init_rhs,
 }
 
 void FuzzIt(base::Vector<const uint8_t> data) {
+#ifdef V8_ENABLE_DRUMBRAKE
+  i::wasm::fuzzing::InitializeDrumbrakeForFuzzing();
+#endif  // V8_ENABLE_DRUMBRAKE
+
   v8_fuzzer::FuzzerSupport* support = v8_fuzzer::FuzzerSupport::Get();
   v8::Isolate* isolate = support->GetIsolate();
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
@@ -212,10 +219,12 @@ void FuzzIt(base::Vector<const uint8_t> data) {
   v8::HandleScope handle_scope(isolate);
   v8::Context::Scope context_scope(support->GetContext());
 
+#ifndef V8_ENABLE_DRUMBRAKE
   // Disable the optimizing compiler. The init expressions can be huge and might
   // produce long compilation times. The function is only used as a reference
   // and only run once, so use liftoff only as it allows much faster fuzzing.
   v8_flags.liftoff_only = true;
+#endif  // !V8_ENABLE_DRUMBRAKE
 
   // We explicitly enable staged WebAssembly features here to increase fuzzer
   // coverage. For libfuzzer fuzzers it is not possible that the fuzzer enables
