@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3716b0_a1b127b4",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7177,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-11T15:26:01Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "f4e9565e_591ef0c5",
+      "range": {
+        "startLine": 7177,
+        "startChar": 32,
+        "endLine": 7177,
+        "endChar": 63
+      },
+      "revId": "bd02ca8658bf3f0ffa7868b5e4f2315da000a0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc91d943_3fa48a95",
@@ -82,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "759fbc1f_09d1fbf1",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10232,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-11T15:26:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dc91d943_3fa48a95",
+      "range": {
+        "startLine": 10232,
+        "startChar": 35,
+        "endLine": 10232,
+        "endChar": 74
+      },
+      "revId": "bd02ca8658bf3f0ffa7868b5e4f2315da000a0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2875f68a_4c65be85",
@@ -95,6 +143,30 @@
       "writtenOn": "2025-03-11T13:58:19Z",
       "side": 1,
       "message": "And here.",
+      "range": {
+        "startLine": 10354,
+        "startChar": 35,
+        "endLine": 10354,
+        "endChar": 66
+      },
+      "revId": "bd02ca8658bf3f0ffa7868b5e4f2315da000a0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926b6004_ce53a990",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10354,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-11T15:26:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2875f68a_4c65be85",
       "range": {
         "startLine": 10354,
         "startChar": 35,
