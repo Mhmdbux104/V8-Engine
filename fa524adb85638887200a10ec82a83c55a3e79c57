@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ee5e03_e06978d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3397972
+      },
+      "writtenOn": "2025-03-11T11:17:43Z",
+      "side": 1,
+      "message": "Yeah, this is not fixing all the stack size issue. This is only a first step to fix the assertions like\n- https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d1564;drc\u003dc172ffc5bf54e704558103973e1d5cb7aec491cb \n- https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-internal.cc;l\u003d441;drc\u003de545a8f004954285b64f97996b3e8217dfc6c33f.",
+      "parentUuid": "ff827a34_156fc980",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bfa348e9_a8f1b2b2",
@@ -106,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc8468ed_69e604cb",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4150,
+      "author": {
+        "id": 3397972
+      },
+      "writtenOn": "2025-03-11T11:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "097e15d4_483f32d7",
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b282c207_cb8f97ef",
@@ -129,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a00cbd8_1953b949",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 17259,
+      "author": {
+        "id": 3397972
+      },
+      "writtenOn": "2025-03-11T11:17:43Z",
+      "side": 1,
+      "message": "I tested that removing this part can also reproduce the issue. Updated!",
+      "parentUuid": "b282c207_cb8f97ef",
+      "range": {
+        "startLine": 17258,
+        "startChar": 6,
+        "endLine": 17259,
+        "endChar": 36
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d87af87c_b3db117a",
@@ -142,6 +208,30 @@
       "writtenOn": "2025-03-07T17:59:10Z",
       "side": 1,
       "message": "What does that mean?",
+      "range": {
+        "startLine": 17284,
+        "startChar": 27,
+        "endLine": 17284,
+        "endChar": 65
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc54a919_00873467",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 17284,
+      "author": {
+        "id": 3397972
+      },
+      "writtenOn": "2025-03-11T11:17:43Z",
+      "side": 1,
+      "message": "Comment updated. This is intended to reserve space for ASAN and native usages.",
+      "parentUuid": "d87af87c_b3db117a",
       "range": {
         "startLine": 17284,
         "startChar": 27,
