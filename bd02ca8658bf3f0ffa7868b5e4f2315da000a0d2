@@ -16,6 +16,93 @@
       "message": "ptal",
       "revId": "bd02ca8658bf3f0ffa7868b5e4f2315da000a0d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e9565e_591ef0c5",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7177,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-11T13:58:19Z",
+      "side": 1,
+      "message": "Can we really allocate? Can you add a test for it?",
+      "range": {
+        "startLine": 7177,
+        "startChar": 32,
+        "endLine": 7177,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9086b5ca_94d89771",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 7177,
+                "startChar": 0,
+                "endLine": 7179,
+                "endChar": 0
+              },
+              "replacement": "      OpProperties::LazyDeopt() | OpProperties::DeferredCall() |\n      OpProperties::NotIdempotent();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd02ca8658bf3f0ffa7868b5e4f2315da000a0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc91d943_3fa48a95",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10232,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-11T13:58:19Z",
+      "side": 1,
+      "message": "The same for here.",
+      "range": {
+        "startLine": 10232,
+        "startChar": 35,
+        "endLine": 10232,
+        "endChar": 74
+      },
+      "revId": "bd02ca8658bf3f0ffa7868b5e4f2315da000a0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2875f68a_4c65be85",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10354,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-11T13:58:19Z",
+      "side": 1,
+      "message": "And here.",
+      "range": {
+        "startLine": 10354,
+        "startChar": 35,
+        "endLine": 10354,
+        "endChar": 66
+      },
+      "revId": "bd02ca8658bf3f0ffa7868b5e4f2315da000a0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
