@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19bb969c_d3f8762c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-11T17:00:33Z",
+      "side": 1,
+      "message": "please format the commit message (there is now a button for it...)",
+      "revId": "35f17e5ae8547d9271c8c08b0b2da3fe6ae27184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b382e4_c8f02882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-11T17:00:33Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "35f17e5ae8547d9271c8c08b0b2da3fe6ae27184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9743d9d3_20a54dd1",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-11T17:00:33Z",
+      "side": 1,
+      "message": "In CSA I would preferrably not rely on the optimizer to remove this. can you you avoid the add instruction if the value is 0.",
+      "revId": "35f17e5ae8547d9271c8c08b0b2da3fe6ae27184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa07988_e6ff7b8a",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-11T17:00:33Z",
+      "side": 1,
+      "message": "Can you rewrite this check by incorporating kObjectPointerOffset, such that it works on AIX too?\n\nPlease also add a dcheck that indeed `object - kObjectPointerOffset` is smaller than `1L \u003c\u003c (sizoef(encoded_word_)*8-kObjectPointerShift)`, and that `object - kObjectPointerOffset + kObjectPointerOffset \u003d\u003d object`, which are the properties that we need here.",
+      "revId": "35f17e5ae8547d9271c8c08b0b2da3fe6ae27184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
