@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be22925_975a76ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-11T17:48:16Z",
+      "side": 1,
+      "message": "+Michael for the comment fix in `src/libplatform`.",
+      "revId": "cd5338db32e101665d75d5f29a3886cfd6075f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "171174d2_1a09542f",
@@ -60,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec19e887_b0a0d344",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4160,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-11T17:48:16Z",
+      "side": 1,
+      "message": "No, it is an event. V8 does not know anything about caching; caching happens in the embedder. What we do is call registered callbacks on certain \"events\". One of them is \"we finished compiling a new chunk of code\" (we could also rename this to `kFinishedSomeCodeForCaching`). Chrome has registered a callback which sees this event and triggers caching.\nDoes that make sense?",
+      "parentUuid": "171174d2_1a09542f",
+      "range": {
+        "startLine": 4160,
+        "startChar": 6,
+        "endLine": 4160,
+        "endChar": 72
+      },
+      "revId": "cd5338db32e101665d75d5f29a3886cfd6075f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59f3e883_843e52da",
         "filename": "test/mjsunit/regress/wasm/regress-388934347.js",
         "patchSetId": 1
@@ -71,6 +112,24 @@
       "writtenOn": "2025-03-11T16:02:44Z",
       "side": 1,
       "message": "Should we use the explicit (and thus more stable and probably also faster) regression test from https://issues.chromium.org/u/1/issues/388934347#comment15?",
+      "revId": "cd5338db32e101665d75d5f29a3886cfd6075f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6739f53a_e7522442",
+        "filename": "test/mjsunit/regress/wasm/regress-388934347.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-11T17:48:16Z",
+      "side": 1,
+      "message": "Ah, yes, I think I\u0027ll add this additionally. Leaving this unresolved until I did so.",
+      "parentUuid": "59f3e883_843e52da",
       "revId": "cd5338db32e101665d75d5f29a3886cfd6075f0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
