@@ -114,8 +114,17 @@ class GrowableStacksReducer : public Next {
         register_return_values.push_back(return_values[i]);
         continue;
       }
-      __ Store(old_fp, return_values[i], StoreOp::Kind::RawAligned(),
-               MemoryRepresentation::FromMachineType(loc.GetType()),
+      MemoryRepresentation mem_rep =
+          MemoryRepresentation::FromMachineType(loc.GetType());
+      OpIndex val = return_values[i];
+      // Pointers are stored uncompressed on the stacks.
+      // Also, we shouldn't worry about tagging, because stack iterator
+      // relies on a function signature for finding pointers.
+      if (mem_rep == MemoryRepresentation::AnyTagged()) {
+        val = __ BitcastTaggedToWordPtr(return_values[i]);
+        mem_rep = MemoryRepresentation::UintPtr();
+      }
+      __ Store(old_fp, val, StoreOp::Kind::RawAligned(), mem_rep,
                compiler::kNoWriteBarrier,
                FrameSlotToFPOffset(loc.GetLocation()));
     }
