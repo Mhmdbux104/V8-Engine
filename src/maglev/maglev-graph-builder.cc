@@ -12907,7 +12907,7 @@ VirtualObject* MaglevGraphBuilder::CreateJSStringIterator(compiler::MapRef map,
 InlinedAllocation* MaglevGraphBuilder::ExtendOrReallocateCurrentAllocationBlock(
     AllocationType allocation_type, VirtualObject* vobject) {
   DCHECK_LE(vobject->size(), kMaxRegularHeapObjectSize);
-  if (!current_allocation_block_ ||
+  if (!current_allocation_block_ || v8_flags.maglev_allocation_folding == 0 ||
       current_allocation_block_->allocation_type() != allocation_type ||
       !v8_flags.inline_new || is_turbolev()) {
     current_allocation_block_ =
@@ -13021,14 +13021,17 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocationForDoubleFixedArray(
 ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
     VirtualObject* vobject, AllocationType allocation_type) {
   current_interpreter_frame_.add_object(vobject);
+  ValueNode* res;
   switch (vobject->type()) {
     case VirtualObject::kHeapNumber:
-      return BuildInlinedAllocationForHeapNumber(vobject, allocation_type);
+      res = BuildInlinedAllocationForHeapNumber(vobject, allocation_type);
+      break;
     case VirtualObject::kFixedDoubleArray:
-      return BuildInlinedAllocationForDoubleFixedArray(vobject,
-                                                       allocation_type);
+      res = BuildInlinedAllocationForDoubleFixedArray(vobject, allocation_type);
+      break;
     case VirtualObject::kConsString:
-      return BuildInlinedAllocationForConsString(vobject, allocation_type);
+      res = BuildInlinedAllocationForConsString(vobject, allocation_type);
+      break;
     case VirtualObject::kDefault: {
       SmallZoneVector<ValueNode*, 8> values(zone());
       vobject->ForEachInput([&](ValueNode*& node) {
@@ -13060,9 +13063,14 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
       if (is_loop_effect_tracking()) {
         loop_effects_->allocations.insert(allocation);
       }
-      return allocation;
+      res = allocation;
+      break;
     }
   }
+  if (v8_flags.maglev_allocation_folding < 2) {
+    ClearCurrentAllocationBlock();
+  }
+  return res;
 }
 
 ValueNode* MaglevGraphBuilder::BuildInlinedArgumentsElements(int start_index,
