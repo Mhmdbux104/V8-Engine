@@ -16,6 +16,23 @@
       "message": "PTAL, I\u0027ve enabled the flag in all fuzzer configs I know. Not sure this is actually necessary though.",
       "revId": "65194748191808df9d6a04796225301feb2d4a96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f753fdb6_ed2c3b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-11T11:15:11Z",
+      "side": 1,
+      "message": "1% is quite litte though... Unless you just want to get a feel for the number of bugs, I suggest to update this soon to 5-10%.\n\nUnless you believe this mode would lead to a large performance penalty.",
+      "revId": "65194748191808df9d6a04796225301feb2d4a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
