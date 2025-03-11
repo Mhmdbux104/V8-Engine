@@ -16,6 +16,23 @@
       "message": "Looks ready to be rereviewed, dry run passes now\n\n(I needed to update things)",
       "revId": "86ac4e1b0482afb187f2fafe2d3ba928c37c34d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72570c53_cc9bd590",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-11T11:46:04Z",
+      "side": 1,
+      "message": "stamp",
+      "revId": "86ac4e1b0482afb187f2fafe2d3ba928c37c34d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
