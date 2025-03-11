@@ -2187,6 +2187,11 @@ class GraphBuildingNodeProcessor {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(maglev::CreateArray* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
+  }
+
   maglev::ProcessResult Process(maglev::CreateArrayLiteral* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->lazy_deopt_info());
@@ -2603,6 +2608,11 @@ class GraphBuildingNodeProcessor {
                      Map(node->object_input()), node->old_length(), frame_state,
                      node->eager_deopt_info()->feedback_to_update()));
     return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::TransitionAndStoreArrayElement* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
   }
 
   maglev::ProcessResult Process(maglev::TransitionElementsKindOrCheckMap* node,
