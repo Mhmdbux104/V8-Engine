@@ -33,6 +33,91 @@
       "message": "stamp",
       "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3150823e_3ef373f1",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 7507,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2025-03-11T17:20:38Z",
+      "side": 1,
+      "message": "I think we should also add `v8_simple_wasm_interpreter_diff_fuzzer` here.",
+      "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbac02ef_d8d06c57",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 7841,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2025-03-11T17:20:38Z",
+      "side": 1,
+      "message": "nit: `fast` -\u003e `interpreter`?\n\nAnd, I think we can deduplicate it a bit further.\n```\n    v8_source_set(\"lib_wasm_interpreter_fuzzer_common\") {\n      sources \u003d [\n        \"test/fuzzer/wasm/interpreter/interpreter-fuzzer-common.cc\",\n        \"test/fuzzer/wasm/interpreter/interpreter-fuzzer-common.h\",\n      ]\n\n      deps \u003d [\n        \":wasm_fuzzer_common\",\n        \":v8_internal_headers\",\n      ]\n\n      configs \u003d [\n        \":external_config\",\n        \":internal_config_base\",\n      ]\n    }\n```",
+      "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beefeb18_615fd1c8",
+        "filename": "test/fuzzer/wasm/init-expr.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2025-03-11T17:20:38Z",
+      "side": 1,
+      "message": "We want to run upstream/downstream fuzzers at the same time, but this will make the upstream\u0027s `wasm_init_expr_fuzzer` to fuzz drumbrake in Edge. I think we should fork it for now, or define a new macro passed only for the drumbrake fuzzer, not for the upstream fuzzer.",
+      "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df51154d_e3732ce1",
+        "filename": "test/fuzzer/wasm/interpreter/OWNERS",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2025-03-11T17:20:38Z",
+      "side": 1,
+      "message": "I use `choongwoo.han@microsoft.com` for upstream.",
+      "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556d7778_73120191",
+        "filename": "test/fuzzer/wasm/interpreter/fast-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2025-03-11T17:20:38Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think we need this anymore because we\u0027re building these fuzzers only when drumbrake is enabled. It was added when this fuzzer was written very first time, and copy pasted.. (same for other files)",
+      "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -364,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "303867e7_280eca2d",
+        "filename": "test/fuzzer/wasm/interpreter/interpreter-diff.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2025-03-11T17:20:38Z",
+      "side": 1,
+      "message": "Yes correct. Liftoff is the reference, and it compares the result with Drumbrake.",
+      "parentUuid": "e5902544_9f642839",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "641be295d1bd70387168e84e976635e29bb59999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "518b29e7_b5bc5ea3",
