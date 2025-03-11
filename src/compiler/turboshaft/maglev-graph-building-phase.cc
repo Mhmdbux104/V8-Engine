@@ -2656,9 +2656,9 @@ class GraphBuildingNodeProcessor {
         node->eager_deopt_info()->feedback_to_update());
     RETURN_IF_UNREACHABLE();
 
-    SetMap(node,
-           __ NewArray(__ ChangeUint32ToUintPtr(length),
-                       NewArrayOp::Kind::kObject, node->allocation_type()));
+    SetMap(node, __ NewArray(__ ChangeUint32ToUintPtr(length),
+                             NewArrayOp::Kind::kHoleyObject,
+                             node->allocation_type()));
     return maglev::ProcessResult::kContinue;
   }
 

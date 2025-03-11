@@ -4403,10 +4403,15 @@ class TurboshaftAssemblerOpInterface
                             AllocationType allocation_type) {
     return ReduceIfReachableNewArray(length, kind, allocation_type);
   }
-  V<FixedDoubleArray> NewDoubleArray(V<WordPtr> length,
-                                     AllocationType allocation_type) {
+  V<FixedDoubleArray> NewPackedDoubleArray(V<WordPtr> length,
+                                           AllocationType allocation_type) {
     return V<FixedDoubleArray>::Cast(
-        NewArray(length, NewArrayOp::Kind::kDouble, allocation_type));
+        NewArray(length, NewArrayOp::Kind::kPackedDouble, allocation_type));
+  }
+  V<FixedDoubleArray> NewHoleyDoubleArray(V<WordPtr> length,
+                                          AllocationType allocation_type) {
+    return V<FixedDoubleArray>::Cast(
+        NewArray(length, NewArrayOp::Kind::kHoleyDouble, allocation_type));
   }
 
   V<Number> DoubleArrayMinMax(V<JSArray> array,
@@ -4648,17 +4653,20 @@ class TurboshaftAssemblerOpInterface
 
   void TransitionAndStoreArrayElement(
       V<JSArray> array, V<WordPtr> index, V<Any> value,
-      TransitionAndStoreArrayElementOp::Kind kind, MaybeHandle<Map> fast_map,
-      MaybeHandle<Map> double_map) {
-    ReduceIfReachableTransitionAndStoreArrayElement(array, index, value, kind,
-                                                    fast_map, double_map);
+      TransitionAndStoreArrayElementOp::Kind kind, MaybeHandle<Map> packed_map,
+      MaybeHandle<Map> holey_map, MaybeHandle<Map> packed_double_map,
+      MaybeHandle<Map> holey_double_map) {
+    ReduceIfReachableTransitionAndStoreArrayElement(
+        array, index, value, kind, packed_map, holey_map, packed_double_map,
+        holey_double_map);
   }
 
   void StoreSignedSmallElement(V<JSArray> array, V<WordPtr> index,
                                V<Word32> value) {
     TransitionAndStoreArrayElement(
         array, index, value,
-        TransitionAndStoreArrayElementOp::Kind::kSignedSmallElement, {}, {});
+        TransitionAndStoreArrayElementOp::Kind::kSignedSmallElement, {}, {}, {},
+        {});
   }
 
   V<Word32> CompareMaps(V<HeapObject> heap_object, OptionalV<Map> map,

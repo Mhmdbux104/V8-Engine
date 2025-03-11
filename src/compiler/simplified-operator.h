@@ -574,11 +574,12 @@ ElementsTransitionWithMultipleSources const&
 ElementsTransitionWithMultipleSourcesOf(const Operator* op)
     V8_WARN_UNUSED_RESULT;
 
-// Parameters for TransitionAndStoreElement, or
-// TransitionAndStoreNonNumberElement, or
-// TransitionAndStoreNumberElement.
-MapRef DoubleMapParameterOf(const Operator* op) V8_WARN_UNUSED_RESULT;
-MapRef FastMapParameterOf(const Operator* op) V8_WARN_UNUSED_RESULT;
+// Parameters for TransitionAndStoreElement, TransitionAndStoreNonNumberElement,
+// or TransitionAndStoreNumberElement
+MapRef PackedMapParameterOf(const Operator* op) V8_WARN_UNUSED_RESULT;
+MapRef HoleyMapParameterOf(const Operator* op) V8_WARN_UNUSED_RESULT;
+MapRef PackedDoubleMapParameterOf(const Operator* op) V8_WARN_UNUSED_RESULT;
+MapRef HoleyDoubleMapParameterOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
 // Parameters for TransitionAndStoreNonNumberElement.
 Type ValueTypeParameterOf(const Operator* op) V8_WARN_UNUSED_RESULT;
@@ -712,6 +713,28 @@ UnicodeEncoding UnicodeEncodingOf(const Operator*) V8_WARN_UNUSED_RESULT;
 AbortReason AbortReasonOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
 DeoptimizeReason DeoptimizeReasonOf(const Operator* op) V8_WARN_UNUSED_RESULT;
+
+class NewElementsParameters {
+ public:
+  NewElementsParameters(AllocationType allocation_type, bool holey)
+      : allocation_type_(allocation_type), holey_(holey) {}
+
+  AllocationType allocation_type() const { return allocation_type_; }
+  bool holey() const { return holey_; }
+
+ private:
+  AllocationType allocation_type_;
+  int holey_;
+};
+
+bool operator==(const NewElementsParameters&, const NewElementsParameters&);
+
+inline size_t hash_value(const NewElementsParameters&);
+
+std::ostream& operator<<(std::ostream&, const NewElementsParameters&);
+
+const NewElementsParameters& NewElementsParametersOf(const Operator*)
+    V8_WARN_UNUSED_RESULT;
 
 class NewArgumentsElementsParameters {
  public:
@@ -1114,8 +1137,8 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* ArgumentsLength();
   const Operator* RestLength(int formal_parameter_count);
 
-  const Operator* NewDoubleElements(AllocationType);
-  const Operator* NewSmiOrObjectElements(AllocationType);
+  const Operator* NewDoubleElements(AllocationType, bool holey);
+  const Operator* NewSmiOrObjectElements(AllocationType, bool holey);
 
   // new-arguments-elements arguments-length
   const Operator* NewArgumentsElements(CreateArgumentsType type,
@@ -1159,15 +1182,19 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* StoreElement(ElementAccess const&);
 
   // store-element [base + index], value, only with fast arrays.
-  const Operator* TransitionAndStoreElement(MapRef double_map, MapRef fast_map);
+  const Operator* TransitionAndStoreElement(MapRef packed_map, MapRef holey_map,
+                                            MapRef packed_double_map,
+                                            MapRef holey_double_map);
   // store-element [base + index], smi value, only with fast arrays.
   const Operator* StoreSignedSmallElement();
 
   // store-element [base + index], double value, only with fast arrays.
-  const Operator* TransitionAndStoreNumberElement(MapRef double_map);
+  const Operator* TransitionAndStoreNumberElement(MapRef packed_double_map,
+                                                  MapRef holey_double_map);
 
   // store-element [base + index], object value, only with fast arrays.
-  const Operator* TransitionAndStoreNonNumberElement(MapRef fast_map,
+  const Operator* TransitionAndStoreNonNumberElement(MapRef packed_map,
+                                                     MapRef holey_map,
                                                      Type value_type);
 
   // load-from-object [base + offset]

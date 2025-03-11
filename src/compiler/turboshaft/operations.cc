@@ -1405,10 +1405,14 @@ std::ostream& operator<<(
 
 std::ostream& operator<<(std::ostream& os, NewArrayOp::Kind kind) {
   switch (kind) {
-    case NewArrayOp::Kind::kDouble:
-      return os << "Double";
-    case NewArrayOp::Kind::kObject:
-      return os << "Object";
+    case NewArrayOp::Kind::kPackedDouble:
+      return os << "PackedDouble";
+    case NewArrayOp::Kind::kPackedObject:
+      return os << "PackedObject";
+    case NewArrayOp::Kind::kHoleyDouble:
+      return os << "HoleyDouble";
+    case NewArrayOp::Kind::kHoleyObject:
+      return os << "HoleyObject";
   }
 }
 

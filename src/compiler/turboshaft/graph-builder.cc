@@ -1675,13 +1675,20 @@ OpIndex GraphBuilder::Process(
     case IrOpcode::kNewConsString:
       return __ NewConsString(Map(node->InputAt(0)), Map(node->InputAt(1)),
                               Map(node->InputAt(2)));
-    case IrOpcode::kNewDoubleElements:
-      return __ NewArray(Map(node->InputAt(0)), NewArrayOp::Kind::kDouble,
-                         AllocationTypeOf(node->op()));
-    case IrOpcode::kNewSmiOrObjectElements:
-      return __ NewArray(Map(node->InputAt(0)), NewArrayOp::Kind::kObject,
-                         AllocationTypeOf(node->op()));
-
+    case IrOpcode::kNewDoubleElements: {
+      const auto& p = NewElementsParametersOf(node->op());
+      return __ NewArray(Map(node->InputAt(0)),
+                         p.holey() ? NewArrayOp::Kind::kHoleyDouble
+                                   : NewArrayOp::Kind::kPackedDouble,
+                         p.allocation_type());
+    }
+    case IrOpcode::kNewSmiOrObjectElements: {
+      const auto& p = NewElementsParametersOf(node->op());
+      return __ NewArray(Map(node->InputAt(0)),
+                         p.holey() ? NewArrayOp::Kind::kHoleyObject
+                                   : NewArrayOp::Kind::kPackedObject,
+                         p.allocation_type());
+    }
     case IrOpcode::kDoubleArrayMin:
       return __ DoubleArrayMinMax(Map(node->InputAt(0)),
                                   DoubleArrayMinMaxOp::Kind::kMin);
@@ -1928,14 +1935,17 @@ OpIndex GraphBuilder::Process(
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
           TransitionAndStoreArrayElementOp::Kind::kElement,
-          FastMapParameterOf(node->op()).object(),
-          DoubleMapParameterOf(node->op()).object());
+          PackedMapParameterOf(node->op()).object(),
+          HoleyMapParameterOf(node->op()).object(),
+          PackedDoubleMapParameterOf(node->op()).object(),
+          HoleyDoubleMapParameterOf(node->op()).object());
       return OpIndex::Invalid();
     case IrOpcode::kTransitionAndStoreNumberElement:
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
-          TransitionAndStoreArrayElementOp::Kind::kNumberElement, {},
-          DoubleMapParameterOf(node->op()).object());
+          TransitionAndStoreArrayElementOp::Kind::kNumberElement, {}, {},
+          PackedDoubleMapParameterOf(node->op()).object(),
+          HoleyDoubleMapParameterOf(node->op()).object());
       return OpIndex::Invalid();
     case IrOpcode::kTransitionAndStoreNonNumberElement: {
       auto kind =
@@ -1945,7 +1955,8 @@ OpIndex GraphBuilder::Process(
               : TransitionAndStoreArrayElementOp::Kind::kNonNumberElement;
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
-          kind, FastMapParameterOf(node->op()).object(), {});
+          kind, PackedMapParameterOf(node->op()).object(),
+          HoleyMapParameterOf(node->op()).object(), {}, {});
       return OpIndex::Invalid();
     }
     case IrOpcode::kStoreSignedSmallElement:
