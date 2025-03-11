@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8b5a57_11e8e3f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-11T10:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc78b14_37ba06df",
+      "revId": "9dd90d56ec00338753cc513a643e8f77f67cdd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73f8c2d0_a56838b4",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d26374_093df8a4",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-11T10:26:47Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "73f8c2d0_a56838b4",
+      "revId": "9dd90d56ec00338753cc513a643e8f77f67cdd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75900b00_d8569f6a",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-03-07T18:21:34Z",
       "side": 1,
       "message": "I wonder, wouldn\u0027t it be simpler to just call \n`Isolate::IterateRegistersAndStackOfSimulator(visitor)` here directly? Why does it have to go via the callback which is always going to be set?",
+      "revId": "9dd90d56ec00338753cc513a643e8f77f67cdd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d522a1cb_3e3d3aff",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-11T10:26:47Z",
+      "side": 1,
+      "message": "It would, if there weren\u0027t the restrictions in the DEPS files. It is not allowed to include `isolate.h` here.",
+      "parentUuid": "75900b00_d8569f6a",
       "revId": "9dd90d56ec00338753cc513a643e8f77f67cdd16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

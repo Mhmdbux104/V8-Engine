@@ -33,6 +33,24 @@
       "message": "Idea: it might be nicer to abstract this by asking Simulator to provide a set of segments to iterate:\n```\n  Segment simulator_stack_;\n  Segment simulator_registers_;\n```",
       "revId": "ab4ac3f2547165e1f2bd0691512cebfd2c6b9581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8c97e5_75cd2f25",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-11T10:26:47Z",
+      "side": 1,
+      "message": "As discussed in chat, even with segments there would still have to be a callback to the simulator that either provides the segments, or updates the limits of the ranges. The reason is that stack segment depends on the stack pointer at the time the GC gets triggered.\n\nI don\u0027t really see a clear benefit of using Segments as an abstraction instead of the StackVisitor in the interface of the callback, especially since two segments are needed, one for the stack and one for the registers. Therefore I think we should keep it the way it is.",
+      "parentUuid": "7cb882b6_ea4816ae",
+      "revId": "ab4ac3f2547165e1f2bd0691512cebfd2c6b9581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
