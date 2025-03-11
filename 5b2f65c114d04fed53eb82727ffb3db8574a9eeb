@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875c5c64_d19c90aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-11T09:19:58Z",
+      "side": 1,
+      "message": "PTALA, I believe the CL is now ready to review again.",
+      "revId": "5b2f65c114d04fed53eb82727ffb3db8574a9eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
