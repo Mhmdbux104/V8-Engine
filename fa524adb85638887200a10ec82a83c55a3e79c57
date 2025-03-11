@@ -197,6 +197,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2a15b10_4c29037e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 17259,
+      "author": {
+        "id": 3397972
+      },
+      "writtenOn": "2025-03-11T11:30:57Z",
+      "side": 1,
+      "message": "Correct: No, `gc()` in the catch block can not cover both assertions as in:\n\n- https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d1564;drc\u003dc172ffc5bf54e704558103973e1d5cb7aec491cb\n- https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-internal.cc;l\u003d441;drc\u003de545a8f004954285b64f97996b3e8217dfc6c33f.",
+      "parentUuid": "5a00cbd8_1953b949",
+      "range": {
+        "startLine": 17258,
+        "startChar": 6,
+        "endLine": 17259,
+        "endChar": 36
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d87af87c_b3db117a",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 12
