@@ -969,7 +969,8 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
           use_info.feedback());
     } else if (output_type.Is(Type::Unsigned32())) {
       op = machine()->ChangeFloat64ToUint32();
-    } else if (use_info.truncation().IsUsedAsWord32()) {
+    } else if (use_info.truncation().IsUsedAsWord32() ||
+               use_info.type_check() == TypeCheckKind::kAdditiveSafeInteger) {
       op = machine()->TruncateFloat64ToWord32();
     } else {
       return TypeError(node, output_rep, output_type,
@@ -989,7 +990,8 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
           use_info.feedback());
     } else if (output_type.Is(Type::Unsigned32())) {
       op = machine()->ChangeFloat64ToUint32();
-    } else if (use_info.truncation().IsUsedAsWord32()) {
+    } else if (use_info.truncation().IsUsedAsWord32() ||
+               use_info.type_check() == TypeCheckKind::kAdditiveSafeInteger) {
       op = machine()->TruncateFloat64ToWord32();
     } else {
       return TypeError(node, output_rep, output_type,
@@ -1014,10 +1016,7 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
     } else if (output_type.Is(Type::Unsigned32())) {
       op = simplified()->ChangeTaggedToUint32();
     } else if (use_info.truncation().IsUsedAsWord32()) {
-      if (use_info.type_check() == TypeCheckKind::kAdditiveSafeInteger) {
-        op = simplified()->CheckedTruncateTaggedToWord32(
-            CheckTaggedInputMode::kAdditiveSafeInteger, use_info.feedback());
-      } else if (output_type.Is(Type::NumberOrOddballOrHole())) {
+      if (output_type.Is(Type::NumberOrOddballOrHole())) {
         op = simplified()->TruncateTaggedToWord32();
       } else if (use_info.type_check() == TypeCheckKind::kNumber) {
         op = simplified()->CheckedTruncateTaggedToWord32(
@@ -1029,6 +1028,9 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
         return TypeError(node, output_rep, output_type,
                          MachineRepresentation::kWord32);
       }
+    } else if (use_info.type_check() == TypeCheckKind::kAdditiveSafeInteger) {
+      op = simplified()->CheckedTruncateTaggedToWord32(
+          CheckTaggedInputMode::kAdditiveSafeInteger, use_info.feedback());
     } else {
       return TypeError(node, output_rep, output_type,
                        MachineRepresentation::kWord32);
@@ -1070,6 +1072,7 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
          use_info.truncation().IsUsedAsWord32())) {
       op = machine()->TruncateInt64ToInt32();
     } else if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
+               use_info.type_check() == TypeCheckKind::kAdditiveSafeInteger ||
                use_info.type_check() == TypeCheckKind::kSigned32 ||
                use_info.type_check() == TypeCheckKind::kArrayIndex) {
       if (output_type.Is(cache_->kPositiveSafeInteger)) {
