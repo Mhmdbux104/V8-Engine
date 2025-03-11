@@ -16,6 +16,275 @@
       "message": "(Will stamp after Daniel had another look)",
       "revId": "641be295d1bd70387168e84e976635e29bb59999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "614cdfae_79cff3cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-11T10:44:29Z",
+      "side": 1,
+      "message": "LGTM again, some more optional nits and ideas for deduplication.",
+      "revId": "641be295d1bd70387168e84e976635e29bb59999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92fbd09d_9effc5d0",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 7841,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-11T10:44:29Z",
+      "side": 1,
+      "message": "This source set `wasm_fast_test_common` and `lib_wasm_fast_fuzzer_common` are always used together, couldn\u0027t they be merged?",
+      "range": {
+        "startLine": 7841,
+        "startChar": 19,
+        "endLine": 7841,
+        "endChar": 40
+      },
+      "revId": "641be295d1bd70387168e84e976635e29bb59999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f11747e_8703f724",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 7874,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-11T10:44:29Z",
+      "side": 1,
+      "message": "This is trivially true because it already is scoped in another `if (v8_enable_drumbrake) {`",
+      "range": {
+        "startLine": 7874,
+        "startChar": 6,
+        "endLine": 7874,
+        "endChar": 32
+      },
+      "revId": "641be295d1bd70387168e84e976635e29bb59999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400dfa26_8a758f20",
+        "filename": "test/fuzzer/wasm/interpreter/fast-interpreter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-11T10:44:29Z",
+      "side": 1,
+      "message": "optional nit (in all files): collapse into one namespace block",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "884da49f_40c20be1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzer/wasm/interpreter/fast-interpreter.cc",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "namespace v8::internal::wasm::fuzzing {\n"
+            },
+            {
+              "path": "test/fuzzer/wasm/interpreter/fast-interpreter.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace v8::internal::wasm::fuzzing\n"
+            }
+          ]
+        }
+      ],
+      "revId": "641be295d1bd70387168e84e976635e29bb59999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747fe3e1_ab7c1b56",
+        "filename": "test/fuzzer/wasm/interpreter/interpreter-code.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-11T10:44:29Z",
+      "side": 1,
+      "message": "optional nit: there is `f-\u003eEmit(kExprEnd);`",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c2308e16_44a1a1a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzer/wasm/interpreter/interpreter-code.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  f-\u003eEmit(kExprEnd);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "641be295d1bd70387168e84e976635e29bb59999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a3e6a4_dc811137",
+        "filename": "test/fuzzer/wasm/interpreter/interpreter-diff.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-11T10:44:29Z",
+      "side": 1,
+      "message": "Just to double check my understanding: The reference run here is still Liftoff and it\u0027s compared against DrumBrake (instead of Turbofan).",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "641be295d1bd70387168e84e976635e29bb59999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518b29e7_b5bc5ea3",
+        "filename": "test/fuzzer/wasm/interpreter/interpreter-init-expr.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-11T10:44:29Z",
+      "side": 1,
+      "message": "nit: Collapse namespace blocks into one.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0ce963cc_16b9d569",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzer/wasm/interpreter/interpreter-init-expr.cc",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "namespace v8::internal::wasm::fuzzing {\n"
+            },
+            {
+              "path": "test/fuzzer/wasm/interpreter/interpreter-init-expr.cc",
+              "range": {
+                "startLine": 386,
+                "startChar": 0,
+                "endLine": 390,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace v8::internal::wasm::fuzzing\n"
+            }
+          ]
+        }
+      ],
+      "revId": "641be295d1bd70387168e84e976635e29bb59999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a6dad9_3ae3a93e",
+        "filename": "test/fuzzer/wasm/interpreter/interpreter-init-expr.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-11T10:44:29Z",
+      "side": 1,
+      "message": "Except for this line, some shuffling around of initialization, and the missing `v8_flags.liftoff_only \u003d true`, this whole file is essentially a copy of `test/fuzzer/wasm/init-expr.cc`, right? Again, optional for our purposes, but you might have an easier time maintaining this in the future, if there was more code reuse/deduplication (or potentially just add some `#ifdef V8_DRUMBRAKE_ENABLED` to `init-expr.cc`).",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 52
+      },
+      "revId": "641be295d1bd70387168e84e976635e29bb59999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97feeb79_046a38c2",
+        "filename": "test/fuzzer/wasm/interpreter/wasm-fast-interpreter-module-runner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-11T10:44:29Z",
+      "side": 1,
+      "message": "Is this used anywhere else besides in `interpreter-fuzzer-common.{cc,h}`? If not, couldn\u0027t `wasm-fast-interpreter-module-runner.{cc,h}` be merged into them?",
+      "revId": "641be295d1bd70387168e84e976635e29bb59999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
