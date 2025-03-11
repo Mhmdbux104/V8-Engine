@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a300515_db236baa",
+        "filename": "src/builtins/builtins-date.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-11T23:16:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4e81f4a0_e5115c20",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 554,
+        "endChar": 71
+      },
+      "revId": "313feddeb117eef4d07807e772c3d7073cb261b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec639cd5_f0c50c9c",

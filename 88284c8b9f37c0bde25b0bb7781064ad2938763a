@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e100970_08e899e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-11T23:16:03Z",
+      "side": 1,
+      "message": "Thanks for updating the style. Other than the re-assignment thing, lgtm.",
+      "revId": "88284c8b9f37c0bde25b0bb7781064ad2938763a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1acc7938_b7763510",
+        "filename": "src/builtins/builtins-date.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-11T23:16:03Z",
+      "side": 1,
+      "message": "```suggestion\n    time_val \u003d MakeDate(day, MakeTime(h, m.value_or((time_within_day / (60 * 1000)) % 60), s.value_or((time_within_day / 1000) % 60), milli.value_or(time_within_day % 1000)));\n```\n\nHere and below, no need to re-assign to `m`, `s`, etc.",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 79
+      },
+      "revId": "88284c8b9f37c0bde25b0bb7781064ad2938763a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
