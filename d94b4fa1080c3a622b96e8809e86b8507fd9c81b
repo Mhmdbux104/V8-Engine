@@ -50,6 +50,24 @@
       "message": "IIUC, public `v8_library(\"v8\")` exposed these headers, right?",
       "revId": "d94b4fa1080c3a622b96e8809e86b8507fd9c81b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d494b63b_0056c4e6",
+        "filename": "BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-03-11T20:36:03Z",
+      "side": 1,
+      "message": "Indirectly yes. It\u0027s not sufficient in such cases.",
+      "parentUuid": "dedb4c30_37afe151",
+      "revId": "d94b4fa1080c3a622b96e8809e86b8507fd9c81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
