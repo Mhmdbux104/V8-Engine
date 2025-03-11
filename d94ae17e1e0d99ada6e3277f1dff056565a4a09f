@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "d94ae17e1e0d99ada6e3277f1dff056565a4a09f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3848737f_f3377f58",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2040,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-11T19:45:21Z",
+      "side": 1,
+      "message": "How is that different from `initial_old_space_size`?",
+      "range": {
+        "startLine": 2040,
+        "startChar": 12,
+        "endLine": 2040,
+        "endChar": 32
+      },
+      "revId": "d94ae17e1e0d99ada6e3277f1dff056565a4a09f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
