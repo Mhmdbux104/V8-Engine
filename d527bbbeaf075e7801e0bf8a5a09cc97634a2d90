@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3d8eb5_9a9231cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-03-11T17:50:36Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d527bbbeaf075e7801e0bf8a5a09cc97634a2d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b48ba1fa_74d5afb8",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-03-11T17:33:17Z",
       "side": 1,
       "message": "I added this just in case.",
+      "revId": "d527bbbeaf075e7801e0bf8a5a09cc97634a2d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5359e52_7a8cfdeb",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-03-11T17:50:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b48ba1fa_74d5afb8",
       "revId": "d527bbbeaf075e7801e0bf8a5a09cc97634a2d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
