@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5821e8ab_9676b89e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-11T06:19:10Z",
+      "side": 1,
+      "message": "Clemens, ptal at codegen/*",
+      "revId": "ea8e016c0bc8b77f78edc4eacbe45719e9f902d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
