@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1dd2d9_d0492727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-11T10:59:08Z",
+      "side": 1,
+      "message": "PTAL, I\u0027ve enabled the flag in all fuzzer configs I know. Not sure this is actually necessary though.",
+      "revId": "65194748191808df9d6a04796225301feb2d4a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
