@@ -509,6 +509,12 @@ DEFINE_EXPERIMENTAL_FEATURE(scavenger_precise_pinning_objects,
                             "won't move.")
 DEFINE_IMPLICATION(scavenger_precise_pinning_objects, separate_gc_phases)
 
+DEFINE_EXPERIMENTAL_FEATURE(precise_pinning_objects,
+                            "Objects reachable from handles during "
+                            "GC will be pinned and "
+                            "won't move.")
+DEFINE_IMPLICATION(precise_pinning_objects, scavenger_precise_pinning_objects)
+
 DEFINE_BOOL(scavenger_promote_quarantined_pages, true,
             "Quarantined pages in the intermediate generation will be promoted "
             "to old space")
