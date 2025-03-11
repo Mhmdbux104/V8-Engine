@@ -1098,6 +1098,7 @@
   F(MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING)      \
   F(MC_MARK_WEAK_CLOSURE_EPHEMERON_LINEAR)       \
   F(MC_MARK_VERIFY)                              \
+  F(MC_MARK_PIN_PAGES)                           \
   F(MC_SWEEP_CODE)                               \
   F(MC_SWEEP_CODE_LO)                            \
   F(MC_SWEEP_LO)                                 \
