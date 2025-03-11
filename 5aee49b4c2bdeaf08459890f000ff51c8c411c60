@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a432f9e1_fba2a5e5",
+        "filename": "src/compiler/turboshaft/growable-stacks-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-11T21:47:28Z",
+      "side": 1,
+      "message": "Let\u0027s be more precise, e.g. \"we don\u0027t need to mark the stack slot as a reference, because (...)\".",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 47
+      },
+      "revId": "5aee49b4c2bdeaf08459890f000ff51c8c411c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4825fa_3b6aa8a2",
+        "filename": "src/compiler/turboshaft/growable-stacks-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-11T21:47:28Z",
+      "side": 1,
+      "message": "nit: `StoreOffHeap` (and skip the store kind and write barrier).",
+      "range": {
+        "startLine": 127,
+        "startChar": 9,
+        "endLine": 127,
+        "endChar": 14
+      },
+      "revId": "5aee49b4c2bdeaf08459890f000ff51c8c411c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
