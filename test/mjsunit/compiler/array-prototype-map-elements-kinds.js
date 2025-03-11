@@ -3,11 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --turbofan --no-always-turbofan
-// Flags: --no-optimize-on-next-call-optimizes-to-maglev --no-turbolev
-
-// TODO(399393885): --no-optimize-on-next-call-optimizes-to-maglev and
-// --no-turbolev can be removed once the bug is fixed, since then Turbofan and
-// Maglev implementations will behave the same way.
 
 load('test/mjsunit/elements-kinds-helpers.js');
 
@@ -88,10 +83,9 @@ function resetTransitionFunctions() {
   const array2 = [1, 2, 3];
   const result2 = foo(array2);
 
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedSmiElements(result2));
-  assertTrue(HasHoleyDoubleElements(result2) || HasHoleySmiElements(result2));
+  // TODO(400366498): With better Smi checks we could keep the elements kind
+  // Smi.
+  assertTrue(HasPackedDoubleElements(result2) || HasPackedSmiElements(result2));
 
   assertOptimized(foo);
 })();
@@ -114,9 +108,8 @@ function resetTransitionFunctions() {
   const array2 = [1, 2, , 3];
   const result2 = foo(array2);
 
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasHoleySmiElements(result2));
+  // TODO(400366498): With better Smi checks we could keep the elements kind
+  // Smi.
   assertTrue(HasHoleyDoubleElements(result2) || HasHoleySmiElements(result2));
 
   assertOptimized(foo);
@@ -136,13 +129,8 @@ function resetTransitionFunctions() {
 
   const array2 = [1, 2, 3.3];
   const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedDoubleElements(result2));
-  assertTrue(HasHoleyDoubleElements(result2));
+  assertTrue(HasPackedDoubleElements(result2));
   assertOptimized(foo);
-
 })();
 
 (function testPackedDoubleElements2() {
@@ -159,12 +147,7 @@ function resetTransitionFunctions() {
 
   const array2 = [1, 2, 3];
   const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedDoubleElements(result2));
-  assertTrue(HasHoleyDoubleElements(result2));
-
+  assertTrue(HasPackedDoubleElements(result2));
   assertOptimized(foo);
 })();
 
@@ -218,12 +201,7 @@ function resetTransitionFunctions() {
 
   const array2 = [{a: 1}, {a: 2}, {a: 3}];
   const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
-  assertTrue(HasHoleyObjectElements(result2));
-
+  assertTrue(HasPackedObjectElements(result2));
   assertOptimized(foo);
 })();
 
@@ -241,12 +219,7 @@ function resetTransitionFunctions() {
 
   const array2 = [1, 2, 3];
   const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
-  assertTrue(HasHoleyObjectElements(result2));
-
+  assertTrue(HasPackedObjectElements(result2));
   assertOptimized(foo);
 })();
 
@@ -286,6 +259,216 @@ function resetTransitionFunctions() {
   assertOptimized(foo);
 })();
 
+
+(function testFromObjectToPackedSmi() {
+  function foo(a) {
+    return a.map(unwrapObject);
+  }
+  %PrepareFunctionForOptimization(foo);
+
+  const array = [{a: 1}, {a: 2}, {a: 3}];
+  const array2 = [{a: 1}, {a: 2}, {a: 3}];
+  const result = foo(array);
+  assertTrue(HasPackedSmiElements(result));
+
+  %OptimizeFunctionOnNextCall(foo);
+
+  const result2 = foo(array2);
+  assertTrue(HasPackedSmiElements(result2));
+  assertOptimized(foo);
+})();
+
+(function testFromObjectToHoleySmi() {
+  function foo(a) {
+    return a.map(unwrapObject);
+  }
+  %PrepareFunctionForOptimization(foo);
+
+  const array = [{a: 1}, {a: 2}, , {a: 3}];
+  const array2 = [{a: 1}, {a: 2}, , {a: 3}];
+  const result = foo(array);
+  assertTrue(HasHoleySmiElements(result));
+
+  %OptimizeFunctionOnNextCall(foo);
+
+  const result2 = foo(array2);
+  assertTrue(HasHoleySmiElements(result2));
+  assertOptimized(foo);
+})();
+
+(function testTransitionFromPackedSmiToDoubleWhileMapping() {
+  resetTransitionFunctions();
+
+  function foo(a) {
+    return a.map(transitionFromSmiToDouble);
+  }
+  %PrepareFunctionForOptimization(foo);
+
+  const array = [0, 0, 0];
+  const array2 = [0, 0, 0];
+  const result = foo(array);
+  assertTrue(HasPackedDoubleElements(result));
+
+  %OptimizeFunctionOnNextCall(foo);
+  resetTransitionFunctions();
+
+  const result2 = foo(array2);
+  assertTrue(HasPackedDoubleElements(result2));
+  assertOptimized(foo);
+})();
+
+(function testTransitionFromHoleySmiToDoubleWhileMapping() {
+  resetTransitionFunctions();
+
+  function foo(a) {
+    return a.map(transitionFromSmiToDouble);
+  }
+  %PrepareFunctionForOptimization(foo);
+
+  const array = [0, 0, , 0];
+  const array2 = [0, 0, , 0];
+  const result = foo(array);
+  assertTrue(HasHoleyDoubleElements(result));
+
+  %OptimizeFunctionOnNextCall(foo);
+  resetTransitionFunctions();
+
+  const result2 = foo(array2);
+  assertTrue(HasHoleyDoubleElements(result2));
+  assertOptimized(foo);
+})();
+
+(function testTransitionFromPackedSmiToObjectWhileMapping() {
+  resetTransitionFunctions();
+
+  function foo(a) {
+    return a.map(transitionFromSmiToObject);
+  }
+  %PrepareFunctionForOptimization(foo);
+
+  const array = [0, 0, 0];
+  const array2 = [0, 0, 0];
+  const result = foo(array);
+  assertTrue(HasPackedObjectElements(result));
+
+  %OptimizeFunctionOnNextCall(foo);
+  resetTransitionFunctions();
+
+  const result2 = foo(array2);
+  assertTrue(HasPackedObjectElements(result2));
+  assertOptimized(foo);
+})();
+
+(function testTransitionFromHoleySmiToObjectWhileMapping() {
+  resetTransitionFunctions();
+
+  function foo(a) {
+    return a.map(transitionFromSmiToObject);
+  }
+  %PrepareFunctionForOptimization(foo);
+
+  const array = [0, 0, , 0];
+  const array2 = [0, 0, , 0];
+  const result = foo(array);
+  assertTrue(HasHoleyObjectElements(result));
+
+  %OptimizeFunctionOnNextCall(foo);
+  resetTransitionFunctions();
+
+  const result2 = foo(array2);
+  assertTrue(HasHoleyObjectElements(result2));
+  assertOptimized(foo);
+})();
+
+(function testTransitionFromPackedSmiToDoubleToObjectWhileMapping() {
+  resetTransitionFunctions();
+
+  function foo(a) {
+    return a.map(transitionFromDoubleToObject);
+  }
+  %PrepareFunctionForOptimization(foo);
+
+  const array = [0, 0, 0];
+  const array2 = [0, 0, 0];
+  const result = foo(array);
+  assertTrue(HasPackedObjectElements(result));
+
+  %OptimizeFunctionOnNextCall(foo);
+  resetTransitionFunctions();
+
+  const result2 = foo(array2);
+  assertTrue(HasPackedObjectElements(result2));
+  assertOptimized(foo);
+})();
+
+(function testTransitionFromHoleySmiToDoubleToObjectWhileMapping() {
+  resetTransitionFunctions();
+
+  function foo(a) {
+    return a.map(transitionFromDoubleToObject);
+  }
+  %PrepareFunctionForOptimization(foo);
+
+  const array = [0, 0, , 0];
+  const array2 = [0, 0, , 0];
+  const result = foo(array);
+  assertTrue(HasHoleyObjectElements(result));
+
+  %OptimizeFunctionOnNextCall(foo);
+  resetTransitionFunctions();
+
+  const result2 = foo(array2);
+  assertTrue(HasHoleyObjectElements(result2));
+  assertOptimized(foo);
+})();
+
+(function testTransitionFromPackedSmiToObjectToDoubleWhileMapping() {
+  resetTransitionFunctions();
+
+  function foo(a) {
+    return a.map(transitionFromObjectToDouble);
+  }
+  %PrepareFunctionForOptimization(foo);
+
+  const array = [0, 0, 0];
+  const array2 = [0, 0, 0];
+  const result = foo(array);
+  assertTrue(HasPackedObjectElements(result));
+
+  %OptimizeFunctionOnNextCall(foo);
+  resetTransitionFunctions();
+
+  const result2 = foo(array2);
+  assertTrue(HasPackedObjectElements(result2));
+  assertOptimized(foo);
+})();
+
+(function testTransitionFromHoleySmiToObjectToDoubleWhileMapping() {
+  resetTransitionFunctions();
+
+  function foo(a) {
+    return a.map(transitionFromObjectToDouble);
+  }
+  %PrepareFunctionForOptimization(foo);
+
+  const array = [0, 0, , 0];
+  const array2 = [0, 0, , 0];
+  const result = foo(array);
+  assertTrue(HasHoleyObjectElements(result));
+
+  %OptimizeFunctionOnNextCall(foo);
+  resetTransitionFunctions();
+
+  const result2 = foo(array2);
+  assertTrue(HasHoleyObjectElements(result2));
+  assertOptimized(foo);
+})();
+
+
+// Dictionary elements tests need to be at the end, since they invalidate the
+// array constructor protector.
+// TODO(399393885): Also make Turbofan produce packed elements if that
+// protector is invalidated.
 (function testDictionaryElements1() {
   function foo(a) {
     return a.map(plusOne);
@@ -364,235 +547,6 @@ function resetTransitionFunctions() {
   assertTrue(HasHoleyObjectElements(result));
 
   %OptimizeFunctionOnNextCall(foo);
-
-  const result2 = foo(array2);
-  assertTrue(HasHoleyObjectElements(result2));
-  assertOptimized(foo);
-})();
-
-(function testFromObjectToPackedSmi() {
-  function foo(a) {
-    return a.map(unwrapObject);
-  }
-  %PrepareFunctionForOptimization(foo);
-
-  const array = [{a: 1}, {a: 2}, {a: 3}];
-  const array2 = [{a: 1}, {a: 2}, {a: 3}];
-  const result = foo(array);
-  assertTrue(HasPackedSmiElements(result));
-
-  %OptimizeFunctionOnNextCall(foo);
-
-  const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedSmiElements(result2));
-  assertTrue(HasHoleySmiElements(result2));
-
-  assertOptimized(foo);
-})();
-
-(function testFromObjectToHoleySmi() {
-  function foo(a) {
-    return a.map(unwrapObject);
-  }
-  %PrepareFunctionForOptimization(foo);
-
-  const array = [{a: 1}, {a: 2}, , {a: 3}];
-  const array2 = [{a: 1}, {a: 2}, , {a: 3}];
-  const result = foo(array);
-  assertTrue(HasHoleySmiElements(result));
-
-  %OptimizeFunctionOnNextCall(foo);
-
-  const result2 = foo(array2);
-  assertTrue(HasHoleySmiElements(result2));
-  assertOptimized(foo);
-})();
-
-(function testTransitionFromPackedSmiToDoubleWhileMapping() {
-  resetTransitionFunctions();
-
-  function foo(a) {
-    return a.map(transitionFromSmiToDouble);
-  }
-  %PrepareFunctionForOptimization(foo);
-
-  const array = [0, 0, 0];
-  const array2 = [0, 0, 0];
-  const result = foo(array);
-  assertTrue(HasPackedDoubleElements(result));
-
-  %OptimizeFunctionOnNextCall(foo);
-  resetTransitionFunctions();
-
-  const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedDoubleElements(result2));
-  assertTrue(HasHoleyDoubleElements(result2));
-
-  assertOptimized(foo);
-})();
-
-(function testTransitionFromHoleySmiToDoubleWhileMapping() {
-  resetTransitionFunctions();
-
-  function foo(a) {
-    return a.map(transitionFromSmiToDouble);
-  }
-  %PrepareFunctionForOptimization(foo);
-
-  const array = [0, 0, , 0];
-  const array2 = [0, 0, , 0];
-  const result = foo(array);
-  assertTrue(HasHoleyDoubleElements(result));
-
-  %OptimizeFunctionOnNextCall(foo);
-  resetTransitionFunctions();
-
-  const result2 = foo(array2);
-  assertTrue(HasHoleyDoubleElements(result2));
-  assertOptimized(foo);
-})();
-
-(function testTransitionFromPackedSmiToObjectWhileMapping() {
-  resetTransitionFunctions();
-
-  function foo(a) {
-    return a.map(transitionFromSmiToObject);
-  }
-  %PrepareFunctionForOptimization(foo);
-
-  const array = [0, 0, 0];
-  const array2 = [0, 0, 0];
-  const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
-
-  %OptimizeFunctionOnNextCall(foo);
-  resetTransitionFunctions();
-
-  const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
-  assertTrue(HasHoleyObjectElements(result2));
-
-  assertOptimized(foo);
-})();
-
-(function testTransitionFromHoleySmiToObjectWhileMapping() {
-  resetTransitionFunctions();
-
-  function foo(a) {
-    return a.map(transitionFromSmiToObject);
-  }
-  %PrepareFunctionForOptimization(foo);
-
-  const array = [0, 0, , 0];
-  const array2 = [0, 0, , 0];
-  const result = foo(array);
-  assertTrue(HasHoleyObjectElements(result));
-
-  %OptimizeFunctionOnNextCall(foo);
-  resetTransitionFunctions();
-
-  const result2 = foo(array2);
-  assertTrue(HasHoleyObjectElements(result2));
-  assertOptimized(foo);
-})();
-
-(function testTransitionFromPackedSmiToDoubleToObjectWhileMapping() {
-  resetTransitionFunctions();
-
-  function foo(a) {
-    return a.map(transitionFromDoubleToObject);
-  }
-  %PrepareFunctionForOptimization(foo);
-
-  const array = [0, 0, 0];
-  const array2 = [0, 0, 0];
-  const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
-
-  %OptimizeFunctionOnNextCall(foo);
-  resetTransitionFunctions();
-
-  const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
-  assertTrue(HasHoleyObjectElements(result2));
-
-  assertOptimized(foo);
-})();
-
-(function testTransitionFromHoleySmiToDoubleToObjectWhileMapping() {
-  resetTransitionFunctions();
-
-  function foo(a) {
-    return a.map(transitionFromDoubleToObject);
-  }
-  %PrepareFunctionForOptimization(foo);
-
-  const array = [0, 0, , 0];
-  const array2 = [0, 0, , 0];
-  const result = foo(array);
-  assertTrue(HasHoleyObjectElements(result));
-
-  %OptimizeFunctionOnNextCall(foo);
-  resetTransitionFunctions();
-
-  const result2 = foo(array2);
-  assertTrue(HasHoleyObjectElements(result2));
-  assertOptimized(foo);
-})();
-
-(function testTransitionFromPackedSmiToObjectToDoubleWhileMapping() {
-  resetTransitionFunctions();
-
-  function foo(a) {
-    return a.map(transitionFromObjectToDouble);
-  }
-  %PrepareFunctionForOptimization(foo);
-
-  const array = [0, 0, 0];
-  const array2 = [0, 0, 0];
-  const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
-
-  %OptimizeFunctionOnNextCall(foo);
-  resetTransitionFunctions();
-
-  const result2 = foo(array2);
-
-  // TODO(399393885): Make the optimized version use the same elements kind as
-  // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
-  assertTrue(HasHoleyObjectElements(result2));
-
-  assertOptimized(foo);
-})();
-
-(function testTransitionFromHoleySmiToObjectToDoubleWhileMapping() {
-  resetTransitionFunctions();
-
-  function foo(a) {
-    return a.map(transitionFromObjectToDouble);
-  }
-  %PrepareFunctionForOptimization(foo);
-
-  const array = [0, 0, , 0];
-  const array2 = [0, 0, , 0];
-  const result = foo(array);
-  assertTrue(HasHoleyObjectElements(result));
-
-  %OptimizeFunctionOnNextCall(foo);
-  resetTransitionFunctions();
 
   const result2 = foo(array2);
   assertTrue(HasHoleyObjectElements(result2));

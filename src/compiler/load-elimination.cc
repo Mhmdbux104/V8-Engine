@@ -955,8 +955,10 @@ Reduction LoadElimination::ReduceTransitionElementsKindOrCheckMap(Node* node) {
 
 Reduction LoadElimination::ReduceTransitionAndStoreElement(Node* node) {
   Node* const object = NodeProperties::GetValueInput(node, 0);
-  MapRef double_map(DoubleMapParameterOf(node->op()));
-  MapRef fast_map(FastMapParameterOf(node->op()));
+  MapRef packed_map(PackedMapParameterOf(node->op()));
+  MapRef holey_map(HoleyMapParameterOf(node->op()));
+  MapRef packed_double_map(PackedDoubleMapParameterOf(node->op()));
+  MapRef holey_double_map(HoleyDoubleMapParameterOf(node->op()));
   Node* const effect = NodeProperties::GetEffectInput(node);
   AbstractState const* state = node_states_.Get(effect);
   if (state == nullptr) return NoChange();
@@ -966,8 +968,10 @@ Reduction LoadElimination::ReduceTransitionAndStoreElement(Node* node) {
   // Additionally, we should kill all alias information.
   ZoneRefSet<Map> object_maps;
   if (state->LookupMaps(object, &object_maps)) {
-    object_maps.insert(double_map, zone());
-    object_maps.insert(fast_map, zone());
+    object_maps.insert(packed_map, zone());
+    object_maps.insert(holey_map, zone());
+    object_maps.insert(packed_double_map, zone());
+    object_maps.insert(holey_double_map, zone());
     state = state->KillMaps(object, zone());
     state = state->SetMaps(object, object_maps, zone());
   }

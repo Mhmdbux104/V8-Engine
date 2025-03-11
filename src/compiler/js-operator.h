@@ -567,14 +567,19 @@ CreateArgumentsType const& CreateArgumentsTypeOf(const Operator* op);
 // used as parameter by JSCreateArray operators.
 class CreateArrayParameters final {
  public:
-  CreateArrayParameters(size_t arity, OptionalAllocationSiteRef site)
-      : arity_(arity), site_(site) {}
+  CreateArrayParameters(size_t arity, bool force_holey_elements,
+                        OptionalAllocationSiteRef site)
+      : arity_(arity),
+        force_holey_elements_(force_holey_elements),
+        site_(site) {}
 
   size_t arity() const { return arity_; }
+  bool force_holey_elements() const { return force_holey_elements_; }
   OptionalAllocationSiteRef site() const { return site_; }
 
  private:
   size_t const arity_;
+  bool const force_holey_elements_;
   OptionalAllocationSiteRef const site_;
 
   friend bool operator==(CreateArrayParameters const&,
@@ -947,7 +952,8 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
 
   const Operator* Create();
   const Operator* CreateArguments(CreateArgumentsType type);
-  const Operator* CreateArray(size_t arity, OptionalAllocationSiteRef site);
+  const Operator* CreateArray(size_t arity, ElementsKind kind,
+                              OptionalAllocationSiteRef site);
   const Operator* CreateArrayIterator(IterationKind);
   const Operator* CreateAsyncFunctionObject(int register_count);
   const Operator* CreateCollectionIterator(CollectionKind, IterationKind);
