@@ -16,6 +16,23 @@
       "message": "PTALA, I believe the CL is now ready to review again.",
       "revId": "5b2f65c114d04fed53eb82727ffb3db8574a9eeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b69f42_0eac608f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-11T09:22:11Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5b2f65c114d04fed53eb82727ffb3db8574a9eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

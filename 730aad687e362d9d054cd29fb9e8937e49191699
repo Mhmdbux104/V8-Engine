@@ -16,6 +16,24 @@
       "message": "I don\u0027t think we really need this. We always have the single-threaded phase below and doing single-threaded marking doesn\u0027t give us anything. (All of this is non-production anyways)",
       "revId": "730aad687e362d9d054cd29fb9e8937e49191699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4628b2_39c8e650",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2546,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-11T09:22:11Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "2e2b6a42_5486be6f",
+      "revId": "730aad687e362d9d054cd29fb9e8937e49191699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
