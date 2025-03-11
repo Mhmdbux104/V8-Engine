@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "1b5582698c8843a04dbbe78af64a34a62cadedca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29879acc_11f0e8af",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2025-03-11T17:33:35Z",
+      "side": 1,
+      "message": "Hm should we add a comment here that this is the probability of transforming closures (and what that means)? Also ok to leave as is, no super strong opinions.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 28
+      },
+      "revId": "1b5582698c8843a04dbbe78af64a34a62cadedca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
