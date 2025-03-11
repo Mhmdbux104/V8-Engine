@@ -176,6 +176,7 @@ class ExceptionHandlerInfo;
   V(ConstructWithSpread)                            \
   V(ConvertReceiver)                                \
   V(ConvertHoleToUndefined)                         \
+  V(CreateArray)                                    \
   V(CreateArrayLiteral)                             \
   V(CreateShallowArrayLiteral)                      \
   V(CreateObjectLiteral)                            \
@@ -298,6 +299,7 @@ class ExceptionHandlerInfo;
   V(ToObject)                                       \
   V(ToString)                                       \
   V(TransitionElementsKind)                         \
+  V(TransitionAndStoreArrayElement)                 \
   V(NumberToString)                                 \
   V(UpdateJSArrayLength)                            \
   V(VirtualObject)                                  \
@@ -5294,6 +5296,42 @@ class TrustedConstant : public FixedInputValueNodeT<0, TrustedConstant> {
  private:
   const compiler::HeapObjectRef object_;
   const IndirectPointerTag tag_;
+};
+
+class CreateArray : public FixedInputValueNodeT<1, CreateArray> {
+  using Base = FixedInputValueNodeT<1, CreateArray>;
+
+ public:
+  explicit CreateArray(uint64_t bitfield, ElementsKind elements_kind)
+      : Base(bitfield), elements_kind_(elements_kind) {}
+
+  ElementsKind elements_kind() const { return elements_kind_; }
+
+  // FIXME: correct properties??
+  static constexpr OpProperties kProperties =
+      OpProperties::Call() | OpProperties::CanAllocate() |
+      OpProperties::CanThrow() | OpProperties::LazyDeopt() |
+      OpProperties::NotIdempotent();
+
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
+
+  int MaxCallStackArgs() const {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+  void SetValueLocationConstraints() {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  const ElementsKind elements_kind_;
 };
 
 class CreateArrayLiteral : public FixedInputValueNodeT<0, CreateArrayLiteral> {
@@ -10541,6 +10579,41 @@ class TransitionElementsKind
  private:
   ZoneVector<compiler::MapRef> transition_sources_;
   const compiler::MapRef transition_target_;
+};
+
+class TransitionAndStoreArrayElement
+    : public FixedInputValueNodeT<3, TransitionAndStoreArrayElement> {
+  using Base = FixedInputValueNodeT<3, TransitionAndStoreArrayElement>;
+
+ public:
+  explicit TransitionAndStoreArrayElement(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties =
+      OpProperties::AnySideEffects() | OpProperties::DeferredCall();
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kInt32,
+      ValueRepresentation::kTagged};
+
+  Input& array_input() { return input(0); }
+  Input& index_input() { return input(1); }
+  Input& value_input() { return input(2); }
+
+  int MaxCallStackArgs() const {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+  void SetValueLocationConstraints() {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
 };
 
 class TransitionElementsKindOrCheckMap
