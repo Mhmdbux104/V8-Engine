@@ -678,8 +678,13 @@ size_t MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
         // Revisit ephemerons with both key and value unreachable at end
         // of concurrent marking cycle.
         if (concrete_visitor()->marking_state()->IsUnmarked(value)) {
-          local_weak_objects_->next_ephemerons_local.Push(
-              Ephemeron{key, value});
+          if (V8_LIKELY(!key_to_values_)) {
+            local_weak_objects_->next_ephemerons_local.Push(
+                Ephemeron{key, value});
+          } else {
+            auto it = key_to_values_->try_emplace(key).first;
+            it->second.push_back(value);
+          }
         }
       }
     }
