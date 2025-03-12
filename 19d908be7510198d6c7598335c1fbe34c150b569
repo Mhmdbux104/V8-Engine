@@ -88,6 +88,24 @@
       "parentUuid": "ace4e405_106c1f91",
       "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea7b93b_b98bef72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-03-12T10:48:46Z",
+      "side": 1,
+      "message": "Yes, emulation via opensbi is working there ( on p550 and visionfive2). however it\u0027s much slower than breaking one misaligned access into many aligned smaller acceses in software.\nwhat happens when you do MA access on platform not supporting it in hardware?:\n1) SIGTRAP happens, then execution is passed to SBI to handle this\n2) SBI checks it\u0027s actually misaligned load, performs all necessary steps to emulate this and return execution back to userspace\n\nthis process is many hundreds of cpu clock ticks for every single misaligned access case.\nIn current approach ( breaking misaligned in userspace (v8) into multiple aligned steps)  - it\u0027s tens of cpu cycles.",
+      "parentUuid": "32bb8f87_abe4fba5",
+      "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
