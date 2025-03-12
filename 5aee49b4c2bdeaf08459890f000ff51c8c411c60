@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59054a38_3f717a58",
+        "filename": "src/compiler/turboshaft/growable-stacks-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-12T01:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a432f9e1_fba2a5e5",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 47
+      },
+      "revId": "5aee49b4c2bdeaf08459890f000ff51c8c411c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c4825fa_3b6aa8a2",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-11T21:47:28Z",
       "side": 1,
       "message": "nit: `StoreOffHeap` (and skip the store kind and write barrier).",
+      "range": {
+        "startLine": 127,
+        "startChar": 9,
+        "endLine": 127,
+        "endChar": 14
+      },
+      "revId": "5aee49b4c2bdeaf08459890f000ff51c8c411c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3584eea3_7140d3d7",
+        "filename": "src/compiler/turboshaft/growable-stacks-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-12T01:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c4825fa_3b6aa8a2",
       "range": {
         "startLine": 127,
         "startChar": 9,

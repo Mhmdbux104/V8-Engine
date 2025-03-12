@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8059ccfc_c31047ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-12T01:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f67daa_891e8a7f",
+      "revId": "a44a89b4842e418ee709f6e7965cd92c49221bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d18e806_662725fd",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-11T21:47:28Z",
       "side": 1,
       "message": "Actually the stack iterator does not really have a special case for return values.\nOn the caller side, it would end up looking like a spill slot and be scanned as part of the regular reference map mechanism.\nIn any case it cannot be the callee frame\u0027s responsibility since we are about to return from it!\nSo maybe say something like: \"because we are about to return from this frame, so it is the caller\u0027s responsibility to track the tagged return values using the signature\".",
+      "range": {
+        "startLine": 121,
+        "startChar": 57,
+        "endLine": 122,
+        "endChar": 39
+      },
+      "revId": "a44a89b4842e418ee709f6e7965cd92c49221bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e2493c_31303369",
+        "filename": "src/compiler/turboshaft/growable-stacks-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-12T01:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d18e806_662725fd",
       "range": {
         "startLine": 121,
         "startChar": 57,
