@@ -58,16 +58,14 @@ MemoryAllocator::MemoryAllocator(Isolate* isolate,
       data_page_allocator_(isolate->page_allocator()),
       code_page_allocator_(code_page_allocator),
       trusted_page_allocator_(trusted_page_allocator),
-      capacity_(RoundUp(capacity, PageMetadata::kPageSize)),
-      pool_(this) {
+      capacity_(RoundUp(capacity, PageMetadata::kPageSize)) {
   DCHECK_NOT_NULL(data_page_allocator_);
   DCHECK_NOT_NULL(code_page_allocator_);
   DCHECK_NOT_NULL(trusted_page_allocator_);
+  pool_ = isolate_->isolate_group()->page_pool();
 }
 
 void MemoryAllocator::TearDown() {
-  pool()->ReleasePooledChunks();
-
   // Check that spaces were torn down before MemoryAllocator.
   DCHECK_EQ(size_, 0u);
   // TODO(gc) this will be true again when we fix FreeMemory.
@@ -83,7 +81,7 @@ void MemoryAllocator::TearDown() {
   trusted_page_allocator_ = nullptr;
 }
 
-void MemoryAllocator::Pool::ReleasePooledChunks() {
+void MemoryAllocatorPool::ReleasePooledChunks() {
   std::vector<MutablePageMetadata*> copied_pooled;
   {
     base::MutexGuard guard(&mutex_);
@@ -95,13 +93,34 @@ void MemoryAllocator::Pool::ReleasePooledChunks() {
   }
 }
 
-size_t MemoryAllocator::Pool::NumberOfCommittedChunks() const {
+size_t MemoryAllocatorPool::NumberOfCommittedChunks() const {
   base::MutexGuard guard(&mutex_);
   return pooled_chunks_.size();
 }
 
-size_t MemoryAllocator::Pool::CommittedBufferedMemory() const {
+size_t MemoryAllocatorPool::CommittedBufferedMemory() const {
   return NumberOfCommittedChunks() * PageMetadata::kPageSize;
+}
+
+void MemoryAllocatorPool::Add(MutablePageMetadata* chunk) {
+  // This method is called only on the main thread and only during the
+  // atomic pause so a lock is not needed.
+  DCHECK_NOT_NULL(chunk);
+  DCHECK_EQ(chunk->size(), PageMetadata::kPageSize);
+  DCHECK(!chunk->Chunk()->IsLargePage());
+  DCHECK(!chunk->Chunk()->IsTrusted());
+  DCHECK_NE(chunk->Chunk()->executable(), EXECUTABLE);
+  chunk->ReleaseAllAllocatedMemory();
+  base::MutexGuard guard(&mutex_);
+  pooled_chunks_.push_back(chunk);
+}
+
+MutablePageMetadata* MemoryAllocatorPool::TryGetPooled() {
+  base::MutexGuard guard(&mutex_);
+  if (pooled_chunks_.empty()) return nullptr;
+  MutablePageMetadata* chunk = pooled_chunks_.back();
+  pooled_chunks_.pop_back();
+  return chunk;
 }
 
 bool MemoryAllocator::CommitMemory(VirtualMemory* reservation,
@@ -544,8 +563,9 @@ MemoryAllocator::AllocateUninitializedPageFromPool(Space* space) {
   if (heap::ShouldZapGarbage()) {
     heap::ZapBlock(start, size, kZapValue);
   }
-
   size_ += size;
+  UpdateAllocatedSpaceLimits(start, start + size,
+                             Executability::NOT_EXECUTABLE);
   return MemoryChunkAllocationResult{
       chunk_metadata->Chunk(), chunk_metadata, size, area_start, area_end,
       std::move(reservation),

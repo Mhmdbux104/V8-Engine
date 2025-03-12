@@ -5,6 +5,7 @@
 // Flags: --sampling-heap-profiler-suppress-randomness
 // Flags: --no-stress-incremental-marking
 // Flags: --allow-natives-syntax
+// Flags: --max-semi-space-size=1
 
 (async function() {
   let {contextGroup, Protocol} = InspectorTest.start('Checks sampling heap profiler methods.');
