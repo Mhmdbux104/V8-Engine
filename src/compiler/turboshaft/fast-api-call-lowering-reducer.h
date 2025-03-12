@@ -29,6 +29,11 @@ class FastApiCallLoweringReducer : public Next {
       base::Vector<const OpIndex> arguments,
       const FastApiCallParameters* parameters,
       base::Vector<const RegisterRepresentation> out_reps) {
+    // Mark graph as having lowered fast API calls. This is currently required
+    // to skip emitting type assertions (--turboshaft-assert-types) because
+    // this is broken for calls that can throw.
+    __ data() -> set_graph_has_lowered_fast_api_calls();
+
     FastApiCallFunction c_function = parameters->c_function;
     const auto& c_signature = parameters->c_signature();
     const int c_arg_count = c_signature->ArgumentCount();
