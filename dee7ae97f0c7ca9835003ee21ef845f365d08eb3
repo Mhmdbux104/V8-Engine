@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29080d87_f728b5d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2025-03-12T11:41:40Z",
+      "side": 1,
+      "message": "benchmark:    score |  master_ |      % |\n    ----------------------------------------------\n           Richards:   4810.4 |   4677.3 |    2.8 |\n          DeltaBlue:   7064.3 |   6791.8 |    4.0 |\n             Crypto:   6131.0 S   6050.0 |    1.3 |\n           RayTrace:  11055.3 S  10756.7 S    2.8 |\n        EarleyBoyer:   7476.1 |   7554.3 |   -1.0 |\n             RegExp:   1060.6 |   1048.3 |    1.2 |\n              Splay:   3846.4 S   3656.3 S    5.2 |\n       SplayLatency:  10138.1 S   9480.4 S    6.9 |\n       NavierStokes:   7880.8 |   7933.6 |   -0.7 |\n              PdfJS:   4181.0 S   4170.1 |    0.3 |\n           Mandreel:   4642.9 |   4614.9 |    0.6 |\n    MandreelLatency:   4454.8 |   4451.8 |    0.0 |\n            Gameboy:   8484.7 S   8190.0 S    3.6 |\n           CodeLoad:   4820.6 |   4804.4 |    0.3 |\n              Box2D:   6888.6 S   6869.4 |    0.3 |\n               zlib:  11828.9 |  11773.4 |    0.5 |\n         Typescript:   5660.3 |   5637.6 |    0.4 |\n    ----------------------------------------------\n             Octane:   5756.0 S   5661.3 S    1.7 |",
+      "revId": "dee7ae97f0c7ca9835003ee21ef845f365d08eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
