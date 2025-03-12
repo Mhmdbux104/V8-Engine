@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bffb01b1_3c880e3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-03-12T22:01:38Z",
+      "side": 1,
+      "message": "Thnaks for reviewing Shu :) \n\ncbruni@, Friendly ping!",
+      "revId": "ecbb4cf9e6fd184007f3fe73875e81d91882ac86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
