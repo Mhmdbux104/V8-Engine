@@ -7,10 +7,12 @@ let {session, contextGroup, Protocol} = InspectorTest.start('Regression test for
 const url = 'test://foo.js';
 const lineNumber = 0;
 
+// Using a `var` in each script ensures that the script will survive a GC,
+// which may occur in case of --stress-incremental-marking or any other stress mode.
 const columnNumber1 = 1;
-contextGroup.addScript(`console.log("FIRST")`, lineNumber, columnNumber1, url);
+contextGroup.addScript(`var script1 = console.log("FIRST");`, lineNumber, columnNumber1, url);
 const columnNumber2 = 65;
-contextGroup.addScript(`console.log("SECOND")`, lineNumber, columnNumber2, url);
+contextGroup.addScript(`var script2 = console.log("SECOND");`, lineNumber, columnNumber2, url);
 
 InspectorTest.runAsyncTestSuite([
   async function testMultipleScriptsInSameLineWithSameURL() {

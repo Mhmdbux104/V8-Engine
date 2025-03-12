@@ -4,7 +4,7 @@ Running test: testMultipleScriptsInSameLineWithSameURL
 Setting breakpoint in first script
 [
     [0] : {
-        columnNumber : 1
+        columnNumber : 15
         lineNumber : 0
         scriptId : <scriptId>
     }
@@ -12,7 +12,7 @@ Setting breakpoint in first script
 Setting breakpoint in second script
 [
     [0] : {
-        columnNumber : 65
+        columnNumber : 79
         lineNumber : 0
         scriptId : <scriptId>
     }
