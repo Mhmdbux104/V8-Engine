@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "952c6467_65f5c472",
+        "filename": "src/compiler/turboshaft/growable-stacks-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-12T15:23:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6054c31_ed42f02d",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 23
+      },
+      "revId": "7673c1c23df53256e5025727773b4e18f143c430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ded4ee76_c7661c7c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebe2f6e_f8aca683",
+        "filename": "test/mjsunit/regress/wasm/regress-394091686.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-12T15:23:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ded4ee76_c7661c7c",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "7673c1c23df53256e5025727773b4e18f143c430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ace8469b_11768113",
@@ -77,6 +125,24 @@
       "writtenOn": "2025-03-12T14:54:34Z",
       "side": 1,
       "message": "I assume that this runs multiple times because the crash is flaky?\nWould it make the crash more reliable if we do something with the return value, or call the GC after returning from the segment?\nBTW I tried running this test locally but it does not crash (in fact the stack does not even grow).",
+      "revId": "7673c1c23df53256e5025727773b4e18f143c430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1155b4bf_a2f1c427",
+        "filename": "test/mjsunit/regress/wasm/regress-394091686.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-12T15:23:02Z",
+      "side": 1,
+      "message": "We don\u0027t need stacks to actually grow to reproduce it. With growable stacks we spill values even for regular wasm code. We don\u0027t need to use it in a special way, because fields of a funcref will be accessed in a wrapper code.\nTo reproduce it a funcref should be allocated on address not fitting in 32 bits, so when it will be loaded in wrapper it should be invalid address. Do you have any idea how to force allocator to allocate \"wider\" addresses?",
+      "parentUuid": "ace8469b_11768113",
       "revId": "7673c1c23df53256e5025727773b4e18f143c430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
