@@ -8958,8 +8958,12 @@ THREADED_TEST(StringWrite) {
   CHECK_EQ(0, buf[3]);
   CHECK_EQ(0, strcmp("def", buf + 4));
 
-  str->WriteOneByteV2(isolate, 0, 0, nullptr);
-  str->WriteV2(isolate, 0, 0, nullptr);
+  str->WriteOneByteV2(isolate, 0, 0, nullptr, String::WriteFlags::kNone,
+                      &processed_characters);
+  CHECK_EQ(0, processed_characters);
+  str->WriteV2(isolate, 0, 0, nullptr, String::WriteFlags::kNone,
+               &processed_characters);
+  CHECK_EQ(0, processed_characters);
   len = str->WriteUtf8V2(isolate, nullptr, 0);
   CHECK_EQ(0, len);
 

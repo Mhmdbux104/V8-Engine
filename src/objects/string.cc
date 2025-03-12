@@ -770,16 +770,18 @@ std::unique_ptr<char[]> String::ToCString(size_t* length_return) {
 // static
 template <typename SinkCharT>
 void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
-                         uint32_t length) {
+                         uint32_t length, size_t* processed_characters_return) {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(source));
   return WriteToFlat(source, sink, start, length,
-                     SharedStringAccessGuardIfNeeded::NotNeeded());
+                     SharedStringAccessGuardIfNeeded::NotNeeded(),
+                     processed_characters_return);
 }
 // static
 template <typename SinkCharT>
 void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
                          uint32_t length,
-                         const SharedStringAccessGuardIfNeeded& access_guard) {
+                         const SharedStringAccessGuardIfNeeded& access_guard,
+                         size_t* processed_characters_return) {
   DisallowGarbageCollection no_gc;
   if (length == 0) return;
   while (true) {
@@ -792,19 +794,31 @@ void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
             [&](Tagged<SeqOneByteString> str) {
               CopyChars(sink, str->GetChars(no_gc, access_guard) + start,
                         length);
+              if (processed_characters_return != nullptr) {
+                *processed_characters_return += length;
+              }
               return true;
             },
             [&](Tagged<SeqTwoByteString> str) {
               CopyChars(sink, str->GetChars(no_gc, access_guard) + start,
                         length);
+              if (processed_characters_return != nullptr) {
+                *processed_characters_return += length;
+              }
               return true;
             },
             [&](Tagged<ExternalOneByteString> str) {
               CopyChars(sink, str->GetChars() + start, length);
+              if (processed_characters_return != nullptr) {
+                *processed_characters_return += length;
+              }
               return true;
             },
             [&](Tagged<ExternalTwoByteString> str) {
               CopyChars(sink, str->GetChars() + start, length);
+              if (processed_characters_return != nullptr) {
+                *processed_characters_return += length;
+              }
               return true;
             },
             [&](Tagged<ConsString> cons_string) {
@@ -825,10 +839,14 @@ void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
                   DCHECK_LT(first_length, length);
                   DCHECK_LT(second_length, length);
 
-                  WriteToFlat(first, sink, start, first_length, access_guard);
+                  WriteToFlat(first, sink, start, first_length, access_guard,
+                              processed_characters_return);
                   if (start == 0 && cons_string->second() == first) {
                     DCHECK_LE(boundary * 2, length);
                     CopyChars(sink + boundary, sink, boundary);
+                    if (processed_characters_return != nullptr) {
+                      *processed_characters_return += boundary;
+                    }
                     return true;
                   }
                   sink += first_length;
@@ -854,14 +872,20 @@ void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
                   if (second_length == 1) {
                     sink[second_start] =
                         static_cast<SinkCharT>(second->Get(0, access_guard));
+                    if (processed_characters_return != nullptr) {
+                      *processed_characters_return += 1;
+                    }
                   } else if (IsSeqOneByteString(second)) {
                     CopyChars(sink + second_start,
                               Cast<SeqOneByteString>(second)->GetChars(
                                   no_gc, access_guard),
                               second_length);
+                    if (processed_characters_return != nullptr) {
+                      *processed_characters_return += second_length;
+                    }
                   } else {
                     WriteToFlat(second, sink + second_start, 0, second_length,
-                                access_guard);
+                                access_guard, processed_characters_return);
                   }
                   length -= second_length;
                 }
@@ -2241,15 +2265,15 @@ const uint8_t* String::AddressOfCharacterAt(
 }
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
-    Tagged<String>, uint16_t*, uint32_t, uint32_t);
+    Tagged<String>, uint16_t*, uint32_t, uint32_t, size_t* = nullptr);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
-    Tagged<String>, uint8_t*, uint32_t, uint32_t);
+    Tagged<String>, uint8_t*, uint32_t, uint32_t, size_t* = nullptr);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
     Tagged<String>, uint16_t*, uint32_t, uint32_t to,
-    const SharedStringAccessGuardIfNeeded&);
+    const SharedStringAccessGuardIfNeeded&, size_t* = nullptr);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
     Tagged<String>, uint8_t*, uint32_t, uint32_t,
-    const SharedStringAccessGuardIfNeeded&);
+    const SharedStringAccessGuardIfNeeded&, size_t* = nullptr);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
     uint8_t*, Tagged<ConsString>, uint32_t, uint32_t,
     const SharedStringAccessGuardIfNeeded&, const DisallowGarbageCollection&);
