@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c76325_a672c727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-03-12T09:39:51Z",
+      "side": 1,
+      "message": "Please don\u0027t integrate this, it will kill performance for chips wuthotu hardware misaligned access ( e.g. visionfive2, p550) and will force some to maintain their own forks without this patch",
+      "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
