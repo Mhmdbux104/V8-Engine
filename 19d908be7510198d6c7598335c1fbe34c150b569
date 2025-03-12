@@ -16,6 +16,24 @@
       "message": "Please don\u0027t integrate this, it will kill performance for chips wuthotu hardware misaligned access ( e.g. visionfive2, p550) and will force some to maintain their own forks without this patch",
       "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f9f31f_4b9d7989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-12T10:16:17Z",
+      "side": 1,
+      "message": "Doesn\u0027t P550 use opensbi? Opensbi can help misaligned access in my knowledge .\nAnd v8 always don\u0027t enable unagligned accesss in \n```\nMachineOperatorBuilder::AlignmentRequirements\nInstructionSelector::AlignmentRequirements() {\n  return MachineOperatorBuilder::AlignmentRequirements::\n      FullUnalignedAccessSupport();\n}\n\n```",
+      "parentUuid": "f2c76325_a672c727",
+      "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
