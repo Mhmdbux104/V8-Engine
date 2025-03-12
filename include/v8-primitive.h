@@ -237,11 +237,15 @@ class V8_EXPORT String : public Name {
    * \param length The number of characters to copy from the string.
    * \param buffer The buffer into which the string will be copied.
    * \param flags Various flags that influence the behavior of this operation.
+   * \param processed_characters_return The number of processed characters from
+   * the buffer.
    */
   void WriteV2(Isolate* isolate, uint32_t offset, uint32_t length,
-               uint16_t* buffer, int flags = WriteFlags::kNone) const;
+               uint16_t* buffer, int flags = WriteFlags::kNone,
+               size_t* processed_characters_return = nullptr) const;
   void WriteOneByteV2(Isolate* isolate, uint32_t offset, uint32_t length,
-                      uint8_t* buffer, int flags = WriteFlags::kNone) const;
+                      uint8_t* buffer, int flags = WriteFlags::kNone,
+                      size_t* processed_characters_return = nullptr) const;
 
   /**
    * Encode the contents of the string as Utf8 into an external buffer.
