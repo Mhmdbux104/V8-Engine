@@ -145,6 +145,24 @@
       "parentUuid": "ace8469b_11768113",
       "revId": "7673c1c23df53256e5025727773b4e18f143c430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7507e0d4_363abcf1",
+        "filename": "test/mjsunit/regress/wasm/regress-394091686.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-12T15:50:32Z",
+      "side": 1,
+      "message": "I was able to reproduce it, I had to add `--wasm-wrapper-tiering-budget\u003d1` to use the compiled wrapper, let\u0027s add it in the flags above.\nI also had to add `--no-liftoff`, but you don\u0027t need to add it explicitly, it will already be added in some of the test variants.\nWith these two flags it does seem to reproduce very reliably with 10 iterations so I think we can keep it like this, I don\u0027t know how we could enforce a \u003e32 bit address on the first iteration.",
+      "parentUuid": "1155b4bf_a2f1c427",
+      "revId": "7673c1c23df53256e5025727773b4e18f143c430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898cea89_e3eb19b6",
+        "filename": "test/mjsunit/regress/wasm/regress-394091686.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-12T15:50:32Z",
+      "side": 1,
+      "message": "I think these two flags are still unused?",
+      "revId": "3078452baa4aad9eb9bf247be7613afe703ebd96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
