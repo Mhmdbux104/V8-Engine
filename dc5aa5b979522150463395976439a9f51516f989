@@ -94,6 +94,30 @@
       },
       "revId": "dc5aa5b979522150463395976439a9f51516f989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fdad2d3_b27b973f",
+        "filename": "src/execution/simulator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-12T16:37:43Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "6e9f1d86_5e51a3cd",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "dc5aa5b979522150463395976439a9f51516f989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

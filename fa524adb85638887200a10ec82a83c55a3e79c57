@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8f81bd56_36f5b543",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-12T16:37:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "03ee5e03_e06978d6",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bfa348e9_a8f1b2b2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -221,6 +245,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d5c6246_b6314039",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 17259,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-12T16:37:43Z",
+      "side": 1,
+      "message": "Generally, since you fixed one function (`IsOnCentralStack()`), it\u0027s sufficient to have one way to trigger that function in a regression test. If multiple things fail due to the same root cause, we don\u0027t necessarily need to have individual tests for all of them.\nIn this particular case, `gc()` should trigger the check in `Heap::CollectGarbage()`, right? That\u0027s enough.\nIf you insist on triggering the check in `Runtime_AllocateInYoungGeneration` as well (I don\u0027t think it\u0027s necessary), you can (1) reduce the max semi-space size, and (2) allocate exactly one semi-space size worth of objects also in the `catch` block. That should still be much faster than randomly creating lots of garbage on every recursion level.\n\nConsidering how many tests we have and how often we run them, fast tests are preferable (as long as they provide sufficient coverage).",
+      "parentUuid": "b2a15b10_4c29037e",
+      "range": {
+        "startLine": 17258,
+        "startChar": 6,
+        "endLine": 17259,
+        "endChar": 36
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d87af87c_b3db117a",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 12
@@ -256,6 +304,30 @@
       "side": 1,
       "message": "Comment updated. This is intended to reserve space for ASAN and native usages.",
       "parentUuid": "d87af87c_b3db117a",
+      "range": {
+        "startLine": 17284,
+        "startChar": 27,
+        "endLine": 17284,
+        "endChar": 65
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e32ced6_a03e2bee",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 17284,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-12T16:37:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bc54a919_00873467",
       "range": {
         "startLine": 17284,
         "startChar": 27,
