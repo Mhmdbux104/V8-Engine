@@ -4486,6 +4486,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
       return NodeType::kJSReceiver;
     case Opcode::kCreateArrayLiteral:
     case Opcode::kCreateShallowArrayLiteral:
+    case Opcode::kCreateArray:
       return NodeType::kJSArray;
     case Opcode::kToName:
       return NodeType::kName;
@@ -4518,6 +4519,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
 #undef GENERATE_CASE
       UNREACHABLE();
     case Opcode::kTransitionElementsKind:
+    case Opcode::kTransitionAndStoreArrayElement:
     // Unsorted value nodes. TODO(maglev): See which of these should return
     // something else than kUnknown.
     case Opcode::kIdentity:
@@ -8617,6 +8619,101 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayForEach(
     }
     return {};
   }
+  return TryReduceArrayIteratingBuiltin(
+      target, args, [](ValueNode*) { return nullptr; },
+      [](ValueNode*, ValueNode*, ValueNode*) { return nullptr; });
+}
+
+// FIXME: test all those no elements protector and stuff!
+// FIXME: we prob also need the array creation protector...
+
+MaybeReduceResult MaglevGraphBuilder::TryReduceArrayMap(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (!is_turbolev()) {
+    return {};
+  }
+
+  auto initial_callback = [this](ValueNode* length) {
+    return AddNewNode<CreateArray>({length}, AllocationType::kYoung);
+  };
+
+  compiler::NativeContextRef native_context = broker()->target_native_context();
+  compiler::MapRef holey_map =
+      native_context.GetInitialJSArrayMap(broker(), HOLEY_ELEMENTS);
+  compiler::MapRef holey_double_map =
+      native_context.GetInitialJSArrayMap(broker(), HOLEY_DOUBLE_ELEMENTS);
+
+  auto process_element_callback = [this, holey_map, holey_double_map](
+                                      ValueNode* index, ValueNode* element,
+                                      ValueNode* result_array) {
+    return AddNewNode<TransitionAndStoreArrayElement>(
+        {result_array, index, element}, holey_map, holey_double_map);
+  };
+
+  return TryReduceArrayIteratingBuiltin(target, args, initial_callback,
+                                        process_element_callback);
+}
+
+MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIteratingBuiltin(
+    compiler::JSFunctionRef target, CallArguments& args,
+    std::function<ValueNode*(ValueNode*)> initial_callback,
+    std::function<ValueNode*(ValueNode*, ValueNode*, ValueNode*)>
+        process_element_callback) {
+  if (!CanSpeculateCall()) return {};
+
+  ValueNode* receiver = args.receiver();
+  if (!receiver) return {};
+
+  // FIXME: the strings are wrong, pass a name
+  if (args.count() < 1) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  ! Failed to reduce Array.prototype.forEach - not enough "
+                   "arguments"
+                << std::endl;
+    }
+    return {};
+  }
+
+  auto node_info = known_node_aspects().TryGetInfoFor(receiver);
+  if (!node_info || !node_info->possible_maps_are_known()) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  ! Failed to reduce Array.prototype.forEach - receiver "
+                   "map is unknown"
+                << std::endl;
+    }
+    return {};
+  }
+
+  ElementsKind elements_kind;
+  if (!CanInlineArrayIteratingBuiltin(broker(), node_info->possible_maps(),
+                                      &elements_kind)) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  ! Failed to reduce Array.prototype.forEach - doesn't "
+                   "support fast array iteration or incompatible maps"
+                << std::endl;
+    }
+    return {};
+  }
+
+  // TODO(leszeks): May only be needed for holey elements kinds.
+  if (!broker()->dependencies()->DependOnNoElementsProtector()) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  ! Failed to reduce Array.prototype.forEach - invalidated "
+                   "no elements protector"
+                << std::endl;
+    }
+    return {};
+  }
+
+  ValueNode* callback = args[0];
+  if (!callback->is_tagged()) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  ! Failed to reduce Array.prototype.forEach - callback is "
+                   "untagged value"
+                << std::endl;
+    }
+    return {};
+  }
 
   ValueNode* this_arg =
       args.count() > 1 ? args[1] : GetRootConstant(RootIndex::kUndefinedValue);
@@ -8640,12 +8737,16 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayForEach(
   bool receiver_maps_were_unstable = node_info->possible_maps_are_unstable();
   PossibleMaps receiver_maps_before_loop(node_info->possible_maps());
 
-  // Create a sub graph builder with two variable (index and length)
-  MaglevSubGraphBuilder sub_builder(this, 2);
+  // Create a sub graph builder with two variable (index, length, callback data)
+  MaglevSubGraphBuilder sub_builder(this, 3);
   MaglevSubGraphBuilder::Variable var_index(0);
   MaglevSubGraphBuilder::Variable var_length(1);
+  MaglevSubGraphBuilder::Variable var_callback_data(2);
 
   MaglevSubGraphBuilder::Label loop_end(&sub_builder, 1);
+
+  ValueNode* original_process_element_param =
+      initial_callback(original_length_int32);
 
   // ```
   // index = 0
@@ -8653,6 +8754,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayForEach(
   // ```
   sub_builder.set(var_index, GetSmiConstant(0));
   sub_builder.set(var_length, original_length);
+  sub_builder.set(var_callback_data, original_process_element_param);
   MaglevSubGraphBuilder::LoopLabel loop_header =
       sub_builder.BeginLoop({&var_index, &var_length});
 
@@ -8762,6 +8864,13 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayForEach(
 
   // No need to finish the loop if this code is unreachable.
   if (!result.IsDoneWithAbort()) {
+    // FIXME: here we generate the code to store the value from the callback?
+    ValueNode* value = result.value();
+    ValueNode* new_process_element_param = process_element_callback(
+        index_int32, value, sub_builder.get(var_callback_data));
+
+    sub_builder.set(var_callback_data, new_process_element_param);
+
     // If any of the receiver's maps were unstable maps, we have to re-check the
     // maps on each iteration, in case the callback changed them. That said, we
     // know that the maps are valid on the first iteration, so we can rotate the
@@ -8816,10 +8925,10 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayForEach(
     // is the same value node, then we didn't have any side effects and didn't
     // clear the cached length.
     if (current_length != original_length) {
-      RETURN_IF_ABORT(
-          TryBuildCheckInt32Condition(original_length_int32, current_length,
-                                      AssertCondition::kUnsignedLessThanEqual,
-                                      DeoptimizeReason::kArrayLengthChanged));
+      RETURN_IF_ABORT(TryBuildCheckInt32Condition(
+          original_length_int32, current_length,
+          AssertCondition::kUnsignedLessThanEqual,
+          DeoptimizeReason::kArrayLengthChanged));  // FIXME: this might abort?
     }
   }
 
