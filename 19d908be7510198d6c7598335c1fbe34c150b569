@@ -106,6 +106,24 @@
       "parentUuid": "32bb8f87_abe4fba5",
       "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bdb64b_a0c2a9cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-03-12T11:53:36Z",
+      "side": 1,
+      "message": "I checked octane results with this patch, on vf2\n-2.3% in total. -30% ( it\u0027s  on regexp subtest), it means it became worse:\n```\n                               benchmark:    score |  master_ |      % |\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\n                                Richards:   3191.7 S   3073.2 |    3.9 |\n                               DeltaBlue:   6062.1 |   6087.2 |   -0.4 |\n                                  Crypto:   4220.9 |   4206.1 |    0.4 |\n                                RayTrace:   6120.0 |   6058.3 |    1.0 |\n                             EarleyBoyer:   4948.7 |   5055.0 S   -2.1 |\n                                  RegExp:    507.4 |    726.2 |  -30.1 |\n                                   Splay:   2983.9 S   3021.1 S   -1.2 |\n                            SplayLatency:   7245.7 S   7841.9 S   -7.6 |\n                            NavierStokes:   2844.1 |   2844.0 |        |\n                                   PdfJS:   3967.1 S   3977.7 |   -0.3 |\n                                Mandreel:   2853.9 S   2809.2 S    1.6 |\n                         MandreelLatency:   3048.0 S   3020.2 S    0.9 |\n                                 Gameboy:   6065.4 |   6077.8 |   -0.2 |\n                                CodeLoad:   4965.2 |   4876.8 |    1.8 |\n                                   Box2D:   4522.7 |   4550.7 |   -0.6 |\n                                    zlib:   8133.7 |   8134.7 |        |\n                              Typescript:   5635.8 |   5668.3 |   -0.6 |\n                                  Octane:   3972.8 S   4065.9 S   -2.3 |\n---------------------------------------------------+----------+--------+\n```",
+      "parentUuid": "3ea7b93b_b98bef72",
+      "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
