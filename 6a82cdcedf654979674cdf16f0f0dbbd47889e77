@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3337f8_b044dc45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-12T15:45:13Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: PTAL\n@dlehmann@chromium.org: FYI",
+      "revId": "6a82cdcedf654979674cdf16f0f0dbbd47889e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83fcd09e_acc6261b",
+        "filename": "test/fuzzer/wasm/deopt.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-12T15:45:13Z",
+      "side": 1,
+      "message": "If we are concerned about further issues, we could move it to a more global scope in the deopt fuzzer as well. It should be fine though given that it will only flush liftoff code and in that case it would just lazily recompile with the same options for non-reference executions.",
+      "revId": "6a82cdcedf654979674cdf16f0f0dbbd47889e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
