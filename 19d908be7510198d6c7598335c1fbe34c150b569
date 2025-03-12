@@ -34,6 +34,24 @@
       "parentUuid": "f2c76325_a672c727",
       "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e97b6c_ab89a60c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-12T10:18:08Z",
+      "side": 1,
+      "message": "```\nMachineOperatorBuilder::AlignmentRequirements\nInstructionSelector::AlignmentRequirements() {\n#ifdef RISCV_HAS_NO_UNALIGNED\n  return MachineOperatorBuilder::AlignmentRequirements::\n      NoUnalignedAccessSupport();\n#else\n  return MachineOperatorBuilder::AlignmentRequirements::\n      FullUnalignedAccessSupport();\n#endif\n}\n```\nDou you define RISCV_HAS_NO_UNALIGNED when build v8 for P550?",
+      "parentUuid": "09f9f31f_4b9d7989",
+      "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
