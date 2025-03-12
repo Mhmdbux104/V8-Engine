@@ -52,6 +52,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe64200_a602d6ea",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 7507,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-03-12T11:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3150823e_3ef373f1",
+      "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae73784_243facd6",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 7507,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-03-12T11:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3150823e_3ef373f1",
+      "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbac02ef_d8d06c57",
@@ -65,6 +101,42 @@
       "writtenOn": "2025-03-11T17:20:38Z",
       "side": 1,
       "message": "nit: `fast` -\u003e `interpreter`?\n\nAnd, I think we can deduplicate it a bit further.\n```\n    v8_source_set(\"lib_wasm_interpreter_fuzzer_common\") {\n      sources \u003d [\n        \"test/fuzzer/wasm/interpreter/interpreter-fuzzer-common.cc\",\n        \"test/fuzzer/wasm/interpreter/interpreter-fuzzer-common.h\",\n      ]\n\n      deps \u003d [\n        \":wasm_fuzzer_common\",\n        \":v8_internal_headers\",\n      ]\n\n      configs \u003d [\n        \":external_config\",\n        \":internal_config_base\",\n      ]\n    }\n```",
+      "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b208b2_15bbf36a",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 7841,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-03-12T11:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbac02ef_d8d06c57",
+      "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7b2f07_ee8cbd76",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 7841,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-03-12T11:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbac02ef_d8d06c57",
       "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81b8249_ec4a7a41",
+        "filename": "test/fuzzer/wasm/interpreter/OWNERS",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-03-12T11:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df51154d_e3732ce1",
+      "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "556d7778_73120191",
@@ -116,6 +206,24 @@
       "writtenOn": "2025-03-11T17:20:38Z",
       "side": 1,
       "message": "nit: I don\u0027t think we need this anymore because we\u0027re building these fuzzers only when drumbrake is enabled. It was added when this fuzzer was written very first time, and copy pasted.. (same for other files)",
+      "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10682635_ad5d64dd",
+        "filename": "test/fuzzer/wasm/interpreter/fast-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-03-12T11:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "556d7778_73120191",
       "revId": "1b8a36e2a4c60c35eaabefeaccdc5d6fe14cf638",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
