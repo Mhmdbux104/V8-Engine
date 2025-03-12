@@ -16,6 +16,23 @@
       "message": "PTAL. This was driven by failures with CSS enabled, but it also cleans up after v8:10748, which has been long closed as \"WAI\".",
       "revId": "b48b7aa607b42f4a7ab4459e656971a005a33a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5df5f0_a3cdb988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-03-12T15:43:35Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b48b7aa607b42f4a7ab4459e656971a005a33a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
