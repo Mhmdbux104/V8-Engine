@@ -39,6 +39,30 @@
       },
       "revId": "d94ae17e1e0d99ada6e3277f1dff056565a4a09f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f02371_179b93e3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2040,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-12T07:06:03Z",
+      "side": 1,
+      "message": "I believe there is a difference once we reach NotifyContextDisposed. Right now we would set the allocation limit back to `initial_old_space_size`. However, with this flag we go back to `OldGenerationConsumedBytes()+initial_old_space_size`. This intuitively made sense to me for e.g. the 32M that we choose here. But I don\u0027t think I would do the same when choosing 512M. I have thought about this when coding and in the end I chose to add a separate flag to not alter current behavior.",
+      "parentUuid": "3848737f_f3377f58",
+      "range": {
+        "startLine": 2040,
+        "startChar": 12,
+        "endLine": 2040,
+        "endChar": 32
+      },
+      "revId": "d94ae17e1e0d99ada6e3277f1dff056565a4a09f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
