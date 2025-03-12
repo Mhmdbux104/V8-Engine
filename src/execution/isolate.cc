@@ -4531,6 +4531,8 @@ void Isolate::Deinit() {
   // At this point there are no more background threads left in this isolate.
   heap_.safepoint()->AssertMainThreadIsOnlyThread();
 
+  isolate_group()->PrepareRemoveIsolate(this);
+
   // Tear down data that requires the shared heap before detaching.
   heap_.TearDownWithSharedHeap();
   DumpAndResetBuiltinsProfileData();

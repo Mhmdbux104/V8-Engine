@@ -4,6 +4,8 @@
 
 #include "src/init/isolate-group.h"
 
+#include <memory>
+
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/platform/memory.h"
 #include "src/base/platform/mutex.h"
@@ -11,6 +13,7 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/execution/isolate.h"
 #include "src/heap/code-range.h"
+#include "src/heap/memory-allocator.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/trusted-range.h"
@@ -272,6 +275,10 @@ void IsolateGroup::AddIsolate(Isolate* isolate) {
 
   optimizing_compile_task_executor_->EnsureInitialized();
 
+  if (!page_pool_) {
+    page_pool_ = std::make_unique<MemoryAllocatorPool>();
+  }
+
   if (v8_flags.shared_heap) {
     if (has_shared_space_isolate()) {
       isolate->owns_shareable_data_ = false;
@@ -300,6 +307,13 @@ void IsolateGroup::RemoveIsolate(Isolate* isolate) {
   } else {
     // The shared space isolate needs to be removed last.
     DCHECK(!isolate->is_shared_space_isolate());
+  }
+}
+
+void IsolateGroup::PrepareRemoveIsolate(Isolate* isolate) {
+  base::MutexGuard guard(&mutex_);
+  if (isolate_count_ == 1) {
+    page_pool_->ReleasePooledChunks();
   }
 }
 
