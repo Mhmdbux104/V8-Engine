@@ -441,7 +441,35 @@ static Tagged<Object> ResizeHelper(BuiltinArguments args, Isolate* isolate,
   // [GSAB] Let hostHandled be ? HostGrowArrayBuffer(O, newByteLength).
   // If hostHandled is handled, return undefined.
 
-  // TODO(v8:11111, v8:12746): Wasm integration.
+#ifdef V8_ENABLE_WEBASSEMBLY
+  if (array_buffer->GetBackingStore()->is_wasm_memory()) {
+    std::optional<uint32_t> delta_pages = WasmMemoryObject::CanGrowToByteLength(
+        array_buffer->GetByteLength(), new_byte_length);
+    if (!delta_pages) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewRangeError(
+              MessageTemplate::kInvalidArrayBufferResizeLength,
+              isolate->factory()->NewStringFromAsciiChecked(kMethodName)));
+    }
+    Handle<Object> memory =
+        Object::GetProperty(
+            isolate, array_buffer,
+            isolate->factory()->array_buffer_wasm_memory_symbol())
+            .ToHandleChecked();
+    CHECK(IsWasmMemoryObject(*memory));
+    // WasmMemoryObject::Grow handles updating byte_length, as it's used by both
+    // ArrayBuffer.prototype.resize and WebAssembly.Memory.prototype.grow.
+    if (WasmMemoryObject::Grow(isolate, Cast<WasmMemoryObject>(memory),
+                               *delta_pages) == -1) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate, NewRangeError(MessageTemplate::kOutOfMemory,
+                                 isolate->factory()->NewStringFromAsciiChecked(
+                                     kMethodName)));
+    }
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
 
   if (!is_shared) {
     // [RAB] Let oldBlock be O.[[ArrayBufferData]].
