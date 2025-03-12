@@ -5978,9 +5978,10 @@ int String::Write(Isolate* v8_isolate, uint16_t* buffer, int start, int length,
 }
 
 template <typename CharType>
-static inline void WriteHelperV2(i::Isolate* i_isolate, const String* string,
-                                 CharType* buffer, uint32_t offset,
-                                 uint32_t length, int flags) {
+static inline void WriteHelperV2(
+    i::Isolate* i_isolate, const String* string, CharType* buffer,
+    uint32_t offset, uint32_t length, int flags,
+    size_t* processed_characters_return = nullptr) {
   API_RCS_SCOPE(i_isolate, String, Write);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
 
@@ -5988,23 +5989,36 @@ static inline void WriteHelperV2(i::Isolate* i_isolate, const String* string,
   DCHECK_LE(offset, string->Length() - length);
 
   auto str = Utils::OpenDirectHandle(string);
-  i::String::WriteToFlat(*str, buffer, offset, length);
+  i::String::WriteToFlat(*str, buffer, offset, length,
+                         processed_characters_return);
   if (flags & String::WriteFlags::kNullTerminate) {
     buffer[length] = '\0';
+
+    if (processed_characters_return != nullptr) {
+      *processed_characters_return += 1;
+    }
   }
 }
 
 void String::WriteV2(Isolate* v8_isolate, uint32_t offset, uint32_t length,
-                     uint16_t* buffer, int flags) const {
+                     uint16_t* buffer, int flags,
+                     size_t* processed_characters_return) const {
+  if (processed_characters_return != nullptr) {
+    *processed_characters_return = 0;
+  }
   WriteHelperV2(reinterpret_cast<i::Isolate*>(v8_isolate), this, buffer, offset,
-                length, flags);
+                length, flags, processed_characters_return);
 }
 
 void String::WriteOneByteV2(Isolate* v8_isolate, uint32_t offset,
-                            uint32_t length, uint8_t* buffer, int flags) const {
+                            uint32_t length, uint8_t* buffer, int flags,
+                            size_t* processed_characters_return) const {
   DCHECK(IsOneByte());
+  if (processed_characters_return != nullptr) {
+    *processed_characters_return = 0;
+  }
   WriteHelperV2(reinterpret_cast<i::Isolate*>(v8_isolate), this, buffer, offset,
-                length, flags);
+                length, flags, processed_characters_return);
 }
 
 size_t String::WriteUtf8V2(Isolate* v8_isolate, char* buffer, size_t capacity,
