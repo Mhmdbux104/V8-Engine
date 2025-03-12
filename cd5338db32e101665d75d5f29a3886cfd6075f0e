@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61dcb9a1_541c4fae",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4160,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-12T16:53:07Z",
+      "side": 1,
+      "message": "Yes, thanks for clarifying. 😊",
+      "parentUuid": "ec19e887_b0a0d344",
+      "range": {
+        "startLine": 4160,
+        "startChar": 6,
+        "endLine": 4160,
+        "endChar": 72
+      },
+      "revId": "cd5338db32e101665d75d5f29a3886cfd6075f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59f3e883_843e52da",
