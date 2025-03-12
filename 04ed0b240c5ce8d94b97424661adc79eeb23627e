@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af829c0a_b0a99dea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3920236
+      },
+      "writtenOn": "2025-03-12T11:04:00Z",
+      "side": 1,
+      "message": "Kurvicky",
+      "revId": "04ed0b240c5ce8d94b97424661adc79eeb23627e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
