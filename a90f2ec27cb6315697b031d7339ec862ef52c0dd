@@ -56,6 +56,30 @@
       },
       "revId": "a90f2ec27cb6315697b031d7339ec862ef52c0dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4105560b_e7d38039",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3399,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-03-12T11:43:54Z",
+      "side": 1,
+      "message": "No I don\u0027t think so, I think the value of referenced parameters needs to be considered unknown when there is no match, because the output passed here might be filled with the input, before the matching fails on the kind or rep later.",
+      "parentUuid": "0ec1e67a_9096d5e0",
+      "range": {
+        "startLine": 3396,
+        "startChar": 4,
+        "endLine": 3399,
+        "endChar": 5
+      },
+      "revId": "a90f2ec27cb6315697b031d7339ec862ef52c0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
