@@ -51,6 +51,23 @@
       "message": "In riscv psec, EEI guarantee that misaligned loads and stores. So We should the delete Unaligned func in future.",
       "revId": "611ee7d9cfa477d55e46fc6c79b3bcf97307880e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8cd54a_0f991d11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-12T08:08:56Z",
+      "side": 1,
+      "message": "In maglev, should replace Uld with Ld/Lw.",
+      "revId": "611ee7d9cfa477d55e46fc6c79b3bcf97307880e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
