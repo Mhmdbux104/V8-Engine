@@ -70,6 +70,24 @@
       "parentUuid": "43e97b6c_ab89a60c",
       "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bb8f87_abe4fba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-12T10:27:38Z",
+      "side": 1,
+      "message": "Unagligned access code don\u0027t used in Turbofan for riscv.",
+      "parentUuid": "ace4e405_106c1f91",
+      "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
