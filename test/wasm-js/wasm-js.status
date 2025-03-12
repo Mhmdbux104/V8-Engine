@@ -87,7 +87,7 @@
 ##############################################################################
 ['cet_shadow_stack', {
   # It does not support multiple stacks yet.
-  'proposals/js-promise-integration/js-promise-integration/js-promise-integration': [SKIP],
-  'wpt/jspi/*': [SKIP]
+  # 'proposals/js-promise-integration/js-promise-integration/js-promise-integration': [SKIP],
+  # 'wpt/jspi/*': [SKIP]
 }]  # cet_shadow_stack
 ]

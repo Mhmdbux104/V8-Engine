@@ -263,6 +263,14 @@ enum class IsolateFieldId : uint8_t;
   V(name_to_index_hashtable_find_insertion_entry_forwarded_string,             \
     "name_to_index_hashtable_find_insertion_entry_forwarded_string")           \
   IF_WASM(V, wasm_switch_stacks, "wasm_switch_stacks")                         \
+  V(switch_to_fiber, "switch_to_fiber")                                        \
+  V(get_current_fiber, "get_current_fiber")                                    \
+  V(fiber_debug_print, "fiber_debug_print")                                    \
+  V(switch_to_the_central_stack_debug, "switch_to_the_central_stack_debug")    \
+  V(switch_from_the_central_stack_debug,                                       \
+    "switch_from_the_central_stack_debug")                                     \
+  V(load_jump_buffer, "load_jump_buffer")                                      \
+  V(fill_jump_buffer, "fill_jump_buffer")                                      \
   IF_WASM(V, wasm_return_switch, "wasm_return_switch")                         \
   IF_WASM(V, wasm_switch_to_the_central_stack,                                 \
           "wasm::switch_to_the_central_stack")                                 \

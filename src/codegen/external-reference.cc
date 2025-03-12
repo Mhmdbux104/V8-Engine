@@ -6,6 +6,10 @@
 
 #include <optional>
 
+#if defined(V8_OS_WIN)
+#include <windows.h>
+#endif  // defined(V8_OS_WIN)
+
 #include "include/v8-fast-api-calls.h"
 #include "src/api/api-inl.h"
 #include "src/base/bits.h"
@@ -45,6 +49,7 @@
 #include "third_party/fp16/src/include/fp16.h"
 
 #if V8_ENABLE_WEBASSEMBLY
+#include "src/wasm/stacks.h"
 #include "src/wasm/wasm-external-refs.h"
 #include "src/wasm/wasm-js.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -590,6 +595,18 @@ ExternalReference ExternalReference::stress_deopt_count(Isolate* isolate) {
 ExternalReference ExternalReference::force_slow_path(Isolate* isolate) {
   return ExternalReference(isolate->force_slow_path_address());
 }
+
+#if defined(V8_OS_WIN)
+FUNCTION_REFERENCE(switch_to_fiber, ::SwitchToFiber)
+FUNCTION_REFERENCE(get_current_fiber, ::GetCurrentFiber)
+FUNCTION_REFERENCE(fiber_debug_print, wasm::fiber_debug_print)
+FUNCTION_REFERENCE(switch_to_the_central_stack_debug,
+                   wasm::switch_to_the_central_stack_debug)
+FUNCTION_REFERENCE(switch_from_the_central_stack_debug,
+                   wasm::switch_from_the_central_stack_debug)
+FUNCTION_REFERENCE(load_jump_buffer, wasm::load_jump_buffer)
+FUNCTION_REFERENCE(fill_jump_buffer, wasm::fill_jump_buffer)
+#endif  // defined(V8_OS_WIN)
 
 FUNCTION_REFERENCE(new_deoptimizer_function, Deoptimizer::New)
 

@@ -2635,8 +2635,11 @@ enum class AliasingKind {
   C(PendingHandlerConstantPool, pending_handler_constant_pool)      \
   C(PendingHandlerFP, pending_handler_fp)                           \
   C(PendingHandlerSP, pending_handler_sp)                           \
+  C(PendingHandlerFiber, pending_handler_fiber)                     \
   C(NumFramesAbovePendingHandler, num_frames_above_pending_handler) \
   C(IsOnCentralStackFlag, is_on_central_stack_flag)                 \
+  C(CentralStackFiber, central_stack_fiber)                         \
+  C(FiberSwitchBuffer, fiber_switch_buffer)                         \
   C(JSEntrySP, js_entry_sp)
 
 enum IsolateAddressId {

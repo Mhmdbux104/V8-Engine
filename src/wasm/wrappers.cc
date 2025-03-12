@@ -569,7 +569,8 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
     V<JSFunction> callable_node = __ Load(ref, LoadOp::Kind::TaggedBase(),
                                           MemoryRepresentation::TaggedPointer(),
                                           WasmImportData::kCallableOffset);
-    auto [old_sp, old_limit] = BuildSwitchToTheCentralStackIfNeeded();
+    auto [sp_and_limit, old_fiber] = BuildSwitchToTheCentralStackIfNeeded();
+    auto [old_sp, old_limit] = sp_and_limit;
     BuildModifyThreadInWasmFlag(__ phase_zone(), false);
     OpIndex call = OpIndex::Invalid();
     switch (kind) {
@@ -643,7 +644,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
     DCHECK(call.valid());
 
     if (suspend == kSuspend) {
-      call = BuildSuspend(call, ref, &old_sp, old_limit);
+      call = BuildSuspend(call, ref, &old_sp, &old_fiber, old_limit);
     }
 
     // Convert the return value(s) back.
@@ -663,7 +664,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
       }
     }
     BuildModifyThreadInWasmFlag(__ phase_zone(), true);
-    BuildSwitchBackFromCentralStack(old_sp, old_limit);
+    BuildSwitchBackFromCentralStack(old_sp, old_fiber, old_limit);
     if (sig_->return_count() <= 1) {
       __ Return(val);
     } else {
@@ -1142,7 +1143,8 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
              IsolateData::real_jslimit_offset());
   }
 
-  V<WordPtr> BuildSwitchToTheCentralStack(V<WordPtr> old_limit) {
+  std::pair<V<WordPtr>, V<WordPtr>> BuildSwitchToTheCentralStack(
+      V<WordPtr> old_limit) {
     // Set the is_on_central_stack flag.
     OpIndex isolate_root = __ LoadRootRegister();
     __ Store(isolate_root, __ Word32Constant(1), LoadOp::Kind::RawAligned(),
@@ -1172,32 +1174,60 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         isolate_root, LoadOp::Kind::RawAligned(),
         MemoryRepresentation::UintPtr(), Isolate::central_stack_limit_offset());
     BuildSetNewStackLimit(old_limit, central_stack_limit);
+
+    MachineType reps[] = {MachineType::Pointer()};
+    MachineSignature sig(1, 0, reps);
+    OpIndex current_fiber =
+        CallC(&sig, ExternalReference::get_current_fiber(), {});
+
+    V<WordPtr> central_stack_fiber = __ Load(
+        isolate_root, LoadOp::Kind::RawAligned(),
+        MemoryRepresentation::UintPtr(), Isolate::central_stack_fiber_offset());
+    CallBuiltin<SwitchToFiberDescriptor>(
+        Builtin::kSwitchToFiber, Operator::kNoDeopt | Operator::kNoThrow,
+        central_stack_fiber);
     OpIndex old_sp = __ LoadStackPointer();
     __ SetStackPointer(central_stack_sp);
-    return old_sp;
+
+    // MachineType reps2[] = {MachineType::Pointer()};
+    // MachineSignature sig2(0, 1, reps2);
+    // CallC(&sig2, ExternalReference::switch_to_the_central_stack_debug(),
+    // {central_stack_sp});
+
+    return {old_sp, current_fiber};
   }
 
   // Returns the old (secondary stack's) sp and stack limit.
-  std::pair<V<WordPtr>, V<WordPtr>> BuildSwitchToTheCentralStackIfNeeded() {
+  std::pair<std::pair<V<WordPtr>, V<WordPtr>>, V<WordPtr>>
+  BuildSwitchToTheCentralStackIfNeeded() {
     V<WordPtr> isolate_root = __ LoadRootRegister();
     V<Word32> is_on_central_stack_flag = __ Load(
         isolate_root, LoadOp::Kind::RawAligned(), MemoryRepresentation::Uint8(),
         IsolateData::is_on_central_stack_flag_offset());
     ScopedVar<WordPtr> old_sp_var(this, __ IntPtrConstant(0));
     ScopedVar<WordPtr> old_limit_var(this, __ IntPtrConstant(0));
+    ScopedVar<WordPtr> old_fiber_var(this, __ IntPtrConstant(0));
     IF_NOT (LIKELY(is_on_central_stack_flag)) {
       V<WordPtr> old_limit = __ Load(isolate_root, LoadOp::Kind::RawAligned(),
                                      MemoryRepresentation::UintPtr(),
                                      IsolateData::real_jslimit_offset());
-      V<WordPtr> old_sp = BuildSwitchToTheCentralStack(old_limit);
+      auto [old_sp, old_fiber] = BuildSwitchToTheCentralStack(old_limit);
       old_sp_var = old_sp;
+      old_fiber_var = old_fiber;
       old_limit_var = old_limit;
     }
-    return {old_sp_var, old_limit_var};
+    return {{old_sp_var, old_limit_var}, old_fiber_var};
   }
 
-  void BuildSwitchBackFromCentralStack(V<WordPtr> old_sp,
+  void BuildSwitchBackFromCentralStack(V<WordPtr> old_sp, V<WordPtr> old_fiber,
                                        V<WordPtr> old_limit) {
+    V<Word32> is_on_central_stack_flag =
+        __ Load(__ LoadRootRegister(), LoadOp::Kind::RawAligned(),
+                MemoryRepresentation::Uint8(),
+                IsolateData::is_on_central_stack_flag_offset());
+    IF_NOT (LIKELY(is_on_central_stack_flag)) {
+      __ Unreachable();
+    }
     IF_NOT (LIKELY(__ WordPtrEqual(old_sp, __ IntPtrConstant(0)))) {
       // Reset is_on_central_stack flag.
       V<WordPtr> isolate_root = __ LoadRootRegister();
@@ -1222,16 +1252,27 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
           isolate_root, LoadOp::Kind::RawAligned(),
           MemoryRepresentation::UintPtr(), IsolateData::real_jslimit_offset());
       BuildSetNewStackLimit(real_jslimit, old_limit);
+
+      CallBuiltin<SwitchToFiberDescriptor>(
+          Builtin::kSwitchToFiber, Operator::kNoDeopt | Operator::kNoThrow,
+          old_fiber);
       __ SetStackPointer(old_sp);
+
+      // MachineType reps2[] = {MachineType::Pointer()};
+      // MachineSignature sig(0, 1, reps2);
+      // CallC(&sig, ExternalReference::switch_from_the_central_stack_debug(),
+      // {old_sp});
     }
   }
 
   V<Object> BuildSuspend(V<Object> value, V<Object> import_data,
-                         V<WordPtr>* old_sp, V<WordPtr> old_limit) {
+                         V<WordPtr>* old_sp, V<WordPtr>* old_fiber,
+                         V<WordPtr> old_limit) {
     // If value is a promise, suspend to the js-to-wasm prompt, and resume later
     // with the promise's resolved value.
     ScopedVar<Object> result(this, value);
     ScopedVar<WordPtr> old_sp_var(this, *old_sp);
+    ScopedVar<WordPtr> old_fiber_var(this, *old_fiber);
 
     OpIndex native_context = __ Load(import_data, LoadOp::Kind::TaggedBase(),
                                      MemoryRepresentation::TaggedPointer(),
@@ -1300,13 +1341,15 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
     OpIndex suspend = GetTargetForBuiltinCall(Builtin::kWasmSuspend);
     auto* suspend_call_descriptor =
         GetBuiltinCallDescriptor(Builtin::kWasmSuspend, __ graph_zone());
-    BuildSwitchBackFromCentralStack(*old_sp, old_limit);
+    BuildSwitchBackFromCentralStack(*old_sp, *old_fiber, old_limit);
     V<Object> resolved =
         __ Call<Object>(suspend, {suspender}, suspend_call_descriptor);
-    old_sp_var = BuildSwitchToTheCentralStack(old_limit);
+    std::tie(old_sp_var, old_fiber_var) =
+        BuildSwitchToTheCentralStack(old_limit);
     result = resolved;
 
     *old_sp = old_sp_var;
+    *old_fiber = old_fiber_var;
     return result;
   }
 

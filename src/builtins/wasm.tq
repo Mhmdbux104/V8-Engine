@@ -136,7 +136,8 @@ extern macro WasmBuiltinsAssembler::LoadContextFromWasmOrJsFrame():
 extern macro WasmBuiltinsAssembler::StringToFloat64(String): float64;
 
 extern macro SwitchToTheCentralStackIfNeeded(): RawPtr;
-extern macro SwitchFromTheCentralStack(RawPtr): void;
+extern macro GetCurrentFiberIfNeeded(): RawPtr;
+extern macro SwitchFromTheCentralStack(RawPtr, RawPtr): void;
 
 macro LoadContextFromFrame(): NativeContext {
   return LoadContextFromInstanceData(LoadInstanceDataFromFrame());

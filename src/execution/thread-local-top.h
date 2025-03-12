@@ -30,7 +30,7 @@ class ThreadLocalTop {
   // TODO(all): This is not particularly beautiful. We should probably
   // refactor this to really consist of just Addresses and 32-bit
   // integer fields.
-  static constexpr uint32_t kSizeInBytes = 30 * kSystemPointerSize;
+  static constexpr uint32_t kSizeInBytes = 33 * kSystemPointerSize;
 
   // Does early low-level initialization that does not depend on the
   // isolate being present.
@@ -154,6 +154,7 @@ class ThreadLocalTop {
   Address pending_handler_constant_pool_;
   Address pending_handler_fp_;
   Address pending_handler_sp_;
+  Address pending_handler_fiber_;
 
   // The top C++ try catch handler or nullptr if none are registered.
   //
@@ -203,6 +204,8 @@ class ThreadLocalTop {
   // to use for switching from secondary stacks.
   Address central_stack_sp_;
   Address central_stack_limit_;
+  void* central_stack_fiber_;
+  Address fiber_switch_buffer_;
   // On switching to the central stack these fields are set
   // to the secondary stack's SP and stack limit accordingly.
   // It is used if we need to check for the stack overflow condition

@@ -5,6 +5,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <windows.h>
 
 #include <limits>
 
@@ -999,6 +1000,7 @@ void return_switch(Isolate* isolate, Address raw_old_continuation) {
 }
 
 intptr_t switch_to_the_central_stack(Isolate* isolate, uintptr_t current_sp) {
+  // std::cout << "Switch to the central stack" << std::endl;
   ThreadLocalTop* thread_local_top = isolate->thread_local_top();
   StackGuard* stack_guard = isolate->stack_guard();
 
@@ -1018,6 +1020,7 @@ intptr_t switch_to_the_central_stack(Isolate* isolate, uintptr_t current_sp) {
 }
 
 void switch_from_the_central_stack(Isolate* isolate) {
+  // std::cout << "Switch from the central stack" << std::endl;
   ThreadLocalTop* thread_local_top = isolate->thread_local_top();
   CHECK_NE(thread_local_top->secondary_stack_sp_, 0);
   CHECK_NE(thread_local_top->secondary_stack_limit_, 0);
@@ -1032,6 +1035,7 @@ void switch_from_the_central_stack(Isolate* isolate) {
 }
 
 intptr_t switch_to_the_central_stack_for_js(Isolate* isolate, Address fp) {
+  // std::cout << "Switch to the central stack for js" << std::endl;
   auto active_continuation = Cast<WasmContinuationObject>(
       isolate->root(RootIndex::kActiveContinuation));
   ThreadLocalTop* thread_local_top = isolate->thread_local_top();
@@ -1046,6 +1050,7 @@ intptr_t switch_to_the_central_stack_for_js(Isolate* isolate, Address fp) {
 }
 
 void switch_from_the_central_stack_for_js(Isolate* isolate) {
+  // std::cout << "Switch from the central stack for js" << std::endl;
   // The stack only contains wasm frames after this JS call.
   auto active_continuation = Cast<WasmContinuationObject>(
       isolate->root(RootIndex::kActiveContinuation));
@@ -1056,6 +1061,91 @@ void switch_from_the_central_stack_for_js(Isolate* isolate) {
   StackGuard* stack_guard = isolate->stack_guard();
   stack_guard->SetStackLimitForStackSwitching(
       reinterpret_cast<uintptr_t>(stack->jslimit()));
+}
+
+void switch_to_the_central_stack_debug(uintptr_t sp) {
+  std::cout << "Switch to the central stack debug" << std::endl;
+  uintptr_t stack_base = reinterpret_cast<uintptr_t>(
+      reinterpret_cast<NT_TIB64*>(NtCurrentTeb())->StackBase);
+  uintptr_t stack_limit = reinterpret_cast<uintptr_t>(
+      reinterpret_cast<NT_TIB64*>(NtCurrentTeb())->StackLimit);
+  if (sp < stack_limit || sp > stack_base) {
+    std::cout << "  central sp is out of range" << std::endl;
+    std::cout << std::hex;
+    std::cout << "  base: " << stack_base << std::endl;
+    std::cout << "  limit: " << stack_limit << std::endl;
+    std::cout << "  sp: " << sp << std::endl;
+    base::OS::DebugBreak();
+  }
+}
+
+void switch_from_the_central_stack_debug(uintptr_t sp) {
+  std::cout << "Switch from the central stack debug" << std::endl;
+  uintptr_t stack_base = reinterpret_cast<uintptr_t>(
+      reinterpret_cast<NT_TIB64*>(NtCurrentTeb())->StackBase);
+  uintptr_t stack_limit = reinterpret_cast<uintptr_t>(
+      reinterpret_cast<NT_TIB64*>(NtCurrentTeb())->StackLimit);
+  if (sp < stack_limit || sp > stack_base) {
+    std::cout << "  central sp is out of range" << std::endl;
+    std::cout << std::hex;
+    std::cout << "  base: " << stack_base << std::endl;
+    std::cout << "  limit: " << stack_limit << std::endl;
+    std::cout << "  sp: " << sp << std::endl;
+    base::OS::DebugBreak();
+  }
+}
+
+void load_jump_buffer(intptr_t jmpbuf) {
+  JumpBuffer* jmpbuf_ptr = reinterpret_cast<JumpBuffer*>(jmpbuf);
+  std::cout << "Load JumpBuffer " << reinterpret_cast<void*>(jmpbuf)
+            << std::endl;
+  uintptr_t stack_base = reinterpret_cast<uintptr_t>(
+      reinterpret_cast<NT_TIB64*>(NtCurrentTeb())->StackBase);
+  uintptr_t stack_limit = reinterpret_cast<uintptr_t>(
+      reinterpret_cast<NT_TIB64*>(NtCurrentTeb())->StackLimit);
+  if (jmpbuf_ptr->sp < stack_limit || jmpbuf_ptr->sp > stack_base) {
+    std::cout << "  JumpBuffer sp is out of range" << std::endl;
+    std::cout << std::hex;
+    std::cout << "  base: " << stack_base << std::endl;
+    std::cout << "  limit: " << stack_limit << std::endl;
+    std::cout << "  sp: " << jmpbuf_ptr->sp << std::endl;
+    base::OS::DebugBreak();
+  }
+}
+
+void fill_jump_buffer(uintptr_t jmpbuf) {
+  JumpBuffer* jmpbuf_ptr = reinterpret_cast<JumpBuffer*>(jmpbuf);
+  std::cout << "Fill JumpBuffer " << reinterpret_cast<void*>(jmpbuf)
+            << std::endl;
+  std::cout << "  fiber: " << jmpbuf_ptr->fiber << std::endl;
+  std::cout << "  sp: " << jmpbuf_ptr->sp << std::endl;
+  uintptr_t stack_base = reinterpret_cast<uintptr_t>(
+      reinterpret_cast<NT_TIB64*>(NtCurrentTeb())->StackBase);
+  uintptr_t stack_limit = reinterpret_cast<uintptr_t>(
+      reinterpret_cast<NT_TIB64*>(NtCurrentTeb())->StackLimit);
+  if (jmpbuf_ptr->sp < stack_limit || jmpbuf_ptr->sp > stack_base) {
+    std::cout << "  JumpBuffer sp is out of range" << std::endl;
+    std::cout << std::hex;
+    std::cout << "  base: " << stack_base << std::endl;
+    std::cout << "  limit: " << stack_limit << std::endl;
+    base::OS::DebugBreak();
+  }
+}
+
+void fiber_debug_print(intptr_t cur_sp, intptr_t fiber) {
+  std::cout << "Switch to fiber " << fiber << std::endl;
+  std::cout << "  Current sp: " << reinterpret_cast<void*>(cur_sp) << std::endl;
+  constexpr int kFbStackBase = 0x10;
+  constexpr int kFbStackLimit = 0x18;
+  std::cout << "  Stack base: "
+            << *reinterpret_cast<void**>(fiber + kFbStackBase) << std::endl;
+  std::cout << "  Stack limit: "
+            << *reinterpret_cast<void**>(fiber + kFbStackLimit) << std::endl;
+  constexpr int kContextOffset = 0x30;
+  constexpr int kContextSpOffset = 0x98;
+  void* sp =
+      *reinterpret_cast<void**>(fiber + kContextOffset + kContextSpOffset);
+  std::cout << "  Context sp: " << sp << std::endl;
 }
 
 // frame_size includes param slots area and extra frame slots above FP.
@@ -1074,7 +1164,7 @@ Address grow_stack(Isolate* isolate, void* current_sp, size_t frame_size,
     auto stack =
         reinterpret_cast<wasm::StackMemory*>(current_continuation->stack());
     DCHECK(stack->IsActive());
-    if (!stack->Grow(current_fp)) {
+    if (!stack->Grow(isolate, current_fp)) {
       return 0;
     }
 

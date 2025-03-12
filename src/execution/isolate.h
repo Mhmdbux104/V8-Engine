@@ -844,6 +844,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   THREAD_LOCAL_TOP_ADDRESS(Address, pending_handler_constant_pool)
   THREAD_LOCAL_TOP_ADDRESS(Address, pending_handler_fp)
   THREAD_LOCAL_TOP_ADDRESS(Address, pending_handler_sp)
+  THREAD_LOCAL_TOP_ADDRESS(Address, pending_handler_fiber)
   THREAD_LOCAL_TOP_ADDRESS(uintptr_t, num_frames_above_pending_handler)
 
   v8::TryCatch* try_catch_handler() {
@@ -1360,6 +1361,13 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
                                   isolate_root_bias());
   }
 
+  constexpr static uint32_t central_stack_fiber_offset() {
+    return static_cast<uintptr_t>(
+        OFFSET_OF(Isolate, isolate_data_) +
+        OFFSET_OF(IsolateData, thread_local_top_) +
+        OFFSET_OF(ThreadLocalTop, central_stack_fiber_) - isolate_root_bias());
+  }
+
   constexpr static uint32_t central_stack_limit_offset() {
     return static_cast<uintptr_t>(
         OFFSET_OF(Isolate, isolate_data_) +
@@ -1378,6 +1386,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   THREAD_LOCAL_TOP_ADDRESS(Address, thread_in_wasm_flag_address)
 
   THREAD_LOCAL_TOP_ADDRESS(uint8_t, is_on_central_stack_flag)
+
+  THREAD_LOCAL_TOP_ADDRESS(void*, central_stack_fiber)
+
+  THREAD_LOCAL_TOP_ADDRESS(Address, fiber_switch_buffer)
 
   MaterializedObjectStore* materialized_object_store() const {
     return materialized_object_store_;

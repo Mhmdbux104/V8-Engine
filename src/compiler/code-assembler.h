@@ -1336,9 +1336,11 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   // performed.
   TNode<RawPtrT> SwitchToTheCentralStackIfNeeded();
   TNode<RawPtrT> SwitchToTheCentralStack();
+  TNode<RawPtrT> GetCurrentFiberIfNeeded();
   // Switch the SP back to the secondary stack after switching to the central
   // stack.
-  void SwitchFromTheCentralStack(TNode<RawPtrT> old_sp);
+  void SwitchFromTheCentralStack(TNode<RawPtrT> old_sp,
+                                 TNode<RawPtrT> old_fiber);
 
   //
   // If context passed to CallBuiltin is nullptr, it won't be passed to the
@@ -1348,10 +1350,13 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<T> CallBuiltin(Builtin id, TNode<Object> context, TArgs... args) {
     DCHECK_WITH_MSG(!Builtins::HasJSLinkage(id), "Use CallJSBuiltin instead");
     TNode<RawPtrT> old_sp;
+    TNode<RawPtrT> old_fiber;
 #if V8_ENABLE_WEBASSEMBLY
-    bool maybe_needs_switch = wasm::BuiltinLookup::IsWasmBuiltinId(builtin()) &&
+    bool maybe_needs_switch = id != Builtin::kSwitchToFiber &&
+                              wasm::BuiltinLookup::IsWasmBuiltinId(builtin()) &&
                               !wasm::BuiltinLookup::IsWasmBuiltinId(id);
     if (maybe_needs_switch) {
+      old_fiber = GetCurrentFiberIfNeeded();
       old_sp = SwitchToTheCentralStackIfNeeded();
     }
 #endif
@@ -1361,7 +1366,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
         CallStub<T>(callable.descriptor(), target, context, args...);
 #if V8_ENABLE_WEBASSEMBLY
     if (maybe_needs_switch) {
-      SwitchFromTheCentralStack(old_sp);
+      SwitchFromTheCentralStack(old_sp, old_fiber);
     }
 #endif
     return call;

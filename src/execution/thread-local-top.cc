@@ -10,6 +10,7 @@
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/trap-handler/trap-handler.h"
+#include "src/wasm/stacks.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 namespace v8 {
@@ -27,6 +28,7 @@ void ThreadLocalTop::Clear() {
   pending_handler_constant_pool_ = kNullAddress;
   pending_handler_fp_ = kNullAddress;
   pending_handler_sp_ = kNullAddress;
+  pending_handler_fiber_ = kNullAddress;
   num_frames_above_pending_handler_ = 0;
   last_api_entry_ = kNullAddress;
   pending_message_ = Tagged<Object>();
@@ -44,6 +46,7 @@ void ThreadLocalTop::Clear() {
   central_stack_sp_ = kNullAddress;
   secondary_stack_sp_ = kNullAddress;
   secondary_stack_limit_ = kNullAddress;
+  fiber_switch_buffer_ = kNullAddress;
 }
 
 void ThreadLocalTop::Initialize(Isolate* isolate) {
@@ -58,6 +61,8 @@ void ThreadLocalTop::Initialize(Isolate* isolate) {
 #ifdef USE_SIMULATOR
   simulator_ = Simulator::current(isolate);
 #endif
+  fiber_switch_buffer_ =
+      reinterpret_cast<Address>(&wasm::g_fiber_switch_buffer);
 }
 
 void ThreadLocalTop::Free() {}

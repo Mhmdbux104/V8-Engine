@@ -197,6 +197,11 @@ intptr_t switch_to_the_central_stack(Isolate* isolate, uintptr_t sp);
 void switch_from_the_central_stack(Isolate* isolate);
 intptr_t switch_to_the_central_stack_for_js(Isolate* isolate, Address fp);
 void switch_from_the_central_stack_for_js(Isolate* isolate);
+void switch_to_the_central_stack_debug(uintptr_t sp);
+void switch_from_the_central_stack_debug(uintptr_t sp);
+void fiber_debug_print(intptr_t cur_sp, intptr_t fiber);
+void fill_jump_buffer(uintptr_t sp);
+void load_jump_buffer(intptr_t jmpbuf);
 Address grow_stack(Isolate* isolate, void* current_sp, size_t frame_size,
                    size_t gap, Address current_fp);
 Address shrink_stack(Isolate* isolate);

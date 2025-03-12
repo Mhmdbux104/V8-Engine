@@ -2608,9 +2608,23 @@ DirectHandle<WasmContinuationObject> WasmContinuationObject::New(
     wasm::JumpBuffer::StackState state, DirectHandle<HeapObject> parent,
     AllocationType allocation_type) {
   stack->jmpbuf()->stack_limit = stack->jslimit();
+  stack->jmpbuf()->fiber = stack->fiber();
+  stack->jmpbuf()->orig_fiber = stack->fiber();
+  // #if defined(V8_OS_WIN)
+  //   // TODO: get sp without using internal offsets?
+  //   // TODO: do we need this?
+  //   constexpr int kContextOffset = 0x30;
+  //   constexpr int kContextSpOffset = 0x98;
+  //   stack->jmpbuf()->sp = *reinterpret_cast<Address*>(
+  //     reinterpret_cast<Address>(stack->fiber()) + kContextOffset +
+  //     kContextSpOffset);
+  //   std::cout << "SP: " << std::hex << stack->jmpbuf()->sp << std::endl;
+  // #else
   stack->jmpbuf()->sp = stack->base();
+  // #endif  // defined(V8_OS_WIN)
   stack->jmpbuf()->fp = kNullAddress;
   stack->jmpbuf()->state = state;
+  stack->jmpbuf()->fiber_switch_buf = &wasm::g_fiber_switch_buffer;
   DirectHandle<WasmContinuationObject> result =
       isolate->factory()->NewWasmContinuationObject(stack, parent,
                                                     allocation_type);

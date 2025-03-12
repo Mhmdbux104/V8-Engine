@@ -49,6 +49,7 @@ macro HandleF32Returns(
 
 @export
 transitioning macro WasmToJSWrapper(data: WasmImportData): WasmToJSResult {
+  const oldFiber = GetCurrentFiberIfNeeded();
   const oldSP = SwitchToTheCentralStackIfNeeded();
   dcheck(Is<WasmImportData>(data));
   // Spill the signature on the stack so that it can be read by the GC. This is
@@ -305,7 +306,7 @@ transitioning macro WasmToJSWrapper(data: WasmImportData): WasmToJSResult {
     result2: *GetRefAt<float64>(fpRegSlots, 0),
     result3: *GetRefAt<float64>(fpRegSlots, torque_internal::SizeOf<float64>())
   };
-  SwitchFromTheCentralStack(oldSP);
+  SwitchFromTheCentralStack(oldSP, oldFiber);
   return wasmToJSResult;
 }
 }  // namespace wasm

@@ -11,6 +11,7 @@
 
 #include <optional>
 
+#include "src/codegen/register-arch.h"
 #include "src/common/globals.h"
 #include "src/utils/allocation.h"
 
@@ -20,11 +21,40 @@ class Isolate;
 
 namespace v8::internal::wasm {
 
+#if defined(V8_OS_WIN)
+struct FiberContext {
+#define REGISTER_CONTEXT(R) Address reg_##R;
+  GENERAL_REGISTERS(REGISTER_CONTEXT)
+#undef REGISTER_CONTEXT
+};
+
+#define REGISTER_OFFSET(R)                        \
+  constexpr int kFiberContextRegisterOffset_##R = \
+      offsetof(FiberContext, reg_##R);
+GENERAL_REGISTERS(REGISTER_OFFSET)
+#undef REGISTER_OFFSET
+#endif  // defined(V8_OS_WIN)
+
+struct FiberSwitchBuffer {
+  Address pc;
+  FiberContext context;
+};
+
+extern thread_local FiberSwitchBuffer g_fiber_switch_buffer;
+constexpr int kFiberSwitchBufPcOffset = offsetof(FiberSwitchBuffer, pc);
+constexpr int kFiberSwitchBufContextOffset =
+    offsetof(FiberSwitchBuffer, context);
+
 struct JumpBuffer {
   Address sp;
   Address fp;
   Address pc;
   void* stack_limit;
+#if defined(V8_OS_WIN)
+  void* fiber = nullptr;
+  void* orig_fiber = nullptr;
+  FiberSwitchBuffer* fiber_switch_buf;
+#endif  // defined(V8_OS_WIN)
   // We track the state below to prevent stack corruptions under the sandbox
   // security model.
   // Assuming that the external pointer to the jump buffer has been corrupted
@@ -55,6 +85,12 @@ constexpr int kJmpBufSpOffset = offsetof(JumpBuffer, sp);
 constexpr int kJmpBufFpOffset = offsetof(JumpBuffer, fp);
 constexpr int kJmpBufPcOffset = offsetof(JumpBuffer, pc);
 constexpr int kJmpBufStackLimitOffset = offsetof(JumpBuffer, stack_limit);
+#if defined(V8_OS_WIN)
+constexpr int kJmpBufFiberOffset = offsetof(JumpBuffer, fiber);
+constexpr int kJmpBufOrigFiberOffset = offsetof(JumpBuffer, orig_fiber);
+constexpr int kJmpBufFiberSwitchBufOffset =
+    offsetof(JumpBuffer, fiber_switch_buf);
+#endif  // defined(V8_OS_WIN)
 constexpr int kJmpBufStateOffset = offsetof(JumpBuffer, state);
 #if V8_ENABLE_SANDBOX
 constexpr int kJmpBufCaller = offsetof(JumpBuffer, caller);
@@ -62,8 +98,8 @@ constexpr int kJmpBufCaller = offsetof(JumpBuffer, caller);
 
 class StackMemory {
  public:
-  static std::unique_ptr<StackMemory> New() {
-    return std::unique_ptr<StackMemory>(new StackMemory());
+  static std::unique_ptr<StackMemory> New(Isolate* isolate) {
+    return std::unique_ptr<StackMemory>(new StackMemory(isolate));
   }
 
   // Returns a non-owning view of the central stack. This may be
@@ -92,6 +128,11 @@ class StackMemory {
 #endif
     return memory_limit - kStackBaseSafetyOffset;
   }
+#if defined(V8_OS_WIN)
+  void* fiber() const {
+    return active_segment_ ? active_segment_->fiber_ : fiber_;
+  }
+#endif  // defined(V8_OS_WIN)
   JumpBuffer* jmpbuf() { return &jmpbuf_; }
   bool Contains(Address addr) {
     if (!owned_) {
@@ -128,18 +169,24 @@ class StackMemory {
     }
   }
   Address old_fp() { return active_segment_->old_fp; }
-  bool Grow(Address current_fp);
+  bool Grow(Isolate* isolate, Address current_fp);
   Address Shrink();
   void Reset();
 
   class StackSegment {
    public:
     Address base() const { return reinterpret_cast<Address>(limit_ + size_); }
+#if defined(V8_OS_WIN)
+    void* fiber() const { return fiber_; }
+#endif  // defined(V8_OS_WIN)
 
    private:
-    explicit StackSegment(size_t size);
+    explicit StackSegment(Isolate* isolate, size_t size, void* jmpbuf);
     ~StackSegment();
-    uint8_t* limit_;
+#if defined(V8_OS_WIN)
+    void* fiber_ = nullptr;
+#endif  // defined(V8_OS_WIN)
+    uint8_t* limit_ = nullptr;
     size_t size_;
 
     // References to segments of segmented stack
@@ -192,11 +239,14 @@ class StackMemory {
 
  private:
   // This constructor allocates a new stack segment.
-  StackMemory();
+  StackMemory(Isolate* isolate);
 
   // Overload to represent a view of the libc stack.
-  StackMemory(uint8_t* limit, size_t size);
+  StackMemory(Isolate* isolate, uint8_t* limit, size_t size);
 
+#if defined(V8_OS_WIN)
+  void* fiber_ = nullptr;
+#endif  // defined(V8_OS_WIN)
   uint8_t* limit_;
   size_t size_;
   bool owned_;
@@ -217,7 +267,7 @@ class StackMemory {
 class StackPool {
  public:
   // Gets a stack from the free list if one exists, else allocates it.
-  std::unique_ptr<StackMemory> GetOrAllocate();
+  std::unique_ptr<StackMemory> GetOrAllocate(Isolate* isolate);
   // Adds a finished stack to the free list.
   void Add(std::unique_ptr<StackMemory> stack);
   // Decommit the stack memories and empty the freelist.
@@ -226,6 +276,7 @@ class StackPool {
 
  private:
   std::vector<std::unique_ptr<StackMemory>> freelist_;
+  std::unique_ptr<StackMemory> last_stack_;
   size_t size_ = 0;
   // If the next finished stack would move the total size above this limit, the
   // stack is freed instead of being added to the free list.

@@ -2246,6 +2246,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
   SetThreadInWasmFlagScope set_thread_in_wasm_flag_scope;
 #endif  // V8_ENABLE_WEBASSEMBLY
   Tagged<Object> exception = this->exception();
+  Address update_fiber = kNullAddress;
 
   auto FoundHandler = [&](Tagged<Context> context, Address instruction_start,
                           intptr_t handler_offset,
@@ -2258,6 +2259,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
     thread_local_top()->pending_handler_constant_pool_ = constant_pool_address;
     thread_local_top()->pending_handler_fp_ = handler_fp;
     thread_local_top()->pending_handler_sp_ = handler_sp;
+    thread_local_top()->pending_handler_fiber_ = update_fiber;
     thread_local_top()->num_frames_above_pending_handler_ =
         num_frames_above_handler;
 
@@ -2271,6 +2273,8 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
     return exception;
   };
 
+  int visited_frames = 0;
+  // int visited_central_frames = 0; // TODO
 #if V8_ENABLE_WEBASSEMBLY
   auto HandleStackSwitch = [&](StackFrameIterator& iter) {
     if (iter.wasm_stack() == nullptr) return;
@@ -2289,6 +2293,8 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
         Simulator::current(this)->SetStackLimit(limit);
 #endif
         iter.wasm_stack()->clear_stack_switch_info();
+        update_fiber = reinterpret_cast<Address>(iter.wasm_stack()->fiber());
+        visited_frames = 0;
       }
     }
   };
@@ -2308,7 +2314,6 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
 
   // Compute handler and stack unwinding information by performing a full walk
   // over the stack and dispatching according to the frame type.
-  int visited_frames = 0;
   for (StackFrameIterator iter(this, thread_local_top(),
                                StackFrameIterator::NoHandles{});
        ; iter.Advance(), visited_frames++) {
@@ -2338,6 +2343,8 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
             .store(iter.continuation());
         SwitchStacks(old_continuation);
         parent->jmpbuf()->state = wasm::JumpBuffer::Active;
+        update_fiber = reinterpret_cast<Address>(parent->jmpbuf()->fiber);
+        visited_frames = 0;
         RetireWasmStack(old_continuation);
 #if USE_SIMULATOR_BOOL && V8_TARGET_ARCH_ARM64
         Simulator::current(this)->SetStackLimit(
@@ -4755,6 +4762,7 @@ Isolate::~Isolate() {
 
 void Isolate::InitializeThreadLocal() {
   thread_local_top()->Initialize(this);
+  v8::base::Stack::GetStackStart();
   // This method might be called on a thread that's not bound to any Isolate
   // and thus pointer compression schemes might have cage base value unset.
   // So, allow heap access here to let the checks work.

@@ -152,6 +152,7 @@ namespace internal {
   V(WasmJSToWasmWrapper)                             \
   V(WasmToJSWrapper)                                 \
   V(WasmSuspend)                                     \
+  V(SwitchToFiber)                                   \
   V(WasmHandleStackOverflow)                         \
   V(WriteBarrier)                                    \
   V(IndirectPointerWriteBarrier)                     \
@@ -2485,6 +2486,15 @@ class WasmSuspendDescriptor final
   DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),  // result
                                     MachineType::AnyTagged())  // value
   DECLARE_DESCRIPTOR(WasmSuspendDescriptor)
+};
+
+class SwitchToFiberDescriptor final
+    : public StaticCallInterfaceDescriptor<SwitchToFiberDescriptor> {
+ public:
+  INTERNAL_DESCRIPTOR()
+  DEFINE_PARAMETERS_NO_CONTEXT(kFiber)
+  DEFINE_PARAMETER_TYPES(MachineType::IntPtr())  // kFiber
+  DECLARE_DESCRIPTOR(SwitchToFiberDescriptor)
 };
 
 class V8_EXPORT_PRIVATE I64ToBigIntDescriptor final

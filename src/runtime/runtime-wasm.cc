@@ -1353,7 +1353,7 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateSuspender) {
                                   RootIndex::kActiveContinuation)),
                               isolate);
   std::unique_ptr<wasm::StackMemory> target_stack =
-      isolate->stack_pool().GetOrAllocate();
+      isolate->stack_pool().GetOrAllocate(isolate);
   DirectHandle<WasmContinuationObject> target = WasmContinuationObject::New(
       isolate, target_stack.get(), wasm::JumpBuffer::Suspended, parent);
   target_stack->set_index(isolate->wasm_stacks().size());

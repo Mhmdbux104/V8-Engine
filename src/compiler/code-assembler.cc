@@ -1286,12 +1286,17 @@ TNode<RawPtrT> CodeAssembler::SwitchToTheCentralStack() {
                      ExternalConstant(ExternalReference::isolate_address())),
       std::make_pair(MachineType::Pointer(), LoadFramePointer())));
 
+  TNode<RawPtrT> central_stack_fiber = LoadPointerFromRootRegister(
+      IntPtrConstant(IsolateData::central_stack_fiber_offset()));
+  CallBuiltin(Builtin::kSwitchToFiber, TNode<Object>(), central_stack_fiber);
+
   TNode<RawPtrT> old_sp = LoadStackPointer();
   SetStackPointer(central_stack_sp);
   return old_sp;
 }
 
-void CodeAssembler::SwitchFromTheCentralStack(TNode<RawPtrT> old_sp) {
+void CodeAssembler::SwitchFromTheCentralStack(TNode<RawPtrT> old_sp,
+                                              TNode<RawPtrT> old_fiber) {
   TNode<ExternalReference> do_switch = ExternalConstant(
       ExternalReference::wasm_switch_from_the_central_stack_for_js());
   CodeAssemblerLabel skip(this);
@@ -1300,6 +1305,8 @@ void CodeAssembler::SwitchFromTheCentralStack(TNode<RawPtrT> old_sp) {
       do_switch, MachineType::Pointer(),
       std::make_pair(MachineType::Pointer(),
                      ExternalConstant(ExternalReference::isolate_address())));
+
+  CallBuiltin(Builtin::kSwitchToFiber, TNode<Object>(), old_fiber);
   SetStackPointer(old_sp);
   Goto(&skip);
   Bind(&skip);
@@ -1316,6 +1323,22 @@ TNode<RawPtrT> CodeAssembler::SwitchToTheCentralStackIfNeeded() {
   Goto(&no_switch);
   Bind(&no_switch);
   return old_sp.value();
+}
+
+TNode<RawPtrT> CodeAssembler::GetCurrentFiberIfNeeded() {
+  TVariable<RawPtrT> old_fiber(PointerConstant(nullptr), this);
+  Label no_switch(this);
+  Label end(this);  // -> return value of the call (kTaggedPointer)
+  TNode<Uint8T> is_on_central_stack_flag = LoadUint8FromRootRegister(
+      IntPtrConstant(IsolateData::is_on_central_stack_flag_offset()));
+  GotoIf(is_on_central_stack_flag, &no_switch);
+  TNode<ExternalReference> get_current_fiber =
+      ExternalConstant(ExternalReference::get_current_fiber());
+  old_fiber = TNode<RawPtrT>::UncheckedCast(
+      CallCFunction(get_current_fiber, MachineType::Pointer()));
+  Goto(&no_switch);
+  Bind(&no_switch);
+  return old_fiber.value();
 }
 #endif
 

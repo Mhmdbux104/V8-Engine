@@ -3417,6 +3417,75 @@ void Builtins::Generate_WasmDebugBreak(MacroAssembler* masm) {
   __ ret(0);
 }
 
+// Updating rsp must be done after calling this builtin.
+void Builtins::Generate_SwitchToFiber(MacroAssembler* masm) {
+  Register target_fiber = rax;
+  ExternalReference fiber_switch_buffer = ExternalReference::Create(
+      IsolateAddressId::kFiberSwitchBufferAddress, masm->isolate());
+  __ Move(kScratchRegister, __ ExternalReferenceAsOperand(fiber_switch_buffer));
+  // TODO(choongwoo.han): only non-volatile registers?
+  static constexpr int kNumberOfRegisters = Register::kNumRegisters;
+  for (int i = 0; i < kNumberOfRegisters; i++) {
+    Register r = Register::from_code(i);
+    if (r == kScratchRegister || r == rsp) continue;
+    __ movq(MemOperand(kScratchRegister, wasm::kFiberSwitchBufContextOffset +
+                                             i * kSystemPointerSize),
+            r);
+  }
+
+  // After switching fiber, the shadow stack is also switched. Since the new
+  // shadow stack does not contain the current caller address, we need to save
+  // the return address in FiberSwitchBuffer, and clear it from the current
+  // shadow stack.
+  __ Pop(rcx);
+  __ movq(MemOperand(kScratchRegister, wasm::kFiberSwitchBufPcOffset), rcx);
+  __ movq(MemOperand(kScratchRegister, wasm::kFiberSwitchBufContextOffset +
+                                           kRegCode_rsp * kSystemPointerSize),
+          rsp);
+  __ movq(rcx, Immediate(1));
+  __ IncsspqIfSupported(rcx, kScratchRegister);
+
+  // __ Push(target_fiber);
+  // {
+  //   FrameScope scope(masm, StackFrame::MANUAL);
+  //   __ movq(kCArgRegs[1], target_fiber);
+  //   __ leaq(kCArgRegs[0], MemOperand(rsp, 8));
+  //   __ PrepareCallCFunction(2);
+  //   __ CallCFunction(ExternalReference::fiber_debug_print(), 2,
+  //                    SetIsolateDataSlots::kNo);
+  // }
+  // __ Pop(target_fiber);
+
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ movq(kCArgRegs[0], target_fiber);
+    __ PrepareCallCFunction(1);
+    __ CallCFunction(ExternalReference::switch_to_fiber(), 1,
+                     SetIsolateDataSlots::kNo);
+  }
+  __ movq(rcx, MemOperand(rcx, 0));  // Load JumpBuffer from the fiber object.
+  // If it's switched first time, rcx is already set to the JumpBuffer.
+  masm->isolate()->heap()->SetFiberStartPCOffset(masm->pc_offset());
+  {
+    NoRootArrayScope uninitialized_root_register(masm);
+
+    // Restore registers
+    __ movq(kScratchRegister,
+            MemOperand(rcx, wasm::kJmpBufFiberSwitchBufOffset));
+    for (int i = 0; i < kNumberOfRegisters; i++) {
+      Register r = Register::from_code(i);
+      if (r == kScratchRegister) continue;
+      __ movq(r,
+              MemOperand(kScratchRegister, wasm::kFiberSwitchBufContextOffset +
+                                               i * kSystemPointerSize));
+    }
+  }
+
+  __ movq(kScratchRegister,
+          MemOperand(kScratchRegister, wasm::kFiberSwitchBufPcOffset));
+  __ jmp(kScratchRegister);
+}
+
 namespace {
 // Check that the stack was in the old state (if generated code assertions are
 // enabled), and switch to the new state.
@@ -3433,36 +3502,73 @@ void SwitchStackState(MacroAssembler* masm, Register jmpbuf,
   __ movl(MemOperand(jmpbuf, wasm::kJmpBufStateOffset), Immediate(new_state));
 }
 
-void FillJumpBuffer(MacroAssembler* masm, Register jmpbuf, Label* pc) {
+void FillJumpBuffer(MacroAssembler* masm, Register jmpbuf) {
+  Label next;
+  __ leaq(kScratchRegister, MemOperand(&next, 0));
+  __ movq(MemOperand(jmpbuf, wasm::kJmpBufPcOffset), kScratchRegister);
+  __ bind(&next);
+
   __ movq(MemOperand(jmpbuf, wasm::kJmpBufSpOffset), rsp);
   __ movq(MemOperand(jmpbuf, wasm::kJmpBufFpOffset), rbp);
   __ movq(kScratchRegister,
           __ StackLimitAsOperand(StackLimitKind::kRealStackLimit));
   __ movq(MemOperand(jmpbuf, wasm::kJmpBufStackLimitOffset), kScratchRegister);
-  __ leaq(kScratchRegister, MemOperand(pc, 0));
-  __ movq(MemOperand(jmpbuf, wasm::kJmpBufPcOffset), kScratchRegister);
+  __ Push(rax);
+  __ Push(jmpbuf);
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ PrepareCallCFunction(0);
+    __ CallCFunction(ExternalReference::get_current_fiber(), 0);
+    __ movq(kScratchRegister, rax);
+  }
+  __ Pop(jmpbuf);
+  __ movq(MemOperand(jmpbuf, wasm::kJmpBufFiberOffset), kScratchRegister);
+
+  // __ Push(kCArgRegs[0]);
+  // __ Push(jmpbuf);
+  // {
+  //   FrameScope scope(masm, StackFrame::MANUAL);
+  //   __ Move(kCArgRegs[0], jmpbuf);
+  //   __ PrepareCallCFunction(1);
+  //   __ CallCFunction(ExternalReference::fill_jump_buffer(), 1);
+  // }
+  // __ Pop(jmpbuf);
+  // __ Pop(kCArgRegs[0]);
+  __ Pop(rax);
 }
 
-void LoadJumpBuffer(MacroAssembler* masm, Register jmpbuf, bool load_pc,
+void LoadJumpBuffer(MacroAssembler* masm, Register jmpbuf,
                     wasm::JumpBuffer::StackState expected_state) {
+  SwitchStackState(masm, jmpbuf, expected_state, wasm::JumpBuffer::Active);
+  __ Push(rax);
+  __ movq(rax, MemOperand(jmpbuf, wasm::kJmpBufFiberOffset));
+  __ CallBuiltin(Builtin::kSwitchToFiber);
+  __ Pop(rax);
   __ movq(rsp, MemOperand(jmpbuf, wasm::kJmpBufSpOffset));
   __ movq(rbp, MemOperand(jmpbuf, wasm::kJmpBufFpOffset));
-  SwitchStackState(masm, jmpbuf, expected_state, wasm::JumpBuffer::Active);
-  if (load_pc) {
-    __ jmp(MemOperand(jmpbuf, wasm::kJmpBufPcOffset));
-  }
+
+  // __ Push(rax);
+  // __ Push(kCArgRegs[0]);
+  // {
+  //   FrameScope scope(masm, StackFrame::MANUAL);
+  //   __ Move(kCArgRegs[0], jmpbuf);
+  //   __ PrepareCallCFunction(1);
+  //   __ CallCFunction(ExternalReference::load_jump_buffer(), 1);
+  // }
+  // __ Pop(kCArgRegs[0]);
+  // __ Pop(rax);
   // The stack limit is set separately under the ExecutionAccess lock.
 }
 
-void SaveState(MacroAssembler* masm, Register active_continuation, Register tmp,
-               Label* suspend) {
+void SaveState(MacroAssembler* masm, Register active_continuation,
+               Register tmp) {
   Register jmpbuf = tmp;
   __ LoadExternalPointerField(
       jmpbuf,
       FieldOperand(active_continuation, WasmContinuationObject::kStackOffset),
       kWasmStackMemoryTag, kScratchRegister);
   __ leaq(jmpbuf, Operand(jmpbuf, wasm::StackMemory::jmpbuf_offset()));
-  FillJumpBuffer(masm, jmpbuf, suspend);
+  FillJumpBuffer(masm, jmpbuf);
 }
 
 void LoadTargetJumpBuffer(MacroAssembler* masm, Register target_continuation,
@@ -3478,7 +3584,7 @@ void LoadTargetJumpBuffer(MacroAssembler* masm, Register target_continuation,
       MemOperand(rbp, StackSwitchFrameConstants::kGCScanSlotCountOffset);
   __ Move(GCScanSlotPlace, 0);
   // Switch stack!
-  LoadJumpBuffer(masm, target_jmpbuf, false, expected_state);
+  LoadJumpBuffer(masm, target_jmpbuf, expected_state);
 }
 
 // Updates the stack limit and central stack info, and validates the switch.
@@ -3535,7 +3641,7 @@ void ReloadParentContinuation(MacroAssembler* masm, Register promise,
   // Switch stack!
   SwitchStacks(masm, active_continuation, true,
                {promise, return_value, context, jmpbuf});
-  LoadJumpBuffer(masm, jmpbuf, false, wasm::JumpBuffer::Inactive);
+  LoadJumpBuffer(masm, jmpbuf, wasm::JumpBuffer::Inactive);
 }
 
 // Loads the context field of the WasmTrustedInstanceData or WasmImportData
@@ -3576,15 +3682,14 @@ void ResetStackSwitchFrameStackSlots(MacroAssembler* masm) {
 
 void SwitchToAllocatedStack(MacroAssembler* masm, Register wasm_instance,
                             Register wrapper_buffer, Register original_fp,
-                            Register new_wrapper_buffer, Register scratch,
-                            Label* suspend) {
+                            Register new_wrapper_buffer, Register scratch) {
   ResetStackSwitchFrameStackSlots(masm);
   Register parent_continuation = new_wrapper_buffer;
   __ LoadRoot(parent_continuation, RootIndex::kActiveContinuation);
   __ LoadTaggedField(
       parent_continuation,
       FieldOperand(parent_continuation, WasmContinuationObject::kParentOffset));
-  SaveState(masm, parent_continuation, scratch, suspend);
+  SaveState(masm, parent_continuation, scratch);
   SwitchStacks(masm, parent_continuation, false,
                {kWasmImplicitArgRegister, wrapper_buffer});
   parent_continuation = no_reg;
@@ -3729,10 +3834,9 @@ void JSToWasmWrapperHelper(MacroAssembler* masm, wasm::Promise mode) {
       WasmJSToWasmWrapperDescriptor::WrapperBufferRegister();
   Register original_fp = stack_switch ? r9 : rbp;
   Register new_wrapper_buffer = stack_switch ? rbx : wrapper_buffer;
-  Label suspend;
   if (stack_switch) {
     SwitchToAllocatedStack(masm, kWasmImplicitArgRegister, wrapper_buffer,
-                           original_fp, new_wrapper_buffer, rax, &suspend);
+                           original_fp, new_wrapper_buffer, rax);
   }
 
   __ movq(MemOperand(rbp, JSToWasmWrapperFrameConstants::kWrapperBufferOffset),
@@ -3887,7 +3991,6 @@ void JSToWasmWrapperHelper(MacroAssembler* masm, wasm::Promise mode) {
   if (stack_switch) {
     SwitchBackAndReturnPromise(masm, r8, rdi, mode, &return_promise);
   }
-  __ bind(&suspend);
   __ endbr64();
 
   __ LeaveFrame(stack_switch ? StackFrame::STACK_SWITCH
@@ -3974,7 +4077,6 @@ void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
   // -------------------------------------------
   // Save current state in active jump buffer.
   // -------------------------------------------
-  Label resume;
   Register continuation = rbx;
   __ LoadRoot(continuation, RootIndex::kActiveContinuation);
   Register jmpbuf = rdx;
@@ -3982,7 +4084,7 @@ void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
       jmpbuf, FieldOperand(continuation, WasmContinuationObject::kStackOffset),
       kWasmStackMemoryTag, r8);
   __ leaq(jmpbuf, Operand(jmpbuf, wasm::StackMemory::jmpbuf_offset()));
-  FillJumpBuffer(masm, jmpbuf, &resume);
+  FillJumpBuffer(masm, jmpbuf);
   SwitchStackState(masm, jmpbuf, wasm::JumpBuffer::Active,
                    wasm::JumpBuffer::Suspended);
   jmpbuf = no_reg;
@@ -4038,9 +4140,7 @@ void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
   MemOperand GCScanSlotPlace =
       MemOperand(rbp, StackSwitchFrameConstants::kGCScanSlotCountOffset);
   __ Move(GCScanSlotPlace, 0);
-  LoadJumpBuffer(masm, jmpbuf, true, wasm::JumpBuffer::Inactive);
-  __ Trap();
-  __ bind(&resume);
+  LoadJumpBuffer(masm, jmpbuf, wasm::JumpBuffer::Inactive);
   __ endbr64();
   __ LeaveFrame(StackFrame::STACK_SWITCH);
   __ ret(0);
@@ -4089,7 +4189,6 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
   // -------------------------------------------
   // Save current state.
   // -------------------------------------------
-  Label suspend;
   Register active_continuation = r9;
   __ LoadRoot(active_continuation, RootIndex::kActiveContinuation);
   Register current_jmpbuf = rax;
@@ -4099,7 +4198,7 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
       kWasmStackMemoryTag, rdx);
   __ leaq(current_jmpbuf,
           Operand(current_jmpbuf, wasm::StackMemory::jmpbuf_offset()));
-  FillJumpBuffer(masm, current_jmpbuf, &suspend);
+  FillJumpBuffer(masm, current_jmpbuf);
   SwitchStackState(masm, current_jmpbuf, wasm::JumpBuffer::Active,
                    wasm::JumpBuffer::Inactive);
   current_jmpbuf = no_reg;
@@ -4154,7 +4253,7 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
           0);
   if (on_resume == wasm::OnResume::kThrow) {
     // Switch to the continuation's stack without restoring the PC.
-    LoadJumpBuffer(masm, target_jmpbuf, false, wasm::JumpBuffer::Suspended);
+    LoadJumpBuffer(masm, target_jmpbuf, wasm::JumpBuffer::Suspended);
     // Pop this frame now. The unwinder expects that the first STACK_SWITCH
     // frame is the outermost one.
     __ LeaveFrame(StackFrame::STACK_SWITCH);
@@ -4164,10 +4263,8 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
     __ CallRuntime(Runtime::kThrow);
   } else {
     // Resume the continuation normally.
-    LoadJumpBuffer(masm, target_jmpbuf, true, wasm::JumpBuffer::Suspended);
+    LoadJumpBuffer(masm, target_jmpbuf, wasm::JumpBuffer::Suspended);
   }
-  __ Trap();
-  __ bind(&suspend);
   __ endbr64();
   __ LeaveFrame(StackFrame::STACK_SWITCH);
   // Pop receiver + parameter.
@@ -4194,7 +4291,8 @@ namespace {
 static constexpr Register kOldSPRegister = r12;
 
 void SwitchToTheCentralStackIfNeeded(MacroAssembler* masm,
-                                     int r12_stack_slot_index) {
+                                     int r12_stack_slot_index,
+                                     int fiber_stack_slot_index) {
   using ER = ExternalReference;
 
   // Store r12 value on the stack to restore on exit from the builtin.
@@ -4240,6 +4338,25 @@ void SwitchToTheCentralStackIfNeeded(MacroAssembler* masm,
 
   static constexpr int kReturnAddressSlotOffset = 1 * kSystemPointerSize;
   __ subq(central_stack_sp, Immediate(kReturnAddressSlotOffset));
+
+  __ pushq(central_stack_sp);
+  __ Push(rax);
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ PrepareCallCFunction(0);
+    __ CallCFunction(ER::get_current_fiber(), 0, SetIsolateDataSlots::kNo);
+    __ movq(kCArgRegs[0], kReturnRegister0);
+  }
+  ER central_stack_fiber =
+      ER::Create(IsolateAddressId::kCentralStackFiberAddress, masm->isolate());
+  __ movq(rax, __ ExternalReferenceAsOperand(central_stack_fiber));
+  __ CallBuiltin(Builtin::kSwitchToFiber);
+  __ Pop(rax);
+  __ popq(central_stack_sp);
+  __ movq(
+      ExitFrameStackSlotOperand(fiber_stack_slot_index * kSystemPointerSize),
+      kCArgRegs[0]);
+
   __ movq(rsp, central_stack_sp);
   // rsp should be aligned by 16 bytes,
   // but it is not guaranteed for stored SP.
@@ -4260,12 +4377,22 @@ void SwitchToTheCentralStackIfNeeded(MacroAssembler* masm,
 }
 
 void SwitchFromTheCentralStackIfNeeded(MacroAssembler* masm,
-                                       int r12_stack_slot_index) {
+                                       int r12_stack_slot_index,
+                                       int fiber_stack_slot_index) {
   using ER = ExternalReference;
 
   Label no_stack_change;
   __ cmpq(kOldSPRegister, Immediate(0));
   __ j(equal, &no_stack_change);
+
+  __ Push(rax);
+  __ xchgq(rsp, kOldSPRegister);
+  __ movq(rax, ExitFrameStackSlotOperand(fiber_stack_slot_index *
+                                         kSystemPointerSize));
+  __ xchgq(rsp, kOldSPRegister);
+  __ CallBuiltin(Builtin::kSwitchToFiber);
+  __ Pop(rax);
+
   __ movq(rsp, kOldSPRegister);
 
   {
@@ -4309,7 +4436,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   // If argv_mode == ArgvMode::kRegister:
   // r15: pointer to the first argument
 
-  const int kSwitchToTheCentralStackSlots = switch_to_central_stack ? 1 : 0;
+  const int kSwitchToTheCentralStackSlots = switch_to_central_stack ? 2 : 0;
 #ifdef V8_TARGET_OS_WIN
   // Windows 64-bit ABI only allows a single-word to be returned in register
   // rax. Larger return sizes must be written to an address passed as a hidden
@@ -4326,6 +4453,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
 #endif  // V8_TARGET_OS_WIN
 #if V8_ENABLE_WEBASSEMBLY
   const int kR12SpillSlot = kReservedStackSlots - 1;
+  const int kFiberSlot = kR12SpillSlot - 1;
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   __ EnterExitFrame(
@@ -4351,7 +4479,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
 
 #if V8_ENABLE_WEBASSEMBLY
   if (switch_to_central_stack) {
-    SwitchToTheCentralStackIfNeeded(masm, kR12SpillSlot);
+    SwitchToTheCentralStackIfNeeded(masm, kR12SpillSlot, kFiberSlot);
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
@@ -4396,18 +4524,18 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
 
   // Result is in rax or rdx:rax - do not destroy these registers!
 
-#if V8_ENABLE_WEBASSEMBLY
-  if (switch_to_central_stack) {
-    SwitchFromTheCentralStackIfNeeded(masm, kR12SpillSlot);
-  }
-#endif  // V8_ENABLE_WEBASSEMBLY
-
   // Check result for exception sentinel.
   Label exception_returned;
   // The returned value may be a trusted object, living outside of the main
   // pointer compression cage, so we need to use full pointer comparison here.
   __ CompareRoot(rax, RootIndex::kException, ComparisonMode::kFullPointer);
   __ j(equal, &exception_returned);
+
+#if V8_ENABLE_WEBASSEMBLY
+  if (switch_to_central_stack) {
+    SwitchFromTheCentralStackIfNeeded(masm, kR12SpillSlot, kFiberSlot);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
 
   // Check that there is no exception, otherwise we
   // should have returned the exception sentinel.
@@ -4443,6 +4571,8 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
       ER::Create(IsolateAddressId::kPendingHandlerFPAddress, masm->isolate());
   ER pending_handler_sp_address =
       ER::Create(IsolateAddressId::kPendingHandlerSPAddress, masm->isolate());
+  ER pending_handler_fiber_address = ER::Create(
+      IsolateAddressId::kPendingHandlerFiberAddress, masm->isolate());
 
   // Ask the runtime for help to determine the handler. This will set rax to
   // contain the current exception, don't clobber it.
@@ -4455,6 +4585,24 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
     __ PrepareCallCFunction(3);
     __ CallCFunction(find_handler, 3, SetIsolateDataSlots::kNo);
   }
+
+  Label no_fiber_update;
+  Label fiber_update_done;
+  __ cmpq(__ ExternalReferenceAsOperand(pending_handler_fiber_address),
+          Immediate(0));
+  __ j(equal, &no_fiber_update);
+  __ Push(rax);
+  __ movq(rax, masm->ExternalReferenceAsOperand(pending_handler_fiber_address));
+  __ CallBuiltin(Builtin::kSwitchToFiber);
+  __ Pop(rax);
+  __ jmp(&fiber_update_done);
+  __ bind(&no_fiber_update);
+#if V8_ENABLE_WEBASSEMBLY
+  if (switch_to_central_stack) {
+    SwitchFromTheCentralStackIfNeeded(masm, kR12SpillSlot, kFiberSlot);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
+  __ bind(&fiber_update_done);
 
 #ifdef V8_ENABLE_CET_SHADOW_STACK
   // Drop frames from the shadow stack.
@@ -4533,6 +4681,15 @@ void Builtins::Generate_WasmHandleStackOverflow(MacroAssembler* masm) {
   __ subq(rbp, rsp);
   __ addq(rbp, kReturnRegister0);
   __ movq(rsp, kReturnRegister0);
+
+  // {
+  //   FrameScope scope(masm, StackFrame::INTERNAL);
+  //   __ PrepareCallCFunction(1);
+  //   __ Move(kCArgRegs[0], ER::isolate_address());
+  //   __ CallCFunction(ER::wasm_get_current_stack_fiber(), 1);
+  // }
+  // __ CallBuiltin(Builtin::kSwitchToFiber);
+
   __ movq(kScratchRegister,
           Immediate(StackFrame::TypeToMarker(StackFrame::WASM_SEGMENT_START)));
   __ movq(MemOperand(rbp, TypedFrameConstants::kFrameTypeOffset),

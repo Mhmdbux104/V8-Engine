@@ -162,6 +162,11 @@ void Heap::SetInterpreterEntryReturnPCOffset(int pc_offset) {
   set_interpreter_entry_return_pc_offset(Smi::FromInt(pc_offset));
 }
 
+void Heap::SetFiberStartPCOffset(int pc_offset) {
+  DCHECK_EQ(Smi::zero(), fiber_start_pc_offset());
+  set_fiber_start_pc_offset(Smi::FromInt(pc_offset));
+}
+
 void Heap::SetSerializedObjects(Tagged<HeapObject> objects) {
   DCHECK(isolate()->serializer_enabled());
   set_serialized_objects(objects);

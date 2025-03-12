@@ -432,7 +432,8 @@ class RootVisitor;
     ConstructStubInvokeDeoptPCOffset)                                          \
   V(Smi, deopt_pc_offset_after_adapt_shadow_stack,                             \
     DeoptPCOffsetAfterAdaptShadowStack)                                        \
-  V(Smi, interpreter_entry_return_pc_offset, InterpreterEntryReturnPCOffset)
+  V(Smi, interpreter_entry_return_pc_offset, InterpreterEntryReturnPCOffset)   \
+  V(Smi, fiber_start_pc_offset, FiberStartPCOffset)
 
 // Produces (String, name, CamelCase) entries
 #define INTERNALIZED_STRING_ROOT_LIST(V)            \

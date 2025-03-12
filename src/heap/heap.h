@@ -1101,6 +1101,7 @@ class Heap final {
   void SetConstructStubInvokeDeoptPCOffset(int pc_offset);
   void SetDeoptPCOffsetAfterAdaptShadowStack(int pc_offset);
   void SetInterpreterEntryReturnPCOffset(int pc_offset);
+  void SetFiberStartPCOffset(int pc_offset);
 
   void DeoptMarkedAllocationSites();
 
