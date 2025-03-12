@@ -68,6 +68,24 @@
       "message": "In maglev, should replace Uld with Ld/Lw.",
       "revId": "611ee7d9cfa477d55e46fc6c79b3bcf97307880e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853444e0_23628e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-03-12T09:37:56Z",
+      "side": 1,
+      "message": "Spec guarantees misaligned access ( MA), however doesn\u0027t specify how it should work.\nbasically there are two main approaches - hardware MA and emulated MA ( trap in userspace, and emulation of misaligned access in SBI)\nthere are examples of high performance chips with emulated MA ( P550 from sifive).\nAnd for such boards ( with emulated MA), doing what you have suggested literally kills performance.\n\nWE can detect type of MA using hwprobe syscall and then choose one or another way. But removing funcs like LoadUnaligned* is not a good way forward IMO",
+      "parentUuid": "5afd7abd_420a9b9b",
+      "revId": "611ee7d9cfa477d55e46fc6c79b3bcf97307880e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
