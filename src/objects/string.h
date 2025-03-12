@@ -521,11 +521,13 @@ V8_OBJECT class String : public Name {
   template <typename SinkCharT>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   static void WriteToFlat(Tagged<String> source, SinkCharT* sink,
-                          uint32_t start, uint32_t length);
+                          uint32_t start, uint32_t length,
+                          size_t* processed_characters_return = nullptr);
   template <typename SinkCharT>
   static void WriteToFlat(Tagged<String> source, SinkCharT* sink,
                           uint32_t start, uint32_t length,
-                          const SharedStringAccessGuardIfNeeded& access_guard);
+                          const SharedStringAccessGuardIfNeeded& access_guard,
+                          size_t* processed_characters_return = nullptr);
 
   // TODO(jgruber): This is an ongoing performance experiment. Once done, we'll
   // rename this to something more appropriate.
@@ -787,16 +789,18 @@ struct ObjectTraits<String> {
 // clang-format off
 extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   void String::WriteToFlat(Tagged<String> source, uint8_t* sink, uint32_t from,
-                           uint32_t to);
+                           uint32_t to, size_t* = nullptr);
 extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   void String::WriteToFlat(Tagged<String> source, uint16_t* sink, uint32_t from,
-                           uint32_t to);
+                           uint32_t to, size_t* = nullptr);
 extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   void String::WriteToFlat(Tagged<String> source, uint8_t* sink, uint32_t from,
-                           uint32_t to, const SharedStringAccessGuardIfNeeded&);
+                           uint32_t to, const SharedStringAccessGuardIfNeeded&,
+                           size_t* = nullptr);
 extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   void String::WriteToFlat(Tagged<String> source, uint16_t* sink, uint32_t from,
-                           uint32_t to, const SharedStringAccessGuardIfNeeded&);
+                           uint32_t to, const SharedStringAccessGuardIfNeeded&,
+                           size_t* = nullptr);
 // clang-format on
 
 class SubStringRange {
