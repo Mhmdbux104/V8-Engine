@@ -34,6 +34,24 @@
       "parentUuid": "9f090d74_9f5443db",
       "revId": "e1c6879f6d01da8e3e7fcd0df74928f6d5646139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28237567_c4b3f690",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-03-12T18:57:16Z",
+      "side": 1,
+      "message": "If you are referring to `third_party/icu/` then we do build it on ppc64/s390x and `v8_enable_i18n_support` is on by default. So does this mean to continue supporting icu, rust must be available on these platforms? will Temporal implementation have a C++ fallback or it will only be implemented in rust?",
+      "parentUuid": "e827e439_75c0d3ab",
+      "revId": "e1c6879f6d01da8e3e7fcd0df74928f6d5646139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
