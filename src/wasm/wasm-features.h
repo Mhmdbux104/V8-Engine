@@ -85,13 +85,15 @@ class WasmEnabledFeatures : public base::EnumSet<WasmEnabledFeature> {
 
 // Set of detected features. This includes features that have a flag plus
 // features in FOREACH_WASM_NON_FLAG_FEATURE.
-class WasmDetectedFeatures : public base::EnumSet<WasmDetectedFeature> {
+class WasmDetectedFeatures
+    : public base::EnumSet<WasmDetectedFeature, int64_t> {
  public:
   constexpr WasmDetectedFeatures() = default;
   // Construct from an enum set.
   // NOLINTNEXTLINE(runtime/explicit)
-  constexpr WasmDetectedFeatures(base::EnumSet<WasmDetectedFeature> features)
-      : base::EnumSet<WasmDetectedFeature>(features) {}
+  constexpr WasmDetectedFeatures(
+      base::EnumSet<WasmDetectedFeature, int64_t> features)
+      : base::EnumSet<WasmDetectedFeature, int64_t>(features) {}
 
   // Simplified getters and setters. Use {add_foo()} and {has_foo()} instead of
   // {Add(WasmDetectedFeature::foo)} or {contains(WasmDetectedFeature::foo)}.
