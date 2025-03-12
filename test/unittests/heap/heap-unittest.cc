@@ -378,7 +378,7 @@ TEST_F(HeapTest, CollectingAllAvailableGarbageShrinksNewSpace) {
   }
   InvokeMemoryReducingMajorGCs();
   new_capacity = new_space->TotalCapacity();
-  CHECK_EQ(old_capacity, new_capacity);
+  CHECK_EQ(heap()->MinSemiSpaceSize(), new_capacity);
 }
 
 // Test that HAllocateObject will always return an object in new-space.

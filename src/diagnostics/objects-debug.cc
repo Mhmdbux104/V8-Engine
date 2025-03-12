@@ -32,6 +32,7 @@
 #include "src/objects/free-space-inl.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/hash-table-inl.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
@@ -350,6 +351,13 @@ void HeapObject::VerifyHeapPointer(Isolate* isolate, Tagged<Object> p) {
   CHECK(IsHeapObject(p));
   // If you crashed here and {isolate->is_shared()}, there is a bug causing the
   // host of {p} to point to a non-shared object.
+  if (!IsValidHeapObject(isolate->heap(), Cast<HeapObject>(p))) {
+    Heap* heap = isolate->heap();
+    Tagged<HeapObject> heap_object = Cast<HeapObject>(p);
+    USE(heap);
+    USE(heap_object);
+    CHECK(false);
+  }
   CHECK(IsValidHeapObject(isolate->heap(), Cast<HeapObject>(p)));
   CHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL, !IsInstructionStream(p));
 }
