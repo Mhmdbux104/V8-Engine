@@ -52,6 +52,24 @@
       "parentUuid": "09f9f31f_4b9d7989",
       "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace4e405_106c1f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-12T10:26:50Z",
+      "side": 1,
+      "message": "Sorry my mean is \n```\nAnd v8 riscv always enable unagligned accesss by AlignmentRequirements::FullUnalignedAccessSupport().\n```",
+      "parentUuid": "43e97b6c_ab89a60c",
+      "revId": "19d908be7510198d6c7598335c1fbe34c150b569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
