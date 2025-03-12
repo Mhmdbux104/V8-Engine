@@ -86,6 +86,24 @@
       "parentUuid": "5afd7abd_420a9b9b",
       "revId": "611ee7d9cfa477d55e46fc6c79b3bcf97307880e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e70170_7f7f0d08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-03-12T12:57:26Z",
+      "side": 1,
+      "message": "I encountered the crashes in mentioned functions during testing of chromium build with v8-debug\u0026\u0026compressed-pointers variant, the URL is http://browserbench.org/JetStream/.",
+      "parentUuid": "9720f488_54ffbc80",
+      "revId": "611ee7d9cfa477d55e46fc6c79b3bcf97307880e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
