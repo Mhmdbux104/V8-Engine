@@ -50,6 +50,24 @@
       "message": "Huh, is this a debugging artifact? But there\u0027s one more above...\nShould those be hard crashes instead?",
       "revId": "ea8e016c0bc8b77f78edc4eacbe45719e9f902d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abcb164_2bb55c42",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-03-12T08:51:55Z",
+      "side": 1,
+      "message": "Done, thanks for the suggestion. I added a hard crash now because this is just a prototype. I think if we want to ship this we should change the crash to a JavaScript exception.",
+      "parentUuid": "6b5f0793_9d712398",
+      "revId": "ea8e016c0bc8b77f78edc4eacbe45719e9f902d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
