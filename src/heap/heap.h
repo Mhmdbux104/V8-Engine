@@ -1229,6 +1229,7 @@ class Heap final {
 
   // Returns the maximum amount of memory reserved for the heap.
   V8_EXPORT_PRIVATE size_t MaxReserved() const;
+  size_t MinSemiSpaceSize() { return min_semi_space_size_; }
   size_t MaxSemiSpaceSize() { return max_semi_space_size_; }
   size_t InitialSemiSpaceSize() { return initial_semispace_size_; }
   size_t MaxOldGenerationSize() { return max_old_generation_size(); }

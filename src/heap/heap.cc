@@ -3825,21 +3825,42 @@ Heap::ResizeNewSpaceMode Heap::ShouldResizeNewSpace() {
                                   : ResizeNewSpaceMode::kShrink;
   }
 
-  static const size_t kLowAllocationThroughput = 1000;
+  static constexpr size_t kLowAllocationThroughput = 1000;
+  static constexpr size_t kHighAllocationThroughput =
+      10 * kLowAllocationThroughput;
+
   const double allocation_throughput =
       tracer_->AllocationThroughputInBytesPerMillisecond();
-  const bool should_shrink = !v8_flags.predictable &&
-                             (allocation_throughput != 0) &&
-                             (allocation_throughput < kLowAllocationThroughput);
 
-  const bool should_grow =
-      (new_space_->TotalCapacity() < new_space_->MaximumCapacity()) &&
-      (survived_since_last_expansion_ > new_space_->TotalCapacity());
+  if (v8_flags.allocation_rate_based_new_space_growing) {
+    if (v8_flags.predictable) {
+      return ResizeNewSpaceMode::kNone;
+    }
 
-  if (should_grow) survived_since_last_expansion_ = 0;
+    if (allocation_throughput > kHighAllocationThroughput &&
+        tracer()->AverageSurvivalRatio() > 1) {
+      return ResizeNewSpaceMode::kGrow;
+    } else if (allocation_throughput < kLowAllocationThroughput) {
+      return ResizeNewSpaceMode::kShrink;
+    } else {
+      return ResizeNewSpaceMode::kNone;
+    }
 
-  if (should_grow == should_shrink) return ResizeNewSpaceMode::kNone;
-  return should_grow ? ResizeNewSpaceMode::kGrow : ResizeNewSpaceMode::kShrink;
+  } else {
+    const bool should_shrink =
+        !v8_flags.predictable && (allocation_throughput != 0) &&
+        (allocation_throughput < kLowAllocationThroughput);
+
+    const bool should_grow =
+        (new_space_->TotalCapacity() < new_space_->MaximumCapacity()) &&
+        (survived_since_last_expansion_ > new_space_->TotalCapacity());
+
+    if (should_grow) survived_since_last_expansion_ = 0;
+
+    if (should_grow == should_shrink) return ResizeNewSpaceMode::kNone;
+    return should_grow ? ResizeNewSpaceMode::kGrow
+                       : ResizeNewSpaceMode::kShrink;
+  }
 }
 
 namespace {
@@ -5036,6 +5057,10 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
     if (constraints.initial_young_generation_size_in_bytes() > 0) {
       initial_semispace_size_ = SemiSpaceSizeFromYoungGenerationSize(
           constraints.initial_young_generation_size_in_bytes());
+    }
+    if (v8_flags.allocation_rate_based_new_space_growing) {
+      initial_semispace_size_ =
+          std::max(initial_semispace_size_, static_cast<size_t>(4 * MB));
     }
     if (v8_flags.initial_heap_size > 0) {
       size_t young_generation, old_generation;
