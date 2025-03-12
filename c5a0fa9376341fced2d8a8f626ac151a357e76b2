@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da12c478_dd60d51e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-12T17:10:23Z",
+      "side": 1,
+      "message": "I think that this found a data race somewhere that shouldn\u0027t exist.  \nLet\u0027s revert it and investigate properly.",
+      "revId": "c5a0fa9376341fced2d8a8f626ac151a357e76b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
