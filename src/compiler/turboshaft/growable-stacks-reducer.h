@@ -114,8 +114,20 @@ class GrowableStacksReducer : public Next {
         register_return_values.push_back(return_values[i]);
         continue;
       }
-      __ Store(old_fp, return_values[i], StoreOp::Kind::RawAligned(),
-               MemoryRepresentation::FromMachineType(loc.GetType()),
+      MemoryRepresentation mem_rep =
+          MemoryRepresentation::FromMachineType(loc.GetType());
+      // Pointers are stored uncompressed on the stacks.
+      // Also, we don't need to mark the stack slot as a reference, because
+      // we are about to return from this frame, so it is the caller's
+      // responsibility to track the tagged return values using the signature.
+      if (mem_rep == MemoryRepresentation::AnyTagged()) {
+        mem_rep = MemoryRepresentation::UintPtr();
+        __ StoreOffHeap(old_fp, __ BitcastTaggedToWordPtr(return_values[i]),
+                        MemoryRepresentation::UintPtr(),
+                        FrameSlotToFPOffset(loc.GetLocation()));
+        continue;
+      }
+      __ Store(old_fp, return_values[i], StoreOp::Kind::RawAligned(), mem_rep,
                compiler::kNoWriteBarrier,
                FrameSlotToFPOffset(loc.GetLocation()));
     }
