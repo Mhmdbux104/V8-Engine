@@ -699,6 +699,7 @@ filegroup(
         "include/v8-function.h",
         "include/v8-function-callback.h",
         "include/v8-handle-base.h",
+        "include/v8-heap-external.h",
         "include/v8-initialization.h",
         "include/v8-internal.h",
         "include/v8-isolate.h",

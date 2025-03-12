@@ -299,7 +299,8 @@ bool LookupIterator::ExtendingNonExtensible(DirectHandle<JSReceiver> receiver) {
   // and exist only for the purpose of passing the data across V8 Api.
   // They are not supposed to be ever leaked to user JS code.
   CHECK(!IsJSMessageObjectMap(receiver_map) &&
-        !IsJSExternalObjectMap(receiver_map));
+        !IsJSExternalObjectMap(receiver_map) &&
+        !IsJSExternalCppHeapObjectMap(receiver_map));
 
   // Shared objects have fixed layout. No properties may be added to them, not
   // even private symbols.

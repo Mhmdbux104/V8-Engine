@@ -476,6 +476,7 @@ V8_INLINE constexpr bool IsNativeContextSpecific(InstanceType instance_type) {
   // Most of the JSReceivers are tied to some native context modulo the
   // following exceptions.
   if (instance_type == JS_MESSAGE_OBJECT_TYPE ||
+      instance_type == JS_EXTERNAL_CPP_HEAP_OBJECT_TYPE ||
       instance_type == JS_EXTERNAL_OBJECT_TYPE) {
     // These JSObject types are wrappers around a set of primitive values
     // and exist only for the purpose of passing the data across V8 Api.

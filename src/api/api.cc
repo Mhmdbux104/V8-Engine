@@ -3651,6 +3651,11 @@ bool Value::IsExternal() const {
   return IsJSExternalObject(obj);
 }
 
+bool Value::IsHeapExternal() const {
+  i::Tagged<i::Object> obj = *Utils::OpenDirectHandle(this);
+  return IsJSExternalCppHeapObject(obj);
+}
+
 bool Value::IsInt32() const {
   i::Tagged<i::Object> obj = *Utils::OpenDirectHandle(this);
   if (i::IsSmi(obj)) return true;
@@ -3874,6 +3879,11 @@ void v8::Value::CheckCast(Data* that) {
 void External::CheckCast(v8::Value* that) {
   Utils::ApiCheck(that->IsExternal(), "v8::External::Cast",
                   "Value is not an External");
+}
+
+void v8::HeapExternal::CheckCast(v8::Value* that) {
+  Utils::ApiCheck(that->IsHeapExternal(), "v8::HeapExternal::Cast",
+                  "Value is not a HeapExternal");
 }
 
 void v8::Object::CheckCast(Value* that) {
@@ -6894,6 +6904,7 @@ bool RequiresEmbedderSupportToFreeze(i::InstanceType obj_type) {
 
   return (i::InstanceTypeChecker::IsJSApiObject(obj_type) ||
           i::InstanceTypeChecker::IsJSExternalObject(obj_type) ||
+          i::InstanceTypeChecker::IsJSExternalCppHeapObject(obj_type) ||
           i::InstanceTypeChecker::IsJSAPIObjectWithEmbedderSlots(obj_type));
 }
 
@@ -7508,6 +7519,25 @@ Local<External> v8::External::New(Isolate* v8_isolate, void* value) {
 
 void* External::Value() const {
   return i::Cast<i::JSExternalObject>(*Utils::OpenDirectHandle(this))->value();
+}
+
+Local<HeapExternal> v8::HeapExternal::New(Isolate* v8_isolate, void* value,
+                                          CppHeapPointerTag tag) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  API_RCS_SCOPE(i_isolate, HeapExternal, New);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  i::DirectHandle<i::JSObject> external =
+      i_isolate->factory()->NewHeapExternal();
+  i::JSApiWrapper(*external).SetCppHeapWrappable(i_isolate, value, tag);
+  return Utils::HeapExternalToLocal(external);
+}
+
+void* HeapExternal::Value(v8::Isolate* isolate,
+                          CppHeapPointerTagRange tag_range) const {
+  DCHECK_LE(tag_range.lower_bound, tag_range.upper_bound);
+  auto self = Utils::OpenDirectHandle(this);
+  return i::JSApiWrapper(*self).GetCppHeapWrappable(
+      reinterpret_cast<i::Isolate*>(isolate), tag_range);
 }
 
 // anonymous namespace for string creation helper functions

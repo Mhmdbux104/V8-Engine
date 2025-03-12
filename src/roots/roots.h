@@ -325,6 +325,7 @@ class RootVisitor;
   ACCESSOR_INFO_ROOT_LIST(V)                                                   \
   /* Maps */                                                                   \
   V(Map, external_map, ExternalMap)                                            \
+  V(Map, cpp_heap_external_map, ExternalCppHeapMap)                            \
   V(Map, message_object_map, JSMessageObjectMap)                               \
   /* Canonical empty values */                                                 \
   V(Script, empty_script, EmptyScript)                                         \

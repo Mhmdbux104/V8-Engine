@@ -41,10 +41,12 @@
 #include <unistd.h>
 #endif
 
+#include "include/cppgc/allocation.h"
 #include "include/v8-date.h"
 #include "include/v8-extension.h"
 #include "include/v8-fast-api-calls.h"
 #include "include/v8-function.h"
+#include "include/v8-heap-external.h"
 #include "include/v8-initialization.h"
 #include "include/v8-json.h"
 #include "include/v8-locker.h"
@@ -65,6 +67,7 @@
 #include "src/handles/global-handles.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/incremental-marking.h"
+#include "src/init/v8.h"
 #include "src/logging/metrics.h"
 #include "src/objects/feedback-vector-inl.h"
 #include "src/objects/feedback-vector.h"
@@ -102,6 +105,7 @@ using ::v8::FixedArray;
 using ::v8::Function;
 using ::v8::FunctionTemplate;
 using ::v8::HandleScope;
+using ::v8::HeapExternal;
 using ::v8::Local;
 using ::v8::Maybe;
 using ::v8::MaybeLocal;
@@ -31376,4 +31380,35 @@ TEST(GettingHashSeed) {
   v8::Isolate* isolate = env->GetIsolate();
   // Validate existence of the function.
   CHECK_GT(isolate->GetHashSeed(), 0);
+}
+
+class TestGarbagedCollectedData
+    : public cppgc::GarbageCollected<TestGarbagedCollectedData> {
+ public:
+  void Trace(cppgc::Visitor*) const {}
+};
+
+TEST(HeapExternal) {
+  v8::Isolate::CreateParams create_params = CreateTestParams();
+  create_params.cpp_heap =
+      v8::CppHeap::Create(::v8::internal::V8::GetCurrentPlatform(),
+                          v8::CppHeapCreateParams({}))
+          .release();
+  v8::Isolate* isolate = v8::Isolate::New(create_params);
+  isolate->Enter();
+  v8::CppHeap* cpp_heap = isolate->GetCppHeap();
+  {
+    v8::HandleScope scope(isolate);
+
+    auto* cpp_object = cppgc::MakeGarbageCollected<TestGarbagedCollectedData>(
+        cpp_heap->GetAllocationHandle());
+    v8::Local<v8::HeapExternal> external = v8::HeapExternal::New(
+        isolate, cpp_object, v8::CppHeapPointerTag::kDefaultTag);
+    CHECK_EQ(cpp_object,
+             external->Value(isolate, v8::CppHeapPointerTagRange(
+                                          v8::CppHeapPointerTag::kDefaultTag,
+                                          v8::CppHeapPointerTag::kDefaultTag)));
+  }
+  isolate->Exit();
+  isolate->Dispose();
 }
