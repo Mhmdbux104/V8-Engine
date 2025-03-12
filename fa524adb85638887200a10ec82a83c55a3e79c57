@@ -269,6 +269,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32c1f4f6_0e0b49cd",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 17259,
+      "author": {
+        "id": 3397972
+      },
+      "writtenOn": "2025-03-12T17:34:59Z",
+      "side": 1,
+      "message": "Thanks for suggestion! I updated the test to call `gc` once the stack is full to speed up it.",
+      "parentUuid": "2d5c6246_b6314039",
+      "range": {
+        "startLine": 17258,
+        "startChar": 6,
+        "endLine": 17259,
+        "endChar": 36
+      },
+      "revId": "fa524adb85638887200a10ec82a83c55a3e79c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d87af87c_b3db117a",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 12
