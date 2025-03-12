@@ -34,6 +34,24 @@
       "parentUuid": "898cea89_e3eb19b6",
       "revId": "3078452baa4aad9eb9bf247be7613afe703ebd96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85485bb_72164efd",
+        "filename": "test/mjsunit/regress/wasm/regress-394091686.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-12T16:24:05Z",
+      "side": 1,
+      "message": "This GC call would run before we even pass the reference on the stack, wouldn\u0027t it? I don\u0027t think it adds much value, we could also just remove it.",
+      "parentUuid": "ad4311cd_bb6b016c",
+      "revId": "3078452baa4aad9eb9bf247be7613afe703ebd96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
