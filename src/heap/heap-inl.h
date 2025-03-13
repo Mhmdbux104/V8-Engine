@@ -387,7 +387,6 @@ uint32_t Heap::GetNextTemplateSerialNumber() {
     // numbers to be non-unique.
     next_serial_number = TemplateInfo::kFirstNonUniqueSerialNumber;
   }
-  DCHECK_NE(next_serial_number, TemplateInfo::kUninitializedSerialNumber);
   set_next_template_serial_number(Smi::FromInt(next_serial_number));
   return next_serial_number;
 }
