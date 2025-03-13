@@ -50,6 +50,40 @@
       "message": "Toon, PTAL at src/debug/debug-scopes.cc",
       "revId": "de6d72ccfaecfc514ba083e4a4d6d72800db8be5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c429085_ae163b92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-13T11:05:52Z",
+      "side": 1,
+      "message": "The fix itself lgtm, plus a comment around how we can perhaps avoid such issues in the future",
+      "revId": "de6d72ccfaecfc514ba083e4a4d6d72800db8be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f55a85a5_b44f09df",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-13T11:05:52Z",
+      "side": 1,
+      "message": "Maybe this should be `VariableLocation::SCRIPT_CONTEXT_MAYBE_DOUBLE` or whatever to make it clear that this needs to be handled?",
+      "revId": "de6d72ccfaecfc514ba083e4a4d6d72800db8be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
