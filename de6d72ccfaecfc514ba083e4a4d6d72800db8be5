@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "712f70ee_6896bbc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-13T11:38:58Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "de6d72ccfaecfc514ba083e4a4d6d72800db8be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f55a85a5_b44f09df",
@@ -82,6 +99,24 @@
       "writtenOn": "2025-03-13T11:05:52Z",
       "side": 1,
       "message": "Maybe this should be `VariableLocation::SCRIPT_CONTEXT_MAYBE_DOUBLE` or whatever to make it clear that this needs to be handled?",
+      "revId": "de6d72ccfaecfc514ba083e4a4d6d72800db8be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80911fc9_51b28069",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-13T11:38:58Z",
+      "side": 1,
+      "message": "I\u0027ll think about it and add it in a follow up. Thanks!",
+      "parentUuid": "f55a85a5_b44f09df",
       "revId": "de6d72ccfaecfc514ba083e4a4d6d72800db8be5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
