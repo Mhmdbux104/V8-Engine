@@ -16,6 +16,23 @@
       "message": "added a test here, ptal again",
       "revId": "9ad17024f4cefb9de140b675b7989d51f4a6f761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "307b5544_ea39263d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-13T13:44:31Z",
+      "side": 1,
+      "message": "Still LGTM!",
+      "revId": "9ad17024f4cefb9de140b675b7989d51f4a6f761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
