@@ -2338,8 +2338,14 @@ Tagged<Map> Factory::InitializeMap(Tagged<Map> map, InstanceType type,
   if (InstanceTypeChecker::IsJSObject(type)) {
     // Shared space JS objects have fixed layout and can have RO maps. No other
     // JS objects have RO maps.
-    DCHECK_IMPLIES(!IsAlwaysSharedSpaceJSObjectMap(*map),
-                   !ReadOnlyHeap::Contains(map));
+    bool is_contextless_api_js_object =
+        InstanceTypeChecker::IsJSExternalObject(type) ||
+        InstanceTypeChecker::IsJSMessageObject(type);
+    DCHECK_IMPLIES(is_contextless_api_js_object, ReadOnlyHeap::Contains(map));
+    DCHECK_IMPLIES(
+        !is_contextless_api_js_object && !IsAlwaysSharedSpaceJSObjectMap(*map),
+        !ReadOnlyHeap::Contains(map));
+    USE(is_contextless_api_js_object);
     map->SetInObjectPropertiesStartInWords(instance_size / kTaggedSize -
                                            inobject_properties);
     DCHECK_EQ(map->GetInObjectProperties(), inobject_properties);
