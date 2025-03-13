@@ -45,8 +45,19 @@ BOOL_ACCESSORS(FunctionTemplateInfo, relaxed_flag, remove_prototype,
                RemovePrototypeBit::kShift)
 BOOL_ACCESSORS(FunctionTemplateInfo, relaxed_flag, accept_any_receiver,
                AcceptAnyReceiverBit::kShift)
-BOOL_ACCESSORS(FunctionTemplateInfo, relaxed_flag, published,
-               PublishedBit::kShift)
+// BOOL_ACCESSORS(FunctionTemplateInfo, relaxed_flag, published,
+//                PublishedBit::kShift)
+
+bool FunctionTemplateInfo::published() const {
+  if (HeapLayout::InReadOnlySpace(*this)) return true;
+  return BooleanBit::get(relaxed_flag(), PublishedBit::kShift);
+}
+
+void FunctionTemplateInfo::set_published(bool value) {
+  if (HeapLayout::InReadOnlySpace(*this)) return;
+  set_relaxed_flag(
+      BooleanBit::set(relaxed_flag(), PublishedBit::kShift, value));
+}
 
 BIT_FIELD_ACCESSORS(
     FunctionTemplateInfo, relaxed_flag,
@@ -300,6 +311,14 @@ bool TemplateInfo::is_cacheable() const {
 void TemplateInfo::set_is_cacheable(bool is_cacheable) {
   set_template_info_flags(
       IsCacheableBit::update(template_info_flags(), is_cacheable));
+}
+
+bool TemplateInfo::promote_to_read_only() const {
+  return PromoteToReadOnlyBit::decode(template_info_flags());
+}
+void TemplateInfo::set_promote_to_read_only(bool promote_to_read_only) {
+  set_template_info_flags(PromoteToReadOnlyBit::update(template_info_flags(),
+                                                       promote_to_read_only));
 }
 
 uint32_t TemplateInfo::serial_number() const {

@@ -42,6 +42,7 @@ class TemplateInfo
       kFastTemplateInstantiationsCacheSize;
 
   DECL_BOOLEAN_ACCESSORS(is_cacheable)
+  DECL_BOOLEAN_ACCESSORS(promote_to_read_only)
   DECL_PRIMITIVE_ACCESSORS(serial_number, uint32_t)
 
   inline uint32_t GetHash() const;
@@ -228,6 +229,9 @@ class FunctionTemplateInfo
   // functions that is done by IsTemplateFor).
   bool IsLeafTemplateForApiObject(Tagged<Object> object) const;
   inline bool instantiated();
+
+  static bool SealAndPrepareForPromotionToReadOnly(
+      Isolate* isolate, DirectHandle<FunctionTemplateInfo> info);
 
   bool BreakAtEntry(Isolate* isolate);
   bool HasInstanceType();
