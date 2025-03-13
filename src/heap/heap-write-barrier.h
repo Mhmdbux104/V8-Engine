@@ -111,6 +111,8 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
                                                WriteBarrierMode mode);
 #endif
 
+  static constexpr bool kUninterestingPagesCanBeSkipped = true;
+
  private:
   static bool PageFlagsAreConsistent(Tagged<HeapObject> object);
 
