@@ -48,6 +48,7 @@ void* PageAllocator::AllocatePages(void* hint, size_t size, size_t alignment,
   // kNoAccessWillJitLater is only used on Apple Silicon. Map it to regular
   // kNoAccess on other platforms, so code doesn't have to handle both enum
   // values.
+  fprintf(stderr, "AllocatePages: %zu\n", size);
   if (access == PageAllocator::kNoAccessWillJitLater) {
     access = PageAllocator::kNoAccess;
   }

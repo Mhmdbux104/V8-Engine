@@ -98,6 +98,7 @@ void* MapVmo(const zx::vmar& vmar, void* vmar_base, size_t page_size,
              void* address, const zx::vmo& vmo, uint64_t offset,
              PlacementMode placement, size_t size, size_t alignment,
              OS::MemoryPermission access) {
+  fprintf(stderr, "MapVmo entered\n");
   DCHECK_EQ(0, size % page_size);
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % page_size);
   DCHECK_IMPLIES(placement != PlacementMode::kAnywhere, address != nullptr);
@@ -130,17 +131,21 @@ void* MapVmo(const zx::vmar& vmar, void* vmar_base, size_t page_size,
   }
 
   if (status != ZX_OK) {
+    fprintf(stderr, "vmar.map failed\n");
     return nullptr;
   }
 
+  fprintf(stderr, "result: %p\n", result);
   return reinterpret_cast<void*>(result);
 }
 
 void* CreateAndMapVmo(const zx::vmar& vmar, void* vmar_base, size_t page_size,
                       void* address, PlacementMode placement, size_t size,
                       size_t alignment, OS::MemoryPermission access) {
+  fprintf(stderr, "CreateAndMapVmo\n");
   zx::vmo vmo;
   if (zx::vmo::create(size, 0, &vmo) != ZX_OK) {
+    fprintf(stderr, "vmo::create failed\n");
     return nullptr;
   }
   static const char kVirtualMemoryName[] = "v8-virtualmem";
@@ -153,6 +158,7 @@ void* CreateAndMapVmo(const zx::vmar& vmar, void* vmar_base, size_t page_size,
   // region will need to be marked as executable in the future.
   zx::unowned_resource vmex(g_vmex_resource);
   if (vmo.replace_as_executable(*vmex, &vmo) != ZX_OK) {
+    fprintf(stderr, "vmo.replace_as_executable failed\n");
     return nullptr;
   }
 
@@ -260,6 +266,7 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
                    MemoryPermission access) {
   PlacementMode placement =
       address != nullptr ? PlacementMode::kUseHint : PlacementMode::kAnywhere;
+  fprintf(stderr, "OS::Allocate\n");
   return CreateAndMapVmo(*zx::vmar::root_self(), g_root_vmar_base,
                          AllocatePageSize(), address, placement, size,
                          alignment, access);
