@@ -101,15 +101,20 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
   static inline void MarkingForTesting(Tagged<HeapObject> host, ObjectSlot,
                                        Tagged<Object> value);
 
-#ifdef ENABLE_SLOW_DCHECKS
+#if defined(ENABLE_SLOW_DCHECKS) || defined(V8_ENABLE_DEBUG_CODE)
   template <typename T>
   static inline bool IsRequired(Tagged<HeapObject> host, T value);
+#endif
+
+#ifdef ENABLE_SLOW_DCHECKS
   template <typename T>
   static inline bool IsRequired(const HeapObjectLayout* host, T value);
   static bool VerifyDispatchHandleMarkingState(Tagged<HeapObject> host,
                                                JSDispatchHandle value,
                                                WriteBarrierMode mode);
 #endif
+
+  static constexpr bool kUninterestingPagesCanBeSkipped = true;
 
  private:
   static bool PageFlagsAreConsistent(Tagged<HeapObject> object);
