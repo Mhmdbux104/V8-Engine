@@ -822,7 +822,8 @@ void ScavengerCollector::CollectGarbage() {
            SkipRoot::kTracedHandles, SkipRoot::kOldGeneration,
            SkipRoot::kConservativeStack, SkipRoot::kReadOnlyBuiltins});
       if (v8_flags.scavenger_precise_object_pinning) {
-        options.Add({SkipRoot::kMainThreadHandles, SkipRoot::kStack});
+        options.Add({SkipRoot::kMainThreadHandles, SkipRoot::kStack,
+                     SkipRoot::kLocalHeaps});
       }
       RootScavengeVisitor root_scavenge_visitor(main_thread_scavenger);
 

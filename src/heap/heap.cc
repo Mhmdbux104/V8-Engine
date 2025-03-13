@@ -4761,8 +4761,10 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options,
       ClearStaleLeftTrimmedPointerVisitor left_trim_visitor(this, v);
       isolate_->handle_scope_implementer()->Iterate(&left_trim_visitor);
     }
-    // Iterate local handles for all local heaps.
-    safepoint_->Iterate(v);
+    if (!options.contains(SkipRoot::kLocalHeaps)) {
+      // Iterate local handles for all local heaps.
+      safepoint_->Iterate(v);
+    }
     // Iterates all persistent handles.
     isolate_->persistent_handles_list()->Iterate(v, isolate_);
     v->Synchronize(VisitorSynchronization::kHandleScope);
@@ -4887,6 +4889,7 @@ void Heap::IterateConservativeStackRoots(
 void Heap::IterateRootsForPrecisePinning(RootVisitor* visitor) {
   IterateStackRoots(visitor);
   isolate()->handle_scope_implementer()->Iterate(visitor);
+  safepoint_->Iterate(visitor);
 }
 
 // static
