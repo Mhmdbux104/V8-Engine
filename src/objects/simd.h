@@ -22,6 +22,12 @@ uintptr_t ArrayIndexOfIncludesDouble(Address array_start, uintptr_t array_len,
                                      Address search_element);
 Tagged<Object> Uint8ArrayToHex(const char* bytes, size_t length,
                                DirectHandle<SeqOneByteString> string_output);
+Maybe<DirectHandle<JSArrayBuffer>> Uint8ArrayFromHex(
+    Isolate* isolate, base::Vector<const uint8_t> input_vector,
+    size_t& output_length);
+Maybe<DirectHandle<JSArrayBuffer>> Uint8ArrayFromHex(
+    Isolate* isolate, base::Vector<const base::uc16> input_vector,
+    size_t& output_length);
 
 }  // namespace internal
 }  // namespace v8
