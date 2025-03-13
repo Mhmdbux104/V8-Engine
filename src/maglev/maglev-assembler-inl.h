@@ -1016,6 +1016,18 @@ inline void SaveRegisterStateForCall::DefineSafepointWithLazyDeopt(
   masm->MaybeEmitPlaceHolderForDeopt();
 }
 
+inline void MaglevAssembler::AssertWriteBarrierCanBeSkipped(
+    RegisterSnapshot snapshot, Register object, Register value) {
+#ifdef ENABLE_SLOW_DCHECKS
+  set_allow_call(true);
+  SaveRegisterStateForCall save_register_state(this, snapshot);
+  Move(kContextRegister, native_context().object());
+  Push(object, value);
+  CallRuntime(Runtime::kCheckNoWriteBarrierNeeded, 2);
+  set_allow_call(false);
+#endif  // ENABLE_SLOW_DCHECKS
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8

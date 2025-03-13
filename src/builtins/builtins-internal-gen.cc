@@ -1731,6 +1731,25 @@ TF_BUILTIN(GetOwnPropertyDescriptor, CodeStubAssembler) {
                   key);
 }
 
+#ifdef DEBUG
+
+TF_BUILTIN(CheckNoWriteBarrierNeeded, CodeStubAssembler) {
+  static_assert(Descriptor::GetRegisterParameter(Descriptor::kHost) ==
+                kReturnRegister0);
+  auto host = Parameter<HeapObject>(Descriptor::kHost);
+  // auto value = Parameter<Object>(Descriptor::kValue);
+
+  //  Label done(this);
+  //  TrySkipWriteBarrier(host, &done);
+  //  // TailCallRuntime(Runtime::kCheckNoWriteBarrierNeeded,
+  //  NoContextConstant(), host, value); Goto(&done);
+  //
+  //  BIND(&done);
+  Return(host);
+}
+
+#endif  // DEBUG
+
 #include "src/codegen/undef-code-stub-assembler-macros.inc"
 
 }  // namespace internal

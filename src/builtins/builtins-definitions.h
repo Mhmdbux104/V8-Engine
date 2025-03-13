@@ -2345,10 +2345,18 @@ namespace internal {
   CPP(StringPrototypeToUpperCase, kDontAdaptArgumentsSentinel)
 #endif  // V8_INTL_SUPPORT
 
+#ifdef DEBUG
+#define BUILTIN_LIST_DEBUG(TFS) \
+  TFS(CheckNoWriteBarrierNeeded, NeedsContext::kNo, kHost, kValue)
+#else
+#define BUILTIN_LIST_DEBUG(TFS)
+#endif  // DEBUG
+
 #define BUILTIN_LIST(CPP, TSJ, TFJ, TSC, TFC, TFS, TFH, BCH, ASM) \
   BUILTIN_LIST_BASE(CPP, TSJ, TFJ, TSC, TFC, TFS, TFH, ASM)       \
   BUILTIN_LIST_FROM_TORQUE(CPP, TFJ, TFC, TFS, TFH, ASM)          \
   BUILTIN_LIST_INTL(CPP, TFJ, TFS)                                \
+  BUILTIN_LIST_DEBUG(TFS)                                         \
   BUILTIN_LIST_BYTECODE_HANDLERS(BCH)
 
 // See the comment on top of BUILTIN_LIST_BASE_TIER0 for an explanation of
