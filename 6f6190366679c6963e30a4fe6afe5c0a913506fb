@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265e2a02_07cc9e73",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-13T13:34:23Z",
+      "side": 1,
+      "message": "The fast cache already has the maximum possible size.",
+      "revId": "6f6190366679c6963e30a4fe6afe5c0a913506fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
