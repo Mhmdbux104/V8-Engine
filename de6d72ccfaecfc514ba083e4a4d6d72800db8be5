@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "de6d72ccfaecfc514ba083e4a4d6d72800db8be5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf161c93_e16dce60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-13T09:42:53Z",
+      "side": 1,
+      "message": "Toon, PTAL at src/debug/debug-scopes.cc",
+      "revId": "de6d72ccfaecfc514ba083e4a4d6d72800db8be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
