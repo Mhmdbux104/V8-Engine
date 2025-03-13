@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4e3c9a_859e95f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1596737
+      },
+      "writtenOn": "2025-03-13T14:23:48Z",
+      "side": 1,
+      "message": "PTAL! This is a (spiritual) follow-up to [the earlier CL](https://crrev.com/c/6217633) on the quest to reduce heap snapshoto transfer times.",
+      "revId": "f4a893467df8bd24f97df2f6bb755a8b4abc9328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
