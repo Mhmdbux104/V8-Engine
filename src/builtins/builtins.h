@@ -8,6 +8,7 @@
 #include "src/base/flags.h"
 #include "src/base/vector.h"
 #include "src/builtins/builtins-definitions.h"
+#include "src/codegen/cpu-features.h"
 #include "src/common/globals.h"
 #include "src/objects/type-hints.h"
 #include "src/sandbox/code-entrypoint-tag.h"
@@ -124,6 +125,53 @@ class Builtins {
   static constexpr bool kBytecodeHandlersAreSortedLast =
       kLastBytecodeHandlerPlusOne == kBuiltinCount;
   static_assert(kBytecodeHandlersAreSortedLast);
+
+#if V8_ENABLE_ISX_BUILTIN
+  static inline constexpr bool HasISXSuffix(std::string s) {
+    return s.ends_with("_ISX");
+  }
+
+  static inline constexpr bool IsISXBuiltin(Builtin builtin) {
+    if (!IsBuiltinId(builtin)) return false;
+    return HasISXSuffix(Builtins::name(builtin));
+  }
+
+  static inline constexpr Builtin GetNextBuiltin(Builtin builtin) {
+    int builtin_id = Builtins::ToInt(builtin);
+    int next_id = builtin_id + 1;
+    if (next_id >= kBuiltinCount) return Builtin::kNoBuiltinId;
+    return Builtins::FromInt(next_id);
+  }
+
+  static inline constexpr Builtin GetPreviousBuiltin(Builtin builtin) {
+    int builtin_id = Builtins::ToInt(builtin);
+    int next_id = builtin_id - 1;
+    if (next_id < 0) return Builtin::kNoBuiltinId;
+    return Builtins::FromInt(next_id);
+  }
+
+  static inline constexpr bool HasISXBuiltinVariant(Builtin builtin) {
+    return IsISXBuiltin(GetNextBuiltin(builtin));
+  }
+
+  static constexpr std::optional<Builtin> GetISXVariant(Builtin builtin) {
+    if (HasISXBuiltinVariant(builtin)) {
+      return GetNextBuiltin(builtin);
+    } else {
+      return {};
+    }
+  }
+
+  static constexpr std::optional<Builtin> GetGeneralVariant(Builtin builtin) {
+    if (IsISXBuiltin(builtin)) {
+      return GetPreviousBuiltin(builtin);
+    } else {
+      return {};
+    }
+  }
+
+  static bool IsCPUSupportISX() { return CpuFeatures::IsSupported(SSE4_1); }
+#endif  // V8_ENABLE_ISX_BUILTIN
 
   static constexpr bool IsBuiltinId(Builtin builtin) {
     return builtin != Builtin::kNoBuiltinId;

@@ -2266,6 +2266,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   GlobalSafepoint* global_safepoint() const { return global_safepoint_.get(); }
 
+  bool is_ISX_swap() const { return is_ISX_swap_; }
+
+  void set_is_ISX_swap(bool v) { is_ISX_swap_ = v; }
+
 #if V8_ENABLE_DRUMBRAKE
   void initialize_wasm_execution_timer();
 
@@ -2836,6 +2840,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::vector<MemoryRange> code_pages_buffer2_;
   // The mutex only guards adding pages, the retrieval is signal safe.
   base::SpinningMutex code_pages_mutex_;
+
+  bool is_ISX_swap_;
 
 #ifdef V8_ENABLE_WEBASSEMBLY
   wasm::WasmCodeLookupCache* wasm_code_look_up_cache_ = nullptr;

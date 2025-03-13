@@ -36,6 +36,7 @@ SnapshotData::SnapshotData(const Serializer* serializer) {
   // Set header values.
   SetMagicNumber();
   SetHeaderValue(kPayloadLengthOffset, static_cast<int>(payload->size()));
+  SetHeaderValue(kISXSwapOffset, serializer->isolate()->is_ISX_swap() ? 1 : 0);
 
   // Copy serialized data.
   CopyBytes(data_ + kHeaderSize, payload->data(),
