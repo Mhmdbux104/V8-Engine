@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40cee10_7e9af21c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-03-13T16:23:09Z",
+      "side": 1,
+      "message": "Out of curiosity, do you know the impact of each change separately? I\u0027m a little hesitant to remove the newlines because I don\u0027t know who might be depending on them, so if we could get much of this speedup from only the String16 change, then maybe it would be safer.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "f4a893467df8bd24f97df2f6bb755a8b4abc9328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1f4e3c9a_859e95f5",
@@ -14,6 +37,23 @@
       "writtenOn": "2025-03-13T14:23:48Z",
       "side": 1,
       "message": "PTAL! This is a (spiritual) follow-up to [the earlier CL](https://crrev.com/c/6217633) on the quest to reduce heap snapshoto transfer times.",
+      "revId": "f4a893467df8bd24f97df2f6bb755a8b4abc9328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d0bcd6_3daf66b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-03-13T16:23:09Z",
+      "side": 1,
+      "message": "Thanks for looking into this, Abhishek!",
       "revId": "f4a893467df8bd24f97df2f6bb755a8b4abc9328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
