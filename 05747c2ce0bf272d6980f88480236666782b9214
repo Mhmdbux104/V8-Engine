@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "05747c2ce0bf272d6980f88480236666782b9214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a886af_383c8279",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-13T09:36:04Z",
+      "side": 1,
+      "message": "lgtm, thanks for adjusting and not just disabling",
+      "revId": "05747c2ce0bf272d6980f88480236666782b9214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
