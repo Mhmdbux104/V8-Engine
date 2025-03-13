@@ -5017,7 +5017,9 @@ void StoreTaggedFieldNoWriteBarrier::GenerateCode(
   Register value = ToRegister(value_input());
 
   __ AssertNotSmi(object);
+
   __ StoreTaggedFieldNoWriteBarrier(object, offset(), value);
+  __ AssertWriteBarrierCanBeSkipped(register_snapshot(), object, value);
 }
 
 int StringAt::MaxCallStackArgs() const {
@@ -5934,6 +5936,7 @@ void StoreFixedArrayElementNoWriteBarrier::GenerateCode(
   Register index = ToRegister(index_input());
   Register value = ToRegister(value_input());
   __ StoreFixedArrayElementNoWriteBarrier(elements, index, value);
+  __ AssertWriteBarrierCanBeSkipped(register_snapshot(), elements, value);
 }
 
 // ---
