@@ -16,6 +16,23 @@
       "message": "PTAL, as discussed. This requires a few fixes in Chromium tests before we can land this.\n+Dominik and Michael, FYI.",
       "revId": "9e1bc507fe45c20738bb95aa3f45a70c4bb576fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa39e6f4_fbe202f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-13T17:25:21Z",
+      "side": 1,
+      "message": "lgtm from my side, good luck :)",
+      "revId": "9e1bc507fe45c20738bb95aa3f45a70c4bb576fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
