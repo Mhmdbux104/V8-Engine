@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b549f4c_13ac3a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-13T14:57:37Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "fbf6db896b8cf358e8d49a7836a8b62be59ca7f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f418b0d2_51a6a0bc",
+        "filename": "src/heap/heap-write-barrier.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-13T14:57:37Z",
+      "side": 1,
+      "message": "Should we add a comment here?",
+      "revId": "fbf6db896b8cf358e8d49a7836a8b62be59ca7f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
