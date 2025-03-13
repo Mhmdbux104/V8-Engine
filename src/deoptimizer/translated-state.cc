@@ -661,7 +661,11 @@ Tagged<Object> TranslatedValue::GetRawValue() const {
     }
 
     case kHoleyDouble:
-      if (double_value().is_hole_nan()) {
+      if (double_value().is_hole_nan()
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+          || double_value().is_undefined_nan()
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+      ) {
         // Hole NaNs that made it to here represent the undefined value.
         return ReadOnlyRoots(isolate()).undefined_value();
       }
@@ -765,7 +769,7 @@ Handle<Object> TranslatedValue::GetValue() {
       break;
     case TranslatedValue::kDouble:
     // We shouldn't have hole values by now, so treat holey double as normal
-    // double.s
+    // doubles.
     case TranslatedValue::kHoleyDouble:
       number = double_value().get_scalar();
       heap_object = isolate()->factory()->NewHeapNumber(number);

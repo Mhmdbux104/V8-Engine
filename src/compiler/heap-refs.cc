@@ -1162,6 +1162,10 @@ bool MapRef::IsBooleanMap(JSHeapBroker* broker) const {
   return *this == broker->boolean_map();
 }
 
+bool MapRef::IsUndefinedMap(JSHeapBroker* broker) const {
+  return *this == broker->undefined_map();
+}
+
 bool MapRef::IsThinStringMap() const {
   return InstanceTypeChecker::IsThinString(instance_type());
 }
