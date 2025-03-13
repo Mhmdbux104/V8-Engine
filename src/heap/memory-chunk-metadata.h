@@ -125,6 +125,8 @@ class MemoryChunkMetadata {
     return MemoryChunk::FromAddress(area_start());
   }
 
+  void SetHeap(Heap* heap);
+
  protected:
 #ifdef THREAD_SANITIZER
   // Perform a dummy acquire load to tell TSAN that there is no data race in
