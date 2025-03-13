@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "include/v8-memory-span.h"
+#include "src/base/logging.h"
 #include "src/base/once.h"
 #include "src/base/page-allocator.h"
 #include "src/base/platform/mutex.h"
@@ -34,6 +35,8 @@ class LeakyObject;
 }  // namespace base
 
 namespace internal {
+
+class MemoryAllocatorPool;
 
 #ifdef V8_ENABLE_SANDBOX
 class MemoryChunkMetadata;
@@ -235,6 +238,13 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   void AddIsolate(Isolate* isolate);
   void RemoveIsolate(Isolate* isolate);
 
+  void PrepareRemoveIsolate(Isolate* isolate);
+
+  MemoryAllocatorPool* page_pool() const {
+    DCHECK(page_pool_);
+    return page_pool_.get();
+  }
+
   V8_INLINE static IsolateGroup* GetDefault() { return default_isolate_group_; }
 
  private:
@@ -278,6 +288,8 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
 #ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
   thread_local static IsolateGroup* current_;
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+
+  std::unique_ptr<MemoryAllocatorPool> page_pool_;
 
   base::OnceType init_code_range_ = V8_ONCE_INIT;
   std::unique_ptr<CodeRange> code_range_;
