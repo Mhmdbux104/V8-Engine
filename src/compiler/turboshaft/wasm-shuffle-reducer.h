@@ -24,6 +24,8 @@ namespace v8::internal::compiler::turboshaft {
 
 #include "src/compiler/turboshaft/define-assembler-macros.inc"
 
+using SmallShuffleVector = SmallZoneVector<const Simd128ShuffleOp*, 8>;
+
 // The aim of this reducer is to reduce the size of shuffles, by looking at
 // what elements are required and we do this by looking at their users:
 // - Simd128UnaryOp ConvertLow ops
@@ -73,6 +75,16 @@ class DemandedElementAnalysis {
 
 class WasmShuffleAnalyzer {
  public:
+#if V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+  struct DeinterleaveLoadCandidate {
+    const Simd128LoadPairDeinterleaveOp::Kind kind;
+    const LoadOp& left;
+    const LoadOp& right;
+    const Simd128ShuffleOp& even_shfop;
+    const Simd128ShuffleOp& odd_shfop;
+  };
+#endif  // V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+
   WasmShuffleAnalyzer(Zone* phase_zone, const Graph& input_graph)
       : phase_zone_(phase_zone), input_graph_(input_graph) {
     Run();
@@ -87,8 +99,22 @@ class WasmShuffleAnalyzer {
   void ProcessShuffleOfShuffle(const Simd128ShuffleOp& shuffle_op,
                                const Simd128ShuffleOp& shuffle,
                                uint8_t lower_limit, uint8_t upper_limit);
+#if V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+  void ProcessShuffleOfLoads(const Simd128ShuffleOp& shfop, const LoadOp& left,
+                             const LoadOp& right);
+  bool CouldLoadPair(const LoadOp& load0, const LoadOp& load1) const;
+  void AddLoadMultipleCandidate(const Simd128ShuffleOp& even_shuffle,
+                                const Simd128ShuffleOp& odd_shuffle,
+                                const LoadOp& left, const LoadOp& right,
+                                Simd128LoadPairDeinterleaveOp::Kind kind);
+#endif  // V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+
   bool ShouldReduce() const {
-    return !demanded_element_analysis.demanded_elements().empty();
+    return !demanded_element_analysis.demanded_elements().empty()
+#if V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+           || !deinterleave_load_candidates_.empty()
+#endif
+        ;
   }
 
   const DemandedElementAnalysis::DemandedElementMap& ops_to_reduce() const {
@@ -146,21 +172,132 @@ class WasmShuffleAnalyzer {
     return false;
   }
 
+#if V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+  std::optional<DeinterleaveLoadCandidate> IsDeinterleaveCandidate(
+      const LoadOp* load) const {
+    for (auto& candidate : deinterleave_load_candidates_) {
+      if (&candidate.left == load) {
+        return candidate;
+      }
+    }
+    return {};
+  }
+#endif  // V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+
   const Graph& input_graph() const { return input_graph_; }
 
  private:
+#if V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+  std::optional<const Simd128ShuffleOp*> GetOtherShuffleUser(
+      const LoadOp& left, const LoadOp& right,
+      SmallShuffleVector& shuffles) const {
+    for (auto const* shuffle : shuffles) {
+      auto const& shuffle_left =
+          input_graph().Get(shuffle->left()).Cast<LoadOp>();
+      auto const& shuffle_right =
+          input_graph().Get(shuffle->right()).Cast<LoadOp>();
+      if (&shuffle_left == &left && &shuffle_right == &right) {
+        return shuffle;
+      }
+    }
+    return {};
+  }
+
+  SmallShuffleVector& GetOtherShuffleVector(SmallShuffleVector& shuffles) {
+    if (&shuffles == &even_64x2_shuffles_) {
+      return odd_64x2_shuffles_;
+    }
+    if (&shuffles == &odd_64x2_shuffles_) {
+      return even_64x2_shuffles_;
+    }
+    if (&shuffles == &even_32x4_shuffles_) {
+      return odd_32x4_shuffles_;
+    }
+    if (&shuffles == &odd_32x4_shuffles_) {
+      return even_32x4_shuffles_;
+    }
+    if (&shuffles == &even_16x8_shuffles_) {
+      return odd_16x8_shuffles_;
+    }
+    if (&shuffles == &odd_16x8_shuffles_) {
+      return even_16x8_shuffles_;
+    }
+    if (&shuffles == &even_8x16_shuffles_) {
+      return odd_8x16_shuffles_;
+    }
+    if (&shuffles == &odd_8x16_shuffles_) {
+      return even_8x16_shuffles_;
+    }
+    UNREACHABLE();
+  }
+#endif  // V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+
   Zone* phase_zone_;
   const Graph& input_graph_;
   DemandedElementAnalysis demanded_element_analysis{phase_zone_, input_graph_};
-  SmallZoneVector<const Simd128ShuffleOp*, 8> shift_shuffles_{phase_zone_};
-  SmallZoneVector<const Simd128ShuffleOp*, 8> low_half_shuffles_{phase_zone_};
-  SmallZoneVector<const Simd128ShuffleOp*, 8> high_half_shuffles_{phase_zone_};
+  SmallShuffleVector shift_shuffles_{phase_zone_};
+  SmallShuffleVector low_half_shuffles_{phase_zone_};
+  SmallShuffleVector high_half_shuffles_{phase_zone_};
+#if V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+  SmallShuffleVector even_64x2_shuffles_{phase_zone_};
+  SmallShuffleVector odd_64x2_shuffles_{phase_zone_};
+  SmallShuffleVector even_32x4_shuffles_{phase_zone_};
+  SmallShuffleVector odd_32x4_shuffles_{phase_zone_};
+  SmallShuffleVector even_16x8_shuffles_{phase_zone_};
+  SmallShuffleVector odd_16x8_shuffles_{phase_zone_};
+  SmallShuffleVector even_8x16_shuffles_{phase_zone_};
+  SmallShuffleVector odd_8x16_shuffles_{phase_zone_};
+  base::SmallVector<DeinterleaveLoadCandidate, 8> deinterleave_load_candidates_;
+#endif  // V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
 };
 
 template <class Next>
 class WasmShuffleReducer : public Next {
  private:
   std::optional<WasmShuffleAnalyzer> analyzer_;
+
+#if V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+  struct DeinterleaveLoadShuffle {
+    const Simd128ShuffleOp* shuffle;
+    OpIndex og_index;
+    uint8_t result_index;
+  };
+
+  struct DeinterleaveLoad {
+    const LoadOp* load;
+    OpIndex og_index;
+  };
+  base::SmallVector<DeinterleaveLoad, 8> combined_loads_;
+  base::SmallVector<DeinterleaveLoadShuffle, 8> deinterleave_load_shuffles_;
+
+  void AddCombinedLoad(const LoadOp& load, OpIndex og_index) {
+    combined_loads_.emplace_back(&load, og_index);
+  }
+
+  void AddDeinterleavedShuffle(const Simd128ShuffleOp& shuffle,
+                               OpIndex og_index, uint8_t result_index) {
+    deinterleave_load_shuffles_.emplace_back(&shuffle, og_index, result_index);
+  }
+
+  std::optional<const DeinterleaveLoadShuffle> IsDeinterleaveLoadShuffle(
+      const Simd128ShuffleOp* shuffle) {
+    for (auto& deinterleave_load : deinterleave_load_shuffles_) {
+      if (deinterleave_load.shuffle == shuffle) {
+        return deinterleave_load;
+      }
+    }
+    return {};
+  }
+
+  std::optional<OpIndex> AlreadyCombined(const LoadOp* load) const {
+    for (const auto& combined : combined_loads_) {
+      if (combined.load == load) {
+        return combined.og_index;
+      }
+    }
+    return {};
+  }
+#endif  // V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
 
  public:
   TURBOSHAFT_REDUCER_BOILERPLATE(WasmShuffleReducer)
@@ -170,6 +307,60 @@ class WasmShuffleReducer : public Next {
     analyzer_->Run();
     Next::Analyze();
   }
+
+#if V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+  OpIndex REDUCE_INPUT_GRAPH(Load)(OpIndex ig_index, const LoadOp& load) {
+    LABEL_BLOCK(no_change) {
+      return Next::ReduceInputGraphLoad(ig_index, load);
+    }
+    if (ShouldSkipOptimizationStep()) goto no_change;
+    if (load.loaded_rep != MemoryRepresentation::Simd128()) goto no_change;
+
+    if (auto maybe_combined = AlreadyCombined(&load);
+        maybe_combined.has_value()) {
+      return maybe_combined.value();
+    }
+
+    if (auto maybe_candidate = analyzer_->IsDeinterleaveCandidate(&load);
+        maybe_candidate.has_value()) {
+      auto const& candidate = maybe_candidate.value();
+      DCHECK(!AlreadyCombined(&candidate.left));
+      DCHECK(!AlreadyCombined(&candidate.right));
+      DCHECK_EQ(candidate.left.kind, candidate.right.kind);
+
+#ifdef DEBUG
+      OpIndex load_idx = __ input_graph().Index(load);
+      OpIndex left_idx = __ input_graph().Index(candidate.left);
+      OpIndex right_idx = __ input_graph().Index(candidate.right);
+      if (load == candidate.left) {
+        DCHECK_LT(load_idx, right_idx);
+      } else {
+        DCHECK_LT(load_idx, left_idx);
+      }
+#endif  // DEBUG
+
+      V<WordPtr> base = __ MapToNewGraph(load.base());
+      V<WordPtr> index = load.index().has_value()
+                             ? __ MapToNewGraph(load.index().value())
+                             : __ IntPtrConstant(0);
+
+      DCHECK_LT(candidate.left.offset, candidate.right.offset);
+      int offset = candidate.left.offset;
+      if (offset != 0) {
+        index = __ WordPtrAdd(index, load.offset);
+      }
+      OpIndex og_index = __ Simd128LoadPairDeinterleave(base, index, load.kind,
+                                                        candidate.kind, 0);
+      AddCombinedLoad(candidate.left, og_index);
+      AddCombinedLoad(candidate.right, og_index);
+
+      AddDeinterleavedShuffle(candidate.even_shfop, og_index, 0);
+      AddDeinterleavedShuffle(candidate.odd_shfop, og_index, 1);
+      return og_index;
+    }
+    goto no_change;
+  }
+#endif  // V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
 
   OpIndex REDUCE_INPUT_GRAPH(Simd128Shuffle)(OpIndex ig_index,
                                              const Simd128ShuffleOp& shuffle) {
@@ -185,6 +376,16 @@ class WasmShuffleReducer : public Next {
     std::array<uint8_t, kSimd128Size> shuffle_bytes = {0};
     std::copy(shuffle.shuffle, shuffle.shuffle + kSimd128Size,
               shuffle_bytes.begin());
+#if V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+    if (auto maybe_deinterleaved_load = IsDeinterleaveLoadShuffle(&shuffle);
+        maybe_deinterleaved_load.has_value()) {
+      const auto& deinterleaved_load = maybe_deinterleaved_load.value();
+      return __ Projection(deinterleaved_load.og_index,
+                           deinterleaved_load.result_index,
+                           RegisterRepresentation::Simd128());
+    }
+#endif  // V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
+
     constexpr size_t half_lanes = kSimd128Size / 2;
 
     bool does_shuffle_into_low_half =

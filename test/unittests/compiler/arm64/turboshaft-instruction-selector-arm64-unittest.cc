@@ -3450,6 +3450,157 @@ TEST_F(TurboshaftInstructionSelectorTest, Shuffle32x2Test) {
   }
 }
 
+#if V8_ENABLE_WASM_INTERLEAVED_MEM_OPS
+
+TEST_F(TurboshaftInstructionSelectorTest, LoadTwoMultiple) {
+  {
+    StreamBuilder m(this, MachineType::Simd128(), MachineType::Pointer(),
+                    MachineType::Pointer());
+    OpIndex load = m.Simd128LoadDeinterleaveTwo(
+        m.Parameter(0), m.Parameter(1), LoadOp::Kind::Protected(),
+        Simd128LoadDeinterleaveTwoOp::Kind::k64x4, 0);
+    m.Return(m.Simd128Binop(m.Projection(load, 0), m.Projection(load, 1),
+                            Simd128BinopOp::Kind::kI64x2Add));
+    Stream s = m.Build();
+    ASSERT_EQ(3U, s.size());
+    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+    EXPECT_EQ(s.ToVreg(m.Parameter(0)), s.ToVreg(s[0]->InputAt(0)));
+    EXPECT_EQ(s.ToVreg(m.Parameter(1)), s.ToVreg(s[0]->InputAt(1)));
+    EXPECT_EQ(kArm64S128LoadTwoMultiple, s[1]->arch_opcode());
+    EXPECT_TRUE(s[1]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(0, s.ToInt32(s[1]->InputAt(1)));
+    EXPECT_EQ(2U, s[1]->OutputCount());
+  }
+  {
+    StreamBuilder m(this, MachineType::Simd128(), MachineType::Pointer());
+    OpIndex load = m.Simd128LoadDeinterleaveTwo(
+        m.Parameter(0), m.Int64Constant(8), LoadOp::Kind::Protected(),
+        Simd128LoadDeinterleaveTwoOp::Kind::k64x4, 0);
+    m.Return(m.Simd128Binop(m.Projection(load, 0), m.Projection(load, 1),
+                            Simd128BinopOp::Kind::kI64x2Add));
+    Stream s = m.Build();
+    ASSERT_EQ(3U, s.size());
+    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+    EXPECT_EQ(s.ToVreg(m.Parameter(0)), s.ToVreg(s[0]->InputAt(0)));
+    EXPECT_TRUE(s[0]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(8, s.ToInt32(s[0]->InputAt(1)));
+    EXPECT_EQ(kArm64S128LoadTwoMultiple, s[1]->arch_opcode());
+    EXPECT_TRUE(s[1]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(0, s.ToInt32(s[1]->InputAt(1)));
+    EXPECT_EQ(2U, s[1]->OutputCount());
+  }
+  {
+    StreamBuilder m(this, MachineType::Simd128(), MachineType::Pointer(),
+                    MachineType::Pointer());
+    OpIndex load = m.Simd128LoadDeinterleaveTwo(
+        m.Parameter(0), m.Parameter(1), LoadOp::Kind::Protected(),
+        Simd128LoadDeinterleaveTwoOp::Kind::k32x8, 0);
+    m.Return(m.Simd128Binop(m.Projection(load, 0), m.Projection(load, 1),
+                            Simd128BinopOp::Kind::kI32x4Mul));
+    Stream s = m.Build();
+    ASSERT_EQ(3U, s.size());
+    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+    EXPECT_EQ(s.ToVreg(m.Parameter(0)), s.ToVreg(s[0]->InputAt(0)));
+    EXPECT_EQ(s.ToVreg(m.Parameter(1)), s.ToVreg(s[0]->InputAt(1)));
+    EXPECT_EQ(kArm64S128LoadTwoMultiple, s[1]->arch_opcode());
+    EXPECT_TRUE(s[1]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(0, s.ToInt32(s[1]->InputAt(1)));
+    EXPECT_EQ(2U, s[1]->OutputCount());
+  }
+  {
+    StreamBuilder m(this, MachineType::Simd128(), MachineType::Pointer());
+    OpIndex load = m.Simd128LoadDeinterleaveTwo(
+        m.Parameter(0), m.Int64Constant(4), LoadOp::Kind::Protected(),
+        Simd128LoadDeinterleaveTwoOp::Kind::k32x8, 0);
+    m.Return(m.Simd128Binop(m.Projection(load, 0), m.Projection(load, 1),
+                            Simd128BinopOp::Kind::kI32x4Sub));
+    Stream s = m.Build();
+    ASSERT_EQ(3U, s.size());
+    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+    EXPECT_EQ(s.ToVreg(m.Parameter(0)), s.ToVreg(s[0]->InputAt(0)));
+    EXPECT_TRUE(s[0]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(4, s.ToInt32(s[0]->InputAt(1)));
+    EXPECT_EQ(kArm64S128LoadTwoMultiple, s[1]->arch_opcode());
+    EXPECT_TRUE(s[1]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(0, s.ToInt32(s[1]->InputAt(1)));
+    EXPECT_EQ(2U, s[1]->OutputCount());
+  }
+  {
+    StreamBuilder m(this, MachineType::Simd128(), MachineType::Pointer(),
+                    MachineType::Pointer());
+    OpIndex load = m.Simd128LoadDeinterleaveTwo(
+        m.Parameter(0), m.Parameter(1), LoadOp::Kind::Protected(),
+        Simd128LoadDeinterleaveTwoOp::Kind::k16x16, 0);
+    m.Return(m.Simd128Binop(m.Projection(load, 0), m.Projection(load, 1),
+                            Simd128BinopOp::Kind::kSimd128Or));
+    Stream s = m.Build();
+    ASSERT_EQ(3U, s.size());
+    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+    EXPECT_EQ(s.ToVreg(m.Parameter(0)), s.ToVreg(s[0]->InputAt(0)));
+    EXPECT_EQ(s.ToVreg(m.Parameter(1)), s.ToVreg(s[0]->InputAt(1)));
+    EXPECT_EQ(kArm64S128LoadTwoMultiple, s[1]->arch_opcode());
+    EXPECT_TRUE(s[1]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(0, s.ToInt32(s[1]->InputAt(1)));
+    EXPECT_EQ(2U, s[1]->OutputCount());
+  }
+  {
+    StreamBuilder m(this, MachineType::Simd128(), MachineType::Pointer());
+    OpIndex load = m.Simd128LoadDeinterleaveTwo(
+        m.Parameter(0), m.Int64Constant(2), LoadOp::Kind::Protected(),
+        Simd128LoadDeinterleaveTwoOp::Kind::k16x16, 0);
+    m.Return(m.Simd128Binop(m.Projection(load, 0), m.Projection(load, 1),
+                            Simd128BinopOp::Kind::kSimd128Xor));
+    Stream s = m.Build();
+    ASSERT_EQ(3U, s.size());
+    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+    EXPECT_EQ(s.ToVreg(m.Parameter(0)), s.ToVreg(s[0]->InputAt(0)));
+    EXPECT_TRUE(s[0]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(2, s.ToInt32(s[0]->InputAt(1)));
+    EXPECT_EQ(kArm64S128LoadTwoMultiple, s[1]->arch_opcode());
+    EXPECT_TRUE(s[1]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(0, s.ToInt32(s[1]->InputAt(1)));
+    EXPECT_EQ(2U, s[1]->OutputCount());
+  }
+  {
+    StreamBuilder m(this, MachineType::Simd128(), MachineType::Pointer(),
+                    MachineType::Pointer());
+    OpIndex load = m.Simd128LoadDeinterleaveTwo(
+        m.Parameter(0), m.Parameter(1), LoadOp::Kind::Protected(),
+        Simd128LoadDeinterleaveTwoOp::Kind::k8x32, 0);
+    m.Return(m.Simd128Binop(m.Projection(load, 0), m.Projection(load, 1),
+                            Simd128BinopOp::Kind::kSimd128Or));
+    Stream s = m.Build();
+    ASSERT_EQ(3U, s.size());
+    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+    EXPECT_EQ(s.ToVreg(m.Parameter(0)), s.ToVreg(s[0]->InputAt(0)));
+    EXPECT_EQ(s.ToVreg(m.Parameter(1)), s.ToVreg(s[0]->InputAt(1)));
+    EXPECT_EQ(kArm64S128LoadTwoMultiple, s[1]->arch_opcode());
+    EXPECT_TRUE(s[1]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(0, s.ToInt32(s[1]->InputAt(1)));
+    EXPECT_EQ(2U, s[1]->OutputCount());
+  }
+  {
+    StreamBuilder m(this, MachineType::Simd128(), MachineType::Pointer());
+    OpIndex load = m.Simd128LoadDeinterleaveTwo(
+        m.Parameter(0), m.Int64Constant(16), LoadOp::Kind::Protected(),
+        Simd128LoadDeinterleaveTwoOp::Kind::k8x32, 0);
+    m.Return(m.Simd128Binop(m.Projection(load, 0), m.Projection(load, 1),
+                            Simd128BinopOp::Kind::kSimd128Xor));
+    Stream s = m.Build();
+    ASSERT_EQ(3U, s.size());
+    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+    EXPECT_EQ(s.ToVreg(m.Parameter(0)), s.ToVreg(s[0]->InputAt(0)));
+    EXPECT_TRUE(s[0]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(16, s.ToInt32(s[0]->InputAt(1)));
+    EXPECT_EQ(kArm64S128LoadTwoMultiple, s[1]->arch_opcode());
+    EXPECT_TRUE(s[1]->InputAt(1)->IsImmediate());
+    EXPECT_EQ(0, s.ToInt32(s[1]->InputAt(1)));
+    EXPECT_EQ(2U, s[1]->OutputCount());
+  }
+}
+
+#endif  // V8_ENABLE_INTERLEAVE_MEM_OPS
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 TEST_F(TurboshaftInstructionSelectorTest, Word32MulWithImmediate) {
