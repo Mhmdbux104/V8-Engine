@@ -45,8 +45,19 @@ BOOL_ACCESSORS(FunctionTemplateInfo, relaxed_flag, remove_prototype,
                RemovePrototypeBit::kShift)
 BOOL_ACCESSORS(FunctionTemplateInfo, relaxed_flag, accept_any_receiver,
                AcceptAnyReceiverBit::kShift)
-BOOL_ACCESSORS(FunctionTemplateInfo, relaxed_flag, published,
-               PublishedBit::kShift)
+// BOOL_ACCESSORS(FunctionTemplateInfo, relaxed_flag, published,
+//                PublishedBit::kShift)
+
+bool FunctionTemplateInfo::published() const {
+  if (HeapLayout::InReadOnlySpace(*this)) return true;
+  return BooleanBit::get(relaxed_flag(), PublishedBit::kShift);
+}
+
+void FunctionTemplateInfo::set_published(bool value) {
+  if (HeapLayout::InReadOnlySpace(*this)) return;
+  set_relaxed_flag(
+      BooleanBit::set(relaxed_flag(), PublishedBit::kShift, value));
+}
 
 BIT_FIELD_ACCESSORS(
     FunctionTemplateInfo, relaxed_flag,

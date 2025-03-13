@@ -7511,7 +7511,9 @@ Local<External> v8::External::New(Isolate* v8_isolate, void* value) {
 }
 
 void* External::Value() const {
-  return i::Cast<i::JSExternalObject>(*Utils::OpenDirectHandle(this))->value();
+  i::IsolateForSandbox isolate = i::GetCurrentIsolateForSandbox();
+  return i::Cast<i::JSExternalObject>(*Utils::OpenDirectHandle(this))
+      ->value(isolate);
 }
 
 // anonymous namespace for string creation helper functions
