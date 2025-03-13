@@ -56,6 +56,29 @@
       "message": "Thanks for looking into this, Abhishek!",
       "revId": "f4a893467df8bd24f97df2f6bb755a8b4abc9328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64917309_0a1d01da",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-03-13T16:24:29Z",
+      "side": 1,
+      "message": "Are we sure this is equivalent? Since it needs to do the conversion from char to u16 per character.\n\nAll the other constructors use the basic_string ctor as you suggest here so I\u0027m wondering if this was left here on purpose.",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 46
+      },
+      "revId": "f4a893467df8bd24f97df2f6bb755a8b4abc9328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
