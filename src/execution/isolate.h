@@ -2311,6 +2311,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   GlobalSafepoint* global_safepoint() const { return global_safepoint_.get(); }
 
+  bool readonly_isx_swapped() const { return readonly_isx_swapped_; }
+
+  void set_readonly_isx_swapped(bool swapped) {
+    readonly_isx_swapped_ = swapped;
+  }
+
 #if V8_ENABLE_DRUMBRAKE
   void initialize_wasm_execution_timer();
 
@@ -2908,6 +2914,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Stack size set with ResourceConstraints or Isolate::SetStackLimit, in
   // bytes. This is initialized with value of --stack-size.
   size_t stack_size_;
+
+  // Indicates whether the general and isx builtin objects's builtin id are
+  // swapped or not in the readonly space.
+  bool readonly_isx_swapped_ = false;
+
 #ifdef V8_ENABLE_WEBASSEMBLY
   wasm::WasmCodeLookupCache* wasm_code_look_up_cache_ = nullptr;
   std::vector<std::unique_ptr<wasm::StackMemory>> wasm_stacks_;
