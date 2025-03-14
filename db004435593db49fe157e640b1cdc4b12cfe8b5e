@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95542c8b_be0d5fb0",
+        "filename": "test/mjsunit/regress/regress-392928803.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-14T12:26:32Z",
+      "side": 1,
+      "message": "Could you add this here as well?\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/js_fuzzer/exceptions.js;l\u003d52\n\nIt doesn\u0027t make much sense to use this as fuzzer input.",
+      "revId": "db004435593db49fe157e640b1cdc4b12cfe8b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
