@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "include/v8-memory-span.h"
+#include "src/base/logging.h"
 #include "src/base/once.h"
 #include "src/base/page-allocator.h"
 #include "src/base/platform/mutex.h"
@@ -34,6 +35,8 @@ class LeakyObject;
 }  // namespace base
 
 namespace internal {
+
+class PagePool;
 
 #ifdef V8_ENABLE_SANDBOX
 class MemoryChunkMetadata;
@@ -147,6 +150,10 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
 
   v8::PageAllocator* page_allocator() const { return page_allocator_; }
 
+  // Returns a task runner from another isolate (not the given `isolate`) or
+  // nullptr.
+  std::shared_ptr<TaskRunner> GetSomeOtherTaskRunner(Isolate* isolate);
+
 #ifdef V8_COMPRESS_POINTERS
   VirtualMemoryCage* GetPtrComprCage() const {
     return pointer_compression_cage_;
@@ -235,6 +242,11 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   void AddIsolate(Isolate* isolate);
   void RemoveIsolate(Isolate* isolate);
 
+  PagePool* page_pool() const {
+    DCHECK(page_pool_);
+    return page_pool_.get();
+  }
+
   V8_INLINE static IsolateGroup* GetDefault() { return default_isolate_group_; }
 
  private:
@@ -279,6 +291,8 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   thread_local static IsolateGroup* current_;
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 
+  std::unique_ptr<PagePool> page_pool_;
+
   base::OnceType init_code_range_ = V8_ONCE_INIT;
   std::unique_ptr<CodeRange> code_range_;
   Address external_ref_table_[ExternalReferenceTable::kSizeIsolateIndependent] =
@@ -294,6 +308,9 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   Isolate* shared_space_isolate_ = nullptr;
   std::unique_ptr<OptimizingCompileTaskExecutor>
       optimizing_compile_task_executor_;
+
+  std::shared_ptr<v8::TaskRunner> task_runner_;
+  Isolate* isolate_for_task_runner_ = nullptr;
 
 #ifdef V8_ENABLE_SANDBOX
   Sandbox* sandbox_ = nullptr;

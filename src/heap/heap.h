@@ -1648,6 +1648,8 @@ class Heap final {
     return new_space() || v8_flags.sticky_mark_bits;
   }
 
+  v8::TaskRunner* task_runner() const { return task_runner_.get(); }
+
  private:
   class AllocationTrackerForDebugging;
 
