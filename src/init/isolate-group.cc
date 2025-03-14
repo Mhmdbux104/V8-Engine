@@ -4,6 +4,8 @@
 
 #include "src/init/isolate-group.h"
 
+#include <memory>
+
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/platform/memory.h"
 #include "src/base/platform/mutex.h"
@@ -11,6 +13,7 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/execution/isolate.h"
 #include "src/heap/code-range.h"
+#include "src/heap/page-pool.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/trusted-range.h"
@@ -90,6 +93,10 @@ struct PtrComprCageReservationParams
 IsolateGroup::~IsolateGroup() {
   DCHECK_EQ(reference_count_.load(), 0);
   DCHECK_EQ(isolate_count_, 0);
+  DCHECK(!task_runner_);
+  DCHECK_NULL(isolate_for_task_runner_);
+
+  page_pool_->ReleaseAllOnTearDown();
 
 #ifdef V8_ENABLE_LEAPTIERING
   js_dispatch_table_.TearDown();
@@ -140,6 +147,7 @@ void IsolateGroup::Initialize(bool process_wide, Sandbox* sandbox) {
   code_pointer_table()->Initialize();
   optimizing_compile_task_executor_ =
       std::make_unique<OptimizingCompileTaskExecutor>();
+  page_pool_ = std::make_unique<PagePool>();
 
 #ifdef V8_ENABLE_LEAPTIERING
   js_dispatch_table()->Initialize();
@@ -161,6 +169,7 @@ void IsolateGroup::Initialize(bool process_wide) {
   trusted_pointer_compression_cage_ = &reservation_;
   optimizing_compile_task_executor_ =
       std::make_unique<OptimizingCompileTaskExecutor>();
+  page_pool_ = std::make_unique<PagePool>();
 #ifdef V8_ENABLE_LEAPTIERING
   js_dispatch_table()->Initialize();
 #endif  // V8_ENABLE_LEAPTIERING
@@ -171,6 +180,7 @@ void IsolateGroup::Initialize(bool process_wide) {
   page_allocator_ = GetPlatformPageAllocator();
   optimizing_compile_task_executor_ =
       std::make_unique<OptimizingCompileTaskExecutor>();
+  page_pool_ = std::make_unique<PagePool>();
 #ifdef V8_ENABLE_LEAPTIERING
   js_dispatch_table()->Initialize();
 #endif  // V8_ENABLE_LEAPTIERING
@@ -272,6 +282,16 @@ void IsolateGroup::AddIsolate(Isolate* isolate) {
 
   optimizing_compile_task_executor_->EnsureInitialized();
 
+  if (!page_pool_) {
+    page_pool_ = std::make_unique<PagePool>();
+  }
+
+  if (!task_runner_) {
+    task_runner_ = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
+        reinterpret_cast<v8::Isolate*>(isolate));
+    isolate_for_task_runner_ = isolate;
+  }
+
   if (v8_flags.shared_heap) {
     if (has_shared_space_isolate()) {
       isolate->owns_shareable_data_ = false;
@@ -285,6 +305,11 @@ void IsolateGroup::AddIsolate(Isolate* isolate) {
 
 void IsolateGroup::RemoveIsolate(Isolate* isolate) {
   base::MutexGuard guard(&mutex_);
+
+  if (isolate == isolate_for_task_runner_) {
+    task_runner_.reset();
+    isolate_for_task_runner_ = nullptr;
+  }
 
   if (--isolate_count_ == 0) {
     read_only_artifacts_.reset();
@@ -463,6 +488,14 @@ IsolateGroup::GetSandboxedArrayBufferAllocator() {
 OptimizingCompileTaskExecutor*
 IsolateGroup::optimizing_compile_task_executor() {
   return optimizing_compile_task_executor_.get();
+}
+
+TaskRunner* IsolateGroup::GetSomeOtherTaskRunner(Isolate* isolate) const {
+  if (task_runner_ && isolate_for_task_runner_ != isolate) {
+    return task_runner_.get();
+  }
+
+  return nullptr;
 }
 
 }  // namespace internal

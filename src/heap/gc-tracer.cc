@@ -800,8 +800,7 @@ void GCTracer::Print() const {
       static_cast<double>(current_.start_memory_size) / MB,
       static_cast<double>(current_.end_object_size) / MB,
       static_cast<double>(current_.end_memory_size) / MB,
-      static_cast<double>(
-          heap_->memory_allocator()->pool()->CommittedBufferedMemory()) /
+      static_cast<double>(heap_->memory_allocator()->GetPooledChunksSize()) /
           MB,
       duration.InMillisecondsF(), total_external_time, incremental_buffer,
       AverageMarkCompactMutatorUtilization(),
@@ -916,7 +915,7 @@ void GCTracer::PrintNVP() const {
           NewSpaceAllocationThroughputInBytesPerMillisecond(),
           heap_->new_space() ? heap_->new_space()->TotalCapacity() : 0,
           AllocationThroughputInBytesPerMillisecond(),
-          heap_->memory_allocator()->pool()->NumberOfCommittedChunks());
+          heap_->memory_allocator()->GetPooledChunksCount());
       break;
     case Event::Type::MINOR_MARK_SWEEPER:
     case Event::Type::INCREMENTAL_MINOR_MARK_SWEEPER:
@@ -1206,7 +1205,7 @@ void GCTracer::PrintNVP() const {
           NewSpaceAllocationThroughputInBytesPerMillisecond(),
           heap_->new_space() ? heap_->new_space()->TotalCapacity() : 0,
           AllocationThroughputInBytesPerMillisecond(),
-          heap_->memory_allocator()->pool()->NumberOfCommittedChunks(),
+          heap_->memory_allocator()->GetPooledChunksCount(),
           CompactionSpeedInBytesPerMillisecond().value_or(0.0));
       break;
     case Event::Type::START:
