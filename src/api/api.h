@@ -10,6 +10,7 @@
 #include "include/v8-container.h"
 #include "include/v8-external.h"
 #include "include/v8-function-callback.h"
+#include "include/v8-heap-external.h"
 #include "include/v8-proxy.h"
 #include "include/v8-typed-array.h"
 #include "include/v8-wasm.h"
@@ -126,6 +127,7 @@ class RegisteredExtension {
   V(Uint32ToLocal, Object, Uint32)                                      \
   V(ToLocal, BigInt, BigInt)                                            \
   V(ExternalToLocal, JSObject, External)                                \
+  V(HeapExternalToLocal, JSObject, HeapExternal)                        \
   V(CallableToLocal, JSReceiver, Function)                              \
   V(ToLocalPrimitive, Object, Primitive)                                \
   V(FixedArrayToLocal, FixedArray, FixedArray)                          \
@@ -146,6 +148,7 @@ class RegisteredExtension {
   V(IntegerToLocal)           \
   V(Uint32ToLocal)            \
   V(ExternalToLocal)          \
+  V(HeapExternalToLocal)      \
   V(CallableToLocal)          \
   V(ToLocalPrimitive)         \
   V(FixedArrayToLocal)        \
@@ -191,6 +194,7 @@ class RegisteredExtension {
   V(Message, JSMessageObject)                                  \
   V(Context, NativeContext)                                    \
   V(External, Object)                                          \
+  V(HeapExternal, JSExternalCppHeapObject)                     \
   V(StackTrace, StackTraceInfo)                                \
   V(StackFrame, StackFrameInfo)                                \
   V(Proxy, JSProxy)                                            \

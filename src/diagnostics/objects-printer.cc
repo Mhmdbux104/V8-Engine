@@ -814,6 +814,11 @@ void JSExternalObject::JSExternalObjectPrint(std::ostream& os) {
   JSObjectPrintBody(os, *this);
 }
 
+void JSExternalCppHeapObject::JSExternalCppHeapObjectPrint(std::ostream& os) {
+  JSObjectPrintHeader(os, *this, nullptr);
+  JSObjectPrintBody(os, *this);
+}
+
 void JSGeneratorObject::JSGeneratorObjectPrint(std::ostream& os) {
   JSObjectPrintHeader(os, *this, "JSGeneratorObject");
   os << "\n - function: " << Brief(function());
