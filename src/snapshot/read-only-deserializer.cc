@@ -4,6 +4,7 @@
 
 #include "src/snapshot/read-only-deserializer.h"
 
+#include "src/codegen/cpu-features.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/read-only-heap.h"
@@ -152,7 +153,8 @@ ReadOnlyDeserializer::ReadOnlyDeserializer(Isolate* isolate,
                                            const SnapshotData* data,
                                            bool can_rehash)
     : Deserializer(isolate, data->Payload(), data->GetMagicNumber(), false,
-                   can_rehash) {}
+                   can_rehash),
+      snapshot_isx_swapped_(data->GetISXSwap()) {}
 
 void ReadOnlyDeserializer::DeserializeIntoIsolate() {
   base::ElapsedTimer timer;
@@ -197,8 +199,17 @@ void NoExternalReferencesCallback() {
 
 class ObjectPostProcessor final {
  public:
-  explicit ObjectPostProcessor(Isolate* isolate)
-      : isolate_(isolate), embedded_data_(EmbeddedData::FromBlob(isolate_)) {}
+  explicit ObjectPostProcessor(Isolate* isolate, bool snapshot_isx_swapped)
+      : isolate_(isolate),
+        embedded_data_(EmbeddedData::FromBlob(isolate_)),
+        snapshot_isx_swapped_(snapshot_isx_swapped),
+        postprocessor_swapped_isx_(false) {}
+
+  bool snapshot_isx_swapped() { return snapshot_isx_swapped_; }
+
+  bool postprocessor_swapped_isx() const { return postprocessor_swapped_isx_; }
+
+  void set_postprocessor_swapped_isx(bool v) { postprocessor_swapped_isx_ = v; }
 
   void Finalize() {
 #ifdef V8_ENABLE_SANDBOX
@@ -212,6 +223,16 @@ class ObjectPostProcessor final {
     isolate_->read_only_artifacts()->set_external_pointer_registry(
         std::move(registry));
 #endif  // V8_ENABLE_SANDBOX
+
+#if V8_ENABLE_ISX_BUILTIN
+    if (Builtins::IsCPUSupportISX() &&
+        (snapshot_isx_swapped() || postprocessor_swapped_isx())) {
+      // We have to set readonly_isx_swapped as true, when there is already have
+      // an isx swapped snapshot or the post processor swapped the general and
+      // isx builtin.
+      isolate_->set_readonly_isx_swapped(true);
+    }
+#endif
   }
 #define POST_PROCESS_TYPE_LIST(V) \
   V(AccessorInfo)                 \
@@ -293,6 +314,30 @@ class ObjectPostProcessor final {
     // attached InstructionStream.
     DCHECK(o->is_builtin());
     DCHECK(!o->has_instruction_stream());
+#if V8_ENABLE_ISX_BUILTIN
+    if (Builtins::IsCPUSupportISX() && !snapshot_isx_swapped()) {
+      auto maybe_isx = Builtins::GetISXVariant(o->builtin_id());
+      auto maybe_general = Builtins::GetGeneralVariant(o->builtin_id());
+      if (maybe_isx.has_value()) {
+        o->set_builtin_id(maybe_isx.value());
+        set_postprocessor_swapped_isx(true);
+      } else if (maybe_general.has_value()) {
+        o->set_builtin_id(maybe_general.value());
+        set_postprocessor_swapped_isx(true);
+      }
+    } else if (!Builtins::IsCPUSupportISX() && snapshot_isx_swapped()) {
+      // If current CPU didn't support ISX, but the snapshot
+      // has swapped the general and ISX builtin object, we should swap them
+      // back again.
+      auto maybe_isx = Builtins::GetISXVariant(o->builtin_id());
+      auto maybe_general = Builtins::GetGeneralVariant(o->builtin_id());
+      if (maybe_isx.has_value()) {
+        o->set_builtin_id(maybe_isx.value());
+      } else if (maybe_general.has_value()) {
+        o->set_builtin_id(maybe_general.value());
+      }
+    }
+#endif  // V8_ENABLE_ISX_BUILTIN
     o->SetInstructionStartForOffHeapBuiltin(
         isolate_,
         EmbeddedData::FromBlob(isolate_).InstructionStartOf(o->builtin_id()));
@@ -304,6 +349,8 @@ class ObjectPostProcessor final {
 
   Isolate* const isolate_;
   const EmbeddedData embedded_data_;
+  bool snapshot_isx_swapped_;
+  bool postprocessor_swapped_isx_;
 
 #ifdef V8_ENABLE_SANDBOX
   std::vector<ExternalPointerSlot> external_pointer_slots_;
@@ -320,7 +367,7 @@ void ReadOnlyDeserializer::PostProcessNewObjects() {
   ExternalPointerTable::UnsealReadOnlySegmentScope unseal_scope(
       &isolate()->external_pointer_table());
 #endif  // V8_COMPRESS_POINTERS
-  ObjectPostProcessor post_processor(isolate());
+  ObjectPostProcessor post_processor(isolate(), snapshot_isx_swapped());
   ReadOnlyHeapObjectIterator it(isolate()->read_only_heap());
   for (Tagged<HeapObject> o = it.Next(); !o.is_null(); o = it.Next()) {
     const InstanceType instance_type = o->map(cage_base)->instance_type();
