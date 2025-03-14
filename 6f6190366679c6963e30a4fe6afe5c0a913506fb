@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fd9a833_aec7b26d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4612,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-14T12:45:24Z",
+      "side": 1,
+      "message": "jus write out serial_number fully :)",
+      "revId": "6f6190366679c6963e30a4fe6afe5c0a913506fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c94505_4a8e0da9",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-14T12:45:24Z",
+      "side": 1,
+      "message": "it seems a bit wonky that this isn\u0027t in sync with GetSimplHash (not masked with Smi::kMaxValue)",
+      "revId": "6f6190366679c6963e30a4fe6afe5c0a913506fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "265e2a02_07cc9e73",
         "filename": "src/objects/templates-inl.h",
         "patchSetId": 1
@@ -14,6 +48,24 @@
       "writtenOn": "2025-03-13T13:34:23Z",
       "side": 1,
       "message": "The fast cache already has the maximum possible size.",
+      "revId": "6f6190366679c6963e30a4fe6afe5c0a913506fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ffa7bb_9f8599ad",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-14T12:45:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "265e2a02_07cc9e73",
       "revId": "6f6190366679c6963e30a4fe6afe5c0a913506fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
