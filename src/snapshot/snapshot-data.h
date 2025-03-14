@@ -83,6 +83,10 @@ class V8_EXPORT_PRIVATE SnapshotData : public SerializedData {
     return base::Vector<const uint8_t>(data_, size_);
   }
 
+  bool GetISXSwap() const {
+    return GetHeaderValue(kISXSwapOffset) ? true : false;
+  }
+
  protected:
   // Empty constructor used by SnapshotCompression so it can manually allocate
   // memory.
@@ -96,9 +100,11 @@ class V8_EXPORT_PRIVATE SnapshotData : public SerializedData {
   // The data header consists of uint32_t-sized entries:
   // [0] magic number and (internal) external reference count
   // [1] payload length
+  // [2] whether ISX swapped.
   // ... serialized payload
   static const uint32_t kPayloadLengthOffset = kMagicNumberOffset + kUInt32Size;
-  static const uint32_t kHeaderSize = kPayloadLengthOffset + kUInt32Size;
+  static const uint32_t kISXSwapOffset = kPayloadLengthOffset + kUInt32Size;
+  static const uint32_t kHeaderSize = kISXSwapOffset + kUInt32Size;
 };
 
 }  // namespace internal
