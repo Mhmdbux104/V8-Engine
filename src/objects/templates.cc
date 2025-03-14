@@ -124,6 +124,24 @@ bool FunctionTemplateInfo::IsLeafTemplateForApiObject(
 }
 
 // static
+bool FunctionTemplateInfo::SealAndPrepareForPromotionToReadOnly(
+    Isolate* isolate, DirectHandle<FunctionTemplateInfo> info) {
+  if (info->should_promote_to_read_only()) return true;
+  CHECK(!HeapLayout::InReadOnlySpace(*info));
+
+  info->EnsureHasSerialNumber(isolate);
+
+  GetOrCreateSharedFunctionInfo(isolate, info,
+                                isolate->factory()->empty_string());
+
+  // TODO(ishell): check promotability.
+
+  info->set_should_promote_to_read_only(true);
+  info->set_published(true);
+  return true;
+}
+
+// static
 Tagged<FunctionTemplateRareData>
 FunctionTemplateInfo::AllocateFunctionTemplateRareData(
     Isolate* isolate,
