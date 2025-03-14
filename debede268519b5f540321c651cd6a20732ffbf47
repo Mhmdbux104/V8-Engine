@@ -16,6 +16,24 @@
       "message": "So does this mean we now run all the tests instead of just the tests in this path?",
       "revId": "debede268519b5f540321c651cd6a20732ffbf47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccffc91b_a173b231",
+        "filename": "generated/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-14T09:26:11Z",
+      "side": 0,
+      "message": "It always ran all tests or did whatever it\u0027s specified to do. Before it was only triggered on changes under that path. Now it\u0027s triggered for all changes.",
+      "parentUuid": "461c78b9_3637dc47",
+      "revId": "debede268519b5f540321c651cd6a20732ffbf47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
