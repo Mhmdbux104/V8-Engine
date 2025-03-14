@@ -33,6 +33,23 @@
       "message": "LGTM with comment.",
       "revId": "b1008abf4a0a5f980d332128fe00891645de922f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f72975b_1a40fb8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-14T09:22:23Z",
+      "side": 1,
+      "message": "Thanks for the fast adjustment!",
+      "revId": "b1008abf4a0a5f980d332128fe00891645de922f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
