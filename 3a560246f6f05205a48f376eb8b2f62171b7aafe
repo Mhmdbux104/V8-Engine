@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32089d1_c98ca16c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-14T09:15:11Z",
+      "side": 1,
+      "message": "PS2 adjusts the flags in one more test, a sandbox test. I added the respective bot to the CQ.\nPTAL.",
+      "revId": "3a560246f6f05205a48f376eb8b2f62171b7aafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
