@@ -914,9 +914,8 @@ DirectHandle<WasmMemoryObject> WasmMemoryObject::New(
   memory_object->set_maximum_pages(maximum);
   memory_object->set_address_type(address_type);
   memory_object->set_padding_for_address_type_0(0);
-  memory_object->set_padding_for_address_type_1(0);
 #if TAGGED_SIZE_8_BYTES
-  memory_object->set_padding_for_address_type_2(0);
+  memory_object->set_padding_for_address_type_1(0);
 #endif
   memory_object->set_instances(ReadOnlyRoots{isolate}.empty_weak_array_list());
 
@@ -925,8 +924,10 @@ DirectHandle<WasmMemoryObject> WasmMemoryObject::New(
     // Only Wasm memory can be shared (in contrast to asm.js memory).
     CHECK(backing_store && backing_store->is_wasm_memory());
     backing_store->AttachSharedWasmMemoryObject(isolate, memory_object);
+    memory_object->set_inner_is_shared(1);
   } else if (backing_store) {
     CHECK(!backing_store->is_shared());
+    memory_object->set_inner_is_shared(0);
   }
 
   // For debugging purposes we memorize a link from the JSArrayBuffer

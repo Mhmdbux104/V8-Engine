@@ -209,7 +209,8 @@ own<ExternType> GetImportExportType(const i::wasm::WasmModule* module,
       Limits limits(memory.initial_pages,
                     memory.has_maximum_pages
                         ? v8::base::checked_cast<int32_t>(memory.maximum_pages)
-                        : -1);
+                        : -1,
+                    memory.is_shared);
       return MemoryType::make(limits);
     }
     case i::wasm::kExternalGlobal: {
@@ -2284,7 +2285,8 @@ WASM_EXPORT auto Memory::make(Store* store_abs, const MemoryType* type)
     if (maximum > i::wasm::kSpecMaxMemory32Pages) return nullptr;
   }
   // TODO(wasm+): Support shared memory and memory64.
-  i::SharedFlag shared = i::SharedFlag::kNotShared;
+  i::SharedFlag shared =
+      limits.shared ? i::SharedFlag::kNotShared : i::SharedFlag::kShared;
   i::wasm::AddressType address_type = i::wasm::AddressType::kI32;
   i::DirectHandle<i::WasmMemoryObject> memory_obj;
   if (!i::WasmMemoryObject::New(isolate, minimum, maximum, shared, address_type)
@@ -2301,7 +2303,8 @@ WASM_EXPORT auto Memory::type() const -> own<MemoryType> {
                                        i::wasm::kWasmPageSize);
   uint32_t max =
       memory->has_maximum_pages() ? memory->maximum_pages() : 0xFFFFFFFFu;
-  return MemoryType::make(Limits(min, max));
+  bool shared = memory->is_shared();
+  return MemoryType::make(Limits(min, max, shared));
 }
 
 WASM_EXPORT auto Memory::data() const -> byte_t* {

@@ -360,6 +360,8 @@ class WasmMemoryObject
 
   inline bool is_memory64() const;
 
+  inline bool is_shared() const;
+
   V8_EXPORT_PRIVATE static DirectHandle<WasmMemoryObject> New(
       Isolate* isolate, DirectHandle<JSArrayBuffer> buffer, int maximum,
       wasm::AddressType address_type);

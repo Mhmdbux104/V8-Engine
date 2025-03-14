@@ -645,6 +645,8 @@ bool WasmMemoryObject::is_memory64() const {
   return address_type() == wasm::AddressType::kI64;
 }
 
+bool WasmMemoryObject::is_shared() const { return inner_is_shared() > 0; }
+
 // static
 DirectHandle<Object> WasmObject::ReadValueAt(Isolate* isolate,
                                              DirectHandle<HeapObject> obj,
