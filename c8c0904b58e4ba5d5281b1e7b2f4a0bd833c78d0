@@ -16,6 +16,23 @@
       "message": "Thanks a lot!",
       "revId": "c8c0904b58e4ba5d5281b1e7b2f4a0bd833c78d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559e4c83_4abff0e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-14T13:19:31Z",
+      "side": 1,
+      "message": "I was still waiting for the last bots to get green; thanks for taking another look already!",
+      "revId": "c8c0904b58e4ba5d5281b1e7b2f4a0bd833c78d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
