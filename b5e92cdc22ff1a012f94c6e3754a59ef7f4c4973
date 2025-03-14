@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fc68fd_d35ba398",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-14T15:19:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5d606ce3_d4527fca",
+      "revId": "b5e92cdc22ff1a012f94c6e3754a59ef7f4c4973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9346c48_5667a354",

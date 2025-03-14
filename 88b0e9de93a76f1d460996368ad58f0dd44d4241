@@ -16,6 +16,46 @@
       "message": "Thanks Igor!",
       "revId": "88b0e9de93a76f1d460996368ad58f0dd44d4241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c413221_8703a9f8",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-14T15:19:50Z",
+      "side": 1,
+      "message": "Maybe also in places like this...",
+      "range": {
+        "startLine": 2668,
+        "startChar": 17,
+        "endLine": 2668,
+        "endChar": 23
+      },
+      "revId": "88b0e9de93a76f1d460996368ad58f0dd44d4241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77981fe_6d59d246",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-14T15:19:50Z",
+      "side": 1,
+      "message": "... and this?",
+      "revId": "88b0e9de93a76f1d460996368ad58f0dd44d4241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
