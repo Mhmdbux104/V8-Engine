@@ -16,6 +16,23 @@
       "message": "Hi Matthias,\n\nI recently noticed that we sometimes had back-to-back `bti; bti;` instructions. The reason was that jump-threading was supposed to have eliminated a block, but the block was still marked as a switch target and therefore still emitted a `bti` instruction.\n\nPTAL,\n\nThanks,\nPierre",
       "revId": "babc4045b31bcd7956075dd3cc1e17121a7eb46d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8867b5_2fac5d60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-14T12:57:21Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "babc4045b31bcd7956075dd3cc1e17121a7eb46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
