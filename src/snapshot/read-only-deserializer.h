@@ -20,8 +20,11 @@ class ReadOnlyDeserializer final : public Deserializer<Isolate> {
 
   void DeserializeIntoIsolate();
 
+  bool is_ISX_swap() const { return is_ISX_swap_; }
+
  private:
   void PostProcessNewObjects();
+  bool is_ISX_swap_;
 };
 
 }  // namespace internal
