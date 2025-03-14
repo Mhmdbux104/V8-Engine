@@ -10,6 +10,7 @@
 #include "src/deoptimizer/deoptimize-reason.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/read-only-spaces.h"
 #include "src/objects/code.h"
 #include "src/objects/deoptimization-data-inl.h"
 #include "src/objects/instance-type-inl.h"
@@ -222,21 +223,37 @@ Address Code::metadata_start() const {
     static_assert(InstructionStream::kOnHeapBodyIsContiguous);
     return instruction_start() + instruction_size();
   }
+  Builtin id = builtin_id();
+  if (IsolateGroup::current()->read_only_artifacts()->is_ISX_swap()) {
+    auto maybe_isx = Builtins::GetISXVariant(id);
+    if (maybe_isx.has_value()) {
+      id = maybe_isx.value();
+    }
+  }
   // An embedded builtin. Remapping is irrelevant wrt the metadata section so
   // we can simply use the global blob.
   // TODO(jgruber): Consider adding this as a physical Code field to avoid the
   // lookup. Alternatively, rename this (and callers) to camel-case to clarify
   // it's more than a simple accessor.
   static_assert(!InstructionStream::kOffHeapBodyIsContiguous);
-  return EmbeddedData::FromBlob().MetadataStartOf(builtin_id());
+  return EmbeddedData::FromBlob().MetadataStartOf(id);
 }
 
 Address Code::InstructionStart(Isolate* isolate, Address pc) const {
   if (V8_LIKELY(has_instruction_stream())) return instruction_start();
+  // we may swap general and ISX builtin, so if we would like to access
+  // for a general builtin object when the isx is swapped, we may have to
+  // convert it into isx builtin id.
+  Builtin id = builtin_id();
+  if (isolate->readonly_isx_swapped()) {
+    auto maybe_isx = Builtins::GetISXVariant(id);
+    if (maybe_isx.has_value()) {
+      id = maybe_isx.value();
+    }
+  }
   // Note we intentionally don't bounds-check that `pc` is within the returned
   // instruction area.
-  return EmbeddedData::FromBlobForPc(isolate, pc)
-      .InstructionStartOf(builtin_id());
+  return EmbeddedData::FromBlobForPc(isolate, pc).InstructionStartOf(id);
 }
 
 Address Code::InstructionEnd(Isolate* isolate, Address pc) const {

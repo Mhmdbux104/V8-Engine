@@ -821,6 +821,8 @@ std::pair<Tagged<Code>, int> StackFrame::LookupCodeAndOffset() const {
 void StackFrame::IteratePc(RootVisitor* v, Address* constant_pool_address,
                            Tagged<GcSafeCode> holder) const {
   const Address old_pc = maybe_unauthenticated_pc();
+  // if(holder->is_builtin()) printf("Builtin: %s\n",
+  // Builtins::name(holder->builtin_id()));
   DCHECK_GE(old_pc, holder->InstructionStart(isolate(), old_pc));
   DCHECK_LT(old_pc, holder->InstructionEnd(isolate(), old_pc));
 

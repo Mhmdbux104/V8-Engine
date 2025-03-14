@@ -4,6 +4,7 @@
 
 #include "src/snapshot/read-only-deserializer.h"
 
+#include "src/codegen/cpu-features.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/read-only-heap.h"
@@ -152,7 +153,8 @@ ReadOnlyDeserializer::ReadOnlyDeserializer(Isolate* isolate,
                                            const SnapshotData* data,
                                            bool can_rehash)
     : Deserializer(isolate, data->Payload(), data->GetMagicNumber(), false,
-                   can_rehash) {}
+                   can_rehash),
+      is_ISX_swap_(data->GetISXSwap()) {}
 
 void ReadOnlyDeserializer::DeserializeIntoIsolate() {
   base::ElapsedTimer timer;
@@ -196,8 +198,17 @@ void NoExternalReferencesCallback() {
 
 class ObjectPostProcessor final {
  public:
-  explicit ObjectPostProcessor(Isolate* isolate)
-      : isolate_(isolate), embedded_data_(EmbeddedData::FromBlob(isolate_)) {}
+  explicit ObjectPostProcessor(Isolate* isolate, bool is_ISX_swap)
+      : isolate_(isolate),
+        embedded_data_(EmbeddedData::FromBlob(isolate_)),
+        is_ISX_swap_(is_ISX_swap),
+        swapped_ISX_(false) {}
+
+  bool is_ISX_swap() { return is_ISX_swap_; }
+
+  bool swapped_ISX() const { return swapped_ISX_; }
+
+  void set_swapped_ISX(bool v) { swapped_ISX_ = v; }
 
   void Finalize() {
 #ifdef V8_ENABLE_SANDBOX
@@ -211,6 +222,22 @@ class ObjectPostProcessor final {
     isolate_->read_only_artifacts()->set_external_pointer_registry(
         std::move(registry));
 #endif  // V8_ENABLE_SANDBOX
+
+#if V8_ENABLE_ISX_BUILTIN
+    // printf("for post process is_ISX_swap(): %d\n", is_ISX_swap() ? 1 : 0);
+    // why we need set_swapped_ISX, because for some test case, like:
+    // "out/opt.release/cctest test-serialize/ContextSerializerContext
+    // --random-seed=2040113048 --nohard-abort --testing-d8-test-runner" it
+    // seems it didn't invoke PostProcessCode for builtin object, I didn't know
+    // why, so I use both set_swapped_ISX and swapped_ISX here.
+    if (Builtins::IsCPUSupportISX() && (is_ISX_swap() || swapped_ISX())) {
+      // In such condition, we should set the is_ISX_swap as true for isolate.
+      // For some case, if the serialized snapshotdata is already swapped, we
+      // will not swap builtins, but the builin object is swapped, so we have
+      // to set it here.
+      isolate_->set_readonly_isx_swapped(true);
+    }
+#endif
   }
 #define POST_PROCESS_TYPE_LIST(V) \
   V(AccessorInfo)                 \
@@ -292,6 +319,27 @@ class ObjectPostProcessor final {
     // attached InstructionStream.
     DCHECK(o->is_builtin());
     DCHECK(!o->has_instruction_stream());
+#if V8_ENABLE_ISX_BUILTIN
+    if (Builtins::IsCPUSupportISX() && !is_ISX_swap()) {
+      auto maybe_isx = Builtins::GetISXVariant(o->builtin_id());
+      auto maybe_general = Builtins::GetGeneralVariant(o->builtin_id());
+      if (maybe_isx.has_value()) {
+        // printf("post process 1 swap builtins: %s!\n",
+        // Builtins::name(maybe_isx.value()));
+        o->set_builtin_id(maybe_isx.value());
+        set_swapped_ISX(true);
+      } else if (maybe_general.has_value()) {
+        // printf("post process 2 swap builtins: %s!\n",
+        // Builtins::name(maybe_general.value()));
+        o->set_builtin_id(maybe_general.value());
+        set_swapped_ISX(true);
+      }
+    } else if (!Builtins::IsCPUSupportISX() && is_ISX_swap()) {
+      // TODO(Weqnin): If current CPU didn't support ISX, but the snapshot
+      // has swapped the general and ISX builtin object, we should swap them
+      // again.
+    }
+#endif  // V8_ENABLE_ISX_BUILTIN
     o->SetInstructionStartForOffHeapBuiltin(
         isolate_,
         EmbeddedData::FromBlob(isolate_).InstructionStartOf(o->builtin_id()));
@@ -303,6 +351,8 @@ class ObjectPostProcessor final {
 
   Isolate* const isolate_;
   const EmbeddedData embedded_data_;
+  bool is_ISX_swap_;
+  bool swapped_ISX_;
 
 #ifdef V8_ENABLE_SANDBOX
   std::vector<ExternalPointerSlot> external_pointer_slots_;
@@ -319,10 +369,16 @@ void ReadOnlyDeserializer::PostProcessNewObjects() {
   ExternalPointerTable::UnsealReadOnlySegmentScope unseal_scope(
       &isolate()->external_pointer_table());
 #endif  // V8_COMPRESS_POINTERS
-  ObjectPostProcessor post_processor(isolate());
+  ObjectPostProcessor post_processor(isolate(), is_ISX_swap());
   ReadOnlyHeapObjectIterator it(isolate()->read_only_heap());
   for (Tagged<HeapObject> o = it.Next(); !o.is_null(); o = it.Next()) {
     const InstanceType instance_type = o->map(cage_base)->instance_type();
+    // if (InstanceTypeChecker::IsCode(instance_type)) {
+    //   printf("a code obj for deserialization!\n");
+    //   if(Cast<Code>(o)->is_builtin()) {
+    //     printf("builtin: %s\n", Builtins::name(Cast<Code>(o)->builtin_id()));
+    //   }
+    // }
     if (should_rehash()) {
       if (InstanceTypeChecker::IsString(instance_type)) {
         Tagged<String> str = Cast<String>(o);

@@ -5,6 +5,7 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-stub-assembler-inl.h"
+#include "src/codegen/cpu-features.h"
 #include "src/ic/ic.h"
 #include "src/ic/keyed-store-generic.h"
 #include "src/objects/objects-inl.h"
@@ -14,6 +15,38 @@ namespace v8 {
 namespace internal {
 
 #include "src/codegen/define-code-stub-assembler-macros.inc"
+
+#if V8_ENABLE_ISX_BUILTIN
+
+class InstructionSetExtensionScope {
+ public:
+  InstructionSetExtensionScope() {
+#if DEBUG
+    old_features = CpuFeatures::SupportedFeatures();
+#else
+    unsigned old_features = CpuFeatures::SupportedFeatures();
+#endif
+    CpuFeatures::SetSupported(SSE4_1);
+    unsigned new_features = CpuFeatures::SupportedFeatures();
+    if (new_features != old_features) is_set = true;
+  }
+
+  ~InstructionSetExtensionScope() {
+    if (is_set) {
+      CpuFeatures::SetUnsupported(SSE4_1);
+      is_set = false;
+    }
+    DCHECK_EQ(CpuFeatures::SupportedFeatures(), old_features);
+  }
+
+ private:
+  bool is_set = false;
+#if DEBUG
+  unsigned old_features = 0;
+#endif
+};
+
+#endif  // V8_ENABLE_ISX_BUILTIN
 
 class HandlerBuiltinsAssembler : public CodeStubAssembler {
  public:
@@ -321,6 +354,13 @@ void HandlerBuiltinsAssembler::Generate_StoreFastElementIC(
 TF_BUILTIN(StoreFastElementIC_InBounds, HandlerBuiltinsAssembler) {
   Generate_StoreFastElementIC(KeyedAccessStoreMode::kInBounds);
 }
+
+#if V8_ENABLE_ISX_BUILTIN
+TF_BUILTIN(StoreFastElementIC_InBounds_ISX, HandlerBuiltinsAssembler) {
+  InstructionSetExtensionScope isx_scope;
+  Generate_StoreFastElementIC(KeyedAccessStoreMode::kInBounds);
+}
+#endif  // V8_ENABLE_ISX_BUILTIN
 
 TF_BUILTIN(StoreFastElementIC_NoTransitionGrowAndHandleCOW,
            HandlerBuiltinsAssembler) {

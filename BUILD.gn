@@ -228,6 +228,10 @@ declare_args() {
   #    in step 3 or 4.
   v8_builtins_profiling_log_file = "default"
 
+  # Enable extended instruction set for builtins.
+  # Sets -dV8_BUILTINS_INSTRUCTION_SET_EXTENSION
+  v8_enable_builtins_instruction_set_extension = true
+
   # Enables various testing features.
   v8_enable_test_features = ""
 
@@ -1280,6 +1284,13 @@ config("features") {
   }
   if (v8_enable_fuzztest) {
     defines += [ "V8_ENABLE_FUZZTEST" ]
+  }
+
+  # Builtin instruction set extension is not compatible with enabled PGO builds
+  # yet.
+  if (v8_builtins_profiling_log_file == "" &&
+      v8_enable_builtins_instruction_set_extension) {
+    defines += [ "V8_BUILTINS_INSTRUCTION_SET_EXTENSION" ]
   }
   if (v8_enable_short_builtin_calls) {
     defines += [ "V8_SHORT_BUILTIN_CALLS" ]
@@ -2545,7 +2556,11 @@ template("run_mksnapshot") {
       }
     }
 
-    if (v8_enable_concurrent_mksnapshot) {
+    # TODO(Wenqin): We have to set the CPU feature when we are compiling ISX
+    # builtins, therefore it may make TSAN failed when we enable concurrent
+    # mksnapshot, try to make the CPU feature as thread local later.
+    if (v8_enable_concurrent_mksnapshot &&
+        !v8_enable_builtins_instruction_set_extension) {
       args += [
         "--concurrent-builtin-generation",
 

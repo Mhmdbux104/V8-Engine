@@ -104,6 +104,9 @@ class ReadOnlyArtifacts final {
     return initial_next_unique_sfi_id_;
   }
 
+  void set_is_ISX_swap(bool v) { is_ISX_swap_ = v; }
+  bool is_ISX_swap() const { return is_ISX_swap_; }
+
   struct ExternalPointerRegistryEntry {
     ExternalPointerRegistryEntry(ExternalPointerHandle handle, Address value,
                                  ExternalPointerTag tag)
@@ -134,6 +137,7 @@ class ReadOnlyArtifacts final {
   std::unique_ptr<SharedReadOnlySpace> shared_read_only_space_;
   std::unique_ptr<ReadOnlyHeap> read_only_heap_;
   uint32_t initial_next_unique_sfi_id_ = 0;
+  bool is_ISX_swap_ = false;
   std::vector<ExternalPointerRegistryEntry> external_pointer_registry_;
 #ifdef DEBUG
   // The checksum of the blob the read-only heap was deserialized from, if
