@@ -104,12 +104,13 @@ void* MapVmo(const zx::vmar& vmar, void* vmar_base, size_t page_size,
 
   zx_vm_option_t options = GetProtectionFromMemoryPermission(access);
 
-  zx_vm_option_t alignment_option = GetAlignmentOptionFromAlignment(alignment);
-  CHECK_NE(0, alignment_option);  // Invalid alignment specified
-  options |= alignment_option;
-
   size_t vmar_offset = 0;
-  if (placement != PlacementMode::kAnywhere) {
+  if (placement == PlacementMode::kAnywhere) {
+    zx_vm_option_t alignment_option =
+        GetAlignmentOptionFromAlignment(alignment);
+    CHECK_NE(0, alignment_option);  // Invalid alignment specified
+    options |= alignment_option;
+  } else {
     // Try placing the mapping at the specified address.
     uintptr_t target_addr = reinterpret_cast<uintptr_t>(address);
     uintptr_t base = reinterpret_cast<uintptr_t>(vmar_base);
@@ -126,6 +127,15 @@ void* MapVmo(const zx::vmar& vmar, void* vmar_base, size_t page_size,
     // because the offset overlapped another mapping), then retry again without
     // a vmar_offset to let the kernel pick another location.
     options &= ~(ZX_VM_SPECIFIC);
+    // Now without placement hint we need to add the alignment option.
+    // TODO(fuchsia): Use a method similar to PartitionAlloc to not depend on
+    // the alignment option. cppgc::HeapCage, e.g. allocates with a 32GB
+    // alignment, and the allocation fails on Fuchsia at the moment if the
+    // provided hint is not available.
+    zx_vm_option_t alignment_option =
+        GetAlignmentOptionFromAlignment(alignment);
+    CHECK_NE(0, alignment_option);  // Invalid alignment specified
+    options |= alignment_option;
     status = vmar.map(options, 0, vmo, 0, size, &result);
   }
 
