@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d606ce3_d4527fca",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-03-14T15:13:54Z",
+      "side": 1,
+      "message": "The object is still accessed as \"any object\" for cycle detection.",
+      "parentUuid": "b832d6df_f430efb4",
+      "revId": "b5e92cdc22ff1a012f94c6e3754a59ef7f4c4973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9346c48_5667a354",
         "filename": "src/json/json-stringifier.cc",
         "patchSetId": 4
@@ -65,6 +83,30 @@
       "writtenOn": "2025-03-14T14:27:18Z",
       "side": 1,
       "message": "Since you\u0027ve split these cases anyway, it might be slightly nicer confusing if you renamed the above fields and respective vars and accessors to say, `descriptor` and `nof_descriptors`.",
+      "range": {
+        "startLine": 2091,
+        "startChar": 0,
+        "endLine": 2093,
+        "endChar": 0
+      },
+      "revId": "b5e92cdc22ff1a012f94c6e3754a59ef7f4c4973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb2450b_6af510f7",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-03-14T15:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9346c48_5667a354",
       "range": {
         "startLine": 2091,
         "startChar": 0,
