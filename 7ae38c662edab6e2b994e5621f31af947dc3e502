@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a03f698_07bfa065",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-14T13:16:57Z",
+      "side": 1,
+      "message": "I do on the next line. But in all the other places above we trim hash values to positive mask. Let\u0027s ensure this code is aligned with that other code just in case.",
+      "parentUuid": "dd227fd9_9a1bae0b",
+      "revId": "7ae38c662edab6e2b994e5621f31af947dc3e502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d93b7cc_b47f7bdb",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-14T13:08:27Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"surprizes\" is a possible misspelling of \"surprises\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"surprizes\" is a possible misspelling of \"surprises\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 325,
+        "startChar": 55,
+        "endLine": 325,
+        "endChar": 64
+      },
+      "revId": "7ae38c662edab6e2b994e5621f31af947dc3e502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72ead27_88578016",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-14T13:16:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d93b7cc_b47f7bdb",
       "range": {
         "startLine": 325,
         "startChar": 55,
