@@ -23,6 +23,7 @@ const sourceHelpers = require('./source_helpers.js');
 
 // Base implementations for default or differential fuzzing.
 const SCRIPT_MUTATORS = {
+  db: scriptMutator.CrossScriptMutator,
   default: scriptMutator.ScriptMutator,
   foozzie: differentialScriptMutator.DifferentialScriptMutator,
   foozzie_fuzzilli: differentialScriptMutator.FuzzilliDifferentialScriptMutator,
@@ -109,10 +110,14 @@ function main() {
   let testRunner;
   if (program.mutate_corpus) {
     testRunner = new runner.SingleCorpusRunner(
-        program.input_dir, program.mutate_corpus, program.extra_strict);
+        program.input_dir,
+        program.mutate_corpus,
+        program.extra_strict);
   } else {
     testRunner = new mutator.runnerClass(
-        program.input_dir, settings.engine, program.no_of_files);
+        program.input_dir,
+        settings.engine,
+        program.no_of_files);
   }
 
   for (const [i, inputs] of testRunner.enumerateInputs()) {
