@@ -208,12 +208,14 @@ zx_status_t CreateAddressSpaceReservationInternal(
   zx_vm_option_t options = ZX_VM_CAN_MAP_READ | ZX_VM_CAN_MAP_WRITE |
                            ZX_VM_CAN_MAP_EXECUTE | ZX_VM_CAN_MAP_SPECIFIC;
 
-  zx_vm_option_t alignment_option = GetAlignmentOptionFromAlignment(alignment);
-  CHECK_NE(0, alignment_option);  // Invalid alignment specified
-  options |= alignment_option;
-
   size_t vmar_offset = 0;
-  if (placement != PlacementMode::kAnywhere) {
+  if (placement == PlacementMode::kAnywhere) {
+    // Add an alignment option only when we want the OS to pick an address.
+    zx_vm_option_t alignment_option =
+        GetAlignmentOptionFromAlignment(alignment);
+    CHECK_NE(0, alignment_option);  // Invalid alignment specified
+    options |= alignment_option;
+  } else {
     // Try placing the mapping at the specified address.
     uintptr_t target_addr = reinterpret_cast<uintptr_t>(address);
     uintptr_t base = reinterpret_cast<uintptr_t>(vmar_base);
@@ -229,6 +231,15 @@ zx_status_t CreateAddressSpaceReservationInternal(
     // because the offset overlapped another mapping), then retry again without
     // a vmar_offset to let the kernel pick another location.
     options &= ~(ZX_VM_SPECIFIC);
+    // Now without placement hint we need to add the alignment option.
+    // TODO(fuchsia): Use a method similar to PartitionAlloc to not depend on
+    // the alignment option. cppgc::HeapCage, e.g. allocates with a 32GB
+    // alignment, and the allocation fails on Fuchsia at the moment if the
+    // provided hint is not available.
+    zx_vm_option_t alignment_option =
+        GetAlignmentOptionFromAlignment(alignment);
+    CHECK_NE(0, alignment_option);  // Invalid alignment specified
+    options |= alignment_option;
     status = vmar.allocate(options, 0, size, child, child_addr);
   }
 
