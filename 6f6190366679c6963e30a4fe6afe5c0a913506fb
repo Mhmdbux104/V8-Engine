@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c32c3212_da7416f5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4612,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-14T13:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd9a833_aec7b26d",
+      "revId": "6f6190366679c6963e30a4fe6afe5c0a913506fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57c94505_4a8e0da9",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-14T12:45:24Z",
       "side": 1,
       "message": "it seems a bit wonky that this isn\u0027t in sync with GetSimplHash (not masked with Smi::kMaxValue)",
+      "revId": "6f6190366679c6963e30a4fe6afe5c0a913506fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e623cfa1_8277ac84",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-14T13:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c94505_4a8e0da9",
       "revId": "6f6190366679c6963e30a4fe6afe5c0a913506fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
