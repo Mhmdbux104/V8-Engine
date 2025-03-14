@@ -340,7 +340,7 @@ class PoolTest : public                                     //
 
   Heap* heap() { return isolate()->heap(); }
   MemoryAllocator* allocator() { return heap()->memory_allocator(); }
-  MemoryAllocator::Pool* pool() { return allocator()->pool(); }
+  MemoryAllocatorPool* pool() { return allocator()->pool(); }
 
   TrackingPageAllocator* tracking_page_allocator() {
     return tracking_page_allocator_;
