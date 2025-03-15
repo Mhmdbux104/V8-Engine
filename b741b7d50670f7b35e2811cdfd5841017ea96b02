@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc287a5_bc3be3b6",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2025-03-15T12:02:51Z",
+      "side": 1,
+      "message": "This code is equivalent to calling `MapVmo(...)` (tail-)recursively with `PlacementMode::kAnywhere` - is it reasonable to do that instead?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "171ea0b8_321865b8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/platform/platform-fuchsia.cc",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "void* MapVmoInternal(const zx::vmar\u0026 vmar, void* vmar_base, size_t page_size,\n                      void* address, const zx::vmo\u0026 vmo, uint64_t offset,\n                      PlacementMode placement, size_t size, size_t alignment,\n                      OS::MemoryPermission access) {\n"
+            },
+            {
+              "path": "src/base/platform/platform-fuchsia.cc",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "    return MapVmoInternal(vmar, vmar_base, page_size, address, vmo, 0,\n                           PlacementMode::kAnywhere, size, alignment, access);\n"
+            },
+            {
+              "path": "src/base/platform/platform-fuchsia.cc",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "  return MapVmoInternal(vmar, vmar_base, page_size, address, vmo, 0, placement,\n                         size, alignment, access);\n"
+            },
+            {
+              "path": "src/base/platform/platform-fuchsia.cc",
+              "range": {
+                "startLine": 290,
+                "startChar": 0,
+                "endLine": 293,
+                "endChar": 0
+              },
+              "replacement": "  return MapVmoInternal(*zx::vmar::root_self(), g_root_vmar_base,\n                         AllocatePageSize(), address, *vmo, offset, placement,\n                         size, AllocatePageSize(), access);\n"
+            },
+            {
+              "path": "src/base/platform/platform-fuchsia.cc",
+              "range": {
+                "startLine": 463,
+                "startChar": 0,
+                "endLine": 466,
+                "endChar": 0
+              },
+              "replacement": "  return MapVmoInternal(*zx::unowned_vmar(vmar_), base(), OS::AllocatePageSize(),\n                         address, *vmo, offset, PlacementMode::kFixed, size,\n                         OS::AllocatePageSize(), access);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b741b7d50670f7b35e2811cdfd5841017ea96b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
