@@ -1498,7 +1498,8 @@ TNode<BoolT> RegExpBuiltinsAssembler::FastFlagGetter(TNode<JSRegExp> regexp,
 TNode<BoolT> RegExpBuiltinsAssembler::SlowFlagGetter(TNode<Context> context,
                                                      TNode<JSAny> regexp,
                                                      JSRegExp::Flag flag) {
-  Label out(this), if_true(this), if_false(this);
+  Label out(this), if_true(this), if_false(this), if_flags_exist(this),
+      if_flags_not_exist(this);
   TVARIABLE(BoolT, var_result);
 
   // Only enabled based on a runtime flag.
@@ -1513,17 +1514,34 @@ TNode<BoolT> RegExpBuiltinsAssembler::SlowFlagGetter(TNode<Context> context,
   }
 
   Handle<String> name;
+  char name_raw_char[2] = {0};
   switch (flag) {
     case JSRegExp::kNone:
       UNREACHABLE();
 #define V(Lower, Camel, LowerCamel, Char, Bit)          \
   case JSRegExp::k##Camel:                              \
     name = isolate()->factory()->LowerCamel##_string(); \
+    name_raw_char[0] = Char;                            \
     break;
       REGEXP_FLAG_LIST(V)
 #undef V
   }
 
+  TNode<Object> flags =
+      GetProperty(context, regexp, isolate()->factory()->flags_string());
+
+  Branch(IsNullOrUndefined(flags), &if_flags_not_exist, &if_flags_exist);
+
+  BIND(&if_flags_exist);
+  TNode<String> flags_string = ToString_Inline(context, flags);
+  TNode<String> name_char = StringConstant(name_raw_char);
+
+  TNode<Smi> name_char_idx =
+      CAST(CallBuiltin(Builtin::kStringIndexOf, context, flags_string,
+                       name_char, SmiConstant(0)));
+  Branch(SmiEqual(name_char_idx, SmiConstant(-1)), &if_false, &if_true);
+
+  BIND(&if_flags_not_exist);
   TNode<Object> value = GetProperty(context, regexp, name);
   BranchIfToBooleanIsTrue(value, &if_true, &if_false);
 
