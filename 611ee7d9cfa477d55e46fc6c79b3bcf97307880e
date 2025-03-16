@@ -194,6 +194,24 @@
       "parentUuid": "f8b861f5_9be5d01c",
       "revId": "611ee7d9cfa477d55e46fc6c79b3bcf97307880e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90fbd80_495c4598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-03-16T12:10:52Z",
+      "side": 1,
+      "message": "All testruns have been done on JetStream bench with this command:\n```\n$ ./chrome -js-flags\u003d\"--maglev --stress-maglev --no-turbofan\" \\\n    --no-sandbox  --disable-breakpad --disable-crashpad-forwarding \\\n    --disable-hang-monitor --hide-crash-restore-bubble \\\n    --renderer-cmd-prefix\u003d\u0027xterm -title renderer -e gdb -ex\u003drun --args\u0027 \\\n    \"http://browserbench.org\"`\n```\n\n`Chromium` has been built with such V8 options:\n```\n...\nv8_symbol_level \u003d 2\nv8_optimized_debug \u003d true\nv8_enable_slow_dchecks \u003d false\nv8_enable_verify_heap \u003d false\nv8_enable_debugging_features \u003d true\nv8_enable_pointer_compression \u003d true\nv8_enable_disassembler \u003d true\nv8_enable_object_print \u003d true\nv8_enable_backtrace \u003d true\nv8_use_external_startup_data \u003d false\nv8_enable_maglev_graph_printer \u003d true\nv8_enable_gdbjit \u003d false\n...\n```",
+      "parentUuid": "5a864e94_5166a848",
+      "revId": "611ee7d9cfa477d55e46fc6c79b3bcf97307880e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
