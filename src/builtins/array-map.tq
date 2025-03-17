@@ -43,12 +43,16 @@ transitioning javascript builtin ArrayMapLoopLazyDeoptContinuation(
   let numberK = Cast<Number>(initialK) otherwise unreachable;
   const numberLength = Cast<Number>(length) otherwise unreachable;
 
+  Print("in torqueeeee!");
+
   // This custom lazy deopt point is right after the callback. The continuation
   // needs to pick up at the next step, which is setting the callback result in
   // the output array. After incrementing k, we can glide into the loop
   // continuation builtin.
 
   // iii. Perform ? CreateDataPropertyOrThrow(A, Pk, mappedValue).
+  Print("Assigning the value to the output array");
+  Print(result);
   FastCreateDataProperty(outputArray, numberK, result);
 
   // 7d. Increase k by 1.
@@ -90,6 +94,8 @@ transitioning builtin ArrayMapLoopContinuation(
   }
 
   // 8. Return A.
+  Print("returning from torque");
+  Print(array);
   return array;
 }
 

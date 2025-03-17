@@ -39,6 +39,7 @@ transitioning builtin ArrayForEachLoopContinuation(
     implicit context: Context)(_receiver: JSReceiver, callbackfn: Callable,
     thisArg: JSAny, _array: JSAny, o: JSReceiver, initialK: Number, len: Number,
     _to: JSAny): JSAny {
+  Print("we're in for each and we're going to have a bad time.");
   // variables {array} and {to} are ignored.
 
   // 5. Let k be 0.
