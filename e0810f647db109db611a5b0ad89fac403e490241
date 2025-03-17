@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69063f59_2f7fb37a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1596737
+      },
+      "writtenOn": "2025-03-17T14:27:56Z",
+      "side": 1,
+      "message": "PTAL! I\u0027m only making the String16 change in this CL. I\u0027ve also linked to a runnable C++ sample that demonstrates that the code is equivalent.",
+      "revId": "e0810f647db109db611a5b0ad89fac403e490241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
