@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6741c97a_facf6111",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-17T15:07:46Z",
+      "side": 1,
+      "message": "wdyt? Locally it looks like I get a lot less issues with not being able to call functions from gdb with this...",
+      "revId": "6fcf04040ac8639e42911941d0a27e9d2c6ad067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
