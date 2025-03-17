@@ -847,7 +847,7 @@ CompilationStateImpl* BackgroundCompileScope::compilation_state() const {
 }
 
 size_t CompilationStateImpl::EstimateCurrentMemoryConsumption() const {
-  UPDATE_WHEN_CLASS_CHANGES(CompilationStateImpl, 472);
+  UPDATE_WHEN_CLASS_CHANGES(CompilationStateImpl, 480);
   size_t result = sizeof(CompilationStateImpl);
 
   {
