@@ -86,6 +86,24 @@
       "parentUuid": "cfd1138c_cdfc9153",
       "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51bf98c_fc4769eb",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-17T12:17:24Z",
+      "side": 1,
+      "message": "Good point re `instruction size, metadata size and etc.`! Indeed they should better be in sync with the `builtin_id` and the easiest way would be to swap them too.\n\nAnother approach might be to implement those accessors the same way as `Code::InstructionStart(..)` is implemented:\n```\nint Code::instruction_size() {\n  if (V8_LIKELY(has_instruction_stream())) {\n    return ReadField\u003cint\u003e(kInstructionSizeOffset);\n  }\n  return EmbeddedData::PaddedInstructionSizeOf(builtin_id());\n}\n```\nAFAICT, these fields are not super-critical for performance, so adding one branch should be fine.\n\nI\u0027m not sure it\u0027s necessary to hook up to `embedded_data.InstructionStartOf`. IIRC the idea was to modify builtins `Code` objects to avoid modifying the read-only `embedded_data` tables.",
+      "parentUuid": "6c26b9f1_0b026b25",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
