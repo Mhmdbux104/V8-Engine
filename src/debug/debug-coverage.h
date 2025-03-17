@@ -58,6 +58,7 @@ class Coverage : public std::vector<CoverageScript> {
   // returned. In case of kPreciseBinary, a count of 1 is returned if a
   // function has been executed for the first time since last collection.
   static std::unique_ptr<Coverage> CollectPrecise(Isolate* isolate);
+  static std::unique_ptr<Coverage> CollectPreciseWasmData(Isolate* isolate);
   // Collecting best effort coverage always works, but may be imprecise
   // depending on selected mode. The invocation count is not reset.
   static std::unique_ptr<Coverage> CollectBestEffort(Isolate* isolate);
@@ -66,8 +67,12 @@ class Coverage : public std::vector<CoverageScript> {
   V8_EXPORT_PRIVATE static void SelectMode(Isolate* isolate,
                                            debug::CoverageMode mode);
 
+  void Dump();
+
  private:
   static std::unique_ptr<Coverage> Collect(
+      Isolate* isolate, v8::debug::CoverageMode collectionMode);
+  static std::unique_ptr<Coverage> CollectWasmData(
       Isolate* isolate, v8::debug::CoverageMode collectionMode);
 
   Coverage() = default;

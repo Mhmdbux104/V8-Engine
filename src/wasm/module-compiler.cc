@@ -575,7 +575,7 @@ class CompilationStateImpl {
     if (baseline_compile_job_->IsValid()) {
       baseline_compile_job_->CancelAndDetach();
     }
-    if (top_tier_compile_job_->IsValid()) {
+    if (top_tier_compile_job_ && top_tier_compile_job_->IsValid()) {
       top_tier_compile_job_->CancelAndDetach();
     }
   }
@@ -1109,12 +1109,15 @@ class CompilationUnitBuilder {
   explicit CompilationUnitBuilder(NativeModule* native_module)
       : native_module_(native_module) {}
 
-  void AddBaselineUnit(int func_index, ExecutionTier tier) {
-    baseline_units_.emplace_back(func_index, tier, kNotForDebugging);
+  void AddBaselineUnit(NativeModule* native_module, int func_index,
+                       ExecutionTier tier) {
+    baseline_units_.emplace_back(native_module, func_index, tier,
+                                 kNotForDebugging);
   }
 
   void AddTopTierUnit(int func_index, ExecutionTier tier) {
-    tiering_units_.emplace_back(func_index, tier, kNotForDebugging);
+    tiering_units_.emplace_back(nullptr /*paolosev*/, func_index, tier,
+                                kNotForDebugging);
   }
 
   void Commit() {
@@ -1219,7 +1222,7 @@ bool CompileLazy(Isolate* isolate,
   DCHECK_LE(native_module->num_imported_functions(), func_index);
   DCHECK_LT(func_index, native_module->num_functions());
   WasmCompilationUnit baseline_unit{
-      func_index, tiers.baseline_tier,
+      native_module, func_index, tiers.baseline_tier,
       is_in_debug_state ? kForDebugging : kNotForDebugging};
   CompilationEnv env = CompilationEnv::ForModule(native_module);
   WasmDetectedFeatures detected_features;
@@ -1254,7 +1257,7 @@ bool CompileLazy(Isolate* isolate,
   if (GetCompileStrategy(module, native_module->enabled_features(), func_index,
                          lazy_module) == CompileStrategy::kLazy &&
       tiers.baseline_tier < tiers.top_tier) {
-    WasmCompilationUnit tiering_unit{func_index, tiers.top_tier,
+    WasmCompilationUnit tiering_unit{native_module, func_index, tiers.top_tier,
                                      kNotForDebugging};
     compilation_state->CommitTopTierCompilationUnit(tiering_unit);
   }
@@ -1668,8 +1671,8 @@ void TriggerTierUp(Isolate* isolate,
   NativeModule* native_module = trusted_instance_data->native_module();
   CompilationStateImpl* compilation_state =
       Impl(native_module->compilation_state());
-  WasmCompilationUnit tiering_unit{func_index, ExecutionTier::kTurbofan,
-                                   kNotForDebugging};
+  WasmCompilationUnit tiering_unit{native_module, func_index,
+                                   ExecutionTier::kTurbofan, kNotForDebugging};
 
   const WasmModule* module = native_module->module();
   int priority;
@@ -3606,10 +3609,12 @@ void CompilationStateImpl::InitCompileJob() {
       TaskPriority::kUserVisible,
       std::make_unique<BackgroundCompileJob>(
           native_module_weak_, async_counters_, CompilationTier::kBaseline));
-  top_tier_compile_job_ = V8::GetCurrentPlatform()->CreateJob(
-      TaskPriority::kUserVisible,
-      std::make_unique<BackgroundCompileJob>(
-          native_module_weak_, async_counters_, CompilationTier::kTopTier));
+  if (v8_flags.wasm_tier_up) {
+    top_tier_compile_job_ = V8::GetCurrentPlatform()->CreateJob(
+        TaskPriority::kUserVisible,
+        std::make_unique<BackgroundCompileJob>(
+            native_module_weak_, async_counters_, CompilationTier::kTopTier));
+  }
 }
 
 void CompilationStateImpl::CancelCompilation(
@@ -3844,7 +3849,8 @@ void CompilationStateImpl::AddCompilationUnitInternal(
       CompilationStateImpl::ReachedTierField::decode(function_progress);
 
   if (reached_tier < required_baseline_tier) {
-    builder->AddBaselineUnit(function_index, required_baseline_tier);
+    builder->AddBaselineUnit(native_module_, function_index,
+                             required_baseline_tier);
   }
   if (reached_tier < required_top_tier &&
       required_baseline_tier != required_top_tier) {

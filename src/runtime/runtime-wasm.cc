@@ -2000,6 +2000,21 @@ RUNTIME_FUNCTION(Runtime_WasmTraceEndExecution) {
 }
 #endif  // V8_ENABLE_DRUMBRAKE
 
+RUNTIME_FUNCTION(Runtime_WasmIncBlockCounter) {
+  ClearThreadInWasmScope flag_scope(isolate);
+  DCHECK_EQ(4, args.length());
+  HandleScope scope(isolate);
+  DirectHandle<WasmTrustedInstanceData> trusted_instance_data(
+      Cast<WasmTrustedInstanceData>(args[0]), isolate);
+  wasm::NativeModule* native_module = trusted_instance_data->native_module();
+  uint32_t tier = args.positive_smi_value_at(1);
+  uint32_t function_index = args.positive_smi_value_at(2);
+  uint32_t block_index = args.positive_smi_value_at(3);
+  native_module->IncBlockCounter(static_cast<wasm::ExecutionTier>(tier),
+                                 function_index, block_index);
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_WasmStringFromCodePoint) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());

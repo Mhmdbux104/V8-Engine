@@ -126,6 +126,7 @@
 #include "src/wasm/function-compiler.h"
 #include "src/wasm/turboshaft-graph-interface.h"
 #include "src/wasm/wasm-builtin-list.h"
+#include "src/wasm/wasm-code-coverage.h"
 #include "src/wasm/wasm-disassembler.h"
 #include "src/wasm/wasm-engine.h"
 
@@ -2858,8 +2859,10 @@ wasm::WasmCompilationResult Pipeline::GenerateWasmCode(
       options);
   turboshaft_data.set_pipeline_statistics(pipeline_statistics.get());
   const wasm::FunctionSig* sig = compilation_data.func_body.sig;
-  turboshaft_data.SetIsWasmFunction(env->module, sig,
-                                    compilation_data.func_body.is_shared);
+  std::vector<wasm::WasmCodeRange> coverage_code_ranges;
+  turboshaft_data.SetIsWasmFunction(env->module, compilation_data.func_index,
+                                    sig, compilation_data.func_body.is_shared,
+                                    &coverage_code_ranges);
   DCHECK_NOT_NULL(turboshaft_data.wasm_module());
 
   // TODO(nicohartmann): This only works here because source positions are not
@@ -2887,6 +2890,10 @@ wasm::WasmCompilationResult Pipeline::GenerateWasmCode(
 
   data.BeginPhaseKind("V8.WasmOptimization");
   turboshaft::Pipeline turboshaft_pipeline(&turboshaft_data);
+
+  if (v8_flags.wasm_code_coverage) {
+    turboshaft_pipeline.Run<turboshaft::WasmBlockCodeCoveragePhase>();
+  }
 
 #if defined(V8_ENABLE_WASM_SIMD256_REVEC) && defined(V8_TARGET_ARCH_X64)
   if (v8_flags.experimental_wasm_revectorize) {
@@ -2986,6 +2993,8 @@ wasm::WasmCompilationResult Pipeline::GenerateWasmCode(
       code_generator->GetProtectedInstructionsData();
   result.deopt_data = code_generator->GenerateWasmDeoptimizationData();
   result.result_tier = wasm::ExecutionTier::kTurbofan;
+  result.coverage_code_ranges = base::OwnedCopyOf(coverage_code_ranges.data(),
+                                                  coverage_code_ranges.size());
 
   if (data.info()->trace_turbo_json()) {
     TurboJsonFile json_of(data.info(), std::ios_base::app);

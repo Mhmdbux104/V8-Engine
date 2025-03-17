@@ -1304,6 +1304,30 @@ struct BuiltinCallDescriptor {
     static constexpr OpEffects kEffects = base_effects.CanCallAnything();
   };
 
+  struct WasmLiftoffIncBlockCounter
+      : public Descriptor<WasmLiftoffIncBlockCounter> {
+    static constexpr auto kFunction = Builtin::kWasmLiftoffIncBlockCounter;
+    using arguments_t = std::tuple<V<Smi>, V<Smi>>;
+    using results_t = std::tuple<V<Object>>;
+
+    static constexpr bool kNeedsFrameState = false;
+    static constexpr bool kNeedsContext = false;
+    static constexpr Operator::Properties kProperties = Operator::kNoProperties;
+    static constexpr OpEffects kEffects = base_effects;
+  };
+
+  struct WasmTurbofanIncBlockCounter
+      : public Descriptor<WasmTurbofanIncBlockCounter> {
+    static constexpr auto kFunction = Builtin::kWasmTurbofanIncBlockCounter;
+    using arguments_t = std::tuple<V<Smi>, V<Smi>>;
+    using results_t = std::tuple<V<Object>>;
+
+    static constexpr bool kNeedsFrameState = false;
+    static constexpr bool kNeedsContext = false;
+    static constexpr Operator::Properties kProperties = Operator::kNoProperties;
+    static constexpr OpEffects kEffects = base_effects;
+  };
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 };
 

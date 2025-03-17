@@ -1104,6 +1104,10 @@ class LiftoffCompiler {
     // is never a position of any instruction in the function.
     StackCheck(decoder, 0);
 
+    if (v8_flags.wasm_code_coverage) {
+      StartBasicBlock(decoder, false);
+    }
+
     if (V8_UNLIKELY(v8_flags.trace_wasm)) TraceFunctionEntry(decoder);
   }
 
@@ -1188,6 +1192,11 @@ class LiftoffCompiler {
 
   void FinishFunction(FullDecoder* decoder) {
     if (DidAssemblerBailout(decoder)) return;
+
+    if (v8_flags.wasm_code_coverage) {
+      EndBasicBlock(decoder, false);
+    }
+
     __ AlignFrameSize();
 #if DEBUG
     int frame_size = __ GetTotalFrameSize();
@@ -1385,13 +1394,48 @@ class LiftoffCompiler {
     MaybeOSR();
   }
 
-  void PushControl(Control* block) {
+  void EndBasicBlock(FullDecoder* decoder, bool at_block_end) {
+    if (current_basic_block_ >= 0) {
+      // printf("Liftoff  EndBasicBlock %d pos %d\n", current_basic_block_,
+      //        SourcePosition(decoder->position()).ScriptOffset());
+      basic_block_ranges_.emplace_back(
+          current_basic_block_start_pos_,
+          decoder->position() + (at_block_end ? 1 : 0));
+    }
+  }
+
+  void StartBasicBlock(FullDecoder* decoder, bool at_block_end) {
+    current_basic_block_++;
+    current_basic_block_start_pos_ =
+        decoder->position() + (at_block_end ? 1 : 0);
+    // printf("Liftoff StartBasicBlock %d pos %d\n", current_basic_block_,
+    //        SourcePosition(decoder->position()).ScriptOffset());
+    CallBuiltin(
+        Builtin::kWasmLiftoffIncBlockCounter,
+        MakeSig::Returns(kRef).Params(kI32, kI32),
+        {VarState{kI32, static_cast<int32_t>(Smi::FromInt(func_index_).ptr()),
+                  0},
+         VarState{
+             kI32,
+             static_cast<int32_t>(Smi::FromInt(current_basic_block_).ptr()),
+             0}},
+        decoder->position());
+  }
+
+  void PushControl(FullDecoder* decoder, Control* block) {
     // The Liftoff stack includes implicit exception refs stored for catch
     // blocks, so that they can be rethrown.
     block->num_exceptions = num_exceptions_;
+
+    if (v8_flags.wasm_code_coverage) {
+      EndBasicBlock(decoder, false);
+      StartBasicBlock(decoder, false);
+    }
   }
 
-  void Block(FullDecoder* decoder, Control* block) { PushControl(block); }
+  void Block(FullDecoder* decoder, Control* block) {
+    PushControl(decoder, block);
+  }
 
   void Loop(FullDecoder* decoder, Control* loop) {
     // Before entering a loop, spill all locals to the stack, in order to free
@@ -1409,7 +1453,7 @@ class LiftoffCompiler {
     // Save the current cache state for the merge when jumping to this loop.
     loop->label_state.Split(*__ cache_state());
 
-    PushControl(loop);
+    PushControl(decoder, loop);
 
     if (!dynamic_tiering()) {
       // When the budget-based tiering mechanism is enabled, use that to
@@ -1421,7 +1465,7 @@ class LiftoffCompiler {
 
   void Try(FullDecoder* decoder, Control* block) {
     block->try_info = zone_->New<TryInfo>(zone_);
-    PushControl(block);
+    PushControl(decoder, block);
   }
 
   // Load the property in {kReturnRegister0}.
@@ -1626,7 +1670,7 @@ class LiftoffCompiler {
 
   void TryTable(FullDecoder* decoder, Control* block) {
     block->try_info = zone_->New<TryInfo>(zone_);
-    PushControl(block);
+    PushControl(decoder, block);
   }
 
   void CatchCase(FullDecoder* decoder, Control* block,
@@ -1855,7 +1899,7 @@ class LiftoffCompiler {
     // Store the state (after popping the value) for executing the else branch.
     if_block->else_state->state.Split(*__ cache_state());
 
-    PushControl(if_block);
+    PushControl(decoder, if_block);
   }
 
   void FallThruTo(FullDecoder* decoder, Control* c) {
@@ -1948,6 +1992,13 @@ class LiftoffCompiler {
     }
 
     if (!c->label.get()->is_bound()) __ bind(c->label.get());
+  }
+
+  void EndControlBlock(FullDecoder* decoder) {
+    if (v8_flags.wasm_code_coverage) {
+      EndBasicBlock(decoder, true);
+      StartBasicBlock(decoder, true);
+    }
   }
 
   // Call a C function (with default C calling conventions). Returns the
@@ -3239,6 +3290,11 @@ class LiftoffCompiler {
     }
 
     Label cont_false;
+
+    if (v8_flags.wasm_code_coverage) {
+      EndBasicBlock(decoder, true);
+      StartBasicBlock(decoder, true);
+    }
 
     // Test the condition on the value stack, jump to {cont_false} if zero.
     std::optional<FreezeCacheState> frozen;
@@ -8417,6 +8473,11 @@ class LiftoffCompiler {
     // Nothing to do here.
   }
 
+  base::OwnedVector<WasmCodeRange> GetCoverageCodeRanges() const {
+    return base::OwnedCopyOf(basic_block_ranges_.data(),
+                             basic_block_ranges_.size());
+  }
+
  private:
   void CallDirect(FullDecoder* decoder, const CallFunctionImmediate& imm,
                   const Value args[], Value returns[],
@@ -9401,6 +9462,11 @@ class LiftoffCompiler {
           ? compiler::NullCheckStrategy::kTrapHandler
           : compiler::NullCheckStrategy::kExplicit;
 
+  // For code coverage, keeps track of the current "basic block".
+  int current_basic_block_ = -1;
+  uint32_t current_basic_block_start_pos_;
+  std::vector<WasmCodeRange> basic_block_ranges_;
+
   DISALLOW_IMPLICIT_CONSTRUCTORS(LiftoffCompiler);
 };
 
@@ -9501,6 +9567,10 @@ WasmCompilationResult ExecuteLiftoffCompilation(
                    << time.InMilliseconds() << " ms and "
                    << zone.allocation_size() << " bytes; bodysize "
                    << func_body_size << " codesize " << codesize << std::endl;
+  }
+
+  if (V8_UNLIKELY(v8_flags.wasm_code_coverage)) {
+    result.coverage_code_ranges = compiler->GetCoverageCodeRanges();
   }
 
   DCHECK(result.succeeded());

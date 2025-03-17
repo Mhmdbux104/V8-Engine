@@ -610,6 +610,7 @@ class WasmInJsInliningInterface {
 
   void FallThruTo(FullDecoder* decoder, Control* block) { Bailout(decoder); }
   void PopControl(FullDecoder* decoder, Control* block) { Bailout(decoder); }
+  void EndControlBlock(FullDecoder* decoder) { Bailout(decoder); }
   void DoReturn(FullDecoder* decoder, uint32_t drop_values) {
     size_t return_count = decoder->sig_->return_count();
 

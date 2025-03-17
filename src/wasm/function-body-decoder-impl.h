@@ -1236,6 +1236,7 @@ struct ControlBase : public PcForErrors<ValidationTag::validate> {
   F(If, const Value& cond, Control* if_block)                                  \
   F(FallThruTo, Control* c)                                                    \
   F(PopControl, Control* block)                                                \
+  F(EndControlBlock)                                                           \
   /* Instructions: */                                                          \
   F(RefAsNonNull, const Value& arg, Value* result)                             \
   F(Drop)                                                                      \
@@ -4503,6 +4504,9 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     if (!parent_reached) SetSucceedingCodeDynamicallyUnreachable();
     current_code_reachable_and_ok_ =
         VALIDATE(this->ok()) && control_.back().reachable();
+
+    // For code coverage.
+    CALL_INTERFACE_IF_OK_AND_REACHABLE(EndControlBlock);
   }
 
   int DecodeLoadMem(LoadType type, int prefix_len = 1) {

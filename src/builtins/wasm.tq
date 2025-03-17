@@ -81,6 +81,9 @@ extern runtime WasmLiftoffDeoptFinish(NoContext, WasmTrustedInstanceData):
     Undefined;
 
 extern runtime PropagateException(NoContext): JSAny;
+
+extern runtime WasmIncBlockCounter(
+    NoContext, WasmTrustedInstanceData, Smi, Smi, Smi): Undefined;
 }
 
 extern operator '.wasm_exported_function_data' macro
@@ -109,6 +112,11 @@ const kMaxPolymorphism:
     constexpr int31 generates 'wasm::kMaxPolymorphism';
 const kFixedFrameSizeAboveFp: constexpr int32
     generates 'CommonFrameConstants::kFixedFrameSizeAboveFp';
+
+const kExecutionTierLiftoff: constexpr int32
+    generates 'static_cast<int32_t>(wasm::ExecutionTier::kLiftoff)';
+const kExecutionTierTurbofan: constexpr int32
+    generates 'static_cast<int32_t>(wasm::ExecutionTier::kTurbofan)';
 
 extern macro WasmCrossInstanceCallSymbolConstant(): Symbol;
 
@@ -1550,4 +1558,23 @@ builtin WasmFastApiCallTypeCheckAndUpdateIC(
     runtime::WasmThrowTypeError(context, SmiConstant(error), Convert<Smi>(0));
   }
 }
+
+builtin WasmLiftoffIncBlockCounter(funcIndex: Smi, blockIndex: Smi):
+    Undefined {
+  // DebugBreak();
+  const trustedData = LoadInstanceDataFromFrame();
+  tail runtime::WasmIncBlockCounter(
+      kNoContext, trustedData, SmiFromInt32(kExecutionTierLiftoff), funcIndex,
+      blockIndex);
+}
+
+builtin WasmTurbofanIncBlockCounter(funcIndex: Smi, blockIndex: Smi):
+    Undefined {
+  // DebugBreak();
+  const trustedData = LoadInstanceDataFromFrame();
+  tail runtime::WasmIncBlockCounter(
+      kNoContext, trustedData, SmiFromInt32(kExecutionTierTurbofan), funcIndex,
+      blockIndex);
+}
+
 }  // namespace wasm

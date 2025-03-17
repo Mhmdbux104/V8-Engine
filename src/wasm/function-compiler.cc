@@ -117,7 +117,13 @@ WasmCompilationResult WasmCompilationUnit::ExecuteCompilation(
           if (!for_debugging_) options.set_for_debugging(kForDebugging);
         }
         result = ExecuteLiftoffCompilation(env, func_body, options);
-        if (result.succeeded()) break;
+        if (result.succeeded()) {
+          if (v8_flags.wasm_code_coverage) {
+            native_module_->InstallCoverageData(tier_, func_index_,
+                                                result.coverage_code_ranges);
+          }
+          break;
+        }
       }
 
       // If --liftoff-only, do not fall back to turbofan, even if compilation
@@ -141,6 +147,12 @@ WasmCompilationResult WasmCompilationUnit::ExecuteCompilation(
       // set. In that case we set the for_debugging field for the TurboFan
       // result to match the requested for_debugging_.
       result.for_debugging = for_debugging_;
+      if (result.succeeded()) {
+        if (v8_flags.wasm_code_coverage) {
+          native_module_->InstallCoverageData(tier_, func_index_,
+                                              result.coverage_code_ranges);
+        }
+      }
       break;
     }
   }
@@ -174,7 +186,8 @@ void WasmCompilationUnit::CompileWasmFunction(Counters* counters,
 
   DCHECK_LE(native_module->num_imported_functions(), function->func_index);
   DCHECK_LT(function->func_index, native_module->num_functions());
-  WasmCompilationUnit unit(function->func_index, tier, kNotForDebugging);
+  WasmCompilationUnit unit(native_module, function->func_index, tier,
+                           kNotForDebugging);
   CompilationEnv env = CompilationEnv::ForModule(native_module);
   base::FlushDenormalsScope disable_denormals(
       tier == ExecutionTier::kTurbofan &&

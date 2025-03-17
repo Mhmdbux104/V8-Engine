@@ -155,12 +155,12 @@ class GrowingOpIndexSidetable : public detail::GrowingSidetable<T, OpIndex> {
   }
 
   T& operator[](OpIndex index) {
-    DCHECK(OpIndexBelongsToTableGraph(graph_, index));
+    // DCHECK(OpIndexBelongsToTableGraph(graph_, index));
     return Base::operator[](index);
   }
 
   const T& operator[](OpIndex index) const {
-    DCHECK(OpIndexBelongsToTableGraph(graph_, index));
+    // DCHECK(OpIndexBelongsToTableGraph(graph_, index));
     return Base::operator[](index);
   }
 

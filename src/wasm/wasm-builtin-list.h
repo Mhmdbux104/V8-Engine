@@ -143,7 +143,9 @@ namespace v8::internal::wasm {
   V(DeoptimizationEntry_Eager)                                                 \
   V(WasmLiftoffDeoptFinish)                                                    \
   V(WasmPropagateException)                                                    \
-  IF_SHADOW_STACK(V, AdaptShadowStackForDeopt)
+  IF_SHADOW_STACK(V, AdaptShadowStackForDeopt)                                 \
+  V(WasmLiftoffIncBlockCounter)                                                \
+  V(WasmTurbofanIncBlockCounter)
 
 // Other wasm builtins that are not called via the far jump table, but need the
 // {is_wasm} assembler option for proper stack-switching support.
