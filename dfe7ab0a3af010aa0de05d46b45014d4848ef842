@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "721244eb_2c8bb5cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-17T11:53:30Z",
+      "side": 1,
+      "message": "Facepalm. I had forgotten that I removed those other opcodes!",
+      "parentUuid": "ccfede69_678be6ea",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "dfe7ab0a3af010aa0de05d46b45014d4848ef842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f32afd39_7cdd8bce",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-17T11:23:44Z",
       "side": 1,
       "message": "This is 8 because it\u0027s used for `S32X4` * 2 inputs?",
+      "range": {
+        "startLine": 867,
+        "startChar": 18,
+        "endLine": 867,
+        "endChar": 19
+      },
+      "revId": "dfe7ab0a3af010aa0de05d46b45014d4848ef842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b525ad72_a9f75d59",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-17T11:53:30Z",
+      "side": 1,
+      "message": "Yes... I\u0027ve added a DCHECK that we are indeed still S32x4 😐",
+      "parentUuid": "f32afd39_7cdd8bce",
       "range": {
         "startLine": 867,
         "startChar": 18,
