@@ -16,6 +16,105 @@
       "message": "PTAL! :)",
       "revId": "4136296df1d3cacabde502252904a2c48d9af927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09613b5b_969a84af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-17T12:47:17Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "4136296df1d3cacabde502252904a2c48d9af927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44ac898_2416f822",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-17T12:47:17Z",
+      "side": 1,
+      "message": "Is this because `JSAnyIsNotPrimitive` can be constant folded?",
+      "range": {
+        "startLine": 276,
+        "startChar": 16,
+        "endLine": 276,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f965803_2652f2ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 275,
+                "endChar": 0
+              },
+              "replacement": "    // Check if the type of the result is not an object in the ECMA sense.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4136296df1d3cacabde502252904a2c48d9af927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082800e9_160959a1",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-17T12:47:17Z",
+      "side": 1,
+      "message": "In Maglev this block is deferred, what happens in TS?",
+      "range": {
+        "startLine": 282,
+        "startChar": 11,
+        "endLine": 282,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b717e6b6_0bbe9689",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+              "range": {
+                "startLine": 281,
+                "startChar": 0,
+                "endLine": 283,
+                "endChar": 0
+              },
+              "replacement": "    BIND(do_throw);\n    if (do_throw.is_bound()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4136296df1d3cacabde502252904a2c48d9af927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
