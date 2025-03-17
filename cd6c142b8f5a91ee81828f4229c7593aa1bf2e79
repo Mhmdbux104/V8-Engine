@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77891bac_89da55dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-17T23:52:28Z",
+      "side": 1,
+      "message": "This CL can handle long one-byte strings with sse intrinsics. I still need to work on handleing two-byte strings. We can review this in our meeting tomorrow, I just sent it so you can take a look beforehand.\nHonestly, because of lots of shifting, comaprisons, and and/or operations, I am not sure if we can call it optimize version of fallback. Let\u0027s discuss it tomorrow.",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
