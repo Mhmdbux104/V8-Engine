@@ -370,11 +370,65 @@ class WasmMemoryObject
 
   // Assign a new (grown) buffer to this memory, also updating the shortcut
   // fields of all instances that use this memory.
-  void SetNewBuffer(Tagged<JSArrayBuffer> new_buffer);
+  void SetNewBuffer(Isolate* isolate, Tagged<JSArrayBuffer> new_buffer);
+
+  // Updates all WebAssembly instances that use this Memory as a memory, after
+  // growing or refreshing the memory.
+  void UpdateInstances(Isolate* isolate);
+  void UpdateInstances(Isolate* isolate,
+                       const DisallowGarbageCollection& can_rely_on_no_gc);
+
+  // Fix up a resizable ArrayBuffer that exposes Wasm memory.
+  //
+  // Usually, an ArrayBuffer is setup from metadata on its BackingStore.
+  // However, ABs that are actually WebAssembly memories may have metadata that
+  // diverge from their BackingStore's.
+  //
+  // SABs' is_resizable_by_js may be true even when the BackingStore's
+  // equivalent field is false. This happens when there are both growable and
+  // non-growable SABs pointing to the same shared WebAssembly memory.
+  //
+  // AB and SABs' max_byte_length is the requested max passed to the
+  // WebAssembly.Memory constructor, while the BackingStore's max is an
+  // engine-determined heuristic that may be smaller.
+  //
+  // Both divergences are impossible for JS-created buffers.
+  void FixUpResizableArrayBuffer(
+      Tagged<JSArrayBuffer> new_buffer,
+      const DisallowGarbageCollection& can_rely_on_no_gc);
+
+  // Detaches the existing buffer, makes a new buffer backed by
+  // new_backing_store, and update all the links.
+  static DirectHandle<JSArrayBuffer> RefreshBuffer(
+      Isolate* isolate, DirectHandle<WasmMemoryObject> memory,
+      std::shared_ptr<BackingStore> new_backing_store);
+
+  // Makes a new SharedArrayBuffer backed by the same backing store.
+  static DirectHandle<JSArrayBuffer> RefreshSharedBuffer(
+      Isolate* isolate, DirectHandle<WasmMemoryObject> memory,
+      ResizableFlag resizable_by_js);
 
   V8_EXPORT_PRIVATE static int32_t Grow(Isolate*,
                                         DirectHandle<WasmMemoryObject>,
                                         uint32_t pages);
+
+  // Makes the ArrayBuffer fixed-length. Assumes the current ArrayBuffer is
+  // resizable. Detaches the existing buffer if it is not shared.
+  static DirectHandle<JSArrayBuffer> ToFixedLengthBuffer(
+      Isolate* isolate, DirectHandle<WasmMemoryObject> memory);
+
+  // Makes the ArrayBuffer resizable by JS. Assumes the current ArrayBuffer is
+  // fixed-length. Detaches the existing buffer if it is not shared.
+  static DirectHandle<JSArrayBuffer> ToResizableBuffer(
+      Isolate* isolate, DirectHandle<WasmMemoryObject> memory);
+
+  // Checks if this memory can be grown to the (absolute) new_byte_length. If
+  // so, returns the delta pages.
+  //
+  // Used when a memory exposes a resizable ArrayBuffer, and user JS code
+  // resizes the memory via that ArrayBuffer.
+  static std::optional<uint32_t> CanGrowToByteLength(size_t old_byte_length,
+                                                     size_t new_byte_length);
 
   static constexpr int kNoMaximum = -1;
 
