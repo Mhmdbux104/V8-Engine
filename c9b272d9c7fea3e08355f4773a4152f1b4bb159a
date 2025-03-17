@@ -16,6 +16,105 @@
       "message": "PTAL, 2 maglev fixes on top of the reland base.",
       "revId": "c9b272d9c7fea3e08355f4773a4152f1b4bb159a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98620006_316227e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-17T12:43:34Z",
+      "side": 1,
+      "message": "The diff 1- \u003e 5 LGTM!",
+      "revId": "c9b272d9c7fea3e08355f4773a4152f1b4bb159a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f10b9bf0_229263f5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2955,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-17T12:43:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this always succeed?\nMaybe:\n```\nDCHECK(object_input().node()-\u003eIs\u003cInlinedAllocation\u003e()\nauto inlined \u003d object_input().node()-\u003eCast\u003cInlinedAllocation\u003e);\n```",
+      "range": {
+        "startLine": 2955,
+        "startChar": 10,
+        "endLine": 2955,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eca1b308_0e854161",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 2955,
+                "startChar": 0,
+                "endLine": 2963,
+                "endChar": 0
+              },
+              "replacement": "      DCHECK(object_input().node()-\u003eIs\u003cInlinedAllocation\u003e());\n      if (object_input().node()-\u003eCast\u003cInlinedAllocation\u003e()-\u003eallocation_block()-\u003eallocation_type() \u003d\u003d\n          AllocationType::kYoung) {\n        __ StoreTaggedFieldNoWriteBarrier(object, HeapObject::kMapOffset,\n                                          value);\n        __ AssertElidedWriteBarrier(object, value, register_snapshot());\n        break;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9b272d9c7fea3e08355f4773a4152f1b4bb159a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d504af_0d37f7e7",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 8577,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-17T12:43:34Z",
+      "side": 1,
+      "message": "Nit: You could just say `kInlinedAllocation`, initializing is obvious I guess...",
+      "range": {
+        "startLine": 8577,
+        "startChar": 4,
+        "endLine": 8577,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e22e7b98_8e51ec49",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 8577,
+                "startChar": 0,
+                "endLine": 8578,
+                "endChar": 0
+              },
+              "replacement": "    kInlinedAllocation,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9b272d9c7fea3e08355f4773a4152f1b4bb159a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
