@@ -16,6 +16,23 @@
       "message": "Test is fixed in patch 8.",
       "revId": "530884c02a0a91b8c28edeb9e61fa4c10a4855c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3e3aa9_94ddce34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2025-03-17T16:12:37Z",
+      "side": 1,
+      "message": "This looks good, although I am unsure what the goal here is? I think I\u0027ll see in the follow up CL? :)",
+      "revId": "530884c02a0a91b8c28edeb9e61fa4c10a4855c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
