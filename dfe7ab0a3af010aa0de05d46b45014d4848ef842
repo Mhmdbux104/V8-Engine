@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccfede69_678be6ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-17T11:23:44Z",
+      "side": 1,
+      "message": "Where / how is this happening? Isn\u0027t the `Shuffle4Helper` only used for `kArm64S32x4Shuffle`?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "dfe7ab0a3af010aa0de05d46b45014d4848ef842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32afd39_7cdd8bce",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-17T11:23:44Z",
+      "side": 1,
+      "message": "This is 8 because it\u0027s used for `S32X4` * 2 inputs?",
+      "range": {
+        "startLine": 867,
+        "startChar": 18,
+        "endLine": 867,
+        "endChar": 19
+      },
+      "revId": "dfe7ab0a3af010aa0de05d46b45014d4848ef842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
