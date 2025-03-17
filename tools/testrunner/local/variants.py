@@ -101,6 +101,7 @@ ALL_VARIANT_FLAGS = {
     "stress_js_bg_compile_wasm_code_gc": [[
         "--stress-background-compile", "--stress-wasm-code-gc"
     ]],
+    "stress_turbofan": [["--optimize-maglev-optimizes-to-turbofan"]],
     "stress_wasm_stack_switching": [["--stress-wasm-stack-switching"]],
     "stress_incremental_marking": [["--stress-incremental-marking"]],
     "stress_snapshot": [["--stress-snapshot"]],
