@@ -68,6 +68,24 @@
       "parentUuid": "58d5053c_143f1bec",
       "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c26b9f1_0b026b25",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-17T09:18:54Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, thank you! I tried to keep tracking the ISX swap state through deserialization and serialization, which could help us to workaround the hash check.\n\nThere is another question from my side: We may get wrong builtin `instruction size, metadata size and etc.` if we just swap the `builtin_id` field for these code object.\n\nThe reason is that the fields like `instruction_size` are stored inside `Code` [object](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/code-inl.h;l\u003d90) and deserialized from snapshot, , but the `InstructionStart` field is initialized on startup from the embedded blob with the builtin id, please see [this](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/code-inl.h;l\u003d234).\n\nTherefore, I think we may have to swap the entire code object for a builtin with its isx object in the `builtin_table`. Then we might need to swap their builtin_id back, otherwise there will be a mismatch between `Builtin::kxxx` and `builtin_table[Builtin::kxxx].builtin_id()`.  This requires us to hook the lookup in `embedded_data.InstructionStartOf`.\n\nDoes this design make sense? Any suggestions is very appreciated!",
+      "parentUuid": "cfd1138c_cdfc9153",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
