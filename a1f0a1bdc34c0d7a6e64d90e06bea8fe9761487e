@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b888f3_df636bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-17T15:56:43Z",
+      "side": 1,
+      "message": "Hi Michael, first pass, PTAL! Some notes and questions:\n\n 1. I couldn\u0027t seem to hold GC right in the test I added, so I\u0027m not testing the lifetime of the cpp pointer -- any suggestions, or maybe not needed? I added a test on the blink side to verify GC is working: https://chromium-review.googlesource.com/c/chromium/src/+/6350413/1/third_party/blink/renderer/core/scheduler/script_wrappable_task_state_test.cc\n \n 2. I named this before seeing your comment on the bug; feel free to suggest a better name.\n\n 3. I had \"v8-heap-external.h\" included from v8.h, but that causes the node-ci build to fail, I think because they have a hardcoded list of include files to copy in https://github.com/nodejs/node/blame/main/tools/install.py#L206. If v8.h should be updated, I guess we should change the node-ci node fork in a follow-up? Although since this is new/experimental, maybe hold off?\n\n 4. Should I mark this as experimental somehow?\n\n\nAlso, it\u0027s worth mentioning that the main alternative to doing this to fix crbug.com/376599402 is to switch back to per-Context CPED (changed in crbug.com/40234574). I\u0027d rather not do that, but we\u0027re also trying to sort out the best way handle some unanticipated same-site cross-origin issues with this per-Isolate CPED when the context changes in the same task due to events (crbug.com/399478940). We\u0027ve worked around that for now, but we\u0027re evaluating this for other CPED clients (soft navs / AsyncContext). BUT, I think HeapExternal would have helped with the original performance issues (the reason for moving to Isolate), so IMO this is beneficial either way (e.g. it speeds up reads/writes in local profiles, which would be true either way).",
+      "revId": "a1f0a1bdc34c0d7a6e64d90e06bea8fe9761487e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
