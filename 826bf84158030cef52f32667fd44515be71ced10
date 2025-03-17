@@ -16,6 +16,24 @@
       "message": "# Add ability to define sharedness in `wasm_limits_t`\n\nThis CL adds the `bool shared` field to the `wasm_limits_t` type, so\nthat users of the c-api can define shared memories. A related PR is the one that applies the same changes to `wasm.h` and `wasm.hh` to the official wasm-c-api repository: https://github.com/WebAssembly/wasm-c-api/pull/195.\n\nIt also adds an `inner_is_shared` field to the torque type representing Wasm memory objects;\nthis is because, as far as I can tell, there\u0027s no way to retrieve the\nsharedness of the memory in the `WasmMemory::type() const -\u003e own\u003cMemoryType\u003e`\nfunction in `c-api.cc`. \n\nThis PR overlooks two aspects: shared tables and tests, for which I need a bit\nof guidance.",
       "revId": "826bf84158030cef52f32667fd44515be71ced10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02859762_646f0b6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-17T10:41:58Z",
+      "side": 1,
+      "message": "Since the upstream change in the Wasm C API at https://github.com/WebAssembly/wasm-c-api/pull/195 hasn\u0027t landed yet, should we wait to land this here until it has been reviewed/approved there?",
+      "parentUuid": "e5d07111_a47d6a0f",
+      "revId": "826bf84158030cef52f32667fd44515be71ced10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
