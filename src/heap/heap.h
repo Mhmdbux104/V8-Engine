@@ -1263,9 +1263,6 @@ class Heap final {
 
   base::Mutex* heap_expansion_mutex() { return &heap_expansion_mutex_; }
 
-  // Returns the amount of memory currently held alive by the pool.
-  size_t CommittedMemoryOfPool();
-
   // Returns the amount of memory currently committed for the heap.
   size_t CommittedMemory();
 
@@ -1647,6 +1644,8 @@ class Heap final {
     DCHECK_IMPLIES(new_space(), !v8_flags.sticky_mark_bits);
     return new_space() || v8_flags.sticky_mark_bits;
   }
+
+  std::shared_ptr<v8::TaskRunner> task_runner() const { return task_runner_; }
 
  private:
   class AllocationTrackerForDebugging;
