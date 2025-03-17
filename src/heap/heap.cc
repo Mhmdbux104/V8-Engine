@@ -85,6 +85,7 @@
 #include "src/heap/new-spaces.h"
 #include "src/heap/object-lock.h"
 #include "src/heap/object-stats.h"
+#include "src/heap/page-pool.h"
 #include "src/heap/paged-spaces-inl.h"
 #include "src/heap/parked-scope.h"
 #include "src/heap/pretenuring-handler.h"
@@ -365,7 +366,7 @@ size_t Heap::CommittedOldGenerationMemory() {
 size_t Heap::CommittedMemoryOfPool() {
   if (!HasBeenSetUp()) return 0;
 
-  return memory_allocator()->pool()->CommittedBufferedMemory();
+  return memory_allocator()->GetPooledChunksSize();
 }
 
 size_t Heap::CommittedMemory() {
@@ -662,7 +663,7 @@ void Heap::PrintShortHeapStatistics() {
                (this->Available()) / KB, sweeping_in_progress() ? "*" : "",
                (this->CommittedMemory() + ro_space->CommittedMemory()) / KB);
   PrintIsolate(isolate_, "Pool buffering %zu chunks of committed: %6zu KB\n",
-               memory_allocator()->pool()->NumberOfCommittedChunks(),
+               memory_allocator()->GetPooledChunksCount(),
                CommittedMemoryOfPool() / KB);
   PrintIsolate(isolate_, "External memory reported: %6" PRId64 " KB\n",
                external_memory() / KB);
@@ -1143,7 +1144,7 @@ void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
     }
     // Discard memory if the GC was requested to reduce memory.
     if (ShouldReduceMemory()) {
-      memory_allocator_->pool()->ReleasePooledChunks();
+      memory_allocator_->ReleasePooledChunksDelayed();
 #if V8_ENABLE_WEBASSEMBLY
       isolate_->stack_pool().ReleaseFinishedStacks();
 #endif
@@ -6229,6 +6230,15 @@ void Heap::TearDown() {
   }
 
   read_only_space_ = nullptr;
+
+  auto runner = isolate()->isolate_group()->GetSomeOtherTaskRunner(isolate());
+
+  if (runner) {
+    memory_allocator()->pool()->ReleaseDelayed(isolate(),
+                                               std::move(runner.value()));
+  } else {
+    memory_allocator()->pool()->ReleaseImmediately(isolate());
+  }
 
   memory_allocator()->TearDown();
 
