@@ -266,19 +266,27 @@ class MaglevEarlyLoweringReducer : public Next {
     // The result of a derived construct should be an object (in the ECMA
     // sense).
     Label<> do_throw(this);
+    Label<> end(this);
 
     // If the result is a smi, it is *not* an object in the ECMA sense.
     GOTO_IF(__ IsSmi(construct_result), do_throw);
 
     // Check if the type of the result is not an object done the ECMA sense.
-    IF_NOT (JSAnyIsNotPrimitive(V<HeapObject>::Cast(construct_result))) {
-      GOTO(do_throw);
+    GOTO_IF_NOT(JSAnyIsNotPrimitive(V<HeapObject>::Cast(construct_result)),
+                do_throw);
+
+    // Else, everything is fine.
+    GOTO(end);
+
+    if (do_throw.has_incoming_jump()) {
       BIND(do_throw);
       __ CallRuntime_ThrowConstructorReturnedNonObject(
           isolate_, frame_state, native_context, lazy_deopt_on_throw);
       // ThrowConstructorReturnedNonObject should not return.
       __ Unreachable();
     }
+
+    BIND(end);
   }
 
   V<Smi> UpdateJSArrayLength(V<Word32> length_raw, V<JSArray> object,

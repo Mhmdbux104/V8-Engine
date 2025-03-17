@@ -1,0 +1,26 @@
+// Copyright 2025 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+//
+// Flags: --allow-natives-syntax --turbolev
+
+function bar() {
+  return bar;
+}
+class C extends bar {
+  constructor(x) {
+    return x;
+  }
+}
+
+function foo() {
+  try { new C(-8); } catch (e) { }
+}
+
+%PrepareFunctionForOptimization(bar);
+%PrepareFunctionForOptimization(C);
+%PrepareFunctionForOptimization(foo);
+foo();
+
+%OptimizeFunctionOnNextCall(foo);
+foo();
