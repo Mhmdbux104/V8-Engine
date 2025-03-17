@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "082ae901_10dd4387",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-03-17T18:51:13Z",
+      "side": 1,
+      "message": "Yes, I think it\u0027s reasonable to go ahead and remove the newlines, now that the String16 change is separate. I didn\u0027t mean to block this CL, just to call out a potential risk.",
+      "parentUuid": "5cdd481b_16a75e0f",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "f4a893467df8bd24f97df2f6bb755a8b4abc9328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1f4e3c9a_859e95f5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
