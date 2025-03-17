@@ -34,6 +34,47 @@
       "parentUuid": "e5d07111_a47d6a0f",
       "revId": "826bf84158030cef52f32667fd44515be71ced10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d05bfb_b7ec2ccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-17T11:07:22Z",
+      "side": 1,
+      "message": "Yeah, this should definitely wait until upstream has accepted it.\n\nRe tests: see `test/wasm-api-tests/` for existing examples. It probably makes sense to create a new test in that directory. The upstream tests, once they exist, should also get copied into `third_party/wasm-api/example/`.\n\nShared tables don\u0027t exist yet in general. You should probably ensure in the code that nobody uses `shared\u003dtrue` in limits for a table.",
+      "parentUuid": "02859762_646f0b6e",
+      "revId": "826bf84158030cef52f32667fd44515be71ced10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ed4b7c_f7e0c3fd",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-17T11:07:22Z",
+      "side": 1,
+      "message": "This can be `memory-\u003earray_buffer()-\u003eis_shared()`, then you don\u0027t need the Torque change.",
+      "range": {
+        "startLine": 2306,
+        "startChar": 16,
+        "endLine": 2306,
+        "endChar": 35
+      },
+      "revId": "826bf84158030cef52f32667fd44515be71ced10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
