@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e686b3_de7e7cbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-17T13:11:27Z",
+      "side": 1,
+      "message": "thanks.\n+ dinfuehr and nico to stamp the reland. compiler/* and heap/* are unchanged",
+      "revId": "4f276d1483d88a7092cf218bb0988c7bc7d61ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
