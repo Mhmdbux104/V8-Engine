@@ -33,6 +33,23 @@
       "message": "Lu, Ji, guys could you take a look? Thank you",
       "revId": "dee7ae97f0c7ca9835003ee21ef845f365d08eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfe84a5_e7de95c2",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-17T05:38:40Z",
+      "side": 1,
+      "message": "Please fix kRiscvCmp to kRiscvCmp32 or delete the args \"opcode\" of VisitFullWord32Compare",
+      "revId": "dee7ae97f0c7ca9835003ee21ef845f365d08eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
