@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aad56db_c27c4b24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-17T12:32:17Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "ff38bd60861c39eb5b35f8c765c8f55b6ec7b8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e227f57b_3d0c50cb",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/verify_db/expected_code_1.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-17T12:32:17Z",
+      "side": 1,
+      "message": "This does nothing which is WAI, as the online validator detects inserting the super() call to be wrong in a method.",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "ff38bd60861c39eb5b35f8c765c8f55b6ec7b8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
