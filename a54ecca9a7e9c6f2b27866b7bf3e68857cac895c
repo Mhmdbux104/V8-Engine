@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "add7eda4_bb511773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-17T16:15:05Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis could have been a one-liner addition, but then I realized that doing so would make the code more complicated for no good reason, so now it\u0027s `+11 -22` lines by merging the two loops 😊",
+      "revId": "a54ecca9a7e9c6f2b27866b7bf3e68857cac895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
