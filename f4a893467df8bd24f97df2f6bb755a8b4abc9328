@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5cdd481b_16a75e0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1596737
+      },
+      "writtenOn": "2025-03-17T14:47:23Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! I\u0027ve split the CL. Agreed that some tool somewhere that (incorrectly) relies on newlines being present in the generated snapshot can break, but I think this change is worth testing out because it enables further optimization as I have described in the updated commit message. Perhaps we can test the waters with this change, and if something does break, we can revert it and reland it after fixing whatever breaks? LMK your thoughts!",
+      "parentUuid": "410d3e2e_61f5a002",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "f4a893467df8bd24f97df2f6bb755a8b4abc9328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1f4e3c9a_859e95f5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -95,6 +119,30 @@
       "writtenOn": "2025-03-13T16:24:29Z",
       "side": 1,
       "message": "Are we sure this is equivalent? Since it needs to do the conversion from char to u16 per character.\n\nAll the other constructors use the basic_string ctor as you suggest here so I\u0027m wondering if this was left here on purpose.",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 46
+      },
+      "revId": "f4a893467df8bd24f97df2f6bb755a8b4abc9328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3067b25_7ab19b42",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1596737
+      },
+      "writtenOn": "2025-03-17T14:47:23Z",
+      "side": 1,
+      "message": "Yes, this constructor uses [`std::char_traits\u003c\u003e::assign`](https://en.cppreference.com/w/cpp/string/char_traits/assign) to do the conversion, and the conversion fails for types that are not assignable to the char type. I have linked to a sample code in the other, split, CL - https://chromium-review.googlesource.com/c/v8/v8/+/6360854. I\u0027m not sure why this wasn\u0027t used before. The properties of iterators have been overhauled in recent C++ versions. Perhaps this code predates that.",
+      "parentUuid": "64917309_0a1d01da",
       "range": {
         "startLine": 62,
         "startChar": 5,
