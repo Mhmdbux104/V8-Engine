@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0de6a77_b3666aef",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6177,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-17T08:19:19Z",
+      "side": 1,
+      "message": "Nit: Use the node bitfields for this?",
+      "range": {
+        "startLine": 6177,
+        "startChar": 0,
+        "endLine": 6177,
+        "endChar": 53
+      },
+      "revId": "ac8167f7dcdbcdfc6528886954f16ce81d7e1db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
