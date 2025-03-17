@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00396316_c07e2d31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-17T15:33:14Z",
+      "side": 1,
+      "message": "PTAL,\nsorry, you already reviewed this before. But the other CL got reverted so I am splitting it off.",
+      "revId": "c92f5f223ab70c7211ae0da90290b5fb19260580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
