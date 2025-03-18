@@ -22,6 +22,30 @@
       },
       "revId": "0a7afa8ee8f3bd4bbe3b7f8cd96b3a1ef1c2d3d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a91a39e_5bc1d7c2",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-03-18T16:50:31Z",
+      "side": 1,
+      "message": "I think both are fine.",
+      "parentUuid": "ab3c7095_e1f9f02a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "0a7afa8ee8f3bd4bbe3b7f8cd96b3a1ef1c2d3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

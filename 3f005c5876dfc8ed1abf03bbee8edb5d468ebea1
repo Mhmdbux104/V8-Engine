@@ -16,6 +16,23 @@
       "message": "ptal.\n\nConsider this a proposal. I think it makes sense to enable the plugin in V8 if we can, but we should decide if this is something we actually want to do.",
       "revId": "3f005c5876dfc8ed1abf03bbee8edb5d468ebea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf591fb5_04b031d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-03-18T16:50:31Z",
+      "side": 1,
+      "message": "lgtm. Isn\u0027t there logic in the plugin that must also be updated (e.g. treating the blink namespace differently, etc?)",
+      "revId": "3f005c5876dfc8ed1abf03bbee8edb5d468ebea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
