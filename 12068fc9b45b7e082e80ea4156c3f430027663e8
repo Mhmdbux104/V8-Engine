@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6be652b_a4c6265f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "Looks already really solid.",
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e8453f_4156d658",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "The methods delegate purely to the pool, can they move there?",
+      "range": {
+        "startLine": 214,
+        "startChar": 27,
+        "endLine": 214,
+        "endChar": 47
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667f3a35_7acd7d8c",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 20,
+        "startChar": 29,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbdf667f_f72f0de8",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "No need for explicit",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e8fc85_bebcd32a",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "High level q: Was this necessary for JS2? I would have thought we can eagerly free pages in the memory reducing GC as the memory reducing GC is already delayed itself.",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80cb7d98_cf747bc0",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c8b3f6_081c2750",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "This expands the vector. Wouldn\u0027t it be more efficient (and also a little simpler?) to just have the shared pool as `vector\u003cpair\u003cvector, id\u003e\u003e`? All the pages have the same timestamp and can be moved around in one go.",
+      "range": {
+        "startLine": 51,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1aba344_d1a2b059",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "nit: Let\u0027s use a constexpr TimeDelta that is converted to seconds in `PostDelayedTask()`",
+      "range": {
+        "startLine": 59,
+        "startChar": 21,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d62655_8da89b95",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "How about aligning this constant with the memory reducer (8sec)?",
+      "range": {
+        "startLine": 59,
+        "startChar": 57,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d449ed9a_13d1a857",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "This seems really brittle. I understand that you need the group lock and basically want to schedule on _any_ Isolate that is still alive. In Chrome we should also pick the first one (if possible) as the main isolate is more likely to be not throttled and fully working.\n\nHow about adding the following to `IsolateGroup`\n```\ntemplate \u003ctypename CreateTaskCallback\u003e\nvoid ScheduleTaskOnAnyIsolateIfPossible(CreateTaskCallback create_task) {\n  // All the mutex and finding logic that\u0027s in here.\n  create_task(target_isolate);\n}\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 5
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89bb24f_9ae6804a",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "`Add` and `Acquire` don\u0027t match up nicely. I\u0027d `Allocate`/`Free` or use some other pair that is relatively well known.",
+      "range": {
+        "startLine": 185,
+        "startChar": 15,
+        "endLine": 185,
+        "endChar": 18
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf03245_f5a217a2",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "Lets add a comment that we just steal a page from the first local pool that was registered for now.",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 6
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4d68d8_19358900",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "Lets add {}",
+      "range": {
+        "startLine": 208,
+        "startChar": 29,
+        "endLine": 208,
+        "endChar": 31
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7884ee2_891aa2d8",
+        "filename": "src/heap/page-pool.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "for some limited time.",
+      "range": {
+        "startLine": 37,
+        "startChar": 36,
+        "endLine": 37,
+        "endChar": 37
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060b65d3_550324b8",
+        "filename": "src/heap/page-pool.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "I\u0027d add a comment here that the shared pool basically consists of pairs of pages and an id where the id represents something like a logical time. ReleaseUpTo() then releases all pages where the \"time\" has passed.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa010c89_906ddb53",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "At this point the constraints are allocator/pool constraints. Should we move that down a layer?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "12068fc9b45b7e082e80ea4156c3f430027663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "message": "Initially I tried to only track the \"first task runner\" and/or \"first isolate\". But it seems more flexible to just track the isolates in the group and then use `isolate-\u003etask_runner()` on it.\n\nAs a follow-up we could make shared heap use this list or switch this hash set to the linked list approach used by the shared heap.",
       "revId": "6ec1067152f2db8a2560e0285ed89a5158051046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86b697c_c4ff0258",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T10:15:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d7be84ac_12102788",
+      "revId": "6ec1067152f2db8a2560e0285ed89a5158051046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
