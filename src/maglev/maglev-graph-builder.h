@@ -2016,6 +2016,7 @@ class MaglevGraphBuilder {
   V(ArrayForEach)                              \
   V(ArrayIsArray)                              \
   V(ArrayIteratorPrototypeNext)                \
+  V(ArrayMap)                                  \
   V(ArrayPrototypeEntries)                     \
   V(ArrayPrototypeKeys)                        \
   V(ArrayPrototypeValues)                      \
@@ -2057,6 +2058,20 @@ class MaglevGraphBuilder {
                                     CallArguments& args);
   MAGLEV_REDUCED_BUILTIN(DEFINE_BUILTIN_REDUCER)
 #undef DEFINE_BUILTIN_REDUCER
+
+  using GetDeoptScopeCallback = std::function<DeoptFrameScope(
+      compiler::JSFunctionRef, ValueNode*, ValueNode*, ValueNode*, ValueNode*,
+      ValueNode*, ValueNode*)>;
+
+  MaybeReduceResult TryReduceArrayIteratingBuiltin(
+      compiler::JSFunctionRef target, CallArguments& args,
+      GetDeoptScopeCallback get_eager_deopt_scope,
+      GetDeoptScopeCallback get_lazy_deopt_scope,
+      const std::optional<std::function<ReduceResult(ValueNode*)>>&
+          initial_callback = {},
+      const std::optional<
+          std::function<ValueNode*(ValueNode*, ValueNode*, ValueNode*)>>&
+          process_element_callback = {});
 
   MaybeReduceResult TryReduceGetProto(ValueNode* node);
 
