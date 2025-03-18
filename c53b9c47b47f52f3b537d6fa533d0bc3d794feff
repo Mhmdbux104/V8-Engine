@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a2ba15_0143b579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-03-18T16:59:19Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nThis seems to be a bug in gcc \u003c 13? Still interesting that this fix is enough. I would have assumed that the `Is` in line 46 and `CastTraits\u003cT\u003e::AllowFrom()` would also need to be marked as `constexpr` if gcc is complaining (which it shouldn\u0027t in the first place).",
+      "revId": "c53b9c47b47f52f3b537d6fa533d0bc3d794feff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
