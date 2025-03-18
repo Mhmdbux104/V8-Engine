@@ -55,9 +55,11 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
       artifacts->read_only_heap()->DeserializeIntoIsolate(
           isolate, read_only_snapshot_data, can_rehash);
       artifacts->set_initial_next_unique_sfi_id(isolate->next_unique_sfi_id());
+      artifacts->set_isx_swapped(isolate->readonly_isx_swapped());
       read_only_heap_created = true;
     } else {
       isolate->SetUpFromReadOnlyArtifacts(artifacts);
+      isolate->set_readonly_isx_swapped(artifacts->isx_swapped());
 #ifdef V8_COMPRESS_POINTERS
       isolate->external_pointer_table().SetUpFromReadOnlyArtifacts(
           isolate->heap()->read_only_external_pointer_space(), artifacts);
