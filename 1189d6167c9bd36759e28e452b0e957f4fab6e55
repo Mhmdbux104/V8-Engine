@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0ae0e2_cd59fb13",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/db/e2e/input1.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T16:16:06Z",
+      "side": 1,
+      "message": "Debatable. Many things that below would be skipped as a single occurence, would be used if in a logical expression, which is not just binary, which is skipped in DB.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "222fca19_336e7deb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/clusterfuzz/js_fuzzer/test_data/db/e2e/input1.js",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tools/clusterfuzz/js_fuzzer/test_data/db/e2e/input1.js",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "v1 \u0026\u0026 v2();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1189d6167c9bd36759e28e452b0e957f4fab6e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56362ce0_43e95b69",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/db/e2e/input1.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T16:16:06Z",
+      "side": 1,
+      "message": "Debatable. Many things that below would be skipped as a single occurence, would be used if in sequence.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "980b2fd9_a7428ab7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/clusterfuzz/js_fuzzer/test_data/db/e2e/input1.js",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tools/clusterfuzz/js_fuzzer/test_data/db/e2e/input1.js",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1189d6167c9bd36759e28e452b0e957f4fab6e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3605c27a_ae576ffc",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/db/e2e/input1.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T16:16:06Z",
+      "side": 1,
+      "message": "Rather debatable. Many other usages of this would not be included...",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "1189d6167c9bd36759e28e452b0e957f4fab6e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d546bebc_c5a49ebe",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/db/e2e/input1.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T16:16:06Z",
+      "side": 1,
+      "message": "Debatable. The extraction explicitly skips obj[5], see below. But an update expression again is ok.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 9
+      },
+      "revId": "1189d6167c9bd36759e28e452b0e957f4fab6e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
