@@ -16,6 +16,24 @@
       "message": "We should keep the `FastFlagGetter` for the fast path here (otherwise this would slow down significantly).",
       "revId": "73500d95b9e153ec32b21ab5497e49f897d507fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4667ca23_dd2eafd3",
+        "filename": "src/builtins/regexp-match.tq",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-03-18T13:58:02Z",
+      "side": 1,
+      "message": "Jakob, wow thanks a lot:) I missed that point! Let\u0027s keep the optimal way! PTAL",
+      "parentUuid": "c2d05961_61a8cf63",
+      "revId": "73500d95b9e153ec32b21ab5497e49f897d507fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
