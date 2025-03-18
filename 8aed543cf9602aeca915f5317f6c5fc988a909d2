@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2524c8c5_46948490",
+        "filename": "src/strings/unicode-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-03-18T20:44:29Z",
+      "side": 1,
+      "message": "You should explain why this can\u0027t go wrong (like you did offline).\nPerhaps something like:\nDCHECK(read_index !\u003d 0);  // There must be a previous character (the lead surrogate).",
+      "range": {
+        "startLine": 252,
+        "startChar": 8,
+        "endLine": 252,
+        "endChar": 19
+      },
+      "revId": "8aed543cf9602aeca915f5317f6c5fc988a909d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a3736e_bbe99b84",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8819,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-03-18T20:44:29Z",
+      "side": 1,
+      "message": "This test should be done again without the flag, and should give the same result.",
+      "range": {
+        "startLine": 8819,
+        "startChar": 30,
+        "endLine": 8819,
+        "endChar": 36
+      },
+      "revId": "8aed543cf9602aeca915f5317f6c5fc988a909d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
