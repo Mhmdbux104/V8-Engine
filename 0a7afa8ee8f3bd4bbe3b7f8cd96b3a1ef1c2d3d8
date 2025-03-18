@@ -94,6 +94,30 @@
       },
       "revId": "0a7afa8ee8f3bd4bbe3b7f8cd96b3a1ef1c2d3d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d1078a_f48350c6",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-18T18:25:47Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "6ee137fe_f7e5f8ba",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "0a7afa8ee8f3bd4bbe3b7f8cd96b3a1ef1c2d3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
