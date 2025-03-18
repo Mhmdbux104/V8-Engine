@@ -3162,17 +3162,20 @@ FastJsonStringifierResult FastJsonStringifier<Char>::AppendStringCheckedScalar(
 template <typename Char>
 template <typename SrcChar>
   requires(sizeof(SrcChar) == sizeof(uint8_t))
-V8_CLANG_NO_SANITIZE("alignment")
+//V8_CLANG_NO_SANITIZE("alignment")
 FastJsonStringifierResult FastJsonStringifier<Char>::AppendStringCheckedSWAR(
     const SrcChar* chars, size_t length, size_t start,
     size_t uncopied_src_index, const DisallowGarbageCollection& no_gc) {
   using PackedT = uint32_t;
   static constexpr size_t stride = sizeof(PackedT);
   size_t i = start;
+  bool needs_escape = false;
   for (; i + (stride - 1) < length; i += stride) {
     PackedT packed = *reinterpret_cast<const PackedT*>(chars + i);
-    if (V8_UNLIKELY(NeedsEscape(packed))) break;
+    needs_escape |= NeedsEscape(packed);
+    //if (V8_UNLIKELY(NeedsEscape(packed))) break;
   }
+  if (V8_UNLIKELY(needs_escape)) i = start;
   return AppendStringCheckedScalar(chars, length, i, uncopied_src_index, no_gc);
 }
 
@@ -3193,15 +3196,17 @@ FastJsonStringifierResult FastJsonStringifier<Char>::AppendStringCheckedSIMD(
   const auto mask_0x20 = hw::Set(tag, 0x20);
   const auto mask_0x22 = hw::Set(tag, 0x22);
   const auto mask_0x5c = hw::Set(tag, 0x5c);
-
+  auto result = hw::MaskFalse(tag);
   for (; block + (stride - 1) < end; block += stride) {
     const auto input = hw::LoadU(tag, block);
     const auto has_lower_than_0x20 = input < mask_0x20;
     const auto has_0x22 = input == mask_0x22;
     const auto has_0x5c = input == mask_0x5c;
-    const auto result = hw::Or(hw::Or(has_lower_than_0x20, has_0x22), has_0x5c);
+    //const auto result = hw::Or(hw::Or(has_lower_than_0x20, has_0x22), has_0x5c);
+    result = hw::Or(result, hw::Or(hw::Or(has_lower_than_0x20, has_0x22), has_0x5c));
 
     // No character that needs escaping found in block.
+    /*
     if (V8_LIKELY(hw::AllFalse(tag, result))) continue;
 
     size_t index = hw::FindKnownFirstTrue(tag, result);
@@ -3215,12 +3220,17 @@ FastJsonStringifierResult FastJsonStringifier<Char>::AppendStringCheckedSIMD(
     block += index + 1;
     // Subtract stride as it will be added again at the beginning of the loop.
     block -= stride;
+    */
   }
 
   // Handle remaining characters.
-  const size_t start_index = block - chars;
-  return AppendStringCheckedSWAR(chars, length, start_index, uncopied_src_index,
-                                 no_gc);
+  if (V8_LIKELY(hw::AllFalse(tag,result))) {
+    size_t start_index = block - chars;
+    return AppendStringCheckedSWAR(chars, length, start_index, uncopied_src_index,
+                                  no_gc);
+  } else {
+    return AppendStringCheckedSWAR(chars, length, 0, 0, no_gc);
+  }
 }
 
 template <typename Char>
