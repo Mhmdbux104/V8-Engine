@@ -7495,6 +7495,13 @@ bool FunctionTemplate::IsLeafTemplateForApiObject(
   return self->IsLeafTemplateForApiObject(object);
 }
 
+void FunctionTemplate::SealAndPrepareForPromotionToReadOnly() {
+  auto self = Utils::OpenDirectHandle(this);
+  i::Isolate* i_isolate = self->GetIsolateChecked();
+  i::FunctionTemplateInfo::SealAndPrepareForPromotionToReadOnly(i_isolate,
+                                                                self);
+}
+
 Local<External> v8::External::New(Isolate* v8_isolate, void* value) {
   static_assert(sizeof(value) == sizeof(i::Address));
   // Nullptr is not allowed here because serialization/deserialization of
@@ -7511,7 +7518,9 @@ Local<External> v8::External::New(Isolate* v8_isolate, void* value) {
 }
 
 void* External::Value() const {
-  return i::Cast<i::JSExternalObject>(*Utils::OpenDirectHandle(this))->value();
+  i::IsolateForSandbox isolate = i::GetCurrentIsolateForSandbox();
+  return i::Cast<i::JSExternalObject>(*Utils::OpenDirectHandle(this))
+      ->value(isolate);
 }
 
 // anonymous namespace for string creation helper functions
@@ -10449,15 +10458,6 @@ void Isolate::AddCallCompletedCallback(CallCompletedCallback callback) {
 void Isolate::RemoveCallCompletedCallback(CallCompletedCallback callback) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
   i_isolate->RemoveCallCompletedCallback(callback);
-}
-
-void Isolate::AtomicsWaitWakeHandle::Wake() {
-  reinterpret_cast<i::AtomicsWaitWakeHandle*>(this)->Wake();
-}
-
-void Isolate::SetAtomicsWaitCallback(AtomicsWaitCallback callback, void* data) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
-  i_isolate->SetAtomicsWaitCallback(callback, data);
 }
 
 void Isolate::SetPromiseHook(PromiseHook hook) {

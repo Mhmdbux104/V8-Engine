@@ -9,8 +9,6 @@
 #include <iterator>
 #include <memory>
 #include <optional>
-#include <unordered_map>
-#include <unordered_set>
 
 #include "src/base/bits.h"
 #include "src/base/logging.h"
@@ -4843,7 +4841,10 @@ void TraceEvacuation(Isolate* isolate, size_t pages_count,
 class PrecisePagePinningVisitor final : public RootVisitor {
  public:
   explicit PrecisePagePinningVisitor(MarkCompactCollector* collector)
-      : RootVisitor(), collector_(collector) {}
+      : RootVisitor(),
+        collector_(collector),
+        should_pin_in_shared_space_(
+            collector->heap()->isolate()->is_shared_space_isolate()) {}
 
   void VisitRootPointer(Root root, const char* description,
                         FullObjectSlot p) final {
@@ -4869,6 +4870,9 @@ class PrecisePagePinningVisitor final : public RootVisitor {
       // need to be pinned.
       return;
     }
+    if (!should_pin_in_shared_space_ && chunk->InWritableSharedSpace()) {
+      return;
+    }
     if (chunk->InYoungGeneration()) {
       // Young gen pages are not considered evacuation candidates. Pinning is
       // done by marking them as quarantined and promoting the page as is.
@@ -4879,8 +4883,7 @@ class PrecisePagePinningVisitor final : public RootVisitor {
       chunk->SetFlagNonExecutable(MemoryChunk::IS_QUARANTINED);
       return;
     }
-    if (!chunk->IsFlagSet(MemoryChunk::EVACUATION_CANDIDATE) ||
-        chunk->IsFlagSet(MemoryChunk::COMPACTION_WAS_ABORTED)) {
+    if (!chunk->IsFlagSet(MemoryChunk::EVACUATION_CANDIDATE)) {
       return;
     }
     collector_->ReportAbortedEvacuationCandidateDueToFlags(
@@ -4888,6 +4891,7 @@ class PrecisePagePinningVisitor final : public RootVisitor {
   }
 
   MarkCompactCollector* const collector_;
+  const bool should_pin_in_shared_space_;
 };
 
 void MarkCompactCollector::PinPreciseRootsIfNeeded() {
@@ -4969,9 +4973,6 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     const double kFraction = 0.05;
 
     for (PageMetadata* page : old_space_evacuation_pages_) {
-      MemoryChunk* chunk = page->Chunk();
-      if (chunk->IsFlagSet(MemoryChunk::COMPACTION_WAS_ABORTED)) continue;
-
       if (heap_->isolate()->fuzzer_rng()->NextDouble() < kFraction) {
         ReportAbortedEvacuationCandidateDueToFlags(page, page->Chunk());
       }
@@ -5866,10 +5867,11 @@ void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToOOM(
 void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToFlags(
     PageMetadata* page, MemoryChunk* chunk) {
   DCHECK_EQ(page->Chunk(), chunk);
-  DCHECK(!chunk->IsFlagSet(MemoryChunk::COMPACTION_WAS_ABORTED));
+  if (chunk->IsFlagSet(MemoryChunk::COMPACTION_WAS_ABORTED)) {
+    return;
+  }
   chunk->SetFlagSlow(MemoryChunk::COMPACTION_WAS_ABORTED);
-  aborted_evacuation_candidates_due_to_flags_.push_back(
-      std::make_pair(page->area_start(), page));
+  aborted_evacuation_candidates_due_to_flags_.push_back(page);
 }
 
 namespace {
@@ -5919,8 +5921,8 @@ size_t MarkCompactCollector::PostProcessAbortedEvacuationCandidates() {
   for (auto start_and_page : aborted_evacuation_candidates_due_to_oom_) {
     ReRecordPage(heap_, start_and_page.first, start_and_page.second);
   }
-  for (auto start_and_page : aborted_evacuation_candidates_due_to_flags_) {
-    ReRecordPage(heap_, start_and_page.first, start_and_page.second);
+  for (auto page : aborted_evacuation_candidates_due_to_flags_) {
+    ReRecordPage(heap_, page->area_start(), page);
   }
   const size_t aborted_pages =
       aborted_evacuation_candidates_due_to_oom_.size() +

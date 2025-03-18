@@ -5240,6 +5240,7 @@ bool MaglevGraphBuilder::CanElideWriteBarrier(ValueNode* object,
   if (allocation != nullptr && current_allocation_block_ == allocation &&
       allocation->allocation_type() == AllocationType::kYoung &&
       allocation == GetAllocation(value)) {
+    allocation->set_elided_write_barriers_depend_on_type();
     return true;
   }
 
@@ -5425,7 +5426,7 @@ Node* MaglevGraphBuilder::BuildStoreTaggedField(ValueNode* object,
         if (alloc->allocation_block()->allocation_type() ==
             AllocationType::kOld) {
           if (auto value_alloc = value->TryCast<InlinedAllocation>()) {
-            value_alloc->allocation_block()->Pretenure();
+            value_alloc->allocation_block()->TryPretenure();
           }
         }
       }
@@ -6010,9 +6011,17 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
       return AddNewNode<StringLength>({string});
     }
     case compiler::PropertyAccessInfo::kTypedArrayLength: {
-      DCHECK_EQ(receiver, lookup_start_object);
       CHECK(!IsRabGsabTypedArrayElementsKind(access_info.elements_kind()));
-      return BuildLoadTypedArrayLength(receiver, access_info.elements_kind());
+      if (receiver != lookup_start_object) {
+        // We're accessing the TypedArray length via a prototype (a TypedArray
+        // object in the prototype chain, objects below it not having a "length"
+        // property, reading via super.length). That will throw a TypeError.
+        // This should never occur in any realistic code, so we can deopt here
+        // instead of implementing special handling for it.
+        return EmitUnconditionalDeopt(DeoptimizeReason::kWrongMap);
+      }
+      return BuildLoadTypedArrayLength(lookup_start_object,
+                                       access_info.elements_kind());
     }
   }
 }
@@ -8420,6 +8429,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
 #endif
                                                shared, arguments);
 
+  CatchBlockDetails catch_details = GetCurrentTryCatchBlock();
+  catch_details.deopt_frame_distance++;
   MaglevCallSiteInfo* call_site = zone()->New<MaglevCallSiteInfo>(
       MaglevCallerDetails{
           arguments, &generic_call->lazy_deopt_info()->top_frame(),
@@ -8427,7 +8438,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
           /* loop effects */ nullptr,
           ZoneUnorderedMap<KnownNodeAspects::LoadedContextSlotsKey, Node*>(
               zone()),
-          CatchBlockDetails{}, IsInsideLoop(), call_frequency},
+          catch_details, IsInsideLoop(), /* is_eager_inline */ false,
+          call_frequency},
       generic_call, feedback_cell);
   graph()->inlineable_calls().push_back(call_site);
   return generic_call;
@@ -8443,12 +8455,14 @@ ReduceResult MaglevGraphBuilder::BuildEagerInlineCall(
   // Merge catch block state if needed.
   CatchBlockDetails catch_block_details = GetCurrentTryCatchBlock();
   if (catch_block_details.ref &&
-      catch_block_details.state->exception_handler_was_used()) {
-    // Merge the current state into the handler state.
-    catch_block_details.state->MergeThrow(
-        catch_block_details.builder, catch_block_details.unit,
-        *current_interpreter_frame_.known_node_aspects(),
-        current_interpreter_frame_.virtual_objects());
+      catch_block_details.exception_handler_was_used) {
+    if (IsInsideTryBlock()) {
+      // Merge the current state into the handler state.
+      GetCatchBlockFrameState()->MergeThrow(
+          this, compilation_unit_,
+          *current_interpreter_frame_.known_node_aspects(),
+          current_interpreter_frame_.virtual_objects());
+    }
     catch_block_details.deopt_frame_distance++;
   }
 
@@ -8464,7 +8478,7 @@ ReduceResult MaglevGraphBuilder::BuildEagerInlineCall(
       arguments_vector, deopt_frame,
       current_interpreter_frame_.known_node_aspects(), loop_effects_,
       unobserved_context_slot_stores_, catch_block_details, IsInsideLoop(),
-      call_frequency);
+      /* is_eager_inline */ true, call_frequency);
 
   // Create a new graph builder for the inlined function.
   MaglevGraphBuilder inner_graph_builder(local_isolate_, inner_unit, graph_,
@@ -10954,6 +10968,7 @@ MaglevGraphBuilder::TryGetNonEscapingArgumentsObject(ValueNode* value) {
   // we keep track of the arguments object changes so far.
   if (alloc->IsEscaping()) return {};
   VirtualObject* object = alloc->object();
+  if (!object->has_static_map()) return {};
   // TODO(victorgomes): Support simple JSArray forwarding.
   compiler::MapRef map = object->map();
   // It is a rest parameter, if it is an array with ArgumentsElements node as
@@ -12985,7 +13000,7 @@ InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocationForHeapNumber(
       ExtendOrReallocateCurrentAllocationBlock(allocation_type, vobject);
   AddNonEscapingUses(allocation, 2);
   BuildStoreMap(allocation, broker()->heap_number_map(),
-                StoreMap::initializing_kind(allocation_type));
+                StoreMap::Kind::kInlinedAllocation);
   AddNewNode<StoreFloat64>({allocation, GetFloat64Constant(vobject->number())},
                            static_cast<int>(offsetof(HeapNumber, value_)));
   return allocation;
@@ -13000,7 +13015,7 @@ MaglevGraphBuilder::BuildInlinedAllocationForDoubleFixedArray(
   int length = vobject->double_elements_length();
   AddNonEscapingUses(allocation, length + 2);
   BuildStoreMap(allocation, broker()->fixed_double_array_map(),
-                StoreMap::initializing_kind(allocation_type));
+                StoreMap::Kind::kInlinedAllocation);
   AddNewNode<StoreTaggedFieldNoWriteBarrier>(
       {allocation, GetSmiConstant(length)},
       static_cast<int>(offsetof(FixedDoubleArray, length_)),
@@ -13055,7 +13070,7 @@ InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocation(
       if (vobject->has_static_map()) {
         AddNonEscapingUses(allocation, 1);
         BuildStoreMap(allocation, vobject->map(),
-                      StoreMap::initializing_kind(allocation_type));
+                      StoreMap::Kind::kInlinedAllocation);
       }
       for (uint32_t i = 0; i < values.size(); i++) {
         BuildInitializeStore(allocation, values[i], (i + 1) * kTaggedSize);
