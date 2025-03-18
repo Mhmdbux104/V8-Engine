@@ -74,6 +74,30 @@
       },
       "revId": "3f005c5876dfc8ed1abf03bbee8edb5d468ebea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24edbf98_c340bc9b",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-18T17:22:55Z",
+      "side": 1,
+      "message": "I didn\u0027t want the trace method implementation to just trace `key` and `value` unconditionaly like regular fields since that\u0027s not the semantics of `EphemeronPair`. Instead I want the trace method to delegate to `Visitor::TraceEphemeron` but the plugin doesn\u0027t yet recognize that as a trace method. I added these annotations temporarily until I update the plugin because in the meantime the plugin considers `key` and `value` as untraced.",
+      "parentUuid": "8161bef5_27a951af",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "3f005c5876dfc8ed1abf03bbee8edb5d468ebea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
