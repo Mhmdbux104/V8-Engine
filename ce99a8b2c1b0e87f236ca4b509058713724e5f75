@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb4bcf5_27635f66",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T17:17:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7e219e5b_e13c31a1",
+      "range": {
+        "startLine": 343,
+        "startChar": 23,
+        "endLine": 343,
+        "endChar": 32
+      },
+      "revId": "ce99a8b2c1b0e87f236ca4b509058713724e5f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cdd8dc3_9b508ad6",

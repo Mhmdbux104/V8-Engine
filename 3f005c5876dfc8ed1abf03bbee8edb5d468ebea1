@@ -51,6 +51,29 @@
       "parentUuid": "bf591fb5_04b031d6",
       "revId": "3f005c5876dfc8ed1abf03bbee8edb5d468ebea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8161bef5_27a951af",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T17:17:45Z",
+      "side": 1,
+      "message": "Why does this need a plugin annotation? It looks like a regular disallow-new struct (fields + trace methods)",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "3f005c5876dfc8ed1abf03bbee8edb5d468ebea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

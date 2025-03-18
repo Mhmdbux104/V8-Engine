@@ -70,6 +70,30 @@
       },
       "revId": "0a7afa8ee8f3bd4bbe3b7f8cd96b3a1ef1c2d3d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee137fe_f7e5f8ba",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T17:17:45Z",
+      "side": 1,
+      "message": "Fixing would be preferable, I think, so the changes sg",
+      "parentUuid": "939201b3_1a95fa55",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "0a7afa8ee8f3bd4bbe3b7f8cd96b3a1ef1c2d3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
