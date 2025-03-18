@@ -33,6 +33,24 @@
       "message": "lgtm. Isn\u0027t there logic in the plugin that must also be updated (e.g. treating the blink namespace differently, etc?)",
       "revId": "3f005c5876dfc8ed1abf03bbee8edb5d468ebea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4539a0_4936c4a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-18T16:54:21Z",
+      "side": 1,
+      "message": "The plugin filters by namespaces. I already added the V8 namespace to it, which found a couple issues when building chrome. These are already fixed and the namespace addition already rolled.\nThere are some things that need to be added to the plugin (`TraceMultiple`, `TraceEphemeron`, CPPGC_STACK_ALLOCATED_IGNORE`) but that\u0027s about it afaict.",
+      "parentUuid": "bf591fb5_04b031d6",
+      "revId": "3f005c5876dfc8ed1abf03bbee8edb5d468ebea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
