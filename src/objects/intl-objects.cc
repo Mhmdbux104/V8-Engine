@@ -174,8 +174,8 @@ void ToUpperWithSharpS(base::Vector<const Char> src,
   }
 }
 
-inline int FindFirstUpperOrNonAscii(Tagged<String> s, int length) {
-  for (int index = 0; index < length; ++index) {
+inline uint32_t FindFirstUpperOrNonAscii(Tagged<String> s, uint32_t length) {
+  for (uint32_t index = 0; index < length; ++index) {
     uint16_t ch = s->Get(index);
     if (V8_UNLIKELY(IsAsciiUpper(ch) || ch & ~0x7F)) {
       return index;
@@ -186,7 +186,7 @@ inline int FindFirstUpperOrNonAscii(Tagged<String> s, int length) {
 
 const UChar* GetUCharBufferFromFlat(const String::FlatContent& flat,
                                     std::unique_ptr<base::uc16[]>* dest,
-                                    int32_t length) {
+                                    uint32_t length) {
   DCHECK(flat.IsFlat());
   if (flat.IsOneByte()) {
     if (!*dest) {
@@ -216,7 +216,7 @@ const uint8_t* Intl::ToLatin1LowerTable() { return &kToLower[0]; }
 
 icu::UnicodeString Intl::ToICUUnicodeString(Isolate* isolate,
                                             DirectHandle<String> string,
-                                            int offset) {
+                                            uint32_t offset) {
   DCHECK(string->IsFlat());
   DisallowGarbageCollection no_gc;
   std::unique_ptr<base::uc16[]> sap;
@@ -229,15 +229,18 @@ icu::UnicodeString Intl::ToICUUnicodeString(Isolate* isolate,
   // We read the length from the heap, so it may be untrusted (in the sandbox
   // attacker model) and we therefore need to use an unsigned int here when
   // comparing it against the kShortStringSize.
-  uint32_t length = string->length();
-  DCHECK_LE(offset, length);
-  if (flat.IsOneByte() && length <= kShortStringSize) {
-    CopyChars(short_string_buffer, flat.ToOneByteVector().begin(), length);
+  base::CheckedNumeric<uint32_t> length =
+      string->untrusted_length().ToCheckedNumeric(0, String::kMaxLength + 1);
+  uint32_t substring_length = (length - offset).ValueOrDie();
+  uint32_t checked_length = length.ValueOrDie();
+  if (flat.IsOneByte() && checked_length <= kShortStringSize) {
+    CopyChars(short_string_buffer, flat.ToOneByteVector().begin(),
+              checked_length);
     uchar_buffer = short_string_buffer;
   } else {
-    uchar_buffer = GetUCharBufferFromFlat(flat, &sap, length);
+    uchar_buffer = GetUCharBufferFromFlat(flat, &sap, checked_length);
   }
-  return icu::UnicodeString(uchar_buffer + offset, length - offset);
+  return icu::UnicodeString(uchar_buffer + offset, substring_length);
 }
 
 namespace {
@@ -250,7 +253,7 @@ icu::StringPiece ToICUStringPiece(Isolate* isolate, DirectHandle<String> string,
   const String::FlatContent& flat = string->GetFlatContent(no_gc);
   if (!flat.IsOneByte()) return icu::StringPiece();
 
-  int32_t length = string->length();
+  uint32_t length = string->checked_length();
   const char* char_buffer =
       reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
   if (!String::IsAscii(char_buffer, length)) {
@@ -263,7 +266,7 @@ icu::StringPiece ToICUStringPiece(Isolate* isolate, DirectHandle<String> string,
 MaybeHandle<String> LocaleConvertCase(Isolate* isolate, DirectHandle<String> s,
                                       bool is_to_upper, const char* lang) {
   auto case_converter = is_to_upper ? u_strToUpper : u_strToLower;
-  uint32_t src_length = s->length();
+  uint32_t src_length = s->checked_length();
   uint32_t dest_length = src_length;
   UErrorCode status;
   Handle<SeqTwoByteString> result;
@@ -295,10 +298,10 @@ MaybeHandle<String> LocaleConvertCase(Isolate* isolate, DirectHandle<String> s,
   // |result| has to be truncated.
   DCHECK(U_SUCCESS(status));
   if (V8_LIKELY(status == U_STRING_NOT_TERMINATED_WARNING)) {
-    DCHECK(dest_length == result->length());
+    DCHECK_EQ(result->unchecked_length(), dest_length);
     return result;
   }
-  DCHECK(dest_length < result->length());
+  DCHECK(result->unchecked_length() > dest_length);
   return SeqString::Truncate(isolate, result, dest_length);
 }
 
@@ -310,14 +313,14 @@ MaybeHandle<String> LocaleConvertCase(Isolate* isolate, DirectHandle<String> s,
 // Called from TF builtins.
 Tagged<String> Intl::ConvertOneByteToLower(Tagged<String> src,
                                            Tagged<String> dst) {
-  DCHECK_EQ(src->length(), dst->length());
+  DCHECK_EQ(src->checked_length(), dst->checked_length());
   DCHECK(src->IsOneByteRepresentation());
   DCHECK(src->IsFlat());
   DCHECK(IsSeqOneByteString(dst));
 
   DisallowGarbageCollection no_gc;
 
-  const int length = src->length();
+  const uint32_t length = src->checked_length();
   String::FlatContent src_flat = src->GetFlatContent(no_gc);
   uint8_t* dst_data = Cast<SeqOneByteString>(dst)->GetChars(no_gc);
 
@@ -325,7 +328,7 @@ Tagged<String> Intl::ConvertOneByteToLower(Tagged<String> src,
     const uint8_t* src_data = src_flat.ToOneByteVector().begin();
 
     bool has_changed_character = false;
-    int index_to_first_unprocessed =
+    uint32_t index_to_first_unprocessed =
         FastAsciiConvert<true>(reinterpret_cast<char*>(dst_data),
                                reinterpret_cast<const char*>(src_data), length,
                                &has_changed_character);
@@ -336,17 +339,17 @@ Tagged<String> Intl::ConvertOneByteToLower(Tagged<String> src,
 
     // If not ASCII, we keep the result up to index_to_first_unprocessed and
     // process the rest.
-    for (int index = index_to_first_unprocessed; index < length; ++index) {
+    for (uint32_t index = index_to_first_unprocessed; index < length; ++index) {
       dst_data[index] = ToLatin1Lower(src_data[index]);
     }
   } else {
     DCHECK(src_flat.IsTwoByte());
-    int index_to_first_unprocessed = FindFirstUpperOrNonAscii(src, length);
+    uint32_t index_to_first_unprocessed = FindFirstUpperOrNonAscii(src, length);
     if (index_to_first_unprocessed == length) return src;
 
     const uint16_t* src_data = src_flat.ToUC16Vector().begin();
     CopyChars(dst_data, src_data, index_to_first_unprocessed);
-    for (int index = index_to_first_unprocessed; index < length; ++index) {
+    for (uint32_t index = index_to_first_unprocessed; index < length; ++index) {
       // Truncating cast of two-byte src character to one-byte value. For valid
       // cases (where a one-byte sliced string points to a two-byte parent) this
       // will not lose any information, but we need to truncate anyway to
@@ -365,7 +368,7 @@ MaybeHandle<String> Intl::ConvertToLower(Isolate* isolate,
     return LocaleConvertCase(isolate, s, false, "");
   }
 
-  int length = s->length();
+  uint32_t length = s->checked_length();
 
   // We depend here on the invariant that the length of a Latin1
   // string is invariant under ToLowerCase, and the result always
@@ -378,7 +381,7 @@ MaybeHandle<String> Intl::ConvertToLower(Isolate* isolate,
   // to two parts, one for scanning the prefix with no change and the other for
   // handling ASCII-only characters.
 
-  bool is_short = length < static_cast<int>(sizeof(uintptr_t));
+  bool is_short = length < sizeof(uintptr_t);
   if (is_short) {
     bool is_lower_ascii = FindFirstUpperOrNonAscii(*s, length) == length;
     if (is_lower_ascii) return indirect_handle(s, isolate);
@@ -392,7 +395,7 @@ MaybeHandle<String> Intl::ConvertToLower(Isolate* isolate,
 
 MaybeDirectHandle<String> Intl::ConvertToUpper(Isolate* isolate,
                                                DirectHandle<String> s) {
-  int32_t length = s->length();
+  uint32_t length = s->checked_length();
   if (s->IsOneByteRepresentation() && length > 0) {
     Handle<SeqOneByteString> result =
         isolate->factory()->NewRawOneByteString(length).ToHandleChecked();
@@ -407,7 +410,7 @@ MaybeDirectHandle<String> Intl::ConvertToUpper(Isolate* isolate,
       if (flat.IsOneByte()) {
         base::Vector<const uint8_t> src = flat.ToOneByteVector();
         bool has_changed_character = false;
-        int index_to_first_unprocessed = FastAsciiConvert<false>(
+        uint32_t index_to_first_unprocessed = FastAsciiConvert<false>(
             reinterpret_cast<char*>(result->GetChars(no_gc)),
             reinterpret_cast<const char*>(src.begin()), length,
             &has_changed_character);
@@ -1384,9 +1387,9 @@ std::optional<UCollationResult> TryFastCompareStrings(
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*string1));
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*string2));
 
-  const int length1 = string1->length();
-  const int length2 = string2->length();
-  int common_length = std::min(length1, length2);
+  const uint32_t length1 = string1->checked_length();
+  const uint32_t length2 = string2->checked_length();
+  uint32_t common_length = std::min(length1, length2);
 
   FastCompareStringsData d;
   DisallowGarbageCollection no_gc;
@@ -2639,7 +2642,7 @@ MaybeDirectHandle<String> Intl::Normalize(Isolate* isolate,
     }
   }
 
-  uint32_t length = string->length();
+  uint32_t length = string->checked_length();
   string = String::Flatten(isolate, string);
   icu::UnicodeString result;
   std::unique_ptr<base::uc16[]> sap;

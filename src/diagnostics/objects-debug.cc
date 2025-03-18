@@ -1190,8 +1190,9 @@ void JSDate::JSDateVerify(Isolate* isolate) {
 void String::StringVerify(Isolate* isolate) {
   PrimitiveHeapObjectVerify(isolate);
   CHECK(IsString(this, isolate));
-  CHECK(length() >= 0 && length() <= Smi::kMaxValue);
-  CHECK_IMPLIES(length() == 0, this == ReadOnlyRoots(isolate).empty_string());
+  CHECK(unchecked_length() >= 0 && unchecked_length() <= Smi::kMaxValue);
+  CHECK_IMPLIES(unchecked_length() == 0,
+                this == ReadOnlyRoots(isolate).empty_string());
   if (IsInternalizedString(this)) {
     CHECK(HasHashCode());
     CHECK(!HeapLayout::InYoungGeneration(this));

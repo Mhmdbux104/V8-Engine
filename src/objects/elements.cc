@@ -5,7 +5,7 @@
 #include "src/objects/elements.h"
 
 #include "src/base/atomicops.h"
-#include "src/base/safe_conversions.h"
+#include "src/base/numerics/safe_conversions.h"
 #include "src/common/message-template.h"
 #include "src/execution/arguments.h"
 #include "src/execution/frames.h"
@@ -5379,10 +5379,11 @@ class StringWrapperElementsAccessor
                                 InternalIndex entry) {
     Isolate* isolate = holder->GetIsolate();
     DirectHandle<String> string(GetString(*holder), isolate);
-    uint32_t length = static_cast<uint32_t>(string->length());
-    if (entry.as_uint32() < length) {
+    uint32_t length = string->checked_length();
+    uint32_t index = entry.as_uint32();
+    if (index < length) {
       return isolate->factory()->LookupSingleCharacterStringFromCode(
-          String::Flatten(isolate, string)->Get(entry.as_int()));
+          String::Flatten(isolate, string)->Get(index));
     }
     return BackingStoreAccessor::GetImpl(isolate, holder->elements(),
                                          entry.adjust_down(length));
@@ -5396,7 +5397,7 @@ class StringWrapperElementsAccessor
 
   static PropertyDetails GetDetailsImpl(Tagged<JSObject> holder,
                                         InternalIndex entry) {
-    uint32_t length = static_cast<uint32_t>(GetString(holder)->length());
+    uint32_t length = GetString(holder)->checked_length();
     if (entry.as_uint32() < length) {
       PropertyAttributes attributes =
           static_cast<PropertyAttributes>(READ_ONLY | DONT_DELETE);
@@ -5411,7 +5412,7 @@ class StringWrapperElementsAccessor
       Isolate* isolate, Tagged<JSObject> holder,
       Tagged<FixedArrayBase> backing_store, size_t index,
       PropertyFilter filter) {
-    uint32_t length = static_cast<uint32_t>(GetString(holder)->length());
+    uint32_t length = GetString(holder)->checked_length();
     if (index < length) return InternalIndex(index);
     InternalIndex backing_store_entry =
         BackingStoreAccessor::GetEntryForIndexImpl(
@@ -5421,7 +5422,7 @@ class StringWrapperElementsAccessor
   }
 
   static void DeleteImpl(DirectHandle<JSObject> holder, InternalIndex entry) {
-    uint32_t length = static_cast<uint32_t>(GetString(*holder)->length());
+    uint32_t length = GetString(*holder)->checked_length();
     if (entry.as_uint32() < length) {
       return;  // String contents can't be deleted.
     }
@@ -5430,7 +5431,7 @@ class StringWrapperElementsAccessor
 
   static void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
                       Tagged<Object> value) {
-    uint32_t length = static_cast<uint32_t>(GetString(*holder)->length());
+    uint32_t length = GetString(*holder)->checked_length();
     if (entry.as_uint32() < length) {
       return;  // String contents are read-only.
     }
@@ -5442,7 +5443,7 @@ class StringWrapperElementsAccessor
                              DirectHandle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
-    DCHECK(index >= static_cast<uint32_t>(GetString(*object)->length()));
+    DCHECK_GE(index, GetString(*object)->checked_length());
     // Explicitly grow fast backing stores if needed. Dictionaries know how to
     // extend their capacity themselves.
     if (KindTraits::Kind == FAST_STRING_WRAPPER_ELEMENTS &&
@@ -5461,7 +5462,7 @@ class StringWrapperElementsAccessor
                               DirectHandle<FixedArrayBase> store,
                               InternalIndex entry, DirectHandle<Object> value,
                               PropertyAttributes attributes) {
-    uint32_t length = static_cast<uint32_t>(GetString(*object)->length());
+    uint32_t length = GetString(*object)->checked_length();
     if (entry.as_uint32() < length) {
       return;  // String contents can't be reconfigured.
     }
@@ -5475,7 +5476,7 @@ class StringWrapperElementsAccessor
     Isolate* isolate = receiver->GetIsolate();
     DirectHandle<String> string(GetString(*receiver), isolate);
     string = String::Flatten(isolate, string);
-    uint32_t length = static_cast<uint32_t>(string->length());
+    uint32_t length = string->checked_length();
     for (uint32_t i = 0; i < length; i++) {
       DirectHandle<String> key =
           isolate->factory()->LookupSingleCharacterStringFromCode(
@@ -5489,7 +5490,7 @@ class StringWrapperElementsAccessor
   V8_WARN_UNUSED_RESULT static ExceptionStatus CollectElementIndicesImpl(
       DirectHandle<JSObject> object, DirectHandle<FixedArrayBase> backing_store,
       KeyAccumulator* keys) {
-    uint32_t length = GetString(*object)->length();
+    uint32_t length = GetString(*object)->checked_length();
     Factory* factory = keys->isolate()->factory();
     for (uint32_t i = 0; i < length; i++) {
       RETURN_FAILURE_IF_NOT_SUCCESSFUL(
@@ -5538,7 +5539,7 @@ class StringWrapperElementsAccessor
   static uint32_t NumberOfElementsImpl(Isolate* isolate,
                                        Tagged<JSObject> object,
                                        Tagged<FixedArrayBase> backing_store) {
-    uint32_t length = GetString(object)->length();
+    uint32_t length = GetString(object)->checked_length();
     return length + BackingStoreAccessor::NumberOfElementsImpl(isolate, object,
                                                                backing_store);
   }

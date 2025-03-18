@@ -423,8 +423,9 @@ static void VerifyStringAllocation(Isolate* isolate, const char* string) {
   DirectHandle<String> s = isolate->factory()
                                ->NewStringFromUtf8(base::CStrVector(string))
                                .ToHandleChecked();
-  CHECK_EQ(strlen(string), s->length());
-  for (uint32_t index = 0; index < s->length(); index++) {
+  uint32_t length = s->untrusted_length().TrustNow();
+  CHECK_EQ(strlen(string), length);
+  for (uint32_t index = 0; index < length; index++) {
     CHECK_EQ(static_cast<uint16_t>(string[index]), s->Get(index));
   }
 }
@@ -448,7 +449,7 @@ TEST(LocalHandles) {
   v8::HandleScope scope(CcTest::isolate());
   const char* name = "Kasper the spunky";
   DirectHandle<String> string = factory->NewStringFromAsciiChecked(name);
-  CHECK_EQ(strlen(name), string->length());
+  CHECK_EQ(strlen(name), string->untrusted_length().TrustNow());
 }
 
 TEST(GlobalHandles) {

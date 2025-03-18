@@ -930,7 +930,7 @@ bool Debug::CheckBreakPoint(DirectHandle<BreakPoint> break_point,
     return false;
   }
 
-  if (!break_point->condition()->length()) return true;
+  if (!break_point->condition()->untrusted_length().TrustNow()) return true;
   DirectHandle<String> condition(break_point->condition(), isolate_);
   MaybeDirectHandle<Object> maybe_result;
   DirectHandle<Object> result;

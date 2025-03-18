@@ -1289,7 +1289,7 @@ bool IsOutOfBoundsAccess(DirectHandle<Object> receiver, size_t index) {
   } else if (IsJSObject(*receiver)) {
     length = Cast<JSObject>(*receiver)->elements()->length();
   } else if (IsString(*receiver)) {
-    length = Cast<String>(*receiver)->length();
+    length = Cast<String>(*receiver)->untrusted_length().TrustNow();
   } else {
     return false;
   }

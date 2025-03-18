@@ -122,7 +122,7 @@ DirectHandle<JSRegExpResultIndices> JSRegExpResultIndices::BuildIndices(
 // static
 std::optional<JSRegExp::Flags> JSRegExp::FlagsFromString(
     Isolate* isolate, DirectHandle<String> flags) {
-  const int length = flags->length();
+  const uint32_t length = flags->untrusted_length().TrustNow();
 
   // A longer flags string cannot be valid.
   if (length > JSRegExp::kFlagCount) return {};
@@ -130,7 +130,7 @@ std::optional<JSRegExp::Flags> JSRegExp::FlagsFromString(
   RegExpFlags value;
   FlatStringReader reader(isolate, String::Flatten(isolate, flags));
 
-  for (int i = 0; i < length; i++) {
+  for (uint32_t i = 0; i < length; i++) {
     std::optional<RegExpFlag> flag = JSRegExp::FlagFromChar(reader.Get(i));
     if (!flag.has_value()) return {};
     if (value & flag.value()) return {};  // Duplicate.
@@ -249,7 +249,7 @@ DirectHandle<StringType> WriteEscapedRegExpSource(
     DirectHandle<String> source, DirectHandle<StringType> result) {
   DisallowGarbageCollection no_gc;
   base::Vector<const Char> src = source->GetCharVector<Char>(no_gc);
-  base::Vector<Char> dst(result->GetChars(no_gc), result->length());
+  base::Vector<Char> dst(result->GetChars(no_gc), result->checked_length());
   int s = 0;
   int d = 0;
   bool in_character_class = false;
@@ -301,14 +301,15 @@ DirectHandle<StringType> WriteEscapedRegExpSource(
 MaybeDirectHandle<String> EscapeRegExpSource(Isolate* isolate,
                                              DirectHandle<String> source) {
   DCHECK(source->IsFlat());
-  if (source->length() == 0) return isolate->factory()->query_colon_string();
+  if (source->untrusted_length() == 0)
+    return isolate->factory()->query_colon_string();
   bool one_byte = String::IsOneByteRepresentationUnderneath(*source);
   bool needs_escapes = false;
-  int additional_escape_chars =
+  uint32_t additional_escape_chars =
       one_byte ? CountAdditionalEscapeChars<uint8_t>(source, &needs_escapes)
                : CountAdditionalEscapeChars<base::uc16>(source, &needs_escapes);
   if (!needs_escapes) return source;
-  int length = source->length() + additional_escape_chars;
+  uint32_t length = source->checked_length() + additional_escape_chars;
   if (one_byte) {
     DirectHandle<SeqOneByteString> result;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
@@ -333,7 +334,7 @@ MaybeDirectHandle<JSRegExp> JSRegExp::Initialize(DirectHandle<JSRegExp> regexp,
   Factory* factory = isolate->factory();
   // If source is the empty string we set it to "(?:)" instead as
   // suggested by ECMA-262, 5th, section 15.10.4.1.
-  if (source->length() == 0) source = factory->query_colon_string();
+  if (source->untrusted_length() == 0) source = factory->query_colon_string();
 
   source = String::Flatten(isolate, source);
 
