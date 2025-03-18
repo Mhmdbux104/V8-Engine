@@ -16,6 +16,154 @@
       "message": "This CL can handle long one-byte strings with sse intrinsics. I still need to work on handleing two-byte strings. We can review this in our meeting tomorrow, I just sent it so you can take a look beforehand.\nHonestly, because of lots of shifting, comaprisons, and and/or operations, I am not sure if we can call it optimize version of fallback. Let\u0027s discuss it tomorrow.",
       "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "077b7b15_70611876",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-18T18:24:31Z",
+      "side": 1,
+      "message": "Why `V8_ALLOW_UNUSED`?",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 16
+      },
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ddf49f5_c1f293bf",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-18T18:24:31Z",
+      "side": 1,
+      "message": "Ideally this block comment would be inline in the below method, with each stage above the appropriate lines, to make understanding the algorithm easier.",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34771254_fa52c131",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-18T18:24:31Z",
+      "side": 1,
+      "message": "Some CHECKs about the length of `buffer`\u0027s BackingStore at the top would be good, so that if ever get the bounds calculations wrong it won\u0027t be a security bug in release.",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cdcf0ec_f8514133",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-18T18:24:31Z",
+      "side": 1,
+      "message": "You should be able to use `static_cast` here.",
+      "range": {
+        "startLine": 750,
+        "startChar": 10,
+        "endLine": 750,
+        "endChar": 26
+      },
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad48dc52_a69b3886",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-18T18:24:31Z",
+      "side": 1,
+      "message": "`static_cast`",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85489296_a9bbb765",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-18T18:24:31Z",
+      "side": 1,
+      "message": "Name nit: `ArrayBufferFromHex` makes more sense.\n\n- An `ArrayBuffer` is a bag of bytes, and the TypedArrays like `Uint8Array` are views on top, so `Uint8ArrayBuffer` doesn\u0027t really make sense.\n- \"Slow\" is weird here because it has both the slow and fast paths.",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae28a44_86fa64d6",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-18T18:24:31Z",
+      "side": 1,
+      "message": "```suggestion\n  return DirectHandle\u003cJSArrayBuffer\u003e(buffer);\n```",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a2f7c3_6e5222bd",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-18T18:24:31Z",
+      "side": 1,
+      "message": "Why does `Uint8ArrayBufferFromHex` exist? Is it because you need an overload for 1-byte and 2-byte, and the template function wouldn\u0027t link across compilation units? If so, what you do is:\n\n- Declare the function with a `template \u003ctypename CharT\u003e` as normal in the header file.\n- In the `.cc` file, implement it as normal. After the implementation, explicitly instantiate the types you want to be linkable across compilation units. For this case, it\u0027d be like\n\n```\ntemplate Maybe\u003cDirectHandle\u003cJSArrayBuffer\u003e\u003e ArrayBufferFromHex(\n    Isolate* isolate, base::Vector\u003cconst uint8_t\u003e input_vector, size_t\u0026 output_length);\ntemplate Maybe\u003cDirectHandle\u003cJSArrayBuffer\u003e\u003e ArrayBufferFromHex(\n    Isolate* isolate, base::Vector\u003cconst base::uc16\u003e input_vector, size_t\u0026 output_length);\n```",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
