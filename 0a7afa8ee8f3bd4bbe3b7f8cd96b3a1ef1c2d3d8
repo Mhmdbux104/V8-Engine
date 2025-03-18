@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3c7095_e1f9f02a",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-18T16:43:09Z",
+      "side": 1,
+      "message": "An alternative to most of the fixes in this CL is too make the plugin ignore v8/cppgc tests. In blink we intentionally apply the plugin to tests, and I think it would be preferable to do the same here if we\u0027re going to use the plugin.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "0a7afa8ee8f3bd4bbe3b7f8cd96b3a1ef1c2d3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

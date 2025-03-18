@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1c4b9f_3c4a7af7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-18T16:43:09Z",
+      "side": 1,
+      "message": "ptal.\n\nConsider this a proposal. I think it makes sense to enable the plugin in V8 if we can, but we should decide if this is something we actually want to do.",
+      "revId": "3f005c5876dfc8ed1abf03bbee8edb5d468ebea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

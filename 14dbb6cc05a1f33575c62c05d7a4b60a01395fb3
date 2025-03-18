@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9d03ca_8ce8d8d9",
+        "filename": "include/cppgc/ephemeron-pair.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-18T16:43:09Z",
+      "side": 0,
+      "message": "I moved this type to visitor.h. The plugin required me to add a Trace method here which needs Visitor. Because this is a template, I struggled to resolve the include cycles, so I decided to put them in the same file.\nAlternatively, EphemeronPair is not use anywhere in Chrome, so we could decide to depecate it entirely.",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "14dbb6cc05a1f33575c62c05d7a4b60a01395fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
