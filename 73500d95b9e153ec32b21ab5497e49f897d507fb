@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d05961_61a8cf63",
+        "filename": "src/builtins/regexp-match.tq",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-03-18T13:02:03Z",
+      "side": 1,
+      "message": "We should keep the `FastFlagGetter` for the fast path here (otherwise this would slow down significantly).",
+      "revId": "73500d95b9e153ec32b21ab5497e49f897d507fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
