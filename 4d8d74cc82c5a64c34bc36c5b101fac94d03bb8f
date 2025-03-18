@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef553e24_d86970f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2025-03-18T15:27:15Z",
+      "side": 1,
+      "message": "This means that calling with a requested alignment and an unaligned hint likely results in an unaligned allocation - is that acceptable? Is anything sanity-checking the resulting allocation?\n\nSimilarly, if a caller requests 32GB alignment then IIUC we\u0027ll now attempt to make an un-aligned allocation, so again, are we confident that callers will validate, or is this something we need to explicitly fail?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "4d8d74cc82c5a64c34bc36c5b101fac94d03bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c36556d_14592b01",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2025-03-18T15:27:15Z",
+      "side": 1,
+      "message": "This check made sense when we thought that no caller should ask for \u003e4GB alignment, but this CL is specifically accommodating larger alignments so long as they are accompanied by hints:\n\nSo, if the hint cannot be accommodated, should we be returning `nullptr` here, rather than `CHECK()`ing?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f6eebbb_411e7c78",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/platform/platform-fuchsia.cc",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/base/platform/platform-fuchsia.cc",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4d8d74cc82c5a64c34bc36c5b101fac94d03bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b5953f_c97c45c9",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2025-03-18T15:27:15Z",
+      "side": 1,
+      "message": "nit: Is there any downside to swtching this to an early-return if `!\u003d PlacementMode::kUseHint`?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "770bf045_8cb5ca17",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/platform/platform-fuchsia.cc",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "  if (placement !\u003d PlacementMode::kUseHint) {\n"
+            },
+            {
+              "path": "src/base/platform/platform-fuchsia.cc",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "\n  // The hint failed, so we try again without the hint but with alignment\n  // options.\n  // TODO(fuchsia): Use a method similar to PartitionAlloc to not depend on\n  // the alignment option. cppgc::HeapCage, e.g. allocates with a 32GB\n  // alignment, and the allocation fails on Fuchsia at the moment if the\n  // provided hint is not available.\n  return MapVmo(vmar, vmar_base, page_size, nullptr, vmo, offset,\n                PlacementMode::kAnywhere, size, alignment, access);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d8d74cc82c5a64c34bc36c5b101fac94d03bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569e0c7f_267ebc97",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2025-03-18T15:27:15Z",
+      "side": 1,
+      "message": "Is this TODO still valid? Is there a bug tracking the work that this describes..?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3b2f1ebc_b0b2bfdf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/platform/platform-fuchsia.cc",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(https://crbug.com/v8/11500): Use a method similar to PartitionAlloc\n    // to not depend on the alignment option. cppgc::HeapCage, e.g. allocates\n    // with a 32GB alignment, and the allocation fails on Fuchsia at the moment\n    // if the provided hint is not available.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d8d74cc82c5a64c34bc36c5b101fac94d03bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
