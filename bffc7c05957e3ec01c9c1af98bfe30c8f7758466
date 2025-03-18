@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b8a279_5e23945a",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-03-18T12:44:39Z",
+      "side": 1,
+      "message": "Perhaps mention here that this is only set if the embedder explicitly calls SealAndPrepareForPromotionToReadOnly.",
+      "revId": "bffc7c05957e3ec01c9c1af98bfe30c8f7758466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e2f8d4_817cc88a",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-03-18T12:44:39Z",
+      "side": 1,
+      "message": "Could you check these 2 in ReadOnlyPromotionImpl::Verify?",
+      "revId": "bffc7c05957e3ec01c9c1af98bfe30c8f7758466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
