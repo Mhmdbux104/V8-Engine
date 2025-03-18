@@ -18,12 +18,16 @@ class StartupDeserializer final : public Deserializer<Isolate> {
                                const SnapshotData* startup_data,
                                bool can_rehash)
       : Deserializer(isolate, startup_data->Payload(),
-                     startup_data->GetMagicNumber(), false, can_rehash) {}
+                     startup_data->GetMagicNumber(), false, can_rehash),
+        snapshot_isx_swapped_(startup_data->GetISXSwap()) {}
 
   // Deserialize the snapshot into an empty heap.
   void DeserializeIntoIsolate();
 
+  bool snapshot_isx_swapped() const { return snapshot_isx_swapped_; }
+
  private:
+  bool snapshot_isx_swapped_;
   void FlushICache();
   void LogNewMapEvents();
   void DeserializeAndCheckExternalReferenceTable();

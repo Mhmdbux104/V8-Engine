@@ -318,6 +318,12 @@ TF_BUILTIN(StoreFastElementIC_InBounds, HandlerBuiltinsAssembler) {
   Generate_StoreFastElementIC(KeyedAccessStoreMode::kInBounds);
 }
 
+#if V8_ENABLE_ISX_BUILTIN
+TF_BUILTIN(StoreFastElementIC_InBounds_ISX, HandlerBuiltinsAssembler) {
+  Generate_StoreFastElementIC(KeyedAccessStoreMode::kInBounds);
+}
+#endif  // V8_ENABLE_ISX_BUILTIN
+
 TF_BUILTIN(StoreFastElementIC_NoTransitionGrowAndHandleCOW,
            HandlerBuiltinsAssembler) {
   Generate_StoreFastElementIC(KeyedAccessStoreMode::kGrowAndHandleCOW);
