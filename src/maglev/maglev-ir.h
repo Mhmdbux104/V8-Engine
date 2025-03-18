@@ -177,6 +177,7 @@ class ExceptionHandlerInfo;
   V(ConvertReceiver)                                \
   V(ConvertHoleToUndefined)                         \
   V(CreateArrayLiteral)                             \
+  V(CreateFastArrayElements)                        \
   V(CreateShallowArrayLiteral)                      \
   V(CreateObjectLiteral)                            \
   V(CreateShallowObjectLiteral)                     \
@@ -375,6 +376,7 @@ class ExceptionHandlerInfo;
   V(ThrowSuperAlreadyCalledIfNotHole)         \
   V(ThrowIfNotCallable)                       \
   V(ThrowIfNotSuperConstructor)               \
+  V(TransitionAndStoreArrayElement)           \
   V(TransitionElementsKindOrCheckMap)         \
   V(SetContinuationPreservedEmbedderData)     \
   GAP_MOVE_NODE_LIST(V)
@@ -5388,6 +5390,44 @@ class CreateArrayLiteral : public FixedInputValueNodeT<0, CreateArrayLiteral> {
   const compiler::HeapObjectRef constant_elements_;
   const compiler::FeedbackSource feedback_;
   const int flags_;
+};
+
+class CreateFastArrayElements
+    : public FixedInputValueNodeT<1, CreateFastArrayElements> {
+  using Base = FixedInputValueNodeT<1, CreateFastArrayElements>;
+
+ public:
+  explicit CreateFastArrayElements(uint64_t bitfield,
+                                   AllocationType allocation_type)
+      : Base(bitfield), allocation_type_(allocation_type) {}
+
+  AllocationType allocation_type() const { return allocation_type_; }
+
+  static constexpr OpProperties kProperties = OpProperties::Call() |
+                                              OpProperties::CanAllocate() |
+                                              OpProperties::NotIdempotent();
+
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
+
+  Input& length_input() { return input(0); }
+
+  int MaxCallStackArgs() const {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+  void SetValueLocationConstraints() {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  const AllocationType allocation_type_;
 };
 
 class CreateShallowArrayLiteral
@@ -10610,6 +10650,49 @@ class TransitionElementsKind
  private:
   ZoneVector<compiler::MapRef> transition_sources_;
   const compiler::MapRef transition_target_;
+};
+
+class TransitionAndStoreArrayElement
+    : public FixedInputValueNodeT<3, TransitionAndStoreArrayElement> {
+  using Base = FixedInputValueNodeT<3, TransitionAndStoreArrayElement>;
+
+ public:
+  explicit TransitionAndStoreArrayElement(uint64_t bitfield,
+                                          const compiler::MapRef& fast_map,
+                                          const compiler::MapRef& double_map)
+      : Base(bitfield), fast_map_(fast_map), double_map_(double_map) {}
+
+  static constexpr OpProperties kProperties =
+      OpProperties::AnySideEffects() | OpProperties::DeferredCall();
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kInt32,
+      ValueRepresentation::kTagged};
+
+  Input& array_input() { return input(0); }
+  Input& index_input() { return input(1); }
+  Input& value_input() { return input(2); }
+
+  compiler::MapRef fast_map() const { return fast_map_; }
+  compiler::MapRef double_map() const { return double_map_; }
+
+  int MaxCallStackArgs() const {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+  void SetValueLocationConstraints() {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) {
+    // Only implemented in Turbolev.
+    UNREACHABLE();
+  }
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  const compiler::MapRef fast_map_;
+  const compiler::MapRef double_map_;
 };
 
 class TransitionElementsKindOrCheckMap
