@@ -279,7 +279,7 @@ class RessurectingPrefinalizer
 
  private:
   RefType<GCed>& ref_;
-  GCed* obj_;
+  UntracedMember<GCed> obj_;
 };
 
 class GCedHolder : public GarbageCollected<GCedHolder> {
