@@ -1038,6 +1038,18 @@ class JSExternalObject
   TQ_OBJECT_CONSTRUCTORS(JSExternalObject)
 };
 
+class JSCppHeapExternalObject
+    : public TorqueGeneratedJSCppHeapExternalObject<JSCppHeapExternalObject,
+                                                    JSObject> {
+ public:
+  static constexpr int kEndOfTaggedFieldsOffset = JSObject::kHeaderSize;
+
+  DECL_PRINTER(JSCppHeapExternalObject)
+
+ private:
+  TQ_OBJECT_CONSTRUCTORS(JSCppHeapExternalObject)
+};
+
 // An abstract superclass for JSObjects that may contain EmbedderDataSlots.
 class JSObjectWithEmbedderSlots
     : public TorqueGeneratedJSObjectWithEmbedderSlots<JSObjectWithEmbedderSlots,
@@ -1101,6 +1113,8 @@ class JSApiWrapper {
  private:
   static_assert(JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset ==
                 JSSpecialObject::kCppHeapWrappableOffset);
+  static_assert(JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset ==
+                JSCppHeapExternalObject::kCppHeapWrappableOffset);
   static constexpr int kCppHeapWrappableOffset =
       JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset;
 

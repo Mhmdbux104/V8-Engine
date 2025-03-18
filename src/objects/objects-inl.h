@@ -403,7 +403,8 @@ bool IsJSObjectThatCanBeTrackedAsPrototype(Tagged<HeapObject> obj) {
 bool IsJSApiWrapperObject(Tagged<Map> map) {
   const InstanceType instance_type = map->instance_type();
   return InstanceTypeChecker::IsJSAPIObjectWithEmbedderSlots(instance_type) ||
-         InstanceTypeChecker::IsJSSpecialObject(instance_type);
+         InstanceTypeChecker::IsJSSpecialObject(instance_type) ||
+         InstanceTypeChecker::IsJSCppHeapExternalObject(instance_type);
 }
 
 bool IsJSApiWrapperObject(Tagged<HeapObject> js_obj) {
