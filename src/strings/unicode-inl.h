@@ -250,6 +250,7 @@ Utf8::EncodingResult Utf8::Encode(v8::base::Vector<const Char> string,
         DCHECK_GE(write_index, Utf8::kSizeOfUnmatchedSurrogate);
         // We're in the middle of a surrogate pair. Delete the first part again.
         write_index -= Utf8::kSizeOfUnmatchedSurrogate;
+        --read_index;
       }
       break;
     }
@@ -257,8 +258,15 @@ Utf8::EncodingResult Utf8::Encode(v8::base::Vector<const Char> string,
     if constexpr (kSourceIsOneByte) {
       write_index += Utf8::EncodeOneByte(buffer + write_index, character);
     } else {
-      write_index += Utf8::Encode(buffer + write_index, character, last,
-                                  replace_invalid_utf8);
+      // Handle the case where we cut off in the middle of a surrogate pair.
+      if (Utf16::IsLeadSurrogate(character) &&
+          (read_index + 1 < string.size()) &&
+          Utf16::IsTrailSurrogate(characters[read_index + 1])) {
+        write_index += Utf8::kSizeOfUnmatchedSurrogate;
+      } else {
+        write_index += Utf8::Encode(buffer + write_index, character, last,
+                                    replace_invalid_utf8);
+      }
     }
 
     last = character;
