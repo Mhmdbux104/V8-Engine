@@ -16,6 +16,24 @@
       "message": "This CL isn\u0027t correct. `SlowFlagGetter` seems to be a vestigial macro used for building getters like `get RegExp.prototype.global`, not for parsing the a `\"flags\"` property.\n\n- In `regexp-match.tq`, please get the \"flags\" property in the slow path as it\u0027s done in `regexp-match-all.tq`\n- There are no more users of `RegExpBuiltinsAssembler::FlagGetter` after that AFAICT, so remove it.\n- Then there are also no more users of `RegExpBuiltinsAssembler::SlowFlagGetter`, so remove that as well.",
       "revId": "9496a3f4bfe29441808f63e18986b51bd77ca7a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22cd4106_2a121e3a",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-03-18T12:50:57Z",
+      "side": 1,
+      "message": "Oh, what a sweet approach! Why didn’t I think of that? :) PTAL",
+      "parentUuid": "2731efa1_e56fd708",
+      "revId": "9496a3f4bfe29441808f63e18986b51bd77ca7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
