@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed510d0_0f6df0de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-18T18:01:38Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "3c6396cdefac9872c8a3d17a0989d5660284fcff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f659699_986ea15f",
+        "filename": "src/builtins/regexp-match.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-18T18:01:38Z",
+      "side": 1,
+      "message": "Nit: only need to do `StringIndexOf` for `\u0027v\u0027` if `\u0027u\u0027` is not found.",
+      "revId": "3c6396cdefac9872c8a3d17a0989d5660284fcff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
