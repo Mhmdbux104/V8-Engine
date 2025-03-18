@@ -173,7 +173,8 @@ namespace {
 // Identifies the sort of regexps where the regexp engine is faster
 // than the code used for atom matches.
 bool HasFewDifferentCharacters(DirectHandle<String> pattern) {
-  uint32_t length = std::min(kMaxLookaheadForBoyerMoore, pattern->length());
+  uint32_t length = std::min(kMaxLookaheadForBoyerMoore,
+                             pattern->untrusted_length().TrustNow());
   if (length <= kPatternTooShortForBoyerMoore) return false;
   const int kMod = 128;
   bool character_found[kMod];
@@ -954,12 +955,14 @@ bool RegExpImpl::Compile(Isolate* isolate, Zone* zone, RegExpCompileData* data,
 
   sample_subject = String::Flatten(isolate, sample_subject);
   uint32_t start, end;
+  uint32_t sample_subject_length =
+      sample_subject->untrusted_length().TrustNow();
   if (sample_subject->length() > kSampleSize) {
-    start = (sample_subject->length() - kSampleSize) / 2;
+    start = (sample_subject_length - kSampleSize) / 2;
     end = start + kSampleSize;
   } else {
     start = 0;
-    end = sample_subject->length();
+    end = sample_subject_length;
   }
   for (uint32_t i = start; i < end; i++) {
     compiler.frequency_collator()->CountCharacter(sample_subject->Get(i));
@@ -1225,7 +1228,8 @@ int32_t* RegExpGlobalExecRunner::FetchNext() {
           // Zero-length match. Advance by one code point.
           last_end_index = AdvanceZeroLength(last_end_index);
         }
-        if (static_cast<uint32_t>(last_end_index) > subject_->length()) {
+        if (static_cast<uint32_t>(last_end_index) >
+            subject_->untrusted_length().TrustNow()) {
           num_matches_ = 0;  // Signal failed match.
           return nullptr;
         }

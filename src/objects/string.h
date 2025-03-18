@@ -20,6 +20,7 @@
 #include "src/objects/smi.h"
 #include "src/objects/tagged.h"
 #include "src/sandbox/external-pointer.h"
+#include "src/sandbox/untrusted.h"
 #include "src/strings/unicode-decoder.h"
 #include "third_party/simdutf/simdutf.h"
 
@@ -229,7 +230,10 @@ V8_OBJECT class String : public Name {
                                       const DisallowGarbageCollection& no_gc);
 
   inline uint32_t length() const;
-  inline uint32_t length(AcquireLoadTag) const;
+  inline uint32_t checked_length() const;
+  inline Untrusted<uint32_t> untrusted_length() const;
+  inline uint32_t unchecked_length() const;
+  inline uint32_t unchecked_length(AcquireLoadTag) const;
 
   inline void set_length(uint32_t hash);
   inline void set_length(uint32_t hash, ReleaseStoreTag);
@@ -635,7 +639,7 @@ V8_OBJECT class String : public Name {
 
   template <class Visitor>
   static inline Tagged<ConsString> VisitFlat(
-      Visitor* visitor, Tagged<String> string, int offset,
+      Visitor* visitor, Tagged<String> string, uint32_t offset,
       const SharedStringAccessGuardIfNeeded& access_guard);
 
   static uint32_t constexpr kInlineLineEndsSize = 32;

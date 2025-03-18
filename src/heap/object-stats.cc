@@ -84,7 +84,7 @@ class FieldStatsCollector : public ObjectVisitorWithCageBases {
       *boxed_double_fields_count_ += 1;
     } else if (IsSeqString(host, cage_base())) {
       int string_data =
-          Cast<SeqString>(host)->length(kAcquireLoad) *
+          Cast<SeqString>(host)->unchecked_length(kAcquireLoad) *
           (Cast<String>(host)->IsOneByteRepresentation() ? 1 : 2) / kTaggedSize;
       DCHECK_LE(string_data, raw_fields_count_in_object);
       raw_fields_count_in_object -= string_data;

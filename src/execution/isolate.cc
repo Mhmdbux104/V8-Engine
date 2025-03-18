@@ -1648,7 +1648,7 @@ class CurrentScriptNameStackVisitor {
     if (!IsString(*name_or_url_obj)) return true;
 
     auto name_or_url = Cast<String>(name_or_url_obj);
-    if (!name_or_url->length()) return true;
+    if (name_or_url->untrusted_length() == 0) return true;
 
     name_or_url_ = name_or_url;
     return false;
@@ -2029,14 +2029,14 @@ void ReportBootstrappingException(DirectHandle<Object> exception,
     DirectHandle<String> src(Cast<String>(location->script()->source()),
                              location->script()->GetIsolate());
     PrintF("Failing script:");
-    int len = src->length();
+    uint32_t len = src->untrusted_length().TrustNow();
     if (len == 0) {
       PrintF(" <not available>\n");
     } else {
       PrintF("\n");
       line_number = 1;
       PrintF("%5d: ", line_number);
-      for (int i = 0; i < len; i++) {
+      for (uint32_t i = 0; i < len; i++) {
         uint16_t character = src->Get(i);
         PrintF("%c", character);
         if (character == '\n' && i < len - 2) {
@@ -2105,7 +2105,7 @@ Tagged<Object> Isolate::Throw(Tagged<Object> raw_exception,
       DirectHandle<Script> script = location->script();
       DirectHandle<Object> name(script->GetNameOrSourceURL(), this);
       PrintF("at ");
-      if (IsString(*name) && Cast<String>(*name)->length() > 0) {
+      if (IsString(*name) && Cast<String>(*name)->untrusted_length() > 0) {
         Cast<String>(*name)->PrintOn(stdout);
       } else {
         PrintF("<anonymous>");

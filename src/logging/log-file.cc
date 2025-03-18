@@ -115,9 +115,10 @@ void LogFile::MessageBuilder::AppendString(Tagged<String> str,
 
   DisallowGarbageCollection no_gc;  // Ensure string stays valid.
   SharedStringAccessGuardIfNeeded access_guard(str);
-  int length = str->length();
-  if (length_limit) length = std::min(length, *length_limit);
-  for (int i = 0; i < length; i++) {
+  uint32_t length = str->untrusted_length().TrustNow();
+  if (length_limit)
+    length = std::min(length, static_cast<uint32_t>(*length_limit));
+  for (uint32_t i = 0; i < length; i++) {
     uint16_t c = str->Get(i, access_guard);
     if (c <= 0xFF) {
       AppendCharacter(static_cast<char>(c));
@@ -210,13 +211,13 @@ void LogFile::MessageBuilder::AppendSymbolNameDetails(Tagged<String> str,
 
   DisallowGarbageCollection no_gc;  // Ensure string stays valid.
   OFStream& os = log_->os_;
-  int limit = str->length();
-  if (limit > 0x1000) limit = 0x1000;
+  uint32_t length = str->untrusted_length().TrustNow();
+  uint32_t limit = std::min(length, 0x1000u);
   if (show_impl_info) {
     os << (str->IsOneByteRepresentation() ? 'a' : '2');
     if (StringShape(str).IsExternal()) os << 'e';
     if (StringShape(str).IsInternalized()) os << '#';
-    os << ':' << str->length() << ':';
+    os << ':' << length << ':';
   }
   AppendString(str, limit);
 }

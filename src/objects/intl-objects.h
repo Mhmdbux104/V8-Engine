@@ -380,7 +380,7 @@ class Intl {
   // Convert a Handle<String> to icu::UnicodeString
   static icu::UnicodeString ToICUUnicodeString(Isolate* isolate,
                                                DirectHandle<String> string,
-                                               int offset = 0);
+                                               uint32_t offset = 0);
 
   static const uint8_t* ToLatin1LowerTable();
 

@@ -703,8 +703,9 @@ TEST_F(RegExpTest, MacroAssemblerNativeSuccess) {
   DirectHandle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
-  NativeRegExpMacroAssembler::Result result = Execute(
-      *regexp, *input, 0, start_adr, start_adr + seq_input->length(), captures);
+  NativeRegExpMacroAssembler::Result result =
+      Execute(*regexp, *input, 0, start_adr,
+              start_adr + seq_input->checked_length(), captures);
 
   CHECK_EQ(NativeRegExpMacroAssembler::SUCCESS, result);
   CHECK_EQ(-1, captures[0]);
@@ -750,8 +751,9 @@ TEST_F(RegExpTest, MacroAssemblerNativeSimple) {
   DirectHandle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
-  NativeRegExpMacroAssembler::Result result = Execute(
-      *regexp, *input, 0, start_adr, start_adr + input->length(), captures);
+  NativeRegExpMacroAssembler::Result result =
+      Execute(*regexp, *input, 0, start_adr,
+              start_adr + input->checked_length(), captures);
 
   CHECK_EQ(NativeRegExpMacroAssembler::SUCCESS, result);
   CHECK_EQ(0, captures[0]);
@@ -763,8 +765,8 @@ TEST_F(RegExpTest, MacroAssemblerNativeSimple) {
   seq_input = Cast<SeqOneByteString>(input);
   start_adr = seq_input->GetCharsAddress();
 
-  result = Execute(*regexp, *input, 0, start_adr, start_adr + input->length(),
-                   captures);
+  result = Execute(*regexp, *input, 0, start_adr,
+                   start_adr + input->checked_length(), captures);
 
   CHECK_EQ(NativeRegExpMacroAssembler::FAILURE, result);
 }
@@ -811,8 +813,9 @@ TEST_F(RegExpTest, MacroAssemblerNativeSimpleUC16) {
   DirectHandle<SeqTwoByteString> seq_input = Cast<SeqTwoByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
-  NativeRegExpMacroAssembler::Result result = Execute(
-      *regexp, *input, 0, start_adr, start_adr + input->length(), captures);
+  NativeRegExpMacroAssembler::Result result =
+      Execute(*regexp, *input, 0, start_adr,
+              start_adr + input->checked_length(), captures);
 
   CHECK_EQ(NativeRegExpMacroAssembler::SUCCESS, result);
   CHECK_EQ(0, captures[0]);
@@ -830,7 +833,7 @@ TEST_F(RegExpTest, MacroAssemblerNativeSimpleUC16) {
   start_adr = seq_input->GetCharsAddress();
 
   result = Execute(*regexp, *input, 0, start_adr,
-                   start_adr + input->length() * 2, captures);
+                   start_adr + input->checked_length() * 2, captures);
 
   CHECK_EQ(NativeRegExpMacroAssembler::FAILURE, result);
 }
@@ -863,8 +866,9 @@ TEST_F(RegExpTest, MacroAssemblerNativeBacktrack) {
   DirectHandle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
-  NativeRegExpMacroAssembler::Result result = Execute(
-      *regexp, *input, 0, start_adr, start_adr + input->length(), nullptr);
+  NativeRegExpMacroAssembler::Result result =
+      Execute(*regexp, *input, 0, start_adr,
+              start_adr + input->checked_length(), nullptr);
 
   CHECK_EQ(NativeRegExpMacroAssembler::FAILURE, result);
 }
@@ -902,8 +906,9 @@ TEST_F(RegExpTest, MacroAssemblerNativeBackReferenceLATIN1) {
   Address start_adr = seq_input->GetCharsAddress();
 
   int output[4];
-  NativeRegExpMacroAssembler::Result result = Execute(
-      *regexp, *input, 0, start_adr, start_adr + input->length(), output);
+  NativeRegExpMacroAssembler::Result result =
+      Execute(*regexp, *input, 0, start_adr,
+              start_adr + input->checked_length(), output);
 
   CHECK_EQ(NativeRegExpMacroAssembler::SUCCESS, result);
   CHECK_EQ(0, output[0]);
@@ -949,8 +954,9 @@ TEST_F(RegExpTest, MacroAssemblerNativeBackReferenceUC16) {
   Address start_adr = seq_input->GetCharsAddress();
 
   int output[4];
-  NativeRegExpMacroAssembler::Result result = Execute(
-      *regexp, *input, 0, start_adr, start_adr + input->length() * 2, output);
+  NativeRegExpMacroAssembler::Result result =
+      Execute(*regexp, *input, 0, start_adr,
+              start_adr + input->checked_length() * 2, output);
 
   CHECK_EQ(NativeRegExpMacroAssembler::SUCCESS, result);
   CHECK_EQ(0, output[0]);
@@ -997,13 +1003,14 @@ TEST_F(RegExpTest, MacroAssemblernativeAtStart) {
   DirectHandle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
-  NativeRegExpMacroAssembler::Result result = Execute(
-      *regexp, *input, 0, start_adr, start_adr + input->length(), nullptr);
+  NativeRegExpMacroAssembler::Result result =
+      Execute(*regexp, *input, 0, start_adr,
+              start_adr + input->checked_length(), nullptr);
 
   CHECK_EQ(NativeRegExpMacroAssembler::SUCCESS, result);
 
   result = Execute(*regexp, *input, 3, start_adr + 3,
-                   start_adr + input->length(), nullptr);
+                   start_adr + input->checked_length(), nullptr);
 
   CHECK_EQ(NativeRegExpMacroAssembler::SUCCESS, result);
 }
@@ -1050,8 +1057,9 @@ TEST_F(RegExpTest, MacroAssemblerNativeBackRefNoCase) {
   Address start_adr = seq_input->GetCharsAddress();
 
   int output[4];
-  NativeRegExpMacroAssembler::Result result = Execute(
-      *regexp, *input, 0, start_adr, start_adr + input->length(), output);
+  NativeRegExpMacroAssembler::Result result =
+      Execute(*regexp, *input, 0, start_adr,
+              start_adr + input->checked_length(), output);
 
   CHECK_EQ(NativeRegExpMacroAssembler::SUCCESS, result);
   CHECK_EQ(0, output[0]);
@@ -1145,8 +1153,9 @@ TEST_F(RegExpTest, MacroAssemblerNativeRegisters) {
   Address start_adr = seq_input->GetCharsAddress();
 
   int output[6];
-  NativeRegExpMacroAssembler::Result result = Execute(
-      *regexp, *input, 0, start_adr, start_adr + input->length(), output);
+  NativeRegExpMacroAssembler::Result result =
+      Execute(*regexp, *input, 0, start_adr,
+              start_adr + input->checked_length(), output);
 
   CHECK_EQ(NativeRegExpMacroAssembler::SUCCESS, result);
   CHECK_EQ(0, output[0]);
@@ -1181,8 +1190,9 @@ TEST_F(RegExpTest, MacroAssemblerStackOverflow) {
   DirectHandle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
-  NativeRegExpMacroAssembler::Result result = Execute(
-      *regexp, *input, 0, start_adr, start_adr + input->length(), nullptr);
+  NativeRegExpMacroAssembler::Result result =
+      Execute(*regexp, *input, 0, start_adr,
+              start_adr + input->checked_length(), nullptr);
 
   CHECK_EQ(NativeRegExpMacroAssembler::EXCEPTION, result);
   CHECK(isolate()->has_exception());
@@ -1222,8 +1232,9 @@ TEST_F(RegExpTest, MacroAssemblerNativeLotsOfRegisters) {
   Address start_adr = seq_input->GetCharsAddress();
 
   int captures[2];
-  NativeRegExpMacroAssembler::Result result = Execute(
-      *regexp, *input, 0, start_adr, start_adr + input->length(), captures);
+  NativeRegExpMacroAssembler::Result result =
+      Execute(*regexp, *input, 0, start_adr,
+              start_adr + input->checked_length(), captures);
 
   CHECK_EQ(NativeRegExpMacroAssembler::SUCCESS, result);
   CHECK_EQ(0, captures[0]);

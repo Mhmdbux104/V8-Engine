@@ -142,8 +142,8 @@ bool IntoOneAndTwoByte(DirectHandle<String> uri, bool is_uri,
   DisallowGarbageCollection no_gc;
   String::FlatContent uri_content = uri->GetFlatContent(no_gc);
 
-  int uri_length = uri->length();
-  for (int k = 0; k < uri_length; k++) {
+  uint32_t uri_length = uri->checked_length();
+  for (uint32_t k = 0; k < uri_length; k++) {
     base::uc16 code = uri_content.Get(k);
     if (code == '%') {
       int two_digits;
@@ -280,7 +280,7 @@ void EncodePair(base::uc16 cc1, base::uc16 cc2, std::vector<uint8_t>* buffer) {
 MaybeDirectHandle<String> Uri::Encode(Isolate* isolate,
                                       DirectHandle<String> uri, bool is_uri) {
   uri = String::Flatten(isolate, uri);
-  int uri_length = uri->length();
+  uint32_t uri_length = uri->untrusted_length().TrustNow();
   std::vector<uint8_t> buffer;
   buffer.reserve(uri_length);
 
@@ -289,7 +289,7 @@ MaybeDirectHandle<String> Uri::Encode(Isolate* isolate,
     DisallowGarbageCollection no_gc;
     String::FlatContent uri_content = uri->GetFlatContent(no_gc);
 
-    for (int k = 0; k < uri_length; k++) {
+    for (uint32_t k = 0; k < uri_length; k++) {
       base::uc16 cc1 = uri_content.Get(k);
       if (unibrow::Utf16::IsLeadSurrogate(cc1)) {
         k++;
@@ -349,7 +349,7 @@ template <typename Char>
 MaybeHandle<String> UnescapeSlow(Isolate* isolate, DirectHandle<String> string,
                                  int start_index) {
   bool one_byte = true;
-  uint32_t length = string->length();
+  uint32_t length = string->untrusted_length().TrustNow();
 
   int unescaped_length = 0;
   {
@@ -439,7 +439,7 @@ static MaybeHandle<String> EscapePrivate(Isolate* isolate,
                                          Handle<String> string) {
   DCHECK(string->IsFlat());
   uint32_t escaped_length = 0;
-  uint32_t length = string->length();
+  uint32_t length = string->untrusted_length().TrustNow();
 
   {
     DisallowGarbageCollection no_gc;

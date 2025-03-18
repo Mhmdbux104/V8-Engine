@@ -205,7 +205,7 @@ DirectHandle<JSObject> JSCollator::ResolvedOptions(
   // If the collator return the locale differ from what got requested, we stored
   // it in the collator->locale. Otherwise, we just use the one from the
   // collator.
-  if (collator->locale()->length() != 0) {
+  if (collator->locale()->untrusted_length() != Untrusted<uint32_t>{0}) {
     // Get the locale from collator->locale() since we know in some cases
     // collator won't be able to return the requested one, such as zh_CN.
     DirectHandle<String> locale_from_collator(collator->locale(), isolate);

@@ -85,7 +85,8 @@ class ConcurrentStringThread final : public v8::base::Thread {
     sema_started_->Signal();
     // Check the three operations we do from the StringRef concurrently: get the
     // string, the nth character, and convert into a double.
-    EXPECT_EQ(str_->length(kAcquireLoad), static_cast<uint32_t>(length_));
+    EXPECT_EQ(str_->unchecked_length(kAcquireLoad),
+              static_cast<uint32_t>(length_));
     for (unsigned int i = 0; i < length_; ++i) {
       EXPECT_EQ(str_->Get(i, &local_isolate), chars_[i]);
     }
