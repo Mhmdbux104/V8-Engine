@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86e6d135_a2f11d8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-18T07:26:55Z",
+      "side": 1,
+      "message": "Enabled pointer compression on simulator",
+      "parentUuid": "6404b4b3_a951ab9a",
+      "revId": "479f66e382dcf726f7828ba14a2f2f0742c5ecd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d786ce2_29404aa4",
         "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
         "patchSetId": 5
