@@ -34,6 +34,23 @@
       "parentUuid": "dc00feca_24901df5",
       "revId": "479f66e382dcf726f7828ba14a2f2f0742c5ecd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d786ce2_29404aa4",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3963,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-18T03:35:12Z",
+      "side": 1,
+      "message": "kRiscvCmp32 can produce against zero case. So is it necessary to retain kRiscvCmpZero32?   kRiscvCmpZero32 was introduced in change-5454696(https://chromium-review.googlesource.com/c/v8/v8/+/5454696).",
+      "revId": "479f66e382dcf726f7828ba14a2f2f0742c5ecd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
