@@ -33,6 +33,24 @@
       "message": "Nit: only need to do `StringIndexOf` for `\u0027v\u0027` if `\u0027u\u0027` is not found.",
       "revId": "3c6396cdefac9872c8a3d17a0989d5660284fcff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4591d2_d7dd1593",
+        "filename": "src/builtins/regexp-match.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-03-18T22:48:44Z",
+      "side": 1,
+      "message": "Removed variable and changed to use || evaluation ;)",
+      "parentUuid": "0f659699_986ea15f",
+      "revId": "3c6396cdefac9872c8a3d17a0989d5660284fcff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
