@@ -44,6 +44,12 @@ extern class JSExternalObject extends JSObject {
   value: ExternalPointer;
 }
 
+// Mirror JSAPIObjectWithEmbedderSlots. These objects are also considered API
+// wrapper objects for convenience.
+extern class JSCppHeapExternalObject extends JSObject {
+  cpp_heap_wrappable: CppHeapPointer;
+}
+
 // A JSObject that may contain EmbedderDataSlots for purposes other than being
 // an API wrapper object. E.g., Promise objects can be set up to have embedder
 // fields.
