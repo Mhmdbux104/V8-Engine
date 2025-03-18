@@ -149,6 +149,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "301a1a46_caf1d2f7",
+        "filename": "test/mjsunit/maglev/checkmaps-with-migration-and-deopt-poly3.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T12:09:49Z",
+      "side": 1,
+      "message": "Because of my change in isMaglevved it returns true above in line 36. I assume when it now optimizes to TF the call in line 39 deopts TF, but it doesn\u0027t deopt Maglev.",
+      "parentUuid": "fceaab60_ceb95bc2",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ebd53d40_17326fb1",
         "filename": "test/mjsunit/maglev/no-deopt-deprecated-map.js",
         "patchSetId": 4
