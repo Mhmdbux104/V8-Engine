@@ -1,0 +1,223 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50e8a8e_f3a4384d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T10:39:42Z",
+      "side": 1,
+      "message": "PTAL. Not sure if this is useful on the long run, but it would have detected one bug early.\n\nA few tests have premises that don\u0027t hold with this mode. I\u0027ve marked the cases below (assuming that there\u0027s no turbofan bug hiding there, just different expected behavior). Not sure if there\u0027s a more clever way of working around that.",
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038935a6_fc57d38e",
+        "filename": "test/mjsunit/maglev/array-prototype-map-elements-kinds.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T10:39:42Z",
+      "side": 1,
+      "message": "Fails here otherwise.",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 44
+      },
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7afec1eb_0de6553d",
+        "filename": "test/mjsunit/maglev/checkmaps-with-migration-and-deopt-poly3.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T10:39:42Z",
+      "side": 1,
+      "message": "Fails here otherwise.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd53d40_17326fb1",
+        "filename": "test/mjsunit/maglev/no-deopt-deprecated-map.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T10:39:42Z",
+      "side": 1,
+      "message": "Fails here otherwise.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786c3845_5bd363e3",
+        "filename": "test/mjsunit/maglev/phi-untagging-conversions.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T10:39:42Z",
+      "side": 1,
+      "message": "Fails here otherwise.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bf1dddb8_78d54b86",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/mjsunit/maglev/phi-untagging-conversions.js",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "// assertUnoptimized(unused_required_CheckedSmiUntag);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d8e84b_597065cd",
+        "filename": "test/mjsunit/maglev/strict-equals-receiver-or-null-or-undefined.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T10:39:42Z",
+      "side": 1,
+      "message": "Fails here otherwise.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606af16c_71a289ad",
+        "filename": "test/mjsunit/maglev/string-compare.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T10:39:42Z",
+      "side": 1,
+      "message": "Fails here otherwise.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5fa05e_47945b7d",
+        "filename": "test/mjsunit/maglev/typed-array-length-index-into-typed-array-large.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T10:39:42Z",
+      "side": 1,
+      "message": "This fails otherwise. Looks like for TF this is working.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9671cfd7_5e60a098",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-18T10:39:42Z",
+      "side": 1,
+      "message": "A few tests explicitly set --no-turbofan and use %OptimizeMaglevOnNextCall. Those don\u0027t work without turbofan in this variant. Passing --turbofan, however, leads to a contradiction and these (3) tests will just be skipped.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 21
+      },
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
