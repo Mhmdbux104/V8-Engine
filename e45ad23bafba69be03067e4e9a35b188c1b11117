@@ -1,0 +1,498 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b18df75_b5c60105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Hey Sam,\n\nhappy to continue the review on this CL until it\u0027s ready to land.\n\nHowever, before we build any more complexity on top of this, I think we\u0027ll need to start a formal process for a design review here following https://v8.dev/docs/design-review-guidelines.\n\nSo we\u0027ll need a design doc describing clearly the goals of these optimizations, what we expect from them etc. I don\u0027t think we need any concrete numbers right now (though the ones you have already based on the parts you already built would be highly appreciated).\n\nFor sure you\u0027ll need a section describing if and how this aligns with the revectorization work done with the `WasmRevecReducer`. If it doesn\u0027t align, we\u0027ll need to figure out how to align this.\n\nAs reviewers to LGTM please add @dmercadier@chromium.org, @ecmziegler@chromium.org and @mliedtke@chromium.org.",
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d446f8_14635128",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5678,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Can we make these arrays safe and easier to read, e.g.:\n```suggestion\n  OptionalOpIndex first \u003d FindProjection(node, 0);\n  DCHECK(first.valid());\n  OptionalOpIndex second \u003d FindProjection(node, 1);\n  DCHECK(second.valid());\n\n  InstructionOperand outputs[] \u003d {\n    g.DefineAsFixed(first.value(), fp_fixed1),\n    g.DefineAsFixed(second.value(), fp_fixed2),\n  }\n\n  InstructionOperand inputs[] \u003d {\n    EmitAddBeforeLoadOrStore(this, node, \u0026opcode),\n    g.TempImmediate(0),\n  };\n  Emit(opcode, arraysize(arraysize(outputs), outputs, arraysize(inputs), inputs);\n```\nI know this has been a common pattern so far.",
+      "range": {
+        "startLine": 5664,
+        "startChar": 0,
+        "endLine": 5678,
+        "endChar": 59
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc82696_bdd492d1",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3680,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "The implementation performs `DCHECK`s that the projections are valid, why do we have conditional branches above then?",
+      "range": {
+        "startLine": 3680,
+        "startChar": 13,
+        "endLine": 3680,
+        "endChar": 45
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85dc08a0_8444aa47",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also have `Simd128LoadPairDeinterleaveOp` here?",
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f9fd88_23ef5fff",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8355,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Could you please add a small comment what this operation does? It might not be very obvious (it isn\u0027t for me 😊).",
+      "range": {
+        "startLine": 8355,
+        "startChar": 7,
+        "endLine": 8355,
+        "endChar": 36
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2fb2f04_15d596e6",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "So, just to clarify, the `Simd128LoadPairDeinterleaveOp` is a `Simd256` load plus some shuffle op on that value to split it into one `S128` with the odd lanes and one `S128` with even lanes?\n\nIn a future where the wasm revec reducer is also running for arm64, would there be any chance to even integrate these two optimizations?",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 49
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1efa85_6c0e1e2c",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Why are the loads called `shuffle_*` here?",
+      "range": {
+        "startLine": 305,
+        "startChar": 48,
+        "endLine": 306,
+        "endChar": 75
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534b42d9_d970f16e",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "So coming back to this, the `WasmSimdPhase` is only included in arm64. So what\u0027s the benefit of the extra #ifdef? Do we assume that we\u0027ll be able to take over the `WasmSimdPhase` for other architectures but we assume that the `DEINTERLEAVED_MEM_OPS` won\u0027t apply to x64?\n\nIf not, we should reduce the complexity and remove this extra compile-time flag as it increases the total amount of possible combinations.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 40
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e3f423_9c71054e",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Nit: this should be const.",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 24
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8dc83f_bbacecc8",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Let\u0027s remove this function and just change the callers from:\n```\nAddShuffle(even_64x2_shuffles_, true,\n                   Simd128LoadPairDeinterleaveOp::Kind::k64x4);\n```\nto\n```\nAddShuffle(even_64x2_shuffles_, odd_64x2_shuffles_, true,\n                   Simd128LoadPairDeinterleaveOp::Kind::k64x4);\n```",
+      "range": {
+        "startLine": 206,
+        "startChar": 22,
+        "endLine": 206,
+        "endChar": 43
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7373cde8_fc2f2433",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Nit: Mark as const, then we also get a const ref in the line below.",
+      "range": {
+        "startLine": 283,
+        "startChar": 37,
+        "endLine": 283,
+        "endChar": 40
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f523a4ab_7dad8752",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n    if (auto maybe_combined \u003d AlreadyCombined(\u0026load)) {\n```",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 37
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b33b31_829f1006",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "I have to admit that I\u0027m not really sure why it is enough to check for the `left` side in `IsDeinterleaveCandidate`.",
+      "range": {
+        "startLine": 324,
+        "startChar": 42,
+        "endLine": 324,
+        "endChar": 65
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c00a30_be04d27b",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "```suggestion\n    if (auto maybe_candidate \u003d analyzer_-\u003eIsDeinterleaveCandidate(\u0026load)) {\n```",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 38
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90846d3e_67d37392",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Nit: There\u0027s a decent amount of east-const in this CL while our coding style suggests to put the const left.",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 326,
+        "endChar": 16
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcf9c28_160a575c",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Given that `IsDeinterleaveCandidate` only checks for `.left`, how can this condition ever be false?",
+      "range": {
+        "startLine": 335,
+        "startChar": 10,
+        "endLine": 335,
+        "endChar": 32
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edff4397_2a66fa27",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Do we still have an optimization in the reducer / later phases to remove the `WordPtrAdd` if the `index` is `__ IntPtrConstant(0)`?\nOtherwise I\u0027d propose to add an extra condition here to directly generate a constant here if the index is 0.",
+      "range": {
+        "startLine": 350,
+        "startChar": 16,
+        "endLine": 350,
+        "endChar": 50
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733418ec_1bba668c",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "If we always merge the offset with the index, can we remove the offset from the operation?",
+      "range": {
+        "startLine": 353,
+        "startChar": 72,
+        "endLine": 353,
+        "endChar": 73
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08c5f41_60250369",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n    if (auto maybe_deinterleaved_load \u003d IsDeinterleaveLoadShuffle(\u0026shuffle)) {\n```",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 47
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe279901_eaac5591",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3485,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "Could you please add a one liner on each scope what the test case is? Like here probably something like `// Test deinterlaved 64x4 load with immediate.`?",
+      "range": {
+        "startLine": 3485,
+        "startChar": 34,
+        "endLine": 3485,
+        "endChar": 45
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c29886f8_6a1e32ae",
+        "filename": "test/unittests/compiler/turboshaft/wasm-simd-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "What\u0027s the reason here? Is it in general not possible for high shuffles or is this because of the used `shuffle_bytes`?",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 243,
+        "endChar": 42
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46416831_a67be02b",
+        "filename": "test/unittests/compiler/turboshaft/wasm-simd-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-18T15:07:31Z",
+      "side": 1,
+      "message": "How do we end up with these `expected_count` numbers, I\u0027m not sure I understand the test case.",
+      "range": {
+        "startLine": 262,
+        "startChar": 58,
+        "endLine": 262,
+        "endChar": 59
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
