@@ -16,6 +16,23 @@
       "message": "Some cleanup, PTAL.",
       "revId": "363814f9f6ea32601466fd3372365776939039c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6165088e_a575de4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-18T17:09:36Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "363814f9f6ea32601466fd3372365776939039c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
