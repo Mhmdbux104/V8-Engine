@@ -16,6 +16,46 @@
       "message": "Thanks for the review, PTALA",
       "revId": "95cf96ee7d7f332390c1cdbd1ced7e921c59c105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9f13d5_538058c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T14:18:23Z",
+      "side": 1,
+      "message": "lgtm, cool!",
+      "revId": "95cf96ee7d7f332390c1cdbd1ced7e921c59c105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1985b56b_5fc3dfdf",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T14:18:23Z",
+      "side": 1,
+      "message": "nit: I\u0027d drop the `else`",
+      "range": {
+        "startLine": 269,
+        "startChar": 6,
+        "endLine": 269,
+        "endChar": 10
+      },
+      "revId": "95cf96ee7d7f332390c1cdbd1ced7e921c59c105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
