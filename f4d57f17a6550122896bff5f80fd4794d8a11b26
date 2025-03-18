@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e987fd0_deb6b20d",
+        "filename": "include/v8-template.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-18T18:35:19Z",
+      "side": 1,
+      "message": "Do we need a return value to actually check something in Blink? E.g., don\u0027t we want to check that certain types are going to be promoted to have a mechansim that avoids this breaking in future?",
+      "range": {
+        "startLine": 710,
+        "startChar": 7,
+        "endLine": 710,
+        "endChar": 43
+      },
+      "revId": "f4d57f17a6550122896bff5f80fd4794d8a11b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
