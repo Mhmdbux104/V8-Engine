@@ -20,6 +20,41 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "28bb9f96_55636ec2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-18T10:54:55Z",
+      "side": 1,
+      "message": "lgtm, test *all* the configurations 😊",
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48996b4b_79ed160b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-18T10:54:55Z",
+      "side": 1,
+      "message": "That one bug was a known one; since TF only had a benign correctness issue and Maglev had a vulnerability, I landed the vulnerability fix earlier \u0026 separately on purpose.\n\nBut it\u0027s possible we\u0027ll have other cases like that in the future!",
+      "parentUuid": "e50e8a8e_f3a4384d",
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "038935a6_fc57d38e",
         "filename": "test/mjsunit/maglev/array-prototype-map-elements-kinds.js",
         "patchSetId": 4
@@ -43,6 +78,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9d9da042_c26c4717",
+        "filename": "test/mjsunit/maglev/array-prototype-map-elements-kinds.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-18T10:54:55Z",
+      "side": 1,
+      "message": "This is a legit difference between maglev and turbofan.",
+      "parentUuid": "038935a6_fc57d38e",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 44
+      },
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7afec1eb_0de6553d",
         "filename": "test/mjsunit/maglev/checkmaps-with-migration-and-deopt-poly3.js",
         "patchSetId": 4
@@ -54,6 +113,30 @@
       "writtenOn": "2025-03-18T10:39:42Z",
       "side": 1,
       "message": "Fails here otherwise.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "208d3f50246c870fae936a45360c44f0359ece7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fceaab60_ceb95bc2",
+        "filename": "test/mjsunit/maglev/checkmaps-with-migration-and-deopt-poly3.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-18T10:54:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure which of these are legit differences, now that you changed isMaglevved to return true here, and which should be investigated more. But okay, we have those potential bugs with or without this feature :)",
+      "parentUuid": "7afec1eb_0de6553d",
       "range": {
         "startLine": 41,
         "startChar": 0,
