@@ -180,6 +180,30 @@
       },
       "revId": "3f005c5876dfc8ed1abf03bbee8edb5d468ebea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5a7080_c2988aed",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-18T18:26:35Z",
+      "side": 1,
+      "message": "Resolving for landing.",
+      "parentUuid": "ed2aa8bd_99124e41",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "3f005c5876dfc8ed1abf03bbee8edb5d468ebea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
