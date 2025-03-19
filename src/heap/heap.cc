@@ -7444,6 +7444,21 @@ int Heap::NextStackTraceId() {
   return last_id;
 }
 
+void Heap::MinorGCOnStackGuardIfNeeded() {
+  if (!minor_gc_job_ || !minor_gc_job_->IsScheduled()) {
+    return;
+  }
+  if (!v8_flags.separate_gc_phases || !incremental_marking()->IsMarking()) {
+    return;
+  }
+  DCHECK_EQ(V8_DEFAULT_STACK_SIZE_KB * 1024,
+            uintptr_t(base::Stack::GetStackStart()) -
+                isolate_->stack_guard()->real_climit());
+  const size_t current_stack_depth =
+      uintptr_t(base::Stack::GetStackStart()) - GetCurrentStackPosition();
+  PrintIsolate(isolate_, "current_stack_depth = %zu\n", current_stack_depth);
+}
+
 EmbedderStackStateScope::EmbedderStackStateScope(
     Heap* heap, EmbedderStackStateOrigin origin, StackState stack_state)
     : heap_(heap),

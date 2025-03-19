@@ -324,6 +324,8 @@ Tagged<Object> StackGuard::HandleInterrupts(InterruptLevel level) {
     isolate_->heap()->HandleGCRequest();
   }
 
+  isolate_->heap()->MinorGCOnStackGuardIfNeeded();
+
   if (TestAndClear(&interrupt_flags, START_INCREMENTAL_MARKING)) {
     isolate_->heap()->StartIncrementalMarkingOnInterrupt();
   }
