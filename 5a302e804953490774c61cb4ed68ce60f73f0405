@@ -16,6 +16,24 @@
       "message": "```suggestion\n      // Found worthwhile run of alternatives with common affix of at least one\n```",
       "revId": "5a302e804953490774c61cb4ed68ce60f73f0405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c097f1_20eb316f",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-03-19T15:10:36Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "f65b49c0_8c3c469e",
+      "revId": "5a302e804953490774c61cb4ed68ce60f73f0405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
