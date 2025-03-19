@@ -11,7 +11,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_PromiseRejectEventFromStack) {
+RUNTIME_FUNCTION(PromiseRejectEventFromStack) {
   DCHECK_EQ(2, args.length());
   HandleScope scope(isolate);
   DirectHandle<JSPromise> promise = args.at<JSPromise>(0);
@@ -29,7 +29,7 @@ RUNTIME_FUNCTION(Runtime_PromiseRejectEventFromStack) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_PromiseRejectAfterResolved) {
+RUNTIME_FUNCTION(PromiseRejectAfterResolved) {
   DCHECK_EQ(2, args.length());
   HandleScope scope(isolate);
   DirectHandle<JSPromise> promise = args.at<JSPromise>(0);
@@ -39,7 +39,7 @@ RUNTIME_FUNCTION(Runtime_PromiseRejectAfterResolved) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_PromiseResolveAfterResolved) {
+RUNTIME_FUNCTION(PromiseResolveAfterResolved) {
   DCHECK_EQ(2, args.length());
   HandleScope scope(isolate);
   DirectHandle<JSPromise> promise = args.at<JSPromise>(0);
@@ -49,7 +49,7 @@ RUNTIME_FUNCTION(Runtime_PromiseResolveAfterResolved) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_PromiseRevokeReject) {
+RUNTIME_FUNCTION(PromiseRevokeReject) {
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
   DirectHandle<JSPromise> promise = args.at<JSPromise>(0);
@@ -60,7 +60,7 @@ RUNTIME_FUNCTION(Runtime_PromiseRevokeReject) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_EnqueueMicrotask) {
+RUNTIME_FUNCTION(EnqueueMicrotask) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -73,14 +73,14 @@ RUNTIME_FUNCTION(Runtime_EnqueueMicrotask) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_PerformMicrotaskCheckpoint) {
+RUNTIME_FUNCTION(PerformMicrotaskCheckpoint) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   MicrotasksScope::PerformCheckpoint(reinterpret_cast<v8::Isolate*>(isolate));
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_RunMicrotaskCallback) {
+RUNTIME_FUNCTION(RunMicrotaskCallback) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Tagged<Object> microtask_callback = args[0];
@@ -95,7 +95,7 @@ RUNTIME_FUNCTION(Runtime_RunMicrotaskCallback) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_PromiseHookInit) {
+RUNTIME_FUNCTION(PromiseHookInit) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSPromise> promise = args.at<JSPromise>(0);
@@ -105,7 +105,7 @@ RUNTIME_FUNCTION(Runtime_PromiseHookInit) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_PromiseHookBefore) {
+RUNTIME_FUNCTION(PromiseHookBefore) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSReceiver> promise = args.at<JSReceiver>(0);
@@ -116,7 +116,7 @@ RUNTIME_FUNCTION(Runtime_PromiseHookBefore) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_PromiseHookAfter) {
+RUNTIME_FUNCTION(PromiseHookAfter) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSReceiver> promise = args.at<JSReceiver>(0);
@@ -127,7 +127,7 @@ RUNTIME_FUNCTION(Runtime_PromiseHookAfter) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_RejectPromise) {
+RUNTIME_FUNCTION(RejectPromise) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSPromise> promise = args.at<JSPromise>(0);
@@ -137,7 +137,7 @@ RUNTIME_FUNCTION(Runtime_RejectPromise) {
                             Object::BooleanValue(*debug_event, isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_ResolvePromise) {
+RUNTIME_FUNCTION(ResolvePromise) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSPromise> promise = args.at<JSPromise>(0);
@@ -150,7 +150,7 @@ RUNTIME_FUNCTION(Runtime_ResolvePromise) {
 
 // A helper function to be called when constructing AggregateError objects. This
 // takes care of the Error-related construction, e.g., stack traces.
-RUNTIME_FUNCTION(Runtime_ConstructAggregateErrorHelper) {
+RUNTIME_FUNCTION(ConstructAggregateErrorHelper) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSFunction> target = args.at<JSFunction>(0);
@@ -169,7 +169,7 @@ RUNTIME_FUNCTION(Runtime_ConstructAggregateErrorHelper) {
 
 // A helper function to be called when constructing AggregateError objects. This
 // takes care of the Error-related construction, e.g., stack traces.
-RUNTIME_FUNCTION(Runtime_ConstructInternalAggregateErrorHelper) {
+RUNTIME_FUNCTION(ConstructInternalAggregateErrorHelper) {
   HandleScope scope(isolate);
   DCHECK_GE(args.length(), 1);
   int message_template_index = args.smi_value_at(0);
@@ -199,7 +199,7 @@ RUNTIME_FUNCTION(Runtime_ConstructInternalAggregateErrorHelper) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_ConstructSuppressedError) {
+RUNTIME_FUNCTION(ConstructSuppressedError) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSFunction> target = args.at<JSFunction>(0);

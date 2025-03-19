@@ -61,7 +61,7 @@ Address FindInterpreterEntryFramePointer(Isolate* isolate) {
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
+RUNTIME_FUNCTION(WasmRunInterpreter) {
   DCHECK_EQ(3, args.length());
   HandleScope scope(isolate);
   DirectHandle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);

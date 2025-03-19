@@ -14,7 +14,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_AtomicsNumWaitersForTesting) {
+RUNTIME_FUNCTION(AtomicsNumWaitersForTesting) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSTypedArray> sta = args.at<JSTypedArray>(0);
@@ -31,7 +31,7 @@ RUNTIME_FUNCTION(Runtime_AtomicsNumWaitersForTesting) {
       FutexEmulation::NumWaitersForTesting(*array_buffer, addr));
 }
 
-RUNTIME_FUNCTION(Runtime_AtomicsNumUnresolvedAsyncPromisesForTesting) {
+RUNTIME_FUNCTION(AtomicsNumUnresolvedAsyncPromisesForTesting) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSTypedArray> sta = args.at<JSTypedArray>(0);
@@ -48,7 +48,7 @@ RUNTIME_FUNCTION(Runtime_AtomicsNumUnresolvedAsyncPromisesForTesting) {
       *array_buffer, addr));
 }
 
-RUNTIME_FUNCTION(Runtime_SetAllowAtomicsWait) {
+RUNTIME_FUNCTION(SetAllowAtomicsWait) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   bool set = Cast<Boolean>(args[0])->ToBool(isolate);

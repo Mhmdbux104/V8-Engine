@@ -32,7 +32,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION_RETURN_PAIR(Runtime_DebugBreakOnBytecode) {
+RUNTIME_FUNCTION_RETURN_PAIR(DebugBreakOnBytecode) {
   using interpreter::Bytecode;
   using interpreter::Bytecodes;
   using interpreter::OperandScale;
@@ -109,7 +109,7 @@ RUNTIME_FUNCTION_RETURN_PAIR(Runtime_DebugBreakOnBytecode) {
                   Smi::FromInt(static_cast<uint8_t>(bytecode)));
 }
 
-RUNTIME_FUNCTION(Runtime_DebugBreakAtEntry) {
+RUNTIME_FUNCTION(DebugBreakAtEntry) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -131,7 +131,7 @@ RUNTIME_FUNCTION(Runtime_DebugBreakAtEntry) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_HandleDebuggerStatement) {
+RUNTIME_FUNCTION(HandleDebuggerStatement) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
   if (isolate->debug()->break_points_active()) {
@@ -145,7 +145,7 @@ RUNTIME_FUNCTION(Runtime_HandleDebuggerStatement) {
   return isolate->stack_guard()->HandleInterrupts();
 }
 
-RUNTIME_FUNCTION(Runtime_ScheduleBreak) {
+RUNTIME_FUNCTION(ScheduleBreak) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
   isolate->RequestInterrupt(
@@ -384,7 +384,7 @@ MaybeHandle<JSArray> Runtime::GetInternalProperties(
       ArrayList::ToFixedArray(isolate, result), PACKED_ELEMENTS);
 }
 
-RUNTIME_FUNCTION(Runtime_GetGeneratorScopeCount) {
+RUNTIME_FUNCTION(GetGeneratorScopeCount) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -407,7 +407,7 @@ RUNTIME_FUNCTION(Runtime_GetGeneratorScopeCount) {
   return Smi::FromInt(n);
 }
 
-RUNTIME_FUNCTION(Runtime_GetGeneratorScopeDetails) {
+RUNTIME_FUNCTION(GetGeneratorScopeDetails) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
 
@@ -456,7 +456,7 @@ static bool SetScopeVariableValue(ScopeIterator* it, int index,
 // args[3]: object: new value
 //
 // Return true if success and false otherwise
-RUNTIME_FUNCTION(Runtime_SetGeneratorScopeVariableValue) {
+RUNTIME_FUNCTION(SetGeneratorScopeVariableValue) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   Handle<JSGeneratorObject> gen = args.at<JSGeneratorObject>(0);
@@ -468,7 +468,7 @@ RUNTIME_FUNCTION(Runtime_SetGeneratorScopeVariableValue) {
   return isolate->heap()->ToBoolean(res);
 }
 
-RUNTIME_FUNCTION(Runtime_GetBreakLocations) {
+RUNTIME_FUNCTION(GetBreakLocations) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CHECK(isolate->debug()->is_active());
@@ -488,7 +488,7 @@ RUNTIME_FUNCTION(Runtime_GetBreakLocations) {
 
 // Returns the state of break on exceptions
 // args[0]: boolean indicating uncaught exceptions
-RUNTIME_FUNCTION(Runtime_IsBreakOnException) {
+RUNTIME_FUNCTION(IsBreakOnException) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   uint32_t type_arg = NumberToUint32(args[0]);
@@ -499,7 +499,7 @@ RUNTIME_FUNCTION(Runtime_IsBreakOnException) {
 }
 
 // Clear all stepping set by PrepareStep.
-RUNTIME_FUNCTION(Runtime_ClearStepping) {
+RUNTIME_FUNCTION(ClearStepping) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   CHECK(isolate->debug()->is_active());
@@ -507,7 +507,7 @@ RUNTIME_FUNCTION(Runtime_ClearStepping) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_DebugGetLoadedScriptIds) {
+RUNTIME_FUNCTION(DebugGetLoadedScriptIds) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
 
@@ -528,7 +528,7 @@ RUNTIME_FUNCTION(Runtime_DebugGetLoadedScriptIds) {
   return *isolate->factory()->NewJSArrayWithElements(instances);
 }
 
-RUNTIME_FUNCTION(Runtime_FunctionGetInferredName) {
+RUNTIME_FUNCTION(FunctionGetInferredName) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -541,7 +541,7 @@ RUNTIME_FUNCTION(Runtime_FunctionGetInferredName) {
 
 // Performs a GC.
 // Presently, it only does a full GC.
-RUNTIME_FUNCTION(Runtime_CollectGarbage) {
+RUNTIME_FUNCTION(CollectGarbage) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   isolate->heap()->PreciseCollectAllGarbage(GCFlag::kNoFlags,
@@ -674,7 +674,7 @@ bool GetScriptById(Isolate* isolate, int needle, DirectHandle<Script>* result) {
 }  // namespace
 
 // TODO(5530): Rename once conflicting function has been deleted.
-RUNTIME_FUNCTION(Runtime_ScriptLocationFromLine2) {
+RUNTIME_FUNCTION(ScriptLocationFromLine2) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   int32_t scriptid = NumberToInt32(args[0]);
@@ -690,7 +690,7 @@ RUNTIME_FUNCTION(Runtime_ScriptLocationFromLine2) {
 
 // On function call, depending on circumstances, prepare for stepping in,
 // or perform a side effect check.
-RUNTIME_FUNCTION(Runtime_DebugOnFunctionCall) {
+RUNTIME_FUNCTION(DebugOnFunctionCall) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSFunction> fun = args.at<JSFunction>(0);
@@ -713,7 +713,7 @@ RUNTIME_FUNCTION(Runtime_DebugOnFunctionCall) {
 }
 
 // Set one shot breakpoints for the suspended generator object.
-RUNTIME_FUNCTION(Runtime_DebugPrepareStepInSuspendedGenerator) {
+RUNTIME_FUNCTION(DebugPrepareStepInSuspendedGenerator) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   isolate->debug()->PrepareStepInSuspendedGenerator();
@@ -741,7 +741,7 @@ DirectHandle<JSObject> MakeRangeObject(Isolate* isolate,
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_DebugCollectCoverage) {
+RUNTIME_FUNCTION(DebugCollectCoverage) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   // Collect coverage data.
@@ -791,7 +791,7 @@ RUNTIME_FUNCTION(Runtime_DebugCollectCoverage) {
   return *factory->NewJSArrayWithElements(scripts_array, PACKED_ELEMENTS);
 }
 
-RUNTIME_FUNCTION(Runtime_DebugTogglePreciseCoverage) {
+RUNTIME_FUNCTION(DebugTogglePreciseCoverage) {
   SealHandleScope shs(isolate);
   bool enable = Cast<Boolean>(args[0])->ToBool(isolate);
   Coverage::SelectMode(isolate, enable ? debug::CoverageMode::kPreciseCount
@@ -799,7 +799,7 @@ RUNTIME_FUNCTION(Runtime_DebugTogglePreciseCoverage) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_DebugToggleBlockCoverage) {
+RUNTIME_FUNCTION(DebugToggleBlockCoverage) {
   SealHandleScope shs(isolate);
   bool enable = Cast<Boolean>(args[0])->ToBool(isolate);
   Coverage::SelectMode(isolate, enable ? debug::CoverageMode::kBlockCount
@@ -807,11 +807,11 @@ RUNTIME_FUNCTION(Runtime_DebugToggleBlockCoverage) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_IncBlockCounter) {
+RUNTIME_FUNCTION(IncBlockCounter) {
   UNREACHABLE();  // Never called. See the IncBlockCounter builtin instead.
 }
 
-RUNTIME_FUNCTION(Runtime_DebugAsyncFunctionSuspended) {
+RUNTIME_FUNCTION(DebugAsyncFunctionSuspended) {
   DCHECK_EQ(4, args.length());
   HandleScope scope(isolate);
   DirectHandle<JSPromise> promise = args.at<JSPromise>(0);
@@ -860,7 +860,7 @@ RUNTIME_FUNCTION(Runtime_DebugAsyncFunctionSuspended) {
   return *throwaway;
 }
 
-RUNTIME_FUNCTION(Runtime_DebugPromiseThen) {
+RUNTIME_FUNCTION(DebugPromiseThen) {
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
   DirectHandle<JSReceiver> promise = args.at<JSReceiver>(0);
@@ -870,7 +870,7 @@ RUNTIME_FUNCTION(Runtime_DebugPromiseThen) {
   return *promise;
 }
 
-RUNTIME_FUNCTION(Runtime_LiveEditPatchScript) {
+RUNTIME_FUNCTION(LiveEditPatchScript) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSFunction> script_function = args.at<JSFunction>(0);
@@ -900,7 +900,7 @@ RUNTIME_FUNCTION(Runtime_LiveEditPatchScript) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_ProfileCreateSnapshotDataBlob) {
+RUNTIME_FUNCTION(ProfileCreateSnapshotDataBlob) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
 

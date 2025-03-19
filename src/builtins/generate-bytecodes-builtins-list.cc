@@ -112,6 +112,8 @@ int main(int argc, const char* argv[]) {
     std::exit(1);
   }
 
+  std::cout << "path: " << argv[1] << "\n";
+
   v8::internal::interpreter::WriteHeader(argv[1]);
 
   return 0;
