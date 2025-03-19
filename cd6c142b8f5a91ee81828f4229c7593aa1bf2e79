@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f3b37d_294d6a04",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-19T23:57:50Z",
+      "side": 1,
+      "message": "What you have is good, but please make it a `CHECK` for extra layer of security.",
+      "parentUuid": "ea47ebd8_47db0985",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cdcf0ec_f8514133",
@@ -283,6 +301,24 @@
       "side": 1,
       "message": "The return type of this function is `Maybe\u003cDirectHandle\u003cJSArrayBuffer\u003e\u003e` so I guess I cannot return buffer without using `Just`. Am I missing something here?",
       "parentUuid": "2ae28a44_86fa64d6",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798ec642_9bd72595",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-19T23:57:50Z",
+      "side": 1,
+      "message": "Ah you\u0027re right, I thought there was an implicit conversion constructor from the type to a populated `Maybe`.",
+      "parentUuid": "bbc2ce08_0eadabb9",
       "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

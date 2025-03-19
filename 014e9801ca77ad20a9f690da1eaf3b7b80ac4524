@@ -33,6 +33,114 @@
       "message": "I forgot to mention that the newest patchset supports TwoByteStrings as well.",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f97703_eebe1b45",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-19T23:57:50Z",
+      "side": 1,
+      "message": "Do these need to be globals? Does it work if you put them inside `HexToUint8FastWithSSE` with `static const` prefixed?",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac2906c7_86922c5d",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-19T23:57:50Z",
+      "side": 1,
+      "message": "Let\u0027s make this a `CHECK`.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36dfa9d4_d5648d99",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-19T23:57:50Z",
+      "side": 1,
+      "message": "```suggestion\n  if constexpr (std::is_same_v\u003cT, const base::uc16\u003e) {\n```",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f3daeb_0401b000",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-19T23:57:50Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand how this algorithm works when `step` is 32. The loop below always does `i +\u003d 16`. Is it doing overlapping work for 2-byte strings?",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "280426fc_eeb2a4b5",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-19T23:57:50Z",
+      "side": 1,
+      "message": "```suggestion\n    if constexpr (std::is_same_v\u003cT, const base::uc16\u003e) {\n```",
+      "range": {
+        "startLine": 731,
+        "startChar": 4,
+        "endLine": 731,
+        "endChar": 6
+      },
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04592856_f486ba0d",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-19T23:57:50Z",
+      "side": 1,
+      "message": "The `(__m128i)` cast is unnecessary, since `result` is already declared as `__m128i`.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
