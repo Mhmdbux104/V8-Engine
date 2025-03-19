@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa97d43c_4d4a0f88",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 5845,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-19T09:15:50Z",
+      "side": 1,
+      "message": "I swap the builtin obj pointer inside builtin table at here.",
+      "revId": "396ca19cb475babbf54a360874b4e0f81a00ac9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -104,6 +104,24 @@
       "parentUuid": "6c26b9f1_0b026b25",
       "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6dfc0ac_1ebc33a1",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-19T09:15:50Z",
+      "side": 1,
+      "message": "I updated the CL to do this by swap the builtin object inside builtin table, could you please take a look to check whether it meet your expection, thanks!\n\nAnd there is still some test failed in `isolate-data.h` field check on some specific platforms, I\u0027m still debugging it.",
+      "parentUuid": "f51bf98c_fc4769eb",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a1c2afa_bee2eead",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-19T09:15:50Z",
+      "side": 1,
+      "message": "We set ISX code obj to general builtin slot, so we have to remove this `DCHECK`, but I thought we could use another `DCHECK` to check whther the code obj\u0027s builtin id is either a ISX builtin id or general builtin.",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 44
+      },
+      "revId": "6c84fb3299347bcf80127c8dee6fe5dd4322abb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
