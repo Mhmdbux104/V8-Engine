@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b689c9ea_4e7a6d32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2025-03-19T13:05:46Z",
+      "side": 1,
+      "message": "LGTM - adding omerkatz to provide committer CR+1",
+      "revId": "5c0d4025659c6707bd89b283b594ab453448f710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
