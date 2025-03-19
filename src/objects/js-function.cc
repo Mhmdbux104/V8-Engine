@@ -1409,7 +1409,7 @@ bool JSFunction::SetName(DirectHandle<JSFunction> function,
   DirectHandle<String> function_name;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, function_name,
                                    Name::ToFunctionName(isolate, name), false);
-  if (prefix->length() > 0) {
+  if (prefix->unchecked_length() > 0) {
     IncrementalStringBuilder builder(isolate);
     builder.AppendString(prefix);
     builder.AppendCharacter(' ');

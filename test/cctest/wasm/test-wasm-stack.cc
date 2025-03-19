@@ -113,9 +113,9 @@ void CheckComputeLocation(v8::internal::Isolate* i_isolate,
   Tagged<String> scriptSource = message->GetSource();
   CHECK(IsString(scriptSource));
   if (stackFrame->IsWasm()) {
-    CHECK_EQ(scriptSource->length(), 0);
+    CHECK_EQ(scriptSource->unchecked_length(), 0);
   } else {
-    CHECK_GT(scriptSource->length(), 0);
+    CHECK_GT(scriptSource->unchecked_length(), 0);
   }
 }
 

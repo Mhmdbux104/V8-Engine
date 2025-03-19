@@ -704,7 +704,7 @@ void Parser::ParseProgram(Isolate* isolate, DirectHandle<Script> script,
     if (!flags().is_eval()) {
       event_name = "parse-script";
       start = 0;
-      end = Cast<String>(script->source())->length();
+      end = Cast<String>(script->source())->checked_length();
     }
     LOG(isolate,
         FunctionEvent(event_name, flags().script_id(), ms, start, end, "", 0));

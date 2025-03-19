@@ -548,28 +548,30 @@ DirectHandle<String> NoSideEffectsErrorToString(
       JSReceiver::GetDataProperty(isolate, error, msg_key);
   DirectHandle<String> msg_str = AsStringOrEmpty(isolate, msg);
 
-  if (name_str->length() == 0) return msg_str;
-  if (msg_str->length() == 0) return name_str;
+  if (name_str->unchecked_length() == 0) return msg_str;
+  if (msg_str->unchecked_length() == 0) return name_str;
+
+  uint32_t msg_str_length = msg_str->length().TrustNow();
 
   constexpr const char error_suffix[] = "<a very large string>";
   constexpr uint32_t error_suffix_size = sizeof(error_suffix);
-  uint32_t suffix_size = std::min(error_suffix_size, msg_str->length());
+  uint32_t suffix_size = std::min(error_suffix_size, msg_str_length);
 
   IncrementalStringBuilder builder(isolate);
-  if (name_str->length() + suffix_size + 2 /* ": " */ > String::kMaxLength) {
+  uint32_t name_str_length = name_str->length().TrustNow();
+  if (name_str_length + suffix_size + 2 /* ": " */ > String::kMaxLength) {
     constexpr const char connector[] = "... : ";
     int connector_size = sizeof(connector);
     DirectHandle<String> truncated_name =
         isolate->factory()->NewProperSubString(
-            name_str, 0,
-            name_str->length() - error_suffix_size - connector_size);
+            name_str, 0, name_str_length - error_suffix_size - connector_size);
     builder.AppendString(truncated_name);
     builder.AppendCStringLiteral(connector);
     builder.AppendCStringLiteral(error_suffix);
   } else {
     builder.AppendString(name_str);
     builder.AppendCStringLiteral(": ");
-    if (builder.Length() + msg_str->length() <= String::kMaxLength) {
+    if (builder.Length() + msg_str_length <= String::kMaxLength) {
       builder.AppendString(msg_str);
     } else {
       builder.AppendCStringLiteral(error_suffix);
@@ -609,12 +611,13 @@ MaybeDirectHandle<String> Object::NoSideEffectsToMaybeString(
       fun_str = JSFunction::ToString(Cast<JSFunction>(input));
     }
 
-    if (fun_str->length() > 128) {
+    uint32_t fun_str_length = fun_str->checked_length();
+    if (fun_str_length > 128) {
       IncrementalStringBuilder builder(isolate);
       builder.AppendString(isolate->factory()->NewSubString(fun_str, 0, 111));
       builder.AppendCStringLiteral("...<omitted>...");
       builder.AppendString(isolate->factory()->NewSubString(
-          fun_str, fun_str->length() - 2, fun_str->length()));
+          fun_str, fun_str_length - 2, fun_str_length));
 
       return builder.Finish().ToHandleChecked();
     }
@@ -632,12 +635,13 @@ MaybeDirectHandle<String> Object::NoSideEffectsToMaybeString(
     if (IsString(symbol->description())) {
       DirectHandle<String> description(Cast<String>(symbol->description()),
                                        isolate);
-      if (description->length() > 128) {
+      uint32_t description_length = description->length().TrustNow();
+      if (description_length > 128) {
         builder.AppendString(
             isolate->factory()->NewSubString(description, 0, 56));
         builder.AppendCStringLiteral("...<omitted>...");
         builder.AppendString(isolate->factory()->NewSubString(
-            description, description->length() - 56, description->length()));
+            description, description_length - 56, description_length));
       } else {
         builder.AppendString(description);
       }
@@ -670,7 +674,7 @@ MaybeDirectHandle<String> Object::NoSideEffectsToMaybeString(
           ctor_name = JSFunction::GetName(isolate, Cast<JSFunction>(ctor));
         }
 
-        if (ctor_name->length() != 0) {
+        if (ctor_name->unchecked_length() != 0) {
           IncrementalStringBuilder builder(isolate);
           builder.AppendCStringLiteral("#<");
           builder.AppendString(ctor_name);
@@ -780,7 +784,7 @@ bool Object::BooleanValue(Tagged<Object> obj, IsolateT* isolate) {
   if (IsWasmNull(obj)) return false;
 #endif
   if (IsUndetectable(obj)) return false;  // Undetectable object is false.
-  if (IsString(obj)) return Cast<String>(obj)->length() != 0;
+  if (IsString(obj)) return Cast<String>(obj)->unchecked_length() != 0;
   if (IsHeapNumber(obj)) return DoubleToBoolean(Cast<HeapNumber>(obj)->value());
   if (IsBigInt(obj)) return Cast<BigInt>(obj)->ToBoolean();
   return true;
@@ -1303,7 +1307,7 @@ MaybeHandle<Object> Object::GetProperty(LookupIterator* it,
               Cast<String>(private_symbol->description()), it->isolate());
           if (private_symbol->is_private_brand()) {
             DirectHandle<String> class_name =
-                name_string->length() == 0
+                name_string->unchecked_length() == 0
                     ? it->isolate()->factory()->anonymous_string()
                     : name_string;
             THROW_NEW_ERROR(
@@ -1963,7 +1967,7 @@ int HeapObject::SizeFromMap(Tagged<Map> map) const {
     // Strings may get concurrently truncated, hence we have to access its
     // length synchronized.
     return SeqOneByteString::SizeFor(
-        UncheckedCast<SeqOneByteString>(*this)->length(kAcquireLoad));
+        UncheckedCast<SeqOneByteString>(*this)->unchecked_length(kAcquireLoad));
   }
   if (instance_type == BYTECODE_ARRAY_TYPE) {
     return BytecodeArray::SizeFor(
@@ -1978,7 +1982,7 @@ int HeapObject::SizeFromMap(Tagged<Map> map) const {
     // Strings may get concurrently truncated, hence we have to access its
     // length synchronized.
     return SeqTwoByteString::SizeFor(
-        UncheckedCast<SeqTwoByteString>(*this)->length(kAcquireLoad));
+        UncheckedCast<SeqTwoByteString>(*this)->unchecked_length(kAcquireLoad));
   }
   if (instance_type == FIXED_DOUBLE_ARRAY_TYPE) {
     return UncheckedCast<FixedDoubleArray>(*this)->AllocatedSize();
@@ -4129,14 +4133,14 @@ void WriteFixedArrayToFlat(Tagged<FixedArray> fixed_array, int length,
   sinkchar* sink_end = sink + sink_length;
 #endif
 
-  const int separator_length = separator->length();
+  const uint32_t separator_length = separator->length().TrustNow();
   const bool use_one_byte_separator_fast_path =
       separator_length == 1 && sizeof(sinkchar) == 1 &&
       StringShape(separator).IsSequentialOneByte();
   uint8_t separator_one_char;
   if (use_one_byte_separator_fast_path) {
     CHECK(StringShape(separator).IsSequentialOneByte());
-    CHECK_EQ(separator->length(), 1);
+    CHECK_EQ(separator->unchecked_length(), 1u);
     separator_one_char = Cast<SeqOneByteString>(separator)->GetChars(no_gc)[0];
   }
 
@@ -4194,7 +4198,7 @@ void WriteFixedArrayToFlat(Tagged<FixedArray> fixed_array, int length,
     // separators).
     if (V8_UNLIKELY(repeat_last > 0)) {
       Tagged<Object> last_element = fixed_array->get(i - 1);
-      int string_length = Cast<String>(last_element)->length();
+      uint32_t string_length = Cast<String>(last_element)->checked_length();
       // The implemented logic requires that string length is > 0. Empty strings
       // are handled by repeating the separator (positive smi in the fixed
       // array) already.
@@ -4224,7 +4228,7 @@ void WriteFixedArrayToFlat(Tagged<FixedArray> fixed_array, int length,
     if (V8_LIKELY(!element_is_special)) {
       DCHECK(IsString(element));
       Tagged<String> string = Cast<String>(element);
-      const int string_length = string->length();
+      const int string_length = string->checked_length();
 
       DCHECK(string_length == 0 || sink < sink_end);
       String::WriteToFlat(string, sink, 0, string_length);
@@ -4260,12 +4264,12 @@ Address JSArray::ArrayJoinConcatToSequentialString(Isolate* isolate,
   if (StringShape(dest).IsSequentialOneByte()) {
     WriteFixedArrayToFlat(fixed_array, static_cast<int>(length), separator,
                           Cast<SeqOneByteString>(dest)->GetChars(no_gc),
-                          dest->length());
+                          dest->length().TrustNow());
   } else {
     DCHECK(StringShape(dest).IsSequentialTwoByte());
     WriteFixedArrayToFlat(fixed_array, static_cast<int>(length), separator,
                           Cast<SeqTwoByteString>(dest)->GetChars(no_gc),
-                          dest->length());
+                          dest->length().TrustNow());
   }
   return dest.ptr();
 }
@@ -4445,8 +4449,8 @@ void Script::TraceScriptRundownSources() {
   if (!IsString(this->source())) return;
   Tagged<String> source = Cast<String>(this->source());
   auto script_id = this->id();
-  int32_t source_length = source->length();
-  const int32_t kSplitMaxLength = 1000000;
+  uint32_t source_length = source->length().TrustNow();
+  const uint32_t kSplitMaxLength = 1000000;
   if (source_length <= kSplitMaxLength) {
     auto value = v8::tracing::TracedValue::Create();
     value->SetUnsignedInteger("isolate", isolate->debug()->IsolateId());
@@ -4457,11 +4461,11 @@ void Script::TraceScriptRundownSources() {
         TRACE_DISABLED_BY_DEFAULT("devtools.v8-source-rundown-sources"),
         "ScriptCatchup", "data", std::move(value));
   } else {
-    int32_t split_count = source_length / kSplitMaxLength + 1;
+    uint32_t split_count = source_length / kSplitMaxLength + 1;
     std::unique_ptr<char[]> source_ptr = source->ToCString();
-    for (int32_t i = 0; i < split_count; i++) {
-      int32_t begin = i * kSplitMaxLength;
-      int32_t end = std::min(begin + kSplitMaxLength, source_length);
+    for (uint32_t i = 0; i < split_count; i++) {
+      uint32_t begin = i * kSplitMaxLength;
+      uint32_t end = std::min(begin + kSplitMaxLength, source_length);
       auto split_trace_value = v8::tracing::TracedValue::Create();
       split_trace_value->SetInteger("splitIndex", i);
       split_trace_value->SetInteger("splitCount", split_count);
@@ -4602,7 +4606,7 @@ bool Script::GetPositionInfoInternal(
   if (info->line_end > 0) {
     DCHECK(IsString(source()));
     Tagged<String> src = Cast<String>(source());
-    if (src->length() >= static_cast<uint32_t>(info->line_end) &&
+    if (src->length().TrustNow() >= static_cast<uint32_t>(info->line_end) &&
         src->Get(info->line_end - 1) == '\r') {
       info->line_end--;
     }
@@ -4726,7 +4730,7 @@ DirectHandle<String> Script::GetScriptHash(Isolate* isolate,
     if (IsString(maybe_source_hash, cage_base)) {
       DirectHandle<String> precomputed(Cast<String>(maybe_source_hash),
                                        isolate);
-      if (precomputed->length() > 0) {
+      if (precomputed->unchecked_length() > 0) {
         return precomputed;
       }
     }

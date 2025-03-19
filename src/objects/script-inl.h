@@ -209,19 +209,20 @@ void Script::InitLineEnds(LocalIsolate* isolate, DirectHandle<Script> script) {
 }
 
 bool Script::HasSourceURLComment() const {
-  return IsString(source_url()) && Cast<String>(source_url())->length() != 0;
+  return IsString(source_url()) &&
+         Cast<String>(source_url())->unchecked_length() != 0;
 }
 
 bool Script::HasSourceMappingURLComment() const {
   return IsString(source_mapping_url()) &&
-         Cast<String>(source_mapping_url())->length() != 0;
+         Cast<String>(source_mapping_url())->unchecked_length() != 0;
 }
 
 bool Script::IsMaybeUnfinalized(Isolate* isolate) const {
   // TODO(v8:12051): A more robust detection, e.g. with a dedicated sentinel
   // value.
   return IsUndefined(source(), isolate) ||
-         Cast<String>(source())->length() == 0;
+         Cast<String>(source())->unchecked_length() == 0;
 }
 
 Tagged<Script> Script::GetEvalOrigin() {

@@ -54,7 +54,8 @@ RUNTIME_FUNCTION(Runtime_GetSubstitution) {
   DirectHandle<String> prefix =
       isolate->factory()->NewSubString(subject, 0, position);
   DirectHandle<String> suffix = isolate->factory()->NewSubString(
-      subject, position + matched->length(), subject->length());
+      subject, position + matched->length().TrustNow(),
+      subject->length().TrustNow());
   SimpleMatch match(matched, prefix, suffix);
 
   RETURN_RESULT_OR_FAILURE(
@@ -101,8 +102,8 @@ MaybeDirectHandle<String> StringReplaceOneCharWithString(
     DirectHandle<String> cons1;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, cons1, isolate->factory()->NewConsString(first, replace));
-    DirectHandle<String> second =
-        isolate->factory()->NewSubString(subject, index + 1, subject->length());
+    DirectHandle<String> second = isolate->factory()->NewSubString(
+        subject, index + 1, subject->length().TrustNow());
     return isolate->factory()->NewConsString(cons1, second);
   }
 }
@@ -185,7 +186,7 @@ RUNTIME_FUNCTION(Runtime_StringCharCodeAt) {
   // accessed.
   subject = String::Flatten(isolate, subject);
 
-  if (i >= static_cast<uint32_t>(subject->length())) {
+  if (i >= subject->length().TrustNow()) {
     return ReadOnlyRoots(isolate).nan_value();
   }
 
@@ -204,7 +205,9 @@ RUNTIME_FUNCTION(Runtime_StringCodePointAt) {
   // accessed.
   subject = String::Flatten(isolate, subject);
 
-  if (i >= static_cast<uint32_t>(subject->length())) {
+  uint32_t subject_length = subject->length().TrustNow();
+
+  if (i >= subject_length) {
     return ReadOnlyRoots(isolate).nan_value();
   }
 
@@ -213,7 +216,7 @@ RUNTIME_FUNCTION(Runtime_StringCodePointAt) {
     return Smi::FromInt(first_code_point);
   }
 
-  if (i + 1 >= static_cast<uint32_t>(subject->length())) {
+  if (i + 1 >= subject_length) {
     return Smi::FromInt(first_code_point);
   }
 
@@ -239,7 +242,7 @@ RUNTIME_FUNCTION(Runtime_StringBuilderConcat) {
   // This assumption is used by the slice encoding in one or two smis.
   DCHECK_GE(Smi::kMaxValue, String::kMaxLength);
 
-  int special_length = special->length();
+  uint32_t special_length = special->length().TrustNow();
 
   int length;
   bool one_byte = special->IsOneByteRepresentation();
@@ -293,8 +296,7 @@ RUNTIME_FUNCTION(Runtime_StringToArray) {
   uint32_t limit = NumberToUint32(args[1]);
 
   s = String::Flatten(isolate, s);
-  const int length =
-      static_cast<int>(std::min(static_cast<uint32_t>(s->length()), limit));
+  const int length = static_cast<int>(std::min(s->length().TrustNow(), limit));
 
   DirectHandle<FixedArray> elements = isolate->factory()->NewFixedArray(length);
   bool elements_are_initialized = false;
@@ -440,7 +442,7 @@ RUNTIME_FUNCTION(Runtime_StringEscapeQuotes) {
   // Equivalent to global replacement `string.replace(/"/g, "&quot")`, but this
   // does not modify any global state (e.g. the regexp match info).
 
-  const int string_length = string->length();
+  const int string_length = string->checked_length();
   DirectHandle<String> quotes =
       isolate->factory()->LookupSingleCharacterStringFromCode('"');
 
@@ -499,7 +501,7 @@ RUNTIME_FUNCTION(Runtime_StringToWellFormed) {
   if (String::IsWellFormedUnicode(isolate, source)) return *source;
   // String::IsWellFormedUnicode would have returned true above otherwise.
   DCHECK(!String::IsOneByteRepresentationUnderneath(*source));
-  const int length = source->length();
+  const uint32_t length = source->length().TrustNow();
   DirectHandle<SeqTwoByteString> dest =
       isolate->factory()->NewRawTwoByteString(length).ToHandleChecked();
   DisallowGarbageCollection no_gc;

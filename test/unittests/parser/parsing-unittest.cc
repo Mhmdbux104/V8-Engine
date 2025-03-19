@@ -1754,7 +1754,7 @@ TEST_F(ParsingTest, ScopePositions) {
     i::DirectHandle<i::String> source =
         factory->NewStringFromUtf8(base::CStrVector(program.begin()))
             .ToHandleChecked();
-    CHECK_EQ(source->length(), kProgramSize);
+    CHECK_EQ(source->unchecked_length(), kProgramSize);
     i::Handle<i::Script> script = factory->NewScript(source);
 
     i::UnoptimizedCompileState compile_state;

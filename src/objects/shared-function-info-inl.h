@@ -571,7 +571,7 @@ void SharedFunctionInfo::SetScopeInfo(Tagged<ScopeInfo> scope_info,
   if (scope_info->FunctionName() != name) {
     scope_info->SetFunctionName(name);
   }
-  if (HasInferredName() && inferred_name()->length() != 0 &&
+  if (HasInferredName() && inferred_name()->unchecked_length() != 0 &&
       scope_info->InferredFunctionName() != inferred_name()) {
     scope_info->SetInferredFunctionName(inferred_name());
   }

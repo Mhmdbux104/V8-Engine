@@ -710,8 +710,8 @@ MaybeHandle<String> ErrorUtils::ToString(Isolate* isolate,
 
   // 7. If name is the empty String, return msg.
   // 8. If msg is the empty String, return name.
-  if (name->length() == 0) return msg;
-  if (msg->length() == 0) return name;
+  if (name->unchecked_length() == 0) return msg;
+  if (msg->unchecked_length() == 0) return name;
 
   // 9. Return the result of concatenating name, the code unit 0x003A (COLON),
   // the code unit 0x0020 (SPACE), and msg.
@@ -857,7 +857,7 @@ DirectHandle<String> BuildDefaultCallSite(Isolate* isolate,
     // This threshold must be sufficiently far below String::kMaxLength that
     // the {builder}'s result can never exceed that limit.
     constexpr int kMaxPrintedStringLength = 100;
-    if (string->length() <= kMaxPrintedStringLength) {
+    if (string->unchecked_length() <= kMaxPrintedStringLength) {
       builder.AppendString(string);
     } else {
       string = isolate->factory()->NewProperSubString(string, 0,
@@ -898,7 +898,7 @@ DirectHandle<String> RenderCallSite(Isolate* isolate,
       DirectHandle<String> str =
           printer.Print(info.literal(), location->start_pos());
       *hint = printer.GetErrorHint();
-      if (str->length() > 0) return str;
+      if (str->unchecked_length() > 0) return str;
     }
   }
   return BuildDefaultCallSite(isolate, object);
@@ -963,8 +963,9 @@ Tagged<Object> ErrorUtils::ThrowSpreadArgError(Isolate* isolate,
                           CallPrinter::SpreadErrorInArgsHint::kErrorInArgs);
       DirectHandle<String> str =
           printer.Print(info.literal(), location.start_pos());
-      callsite =
-          str->length() > 0 ? str : BuildDefaultCallSite(isolate, object);
+      callsite = str->unchecked_length() > 0
+                     ? str
+                     : BuildDefaultCallSite(isolate, object);
 
       if (printer.spread_arg() != nullptr) {
         // Change the message location to point at the property name.
@@ -1073,7 +1074,7 @@ Tagged<Object> ErrorUtils::ThrowLoadFromNullOrUndefined(
         }
       }
 
-      if (str->length() > 0) callsite = str;
+      if (str->unchecked_length() > 0) callsite = str;
     }
   }
 

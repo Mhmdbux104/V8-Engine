@@ -991,7 +991,7 @@ typename HandleType<BigInt>::MaybeType BigInt::FromObject(
       } else {
         DirectHandle<String> str = Cast<String>(obj);
         constexpr uint32_t kMaxRenderedLength = 1000;
-        if (str->length() > kMaxRenderedLength) {
+        if (str->unchecked_length() > kMaxRenderedLength) {
           Factory* factory = isolate->factory();
           DirectHandle<String> prefix =
               factory->NewProperSubString(str, 0, kMaxRenderedLength);

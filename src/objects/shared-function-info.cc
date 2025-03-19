@@ -325,7 +325,7 @@ std::unique_ptr<char[]> SharedFunctionInfo::DebugNameCStr() const {
 #endif  // V8_ENABLE_WEBASSEMBLY
   DisallowGarbageCollection no_gc;
   Tagged<String> function_name = Name();
-  if (function_name->length() == 0) function_name = inferred_name();
+  if (function_name->unchecked_length() == 0) function_name = inferred_name();
   return function_name->ToCString();
 }
 
@@ -347,7 +347,8 @@ Handle<String> SharedFunctionInfo::DebugName(
   }
   DisallowHeapAllocation no_gc;
   Tagged<String> function_name = shared->Name();
-  if (function_name->length() == 0) function_name = shared->inferred_name();
+  if (function_name->unchecked_length() == 0)
+    function_name = shared->inferred_name();
   return handle(function_name, isolate);
 }
 
@@ -365,7 +366,7 @@ bool SharedFunctionInfo::HasSourceCode() const {
   ReadOnlyRoots roots = GetReadOnlyRoots();
   return !IsUndefined(script(), roots) &&
          !IsUndefined(Cast<Script>(script())->source(), roots) &&
-         Cast<String>(Cast<Script>(script())->source())->length() > 0;
+         Cast<String>(Cast<Script>(script())->source())->unchecked_length() > 0;
 }
 
 void SharedFunctionInfo::DiscardCompiledMetadata(
@@ -497,7 +498,7 @@ std::ostream& operator<<(std::ostream& os, const SourceCodeOf& v) {
   if (!s->is_toplevel()) {
     os << "function ";
     Tagged<String> name = s->Name();
-    if (name->length() > 0) {
+    if (name->unchecked_length() > 0) {
       name->PrintUC16(os);
     }
   }

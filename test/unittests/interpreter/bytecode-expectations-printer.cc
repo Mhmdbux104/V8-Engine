@@ -283,7 +283,7 @@ void BytecodeExpectationsPrinter::PrintSourcePosition(
 void BytecodeExpectationsPrinter::PrintV8String(
     std::ostream* stream, i::Tagged<i::String> string) const {
   *stream << '"';
-  for (int i = 0, length = string->length(); i < length; ++i) {
+  for (uint32_t i = 0, length = string->length().TrustNow(); i < length; ++i) {
     *stream << i::AsEscapedUC16ForJSON(string->Get(i));
   }
   *stream << '"';

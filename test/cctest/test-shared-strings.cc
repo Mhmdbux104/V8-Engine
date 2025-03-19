@@ -806,7 +806,7 @@ UNINITIALIZED_TEST(StringShare) {
         factory->NewStringFromAsciiChecked(raw_one_byte);
     CHECK(!one_byte_seq->IsShared());
     Handle<String> sliced =
-        factory->NewSubString(one_byte_seq, 1, one_byte_seq->length());
+        factory->NewSubString(one_byte_seq, 1, one_byte_seq->checked_length());
     CHECK(!sliced->IsShared());
     CHECK(IsSlicedString(*sliced));
     DirectHandle<String> shared = ShareAndVerify(i_isolate, sliced);
@@ -1359,7 +1359,7 @@ UNINITIALIZED_TEST(ExternalizedSharedStringsTransitionDuringGC) {
     for (int i = 0; i < shared_strings->length(); i++) {
       DirectHandle<String> input_string(Cast<String>(shared_strings->get(i)),
                                         i_isolate);
-      const int length = input_string->length();
+      const int length = input_string->checked_length();
       char* buffer = new char[length + 1];
       String::WriteToFlat(*input_string, reinterpret_cast<uint8_t*>(buffer), 0,
                           length);
@@ -1719,7 +1719,7 @@ void CreateExternalResources(Isolate* i_isolate,
     DirectHandle<String> input_string(Cast<String>(strings->get(i)), i_isolate);
     CHECK(Utils::ToLocal(input_string)
               ->CanMakeExternal(v8::String::Encoding::ONE_BYTE_ENCODING));
-    const int length = input_string->length();
+    const int length = input_string->checked_length();
     char* buffer = new char[length + 1];
     String::WriteToFlat(*input_string, reinterpret_cast<uint8_t*>(buffer), 0,
                         length);

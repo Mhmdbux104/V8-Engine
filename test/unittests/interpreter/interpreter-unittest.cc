@@ -4330,7 +4330,7 @@ TEST_F(InterpreterTest, InterpreterCallWideRegisters) {
     auto callable = tester.GetCallable();
     DirectHandle<Object> return_val = callable().ToHandleChecked();
     DirectHandle<String> return_string = Cast<String>(return_val);
-    CHECK_EQ(return_string->length(), kLength);
+    CHECK_EQ(return_string->unchecked_length(), kLength);
     for (int i = 0; i < kLength; i += 1) {
       CHECK_EQ(return_string->Get(i), 65 + (i % kPeriod));
     }

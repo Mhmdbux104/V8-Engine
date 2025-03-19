@@ -1913,7 +1913,7 @@ void String::StringPrint(std::ostream& os) {
   PrintHeapObjectHeaderWithoutMap(this, os, "String");
   os << ": ";
   os << PrefixForDebugPrint();
-  PrintUC16(os, 0, length());
+  PrintUC16(os, 0, checked_length());
   os << SuffixForDebugPrint();
 }
 
@@ -3799,7 +3799,8 @@ void Symbol::SymbolShortPrint(std::ostream& os) {
   if (!IsUndefined(description())) {
     os << " ";
     Tagged<String> description_as_string = Cast<String>(description());
-    description_as_string->PrintUC16(os, 0, description_as_string->length());
+    description_as_string->PrintUC16(os, 0,
+                                     description_as_string->checked_length());
   } else {
     os << " (" << PrivateSymbolToName() << ")";
   }
@@ -3956,9 +3957,10 @@ char* String::ToAsciiArray() {
   // This also means that previous results will be overwritten.
   static char* buffer = nullptr;
   if (buffer != nullptr) delete[] buffer;
-  buffer = new char[length() + 1];
-  WriteToFlat(this, reinterpret_cast<uint8_t*>(buffer), 0, length());
-  buffer[length()] = 0;
+  uint32_t data_size = checked_length();
+  buffer = new char[data_size + 1];
+  WriteToFlat(this, reinterpret_cast<uint8_t*>(buffer), 0, data_size);
+  buffer[data_size] = 0;
   return buffer;
 }
 

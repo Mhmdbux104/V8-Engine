@@ -317,7 +317,7 @@ base::Vector<const char> GetScriptName(Tagged<Object> maybeScript,
     if (IsSeqOneByteString(name_or_url)) {
       Tagged<SeqOneByteString> str = Cast<SeqOneByteString>(name_or_url);
       return {reinterpret_cast<char*>(str->GetChars(no_gc)),
-              static_cast<size_t>(str->length())};
+              str->length().TrustNow()};
     } else if (IsString(name_or_url)) {
       size_t length;
       *storage = Cast<String>(name_or_url)->ToCString(&length);

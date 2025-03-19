@@ -280,7 +280,8 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
   // Non-empty strings are the only non-JSReceivers that need to be handled
   // explicitly by Object.assign.
   if (!IsJSReceiver(*source)) {
-    return Just(!IsString(*source) || Cast<String>(*source)->length() == 0);
+    return Just(!IsString(*source) ||
+                Cast<String>(*source)->unchecked_length() == 0);
   }
 
   // If the target is deprecated, the object will be updated on first store. If
@@ -567,7 +568,7 @@ GetConstructorHelper(Isolate* isolate, DirectHandle<JSReceiver> receiver) {
           Cast<JSFunction>(maybe_constructor);
       Handle<String> name = SharedFunctionInfo::DebugName(
           isolate, direct_handle(constructor->shared(), isolate));
-      if (name->length() != 0 &&
+      if (name->unchecked_length() != 0 &&
           !name->Equals(ReadOnlyRoots(isolate).Object_string())) {
         return std::make_pair(indirect_handle(constructor, isolate), name);
       }
@@ -617,7 +618,7 @@ GetConstructorHelper(Isolate* isolate, DirectHandle<JSReceiver> receiver) {
         auto name = SharedFunctionInfo::DebugName(
             isolate, direct_handle(constructor->shared(), isolate));
 
-        if (name->length() != 0 &&
+        if (name->unchecked_length() != 0 &&
             !name->Equals(ReadOnlyRoots(isolate).Object_string())) {
           return std::make_pair(constructor, name);
         }
@@ -2884,7 +2885,7 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
             Cast<Script>(function->shared()->script())->name();
         if (IsString(source_name)) {
           Tagged<String> str = Cast<String>(source_name);
-          if (str->length() > 0) {
+          if (str->unchecked_length() > 0) {
             accumulator->Add(" <");
             accumulator->Put(str);
             accumulator->Add(">");
@@ -2936,7 +2937,7 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
         Tagged<SharedFunctionInfo> sfi =
             Cast<JSFunction>(constructor)->shared();
         Tagged<String> constructor_name = sfi->Name();
-        if (constructor_name->length() > 0) {
+        if (constructor_name->unchecked_length() > 0) {
           accumulator->Add(is_global_proxy ? "<GlobalObject " : "<");
           accumulator->Put(constructor_name);
           accumulator->Add(" %smap = %p",
@@ -4724,8 +4725,8 @@ bool JSObject::HasEnumerableElements() {
       return true;
     case FAST_STRING_WRAPPER_ELEMENTS:
     case SLOW_STRING_WRAPPER_ELEMENTS:
-      if (Cast<String>(Cast<JSPrimitiveWrapper>(object)->value())->length() >
-          0) {
+      if (Cast<String>(Cast<JSPrimitiveWrapper>(object)->value())
+              ->unchecked_length() > 0) {
         return true;
       }
       return object->elements()->length() > 0;
