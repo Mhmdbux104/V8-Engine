@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611b677d_71633368",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-19T14:40:14Z",
+      "side": 1,
+      "message": "I guess this is okay but these objects do not contain embedder fields (ever), so could actually have a different body descriptor.",
+      "range": {
+        "startLine": 338,
+        "startChar": 13,
+        "endLine": 338,
+        "endChar": 30
+      },
+      "revId": "617a1e7dc3e5cdb66fbcf0bed030e5d10a2fa875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4a1100_18ea6ee8",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-19T14:40:14Z",
+      "side": 1,
+      "message": "Thse objects are not API wrapper objects. What\u0027s failing if we remove that part?",
+      "range": {
+        "startLine": 407,
+        "startChar": 30,
+        "endLine": 407,
+        "endChar": 55
+      },
+      "revId": "617a1e7dc3e5cdb66fbcf0bed030e5d10a2fa875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
