@@ -22,6 +22,30 @@
       },
       "revId": "0800e712be0f741054c5dad5722868a152c48f60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d5fd10e_914bfdd3",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2512,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-19T14:45:36Z",
+      "side": 0,
+      "message": "Ah, thanks for the background. I just saw the warning about the unknown lint category and thought this is outdated.",
+      "parentUuid": "515b3867_cc6cffdc",
+      "range": {
+        "startLine": 2512,
+        "startChar": 29,
+        "endLine": 2512,
+        "endChar": 67
+      },
+      "revId": "0800e712be0f741054c5dad5722868a152c48f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
