@@ -380,7 +380,7 @@ const char* ProfilerListener::GetName(base::Vector<const char> name) {
 
 Tagged<Name> ProfilerListener::InferScriptName(
     Tagged<Name> name, Tagged<SharedFunctionInfo> info) {
-  if (IsString(name) && Cast<String>(name)->length()) return name;
+  if (IsString(name) && Cast<String>(name)->length() != 0) return name;
   if (!IsScript(info->script())) return name;
   Tagged<Object> source_url = Cast<Script>(info->script())->source_url();
   return IsName(source_url) ? Cast<Name>(source_url) : name;

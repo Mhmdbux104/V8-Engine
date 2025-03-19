@@ -475,25 +475,29 @@ DirectHandle<Object> CallSiteInfo::GetMethodName(
 
   // ES2015 gives getters and setters name prefixes which must
   // be stripped to find the property name.
-  if (name->HasOneBytePrefix(base::CStrVector("get ")) ||
-      name->HasOneBytePrefix(base::CStrVector("set "))) {
-    name = isolate->factory()->NewProperSubString(name, 4, name->length());
-  } else if (name->length() == 0) {
+  uint32_t name_length = name->length().TrustNow();
+  if (name_length > 4 && (name->HasOneBytePrefix(base::CStrVector("get ")) ||
+                          name->HasOneBytePrefix(base::CStrVector("set ")))) {
+    name = isolate->factory()->NewProperSubString(name, 4, name_length);
+    name_length -= 4;
+  } else if (name_length == 0) {
     // The function doesn't have a meaningful "name" property, however
     // the parser does store an inferred name "o.foo" for the common
     // case of `o.foo = function() {...}`, so see if we can derive a
     // property name to guess from that.
     name = handle(function->shared()->inferred_name(), isolate);
-    for (int index = name->length(); --index >= 0;) {
+    name_length = name->checked_length();
+    for (int index = name_length; --index >= 0;) {
       if (name->Get(index, isolate) == '.') {
         name = isolate->factory()->NewProperSubString(name, index + 1,
-                                                      name->length());
+                                                      name_length);
+        name_length -= index + 1;
         break;
       }
     }
   }
 
-  if (name->length() != 0) {
+  if (name_length != 0) {
     PropertyKey key(isolate, Cast<Name>(name));
     LookupIterator it(isolate, receiver, key,
                       LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);

@@ -1773,7 +1773,7 @@ void SetScriptFieldsFromDetails(Isolate* isolate, Tagged<Script> script,
   Handle<Object> source_map_url;
   if (script_details.source_map_url.ToHandle(&source_map_url) &&
       IsString(*source_map_url) &&
-      Cast<String>(*source_map_url)->length() > 0) {
+      Cast<String>(*source_map_url)->unchecked_length() > 0) {
     script->set_source_mapping_url(*source_map_url);
   }
   Handle<Object> host_defined_options;
@@ -3762,7 +3762,7 @@ class StressBackgroundCompileThread : public ParkingThread {
   class SourceStream : public v8::ScriptCompiler::ExternalSourceStream {
    public:
     SourceStream(DirectHandle<String> source, Isolate* isolate) : done_(false) {
-      source_length_ = source->length();
+      source_length_ = source->checked_length();
       source_buffer_ = std::make_unique<uint16_t[]>(source_length_);
       String::WriteToFlat(*source, source_buffer_.get(), 0, source_length_);
     }

@@ -269,7 +269,7 @@ bool StringStream::IsMentionedObjectCacheClear(Isolate* isolate) {
 #endif
 
 bool StringStream::Put(Tagged<String> str) {
-  return Put(str, 0, str->length());
+  return Put(str, 0, str->checked_length());
 }
 
 bool StringStream::Put(Tagged<String> str, int start, int end) {
@@ -308,9 +308,9 @@ void StringStream::PrintUsingMap(Isolate* isolate, Tagged<JSObject> js_object) {
       DCHECK_EQ(PropertyKind::kData, details.kind());
       Tagged<Object> key = descs->GetKey(i);
       if (IsString(key) || IsNumber(key)) {
-        int len = 3;
+        uint32_t len = 3;
         if (IsString(key)) {
-          len = Cast<String>(key)->length();
+          len = Cast<String>(key)->checked_length();
         }
         for (; len < 18; len++) Put(' ');
         if (IsString(key)) {

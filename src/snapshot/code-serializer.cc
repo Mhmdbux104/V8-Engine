@@ -824,7 +824,7 @@ uint32_t SerializedCodeData::SourceHash(
   using IsModuleField = HasWrappedArgumentsField::Next<bool, 1>;
 
   uint32_t hash = 0;
-  hash = LengthField::update(hash, source->length());
+  hash = LengthField::update(hash, source->length().TrustNow());
   hash = HasWrappedArgumentsField::update(hash, !wrapped_arguments.is_null());
   hash = IsModuleField::update(hash, origin_options.IsModule());
   return hash;

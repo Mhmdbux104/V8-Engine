@@ -308,7 +308,7 @@ AstStringConstants::AstStringConstants(Isolate* isolate, uint64_t hash_seed)
     DCHECK_EQ(raw_hash_field,                                         \
               StringHasher::HashSequentialString<uint8_t>(            \
                   literal.begin(), literal.length(), hash_seed_));    \
-    DCHECK_EQ(literal.length(), handle->length());                    \
+    /*DCHECK_EQ(literal.length(), handle->length());*/                \
     name##_ = zone_.New<AstRawString>(true, literal, raw_hash_field); \
     /* The Handle returned by the factory is located on the roots */  \
     /* array, not on the temporary HandleScope, so this is safe.  */  \

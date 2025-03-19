@@ -119,9 +119,9 @@ V8_WARN_UNUSED_RESULT static Maybe<T> GetStringOrBooleanOption(
   {
     DisallowGarbageCollection no_gc;
     const String::FlatContent& flat = value_str->GetFlatContent(no_gc);
-    int32_t length = value_str->length();
+    uint32_t length = value_str->checked_length();
     for (size_t i = 0; i < str_values.size(); i++) {
-      if (static_cast<int32_t>(strlen(str_values.at(i))) == length) {
+      if (static_cast<uint32_t>(strlen(str_values.at(i))) == length) {
         if (flat.IsOneByte()) {
           if (CompareCharsEqual(str_values.at(i),
                                 flat.ToOneByteVector().begin(), length)) {

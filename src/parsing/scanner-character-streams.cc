@@ -865,14 +865,14 @@ size_t Utf8ExternalStreamingStream::FillBuffer(size_t position) {
 
 Utf16CharacterStream* ScannerStream::For(Isolate* isolate,
                                          Handle<String> data) {
-  return ScannerStream::For(isolate, data, 0, data->length());
+  return ScannerStream::For(isolate, data, 0, data->length().TrustNow());
 }
 
 Utf16CharacterStream* ScannerStream::For(Isolate* isolate, Handle<String> data,
                                          int start_pos, int end_pos) {
   CHECK_GE(start_pos, 0);
   CHECK_LE(start_pos, end_pos);
-  CHECK_LE(end_pos, data->length());
+  CHECK_LE(end_pos, data->length().TrustNow());
   size_t start_offset = 0;
   if (IsSlicedString(*data)) {
     Tagged<SlicedString> string = Cast<SlicedString>(*data);

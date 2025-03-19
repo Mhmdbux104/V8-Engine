@@ -937,8 +937,8 @@ bool ScopeInfo::VariableIsSynthetic(Tagged<String> name) {
   // variable is a compiler-introduced temporary. However, to avoid conflict
   // with user declarations, the current temporaries like .generator_object and
   // .result start with a dot, so we can use that as a flag. It's a hack!
-  return name->length() == 0 || name->Get(0) == '.' || name->Get(0) == '#' ||
-         name->Equals(GetReadOnlyRoots().this_string());
+  return name->unchecked_length() == 0 || name->Get(0) == '.' ||
+         name->Get(0) == '#' || name->Equals(GetReadOnlyRoots().this_string());
 }
 
 int ScopeInfo::ModuleVariableCount() const {

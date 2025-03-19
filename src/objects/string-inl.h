@@ -123,10 +123,18 @@ class V8_NODISCARD SharedStringAccessGuardIfNeeded {
   std::optional<base::MutexGuard> mutex_guard;
 };
 
-uint32_t String::length() const { return length_; }
+uint32_t String::unchecked_length() const { return length_; }
 
-uint32_t String::length(AcquireLoadTag) const {
+uint32_t String::unchecked_length(AcquireLoadTag) const {
   return base::AsAtomic32::Acquire_Load(&length_);
+}
+
+Untrusted<uint32_t> String::length() const {
+  return Untrusted<uint32_t>{length_};
+}
+
+uint32_t String::checked_length() const {
+  return length().Bounded(0, kMaxLength + 1);
 }
 
 void String::set_length(uint32_t value) { length_ = value; }
@@ -577,13 +585,13 @@ bool String::IsEqualToImpl(
   size_t len = str.size();
   switch (kEqType) {
     case EqualityType::kWholeString:
-      if (static_cast<size_t>(length()) != len) return false;
+      if (static_cast<size_t>(unchecked_length()) != len) return false;
       break;
     case EqualityType::kPrefix:
-      if (static_cast<size_t>(length()) < len) return false;
+      if (static_cast<size_t>(unchecked_length()) < len) return false;
       break;
     case EqualityType::kNoLengthCheck:
-      DCHECK_EQ(length(), len);
+      DCHECK_EQ(unchecked_length(), len);
       break;
   }
 
@@ -651,7 +659,7 @@ bool String::IsConsStringEqualToImpl(
     const SharedStringAccessGuardIfNeeded& access_guard) {
   // Already checked the len in IsEqualToImpl. Check GE rather than EQ in case
   // this is a prefix check.
-  DCHECK_GE(string->length(), str.size());
+  DCHECK_GE(string->checked_length(), str.size());
 
   ConsStringIterator iter(Cast<ConsString>(string));
   base::Vector<const Char> remaining_str = str;
@@ -663,7 +671,8 @@ bool String::IsConsStringEqualToImpl(
     DCHECK_EQ(offset, 0);
     // Compare the individual segment against the appropriate subvector of the
     // remaining string.
-    size_t len = std::min<size_t>(segment->length(), remaining_str.size());
+    size_t len =
+        std::min<size_t>(segment->length().TrustNow(), remaining_str.size());
     base::Vector<const Char> sub_str = remaining_str.SubVector(0, len);
     if (!segment->IsEqualToImpl<EqualityType::kNoLengthCheck>(sub_str,
                                                               access_guard)) {
@@ -743,11 +752,11 @@ V8_EXPORT_PRIVATE HandleType<String> String::SlowFlatten(
         allocation = AllocationType::kOld;
       }
     }
-    length = raw_cons->length();
+    length = raw_cons->checked_length();
     is_one_byte_representation = cons->IsOneByteRepresentation();
   }
 
-  DCHECK_EQ(length, cons->length());
+  DCHECK_EQ(length, cons->checked_length());
   DCHECK_EQ(is_one_byte_representation, cons->IsOneByteRepresentation());
   DCHECK(AllowGarbageCollection::IsAllowed());
 
@@ -855,7 +864,7 @@ std::optional<String::FlatContent> String::TryGetFlatContentFromDirectString(
     const DisallowGarbageCollection& no_gc, Tagged<String> string,
     uint32_t offset, uint32_t length,
     const SharedStringAccessGuardIfNeeded& access_guard) {
-  DCHECK_LE(offset + length, string->length());
+  DCHECK_LE(offset + length, string->checked_length());
   switch (StringShape{string}.representation_and_encoding_tag()) {
     case kSeqOneByteStringTag:
       return FlatContent(
@@ -934,8 +943,8 @@ uint32_t String::FlatContent::ComputeChecksum() const {
 String::FlatContent String::GetFlatContent(
     const DisallowGarbageCollection& no_gc,
     const SharedStringAccessGuardIfNeeded& access_guard) {
-  std::optional<FlatContent> flat_content =
-      TryGetFlatContentFromDirectString(no_gc, this, 0, length(), access_guard);
+  std::optional<FlatContent> flat_content = TryGetFlatContentFromDirectString(
+      no_gc, this, 0, checked_length(), access_guard);
   if (flat_content.has_value()) return flat_content.value();
   return SlowGetFlatContent(no_gc, access_guard);
 }
@@ -982,14 +991,14 @@ uint16_t String::Get(
 
 uint16_t String::GetImpl(
     uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
-  DCHECK(index >= 0 && index < length());
+  DCHECK_LT(index, checked_length());
 
   return DispatchToSpecificType(
       [&](auto str) { return str->Get(index, access_guard); });
 }
 
 void String::Set(uint32_t index, uint16_t value) {
-  DCHECK(index >= 0 && index < length());
+  DCHECK_LT(index, checked_length());
   DCHECK(StringShape(this).IsSequential());
 
   return IsOneByteRepresentation()
@@ -1030,39 +1039,40 @@ Tagged<ConsString> String::VisitFlat(Visitor* visitor, Tagged<String> string,
 
 template <class Visitor>
 Tagged<ConsString> String::VisitFlat(
-    Visitor* visitor, Tagged<String> string, const int offset,
+    Visitor* visitor, Tagged<String> string, const uint32_t offset,
     const SharedStringAccessGuardIfNeeded& access_guard) {
   DisallowGarbageCollection no_gc;
   int slice_offset = offset;
-  const uint32_t length = string->length();
-  DCHECK_LE(offset, length);
+  const Untrusted<uint32_t> length = string->length();
+  DCHECK_LE(offset, length.TrustNow());
   while (true) {
+    uint32_t slice_len = (length - offset).Bounded(0, String::kMaxLength + 1);
     int32_t tag = StringShape(string).representation_and_encoding_tag();
     switch (tag) {
       case kSeqOneByteStringTag:
         visitor->VisitOneByteString(
             Cast<SeqOneByteString>(string)->GetChars(no_gc, access_guard) +
                 slice_offset,
-            length - offset);
+            slice_len);
         return Tagged<ConsString>();
 
       case kSeqTwoByteStringTag:
         visitor->VisitTwoByteString(
             Cast<SeqTwoByteString>(string)->GetChars(no_gc, access_guard) +
                 slice_offset,
-            length - offset);
+            slice_len);
         return Tagged<ConsString>();
 
       case kExternalOneByteStringTag:
         visitor->VisitOneByteString(
             Cast<ExternalOneByteString>(string)->GetChars() + slice_offset,
-            length - offset);
+            slice_len);
         return Tagged<ConsString>();
 
       case kExternalTwoByteStringTag:
         visitor->VisitTwoByteString(
             Cast<ExternalTwoByteString>(string)->GetChars() + slice_offset,
-            length - offset);
+            slice_len);
         return Tagged<ConsString>();
 
       case kSlicedStringTag | kOneByteStringTag:
@@ -1125,7 +1135,7 @@ bool String::IsWellFormedUnicode(Isolate* isolate,
   String::FlatContent flat = string->GetFlatContent(no_gc);
   DCHECK(flat.IsFlat());
   const uint16_t* data = flat.ToUC16Vector().begin();
-  return !unibrow::Utf16::HasUnpairedSurrogate(data, string->length());
+  return !unibrow::Utf16::HasUnpairedSurrogate(data, string->checked_length());
 }
 
 template <>
@@ -1152,14 +1162,14 @@ uint8_t SeqOneByteString::Get(uint32_t index) const {
 uint8_t SeqOneByteString::Get(
     uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
-  DCHECK(index >= 0 && index < length());
+  DCHECK_LT(index, checked_length());
   return chars()[index];
 }
 
 void SeqOneByteString::SeqOneByteStringSet(uint32_t index, uint16_t value) {
   DisallowGarbageCollection no_gc;
   DCHECK_GE(index, 0);
-  DCHECK_LT(index, length());
+  DCHECK_LT(index, checked_length());
   DCHECK_LE(value, kMaxOneByteCharCode);
   chars()[index] = value;
 }
@@ -1168,7 +1178,7 @@ void SeqOneByteString::SeqOneByteStringSetChars(uint32_t index,
                                                 const uint8_t* string,
                                                 uint32_t string_length) {
   DisallowGarbageCollection no_gc;
-  DCHECK_LT(index + string_length, length());
+  DCHECK_LT(index + string_length, checked_length());
   void* address = static_cast<void*>(&chars()[index]);
   memcpy(address, string, string_length);
 }
@@ -1212,13 +1222,13 @@ base::uc16* SeqTwoByteString::GetChars(
 uint16_t SeqTwoByteString::Get(
     uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
-  DCHECK(index >= 0 && index < length());
+  DCHECK_LT(index, checked_length());
   return chars()[index];
 }
 
 void SeqTwoByteString::SeqTwoByteStringSet(uint32_t index, uint16_t value) {
   DisallowGarbageCollection no_gc;
-  DCHECK(index >= 0 && index < length());
+  DCHECK_LT(index, checked_length());
   chars()[index] = value;
 }
 
@@ -1245,10 +1255,10 @@ V8_INLINE constexpr int32_t SeqTwoByteString::SizeFor(int32_t length) {
 // Due to ThinString rewriting, concurrent visitors need to read the length with
 // acquire semantics.
 inline int SeqOneByteString::AllocatedSize() const {
-  return SizeFor(length(kAcquireLoad));
+  return SizeFor(unchecked_length(kAcquireLoad));
 }
 inline int SeqTwoByteString::AllocatedSize() const {
-  return SizeFor(length(kAcquireLoad));
+  return SizeFor(unchecked_length(kAcquireLoad));
 }
 
 // static
@@ -1420,7 +1430,7 @@ const uint8_t* ExternalOneByteString::GetChars() const {
 uint8_t ExternalOneByteString::Get(
     uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
-  DCHECK(index >= 0 && index < length());
+  DCHECK_LT(index, checked_length());
   return GetChars()[index];
 }
 
@@ -1483,7 +1493,7 @@ const uint16_t* ExternalTwoByteString::GetChars() const {
 uint16_t ExternalTwoByteString::Get(
     uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
-  DCHECK(index >= 0 && index < length());
+  DCHECK_LT(index, checked_length());
   return GetChars()[index];
 }
 
@@ -1620,7 +1630,7 @@ SubStringRange::SubStringRange(Tagged<String> string,
                                int first, int length)
     : string_(string),
       first_(first),
-      length_(length == -1 ? string->length() : length),
+      length_(length == -1 ? string->checked_length() : length),
       no_gc_(no_gc) {}
 
 class SubStringRange::iterator final {

@@ -170,7 +170,7 @@ class TemporalParserTest : public TestWithIsolate {
     // CalendarName, therefore, the test pass if the start is 0 and
     // the calendar_name_length is the same as the length of the input.
     CHECK_EQ(actual.calendar_name_start, 0);
-    CHECK_EQ(actual.calendar_name_length, input->length());
+    CHECK_EQ(actual.calendar_name_length, input->unchecked_length());
   }
 
   void VerifyParseTimeZoneIdentifierSuccess(const char* str) {
@@ -183,7 +183,7 @@ class TemporalParserTest : public TestWithIsolate {
     // TimeZoneIdentifier, therefore, the test pass if the start is 0 and
     // the tzi_name_length is the same as the length of the input.
     CHECK_EQ(actual.tzi_name_start, 0);
-    CHECK_EQ(actual.tzi_name_length, input->length());
+    CHECK_EQ(actual.tzi_name_length, input->unchecked_length());
   }
 
   void VerifyParseTemporalTimeStringSuccess(const char* str, int32_t time_hour,

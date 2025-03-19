@@ -49,8 +49,8 @@ TEST_F(PersistentHandlesTest, OrderOfBlocks) {
   CHECK_EQ(ph->block_next_, next);
   CHECK_EQ(ph->block_limit_, limit);
 
-  CHECK_EQ(first_empty->length(), 0);
-  CHECK_EQ(last_empty->length(), 0);
+  CHECK_EQ(first_empty->unchecked_length(), 0);
+  CHECK_EQ(last_empty->unchecked_length(), 0);
   CHECK_EQ(*first_empty, *last_empty);
 }
 
