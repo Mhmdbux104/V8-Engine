@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0a416c_41fe660a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-19T12:00:00Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "96287660f80ad67cc88c40e0de2bc7bd0c58f985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bda447d5_b45258e0",
@@ -20,6 +37,23 @@
         "endLine": 31,
         "endChar": 17
       },
+      "revId": "96287660f80ad67cc88c40e0de2bc7bd0c58f985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adae6e0_8d4bfc68",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-19T12:00:00Z",
+      "side": 1,
+      "message": "How about using `isolates_.find(isolate)`?",
       "revId": "96287660f80ad67cc88c40e0de2bc7bd0c58f985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
