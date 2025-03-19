@@ -20,11 +20,7 @@
 #else  // !V8_OS_WIN
 
 // Setup for Linux shared library export.
-#ifdef BUILDING_V8_BASE_SHARED
 #define V8_BASE_EXPORT __attribute__((visibility("default")))
-#else
-#define V8_BASE_EXPORT
-#endif
 
 #endif  // V8_OS_WIN
 

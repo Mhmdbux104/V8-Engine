@@ -66,12 +66,10 @@ namespace v8::internal::trap_handler {
 // Setup for shared library export.
 #if defined(BUILDING_V8_SHARED_PRIVATE) && defined(V8_OS_WIN)
 #define TH_EXPORT_PRIVATE __declspec(dllexport)
-#elif defined(BUILDING_V8_SHARED_PRIVATE)
-#define TH_EXPORT_PRIVATE __attribute__((visibility("default")))
 #elif defined(USING_V8_SHARED_PRIVATE) && defined(V8_OS_WIN)
 #define TH_EXPORT_PRIVATE __declspec(dllimport)
 #else
-#define TH_EXPORT_PRIVATE
+#define TH_EXPORT_PRIVATE __attribute__((visibility("default")))
 #endif
 
 #define TH_CHECK(condition) \
