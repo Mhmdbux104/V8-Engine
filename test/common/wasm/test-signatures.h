@@ -15,13 +15,13 @@ namespace v8::internal::wasm {
 class TestSignatures {
  public:
 #define SIG(name, Maker, ...)              \
-  static FunctionSig* name() {             \
+  V8_EXPORT static FunctionSig* name() {   \
     static auto kSig = Maker(__VA_ARGS__); \
     return &kSig;                          \
   }
 
   // Empty signature.
-  static FunctionSig* v_v() {
+  V8_EXPORT static FunctionSig* v_v() {
     static FixedSizeSignature<ValueType, 0, 0> kSig;
     return &kSig;
   }

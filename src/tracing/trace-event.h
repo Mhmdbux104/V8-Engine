@@ -169,11 +169,12 @@ enum CategoryGroupEnabledFlags {
                     category_group_enabled));                                \
   }
 
-#define INTERNAL_TRACE_EVENT_GET_CATEGORY_INFO(category_group)             \
-  static TRACE_EVENT_API_ATOMIC_WORD INTERNAL_TRACE_EVENT_UID(atomic) = 0; \
-  const uint8_t* INTERNAL_TRACE_EVENT_UID(category_group_enabled);         \
-  INTERNAL_TRACE_EVENT_GET_CATEGORY_INFO_CUSTOM_VARIABLES(                 \
-      category_group, INTERNAL_TRACE_EVENT_UID(atomic),                    \
+#define INTERNAL_TRACE_EVENT_GET_CATEGORY_INFO(category_group)            \
+  V8_EXPORT_PRIVATE TRACE_EVENT_API_ATOMIC_WORD INTERNAL_TRACE_EVENT_UID( \
+      atomic) = 0;                                                        \
+  const uint8_t* INTERNAL_TRACE_EVENT_UID(category_group_enabled);        \
+  INTERNAL_TRACE_EVENT_GET_CATEGORY_INFO_CUSTOM_VARIABLES(                \
+      category_group, INTERNAL_TRACE_EVENT_UID(atomic),                   \
       INTERNAL_TRACE_EVENT_UID(category_group_enabled));
 
 // Implementation detail: internal macro to create static category and add

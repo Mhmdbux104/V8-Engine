@@ -388,7 +388,7 @@ class TracingController {
    * defined in CategoryGroupEnabledFlags.
    **/
   virtual const uint8_t* GetCategoryGroupEnabled(const char* name) {
-    static uint8_t no = 0;
+    static const uint8_t no = 0;
     return &no;
   }
 
@@ -1337,7 +1337,7 @@ class Platform {
    * Allows the embedder to observe sections with high throughput allocation
    * operations.
    */
-  virtual HighAllocationThroughputObserver*
+  V8_EXPORT virtual HighAllocationThroughputObserver*
   GetHighAllocationThroughputObserver() {
     static HighAllocationThroughputObserver default_observer;
     return &default_observer;
