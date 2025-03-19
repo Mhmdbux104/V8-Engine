@@ -217,9 +217,9 @@ static void InitializeBuildingBlocks(Handle<String>* building_blocks,
     for (int j = slice_depth; j > 0; j--) {
       building_blocks[i] = factory->NewSubString(
           building_blocks[i], slice_head_chars,
-          building_blocks[i]->length() - slice_tail_chars);
+          building_blocks[i]->UncheckedLength() - slice_tail_chars);
     }
-    CHECK(len == building_blocks[i]->length() + slice_length);
+    CHECK(len == building_blocks[i]->UncheckedLength() + slice_length);
   }
 }
 
@@ -308,9 +308,9 @@ void ConsStringGenerationData::Reset() {
 }
 
 void AccumulateStats(Tagged<ConsString> cons_string, ConsStringStats* stats) {
-  uint32_t left_length = cons_string->first()->length();
-  uint32_t right_length = cons_string->second()->length();
-  CHECK(cons_string->length() == left_length + right_length);
+  uint32_t left_length = cons_string->first()->UncheckedLength();
+  uint32_t right_length = cons_string->second()->UncheckedLength();
+  CHECK(cons_string->UncheckedLength() == left_length + right_length);
   // Check left side.
   bool left_is_cons = IsConsString(cons_string->first());
   if (left_is_cons) {
@@ -341,7 +341,7 @@ void AccumulateStats(DirectHandle<String> cons_string, ConsStringStats* stats) {
     return AccumulateStats(Cast<ConsString>(*cons_string), stats);
   }
   // This string got flattened by gc.
-  stats->chars_ += cons_string->length();
+  stats->chars_ += cons_string->UncheckedLength();
 }
 
 void AccumulateStatsWithOperator(Tagged<ConsString> cons_string,
@@ -353,7 +353,7 @@ void AccumulateStatsWithOperator(Tagged<ConsString> cons_string,
     // Accumulate stats.
     CHECK_EQ(0, offset);
     stats->leaves_++;
-    stats->chars_ += string->length();
+    stats->chars_ += string->UncheckedLength();
   }
 }
 
@@ -361,7 +361,7 @@ void VerifyConsString(DirectHandle<String> root,
                       ConsStringGenerationData* data) {
   // Verify basic data.
   CHECK(IsConsString(*root));
-  CHECK_EQ(root->length(), data->stats_.chars_);
+  CHECK_EQ(root->UncheckedLength(), data->stats_.chars_);
   // Recursive verify.
   ConsStringStats stats;
   AccumulateStats(Cast<ConsString>(*root), &stats);
@@ -403,7 +403,7 @@ static Handle<String> ConstructRandomString(ConsStringGenerationData* data,
   if (terminate_left) {
     left = data->block(data->rng_.next());
     data->stats_.leaves_++;
-    data->stats_.chars_ += left->length();
+    data->stats_.chars_ += left->UncheckedLength();
   } else {
     data->stats_.left_traversals_++;
   }
@@ -412,7 +412,7 @@ static Handle<String> ConstructRandomString(ConsStringGenerationData* data,
   if (terminate_right) {
     right = data->block(data->rng_.next());
     data->stats_.leaves_++;
-    data->stats_.chars_ += right->length();
+    data->stats_.chars_ += right->UncheckedLength();
   } else {
     data->stats_.right_traversals_++;
   }
@@ -448,7 +448,7 @@ static Handle<String> ConstructLeft(ConsStringGenerationData* data, int depth) {
     Handle<String> next =
         factory->NewConsString(answer, block).ToHandleChecked();
     if (IsConsString(*next)) data->stats_.leaves_++;
-    data->stats_.chars_ += block->length();
+    data->stats_.chars_ += block->UncheckedLength();
     answer = next;
   }
   data->stats_.left_traversals_ = data->stats_.leaves_ - 2;
@@ -465,7 +465,7 @@ static Handle<String> ConstructRight(ConsStringGenerationData* data,
     Handle<String> next =
         factory->NewConsString(block, answer).ToHandleChecked();
     if (IsConsString(*next)) data->stats_.leaves_++;
-    data->stats_.chars_ += block->length();
+    data->stats_.chars_ += block->UncheckedLength();
     answer = next;
   }
   data->stats_.right_traversals_ = data->stats_.leaves_ - 2;
@@ -477,12 +477,12 @@ static Handle<String> ConstructBalancedHelper(ConsStringGenerationData* data,
   Factory* factory = CcTest::i_isolate()->factory();
   CHECK(to > from);
   if (to - from == 1) {
-    data->stats_.chars_ += data->block(from)->length();
+    data->stats_.chars_ += data->block(from)->UncheckedLength();
     return data->block(from);
   }
   if (to - from == 2) {
-    data->stats_.chars_ += data->block(from)->length();
-    data->stats_.chars_ += data->block(from + 1)->length();
+    data->stats_.chars_ += data->block(from)->UncheckedLength();
+    data->stats_.chars_ += data->block(from + 1)->UncheckedLength();
     return factory->NewConsString(data->block(from), data->block(from + 1))
         .ToHandleChecked();
   }
@@ -515,8 +515,8 @@ static void Traverse(DirectHandle<String> s1, DirectHandle<String> s2) {
   }
   CHECK(!character_stream_1.HasMore());
   CHECK(!character_stream_2.HasMore());
-  CHECK_EQ(s1->length(), i);
-  CHECK_EQ(s2->length(), i);
+  CHECK_EQ(s1->UncheckedLength(), i);
+  CHECK_EQ(s2->UncheckedLength(), i);
 }
 
 static void TraverseFirst(DirectHandle<String> s1, DirectHandle<String> s2,
@@ -530,8 +530,8 @@ static void TraverseFirst(DirectHandle<String> s1, DirectHandle<String> s2,
     CHECK_EQ(c, character_stream_2.GetNext());
     i++;
   }
-  s1->Get(s1->length() - 1);
-  s2->Get(s2->length() - 1);
+  s1->Get(s1->UncheckedLength() - 1);
+  s2->Get(s2->UncheckedLength() - 1);
 }
 
 TEST(Traverse) {
@@ -592,7 +592,7 @@ TEST(ConsStringWithEmptyFirstFlatten) {
   CHECK(IsConsString(*str));
   auto cons = i::Cast<i::ConsString>(str);
 
-  const int initial_length = cons->length();
+  const int initial_length = cons->UncheckedLength();
 
   // set_first / set_second does not update the length (which the heap verifier
   // checks), so we need to ensure the length stays the same.
@@ -603,14 +603,15 @@ TEST(ConsStringWithEmptyFirstFlatten) {
   cons->set_first(*new_fst);
   cons->set_second(*new_snd);
   CHECK(!cons->IsFlat());
-  CHECK_EQ(initial_length, new_fst->length() + new_snd->length());
-  CHECK_EQ(initial_length, cons->length());
+  CHECK_EQ(initial_length,
+           new_fst->UncheckedLength() + new_snd->UncheckedLength());
+  CHECK_EQ(initial_length, cons->UncheckedLength());
 
   // Make sure Flatten doesn't alloc a new string.
   DisallowGarbageCollection no_alloc;
   i::DirectHandle<i::String> flat = i::String::Flatten(isolate, cons);
   CHECK(flat->IsFlat());
-  CHECK_EQ(initial_length, flat->length());
+  CHECK_EQ(initial_length, flat->UncheckedLength());
 }
 
 static void VerifyCharacterStream(Tagged<String> flat_string,
@@ -619,7 +620,7 @@ static void VerifyCharacterStream(Tagged<String> flat_string,
   CHECK(flat_string->IsFlat() && !IsConsString(flat_string));
   CHECK(IsConsString(cons_string));
   // TODO(dcarney) Test stream reset as well.
-  int length = flat_string->length();
+  int length = flat_string->UncheckedLength();
   // Iterate start search in multiple places in the string.
   int outer_iterations = length > 20 ? 20 : length;
   for (int j = 0; j <= outer_iterations; j++) {
@@ -708,15 +709,15 @@ static DirectHandle<String> BuildEdgeCaseConsString(
       return ConstructRight(data, 10);
     case 5:
       // 2 element balanced tree.
-      data->stats_.chars_ += data->block(0)->length();
-      data->stats_.chars_ += data->block(1)->length();
+      data->stats_.chars_ += data->block(0)->UncheckedLength();
+      data->stats_.chars_ += data->block(1)->UncheckedLength();
       data->stats_.leaves_ += 2;
       return factory->NewConsString(data->block(0), data->block(1))
           .ToHandleChecked();
     case 6:
       // Simple flattened tree.
-      data->stats_.chars_ += data->block(0)->length();
-      data->stats_.chars_ += data->block(1)->length();
+      data->stats_.chars_ += data->block(0)->UncheckedLength();
+      data->stats_.chars_ += data->block(1)->UncheckedLength();
       data->stats_.leaves_ += 2;
       data->stats_.empty_leaves_ += 1;
       {
@@ -728,9 +729,9 @@ static DirectHandle<String> BuildEdgeCaseConsString(
       }
     case 7:
       // Left node flattened.
-      data->stats_.chars_ += data->block(0)->length();
-      data->stats_.chars_ += data->block(1)->length();
-      data->stats_.chars_ += data->block(2)->length();
+      data->stats_.chars_ += data->block(0)->UncheckedLength();
+      data->stats_.chars_ += data->block(1)->UncheckedLength();
+      data->stats_.chars_ += data->block(2)->UncheckedLength();
       data->stats_.leaves_ += 3;
       data->stats_.empty_leaves_ += 1;
       data->stats_.left_traversals_ += 1;
@@ -743,10 +744,10 @@ static DirectHandle<String> BuildEdgeCaseConsString(
       }
     case 8:
       // Left node and right node flattened.
-      data->stats_.chars_ += data->block(0)->length();
-      data->stats_.chars_ += data->block(1)->length();
-      data->stats_.chars_ += data->block(2)->length();
-      data->stats_.chars_ += data->block(3)->length();
+      data->stats_.chars_ += data->block(0)->UncheckedLength();
+      data->stats_.chars_ += data->block(1)->UncheckedLength();
+      data->stats_.chars_ += data->block(2)->UncheckedLength();
+      data->stats_.chars_ += data->block(3)->UncheckedLength();
       data->stats_.leaves_ += 4;
       data->stats_.empty_leaves_ += 2;
       data->stats_.left_traversals_ += 1;
@@ -1392,7 +1393,7 @@ TEST(Regress1402187) {
     CHECK(!IsInternalizedString(*string));
     CHECK(!String::Equals(isolate, string, intern));
     CHECK_EQ(string->hash(), intern->hash());
-    CHECK_EQ(string->length(), intern->length());
+    CHECK_EQ(string->UncheckedLength(), intern->UncheckedLength());
 
     CHECK_EQ(isolate->string_table()->TryStringToIndexOrLookupExisting(
                  isolate, string->ptr()),

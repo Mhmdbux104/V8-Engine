@@ -382,8 +382,8 @@ int NativeRegExpMacroAssembler::Match(DirectHandle<IrRegExpData> regexp_data,
   Tagged<String> subject_ptr = *subject;
   // Character offsets into string.
   int start_offset = previous_index;
-  int char_length = subject_ptr->length() - start_offset;
-  int slice_offset = 0;
+  uint32_t char_length = (subject_ptr->length() - start_offset).TrustNow();
+  uint32_t slice_offset = 0;
 
   // The string has been flattened, so if it is a cons string it contains the
   // full string in the first part.
@@ -407,7 +407,7 @@ int NativeRegExpMacroAssembler::Match(DirectHandle<IrRegExpData> regexp_data,
   DisallowGarbageCollection no_gc;
   const uint8_t* input_start =
       subject_ptr->AddressOfCharacterAt(start_offset + slice_offset, no_gc);
-  int byte_length = char_length << char_size_shift;
+  uint32_t byte_length = char_length << char_size_shift;
   const uint8_t* input_end = input_start + byte_length;
   return Execute(*subject, start_offset, input_start, input_end, offsets_vector,
                  offsets_vector_length, isolate, *regexp_data);

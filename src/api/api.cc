@@ -3175,7 +3175,7 @@ Local<String> StackFrame::GetFunctionName() const {
   auto self = Utils::OpenDirectHandle(this);
   i::Isolate* i_isolate = self->GetIsolate();
   i::DirectHandle<i::String> name(self->function_name(), i_isolate);
-  if (name->length() == 0) return {};
+  if (name->UncheckedLength() == 0) return {};
   return Utils::ToLocal(name);
 }
 
@@ -5642,7 +5642,9 @@ int Name::GetIdentityHash() {
 }
 
 int String::Length() const {
-  return static_cast<int>(Utils::OpenDirectHandle(this)->length());
+  // TODO(sroettger): this should return an Untrusted<> type.
+  return static_cast<int>(Utils::OpenDirectHandle(this)->length().Bounded(
+      0, i::String::kMaxLength + 1));
 }
 
 bool String::IsOneByte() const {
@@ -5772,12 +5774,12 @@ bool String::ContainsOnlyOneByte() const {
 int String::Utf8Length(Isolate* v8_isolate) const {
   auto str = Utils::OpenDirectHandle(this);
   str = i::String::Flatten(reinterpret_cast<i::Isolate*>(v8_isolate), str);
-  int length = str->length();
+  uint32_t length = str->UncheckedLength();
   if (length == 0) return 0;
   i::DisallowGarbageCollection no_gc;
   i::String::FlatContent flat = str->GetFlatContent(no_gc);
   DCHECK(flat.IsFlat());
-  int utf8_length = 0;
+  uint32_t utf8_length = 0;
   if (flat.IsOneByte()) {
     for (uint8_t c : flat.ToOneByteVector()) {
       utf8_length += c >> 7;
@@ -5790,6 +5792,7 @@ int String::Utf8Length(Isolate* v8_isolate) const {
       last_character = c;
     }
   }
+  // TODO(sroettger): this function should return untrusted
   return utf8_length;
 }
 
@@ -5953,8 +5956,11 @@ static inline int WriteHelper(i::Isolate* i_isolate, const String* string,
   DCHECK(start >= 0 && length >= -1);
   auto str = Utils::OpenDirectHandle(string);
   int end = start + length;
-  if ((length == -1) || (static_cast<uint32_t>(length) > str->length() - start))
-    end = str->length();
+  // TODO(sroettger): this code is deprecated, so use UncheckedLength here for
+  // now.
+  if ((length == -1) ||
+      (static_cast<uint32_t>(length) > str->UncheckedLength() - start))
+    end = str->UncheckedLength();
   if (end < 0) return 0;
   int write_length = end - start;
   if (start < end) i::String::WriteToFlat(*str, buffer, start, write_length);
@@ -7632,7 +7638,8 @@ Local<String> v8::String::Concat(Isolate* v8_isolate, Local<String> left,
   auto right_string = Utils::OpenHandle(*right);
   // If we are steering towards a range error, do not wait for the error to be
   // thrown, and return the null handle instead.
-  if (left_string->length() + right_string->length() > i::String::kMaxLength) {
+  if (left_string->UncheckedLength() + right_string->UncheckedLength() >
+      i::String::kMaxLength) {
     return Local<String>();
   }
   i::DirectHandle<i::String> result =
