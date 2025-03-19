@@ -238,6 +238,30 @@
       },
       "revId": "f482f9ae03ff759da5835ca4a19a7023057e44f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1df24bd_6b65beeb",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-19T09:41:15Z",
+      "side": 1,
+      "message": "Mmmh, I don\u0027t think so?\n\n```\nfunction foo(c) {\n  let v \u003d 1;\n  if (c \u003d\u003d 1) {\n    v \u003d 2;\n  }\n  while (v \u003c 10) {\n    v +\u003d 2;\n  }\n  return v;\n}\n\n%PrepareFunctionForOptimization(foo);\nprint(foo(1));\nprint(foo(2));\n\n%OptimizeMaglevOnNextCall(foo);\nprint(foo(1));\nprint(foo(2));\n```\n\nRun with `--allow-natives-syntax --print-maglev-graphs --no-maglev-loop-peeling` --\u003e the loop has 3 predecessors.\n(with loop peeling, then it\u0027s back to a 2 predecessors since the loop becomes reachable either through the peeled backedge or the unpeeled backedge)\n(but this can also repro without `--no-maglev-loop-peeling`: just add an inner loop to prevent the outer loop from being peeled)",
+      "parentUuid": "35fdf739_4c17c818",
+      "range": {
+        "startLine": 381,
+        "startChar": 12,
+        "endLine": 381,
+        "endChar": 50
+      },
+      "revId": "f482f9ae03ff759da5835ca4a19a7023057e44f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
