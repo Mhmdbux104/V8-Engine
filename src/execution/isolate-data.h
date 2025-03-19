@@ -156,6 +156,7 @@ struct JSBuiltinDispatchHandleRoot {
   V(BuiltinEntryTable, Builtins::kBuiltinCount* kSystemPointerSize,            \
     builtin_entry_table)                                                       \
   V(BuiltinTable, Builtins::kBuiltinCount* kSystemPointerSize, builtin_table)  \
+  ISX_DATA_FIELDS(V)                                                           \
   ISOLATE_DATA_FIELDS_LEAPTIERING(V)
 
 #ifdef V8_COMPRESS_POINTERS
@@ -194,6 +195,13 @@ struct JSBuiltinDispatchHandleRoot {
 #define ISOLATE_DATA_FIELDS_LEAPTIERING(V)
 
 #endif  // V8_ENABLE_LEAPTIERING_BOOL && !V8_STATIC_DISPATCH_HANDLES_BOOL
+
+#if V8_ENABLE_ISX_BUILTIN
+#define ISX_DATA_FIELDS(V) \
+  V(BuiltinTableISXSwapped, kUInt8Size, buitlin_table_isx_swapped)
+#else
+#define ISX_DATA_FIELDS(V)
+#endif  // V8_ENABLE_ISX_BUILTIN
 
 #define EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS(V)       \
   V(isolate_address, "isolate address", IsolateAddress) \
@@ -327,6 +335,12 @@ class IsolateData final {
   ThreadLocalTop const& thread_local_top() const { return thread_local_top_; }
   Address* builtin_entry_table() { return builtin_entry_table_; }
   Address* builtin_table() { return builtin_table_; }
+#if V8_ENABLE_ISX_BUILTIN
+  bool buitlin_table_isx_swapped() const { return buitlin_table_isx_swapped_; }
+  void set_buitlin_table_isx_swapped(bool swapped) {
+    buitlin_table_isx_swapped_ = swapped;
+  }
+#endif  // V8_ENABLE_ISX_BUILTIN
 #if V8_ENABLE_LEAPTIERING_BOOL && !V8_STATIC_DISPATCH_HANDLES_BOOL
   JSDispatchHandle builtin_dispatch_handle(Builtin builtin) {
     return builtin_dispatch_table_[JSBuiltinDispatchHandleRoot::to_idx(
@@ -520,6 +534,10 @@ class IsolateData final {
 
   // The entries in this array are tagged pointers to Code objects.
   Address builtin_table_[Builtins::kBuiltinCount] = {};
+
+#if V8_ENABLE_ISX_BUILTIN
+  uint8_t buitlin_table_isx_swapped_ = false;
+#endif  // V8_ENABLE_ISX_BUILTIN
 
 #if V8_ENABLE_LEAPTIERING_BOOL && !V8_STATIC_DISPATCH_HANDLES_BOOL
   // The entries in this array are dispatch handles for builtins with SFI's.

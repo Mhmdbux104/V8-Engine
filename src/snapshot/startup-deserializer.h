@@ -18,12 +18,25 @@ class StartupDeserializer final : public Deserializer<Isolate> {
                                const SnapshotData* startup_data,
                                bool can_rehash)
       : Deserializer(isolate, startup_data->Payload(),
-                     startup_data->GetMagicNumber(), false, can_rehash) {}
+                     startup_data->GetMagicNumber(), false, can_rehash)
+#if V8_ENABLE_ISX_BUILTIN
+        ,
+        snapshot_isx_swapped_(startup_data->GetISXSwap())
+#endif  // V8_ENABLE_ISX_BUILTIN
+  {
+  }
 
   // Deserialize the snapshot into an empty heap.
   void DeserializeIntoIsolate();
 
+#if V8_ENABLE_ISX_BUILTIN
+  bool snapshot_isx_swapped() const { return snapshot_isx_swapped_; }
+#endif
+
  private:
+#if V8_ENABLE_ISX_BUILTIN
+  bool snapshot_isx_swapped_;
+#endif
   void FlushICache();
   void LogNewMapEvents();
   void DeserializeAndCheckExternalReferenceTable();

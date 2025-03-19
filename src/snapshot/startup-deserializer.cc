@@ -83,6 +83,12 @@ void StartupDeserializer::DeserializeIntoIsolate() {
     Rehash();
   }
 
+#if V8_ENABLE_ISX_BUILTIN
+  if (Builtins::IsCPUSupportISX() && snapshot_isx_swapped()) {
+    isolate()->isolate_data()->set_buitlin_table_isx_swapped(true);
+  }
+#endif  // V8_ENABLE_ISX_BUILTIN
+
   if (V8_UNLIKELY(v8_flags.profile_deserialization)) {
     // ATTENTION: The Memory.json benchmark greps for this exact output. Do not
     // change it without also updating Memory.json.
