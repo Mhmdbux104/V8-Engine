@@ -286,6 +286,30 @@
       },
       "revId": "f482f9ae03ff759da5835ca4a19a7023057e44f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c2325d_34d93e80",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-19T10:17:43Z",
+      "side": 1,
+      "message": "Oh... I guess you\u0027re right then! Thanks for that, I really had this 2 predecessors invariant in my mind. I thought we added an empty block before the loop header in these cases. Maybe we used to?\nAnyways, I added a test that would fail my DCHECK then and modified my code slightly. I don\u0027t actually depend on this variant.",
+      "parentUuid": "d761f791_41f65cdf",
+      "range": {
+        "startLine": 381,
+        "startChar": 12,
+        "endLine": 381,
+        "endChar": 50
+      },
+      "revId": "f482f9ae03ff759da5835ca4a19a7023057e44f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
