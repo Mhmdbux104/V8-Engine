@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6de6857_a8f3e6a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-19T13:34:35Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "3d527370699ffbbe8357288167a0e051160a1bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "465b5717_acaefca7",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-03-19T11:48:09Z",
       "side": 1,
       "message": "Just `length_smi` is enough, because the input type in `CreateFastArrayElements` is Int32, which means that the `GetInt32` will be automatically performed for you (cf AddNewNode \u003e SetNodeInputs \u003e ConvertInputTo).",
+      "range": {
+        "startLine": 8694,
+        "startChar": 9,
+        "endLine": 8694,
+        "endChar": 29
+      },
+      "revId": "3d527370699ffbbe8357288167a0e051160a1bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "448128ce_33f7c7c2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8694,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-19T13:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "465b5717_acaefca7",
       "range": {
         "startLine": 8694,
         "startChar": 9,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "842e2908_df0bec08",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8702,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-19T13:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0747ced_9b0654c7",
+      "range": {
+        "startLine": 8691,
+        "startChar": 0,
+        "endLine": 8702,
+        "endChar": 4
+      },
+      "revId": "3d527370699ffbbe8357288167a0e051160a1bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7795af4_54a5a24d",
@@ -77,6 +142,30 @@
       "writtenOn": "2025-03-19T11:48:09Z",
       "side": 1,
       "message": "Array.Prototype.Foreach probably doesn\u0027t care about this check, no?\n\nAlso, TF has a similar check, where it\u0027s checking for JSArray::kMaxFastArrayLength rather than JSArray::kInitialMaxFastElementArray, which I think makes more sense (in particular given the Sandbox explanation). But even this check, I don\u0027t think it\u0027s for Sandbox reasons, since this check was introduced 6 years ago, long before the Sandbox was a thing, cf this CL that introduced it: https://chromium-review.googlesource.com/c/v8/v8/+/1526018 (but this might be outdated, I don\u0027t know array internals enough).",
+      "range": {
+        "startLine": 8816,
+        "startChar": 0,
+        "endLine": 8822,
+        "endChar": 80
+      },
+      "revId": "3d527370699ffbbe8357288167a0e051160a1bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c867ac2d_aca3c1d0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8822,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-19T13:34:35Z",
+      "side": 1,
+      "message": "As discussed, removing this check.",
+      "parentUuid": "f7795af4_54a5a24d",
       "range": {
         "startLine": 8816,
         "startChar": 0,
@@ -158,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b08c82_8505337d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 5426,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-19T13:34:35Z",
+      "side": 1,
+      "message": "Here the Call property is just wrong I think...",
+      "parentUuid": "d11279ef_7d8978cb",
+      "range": {
+        "startLine": 5415,
+        "startChar": 0,
+        "endLine": 5426,
+        "endChar": 3
+      },
+      "revId": "3d527370699ffbbe8357288167a0e051160a1bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a307382c_94fa528c",
@@ -171,6 +284,30 @@
       "writtenOn": "2025-03-19T11:48:09Z",
       "side": 1,
       "message": "Maybe create a TURBOLEV_NON_VALUE_NODE_LIST list and add this node to it, and have SetValueLocationConstraints and GenerateCode be only defined for it.",
+      "range": {
+        "startLine": 10655,
+        "startChar": 6,
+        "endLine": 10655,
+        "endChar": 36
+      },
+      "revId": "3d527370699ffbbe8357288167a0e051160a1bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8df7e90_f3b3f8e6",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 10655,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-19T13:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a307382c_94fa528c",
       "range": {
         "startLine": 10655,
         "startChar": 6,
