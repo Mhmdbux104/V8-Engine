@@ -152,8 +152,9 @@ MaybeDirectHandle<JSReceiver> LookupIterator::GetRootForNonJSReceiver(
   bool own_property_lookup = (configuration & kPrototypeChain) == 0;
   if (IsString(*lookup_start_object, isolate)) {
     if (own_property_lookup ||
-        index <
-            static_cast<size_t>(Cast<String>(*lookup_start_object)->length())) {
+        index < static_cast<size_t>(Cast<String>(*lookup_start_object)
+                                        ->untrusted_length()
+                                        .TrustNow())) {
       // TODO(verwaest): Speed this up. Perhaps use a cached wrapper on the
       // native context, ensuring that we don't leak it into JS?
       DirectHandle<JSFunction> constructor = isolate->string_function();
@@ -1612,13 +1613,13 @@ ConcurrentLookupIterator::Result ConcurrentLookupIterator::TryGetOwnChar(
     return kGaveUp;
   }
 
-  const uint32_t length = static_cast<uint32_t>(string->length());
+  const uint32_t length = string->untrusted_length().TrustNow();
   if (index >= length) return kGaveUp;
 
   uint16_t charcode;
   {
     SharedStringAccessGuardIfNeeded access_guard(local_isolate);
-    charcode = string->Get(static_cast<int>(index), access_guard);
+    charcode = string->Get(static_cast<uint32_t>(index), access_guard);
   }
 
   if (charcode > unibrow::Latin1::kMaxChar) return kGaveUp;

@@ -248,7 +248,7 @@ struct NamedDebugProxy : IndexedDebugProxy<T, id, Provider> {
                                           const PropertyCallbackInfo<V>& info) {
     if (!name->IsString()) return {};
     auto name_str = Utils::OpenHandle(*name.As<v8::String>());
-    if (name_str->length() == 0 || name_str->Get(0) != '$') return {};
+    if (name_str->untrusted_length() == 0 || name_str->Get(0) != '$') return {};
     auto isolate = T::GetIsolate(info);
     auto table = GetNameTable(T::GetHolder(info), isolate);
     auto entry = table->FindEntry(isolate, name_str);
@@ -582,7 +582,7 @@ class ContextProxyPrototype {
   static MaybeDirectHandle<Object> GetNamedProperty(
       Isolate* isolate, DirectHandle<JSObject> receiver,
       DirectHandle<String> name) {
-    if (name->length() != 0 && name->Get(0) == '$') {
+    if (name->untrusted_length() != 0 && name->Get(0) == '$') {
       const char* kDelegateNames[] = {"memories", "locals", "tables",
                                       "functions", "globals"};
       for (auto delegate_name : kDelegateNames) {

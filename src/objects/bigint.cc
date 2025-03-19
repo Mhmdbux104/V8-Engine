@@ -909,7 +909,7 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate,
   RightTrimString(isolate, result, chars_allocated, chars_written);
 #if DEBUG
   // Verify that all characters have been written.
-  DCHECK(result->length() == chars_written);
+  DCHECK(result->untrusted_length() == chars_written);
   DisallowGarbageCollection no_gc;
   uint8_t* chars = result->GetChars(no_gc);
   for (uint32_t i = 0; i < chars_written; i++) {
@@ -991,7 +991,7 @@ typename HandleType<BigInt>::MaybeType BigInt::FromObject(
       } else {
         DirectHandle<String> str = Cast<String>(obj);
         constexpr uint32_t kMaxRenderedLength = 1000;
-        if (str->length() > kMaxRenderedLength) {
+        if (str->untrusted_length() > kMaxRenderedLength) {
           Factory* factory = isolate->factory();
           DirectHandle<String> prefix =
               factory->NewProperSubString(str, 0, kMaxRenderedLength);

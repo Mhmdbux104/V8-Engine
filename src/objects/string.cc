@@ -60,7 +60,7 @@ HandleType<String> String::SlowShare(Isolate* isolate,
       return flat;
   }
 
-  uint32_t length = flat->length();
+  uint32_t length = flat->untrusted_length().TrustNow();
   if (flat->IsOneByteRepresentation()) {
     HandleType<SeqOneByteString> copy =
         isolate->factory()->NewRawSharedOneByteString(length).ToHandleChecked();
@@ -356,9 +356,10 @@ bool String::MakeExternal(Isolate* isolate,
 #ifdef ENABLE_SLOW_DCHECKS
   if (v8_flags.enable_slow_asserts) {
     // Assert that the resource and the string are equivalent.
-    DCHECK(static_cast<size_t>(this->length()) == resource->length());
-    base::ScopedVector<base::uc16> smart_chars(this->length());
-    String::WriteToFlat(this, smart_chars.begin(), 0, this->length());
+    DCHECK_EQ(this->checked_length(), resource->length());
+    uint32_t len = this->checked_length();
+    base::ScopedVector<base::uc16> smart_chars(len);
+    String::WriteToFlat(this, smart_chars.begin(), 0, len);
     DCHECK_EQ(0, memcmp(smart_chars.begin(), resource->data(),
                         resource->length() * sizeof(smart_chars[0])));
   }
@@ -445,14 +446,15 @@ bool String::MakeExternal(Isolate* isolate,
 #ifdef ENABLE_SLOW_DCHECKS
   if (v8_flags.enable_slow_asserts) {
     // Assert that the resource and the string are equivalent.
-    DCHECK(static_cast<size_t>(this->length()) == resource->length());
+    DCHECK_EQ(this->checked_length(), resource->length());
+    uint32_t len = this->checked_length();
     if (this->IsTwoByteRepresentation()) {
-      base::ScopedVector<uint16_t> smart_chars(this->length());
-      String::WriteToFlat(this, smart_chars.begin(), 0, this->length());
-      DCHECK(String::IsOneByte(smart_chars.begin(), this->length()));
+      base::ScopedVector<uint16_t> smart_chars(len);
+      String::WriteToFlat(this, smart_chars.begin(), 0, len);
+      DCHECK(String::IsOneByte(smart_chars.begin(), len));
     }
-    base::ScopedVector<char> smart_chars(this->length());
-    String::WriteToFlat(this, smart_chars.begin(), 0, this->length());
+    base::ScopedVector<char> smart_chars(len);
+    String::WriteToFlat(this, smart_chars.begin(), 0, len);
     DCHECK_EQ(0, memcmp(smart_chars.begin(), resource->data(),
                         resource->length() * sizeof(smart_chars[0])));
   }
@@ -602,7 +604,7 @@ const char* String::SuffixForDebugPrint() const {
 }
 
 void String::StringShortPrint(StringStream* accumulator) {
-  const uint32_t len = length();
+  const uint32_t len = checked_length();
   accumulator->Add("<String[%u]: ", len);
   accumulator->Add(PrefixForDebugPrint());
 
@@ -619,7 +621,7 @@ void String::StringShortPrint(StringStream* accumulator) {
 }
 
 void String::PrintUC16(std::ostream& os, int start, int end) {
-  if (end < 0) end = length();
+  if (end < 0) end = checked_length();
   StringCharacterStream stream(this, start);
   for (int i = start; i < end && stream.HasMore(); i++) {
     os << AsUC16(stream.GetNext());
@@ -627,7 +629,7 @@ void String::PrintUC16(std::ostream& os, int start, int end) {
 }
 
 void String::PrintUC16(StringStream* accumulator, int start, int end) {
-  if (end < 0) end = length();
+  if (end < 0) end = checked_length();
   StringCharacterStream stream(this, start);
   for (int i = start; i < end && stream.HasMore(); i++) {
     uint16_t c = stream.GetNext();
@@ -703,15 +705,15 @@ String::FlatContent String::SlowGetFlatContent(
   }
 
   DCHECK(shape.IsDirect());
-  return TryGetFlatContentFromDirectString(no_gc, string, offset, length(),
-                                           access_guard)
+  return TryGetFlatContentFromDirectString(no_gc, string, offset,
+                                           checked_length(), access_guard)
       .value();
 }
 
 std::unique_ptr<char[]> String::ToCString(uint32_t offset, uint32_t length,
                                           size_t* length_return) {
-  DCHECK_LE(length, this->length());
-  DCHECK_LE(offset, this->length() - length);
+  DCHECK_LE(length, this->checked_length());
+  DCHECK_LE(offset, this->checked_length() - length);
 
   StringCharacterStream stream(this, offset);
 
@@ -764,7 +766,7 @@ std::unique_ptr<char[]> String::ToCString(uint32_t offset, uint32_t length,
 }
 
 std::unique_ptr<char[]> String::ToCString(size_t* length_return) {
-  return ToCString(0, length(), length_return);
+  return ToCString(0, checked_length(), length_return);
 }
 
 // static
@@ -784,9 +786,9 @@ void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
   if (length == 0) return;
   while (true) {
     DCHECK_GT(length, 0);
-    DCHECK_LE(length, source->length());
-    DCHECK_LT(start, source->length());
-    DCHECK_LE(start + length, source->length());
+    DCHECK_LE(length, source->checked_length());
+    DCHECK_LT(start, source->checked_length());
+    DCHECK_LE(start + length, source->checked_length());
 
     if (source->DispatchToSpecificType(base::overloaded{
             [&](Tagged<SeqOneByteString> str) {
@@ -809,65 +811,83 @@ void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
             },
             [&](Tagged<ConsString> cons_string) {
               Tagged<String> first = cons_string->first();
-              uint32_t boundary = first->length();
-              // Here we explicitly use signed ints as the values can become
-              // negative. The sum of {first_length} and {second_length} is
-              // always {length}, but the values can become negative, in which
-              // case no characters of the respective string are needed.
-              int32_t first_length = boundary - start;
-              int32_t second_length = length - first_length;
-              DCHECK_EQ(static_cast<uint32_t>(first_length + second_length),
-                        length);
-              if (second_length >= first_length) {
-                DCHECK_GT(second_length, 0);
-                // Right hand side is longer.  Recurse over left.
-                if (first_length > 0) {
-                  DCHECK_LT(first_length, length);
-                  DCHECK_LT(second_length, length);
+              Untrusted<uint32_t> first_len = first->untrusted_length();
+              uint32_t raw_first_len =
+                  first_len.Bounded(0, String::kMaxLength + 1);
 
-                  WriteToFlat(first, sink, start, first_length, access_guard);
-                  if (start == 0 && cons_string->second() == first) {
-                    DCHECK_LE(boundary * 2, length);
-                    CopyChars(sink + boundary, sink, boundary);
-                    return true;
-                  }
-                  sink += first_length;
-                  start = 0;
-                  length -= first_length;
-                } else {
-                  start -= boundary;
-                }
+              // If our start offset is after the first part of the cons_string,
+              // just continue with the second part.
+              if (start >= raw_first_len) {
+                start -= raw_first_len;
                 source = cons_string->second();
-              } else {
-                DCHECK_GT(first_length, 0);
-                // Left hand side is longer.  Recurse over right.
-                if (second_length > 0) {
-                  DCHECK_LT(first_length, length);
-                  DCHECK_LT(second_length, length);
-
-                  uint32_t second_start = first_length;
-                  DCHECK_EQ(second_start + second_length, length);
-                  Tagged<String> second = cons_string->second();
-                  // When repeatedly appending to a string, we get a cons string
-                  // that is unbalanced to the left, a list, essentially.  We
-                  // inline the common case of sequential one-byte right child.
-                  if (second_length == 1) {
-                    sink[second_start] =
-                        static_cast<SinkCharT>(second->Get(0, access_guard));
-                  } else if (IsSeqOneByteString(second)) {
-                    CopyChars(sink + second_start,
-                              Cast<SeqOneByteString>(second)->GetChars(
-                                  no_gc, access_guard),
-                              second_length);
-                  } else {
-                    WriteToFlat(second, sink + second_start, 0, second_length,
-                                access_guard);
-                  }
-                  length -= second_length;
-                }
-                source = first;
+                return false;
               }
-              return length == 0;
+
+              uint32_t first_copy_len = raw_first_len - start;
+
+              // If the whole length to copy is in the first part, just continue
+              // with that.
+              if (length <= first_copy_len) {
+                source = cons_string->first();
+                return false;
+              }
+
+              // Now to the more complicated case in which we have to copy parts
+              // of both.
+              // Below here, we know that:
+              // * first_copy_length < length
+              uint32_t second_copy_len = length - first_copy_len;
+              Tagged<String> second = cons_string->second();
+
+              if (second_copy_len >= first_copy_len) {
+                // Right hand side is longer.  Recurse over left.
+                DCHECK_LT(first_copy_len, length);
+                DCHECK_LT(second_copy_len, length);
+
+                // This call is safe since first_copy_len < length as checked
+                // above.
+                WriteToFlat(first, sink, start, first_copy_len, access_guard);
+
+                // Second length is at least as large as the first length. So if
+                // first and second point to the same string and we copied the
+                // whole first part, we can just duplicate it.
+                if (start == 0 && second == first) {
+                  SBXCHECK_EQ(raw_first_len * 2, length);
+                  CopyChars(sink + first_copy_len, sink, first_copy_len);
+                  return true;
+                }
+
+                sink += first_copy_len;
+                start = 0;
+                length -= first_copy_len;
+                source = second;
+                return false;
+              }
+
+              // Left hand side is longer.  Recurse over right.
+              DCHECK_LT(first_copy_len, length);
+              DCHECK_LT(second_copy_len, length);
+
+              // When repeatedly appending to a string, we get a cons string
+              // that is unbalanced to the left, a list, essentially.  We
+              // inline the common case of sequential one-byte right child.
+              if (second_copy_len == 1) {
+                sink[first_copy_len] =
+                    static_cast<SinkCharT>(second->Get(0, access_guard));
+              } else if (IsSeqOneByteString(second)) {
+                CopyChars(sink + first_copy_len,
+                          Cast<SeqOneByteString>(second)->GetChars(
+                              no_gc, access_guard),
+                          second_copy_len);
+              } else {
+                WriteToFlat(second, sink + first_copy_len, 0, second_copy_len,
+                            access_guard);
+              }
+
+              length -= second_copy_len;
+              source = first;
+
+              return false;
             },
             [&](Tagged<SlicedString> slice) {
               uint32_t offset = slice->offset();
@@ -894,7 +914,7 @@ SinkCharT* WriteNonConsToFlat2(Tagged<String> src, StringShape shape,
                                const SharedStringAccessGuardIfNeeded& aguard,
                                const DisallowGarbageCollection& no_gc) {
   DCHECK(!shape.IsCons());
-  DCHECK_LE(src_index + length, src->length());
+  DCHECK_LE(src_index + length, src->checked_length());
   DCHECK_EQ(shape, StringShape{src});
 
   switch (shape.representation_and_encoding_tag()) {
@@ -988,16 +1008,18 @@ class WriteToFlat_RepeatOptimizer final {
     }
   }
 
-  V8_INLINE bool TryApply(Tagged<String> s, SinkCharT** current_position) {
+  V8_INLINE bool TryApply(Tagged<String> s, SinkCharT** current_position,
+                          uint32_t* sink_length) {
     if (V8_UNLIKELY(enabled_)) {
       auto it = first_occurrence_.find(s.ptr());
       if (it != first_occurrence_.end()) {
         const SinkCharT* previous_position = it->second;
         if (*current_position != previous_position) {
-          uint32_t length = s->length();
+          uint32_t length = s->untrusted_length().Bounded(0, *sink_length + 1);
           DCHECK_LE(*current_position, previous_position - length);
           previous_position -= length;
           (*current_position) -= length;
+          *sink_length -= length;
           CopyChars(*current_position, previous_position, length);
           return true;
         }
@@ -1016,8 +1038,8 @@ class WriteToFlat_RepeatOptimizer final {
 };
 
 template <WriteToFlatImplVariant kVariant, typename SinkCharT>
-V8_INLINE void WriteToFlat2Impl(SinkCharT*& rdst, wtf_stack_top_t& top,
-                                wtf_stack_t& stack,
+V8_INLINE void WriteToFlat2Impl(SinkCharT*& rdst, uint32_t& dst_length,
+                                wtf_stack_top_t& top, wtf_stack_t& stack,
                                 WriteToFlat_RepeatOptimizer<SinkCharT>& ropt,
                                 const SharedStringAccessGuardIfNeeded& aguard,
                                 const DisallowGarbageCollection& no_gc) {
@@ -1026,7 +1048,7 @@ V8_INLINE void WriteToFlat2Impl(SinkCharT*& rdst, wtf_stack_top_t& top,
     StringShape shape{s};
 
     if constexpr (kVariant == kWTFGeneric) {
-      if (V8_UNLIKELY(ropt.TryApply(s, &rdst))) continue;
+      if (V8_UNLIKELY(ropt.TryApply(s, &rdst, &dst_length))) continue;
     }
 
     // Descend into the rightmost leaf and push left branches onto the stack.
@@ -1055,13 +1077,15 @@ V8_INLINE void WriteToFlat2Impl(SinkCharT*& rdst, wtf_stack_top_t& top,
         return;
       }
       uint8_t* chars = Cast<SeqOneByteString>(s)->GetChars(no_gc, aguard);
-      uint32_t length = s->length();
+      uint32_t length = s->untrusted_length().Bounded(0, dst_length + 1);
       rdst -= length;
+      dst_length -= length;
       CopyChars(rdst, chars, length);
     } else {
       static_assert(kVariant == kWTFGeneric);
-      uint32_t length = s->length();
+      uint32_t length = s->untrusted_length().Bounded(0, dst_length + 1);
       rdst -= length;
+      dst_length -= length;
       WriteNonConsToFlat2(s, shape, rdst, 0, length, aguard, no_gc);
     }
   }
@@ -1077,12 +1101,12 @@ void String::WriteToFlat2(SinkCharT* dst, Tagged<ConsString> src,
                           const DisallowGarbageCollection& no_gc) {
   DCHECK_NE(length, 0);
   DCHECK(!src->IsFlat());
-  DCHECK_LE(src_index + length, src->length());
+  DCHECK_LE(src_index + length, src->untrusted_length());
 
   // Limitations of the current implementation, which only supports flattening
   // the entire string.
   DCHECK_EQ(src_index, 0);
-  DCHECK_EQ(length, src->length());
+  DCHECK_EQ(length, src->untrusted_length());
 
   // The most common form of cons strings are degenerate unbalanced left-heavy
   // binary trees (i.e. where `second` is a flat string and `first` another
@@ -1105,8 +1129,9 @@ void String::WriteToFlat2(SinkCharT* dst, Tagged<ConsString> src,
   wtf_stack_top_t top = src->second();
   WriteToFlat_RepeatOptimizer<SinkCharT> ropt;
 
-  WriteToFlat2Impl<kWTFSeqOneByte>(rdst, top, stack, ropt, aguard, no_gc);
-  WriteToFlat2Impl<kWTFGeneric>(rdst, top, stack, ropt, aguard, no_gc);
+  WriteToFlat2Impl<kWTFSeqOneByte>(rdst, length, top, stack, ropt, aguard,
+                                   no_gc);
+  WriteToFlat2Impl<kWTFGeneric>(rdst, length, top, stack, ropt, aguard, no_gc);
 }
 
 // static
@@ -1166,7 +1191,7 @@ String::LineEndsVector String::CalculateLineEndsVector(
   src = Flatten(isolate, src);
   // Rough estimate of line count based on a roughly estimated average
   // length of packed code. Most scripts have < 32 lines.
-  int line_count_estimate = (src->length() >> 6) + 16;
+  uint32_t line_count_estimate = (src->checked_length() >> 6) + 16;
   LineEndsVector line_ends;
   line_ends.reserve(line_count_estimate);
   {
@@ -1227,8 +1252,8 @@ bool String::SlowEquals(
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   DisallowGarbageCollection no_gc;
   // Fast check: negative check with lengths.
-  uint32_t len = length();
-  if (len != other->length()) return false;
+  Untrusted<uint32_t> len = untrusted_length();
+  if (len != other->untrusted_length()) return false;
   if (len == 0) return true;
 
   // Fast check: if at least one ThinString is involved, dereference it/them
@@ -1251,7 +1276,7 @@ bool String::SlowEquals(
     if (v8_flags.enable_slow_asserts) {
       if (this_hash != other_hash) {
         bool found_difference = false;
-        for (uint32_t i = 0; i < len; i++) {
+        for (uint32_t i = 0; i < len.TrustNow(); i++) {
           if (Get(i) != other->Get(i)) {
             found_difference = true;
             break;
@@ -1273,7 +1298,7 @@ bool String::SlowEquals(
         Cast<SeqOneByteString>(this)->GetChars(no_gc, access_guard);
     const uint8_t* str2 =
         Cast<SeqOneByteString>(other)->GetChars(no_gc, access_guard);
-    return CompareCharsEqual(str1, str2, len);
+    return CompareCharsEqual(str1, str2, len.TrustNow());
   }
 
   StringComparator comparator;
@@ -1284,8 +1309,8 @@ bool String::SlowEquals(
 bool String::SlowEquals(Isolate* isolate, DirectHandle<String> one,
                         DirectHandle<String> two) {
   // Fast check: negative check with lengths.
-  const uint32_t one_length = one->length();
-  if (one_length != two->length()) return false;
+  const uint32_t one_length = one->untrusted_length().TrustNow();
+  if (one_length != two->untrusted_length().TrustNow()) return false;
   if (one_length == 0) return true;
 
   // Fast check: if at least one ThinString is involved, dereference it/them
@@ -1355,10 +1380,10 @@ ComparisonResult String::Compare(Isolate* isolate, DirectHandle<String> x,
   // A few fast case tests before we flatten.
   if (x.is_identical_to(y)) {
     return ComparisonResult::kEqual;
-  } else if (y->length() == 0) {
-    return x->length() == 0 ? ComparisonResult::kEqual
-                            : ComparisonResult::kGreaterThan;
-  } else if (x->length() == 0) {
+  } else if (y->untrusted_length() == 0) {
+    return x->untrusted_length() == 0 ? ComparisonResult::kEqual
+                                      : ComparisonResult::kGreaterThan;
+  } else if (x->untrusted_length() == 0) {
     return ComparisonResult::kLessThan;
   }
 
@@ -1375,33 +1400,34 @@ ComparisonResult String::Compare(Isolate* isolate, DirectHandle<String> x,
 
   DisallowGarbageCollection no_gc;
   ComparisonResult result = ComparisonResult::kEqual;
-  uint32_t prefix_length = x->length();
-  if (y->length() < prefix_length) {
-    prefix_length = y->length();
+  Untrusted<uint32_t> prefix_length = x->untrusted_length();
+  if (y->untrusted_length() < prefix_length) {
+    prefix_length = y->untrusted_length();
     result = ComparisonResult::kGreaterThan;
-  } else if (y->length() > prefix_length) {
+  } else if (y->untrusted_length() > prefix_length) {
     result = ComparisonResult::kLessThan;
   }
   int r;
   String::FlatContent x_content = x->GetFlatContent(no_gc);
   String::FlatContent y_content = y->GetFlatContent(no_gc);
+  uint32_t bounded_length = prefix_length.Bounded(0, String::kMaxLength + 1);
   if (x_content.IsOneByte()) {
     base::Vector<const uint8_t> x_chars = x_content.ToOneByteVector();
     if (y_content.IsOneByte()) {
       base::Vector<const uint8_t> y_chars = y_content.ToOneByteVector();
-      r = CompareChars(x_chars.begin(), y_chars.begin(), prefix_length);
+      r = CompareChars(x_chars.begin(), y_chars.begin(), bounded_length);
     } else {
       base::Vector<const base::uc16> y_chars = y_content.ToUC16Vector();
-      r = CompareChars(x_chars.begin(), y_chars.begin(), prefix_length);
+      r = CompareChars(x_chars.begin(), y_chars.begin(), bounded_length);
     }
   } else {
     base::Vector<const base::uc16> x_chars = x_content.ToUC16Vector();
     if (y_content.IsOneByte()) {
       base::Vector<const uint8_t> y_chars = y_content.ToOneByteVector();
-      r = CompareChars(x_chars.begin(), y_chars.begin(), prefix_length);
+      r = CompareChars(x_chars.begin(), y_chars.begin(), bounded_length);
     } else {
       base::Vector<const base::uc16> y_chars = y_content.ToUC16Vector();
-      r = CompareChars(x_chars.begin(), y_chars.begin(), prefix_length);
+      r = CompareChars(x_chars.begin(), y_chars.begin(), bounded_length);
     }
   }
   if (r < 0) {
@@ -1416,7 +1442,7 @@ namespace {
 
 uint32_t ToValidIndex(Tagged<String> str, Tagged<Object> number) {
   uint32_t index = PositiveNumberToUint32(number);
-  uint32_t length = str->length();
+  uint32_t length = str->checked_length();
   if (index > length) return length;
   return index;
 }
@@ -1465,12 +1491,14 @@ int SearchString(Isolate* isolate, String::FlatContent receiver_content,
 
 int String::IndexOf(Isolate* isolate, DirectHandle<String> receiver,
                     DirectHandle<String> search, uint32_t start_index) {
-  DCHECK_LE(start_index, receiver->length());
+  DCHECK_LE(start_index, receiver->untrusted_length());
 
-  uint32_t search_length = search->length();
+  // We trust the lengths here since they're only used for reading, which is
+  // outside of the threat model of the sandbox.
+  uint32_t search_length = search->untrusted_length().TrustNow();
   if (search_length == 0) return start_index;
 
-  uint32_t receiver_length = receiver->length();
+  uint32_t receiver_length = receiver->untrusted_length().TrustNow();
   if (start_index + search_length > receiver_length) return -1;
 
   receiver = String::Flatten(isolate, receiver);
@@ -1497,7 +1525,7 @@ MaybeDirectHandle<String> String::GetSubstitution(
     uint32_t start_index) {
   Factory* factory = isolate->factory();
 
-  const int replacement_length = replacement->length();
+  const int replacement_length = replacement->checked_length();
   const int captures_length = match->CaptureCount();
 
   replacement = String::Flatten(isolate, replacement);
@@ -1710,15 +1738,17 @@ Tagged<Object> String::LastIndexOf(Isolate* isolate,
   uint32_t start_index;
 
   if (IsNaN(*position)) {
-    start_index = receiver_string->length();
+    // The lengths are just used for reading, so we trust them without sandbox
+    // bounds checks.
+    start_index = receiver_string->untrusted_length().TrustNow();
   } else {
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, position,
                                        Object::ToInteger(isolate, position));
     start_index = ToValidIndex(*receiver_string, *position);
   }
 
-  uint32_t pattern_length = search_string->length();
-  uint32_t receiver_length = receiver_string->length();
+  uint32_t pattern_length = search_string->untrusted_length().TrustNow();
+  uint32_t receiver_length = receiver_string->untrusted_length().TrustNow();
 
   if (start_index + pattern_length > receiver_length) {
     start_index = receiver_length - pattern_length;
@@ -1858,7 +1888,7 @@ uint32_t String::ComputeAndSetRawHash(
   if (shape.IsThin()) {
     string = Cast<ThinString>(string)->actual();
     shape = StringShape(string);
-    if (length() == string->length()) {
+    if (untrusted_length() == string->untrusted_length()) {
       uint32_t raw_hash = string->RawHash();
       DCHECK(IsHashFieldComputed(raw_hash));
       set_raw_hash_field(raw_hash);
@@ -1867,8 +1897,10 @@ uint32_t String::ComputeAndSetRawHash(
   }
   uint32_t raw_hash_field =
       shape.encoding_tag() == kOneByteStringTag
-          ? HashString<uint8_t>(string, start, length(), seed, access_guard)
-          : HashString<uint16_t>(string, start, length(), seed, access_guard);
+          ? HashString<uint8_t>(string, start, checked_length(), seed,
+                                access_guard)
+          : HashString<uint16_t>(string, start, checked_length(), seed,
+                                 access_guard);
   set_raw_hash_field_if_empty(raw_hash_field);
   // Check the hash code is there (or a forwarding index if the string was
   // internalized/externalized in parallel).
@@ -1880,7 +1912,7 @@ uint32_t String::ComputeAndSetRawHash(
 
 bool String::SlowAsArrayIndex(uint32_t* index) {
   DisallowGarbageCollection no_gc;
-  uint32_t length = this->length();
+  Untrusted<uint32_t> length = this->untrusted_length();
   if (length <= kMaxCachedArrayIndexLength) {
     uint32_t field = EnsureRawHash();  // Force computation of hash code.
     if (!IsIntegerIndex(field)) return false;
@@ -1894,7 +1926,7 @@ bool String::SlowAsArrayIndex(uint32_t* index) {
 
 bool String::SlowAsIntegerIndex(size_t* index) {
   DisallowGarbageCollection no_gc;
-  uint32_t length = this->length();
+  Untrusted<uint32_t> length = this->untrusted_length();
   if (length <= kMaxCachedArrayIndexLength) {
     uint32_t field = EnsureRawHash();  // Force computation of hash code.
     if (!IsIntegerIndex(field)) return false;
@@ -1908,14 +1940,14 @@ bool String::SlowAsIntegerIndex(size_t* index) {
 }
 
 void String::PrintOn(FILE* file) {
-  uint32_t length = this->length();
+  uint32_t length = this->checked_length();
   for (uint32_t i = 0; i < length; i++) {
     PrintF(file, "%c", Get(i));
   }
 }
 
 void String::PrintOn(std::ostream& ostream) {
-  uint32_t length = this->length();
+  uint32_t length = this->checked_length();
   for (uint32_t i = 0; i < length; i++) {
     ostream.put(Get(i));
   }
@@ -1926,7 +1958,7 @@ Handle<String> SeqString::Truncate(Isolate* isolate, Handle<SeqString> string,
   if (new_length == 0) return isolate->factory()->empty_string();
 
   int new_size, old_size;
-  uint32_t old_length = string->length();
+  uint32_t old_length = string->untrusted_length().TrustNow();
   if (old_length <= new_length) return string;
 
   if (IsSeqOneByteString(*string)) {
@@ -1970,15 +2002,17 @@ SeqString::DataAndPaddingSizes SeqString::GetDataAndPaddingSizes() const {
 
 SeqString::DataAndPaddingSizes SeqOneByteString::GetDataAndPaddingSizes()
     const {
-  int data_size = sizeof(SeqOneByteString) + length() * kOneByteSize;
-  int padding_size = SizeFor(length()) - data_size;
+  uint32_t checked_len = checked_length();
+  int data_size = sizeof(SeqOneByteString) + checked_len * kOneByteSize;
+  int padding_size = SizeFor(checked_len) - data_size;
   return DataAndPaddingSizes{data_size, padding_size};
 }
 
 SeqString::DataAndPaddingSizes SeqTwoByteString::GetDataAndPaddingSizes()
     const {
-  int data_size = sizeof(SeqTwoByteString) + length() * base::kUC16Size;
-  int padding_size = SizeFor(length()) - data_size;
+  uint32_t checked_len = checked_length();
+  int data_size = sizeof(SeqTwoByteString) + checked_len * base::kUC16Size;
+  int padding_size = SizeFor(checked_len) - data_size;
   return DataAndPaddingSizes{data_size, padding_size};
 }
 
@@ -2004,10 +2038,10 @@ void SeqString::ClearPadding() {
 
 uint16_t ConsString::Get(
     uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
-  DCHECK(index >= 0 && index < this->length());
+  DCHECK_LT(index, this->untrusted_length());
 
   // Check for a flattened cons string
-  if (second()->length() == 0) {
+  if (second()->untrusted_length() == 0) {
     Tagged<String> left = first();
     return left->Get(index);
   }
@@ -2018,10 +2052,11 @@ uint16_t ConsString::Get(
     if (StringShape(string).IsCons()) {
       Tagged<ConsString> cons_string = Cast<ConsString>(string);
       Tagged<String> left = cons_string->first();
-      if (left->length() > index) {
+      uint32_t left_length = left->untrusted_length().TrustNow();
+      if (left_length > index) {
         string = left;
       } else {
-        index -= left->length();
+        index -= left_length;
         string = cons_string->second();
       }
     } else {
@@ -2044,11 +2079,11 @@ uint16_t SlicedString::Get(
 
 int ExternalString::ExternalPayloadSize() const {
   int length_multiplier = IsTwoByteRepresentation() ? i::kShortSize : kCharSize;
-  return length() * length_multiplier;
+  return checked_length() * length_multiplier;
 }
 
 FlatStringReader::FlatStringReader(Isolate* isolate, DirectHandle<String> str)
-    : Relocatable(isolate), str_(str), length_(str->length()) {
+    : Relocatable(isolate), str_(str), length_(str->checked_length()) {
 #if DEBUG
   // Check that this constructor is called only from the main thread.
   DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
@@ -2109,7 +2144,7 @@ Tagged<String> ConsStringIterator::Search(int* offset_out) {
   while (true) {
     // Loop until the string is found which contains the target offset.
     Tagged<String> string = cons_string->first();
-    uint32_t length = string->length();
+    uint32_t length = string->untrusted_length().TrustNow();
     int32_t type;
     if (consumed < offset + length) {
       // Target offset is in the left branch.
@@ -2135,7 +2170,7 @@ Tagged<String> ConsStringIterator::Search(int* offset_out) {
         continue;
       }
       // Need this to be updated for the current string.
-      length = string->length();
+      length = string->untrusted_length().TrustNow();
       // Account for the possibility of an empty right leaf.
       // This happens only if we have asked for an offset outside the string.
       if (length == 0) {
@@ -2176,7 +2211,7 @@ Tagged<String> ConsStringIterator::NextLeaf(bool* blew_stack) {
     if ((type & kStringRepresentationMask) != kConsStringTag) {
       // Pop stack so next iteration is in correct place.
       Pop();
-      uint32_t length = string->length();
+      uint32_t length = string->untrusted_length().TrustNow();
       // Could be a flattened ConsString.
       if (length == 0) continue;
       consumed_ += length;
@@ -2191,7 +2226,7 @@ Tagged<String> ConsStringIterator::NextLeaf(bool* blew_stack) {
       type = string->map()->instance_type();
       if ((type & kStringRepresentationMask) != kConsStringTag) {
         AdjustMaximumDepth();
-        uint32_t length = string->length();
+        uint32_t length = string->untrusted_length().TrustNow();
         if (length == 0) break;  // Skip empty left-hand sides of ConsStrings.
         consumed_ += length;
         return string;
@@ -2220,8 +2255,7 @@ const uint8_t* String::AddressOfCharacterAt(
     subject = Cast<ThinString>(subject)->actual();
     shape = StringShape(subject);
   }
-  CHECK_LE(0, start_index);
-  CHECK_LE(start_index, subject->length());
+  CHECK_LE(start_index, subject->checked_length());
   switch (shape.representation_and_encoding_tag()) {
     case kOneByteStringTag | kSeqStringTag:
       return reinterpret_cast<const uint8_t*>(

@@ -2766,7 +2766,8 @@ void V8HeapExplorer::SetPropertyReference(HeapEntry* parent_entry,
   HeapEntry* child_entry = GetEntry(child_obj);
   if (child_entry == nullptr) return;
   HeapGraphEdge::Type type =
-      IsSymbol(reference_name) || Cast<String>(reference_name)->length() > 0
+      IsSymbol(reference_name) ||
+              Cast<String>(reference_name)->untrusted_length() > 0
           ? HeapGraphEdge::kProperty
           : HeapGraphEdge::kInternal;
   const char* name = name_format_string != nullptr && IsString(reference_name)

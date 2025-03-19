@@ -306,7 +306,7 @@ JsonParser<Char>::JsonParser(Isolate* isolate, Handle<String> source)
       object_constructor_(isolate_->object_function()),
       original_source_(source) {
   size_t start = 0;
-  size_t length = source->length();
+  size_t length = source->untrusted_length().TrustNow();
   PtrComprCageBase cage_base(isolate);
   if (IsSlicedString(*source, cage_base)) {
     Tagged<SlicedString> string = Cast<SlicedString>(*source);
@@ -341,7 +341,7 @@ bool JsonParser<Char>::IsSpecialString() {
   int offset = IsSlicedString(*original_source_)
                    ? Cast<SlicedString>(*original_source_)->offset()
                    : 0;
-  size_t length = original_source_->length();
+  size_t length = original_source_->untrusted_length().TrustNow();
 #define CASES(V)       \
   V("[object Object]") \
   V("undefined")       \
@@ -365,7 +365,7 @@ MessageTemplate JsonParser<Char>::GetErrorMessageWithEllipses(
   MessageTemplate message;
   Factory* factory = this->factory();
   arg = factory->LookupSingleCharacterStringFromCode(*cursor_);
-  int origin_source_length = original_source_->length();
+  int origin_source_length = original_source_->checked_length();
   // Only provide context for strings with at least
   // kMinOriginalSourceLengthForContext characters in length.
   if (origin_source_length >= kMinOriginalSourceLengthForContext) {
@@ -2107,7 +2107,7 @@ Handle<String> JsonParser<Char>::DecodeString(
     if (!hint.is_null() && Matches(data, hint)) return hint;
   }
 
-  DCHECK_EQ(intermediate->length(), string.length());
+  DCHECK_EQ(intermediate->untrusted_length(), string.length());
   return factory()->InternalizeString(intermediate);
 }
 

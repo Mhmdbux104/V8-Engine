@@ -356,8 +356,10 @@ Reduction JSNativeContextSpecialization::ReduceJSAsyncFunctionResolve(
 // need to replace ConsStrings by ThinStrings.
 Handle<String> JSNativeContextSpecialization::Concatenate(
     Handle<String> left, Handle<String> right) {
-  if (left->length() == 0) return right;
-  if (right->length() == 0) return left;
+  Untrusted<uint32_t> left_length = left->untrusted_length();
+  Untrusted<uint32_t> right_length = right->untrusted_length();
+  if (left_length == 0) return right;
+  if (right_length == 0) return left;
 
   // Repeated concatenations have a quadratic cost (eg, "s+=a;s+=b;s+=c;...").
   // Rather than doing static analysis to determine how many concatenations we
@@ -367,9 +369,12 @@ Handle<String> JSNativeContextSpecialization::Concatenate(
   // otherwise.
   // TODO(dmercadier): ideally, we would like to get rid of this constant, and
   // always flatten. This requires some care to avoid the quadratic worst-case.
-  constexpr int32_t kConstantStringFlattenMaxSize = 100;
+  constexpr uint32_t kConstantStringFlattenMaxSize = 100;
 
-  int32_t length = left->length() + right->length();
+  uint32_t length =
+      (left_length + right_length).Bounded(0, String::kMaxLength + 1);
+  uint32_t checked_left_length = left_length.TrustNow();
+  uint32_t checked_right_length = right_length.TrustNow();
   if (length > kConstantStringFlattenMaxSize) {
     // The generational write-barrier doesn't work in background threads, so,
     // if {left} or {right} are in the young generation, we would have to copy
@@ -418,10 +423,10 @@ Handle<String> JSNativeContextSpecialization::Concatenate(
     SharedStringAccessGuardIfNeeded access_guard(
         require_guard ? broker()->local_isolate_or_isolate() : nullptr);
     String::WriteToFlat(*left, flat->GetChars(no_gc, access_guard), 0,
-                        left->length(), access_guard);
-    String::WriteToFlat(*right,
-                        flat->GetChars(no_gc, access_guard) + left->length(), 0,
-                        right->length(), access_guard);
+                        checked_left_length, access_guard);
+    String::WriteToFlat(
+        *right, flat->GetChars(no_gc, access_guard) + checked_left_length, 0,
+        checked_right_length, access_guard);
     return flat;
   } else {
     // One (or both) of {left} and {right} is 2-byte ==> the result will be
@@ -437,10 +442,10 @@ Handle<String> JSNativeContextSpecialization::Concatenate(
     SharedStringAccessGuardIfNeeded access_guard(
         require_guard ? broker()->local_isolate_or_isolate() : nullptr);
     String::WriteToFlat(*left, flat->GetChars(no_gc, access_guard), 0,
-                        left->length(), access_guard);
-    String::WriteToFlat(*right,
-                        flat->GetChars(no_gc, access_guard) + left->length(), 0,
-                        right->length(), access_guard);
+                        checked_left_length, access_guard);
+    String::WriteToFlat(
+        *right, flat->GetChars(no_gc, access_guard) + checked_left_length, 0,
+        checked_right_length, access_guard);
     return flat;
   }
 }
@@ -491,7 +496,8 @@ Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
           StringCanSafelyBeRead(rhs, right))) {
       // One of {lhs} or {rhs} is not safe to be read in the background.
 
-      if (left->length() + right->length() > ConsString::kMinLength &&
+      if (left->untrusted_length() + right->untrusted_length() >
+              ConsString::kMinLength &&
           (!LocalHeap::Current() || (!HeapLayout::InYoungGeneration(*left) &&
                                      !HeapLayout::InYoungGeneration(*right)))) {
         // We can create a ConsString with {left} and {right}, without needing

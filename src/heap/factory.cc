@@ -629,7 +629,7 @@ Handle<String> Factory::InternalizeSubString(HandleType<SeqString> string,
                                              bool convert_encoding) {
   // Callers should handle the empty and one-char case themselves.
   DCHECK_GT(length, 1);
-  DCHECK_IMPLIES(from == 0, length != string->length());
+  DCHECK_IMPLIES(from == 0, length != string->untrusted_length());
   SeqSubStringKey<SeqString> key(isolate(), string, from, length,
                                  convert_encoding);
   return InternalizeStringWithKey(&key);
@@ -990,7 +990,7 @@ DirectHandle<StringClass> Factory::InternalizeExternalString(
   DisallowGarbageCollection no_gc;
   external_string->InitExternalPointerFields(isolate());
   Tagged<StringClass> cast_string = Cast<StringClass>(*string);
-  external_string->set_length(cast_string->length());
+  external_string->set_length(cast_string->checked_length());
   external_string->set_raw_hash_field(cast_string->raw_hash_field());
   external_string->SetResource(isolate(), nullptr);
   isolate()->heap()->RegisterExternalString(external_string);
@@ -1091,8 +1091,8 @@ Handle<String> Factory::NewProperSubString(DirectHandle<String> str,
 #if VERIFY_HEAP
   if (v8_flags.verify_heap) str->StringVerify(isolate());
 #endif
-  DCHECK_LE(begin, str->length());
-  DCHECK_LE(end, str->length());
+  DCHECK_LE(begin, str->untrusted_length());
+  DCHECK_LE(end, str->untrusted_length());
 
   str = String::Flatten(isolate(), str);
 
@@ -3951,7 +3951,7 @@ Handle<String> Factory::SizeToString(size_t value, bool check_cache) {
     if (value <= JSArray::kMaxArrayIndex &&
         raw->raw_hash_field() == String::kEmptyHashField) {
       uint32_t raw_hash_field = StringHasher::MakeArrayIndexHash(
-          static_cast<uint32_t>(value), raw->length());
+          static_cast<uint32_t>(value), raw->checked_length());
       raw->set_raw_hash_field(raw_hash_field);
     }
   }

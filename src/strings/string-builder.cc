@@ -39,7 +39,7 @@ void StringBuilderConcatHelper(Tagged<String> special, sinkchar* sink,
       position += len;
     } else {
       Tagged<String> string = Cast<String>(element);
-      int element_length = string->length();
+      uint32_t element_length = string->untrusted_length().TrustNow();
       String::WriteToFlat(string, sink + position, 0, element_length);
       position += element_length;
     }
@@ -89,7 +89,7 @@ int StringBuilderConcatLength(int special_length,
       increment = len;
     } else if (IsString(elt)) {
       Tagged<String> element = Cast<String>(elt);
-      int element_length = element->length();
+      uint32_t element_length = element->untrusted_length().TrustNow();
       increment = element_length;
       if (*one_byte && !element->IsOneByteRepresentation()) {
         *one_byte = false;
@@ -192,7 +192,7 @@ void ReplacementStringBuilder::EnsureCapacity(int elements) {
 }
 
 void ReplacementStringBuilder::AddString(DirectHandle<String> string) {
-  uint32_t length = string->length();
+  uint32_t length = string->untrusted_length().TrustNow();
   AddElement(string);
   if (!string->IsOneByteRepresentation()) {
     is_one_byte_ = false;
@@ -255,7 +255,7 @@ IncrementalStringBuilder::IncrementalStringBuilder(Isolate* isolate)
 }
 
 int IncrementalStringBuilder::Length() const {
-  return accumulator_->length() + current_index_;
+  return accumulator_->untrusted_length().TrustNow() + current_index_;
 }
 
 bool IncrementalStringBuilder::HasValidCurrentIndex() const {
@@ -264,7 +264,9 @@ bool IncrementalStringBuilder::HasValidCurrentIndex() const {
 
 void IncrementalStringBuilder::Accumulate(DirectHandle<String> new_part) {
   DirectHandle<String> new_accumulator;
-  if (accumulator()->length() + new_part->length() > String::kMaxLength) {
+  if (accumulator()->untrusted_length().TrustNow() +
+          new_part->untrusted_length().TrustNow() >
+      String::kMaxLength) {
     // Set the flag and carry on. Delay throwing the exception till the end.
     new_accumulator = factory()->empty_string();
     overflowed_ = true;
@@ -279,7 +281,7 @@ void IncrementalStringBuilder::Accumulate(DirectHandle<String> new_part) {
 }
 
 void IncrementalStringBuilder::Extend() {
-  DCHECK_EQ(current_index_, current_part()->length());
+  DCHECK_EQ(current_index_, current_part()->untrusted_length());
   Accumulate(current_part());
   if (part_length_ <= kMaxPartLength / kPartLengthGrowthFactor) {
     part_length_ *= kPartLengthGrowthFactor;
@@ -317,12 +319,14 @@ bool IncrementalStringBuilder::CanAppendByCopy(DirectHandle<String> string) {
       encoding_ == String::TWO_BYTE_ENCODING ||
       (string->IsFlat() && String::IsOneByteRepresentationUnderneath(*string));
 
-  return representation_ok && CurrentPartCanFit(string->length());
+  return representation_ok &&
+         CurrentPartCanFit(string->untrusted_length().TrustNow());
 }
 
 void IncrementalStringBuilder::AppendStringByCopy(DirectHandle<String> string) {
   DCHECK(CanAppendByCopy(string));
 
+  uint32_t length = string->untrusted_length().TrustNow();
   {
     DisallowGarbageCollection no_gc;
     if (encoding_ == String::ONE_BYTE_ENCODING) {
@@ -330,16 +334,16 @@ void IncrementalStringBuilder::AppendStringByCopy(DirectHandle<String> string) {
           *string,
           Cast<SeqOneByteString>(current_part())->GetChars(no_gc) +
               current_index_,
-          0, string->length());
+          0, length);
     } else {
       String::WriteToFlat(
           *string,
           Cast<SeqTwoByteString>(current_part())->GetChars(no_gc) +
               current_index_,
-          0, string->length());
+          0, length);
     }
   }
-  current_index_ += string->length();
+  current_index_ += length;
   DCHECK(current_index_ <= part_length_);
   if (current_index_ == part_length_) Extend();
 }

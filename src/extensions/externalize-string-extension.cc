@@ -121,18 +121,19 @@ void ExternalizeStringExtension::Externalize(
     }
     return;
   }
+  uint32_t bounded_length = string->checked_length();
   if (externalize_as_one_byte) {
-    uint8_t* data = new uint8_t[string->length()];
-    String::WriteToFlat(*string, data, 0, string->length());
+    uint8_t* data = new uint8_t[bounded_length];
+    String::WriteToFlat(*string, data, 0, bounded_length);
     SimpleOneByteStringResource* resource = new SimpleOneByteStringResource(
-        reinterpret_cast<char*>(data), string->length());
+        reinterpret_cast<char*>(data), bounded_length);
     result = Utils::ToLocal(string)->MakeExternal(info.GetIsolate(), resource);
     if (!result) delete resource;
   } else {
-    base::uc16* data = new base::uc16[string->length()];
-    String::WriteToFlat(*string, data, 0, string->length());
-    SimpleTwoByteStringResource* resource = new SimpleTwoByteStringResource(
-        data, string->length());
+    base::uc16* data = new base::uc16[bounded_length];
+    String::WriteToFlat(*string, data, 0, bounded_length);
+    SimpleTwoByteStringResource* resource =
+        new SimpleTwoByteStringResource(data, bounded_length);
     result = Utils::ToLocal(string)->MakeExternal(info.GetIsolate(), resource);
     if (!result) delete resource;
   }
@@ -201,7 +202,7 @@ MaybeDirectHandle<String> CreateExternalizableString(
   // ConsStrings that TurboFan might create (the first part is empty), so we
   // explicitly check for that case as well.
   if (IsConsString(*string, i_isolate) && !string->IsFlat() &&
-      Cast<ConsString>(string)->first()->length() != 0) {
+      Cast<ConsString>(string)->first()->untrusted_length() != 0) {
     DirectHandle<String> result;
     if (CopyConsStringToOld(i_isolate, Cast<ConsString>(string), encoding)
             .ToHandle(&result)) {
@@ -212,27 +213,24 @@ MaybeDirectHandle<String> CreateExternalizableString(
     }
   }
   // All other strings can be implicitly flattened.
+  uint32_t length = string->checked_length();
   if (encoding == v8::String::ONE_BYTE_ENCODING) {
     MaybeDirectHandle<SeqOneByteString> maybe_result =
-        i_isolate->factory()->NewRawOneByteString(string->length(),
-                                                  AllocationType::kOld);
+        i_isolate->factory()->NewRawOneByteString(length, AllocationType::kOld);
     DirectHandle<SeqOneByteString> result;
     if (maybe_result.ToHandle(&result)) {
       DisallowGarbageCollection no_gc;
-      String::WriteToFlat(*string, result->GetChars(no_gc), 0,
-                          string->length());
+      String::WriteToFlat(*string, result->GetChars(no_gc), 0, length);
       DCHECK(result->SupportsExternalization(encoding));
       return result;
     }
   } else {
     MaybeDirectHandle<SeqTwoByteString> maybe_result =
-        i_isolate->factory()->NewRawTwoByteString(string->length(),
-                                                  AllocationType::kOld);
+        i_isolate->factory()->NewRawTwoByteString(length, AllocationType::kOld);
     DirectHandle<SeqTwoByteString> result;
     if (maybe_result.ToHandle(&result)) {
       DisallowGarbageCollection no_gc;
-      String::WriteToFlat(*string, result->GetChars(no_gc), 0,
-                          string->length());
+      String::WriteToFlat(*string, result->GetChars(no_gc), 0, length);
       DCHECK(result->SupportsExternalization(encoding));
       return result;
     }

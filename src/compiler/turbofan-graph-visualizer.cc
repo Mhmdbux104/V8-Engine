@@ -329,7 +329,7 @@ std::unique_ptr<char[]> GetVisualizerLogFileName(OptimizedCompilationInfo* info,
         Cast<Script>(info->shared_info()->script())->name();
     if (IsString(source_name)) {
       Tagged<String> str = Cast<String>(source_name);
-      if (str->length() > 0) {
+      if (str->untrusted_length() > 0) {
         SNPrintF(source_file, "%s", str->ToCString().get());
         std::replace(source_file.begin(),
                      source_file.begin() + source_file.length(), '/', '_');

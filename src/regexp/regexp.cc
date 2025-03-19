@@ -173,7 +173,8 @@ namespace {
 // Identifies the sort of regexps where the regexp engine is faster
 // than the code used for atom matches.
 bool HasFewDifferentCharacters(DirectHandle<String> pattern) {
-  uint32_t length = std::min(kMaxLookaheadForBoyerMoore, pattern->length());
+  uint32_t length = std::min(kMaxLookaheadForBoyerMoore,
+                             pattern->untrusted_length().TrustNow());
   if (length <= kPatternTooShortForBoyerMoore) return false;
   const int kMod = 128;
   bool character_found[kMod];
@@ -716,7 +717,7 @@ int RegExpImpl::IrregexpExecRaw(Isolate* isolate,
                                 DirectHandle<String> subject, int index,
                                 int32_t* output, int output_size) {
   DCHECK_LE(0, index);
-  DCHECK_LE(index, subject->length());
+  DCHECK_LE(index, subject->untrusted_length());
   DCHECK(subject->IsFlat());
   DCHECK_GE(output_size,
             JSRegExp::RegistersForCaptureCount(regexp_data->capture_count()));
@@ -805,7 +806,7 @@ std::optional<int> RegExpImpl::IrregexpExec(
 
   // Maybe force early tier up:
   if (v8_flags.regexp_tier_up) {
-    if (subject->length() >= JSRegExp::kTierUpForSubjectLengthValue) {
+    if (subject->untrusted_length() >= JSRegExp::kTierUpForSubjectLengthValue) {
       // For very long subject strings, the regexp interpreter is currently much
       // slower than the jitted code execution. If the tier-up strategy is
       // turned on, we want to avoid this performance penalty so we eagerly
@@ -914,7 +915,8 @@ bool TooMuchRegExpCode(Isolate* isolate, DirectHandle<String> pattern) {
   static constexpr size_t kRegExpCompiledLimit = 1 * MB;
 
   Heap* heap = isolate->heap();
-  if (pattern->length() > RegExp::kRegExpTooLargeToOptimize) return true;
+  if (pattern->untrusted_length() > RegExp::kRegExpTooLargeToOptimize)
+    return true;
   return (isolate->total_regexp_code_generated() > kRegExpCompiledLimit &&
           heap->CommittedMemoryExecutable() > kRegExpExecutableMemoryLimit);
 }
@@ -954,12 +956,14 @@ bool RegExpImpl::Compile(Isolate* isolate, Zone* zone, RegExpCompileData* data,
 
   sample_subject = String::Flatten(isolate, sample_subject);
   uint32_t start, end;
-  if (sample_subject->length() > kSampleSize) {
-    start = (sample_subject->length() - kSampleSize) / 2;
+  uint32_t sample_subject_length =
+      sample_subject->untrusted_length().TrustNow();
+  if (sample_subject->untrusted_length() > kSampleSize) {
+    start = (sample_subject_length - kSampleSize) / 2;
     end = start + kSampleSize;
   } else {
     start = 0;
-    end = sample_subject->length();
+    end = sample_subject_length;
   }
   for (uint32_t i = start; i < end; i++) {
     compiler.frequency_collator()->CountCharacter(sample_subject->Get(i));
@@ -1180,7 +1184,8 @@ RegExpGlobalExecRunner::RegExpGlobalExecRunner(
 
 int RegExpGlobalExecRunner::AdvanceZeroLength(int last_index) const {
   if (IsEitherUnicode(JSRegExp::AsRegExpFlags(regexp_data_->flags())) &&
-      static_cast<uint32_t>(last_index + 1) < subject_->length() &&
+      static_cast<uint32_t>(last_index + 1) <
+          subject_->untrusted_length().TrustNow() &&
       unibrow::Utf16::IsLeadSurrogate(subject_->Get(last_index)) &&
       unibrow::Utf16::IsTrailSurrogate(subject_->Get(last_index + 1))) {
     // Advance over the surrogate pair.
@@ -1225,7 +1230,8 @@ int32_t* RegExpGlobalExecRunner::FetchNext() {
           // Zero-length match. Advance by one code point.
           last_end_index = AdvanceZeroLength(last_end_index);
         }
-        if (static_cast<uint32_t>(last_end_index) > subject_->length()) {
+        if (static_cast<uint32_t>(last_end_index) >
+            subject_->untrusted_length().TrustNow()) {
           num_matches_ = 0;  // Signal failed match.
           return nullptr;
         }
@@ -1416,7 +1422,8 @@ bool RegExpResultsCache_MatchGlobalAtom::TryGet(Isolate* isolate,
   auto cached_subject = Cast<SlicedString>(cached_subject_object);
   if (cached_subject->parent() != sliced_subject->parent()) return false;
   if (cached_subject->offset() != sliced_subject->offset()) return false;
-  if (cached_subject->length() > sliced_subject->length()) return false;
+  if (cached_subject->untrusted_length() > sliced_subject->untrusted_length())
+    return false;
 
   *number_of_matches_out = Smi::ToInt(cache->get(kNumberOfMatchesIndex));
   *last_match_index_out = Smi::ToInt(cache->get(kLastMatchIndexIndex));

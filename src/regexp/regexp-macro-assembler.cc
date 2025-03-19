@@ -373,7 +373,7 @@ int NativeRegExpMacroAssembler::Match(DirectHandle<IrRegExpData> regexp_data,
                                       int previous_index, Isolate* isolate) {
   DCHECK(subject->IsFlat());
   DCHECK_LE(0, previous_index);
-  DCHECK_LE(previous_index, subject->length());
+  DCHECK_LE(previous_index, subject->untrusted_length());
 
   // No allocations before calling the regexp, but we can't use
   // DisallowGarbageCollection, since regexps might be preempted, and another
@@ -382,13 +382,14 @@ int NativeRegExpMacroAssembler::Match(DirectHandle<IrRegExpData> regexp_data,
   Tagged<String> subject_ptr = *subject;
   // Character offsets into string.
   int start_offset = previous_index;
-  int char_length = subject_ptr->length() - start_offset;
+  uint32_t char_length =
+      (subject_ptr->untrusted_length() - start_offset).TrustNow();
   int slice_offset = 0;
 
   // The string has been flattened, so if it is a cons string it contains the
   // full string in the first part.
   if (StringShape(subject_ptr).IsCons()) {
-    DCHECK_EQ(0, Cast<ConsString>(subject_ptr)->second()->length());
+    DCHECK_EQ(0, Cast<ConsString>(subject_ptr)->second()->untrusted_length());
     subject_ptr = Cast<ConsString>(subject_ptr)->first();
   } else if (StringShape(subject_ptr).IsSliced()) {
     Tagged<SlicedString> slice = Cast<SlicedString>(subject_ptr);
@@ -407,7 +408,7 @@ int NativeRegExpMacroAssembler::Match(DirectHandle<IrRegExpData> regexp_data,
   DisallowGarbageCollection no_gc;
   const uint8_t* input_start =
       subject_ptr->AddressOfCharacterAt(start_offset + slice_offset, no_gc);
-  int byte_length = char_length << char_size_shift;
+  uint32_t byte_length = char_length << char_size_shift;
   const uint8_t* input_end = input_start + byte_length;
   return Execute(*subject, start_offset, input_start, input_end, offsets_vector,
                  offsets_vector_length, isolate, *regexp_data);

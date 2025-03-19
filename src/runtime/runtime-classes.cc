@@ -41,7 +41,7 @@ RUNTIME_FUNCTION(Runtime_ThrowConstructorNonCallableError) {
   DirectHandle<JSFunction> realm_type_error_function(
       Cast<JSFunction>(context->get(Context::TYPE_ERROR_FUNCTION_INDEX)),
       isolate);
-  if (name->length() == 0) {
+  if (name->untrusted_length() == 0) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewError(realm_type_error_function,
                           MessageTemplate::kAnonymousConstructorNonCallable));
@@ -89,12 +89,12 @@ Tagged<Object> ThrowNotSuperConstructor(Isolate* isolate,
     super_name = Object::NoSideEffectsToString(isolate, constructor);
   }
   // null constructor
-  if (super_name->length() == 0) {
+  if (super_name->untrusted_length() == 0) {
     super_name = isolate->factory()->null_string();
   }
   Handle<String> function_name(function->shared()->Name(), isolate);
   // anonymous class
-  if (function_name->length() == 0) {
+  if (function_name->untrusted_length() == 0) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate,
         NewTypeError(MessageTemplate::kNotSuperConstructorAnonymousClass,

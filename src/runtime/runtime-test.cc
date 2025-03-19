@@ -158,8 +158,10 @@ RUNTIME_FUNCTION(Runtime_ConstructConsString) {
 
   const bool is_one_byte =
       left->IsOneByteRepresentation() && right->IsOneByteRepresentation();
-  const int length = left->length() + right->length();
-  return *isolate->factory()->NewConsString(left, right, length, is_one_byte);
+  const Untrusted<uint32_t> length =
+      left->untrusted_length() + right->untrusted_length();
+  return *isolate->factory()->NewConsString(left, right, length.TrustNow(),
+                                            is_one_byte);
 }
 
 RUNTIME_FUNCTION(Runtime_ConstructSlicedString) {
@@ -167,12 +169,13 @@ RUNTIME_FUNCTION(Runtime_ConstructSlicedString) {
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(args.length(), 2);
   Handle<String> string = args.at<String>(0);
-  int index = args.smi_value_at(1);
+  uint32_t index = static_cast<uint32_t>(args.smi_value_at(1));
 
-  CHECK_LT(index, string->length());
+  uint32_t length = string->untrusted_length().TrustNow();
+  CHECK_LT(index, length);
 
   DirectHandle<String> sliced_string =
-      isolate->factory()->NewSubString(string, index, string->length());
+      isolate->factory()->NewSubString(string, index, length);
   CHECK(IsSlicedString(*sliced_string));
   return *sliced_string;
 }
@@ -196,7 +199,8 @@ RUNTIME_FUNCTION(Runtime_ConstructThinString) {
   Handle<String> string = args.at<String>(0);
   if (!IsConsString(*string)) {
     string = isolate->factory()->NewConsString(
-        isolate->factory()->empty_string(), string, string->length(),
+        isolate->factory()->empty_string(), string,
+        string->untrusted_length().TrustNow(),
         string->IsOneByteRepresentation(),
         // Pretenure to ensure it stays thin.
         AllocationType::kOld);

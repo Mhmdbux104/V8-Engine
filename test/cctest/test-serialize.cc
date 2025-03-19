@@ -2551,7 +2551,7 @@ TEST(CodeSerializerLargeStrings) {
                             isolate->factory()->empty_fixed_array())
           .ToHandleChecked();
 
-  CHECK_EQ(6 * 1999999, Cast<String>(copy_result)->length());
+  CHECK_EQ(6 * 1999999, Cast<String>(copy_result)->unchecked_length());
   DirectHandle<Object> property = JSReceiver::GetDataProperty(
       isolate, isolate->global_object(), f->NewStringFromAsciiChecked("s"));
   CHECK(isolate->heap()->InSpace(Cast<HeapObject>(*property), LO_SPACE));

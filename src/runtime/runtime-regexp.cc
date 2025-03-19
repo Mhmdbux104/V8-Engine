@@ -579,9 +579,9 @@ StringReplaceGlobalAtomRegExpWithString(
   std::vector<int>* indices = GetRewoundRegexpIndicesList(isolate);
 
   Tagged<String> pattern = regexp_data->pattern();
-  int subject_len = subject->length();
-  int pattern_len = pattern->length();
-  int replacement_len = replacement->length();
+  int subject_len = subject->untrusted_length().TrustNow();
+  int pattern_len = pattern->untrusted_length().TrustNow();
+  int replacement_len = replacement->untrusted_length().TrustNow();
 
   FindStringIndicesDispatch(isolate, *subject, pattern, indices, 0xFFFFFFFF);
 
@@ -657,7 +657,7 @@ V8_WARN_UNUSED_RESULT static Tagged<Object> StringReplaceGlobalRegExpWithString(
   DCHECK(replacement->IsFlat());
 
   int capture_count = regexp_data->capture_count();
-  int subject_length = subject->length();
+  int subject_length = subject->untrusted_length().TrustNow();
 
   // Ensure the RegExp is compiled so we can access the capture-name map.
   if (!RegExp::EnsureFullyCompiled(isolate, regexp_data, subject)) {
@@ -767,7 +767,7 @@ StringReplaceGlobalRegExpWithEmptyString(
   int start = current_match[0];
   int end = current_match[1];
   int capture_count = regexp_data->capture_count();
-  int subject_length = subject->length();
+  int subject_length = subject->untrusted_length().TrustNow();
 
   int new_length = subject_length - (end - start);
   if (new_length == 0) return ReadOnlyRoots(isolate).empty_string();
@@ -844,8 +844,8 @@ RUNTIME_FUNCTION(Runtime_StringSplit) {
   uint32_t limit = NumberToUint32(args[2]);
   CHECK_LT(0, limit);
 
-  int subject_length = subject->length();
-  int pattern_length = pattern->length();
+  int subject_length = subject->untrusted_length().TrustNow();
+  int pattern_length = pattern->untrusted_length().TrustNow();
   CHECK_LT(0, pattern_length);
 
   if (limit == 0xFFFFFFFFu) {
@@ -927,7 +927,7 @@ std::optional<int> RegExpExec(Isolate* isolate, DirectHandle<JSRegExp> regexp,
   // Due to the way the JS calls are constructed this must be less than the
   // length of a string, i.e. it is always a Smi.  We check anyway for security.
   CHECK_LE(0, index);
-  CHECK_GE(subject->length(), index);
+  CHECK_GE(subject->untrusted_length().TrustNow(), index);
   isolate->counters()->regexp_entry_runtime()->Increment();
   return RegExp::Exec(isolate, regexp, subject, index, result_offsets_vector,
                       result_offsets_vector_length);
@@ -943,7 +943,7 @@ std::optional<int> ExperimentalOneshotExec(
   // Due to the way the JS calls are constructed this must be less than the
   // length of a string, i.e. it is always a Smi.  We check anyway for security.
   CHECK_LE(0, index);
-  CHECK_GE(subject->length(), index);
+  CHECK_GE(subject->untrusted_length().TrustNow(), index);
   isolate->counters()->regexp_entry_runtime()->Increment();
   return RegExp::ExperimentalOneshotExec(isolate, regexp, subject, index,
                                          result_offsets_vector,
@@ -1064,8 +1064,8 @@ class MatchInfoBackedMatch : public String::Match {
 
   DirectHandle<String> GetSuffix() override {
     const int match_end = match_info_->capture(1);
-    return isolate_->factory()->NewSubString(subject_, match_end,
-                                             subject_->length());
+    return isolate_->factory()->NewSubString(
+        subject_, match_end, subject_->untrusted_length().TrustNow());
   }
 
   bool HasNamedCaptures() override { return has_named_captures_; }
@@ -1140,7 +1140,8 @@ class VectorBackedMatch : public String::Match {
   DirectHandle<String> GetPrefix() override {
     // match_position_ and match_ are user-controlled, hence we manually clamp
     // the index here.
-    uint32_t end = std::min(subject_->length(), match_position_);
+    uint32_t end =
+        std::min(subject_->untrusted_length().TrustNow(), match_position_);
     return isolate_->factory()->NewSubString(subject_, 0, end);
   }
 
@@ -1148,9 +1149,10 @@ class VectorBackedMatch : public String::Match {
     // match_position_ and match_ are user-controlled, hence we manually clamp
     // the index here.
     uint32_t start =
-        std::min(subject_->length(), match_position_ + match_->length());
-    return isolate_->factory()->NewSubString(subject_, start,
-                                             subject_->length());
+        std::min(subject_->untrusted_length().TrustNow(),
+                 match_position_ + match_->untrusted_length().TrustNow());
+    return isolate_->factory()->NewSubString(
+        subject_, start, subject_->untrusted_length().TrustNow());
   }
 
   bool HasNamedCaptures() override { return has_named_captures_; }
@@ -1275,7 +1277,7 @@ static Tagged<Object> SearchRegExpMultiple(
   }
 
   int capture_count = regexp_data->capture_count();
-  int subject_length = subject->length();
+  int subject_length = subject->checked_length();
 
   static const int kMinLengthToCache = 0x1000;
 
@@ -1468,7 +1470,7 @@ V8_WARN_UNUSED_RESULT MaybeDirectHandle<String> RegExpReplace(
 
     // A lastIndex exceeding the string length always returns null (signalling
     // failure) in RegExpBuiltinExec, thus we can skip the call.
-    if (last_index <= static_cast<uint32_t>(string->length())) {
+    if (last_index <= string->checked_length()) {
       ASSIGN_RETURN_ON_EXCEPTION(
           isolate, match_indices_obj,
           RegExp::Exec_Single(isolate, regexp, string, last_index,
@@ -1492,7 +1494,7 @@ V8_WARN_UNUSED_RESULT MaybeDirectHandle<String> RegExpReplace(
     IncrementalStringBuilder builder(isolate);
     builder.AppendString(factory->NewSubString(string, 0, start_index));
 
-    if (replace->length() > 0) {
+    if (replace->untrusted_length() > 0) {
       MatchInfoBackedMatch m(isolate, regexp, data, string, match_indices);
       DirectHandle<String> replacement;
       ASSIGN_RETURN_ON_EXCEPTION(isolate, replacement,
@@ -1500,8 +1502,8 @@ V8_WARN_UNUSED_RESULT MaybeDirectHandle<String> RegExpReplace(
       builder.AppendString(replacement);
     }
 
-    builder.AppendString(
-        factory->NewSubString(string, end_index, string->length()));
+    builder.AppendString(factory->NewSubString(
+        string, end_index, string->untrusted_length().TrustNow()));
     return builder.Finish();
   } else {
     // Global regexp search, string replace.
@@ -1522,7 +1524,7 @@ V8_WARN_UNUSED_RESULT MaybeDirectHandle<String> RegExpReplace(
       }
     }
 
-    if (replace->length() == 0) {
+    if (replace->untrusted_length() == 0) {
       if (string->IsOneByteRepresentation()) {
         Tagged<Object> result =
             StringReplaceGlobalRegExpWithEmptyString<SeqOneByteString>(
@@ -1611,7 +1613,7 @@ RUNTIME_FUNCTION(Runtime_StringReplaceNonGlobalRegExpWithFunction) {
 
   // A lastIndex exceeding the string length always returns null (signalling
   // failure) in RegExpBuiltinExec, thus we can skip the call.
-  if (last_index <= static_cast<uint32_t>(subject->length())) {
+  if (last_index <= subject->untrusted_length().TrustNow()) {
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, match_indices_obj,
         RegExp::Exec_Single(isolate, regexp, subject, last_index,
@@ -1695,8 +1697,8 @@ RUNTIME_FUNCTION(Runtime_StringReplaceNonGlobalRegExpWithFunction) {
       isolate, replacement, Object::ToString(isolate, replacement_obj));
 
   builder.AppendString(replacement);
-  builder.AppendString(
-      factory->NewSubString(subject, end_of_match, subject->length()));
+  builder.AppendString(factory->NewSubString(
+      subject, end_of_match, subject->untrusted_length().TrustNow()));
 
   RETURN_RESULT_OR_FAILURE(isolate, builder.Finish());
 }
@@ -1783,7 +1785,7 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
   uint32_t limit;
   RETURN_FAILURE_ON_EXCEPTION(isolate, ToUint32(isolate, limit_obj, &limit));
 
-  const uint32_t length = string->length();
+  const uint32_t length = string->untrusted_length().TrustNow();
 
   if (limit == 0) return *factory->NewJSArray(0);
 
@@ -1916,7 +1918,7 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
     return *result;
   }
 
-  const uint32_t length = string->length();
+  const uint32_t length = string->untrusted_length().TrustNow();
 
   DirectHandle<Object> global_obj;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
@@ -1965,7 +1967,7 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
       ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, match,
                                          Object::ToString(isolate, match_obj));
 
-      if (match->length() == 0) {
+      if (match->untrusted_length() == 0) {
         RETURN_FAILURE_ON_EXCEPTION(
             isolate, RegExpUtils::SetAdvancedStringIndex(isolate, recv, string,
                                                          unicode));
@@ -1998,7 +2000,7 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, match,
                                        Object::ToString(isolate, match_obj));
 
-    const int match_length = match->length();
+    const int match_length = match->untrusted_length().TrustNow();
 
     DirectHandle<Object> position_obj;
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
@@ -2265,7 +2267,7 @@ RUNTIME_FUNCTION(Runtime_RegExpMatchGlobalAtom) {
 
     DCHECK(pattern->IsFlat());
     pattern_handle = direct_handle(pattern, isolate);
-    pattern_length = pattern->length();
+    pattern_length = pattern->untrusted_length().TrustNow();
 
     // Reset lastIndex (the final state after this call is always 0).
     regexp->set_last_index(Smi::zero(), SKIP_WRITE_BARRIER);
