@@ -424,7 +424,13 @@ TEST_F(DisasmX64Test, DisasmX64CheckOutput) {
   COMPARE("440fbd0ccd0f670100   bsrl r9,[rcx*8+0x1670f]",
           bsrl(r9, Operand(rcx, times_8, 91919)));
 
-  COMPARE("90                   nop", nop());
+  COMPARE("4883d307             REX.W adcq rbx,0x7", adcq(rbx, Immediate(7)));
+  COMPARE("481318               REX.W adcq rbx,[rax]",
+          adcq(rbx, Operand(rax, 0)));
+  COMPARE("481118               REX.W adcq [rax],rbx",
+          adcq(Operand(rax, 0), rbx));
+  COMPARE("831005               adcl [rax],5",
+          adcl(Operand(rax, 0), Immediate(5)));
   COMPARE("4883c30c             REX.W addq rbx,0xc", addq(rbx, Immediate(12)));
   COMPARE("4883e203             REX.W andq rdx,0x3", andq(rdx, Immediate(3)));
   COMPARE("4823542404           REX.W andq rdx,[rsp+0x4]",
@@ -530,7 +536,7 @@ TEST_F(DisasmX64Test, DisasmX64CheckOutput) {
           movb(Operand(rsp, 16), rdx));
   COMPARE("6689542410           movw [rsp+0x10],rdx",
           movw(Operand(rsp, 16), rdx));
-  COMPARE("90                   nop", nop());
+
   COMPARE("480fbf54240c         REX.W movsxwq rdx,[rsp+0xc]",
           movsxwq(rdx, Operand(rsp, 12)));
   COMPARE("480fbe54240c         REX.W movsxbq rdx,[rsp+0xc]",
@@ -541,7 +547,7 @@ TEST_F(DisasmX64Test, DisasmX64CheckOutput) {
           movzxwq(rdx, Operand(rsp, 12)));
   COMPARE("0fb654240c           movzxbl rdx,[rsp+0xc]",
           movzxbq(rdx, Operand(rsp, 12)));
-  COMPARE("90                   nop", nop());
+
   COMPARE("48c7c287d61200       REX.W movq rdx,0x12d687",
           movq(rdx, Immediate(1234567)));
   COMPARE("488b54240c           REX.W movq rdx,[rsp+0xc]",
@@ -550,7 +556,7 @@ TEST_F(DisasmX64Test, DisasmX64CheckOutput) {
           movq(Operand(rbx, rcx, times_4, 10000), Immediate(12345)));
   COMPARE("4889948b10270000     REX.W movq [rbx+rcx*4+0x2710],rdx",
           movq(Operand(rbx, rcx, times_4, 10000), rdx));
-  COMPARE("90                   nop", nop());
+
   COMPARE("feca                 decb dl", decb(rdx));
   COMPARE("fe480a               decb [rax+0xa]", decb(Operand(rax, 10)));
   COMPARE("fe8c8b10270000       decb [rbx+rcx*4+0x2710]",
@@ -627,6 +633,13 @@ TEST_F(DisasmX64Test, DisasmX64CheckOutput) {
   COMPARE("48c1fa06             REX.W sarq rdx, 6", sarq(rdx, Immediate(6)));
   COMPARE("48d3fa               REX.W sarq rdx, cl", sarq_cl(rdx));
   COMPARE("481bd3               REX.W sbbq rdx,rbx", sbbq(rdx, rbx));
+  COMPARE("4883da07             REX.W sbbq rdx,7", sbbq(rdx, Immediate(7)));
+  COMPARE("481b13               REX.W sbbq rdx,[rbx]",
+          sbbq(rdx, Operand(rbx, 0)));
+  COMPARE("48191a               REX.W sbbq [rdx],rbx",
+          sbbq(Operand(rdx, 0), rbx));
+  COMPARE("831a05               REX.W sbbl [rdx],5",
+          sbbl(Operand(rdx, 0), Immediate(5)));
   COMPARE("480fa5da             REX.W shld rdx,rbx,cl", shld(rdx, rbx));
   COMPARE("48d1e2               REX.W shlq rdx, 1", shlq(rdx, Immediate(1)));
   COMPARE("48c1e206             REX.W shlq rdx, 6", shlq(rdx, Immediate(6)));

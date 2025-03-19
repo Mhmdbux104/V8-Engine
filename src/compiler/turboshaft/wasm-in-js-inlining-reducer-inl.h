@@ -206,6 +206,23 @@ class WasmInJsInliningInterface {
              const Value& rhs, Value* result) {
     result->op = BinOpImpl(decoder, opcode, lhs.op, rhs.op);
   }
+  void WideOp2(FullDecoder* decoder, WasmOpcode opcode, const Value& a,
+               const Value& b, Value* result_low, Value* result_high) {
+    // TODO(jkummerow): Implement.
+    Bailout(decoder);
+  }
+  void WideOp3(FullDecoder* decoder, WasmOpcode opcode, const Value& a,
+               const Value& b, const Value& c, Value* result_low,
+               Value* result_high) {
+    // TODO(jkummerow): Implement.
+    Bailout(decoder);
+  }
+  void WideOp4(FullDecoder* decoder, WasmOpcode opcode, const Value& al,
+               const Value& ah, const Value& bl, const Value& bh,
+               Value* result_low, Value* result_high) {
+    // TODO(jkummerow): Implement.
+    Bailout(decoder);
+  }
 
   OpIndex UnOpImpl(FullDecoder* decoder, WasmOpcode opcode, OpIndex arg,
                    ValueType input_type /* for ref.is_null only*/) {

@@ -2714,6 +2714,248 @@ class LiftoffCompiler {
     }
   }
 
+  // Checks if an {add_wide} is followed by an {add3_wide}, so both together
+  // can be replaced with an {add128}.
+  // Note: this is an experimental proof of concept. Liftoff probably shouldn't
+  // be in the business of doing this kind of pattern-matching, so this is
+  // highly unlikely to get productionized.
+  bool CheckAdd3WideLookahead(FullDecoder* decoder) {
+    if (for_debugging_) return false;
+    DCHECK(!has_outstanding_op());
+    // Check if the next four instructions are:
+    // (1) local.get, LEB,
+    // (2) local.get, LEB,
+    // (3) kNumericPrefix, i64.add3_wide,
+    // (4) drop (dropping the add3_wide's carry bit)
+    static constexpr int kMaxLocalIndexLebSize = 3;
+    static constexpr int kPayloadBitsPerLebByte = 7;
+    static_assert(kV8MaxWasmFunctionLocals <
+                  (1 << (kMaxLocalIndexLebSize * kPayloadBitsPerLebByte)));
+    const uint8_t* pc = decoder->pc();
+    int max_offset = static_cast<int>(decoder->end() - pc);
+    DCHECK_GE(max_offset, 2);
+    DCHECK_EQ(pc[0], kNumericPrefix);
+    DCHECK_EQ(pc[1], (kExprI64AddWide & 0xFF));
+    int offset = 2;
+    if (offset >= max_offset) return false;
+    if (pc[offset++] != kExprLocalGet) return false;
+    int leb_end_offset = std::min(max_offset, offset + kMaxLocalIndexLebSize);
+    while (true) {
+      if (offset >= leb_end_offset) return false;
+      if ((pc[offset++] & 0x80) == 0) break;
+    }
+    if (offset >= max_offset) return false;
+    if (pc[offset++] != kExprLocalGet) return false;
+    leb_end_offset = std::min(max_offset, offset + kMaxLocalIndexLebSize);
+    while (true) {
+      if (offset >= leb_end_offset) return false;
+      if ((pc[offset++] & 0x80) == 0) break;
+    }
+    if (offset + 2 >= max_offset) return false;
+    if (pc[offset++] != kNumericPrefix) return false;
+    if (pc[offset++] != (kExprI64Add3Wide & 0xFF)) return false;
+    if (pc[offset++] != kExprDrop) return false;
+    // Success!
+    outstanding_op_ = kExprI64AddWide;
+    return true;
+  }
+
+  void WideOp2(FullDecoder* decoder, WasmOpcode opcode, const Value& aval,
+               const Value& bval, Value* result_low, Value* result_high) {
+    static constexpr RegClass rc = reg_class_for(kI64);
+    switch (opcode) {
+      case kExprI64AddWide: {
+        // TODO(jkummerow): figure something out for ia32. Then decide arm32.
+        // Likely use GenerateCCallWithStackBuffer.
+
+        if (CheckAdd3WideLookahead(decoder)) return;
+
+        LiftoffRegister rhs = __ PopToRegister();
+        LiftoffRegister lhs = __ PopToRegister();
+        LiftoffRegister dst_low = __ GetUnusedRegister(rc, {lhs, rhs}, {});
+        LiftoffRegister dst_high =
+            __ GetUnusedRegister(rc, LiftoffRegList{dst_low});
+        __ emit_i64_add_wide(dst_low.gp(), dst_high.gp(), lhs.gp(), rhs.gp());
+        __ PushRegister(kI64, dst_low);
+        __ PushRegister(kI64, dst_high);
+        break;
+      }
+      case kExprI64MulWideS:
+        if (!__ emit_i64_mul_wide_s()) {
+          PrintF("Unimplemented in Liftoff on this platform: i64.mul_wide_s");
+          // TODO(jkummerow): Implement.
+          UNIMPLEMENTED();
+        }
+        break;
+      case kExprI64MulWideU:
+        if (!__ emit_i64_mul_wide_u()) {
+          PrintF("Unimplemented in Liftoff on this platform: i64.mul_wide_u");
+          // TODO(jkummerow): Implement.
+          UNIMPLEMENTED();
+        }
+        break;
+      case kExprI64SubWide: {
+        LiftoffRegister rhs = __ PopToRegister();
+        LiftoffRegister lhs = __ PopToRegister();
+        // TODO(jkummerow): Maybe ARM would prefer to try {rhs} rather than
+        // disallow it?
+        LiftoffRegister dst_low =
+            __ GetUnusedRegister(rc, {lhs}, LiftoffRegList{rhs});
+        LiftoffRegister borrow =
+            __ GetUnusedRegister(rc, LiftoffRegList{dst_low});
+        __ emit_i64_sub_wide(dst_low.gp(), borrow.gp(), lhs.gp(), rhs.gp());
+        __ PushRegister(kI64, dst_low);
+        __ PushRegister(kI64, borrow);
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  void WideOp3(FullDecoder* decoder, WasmOpcode opcode, const Value& aval,
+               const Value& bval, const Value& cval, Value* result_low,
+               Value* result_high) {
+    static constexpr RegClass rc = reg_class_for(kI64);
+    switch (opcode) {
+      case kExprI64Add3Wide: {
+        // TODO(jkummerow): figure something out for ia32. Then decide arm32.
+
+        if (has_outstanding_op()) {
+          DCHECK_EQ(outstanding_op_, kExprI64AddWide);
+          outstanding_op_ = kNoOutstandingOp;
+          // {AddWide} and {Add3Wide} combine to an {Add128}. But the order
+          // of entries on the value stack is different: the two low halves
+          // have been put there first, then the two high halves.
+          LiftoffRegList pinned;
+          LiftoffRegister bh = pinned.set(__ PopToRegister());
+          LiftoffRegister ah = pinned.set(__ PopToRegister(pinned));
+          LiftoffRegister bl = pinned.set(__ PopToRegister(pinned));
+          LiftoffRegister al = pinned.set(__ PopToRegister(pinned));
+          LiftoffRegister dst_low =
+              __ GetUnusedRegister(rc, {al, bl}, LiftoffRegList{ah, bh});
+          LiftoffRegister dst_high =
+              __ GetUnusedRegister(rc, {ah, bh}, LiftoffRegList{dst_low});
+          __ emit_i64_add128(dst_low.gp(), dst_high.gp(), al.gp(), ah.gp(),
+                             bl.gp(), bh.gp());
+          __ PushRegister(kI64, dst_low);
+          __ PushRegister(kI64, dst_high);
+          // This whole substitution is only valid if the final carry bit
+          // is ignored, i.e. if the next instruction is a {drop}. We already
+          // checked for that, so give it some dummy to drop.
+          DCHECK(decoder->lookahead(2, kExprDrop));
+          __ PushConstant(kI64, 0);
+          break;
+        }
+
+        LiftoffRegList pinned;
+        LiftoffRegister c = pinned.set(__ PopToRegister());
+        LiftoffRegister b = pinned.set(__ PopToRegister(pinned));
+        LiftoffRegister a = pinned.set(__ PopToRegister(pinned));
+        LiftoffRegister dst_low =
+            pinned.set(__ GetUnusedRegister(rc, {a, b, c}, {}));
+        LiftoffRegister dst_high = __ GetUnusedRegister(rc, pinned);
+        __ emit_i64_add3_wide(dst_low.gp(), dst_high.gp(), a.gp(), b.gp(),
+                              c.gp());
+        __ PushRegister(kI64, dst_low);
+        __ PushRegister(kI64, dst_high);
+        break;
+      }
+      case kExprI64Sub2Wide:
+        PrintF("Unimplemented in Liftoff on this platform: i64.sub2_wide");
+        // TODO(jkummerow): Implement.
+        UNIMPLEMENTED();
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  void WideOp4(FullDecoder* decoder, WasmOpcode opcode, const Value& al_val,
+               const Value& ah_val, const Value& bl_val, const Value& bh_val,
+               Value* result_low, Value* result_high) {
+    static constexpr RegClass rc = reg_class_for(kI64);
+    switch (opcode) {
+      case kExprI64Add128: {
+        // TODO(jkummerow): figure something out for ia32. Then decide arm32.
+
+        VarState ah_slot = __ cache_state() -> stack_state.end()[-3];
+        VarState bh_slot = __ cache_state() -> stack_state.end()[-1];
+        if (ah_slot.is_const() && ah_slot.i32_const() == 0 &&
+            bh_slot.is_const() && bh_slot.i32_const() == 0) {
+          // Both upper halves are zero, so we can fall back to {add_wide}
+          // for the lower halves.
+          __ DropValues(1);  // Drop BH.
+          LiftoffRegister bl = __ PopToRegister();
+          __ DropValues(1);  // Drop AH.
+          LiftoffRegister al = __ PopToRegister();
+          LiftoffRegister dst_low = __ GetUnusedRegister(rc, {al, bl}, {});
+          LiftoffRegister dst_high =
+              __ GetUnusedRegister(rc, LiftoffRegList{dst_low});
+          __ emit_i64_add_wide(dst_low.gp(), dst_high.gp(), al.gp(), bl.gp());
+          __ PushRegister(kI64, dst_low);
+          __ PushRegister(kI64, dst_high);
+          break;
+        }
+        // Upper halves are not zero, so take them into account.
+        LiftoffRegList pinned;
+        LiftoffRegister bh = pinned.set(__ PopToRegister());
+        LiftoffRegister bl = pinned.set(__ PopToRegister(pinned));
+        LiftoffRegister ah = pinned.set(__ PopToRegister(pinned));
+        LiftoffRegister al = pinned.set(__ PopToRegister(pinned));
+        LiftoffRegister dst_low =
+            __ GetUnusedRegister(rc, {al, bl}, LiftoffRegList{ah, bh});
+        LiftoffRegister dst_high =
+            __ GetUnusedRegister(rc, {ah, bh}, LiftoffRegList{dst_low});
+        __ emit_i64_add128(dst_low.gp(), dst_high.gp(), al.gp(), ah.gp(),
+                           bl.gp(), bh.gp());
+        __ PushRegister(kI64, dst_low);
+        __ PushRegister(kI64, dst_high);
+        break;
+      }
+      case kExprI64Sub128: {
+        // Note: This is similar to Add128 but not same: the register aliasing
+        // requirements are different.
+
+        VarState ah_slot = __ cache_state() -> stack_state.end()[-3];
+        VarState bh_slot = __ cache_state() -> stack_state.end()[-1];
+        if (ah_slot.is_const() && ah_slot.i32_const() == 0 &&
+            bh_slot.is_const() && bh_slot.i32_const() == 0) {
+          // Both upper halves are zero, so we can fall back to {sub_wide}
+          // for the lower halves.
+          __ DropValues(1);  // Drop BH.
+          LiftoffRegister bl = __ PopToRegister();
+          __ DropValues(1);  // Drop AH.
+          LiftoffRegister al = __ PopToRegister();
+          LiftoffRegister dst_low =
+              __ GetUnusedRegister(rc, {al}, LiftoffRegList{bl});
+          LiftoffRegister borrow =
+              __ GetUnusedRegister(rc, LiftoffRegList{dst_low});
+          __ emit_i64_sub_wide(dst_low.gp(), borrow.gp(), al.gp(), bl.gp());
+          __ PushRegister(kI64, dst_low);
+          __ PushRegister(kI64, borrow);
+          break;
+        }
+        // Upper halves are not zero, so take them into account.
+        LiftoffRegList pinned;
+        LiftoffRegister bh = pinned.set(__ PopToRegister());
+        LiftoffRegister bl = pinned.set(__ PopToRegister(pinned));
+        LiftoffRegister ah = pinned.set(__ PopToRegister(pinned));
+        LiftoffRegister al = pinned.set(__ PopToRegister(pinned));
+        LiftoffRegister dst_low =
+            __ GetUnusedRegister(rc, {al}, LiftoffRegList{bl, ah, bh});
+        LiftoffRegister dst_high =
+            __ GetUnusedRegister(rc, {ah}, LiftoffRegList{bh, dst_low});
+        __ emit_i64_sub128(dst_low.gp(), dst_high.gp(), al.gp(), ah.gp(),
+                           bl.gp(), bh.gp());
+        __ PushRegister(kI64, dst_low);
+        __ PushRegister(kI64, dst_high);
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
+
   void TraceInstruction(FullDecoder* decoder, uint32_t markid) {
 #if V8_TARGET_ARCH_X64
     __ emit_trace_instruction(markid);

@@ -16,7 +16,9 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64TraceInstruction:
       return kHasSideEffect;
     case kX64Add:
+    case kX64Add128:
     case kX64Add32:
+    case kX64Add_3:
     case kX64And:
     case kX64And32:
     case kX64Cmp:
@@ -32,6 +34,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64Xor:
     case kX64Xor32:
     case kX64Sub:
+    case kX64Sub128:
     case kX64Sub32:
     case kX64Imul:
     case kX64Imul32:
@@ -39,6 +42,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64UmulHigh32:
     case kX64ImulHigh64:
     case kX64UmulHigh64:
+    case kX64ImulWide:
+    case kX64UmulWide:
     case kX64Not:
     case kX64Not32:
     case kX64Neg:

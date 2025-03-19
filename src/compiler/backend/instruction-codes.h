@@ -258,6 +258,8 @@ enum FlagsCondition : uint8_t {
   kNotOverflow,
   kPositiveOrZero,
   kNegative,
+  kCarry,
+  kNotCarry,
   kIsNaN,
   kIsNotNaN,
 };

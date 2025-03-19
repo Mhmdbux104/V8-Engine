@@ -80,6 +80,8 @@ FlagsCondition CommuteFlagsCondition(FlagsCondition condition) {
     case kNotEqual:
     case kOverflow:
     case kNotOverflow:
+    case kCarry:
+    case kNotCarry:
     case kUnorderedEqual:
     case kUnorderedNotEqual:
     case kIsNaN:
@@ -543,6 +545,10 @@ std::ostream& operator<<(std::ostream& os, const FlagsCondition& fc) {
       return os << "overflow";
     case kNotOverflow:
       return os << "not overflow";
+    case kCarry:
+      return os << "carry";
+    case kNotCarry:
+      return os << "not carry";
     case kPositiveOrZero:
       return os << "positive or zero";
     case kNegative:

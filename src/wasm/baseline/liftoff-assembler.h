@@ -886,6 +886,22 @@ class LiftoffAssembler : public MacroAssembler {
   inline void emit_i64_shri(LiftoffRegister dst, LiftoffRegister src,
                             int32_t amount);
 
+  // i64 wide ops. These are only implemented on 64-bit platforms.
+  inline void emit_i64_add_wide(Register dst_low, Register dst_high,
+                                Register lhs, Register rhs);
+  inline void emit_i64_add3_wide(Register dst_low, Register dst_high,
+                                 Register a, Register b, Register c);
+  inline void emit_i64_add128(Register dst_low, Register dst_high, Register al,
+                              Register ah, Register bl, Register bh);
+  inline void emit_i64_sub_wide(Register dst_low, Register borrow, Register lhs,
+                                Register rhs);
+  inline void emit_i64_sub2_wide(Register dst_low, Register borrow, Register a,
+                                 Register b, Register c);
+  inline void emit_i64_sub128(Register dst_low, Register dst_high, Register al,
+                              Register ah, Register bl, Register bh);
+  inline bool emit_i64_mul_wide_s();
+  inline bool emit_i64_mul_wide_u();
+
   // i64 unops.
   inline void emit_i64_clz(LiftoffRegister dst, LiftoffRegister src);
   inline void emit_i64_ctz(LiftoffRegister dst, LiftoffRegister src);

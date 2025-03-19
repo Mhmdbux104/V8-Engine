@@ -561,7 +561,12 @@ class X64OperandGeneratorT final : public OperandGeneratorT {
       case kX64Or:
       case kX64Xor:
       case kX64Add:
+      case kX64Add128:
+      case kX64Add_3:
+      case kX64ImulWide:
+      case kX64UmulWide:
       case kX64Sub:
+      case kX64Sub128:
       case kX64Push:
       case kX64Cmp:
       case kX64Test:
@@ -2392,6 +2397,207 @@ void InstructionSelectorT::VisitUint32MulHigh(OpIndex node) {
 
 void InstructionSelectorT::VisitUint64MulHigh(OpIndex node) {
   VisitMulHigh(this, node, kX64UmulHigh64);
+}
+
+void InstructionSelectorT::VisitUint64AddWithCarry(OpIndex node) {
+  InstructionCode opcode = kX64Add;
+  OptionalOpIndex carry = FindProjection(node, 1);
+  if (carry.valid()) {
+    FlagsContinuation cont = FlagsContinuation::ForSet(kCarry, carry.value());
+    return VisitBinop(this, node, opcode, &cont);
+  }
+  FlagsContinuation cont;
+  VisitBinop(this, node, opcode, &cont);
+}
+
+void InstructionSelectorT::VisitUint64SubWithBorrow(OpIndex node) {
+  InstructionCode opcode = kX64Sub;
+  OptionalOpIndex borrow = FindProjection(node, 1);
+  if (borrow.valid()) {
+    FlagsContinuation cont = FlagsContinuation::ForSet(kCarry, borrow.value());
+    return VisitBinop(this, node, opcode, &cont);
+  }
+  FlagsContinuation cont;
+  VisitBinop(this, node, opcode, &cont);
+}
+
+void InstructionSelectorT::VisitUint64Add3WithCarry(OpIndex node,
+                                                    bool high_output_is_1bit) {
+  X64OperandGeneratorT g(this);
+  InstructionOperand inputs[8];
+  size_t input_count = 0;
+  InstructionOperand outputs[2];
+  size_t output_count = 0;
+  InstructionCode opcode = kX64Add_3 | MiscField::encode(high_output_is_1bit);
+
+  inputs[input_count++] = g.UseRegister(this->input_at(node, 0));
+  auto b = this->input_at(node, 1);
+  int effect_level = this->GetEffectLevel(node);
+  if (g.CanBeMemoryOperand(opcode, node, b, effect_level)) {
+    AddressingMode addressing_mode = g.GetEffectiveAddressMemoryOperand(
+        b, inputs, &input_count,
+        X64OperandGeneratorT::RegisterUseKind::kUseUniqueRegister);
+    opcode |= AddressingModeField::encode(addressing_mode);
+  } else {
+    inputs[input_count++] = g.UseUnique(b);
+  }
+  // TODO(jkummerow): It would probably be nice to support memory operands
+  // for the third input as well. We could overlay the {FlagsConditionField}?
+  // Or, probably better: split the "misc" field.
+  inputs[input_count++] = g.UseUnique(this->input_at(node, 2));
+  DCHECK_GE(arraysize(inputs), input_count);
+
+  outputs[output_count++] = g.DefineSameAsFirst(node);
+
+  OptionalOpIndex out_high = FindProjection(node, 1);
+  InstructionOperand temps[1];
+  size_t temp_count = 0;
+  if (out_high.valid()) {
+    outputs[output_count++] = g.DefineAsRegister(out_high.value());
+    temps[temp_count++] = g.TempRegister();
+  }
+
+  Emit(opcode, output_count, outputs, input_count, inputs, temp_count, temps);
+}
+
+void InstructionSelectorT::VisitUint64Add128(OpIndex node) {
+  X64OperandGeneratorT g(this);
+
+  InstructionOperand inputs[8];
+  size_t input_count = 0;
+  InstructionOperand outputs[2];
+  size_t output_count = 0;
+
+  // Note: we're about to shuffle the order of operands. The incoming IR node
+  // has order a_low, a_high, b_low, b_high; to conveniently support the case
+  // where we can fall back to a plain 64-bit addition because {out_high} is
+  // unused, we define kX64Add128 to take its inputs in order a_low, b_low,
+  // a_high, b_high.
+  InstructionCode opcode = kX64Add128;
+  InstructionCode opcode_no_high = kX64Add;
+
+  // a_low.
+  inputs[input_count++] = g.UseRegister(this->input_at(node, 0));
+
+  // b_low.
+  auto b_low = this->input_at(node, 2);
+  int effect_level = this->GetEffectLevel(node);
+  if (g.CanBeMemoryOperand(opcode, node, b_low, effect_level)) {
+    AddressingMode addressing_mode = g.GetEffectiveAddressMemoryOperand(
+        b_low, inputs, &input_count,
+        X64OperandGeneratorT::RegisterUseKind::kUseUniqueRegister);
+    opcode |= AddressingModeField::encode(addressing_mode);
+    opcode_no_high |= AddressingModeField::encode(addressing_mode);
+  } else {
+    inputs[input_count++] = g.UseUnique(b_low);
+  }
+  outputs[output_count++] = g.DefineSameAsFirst(node);
+
+  OptionalOpIndex out_high = FindProjection(node, 1);
+  if (!out_high.valid()) {
+    Emit(opcode_no_high, output_count, outputs, input_count, inputs);
+    return;
+  }
+
+  // a_high.
+  inputs[input_count++] = g.UseRegister(this->input_at(node, 1));
+  // b_high.
+  // TODO(jkummerow): Support memory operands for b_high.
+  inputs[input_count++] = g.Use(this->input_at(node, 3));
+  DCHECK_GE(arraysize(inputs), input_count);
+
+  // TODO(jkummerow): Is there any way to say "this should be the same
+  // as {input_at(node, 1)}"?
+  outputs[output_count++] = g.DefineAsRegister(out_high.value());
+
+  Emit(opcode, output_count, outputs, input_count, inputs);
+}
+
+void InstructionSelectorT::VisitUint64Sub128(OpIndex node) {
+  X64OperandGeneratorT g(this);
+
+  InstructionOperand inputs[8];
+  size_t input_count = 0;
+  InstructionOperand outputs[2];
+  size_t output_count = 0;
+
+  // Note: we're about to shuffle the order of operands. The incoming IR node
+  // has order a_low, a_high, b_low, b_high; for the code generator it's more
+  // convenient to use a_low, b_low, a_high, b_high.
+  InstructionCode opcode = kX64Sub128;
+  InstructionCode opcode_no_high = kX64Sub;
+
+  // a_low.
+  inputs[input_count++] = g.UseRegister(this->input_at(node, 0));
+
+  // b_low.
+  auto b_low = this->input_at(node, 2);
+  int effect_level = this->GetEffectLevel(node);
+  if (g.CanBeMemoryOperand(opcode, node, b_low, effect_level)) {
+    AddressingMode addressing_mode = g.GetEffectiveAddressMemoryOperand(
+        b_low, inputs, &input_count,
+        X64OperandGeneratorT::RegisterUseKind::kUseUniqueRegister);
+    opcode |= AddressingModeField::encode(addressing_mode);
+    opcode_no_high |= AddressingModeField::encode(addressing_mode);
+  } else {
+    inputs[input_count++] = g.UseUnique(b_low);
+  }
+  outputs[output_count++] = g.DefineSameAsFirst(node);
+
+  OptionalOpIndex out_high = FindProjection(node, 1);
+  if (!out_high.valid()) {
+    Emit(opcode_no_high, output_count, outputs, input_count, inputs);
+    return;
+  }
+
+  // a_high.
+  inputs[input_count++] = g.UseRegister(this->input_at(node, 1));
+  // b_high.
+  // TODO(jkummerow): Support memory operands for b_high.
+  inputs[input_count++] = g.Use(this->input_at(node, 3));
+  DCHECK_GE(arraysize(inputs), input_count);
+
+  // TODO(jkummerow): Is there any way to say "this should be the same
+  // as {input_at(node, 1)}"?
+  outputs[output_count++] = g.DefineAsRegister(out_high.value());
+
+  Emit(opcode, output_count, outputs, input_count, inputs);
+}
+
+void InstructionSelectorT::VisitInt64MulWide(OpIndex node, bool is_signed) {
+  X64OperandGeneratorT g(this);
+  InstructionOperand inputs[8];
+  size_t input_count = 0;
+  InstructionOperand outputs[2];
+  size_t output_count = 0;
+  InstructionCode opcode = is_signed ? kX64ImulWide : kX64UmulWide;
+
+  auto lhs = this->input_at(node, 0);
+  auto rhs = this->input_at(node, 1);
+  // Useless? Copied from VisitMulHigh().
+  // if (IsLive(lhs) && !IsLive(rhs)) {
+  //  std::swap(lhs, rhs);
+  //}
+  inputs[input_count++] = g.UseFixed(lhs, rax);
+  int effect_level = this->GetEffectLevel(node);
+  if (g.CanBeMemoryOperand(opcode, node, rhs, effect_level)) {
+    AddressingMode addressing_mode =
+        g.GetEffectiveAddressMemoryOperand(rhs, inputs, &input_count);
+    opcode |= AddressingModeField::encode(addressing_mode);
+  } else {
+    // TODO(thibaudm): Make sure that live ranges are never split at
+    // instructions (only at gaps), then switch to {g.Use(rhs)} here.
+    // inputs[input_count++] = g.Use(rhs);
+    inputs[input_count++] = g.UseUnique(rhs);
+  }
+  DCHECK_GE(arraysize(inputs), input_count);
+
+  outputs[output_count++] = g.DefineAsFixed(node, rax);
+  OptionalOpIndex out_high = FindProjection(node, 1);
+  if (out_high.valid()) {
+    outputs[output_count++] = g.DefineAsFixed(out_high.value(), rdx);
+  }
+  Emit(opcode, output_count, outputs, input_count, inputs);
 }
 
 // TryTruncateFloat32ToInt64 and TryTruncateFloat64ToInt64 operations attempt

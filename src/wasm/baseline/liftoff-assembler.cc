@@ -1161,8 +1161,16 @@ LiftoffRegister LiftoffAssembler::SpillAdjacentFpRegisters(
 
 void LiftoffAssembler::SpillRegister(LiftoffRegister reg) {
   DCHECK(!cache_state_.frozen);
+  if (V8_UNLIKELY(reg.is_gp() && cache_state_.cached_mem_start == reg.gp())) {
+    cache_state_.ClearCachedMemStartRegister();
+  }
+  if (V8_UNLIKELY(reg.is_gp() &&
+                  cache_state_.cached_instance_data == reg.gp())) {
+    cache_state_.ClearCachedInstanceRegister();
+  }
+  cache_state_.last_spilled_regs.set(reg);
   int remaining_uses = cache_state_.get_use_count(reg);
-  DCHECK_LT(0, remaining_uses);
+  if (remaining_uses == 0) return;
   for (uint32_t idx = cache_state_.stack_height() - 1;; --idx) {
     DCHECK_GT(cache_state_.stack_height(), idx);
     auto* slot = &cache_state_.stack_state[idx];
@@ -1180,7 +1188,6 @@ void LiftoffAssembler::SpillRegister(LiftoffRegister reg) {
     if (--remaining_uses == 0) break;
   }
   cache_state_.clear_used(reg);
-  cache_state_.last_spilled_regs.set(reg);
 }
 
 void LiftoffAssembler::set_num_locals(uint32_t num_locals) {

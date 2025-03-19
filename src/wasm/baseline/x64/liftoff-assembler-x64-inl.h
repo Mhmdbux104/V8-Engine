@@ -1493,6 +1493,69 @@ void LiftoffAssembler::emit_i64_addi(LiftoffRegister dst, LiftoffRegister lhs,
   }
 }
 
+void LiftoffAssembler::emit_i64_add_wide(Register dst_low, Register dst_high,
+                                         Register lhs, Register rhs) {
+  DCHECK_NE(dst_high, dst_low);
+  if (dst_low == lhs) {
+    addq(dst_low, rhs);
+  } else if (dst_low == rhs) {
+    addq(dst_low, lhs);
+  } else {
+    // Can't use {leaq} because that doesn't set flags.
+    movq(dst_low, lhs);
+    addq(dst_low, rhs);
+  }
+  setcc(carry, dst_high);
+  movzxbl(dst_high, dst_high);
+}
+
+void LiftoffAssembler::emit_i64_add3_wide(Register dst_low, Register dst_high,
+                                          Register a, Register b, Register c) {
+  DCHECK_NE(dst_high, a);
+  DCHECK_NE(dst_high, b);
+  DCHECK_NE(dst_high, c);
+  DCHECK_NE(dst_high, dst_low);
+  xorq(dst_high, dst_high);
+  Register first_to_add = b;
+  Register last_to_add = c;
+  if (dst_low == a) {
+    // Just fall through.
+  } else if (dst_low == b) {
+    first_to_add = a;
+  } else if (dst_low == c) {
+    last_to_add = a;
+  } else {
+    movq(dst_low, a);
+  }
+  addq(dst_low, first_to_add);
+  setcc(carry, dst_high);
+  addq(dst_low, last_to_add);
+  adcq(dst_high, Immediate(0));
+}
+
+void LiftoffAssembler::emit_i64_add128(Register dst_low, Register dst_high,
+                                       Register al, Register ah, Register bl,
+                                       Register bh) {
+  DCHECK_NE(dst_low, ah);
+  DCHECK_NE(dst_low, bh);
+  if (dst_low == al) {
+    addq(dst_low, bl);
+  } else if (dst_low == bl) {
+    addq(dst_low, al);
+  } else {
+    movq(dst_low, al);
+    addq(dst_low, bl);
+  }
+  if (dst_high == ah) {
+    adcq(dst_high, bh);
+  } else if (dst_high == bh) {
+    adcq(dst_high, ah);
+  } else {
+    movq(dst_high, ah);
+    adcq(dst_high, bh);
+  }
+}
+
 void LiftoffAssembler::emit_i64_sub(LiftoffRegister dst, LiftoffRegister lhs,
                                     LiftoffRegister rhs) {
   if (lhs.gp() == rhs.gp()) {
@@ -1504,6 +1567,41 @@ void LiftoffAssembler::emit_i64_sub(LiftoffRegister dst, LiftoffRegister lhs,
     if (dst.gp() != lhs.gp()) movq(dst.gp(), lhs.gp());
     subq(dst.gp(), rhs.gp());
   }
+}
+
+void LiftoffAssembler::emit_i64_sub_wide(Register dst_low, Register borrow,
+                                         Register lhs, Register rhs) {
+  DCHECK_NE(dst_low, borrow);
+  DCHECK_NE(dst_low, rhs);
+  if (dst_low != lhs) {
+    movq(dst_low, lhs);
+  }
+  subq(dst_low, rhs);
+  setcc(carry, borrow);
+  movzxbl(borrow, borrow);
+}
+
+void LiftoffAssembler::emit_i64_sub2_wide(Register dst_low, Register borrow,
+                                          Register a, Register b, Register c) {
+  UNIMPLEMENTED();  // TODO(jkummerow): Implement.
+}
+
+void LiftoffAssembler::emit_i64_sub128(Register dst_low, Register dst_high,
+                                       Register al, Register ah, Register bl,
+                                       Register bh) {
+  DCHECK_NE(dst_low, bl);
+  DCHECK_NE(dst_low, ah);
+  DCHECK_NE(dst_low, bh);
+  DCHECK_NE(dst_high, bh);
+  DCHECK_NE(dst_high, dst_low);
+  if (dst_low != al) {
+    movq(dst_low, al);
+  }
+  subq(dst_low, bl);
+  if (dst_high != ah) {
+    movq(dst_high, ah);
+  }
+  sbbq(dst_high, bh);
 }
 
 void LiftoffAssembler::emit_i64_mul(LiftoffRegister dst, LiftoffRegister lhs,
@@ -1519,6 +1617,34 @@ void LiftoffAssembler::emit_i64_muli(LiftoffRegister dst, LiftoffRegister lhs,
   } else {
     imulq(dst.gp(), lhs.gp(), Immediate{imm});
   }
+}
+
+bool LiftoffAssembler::emit_i64_mul_wide_s() {
+  DCHECK(!cache_state_.frozen);
+  LiftoffRegister lrax{rax};
+  LiftoffRegister lrdx{rdx};
+  PopToFixedRegister(lrdx);
+  PopToFixedRegister(lrax);
+  if (cache_state_.is_used(lrax)) SpillRegister(lrax);
+  if (cache_state_.is_used(lrdx)) SpillRegister(lrdx);
+  imulq(rdx);  // lhs = rax is implicit.
+  PushRegister(kI64, lrax);
+  PushRegister(kI64, lrdx);
+  return true;
+}
+
+bool LiftoffAssembler::emit_i64_mul_wide_u() {
+  DCHECK(!cache_state_.frozen);
+  LiftoffRegister lrax{rax};
+  LiftoffRegister lrdx{rdx};
+  PopToFixedRegister(lrdx);
+  PopToFixedRegister(lrax);
+  if (cache_state_.is_used(lrax)) SpillRegister(lrax);
+  if (cache_state_.is_used(lrdx)) SpillRegister(lrdx);
+  mulq(rdx);  // lhs = rax is implicit.
+  PushRegister(kI64, lrax);
+  PushRegister(kI64, lrdx);
+  return true;
 }
 
 bool LiftoffAssembler::emit_i64_divs(LiftoffRegister dst, LiftoffRegister lhs,

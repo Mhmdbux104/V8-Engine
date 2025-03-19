@@ -1029,6 +1029,38 @@ void Word32PairBinopOp::PrintOptions(std::ostream& os) const {
   os << ']';
 }
 
+void Word64PairOpOp::PrintOptions(std::ostream& os) const {
+  os << '[';
+  switch (kind) {
+    case Kind::kAdd:
+      os << "Add";
+      break;
+    case Kind::kMulS:
+      os << "MulS";
+      break;
+    case Kind::kMulU:
+      os << "MulU";
+      break;
+    case Kind::kSub:
+      os << "Sub";
+      break;
+    case Kind::kAdd3:
+      os << "Add3";
+      break;
+    case Kind::kSub2:
+      os << "Sub2";
+      break;
+    case Kind::kAdd128:
+      os << "Add128";
+      break;
+    case Kind::kSub128:
+      os << "Sub128";
+      break;
+  }
+  if (high_output_is_1bit) os << " high_output_is_1bit";
+  os << ']';
+}
+
 void WordBinopDeoptOnOverflowOp::PrintOptions(std::ostream& os) const {
   os << '[';
   switch (kind) {

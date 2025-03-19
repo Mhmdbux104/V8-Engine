@@ -78,6 +78,7 @@ using compiler::turboshaft::WasmStructNullable;
 using compiler::turboshaft::WasmTypeAnnotationOp;
 using compiler::turboshaft::WasmTypeCastOp;
 using compiler::turboshaft::Word32;
+using compiler::turboshaft::Word64Pair;
 using compiler::turboshaft::WordPtr;
 using compiler::turboshaft::WordRepresentation;
 
@@ -1022,6 +1023,65 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   void BinOp(FullDecoder* decoder, WasmOpcode opcode, const Value& lhs,
              const Value& rhs, Value* result) {
     result->op = BinOpImpl(opcode, lhs.op, rhs.op);
+  }
+
+  void WideOp2(FullDecoder* decoder, WasmOpcode opcode, const Value& a,
+               const Value& b, Value* result_low, Value* result_high) {
+    V<Word64Pair> op;
+    switch (opcode) {
+      case kExprI64AddWide:
+        op = __ AddWide(a.op, b.op);
+        break;
+      case kExprI64MulWideS:
+        op = __ MulWideS(a.op, b.op);
+        break;
+      case kExprI64MulWideU:
+        op = __ MulWideU(a.op, b.op);
+        break;
+      case kExprI64SubWide:
+        op = __ SubWide(a.op, b.op);
+        break;
+      default:
+        UNREACHABLE();
+    }
+    result_low->op = __ Projection<0>(op);
+    result_high->op = __ Projection<1>(op);
+  }
+
+  void WideOp3(FullDecoder* decoder, WasmOpcode opcode, const Value& a,
+               const Value& b, const Value& c, Value* result_low,
+               Value* result_high) {
+    V<Word64Pair> op;
+    switch (opcode) {
+      case kExprI64Add3Wide:
+        op = __ Add3Wide(a.op, b.op, c.op);
+        break;
+      case kExprI64Sub2Wide:
+        op = __ Sub2Wide(a.op, b.op, c.op);
+        break;
+      default:
+        UNREACHABLE();
+    }
+    result_low->op = __ Projection<0>(op);
+    result_high->op = __ Projection<1>(op);
+  }
+
+  void WideOp4(FullDecoder* decoder, WasmOpcode opcode, const Value& al,
+               const Value& ah, const Value& bl, const Value& bh,
+               Value* result_low, Value* result_high) {
+    V<Word64Pair> op;
+    switch (opcode) {
+      case kExprI64Add128:
+        op = __ Add128(al.op, ah.op, bl.op, bh.op);
+        break;
+      case kExprI64Sub128:
+        op = __ Sub128(al.op, ah.op, bl.op, bh.op);
+        break;
+      default:
+        UNREACHABLE();
+    }
+    result_low->op = __ Projection<0>(op);
+    result_high->op = __ Projection<1>(op);
   }
 
   void TraceInstruction(FullDecoder* decoder, uint32_t markid) {

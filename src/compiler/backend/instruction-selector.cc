@@ -1515,6 +1515,17 @@ void InstructionSelectorT::MarkPairProjectionsAsWord32(OpIndex node) {
   }
 }
 
+void InstructionSelectorT::MarkPairProjectionsAsWord64(OpIndex node) {
+  OptionalOpIndex projection0 = FindProjection(node, 0);
+  if (projection0.valid()) {
+    MarkAsWord64(projection0.value());
+  }
+  OptionalOpIndex projection1 = FindProjection(node, 1);
+  if (projection1.valid()) {
+    MarkAsWord64(projection1.value());
+  }
+}
+
 void InstructionSelectorT::ConsumeEqualZero(OpIndex* user, OpIndex* value,
                                             FlagsContinuation* cont) {
   // Try to combine with comparisons against 0 by simply inverting the branch.
@@ -1955,7 +1966,7 @@ void InstructionSelectorT::VisitProjection(OpIndex node) {
   const Operation& value_op = this->Get(projection.input());
   if (value_op.Is<OverflowCheckedBinopOp>() ||
       value_op.Is<OverflowCheckedUnaryOp>() || value_op.Is<TryChangeOp>() ||
-      value_op.Is<Word32PairBinopOp>()) {
+      value_op.Is<Word32PairBinopOp>() || value_op.Is<Word64PairOpOp>()) {
     if (projection.index == 0u) {
       EmitIdentity(node);
     } else {
@@ -3129,6 +3140,31 @@ void InstructionSelectorT::VisitNode(OpIndex node) {
           case OverflowCheckedUnaryOp::Kind::kAbs:
             return VisitInt64AbsWithOverflow(node);
         }
+      }
+      UNREACHABLE();
+    }
+    case Opcode::kWord64PairOp: {
+      const Word64PairOpOp& wideop = op.Cast<Word64PairOpOp>();
+      MarkAsWord64(node);
+      MarkPairProjectionsAsWord64(node);
+      switch (wideop.kind) {
+        case turboshaft::Word64PairOpOp::Kind::kAdd:
+          return VisitUint64AddWithCarry(node);
+        case turboshaft::Word64PairOpOp::Kind::kAdd3:
+          return VisitUint64Add3WithCarry(node, wideop.high_output_is_1bit);
+        case turboshaft::Word64PairOpOp::Kind::kAdd128:
+          return VisitUint64Add128(node);
+        case turboshaft::Word64PairOpOp::Kind::kMulS:
+          return VisitInt64MulWide(node, true);
+        case turboshaft::Word64PairOpOp::Kind::kMulU:
+          return VisitInt64MulWide(node, false);
+        case turboshaft::Word64PairOpOp::Kind::kSub:
+          return VisitUint64SubWithBorrow(node);
+        case turboshaft::Word64PairOpOp::Kind::kSub2:
+          PrintF("Unimplemented in Turboshaft: i64.sub2_wide");
+          UNIMPLEMENTED();  // TODO(jkummerow): Implement.
+        case turboshaft::Word64PairOpOp::Kind::kSub128:
+          return VisitUint64Sub128(node);
       }
       UNREACHABLE();
     }

@@ -1356,6 +1356,73 @@ class MachineOptimizationReducer : public Next {
     return Next::ReduceOverflowCheckedBinop(left, right, kind, rep);
   }
 
+  V<Word64Pair> REDUCE(Word64PairOp)(V<Word64> i0, V<Word64> i1,
+                                     OptionalV<Word64> i2, OptionalV<Word64> i3,
+                                     Word64PairOpOp::Kind kind) {
+    if (ShouldSkipOptimizationStep()) {
+      return Next::ReduceWord64PairOp(i0, i1, i2, i3, kind);
+    }
+
+    if (kind == Word64PairOpOp::Kind::kAdd128) {
+      // add128(a, 0, b, 0) -> add_wide(a, b)
+      if (int64_t c1, c3;
+          matcher_.MatchIntegralWord64Constant(i1, &c1) && c1 == 0 &&
+          matcher_.MatchIntegralWord64Constant(i3.value(), &c3) && c3 == 0) {
+        return __ AddWide(i0, i2.value());
+      }
+
+      // add128(add_wide(a, b), c, 0) -> add3_wide(a, b, c)
+      do {
+        const ProjectionOp* p0 = matcher_.TryCast<ProjectionOp>(i0);
+        if (!p0 || p0->index != 0) break;
+        const Word64PairOpOp* addwide =
+            matcher_.TryCast<Word64PairOpOp>(p0->input());
+        if (!addwide || addwide->kind != Word64PairOpOp::Kind::kAdd) break;
+        const ProjectionOp* p1 = matcher_.TryCast<ProjectionOp>(i1);
+        if (!p1 || p1->index != 1) break;
+        if (p1->input() != p0->input()) break;
+        int64_t c3;
+        if (!matcher_.MatchIntegralWord64Constant(i3.value(), &c3)) break;
+        if (c3 != 0) break;
+        return __ Add3Wide(addwide->i0(), addwide->i1(), i2.value());
+      } while (false);
+
+      // We could also implement direct replacement of
+      // add128(add128(a, 0, b, 0), c, 0) -> add3_wide(a, b, c), but it's
+      // probably fine to just execute the two steps above in sequence.
+
+    } else if (kind == Word64PairOpOp::Kind::kAdd3) {
+      // We want to replace the pattern:
+      //
+      //    A    B
+      //    ↓    ↓
+      //  (add_wide)
+      //    ↓    ↓    C    D
+      //    X  carry  |    |
+      //         ↓    ↓    ↓
+      //         (add3_wide)
+      //           ↓     ↓
+      //           Y  (ignored)
+      //
+      // with:
+      //
+      //     A B C D
+      //     ↓ ↓ ↓ ↓
+      //    (add128)
+      //      ↓  ↓
+      //      X  Y
+      //
+      // We'll need an analyzer pass to detect the pattern, can't just do it
+      // on the fly here.
+      // Difficulty arises when X is used before C and D are defined. We may
+      // have to reorder some instructions.
+
+      // TODO(jkummerow): think about this.
+    }
+
+    return Next::ReduceWord64PairOp(i0, i1, i2, i3, kind);
+  }
+
   V<Word32> REDUCE(Comparison)(V<Any> left, V<Any> right,
                                ComparisonOp::Kind kind,
                                RegisterRepresentation rep) {

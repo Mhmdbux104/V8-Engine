@@ -844,6 +844,10 @@ class InstructionSelectorT final : public TurboshaftAdapter {
   DECLARE_GENERATOR_T(Int64MulHigh)
   DECLARE_GENERATOR_T(Int64Div)
   DECLARE_GENERATOR_T(Int64Mod)
+  DECLARE_GENERATOR_T(Uint64AddWithCarry)
+  DECLARE_GENERATOR_T(Uint64Add128)
+  DECLARE_GENERATOR_T(Uint64SubWithBorrow)
+  DECLARE_GENERATOR_T(Uint64Sub128)
   DECLARE_GENERATOR_T(Uint64Div)
   DECLARE_GENERATOR_T(Uint64Mod)
   DECLARE_GENERATOR_T(Uint64MulHigh)
@@ -1064,6 +1068,9 @@ class InstructionSelectorT final : public TurboshaftAdapter {
   void VisitStaticAssert(turboshaft::OpIndex node);
   void VisitDeadValue(Node* node);
   void VisitBitcastWord32PairToFloat64(turboshaft::OpIndex node);
+  void VisitUint64Add3WithCarry(turboshaft::OpIndex node,
+                                bool high_output_is_1bit);
+  void VisitInt64MulWide(turboshaft::OpIndex node, bool is_signed);
 
   void TryPrepareScheduleFirstProjection(turboshaft::OpIndex maybe_projection);
 
@@ -1179,6 +1186,7 @@ class InstructionSelectorT final : public TurboshaftAdapter {
       const turboshaft::ComparisonOp& op) const;
 
   void MarkPairProjectionsAsWord32(turboshaft::OpIndex node);
+  void MarkPairProjectionsAsWord64(turboshaft::OpIndex node);
   bool IsSourcePositionUsed(turboshaft::OpIndex node);
   void VisitWord32AtomicBinaryOperation(turboshaft::OpIndex node,
                                         ArchOpcode int8_op, ArchOpcode uint8_op,

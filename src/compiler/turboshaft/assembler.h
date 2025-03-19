@@ -58,7 +58,6 @@
 #include "src/objects/swiss-name-dictionary.h"
 #include "src/objects/tagged.h"
 #include "src/objects/turbofan-types.h"
-#include "v8-primitive.h"
 
 #ifdef V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-objects.h"
@@ -4531,6 +4530,41 @@ class TurboshaftAssemblerOpInterface
                                 Word32PairBinopOp::Kind kind) {
     return ReduceIfReachableWord32PairBinop(left_low, left_high, right_low,
                                             right_high, kind);
+  }
+
+  V<Word64Pair> Word64PairOp(V<Word64> i1, V<Word64> i2, OptionalV<Word64> i3,
+                             OptionalV<Word64> i4, Word64PairOpOp::Kind kind) {
+    return ReduceIfReachableWord64PairOp(i1, i2, i3, i4, kind);
+  }
+  V<Word64Pair> AddWide(V<Word64> left, V<Word64> right) {
+    return Word64PairOp(left, right, {}, {}, Word64PairOpOp::Kind::kAdd);
+  }
+  V<Word64Pair> SubWide(V<Word64> left, V<Word64> right) {
+    return Word64PairOp(left, right, {}, {}, Word64PairOpOp::Kind::kSub);
+  }
+  V<Word64Pair> MulWideS(V<Word64> left, V<Word64> right) {
+    return Word64PairOp(left, right, {}, {}, Word64PairOpOp::Kind::kMulS);
+  }
+  V<Word64Pair> MulWideU(V<Word64> left, V<Word64> right) {
+    return Word64PairOp(left, right, {}, {}, Word64PairOpOp::Kind::kMulU);
+  }
+  V<Word64Pair> Add3Wide(V<Word64> a, V<Word64> b, V<Word64> c) {
+    return Word64PairOp(a, b, c, {}, Word64PairOpOp::Kind::kAdd3);
+  }
+  V<Word64Pair> Sub2Wide(V<Word64> minuend, V<Word64> subtrahend1,
+                         V<Word64> subtrahend2) {
+    return Word64PairOp(minuend, subtrahend1, subtrahend2, {},
+                        Word64PairOpOp::Kind::kSub2);
+  }
+  V<Word64Pair> Add128(V<Word64> a_low, V<Word64> a_high, V<Word64> b_low,
+                       V<Word64> b_high) {
+    return Word64PairOp(a_low, a_high, b_low, b_high,
+                        Word64PairOpOp::Kind::kAdd128);
+  }
+  V<Word64Pair> Sub128(V<Word64> minuend_low, V<Word64> minuend_high,
+                       V<Word64> subtrahend_low, V<Word64> subtrahend_high) {
+    return Word64PairOp(minuend_low, minuend_high, subtrahend_low,
+                        subtrahend_high, Word64PairOpOp::Kind::kSub128);
   }
 
   V<Word32> StringAt(V<String> string, V<WordPtr> position,

@@ -54,6 +54,11 @@
   /* V8 side owner: irezvov */                                                 \
   V(fp16, "fp16", false)                                                       \
                                                                                \
+  /* Wide Arithmetic proposal */                                               \
+  /* https://github.com/WebAssembly/wide-arithmetic */                         \
+  /* V8 side owner: jkummerow */                                               \
+  V(wide_arithmetic, "wide arithmetic", false)                                 \
+                                                                               \
   /* V8 side owner: irezvov */                                                 \
   V(growable_stacks, "growable stacks for jspi", false)                        \
   /* Memory Control proposal */                                                \

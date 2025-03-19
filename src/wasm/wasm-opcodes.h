@@ -634,6 +634,16 @@ V8_EXPORT_PRIVATE bool IsJSCompatibleSignature(const CanonicalSig* sig);
   V(TableCopy, 0xfc0e, v_iii, "table.copy")                \
   V(TableSize, 0xfc10, i_v, "table.size")
 
+#define FOREACH_NUMERIC_OPCODE_WIDE(V)        \
+  V(I64Add128, 0xfc13, _, "i64.add128")       \
+  V(I64Sub128, 0xfc14, _, "i64.sub128")       \
+  V(I64MulWideS, 0xfc15, _, "i64.mul_wide_s") \
+  V(I64MulWideU, 0xfc16, _, "i64.mul_wide_u") \
+  V(I64AddWide, 0xfc17, _, "i64.add_wide")    \
+  V(I64Add3Wide, 0xfc18, _, "i64.add3_wide")  \
+  V(I64SubWide, 0xfc19, _, "i64.sub_wide")    \
+  V(I64Sub2Wide, 0xfc1a, _, "i64.sub2_wide")
+
 #define FOREACH_NUMERIC_OPCODE_VARIADIC(V)                \
   V(MemoryInit, 0xfc08, _, "memory.init")                 \
   V(MemoryCopy, 0xfc0a, _, "memory.copy")                 \
@@ -645,8 +655,10 @@ V8_EXPORT_PRIVATE bool IsJSCompatibleSignature(const CanonicalSig* sig);
   /* It's whatever the table type is. */                  \
   V(TableFill, 0xfc11, _, "table.fill")
 
-#define FOREACH_NUMERIC_OPCODE(V) \
-  FOREACH_NUMERIC_OPCODE_WITH_SIG(V) FOREACH_NUMERIC_OPCODE_VARIADIC(V)
+#define FOREACH_NUMERIC_OPCODE(V)    \
+  FOREACH_NUMERIC_OPCODE_WITH_SIG(V) \
+  FOREACH_NUMERIC_OPCODE_WIDE(V)     \
+  FOREACH_NUMERIC_OPCODE_VARIADIC(V)
 
 // kExprName, binary, signature for memory32, wat name, signature for memory64.
 #define FOREACH_ATOMIC_OPCODE(V)                                              \

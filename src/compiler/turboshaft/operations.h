@@ -286,6 +286,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(FloatBinop)                              \
   V(Word32PairBinop)                         \
   V(OverflowCheckedBinop)                    \
+  V(Word64PairOp)                            \
   V(WordUnary)                               \
   V(OverflowCheckedUnary)                    \
   V(FloatUnary)                              \
@@ -1760,6 +1761,105 @@ struct Word32PairBinopOp : FixedArityOperationT<4, Word32PairBinopOp> {
       : Base(left_low, left_high, right_low, right_high), kind(kind) {}
 
   auto options() const { return std::tuple{kind}; }
+  void PrintOptions(std::ostream& os) const;
+};
+
+struct Word64PairOpOp : OperationT<Word64PairOpOp> {
+  enum class Kind : uint8_t {
+    // 2 inputs:
+    kAdd,   // a + b -> result_low, carry
+    kMulS,  // a * b -> result_low, result_high
+    kMulU,  // a * b -> result_low, result_high
+    kSub,   // a - b -> result, borrow (TODO: clarify.)
+    // 3 inputs:
+    kAdd3,  // a + b + c -> result_low, carry
+    kSub2,  // a - b - c -> result, borrow
+    // 4 inputs:
+    kAdd128,  // a_low, a_high, b_low, b_high -> result_low, result_high
+    kSub128,  // a_low, a_high, b_low, b_high -> result_low, result_high
+
+    kFirstKindWith3Inputs = kAdd3,
+    kFirstKindWith4Inputs = kAdd128,
+  };
+  Kind kind;
+
+  // For {kind == kAdd3}, this indicates whether the high output is guaranteed
+  // to be in range [0, 1]. We compute this information after all optimizations
+  // have run, just before instruction selection.
+  bool high_output_is_1bit{false};
+
+  static constexpr OpEffects effects = OpEffects();
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Word64(),
+                     RegisterRepresentation::Word64()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    storage.resize(input_count);
+    for (size_t i = 0; i < input_count; i++) {
+      storage[i] = RegisterRepresentation::Word64();
+    }
+    return base::VectorOf(storage);
+  }
+
+  // TODO(jkummerow): named accessors to inputs.
+  // Generic:
+  V<Word64> i0() const { return input<Word64>(0); }
+  V<Word64> i1() const { return input<Word64>(1); }
+  OptionalV<Word64> i2() const {
+    return has_at_least_3_inputs() ? input<Word64>(2) : V<Word64>::Invalid();
+  }
+  OptionalV<Word64> i3() const {
+    return has_at_least_4_inputs() ? input<Word64>(3) : V<Word64>::Invalid();
+  }
+
+  static constexpr size_t InputCount(Kind kind) {
+    switch (kind) {
+      case Kind::kAdd:
+      case Kind::kMulS:
+      case Kind::kMulU:
+      case Kind::kSub:
+        return 2;
+      case Kind::kAdd3:
+      case Kind::kSub2:
+        return 3;
+      case Kind::kAdd128:
+      case Kind::kSub128:
+        return 4;
+    }
+  }
+  bool has_at_least_3_inputs() const {
+    return static_cast<uint8_t>(kind) >=
+           static_cast<uint8_t>(Kind::kFirstKindWith3Inputs);
+  }
+  bool has_at_least_4_inputs() const {
+    return static_cast<uint8_t>(kind) >=
+           static_cast<uint8_t>(Kind::kFirstKindWith4Inputs);
+  }
+
+  Word64PairOpOp(V<Word64> i1, V<Word64> i2, OptionalV<Word64> i3,
+                 OptionalV<Word64> i4, Kind kind)
+      : Base(InputCount(kind)), kind(kind) {
+    input(0) = i1;
+    input(1) = i2;
+    if (input_count > 2) input(2) = i3.value();
+    if (input_count > 3) input(3) = i4.value();
+  }
+  static Word64PairOpOp& New(Graph* graph, V<Word64> i0, V<Word64> i1,
+                             OptionalV<Word64> i2, OptionalV<Word64> i3,
+                             Kind kind) {
+    return Base::New(graph, InputCount(kind), i0, i1, i2, i3, kind);
+  }
+
+  template <typename Fn, typename Mapper>
+  V8_INLINE auto Explode(Fn fn, Mapper& mapper) const {
+    return fn(mapper.Map(i0()), mapper.Map(i1()), mapper.Map(i2()),
+              mapper.Map(i3()), kind);
+  }
+
+  auto options() const { return std::tuple{kind, high_output_is_1bit}; }
   void PrintOptions(std::ostream& os) const;
 };
 

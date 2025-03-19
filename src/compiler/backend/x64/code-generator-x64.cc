@@ -916,6 +916,15 @@ void EmitTSANRelaxedLoadOOLIfNeeded(Zone* zone, CodeGenerator* codegen,
     }                                                            \
   } while (false)
 
+#define ASSEMBLE_RHS(asm_instr, dst, index)       \
+  if (HasImmediateInput(instr, index)) {          \
+    __ asm_instr(dst, i.InputImmediate(index++)); \
+  } else if (HasRegisterInput(instr, index)) {    \
+    __ asm_instr(dst, i.InputRegister(index++));  \
+  } else {                                        \
+    __ asm_instr(dst, i.InputOperand(index++));   \
+  }
+
 #define ASSEMBLE_COMPARE(cmp_instr, test_instr)                    \
   do {                                                             \
     if (HasAddressingMode(instr)) {                                \
@@ -992,6 +1001,19 @@ void EmitTSANRelaxedLoadOOLIfNeeded(Zone* zone, CodeGenerator* codegen,
         __ asm_instr(i.OutputRegister(), i.InputOperand(1));  \
       }                                                       \
     }                                                         \
+  } while (false)
+
+#define ASSEMBLE_MULT_WIDE(asm_instr)          \
+  do {                                         \
+    if (HasAddressingMode(instr)) {            \
+      size_t index = 1;                        \
+      Operand right = i.MemoryOperand(&index); \
+      __ asm_instr(right);                     \
+    } else if (HasRegisterInput(instr, 1)) {   \
+      __ asm_instr(i.InputRegister(1));        \
+    } else {                                   \
+      __ asm_instr(i.InputOperand(1));         \
+    }                                          \
   } while (false)
 
 #define ASSEMBLE_SHIFT(asm_instr, width)                                   \
@@ -1451,8 +1473,9 @@ bool ShouldClearOutputRegisterBeforeInstruction(CodeGenerator* g,
       Register reg = i.OutputRegister(instr->OutputCount() - 1);
       // Do not clear output register when it is also input register.
       for (size_t index = 0; index < instr->InputCount(); ++index) {
-        if (HasRegisterInput(instr, index) && reg == i.InputRegister(index))
+        if (HasRegisterInput(instr, index) && reg == i.InputRegister(index)) {
           return false;
+        }
       }
       return true;
     }
@@ -1960,6 +1983,103 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kX64Add:
       ASSEMBLE_BINOP(addq);
       break;
+    case kX64Add_3: {
+      bool use_high_out = instr->OutputCount() > 1;
+      bool high_out_1bit = instr->misc();
+      bool use_temp = false;
+      Register low_out = i.OutputRegister(0);
+      Register high_out = no_reg;
+      Register temp = no_reg;
+      if (use_high_out) {
+        high_out = i.OutputRegister(1);
+        temp = i.TempRegister(0);
+        for (size_t j = 0; j < instr->InputCount(); j++) {
+          if (HasRegisterInput(instr, j)) {
+            CHECK_NE(i.InputRegister(j), temp);
+            if (i.InputRegister(j) == high_out) {
+              use_temp = true;
+              high_out = temp;
+            }
+          }
+        }
+      }
+      if (use_high_out) __ xorq(high_out, high_out);
+      size_t index = 1;
+      if (HasAddressingMode(instr)) {
+        Operand b = i.MemoryOperand(&index);
+        __ addq(low_out, b);
+      } else {
+        ASSEMBLE_RHS(addq, low_out, index);
+      }
+      if (high_out_1bit) {
+        ASSEMBLE_RHS(adcq, low_out, index);
+        if (use_high_out) __ setcc(carry, high_out);
+      } else {
+        if (use_high_out) __ setcc(carry, high_out);
+        ASSEMBLE_RHS(addq, low_out, index);
+        if (use_high_out) __ adcq(high_out, Immediate(0));
+      }
+      DCHECK_EQ(index, instr->InputCount());
+      if (use_temp) __ movq(i.OutputRegister(1), temp);
+      break;
+    }
+    case kX64Add128: {
+      // Inputs: a_low, b_low, a_high, b_high.
+      Register low_out = i.OutputRegister(0);
+      Register high_out = i.OutputRegister(1);
+      DCHECK_EQ(low_out, i.InputRegister(0));
+      size_t index = 1;
+      if (HasAddressingMode(instr)) {
+        Operand b_low = i.MemoryOperand(&index);
+        __ addq(low_out, b_low);
+      } else {
+        ASSEMBLE_RHS(addq, low_out, index);
+      }
+
+      DCHECK(HasRegisterInput(instr, index));
+      Register a_high = i.InputRegister(index++);
+      CHECK_NE(a_high, low_out);
+      // If b_high is a register, it must not alias with low_out.
+      CHECK(!HasRegisterInput(instr, index) ||
+            i.InputRegister(index) != low_out);
+      // Special case: if b_high happens to be a register and happens to
+      // equal {high_out}, skip unnecessary moves.
+      if (HasRegisterInput(instr, index) &&
+          i.InputRegister(index) == high_out) {
+        __ adcq(high_out, a_high);
+        index++;
+      } else {
+        __ Move(high_out, a_high);  // Possibly no-op.
+        ASSEMBLE_RHS(adcq, high_out, index);
+      }
+      DCHECK_EQ(index, instr->InputCount());
+      break;
+    }
+    case kX64Sub128: {
+      // Inputs: a_low, b_low, a_high, b_high.
+      Register low_out = i.OutputRegister(0);
+      Register high_out = i.OutputRegister(1);
+      DCHECK_EQ(low_out, i.InputRegister(0));
+      size_t index = 1;
+      if (HasAddressingMode(instr)) {
+        Operand b_low = i.MemoryOperand(&index);
+        __ subq(low_out, b_low);
+      } else {
+        ASSEMBLE_RHS(subq, low_out, index);
+      }
+
+      DCHECK(HasRegisterInput(instr, index));
+      Register a_high = i.InputRegister(index++);
+      CHECK_NE(a_high, low_out);
+      // If b_high is in a register, it must not alias with the outputs.
+      CHECK(!HasRegisterInput(instr, index) ||
+            (i.InputRegister(index) != high_out &&
+             i.InputRegister(index) != low_out));
+      __ Move(high_out, a_high);  // Possibly no-op.
+      ASSEMBLE_RHS(sbbq, high_out, index);
+      DCHECK_EQ(index, instr->InputCount());
+      break;
+    }
     case kX64Sub32:
       ASSEMBLE_BINOP(subl);
       break;
@@ -2033,6 +2153,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     case kX64Imul:
       ASSEMBLE_MULT(imulq);
+      break;
+    case kX64ImulWide:
+      ASSEMBLE_MULT_WIDE(imulq);
+      break;
+    case kX64UmulWide:
+      ASSEMBLE_MULT_WIDE(mulq);
       break;
     case kX64ImulHigh32:
       if (HasRegisterInput(instr, 1)) {
@@ -7340,7 +7466,20 @@ constexpr Condition FlagsConditionToCondition(FlagsCondition condition) {
       return parity_even;
     case kIsNotNaN:
       return parity_odd;
-    default:
+    case kCarry:
+      return carry;
+    case kNotCarry:
+      return not_carry;
+    case kFloatLessThanOrUnordered:
+    case kFloatGreaterThanOrEqual:
+    case kFloatLessThanOrEqual:
+    case kFloatGreaterThanOrUnordered:
+    case kFloatLessThan:
+    case kFloatGreaterThanOrEqualOrUnordered:
+    case kFloatLessThanOrEqualOrUnordered:
+    case kFloatGreaterThan:
+    case kPositiveOrZero:
+    case kNegative:
       break;
   }
   UNREACHABLE();

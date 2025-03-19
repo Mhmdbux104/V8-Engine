@@ -387,6 +387,7 @@ static_assert(sizeof(Operand) <= 2 * kSystemPointerSize,
 inline bool operator!=(Operand op, XMMRegister r) { return true; }
 
 #define ASSEMBLER_INSTRUCTION_LIST(V) \
+  V(adc)                              \
   V(add)                              \
   V(and)                              \
   V(cmp)                              \
@@ -400,7 +401,7 @@ inline bool operator!=(Operand op, XMMRegister r) { return true; }
   V(mov)                              \
   V(movzxb)                           \
   V(movzxw)                           \
-  V(not )                             \
+  V(not)                              \
   V(or)                               \
   V(repmovs)                          \
   V(sbb)                              \
@@ -2762,6 +2763,22 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data = 0);
 
   // Arithmetics
+  void emit_adc(Register dst, Register src, int size) {
+    arithmetic_op(0x13, dst, src, size);
+  }
+  void emit_adc(Register dst, Immediate src, int size) {
+    immediate_arithmetic_op(2, dst, src, size);
+  }
+  void emit_adc(Register dst, Operand src, int size) {
+    arithmetic_op(0x13, dst, src, size);
+  }
+  void emit_adc(Operand dst, Register src, int size) {
+    arithmetic_op(0x11, src, dst, size);
+  }
+  void emit_adc(Operand dst, Immediate src, int size) {
+    immediate_arithmetic_op(2, dst, src, size);
+  }
+
   void emit_add(Register dst, Register src, int size) {
     arithmetic_op(0x03, dst, src, size);
   }
@@ -2937,6 +2954,18 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   void emit_sbb(Register dst, Register src, int size) {
     arithmetic_op(0x1b, dst, src, size);
+  }
+  void emit_sbb(Register dst, Immediate src, int size) {
+    immediate_arithmetic_op(3, dst, src, size);
+  }
+  void emit_sbb(Register dst, Operand src, int size) {
+    arithmetic_op(0x1b, dst, src, size);
+  }
+  void emit_sbb(Operand dst, Register src, int size) {
+    arithmetic_op(0x19, src, dst, size);
+  }
+  void emit_sbb(Operand dst, Immediate src, int size) {
+    immediate_arithmetic_op(3, dst, src, size);
   }
 
   void emit_sub(Register dst, Register src, int size) {

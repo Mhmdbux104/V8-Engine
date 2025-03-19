@@ -109,6 +109,7 @@
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/compiler/int64-lowering.h"
+#include "src/compiler/turboshaft/carry-propagation-phase.h"
 #include "src/compiler/turboshaft/int64-lowering-phase.h"
 #include "src/compiler/turboshaft/wasm-dead-code-elimination-phase.h"
 #include "src/compiler/turboshaft/wasm-debug-memory-lowering-phase.h"
@@ -2961,6 +2962,10 @@ wasm::WasmCompilationResult Pipeline::GenerateWasmCode(
     // This phase has to run very late to allow all previous phases to use
     // debug features.
     turboshaft_pipeline.Run<turboshaft::DebugFeatureLoweringPhase>();
+  }
+
+  if (detected->has_wide_arithmetic()) {
+    turboshaft_pipeline.Run<turboshaft::CarryPropagationPhase>();
   }
 
   data.BeginPhaseKind("V8.InstructionSelection");

@@ -1208,6 +1208,12 @@ struct ControlBase : public PcForErrors<ValidationTag::validate> {
   F(UnOp, WasmOpcode opcode, const Value& value, Value* result)                \
   F(BinOp, WasmOpcode opcode, const Value& lhs, const Value& rhs,              \
     Value* result)                                                             \
+  F(WideOp2, WasmOpcode opcode, const Value& a, const Value& b,                \
+    Value* result_low, Value* result_high)                                     \
+  F(WideOp3, WasmOpcode opcode, const Value& a, const Value& b,                \
+    const Value& c, Value* result_low, Value* result_high)                     \
+  F(WideOp4, WasmOpcode opcode, const Value& al, const Value& ah,              \
+    const Value& bl, const Value& bh, Value* result_low, Value* result_high)   \
   F(RefNull, ValueType type, Value* result)                                    \
   F(RefFunc, uint32_t function_index, Value* result)                           \
   F(StructNew, const StructIndexImmediate& imm, const Value args[],            \
@@ -2318,6 +2324,14 @@ class WasmDecoder : public Decoder {
           case kExprI64UConvertSatF32:
           case kExprI64SConvertSatF64:
           case kExprI64UConvertSatF64:
+          case kExprI64MulWideS:
+          case kExprI64MulWideU:
+          case kExprI64AddWide:
+          case kExprI64SubWide:
+          case kExprI64Add3Wide:
+          case kExprI64Sub2Wide:
+          case kExprI64Add128:
+          case kExprI64Sub128:
             return length;
           case kExprMemoryInit: {
             MemoryInitImmediate imm(decoder, pc + length, validate);
@@ -6212,6 +6226,38 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
           return 0;
         }
         return DecodeStoreMem(StoreType::kF32StoreF16, 2);
+      }
+      case kExprI64MulWideS:
+      case kExprI64MulWideU:
+      case kExprI64AddWide:
+      case kExprI64SubWide: {
+        CHECK_PROTOTYPE_OPCODE(wide_arithmetic);
+        auto [a, b] = Pop(kWasmI64, kWasmI64);
+        Value* ret_low = Push(kWasmI64);
+        Value* ret_high = Push(kWasmI64);
+        CALL_INTERFACE_IF_OK_AND_REACHABLE(WideOp2, opcode, a, b, ret_low,
+                                           ret_high);
+        return 2;
+      }
+      case kExprI64Add3Wide:
+      case kExprI64Sub2Wide: {
+        CHECK_PROTOTYPE_OPCODE(wide_arithmetic);
+        auto [a, b, c] = Pop(kWasmI64, kWasmI64, kWasmI64);
+        Value* ret_low = Push(kWasmI64);
+        Value* ret_high = Push(kWasmI64);
+        CALL_INTERFACE_IF_OK_AND_REACHABLE(WideOp3, opcode, a, b, c, ret_low,
+                                           ret_high);
+        return 2;
+      }
+      case kExprI64Add128:
+      case kExprI64Sub128: {
+        CHECK_PROTOTYPE_OPCODE(wide_arithmetic);
+        auto [al, ah, bl, bh] = Pop(kWasmI64, kWasmI64, kWasmI64, kWasmI64);
+        Value* ret_low = Push(kWasmI64);
+        Value* ret_high = Push(kWasmI64);
+        CALL_INTERFACE_IF_OK_AND_REACHABLE(WideOp4, opcode, al, ah, bl, bh,
+                                           ret_low, ret_high);
+        return 2;
       }
       default:
         this->DecodeError("invalid numeric opcode: 0x%x", opcode);
