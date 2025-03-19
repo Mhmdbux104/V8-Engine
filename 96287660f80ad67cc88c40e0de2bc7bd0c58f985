@@ -56,6 +56,24 @@
       "message": "How about using `isolates_.find(isolate)`?",
       "revId": "96287660f80ad67cc88c40e0de2bc7bd0c58f985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f5fb3c8_6abd9694",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-19T12:07:40Z",
+      "side": 1,
+      "message": "Hmm, not sure I can follow. I would like to find an isolate which is not `isolate` here. How I would I use `find(isolate)` for this purpose?",
+      "parentUuid": "6adae6e0_8d4bfc68",
+      "revId": "96287660f80ad67cc88c40e0de2bc7bd0c58f985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
