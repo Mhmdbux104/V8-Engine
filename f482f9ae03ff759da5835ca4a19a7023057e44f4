@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3069a371_1c562e41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-19T09:26:08Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "f482f9ae03ff759da5835ca4a19a7023057e44f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "373486ae_9b194fcb",
         "filename": "src/maglev/maglev-inlining.h",
         "patchSetId": 4
@@ -48,6 +65,30 @@
       "writtenOn": "2025-03-19T09:13:35Z",
       "side": 1,
       "message": "FYI, here is the sorting heuristic used by Turbofan to decide which calls to inline first: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-inlining-heuristic.cc;l\u003d792-824;drc\u003de2777509c8425f26a1e95d61cfae81d11f1ef1c5",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 51
+      },
+      "revId": "f482f9ae03ff759da5835ca4a19a7023057e44f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76df48cc_00d3ed78",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-19T09:26:08Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "373486ae_9b194fcb",
       "range": {
         "startLine": 79,
         "startChar": 4,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "575cd20c_8768b26a",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-19T09:26:08Z",
+      "side": 1,
+      "message": "Nice idea! I\u0027ll do this in a follow up.",
+      "parentUuid": "fa162fa6_63167218",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 55
+      },
+      "revId": "f482f9ae03ff759da5835ca4a19a7023057e44f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca2bd154_1aa65461",
@@ -104,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6097152b_f5e18ba0",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-19T09:26:08Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "ca2bd154_1aa65461",
+      "range": {
+        "startLine": 220,
+        "startChar": 6,
+        "endLine": 220,
+        "endChar": 48
+      },
+      "revId": "f482f9ae03ff759da5835ca4a19a7023057e44f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78178408_e331bdcf",
@@ -117,6 +206,30 @@
       "writtenOn": "2025-03-19T09:13:35Z",
       "side": 1,
       "message": "Why does this hold? Loops can have arbitrary many predecessors, no? (if this DCHECK is indeed wrong, any chance you can add a test that breaks it? :) )",
+      "range": {
+        "startLine": 381,
+        "startChar": 12,
+        "endLine": 381,
+        "endChar": 50
+      },
+      "revId": "f482f9ae03ff759da5835ca4a19a7023057e44f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fdf739_4c17c818",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-19T09:26:08Z",
+      "side": 1,
+      "message": "We have this invariant in Maglev during graph building. If the block is a loop header, it only has 2 predecessors: the forwardedge and the backedge.\nI put the DCHECK here in case we break this invariant in the future. Although, I am pretty sure it will break in many other places.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;drc\u003d492dc9719f6e1845f4f5c0553cd5c7651115f671;l\u003d634\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;drc\u003d492dc9719f6e1845f4f5c0553cd5c7651115f671;l\u003d13661",
+      "parentUuid": "78178408_e331bdcf",
       "range": {
         "startLine": 381,
         "startChar": 12,
