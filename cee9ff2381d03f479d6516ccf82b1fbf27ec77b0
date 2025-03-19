@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "cee9ff2381d03f479d6516ccf82b1fbf27ec77b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830ec234_e61fb65a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-19T12:34:07Z",
+      "side": 1,
+      "message": "I\u0027m less familiar with the simulator, so I defer to Andreas\u0027 review.",
+      "revId": "cee9ff2381d03f479d6516ccf82b1fbf27ec77b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
