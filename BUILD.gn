@@ -342,7 +342,7 @@ declare_args() {
 
   # Enable the V8 sandbox.
   # Sets -DV8_ENABLE_SANDBOX.
-  v8_enable_sandbox = ""
+  v8_enable_sandbox = false
 
   # Enable leaptiering
   v8_enable_leaptiering = true
