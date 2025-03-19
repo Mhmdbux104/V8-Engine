@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cca2de3d_b159bc0c",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-19T16:55:03Z",
+      "side": 1,
+      "message": "I was mainly trying to reuse as much code as possible, but you\u0027re right that there can\u0027t be embedder fields, so I think IterateJSAPIObjectWithEmbedderSlotsTail isn\u0027t needed.\n\nAlong with your other comment, I can try to separate this type for JSApiObject if that would be better?",
+      "parentUuid": "611b677d_71633368",
+      "range": {
+        "startLine": 338,
+        "startChar": 13,
+        "endLine": 338,
+        "endChar": 30
+      },
+      "revId": "617a1e7dc3e5cdb66fbcf0bed030e5d10a2fa875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db4a1100_18ea6ee8",
         "filename": "src/objects/objects-inl.h",
         "patchSetId": 10
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-19T14:40:14Z",
       "side": 1,
       "message": "Thse objects are not API wrapper objects. What\u0027s failing if we remove that part?",
+      "range": {
+        "startLine": 407,
+        "startChar": 30,
+        "endLine": 407,
+        "endChar": 55
+      },
+      "revId": "617a1e7dc3e5cdb66fbcf0bed030e5d10a2fa875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0f6380_4e9ea5b6",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-19T16:55:03Z",
+      "side": 1,
+      "message": "This might be too hacky, but to force this down the paths that handle the CppHeap pointer, I made the JSCppHeapExternalObject work with JSApiWrapper, since the layout matches. Without including it in IsJSApiWrapperObject, it breaks:\n - InitializeJSObjectFromMap breaks: DCHCKS fail, InitializeCppHeapWrapper won\u0027t be called (based on NewJSObjectType), and I think InitializeJSObjectBody breaks\n - Using JSApiWrapper (DCHECKs)\n - VisitObjectWithEmbedderFields: early return if !IsJSApiWrapperObject()\n\n^^ That\u0027s as far as I got, but I could look at each case where IsJSApiWrapperObject and add a condition for JSCppHeapExternalObject if that\u0027s better, or add a helper method for has-cpp-pointer-field?",
+      "parentUuid": "db4a1100_18ea6ee8",
       "range": {
         "startLine": 407,
         "startChar": 30,
