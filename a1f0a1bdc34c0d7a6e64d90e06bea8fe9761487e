@@ -53,6 +53,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e34451_b66d872f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-19T00:23:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "1c8938f0_9b28a2af",
+      "revId": "a1f0a1bdc34c0d7a6e64d90e06bea8fe9761487e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f6b387_261cf26d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-19T00:23:43Z",
+      "side": 1,
+      "message": "\u003e \u003e Hi Michael, first pass, PTAL! Some notes and questions:\n\u003e \u003e \n\u003e \u003e  1. I couldn\u0027t seem to hold GC right in the test I added, so I\u0027m not testing the lifetime of the cpp pointer -- any suggestions, or maybe not needed? I added a test on the blink side to verify GC is working: https://chromium-review.googlesource.com/c/chromium/src/+/6350413/1/third_party/blink/renderer/core/scheduler/script_wrappable_task_state_test.cc\n\u003e \u003e  \n\u003e \n\u003e As discussed on chat, waiting for the test.\n\nAhh this is working now. I figured I had cpp pointers still on the stack, but I found i::EmbedderStackStateScope, which does the trick.\n\n\u003e \u003e  2. I named this before seeing your comment on the bug; feel free to suggest a better name.\n\u003e \u003e \n\u003e \n\u003e Maybe `CppHeapExternal`? Otherwise, I think the name is okay.\n\u003e \n\nSince Heap is a bit ambiguous, changed to CppHeap to be consistent with other things.\n\n\u003e \u003e  3. I had \"v8-heap-external.h\" included from v8.h, but that causes the node-ci build to fail, I think because they have a hardcoded list of include files to copy in https://github.com/nodejs/node/blame/main/tools/install.py#L206. If v8.h should be updated, I guess we should change the node-ci node fork in a follow-up? Although since this is new/experimental, maybe hold off?\n\u003e \u003e \n\u003e \n\u003e You are not the first one to discover this. It\u0027s tracked here: crbug.com/403372464\n\u003e \n\u003e It\u0027s fine to not include in `v8.h`. Going forward we should imho try to go the other way and rely more on iwyu. The header is just massive and included in many places in Blink.\n\u003e \n\u003e \u003e  4. Should I mark this as experimental somehow?\n\u003e \u003e \n\u003e \n\u003e Well, once you use it in Blink it becomes supported and I think the API is in good shape so I think it\u0027s okay to leave as is.\n\u003e \u003e \n\nACK.\n\n\u003e \u003e Also, it\u0027s worth mentioning that the main alternative to doing this to fix crbug.com/376599402 is to switch back to per-Context CPED (changed in crbug.com/40234574). I\u0027d rather not do that, but we\u0027re also trying to sort out the best way handle some unanticipated same-site cross-origin issues with this per-Isolate CPED when the context changes in the same task due to events (crbug.com/399478940). We\u0027ve worked around that for now, but we\u0027re evaluating this for other CPED clients (soft navs / AsyncContext). BUT, I think HeapExternal would have helped with the original performance issues (the reason for moving to Isolate), so IMO this is beneficial either way (e.g. it speeds up reads/writes in local profiles, which would be true either way).\n\u003e \n\u003e I think what you built here was requested a few times already in different contexts so we can keep that anyways.\n\nACK.",
+      "parentUuid": "477787de_08599ebf",
+      "revId": "a1f0a1bdc34c0d7a6e64d90e06bea8fe9761487e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e060c9d_04d48dfb",
@@ -66,6 +102,30 @@
       "writtenOn": "2025-03-18T18:22:02Z",
       "side": 1,
       "message": "a `GarbageCollected` object allocated on the managed C++ heap (CppHeap).",
+      "range": {
+        "startLine": 17,
+        "startChar": 32,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "a1f0a1bdc34c0d7a6e64d90e06bea8fe9761487e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ffde49_59ac4f63",
+        "filename": "include/v8-heap-external.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-19T00:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e060c9d_04d48dfb",
       "range": {
         "startLine": 17,
         "startChar": 32,
@@ -99,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "116d1322_6ae3f318",
+        "filename": "include/v8-heap-external.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-19T00:23:43Z",
+      "side": 1,
+      "message": "Yeah good idea.",
+      "parentUuid": "03540d02_b84f568e",
+      "range": {
+        "startLine": 23,
+        "startChar": 50,
+        "endLine": 23,
+        "endChar": 57
+      },
+      "revId": "a1f0a1bdc34c0d7a6e64d90e06bea8fe9761487e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59b5e4ce_979e3699",
@@ -112,6 +196,30 @@
       "writtenOn": "2025-03-18T18:22:02Z",
       "side": 1,
       "message": "Same, here lets templatize this.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 6
+      },
+      "revId": "a1f0a1bdc34c0d7a6e64d90e06bea8fe9761487e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49e55ac_a33d5058",
+        "filename": "include/v8-heap-external.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-19T00:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59b5e4ce_979e3699",
       "range": {
         "startLine": 32,
         "startChar": 2,
