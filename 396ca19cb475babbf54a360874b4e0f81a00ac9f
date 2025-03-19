@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9af4f6d0_52788170",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-19T18:42:34Z",
+      "side": 1,
+      "message": "The following implementation should be truly constexpr as it doesn\u0027t call non-constexpr `Builtins::name()`.\n\n```\nconstexpr bool IsISXBuiltin(Builtin builtin) {\n    switch (builtin) {\n#define CASE(Name, ...)                        \\\n  case Builtin::k##Name: return HasISXSuffix(#Name);\n\n    BUILTIN_LIST(CASE, CASE, CASE, CASE, CASE, CASE,\n                 CASE, CASE, CASE)\n#undef CASE\n  }\n  return false;\n}\n```",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "396ca19cb475babbf54a360874b4e0f81a00ac9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed173d67_4b1fb601",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-19T18:42:34Z",
+      "side": 1,
+      "message": "Please add `std::optional\u003cInstructionSetExtensionScope\u003e isx_scope;` and initialize it only for respective builtins. This will simplify the code a bit.",
+      "revId": "396ca19cb475babbf54a360874b4e0f81a00ac9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa97d43c_4d4a0f88",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 57
@@ -14,6 +54,24 @@
       "writtenOn": "2025-03-19T09:15:50Z",
       "side": 1,
       "message": "I swap the builtin obj pointer inside builtin table at here.",
+      "revId": "396ca19cb475babbf54a360874b4e0f81a00ac9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb26f76_d4f78fe2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 5845,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-19T18:42:34Z",
+      "side": 1,
+      "message": "I think this is not enough. The non-ISX Code objects might already be set in some `JSFunction`s (for example in context snapshot) and thus updating this table will not update those existing references. \n\nSwapping Code object contents in read-only-deserializer avoids the need to walk the heap and replace all non-ISX Code objects usages with ISX ones.",
+      "parentUuid": "fa97d43c_4d4a0f88",
       "revId": "396ca19cb475babbf54a360874b4e0f81a00ac9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -122,6 +122,24 @@
       "parentUuid": "f51bf98c_fc4769eb",
       "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b80aa1c_a8cb37ee",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-19T18:42:34Z",
+      "side": 1,
+      "message": "Regarding removing this block, see my other comment.\n\nSince this bool doesn\u0027t have to be read from generated coud you can just add it after the IsolateData field. I think this should avoid the issues you mentioned.",
+      "parentUuid": "d6dfc0ac_1ebc33a1",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
