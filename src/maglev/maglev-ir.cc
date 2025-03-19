@@ -5199,8 +5199,10 @@ void ConsStringMap::GenerateCode(MaglevAssembler* masm,
                                   Label::kNear);
   } else {
     __ LoadByte(left, FieldMemOperand(left, Map::kInstanceTypeOffset));
-    __ LoadByte(scratch, FieldMemOperand(right, Map::kInstanceTypeOffset));
-    __ AndInt32(scratch, left);
+    if (left != right) {
+      __ LoadByte(scratch, FieldMemOperand(right, Map::kInstanceTypeOffset));
+      __ AndInt32(scratch, left);
+    }
     __ TestInt32AndJumpIfAllClear(scratch, kStringEncodingMask, &two_byte,
                                   Label::kNear);
   }
