@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8ee897b_18362b0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Hi Matthias,\n\nOkay, no problem, I\u0027ll put one together.",
+      "parentUuid": "9b18df75_b5c60105",
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37d446f8_14635128",
         "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-18T15:07:31Z",
       "side": 1,
       "message": "Can we make these arrays safe and easier to read, e.g.:\n```suggestion\n  OptionalOpIndex first \u003d FindProjection(node, 0);\n  DCHECK(first.valid());\n  OptionalOpIndex second \u003d FindProjection(node, 1);\n  DCHECK(second.valid());\n\n  InstructionOperand outputs[] \u003d {\n    g.DefineAsFixed(first.value(), fp_fixed1),\n    g.DefineAsFixed(second.value(), fp_fixed2),\n  }\n\n  InstructionOperand inputs[] \u003d {\n    EmitAddBeforeLoadOrStore(this, node, \u0026opcode),\n    g.TempImmediate(0),\n  };\n  Emit(opcode, arraysize(arraysize(outputs), outputs, arraysize(inputs), inputs);\n```\nI know this has been a common pattern so far.",
+      "range": {
+        "startLine": 5664,
+        "startChar": 0,
+        "endLine": 5678,
+        "endChar": 59
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d245e614_1e2f1693",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5678,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37d446f8_14635128",
       "range": {
         "startLine": 5664,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d0798de_c8c2b932",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3680,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Ah... I\u0027ve removed these conditions and hoisted in the DCHECKS from the arm64 backend.",
+      "parentUuid": "9bc82696_bdd492d1",
+      "range": {
+        "startLine": 3680,
+        "startChar": 13,
+        "endLine": 3680,
+        "endChar": 45
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85dc08a0_8444aa47",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5d5713_9460dac5",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85dc08a0_8444aa47",
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49f9fd88_23ef5fff",
@@ -94,6 +178,30 @@
       "writtenOn": "2025-03-18T15:07:31Z",
       "side": 1,
       "message": "Could you please add a small comment what this operation does? It might not be very obvious (it isn\u0027t for me 😊).",
+      "range": {
+        "startLine": 8355,
+        "startChar": 7,
+        "endLine": 8355,
+        "endChar": 36
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d259adb6_8a316b7d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8355,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Bah, sorry.",
+      "parentUuid": "49f9fd88_23ef5fff",
       "range": {
         "startLine": 8355,
         "startChar": 7,
@@ -175,6 +283,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "876d95d9_81211f11",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Yes, that was my assumption. I don\u0027t know x64 (or whether they have these loads) but the rest of the reducer should produce better code for everyone.",
+      "parentUuid": "534b42d9_d970f16e",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 40
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28e3f423_9c71054e",
         "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
         "patchSetId": 1
@@ -186,6 +318,30 @@
       "writtenOn": "2025-03-18T15:07:31Z",
       "side": 1,
       "message": "Nit: this should be const.",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 24
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff697c5_d5474da6",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28e3f423_9c71054e",
       "range": {
         "startLine": 193,
         "startChar": 6,
@@ -219,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3f127e_ee0efc08",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f8dc83f_bbacecc8",
+      "range": {
+        "startLine": 206,
+        "startChar": 22,
+        "endLine": 206,
+        "endChar": 43
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7373cde8_fc2f2433",
@@ -232,6 +412,30 @@
       "writtenOn": "2025-03-18T15:07:31Z",
       "side": 1,
       "message": "Nit: Mark as const, then we also get a const ref in the line below.",
+      "range": {
+        "startLine": 283,
+        "startChar": 37,
+        "endLine": 283,
+        "endChar": 40
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40bc930f_7de3c504",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7373cde8_fc2f2433",
       "range": {
         "startLine": 283,
         "startChar": 37,
@@ -265,6 +469,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7962e8_cf545e65",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f523a4ab_7dad8752",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 37
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5b33b31_829f1006",
@@ -278,6 +506,30 @@
       "writtenOn": "2025-03-18T15:07:31Z",
       "side": 1,
       "message": "I have to admit that I\u0027m not really sure why it is enough to check for the `left` side in `IsDeinterleaveCandidate`.",
+      "range": {
+        "startLine": 324,
+        "startChar": 42,
+        "endLine": 324,
+        "endChar": 65
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323ef427_54812659",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure either :) I think this was a restriction left in from when I was debugging and then I\u0027ve forgotten about it.",
+      "parentUuid": "e5b33b31_829f1006",
       "range": {
         "startLine": 324,
         "startChar": 42,
@@ -311,6 +563,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ee6817_51a8934c",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c00a30_be04d27b",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 38
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90846d3e_67d37392",
@@ -324,6 +600,30 @@
       "writtenOn": "2025-03-18T15:07:31Z",
       "side": 1,
       "message": "Nit: There\u0027s a decent amount of east-const in this CL while our coding style suggests to put the const left.",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 326,
+        "endChar": 16
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64f1bed_9fb49e05",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Ah, okay. Hopefully fixed and I\u0027ll try to remember. I have to admit I solely rely on git cl format.",
+      "parentUuid": "90846d3e_67d37392",
       "range": {
         "startLine": 326,
         "startChar": 6,
@@ -380,6 +680,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a670864_756c88cc",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "I don\u0027t know, but sounds like a good idea anyway.",
+      "parentUuid": "edff4397_2a66fa27",
+      "range": {
+        "startLine": 350,
+        "startChar": 16,
+        "endLine": 350,
+        "endChar": 50
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "733418ec_1bba668c",
@@ -403,6 +727,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28ac574_ea26aded",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Sounds good to me! I followed Simd128LoadTransformOp as an example and that too could have the offset removed, IIUC.",
+      "parentUuid": "733418ec_1bba668c",
+      "range": {
+        "startLine": 353,
+        "startChar": 72,
+        "endLine": 353,
+        "endChar": 73
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c08c5f41_60250369",
@@ -416,6 +764,30 @@
       "writtenOn": "2025-03-18T15:07:31Z",
       "side": 1,
       "message": "Nit:\n```suggestion\n    if (auto maybe_deinterleaved_load \u003d IsDeinterleaveLoadShuffle(\u0026shuffle)) {\n```",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 47
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f719f758_f0c5adf7",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-19T16:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c08c5f41_60250369",
       "range": {
         "startLine": 380,
         "startChar": 0,
