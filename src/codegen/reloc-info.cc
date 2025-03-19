@@ -455,7 +455,7 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {
 #endif  // ENABLE_DISASSEMBLER
 
 #ifdef VERIFY_HEAP
-void RelocInfo::Verify(Isolate* isolate) {
+void RelocInfo::Verify(Isolate* isolate, Tagged<Code> host_code) {
   switch (rmode_) {
     case COMPRESSED_EMBEDDED_OBJECT:
       Object::VerifyPointer(isolate, target_object(isolate));
@@ -491,8 +491,8 @@ void RelocInfo::Verify(Isolate* isolate) {
           isolate->heap()->js_dispatch_table_space();
       JSDispatchTable::Space* ro_space =
           isolate->read_only_heap()->js_dispatch_table_space();
-      IsolateGroup::current()->js_dispatch_table()->VerifyEntry(
-          js_dispatch_handle(), space, ro_space);
+      IsolateGroup::current()->js_dispatch_table()->VerifyEntryForCode(
+          js_dispatch_handle(), space, ro_space, host_code);
       break;
 #else
       UNREACHABLE();

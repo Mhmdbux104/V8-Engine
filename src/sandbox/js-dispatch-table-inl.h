@@ -282,6 +282,23 @@ void JSDispatchTable::VerifyEntry(JSDispatchHandle handle, Space* space,
     CHECK(space->Contains(index));
   }
 }
+
+void JSDispatchTable::VerifyEntryForCode(JSDispatchHandle handle, Space* space,
+                                         Space* ro_space, Tagged<Code> code) {
+  DCHECK(space->BelongsTo(this));
+  DCHECK(ro_space->BelongsTo(this));
+  if (handle == kNullJSDispatchHandle) {
+    return;
+  }
+  uint32_t index = HandleToIndex(handle);
+  if (ro_space->Contains(index)) {
+    CHECK(at(index).IsMarked());
+  } else if (!space->Contains(index)) {
+    // The JSDispatchHandle can be swept in which case the code object must be
+    // marked for deopt.
+    CHECK(code->marked_for_deoptimization());
+  }
+}
 #endif  // defined(DEBUG) || defined(VERIFY_HEAP)
 
 template <typename Callback>

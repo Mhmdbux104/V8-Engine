@@ -363,7 +363,7 @@ class RelocInfo {
   void Print(Isolate* isolate, std::ostream& os);
 #endif  // ENABLE_DISASSEMBLER
 #ifdef VERIFY_HEAP
-  void Verify(Isolate* isolate);
+  void Verify(Isolate* isolate, Tagged<Code> code);
 #endif
 
   static const int kApplyMask;  // Modes affected by apply.  Depends on arch.

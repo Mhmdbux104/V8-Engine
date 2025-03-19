@@ -1640,7 +1640,7 @@ void InstructionStream::InstructionStreamVerify(Isolate* isolate) {
   Object::ObjectVerify(relocation_info(), isolate);
 
   for (RelocIterator it(code); !it.done(); it.next()) {
-    it.rinfo()->Verify(isolate);
+    it.rinfo()->Verify(isolate, code);
     // Ensure that GC will not iterate twice over the same pointer.
     if (RelocInfo::IsGCRelocMode(it.rinfo()->rmode())) {
       CHECK(it.rinfo()->pc() != last_gc_pc);

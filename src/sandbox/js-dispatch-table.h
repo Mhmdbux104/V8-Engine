@@ -290,6 +290,8 @@ class V8_EXPORT_PRIVATE JSDispatchTable
 #if defined(DEBUG) || defined(VERIFY_HEAP)
   inline void VerifyEntry(JSDispatchHandle handle, Space* space,
                           Space* ro_space);
+  inline void VerifyEntryForCode(JSDispatchHandle handle, Space* space,
+                                 Space* ro_space, Tagged<Code> code);
 #endif  // defined(DEBUG) || defined(VERIFY_HEAP)
 
   void PrintEntry(JSDispatchHandle handle);
