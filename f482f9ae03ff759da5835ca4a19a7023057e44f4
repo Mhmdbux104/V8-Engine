@@ -262,6 +262,30 @@
       },
       "revId": "f482f9ae03ff759da5835ca4a19a7023057e44f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d761f791_41f65cdf",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-19T09:43:38Z",
+      "side": 1,
+      "message": "And the 2 DCHECKs that you linked still hold because:\n\n  - The 1st one: BeginLoop in the SubGraphBuilder seems to indeed always create loop headers that have only 2 predecessors\n  \n  - The 2nd one is after having peeled an iteration, and then loop headers have indeed only 2 predecessors: the peeled backedge and the unpeeled backedge",
+      "parentUuid": "b1df24bd_6b65beeb",
+      "range": {
+        "startLine": 381,
+        "startChar": 12,
+        "endLine": 381,
+        "endChar": 50
+      },
+      "revId": "f482f9ae03ff759da5835ca4a19a7023057e44f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
