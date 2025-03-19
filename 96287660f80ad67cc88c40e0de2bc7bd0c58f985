@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda447d5_b45258e0",
+        "filename": "src/heap/page-pool.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-19T11:43:42Z",
+      "side": 1,
+      "message": "As discussed offline: We should prefer local if we can to avoid blowing up (and keeping to many pages) in an Isolate.",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "96287660f80ad67cc88c40e0de2bc7bd0c58f985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
