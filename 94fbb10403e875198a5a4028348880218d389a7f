@@ -33,6 +33,24 @@
       "message": "Nit: space before \u0026\u0026",
       "revId": "94fbb10403e875198a5a4028348880218d389a7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "151a45a6_316ccc44",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-19T21:53:09Z",
+      "side": 1,
+      "message": "Unfortunately, `git cl format` removes that space for some reason.",
+      "parentUuid": "a02840dc_f10a8986",
+      "revId": "94fbb10403e875198a5a4028348880218d389a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
