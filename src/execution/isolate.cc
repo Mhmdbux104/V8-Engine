@@ -468,7 +468,24 @@ size_t Isolate::HashIsolateForEmbeddedBlob() {
   // Hash data sections of builtin code objects.
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
-    Tagged<Code> code = builtins()->code(builtin);
+    Builtin cur_builtin = builtin;
+#if V8_ENABLE_ISX_BUILTIN
+    if (isolate_data()->readonly_isx_swapped()) {
+      // We should reverse the order of isx and general builtin when we
+      // are calculating the hash for the isolate.
+      if (Builtins::IsCPUSupportISX()) {
+        auto maybe_isx = Builtins::GetISXVariant(builtin);
+        if (maybe_isx.has_value()) {
+          cur_builtin = maybe_isx.value();
+        }
+        auto maybe_general = Builtins::GetGeneralVariant(builtin);
+        if (maybe_general.has_value()) {
+          cur_builtin = maybe_general.value();
+        }
+      }
+    }
+#endif  // V8_ENABLE_ISX_BUILTIN
+    Tagged<Code> code = builtins()->code(cur_builtin);
 
     DCHECK(Internals::HasHeapObjectTag(code.ptr()));
     uint8_t* const code_ptr = reinterpret_cast<uint8_t*>(code.address());
@@ -5835,6 +5852,22 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
         "the V8 build process (e.g.: --turbo-instruction-scheduling).");
   }
 #endif  // DEBUG
+
+#if V8_ENABLE_ISX_BUILTIN
+  for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
+       ++builtin) {
+    Tagged<Code> new_code = builtins()->code(builtin);
+
+    auto maybe_isx = Builtins::GetISXVariant(builtin);
+    if (v8_flags.embedded_src == nullptr && Builtins::IsCPUSupportISX() &&
+        !isolate_data()->readonly_isx_swapped() && maybe_isx.has_value()) {
+      Tagged<Code> isx_code = builtins()->code(maybe_isx.value());
+      builtins()->set_code(maybe_isx.value(), new_code);
+      builtins()->set_code(builtin, isx_code);
+      isolate_data()->set_readonly_isx_swapped(true);
+    }
+  }
+#endif
 
   if (v8_flags.print_builtin_code) builtins()->PrintBuiltinCode();
   if (v8_flags.print_builtin_size) builtins()->PrintBuiltinSize();
