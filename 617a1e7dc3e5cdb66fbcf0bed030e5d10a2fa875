@@ -93,6 +93,30 @@
       },
       "revId": "617a1e7dc3e5cdb66fbcf0bed030e5d10a2fa875",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741be902_15497b6a",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-19T20:41:34Z",
+      "side": 1,
+      "message": "Api wrappers are special in a bunch of places (e.g. profiling, snapshots, Error.error) and this is also returned on the public api (IsApiWrapper()). I think we should rather update the DCHECKs to avoid surprises going forward.",
+      "parentUuid": "5c0f6380_4e9ea5b6",
+      "range": {
+        "startLine": 407,
+        "startChar": 30,
+        "endLine": 407,
+        "endChar": 55
+      },
+      "revId": "617a1e7dc3e5cdb66fbcf0bed030e5d10a2fa875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
