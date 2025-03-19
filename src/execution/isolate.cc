@@ -2156,7 +2156,7 @@ Tagged<Object> Isolate::Throw(Tagged<Object> raw_exception,
   }
 
   // Generate the message if required.
-  if (requires_message && !rethrowing_message) {
+  if (requires_message && (!rethrowing_message || !has_pending_message())) {
     MessageLocation computed_location;
     // If no location was specified we try to use a computed one instead.
     if (location == nullptr && ComputeLocation(&computed_location)) {
