@@ -15013,7 +15013,7 @@ void CodeStubAssembler::GenerateEqual_Same(TNode<Object> value, Label* if_equal,
       {
         CSA_DCHECK(this, IsNullOrUndefined(value_heapobject));
         CombineFeedback(var_type_feedback,
-                        CompareOperationFeedback::kReceiverOrNullOrUndefined);
+                        CompareOperationFeedback::kNullOrUndefined);
         Goto(if_equal);
       }
     }
@@ -15298,64 +15298,62 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
 
       BIND(&if_left_oddball);
       {
-        Label if_left_boolean(this), if_left_not_boolean(this);
+        Label if_left_boolean(this);
         GotoIf(IsBooleanMap(left_map), &if_left_boolean);
-        if (var_type_feedback != nullptr) {
-          CombineFeedback(var_type_feedback,
-                          CompareOperationFeedback::kNullOrUndefined);
-          GotoIf(IsUndetectableMap(left_map), &if_left_not_boolean);
-        }
-        Goto(&if_left_not_boolean);
 
-        BIND(&if_left_not_boolean);
+        CombineFeedback(var_type_feedback,
+                        CompareOperationFeedback::kNullOrUndefined);
+        // {left} is either Null or Undefined. Check if {right} is
+        // undetectable (which includes Null and Undefined).
+        Label if_right_undetectable(this), if_right_number(this),
+            if_right_oddball(this), if_right_string(this),
+            if_right_not_number_or_oddball_or_undetectable(this);
+        GotoIf(IsUndetectableMap(right_map), &if_right_undetectable);
+        GotoIf(IsHeapNumberInstanceType(right_type), &if_right_number);
+        GotoIf(IsOddballInstanceType(right_type), &if_right_oddball);
+        GotoIf(IsStringInstanceType(right_type), &if_right_string);
+        Goto(&if_right_not_number_or_oddball_or_undetectable);
+
+        BIND(&if_right_undetectable);
         {
-          // {left} is either Null or Undefined. Check if {right} is
-          // undetectable (which includes Null and Undefined).
-          Label if_right_undetectable(this), if_right_number(this),
-              if_right_oddball(this),
-              if_right_not_number_or_oddball_or_undetectable(this);
-          GotoIf(IsUndetectableMap(right_map), &if_right_undetectable);
-          GotoIf(IsHeapNumberInstanceType(right_type), &if_right_number);
-          GotoIf(IsOddballInstanceType(right_type), &if_right_oddball);
-          Goto(&if_right_not_number_or_oddball_or_undetectable);
+          // If {right} is undetectable, it must be either also
+          // Null or Undefined, or a Receiver (aka document.all).
+          CombineFeedback(var_type_feedback,
+                          CompareOperationFeedback::kReceiverOrNullOrUndefined);
+          Goto(&if_equal);
+        }
 
-          BIND(&if_right_undetectable);
-          {
-            // If {right} is undetectable, it must be either also
-            // Null or Undefined, or a Receiver (aka document.all).
+        BIND(&if_right_number);
+        {
+          CombineFeedback(var_type_feedback, CompareOperationFeedback::kNumber);
+          Goto(&if_notequal);
+        }
+
+        BIND(&if_right_oddball);
+        {
+          CombineFeedback(var_type_feedback,
+                          CompareOperationFeedback::kOddball);
+          Goto(&if_notequal);
+        }
+
+        BIND(&if_right_string);
+        {
+          CombineFeedback(var_type_feedback,
+                          CompareOperationFeedback::kStringOrOddball);
+          Goto(&if_notequal);
+        }
+
+        BIND(&if_right_not_number_or_oddball_or_undetectable);
+        {
+          if (var_type_feedback != nullptr) {
+            // Track whether {right} is Null, Undefined or Receiver.
             CombineFeedback(
                 var_type_feedback,
                 CompareOperationFeedback::kReceiverOrNullOrUndefined);
-            Goto(&if_equal);
+            GotoIf(IsJSReceiverInstanceType(right_type), &if_notequal);
+            CombineFeedback(var_type_feedback, CompareOperationFeedback::kAny);
           }
-
-          BIND(&if_right_number);
-          {
-            CombineFeedback(var_type_feedback,
-                            CompareOperationFeedback::kNumber);
-            Goto(&if_notequal);
-          }
-
-          BIND(&if_right_oddball);
-          {
-            CombineFeedback(var_type_feedback,
-                            CompareOperationFeedback::kOddball);
-            Goto(&if_notequal);
-          }
-
-          BIND(&if_right_not_number_or_oddball_or_undetectable);
-          {
-            if (var_type_feedback != nullptr) {
-              // Track whether {right} is Null, Undefined or Receiver.
-              CombineFeedback(
-                  var_type_feedback,
-                  CompareOperationFeedback::kReceiverOrNullOrUndefined);
-              GotoIf(IsJSReceiverInstanceType(right_type), &if_notequal);
-              CombineFeedback(var_type_feedback,
-                              CompareOperationFeedback::kAny);
-            }
-            Goto(&if_notequal);
-          }
+          Goto(&if_notequal);
         }
 
         BIND(&if_left_boolean);
@@ -15629,6 +15627,14 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
 
       BIND(&if_lhsisnotnumber);
       {
+        // Load the instance type of {rhs}.
+        TNode<Map> rhs_map;
+        TNode<Uint16T> rhs_instance_type;
+        if (var_type_feedback != nullptr) {
+          rhs_map = LoadMap(CAST(rhs));
+          rhs_instance_type = LoadMapInstanceType(rhs_map);
+        }
+
         // Check if {rhs} is a Smi or a HeapObject.
         Label if_rhsissmi(this), if_rhsisnotsmi(this);
         Branch(TaggedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
@@ -15648,8 +15654,10 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
 
           BIND(&if_lhsisstring);
           {
-            // Load the instance type of {rhs}.
-            TNode<Uint16T> rhs_instance_type = LoadInstanceType(CAST(rhs));
+            if (var_type_feedback == nullptr) {
+              // The instance type was not loaded before, so load it now.
+              rhs_instance_type = LoadInstanceType(CAST(rhs));
+            }
 
             // Check if {rhs} is also a String.
             Label if_rhsisstring(this, Label::kDeferred),
@@ -15670,7 +15678,15 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
             }
 
             BIND(&if_rhsisnotstring);
-            Goto(&if_not_equivalent_types);
+            {
+              if (var_type_feedback != nullptr) {
+                GotoIfNot(IsOddballInstanceType(rhs_instance_type),
+                          &if_not_equivalent_types);
+                OverwriteFeedback(var_type_feedback,
+                                  CompareOperationFeedback::kStringOrOddball);
+              }
+              Goto(&if_notequal);
+            }
           }
 
           BIND(&if_lhsisnotstring);
@@ -15682,8 +15698,10 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
 
             BIND(&if_lhsisbigint);
             {
-              // Load the instance type of {rhs}.
-              TNode<Uint16T> rhs_instance_type = LoadInstanceType(CAST(rhs));
+              if (var_type_feedback == nullptr) {
+                // The instance type was not loaded before, so load it now.
+                rhs_instance_type = LoadInstanceType(CAST(rhs));
+              }
 
               // Check if {rhs} is also a BigInt.
               Label if_rhsisbigint(this, Label::kDeferred),
@@ -15718,15 +15736,10 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
 
             BIND(&if_lhsisnotbigint);
             if (var_type_feedback != nullptr) {
-              // Load the instance type of {rhs}.
-              TNode<Map> rhs_map = LoadMap(CAST(rhs));
-              TNode<Uint16T> rhs_instance_type = LoadMapInstanceType(rhs_map);
-
               Label if_lhsissymbol(this), if_lhsisreceiver(this),
                   if_lhsisoddball(this);
               GotoIf(IsJSReceiverInstanceType(lhs_instance_type),
                      &if_lhsisreceiver);
-              GotoIf(IsBooleanMap(lhs_map), &if_not_equivalent_types);
               GotoIf(IsOddballInstanceType(lhs_instance_type),
                      &if_lhsisoddball);
               Branch(IsSymbolInstanceType(lhs_instance_type), &if_lhsissymbol,
@@ -15748,19 +15761,31 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
 
               BIND(&if_lhsisoddball);
               {
-                  static_assert(LAST_PRIMITIVE_HEAP_OBJECT_TYPE ==
-                                ODDBALL_TYPE);
-                  GotoIf(Int32LessThan(rhs_instance_type,
-                                       Int32Constant(ODDBALL_TYPE)),
-                         &if_not_equivalent_types);
+                // We've checked IsBooleanMap above, so only non-boolean
+                // oddballs land here.
+                Label if_rhsisstring(this);
+                GotoIf(IsStringInstanceType(rhs_instance_type),
+                       &if_rhsisstring);
 
-                  // TODO(marja): This is wrong, since null == true will be
-                  // detected as ReceiverOrNullOrUndefined, but true is not
-                  // receiver or null or undefined.
-                  OverwriteFeedback(
-                      var_type_feedback,
-                      CompareOperationFeedback::kReceiverOrNullOrUndefined);
+                static_assert(LAST_PRIMITIVE_HEAP_OBJECT_TYPE == ODDBALL_TYPE);
+                GotoIf(Int32LessThan(rhs_instance_type,
+                                     Int32Constant(ODDBALL_TYPE)),
+                       &if_not_equivalent_types);
+
+                // TODO(marja): This is wrong, since null == true will be
+                // detected as ReceiverOrNullOrUndefined, but true is not
+                // receiver or null or undefined.
+                OverwriteFeedback(
+                    var_type_feedback,
+                    CompareOperationFeedback::kReceiverOrNullOrUndefined);
+                Goto(&if_notequal);
+
+                {
+                  BIND(&if_rhsisstring);
+                  OverwriteFeedback(var_type_feedback,
+                                    CompareOperationFeedback::kStringOrOddball);
                   Goto(&if_notequal);
+                }
               }
 
               BIND(&if_lhsissymbol);

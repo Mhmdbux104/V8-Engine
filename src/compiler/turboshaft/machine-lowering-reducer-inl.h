@@ -474,6 +474,31 @@ class MachineLoweringReducer : public Next {
         return result;
       }
 
+      case ObjectIsOp::Kind::kStringOrOddball: {
+        Label<Word32> done(this);
+
+        // Check for Smi if necessary.
+        if (NeedsHeapObjectCheck(input_assumptions)) {
+          GOTO_IF(__ IsSmi(input), done, 0);
+        }
+
+        V<Map> map = __ LoadMapField(input);
+        V<Word32> instance_type = __ LoadInstanceTypeField(map);
+        GOTO_IF(__ Word32Equal(instance_type, ODDBALL_TYPE), done, 1);
+
+
+#if V8_STATIC_ROOTS_BOOL
+        GOTO(done, __ Uint32LessThanOrEqual(
+                 __ TruncateWordPtrToWord32(__ BitcastHeapObjectToWordPtr(map)),
+                 __ Word32Constant(InstanceTypeChecker::kStringMapUpperBound)));
+#else
+        GOTO(done, __ Uint32LessThan(instance_type, FIRST_NONSTRING_TYPE));
+#endif  // V8_STATIC_ROOTS_BOOL
+
+        BIND(done, result);
+        return result;
+      }
+
 #if V8_STATIC_ROOTS_BOOL
       case ObjectIsOp::Kind::kString: {
         Label<Word32> done(this);

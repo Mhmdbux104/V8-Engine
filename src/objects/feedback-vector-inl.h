@@ -416,6 +416,10 @@ CompareOperationHint CompareOperationHintFromFeedback(int type_feedback) {
     return CompareOperationHint::kNumberOrBoolean;
   }
 
+  if (Is<CompareOperationFeedback::kStringOrOddball>(type_feedback)) {
+    return CompareOperationHint::kStringOrOddball;
+  }
+
   if (Is<CompareOperationFeedback::kInternalizedString>(type_feedback)) {
     return CompareOperationHint::kInternalizedString;
   } else if (Is<CompareOperationFeedback::kString>(type_feedback)) {
