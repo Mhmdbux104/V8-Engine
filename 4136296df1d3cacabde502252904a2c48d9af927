@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "266c2842_1b2dec19",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-19T08:58:21Z",
+      "side": 1,
+      "message": "\"Is this because JSAnyIsNotPrimitive can be constant folded?\" --\u003e yes, but I\u0027ve refactored this anyways.",
+      "parentUuid": "d44ac898_2416f822",
+      "range": {
+        "startLine": 276,
+        "startChar": 16,
+        "endLine": 276,
+        "endChar": 24
+      },
+      "revId": "4136296df1d3cacabde502252904a2c48d9af927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "082800e9_160959a1",
@@ -113,6 +137,30 @@
           ]
         }
       ],
+      "revId": "4136296df1d3cacabde502252904a2c48d9af927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd4a875_d12dfe65",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-19T08:58:21Z",
+      "side": 1,
+      "message": "Ah indeed, it wasn\u0027t deferred in Turboshaft; fixed.",
+      "parentUuid": "082800e9_160959a1",
+      "range": {
+        "startLine": 282,
+        "startChar": 11,
+        "endLine": 282,
+        "endChar": 19
+      },
       "revId": "4136296df1d3cacabde502252904a2c48d9af927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
