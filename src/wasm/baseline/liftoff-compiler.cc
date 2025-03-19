@@ -1792,6 +1792,14 @@ class LiftoffCompiler {
     EmitLandingPad(decoder, pc_offset);
   }
 
+  // Stubs for wasmfx opcodes.
+  // TODO: (fgm) REplace with actual implementations.
+
+  void ContNew(FullDecoder* decoder, const Value& func_ref,
+               const ContIndexImmediate* imm, Value* result) {
+    Trap(decoder, kTrapUnreachable);
+  }
+
   // Before emitting the conditional branch, {will_freeze} will be initialized
   // to prevent cache state changes in conditionally executed code.
   void JumpIfFalse(FullDecoder* decoder, Label* false_dst,
