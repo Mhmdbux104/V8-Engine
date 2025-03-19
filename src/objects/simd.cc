@@ -4,7 +4,9 @@
 
 #include "src/objects/simd.h"
 
+#include "src/base/compiler-specific.h"
 #include "src/base/cpu.h"
+#include "src/base/logging.h"
 #include "src/codegen/cpu-features.h"
 #include "src/objects/compressed-slots.h"
 #include "src/objects/fixed-array-inl.h"
@@ -622,6 +624,261 @@ Tagged<Object> Uint8ArrayToHex(const char* bytes, size_t length,
   Uint8ArrayToHexSlow(bytes, length, string_output);
   return *string_output;
 }
+
+namespace {
+
+Maybe<uint8_t> HexToUint8(Isolate* isolate, base::uc16 hex) {
+  if (hex >= '0' && hex <= '9') {
+    return Just<uint8_t>(hex - '0');
+  } else if (hex >= 'a' && hex <= 'f') {
+    return Just<uint8_t>(hex - 'a' + 10);
+  } else if (hex >= 'A' && hex <= 'F') {
+    return Just<uint8_t>(hex - 'A' + 10);
+  }
+
+  isolate->Throw(
+      *isolate->factory()->NewSyntaxError(MessageTemplate::kInvalidHexString));
+  return Nothing<uint8_t>();
+}
+
+#ifdef __SSE3__
+__m128i char_before_0 = _mm_set1_epi8('0' - 1);
+__m128i char_after_9 = _mm_set1_epi8('9' + 1);
+__m128i char_before_a = _mm_set1_epi8('a' - 1);
+__m128i char_after_f = _mm_set1_epi8('f' + 1);
+__m128i char_before_A = _mm_set1_epi8('A' - 1);
+__m128i char_after_F = _mm_set1_epi8('F' + 1);
+__m128i all_0 = _mm_setzero_si128();
+__m128i char_0 = _mm_set1_epi8('0');
+__m128i char_a = _mm_set1_epi8('a');
+__m128i char_A = _mm_set1_epi8('A');
+__m128i all_10 = _mm_set1_epi8(10);
+__m128i HexToUint8FastWithSSE(__m128i nibbles) {
+  // Example:
+  // nibbles: {0x0, 0x36, 0x0, 0x66, 0x0, 0x66, 0x0, 0x32, 0x0, 0x31, 0x0,
+  //           0x32, 0x0, 0x31, 0x0, 0x32}
+
+  // Create masks for different character ranges
+  // mask_09: {0x0, 0xff, 0x0, 0x0, 0x0, 0x0, 0x0, 0xff, 0x0, 0xff, 0x0, 0xff,
+  //           0x0, 0xff, 0x0, 0xff}
+  __m128i mask_09 = _mm_and_si128(_mm_cmpgt_epi8(nibbles, char_before_0),
+                                  _mm_cmplt_epi8(nibbles, char_after_9));
+
+  // mask_af: {0x0, 0x0, 0x0, 0xff, 0x0, 0xff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
+  //           0x0, 0x0, 0x0, 0x0}
+  __m128i mask_af = _mm_and_si128(_mm_cmpgt_epi8(nibbles, char_before_a),
+                                  _mm_cmplt_epi8(nibbles, char_after_f));
+
+  // mask_AF: {0x0 <repeats 16 times>}
+  __m128i mask_AF = _mm_and_si128(_mm_cmpgt_epi8(nibbles, char_before_A),
+                                  _mm_cmplt_epi8(nibbles, char_after_F));
+
+  // Combine masks to check if all nibbles are valid hex values
+  // combined_mask: {0x0, 0xff, 0x0, 0xff, 0x0, 0xff, 0x0, 0xff, 0x0, 0xff,
+  //                 0x0, 0xff, 0x0, 0xff, 0x0, 0xff}
+  __m128i combined_mask = _mm_or_si128(_mm_or_si128(mask_09, mask_af), mask_AF);
+
+  // combined_mask_shifted: {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+  //                         0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}
+  __m128i combined_mask_shifted =
+      _mm_packus_epi16(_mm_srli_epi64(combined_mask, 8), all_0);
+
+  if ((_mm_movemask_epi8(_mm_cmpeq_epi8(combined_mask_shifted, all_0)) &
+       0xFF) != 0) {
+    return all_0;
+  }
+
+  // Calculate nibble values for each range
+  // nibbles_09: {0x0, 0x6, 0x0, 0x0, 0x0, 0x0, 0x0, 0x2, 0x0, 0x1,
+  //                0x0, 0x2, 0x0, 0x1, 0x0, 0x2}
+  __m128i nibbles_09 = _mm_and_si128(_mm_sub_epi8(nibbles, char_0), mask_09);
+
+  // nibbles_af: {0x0, 0x0, 0x0, 0xf, 0x0, 0xf, 0x0, 0x0, 0x0, 0x0,
+  //              0x0, 0x0, 0x0, 0x0, 0x0, 0x0}
+  __m128i nibbles_af = _mm_and_si128(
+      _mm_add_epi8(_mm_sub_epi8(nibbles, char_a), all_10), mask_af);
+
+  // nibbles_AF: {0x0 <repeats 16 times>}
+  __m128i nibbles_AF = _mm_and_si128(
+      _mm_add_epi8(_mm_sub_epi8(nibbles, char_A), all_10), mask_AF);
+
+  // Combine the results using bitwise OR
+  // return value: {0x0, 0x6, 0x0, 0xf, 0x0, 0xf, 0x0, 0x2, 0x0, 0x1,
+  //                0x0, 0x2, 0x0, 0x1, 0x0, 0x2}
+  return _mm_or_si128(_mm_or_si128(nibbles_09, nibbles_af), nibbles_AF);
+}
+
+template <typename T>
+Maybe<bool> Uint8ArrayFromHexWithSSE(Isolate* isolate,
+                                     base::Vector<T> input_vector,
+                                     size_t output_length,
+                                     DirectHandle<JSArrayBuffer> buffer) {
+  DCHECK_EQ(buffer->GetByteLength(), output_length);
+  // Example:
+  // input_vector: 666f6f6261726172
+  size_t i;
+  size_t step = 16;
+  if (std::is_same_v<T, const base::uc16>) {
+    step = 32;
+  }
+
+  for (i = 0; i + 16 <= output_length * 2; i += 16) {
+    // Load 16 hex characters into an SSE register
+    // input: {0x36, 0x36, 0x36, 0x66, 0x36, 0x66, 0x36, 0x32, 0x36, 0x31,
+    //         0x37, 0x32, 0x36, 0x31, 0x37, 0x32}
+    __m128i input = _mm_loadu_si128(reinterpret_cast<const __m128i*>(
+        input_vector.SubVector(i, i + (16 * (16 / step))).data()));
+    // Handle TwoByteStrings
+    if (std::is_same_v<T, const base::uc16>) {
+      __m128i second_input = _mm_loadu_si128(reinterpret_cast<const __m128i*>(
+          input_vector.SubVector(i + 8, i + 16).data()));
+
+      input = _mm_packus_epi16(input, second_input);
+    }
+
+    __m128i mask = _mm_set1_epi64((__m64)0xff00ff00ff00ff00);
+
+    // lo_nibles: {0x0, 0x36, 0x0, 0x66, 0x0, 0x66, 0x0, 0x32, 0x0, 0x31, 0x0,
+    //             0x32, 0x0, 0x31, 0x0, 0x32}
+    __m128i lo_nibbles = _mm_and_si128(input, mask);
+
+    // hi_nibbles: {0x0, 0x36, 0x0, 0x36, 0x0, 0x36, 0x0, 0x36, 0x0, 0x36, 0x0,
+    //              0x37, 0x0, 0x36, 0x0, 0x37}
+    __m128i hi_nibbles = _mm_and_si128(_mm_slli_epi64(input, 8), mask);
+
+    // uint8_low_nibbles: {0x0, 0x6, 0x0, 0xf, 0x0, 0xf, 0x0, 0x2, 0x0, 0x1,
+    //                     0x0, 0x2, 0x0, 0x1, 0x0, 0x2}
+    __m128i uint8_low_nibbles = HexToUint8FastWithSSE(lo_nibbles);
+    if (_mm_movemask_epi8(_mm_cmpeq_epi8(uint8_low_nibbles, all_0)) == 0xFFFF) {
+      isolate->Throw(*isolate->factory()->NewSyntaxError(
+          MessageTemplate::kInvalidHexString));
+      return Nothing<bool>();
+    }
+
+    // uint8_high_nibbles: {0x0, 0x6, 0x0, 0x6, 0x0, 0x6, 0x0, 0x6, 0x0, 0x6,
+    // 0x0, 0x7, 0x0, 0x6, 0x0, 0x7}
+    __m128i uint8_high_nibbles = HexToUint8FastWithSSE(hi_nibbles);
+    if (_mm_movemask_epi8(_mm_cmpeq_epi8(uint8_high_nibbles, all_0)) ==
+        0xFFFF) {
+      isolate->Throw(*isolate->factory()->NewSyntaxError(
+          MessageTemplate::kInvalidHexString));
+      return Nothing<bool>();
+    }
+
+    // uint8_shifted_high_nibbles: {0x0, 0x60, 0x0, 0x60, 0x0, 0x60, 0x0, 0x60,
+    //                              0x0, 0x60, 0x0, 0x70, 0x0, 0x60, 0x0, 0x70}
+    __m128i uint8_shifted_high_nibbles = _mm_slli_epi64(uint8_high_nibbles, 4);
+
+    // final_result: {0x0, 0x66, 0x0, 0x6f, 0x0, 0x6f, 0x0, 0x62, 0x0, 0x61,
+    //                0x0, 0x72, 0x0, 0x61, 0x0, 0x72}
+    __m128i final_result =
+        _mm_or_si128(uint8_shifted_high_nibbles, uint8_low_nibbles);
+
+    // result: {0x66, 0x6f, 0x6f, 0x62, 0x61, 0x72, 0x61, 0x72, 0x0, 0x0, 0x0,
+    //          0x0, 0x0, 0x0, 0x0, 0x0}
+    // TODO(rezvan): Process two patches and pack them at the same time
+    __m128i result = _mm_packus_epi16(_mm_srli_epi64(final_result, 8), all_0);
+
+    // store first 64 bits in a buffer and it is equivalent to
+    // [102,111,111,98,97,114,97,114]
+    _mm_storeu_si64(&(static_cast<uint8_t*>(buffer->backing_store())[i / 2]),
+                    (__m128i)result);
+  }
+
+  // Handle remaining values
+  for (size_t j = i; j < output_length * 2; j += 2) {
+    T higher = input_vector[j];
+    T lower = input_vector[j + 1];
+
+    uint8_t result = 0;
+    Maybe<uint8_t> maybe_result = HexToUint8(isolate, higher);
+    if (!maybe_result.To(&result)) {
+      return Nothing<bool>();
+    }
+
+    uint8_t result_low = 0;
+    Maybe<uint8_t> maybe_result_low = HexToUint8(isolate, lower);
+    if (!maybe_result_low.To(&result_low)) {
+      return Nothing<bool>();
+    }
+
+    result <<= 4;
+    result += result_low;
+    static_cast<uint8_t*>(buffer->backing_store())[j / 2] = result;
+  }
+
+  return Just(true);
+}
+#endif
+
+}  // namespace
+
+template <typename T>
+Maybe<DirectHandle<JSArrayBuffer>> ArrayBufferFromHex(
+    Isolate* isolate, base::Vector<T> input_vector, size_t& output_length) {
+  const char method_name[] = "Uint8Array.fromHex";
+  size_t input_length = input_vector.size();
+  DirectHandle<JSArrayBuffer> buffer;
+  if (input_length % 2 != 0) {
+    isolate->Throw(*isolate->factory()->NewSyntaxError(
+        MessageTemplate::kInvalidHexString));
+    return Nothing<DirectHandle<JSArrayBuffer>>();
+  }
+
+  output_length = (input_length / 2);
+
+  MaybeDirectHandle<JSArrayBuffer> result_buffer =
+      isolate->factory()->NewJSArrayBufferAndBackingStore(
+          output_length, InitializedFlag::kUninitialized);
+  if (!result_buffer.ToHandle(&buffer)) {
+    isolate->Throw(*isolate->factory()->NewRangeError(
+        MessageTemplate::kOutOfMemory,
+        isolate->factory()->NewStringFromAsciiChecked(method_name)));
+    return Nothing<DirectHandle<JSArrayBuffer>>();
+  }
+
+#ifdef __SSE3__
+  if (get_vectorization_kind() == SimdKinds::kAVX2 ||
+      get_vectorization_kind() == SimdKinds::kSSE) {
+    Maybe<bool> maybe_success =
+        Uint8ArrayFromHexWithSSE(isolate, input_vector, output_length, buffer);
+    if (!maybe_success.IsNothing()) {
+      return Just<DirectHandle<JSArrayBuffer>>(buffer);
+    }
+    return Nothing<DirectHandle<JSArrayBuffer>>();
+  }
+#endif
+
+  size_t index = 0;
+  for (uint32_t i = 0; i < input_length; i += 2) {
+    T higher = input_vector[i];
+    T lower = input_vector[i + 1];
+
+    uint8_t result = 0;
+    Maybe<uint8_t> maybe_result = HexToUint8(isolate, higher);
+    if (!maybe_result.To(&result)) {
+      return Nothing<DirectHandle<JSArrayBuffer>>();
+    }
+
+    uint8_t result_low = 0;
+    Maybe<uint8_t> maybe_result_low = HexToUint8(isolate, lower);
+    if (!maybe_result_low.To(&result_low)) {
+      return Nothing<DirectHandle<JSArrayBuffer>>();
+    }
+
+    result <<= 4;
+    result += result_low;
+    reinterpret_cast<uint8_t*>(buffer->backing_store())[index++] = result;
+  }
+  return Just<DirectHandle<JSArrayBuffer>>(buffer);
+}
+
+template Maybe<DirectHandle<JSArrayBuffer>> ArrayBufferFromHex(
+    Isolate* isolate, base::Vector<const uint8_t> input_vector,
+    size_t& output_length);
+template Maybe<DirectHandle<JSArrayBuffer>> ArrayBufferFromHex(
+    Isolate* isolate, base::Vector<const base::uc16> input_vector,
+    size_t& output_length);
 
 #ifdef NEON64
 #undef NEON64
