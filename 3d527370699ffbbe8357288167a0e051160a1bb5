@@ -136,6 +136,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40cc7d3d_e42d2916",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 5426,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-19T13:09:12Z",
+      "side": 1,
+      "message": "It \"hurts\" in the sense that MaxCallStackArgs needs to be defined only for Calls node, and thus it\u0027s a bit harder to generate it automatically for a mix of nodes that can and can\u0027t call. But I guess that it\u0027s not the end of the world to just define it manually.",
+      "parentUuid": "d11279ef_7d8978cb",
+      "range": {
+        "startLine": 5415,
+        "startChar": 0,
+        "endLine": 5426,
+        "endChar": 3
+      },
+      "revId": "3d527370699ffbbe8357288167a0e051160a1bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a307382c_94fa528c",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 11
