@@ -700,10 +700,12 @@ size_t OverheadPerCodeSpace(uint32_t num_declared_functions) {
 #endif  // V8_OS_WIN64
 
   // Overhead for the far jump table.
-  overhead +=
-      RoundUp<kCodeAlignment>(JumpTableAssembler::SizeForNumberOfFarJumpSlots(
-          BuiltinLookup::BuiltinCount(),
-          NumWasmFunctionsInFarJumpTable(num_declared_functions)));
+  if constexpr (NativeModule::kNeedsFarJumpsBetweenCodeSpaces) {
+    overhead +=
+        RoundUp<kCodeAlignment>(JumpTableAssembler::SizeForNumberOfFarJumpSlots(
+            BuiltinLookup::BuiltinCount(),
+            NumWasmFunctionsInFarJumpTable(num_declared_functions)));
+  }
 
   return overhead;
 }
@@ -714,8 +716,21 @@ size_t ReservationSize(size_t code_size_estimate, int num_declared_functions,
                        size_t total_reserved) {
   size_t overhead = OverheadPerCodeSpace(num_declared_functions);
 
-  // Reserve the maximum of
-  //   a) needed size + overhead (this is the minimum needed)
+  // On 32-bit platforms where no far jumps are needed between code spaces, use
+  // a reduced code size estimate. This saves some precious address space at the
+  // cost of needing more code spaces, but those are cheaper if they do not
+  // result in more far jumps.
+  // For now it is the case that far jumps are only needed on 64-bit platforms,
+  // so those two conditions can be interchanged. Think about which logic to use
+  // once those diverge.
+  static_assert(NativeModule::kNeedsFarJumpsBetweenCodeSpaces ==
+                (kSystemPointerSize == kInt64Size));
+  if constexpr (!NativeModule::kNeedsFarJumpsBetweenCodeSpaces) {
+    code_size_estimate /= 2;
+  }
+
+  // Compute the suggested reservation size as the maximum of
+  //   a) code size estimate + overhead (e.g. estimated total space needed)
   //   b) 2 * overhead (to not waste too much space by overhead)
   //   c) 1/4 of current total reservation size (to grow exponentially)
   // For the minimum size we only take the overhead into account and not the
