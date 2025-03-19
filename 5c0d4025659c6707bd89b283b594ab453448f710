@@ -50,6 +50,23 @@
       "message": "+mlippautz for owner stamp",
       "revId": "5c0d4025659c6707bd89b283b594ab453448f710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45176e55_6ab2dc4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-19T13:20:31Z",
+      "side": 1,
+      "message": "stamp",
+      "revId": "5c0d4025659c6707bd89b283b594ab453448f710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
