@@ -561,7 +561,7 @@ StackFrameIteratorForProfiler::StackFrameIteratorForProfiler(
     // of the fast C call on the isolate. This is guaranteed to be the topmost
     // JS frame, because fast C calls cannot call back into JS. We start
     // iterating the stack from this topmost JS frame.
-    DCHECK_NE(kNullAddress, isolate->isolate_data()->fast_c_call_caller_pc());
+    CHECK_NE(kNullAddress, isolate->isolate_data()->fast_c_call_caller_pc());
     state.fp = fast_c_fp;
     state.sp = sp;
     state.pc_address = reinterpret_cast<Address*>(
