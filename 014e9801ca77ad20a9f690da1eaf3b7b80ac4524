@@ -16,6 +16,23 @@
       "message": "Thanks for the review Shu. I left two of the comments unresolved, please take a look.\nIlya, please review this CL. Thanks!",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c0c673_3d81158b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-19T23:17:46Z",
+      "side": 1,
+      "message": "I forgot to mention that the newest patchset supports TwoByteStrings as well.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
