@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7ed2f6_170dcbd3",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-19T23:08:05Z",
+      "side": 1,
+      "message": "It was unnecessary. Removed",
+      "parentUuid": "077b7b15_70611876",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 16
+      },
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ddf49f5_c1f293bf",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0bf11d_b7db94a7",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-19T23:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ddf49f5_c1f293bf",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34771254_fa52c131",
@@ -71,6 +113,24 @@
       "writtenOn": "2025-03-18T18:24:31Z",
       "side": 1,
       "message": "Some CHECKs about the length of `buffer`\u0027s BackingStore at the top would be good, so that if ever get the bounds calculations wrong it won\u0027t be a security bug in release.",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea47ebd8_47db0985",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-19T23:08:05Z",
+      "side": 1,
+      "message": "I feel like what I added here may not be the DCHECK you had in your mind. please let me know if that is the case.",
+      "parentUuid": "34771254_fa52c131",
       "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f592dbd_c2f53840",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-19T23:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cdcf0ec_f8514133",
+      "range": {
+        "startLine": 750,
+        "startChar": 10,
+        "endLine": 750,
+        "endChar": 26
+      },
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad48dc52_a69b3886",
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e88dd66_ef343a01",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-19T23:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad48dc52_a69b3886",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85489296_a9bbb765",
@@ -128,6 +230,24 @@
       "writtenOn": "2025-03-18T18:24:31Z",
       "side": 1,
       "message": "Name nit: `ArrayBufferFromHex` makes more sense.\n\n- An `ArrayBuffer` is a bag of bytes, and the TypedArrays like `Uint8Array` are views on top, so `Uint8ArrayBuffer` doesn\u0027t really make sense.\n- \"Slow\" is weird here because it has both the slow and fast paths.",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51dd4946_cdfba68f",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-19T23:08:05Z",
+      "side": 1,
+      "message": "Good points, done.",
+      "parentUuid": "85489296_a9bbb765",
       "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +271,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbc2ce08_0eadabb9",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-19T23:08:05Z",
+      "side": 1,
+      "message": "The return type of this function is `Maybe\u003cDirectHandle\u003cJSArrayBuffer\u003e\u003e` so I guess I cannot return buffer without using `Just`. Am I missing something here?",
+      "parentUuid": "2ae28a44_86fa64d6",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4a2f7c3_6e5222bd",
         "filename": "src/objects/simd.cc",
         "patchSetId": 6
@@ -162,6 +300,24 @@
       "writtenOn": "2025-03-18T18:24:31Z",
       "side": 1,
       "message": "Why does `Uint8ArrayBufferFromHex` exist? Is it because you need an overload for 1-byte and 2-byte, and the template function wouldn\u0027t link across compilation units? If so, what you do is:\n\n- Declare the function with a `template \u003ctypename CharT\u003e` as normal in the header file.\n- In the `.cc` file, implement it as normal. After the implementation, explicitly instantiate the types you want to be linkable across compilation units. For this case, it\u0027d be like\n\n```\ntemplate Maybe\u003cDirectHandle\u003cJSArrayBuffer\u003e\u003e ArrayBufferFromHex(\n    Isolate* isolate, base::Vector\u003cconst uint8_t\u003e input_vector, size_t\u0026 output_length);\ntemplate Maybe\u003cDirectHandle\u003cJSArrayBuffer\u003e\u003e ArrayBufferFromHex(\n    Isolate* isolate, base::Vector\u003cconst base::uc16\u003e input_vector, size_t\u0026 output_length);\n```",
+      "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc5d90f_e16062a6",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-19T23:08:05Z",
+      "side": 1,
+      "message": "Yeah, that is exactly why I added `Uint8ArrayBufferFromHex`. Changed it to what you suggested.",
+      "parentUuid": "b4a2f7c3_6e5222bd",
       "revId": "cd6c142b8f5a91ee81828f4229c7593aa1bf2e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
