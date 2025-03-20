@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d362c1bc_8bad7564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-20T18:46:30Z",
+      "side": 1,
+      "message": "No review, just a drive-by comment when looking at the current state of the prototype :)",
+      "revId": "654bcf77510dab4406da88ad6fb32d6cec1ab7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45affa45_54c9f1b3",
+        "filename": "src/sandbox/untrusted.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-20T18:46:30Z",
+      "side": 1,
+      "message": "I think these all can be shrunk to one or two. It\u0027s probably enough to define `operator\u003c\u003d\u003e` and `operator\u003d\u003d` and rely on C++20\u0027s comparison operator rewriting / reordering.",
+      "revId": "654bcf77510dab4406da88ad6fb32d6cec1ab7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8b14e2_5844b60f",
+        "filename": "src/sandbox/untrusted.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-20T18:46:30Z",
+      "side": 1,
+      "message": "Same here. This one is certainly redundant, and the comparisons can be implemented via `operator\u003c\u003d\u003e`.",
+      "revId": "654bcf77510dab4406da88ad6fb32d6cec1ab7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
