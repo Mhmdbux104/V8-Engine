@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7a5086_ffd49168",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-20T14:40:13Z",
+      "side": 1,
+      "message": "The crash seems to be reported as `FAIL`, so this still closes the tree:\n```\nRun #1\nExit code: 134 [0x86]\nResult: FAIL\nExpected outcomes: CRASH, PASS\nDuration: 00:05:509\n\nCrash Type:\nFatal error\n```",
+      "range": {
+        "startLine": 2717,
+        "startChar": 25,
+        "endLine": 2717,
+        "endChar": 36
+      },
+      "revId": "76df130b834079f4b1fab56623bc9d23d7a07e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
