@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5fd73f4_886ff10c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T17:55:59Z",
+      "side": 1,
+      "message": "Great start! I think we can make it even faster.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9f97703_eebe1b45",
@@ -66,6 +83,23 @@
       "side": 1,
       "message": "Oh I see some of them are needed in the other function as well. Those can be left as globals, and prefixed with `const` if possible.",
       "parentUuid": "d9f97703_eebe1b45",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620ca93d_bbde0c27",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T17:55:59Z",
+      "side": 1,
+      "message": "Most likely it will be inlined by compiler anyway, but I think `inline` attribute won\u0027t hurt here.",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +157,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4451d3c_79485a5b",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T17:55:59Z",
+      "side": 1,
+      "message": "IIUC, In case of `step \u003d\u003d 32` the `input_vector` contains `base::uc16`, so incrementing it by 16 we effectively get 32 bytes increment due to pointer arithmetic.",
+      "parentUuid": "48f3daeb_0401b000",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b6e511_b9182fa0",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T17:55:59Z",
+      "side": 1,
+      "message": "Why not?\n```suggestion\n        \u0026input_vector[i]));\n```",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "280426fc_eeb2a4b5",
         "filename": "src/objects/simd.cc",
         "patchSetId": 9
@@ -140,6 +209,125 @@
         "endLine": 731,
         "endChar": 6
       },
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfcf4d5b_784d4ff8",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T17:55:59Z",
+      "side": 1,
+      "message": "Same here. And `step` variable is not needed in this case at all.\n\n\n```suggestion\n          \u0026input_vector[i + 8]));\n```",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96fd1f6e_4cf7bd31",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T17:55:59Z",
+      "side": 1,
+      "message": "I would suggest to load a second batch right here and pack it lo- and hi- nibbles registers without 0x00 gaps using `_mm_packus_epi16`. This way we will need 2 times less comparisones we do in `HexToUint8FastWithSSE`.\nAlso, to make it more efficient for use of `_mm_packus_epi16` I would normilize nibbles differently before packing: using `{0x36, 0x0, 0x66, 0x0, ..` pattern instead of `{0x0, 0x36, 0x0, 0x66, 0x0, ..`. This way you won\u0027t need to shift it right before packing. I will add more comments below to support that strategy.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c539595a_cff475fc",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T17:55:59Z",
+      "side": 1,
+      "message": "To achieve `{0x36, 0x0, 0x66, 0x0, ..` representation use `_mm_srli_epi16(input)` here. It will treat input as little-endian packed 16bit integers and lo-hibbles will be in most significant bytes. So, shifting it right will move it to least significant positions(first bytes) and fill rest with `0`s.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b54d27_34dc15d7",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T17:55:59Z",
+      "side": 1,
+      "message": "Do the same with the second batch lo-nibbles and then pack it with `_mm_packus_epi16` to get a densly packed lo-nibbles vector.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4dc1054_93216e08",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T17:55:59Z",
+      "side": 1,
+      "message": "To get `{0x36, 0x0, 0x36, 0x0, ..` for hi-nibbles just use inverted mask here `0x00ff00ff00ff00ff`.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1484f8_e9cac736",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T17:55:59Z",
+      "side": 1,
+      "message": "Same for the second batch hi-nibbles.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f559d4_9a8a581c",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T17:55:59Z",
+      "side": 1,
+      "message": "No packing needed anymore if we process densly packed batches.",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
