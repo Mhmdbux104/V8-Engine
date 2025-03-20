@@ -3241,7 +3241,7 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
       switch (kOperation) {
         case Operation::kEqual:
         case Operation::kStrictEqual:
-          result = AddNewNode<StringEqual>({tagged_left, tagged_right});
+          result = AddNewNode<StringEqual>({tagged_left, tagged_right}, false);
           break;
         case Operation::kLessThan:
           result = BuildCallBuiltin<Builtin::kStringLessThan>(
@@ -3263,6 +3263,24 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
 
       SetAccumulator(result);
       return ReduceResult::Done();
+    }
+    case CompareOperationHint::kStringOrOddball: {
+      if (kOperation == Operation::kStrictEqual) {
+        ValueNode* left = LoadRegister(0);
+        ValueNode* right = GetAccumulator();
+        BuildCheckStringOrOddball(left);
+        BuildCheckStringOrOddball(right);
+
+        if (TryConstantFoldEqual(left, right)) return ReduceResult::Done();
+        ValueNode* tagged_left = GetTaggedValue(left);
+        ValueNode* tagged_right = GetTaggedValue(right);
+        constexpr bool kAllowOddball = true;
+        ValueNode* result =
+            AddNewNode<StringEqual>({tagged_left, tagged_right}, kAllowOddball);
+        SetAccumulator(result);
+        return ReduceResult::Done();
+      }
+      break;
     }
     case CompareOperationHint::kAny:
     case CompareOperationHint::kBigInt64:
@@ -4879,6 +4897,12 @@ void MaglevGraphBuilder::BuildCheckStringOrStringWrapper(ValueNode* object) {
   NodeType known_type;
   if (EnsureType(object, NodeType::kStringOrStringWrapper, &known_type)) return;
   AddNewNode<CheckStringOrStringWrapper>({object}, GetCheckType(known_type));
+}
+
+void MaglevGraphBuilder::BuildCheckStringOrOddball(ValueNode* object) {
+  NodeType known_type;
+  if (EnsureType(object, NodeType::kStringOrOddball, &known_type)) return;
+  AddNewNode<CheckStringOrOddball>({object}, GetCheckType(known_type));
 }
 
 void MaglevGraphBuilder::BuildCheckNumber(ValueNode* object) {
