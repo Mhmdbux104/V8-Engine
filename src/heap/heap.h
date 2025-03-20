@@ -1648,6 +1648,8 @@ class Heap final {
     return new_space() || v8_flags.sticky_mark_bits;
   }
 
+  void MinorGCOnStackGuardIfNeeded();
+
  private:
   class AllocationTrackerForDebugging;
 

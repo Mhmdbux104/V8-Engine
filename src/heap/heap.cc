@@ -2253,11 +2253,17 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
   const size_t new_space_capacity_before_gc = NewSpaceTargetCapacity();
 
   if (collector == GarbageCollector::MARK_COMPACTOR) {
+    const size_t current_stack_depth =
+        uintptr_t(base::Stack::GetStackStart()) - GetCurrentStackPosition();
+    isolate_->PrintWithTimestamp("MARK_COMPACT\t%zu\n", current_stack_depth);
     MarkCompact();
   } else if (collector == GarbageCollector::MINOR_MARK_SWEEPER) {
     MinorMarkSweep();
   } else {
     DCHECK_EQ(GarbageCollector::SCAVENGER, collector);
+    const size_t current_stack_depth =
+        uintptr_t(base::Stack::GetStackStart()) - GetCurrentStackPosition();
+    isolate_->PrintWithTimestamp("SCAVENGE\t%zu\n", current_stack_depth);
     Scavenge();
   }
 
@@ -7442,6 +7448,20 @@ int Heap::NextStackTraceId() {
   last_id++;
   set_last_stack_trace_id(Smi::FromInt(last_id));
   return last_id;
+}
+
+void Heap::MinorGCOnStackGuardIfNeeded() {
+  const bool gc_requested = minor_gc_job_ && minor_gc_job_->IsScheduled();
+  const bool is_incremental_marking =
+      v8_flags.separate_gc_phases && incremental_marking()->IsMarking();
+  DCHECK_EQ(V8_DEFAULT_STACK_SIZE_KB * 1024,
+            uintptr_t(base::Stack::GetStackStart()) -
+                isolate_->stack_guard()->real_climit());
+  const size_t current_stack_depth =
+      uintptr_t(base::Stack::GetStackStart()) - GetCurrentStackPosition();
+  isolate_->PrintWithTimestamp("STACKGUARD\t%zu\t%s\t%s\n", current_stack_depth,
+                               gc_requested ? "true" : "false",
+                               is_incremental_marking ? "true" : "false");
 }
 
 EmbedderStackStateScope::EmbedderStackStateScope(
