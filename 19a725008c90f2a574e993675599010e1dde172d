@@ -16,6 +16,367 @@
       "message": "ptal",
       "revId": "19a725008c90f2a574e993675599010e1dde172d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13128511_433aae5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-20T08:46:43Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "19a725008c90f2a574e993675599010e1dde172d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ba4ddb_e42cbc37",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5167,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-20T08:46:43Z",
+      "side": 1,
+      "message": "if constexpr?",
+      "range": {
+        "startLine": 5167,
+        "startChar": 5,
+        "endLine": 5167,
+        "endChar": 7
+      },
+      "revId": "19a725008c90f2a574e993675599010e1dde172d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dfa3414_fde60d98",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5187,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-20T08:46:43Z",
+      "side": 1,
+      "message": "Nit: we keep checking for this property every couple of lines, for me this is begging to be a different node. Since we can check if left is a RootConstant in the graph builder, we can just emit a `IsTwoByteString(right)` or something. Wdyt?",
+      "range": {
+        "startLine": 5187,
+        "startChar": 6,
+        "endLine": 5187,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5b9fcea5_888340b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5146,
+                "startChar": 0,
+                "endLine": 5151,
+                "endChar": 0
+              },
+              "replacement": "void ConsStringMap::SetValueLocationConstraints() { DefineSameAsFirst(this); }\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5153,
+                "startChar": 0,
+                "endLine": 5157,
+                "endChar": 0
+              },
+              "replacement": "  Label two_byte;\n  Register result \u003d ToRegister(result());\n  Register left \u003d ToRegister(left_input());\n  Register right \u003d ToRegister(right_input());\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5158,
+                "startChar": 0,
+                "endLine": 5163,
+                "endChar": 0
+              },
+              "replacement": "  bool left_is_one_byte_map \u003d left.node()-\u003eIs\u003cRootConstant\u003e() \u0026\u0026\n                               left.node()-\u003eCast\u003cRootConstant\u003e()-\u003eindex() \u003d\u003d\n                                   RootIndex::kConsOneByteStringMap;\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5175,
+                "startChar": 0,
+                "endLine": 5176,
+                "endChar": 0
+              },
+              "replacement": "                                  \u0026two_byte);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5184,
+                "startChar": 0,
+                "endLine": 5185,
+                "endChar": 0
+              },
+              "replacement": "                                    \u0026two_byte);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5187,
+                "startChar": 0,
+                "endLine": 5188,
+                "endChar": 0
+              },
+              "replacement": "  if (left_is_one_byte_map) {\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5196,
+                "startChar": 0,
+                "endLine": 5197,
+                "endChar": 0
+              },
+              "replacement": "  if (left_is_one_byte_map) {\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5198,
+                "startChar": 0,
+                "endLine": 5200,
+                "endChar": 0
+              },
+              "replacement": "    __ TestInt32AndJumpIfAllClear(scratch, kStringEncodingMask, \u0026two_byte);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5206,
+                "startChar": 0,
+                "endLine": 5208,
+                "endChar": 0
+              },
+              "replacement": "    __ TestInt32AndJumpIfAllClear(scratch, kStringEncodingMask, \u0026two_byte);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5210,
+                "startChar": 0,
+                "endLine": 5215,
+                "endChar": 0
+              },
+              "replacement": "  DCHECK_EQ(left, result);\n  __ LoadRoot(result, RootIndex::kConsOneByteStringMap);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5217,
+                "startChar": 0,
+                "endLine": 5219,
+                "endChar": 0
+              },
+              "replacement": "  __ LoadRoot(result, RootIndex::kConsTwoByteStringMap);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5251,
+                "startChar": 0,
+                "endLine": 5252,
+                "endChar": 0
+              },
+              "replacement": "        \u0026ok);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5254,
+                "startChar": 0,
+                "endLine": 5256,
+                "endChar": 0
+              },
+              "replacement": "    __ TestInt32AndJumpIfAllClear(scratch, kThinStringTagBit, \u0026ok);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5283,
+                "startChar": 0,
+                "endLine": 5284,
+                "endChar": 0
+              },
+              "replacement": "            // near jump. TODO(dmercadier): remove this once we have a way to\n            // force a far jump.\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5288,
+                "startChar": 0,
+                "endLine": 5290,
+                "endChar": 0
+              },
+              "replacement": "  __ CompareInt32AndJumpIf(left_length, right_length, kNotEqual, \u0026if_not_equal);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5300,
+                "startChar": 0,
+                "endLine": 5301,
+                "endChar": 0
+              },
+              "replacement": "  __ Jump(\u0026done);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5304,
+                "startChar": 0,
+                "endLine": 5305,
+                "endChar": 0
+              },
+              "replacement": "  __ Jump(\u0026done);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5321,
+                "startChar": 0,
+                "endLine": 5322,
+                "endChar": 0
+              },
+              "replacement": "  __ JumpIf(kEqual, \u0026if_equal);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5338,
+                "startChar": 0,
+                "endLine": 5339,
+                "endChar": 0
+              },
+              "replacement": "  __ JumpIf(kEqual, \u0026if_equal);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5386,
+                "startChar": 0,
+                "endLine": 5388,
+                "endChar": 0
+              },
+              "replacement": "  __ TestTypeOf(object, literal_, \u0026is_true, true, \u0026is_false, false);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5391,
+                "startChar": 0,
+                "endLine": 5392,
+                "endChar": 0
+              },
+              "replacement": "  __ Jump(\u0026done);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5469,
+                "startChar": 0,
+                "endLine": 5470,
+                "endChar": 0
+              },
+              "replacement": "  __ JumpIfSmi(object, \u0026move_and_return);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5523,
+                "startChar": 0,
+                "endLine": 5524,
+                "endChar": 0
+              },
+              "replacement": "    __ JumpIfSmi(value, \u0026call_builtin);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5525,
+                "startChar": 0,
+                "endLine": 5526,
+                "endChar": 0
+              },
+              "replacement": "  __ JumpIfJSAnyIsNotPrimitive(value, \u0026done);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5549,
+                "startChar": 0,
+                "endLine": 5551,
+                "endChar": 0
+              },
+              "replacement": "  __ JumpIfSmi(value, \u0026call_builtin);\n  __ JumpIfString(value, \u0026done);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5782,
+                "startChar": 0,
+                "endLine": 5783,
+                "endChar": 0
+              },
+              "replacement": "  __ Jump(\u0026done);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5797,
+                "startChar": 0,
+                "endLine": 5799,
+                "endChar": 0
+              },
+              "replacement": "  __ CompareInt32AndJumpIf(value, 255, kUnsignedLessThanEqual, \u0026done);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5815,
+                "startChar": 0,
+                "endLine": 5816,
+                "endChar": 0
+              },
+              "replacement": "  __ Jump(\u0026done);\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5939,
+                "startChar": 0,
+                "endLine": 5940,
+                "endChar": 0
+              },
+              "replacement": "  __ Jump(\u0026done);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "19a725008c90f2a574e993675599010e1dde172d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
