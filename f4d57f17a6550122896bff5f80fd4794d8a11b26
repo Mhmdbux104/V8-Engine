@@ -22,6 +22,30 @@
       },
       "revId": "f4d57f17a6550122896bff5f80fd4794d8a11b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2713aa_3da8892f",
+        "filename": "include/v8-template.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-20T11:30:02Z",
+      "side": 1,
+      "message": "Let\u0027s keep it `void` for now for simplicity. I added a CHECK that a v8::Template that was asked to be promoted to RO space was actualy promoted.",
+      "parentUuid": "6e987fd0_deb6b20d",
+      "range": {
+        "startLine": 710,
+        "startChar": 7,
+        "endLine": 710,
+        "endChar": 43
+      },
+      "revId": "f4d57f17a6550122896bff5f80fd4794d8a11b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
