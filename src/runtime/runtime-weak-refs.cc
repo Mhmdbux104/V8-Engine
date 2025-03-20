@@ -9,8 +9,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(
-    Runtime_JSFinalizationRegistryRegisterWeakCellWithUnregisterToken) {
+RUNTIME_FUNCTION(JSFinalizationRegistryRegisterWeakCellWithUnregisterToken) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSFinalizationRegistry> finalization_registry =
@@ -23,7 +22,7 @@ RUNTIME_FUNCTION(
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_JSWeakRefAddToKeptObjects) {
+RUNTIME_FUNCTION(JSWeakRefAddToKeptObjects) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<HeapObject> object = args.at<HeapObject>(0);

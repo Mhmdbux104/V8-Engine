@@ -13,19 +13,19 @@ namespace v8 {
 namespace internal {
 
 // Header of runtime functions.
-#define F(name, number_of_args, result_size)                    \
+#define F(name, number_of_args, result_size, can_trigger_gc)    \
   Address Runtime_##name(int args_length, Address* args_object, \
                          Isolate* isolate);
 FOR_EACH_INTRINSIC_RETURN_OBJECT(F)
 #undef F
 
-#define P(name, number_of_args, result_size)                       \
+#define P(name, number_of_args, result_size, can_trigger_gc)       \
   ObjectPair Runtime_##name(int args_length, Address* args_object, \
                             Isolate* isolate);
 FOR_EACH_INTRINSIC_RETURN_PAIR(P)
 #undef P
 
-#define F(name, number_of_args, result_size)                                  \
+#define F(name, number_of_args, result_size, can_trigger_gc)                  \
   {                                                                           \
     Runtime::k##name, Runtime::RUNTIME, #name, FUNCTION_ADDR(Runtime_##name), \
         number_of_args, result_size                                           \
@@ -33,7 +33,7 @@ FOR_EACH_INTRINSIC_RETURN_PAIR(P)
   ,
 
 
-#define I(name, number_of_args, result_size)                       \
+#define I(name, number_of_args, result_size, can_trigger_gc)       \
   {                                                                \
     Runtime::kInline##name, Runtime::INLINE, "_" #name,            \
         FUNCTION_ADDR(Runtime_##name), number_of_args, result_size \
@@ -309,8 +309,8 @@ bool Runtime::IsEnabledForFuzzing(FunctionId id) {
 
   // The default case: test functions are exposed, everything else is not.
   switch (id) {
-#define F(name, nargs, ressize) case k##name:
-#define I(name, nargs, ressize) case kInline##name:
+#define F(name, nargs, ressize, can_trigger_gc) case k##name:
+#define I(name, nargs, ressize, can_trigger_gc) case kInline##name:
     FOR_EACH_INTRINSIC_TEST(F, I)
     IF_WASM(FOR_EACH_INTRINSIC_WASM_TEST, F, I)
 #undef I

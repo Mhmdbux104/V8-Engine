@@ -10,7 +10,7 @@ namespace v8 {
 namespace internal {
 
 // TODO(5530): Remove once uses in debug.js are gone.
-RUNTIME_FUNCTION(Runtime_FunctionGetScriptSource) {
+RUNTIME_FUNCTION(FunctionGetScriptSource) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSReceiver> function = args.at<JSReceiver>(0);
@@ -23,7 +23,7 @@ RUNTIME_FUNCTION(Runtime_FunctionGetScriptSource) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_FunctionGetScriptId) {
+RUNTIME_FUNCTION(FunctionGetScriptId) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSReceiver> function = args.at<JSReceiver>(0);
@@ -38,7 +38,7 @@ RUNTIME_FUNCTION(Runtime_FunctionGetScriptId) {
   return Smi::FromInt(-1);
 }
 
-RUNTIME_FUNCTION(Runtime_FunctionGetSourceCode) {
+RUNTIME_FUNCTION(FunctionGetSourceCode) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSReceiver> function = args.at<JSReceiver>(0);
@@ -50,8 +50,7 @@ RUNTIME_FUNCTION(Runtime_FunctionGetSourceCode) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-
-RUNTIME_FUNCTION(Runtime_FunctionGetScriptSourcePosition) {
+RUNTIME_FUNCTION(FunctionGetScriptSourcePosition) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -60,8 +59,7 @@ RUNTIME_FUNCTION(Runtime_FunctionGetScriptSourcePosition) {
   return Smi::FromInt(pos);
 }
 
-
-RUNTIME_FUNCTION(Runtime_FunctionIsAPIFunction) {
+RUNTIME_FUNCTION(FunctionIsAPIFunction) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -69,8 +67,7 @@ RUNTIME_FUNCTION(Runtime_FunctionIsAPIFunction) {
   return isolate->heap()->ToBoolean(f->shared()->IsApiFunction());
 }
 
-
-RUNTIME_FUNCTION(Runtime_Call) {
+RUNTIME_FUNCTION(Call) {
   HandleScope scope(isolate);
   DCHECK_LE(2, args.length());
   int const argc = args.length() - 2;
@@ -83,7 +80,6 @@ RUNTIME_FUNCTION(Runtime_Call) {
   RETURN_RESULT_OR_FAILURE(isolate, Execution::Call(isolate, target, receiver,
                                                     base::VectorOf(arguments)));
 }
-
 
 }  // namespace internal
 }  // namespace v8

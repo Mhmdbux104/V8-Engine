@@ -169,7 +169,7 @@ Tagged<Object> ThrowWasmSuspendError(Isolate* isolate,
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_WasmGenericWasmToJSObject) {
+RUNTIME_FUNCTION(WasmGenericWasmToJSObject) {
   SealHandleScope seal_handle_scope(isolate);
   DCHECK_EQ(1, args.length());
   Tagged<Object> value = args[0];
@@ -190,7 +190,7 @@ RUNTIME_FUNCTION(Runtime_WasmGenericWasmToJSObject) {
 // Takes a JS object and a wasm type as Smi. Type checks the object against the
 // type; if the check succeeds, returns the object in its wasm representation;
 // otherwise throws a type error.
-RUNTIME_FUNCTION(Runtime_WasmGenericJSToWasmObject) {
+RUNTIME_FUNCTION(WasmGenericJSToWasmObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> value(args[0], isolate);
@@ -214,7 +214,7 @@ RUNTIME_FUNCTION(Runtime_WasmGenericJSToWasmObject) {
 // args[1]: the expected canonicalized ValueType, Smi-tagged.
 // Type checks the object against the type; if the check succeeds, returns the
 // object in its wasm representation; otherwise throws a type error.
-RUNTIME_FUNCTION(Runtime_WasmJSToWasmObject) {
+RUNTIME_FUNCTION(WasmJSToWasmObject) {
   SaveAndClearThreadInWasmFlag non_wasm_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -236,7 +236,7 @@ RUNTIME_FUNCTION(Runtime_WasmJSToWasmObject) {
   return ret;
 }
 
-RUNTIME_FUNCTION(Runtime_WasmMemoryGrow) {
+RUNTIME_FUNCTION(WasmMemoryGrow) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
@@ -256,7 +256,7 @@ RUNTIME_FUNCTION(Runtime_WasmMemoryGrow) {
   return Smi::FromInt(ret);
 }
 
-RUNTIME_FUNCTION(Runtime_TrapHandlerThrowWasmError) {
+RUNTIME_FUNCTION(TrapHandlerThrowWasmError) {
   ClearThreadInWasmScope flag_scope(isolate);
   CHECK(isolate->IsOnCentralStack());
   HandleScope scope(isolate);
@@ -291,7 +291,7 @@ RUNTIME_FUNCTION(Runtime_TrapHandlerThrowWasmError) {
   return ThrowWasmError(isolate, message);
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowWasmError) {
+RUNTIME_FUNCTION(ThrowWasmError) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK(isolate->IsOnCentralStack());
   HandleScope scope(isolate);
@@ -300,14 +300,14 @@ RUNTIME_FUNCTION(Runtime_ThrowWasmError) {
   return ThrowWasmError(isolate, MessageTemplateFromInt(message_id));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowWasmStackOverflow) {
+RUNTIME_FUNCTION(ThrowWasmStackOverflow) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   SealHandleScope shs(isolate);
   DCHECK_LE(0, args.length());
   return isolate->StackOverflow();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmThrowJSTypeError) {
+RUNTIME_FUNCTION(WasmThrowJSTypeError) {
   // The caller may be wasm or JS. Only clear the thread_in_wasm flag if the
   // caller is wasm, and let the unwinder set it back depending on the handler.
   if (trap_handler::IsTrapHandlerEnabled() && trap_handler::IsThreadInWasm()) {
@@ -328,7 +328,7 @@ RUNTIME_FUNCTION(Runtime_WasmThrowJSTypeError) {
       isolate, NewTypeError(MessageTemplate::kWasmTrapJSTypeError));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowWasmSuspendError) {
+RUNTIME_FUNCTION(ThrowWasmSuspendError) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -337,7 +337,7 @@ RUNTIME_FUNCTION(Runtime_ThrowWasmSuspendError) {
   return ThrowWasmSuspendError(isolate, message_id);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmThrowRangeError) {
+RUNTIME_FUNCTION(WasmThrowRangeError) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -345,7 +345,7 @@ RUNTIME_FUNCTION(Runtime_WasmThrowRangeError) {
   THROW_NEW_ERROR_RETURN_FAILURE(isolate, NewRangeError(message_id));
 }
 
-RUNTIME_FUNCTION(Runtime_WasmThrowDataViewTypeError) {
+RUNTIME_FUNCTION(WasmThrowDataViewTypeError) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -359,7 +359,7 @@ RUNTIME_FUNCTION(Runtime_WasmThrowDataViewTypeError) {
                                  NewTypeError(message_id, op_name, value));
 }
 
-RUNTIME_FUNCTION(Runtime_WasmThrowDataViewDetachedError) {
+RUNTIME_FUNCTION(WasmThrowDataViewDetachedError) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -371,7 +371,7 @@ RUNTIME_FUNCTION(Runtime_WasmThrowDataViewDetachedError) {
   THROW_NEW_ERROR_RETURN_FAILURE(isolate, NewTypeError(message_id, op_name));
 }
 
-RUNTIME_FUNCTION(Runtime_WasmThrowTypeError) {
+RUNTIME_FUNCTION(WasmThrowTypeError) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -384,7 +384,7 @@ RUNTIME_FUNCTION(Runtime_WasmThrowTypeError) {
   }
 }
 
-RUNTIME_FUNCTION(Runtime_WasmThrow) {
+RUNTIME_FUNCTION(WasmThrow) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -402,14 +402,14 @@ RUNTIME_FUNCTION(Runtime_WasmThrow) {
   }
 }
 
-RUNTIME_FUNCTION(Runtime_WasmReThrow) {
+RUNTIME_FUNCTION(WasmReThrow) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   return isolate->ReThrow(args[0]);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStackGuard) {
+RUNTIME_FUNCTION(WasmStackGuard) {
   ClearThreadInWasmScope wasm_flag(isolate);
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
@@ -424,7 +424,7 @@ RUNTIME_FUNCTION(Runtime_WasmStackGuard) {
       StackGuard::InterruptLevel::kAnyEffect);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
+RUNTIME_FUNCTION(WasmCompileLazy) {
   ClearThreadInWasmScope wasm_flag(isolate);
   DCHECK_EQ(2, args.length());
   Tagged<WasmTrustedInstanceData> trusted_instance_data =
@@ -473,7 +473,7 @@ Tagged<FixedArray> AllocateFeedbackVector(
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_WasmAllocateFeedbackVector) {
+RUNTIME_FUNCTION(WasmAllocateFeedbackVector) {
   ClearThreadInWasmScope wasm_flag(isolate);
   DCHECK(isolate->IsOnCentralStack());
   HandleScope scope(isolate);
@@ -492,7 +492,7 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateFeedbackVector) {
                                 declared_func_index);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmLiftoffDeoptFinish) {
+RUNTIME_FUNCTION(WasmLiftoffDeoptFinish) {
   ClearThreadInWasmScope wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -551,7 +551,7 @@ void ReplaceJSToWasmWrapper(
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_TierUpJSToWasmWrapper) {
+RUNTIME_FUNCTION(TierUpJSToWasmWrapper) {
   DCHECK_EQ(1, args.length());
 
   // Avoid allocating a HandleScope and handles on the fast path.
@@ -618,13 +618,13 @@ RUNTIME_FUNCTION(Runtime_TierUpJSToWasmWrapper) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_IsWasmExternalFunction) {
+RUNTIME_FUNCTION(IsWasmExternalFunction) {
   DCHECK_EQ(1, args.length());
   return isolate->heap()->ToBoolean(
       WasmExternalFunction::IsWasmExternalFunction(args[0]));
 }
 
-RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
+RUNTIME_FUNCTION(TierUpWasmToJSWrapper) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<WasmImportData> import_data(Cast<WasmImportData>(args[0]),
@@ -753,7 +753,7 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmTriggerTierUp) {
+RUNTIME_FUNCTION(WasmTriggerTierUp) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   SealHandleScope shs(isolate);
 
@@ -801,7 +801,7 @@ RUNTIME_FUNCTION(Runtime_WasmTriggerTierUp) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmI32AtomicWait) {
+RUNTIME_FUNCTION(WasmI32AtomicWait) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
@@ -829,7 +829,7 @@ RUNTIME_FUNCTION(Runtime_WasmI32AtomicWait) {
                                     expected_value, timeout_ns->AsInt64());
 }
 
-RUNTIME_FUNCTION(Runtime_WasmI64AtomicWait) {
+RUNTIME_FUNCTION(WasmI64AtomicWait) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
@@ -871,7 +871,7 @@ Tagged<Object> ThrowTableOutOfBounds(
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_WasmRefFunc) {
+RUNTIME_FUNCTION(WasmRefFunc) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -883,7 +883,7 @@ RUNTIME_FUNCTION(Runtime_WasmRefFunc) {
       isolate, trusted_instance_data, function_index);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmInternalFunctionCreateExternal) {
+RUNTIME_FUNCTION(WasmInternalFunctionCreateExternal) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -893,7 +893,7 @@ RUNTIME_FUNCTION(Runtime_WasmInternalFunctionCreateExternal) {
   return *WasmInternalFunction::GetOrCreateExternal(internal);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmFunctionTableGet) {
+RUNTIME_FUNCTION(WasmFunctionTableGet) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
@@ -915,7 +915,7 @@ RUNTIME_FUNCTION(Runtime_WasmFunctionTableGet) {
   return *WasmTableObject::Get(isolate, table, entry_index);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmFunctionTableSet) {
+RUNTIME_FUNCTION(WasmFunctionTableSet) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
@@ -938,7 +938,7 @@ RUNTIME_FUNCTION(Runtime_WasmFunctionTableSet) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmTableInit) {
+RUNTIME_FUNCTION(WasmTableInit) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(6, args.length());
@@ -966,7 +966,7 @@ RUNTIME_FUNCTION(Runtime_WasmTableInit) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmTableCopy) {
+RUNTIME_FUNCTION(WasmTableCopy) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(6, args.length());
@@ -990,7 +990,7 @@ RUNTIME_FUNCTION(Runtime_WasmTableCopy) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmTableGrow) {
+RUNTIME_FUNCTION(WasmTableGrow) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK(isolate->IsOnCentralStack());
   HandleScope scope(isolate);
@@ -1009,7 +1009,7 @@ RUNTIME_FUNCTION(Runtime_WasmTableGrow) {
   return Smi::FromInt(result);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmTableFill) {
+RUNTIME_FUNCTION(WasmTableFill) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
@@ -1109,7 +1109,7 @@ bool ExecuteWasmDebugBreaks(
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_WasmDebugBreak) {
+RUNTIME_FUNCTION(WasmDebugBreak) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
@@ -1147,7 +1147,7 @@ RUNTIME_FUNCTION(Runtime_WasmDebugBreak) {
 // Assumes copy ranges are in-bounds and copy length > 0.
 // TODO(manoskouk): Unify part of this with the implementation in
 // wasm-extern-refs.cc
-RUNTIME_FUNCTION(Runtime_WasmArrayCopy) {
+RUNTIME_FUNCTION(WasmArrayCopy) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DisallowGarbageCollection no_gc;
@@ -1187,7 +1187,7 @@ RUNTIME_FUNCTION(Runtime_WasmArrayCopy) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmArrayNewSegment) {
+RUNTIME_FUNCTION(WasmArrayNewSegment) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
@@ -1251,7 +1251,7 @@ RUNTIME_FUNCTION(Runtime_WasmArrayNewSegment) {
   }
 }
 
-RUNTIME_FUNCTION(Runtime_WasmArrayInitSegment) {
+RUNTIME_FUNCTION(WasmArrayInitSegment) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(6, args.length());
@@ -1343,7 +1343,7 @@ RUNTIME_FUNCTION(Runtime_WasmArrayInitSegment) {
 
 // Allocate a new suspender, and prepare for stack switching by updating the
 // active continuation, active suspender and stack limit.
-RUNTIME_FUNCTION(Runtime_WasmAllocateSuspender) {
+RUNTIME_FUNCTION(WasmAllocateSuspender) {
   HandleScope scope(isolate);
   DirectHandle<WasmSuspenderObject> suspender =
       isolate->factory()->NewWasmSuspenderObject();
@@ -1405,7 +1405,7 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateSuspender) {
 
 // "Special" because the type must be in a recgroup of its own.
 // Used by "JS String Builtins".
-RUNTIME_FUNCTION(Runtime_WasmCastToSpecialPrimitiveArray) {
+RUNTIME_FUNCTION(WasmCastToSpecialPrimitiveArray) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -1434,7 +1434,7 @@ RUNTIME_FUNCTION(Runtime_WasmCastToSpecialPrimitiveArray) {
 
 // Returns the new string if the operation succeeds.  Otherwise throws an
 // exception and returns an empty result.
-RUNTIME_FUNCTION(Runtime_WasmStringNewWtf8) {
+RUNTIME_FUNCTION(WasmStringNewWtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(5, args.length());
   HandleScope scope(isolate);
@@ -1472,7 +1472,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf8) {
   RETURN_RESULT_OR_TRAP(result_string);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringNewWtf8Array) {
+RUNTIME_FUNCTION(WasmStringNewWtf8Array) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(4, args.length());
   HandleScope scope(isolate);
@@ -1497,7 +1497,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf8Array) {
   RETURN_RESULT_OR_TRAP(result_string);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringNewWtf16) {
+RUNTIME_FUNCTION(WasmStringNewWtf16) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(4, args.length());
   HandleScope scope(isolate);
@@ -1523,7 +1523,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf16) {
       {codeunits, size_in_codeunits}));
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringNewWtf16Array) {
+RUNTIME_FUNCTION(WasmStringNewWtf16Array) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(3, args.length());
   HandleScope scope(isolate);
@@ -1535,7 +1535,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf16Array) {
       isolate->factory()->NewStringFromUtf16(array, start, end));
 }
 
-RUNTIME_FUNCTION(Runtime_WasmSubstring) {
+RUNTIME_FUNCTION(WasmSubstring) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(3, args.length());
   HandleScope scope(isolate);
@@ -1548,7 +1548,7 @@ RUNTIME_FUNCTION(Runtime_WasmSubstring) {
 }
 
 // Returns the new string if the operation succeeds.  Otherwise traps.
-RUNTIME_FUNCTION(Runtime_WasmStringConst) {
+RUNTIME_FUNCTION(WasmStringConst) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(2, args.length());
   HandleScope scope(isolate);
@@ -1572,7 +1572,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringConst) {
               .ToHandleChecked();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringNewSegmentWtf8) {
+RUNTIME_FUNCTION(WasmStringNewSegmentWtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(5, args.length());
   HandleScope scope(isolate);
@@ -1728,7 +1728,7 @@ void ToUtf8Lossy(Isolate* isolate, DirectHandle<String> string,
   }
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringMeasureUtf8) {
+RUNTIME_FUNCTION(WasmStringMeasureUtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
@@ -1755,7 +1755,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringMeasureUtf8) {
   return *isolate->factory()->NewNumberFromInt(length);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringMeasureWtf8) {
+RUNTIME_FUNCTION(WasmStringMeasureWtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
@@ -1765,7 +1765,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringMeasureWtf8) {
   return *isolate->factory()->NewNumberFromInt(length);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf8) {
+RUNTIME_FUNCTION(WasmStringEncodeWtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(5, args.length());
   HandleScope scope(isolate);
@@ -1791,7 +1791,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf8) {
                     MessageTemplate::kWasmTrapMemOutOfBounds);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf8Array) {
+RUNTIME_FUNCTION(WasmStringEncodeWtf8Array) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(4, args.length());
   HandleScope scope(isolate);
@@ -1811,7 +1811,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf8Array) {
                     MessageTemplate::kWasmTrapArrayOutOfBounds);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringToUtf8Array) {
+RUNTIME_FUNCTION(WasmStringToUtf8Array) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
@@ -1840,7 +1840,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringToUtf8Array) {
   return *array;
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf16) {
+RUNTIME_FUNCTION(WasmStringEncodeWtf16) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(6, args.length());
   HandleScope scope(isolate);
@@ -1883,7 +1883,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf16) {
   return Smi::zero();  // Unused.
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringAsWtf8) {
+RUNTIME_FUNCTION(WasmStringAsWtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
@@ -1902,7 +1902,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringAsWtf8) {
   return *array;
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringViewWtf8Encode) {
+RUNTIME_FUNCTION(WasmStringViewWtf8Encode) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(7, args.length());
   HandleScope scope(isolate);
@@ -1955,7 +1955,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringViewWtf8Encode) {
   return Tagged<Smi>(0);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringViewWtf8Slice) {
+RUNTIME_FUNCTION(WasmStringViewWtf8Slice) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(3, args.length());
   HandleScope scope(isolate);
@@ -1975,7 +1975,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringViewWtf8Slice) {
 }
 
 #ifdef V8_ENABLE_DRUMBRAKE
-RUNTIME_FUNCTION(Runtime_WasmTraceBeginExecution) {
+RUNTIME_FUNCTION(WasmTraceBeginExecution) {
   DCHECK(v8_flags.slow_histograms && !v8_flags.wasm_jitless &&
          v8_flags.wasm_enable_exec_time_histograms);
   DCHECK_EQ(0, args.length());
@@ -1987,7 +1987,7 @@ RUNTIME_FUNCTION(Runtime_WasmTraceBeginExecution) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmTraceEndExecution) {
+RUNTIME_FUNCTION(WasmTraceEndExecution) {
   DCHECK(v8_flags.slow_histograms && !v8_flags.wasm_jitless &&
          v8_flags.wasm_enable_exec_time_histograms);
   DCHECK_EQ(0, args.length());
@@ -2000,7 +2000,7 @@ RUNTIME_FUNCTION(Runtime_WasmTraceEndExecution) {
 }
 #endif  // V8_ENABLE_DRUMBRAKE
 
-RUNTIME_FUNCTION(Runtime_WasmStringFromCodePoint) {
+RUNTIME_FUNCTION(WasmStringFromCodePoint) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
@@ -2029,7 +2029,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringFromCodePoint) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_WasmStringHash) {
+RUNTIME_FUNCTION(WasmStringHash) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());
   Tagged<String> string(Cast<String>(args[0]));

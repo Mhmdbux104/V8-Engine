@@ -22,7 +22,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_AccessCheck) {
+RUNTIME_FUNCTION(AccessCheck) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSObject> object = args.at<JSObject>(0);
@@ -34,59 +34,59 @@ RUNTIME_FUNCTION(Runtime_AccessCheck) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_FatalProcessOutOfMemoryInAllocateRaw) {
+RUNTIME_FUNCTION(FatalProcessOutOfMemoryInAllocateRaw) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   isolate->heap()->FatalProcessOutOfMemory("CodeStubAssembler::AllocateRaw");
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_FatalProcessOutOfMemoryInvalidArrayLength) {
+RUNTIME_FUNCTION(FatalProcessOutOfMemoryInvalidArrayLength) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   isolate->heap()->FatalProcessOutOfMemory("invalid array length");
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_FatalInvalidSize) {
+RUNTIME_FUNCTION(FatalInvalidSize) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   FATAL("Invalid size");
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_Throw) {
+RUNTIME_FUNCTION(Throw) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   return isolate->Throw(args[0]);
 }
 
-RUNTIME_FUNCTION(Runtime_ReThrow) {
+RUNTIME_FUNCTION(ReThrow) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   return isolate->ReThrow(args[0]);
 }
 
-RUNTIME_FUNCTION(Runtime_ReThrowWithMessage) {
+RUNTIME_FUNCTION(ReThrowWithMessage) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   return isolate->ReThrow(args[0], args[1]);
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowStackOverflow) {
+RUNTIME_FUNCTION(ThrowStackOverflow) {
   SealHandleScope shs(isolate);
   DCHECK_LE(0, args.length());
   return isolate->StackOverflow();
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowSymbolAsyncIteratorInvalid) {
+RUNTIME_FUNCTION(ThrowSymbolAsyncIteratorInvalid) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   THROW_NEW_ERROR_RETURN_FAILURE(
       isolate, NewTypeError(MessageTemplate::kSymbolAsyncIteratorInvalid));
 }
 
-RUNTIME_FUNCTION(Runtime_TerminateExecution) {
+RUNTIME_FUNCTION(TerminateExecution) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   return isolate->TerminateExecution();
@@ -123,7 +123,7 @@ Tagged<Object> ThrowError(Isolate* isolate, RuntimeArguments args,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_ThrowRangeError) {
+RUNTIME_FUNCTION(ThrowRangeError) {
   if (v8_flags.correctness_fuzzer_suppressions) {
     DCHECK_LE(1, args.length());
     int message_id_smi = args.smi_value_at(0);
@@ -143,11 +143,11 @@ RUNTIME_FUNCTION(Runtime_ThrowRangeError) {
   return ThrowError(isolate, args, &Isolate::range_error_function);
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowTypeError) {
+RUNTIME_FUNCTION(ThrowTypeError) {
   return ThrowError(isolate, args, &Isolate::type_error_function);
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowTypeErrorIfStrict) {
+RUNTIME_FUNCTION(ThrowTypeErrorIfStrict) {
   if (GetShouldThrow(isolate, Nothing<ShouldThrow>()) ==
       ShouldThrow::kDontThrow) {
     return ReadOnlyRoots(isolate).undefined_value();
@@ -174,7 +174,7 @@ const char* ElementsKindToType(ElementsKind fixed_elements_kind) {
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_ThrowInvalidTypedArrayAlignment) {
+RUNTIME_FUNCTION(ThrowInvalidTypedArrayAlignment) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Map> map = args.at<Map>(0);
@@ -196,20 +196,20 @@ RUNTIME_FUNCTION(Runtime_ThrowInvalidTypedArrayAlignment) {
                              problem_string, type, element_size));
 }
 
-RUNTIME_FUNCTION(Runtime_UnwindAndFindExceptionHandler) {
+RUNTIME_FUNCTION(UnwindAndFindExceptionHandler) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
   return isolate->UnwindAndFindHandler();
 }
 
-RUNTIME_FUNCTION(Runtime_PropagateException) {
+RUNTIME_FUNCTION(PropagateException) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
   DCHECK(isolate->has_exception());
   return ReadOnlyRoots(isolate).exception();
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowReferenceError) {
+RUNTIME_FUNCTION(ThrowReferenceError) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<Object> name = args.at(0);
@@ -217,7 +217,7 @@ RUNTIME_FUNCTION(Runtime_ThrowReferenceError) {
       isolate, NewReferenceError(MessageTemplate::kNotDefined, name));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowAccessedUninitializedVariable) {
+RUNTIME_FUNCTION(ThrowAccessedUninitializedVariable) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<Object> name = args.at(0);
@@ -226,7 +226,7 @@ RUNTIME_FUNCTION(Runtime_ThrowAccessedUninitializedVariable) {
       NewReferenceError(MessageTemplate::kAccessedUninitializedVariable, name));
 }
 
-RUNTIME_FUNCTION(Runtime_NewError) {
+RUNTIME_FUNCTION(NewError) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   int template_index = args.smi_value_at(0);
@@ -235,11 +235,11 @@ RUNTIME_FUNCTION(Runtime_NewError) {
   return *isolate->factory()->NewError(message_template, arg0);
 }
 
-RUNTIME_FUNCTION(Runtime_NewTypeError) {
+RUNTIME_FUNCTION(NewTypeError) {
   return NewError(isolate, args, &Isolate::type_error_function);
 }
 
-RUNTIME_FUNCTION(Runtime_NewReferenceError) {
+RUNTIME_FUNCTION(NewReferenceError) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   int template_index = args.smi_value_at(0);
@@ -248,12 +248,12 @@ RUNTIME_FUNCTION(Runtime_NewReferenceError) {
   return *isolate->factory()->NewReferenceError(message_template, arg0);
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowInvalidStringLength) {
+RUNTIME_FUNCTION(ThrowInvalidStringLength) {
   HandleScope scope(isolate);
   THROW_NEW_ERROR_RETURN_FAILURE(isolate, NewInvalidStringLengthError());
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowIteratorResultNotAnObject) {
+RUNTIME_FUNCTION(ThrowIteratorResultNotAnObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<Object> value = args.at(0);
@@ -262,21 +262,21 @@ RUNTIME_FUNCTION(Runtime_ThrowIteratorResultNotAnObject) {
       NewTypeError(MessageTemplate::kIteratorResultNotAnObject, value));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowThrowMethodMissing) {
+RUNTIME_FUNCTION(ThrowThrowMethodMissing) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   THROW_NEW_ERROR_RETURN_FAILURE(
       isolate, NewTypeError(MessageTemplate::kThrowMethodMissing));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowSymbolIteratorInvalid) {
+RUNTIME_FUNCTION(ThrowSymbolIteratorInvalid) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   THROW_NEW_ERROR_RETURN_FAILURE(
       isolate, NewTypeError(MessageTemplate::kSymbolIteratorInvalid));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowNoAccess) {
+RUNTIME_FUNCTION(ThrowNoAccess) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
 
@@ -289,7 +289,7 @@ RUNTIME_FUNCTION(Runtime_ThrowNoAccess) {
                                  NewTypeError(MessageTemplate::kNoAccess));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowNotConstructor) {
+RUNTIME_FUNCTION(ThrowNotConstructor) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<Object> object = args.at(0);
@@ -297,7 +297,7 @@ RUNTIME_FUNCTION(Runtime_ThrowNotConstructor) {
       isolate, NewTypeError(MessageTemplate::kNotConstructor, object));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowApplyNonFunction) {
+RUNTIME_FUNCTION(ThrowApplyNonFunction) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<Object> object = args.at(0);
@@ -320,7 +320,7 @@ RUNTIME_FUNCTION(Runtime_ThrowApplyNonFunction) {
       isolate, NewTypeError(MessageTemplate::kApplyNonFunction, object, msg));
 }
 
-RUNTIME_FUNCTION(Runtime_StackGuard) {
+RUNTIME_FUNCTION(StackGuard) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
   TRACE_EVENT0("v8.execute", "V8.StackGuard");
@@ -335,7 +335,7 @@ RUNTIME_FUNCTION(Runtime_StackGuard) {
       StackGuard::InterruptLevel::kAnyEffect);
 }
 
-RUNTIME_FUNCTION(Runtime_HandleNoHeapWritesInterrupts) {
+RUNTIME_FUNCTION(HandleNoHeapWritesInterrupts) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
   TRACE_EVENT0("v8.execute", "V8.StackGuard");
@@ -350,7 +350,7 @@ RUNTIME_FUNCTION(Runtime_HandleNoHeapWritesInterrupts) {
       StackGuard::InterruptLevel::kNoHeapWrites);
 }
 
-RUNTIME_FUNCTION(Runtime_StackGuardWithGap) {
+RUNTIME_FUNCTION(StackGuardWithGap) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(args.length(), 1);
   uint32_t gap = args.positive_smi_value_at(0);
@@ -410,33 +410,33 @@ Tagged<Object> BytecodeBudgetInterrupt(Isolate* isolate, RuntimeArguments& args,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterruptWithStackCheck_Ignition) {
+RUNTIME_FUNCTION(BytecodeBudgetInterruptWithStackCheck_Ignition) {
   return BytecodeBudgetInterruptWithStackCheck(isolate, args,
                                                CodeKind::INTERPRETED_FUNCTION);
 }
 
-RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterrupt_Ignition) {
+RUNTIME_FUNCTION(BytecodeBudgetInterrupt_Ignition) {
   return BytecodeBudgetInterrupt(isolate, args, CodeKind::INTERPRETED_FUNCTION);
 }
 
-RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterruptWithStackCheck_Sparkplug) {
+RUNTIME_FUNCTION(BytecodeBudgetInterruptWithStackCheck_Sparkplug) {
   return BytecodeBudgetInterruptWithStackCheck(isolate, args,
                                                CodeKind::BASELINE);
 }
 
-RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterrupt_Sparkplug) {
+RUNTIME_FUNCTION(BytecodeBudgetInterrupt_Sparkplug) {
   return BytecodeBudgetInterrupt(isolate, args, CodeKind::BASELINE);
 }
 
-RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterrupt_Maglev) {
+RUNTIME_FUNCTION(BytecodeBudgetInterrupt_Maglev) {
   return BytecodeBudgetInterrupt(isolate, args, CodeKind::MAGLEV);
 }
 
-RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterruptWithStackCheck_Maglev) {
+RUNTIME_FUNCTION(BytecodeBudgetInterruptWithStackCheck_Maglev) {
   return BytecodeBudgetInterruptWithStackCheck(isolate, args, CodeKind::MAGLEV);
 }
 
-RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {
+RUNTIME_FUNCTION(AllocateInYoungGeneration) {
   HandleScope scope(isolate);
   DCHECK(isolate->IsOnCentralStack());
   DCHECK_EQ(2, args.length());
@@ -462,7 +462,7 @@ RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {
                                               AllocationOrigin::kGeneratedCode);
 }
 
-RUNTIME_FUNCTION(Runtime_AllocateInOldGeneration) {
+RUNTIME_FUNCTION(AllocateInOldGeneration) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   // TODO(v8:13070): Align allocations in the builtins that call this.
@@ -482,7 +482,7 @@ RUNTIME_FUNCTION(Runtime_AllocateInOldGeneration) {
       size, alignment, AllocationType::kOld, AllocationOrigin::kGeneratedCode);
 }
 
-RUNTIME_FUNCTION(Runtime_AllocateByteArray) {
+RUNTIME_FUNCTION(AllocateByteArray) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   int length = args.smi_value_at(0);
@@ -490,14 +490,14 @@ RUNTIME_FUNCTION(Runtime_AllocateByteArray) {
   return *isolate->factory()->NewByteArray(length);
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowIteratorError) {
+RUNTIME_FUNCTION(ThrowIteratorError) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> object = args.at(0);
   return isolate->Throw(*ErrorUtils::NewIteratorError(isolate, object));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowSpreadArgError) {
+RUNTIME_FUNCTION(ThrowSpreadArgError) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   int message_id_smi = args.smi_value_at(0);
@@ -506,7 +506,7 @@ RUNTIME_FUNCTION(Runtime_ThrowSpreadArgError) {
   return ErrorUtils::ThrowSpreadArgError(isolate, message_id, object);
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowCalledNonCallable) {
+RUNTIME_FUNCTION(ThrowCalledNonCallable) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> object = args.at(0);
@@ -514,7 +514,7 @@ RUNTIME_FUNCTION(Runtime_ThrowCalledNonCallable) {
       *ErrorUtils::NewCalledNonCallableError(isolate, object));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowConstructedNonConstructable) {
+RUNTIME_FUNCTION(ThrowConstructedNonConstructable) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> object = args.at(0);
@@ -522,7 +522,7 @@ RUNTIME_FUNCTION(Runtime_ThrowConstructedNonConstructable) {
       *ErrorUtils::NewConstructedNonConstructable(isolate, object));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowPatternAssignmentNonCoercible) {
+RUNTIME_FUNCTION(ThrowPatternAssignmentNonCoercible) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> object = args.at(0);
@@ -530,7 +530,7 @@ RUNTIME_FUNCTION(Runtime_ThrowPatternAssignmentNonCoercible) {
                                                   MaybeDirectHandle<Object>());
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowConstructorReturnedNonObject) {
+RUNTIME_FUNCTION(ThrowConstructorReturnedNonObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
 
@@ -540,7 +540,7 @@ RUNTIME_FUNCTION(Runtime_ThrowConstructorReturnedNonObject) {
 }
 
 // ES6 section 7.3.17 CreateListFromArrayLike (obj)
-RUNTIME_FUNCTION(Runtime_CreateListFromArrayLike) {
+RUNTIME_FUNCTION(CreateListFromArrayLike) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> object = args.at(0);
@@ -548,7 +548,7 @@ RUNTIME_FUNCTION(Runtime_CreateListFromArrayLike) {
                                         isolate, object, ElementTypes::kAll));
 }
 
-RUNTIME_FUNCTION(Runtime_IncrementUseCounter) {
+RUNTIME_FUNCTION(IncrementUseCounter) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   int counter = args.smi_value_at(0);
@@ -556,7 +556,7 @@ RUNTIME_FUNCTION(Runtime_IncrementUseCounter) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_GetAndResetTurboProfilingData) {
+RUNTIME_FUNCTION(GetAndResetTurboProfilingData) {
   HandleScope scope(isolate);
   DCHECK_LE(args.length(), 2);
   if (!BasicBlockProfiler::Get()->HasData(isolate)) {
@@ -577,7 +577,7 @@ RUNTIME_FUNCTION(Runtime_GetAndResetTurboProfilingData) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_GetAndResetRuntimeCallStats) {
+RUNTIME_FUNCTION(GetAndResetRuntimeCallStats) {
   HandleScope scope(isolate);
   DCHECK_LE(args.length(), 2);
 #ifdef V8_RUNTIME_CALL_STATS
@@ -642,7 +642,7 @@ RUNTIME_FUNCTION(Runtime_GetAndResetRuntimeCallStats) {
 #endif  // V8_RUNTIME_CALL_STATS
 }
 
-RUNTIME_FUNCTION(Runtime_OrdinaryHasInstance) {
+RUNTIME_FUNCTION(OrdinaryHasInstance) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSAny> callable = args.at<JSAny>(0);
@@ -651,14 +651,14 @@ RUNTIME_FUNCTION(Runtime_OrdinaryHasInstance) {
       isolate, Object::OrdinaryHasInstance(isolate, callable, object));
 }
 
-RUNTIME_FUNCTION(Runtime_Typeof) {
+RUNTIME_FUNCTION(Typeof) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> object = args.at(0);
   return *Object::TypeOf(isolate, object);
 }
 
-RUNTIME_FUNCTION(Runtime_AllowDynamicFunction) {
+RUNTIME_FUNCTION(AllowDynamicFunction) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> target = args.at<JSFunction>(0);
@@ -667,7 +667,7 @@ RUNTIME_FUNCTION(Runtime_AllowDynamicFunction) {
       Builtins::AllowDynamicFunction(isolate, target, global_proxy));
 }
 
-RUNTIME_FUNCTION(Runtime_CreateAsyncFromSyncIterator) {
+RUNTIME_FUNCTION(CreateAsyncFromSyncIterator) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -687,7 +687,7 @@ RUNTIME_FUNCTION(Runtime_CreateAsyncFromSyncIterator) {
   return *isolate->factory()->NewJSAsyncFromSyncIterator(sync_iterator, next);
 }
 
-RUNTIME_FUNCTION(Runtime_GetTemplateObject) {
+RUNTIME_FUNCTION(GetTemplateObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<TemplateObjectDescription> description =
@@ -701,7 +701,7 @@ RUNTIME_FUNCTION(Runtime_GetTemplateObject) {
       isolate, native_context, description, shared_info, slot_id);
 }
 
-RUNTIME_FUNCTION(Runtime_ReportMessageFromMicrotask) {
+RUNTIME_FUNCTION(ReportMessageFromMicrotask) {
   // Helper to report messages and continue JS execution. This is intended to
   // behave similarly to reporting exceptions which reach the top-level, but
   // allow the JS code to continue.
@@ -720,7 +720,7 @@ RUNTIME_FUNCTION(Runtime_ReportMessageFromMicrotask) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_GetInitializerFunction) {
+RUNTIME_FUNCTION(GetInitializerFunction) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -731,7 +731,7 @@ RUNTIME_FUNCTION(Runtime_GetInitializerFunction) {
   return *initializer;
 }
 
-RUNTIME_FUNCTION(Runtime_DoubleToStringWithRadix) {
+RUNTIME_FUNCTION(DoubleToStringWithRadix) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   double number = args.number_value_at(0);
@@ -746,7 +746,7 @@ RUNTIME_FUNCTION(Runtime_DoubleToStringWithRadix) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_SharedValueBarrierSlow) {
+RUNTIME_FUNCTION(SharedValueBarrierSlow) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<HeapObject> value = args.at<HeapObject>(0);
@@ -756,7 +756,7 @@ RUNTIME_FUNCTION(Runtime_SharedValueBarrierSlow) {
   return *shared_value;
 }
 
-RUNTIME_FUNCTION(Runtime_InvalidateDependentCodeForScriptContextSlot) {
+RUNTIME_FUNCTION(InvalidateDependentCodeForScriptContextSlot) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   auto const_tracking_let_cell =
