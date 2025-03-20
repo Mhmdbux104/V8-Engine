@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "316430ee_ec334cc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-03-20T12:53:23Z",
+      "side": 1,
+      "message": "Thanks for your first contribution to V8!\nLGTM",
+      "revId": "e14588e5252ac9fcbe656931195e719a7f0914ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
