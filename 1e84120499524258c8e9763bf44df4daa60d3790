@@ -80,6 +80,30 @@
       },
       "revId": "1e84120499524258c8e9763bf44df4daa60d3790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa6e17e_4c6d4782",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8659,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-20T15:38:36Z",
+      "side": 1,
+      "message": "Ack, returning `MaybeHandle` is probably the right thing to do, but that would require many more changes. I left a TODO for now and will spend 15 minutes to try to fix this.",
+      "parentUuid": "61f3eddb_19210ac1",
+      "range": {
+        "startLine": 8658,
+        "startChar": 0,
+        "endLine": 8659,
+        "endChar": 46
+      },
+      "revId": "1e84120499524258c8e9763bf44df4daa60d3790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
