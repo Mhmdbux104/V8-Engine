@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea1f68a_b4e58b03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-03-20T11:06:58Z",
+      "side": 1,
+      "message": "The patch has been updated as PR 6349925 in the mainline fixed almost all issues the patch intended to address. Please take a look at one remaining case.",
+      "revId": "c4c3a5a2e426975ad4c8c38b08236b70c7ffe3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
