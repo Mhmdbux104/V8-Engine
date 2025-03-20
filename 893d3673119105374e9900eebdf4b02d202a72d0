@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac907edf_08bae2b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-20T13:39:36Z",
+      "side": 1,
+      "message": "Michael, PTAL if this makes indeed sense.  \nOmer, thanks for already having seen this and commented offline.",
+      "revId": "893d3673119105374e9900eebdf4b02d202a72d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
