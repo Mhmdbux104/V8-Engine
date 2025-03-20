@@ -725,6 +725,9 @@ inline void MaglevAssembler::CallBuiltin(Builtin builtin) {
   // registers and therefore doesn't require special spill handling.
   DCHECK(allow_call() || builtin == Builtin::kDoubleToI);
 
+  DCHECK_IMPLIES(!allow_allocate(), builtin == Builtin::kDoubleToI ||
+                                        !BuiltinCanAllocate(builtin));
+
   // Temporaries have to be reset before calling CallBuiltin, in case it uses
   // temporaries that alias register parameters.
   TemporaryRegisterScope reset_temps(this);

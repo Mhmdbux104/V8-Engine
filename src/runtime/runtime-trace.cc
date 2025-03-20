@@ -105,7 +105,7 @@ void PrintRegisters(UnoptimizedJSFrame* frame, std::ostream& os, bool is_input,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_TraceUnoptimizedBytecodeEntry) {
+RUNTIME_FUNCTION(TraceUnoptimizedBytecodeEntry) {
   if (!v8_flags.trace_ignition && !v8_flags.trace_baseline_exec) {
     return ReadOnlyRoots(isolate).undefined_value();
   }
@@ -155,7 +155,7 @@ RUNTIME_FUNCTION(Runtime_TraceUnoptimizedBytecodeEntry) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_TraceUnoptimizedBytecodeExit) {
+RUNTIME_FUNCTION(TraceUnoptimizedBytecodeExit) {
   if (!v8_flags.trace_ignition && !v8_flags.trace_baseline_exec) {
     return ReadOnlyRoots(isolate).undefined_value();
   }
@@ -199,7 +199,7 @@ RUNTIME_FUNCTION(Runtime_TraceUnoptimizedBytecodeExit) {
 
 #ifdef V8_TRACE_FEEDBACK_UPDATES
 
-RUNTIME_FUNCTION(Runtime_TraceUpdateFeedback) {
+RUNTIME_FUNCTION(TraceUpdateFeedback) {
   if (!v8_flags.trace_feedback_updates) {
     return ReadOnlyRoots(isolate).undefined_value();
   }
