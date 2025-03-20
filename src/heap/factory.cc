@@ -4513,6 +4513,7 @@ Handle<JSPromise> Factory::NewJSPromise() {
   Handle<JSPromise> promise = NewJSPromiseWithoutHook();
   isolate()->RunAllPromiseHooks(PromiseHookType::kInit, promise,
                                 undefined_value());
+  if (isolate()->has_exception()) return {};
   return promise;
 }
 
