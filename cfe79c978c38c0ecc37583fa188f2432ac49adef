@@ -68,6 +68,24 @@
       "parentUuid": "39fac7d8_31cb2540",
       "revId": "cfe79c978c38c0ecc37583fa188f2432ac49adef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a869ec0_8a6d4de0",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-20T15:36:55Z",
+      "side": 1,
+      "message": "Ack, I removed this, and will look into defining `OpenHandle` to translate `Value` to `JSAny`.",
+      "parentUuid": "3dd3f4e0_d40c67f8",
+      "revId": "cfe79c978c38c0ecc37583fa188f2432ac49adef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
