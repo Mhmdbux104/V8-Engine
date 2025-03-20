@@ -237,6 +237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "578ecea1_93c4da1f",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-20T11:35:31Z",
+      "side": 1,
+      "message": "Your understanding of the operation is correct. I have only skimmed over wasm revec, but I\u0027m not sure that it would be applicable to arm64. I\u0027d be happy for information otherwise, but it doesn\u0027t look like a transform for Neon or SVE. However, if AVX2 supports these types of loads, then we could share some code. I actually want to separate out the load pairing code and expand it to cover scalar types as well. Then, both this reducer and wasm-revec could consume LoadPair operations. There\u0027s probably no reason why this couldn\u0027t be done for stores too, just have to be more careful there with OOB checks.",
+      "parentUuid": "f2fb2f04_15d596e6",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 49
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc1efa85_6c0e1e2c",
         "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
         "patchSetId": 1
@@ -248,6 +272,30 @@
       "writtenOn": "2025-03-18T15:07:31Z",
       "side": 1,
       "message": "Why are the loads called `shuffle_*` here?",
+      "range": {
+        "startLine": 305,
+        "startChar": 48,
+        "endLine": 306,
+        "endChar": 75
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd5049f_8ec555d7",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-20T11:35:31Z",
+      "side": 1,
+      "message": "Just because they\u0027re the shuffle operands. I\u0027ve renamed them and added a DCHECK.",
+      "parentUuid": "cc1efa85_6c0e1e2c",
       "range": {
         "startLine": 305,
         "startChar": 48,
@@ -821,6 +869,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5b3f48_1e0897c8",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3485,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-20T11:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe279901_eaac5591",
+      "range": {
+        "startLine": 3485,
+        "startChar": 34,
+        "endLine": 3485,
+        "endChar": 45
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c29886f8_6a1e32ae",
@@ -834,6 +906,30 @@
       "writtenOn": "2025-03-18T15:07:31Z",
       "side": 1,
       "message": "What\u0027s the reason here? Is it in general not possible for high shuffles or is this because of the used `shuffle_bytes`?",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 243,
+        "endChar": 42
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcfe0618_dc58774e",
+        "filename": "test/unittests/compiler/turboshaft/wasm-simd-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-20T11:35:31Z",
+      "side": 1,
+      "message": "These tests shouldn\u0027t be in this CL... They already exist in wasm-shuffle-reducer-unittest. I\u0027ve just made a mess when rebasing.",
+      "parentUuid": "c29886f8_6a1e32ae",
       "range": {
         "startLine": 243,
         "startChar": 4,
