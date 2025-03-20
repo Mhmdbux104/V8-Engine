@@ -5041,8 +5041,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceMapPrototypeGet(node);
     case Builtin::kMapPrototypeHas:
       return ReduceMapPrototypeHas(node);
-    case Builtin::kSetPrototypeHas:
-      return ReduceSetPrototypeHas(node);
+    //case Builtin::kSetPrototypeHas:
+    //  return ReduceSetPrototypeHas(node);
     case Builtin::kRegExpPrototypeTest:
       return ReduceRegExpPrototypeTest(node);
     case Builtin::kReturnReceiver:
