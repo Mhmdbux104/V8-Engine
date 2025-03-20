@@ -16,6 +16,91 @@
       "message": "PTAL!",
       "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced3f949_d6d9775d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-20T13:26:12Z",
+      "side": 1,
+      "message": "lgtm with a comment and some nits which you can resolve as you see fit.",
+      "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6592dc02_7a64e1b2",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-20T13:26:12Z",
+      "side": 1,
+      "message": "nit: how about we merge these two with an optional argument?",
+      "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a13be1_114b3257",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-20T13:26:12Z",
+      "side": 1,
+      "message": "update comment",
+      "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c436602_101b582b",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-20T13:26:12Z",
+      "side": 1,
+      "message": "nit: actually we can remove this. it\u0027s already checked in is_resumable_loop.",
+      "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22c531b_3e17b8bc",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-20T13:26:12Z",
+      "side": 1,
+      "message": "nit: how about we treat ourselves to a type enum here 😊",
+      "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
