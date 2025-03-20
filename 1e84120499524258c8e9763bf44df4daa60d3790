@@ -104,6 +104,30 @@
       },
       "revId": "1e84120499524258c8e9763bf44df4daa60d3790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeffe36c_3f7bb801",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8659,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-20T16:36:41Z",
+      "side": 1,
+      "message": "Turns out that there are indeed code paths that cannot easily handle exceptions here. So I\u0027ll leave the TODO for now, it looks like exceptions from promise hooks were not a problem anywhere in the last years.",
+      "parentUuid": "faa6e17e_4c6d4782",
+      "range": {
+        "startLine": 8658,
+        "startChar": 0,
+        "endLine": 8659,
+        "endChar": 46
+      },
+      "revId": "1e84120499524258c8e9763bf44df4daa60d3790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
