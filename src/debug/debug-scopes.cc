@@ -52,7 +52,7 @@ DirectHandle<Object> ScopeIterator::GetFunctionDebugName() const {
     Tagged<ScopeInfo> closure_info = context_->closure_context()->scope_info();
     DirectHandle<String> debug_name(closure_info->FunctionDebugName(),
                                     isolate_);
-    if (debug_name->length() > 0) return debug_name;
+    if (debug_name->UncheckedLength() > 0) return debug_name;
   }
   return isolate_->factory()->undefined_value();
 }

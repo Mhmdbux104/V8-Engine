@@ -1344,7 +1344,7 @@ std::optional<double> TryStringToDouble(LocalIsolate* isolate,
                                         DirectHandle<String> object,
                                         uint32_t max_length_for_conversion) {
   DisallowGarbageCollection no_gc;
-  uint32_t length = object->length();
+  uint32_t length = object->UncheckedLength();
   if (length > max_length_for_conversion) {
     return std::nullopt;
   }
@@ -1360,7 +1360,7 @@ std::optional<double> TryStringToInt(LocalIsolate* isolate,
                                      DirectHandle<String> object, int radix) {
   DisallowGarbageCollection no_gc;
   const uint32_t kMaxLengthForConversion = 20;
-  uint32_t length = object->length();
+  uint32_t length = object->UncheckedLength();
   if (length > kMaxLengthForConversion) {
     return std::nullopt;
   }
@@ -1391,7 +1391,7 @@ bool IsSpecialIndex(Tagged<String> string,
                     SharedStringAccessGuardIfNeeded& access_guard) {
   // Max length of canonical double: -X.XXXXXXXXXXXXXXXXX-eXXX
   const uint32_t kBufferSize = 24;
-  const uint32_t length = string->length();
+  const uint32_t length = string->UncheckedLength();
   if (length == 0 || length > kBufferSize) return false;
   uint16_t buffer[kBufferSize];
   String::WriteToFlat(string, buffer, 0, length, access_guard);

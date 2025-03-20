@@ -301,7 +301,7 @@ void Accessors::StringLengthGetter(
     value = Cast<JSPrimitiveWrapper>(*Utils::OpenDirectHandle(*info.Holder()))
                 ->value();
   }
-  Tagged<Object> result = Smi::FromInt(Cast<String>(value)->length());
+  Tagged<Object> result = Smi::FromInt(Cast<String>(value)->UncheckedLength());
   info.GetReturnValue().Set(
       Utils::ToLocal(DirectHandle<Object>(result, isolate)));
 }

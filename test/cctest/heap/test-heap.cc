@@ -317,7 +317,7 @@ TEST(HeapObjects) {
 
   DirectHandle<String> s = factory->NewStringFromStaticChars("fisk hest ");
   CHECK(IsString(*s));
-  CHECK_EQ(10, s->length());
+  CHECK_EQ(10, s->UncheckedLength());
 
   DirectHandle<String> object_string = Cast<String>(factory->Object_string());
   DirectHandle<JSGlobalObject> global(
@@ -423,8 +423,9 @@ static void VerifyStringAllocation(Isolate* isolate, const char* string) {
   DirectHandle<String> s = isolate->factory()
                                ->NewStringFromUtf8(base::CStrVector(string))
                                .ToHandleChecked();
-  CHECK_EQ(strlen(string), s->length());
-  for (uint32_t index = 0; index < s->length(); index++) {
+  uint32_t length = s->UncheckedLength();
+  CHECK_EQ(strlen(string), length);
+  for (uint32_t index = 0; index < length; index++) {
     CHECK_EQ(static_cast<uint16_t>(string[index]), s->Get(index));
   }
 }
@@ -448,7 +449,7 @@ TEST(LocalHandles) {
   v8::HandleScope scope(CcTest::isolate());
   const char* name = "Kasper the spunky";
   DirectHandle<String> string = factory->NewStringFromAsciiChecked(name);
-  CHECK_EQ(strlen(name), string->length());
+  CHECK_EQ(strlen(name), string->UncheckedLength());
 }
 
 TEST(GlobalHandles) {
@@ -1004,21 +1005,21 @@ TEST(StringAllocation) {
     }
     DirectHandle<String> non_one_byte_sym = factory->InternalizeUtf8String(
         base::Vector<const char>(non_one_byte, 3 * length));
-    CHECK_EQ(length, non_one_byte_sym->length());
+    CHECK_EQ(length, non_one_byte_sym->UncheckedLength());
     DirectHandle<String> one_byte_sym =
         factory->InternalizeString(base::OneByteVector(one_byte, length));
-    CHECK_EQ(length, one_byte_sym->length());
+    CHECK_EQ(length, one_byte_sym->UncheckedLength());
     CHECK(one_byte_sym->HasHashCode());
     DirectHandle<String> non_one_byte_str =
         factory
             ->NewStringFromUtf8(
                 base::Vector<const char>(non_one_byte, 3 * length))
             .ToHandleChecked();
-    CHECK_EQ(length, non_one_byte_str->length());
+    CHECK_EQ(length, non_one_byte_str->UncheckedLength());
     DirectHandle<String> one_byte_str =
         factory->NewStringFromUtf8(base::Vector<const char>(one_byte, length))
             .ToHandleChecked();
-    CHECK_EQ(length, one_byte_str->length());
+    CHECK_EQ(length, one_byte_str->UncheckedLength());
     DeleteArray(non_one_byte);
     DeleteArray(one_byte);
   }

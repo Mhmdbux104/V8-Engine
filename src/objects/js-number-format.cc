@@ -1489,7 +1489,8 @@ icu::number::FormattedNumber FormatDecimalString(
   string = String::Flatten(isolate, string);
   DisallowGarbageCollection no_gc;
   const String::FlatContent& flat = string->GetFlatContent(no_gc);
-  int32_t length = static_cast<int32_t>(string->length());
+  static_assert(String::kMaxLength <= std::numeric_limits<int32_t>::max());
+  int32_t length = base::checked_cast<int32_t>(string->UncheckedLength());
   if (flat.IsOneByte()) {
     const char* char_buffer =
         reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
@@ -1532,7 +1533,9 @@ Maybe<icu::number::FormattedNumber> IcuFormatNumber(
     big_int_string = String::Flatten(isolate, big_int_string);
     DisallowGarbageCollection no_gc;
     const String::FlatContent& flat = big_int_string->GetFlatContent(no_gc);
-    int32_t length = static_cast<int32_t>(big_int_string->length());
+    static_assert(String::kMaxLength <= std::numeric_limits<int32_t>::max());
+    int32_t length =
+        base::checked_cast<int32_t>(big_int_string->UncheckedLength());
     DCHECK(flat.IsOneByte());
     const char* char_buffer =
         reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
@@ -1545,7 +1548,8 @@ Maybe<icu::number::FormattedNumber> IcuFormatNumber(
           String::Flatten(isolate, Cast<String>(numeric_obj));
       DisallowGarbageCollection no_gc;
       const String::FlatContent& flat = string->GetFlatContent(no_gc);
-      int32_t length = static_cast<int32_t>(string->length());
+      static_assert(String::kMaxLength <= std::numeric_limits<int32_t>::max());
+      int32_t length = base::checked_cast<int32_t>(string->UncheckedLength());
       if (flat.IsOneByte()) {
         const char* char_buffer =
             reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
@@ -1667,7 +1671,7 @@ Handle<String> TrimWhiteSpaceOrLineTerminator(Isolate* isolate,
     }
   }
   if (whitespace_offsets.first == 0 &&
-      string->length() == whitespace_offsets.second) {
+      string->UncheckedLength() == whitespace_offsets.second) {
     return string;
   }
   return isolate->factory()->NewSubString(string, whitespace_offsets.first,
@@ -1718,13 +1722,13 @@ Maybe<IntlMathematicalValue> IntlMathematicalValue::From(Isolate* isolate,
   Handle<String> string = Cast<String>(prim_value);
 
   string = TrimWhiteSpaceOrLineTerminator(isolate, string);
-  if (string->length() == 0) {
+  if (string->UncheckedLength() == 0) {
     result.value_ = handle(Smi::zero(), isolate);
     result.approx_ = 0;
     return Just(result);
   }
   // We may have a NonDecimalIntegerLiteral:
-  if (2 < string->length() && string->Get(0) == '0') {
+  if (string->UncheckedLength() > 2 && string->Get(0) == '0') {
     uint16_t ch = string->Get(1);
     if (ch == 'b' || ch == 'B' || ch == 'o' || ch == 'O' || ch == 'x' ||
         ch == 'X') {
@@ -1782,7 +1786,8 @@ Maybe<icu::Formattable> IntlMathematicalValue::ToFormattable(
   {
     DisallowGarbageCollection no_gc;
     const String::FlatContent& flat = string->GetFlatContent(no_gc);
-    int32_t length = static_cast<int32_t>(string->length());
+    static_assert(String::kMaxLength <= std::numeric_limits<int32_t>::max());
+    int32_t length = base::checked_cast<int32_t>(string->UncheckedLength());
     if (flat.IsOneByte()) {
       icu::Formattable result(
           {reinterpret_cast<const char*>(flat.ToOneByteVector().begin()),

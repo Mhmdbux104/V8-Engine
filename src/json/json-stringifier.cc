@@ -153,7 +153,7 @@ class JsonStringifier {
 
   void AppendStringByCopy(Tagged<String> string, size_t length,
                           const DisallowGarbageCollection& no_gc) {
-    DCHECK_EQ(length, string->length());
+    DCHECK_EQ(static_cast<uint32_t>(length), string->length());
     DCHECK(encoding_ == String::TWO_BYTE_ENCODING ||
            (string->IsFlat() &&
             String::IsOneByteRepresentationUnderneath(string)));
@@ -193,7 +193,7 @@ class JsonStringifier {
           (string->IsFlat() &&
            String::IsOneByteRepresentationUnderneath(string));
       if (representation_ok) {
-        size_t length = string->length();
+        size_t length = string->length().Bounded(0, String::kMaxLength + 1);
         while (!CurrentPartCanFit(length + 1)) {
           Extend();
           if (V8_UNLIKELY(overflowed_)) return;
@@ -678,8 +678,9 @@ bool JsonStringifier::InitializeGap(Handle<Object> gap) {
 
   if (IsString(*gap)) {
     auto gap_string = Cast<String>(gap);
-    if (gap_string->length() > 0) {
-      uint32_t gap_length = std::min(gap_string->length(), 10u);
+    uint32_t gap_string_length = gap_string->UncheckedLength();
+    if (gap_string_length > 0) {
+      uint32_t gap_length = std::min(gap_string_length, 10u);
       gap_ = NewArray<base::uc16>(gap_length + 1);
       String::WriteToFlat(*gap_string, gap_, 0, gap_length);
       for (uint32_t i = 0; i < gap_length; i++) {
@@ -845,7 +846,7 @@ class CircularStructureMessageBuilder {
 
     CHECK(IsString(*key));
     DirectHandle<String> key_as_string = Cast<String>(key);
-    if (key_as_string->length() == 0) {
+    if (key_as_string->UncheckedLength() == 0) {
       builder_.AppendCStringLiteral("<anonymous>");
     } else {
       builder_.AppendCStringLiteral("property '");
@@ -1633,7 +1634,7 @@ bool JsonStringifier::TrySerializeSimplePropertyKey(
   if (!key_cache_.Contains(key)) {
     return false;
   }
-  size_t length = key->length();
+  size_t length = key->UncheckedLength();
   size_t copy_length = length;
   if constexpr (sizeof(DestChar) == 1) {
     // CopyChars has fast paths for small integer lengths, and is generally a
@@ -2205,7 +2206,7 @@ FastJsonStringifierResult FastJsonStringifier<Char>::SerializeObjectKey(
     } else {
       chars = string->GetChars();
     }
-    const uint32_t length = string->length();
+    const uint32_t length = string->UncheckedLength();
     Separator(comma);
     AppendCharacter('"');
     AppendStringChecked(chars, length, no_gc);
@@ -2235,7 +2236,7 @@ FastJsonStringifierResult FastJsonStringifier<Char>::SerializeString(
     } else {
       chars = string->GetChars();
     }
-    const uint32_t length = string->length();
+    const uint32_t length = string->UncheckedLength();
     AppendCharacter('"');
     AppendStringChecked(chars, length, no_gc);
     AppendCharacter('"');
@@ -2978,7 +2979,7 @@ FastJsonStringifierResult FastJsonStringifier<Char>::AppendStringChecked(
   DisallowGarbageCollection no_gc;
   DCHECK_EQ(string->map()->instance_type(), INTERNALIZED_ONE_BYTE_STRING_TYPE);
   return AppendStringChecked(Cast<SeqOneByteString>(string)->GetChars(no_gc),
-                             string->length(), no_gc);
+                             string->UncheckedLength(), no_gc);
 }
 
 template <typename Char>
