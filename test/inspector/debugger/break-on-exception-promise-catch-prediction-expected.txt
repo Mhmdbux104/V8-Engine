@@ -559,7 +559,7 @@ Running test: testCase
 console: awaiting promise
 Paused on uncaught promiseRejection
 gen (catch-prediction.js:84:4)
-exceptionInAsyncGenerator (catch-prediction.js:86:18)
+exceptionInAsyncGenerator (catch-prediction.js:86:23)
 -- await --
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
@@ -572,7 +572,7 @@ Uncaught message immediately revoked for reason: Handler added to rejected promi
 Uncaught exception: Uncaught Error: fail
 -- <empty> --
 gen (catch-prediction.js:84:10)
-exceptionInAsyncGenerator (catch-prediction.js:86:18)
+exceptionInAsyncGenerator (catch-prediction.js:86:23)
 -- await --
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
@@ -589,7 +589,7 @@ Running test: testCase
 console: awaiting promise
 Paused on caught promiseRejection
 gen (catch-prediction.js:84:4)
-exceptionInAsyncGenerator (catch-prediction.js:86:18)
+exceptionInAsyncGenerator (catch-prediction.js:86:23)
 -- await --
 awaitAndCreateInTry (catch-prediction.js:202:10)
 runWithResolution (catch-prediction.js:440:22)
@@ -610,7 +610,7 @@ Running test: testCase
 Paused on uncaught promiseRejection
 promiseReject (catch-prediction.js:14:17)
 gen (catch-prediction.js:91:10)
-rejectInGenerator (catch-prediction.js:93:18)
+rejectInGenerator (catch-prediction.js:93:23)
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -624,7 +624,7 @@ Uncaught exception: Uncaught Error: fail
 -- <empty> --
 promiseReject (catch-prediction.js:14:24)
 gen (catch-prediction.js:91:10)
-rejectInGenerator (catch-prediction.js:93:18)
+rejectInGenerator (catch-prediction.js:93:23)
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -640,7 +640,7 @@ Running test: testCase
 Paused on caught promiseRejection
 promiseReject (catch-prediction.js:14:17)
 gen (catch-prediction.js:91:10)
-rejectInGenerator (catch-prediction.js:93:18)
+rejectInGenerator (catch-prediction.js:93:23)
 awaitAndCreateInTry (catch-prediction.js:202:10)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -665,7 +665,7 @@ Paused on uncaught promiseRejection
 (anonymous) (catch-prediction.js:10:39)
 rejectAfterDelayInPromiseConstructor (catch-prediction.js:10:9)
 gen (catch-prediction.js:98:10)
-rejectAfterDelayInGenerator (catch-prediction.js:100:18)
+rejectAfterDelayInGenerator (catch-prediction.js:100:23)
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -680,7 +680,7 @@ Uncaught exception: Uncaught Error: fail
 (anonymous) (catch-prediction.js:10:39)
 rejectAfterDelayInPromiseConstructor (catch-prediction.js:10:9)
 gen (catch-prediction.js:98:10)
-rejectAfterDelayInGenerator (catch-prediction.js:100:18)
+rejectAfterDelayInGenerator (catch-prediction.js:100:23)
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -700,7 +700,7 @@ Paused on caught promiseRejection
 (anonymous) (catch-prediction.js:10:39)
 rejectAfterDelayInPromiseConstructor (catch-prediction.js:10:9)
 gen (catch-prediction.js:98:10)
-rejectAfterDelayInGenerator (catch-prediction.js:100:18)
+rejectAfterDelayInGenerator (catch-prediction.js:100:23)
 awaitAndCreateInTry (catch-prediction.js:202:10)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -719,7 +719,7 @@ Running test: testCase
 Paused on uncaught promiseRejection
 promiseReject (catch-prediction.js:14:17)
 gen (catch-prediction.js:105:10)
-rejectInAsyncGenerator (catch-prediction.js:107:18)
+rejectInAsyncGenerator (catch-prediction.js:107:23)
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -733,7 +733,7 @@ Uncaught exception: Uncaught Error: fail
 -- <empty> --
 promiseReject (catch-prediction.js:14:24)
 gen (catch-prediction.js:105:10)
-rejectInAsyncGenerator (catch-prediction.js:107:18)
+rejectInAsyncGenerator (catch-prediction.js:107:23)
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -749,7 +749,7 @@ Running test: testCase
 Paused on caught promiseRejection
 promiseReject (catch-prediction.js:14:17)
 gen (catch-prediction.js:105:10)
-rejectInAsyncGenerator (catch-prediction.js:107:18)
+rejectInAsyncGenerator (catch-prediction.js:107:23)
 awaitAndCreateInTry (catch-prediction.js:202:10)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -774,7 +774,7 @@ Paused on uncaught promiseRejection
 (anonymous) (catch-prediction.js:10:39)
 rejectAfterDelayInPromiseConstructor (catch-prediction.js:10:9)
 gen (catch-prediction.js:112:10)
-rejectAfterDelayInAsyncGenerator (catch-prediction.js:114:18)
+rejectAfterDelayInAsyncGenerator (catch-prediction.js:114:23)
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -789,7 +789,7 @@ Uncaught exception: Uncaught Error: fail
 (anonymous) (catch-prediction.js:10:39)
 rejectAfterDelayInPromiseConstructor (catch-prediction.js:10:9)
 gen (catch-prediction.js:112:10)
-rejectAfterDelayInAsyncGenerator (catch-prediction.js:114:18)
+rejectAfterDelayInAsyncGenerator (catch-prediction.js:114:23)
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -809,7 +809,7 @@ Paused on caught promiseRejection
 (anonymous) (catch-prediction.js:10:39)
 rejectAfterDelayInPromiseConstructor (catch-prediction.js:10:9)
 gen (catch-prediction.js:112:10)
-rejectAfterDelayInAsyncGenerator (catch-prediction.js:114:18)
+rejectAfterDelayInAsyncGenerator (catch-prediction.js:114:23)
 awaitAndCreateInTry (catch-prediction.js:202:10)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
@@ -918,7 +918,7 @@ Running test: testCase
 console: awaiting promise
 Paused on uncaught promiseRejection
 gen (catch-prediction.js:142:4)
-throwInAsyncGenerator (catch-prediction.js:144:18)
+throwInAsyncGenerator (catch-prediction.js:144:23)
 -- await --
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
@@ -931,7 +931,7 @@ Uncaught message immediately revoked for reason: Handler added to rejected promi
 Uncaught exception: Uncaught Error: fail
 -- <empty> --
 gen (catch-prediction.js:142:10)
-throwInAsyncGenerator (catch-prediction.js:144:18)
+throwInAsyncGenerator (catch-prediction.js:144:23)
 -- await --
 dontHandleAsync (catch-prediction.js:196:8)
 runWithResolution (catch-prediction.js:440:22)
@@ -948,7 +948,7 @@ Running test: testCase
 console: awaiting promise
 Paused on caught promiseRejection
 gen (catch-prediction.js:142:4)
-throwInAsyncGenerator (catch-prediction.js:144:18)
+throwInAsyncGenerator (catch-prediction.js:144:23)
 -- await --
 awaitAndCreateInTry (catch-prediction.js:202:10)
 runWithResolution (catch-prediction.js:440:22)
@@ -2335,7 +2335,7 @@ Paused on caught promiseRejection
 (anonymous) (catch-prediction.js:10:39)
 rejectAfterDelayInPromiseConstructor (catch-prediction.js:10:9)
 gen (catch-prediction.js:404:12)
-catchInAsyncGenerator (catch-prediction.js:409:18)
+catchInAsyncGenerator (catch-prediction.js:409:23)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
 (anonymous) (catch-prediction.js:451:31)
@@ -2353,7 +2353,7 @@ Running test: testCase
 Paused on caught promiseRejection
 promiseReject (catch-prediction.js:14:17)
 gen (catch-prediction.js:404:12)
-catchInAsyncGenerator (catch-prediction.js:409:18)
+catchInAsyncGenerator (catch-prediction.js:409:23)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
 (anonymous) (catch-prediction.js:451:31)
@@ -2377,7 +2377,7 @@ Paused on uncaught promiseRejection
 (anonymous) (catch-prediction.js:10:39)
 rejectAfterDelayInPromiseConstructor (catch-prediction.js:10:9)
 gen (catch-prediction.js:415:12)
-catchInGenerator (catch-prediction.js:420:18)
+catchInGenerator (catch-prediction.js:420:23)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
 (anonymous) (catch-prediction.js:451:31)
@@ -2391,7 +2391,7 @@ Uncaught exception: Uncaught Error: fail
 (anonymous) (catch-prediction.js:10:39)
 rejectAfterDelayInPromiseConstructor (catch-prediction.js:10:9)
 gen (catch-prediction.js:415:12)
-catchInGenerator (catch-prediction.js:420:18)
+catchInGenerator (catch-prediction.js:420:23)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
 (anonymous) (catch-prediction.js:451:31)
@@ -2406,7 +2406,7 @@ Running test: testCase
 Paused on uncaught promiseRejection
 promiseReject (catch-prediction.js:14:17)
 gen (catch-prediction.js:415:12)
-catchInGenerator (catch-prediction.js:420:18)
+catchInGenerator (catch-prediction.js:420:23)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
 (anonymous) (catch-prediction.js:451:31)
@@ -2419,7 +2419,7 @@ Uncaught exception: Uncaught Error: fail
 -- <empty> --
 promiseReject (catch-prediction.js:14:24)
 gen (catch-prediction.js:415:12)
-catchInGenerator (catch-prediction.js:420:18)
+catchInGenerator (catch-prediction.js:420:23)
 runWithResolution (catch-prediction.js:440:22)
 -- setTimeout --
 (anonymous) (catch-prediction.js:451:31)

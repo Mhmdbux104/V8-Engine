@@ -1,0 +1,5 @@
+Don't crash when stepping over for-of loop header
+  function crashMe() {
+    for (const #e of [1, 2]) {
+      () => e;   // Context allocate e.
+

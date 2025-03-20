@@ -2235,7 +2235,7 @@ void Parser::DesugarBindingInForEachStatement(ForInfo* for_info,
   (*body_block)
       ->statements()
       ->Add(factory()->NewBlock(true, each_initialization_statements), zone());
-  *each_variable = factory()->NewVariableProxy(temp, for_info->position);
+  *each_variable = factory()->NewVariableProxy(temp);
 }
 
 // Create a TDZ for any lexically-bound names in for in/of statements.

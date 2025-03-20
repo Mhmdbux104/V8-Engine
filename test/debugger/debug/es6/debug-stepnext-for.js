@@ -111,7 +111,6 @@ var expected = [
   'E4',
   'e11',
   'E4',
-  'e11',
   // For-in: get enumerable, assign, body, assign, body, ...
   'f12',
   'f7',
@@ -129,7 +128,6 @@ var expected = [
   'G4',
   'g11',
   'G4',
-  'g11',
   // For-of-var: [Symbol.iterator](), next(), body, next(), body, ...
   'h16',
   'h11',
@@ -138,7 +136,6 @@ var expected = [
   'H4',
   'h11',
   'H4',
-  'h11',
   // For-of: [Symbol.iterator](), next(), body, next(), body, ...
   'i12',
   'i7',
@@ -156,7 +153,6 @@ var expected = [
   'J4',
   'j11',
   'J4',
-  'j11',
   // For-var: init, condition, body, next, condition, body, ...
   'k15',
   'k20',
@@ -195,6 +191,8 @@ var expected = [
   'm20',
   // For-of, empty: [Symbol.iterator](), next() once
   'n16',
+  'n11',
+  'n11',
   'n11',
   // Spread: expression statement
   'o2',

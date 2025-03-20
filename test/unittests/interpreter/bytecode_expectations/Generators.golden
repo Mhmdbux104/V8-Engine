@@ -127,7 +127,7 @@ bytecodes: [
                 B(Mov), R(context), R(10),
                 B(LdaTrue),
                 B(Star6),
-  /*   25 S> */ B(CallProperty0), R(4), R(5), U8(7),
+                B(CallProperty0), R(4), R(5), U8(7),
                 B(Star11),
                 B(JumpIfJSReceiver), U8(7),
                 B(CallRuntime), U16(Runtime::kThrowIteratorResultNotAnObject), R(11), U8(1),
