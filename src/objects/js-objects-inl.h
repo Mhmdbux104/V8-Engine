@@ -642,19 +642,20 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(JSExternalObject)
 EXTERNAL_POINTER_ACCESSORS(JSExternalObject, value, void*, kValueOffset,
                            kExternalObjectValueTag)
 
-JSApiWrapper::JSApiWrapper(Tagged<JSObject> object) : object_(object) {
-  DCHECK(IsJSApiWrapperObject(object));
+JSCppHeapObjectWrapper::JSCppHeapObjectWrapper(Tagged<JSObject> object)
+    : object_(object) {
+  DCHECK(IsJSObjectWithCppHeapPointer(object));
 }
 
 template <CppHeapPointerTag lower_bound, CppHeapPointerTag upper_bound>
-void* JSApiWrapper::GetCppHeapWrappable(
+void* JSCppHeapObjectWrapper::GetCppHeapWrappable(
     IsolateForPointerCompression isolate) const {
   return reinterpret_cast<void*>(
       object_->ReadCppHeapPointerField<lower_bound, upper_bound>(
           kCppHeapWrappableOffset, isolate));
 }
 
-void* JSApiWrapper::GetCppHeapWrappable(
+void* JSCppHeapObjectWrapper::GetCppHeapWrappable(
     IsolateForPointerCompression isolate,
     CppHeapPointerTagRange tag_range) const {
   return reinterpret_cast<void*>(object_->ReadCppHeapPointerField(
@@ -662,8 +663,8 @@ void* JSApiWrapper::GetCppHeapWrappable(
 }
 
 template <CppHeapPointerTag tag>
-void JSApiWrapper::SetCppHeapWrappable(IsolateForPointerCompression isolate,
-                                       void* instance) {
+void JSCppHeapObjectWrapper::SetCppHeapWrappable(
+    IsolateForPointerCompression isolate, void* instance) {
   object_->WriteLazilyInitializedCppHeapPointerField<tag>(
       JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset, isolate,
       reinterpret_cast<Address>(instance));
@@ -674,8 +675,9 @@ void JSApiWrapper::SetCppHeapWrappable(IsolateForPointerCompression isolate,
       instance);
 }
 
-void JSApiWrapper::SetCppHeapWrappable(IsolateForPointerCompression isolate,
-                                       void* instance, CppHeapPointerTag tag) {
+void JSCppHeapObjectWrapper::SetCppHeapWrappable(
+    IsolateForPointerCompression isolate, void* instance,
+    CppHeapPointerTag tag) {
   object_->WriteLazilyInitializedCppHeapPointerField(
       JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset, isolate,
       reinterpret_cast<Address>(instance), tag);
@@ -684,6 +686,11 @@ void JSApiWrapper::SetCppHeapWrappable(IsolateForPointerCompression isolate,
       object_->RawCppHeapPointerField(
           JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset),
       instance);
+}
+
+JSApiWrapper::JSApiWrapper(Tagged<JSObject> object)
+    : JSCppHeapObjectWrapper(object) {
+  DCHECK(IsJSApiWrapperObject(object));
 }
 
 bool JSMessageObject::DidEnsureSourcePositionsAvailable() const {
