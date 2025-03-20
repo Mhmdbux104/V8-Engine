@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dae17f9_83cefb3c",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-20T13:41:07Z",
+      "side": 1,
+      "message": "I\u0027d rather not. I think it is more explicit this way. We basically would duplicate the implementation anyways with `if (arg \u003d\u003d nullptr)` without much gain. The 3 lines we deduplicated are trivial anyways.",
+      "parentUuid": "6592dc02_7a64e1b2",
+      "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9a13be1_114b3257",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-03-20T13:26:12Z",
       "side": 1,
       "message": "update comment",
+      "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44793847_93d2e952",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-20T13:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9a13be1_114b3257",
       "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cda9eee_c267d618",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-20T13:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c436602_101b582b",
+      "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f22c531b_3e17b8bc",
@@ -99,6 +153,24 @@
       "writtenOn": "2025-03-20T13:26:12Z",
       "side": 1,
       "message": "nit: how about we treat ourselves to a type enum here 😊",
+      "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b378994b_fb3f9966",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-20T13:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f22c531b_3e17b8bc",
       "revId": "318f86837dcc8376b9efa9e962a7e68922e314cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
