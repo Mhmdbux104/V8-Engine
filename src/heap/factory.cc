@@ -2893,6 +2893,13 @@ Handle<JSObject> Factory::NewExternal(void* value,
   return external;
 }
 
+Handle<JSObject> Factory::NewCppHeapExternal(AllocationType allocation_type) {
+  auto external = Cast<JSCppHeapExternalObject>(NewJSObjectFromMap(
+      cpp_heap_external_map(), allocation_type,
+      DirectHandle<AllocationSite>::null(), NewJSObjectType::kNoAPIWrapper));
+  return external;
+}
+
 DirectHandle<Code> Factory::NewCodeObjectForEmbeddedBuiltin(
     DirectHandle<Code> code, Address off_heap_entry) {
   CHECK_NOT_NULL(isolate()->embedded_blob_code());
@@ -3061,9 +3068,12 @@ Handle<JSGlobalObject> Factory::NewJSGlobalObject(
 }
 
 void Factory::InitializeCppHeapWrapper(Tagged<JSObject> obj) {
-  DCHECK(IsJSApiWrapperObject(obj));
-  DCHECK(IsJSAPIObjectWithEmbedderSlots(obj) || IsJSSpecialObject(obj));
+  DCHECK(IsJSObjectWithCppHeapPointer(obj));
+  DCHECK(IsJSAPIObjectWithEmbedderSlots(obj) || IsJSSpecialObject(obj) ||
+         IsJSCppHeapExternalObject(obj));
   static_assert(JSSpecialObject::kCppHeapWrappableOffset ==
+                JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset);
+  static_assert(JSCppHeapExternalObject::kCppHeapWrappableOffset ==
                 JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset);
   obj->SetupLazilyInitializedCppHeapPointerField(
       JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset);
@@ -3085,12 +3095,12 @@ void Factory::InitializeJSObjectFromMap(Tagged<JSObject> obj,
   // for example, JSArray::JSArrayVerify).
   DCHECK_EQ(IsJSApiWrapperObject(map),
             new_js_object_type == NewJSObjectType::kAPIWrapper);
-  InitializeJSObjectBody(obj, map,
-                         new_js_object_type == NewJSObjectType::kNoAPIWrapper
-                             ? JSObject::kHeaderSize
-                             : JSAPIObjectWithEmbedderSlots::kHeaderSize);
-  if (new_js_object_type == NewJSObjectType::kAPIWrapper) {
+  if (new_js_object_type == NewJSObjectType::kAPIWrapper ||
+      InstanceTypeChecker::IsJSCppHeapExternalObject(map->instance_type())) {
+    InitializeJSObjectBody(obj, map, JSAPIObjectWithEmbedderSlots::kHeaderSize);
     InitializeCppHeapWrapper(obj);
+  } else {
+    InitializeJSObjectBody(obj, map, JSObject::kHeaderSize);
   }
 }
 

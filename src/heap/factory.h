@@ -882,6 +882,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<JSObject> NewExternal(
       void* value, AllocationType allocation = AllocationType::kYoung);
 
+  // Create a CppHeapExternal object for V8's external API.
+  Handle<JSObject> NewCppHeapExternal(
+      AllocationType allocation = AllocationType::kYoung);
+
   // Allocates a new code object and initializes it to point to the given
   // off-heap entry point.
   //
