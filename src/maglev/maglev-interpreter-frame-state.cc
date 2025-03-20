@@ -1399,7 +1399,7 @@ bool MergePointInterpreterFrameState::IsUnreachableByForwardEdge() const {
     case 1:
       // Only resumable loops can be reachable by back-edge only. Others we
       // prune in the front-end.
-      DCHECK_EQ(is_loop(), is_resumable_loop());
+      DCHECK_IMPLIES(is_resumable_loop(), is_loop());
       return is_loop();
     default:
       return false;
