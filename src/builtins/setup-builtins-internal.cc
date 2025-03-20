@@ -17,6 +17,7 @@
 #include "src/compiler/code-assembler.h"
 #include "src/compiler/pipeline.h"
 #include "src/compiler/turboshaft/builtin-compiler.h"
+#include "src/compiler/turboshaft/csa-effects-computation.h"
 #include "src/compiler/turboshaft/phase.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
@@ -377,6 +378,15 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   Builtins* builtins = isolate->builtins();
   DCHECK(!builtins->initialized_);
 
+  std::optional<compiler::turboshaft::BuiltinsEffectsAnalyzer> effects_analyzer;
+  if (v8_flags.builtins_effects_src != nullptr) {
+    effects_analyzer.emplace();
+  }
+
+  if (v8_flags.builtins_effects_src != nullptr) {
+    builtins->set_effects_analyzer(&effects_analyzer.value());
+  }
+
   if (v8_flags.dump_builtins_hashes_to_file) {
     // Create an empty file.
     std::ofstream(v8_flags.dump_builtins_hashes_to_file, std::ios_base::trunc);
@@ -488,6 +498,11 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   scheduler.AwaitAndFinalizeCurrentBatch(isolate);
   CHECK_EQ(Builtins::kBuiltinCount, builtins_built_without_job_count +
                                         scheduler.builtins_installed_count());
+
+  if (v8_flags.builtins_effects_src != nullptr) {
+    CHECK(effects_analyzer.has_value());
+    effects_analyzer->Finalize();
+  }
 
   // Add the generated builtins to the isolate.
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;

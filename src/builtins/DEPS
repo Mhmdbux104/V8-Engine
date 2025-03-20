@@ -14,4 +14,7 @@ specific_include_rules = {
   ".*-tsa.cc": [
     "+src/compiler",
   ],
+  "setup-builtins-internal.cc": [
+    "+src/compiler/turboshaft/csa-effects-computation.h",
+  ],
 }

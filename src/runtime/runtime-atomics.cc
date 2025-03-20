@@ -458,7 +458,7 @@ Tagged<Object> GetModifySetValueInBuffer(RuntimeArguments args,
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_AtomicsLoad64) {
+RUNTIME_FUNCTION(AtomicsLoad64) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Handle<JSTypedArray> sta = args.at<JSTypedArray>(0);
@@ -478,7 +478,7 @@ RUNTIME_FUNCTION(Runtime_AtomicsLoad64) {
   return Load<uint64_t>::Do(isolate, source, index);
 }
 
-RUNTIME_FUNCTION(Runtime_AtomicsStore64) {
+RUNTIME_FUNCTION(AtomicsStore64) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   Handle<JSTypedArray> sta = args.at<JSTypedArray>(0);
@@ -507,11 +507,11 @@ RUNTIME_FUNCTION(Runtime_AtomicsStore64) {
   return *bigint;
 }
 
-RUNTIME_FUNCTION(Runtime_AtomicsExchange) {
+RUNTIME_FUNCTION(AtomicsExchange) {
   return GetModifySetValueInBuffer<Exchange>(args, isolate, "Atomics.exchange");
 }
 
-RUNTIME_FUNCTION(Runtime_AtomicsCompareExchange) {
+RUNTIME_FUNCTION(AtomicsCompareExchange) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   Handle<JSTypedArray> sta = args.at<JSTypedArray>(0);
@@ -571,31 +571,31 @@ RUNTIME_FUNCTION(Runtime_AtomicsCompareExchange) {
 
 // ES #sec-atomics.add
 // Atomics.add( typedArray, index, value )
-RUNTIME_FUNCTION(Runtime_AtomicsAdd) {
+RUNTIME_FUNCTION(AtomicsAdd) {
   return GetModifySetValueInBuffer<Add>(args, isolate, "Atomics.add");
 }
 
 // ES #sec-atomics.sub
 // Atomics.sub( typedArray, index, value )
-RUNTIME_FUNCTION(Runtime_AtomicsSub) {
+RUNTIME_FUNCTION(AtomicsSub) {
   return GetModifySetValueInBuffer<Sub>(args, isolate, "Atomics.sub");
 }
 
 // ES #sec-atomics.and
 // Atomics.and( typedArray, index, value )
-RUNTIME_FUNCTION(Runtime_AtomicsAnd) {
+RUNTIME_FUNCTION(AtomicsAnd) {
   return GetModifySetValueInBuffer<And>(args, isolate, "Atomics.and");
 }
 
 // ES #sec-atomics.or
 // Atomics.or( typedArray, index, value )
-RUNTIME_FUNCTION(Runtime_AtomicsOr) {
+RUNTIME_FUNCTION(AtomicsOr) {
   return GetModifySetValueInBuffer<Or>(args, isolate, "Atomics.or");
 }
 
 // ES #sec-atomics.xor
 // Atomics.xor( typedArray, index, value )
-RUNTIME_FUNCTION(Runtime_AtomicsXor) {
+RUNTIME_FUNCTION(AtomicsXor) {
   return GetModifySetValueInBuffer<Xor>(args, isolate, "Atomics.xor");
 }
 
@@ -603,29 +603,29 @@ RUNTIME_FUNCTION(Runtime_AtomicsXor) {
 
 #else
 
-RUNTIME_FUNCTION(Runtime_AtomicsLoad64) { UNREACHABLE(); }
+RUNTIME_FUNCTION(AtomicsLoad64) { UNREACHABLE(); }
 
-RUNTIME_FUNCTION(Runtime_AtomicsStore64) { UNREACHABLE(); }
+RUNTIME_FUNCTION(AtomicsStore64) { UNREACHABLE(); }
 
-RUNTIME_FUNCTION(Runtime_AtomicsExchange) { UNREACHABLE(); }
+RUNTIME_FUNCTION(AtomicsExchange) { UNREACHABLE(); }
 
-RUNTIME_FUNCTION(Runtime_AtomicsCompareExchange) { UNREACHABLE(); }
+RUNTIME_FUNCTION(AtomicsCompareExchange) { UNREACHABLE(); }
 
-RUNTIME_FUNCTION(Runtime_AtomicsAdd) { UNREACHABLE(); }
+RUNTIME_FUNCTION(AtomicsAdd) { UNREACHABLE(); }
 
-RUNTIME_FUNCTION(Runtime_AtomicsSub) { UNREACHABLE(); }
+RUNTIME_FUNCTION(AtomicsSub) { UNREACHABLE(); }
 
-RUNTIME_FUNCTION(Runtime_AtomicsAnd) { UNREACHABLE(); }
+RUNTIME_FUNCTION(AtomicsAnd) { UNREACHABLE(); }
 
-RUNTIME_FUNCTION(Runtime_AtomicsOr) { UNREACHABLE(); }
+RUNTIME_FUNCTION(AtomicsOr) { UNREACHABLE(); }
 
-RUNTIME_FUNCTION(Runtime_AtomicsXor) { UNREACHABLE(); }
+RUNTIME_FUNCTION(AtomicsXor) { UNREACHABLE(); }
 
 #endif  // V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_PPC64
         // || V8_TARGET_ARCH_S390X || V8_TARGET_ARCH_RISCV64 ||
         // V8_TARGET_ARCH_LOONG64 || V8_TARGET_ARCH_RISCV32
 
-RUNTIME_FUNCTION(Runtime_AtomicsLoadSharedStructOrArray) {
+RUNTIME_FUNCTION(AtomicsLoadSharedStructOrArray) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSObject> shared_struct_or_shared_array = args.at<JSObject>(0);
@@ -670,7 +670,7 @@ Tagged<Object> AtomicFieldWrite(Isolate* isolate, DirectHandle<JSObject> object,
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_AtomicsStoreSharedStructOrArray) {
+RUNTIME_FUNCTION(AtomicsStoreSharedStructOrArray) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSObject> shared_struct_or_shared_array = args.at<JSObject>(0);
@@ -688,7 +688,7 @@ RUNTIME_FUNCTION(Runtime_AtomicsStoreSharedStructOrArray) {
                           });
 }
 
-RUNTIME_FUNCTION(Runtime_AtomicsExchangeSharedStructOrArray) {
+RUNTIME_FUNCTION(AtomicsExchangeSharedStructOrArray) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSObject> shared_struct_or_shared_array = args.at<JSObject>(0);
@@ -706,7 +706,7 @@ RUNTIME_FUNCTION(Runtime_AtomicsExchangeSharedStructOrArray) {
                           });
 }
 
-RUNTIME_FUNCTION(Runtime_AtomicsCompareExchangeSharedStructOrArray) {
+RUNTIME_FUNCTION(AtomicsCompareExchangeSharedStructOrArray) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSObject> shared_struct_or_shared_array = args.at<JSObject>(0);
