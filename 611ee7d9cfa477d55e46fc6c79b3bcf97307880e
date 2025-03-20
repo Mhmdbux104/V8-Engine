@@ -230,6 +230,24 @@
       "parentUuid": "df8cd54a_0f991d11",
       "revId": "611ee7d9cfa477d55e46fc6c79b3bcf97307880e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945895c0_903778d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-03-20T11:02:48Z",
+      "side": 1,
+      "message": "Marking as Resolved, see my previous update.",
+      "parentUuid": "853444e0_23628e1e",
+      "revId": "611ee7d9cfa477d55e46fc6c79b3bcf97307880e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
