@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe61cf8_83473bb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-20T13:46:51Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "cfe79c978c38c0ecc37583fa188f2432ac49adef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39fac7d8_31cb2540",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-03-20T12:45:03Z",
       "side": 1,
       "message": "I am not even sure if this is necessary here. Can embedders ever get a reference to a non-JS value?",
+      "revId": "cfe79c978c38c0ecc37583fa188f2432ac49adef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd3f4e0_d40c67f8",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-20T13:46:51Z",
+      "side": 1,
+      "message": "According to the documentation, `v8::Value` should indeed be guaranteed to be a `JSAny`:\n```\n/**\n * The superclass of all JavaScript values and objects.\n */\nclass V8_EXPORT Value\n```",
+      "parentUuid": "39fac7d8_31cb2540",
       "revId": "cfe79c978c38c0ecc37583fa188f2432ac49adef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
