@@ -1833,15 +1833,9 @@ class OutBuffer {
 
  private:
   static constexpr uint32_t kInitialSegmentSize = 2 * KB;
-  static constexpr uint32_t kMaxSegmentSize = 32 * KB;
   static_assert(base::bits::IsPowerOfTwo(kInitialSegmentSize));
-  static_assert(base::bits::IsPowerOfTwo(kMaxSegmentSize));
   static constexpr uint8_t kInitialSegmentSizeHighestBit =
       kBitsPerInt - base::bits::CountLeadingZeros32(kInitialSegmentSize) - 1;
-  static constexpr uint8_t kMaxSegmentSizeHighestBit =
-      kBitsPerInt - base::bits::CountLeadingZeros32(kMaxSegmentSize) - 1;
-  static constexpr uint8_t kNumVariableSegments =
-      kMaxSegmentSizeHighestBit - kInitialSegmentSizeHighestBit;
   static constexpr size_t kStackBufferSize = 256;
 
   V8_NOINLINE V8_PRESERVE_MOST void Extend(size_t min_size) {
@@ -1869,8 +1863,7 @@ class OutBuffer {
     return cur_ - segments_->last().begin();
   }
   V8_INLINE size_t SegmentCapacity(size_t segment) {
-    return 1u << std::min<size_t>(segment + kInitialSegmentSizeHighestBit,
-                                  kMaxSegmentSizeHighestBit);
+    return 1u << (segment + kInitialSegmentSizeHighestBit);
   }
   V8_INLINE size_t CurSegmentCapacity() {
     DCHECK(ZoneUsed());
