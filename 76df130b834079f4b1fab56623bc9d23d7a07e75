@@ -22,6 +22,30 @@
       },
       "revId": "76df130b834079f4b1fab56623bc9d23d7a07e75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133bd152_85cfcd77",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-20T14:56:23Z",
+      "side": 1,
+      "message": "For the record, we changed the status to `SKIP`:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6375291\nI\u0027m investigating the crash.",
+      "parentUuid": "9c7a5086_ffd49168",
+      "range": {
+        "startLine": 2717,
+        "startChar": 25,
+        "endLine": 2717,
+        "endChar": 36
+      },
+      "revId": "76df130b834079f4b1fab56623bc9d23d7a07e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
