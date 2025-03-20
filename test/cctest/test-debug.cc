@@ -6418,6 +6418,44 @@ TEST(CreateMessageDoesNotInspectStack) {
   CHECK(message->GetStackTrace().IsEmpty());
 }
 
+void RethrowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  {
+    v8::TryCatch try_catch(info.GetIsolate());
+    info.GetIsolate()->ThrowError(v8_str("Error"));
+    CHECK(try_catch.HasCaught());
+    try_catch.ReThrow();
+  }
+  CHECK(CcTest::i_isolate()->has_pending_message());
+}
+
+class ClearPendingMessageOnExceptionDelegate : public v8::debug::DebugDelegate {
+ public:
+  void ExceptionThrown(v8::Local<v8::Context> paused_context,
+                       v8::Local<v8::Value> exception,
+                       v8::Local<v8::Value> promise, bool is_uncaught,
+                       v8::debug::ExceptionType exception_type) override {
+    CcTest::i_isolate()->clear_pending_message();
+  }
+};
+
+TEST(DebugRethrowMessageClobber) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope scope(isolate);
+
+  ClearPendingMessageOnExceptionDelegate delegate;
+  v8::debug::SetDebugDelegate(isolate, &delegate);
+  ChangeBreakOnException(isolate, true, true);
+
+  v8::Local<v8::FunctionTemplate> function_template =
+      v8::FunctionTemplate::New(env->GetIsolate(), RethrowCallback);
+  v8::Local<v8::Function> function =
+      function_template->GetFunction(env.local()).ToLocalChecked();
+
+  env->Global()->Set(env.local(), v8_str("f"), function).ToChecked();
+  CompileRun("f()");
+}
+
 namespace {
 
 class ScopeListener : public v8::debug::DebugDelegate {
