@@ -10,7 +10,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_StringToNumber) {
+RUNTIME_FUNCTION(StringToNumber) {
   // When this is called from Wasm code, clear the "thread in wasm" flag,
   // which is important in case any GC needs to happen.
   // TODO(40192807): Find a better fix, likely by replacing the global flag.
@@ -24,7 +24,7 @@ RUNTIME_FUNCTION(Runtime_StringToNumber) {
 
 
 // ES6 18.2.5 parseInt(string, radix) slow path
-RUNTIME_FUNCTION(Runtime_StringParseInt) {
+RUNTIME_FUNCTION(StringParseInt) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(2, args.length());
   Handle<Object> string = args.at(0);
@@ -52,7 +52,7 @@ RUNTIME_FUNCTION(Runtime_StringParseInt) {
 
 
 // ES6 18.2.4 parseFloat(string)
-RUNTIME_FUNCTION(Runtime_StringParseFloat) {
+RUNTIME_FUNCTION(StringParseFloat) {
   HandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<String> subject = args.at<String>(0);
@@ -63,7 +63,7 @@ RUNTIME_FUNCTION(Runtime_StringParseFloat) {
   return *isolate->factory()->NewNumber(value);
 }
 
-RUNTIME_FUNCTION(Runtime_NumberToStringSlow) {
+RUNTIME_FUNCTION(NumberToStringSlow) {
   // When this is called from Wasm code, clear the "thread in wasm" flag,
   // which is important in case any GC needs to happen.
   // TODO(40192807): Find a better fix, likely by replacing the global flag.
@@ -75,14 +75,14 @@ RUNTIME_FUNCTION(Runtime_NumberToStringSlow) {
                                              NumberCacheMode::kSetOnly);
 }
 
-RUNTIME_FUNCTION(Runtime_MaxSmi) {
+RUNTIME_FUNCTION(MaxSmi) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
   return Smi::FromInt(Smi::kMaxValue);
 }
 
 
-RUNTIME_FUNCTION(Runtime_IsSmi) {
+RUNTIME_FUNCTION(IsSmi) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   Tagged<Object> obj = args[0];
@@ -90,14 +90,14 @@ RUNTIME_FUNCTION(Runtime_IsSmi) {
 }
 
 
-RUNTIME_FUNCTION(Runtime_GetHoleNaNUpper) {
+RUNTIME_FUNCTION(GetHoleNaNUpper) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   return *isolate->factory()->NewNumberFromUint(kHoleNanUpper32);
 }
 
 
-RUNTIME_FUNCTION(Runtime_GetHoleNaNLower) {
+RUNTIME_FUNCTION(GetHoleNaNLower) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   return *isolate->factory()->NewNumberFromUint(kHoleNanLower32);

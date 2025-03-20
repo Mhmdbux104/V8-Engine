@@ -52,7 +52,7 @@ void LogExecution(Isolate* isolate, DirectHandle<JSFunction> function) {
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_CompileLazy) {
+RUNTIME_FUNCTION(CompileLazy) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -84,7 +84,7 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
   return function->code(isolate);
 }
 
-RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
+RUNTIME_FUNCTION(InstallBaselineCode) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -114,7 +114,7 @@ RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
 #endif  // V8_ENABLE_LEAPTIERING
 }
 
-RUNTIME_FUNCTION(Runtime_InstallSFICode) {
+RUNTIME_FUNCTION(InstallSFICode) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -189,7 +189,7 @@ void CompileOptimized(DirectHandle<JSFunction> function, ConcurrencyMode mode,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_StartMaglevOptimizeJob) {
+RUNTIME_FUNCTION(StartMaglevOptimizeJob) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -199,7 +199,7 @@ RUNTIME_FUNCTION(Runtime_StartMaglevOptimizeJob) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_StartTurbofanOptimizeJob) {
+RUNTIME_FUNCTION(StartTurbofanOptimizeJob) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -209,7 +209,7 @@ RUNTIME_FUNCTION(Runtime_StartTurbofanOptimizeJob) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_OptimizeMaglevEager) {
+RUNTIME_FUNCTION(OptimizeMaglevEager) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -219,7 +219,7 @@ RUNTIME_FUNCTION(Runtime_OptimizeMaglevEager) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_OptimizeTurbofanEager) {
+RUNTIME_FUNCTION(OptimizeTurbofanEager) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -229,7 +229,7 @@ RUNTIME_FUNCTION(Runtime_OptimizeTurbofanEager) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_MarkLazyDeoptimized) {
+RUNTIME_FUNCTION(MarkLazyDeoptimized) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -264,7 +264,7 @@ RUNTIME_FUNCTION(Runtime_MarkLazyDeoptimized) {
 
 #else
 
-RUNTIME_FUNCTION(Runtime_CompileOptimized) {
+RUNTIME_FUNCTION(CompileOptimized) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<JSFunction> function = args.at<JSFunction>(0);
@@ -315,7 +315,7 @@ RUNTIME_FUNCTION(Runtime_CompileOptimized) {
   return function->code(isolate);
 }
 
-RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
+RUNTIME_FUNCTION(HealOptimizedCodeSlot) {
   SealHandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -329,7 +329,7 @@ RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
 
 #endif  // !V8_ENABLE_LEAPTIERING
 
-RUNTIME_FUNCTION(Runtime_FunctionLogNextExecution) {
+RUNTIME_FUNCTION(FunctionLogNextExecution) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> js_function = args.at<JSFunction>(0);
@@ -345,7 +345,7 @@ enum AsmJsInstantiateResult {
   kAsmJsInstantiateFail = 1,
 };
 
-RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
+RUNTIME_FUNCTION(InstantiateAsmJs) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 4);
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -509,7 +509,7 @@ void DeoptAllOsrLoopsContainingDeoptExit(Isolate* isolate,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
+RUNTIME_FUNCTION(NotifyDeoptimized) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   Deoptimizer* deoptimizer = Deoptimizer::Grab(isolate);
@@ -590,7 +590,7 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_ObserveNode) {
+RUNTIME_FUNCTION(ObserveNode) {
   // The %ObserveNode intrinsic only tracks the changes to an observed node in
   // code compiled by TurboFan.
   HandleScope scope(isolate);
@@ -599,7 +599,7 @@ RUNTIME_FUNCTION(Runtime_ObserveNode) {
   return *obj;
 }
 
-RUNTIME_FUNCTION(Runtime_VerifyType) {
+RUNTIME_FUNCTION(VerifyType) {
   // %VerifyType has no effect in the interpreter.
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -607,7 +607,7 @@ RUNTIME_FUNCTION(Runtime_VerifyType) {
   return *obj;
 }
 
-RUNTIME_FUNCTION(Runtime_CheckTurboshaftTypeOf) {
+RUNTIME_FUNCTION(CheckTurboshaftTypeOf) {
   // %CheckTurboshaftTypeOf has no effect in the interpreter.
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -690,7 +690,7 @@ Tagged<Object> CompileOptimizedOSR(Isolate* isolate,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_CompileOptimizedOSR) {
+RUNTIME_FUNCTION(CompileOptimizedOSR) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(0, args.length());
   DCHECK(v8_flags.use_osr);
@@ -748,7 +748,7 @@ Tagged<Object> CompileOptimizedOSRFromMaglev(Isolate* isolate,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_CompileOptimizedOSRFromMaglev) {
+RUNTIME_FUNCTION(CompileOptimizedOSRFromMaglev) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(1, args.length());
   DCHECK(v8_flags.use_osr);
@@ -763,7 +763,7 @@ RUNTIME_FUNCTION(Runtime_CompileOptimizedOSRFromMaglev) {
   return CompileOptimizedOSRFromMaglev(isolate, function, osr_offset);
 }
 
-RUNTIME_FUNCTION(Runtime_CompileOptimizedOSRFromMaglevInlined) {
+RUNTIME_FUNCTION(CompileOptimizedOSRFromMaglevInlined) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(2, args.length());
   DCHECK(v8_flags.use_osr);
@@ -787,7 +787,7 @@ RUNTIME_FUNCTION(Runtime_CompileOptimizedOSRFromMaglevInlined) {
   return CompileOptimizedOSRFromMaglev(isolate, function, osr_offset);
 }
 
-RUNTIME_FUNCTION(Runtime_LogOrTraceOptimizedOSREntry) {
+RUNTIME_FUNCTION(LogOrTraceOptimizedOSREntry) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(0, args.length());
   CHECK(v8_flags.trace_osr || v8_flags.log_function_events);
@@ -856,7 +856,7 @@ static Tagged<Object> CompileGlobalEval(
   return *compiled;
 }
 
-RUNTIME_FUNCTION(Runtime_ResolvePossiblyDirectEval) {
+RUNTIME_FUNCTION(ResolvePossiblyDirectEval) {
   HandleScope scope(isolate);
   DCHECK_EQ(6, args.length());
 

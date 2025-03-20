@@ -22,7 +22,7 @@ namespace v8 {
 namespace internal {
 
 
-RUNTIME_FUNCTION(Runtime_ThrowUnsupportedSuperError) {
+RUNTIME_FUNCTION(ThrowUnsupportedSuperError) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   THROW_NEW_ERROR_RETURN_FAILURE(
@@ -30,7 +30,7 @@ RUNTIME_FUNCTION(Runtime_ThrowUnsupportedSuperError) {
 }
 
 
-RUNTIME_FUNCTION(Runtime_ThrowConstructorNonCallableError) {
+RUNTIME_FUNCTION(ThrowConstructorNonCallableError) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> constructor = args.at<JSFunction>(0);
@@ -52,21 +52,21 @@ RUNTIME_FUNCTION(Runtime_ThrowConstructorNonCallableError) {
 }
 
 
-RUNTIME_FUNCTION(Runtime_ThrowStaticPrototypeError) {
+RUNTIME_FUNCTION(ThrowStaticPrototypeError) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   THROW_NEW_ERROR_RETURN_FAILURE(
       isolate, NewTypeError(MessageTemplate::kStaticPrototype));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowSuperAlreadyCalledError) {
+RUNTIME_FUNCTION(ThrowSuperAlreadyCalledError) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   THROW_NEW_ERROR_RETURN_FAILURE(
       isolate, NewReferenceError(MessageTemplate::kSuperAlreadyCalled));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowSuperNotCalled) {
+RUNTIME_FUNCTION(ThrowSuperNotCalled) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   THROW_NEW_ERROR_RETURN_FAILURE(
@@ -107,7 +107,7 @@ Tagged<Object> ThrowNotSuperConstructor(Isolate* isolate,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_ThrowNotSuperConstructor) {
+RUNTIME_FUNCTION(ThrowNotSuperConstructor) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> constructor = args.at(0);
@@ -656,7 +656,7 @@ MaybeDirectHandle<Object> DefineClass(
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_DefineClass) {
+RUNTIME_FUNCTION(DefineClass) {
   HandleScope scope(isolate);
   DCHECK_LE(ClassBoilerplate::kFirstDynamicArgumentIndex, args.length());
   DirectHandle<ClassBoilerplate> class_boilerplate =
@@ -712,7 +712,7 @@ MaybeDirectHandle<Object> LoadFromSuper(Isolate* isolate,
 
 }  // anonymous namespace
 
-RUNTIME_FUNCTION(Runtime_LoadFromSuper) {
+RUNTIME_FUNCTION(LoadFromSuper) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSAny> receiver = args.at<JSAny>(0);
@@ -726,7 +726,7 @@ RUNTIME_FUNCTION(Runtime_LoadFromSuper) {
 }
 
 
-RUNTIME_FUNCTION(Runtime_LoadKeyedFromSuper) {
+RUNTIME_FUNCTION(LoadKeyedFromSuper) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSAny> receiver = args.at<JSAny>(0);
@@ -763,7 +763,7 @@ MaybeDirectHandle<Object> StoreToSuper(Isolate* isolate,
 
 }  // anonymous namespace
 
-RUNTIME_FUNCTION(Runtime_StoreToSuper) {
+RUNTIME_FUNCTION(StoreToSuper) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSAny> receiver = args.at<JSAny>(0);
@@ -778,7 +778,7 @@ RUNTIME_FUNCTION(Runtime_StoreToSuper) {
                             StoreOrigin::kNamed));
 }
 
-RUNTIME_FUNCTION(Runtime_StoreKeyedToSuper) {
+RUNTIME_FUNCTION(StoreKeyedToSuper) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSAny> receiver = args.at<JSAny>(0);

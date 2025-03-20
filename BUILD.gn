@@ -2419,7 +2419,7 @@ template("run_mksnapshot") {
       }
     }
 
-    outputs = []
+    outputs = [ "$target_gen_dir/src/builtins/builtins-effects.cc" ]
 
     data = []
 
@@ -2470,6 +2470,10 @@ template("run_mksnapshot") {
       # Note this flag is also set implicitly by mksnapshot itself (see
       # mksnapshot.cc). We set it here as well for clarity.
       "--no-use-ic",
+
+      "--builtins-effects-src",
+      rebase_path("$target_gen_dir/src/builtins/builtins-effects.cc", root_build_dir),
+
     ]
 
     if (v8_verify_deterministic_mksnapshot) {
@@ -2875,7 +2879,10 @@ v8_source_set("v8_snapshot") {
   # Do not publicize any header to remove build dependency.
   public = []
 
-  sources = [ "src/init/setup-isolate-deserialize.cc" ]
+  sources = [ 
+    "src/init/setup-isolate-deserialize.cc",
+    "$target_gen_dir/src/builtins/builtins-effects.cc" 
+  ]
   if (emit_builtins_as_inline_asm) {
     deps += [ ":asm_to_inline_asm_default" ]
     sources += [ "$target_gen_dir/embedded.cc" ]
@@ -3525,6 +3532,7 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/turboshaft/builtin-call-descriptors.h",
     "src/compiler/turboshaft/code-elimination-and-simplification-phase.h",
     "src/compiler/turboshaft/copying-phase.h",
+    "src/compiler/turboshaft/csa-effects-computation-phase.h",
     "src/compiler/turboshaft/csa-optimize-phase.h",
     "src/compiler/turboshaft/dataview-lowering-reducer.h",
     "src/compiler/turboshaft/dead-code-elimination-reducer.h",
@@ -5031,6 +5039,7 @@ v8_compiler_sources = [
   "src/compiler/turboshaft/build-graph-phase.cc",
   "src/compiler/turboshaft/code-elimination-and-simplification-phase.cc",
   "src/compiler/turboshaft/copying-phase.cc",
+  "src/compiler/turboshaft/csa-effects-computation.cc",
   "src/compiler/turboshaft/csa-optimize-phase.cc",
   "src/compiler/turboshaft/debug-feature-lowering-phase.cc",
   "src/compiler/turboshaft/decompression-optimization-phase.cc",
@@ -7252,6 +7261,7 @@ if (current_toolchain == v8_generator_toolchain) {
 if (current_toolchain == v8_snapshot_toolchain) {
   v8_executable("mksnapshot") {
     sources = [
+      "src/snapshot/builtins-effects-dummy.cc",
       "src/snapshot/embedded/embedded-empty.cc",
       "src/snapshot/embedded/embedded-file-writer.cc",
       "src/snapshot/embedded/embedded-file-writer.h",

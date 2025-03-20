@@ -8,7 +8,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_ShadowRealmWrappedFunctionCreate) {
+RUNTIME_FUNCTION(ShadowRealmWrappedFunctionCreate) {
   DCHECK_EQ(2, args.length());
   HandleScope scope(isolate);
   DirectHandle<NativeContext> native_context = args.at<NativeContext>(0);
@@ -19,7 +19,7 @@ RUNTIME_FUNCTION(Runtime_ShadowRealmWrappedFunctionCreate) {
 }
 
 // https://tc39.es/proposal-shadowrealm/#sec-shadowrealm.prototype.importvalue
-RUNTIME_FUNCTION(Runtime_ShadowRealmImportValue) {
+RUNTIME_FUNCTION(ShadowRealmImportValue) {
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
   Handle<String> specifier = args.at<String>(0);
@@ -39,7 +39,7 @@ RUNTIME_FUNCTION(Runtime_ShadowRealmImportValue) {
   return *inner_capability;
 }
 
-RUNTIME_FUNCTION(Runtime_ShadowRealmThrow) {
+RUNTIME_FUNCTION(ShadowRealmThrow) {
   DCHECK_EQ(2, args.length());
   HandleScope scope(isolate);
   int message_id_smi = args.smi_value_at(0);

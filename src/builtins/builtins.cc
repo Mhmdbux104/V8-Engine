@@ -12,6 +12,7 @@
 #include "src/codegen/callable.h"
 #include "src/codegen/macro-assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
+#include "src/compiler/turboshaft/csa-effects-computation.h"  // For BuiltinsEffectsAnalyzer
 #include "src/diagnostics/code-tracer.h"
 #include "src/execution/isolate.h"
 #include "src/interpreter/bytecodes.h"
@@ -109,7 +110,21 @@ Builtin Builtins::GetBuiltinFromBytecodeOffset(BytecodeOffset id) {
   return builtin;
 }
 
-void Builtins::TearDown() { initialized_ = false; }
+void Builtins::TearDown() {
+  initialized_ = false;
+  if (effects_analyzer_) {
+    CHECK(effects_analyzer_->is_finalized());
+    delete effects_analyzer_;
+  }
+}
+
+void Builtins::InitializeEffectsAnalyzer() {
+  effects_analyzer_ =
+      new compiler::turboshaft::BuiltinsEffectsAnalyzer();
+}
+void Builtins::FinalizeEffectsAnalyzer() {
+  effects_analyzer_->Finalize();
+}
 
 const char* Builtins::Lookup(Address pc) {
   // Off-heap pc's can be looked up through binary search.

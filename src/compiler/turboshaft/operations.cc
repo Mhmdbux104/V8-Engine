@@ -886,6 +886,26 @@ void DeoptimizeIfOp::PrintOptions(std::ostream& os) const {
   os << '[' << (negated ? "negated, " : "") << *parameters << ']';
 }
 
+
+void CallOp::Validate(const Graph& graph) const {
+  if (frame_state().valid()) {
+    DCHECK(Get(graph, frame_state().value()).Is<FrameStateOp>());
+  }
+
+  if (!graph.has_broker()) return;
+  if (const ConstantOp* target =
+          graph.Get(callee()).TryCast<Opmask::kHeapConstant>()) {
+    if (std::optional<Builtin> builtin = TryGetBuiltinId(target, graph.broker())) {
+      if (!callee_effects.can_allocate) {
+        if (BuiltinCanAllocate(*builtin)) {
+          std::cout << "Missing allocate effect for builtin " << Builtins::name(*builtin) << "\n";
+        }
+        DCHECK(!BuiltinCanAllocate(*builtin));
+      }
+    }
+  }
+}
+
 void DidntThrowOp::Validate(const Graph& graph) const {
 #ifdef DEBUG
   DCHECK(MayThrow(graph.Get(throwing_operation()).opcode));
