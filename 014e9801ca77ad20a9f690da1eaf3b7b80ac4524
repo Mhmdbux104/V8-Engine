@@ -106,6 +106,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2d43f13_14ee8036",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-20T18:01:57Z",
+      "side": 1,
+      "message": "With densly packed nibbles you can just check combined mask equals to `0xffffffffffffffffffffffffffffffff`(all 1s)",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac2906c7_86922c5d",
         "filename": "src/objects/simd.cc",
         "patchSetId": 9
