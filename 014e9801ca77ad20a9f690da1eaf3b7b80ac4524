@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b09e4d86_453a65e4",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-20T00:02:50Z",
+      "side": 1,
+      "message": "Oh I see some of them are needed in the other function as well. Those can be left as globals, and prefixed with `const` if possible.",
+      "parentUuid": "d9f97703_eebe1b45",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac2906c7_86922c5d",
         "filename": "src/objects/simd.cc",
         "patchSetId": 9
