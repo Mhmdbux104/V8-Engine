@@ -192,6 +192,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "607e7747_2384169d",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-20T18:35:26Z",
+      "side": 1,
+      "message": "Ah right, but that means the algorithm is `step`-invariant. I think this is what you\u0027re saying below with `step` being not needed?",
+      "parentUuid": "c4451d3c_79485a5b",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6b6e511_b9182fa0",
         "filename": "src/objects/simd.cc",
         "patchSetId": 9
