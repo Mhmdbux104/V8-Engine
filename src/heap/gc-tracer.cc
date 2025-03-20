@@ -785,6 +785,8 @@ void GCTracer::Print() const {
   // that gets printed on OOM failures.
   DCHECK_IMPLIES(young_gc_while_full_gc_,
                  Event::IsYoungGenerationEvent(current_.type));
+
+  // This should not affect scores.
   Output(
       "[%d:%p] "
       "%8.0f ms: "
