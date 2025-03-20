@@ -147,6 +147,7 @@ void MinorGCJob::TryScheduleTask() {
     std::unique_ptr<Task> task = std::make_unique<Task>(heap_->isolate(), this);
     current_task_id_ = task->id();
     taskrunner->PostNonNestableTask(std::move(task));
+    heap_->isolate()->PrintWithTimestamp("JOB_SCHEDULED\n");
   }
 }
 
@@ -175,6 +176,7 @@ void MinorGCJob::Task::RunInternal() {
     return;
   }
 
+  heap->isolate()->PrintWithTimestamp("JOB_RUNNING\n");
   heap->CollectGarbage(NEW_SPACE, GarbageCollectionReason::kTask);
 }
 

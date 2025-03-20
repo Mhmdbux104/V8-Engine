@@ -31,12 +31,12 @@ class MinorGCJob final {
   // Cancels any previously scheduled minor GC tasks that have not yet run.
   void CancelTaskIfScheduled();
 
- private:
-  class Task;
-
   bool IsScheduled() const {
     return current_task_id_ != CancelableTaskManager::kInvalidTaskId;
   }
+
+ private:
+  class Task;
 
   Heap* const heap_;
   CancelableTaskManager::Id current_task_id_ =
