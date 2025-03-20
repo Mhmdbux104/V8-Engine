@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b92309_20881df7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-20T13:46:13Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "1e84120499524258c8e9763bf44df4daa60d3790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0005ec47_1f6c0867",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8659,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-20T13:46:13Z",
+      "side": 1,
+      "message": "This code is needed to get the same behaviour as before, where `ASSIGN` explicitly checked for exceptions.\n\nI was a bit unsure where to put this. In PS1 I had it in `Factory::NewJSPromise` (which calls the hooks which potentially terminate or throw), but that method returns a `Handle`, not `MaybeHandle`. So now I moved it here.\nWDYT?",
+      "range": {
+        "startLine": 8658,
+        "startChar": 0,
+        "endLine": 8659,
+        "endChar": 46
+      },
+      "revId": "1e84120499524258c8e9763bf44df4daa60d3790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
