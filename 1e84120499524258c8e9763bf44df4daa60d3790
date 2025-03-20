@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69386bd3_3b83d975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-20T14:10:20Z",
+      "side": 1,
+      "message": "I\u0027m ambivalent about this change.\nWhile I\u0027m not a huge fan of these macros, V8 has a lot of them for different purposes (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.h;l\u003d283?q\u003dassign_return_failure_on_exception), and they do reduce verbosity as well as the potential for typos or omissions. They usually don\u0027t declare new local variables though; presumably someone added that here for convenience.\n\nIn this case, the verbosity delta is small enough that I\u0027m fine with it. But it would also be consistent with the rest of V8 to stick with some kind of `ASSIGN_RETURN_*` macro.",
+      "revId": "1e84120499524258c8e9763bf44df4daa60d3790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0005ec47_1f6c0867",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-03-20T13:46:13Z",
       "side": 1,
       "message": "This code is needed to get the same behaviour as before, where `ASSIGN` explicitly checked for exceptions.\n\nI was a bit unsure where to put this. In PS1 I had it in `Factory::NewJSPromise` (which calls the hooks which potentially terminate or throw), but that method returns a `Handle`, not `MaybeHandle`. So now I moved it here.\nWDYT?",
+      "range": {
+        "startLine": 8658,
+        "startChar": 0,
+        "endLine": 8659,
+        "endChar": 46
+      },
+      "revId": "1e84120499524258c8e9763bf44df4daa60d3790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f3eddb_19210ac1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8659,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-20T14:10:20Z",
+      "side": 1,
+      "message": "I think this is pretty surprising.\nThe purpose of `MaybeHandle` return types is to call out \"careful, this can fail, callers must check for success\". So I think `NewJSPromise` should return a `MaybeHandle`. There are probably also other places where we\u0027re not handling exceptions thrown by embedder promise hooks correctly, so that might be a bigger change. Or perhaps such exceptions should be caught and discarded after returning from the hooks? I have no idea about the intended behavior there.\n\nIf you want to land this as-is, please add a `TODO` to revisit this.",
+      "parentUuid": "0005ec47_1f6c0867",
       "range": {
         "startLine": 8658,
         "startChar": 0,
