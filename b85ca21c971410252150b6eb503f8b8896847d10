@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811f8240_a5068b83",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3850,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-21T15:40:32Z",
+      "side": 1,
+      "message": "Since this is for shrinking, I would even cap it at current capacity. Capping at max capacity means you might accidentally be growing.",
+      "range": {
+        "startLine": 3850,
+        "startChar": 29,
+        "endLine": 3850,
+        "endChar": 44
+      },
+      "revId": "b85ca21c971410252150b6eb503f8b8896847d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d136987_284c0519",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-21T15:40:32Z",
+      "side": 1,
+      "message": "Couldn\u0027t we drop this entire block and just keep the call to `EnsureCapacity` below? I think that one call should suffice to handle all cases.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 3
+      },
+      "revId": "b85ca21c971410252150b6eb503f8b8896847d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc79807_2d942afa",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-21T15:40:32Z",
+      "side": 1,
+      "message": "Move this DCHECK to the caller so you don\u0027t need to pass `target_capacity` to this method?",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 267,
+        "endChar": 16
+      },
+      "revId": "b85ca21c971410252150b6eb503f8b8896847d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee7fecf_92031902",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-21T15:40:32Z",
+      "side": 1,
+      "message": "Afaict we didn\u0027t have this initialization before. Do you think that was a problem?",
+      "range": {
+        "startLine": 450,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 11
+      },
+      "revId": "b85ca21c971410252150b6eb503f8b8896847d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7741a679_72ac0d69",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-21T15:40:32Z",
+      "side": 1,
+      "message": "I find the `AndPageFlags` part confusing. Seeing that name, I expected more flags to be set here. Maybe drop it and rename to just `SetAgeMark` (i.e. the below age mark page flag is implicit)?",
+      "range": {
+        "startLine": 478,
+        "startChar": 24,
+        "endLine": 478,
+        "endChar": 46
+      },
+      "revId": "b85ca21c971410252150b6eb503f8b8896847d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ee1ceb_8dfe9af5",
+        "filename": "src/heap/pretenuring-handler-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-21T15:40:32Z",
+      "side": 1,
+      "message": "I\u0027m 100% sure this holds with pinning (either precise or conservative). We promote pinned pages and in release builds we don\u0027t zap dead objects, so I suppose a memento can \"survive\" that way. No?",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 51
+      },
+      "revId": "b85ca21c971410252150b6eb503f8b8896847d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
