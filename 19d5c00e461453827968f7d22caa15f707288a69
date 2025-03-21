@@ -16,6 +16,24 @@
       "message": "LGTM",
       "revId": "19d5c00e461453827968f7d22caa15f707288a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c35e8c8_94fdc67b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-03-21T11:56:34Z",
+      "side": 1,
+      "message": "but from the other side it means that from API level we could have two groups pointing to one internal igroup, I wanted to avoid this situation initially but since underlying class is ref-counted I can\u0027t argue on that.\n\n\nI\u0027m curious what is the internal use case to have two pointers to one group?",
+      "parentUuid": "75f81843_47ae9dc6",
+      "revId": "19d5c00e461453827968f7d22caa15f707288a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
