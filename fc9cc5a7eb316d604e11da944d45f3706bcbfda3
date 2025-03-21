@@ -107,6 +107,53 @@
       },
       "revId": "fc9cc5a7eb316d604e11da944d45f3706bcbfda3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5d3311_5521adc8",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/language/features.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-21T17:17:00Z",
+      "side": 1,
+      "message": "I am not aware of any other proposal that adds new syntax. @syg knows better. \nAbout launch process, I think it is a good idea to add a note to check this fuzzer. I thought if the new syntax is covered by Babel we should not do anything specific on our side.",
+      "parentUuid": "06f22823_0493bd7a",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 48
+      },
+      "revId": "fc9cc5a7eb316d604e11da944d45f3706bcbfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1320d5b6_a57b900f",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/language/features.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-21T17:17:00Z",
+      "side": 1,
+      "message": "Question: are these lines supposed to throw syntax errors? I think they are throwing type error here.",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 42
+      },
+      "revId": "fc9cc5a7eb316d604e11da944d45f3706bcbfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
