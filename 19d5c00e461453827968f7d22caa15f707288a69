@@ -34,6 +34,24 @@
       "parentUuid": "75f81843_47ae9dc6",
       "revId": "19d5c00e461453827968f7d22caa15f707288a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "499d4870_96fb3e2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-03-21T13:52:39Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand. This changes the external API, not the internal way to point to a group.",
+      "parentUuid": "1c35e8c8_94fdc67b",
+      "revId": "19d5c00e461453827968f7d22caa15f707288a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
