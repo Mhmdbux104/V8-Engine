@@ -377,6 +377,10 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   Builtins* builtins = isolate->builtins();
   DCHECK(!builtins->initialized_);
 
+  if (v8_flags.builtins_effects_src != nullptr) {
+    builtins->InitializeEffectsState();
+  }
+
   if (v8_flags.dump_builtins_hashes_to_file) {
     // Create an empty file.
     std::ofstream(v8_flags.dump_builtins_hashes_to_file, std::ios_base::trunc);
@@ -488,6 +492,10 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   scheduler.AwaitAndFinalizeCurrentBatch(isolate);
   CHECK_EQ(Builtins::kBuiltinCount, builtins_built_without_job_count +
                                         scheduler.builtins_installed_count());
+
+  if (v8_flags.builtins_effects_src != nullptr) {
+    builtins->FinalizeEffects();
+  }
 
   // Add the generated builtins to the isolate.
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
