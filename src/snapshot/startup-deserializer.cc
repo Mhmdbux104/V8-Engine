@@ -35,6 +35,12 @@ void StartupDeserializer::DeserializeIntoIsolate() {
   // Builtins are not yet created.
   DCHECK(!isolate()->builtins()->is_initialized());
 
+#if V8_ENABLE_ISX_BUILTIN
+  if (Builtins::IsCPUSupportISX() && snapshot_isx_swapped()) {
+    isolate()->set_buitlin_table_isx_swapped(true);
+  }
+#endif  // V8_ENABLE_ISX_BUILTIN
+
   {
     DeserializeAndCheckExternalReferenceTable();
 

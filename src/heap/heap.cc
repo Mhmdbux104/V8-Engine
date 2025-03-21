@@ -4849,6 +4849,22 @@ void Heap::IterateBuiltins(RootVisitor* v) {
     v->VisitRootPointer(Root::kBuiltins, name, builtins->builtin_slot(builtin));
   }
 
+#if V8_ENABLE_ISX_BUILTIN
+  for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
+       ++builtin) {
+    Tagged<Code> new_code = builtins->code(builtin);
+
+    auto maybe_isx = Builtins::GetISXVariant(builtin);
+    if (v8_flags.embedded_src == nullptr && Builtins::IsCPUSupportISX() &&
+        !isolate()->buitlin_table_isx_swapped() && maybe_isx.has_value()) {
+      Tagged<Code> isx_code = builtins->code(maybe_isx.value());
+      builtins->set_code(maybe_isx.value(), new_code);
+      builtins->set_code(builtin, isx_code);
+      isolate()->set_buitlin_table_isx_swapped(true);
+    }
+  }
+#endif
+
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLastTier0;
        ++builtin) {
     v->VisitRootPointer(Root::kBuiltins, Builtins::name(builtin),

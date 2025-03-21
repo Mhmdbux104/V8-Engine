@@ -140,13 +140,26 @@ FullObjectSlot Builtins::builtin_tier0_slot(Builtin builtin) {
 }
 
 void Builtins::set_code(Builtin builtin, Tagged<Code> code) {
-  DCHECK_EQ(builtin, code->builtin_id());
+  // DCHECK_EQ(builtin, code->builtin_id());
   DCHECK(Internals::HasHeapObjectTag(code.ptr()));
   // The given builtin may be uninitialized thus we cannot check its type here.
   isolate_->builtin_table()[Builtins::ToInt(builtin)] = code.ptr();
 }
 
 Tagged<Code> Builtins::code(Builtin builtin) {
+#if V8_ENABLE_ISX_BUILTIN
+  if (Builtins::IsCPUSupportISX() && isolate_->buitlin_table_isx_swapped()) {
+    // we have to use previous builtin id if we found an ISX builtin by its
+    // address.
+    auto maybe_isx = Builtins::GetISXVariant(builtin);
+    auto maybe_general = Builtins::GetGeneralVariant(builtin);
+    if (maybe_isx.has_value()) {
+      builtin = maybe_isx.value();
+    } else if (maybe_general.has_value()) {
+      builtin = maybe_general.value();
+    }
+  }
+#endif
   Address ptr = isolate_->builtin_table()[Builtins::ToInt(builtin)];
   return Cast<Code>(Tagged<Object>(ptr));
 }
@@ -385,7 +398,8 @@ void Builtins::InitializeIsolateDataTables(Isolate* isolate) {
     DCHECK(Builtins::IsBuiltinId(isolate->builtins()->code(i)->builtin_id()));
     DCHECK(!isolate->builtins()->code(i)->has_instruction_stream());
     isolate_data->builtin_entry_table()[ToInt(i)] =
-        embedded_data.InstructionStartOf(i);
+        embedded_data.InstructionStartOf(
+            isolate->builtins()->code(i)->builtin_id());
   }
 
   // T0 tables.
