@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10f5c90_088a4886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-21T15:38:51Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "fc9cc5a7eb316d604e11da944d45f3706bcbfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07182acc_e5d8dc78",
+        "filename": "tools/clusterfuzz/js_fuzzer/db.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-21T15:38:51Z",
+      "side": 1,
+      "message": "The unsorted order was not stable and changed when changing the babel options. This leads to the expectation change in the index.json. From now on it should be stable.",
+      "revId": "fc9cc5a7eb316d604e11da944d45f3706bcbfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84794341_faa71c1a",
+        "filename": "tools/clusterfuzz/js_fuzzer/source_helpers.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-21T15:38:51Z",
+      "side": 1,
+      "message": "Only this is new. The others are all covered by the added test now. They are all supported by Babel in its default version. This became probably redundant a long time ago, e.g. here: http://shortn/_n58bhEVeUK",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13f8e6b4_9149ccaa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/clusterfuzz/js_fuzzer/source_helpers.js",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tools/clusterfuzz/js_fuzzer/source_helpers.js",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "fc9cc5a7eb316d604e11da944d45f3706bcbfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f22823_0493bd7a",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/language/features.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-21T15:38:51Z",
+      "side": 1,
+      "message": "@rezvan, @syg:\nIs there anything the fuzzer might be missing from recently shipped or staged features?\n\nOnly things that create syntax errors are relevant. The fuzzer generally doesn\u0027t work with modules... so also these can be ignored.\n\nI wonder if the lanuch process for language features should mention to take a look here...",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 48
+      },
+      "revId": "fc9cc5a7eb316d604e11da944d45f3706bcbfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
