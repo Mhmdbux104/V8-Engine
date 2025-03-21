@@ -16,6 +16,23 @@
       "message": "Dominik PTAL, this should fix the crashes we saw in the wild (https://crbug.com/405047989).\nMichael FYI.",
       "revId": "87a95bad822617edc7680a7ecd0a03e2ffbdb5a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a78936_75cf00f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-21T12:31:11Z",
+      "side": 1,
+      "message": "Great catch! LGTM",
+      "revId": "87a95bad822617edc7680a7ecd0a03e2ffbdb5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
