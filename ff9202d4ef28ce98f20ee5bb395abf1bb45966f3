@@ -16,6 +16,23 @@
       "message": "syg@,rezvan@ Friendly Ping :)",
       "revId": "ff9202d4ef28ce98f20ee5bb395abf1bb45966f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ab1e20_13e39203",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-21T22:56:28Z",
+      "side": 1,
+      "message": "Sorry about delay, didn\u0027t realize +1 reset.",
+      "revId": "ff9202d4ef28ce98f20ee5bb395abf1bb45966f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
