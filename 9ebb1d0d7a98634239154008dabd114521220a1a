@@ -46,6 +46,30 @@
       },
       "revId": "9ebb1d0d7a98634239154008dabd114521220a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a51f284_d52a5895",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-21T09:03:45Z",
+      "side": 0,
+      "message": "Ok, we need to allow it at least for `always_allocate()` as well. I think this still makes a lot of sense. PTALA",
+      "parentUuid": "2e52841f_2d3e7201",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 72
+      },
+      "revId": "9ebb1d0d7a98634239154008dabd114521220a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
