@@ -94,6 +94,30 @@
       },
       "revId": "9ebb1d0d7a98634239154008dabd114521220a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b873bb3b_0c2ec475",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-21T09:10:10Z",
+      "side": 0,
+      "message": "Why do we need it for `always_allocate()`? That doesn\u0027t make sense to me.\nUntil the launched `--separate-gc-phases` a few weeks ago, new spaces could not grow dynamically between GCs, and if it ran out of space you had to have a minor GC even if `always_allocate()` was true.\nWhat changed now? Are you sure it\u0027s not a bug?",
+      "parentUuid": "12ae021d_f50492fe",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 72
+      },
+      "revId": "9ebb1d0d7a98634239154008dabd114521220a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
