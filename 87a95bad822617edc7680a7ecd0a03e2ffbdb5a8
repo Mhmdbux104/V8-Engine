@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f232d90_d7e7ab11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-21T11:31:46Z",
+      "side": 1,
+      "message": "Dominik PTAL, this should fix the crashes we saw in the wild (https://crbug.com/405047989).\nMichael FYI.",
+      "revId": "87a95bad822617edc7680a7ecd0a03e2ffbdb5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
