@@ -44,6 +44,8 @@ class Scavenger {
   static constexpr int kPinnedListSegmentSize = 64;
   static constexpr int kPromotedListSegmentSize = 256;
 
+  using PinnedObjects = std::vector<std::tuple<Address, MapWord, size_t>>;
+
   using CopiedList =
       ::heap::base::Worklist<Tagged<HeapObject>, kCopiedListSegmentSize>;
 
@@ -85,10 +87,11 @@ class Scavenger {
 
   void PinAndPushObject(MemoryChunk* chunk, Tagged<HeapObject> object,
                         MapWord map_word);
-  void VisitPinnedObjects();
 
   size_t bytes_copied() const { return copied_size_; }
   size_t bytes_promoted() const { return promoted_size_; }
+
+  PinnedObjects&& ExtractPinnedObjects() { return std::move(pinned_objects_); }
 
  private:
   enum PromotionHeapChoice { kPromoteIntoLocalHeap, kPromoteIntoSharedHeap };
@@ -201,6 +204,7 @@ class Scavenger {
   size_t copied_size_{0};
   size_t promoted_size_{0};
   EvacuationAllocator allocator_;
+  PinnedObjects pinned_objects_;
 
   const bool is_logging_;
   const bool is_incremental_marking_;
@@ -234,8 +238,6 @@ class RootScavengeVisitor final : public RootVisitor {
 
 class ScavengerCollector {
  public:
-  using PinnedObjects = std::vector<std::tuple<Address, MapWord, size_t>>;
-
   static const int kMaxScavengerTasks = 8;
   static const int kMainThreadId = 0;
 
@@ -264,7 +266,6 @@ class ScavengerCollector {
    private:
     void ProcessItems(JobDelegate* delegate, Scavenger* scavenger);
     void ConcurrentScavengePages(Scavenger* scavenger);
-    void VisitPinnedObjects(Scavenger* scavenger);
 
     ScavengerCollector* collector_;
 
@@ -293,7 +294,8 @@ class ScavengerCollector {
       }
     }
 
-    void StartSweeping(const PinnedObjects&& pinned_objects);
+    void StartSweeping(
+        const std::vector<Scavenger::PinnedObjects>&& pinned_objects);
     void FinishSweeping();
     bool IsSweeping() const {
       DCHECK_IMPLIES(job_handle_, job_handle_->IsValid());
@@ -303,7 +305,8 @@ class ScavengerCollector {
    private:
     class JobTask : public v8::JobTask {
      public:
-      JobTask(Heap* heap, const PinnedObjects&& pinned_objects);
+      JobTask(Heap* heap,
+              const std::vector<Scavenger::PinnedObjects>&& pinned_objects);
       ~JobTask() { DCHECK(is_done_.load(std::memory_order_relaxed)); }
 
       void Run(JobDelegate* delegate) override;
@@ -334,7 +337,7 @@ class ScavengerCollector {
       void CreateFillerFreeHandler(Address address, size_t size);
 
       Heap* const heap_;
-      const PinnedObjects pinned_objects_;
+      const std::vector<Scavenger::PinnedObjects> all_pinned_objects_;
       const uint64_t trace_id_;
       const bool should_zap_;
 
