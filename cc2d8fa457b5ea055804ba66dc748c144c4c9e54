@@ -16,6 +16,69 @@
       "message": "ptal (pinpoint is running, not expecting to see anything interesting there...)",
       "revId": "cc2d8fa457b5ea055804ba66dc748c144c4c9e54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220c015c_169ed852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-21T14:59:42Z",
+      "side": 1,
+      "message": "LGTM % comments, thanks :)",
+      "revId": "cc2d8fa457b5ea055804ba66dc748c144c4c9e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b956a358_6ae32247",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2119,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-21T14:59:42Z",
+      "side": 1,
+      "message": "```suggestion\n    ScopedVar\u003cObject, AssemblerT\u003e result(\n        this, __ HeapConstant(local_factory_-\u003etrue_value()));\n\n    IF (__ TaggedEqual(entry, __ SmiConstant(Smi::FromInt(-1)))) {\n      result \u003d __ HeapConstant(local_factory_-\u003efalse_value());\n    }\n```",
+      "range": {
+        "startLine": 2114,
+        "startChar": 0,
+        "endLine": 2119,
+        "endChar": 5
+      },
+      "revId": "cc2d8fa457b5ea055804ba66dc748c144c4c9e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6743714c_444f1a50",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7493,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-21T14:59:42Z",
+      "side": 1,
+      "message": "Let\u0027s add the Call property, and manually define MaxCallStackArgs (please update MapPrototypeGet as well if you don\u0027t mind)",
+      "range": {
+        "startLine": 7490,
+        "startChar": 0,
+        "endLine": 7493,
+        "endChar": 30
+      },
+      "revId": "cc2d8fa457b5ea055804ba66dc748c144c4c9e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
