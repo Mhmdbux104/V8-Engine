@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833faa06_2cb4c21f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-21T10:22:25Z",
+      "side": 1,
+      "message": "I moved the builtin swap here, it happens with initialization of builtin table, so I guess it\u0027s OK for use to aviod wrong reference of the builtin code object\u0027s pointer.\n\nThe reason why I didn\u0027t place it on `PostprocessCode` is that in this function, we could just got the current builtin code object, but it\u0027s hard to get the another `ISX/General` variant, so I did the swap here, WDYT, is that make sense?",
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

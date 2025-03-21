@@ -140,6 +140,24 @@
       "parentUuid": "d6dfc0ac_1ebc33a1",
       "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85951c9c_a8a003d4",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-03-21T10:22:25Z",
+      "side": 1,
+      "message": "Thank you for your suggestion! I place the swap at a earlier method, please see details in another comment.",
+      "parentUuid": "2b80aa1c_a8cb37ee",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
