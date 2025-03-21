@@ -31,4 +31,21 @@ describe('Available variables and functions', () => {
         'available_variables_expected.js',
         JSON.stringify(result, null, 2));
   });
+
+  it('test small', () => {
+    const source = helpers.loadTestData('available_variables_simple.js');
+    const result = new Array();
+
+    babelTraverse(source.ast, {
+      CallExpression(path) {
+        result.push({
+          variables: common.availableVariables(path),
+        });
+      }
+    });
+
+    helpers.assertExpectedResult(
+        'available_variables_simple_expected.js',
+        JSON.stringify(result, null, 2));
+  });
 });
