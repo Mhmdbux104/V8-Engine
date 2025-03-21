@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826be3f9_8977193e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-21T15:52:55Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "7ff536f5b57ee1f5083d797c3310e2159676dd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030539b5_c95380ae",
+        "filename": "tools/clusterfuzz/js_fuzzer/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-21T15:52:55Z",
+      "side": 1,
+      "message": "Except this one. From 7.6.0 on something weird happens to variable scopes that I need to investigate if it\u0027s a bug or feature.",
+      "range": {
+        "startLine": 15,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "7ff536f5b57ee1f5083d797c3310e2159676dd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
