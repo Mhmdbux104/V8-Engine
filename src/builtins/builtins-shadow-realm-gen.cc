@@ -164,7 +164,7 @@ TF_BUILTIN(ShadowRealmGetWrappedValue, ShadowRealmBuiltinsAssembler) {
   // We don't need to check the exact accessor here because the only case
   // custom accessor arise is with function templates via API, and in that
   // case the object is in dictionary mode
-  TNode<DescriptorArray> descriptors = LoadMapInstanceDescriptors(map);
+  TNode<DescriptorArray> descriptors = CAST(LoadMapInstanceDescriptors(map));
   CheckAccessor(
       descriptors,
       IntPtrConstant(
