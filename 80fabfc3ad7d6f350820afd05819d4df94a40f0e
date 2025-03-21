@@ -16,6 +16,67 @@
       "message": "PTAL",
       "revId": "80fabfc3ad7d6f350820afd05819d4df94a40f0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b412384b_84ef54df",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-21T08:45:22Z",
+      "side": 1,
+      "message": "Question to Andrew: Do we have to have these version numbers in the package names? E.g. the package platform-tools doesn\u0027t have it. And the auto-rollers could just roll it. The two packages that have the numbers can\u0027t auto-roll. Could these numbers just be removed in some future version?",
+      "range": {
+        "startLine": 188,
+        "startChar": 78,
+        "endLine": 188,
+        "endChar": 84
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd8634d8_e7e4ad5d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "DEPS",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "              \u0027package\u0027: \u0027chromium/third_party/android_sdk/public/build-tools\u0027,\n"
+            },
+            {
+              "path": "DEPS",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "              \u0027package\u0027: \u0027chromium/third_party/android_sdk/public/sources\u0027,\n"
+            },
+            {
+              "path": "DEPS",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "        \u0027version\u0027: \u0027Idl-vYnWGnM8K3XJhM3h6zjYVDXlnljVz3FE00V9IM8C\u0027, # NDK r26\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80fabfc3ad7d6f350820afd05819d4df94a40f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
