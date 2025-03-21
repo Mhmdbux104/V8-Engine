@@ -317,6 +317,7 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   void NotifyFullSweepingCompleted();
   void NotifyYoungSweepingCompleted();
+  void NotifyYoungSweepingCompletedNoStop();
 
   void NotifyFullCppGCCompleted();
   void NotifyYoungCppGCRunning();
