@@ -33,6 +33,24 @@
       "message": "Can\u0027t you get into a situation here where `last` is a lone lead surrogate but we still run out of capacity to encode the current character? In that case we should leave in the bad char replacement as-is, no?",
       "revId": "357f6e261a3752e27fc22a9818cd2410cfa1a070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce680ce9_8d3f5813",
+        "filename": "src/strings/unicode-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 3945697
+      },
+      "writtenOn": "2025-03-21T14:08:24Z",
+      "side": 1,
+      "message": "Thanks! Handled it now, and added a test case for it.",
+      "parentUuid": "b2bc43e6_c51a4cfb",
+      "revId": "357f6e261a3752e27fc22a9818cd2410cfa1a070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
