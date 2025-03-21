@@ -7,6 +7,7 @@
 #include <atomic>
 #include <optional>
 
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
@@ -95,21 +96,12 @@ bool SemiSpace::EnsureCapacity(size_t capacity) {
   return true;
 }
 
-bool SemiSpace::Commit(size_t target_capacity) {
-  if (!EnsureCapacity(target_capacity)) {
-    return false;
-  }
-  Reset();
-  DCHECK_EQ(target_capacity, CommittedMemory());
-  DCHECK(IsCommitted());
-  return true;
-}
-
 void SemiSpace::Uncommit() {
-  DCHECK(IsCommitted());
   DCHECK_EQ(CommittedMemory(),
             memory_chunk_list_.size() * PageMetadata::kPageSize);
-  RewindPages(static_cast<int>(memory_chunk_list_.size()));
+  if (!memory_chunk_list_.Empty()) {
+    RewindPages(static_cast<int>(memory_chunk_list_.size()));
+  }
   current_page_ = nullptr;
   current_capacity_ = 0;
   quarantined_pages_count_ = 0;
@@ -122,19 +114,6 @@ size_t SemiSpace::CommittedPhysicalMemory() const {
   if (!IsCommitted()) return 0;
   if (!base::OS::HasLazyCommits()) return CommittedMemory();
   return committed_physical_memory_;
-}
-
-bool SemiSpace::GrowTo(size_t new_capacity) {
-  if (!IsCommitted()) {
-    if (!Commit(new_capacity)) {
-      DCHECK(!IsCommitted());
-      return false;
-    }
-  }
-  if (!EnsureCapacity(new_capacity)) {
-    return false;
-  }
-  return true;
 }
 
 bool SemiSpace::AllocateFreshPage() {
@@ -167,12 +146,6 @@ void SemiSpace::RewindPages(int num_pages) {
   DecrementCommittedPhysicalMemory(uncommitted_physical_memory);
 }
 
-void SemiSpace::ShrinkTo(size_t new_capacity) {
-  if (IsCommitted()) {
-    EnsureCapacity(new_capacity);
-  }
-}
-
 void SemiSpace::FixPagesFlags() {
   const auto to_space_flags =
       MemoryChunk::YoungGenerationPageFlags(
@@ -192,14 +165,6 @@ void SemiSpace::FixPagesFlags() {
     }
     DCHECK(chunk->InYoungGeneration());
   }
-}
-
-void SemiSpace::Reset() {
-  DCHECK(first_page());
-  DCHECK(last_page());
-  current_page_ = first_page();
-  current_capacity_ = PageMetadata::kPageSize;
-  quarantined_pages_count_ = 0;
 }
 
 void SemiSpace::RemovePage(PageMetadata* page) {
@@ -226,9 +191,6 @@ void SemiSpace::MovePageToTheEnd(PageMetadata* page) {
 }
 
 void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
-  // We won't be swapping semispaces without data in them.
-  DCHECK(from->first_page());
-  DCHECK(to->first_page());
   // We swap all properties but id_.
   std::swap(from->memory_chunk_list_, to->memory_chunk_list_);
   std::swap(from->current_page_, to->current_page_);
@@ -259,8 +221,20 @@ void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
 }
 
 bool SemiSpace::AdvancePage(size_t target_capacity) {
-  PageMetadata* next_page = current_page_->next_page();
-  if (!next_page) return false;
+  PageMetadata* next_page =
+      current_page_ ? current_page_->next_page() : first_page();
+
+  if (!next_page && current_capacity_ < target_capacity) {
+    DCHECK_EQ(current_page_, last_page());
+    if (!AllocateFreshPage()) return false;
+    next_page = last_page();
+    DCHECK_NOT_NULL(next_page);
+  }
+
+  if (!next_page) {
+    return false;
+  }
+
   current_page_ = next_page;
   base::AsAtomicWord::Relaxed_Store(
       &current_capacity_, current_capacity_ + PageMetadata::kPageSize);
@@ -402,7 +376,6 @@ void SemiSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
   page->set_owner(this);
   AccountCommitted(PageMetadata::kPageSize);
   IncrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
-  DCHECK(!memory_chunk_list_.Empty());
   memory_chunk_list_.PushFront(page);
   quarantined_pages_count_++;
 }
@@ -442,52 +415,29 @@ SemiSpaceNewSpace::SemiSpaceNewSpace(Heap* heap,
   DCHECK_LE(static_cast<size_t>(PageMetadata::kPageSize), minimum_capacity_);
   DCHECK_LE(minimum_capacity_, target_capacity_);
   DCHECK_LE(target_capacity_, maximum_capacity_);
-
-  if (!to_space_.Commit(target_capacity_)) {
-    DCHECK(!to_space_.IsCommitted());
-    V8::FatalProcessOutOfMemory(heap->isolate(), "New space setup");
-  }
-  age_mark_ = to_space_.first_page()->area_start();
-  DCHECK(!from_space_.IsCommitted());  // No need to use memory yet.
-  ResetCurrentSpace();
 }
 
 void SemiSpaceNewSpace::Grow(size_t new_capacity) {
   heap()->safepoint()->AssertActive();
-  DCHECK_LT(TotalCapacity(), MaximumCapacity());
-  DCHECK_LE(new_capacity, MaximumCapacity());
-
   DCHECK(MemoryChunk::IsAligned(new_capacity));
+  DCHECK_LE(minimum_capacity_, new_capacity);
   DCHECK_LE(new_capacity, maximum_capacity_);
-  DCHECK_GT(new_capacity, target_capacity_);
-
-  if (to_space_.GrowTo(new_capacity)) {
-    // Only grow from space if we managed to grow to-space.
-    if (!from_space_.GrowTo(new_capacity)) {
-      // If we managed to grow to-space but couldn't grow from-space,
-      // attempt to shrink to-space.
-      to_space_.ShrinkTo(target_capacity_);
-      return;
-    }
-  }
-
   target_capacity_ = new_capacity;
-  DCHECK_SEMISPACE_ALLOCATION_TOP(allocation_top(), to_space_);
 }
 
 void SemiSpaceNewSpace::SetAgeMarkAndPageFlags() {
   age_mark_ = allocation_top();
   PageMetadata* age_mark_page =
-      PageMetadata::FromAllocationAreaAddress(age_mark_);
+      age_mark_ ? PageMetadata::FromAllocationAreaAddress(age_mark_) : nullptr;
+  DCHECK_IMPLIES(age_mark_page, age_mark_page->Chunk()->IsToPage());
   size_t below_age_mark_pages = 0;
-  DCHECK_EQ(age_mark_page->owner(), &to_space());
   // Mark all pages up to the one containing mark.
   for (PageMetadata* p : to_space()) {
     below_age_mark_pages++;
     p->Chunk()->SetFlagNonExecutable(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK);
     if (p == age_mark_page) break;
   }
-  DCHECK_LT(to_space().quarantined_pages_count_, below_age_mark_pages);
+  DCHECK_LE(to_space().quarantined_pages_count_, below_age_mark_pages);
   USE(below_age_mark_pages);
 }
 
@@ -496,15 +446,11 @@ void SemiSpaceNewSpace::Shrink(size_t new_capacity) {
   DCHECK_LE(minimum_capacity_, new_capacity);
   DCHECK_LE(new_capacity, maximum_capacity_);
 
-  if (new_capacity < TotalCapacity()) {
-    to_space_.ShrinkTo(new_capacity);
-    // Only shrink from-space if we managed to shrink to-space.
-    if (from_space_.IsCommitted()) from_space_.Reset();
-    from_space_.ShrinkTo(new_capacity);
+  if (new_capacity < target_capacity_) {
+    to_space_.EnsureCapacity(new_capacity);
     target_capacity_ = new_capacity;
   }
   DCHECK_SEMISPACE_ALLOCATION_TOP(allocation_top(), to_space_);
-  if (!from_space_.IsCommitted()) return;
   from_space_.Uncommit();
 }
 
@@ -523,24 +469,8 @@ bool SemiSpaceNewSpace::EnsureCurrentCapacity() {
          from_space_.EnsureCapacityIfCommitted(target_capacity_);
 }
 
-void SemiSpaceNewSpace::ResetCurrentSpace() {
-  to_space_.Reset();
-  quarantined_size_ = 0;
-  // Clear all mark-bits in the to-space.
-  for (PageMetadata* p : to_space_) {
-    if (!v8_flags.separate_gc_phases) {
-      p->ClearLiveness();
-    } else {
-      DCHECK(p->IsLivenessClear());
-    }
-    // Concurrent marking may have local live bytes for this page.
-    heap()->concurrent_marking()->ClearMemoryChunkData(p);
-  }
-  ResetAllocationTopToCurrentPageStart();
-}
-
 bool SemiSpaceNewSpace::AddFreshPage() {
-  DCHECK_EQ(allocation_top(), to_space_.page_high());
+  DCHECK_IMPLIES(allocation_top(), allocation_top() == to_space_.page_high());
 
   if (to_space_.AdvancePage(target_capacity_)) {
     ResetAllocationTopToCurrentPageStart();
@@ -586,6 +516,7 @@ void SemiSpaceNewSpace::ResetParkedAllocationBuffers() {
 }
 
 int SemiSpaceNewSpace::GetSpaceRemainingOnCurrentPageForTesting() {
+  if (!allocation_top()) return 0;
   return static_cast<int>(to_space_.page_high() - allocation_top());
 }
 
@@ -676,6 +607,11 @@ void SemiSpaceNewSpace::MakeAllPagesInFromSpaceIterable() {
 }
 
 void SemiSpaceNewSpace::MakeUnusedPagesInToSpaceIterable() {
+  if (!to_space().current_page()) {
+    DCHECK(to_space().memory_chunk_list().Empty());
+    return;
+  }
+
   PageIterator it(to_space().current_page());
 
   // Fix the remaining unused pages in the "to" semispace.
@@ -710,14 +646,21 @@ bool SemiSpaceNewSpace::ContainsSlow(Address a) const {
 }
 
 size_t SemiSpaceNewSpace::Size() const {
-  size_t top = allocation_top();
+  size_t const top = allocation_top();
+  size_t const quarantined = QuarantinedSize();
 
-  DCHECK_GE(top, to_space_.page_low());
-  return QuarantinedSize() +
-         (to_space_.current_capacity() - PageMetadata::kPageSize) /
-             PageMetadata::kPageSize *
-             MemoryChunkLayout::AllocatableMemoryInDataPage() +
-         static_cast<size_t>(top - to_space_.page_low());
+  if (top) {
+    PageMetadata* top_page = PageMetadata::FromAllocationAreaAddress(top);
+    DCHECK(top_page->Chunk()->IsToPage());
+    return quarantined +
+           (to_space_.current_capacity() - PageMetadata::kPageSize) /
+               PageMetadata::kPageSize *
+               MemoryChunkLayout::AllocatableMemoryInDataPage() +
+           static_cast<size_t>(top - to_space_.page_low());
+  } else {
+    DCHECK_EQ(to_space_.current_capacity(), 0);
+    return quarantined;
+  }
 }
 
 size_t SemiSpaceNewSpace::AllocatedSinceLastGC() const {
@@ -728,22 +671,31 @@ size_t SemiSpaceNewSpace::AllocatedSinceLastGC() const {
 
 void SemiSpaceNewSpace::GarbageCollectionPrologue() {
   ResetParkedAllocationBuffers();
-
-  // We need to commit from space here to be able to check for from/to space
-  // pages later on in the GC. We need to commit before sweeping starts to avoid
-  // empty pages being reused for commiting from space and thus ending up with
-  // remembered set entries that point to from space instead of freed memory.
-  if (!from_space_.Commit(target_capacity_)) {
-    heap_->FatalProcessOutOfMemory("Committing semi space failed.");
-  }
 }
 
-void SemiSpaceNewSpace::EvacuatePrologue() {
+void SemiSpaceNewSpace::SwapSemiSpaces() {
   // Flip the semispaces. After flipping, to space is empty and from space has
   // live objects.
   SemiSpace::Swap(&from_space_, &to_space_);
-  ResetCurrentSpace();
+
+  to_space_.current_page_ = to_space_.first_page();
+  to_space_.current_capacity_ =
+      to_space_.current_page() ? PageMetadata::kPageSize : 0;
+  to_space_.quarantined_pages_count_ = 0;
+  quarantined_size_ = 0;
+  ResetAllocationTopToCurrentPageStart();
   DCHECK_EQ(0u, Size());
+
+  // Clear all mark-bits in the to-space.
+  for (PageMetadata* p : to_space_) {
+    if (!v8_flags.separate_gc_phases) {
+      p->ClearLiveness();
+    } else {
+      DCHECK(p->IsLivenessClear());
+    }
+    // Concurrent marking may have local live bytes for this page.
+    heap()->concurrent_marking()->ClearMemoryChunkData(p);
+  }
 }
 
 void SemiSpaceNewSpace::GarbageCollectionEpilogue() {
@@ -783,29 +735,33 @@ bool SemiSpaceNewSpace::IsPromotionCandidate(
 std::optional<std::pair<Address, Address>> SemiSpaceNewSpace::Allocate(
     int size_in_bytes, AllocationAlignment alignment) {
   size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes);
-  DCHECK_SEMISPACE_ALLOCATION_TOP(allocation_top(), to_space_);
-
-  Address top = allocation_top();
-  Address high = to_space_.page_high();
-  int filler_size = Heap::GetFillToAlign(top, alignment);
-  int aligned_size_in_bytes = size_in_bytes + filler_size;
-
-  if (top + aligned_size_in_bytes <= high) {
-    IncrementAllocationTop(high);
-    return std::pair(top, high);
+  if (allocation_top()) {
+    DCHECK_SEMISPACE_ALLOCATION_TOP(allocation_top(), to_space_);
   }
 
-  int remaining_in_page = static_cast<int>(high - top);
-  heap()->CreateFillerObjectAt(top, remaining_in_page);
-  SetAllocationTop(high);
+  Address top = allocation_top();
+  if (top) {
+    Address high = to_space_.page_high();
+    int filler_size = Heap::GetFillToAlign(top, alignment);
+    int aligned_size_in_bytes = size_in_bytes + filler_size;
 
-  // We park unused allocation buffer space of allocations happening from the
-  // mutator.
-  if (v8_flags.allocation_buffer_parking &&
-      heap()->gc_state() == Heap::NOT_IN_GC &&
-      remaining_in_page >= kAllocationBufferParkingThreshold) {
-    parked_allocation_buffers_.push_back(
-        ParkedAllocationBuffer(remaining_in_page, top));
+    if (top + aligned_size_in_bytes <= high) {
+      IncrementAllocationTop(high);
+      return std::pair(top, high);
+    }
+
+    int remaining_in_page = static_cast<int>(high - top);
+    heap()->CreateFillerObjectAt(top, remaining_in_page);
+    SetAllocationTop(high);
+
+    // We park unused allocation buffer space of allocations happening from the
+    // mutator.
+    if (v8_flags.allocation_buffer_parking &&
+        heap()->gc_state() == Heap::NOT_IN_GC &&
+        remaining_in_page >= kAllocationBufferParkingThreshold) {
+      parked_allocation_buffers_.push_back(
+          ParkedAllocationBuffer(remaining_in_page, top));
+    }
   }
 
   if (AddFreshPage()) {
@@ -843,7 +799,13 @@ AllocatorPolicy* SemiSpaceNewSpace::CreateAllocatorPolicy(
 }
 
 void SemiSpaceNewSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
+  const bool was_empty = to_space_.memory_chunk_list().Empty();
   to_space_.MoveQuarantinedPage(chunk);
+  if (was_empty) {
+    DCHECK_EQ(to_space_.current_capacity(), 0);
+    to_space_.current_page_ = PageMetadata::cast(chunk->Metadata());
+    SetAllocationTop(to_space().page_high());
+  }
 }
 
 // -----------------------------------------------------------------------------
