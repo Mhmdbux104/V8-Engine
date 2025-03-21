@@ -118,6 +118,30 @@
       },
       "revId": "9ebb1d0d7a98634239154008dabd114521220a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d33dfb_00e7e6a6",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-21T09:22:33Z",
+      "side": 0,
+      "message": "The DCHECK basically mirrors the conditions in Heap::ShouldExpandYoungGenerationOnSlowAllocation. See this line [0] here in the code that you added in  Heap::ShouldExpandYoungGenerationOnSlowAllocation. AFAIU this also allows to grow new space if `always_allocate()` is true.\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d5378;drc\u003d3c9c27552160fdcddf42a8f9945852e892bc22f1",
+      "parentUuid": "b873bb3b_0c2ec475",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 72
+      },
+      "revId": "9ebb1d0d7a98634239154008dabd114521220a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
