@@ -201,13 +201,13 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
           reinterpret_cast<void*>(base()),
           reinterpret_cast<void*>(base() + non_allocatable_size));
 
-    // Exclude the reserved area from further allocations if it doesn't fit
-    // into non-allocatable area.
+    // Exclude the first page from allocatable pages if the required writable
+    // area doesn't fit into the non-allocatable area.
     if (non_allocatable_size < required_writable_area_size) {
       TRACE("=== Exclude the first page from allocatable area\n");
       reserved_area = kPageSize;
-      CHECK(page_allocator_->AllocatePagesAt(base(), reserved_area,
-                                             PageAllocator::kNoAccess));
+      CHECK(page_allocator_->AllocatePagesAt(
+          page_allocator_->begin(), reserved_area, PageAllocator::kNoAccess));
     }
     // Commit required amount of writable memory.
     if (!reservation()->SetPermissions(base(), required_writable_area_size,
