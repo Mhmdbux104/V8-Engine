@@ -6135,7 +6135,7 @@ std::optional<BailoutReason> MaglevGraphBuildingPhase::Run(PipelineData* data,
 
   // Copying {inlined_functions} from Maglev to Turboshaft.
   for (OptimizedCompilationInfo::InlinedFunctionHolder holder :
-       maglev_graph->inlined_functions()) {
+       compilation_info->inlined_functions()) {
     data->info()->inlined_functions().push_back(holder);
   }
 

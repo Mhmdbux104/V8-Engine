@@ -61,6 +61,11 @@ class TemplateInfo
   enum class CachingMode { kLimited, kUnlimited };
 
   template <typename ReturnType>
+  static MaybeHandle<ReturnType> ProbeFunctionTemplatesCache(
+      Isolate* isolate, DirectHandle<NativeContext> native_context,
+      int serial_number, CachingMode caching_mode);
+
+  template <typename ReturnType>
   static MaybeHandle<ReturnType> ProbeInstantiationsCache(
       Isolate* isolate, DirectHandle<NativeContext> native_context,
       int serial_number, CachingMode caching_mode);

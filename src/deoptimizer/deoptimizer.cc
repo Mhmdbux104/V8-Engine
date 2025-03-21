@@ -468,6 +468,39 @@ void Deoptimizer::DeoptimizeFunction(Tagged<JSFunction> function,
                                      LazyDeoptimizeReason reason,
                                      Tagged<Code> code) {
   Isolate* isolate = function->GetIsolate();
+  if (v8_flags.trace_feedback_serialization) {
+    static int deopt_count = 0, maglev_count = 0, turbofan_count = 0;
+    static int bytecode_size = 0, maglev_bytecode_size = 0,
+               turbofan_bytecode_size = 0;
+    deopt_count++;
+    bytecode_size += function->shared()->GetBytecodeArray(isolate)->length() +
+                     code->inlined_bytecode_size();
+    printf("%s ", __func__);
+    if (code->is_maglevved()) {
+      maglev_count++;
+      maglev_bytecode_size +=
+          function->shared()->GetBytecodeArray(isolate)->length() +
+          code->inlined_bytecode_size();
+      printf("maglev");
+    } else {
+      turbofan_count++;
+      turbofan_bytecode_size +=
+          function->shared()->GetBytecodeArray(isolate)->length() +
+          code->inlined_bytecode_size();
+      printf("turbofan");
+    }
+    printf(" count %d %d %d bytecode_size %d %d %d %s %s %d %d %d %d %d\n",
+           deopt_count, maglev_count, turbofan_count, bytecode_size,
+           maglev_bytecode_size, turbofan_bytecode_size,
+           Cast<String>(Cast<Script>(function->shared()->script())->name())
+               ->ToCString()
+               .get(),
+           function->DebugNameCStr().get(), function->shared()->StartPosition(),
+           static_cast<int>(function->shared()->cached_tiering_decision()),
+           code->inlined_bytecode_size(), !code->osr_offset().IsNone(),
+           static_cast<int>(
+               function->shared()->cached_tiering_decision_by_serialization()));
+  }
   RCS_SCOPE(isolate, RuntimeCallCounterId::kDeoptimizeCode);
   TimerEventScope<TimerEventDeoptimizeCode> timer(isolate);
   TRACE_EVENT0("v8", "V8.DeoptimizeCode");
@@ -1691,15 +1724,70 @@ void Deoptimizer::DoComputeOutputFrames() {
               DeoptExitIsInsideOsrLoop(isolate(), function_,
                                        bytecode_offset_in_outermost_frame_,
                                        compiled_code_->osr_offset())))) {
-    if (v8_flags.profile_guided_optimization &&
-        function_->shared()->cached_tiering_decision() !=
-            CachedTieringDecision::kDelayMaglev) {
-      if (DeoptimizedMaglevvedCodeEarly(isolate(), function_, compiled_code_)) {
-        function_->shared()->set_cached_tiering_decision(
-            CachedTieringDecision::kDelayMaglev);
-      } else {
-        function_->shared()->set_cached_tiering_decision(
-            CachedTieringDecision::kNormal);
+    if (!function_->feedback_vector()->profiling() &&
+        (function_->shared()->cached_tiering_decision_by_serialization() ==
+             CachedTieringDecisionBySerialization::kRightNowMaglev ||
+         function_->shared()->cached_tiering_decision_by_serialization() ==
+             CachedTieringDecisionBySerialization::kRightNowTurbofan)) {
+      Tagged<FixedUInt32Array> feedback_data =
+          Cast<FixedUInt32Array>(function_->shared()->feedback_data());
+      uint32_t first_feedback_data = feedback_data->get(0);
+      if (((first_feedback_data >> 20) & 1) == 0) {
+        if (((first_feedback_data >> 16) & 1) == 0) {
+          if (v8_flags.trace_feedback_serialization) {
+            static int abnormal_deopt_count = 0;
+            abnormal_deopt_count++;
+            printf("%s %s %d abnormal deopt count %d", __FILE__, __func__,
+                   __LINE__, abnormal_deopt_count);
+            if (IsScript(function_->shared()->script())) {
+              Tagged<Script> script =
+                  Cast<Script>(function_->shared()->script());
+              if (IsString(script->name())) {
+                printf(" %s", Cast<String>(script->name())->ToCString().get());
+              }
+            }
+            printf(" %s %d\n", function_->DebugNameCStr().get(),
+                   function_->shared()->StartPosition());
+          }
+          function_->feedback_vector()->set_profiling(true);
+          feedback_data->set(0, feedback_data->get(0) | 1 << 16);
+        } else {
+          function_->feedback_vector()->set_delay_deserialize(false);
+          function_->shared()->set_cached_tiering_decision_by_serialization(
+              CachedTieringDecisionBySerialization::kNormal);
+          function_->shared()->set_feedback_data(
+              *isolate()->factory()->undefined_value(), kReleaseStore);
+        }
+      }
+    } else {
+      if (function_->has_feedback_vector() &&
+          function_->feedback_vector()->profiling() &&
+          function_->shared()->feedback_data() !=
+              *isolate()->factory()->undefined_value()) {
+        Tagged<FixedUInt32Array> feedback_data =
+            Cast<FixedUInt32Array>(function_->shared()->feedback_data());
+        if (!feedback_data.is_null() && feedback_data->length() > 0) {
+          feedback_data->set(0, feedback_data->get(0) | 1 << 20);
+        }
+      }
+      if (v8_flags.profile_guided_optimization &&
+          function_->shared()->cached_tiering_decision() !=
+              CachedTieringDecision::kDelayMaglev) {
+        if (DeoptimizedMaglevvedCodeEarly(isolate(), function_,
+                                          compiled_code_)) {
+          function_->shared()->set_cached_tiering_decision(
+              CachedTieringDecision::kDelayMaglev);
+          if (function_->feedback_vector()->profiling() &&
+              function_->shared()->feedback_data() !=
+                  *isolate()->factory()->undefined_value()) {
+            Tagged<FixedUInt32Array> feedback_data =
+                Cast<FixedUInt32Array>(function_->shared()->feedback_data());
+            feedback_data->set(0, feedback_data->get(0) | (1 << 16));
+          }
+        } else {
+          function_->shared()->set_cached_tiering_decision(
+              CachedTieringDecision::kNormal);
+        }
       }
     }
     function_->ResetTieringRequests();
