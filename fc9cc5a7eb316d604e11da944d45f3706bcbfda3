@@ -133,6 +133,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f90341_92ab1499",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/language/features.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-21T18:09:52Z",
+      "side": 1,
+      "message": "Even if new syntax is covered from a certain Babel version onwards, we still need to update the Babel module in this fuzzer to this version.",
+      "parentUuid": "6a5d3311_5521adc8",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 48
+      },
+      "revId": "fc9cc5a7eb316d604e11da944d45f3706bcbfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1320d5b6_a57b900f",
@@ -146,6 +170,30 @@
       "writtenOn": "2025-03-21T17:17:00Z",
       "side": 1,
       "message": "Question: are these lines supposed to throw syntax errors? I think they are throwing type error here.",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 42
+      },
+      "revId": "fc9cc5a7eb316d604e11da944d45f3706bcbfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6247a074_ab39ca14",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/language/features.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-21T18:09:52Z",
+      "side": 1,
+      "message": "Oh, I don\u0027t know for sure. At least without the extra plugin, the Babel parser isn\u0027t able to parse this and throws an error that I need to activate the plugin to parse this code.",
+      "parentUuid": "1320d5b6_a57b900f",
       "range": {
         "startLine": 198,
         "startChar": 4,
