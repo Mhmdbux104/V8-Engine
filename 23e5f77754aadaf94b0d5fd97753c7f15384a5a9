@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51abc068_e46774a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-21T19:16:23Z",
+      "side": 1,
+      "message": "PTAL. This just moves code around for later reuse.",
+      "revId": "23e5f77754aadaf94b0d5fd97753c7f15384a5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af102f99_f202375b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-21T19:16:23Z",
+      "side": 1,
+      "message": "This has now confused me at least twice, so I\u0027m adding a comment to avoid getting confused a third time :-)",
+      "range": {
+        "startLine": 2083,
+        "startChar": 2,
+        "endLine": 2085,
+        "endChar": 34
+      },
+      "revId": "23e5f77754aadaf94b0d5fd97753c7f15384a5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
