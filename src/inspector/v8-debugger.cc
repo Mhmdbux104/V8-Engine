@@ -23,6 +23,7 @@
 #include "src/inspector/v8-stack-trace-impl.h"
 #include "src/inspector/v8-value-utils.h"
 #include "src/tracing/trace-event.h"
+#include "src/tracing/trace-id.h"
 
 namespace v8_inspector {
 
@@ -1202,10 +1203,19 @@ void V8Debugger::asyncTaskScheduledForStack(const StringView& taskName,
                                             void* task, bool recurring,
                                             bool skipTopFrame) {
 #ifdef V8_USE_PERFETTO
+  uint64_t trace_id = v8::tracing::TraceId();
+  v8::CpuProfiler::CpuProfiler::CollectSample(m_isolate, trace_id);
   TRACE_EVENT(TRACE_DISABLED_BY_DEFAULT("v8.inspector"),
               "v8::Debugger::AsyncTaskScheduled", "taskName",
               TRACE_STR_COPY(toString16(taskName).utf8().c_str()),
-              perfetto::Flow::ProcessScoped(reinterpret_cast<uintptr_t>(task)));
+              perfetto::Flow::ProcessScoped(reinterpret_cast<uintptr_t>(task)),
+              "data", ([&](perfetto::TracedValue context) {
+                uint64_t trace_id = v8::tracing::TraceId();
+                auto dict = std::move(context).WriteDictionary();
+                v8::CpuProfiler::CpuProfiler::CollectSample(m_isolate,
+                                                            trace_id);
+                dict.Add("sampleTraceId", trace_id);
+              }));
 #endif  // V8_USE_PERFETTO
   if (!m_maxAsyncCallStackDepth) return;
   v8::HandleScope scope(m_isolate);
@@ -1221,9 +1231,18 @@ void V8Debugger::asyncTaskScheduledForStack(const StringView& taskName,
 
 void V8Debugger::asyncTaskCanceledForStack(void* task) {
 #ifdef V8_USE_PERFETTO
+  uint64_t trace_id = v8::tracing::TraceId();
+  v8::CpuProfiler::CpuProfiler::CollectSample(m_isolate, trace_id);
   TRACE_EVENT(TRACE_DISABLED_BY_DEFAULT("v8.inspector"),
               "v8::Debugger::AsyncTaskCanceled",
-              perfetto::Flow::ProcessScoped(reinterpret_cast<uintptr_t>(task)));
+              perfetto::Flow::ProcessScoped(reinterpret_cast<uintptr_t>(task)),
+              "data", ([&](perfetto::TracedValue context) {
+                uint64_t trace_id = v8::tracing::TraceId();
+                auto dict = std::move(context).WriteDictionary();
+                v8::CpuProfiler::CpuProfiler::CollectSample(m_isolate,
+                                                            trace_id);
+                dict.Add("sampleTraceId", trace_id);
+              }));
 #endif  // V8_USE_PERFETTO
   if (!m_maxAsyncCallStackDepth) return;
   m_asyncTaskStacks.erase(task);
@@ -1232,9 +1251,17 @@ void V8Debugger::asyncTaskCanceledForStack(void* task) {
 
 void V8Debugger::asyncTaskStartedForStack(void* task) {
 #ifdef V8_USE_PERFETTO
+  uint64_t trace_id = v8::tracing::TraceId();
+  v8::CpuProfiler::CpuProfiler::CollectSample(m_isolate, trace_id);
   TRACE_EVENT_BEGIN(
       TRACE_DISABLED_BY_DEFAULT("v8.inspector"), "v8::Debugger::AsyncTaskRun",
-      perfetto::Flow::ProcessScoped(reinterpret_cast<uintptr_t>(task)));
+      perfetto::Flow::ProcessScoped(reinterpret_cast<uintptr_t>(task)), "data",
+      ([&](perfetto::TracedValue context) {
+        uint64_t trace_id = v8::tracing::TraceId();
+        auto dict = std::move(context).WriteDictionary();
+        v8::CpuProfiler::CpuProfiler::CollectSample(m_isolate, trace_id);
+        dict.Add("sampleTraceId", trace_id);
+      }));
 #endif  // V8_USE_PERFETTO
   if (!m_maxAsyncCallStackDepth) return;
   // Needs to support following order of events:
