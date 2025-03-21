@@ -104,8 +104,7 @@ Tagged<AllocationMemento> PretenuringHandler::FindAllocationMemento(
   MemoryChunk* object_chunk = MemoryChunk::FromAddress(object_address);
   if (object_chunk->IsFlagSet(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK)) {
     PageMetadata* object_page = PageMetadata::cast(object_chunk->Metadata());
-    Address age_mark =
-        reinterpret_cast<SemiSpace*>(object_page->owner())->age_mark();
+    Address age_mark = heap->semi_space_new_space()->age_mark();
     if (!object_page->Contains(age_mark)) {
       return AllocationMemento();
     }

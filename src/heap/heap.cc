@@ -3847,7 +3847,7 @@ size_t ComputeReducedNewSpaceSize(NewSpace* new_space) {
       std::max(new_space->MinimumCapacity(), 2 * new_space->Size());
   size_t rounded_new_capacity =
       ::RoundUp(new_capacity, PageMetadata::kPageSize);
-  return rounded_new_capacity;
+  return std::min(new_space->MaximumCapacity(), rounded_new_capacity);
 }
 }  // anonymous namespace
 
