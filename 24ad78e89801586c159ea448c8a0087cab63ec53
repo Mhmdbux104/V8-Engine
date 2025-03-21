@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a812baa_49fde4cc",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8805,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-03-21T14:21:22Z",
+      "side": 1,
+      "message": "Needs another test without the flag, that checks that we get the 3-byte WTF-8 representation of the lead surrogate.",
+      "range": {
+        "startLine": 8805,
+        "startChar": 34,
+        "endLine": 8805,
+        "endChar": 46
+      },
+      "revId": "24ad78e89801586c159ea448c8a0087cab63ec53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
