@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f2c0f4_37218997",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-21T07:55:55Z",
+      "side": 1,
+      "message": "Actually I think this should get auto-rolled. If it doesn\u0027t, that\u0027d be a bug. If it shouldn\u0027t or doesn\u0027t, please let me know.",
+      "range": {
+        "startLine": 486,
+        "startChar": 68,
+        "endLine": 486,
+        "endChar": 108
+      },
+      "revId": "553eb409be91100b4de51f4dee066b2c22d7676f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
