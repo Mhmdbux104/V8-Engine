@@ -106,6 +106,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bd0fe5c_077865d3",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-21T14:58:07Z",
+      "side": 1,
+      "message": "I think we can combine substraction of group base and calculation of mask.\nFor every group we can sub base first: `nibbles_09 \u003d _mm_sub_epi8(nibbles, char_0)`.\nAny value less then \u00270\u0027 char will be replaced with \u00270xFF\u0027(IIRC). Any value greater than `\u00279\u0027` will be, well, greater than `9`. So, to calclulate `mask_09` we only need 1 cmp operation `mask_09 \u003d _mm_cmplt_epi8(nibbles_09, all_10)`.\nAnd the last step is to clean result from non-09 nibbles: `nibbles_09 \u003d _mm_and_si128(nibbles_09, mask_09)`. And do the same for `af` and `AF` groups.\nWe can also save 1 addition on `af` and `AF` group. After we calculated `nibbles_af` and `nibbles_AF`(so it contains values from 0 to 5) we can comine it first(`nibbles_afAF \u003d _mm_or_si128(nibbles_af, nibbles_AF)`) and then performe just 1 `_mm_add_epi8(nibbles_afAF, all_10)`.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2d43f13_14ee8036",
         "filename": "src/objects/simd.cc",
         "patchSetId": 9
