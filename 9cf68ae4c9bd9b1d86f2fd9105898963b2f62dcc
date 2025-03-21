@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2a19d1_5b0327fa",
+        "filename": "src/strings/unicode-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 3945697
+      },
+      "writtenOn": "2025-03-21T20:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b729bb9_90d4256f",
+      "revId": "9cf68ae4c9bd9b1d86f2fd9105898963b2f62dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59175c6b_02621d48",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-21T19:17:05Z",
       "side": 1,
       "message": "Ditto nit on `Utf16::IsSurrogatePair`.",
+      "revId": "9cf68ae4c9bd9b1d86f2fd9105898963b2f62dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "404512b0_503e90a0",
+        "filename": "src/strings/unicode-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 3945697
+      },
+      "writtenOn": "2025-03-21T20:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59175c6b_02621d48",
       "revId": "9cf68ae4c9bd9b1d86f2fd9105898963b2f62dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
