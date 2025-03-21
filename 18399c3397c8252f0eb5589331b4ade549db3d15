@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "18399c3397c8252f0eb5589331b4ade549db3d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f90eaff_48cbdcc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-21T11:36:34Z",
+      "side": 1,
+      "message": "LGTM, thanks! :)",
+      "revId": "18399c3397c8252f0eb5589331b4ade549db3d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edab200_6901eb1b",
+        "filename": "tools/perf-bisect.pl",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-21T11:36:34Z",
+      "side": 1,
+      "message": "```suggestion\n\t  if (!defined $score) {\n```",
+      "revId": "18399c3397c8252f0eb5589331b4ade549db3d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
