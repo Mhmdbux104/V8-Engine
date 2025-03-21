@@ -157,6 +157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe928d6_4e4500cd",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/language/features.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-21T19:20:20Z",
+      "side": 1,
+      "message": "At this time there aren\u0027t any other shipped JS features with new syntax.",
+      "parentUuid": "79f90341_92ab1499",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 48
+      },
+      "revId": "fc9cc5a7eb316d604e11da944d45f3706bcbfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1320d5b6_a57b900f",
