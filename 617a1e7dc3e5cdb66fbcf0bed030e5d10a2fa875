@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61876943_308c90a0",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-21T05:58:04Z",
+      "side": 1,
+      "message": "Added a BodyDescriptor for this. This might need more tests to cover the various `GarbageCollector` flavors / paths?",
+      "parentUuid": "17cfb98e_c2fe1670",
+      "range": {
+        "startLine": 338,
+        "startChar": 13,
+        "endLine": 338,
+        "endChar": 30
+      },
+      "revId": "617a1e7dc3e5cdb66fbcf0bed030e5d10a2fa875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db4a1100_18ea6ee8",
         "filename": "src/objects/objects-inl.h",
         "patchSetId": 10
