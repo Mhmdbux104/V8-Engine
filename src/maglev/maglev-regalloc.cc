@@ -403,8 +403,9 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
     USE(ref);
   }
 
-  for (block_it_ = graph_->begin(); block_it_ != graph_->end(); ++block_it_) {
-    BasicBlock* block = *block_it_;
+  for (current_block_id_ = 0; current_block_id_ < graph_->num_blocks();
+       current_block_id_++) {
+    BasicBlock* block = graph_->blocks()[current_block_id_];
     current_node_ = nullptr;
 
     // Restore mergepoint state.
@@ -497,7 +498,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
             if (!phi->has_no_more_uses()) {
               phi->result().SetAllocated(ForceAllocate(kReturnRegister0, phi));
               if (v8_flags.trace_maglev_regalloc) {
-                printing_visitor_->Process(phi, ProcessingState(block_it_));
+                printing_visitor_->Process(phi, GetCurrentProcessingState());
                 printing_visitor_->os() << "phi (exception message object) "
                                         << phi->result().operand() << std::endl;
               }
@@ -538,7 +539,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
             phi->result().SetAllocated(allocation);
             SetLoopPhiRegisterHint(phi, allocation.GetDoubleRegister());
             if (v8_flags.trace_maglev_regalloc) {
-              printing_visitor_->Process(phi, ProcessingState(block_it_));
+              printing_visitor_->Process(phi, GetCurrentProcessingState());
               printing_visitor_->os()
                   << "phi (new reg) " << phi->result().operand() << std::endl;
             }
@@ -551,7 +552,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
             phi->result().SetAllocated(allocation);
             SetLoopPhiRegisterHint(phi, allocation.GetRegister());
             if (v8_flags.trace_maglev_regalloc) {
-              printing_visitor_->Process(phi, ProcessingState(block_it_));
+              printing_visitor_->Process(phi, GetCurrentProcessingState());
               printing_visitor_->os()
                   << "phi (new reg) " << phi->result().operand() << std::endl;
             }
@@ -566,7 +567,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         // TODO(verwaest): Will this be used at all?
         phi->result().SetAllocated(phi->spill_slot());
         if (v8_flags.trace_maglev_regalloc) {
-          printing_visitor_->Process(phi, ProcessingState(block_it_));
+          printing_visitor_->Process(phi, GetCurrentProcessingState());
           printing_visitor_->os()
               << "phi (stack) " << phi->result().operand() << std::endl;
         }
@@ -774,7 +775,7 @@ void StraightForwardRegisterAllocator::AllocateNode(Node* node) {
   if (node->properties().needs_register_snapshot()) SaveRegisterSnapshot(node);
 
   if (v8_flags.trace_maglev_regalloc) {
-    printing_visitor_->Process(node, ProcessingState(block_it_));
+    printing_visitor_->Process(node, GetCurrentProcessingState());
     printing_visitor_->os() << "live regs: ";
     PrintLiveRegs();
     printing_visitor_->os() << "\n";
@@ -1046,7 +1047,7 @@ void StraightForwardRegisterAllocator::AllocateControlNode(ControlNode* node,
         node->properties() == OpProperties::Call() && node->Is<Abort>());
 
     if (v8_flags.trace_maglev_regalloc) {
-      printing_visitor_->Process(node, ProcessingState(block_it_));
+      printing_visitor_->Process(node, GetCurrentProcessingState());
     }
   } else if (node->Is<Deopt>()) {
     // No temporaries.
@@ -1060,7 +1061,7 @@ void StraightForwardRegisterAllocator::AllocateControlNode(ControlNode* node,
     AllocateEagerDeopt(*node->eager_deopt_info());
 
     if (v8_flags.trace_maglev_regalloc) {
-      printing_visitor_->Process(node, ProcessingState(block_it_));
+      printing_visitor_->Process(node, GetCurrentProcessingState());
     }
   } else if (auto unconditional = node->TryCast<UnconditionalControlNode>()) {
     // No temporaries.
@@ -1103,7 +1104,7 @@ void StraightForwardRegisterAllocator::AllocateControlNode(ControlNode* node,
     }
 
     if (v8_flags.trace_maglev_regalloc) {
-      printing_visitor_->Process(node, ProcessingState(block_it_));
+      printing_visitor_->Process(node, GetCurrentProcessingState());
     }
   } else {
     DCHECK(node->Is<ConditionalControlNode>() || node->Is<Return>());
@@ -1127,7 +1128,7 @@ void StraightForwardRegisterAllocator::AllocateControlNode(ControlNode* node,
     VerifyRegisterState();
 
     if (v8_flags.trace_maglev_regalloc) {
-      printing_visitor_->Process(node, ProcessingState(block_it_));
+      printing_visitor_->Process(node, GetCurrentProcessingState());
     }
 
     // Finally, initialize the merge states of branch targets, including the
@@ -1177,7 +1178,7 @@ void StraightForwardRegisterAllocator::TryAllocateToInput(Phi* phi) {
         SetLoopPhiRegisterHint(phi, reg);
         DCHECK_EQ(general_registers_.GetValue(reg), phi);
         if (v8_flags.trace_maglev_regalloc) {
-          printing_visitor_->Process(phi, ProcessingState(block_it_));
+          printing_visitor_->Process(phi, GetCurrentProcessingState());
           printing_visitor_->os()
               << "phi (reuse) " << input.operand() << std::endl;
         }
@@ -1214,7 +1215,8 @@ void StraightForwardRegisterAllocator::AddMoveBeforeCurrentNode(
   if (compilation_info_->has_graph_labeller()) {
     graph_labeller()->RegisterNode(gap_move);
   }
-  BasicBlock* block = *block_it_;
+
+  BasicBlock* block = graph_->blocks()[current_block_id_];
   if (node_it_ == block->nodes().end()) {
     DCHECK(current_node_->Is<ControlNode>());
     // We're at the control node, so append instead.
@@ -2414,6 +2416,11 @@ void StraightForwardRegisterAllocator::MergeRegisterValues(ControlNode* control,
     state = {merge, initialized_merge};
   };
   ForEachMergePointRegisterState(target_state, merge);
+}
+
+ProcessingState StraightForwardRegisterAllocator::GetCurrentProcessingState()
+    const {
+  return ProcessingState(graph_, current_block_id_);
 }
 
 }  // namespace maglev
