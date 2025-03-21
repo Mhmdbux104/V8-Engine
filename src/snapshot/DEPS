@@ -1,6 +1,7 @@
 specific_include_rules = {
   "mksnapshot\.cc": [
     "+include/libplatform/libplatform.h",
+    "+src/compiler/turboshaft/csa-effects-computation.h",
   ],
   "snapshot-compression.cc": [
     "+third_party/zlib",

@@ -22,7 +22,7 @@ namespace v8 {
 namespace internal {
 
 // ecma402 #sec-formatlist
-RUNTIME_FUNCTION(Runtime_FormatList) {
+RUNTIME_FUNCTION(FormatList) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSListFormat> list_format = args.at<JSListFormat>(0);
@@ -32,7 +32,7 @@ RUNTIME_FUNCTION(Runtime_FormatList) {
 }
 
 // ecma402 #sec-formatlisttoparts
-RUNTIME_FUNCTION(Runtime_FormatListToParts) {
+RUNTIME_FUNCTION(FormatListToParts) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSListFormat> list_format = args.at<JSListFormat>(0);
@@ -41,7 +41,7 @@ RUNTIME_FUNCTION(Runtime_FormatListToParts) {
       isolate, JSListFormat::FormatListToParts(isolate, list_format, list));
 }
 
-RUNTIME_FUNCTION(Runtime_StringToLowerCaseIntl) {
+RUNTIME_FUNCTION(StringToLowerCaseIntl) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
   Handle<String> s = args.at<String>(0);
@@ -49,7 +49,7 @@ RUNTIME_FUNCTION(Runtime_StringToLowerCaseIntl) {
   RETURN_RESULT_OR_FAILURE(isolate, Intl::ConvertToLower(isolate, s));
 }
 
-RUNTIME_FUNCTION(Runtime_StringToUpperCaseIntl) {
+RUNTIME_FUNCTION(StringToUpperCaseIntl) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
   Handle<String> s = args.at<String>(0);
@@ -57,7 +57,7 @@ RUNTIME_FUNCTION(Runtime_StringToUpperCaseIntl) {
   RETURN_RESULT_OR_FAILURE(isolate, Intl::ConvertToUpper(isolate, s));
 }
 
-RUNTIME_FUNCTION(Runtime_StringToLocaleLowerCase) {
+RUNTIME_FUNCTION(StringToLocaleLowerCase) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 2);
   DirectHandle<String> s = args.at<String>(0);
