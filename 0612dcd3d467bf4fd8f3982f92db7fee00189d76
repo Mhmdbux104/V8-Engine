@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "282ef3e5_856b383d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-21T19:19:07Z",
+      "side": 1,
+      "message": "PTAL. As discussed on chat the other day. This was surprisingly easy 😊\n\nI don\u0027t think we\u0027ll need runtime type checks, because the code that handles JSObjects and the code that will handle Wasm structs is entirely separate anyway.\n\nWe can always consider a more thorough split of the `Map` class at a later time; this small change doesn\u0027t provide enough motivation for a bigger refactoring.",
+      "revId": "0612dcd3d467bf4fd8f3982f92db7fee00189d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
