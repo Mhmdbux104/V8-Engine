@@ -77,6 +77,30 @@
       ],
       "revId": "80fabfc3ad7d6f350820afd05819d4df94a40f0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6fdcb1_f19fa285",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2025-03-21T14:34:10Z",
+      "side": 1,
+      "message": "I see no reason to need them, no. Kinda redundant with package versions.",
+      "parentUuid": "b412384b_84ef54df",
+      "range": {
+        "startLine": 188,
+        "startChar": 78,
+        "endLine": 188,
+        "endChar": 84
+      },
+      "revId": "80fabfc3ad7d6f350820afd05819d4df94a40f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
