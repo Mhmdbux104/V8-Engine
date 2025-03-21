@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a801c416_5c3d7a2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-21T14:43:47Z",
+      "side": 1,
+      "message": "ptal (pinpoint is running, not expecting to see anything interesting there...)",
+      "revId": "cc2d8fa457b5ea055804ba66dc748c144c4c9e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
