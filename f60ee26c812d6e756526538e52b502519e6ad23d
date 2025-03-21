@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64e63f1_d2466e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-21T19:58:16Z",
+      "side": 1,
+      "message": "I should have split this CL in two: One for introducing the missing IsolateScope, one for the DCHECK.\nI\u0027ll do that when relanding next week.",
+      "revId": "f60ee26c812d6e756526538e52b502519e6ad23d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
