@@ -142,6 +142,30 @@
       },
       "revId": "9ebb1d0d7a98634239154008dabd114521220a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6f7543_37ff45e6",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-21T09:38:31Z",
+      "side": 0,
+      "message": "That\u0027s on me then. On ToT now I think it makes sense to grow when in `always_allocate()` but I don\u0027t think I consciously thought about that when I added it. I think I just copied it from the old gen equivalent of that method.\nThanks for checking.",
+      "parentUuid": "78d33dfb_00e7e6a6",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 72
+      },
+      "revId": "9ebb1d0d7a98634239154008dabd114521220a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
