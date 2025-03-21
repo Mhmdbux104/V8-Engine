@@ -22,6 +22,30 @@
       },
       "revId": "553eb409be91100b4de51f4dee066b2c22d7676f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c19a7bf_03d6901b",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-21T18:17:45Z",
+      "side": 1,
+      "message": "Ah yes, the auto-roller did its job here:\nhttps://chromium.googlesource.com/v8/v8/+/e3ee59ef063b69b7d69c7a408d86587e00fe6c63\n\nIt\u0027s sometimes possibly a bit delayed when the roller has other problems, which it had due to the Android NDK update...",
+      "parentUuid": "02f2c0f4_37218997",
+      "range": {
+        "startLine": 486,
+        "startChar": 68,
+        "endLine": 486,
+        "endChar": 108
+      },
+      "revId": "553eb409be91100b4de51f4dee066b2c22d7676f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
