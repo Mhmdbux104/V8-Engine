@@ -52,6 +52,24 @@
       "parentUuid": "1c35e8c8_94fdc67b",
       "revId": "19d5c00e461453827968f7d22caa15f707288a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a956ad_a2f2e823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-03-21T14:29:17Z",
+      "side": 1,
+      "message": "I was trying to say that when I was designing this API, I thought making a group a move-only type was what users would expect, and I tried to hide the fact that the underlying type is reference-counted.\n\nBut since having copy constructors is more useful to you, I have no objection to adding them.",
+      "parentUuid": "499d4870_96fb3e2c",
+      "revId": "19d5c00e461453827968f7d22caa15f707288a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
