@@ -62,6 +62,7 @@ enum InstanceType : uint16_t;
   V(Hole)                             \
   V(JSApiObject)                      \
   V(JSArrayBuffer)                    \
+  V(JSCppHeapExternal)                \
   V(JSDataViewOrRabGsabDataView)      \
   V(JSDate)                           \
   V(JSExternalObject)                 \

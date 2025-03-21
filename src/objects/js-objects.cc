@@ -2465,6 +2465,7 @@ int JSObject::GetHeaderSize(InstanceType type,
   switch (type) {
     case JS_SPECIAL_API_OBJECT_TYPE:
     case JS_API_OBJECT_TYPE:
+    case JS_CPP_HEAP_EXTERNAL_OBJECT_TYPE:
       return JSAPIObjectWithEmbedderSlots::BodyDescriptor::kHeaderSize;
     case JS_ITERATOR_PROTOTYPE_TYPE:
     case JS_MAP_ITERATOR_PROTOTYPE_TYPE:
@@ -2925,6 +2926,9 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
       break;
     case JS_EXTERNAL_OBJECT_TYPE:
       accumulator->Add("<JSExternalObject>");
+      break;
+    case JS_CPP_HEAP_EXTERNAL_OBJECT_TYPE:
+      accumulator->Add("<JSCppHeapExternalObject>");
       break;
 
     default: {

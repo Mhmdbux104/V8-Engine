@@ -184,6 +184,37 @@ class JSAPIObjectWithEmbedderSlots::BodyDescriptor
   }
 };
 
+class JSCppHeapExternalObject::BodyDescriptor final
+    : public BodyDescriptorBase {
+ public:
+  template <typename ObjectVisitor>
+  static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
+                                 int object_size, ObjectVisitor* v) {
+    // Visit JSObject header.
+    IteratePointers(obj, JSObject::kPropertiesOrHashOffset,
+                    JSObject::kEndOfStrongFieldsOffset, v);
+
+    // Visit JSCppHeapExternalObject header. This has the same layout as
+    // JSAPIObjectWithEmbedderSlots.
+    static_assert(JSObject::kEndOfStrongFieldsOffset ==
+                  JSCppHeapExternalObject::kCppHeapWrappableOffset);
+    static_assert(JSCppHeapExternalObject::kCppHeapWrappableOffset ==
+                  JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset);
+    static_assert(JSCppHeapExternalObject::kCppHeapWrappableOffsetEnd + 1 ==
+                  JSCppHeapExternalObject::kHeaderSize);
+    v->VisitCppHeapPointer(
+        obj, obj->RawCppHeapPointerField(
+                 JSCppHeapExternalObject::kCppHeapWrappableOffset));
+    // But unlike JSAPIObjectWithEmbedderSlots, there is no tail to visit.
+    DCHECK_EQ(object_size, kHeaderSize);
+  }
+
+  static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
+    DCHECK_EQ(map->instance_size(), kHeaderSize);
+    return kHeaderSize;
+  }
+};
+
 template <typename ObjectVisitor>
 DISABLE_CFI_PERF void BodyDescriptorBase::IteratePointers(
     Tagged<HeapObject> obj, int start_offset, int end_offset,

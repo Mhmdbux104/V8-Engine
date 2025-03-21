@@ -1038,6 +1038,20 @@ class JSExternalObject
   TQ_OBJECT_CONSTRUCTORS(JSExternalObject)
 };
 
+class JSCppHeapExternalObject
+    : public TorqueGeneratedJSCppHeapExternalObject<JSCppHeapExternalObject,
+                                                    JSObject> {
+ public:
+  static constexpr int kEndOfTaggedFieldsOffset = JSObject::kHeaderSize;
+
+  DECL_PRINTER(JSCppHeapExternalObject)
+
+  class BodyDescriptor;
+
+ private:
+  TQ_OBJECT_CONSTRUCTORS(JSCppHeapExternalObject)
+};
+
 // An abstract superclass for JSObjects that may contain EmbedderDataSlots.
 class JSObjectWithEmbedderSlots
     : public TorqueGeneratedJSObjectWithEmbedderSlots<JSObjectWithEmbedderSlots,
@@ -1083,9 +1097,9 @@ class JSSpecialObject
 };
 
 // Helper union that doesn't actually exist as type. Use by value.
-class JSApiWrapper {
+class JSCppHeapObjectWrapper {
  public:
-  V8_INLINE explicit JSApiWrapper(Tagged<JSObject> object);
+  V8_INLINE explicit JSCppHeapObjectWrapper(Tagged<JSObject> object);
 
   template <CppHeapPointerTag tag>
   V8_INLINE void SetCppHeapWrappable(IsolateForPointerCompression isolate,
@@ -1101,10 +1115,18 @@ class JSApiWrapper {
  private:
   static_assert(JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset ==
                 JSSpecialObject::kCppHeapWrappableOffset);
+  static_assert(JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset ==
+                JSCppHeapExternalObject::kCppHeapWrappableOffset);
   static constexpr int kCppHeapWrappableOffset =
       JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset;
 
   Tagged<JSObject> object_;
+};
+
+// Same as `JSCppHeapObjectWrapper` but only allows JS API objects.
+class JSApiWrapper : public JSCppHeapObjectWrapper {
+ public:
+  V8_INLINE explicit JSApiWrapper(Tagged<JSObject> object);
 };
 
 // JSAccessorPropertyDescriptor is just a JSObject with a specific initial
