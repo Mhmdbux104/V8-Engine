@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fb3815_90e8fc8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-21T16:33:47Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "a58f8f34a5efe6dffc093e302437ab8779b5ec67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f4197cf_561cd221",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-03-21T16:27:18Z",
       "side": 1,
       "message": "This is the main change.",
+      "range": {
+        "startLine": 209,
+        "startChar": 45,
+        "endLine": 209,
+        "endChar": 69
+      },
+      "revId": "a58f8f34a5efe6dffc093e302437ab8779b5ec67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e792f5d8_8d4d581c",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-21T16:33:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9f4197cf_561cd221",
       "range": {
         "startLine": 209,
         "startChar": 45,
