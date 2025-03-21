@@ -280,6 +280,7 @@ std::pair<HeapType, uint32_t> read_heap_type(Decoder* decoder,
               HeapType::from_code(code, is_shared).name().c_str());
         }
         return {HeapType::from_code(code, is_shared), length};
+      case kExactCode:
       default:
         DecodeError<ValidationTag>(decoder, pc, "Unknown heap type %" PRId64,
                                    heap_index);
@@ -415,6 +416,7 @@ std::pair<ValueType, uint32_t> read_value_type(Decoder* decoder,
     case kI8Code:
     case kI16Code:
     case kF16Code:
+    case kExactCode:
       // Fall through to the error reporting below.
       break;
   }
