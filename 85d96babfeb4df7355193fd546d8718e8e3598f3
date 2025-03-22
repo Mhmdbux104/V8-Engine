@@ -16,6 +16,23 @@
       "message": "LGTM. yahan@, could you please check this out as riscv expert.",
       "revId": "85d96babfeb4df7355193fd546d8718e8e3598f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80697c2d_87480460",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-03-22T09:43:37Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "85d96babfeb4df7355193fd546d8718e8e3598f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
