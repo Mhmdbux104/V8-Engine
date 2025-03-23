@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380699a3_d3f5e7c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-03-23T07:48:03Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "0e1ca841729cfbc4faf29a08539911999e0e891e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ed12f1_5011e424",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-03-23T07:48:03Z",
+      "side": 1,
+      "message": "Nit: Use anonymous namespace instead of `static`.",
+      "fixSuggestions": [
+        {
+          "fixId": "e28fd64a_e11ab2bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/inspector/v8-debugger.cc",
+              "range": {
+                "startLine": 1203,
+                "startChar": 0,
+                "endLine": 1205,
+                "endChar": 0
+              },
+              "replacement": "namespace {\nvoid AddTraceDataWithSample(v8::Isolate* isolate,\n                            perfetto::TracedValue context) {\n"
+            },
+            {
+              "path": "src/inspector/v8-debugger.cc",
+              "range": {
+                "startLine": 1210,
+                "startChar": 0,
+                "endLine": 1210,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e1ca841729cfbc4faf29a08539911999e0e891e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
