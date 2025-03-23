@@ -5905,6 +5905,10 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
 
     impl()->RecordBlockSourceRange(body, end_pos);
     body->set_scope(scope()->FinalizeBlockScope());
+    auto variable_map = zone_->New<VariableMap>(zone());
+    for (auto inner_var : *scope()->var_variables())
+      variable_map->Add(inner_var);
+    body->set_var_variable_map(variable_map);
   }
 
   body->InitializeStatements(statements, zone());
@@ -6502,6 +6506,17 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseTryStatement() {
                 }
                 if (conflict != nullptr) {
                   impl()->ReportVarRedeclarationIn(conflict, inner_scope);
+                }
+              } else if (inner_block->var_variable_map()) {
+                const AstRawString* conflict = nullptr;
+                if (impl()->IsNull(catch_info.pattern)) {
+                  const AstRawString* name = catch_info.variable->raw_name();
+                  if (inner_block->var_variable_map()->Lookup(name))
+                    conflict = name;
+                }
+                if (conflict != nullptr) {
+                  impl()->ReportVarRedeclarationIn(conflict,
+                                                   GetDeclarationScope());
                 }
               }
             }

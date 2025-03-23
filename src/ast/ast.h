@@ -136,6 +136,7 @@ class MaterializedLiteral;
 class NestedVariableDeclaration;
 class ProducedPreparseData;
 class Statement;
+class VariableMap;
 
 #define DEF_FORWARD_DECLARATION(type) class type;
 AST_NODE_LIST(DEF_FORWARD_DECLARATION)
@@ -330,6 +331,9 @@ class Block final : public BreakableStatement {
   }
 
   Scope* scope() const { return scope_; }
+  VariableMap* var_variable_map() const { return var_variable_map_; }
+  void set_var_variable_map(VariableMap* map) { var_variable_map_ = map; }
+
   void set_scope(Scope* scope) { scope_ = scope; }
 
   void InitializeStatements(const ScopedPtrList<Statement>& statements,
@@ -341,6 +345,8 @@ class Block final : public BreakableStatement {
  private:
   friend class AstNodeFactory;
   friend Zone;
+
+  VariableMap* var_variable_map_;
 
   ZonePtrList<Statement> statements_;
   Scope* scope_;
@@ -354,6 +360,7 @@ class Block final : public BreakableStatement {
   Block(Zone* zone, int capacity, bool ignore_completion_value,
         bool is_breakable, bool is_initialization_block_for_parameters)
       : BreakableStatement(kNoSourcePosition, kBlock),
+        var_variable_map_(nullptr),
         statements_(capacity, zone),
         scope_(nullptr) {
     bit_field_ |= IgnoreCompletionField::encode(ignore_completion_value) |

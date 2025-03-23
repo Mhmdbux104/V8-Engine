@@ -28,6 +28,7 @@ class Variable final : public ZoneObject {
         name_(name),
         local_if_not_shadowed_(nullptr),
         next_(nullptr),
+        var_next_(nullptr),
         index_(-1),
         initializer_position_(kNoSourcePosition),
         bit_field_(MaybeAssignedFlagField::encode(maybe_assigned_flag) |
@@ -319,6 +320,11 @@ class Variable final : public ZoneObject {
 
   using List = base::ThreadedList<Variable>;
 
+  struct VarListNext {
+    static Variable** next(Variable* t) { return &t->var_next_; }
+    static Variable** start(Variable** t) { return t; }
+  };
+
  private:
   Scope* scope_;
   const AstRawString* name_;
@@ -329,6 +335,8 @@ class Variable final : public ZoneObject {
   // the binding scope (exclusive).
   Variable* local_if_not_shadowed_;
   Variable* next_;
+
+  Variable* var_next_;
   int index_;
   int initializer_position_;
   uint16_t bit_field_;

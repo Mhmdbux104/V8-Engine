@@ -865,9 +865,11 @@ Scope* Scope::FinalizeBlockScope() {
   if (inner_scope_ != nullptr) {
     Scope* scope = inner_scope_;
     scope->outer_scope_ = outer_scope();
+    var_variables()->Append(std::move(*scope->var_variables()));
     while (scope->sibling_ != nullptr) {
       scope = scope->sibling_;
       scope->outer_scope_ = outer_scope();
+      var_variables()->Append(std::move(*scope->var_variables()));
     }
     scope->sibling_ = outer_scope()->inner_scope_;
     outer_scope()->inner_scope_ = inner_scope_;
@@ -1101,9 +1103,11 @@ Variable* Scope::DeclareVariable(
   DCHECK(!GetDeclarationScope()->was_lazily_parsed());
 
   if (mode == VariableMode::kVar && !is_declaration_scope()) {
-    return GetDeclarationScope()->DeclareVariable(
+    auto var = GetDeclarationScope()->DeclareVariable(
         declaration, name, pos, mode, kind, init, was_added,
         sloppy_mode_block_scope_function_redefinition, ok);
+    var_variables_.Add(var);
+    return var;
   }
   DCHECK(!is_catch_scope());
   DCHECK(!is_with_scope());
@@ -1183,8 +1187,10 @@ Variable* Scope::DeclareVariableName(const AstRawString* name,
   // Private methods should be declared with ClassScope::DeclarePrivateName()
   DCHECK(!IsPrivateMethodOrAccessorVariableMode(mode));
   if (mode == VariableMode::kVar && !is_declaration_scope()) {
-    return GetDeclarationScope()->DeclareVariableName(name, mode, was_added,
-                                                      kind);
+    auto var =
+        GetDeclarationScope()->DeclareVariableName(name, mode, was_added, kind);
+    var_variables_.Add(var);
+    return var;
   }
   DCHECK(!is_with_scope());
   DCHECK(!is_eval_scope());
@@ -1646,6 +1652,7 @@ void DeclarationScope::ResetAfterPreparsing(AstValueFactory* ast_value_factory,
   num_parameters_ = 0;
   decls_.Clear();
   locals_.Clear();
+  var_variables_.Clear();
   inner_scope_ = nullptr;
   unresolved_list_.Clear();
   sloppy_block_functions_.Clear();

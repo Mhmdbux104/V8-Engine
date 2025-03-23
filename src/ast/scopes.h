@@ -47,6 +47,8 @@ class VariableProxy;
 using UnresolvedList =
     base::ThreadedList<VariableProxy, VariableProxy::UnresolvedNext>;
 
+using VarList = base::ThreadedList<Variable, Variable::VarListNext>;
+
 // A hash map to support fast variable declaration and lookup.
 class VariableMap : public ZoneHashMap {
  public:
@@ -229,6 +231,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   base::ThreadedList<Declaration>* declarations() { return &decls_; }
 
   base::ThreadedList<Variable>* locals() { return &locals_; }
+
+  VarList* var_variables() { return &var_variables_; }
 
   // Create a new unresolved variable.
   VariableProxy* NewUnresolved(AstNodeFactory* factory,
@@ -764,6 +768,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   Scope* outer_scope_;  // the immediately enclosing outer scope, or nullptr
   Scope* inner_scope_;  // an inner scope of this scope
   Scope* sibling_;  // a sibling inner scope of the outer scope of this scope.
+
+  VarList var_variables_;
 
   // The variables declared in this scope:
   //

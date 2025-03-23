@@ -451,14 +451,21 @@ class PreParserBlock : public PreParserStatement {
   static PreParserBlock Null() {
     return PreParserBlock(PreParserStatement::kNullStatement);
   }
+
+  VariableMap* var_variable_map() const { return var_variable_map_; }
+
+  void set_var_variable_map(VariableMap* map) { var_variable_map_ = map; }
+
   // Dummy implementation for making block->somefunc() work in both Parser and
   // PreParser.
   PreParserBlock* operator->() { return this; }
 
  private:
   explicit PreParserBlock(PreParserStatement::Type type)
-      : PreParserStatement(type), scope_(nullptr) {}
+      : PreParserStatement(type), scope_(nullptr), var_variable_map_(nullptr) {}
   Scope* scope_;
+
+  VariableMap* var_variable_map_;
 };
 
 class PreParserFactory {
