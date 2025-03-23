@@ -284,7 +284,6 @@
 
   # UBSan complain about static_cast<int32_t> from double in AddISODate()
 
-  'staging/Intl402/Temporal/old/addition-across-lunisolar-leap-months': [FAIL],
   'staging/Intl402/Temporal/old/date-time-format': [FAIL],
   'staging/Intl402/Temporal/old/datetime-toLocaleString': [FAIL],
   'staging/Intl402/Temporal/old/date-toLocaleString': [FAIL],
@@ -293,7 +292,6 @@
   'staging/Intl402/Temporal/old/instant-toLocaleString': [FAIL],
   'staging/Intl402/Temporal/old/japanese-era': [FAIL],
   'staging/Intl402/Temporal/old/monthday-toLocaleString': [FAIL],
-  'staging/Intl402/Temporal/old/non-iso-calendars': [FAIL],
   'staging/Intl402/Temporal/old/yearmonth-toLocaleString': [FAIL],
 
   # intl402
@@ -1498,9 +1496,6 @@
 ##############################################################################
 ['variant == jitless', {
   # https://crbug.com/v8/7777
-  'built-ins/RegExp/CharacterClassEscapes/character-class-non-digit-class-escape-plus-quantifier-flags-u': [SKIP],
-  'built-ins/RegExp/CharacterClassEscapes/character-class-non-whitespace-class-escape-plus-quantifier-flags-u': [SKIP],
-  'built-ins/RegExp/CharacterClassEscapes/character-class-non-word-class-escape-plus-quantifier-flags-u': [SKIP],
 }], # variant == jitless
 
 ['variant == no_wasm_traps', {
