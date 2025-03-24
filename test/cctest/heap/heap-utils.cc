@@ -385,7 +385,7 @@ bool InCorrectGeneration(Tagged<HeapObject> object) {
 void GrowNewSpace(Heap* heap) {
   IsolateSafepointScope scope(heap);
   heap->ExpandNewSpaceSizeForTesting();
-  CHECK(heap->new_space()->EnsureCurrentCapacity());
+  CHECK(heap->new_space()->EnsureCapacityForTesting());
 }
 
 void GrowNewSpaceToMaximumCapacity(Heap* heap) {
@@ -394,7 +394,7 @@ void GrowNewSpaceToMaximumCapacity(Heap* heap) {
   while (new_space->TotalCapacity() < new_space->MaximumCapacity()) {
     heap->ExpandNewSpaceSizeForTesting();
   }
-  CHECK(new_space->EnsureCurrentCapacity());
+  CHECK(new_space->EnsureCapacityForTesting());
 }
 
 }  // namespace heap
