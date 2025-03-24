@@ -4,8 +4,11 @@
 
 #include "src/builtins/builtins.h"
 
+#include <fstream>
+
 #include "src/api/api-inl.h"
 #include "src/builtins/builtins-descriptors.h"
+#include "src/builtins/builtins-effects.h"
 #include "src/builtins/builtins-inl.h"
 #include "src/builtins/data-view-ops.h"
 #include "src/codegen/assembler-inl.h"
@@ -108,8 +111,6 @@ Builtin Builtins::GetBuiltinFromBytecodeOffset(BytecodeOffset id) {
          Builtins::KindOf(builtin) == TFS);
   return builtin;
 }
-
-void Builtins::TearDown() { initialized_ = false; }
 
 const char* Builtins::Lookup(Address pc) {
   // Off-heap pc's can be looked up through binary search.
@@ -555,6 +556,191 @@ Builtin ExampleBuiltinForTorqueFunctionPointerType(
 #undef FUNCTION_POINTER_ID_CASE
     default:
       UNREACHABLE();
+  }
+}
+
+struct BuiltinEffects {
+  BuiltinAllocateEffect can_allocate = BuiltinAllocateEffect::kUninitialized;
+  std::unordered_set<Builtin> callees;
+  bool is_finalized = false;
+};
+
+class BuiltinsEffectsState {
+ public:
+  void RegisterInitialEffects(Builtin builtin, BuiltinAllocateEffect effects,
+                              std::unordered_set<Builtin> callees);
+
+  void Finalize();
+
+  void write(const char* file);
+
+  bool is_finalized() const { return is_finalized_; }
+
+ private:
+  std::array<BuiltinEffects, Builtins::kBuiltinCount> builtins_effects_;
+  bool is_finalized_ = false;
+  bool header_is_outdated_ = false;
+
+  // Since builtins can be generated in parallel, updating {builtins_effects_}
+  // is protected by a mutex.
+  base::Mutex mutex_;
+};
+
+void Builtins::InitializeEffectsState() {
+  effects_analyzer_ = new BuiltinsEffectsState();
+}
+void Builtins::RegisterInitialEffects(Builtin builtin,
+                                      BuiltinAllocateEffect effects,
+                                      std::unordered_set<Builtin> callees) {
+  DCHECK_NOT_NULL(effects_analyzer_);
+  effects_analyzer_->RegisterInitialEffects(builtin, effects, callees);
+}
+void Builtins::FinalizeEffects() {
+  DCHECK_NOT_NULL(effects_analyzer_);
+  effects_analyzer_->Finalize();
+}
+void Builtins::WriteEffects(const char* file) {
+  DCHECK_NOT_NULL(effects_analyzer_);
+  effects_analyzer_->write(file);
+}
+
+void BuiltinsEffectsState::RegisterInitialEffects(
+    Builtin builtin, BuiltinAllocateEffect effects,
+    std::unordered_set<Builtin> callees) {
+  base::MutexGuard guard(&mutex_);
+
+  size_t builtin_id = static_cast<size_t>(builtin);
+  builtins_effects_[builtin_id] = {effects, callees};
+}
+
+void FinalizeBuiltin(
+    Builtin builtin,
+    std::array<BuiltinEffects, Builtins::kBuiltinCount>& builtins_effects) {
+  BuiltinEffects& effects = builtins_effects[static_cast<size_t>(builtin)];
+
+  if (effects.is_finalized) return;
+
+  if (effects.can_allocate == BuiltinAllocateEffect::kUninitialized) {
+    // This builtin wasn't compiled with Turbofan; we assume that it can
+    // allocate.
+    // TODO(dmercadier): for CPP builtins, we could have a mechanism similar as
+    // Runtime functions: annotate them with can_allocate/cant_allocate and
+    // enforce this with a DisallowGarbageCollection scope.
+    effects.can_allocate = BuiltinAllocateEffect::kYes;
+    effects.is_finalized = true;
+    return;
+  }
+
+  if (effects.can_allocate != BuiltinAllocateEffect::kMaybeWithBuiltinCall) {
+    effects.is_finalized = true;
+    return;
+  }
+
+  for (Builtin callee : effects.callees) {
+    BuiltinEffects& callee_effects =
+        builtins_effects[static_cast<size_t>(callee)];
+    if (!callee_effects.is_finalized) {
+      // Note that we rely on builtins not recursviely calling each others. So
+      // far, this always hold. If it ever stops holding, then we'll have
+      // unbounded recursion here, and we can then think about fixing it.
+      FinalizeBuiltin(callee, builtins_effects);
+    }
+    if (callee_effects.can_allocate == BuiltinAllocateEffect::kYes) {
+      effects.can_allocate = BuiltinAllocateEffect::kYes;
+      effects.is_finalized = true;
+      return;
+    }
+  }
+
+  // None of the callees can allocate.
+  effects.can_allocate = BuiltinAllocateEffect::kNo;
+  effects.is_finalized = true;
+}
+
+void BuiltinsEffectsState::Finalize() {
+  CHECK(!is_finalized_);
+
+  for (size_t i = 0; i < builtins_effects_.size(); i++) {
+    FinalizeBuiltin(static_cast<Builtin>(i), builtins_effects_);
+    CHECK(builtins_effects_[i].is_finalized);
+  }
+
+  // Checking if the current header is out-dated.
+  for (size_t i = 0; i < builtins_effects_.size(); i++) {
+    CHECK(builtins_effects_[i].is_finalized);
+    bool can_allocate;
+    switch (builtins_effects_[i].can_allocate) {
+      case BuiltinAllocateEffect::kNo:
+        can_allocate = false;
+        break;
+      case BuiltinAllocateEffect::kYes:
+        can_allocate = true;
+        break;
+
+      case BuiltinAllocateEffect::kUninitialized:
+      case BuiltinAllocateEffect::kMaybeWithBuiltinCall:
+        UNREACHABLE();
+    }
+    if (can_allocate != kBuiltinCanAllocate[i]) {
+      header_is_outdated_ = true;
+    }
+  }
+
+  is_finalized_ = true;
+}
+
+void BuiltinsEffectsState::write(const char* file) {
+  CHECK(is_finalized_);
+  CHECK_NOT_NULL(file);
+
+  if (!header_is_outdated_) {
+    return;
+  }
+
+  std::ofstream out(file, std::ios::out);
+
+  out << "// Copyright 2025 the V8 project authors. All rights reserved.\n"
+      << "// Use of this source code is governed by a BSD-style license "
+         "that can be\n"
+      << "// found in the LICENSE file.\n"
+      << "\n"
+      << "// This file is automatically generated by mksnapshot (more "
+         "precisely, it is\n"
+      << "// generated by BuiltinsEffectsState::write). Do not edit "
+         "manually.\n"
+      << "\n"
+      << "namespace v8::internal {\n"
+      << "\n"
+      << "constexpr inline bool kBuiltinCanAllocate[] = {\n";
+
+  for (size_t id = 0; id < builtins_effects_.size(); id++) {
+    BuiltinEffects effects = builtins_effects_[id];
+    CHECK(effects.is_finalized);
+    switch (effects.can_allocate) {
+      case BuiltinAllocateEffect::kNo:
+        out << "  false, ";
+        break;
+      case BuiltinAllocateEffect::kYes:
+        out << "  true, ";
+        break;
+      case BuiltinAllocateEffect::kMaybeWithBuiltinCall:
+      case BuiltinAllocateEffect::kUninitialized:
+        UNREACHABLE();
+    }
+    out << "// " << Builtins::name(static_cast<Builtin>(id)) << "\n";
+  }
+
+  out << "};\n"
+      << "\n"
+      << "}  // namespace v8::internal\n";
+
+  out.close();
+}
+
+void Builtins::TearDown() {
+  initialized_ = false;
+  if (effects_analyzer_) {
+    delete effects_analyzer_;
   }
 }
 

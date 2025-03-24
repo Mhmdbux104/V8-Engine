@@ -16,6 +16,7 @@
 #include "src/base/vector.h"
 #include "src/codegen/cpu-features.h"
 #include "src/common/globals.h"
+#include "src/compiler/turboshaft/csa-effects-computation.h"
 #include "src/flags/flags.h"
 #include "src/snapshot/embedded/embedded-file-writer.h"
 #include "src/snapshot/snapshot.h"
@@ -307,6 +308,13 @@ int main(int argc, char** argv) {
                                         i::v8_flags.static_roots_src);
         }
 #endif
+
+        // if (i::v8_flags.builtins_effects_src) {
+        // i_isolate->builtins()->WriteEffects(i::v8_flags.builtins_effects_src);
+        //}
+        i_isolate->builtins()->WriteEffects(
+            "/usr/local/google/home/dmercadier/v8/v8/src/builtins/"
+            "buitlins-effects.h");
       }
       isolate->Dispose();
     }

@@ -5,6 +5,7 @@
 #include "src/compiler/turboshaft/pipelines.h"
 
 #include "src/compiler/pipeline-data-inl.h"
+#include "src/compiler/turboshaft/csa-effects-computation.h"
 #include "src/compiler/turboshaft/csa-optimize-phase.h"
 #include "src/compiler/turboshaft/debug-feature-lowering-phase.h"
 #include "src/compiler/turboshaft/instruction-selection-normalization-reducer.h"
@@ -112,6 +113,11 @@ void Pipeline::AllocateRegisters(const RegisterConfiguration* config,
     Linkage* linkage, std::shared_ptr<OsrHelper> osr_helper,
     JumpOptimizationInfo* jump_optimization_info,
     const ProfileDataFromFile* profile, int initial_graph_hash) {
+  if (data_->info()->trace_turbo_graph()) {
+    std::cout << "We are here\n";
+    base::OS::DebugBreak();
+  }
+
   // Run code generation. If we optimize jumps, we repeat this a second time.
   data()->InitializeCodegenComponent(osr_helper, jump_optimization_info);
 
@@ -149,6 +155,13 @@ void BuiltinPipeline::OptimizeBuiltin() {
   Run<CsaLoadEliminationPhase>();
   Run<CsaLateEscapeAnalysisPhase>();
   Run<CsaBranchEliminationPhase>();
+
+  if (v8_flags.builtins_effects_src != nullptr) {
+    // Effect computations has to run before CsaOptimize, so that Allocate
+    // aren't lowered to builtin calls.
+    Run<CsaEffectsComputationPhase>();
+  }
+
   Run<CsaOptimizePhase>();
 
   if (v8_flags.turboshaft_enable_debug_features) {
