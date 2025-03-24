@@ -16,6 +16,23 @@
       "message": "Igor, PTAL.\nThanks for the help for figuring this one out!",
       "revId": "612542515673f60a9dc43ea221effc6f2e97058e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec2f7dbb_ae0f7c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-24T14:04:10Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "612542515673f60a9dc43ea221effc6f2e97058e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
