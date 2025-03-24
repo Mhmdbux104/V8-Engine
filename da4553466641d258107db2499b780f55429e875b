@@ -22,6 +22,30 @@
       },
       "revId": "da4553466641d258107db2499b780f55429e875b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68557df_0f4a9338",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-24T10:34:32Z",
+      "side": 1,
+      "message": "After offline discussion, we encode a few impossible combinations, but this should be totally fine.",
+      "parentUuid": "69835af4_e8b58a75",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 26
+      },
+      "revId": "da4553466641d258107db2499b780f55429e875b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
