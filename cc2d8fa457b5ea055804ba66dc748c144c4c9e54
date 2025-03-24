@@ -79,6 +79,30 @@
       },
       "revId": "cc2d8fa457b5ea055804ba66dc748c144c4c9e54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1853b0_60b573a7",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7493,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T08:24:45Z",
+      "side": 1,
+      "message": "+1. The node still has the property \"Call\", regardless if it is only lowered in Turbolev or not.\n\nIf future optimizations for the Maglev graph builder distinguish between Call and other nodes, they might incorrectly handle this node.",
+      "parentUuid": "6743714c_444f1a50",
+      "range": {
+        "startLine": 7490,
+        "startChar": 0,
+        "endLine": 7493,
+        "endChar": 30
+      },
+      "revId": "cc2d8fa457b5ea055804ba66dc748c144c4c9e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
