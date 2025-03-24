@@ -16,6 +16,24 @@
       "message": "This will now apply to Chrome’s non-`component\u003d\"shared_library\"` build too?\n\nThat will probably trip up the framework order check, which (intentionally) guards against unnecessary exported symbols.\n\nHidden visibility is still correct on POSIX in cases where V8 is not shared across module boundaries, which is how we release Chrome.",
       "revId": "da18a1b13dec67e6023dff9e4978c822bcd4f0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26bee662_4fc2f503",
+        "filename": "include/libplatform/libplatform-export.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3481761
+      },
+      "writtenOn": "2025-03-24T19:55:12Z",
+      "side": 0,
+      "message": "I discussed this with Mark, and came to the conclusion that what we want is for the visibility annotation to mirror the import/export annotation that windows uses. In other words, if windows defines the macros as EITHER import or export, POSIX should define the macro as default visibility.",
+      "parentUuid": "9846eb0c_040e0b18",
+      "revId": "da18a1b13dec67e6023dff9e4978c822bcd4f0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
