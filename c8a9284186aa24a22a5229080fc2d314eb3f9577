@@ -39,6 +39,30 @@
       },
       "revId": "c8a9284186aa24a22a5229080fc2d314eb3f9577",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f82320_6b95bdd2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4867,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-24T14:09:53Z",
+      "side": 1,
+      "message": "Ah, good point, it is now. I wrote this code before the proposal made that change (https://github.com/WebAssembly/custom-descriptors/pull/18), and didn\u0027t realize that it\u0027s not needed any more now. Reverted.",
+      "parentUuid": "9ce7d6a8_cce564b6",
+      "range": {
+        "startLine": 4867,
+        "startChar": 12,
+        "endLine": 4867,
+        "endChar": 27
+      },
+      "revId": "c8a9284186aa24a22a5229080fc2d314eb3f9577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
