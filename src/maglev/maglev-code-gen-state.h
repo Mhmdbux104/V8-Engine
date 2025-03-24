@@ -113,6 +113,8 @@ class MaglevCodeGenState {
 
   Label* osr_entry() { return &osr_entry_; }
 
+  inline BasicBlock* RealJumpTarget(BasicBlock* block);
+
  private:
   MaglevCompilationInfo* const compilation_info_;
   MaglevSafepointTableBuilder* const safepoint_table_builder_;
@@ -130,6 +132,9 @@ class MaglevCodeGenState {
   // Entry point label for recursive calls.
   Label entry_label_;
   Label osr_entry_;
+
+  // Cached jump targets skipping empty blocks.
+  std::vector<BasicBlock*> real_jump_target_;
 };
 
 // Some helpers for codegen.
