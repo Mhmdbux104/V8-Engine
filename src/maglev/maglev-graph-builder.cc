@@ -337,6 +337,27 @@ class V8_NODISCARD MaglevGraphBuilder::SaveCallSpeculationScope {
   }
 };
 
+class V8_NODISCARD MaglevGraphBuilder::ForceLivenessInLazyDeoptScope {
+ public:
+  explicit ForceLivenessInLazyDeoptScope(MaglevGraphBuilder* builder)
+      : builder_(builder) {
+    CHECK_NULL(builder_->force_liveness_lazy_deopt_);
+    builder_->force_liveness_lazy_deopt_ =
+        builder->zone()->New<compiler::BytecodeLivenessState>(
+            builder->register_count(), builder->zone());
+  }
+
+  ~ForceLivenessInLazyDeoptScope() {
+    builder_->force_liveness_lazy_deopt_ = nullptr;
+  }
+
+  void Add(interpreter::Register reg) {
+    builder_->force_liveness_lazy_deopt_->MarkRegisterLive(reg.index());
+  }
+
+  MaglevGraphBuilder* builder_;
+};
+
 class V8_NODISCARD MaglevGraphBuilder::DeoptFrameScope {
  public:
   DeoptFrameScope(MaglevGraphBuilder* builder, Builtin continuation,
@@ -1400,6 +1421,12 @@ DeoptFrame MaglevGraphBuilder::GetDeoptFrameForLazyDeoptHelper(
     // Explicitly drop the accumulator if needed.
     if (mark_accumulator_dead && liveness->AccumulatorIsLive()) {
       liveness->MarkAccumulatorDead();
+    }
+    // Force registers live.
+    if (force_liveness_lazy_deopt_) {
+      for (auto index : *force_liveness_lazy_deopt_) {
+        liveness->MarkRegisterLive(index);
+      }
     }
     current_interpreter_frame_.virtual_objects().Snapshot();
     InterpretedDeoptFrame ret(
@@ -8133,6 +8160,8 @@ bool MaglevGraphBuilder::TryBuildFindNonDefaultConstructorOrConstruct(
       if (kind == FunctionKind::kDefaultBaseConstructor) {
         // Store the result register first, so that a lazy deopt in
         // `FastNewObject` writes `true` to this register.
+        ForceLivenessInLazyDeoptScope force_result_liveness(this);
+        force_result_liveness.Add(result.first);
         StoreRegister(result.first, GetBooleanConstant(true));
 
         ValueNode* object;
