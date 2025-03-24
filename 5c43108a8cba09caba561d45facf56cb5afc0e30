@@ -63,6 +63,30 @@
       },
       "revId": "5c43108a8cba09caba561d45facf56cb5afc0e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2560ae69_b0383ca7",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-24T16:14:05Z",
+      "side": 1,
+      "message": "Ah I misread the DCHECK, yes.",
+      "parentUuid": "d444fd58_1b278d5a",
+      "range": {
+        "startLine": 930,
+        "startChar": 4,
+        "endLine": 930,
+        "endChar": 10
+      },
+      "revId": "5c43108a8cba09caba561d45facf56cb5afc0e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
