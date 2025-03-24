@@ -69,6 +69,24 @@
       "parentUuid": "837cc059_e51b2c56",
       "revId": "2420d814d995b1e3020138b43da590229d2e6719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c734a0_78ccd1ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:17:57Z",
+      "side": 1,
+      "message": "Yes, flag plus histogram(s) sounds right.",
+      "parentUuid": "130cdfd3_bb1fa8c4",
+      "revId": "2420d814d995b1e3020138b43da590229d2e6719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
