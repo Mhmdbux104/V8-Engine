@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73271499_4e4ab4ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-24T10:23:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8ee897b_18362b0d",
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37d446f8_14635128",
@@ -273,6 +291,30 @@
       "side": 1,
       "message": "Yeah, I\u0027m not very familiar with either ISA, so I can\u0027t really say if and what could be re-used between both architectures.\nRegarding stores: Yes, we need to be much more careful as per spec if the first store is in-bounds and the second store is OOB, the trap may only be thrown after the first store has happened, so if they get merged, we\u0027d need a slow path that does the \"partial\" store.",
       "parentUuid": "578ecea1_93c4da1f",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 49
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cfa3b20_d7304e01",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-24T10:23:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6795c7b8_a73af2ee",
       "range": {
         "startLine": 255,
         "startChar": 6,
@@ -1049,6 +1091,30 @@
       "writtenOn": "2025-03-18T15:07:31Z",
       "side": 1,
       "message": "How do we end up with these `expected_count` numbers, I\u0027m not sure I understand the test case.",
+      "range": {
+        "startLine": 262,
+        "startChar": 58,
+        "endLine": 262,
+        "endChar": 59
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f597440_3c52fe40",
+        "filename": "test/unittests/compiler/turboshaft/wasm-simd-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-24T10:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46416831_a67be02b",
       "range": {
         "startLine": 262,
         "startChar": 58,
