@@ -2054,6 +2054,32 @@ const wasm::CanonicalStructType* WasmStruct::GcSafeType(Tagged<Map> map) {
   return wasm::GetTypeCanonicalizer()->LookupStruct(type_info->type_index());
 }
 
+// static
+DirectHandle<WasmStruct> WasmStruct::AllocateDescriptorUninitialized(
+    Isolate* isolate, DirectHandle<WasmTrustedInstanceData> trusted_data,
+    wasm::ModuleTypeIndex index, DirectHandle<Map> map) {
+  const wasm::WasmModule* module = trusted_data->module();
+  const wasm::TypeDefinition& type = module->type(index);
+  DCHECK(type.is_descriptor());
+  // TODO(jkummerow): Figure out support for shared objects.
+  if (type.is_shared) UNIMPLEMENTED();
+  wasm::CanonicalTypeIndex described_index =
+      module->canonical_type_id(type.describes);
+  DirectHandle<Map> rtt_parent{
+      Cast<Map>(trusted_data->managed_object_maps()->get(type.describes.index)),
+      isolate};
+  DirectHandle<Map> rtt = CreateStructMap(isolate, described_index, rtt_parent);
+  DirectHandle<WasmStruct> descriptor =
+      isolate->factory()->NewWasmStructUninitialized(type.struct_type, map,
+                                                     AllocationType::kOld);
+  // The struct's body is uninitialized. As soon as we return, callers will
+  // take care of that. Until then, no allocations are allowed.
+  DisallowGarbageCollection no_gc;
+  descriptor->set_described_rtt(*rtt);
+  rtt->set_custom_descriptor(*descriptor);
+  return descriptor;
+}
+
 wasm::WasmValue WasmStruct::GetFieldValue(uint32_t index) {
   const wasm::CanonicalStructType* type =
       wasm::GetTypeCanonicalizer()->LookupStruct(
