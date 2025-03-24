@@ -10,6 +10,7 @@
 
 #include "src/common/ptr-compr-inl.h"
 #include "src/execution/isolate.h"
+#include "src/heap/heap-inl.h"
 #include "src/sandbox/isolate.h"
 
 namespace v8::internal {
@@ -23,7 +24,10 @@ V8_INLINE Heap* GetHeapFromWritableObject(Tagged<HeapObject> object) {
   // use Isolate::Current(). From there you can access the shared space isolate
   // with `isolate->shared_space_isolate()` if needed.
   DCHECK(!chunk->InWritableSharedSpace());
-  return chunk->GetHeap();
+  Heap* heap = chunk->GetHeap();
+  // TODO(396607238): Make this a `SBXCHECK`.
+  DCHECK_EQ(heap->isolate(), Isolate::TryGetCurrent());
+  return heap;
 }
 
 V8_INLINE Isolate* GetIsolateFromWritableObject(Tagged<HeapObject> object) {
