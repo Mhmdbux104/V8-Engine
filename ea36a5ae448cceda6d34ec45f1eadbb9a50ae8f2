@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "263add62_2547b6f3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15645,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T14:20:34Z",
+      "side": 1,
+      "message": "We need to the map later. Got it.",
+      "parentUuid": "e97de4de_c0c12bac",
+      "range": {
+        "startLine": 15644,
+        "startChar": 0,
+        "endLine": 15645,
+        "endChar": 61
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e54b991a_2729afc0",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf852f7e_3aa30e32",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15659,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T14:20:34Z",
+      "side": 1,
+      "message": "The guard var_type_feedback \u003d\u003d nullptr and var_type_feedback !\u003d nullptr are different. Sorry for the misunderstanding.",
+      "parentUuid": "e54b991a_2729afc0",
+      "range": {
+        "startLine": 15659,
+        "startChar": 12,
+        "endLine": 15659,
+        "endChar": 73
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2143ee9d_a70a14bb",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-03-24T09:11:25Z",
       "side": 1,
       "message": "The same here, how is it possible that we haven\u0027t loaded the instance yet?",
+      "range": {
+        "startLine": 15702,
+        "startChar": 0,
+        "endLine": 15705,
+        "endChar": 15
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28aa27ed_3628fb4c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15705,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T14:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2143ee9d_a70a14bb",
       "range": {
         "startLine": 15702,
         "startChar": 0,
@@ -158,6 +230,54 @@
       "writtenOn": "2025-03-24T09:11:25Z",
       "side": 1,
       "message": "if_lhsisoddball ?",
+      "range": {
+        "startLine": 15751,
+        "startChar": 47,
+        "endLine": 15751,
+        "endChar": 70
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac116e6_2ab615a8",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15751,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T14:20:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ea5b7511_79fa40df",
+      "range": {
+        "startLine": 15751,
+        "startChar": 36,
+        "endLine": 15751,
+        "endChar": 43
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3723436a_145f1258",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15751,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T14:20:34Z",
+      "side": 1,
+      "message": "Wrong. This is the rhs input.",
+      "parentUuid": "1aed4b1a_f66a4509",
       "range": {
         "startLine": 15751,
         "startChar": 47,
@@ -302,6 +422,30 @@
           ]
         }
       ],
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684062b3_e9113416",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5316,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T14:20:34Z",
+      "side": 1,
+      "message": "Discussed offline: this would entail a node that needs to eager and lazy deopt, which we currently don\u0027t support in Maglev.",
+      "parentUuid": "dc3d1e08_43de3c7a",
+      "range": {
+        "startLine": 5316,
+        "startChar": 7,
+        "endLine": 5316,
+        "endChar": 22
+      },
       "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
