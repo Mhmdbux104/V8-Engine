@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9467846_1c6155c9",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2078,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-24T18:43:00Z",
+      "side": 1,
+      "message": "Nope, not intended. Nice catch, thanks! Fixed.",
+      "parentUuid": "408cb3d4_8818e769",
+      "range": {
+        "startLine": 2078,
+        "startChar": 19,
+        "endLine": 2078,
+        "endChar": 29
+      },
+      "revId": "a1de17d8419058524311f8bdfd15eb82bbf50487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7922f669_5e79db88",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b32c0e9_46adae41",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-24T18:43:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7922f669_5e79db88",
+      "revId": "a1de17d8419058524311f8bdfd15eb82bbf50487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f990739_0d63a1fe",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-03-24T16:22:56Z",
       "side": 1,
       "message": "nit: Unrelated to this CL, but can `sub_module` and `super_module` ever be different? Maybe we should simplify here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "a1de17d8419058524311f8bdfd15eb82bbf50487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed624b47_9babc704",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-24T18:43:00Z",
+      "side": 1,
+      "message": "Absolutely agree. I think we wrote this code before isorecursive canonicalization was a thing, and we never ended up needing the ability to pass two distinct modules here. We should simplify it accordingly. In a separate CL.",
+      "parentUuid": "5f990739_0d63a1fe",
       "range": {
         "startLine": 22,
         "startChar": 5,
