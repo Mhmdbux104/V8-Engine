@@ -27,7 +27,7 @@ namespace maglev {
     }                                             \
   } while (false)
 
-BlockProcessResult MaglevPhiRepresentationSelector::PreProcessBasicBlock(
+BlockPreProcessResult MaglevPhiRepresentationSelector::PreProcessBasicBlock(
     BasicBlock* block) {
   PreparePhiTaggings(current_block_, block);
   current_block_ = block;
@@ -64,7 +64,7 @@ BlockProcessResult MaglevPhiRepresentationSelector::PreProcessBasicBlock(
     }
   }
 
-  return BlockProcessResult::kContinue;
+  return BlockPreProcessResult::kContinue;
 }
 
 bool MaglevPhiRepresentationSelector::CanHoistUntaggingTo(BasicBlock* block) {
@@ -849,15 +849,17 @@ ProcessResult MaglevPhiRepresentationSelector::UpdateNodePhiInput(
   }
 }
 
-void MaglevPhiRepresentationSelector::PostProcessBasicBlock(BasicBlock* block) {
+BlockPostProcessResult MaglevPhiRepresentationSelector::PostProcessBasicBlock(BasicBlock* block) {
   size_t diff = new_nodes_at_start_.size();
-  if (diff == 0) return;
-  size_t old_size = block->nodes().size();
-  block->nodes().resize(old_size + new_nodes_at_start_.size());
-  auto begin = block->nodes().begin();
-  std::copy_backward(begin, begin + old_size, block->nodes().end());
-  std::copy(new_nodes_at_start_.begin(), new_nodes_at_start_.end(), begin);
-  new_nodes_at_start_.resize(0);
+  if (diff != 0) {
+    size_t old_size = block->nodes().size();
+    block->nodes().resize(old_size + new_nodes_at_start_.size());
+    auto begin = block->nodes().begin();
+    std::copy_backward(begin, begin + old_size, block->nodes().end());
+    std::copy(new_nodes_at_start_.begin(), new_nodes_at_start_.end(), begin);
+    new_nodes_at_start_.resize(0);
+  }
+  return BlockPostProcessResult::kContinue;
 }
 
 // If the input of a StoreTaggedFieldNoWriteBarrier was a Phi that got

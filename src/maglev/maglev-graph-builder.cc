@@ -4447,6 +4447,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
           case VirtualObject::kDefault:
           case VirtualObject::kHeapNumber:
           case VirtualObject::kFixedDoubleArray:
+          case VirtualObject::kNonConstFixedDoubleArray:
             UNREACHABLE();
         }
       }
@@ -4689,6 +4690,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kConsStringMap:
     case Opcode::kMapPrototypeGet:
     case Opcode::kMapPrototypeGetInt32Key:
+    case Opcode::kEscapeAnalysisPhi:
       return NodeType::kUnknown;
   }
 }
@@ -13271,6 +13273,8 @@ InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocation(
       }
       break;
     }
+    case VirtualObject::kNonConstFixedDoubleArray:
+      UNREACHABLE();
   }
   if (v8_flags.maglev_allocation_folding < 2) {
     ClearCurrentAllocationBlock();

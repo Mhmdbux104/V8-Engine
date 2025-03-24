@@ -106,6 +106,9 @@ class SnapshotTable {
    public:
     bool operator==(Snapshot other) const { return data_ == other.data_; }
 
+    // TODO: remove.
+    SnapshotData* data() { return data_; }
+
    private:
     friend SnapshotTable;
     friend MaybeSnapshot;
@@ -185,6 +188,15 @@ class SnapshotTable {
 #ifdef DEBUG
     snapshot_was_created_with_merge = true;
 #endif
+  }
+  template <class MergeFun, class ChangeCallback = NoChangeCallback>
+  void ThisStartNewSnapshot(base::Vector<const Snapshot> predecessors,
+                        const MergeFun& merge_fun,
+                        const ChangeCallback& change_callback = {})
+    requires(std::is_invocable_v<MergeFun, Key, base::Vector<const Value>> &&
+             std::is_invocable_v<ChangeCallback, Key, Value, Value>)
+  {
+    StartNewSnapshot(predecessors, merge_fun, change_callback);
   }
   template <class MergeFun, class ChangeCallback = NoChangeCallback>
   void StartNewSnapshot(std::initializer_list<Snapshot> predecessors,
