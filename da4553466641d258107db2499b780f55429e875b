@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69835af4_e8b58a75",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-24T10:06:52Z",
+      "side": 1,
+      "message": "I am not sure about this design. `is_shared` and `is_exact` are implied by `heap_type` for indexed heap types.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 26
+      },
+      "revId": "da4553466641d258107db2499b780f55429e875b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

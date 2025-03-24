@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "22489f07377f294eccbf856c3640ed19af3cfbf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa745a5_b2a37e2c",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-24T10:06:52Z",
+      "side": 1,
+      "message": "nit: These are slightly misleading; it seems they return a copy of the type, but they modify it in place. Maybe `make_nullable` etc.?",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "22489f07377f294eccbf856c3640ed19af3cfbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
