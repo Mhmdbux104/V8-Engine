@@ -261,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6795c7b8_a73af2ee",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-24T09:41:36Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m not very familiar with either ISA, so I can\u0027t really say if and what could be re-used between both architectures.\nRegarding stores: Yes, we need to be much more careful as per spec if the first store is in-bounds and the second store is OOB, the trap may only be thrown after the first store has happened, so if they get merged, we\u0027d need a slow path that does the \"partial\" store.",
+      "parentUuid": "578ecea1_93c4da1f",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 49
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc1efa85_6c0e1e2c",
         "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
         "patchSetId": 1
@@ -343,6 +367,30 @@
       "side": 1,
       "message": "Yes, that was my assumption. I don\u0027t know x64 (or whether they have these loads) but the rest of the reducer should produce better code for everyone.",
       "parentUuid": "534b42d9_d970f16e",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 40
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c6cbb5_c63e18d8",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-24T09:41:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "876d95d9_81211f11",
       "range": {
         "startLine": 78,
         "startChar": 4,
@@ -705,6 +753,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac32145_907850cd",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-24T09:41:36Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "9fcf9c28_160a575c",
+      "range": {
+        "startLine": 335,
+        "startChar": 10,
+        "endLine": 335,
+        "endChar": 32
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edff4397_2a66fa27",
@@ -930,6 +1002,30 @@
       "side": 1,
       "message": "These tests shouldn\u0027t be in this CL... They already exist in wasm-shuffle-reducer-unittest. I\u0027ve just made a mess when rebasing.",
       "parentUuid": "c29886f8_6a1e32ae",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 243,
+        "endChar": 42
+      },
+      "revId": "e45ad23bafba69be03067e4e9a35b188c1b11117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c8d9ce_e280af9c",
+        "filename": "test/unittests/compiler/turboshaft/wasm-simd-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-24T09:41:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bcfe0618_dc58774e",
       "range": {
         "startLine": 243,
         "startChar": 4,
