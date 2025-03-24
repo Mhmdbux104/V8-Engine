@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23f64d5_f052aa97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T10:19:36Z",
+      "side": 1,
+      "message": "PTAL; the chrome test failures should be fixed via https://crrev.com/c/6382021.",
+      "revId": "8a5344f36c03c2a5cf4e8783573db2ee9a6337e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
