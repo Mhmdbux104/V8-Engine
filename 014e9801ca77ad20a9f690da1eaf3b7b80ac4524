@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c06938_a539b603",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09e4d86_453a65e4",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "620ca93d_bbde0c27",
@@ -100,6 +118,24 @@
       "writtenOn": "2025-03-20T17:55:59Z",
       "side": 1,
       "message": "Most likely it will be inlined by compiler anyway, but I think `inline` attribute won\u0027t hurt here.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6faa3095_e4b39a66",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620ca93d_bbde0c27",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "456e09f7_ea4d50b2",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "I was able to do what you suggested for `09` set but not the `af` and `AF`. For some reason, `_mm_cmplt_epi8` does not return expected values and also I cannot figure out the order of the instructions (and comparison values) as well. One version I tried is:\n```\n// nibbles: {0x36, 0x66, 0x66, 0x32, 0x31, 0x32, 0x31, 0x32, 0x36, 0x66, 0x66, 0x32, 0x31, 0x32, 0x31, 0x66}\n\n// nibbles_af: {0xd5, 0x5, 0x5, 0xd1, 0xd0, 0xd1, 0xd0, 0xd1, 0xd5, 0x5, 0x5, 0xd1, 0xd0, 0xd1, 0xd0, 0x5}\n__m128i nibbles_af \u003d _mm_sub_epi8(nibbles, char_a);\n\n// mask_af: {0xff \u003crepeats 16 times\u003e} which is incorrect\n__m128i mask_af \u003d _mm_cmplt_epi8(nibbles_af, all_10);\n// I also tried _mm_cmplt_epi8(nibbles_af, char_after_f); but got the same result vector.\n```\nBased on ascii table of valid hex values, I don\u0027t think we can change the way we calculated `af` and `AF` sets. Am I missing something here?",
+      "parentUuid": "3bd0fe5c_077865d3",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2d43f13_14ee8036",
         "filename": "src/objects/simd.cc",
         "patchSetId": 9
@@ -134,6 +188,24 @@
       "writtenOn": "2025-03-20T18:01:57Z",
       "side": 1,
       "message": "With densly packed nibbles you can just check combined mask equals to `0xffffffffffffffffffffffffffffffff`(all 1s)",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2556684e_0737a671",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d43f13_14ee8036",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bbb374_6ff3e03f",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac2906c7_86922c5d",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36dfa9d4_d5648d99",
@@ -168,6 +258,24 @@
       "writtenOn": "2025-03-19T23:57:50Z",
       "side": 1,
       "message": "```suggestion\n  if constexpr (std::is_same_v\u003cT, const base::uc16\u003e) {\n```",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c66ad1_e85cf7b1",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36dfa9d4_d5648d99",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d516ff_4991798c",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Yes, following Ilya\u0027s sugegstion we do not need `step` anymore. Before that, for two-byte strings, I read two batch of 8 values (8x16) separately and pack them to have a vector of 16x8 bits and use the same instructions as one-byte string in the rest of the algorithm.",
+      "parentUuid": "607e7747_2384169d",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6b6e511_b9182fa0",
@@ -238,6 +364,24 @@
       "writtenOn": "2025-03-20T17:55:59Z",
       "side": 1,
       "message": "Why not?\n```suggestion\n        \u0026input_vector[i]));\n```",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200785a1_47079351",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Makes sense. I did not think of that. Done",
+      "parentUuid": "d6b6e511_b9182fa0",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -265,6 +409,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c3c739_cc3314dc",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280426fc_eeb2a4b5",
+      "range": {
+        "startLine": 731,
+        "startChar": 4,
+        "endLine": 731,
+        "endChar": 6
+      },
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfcf4d5b_784d4ff8",
@@ -278,6 +446,24 @@
       "writtenOn": "2025-03-20T17:55:59Z",
       "side": 1,
       "message": "Same here. And `step` variable is not needed in this case at all.\n\n\n```suggestion\n          \u0026input_vector[i + 8]));\n```",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "734b977f_9317cf79",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfcf4d5b_784d4ff8",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -299,6 +485,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ce65a0_b0b33890",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Okay, I have done that. Shu also suggested this in our meeting. I was going to this later as a follow-up improvemenet but since you also suggested the same I have done it. Thanks for the detailed comments!",
+      "parentUuid": "96fd1f6e_4cf7bd31",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c539595a_cff475fc",
@@ -312,6 +516,24 @@
       "writtenOn": "2025-03-20T17:55:59Z",
       "side": 1,
       "message": "To achieve `{0x36, 0x0, 0x66, 0x0, ..` representation use `_mm_srli_epi16(input)` here. It will treat input as little-endian packed 16bit integers and lo-hibbles will be in most significant bytes. So, shifting it right will move it to least significant positions(first bytes) and fill rest with `0`s.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e6c7de_2fe3ce1a",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "That\u0027s an interesting approach! Done",
+      "parentUuid": "c539595a_cff475fc",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -333,6 +555,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bce95ef_8fd992a1",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6b54d27_34dc15d7",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4dc1054_93216e08",
@@ -346,6 +586,24 @@
       "writtenOn": "2025-03-20T17:55:59Z",
       "side": 1,
       "message": "To get `{0x36, 0x0, 0x36, 0x0, ..` for hi-nibbles just use inverted mask here `0x00ff00ff00ff00ff`.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad1043c_3764a06d",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4dc1054_93216e08",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -367,6 +625,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f2c2c6_45ca4daa",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e1484f8_e9cac736",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9f559d4_9a8a581c",
@@ -384,6 +660,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c5414c_92f96ac6",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9f559d4_9a8a581c",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04592856_f486ba0d",
@@ -397,6 +691,24 @@
       "writtenOn": "2025-03-19T23:57:50Z",
       "side": 1,
       "message": "The `(__m128i)` cast is unnecessary, since `result` is already declared as `__m128i`.",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bfcef7c_7cc0d3a5",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04592856_f486ba0d",
       "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

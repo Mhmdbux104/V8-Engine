@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7deb1e6_4475764a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-24T22:08:04Z",
+      "side": 1,
+      "message": "Thanks for the review! \nIlya, I left one of your comments unresolved and asked a question in its response. Please take a look.",
+      "revId": "ae185029da44a58f2311f51c1a4f20d72d617988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
