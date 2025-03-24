@@ -252,6 +252,9 @@ class MaglevInliner {
         std::find(graph_->blocks().begin(), graph_->blocks().end(), block);
     CHECK_NE(it, graph_->blocks().end());
     size_t index = std::distance(graph_->blocks().begin(), it);
+    for (; it != graph_->blocks().end(); ++it) {
+      (*it)->reset_id();
+    }
     std::vector<BasicBlock*> saved_bb(graph_->blocks().begin() + index + 1,
                                       graph_->blocks().end());
     graph_->blocks().resize(index);

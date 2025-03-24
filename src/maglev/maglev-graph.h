@@ -66,7 +66,12 @@ class Graph final : public ZoneObject {
 
   BasicBlock* last_block() const { return blocks_.back(); }
 
-  void Add(BasicBlock* block) { blocks_.push_back(block); }
+  void Add(BasicBlock* block) {
+    BasicBlock::Id id = static_cast<BasicBlock::Id>(blocks_.size());
+    CHECK_EQ(id, blocks_.size());
+    block->set_id(id);
+    blocks_.push_back(block);
+  }
 
   void set_blocks(ZoneVector<BasicBlock*> blocks) { blocks_ = blocks; }
 
@@ -233,6 +238,10 @@ class Graph final : public ZoneObject {
   }
 
   Zone* zone() const { return blocks_.zone(); }
+
+  BasicBlock::Id max_block_id() const {
+    return static_cast<BasicBlock::Id>(blocks_.size());
+  }
 
  private:
   uint32_t tagged_stack_slots_ = kMaxUInt32;
