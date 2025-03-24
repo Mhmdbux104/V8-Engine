@@ -904,7 +904,8 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::SCAVENGER_SCAVENGE_PARALLEL),
           current_scope(Scope::SCAVENGER_SCAVENGE_UPDATE_REFS),
           current_scope(Scope::SCAVENGER_SCAVENGE_PIN_OBJECTS),
-          current_scope(Scope::SCAVENGER_SCAVENGE_RESTORE_PINNED),
+          current_scope(
+              Scope::SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED),
           current_scope(Scope::SCAVENGER_SWEEP_ARRAY_BUFFERS),
           current_scope(Scope::SCAVENGER_RESIZE_NEW_SPACE),
           current_scope(Scope::SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL),
