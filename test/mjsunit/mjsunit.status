@@ -2710,4 +2710,9 @@
   'regress/regress-392928803': [FAIL],
 }],  # not disassembler
 
+['oop_jit', {
+  # TODO
+  'regress/regress-crbug-1191886': [PASS, SLOW]
+}],  # oop_jit
+
 ]

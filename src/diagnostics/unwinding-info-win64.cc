@@ -5,6 +5,7 @@
 #include "src/diagnostics/unwinding-info-win64.h"
 
 #include "src/codegen/macro-assembler.h"
+#include "src/sandbox/oop-jit.h"
 #include "src/utils/allocation.h"
 
 #if defined(V8_OS_WIN_X64)
@@ -502,6 +503,21 @@ bool AddGrowableFunctionTable(PVOID* DynamicTable,
   LoadNtdllUnwindingFunctions();
   DCHECK_NOT_NULL(add_growable_function_table_func);
 
+#ifdef V8_ENABLE_OOP_JIT
+  if (JitServer::IsEnabled()) {
+    PVOID DynamicTableOutput = nullptr;
+    DWORD status = add_growable_function_table_func(
+        &DynamicTableOutput, FunctionTable, EntryCount, MaximumEntryCount,
+        RangeBase, RangeEnd);
+    DCHECK((status == 0 && DynamicTableOutput != nullptr) ||
+           status == 0xC000009A);  // STATUS_INSUFFICIENT_RESOURCES
+    JitTransaction jit_transaction;
+    jit_transaction.WriteBuf(reinterpret_cast<Address>(DynamicTable),
+                             reinterpret_cast<uint8_t*>(&DynamicTableOutput),
+                             sizeof(DynamicTableOutput));
+    return (status == 0);
+  }
+#endif  // V8_ENABLE_OOP_JIT
   *DynamicTable = nullptr;
   DWORD status =
       add_growable_function_table_func(DynamicTable, FunctionTable, EntryCount,
@@ -541,8 +557,23 @@ void RegisterNonABICompliantCodeRange(void* start, size_t size_in_bytes) {
     // Windows ARM64 starts since 1709 Windows build, no need to have exception
     // handling only unwind info for compatibility.
     if (unhandled_exception_callback_g) {
+#ifdef V8_ENABLE_OOP_JIT
+      ExceptionHandlerRecord* record = nullptr;
+      if (JitServer::IsEnabled()) {
+        ExceptionHandlerRecord r;
+        InitUnwindingRecord(&r, size_in_bytes);
+        JitTransaction jit_transaction;
+        jit_transaction.WriteBuf(reinterpret_cast<Address>(start),
+                                 reinterpret_cast<uint8_t*>(&r), sizeof(r));
+        record = reinterpret_cast<ExceptionHandlerRecord*>(start);
+      } else {
+        record = new (start) ExceptionHandlerRecord();
+        InitUnwindingRecord(record, size_in_bytes);
+      }
+#else
       ExceptionHandlerRecord* record = new (start) ExceptionHandlerRecord();
       InitUnwindingRecord(record, size_in_bytes);
+#endif  // V8_ENABLE_OOP_JIT
 
       CHECK(::RtlAddFunctionTable(record->runtime_function,
                                   kDefaultRuntimeFunctionCount,
@@ -555,8 +586,23 @@ void RegisterNonABICompliantCodeRange(void* start, size_t size_in_bytes) {
     }
 #endif  // V8_OS_WIN_X64
   } else {
+#ifdef V8_ENABLE_OOP_JIT
+    CodeRangeUnwindingRecord* record = nullptr;
+    if (JitServer::IsEnabled()) {
+      CodeRangeUnwindingRecord r;
+      InitUnwindingRecord(&r, size_in_bytes);
+      JitTransaction jit_transaction;
+      jit_transaction.WriteBuf(reinterpret_cast<Address>(start),
+                               reinterpret_cast<uint8_t*>(&r), sizeof(r));
+      record = reinterpret_cast<CodeRangeUnwindingRecord*>(start);
+    } else {
+      record = new (start) CodeRangeUnwindingRecord();
+      InitUnwindingRecord(record, size_in_bytes);
+    }
+#else
     CodeRangeUnwindingRecord* record = new (start) CodeRangeUnwindingRecord();
     InitUnwindingRecord(record, size_in_bytes);
+#endif  // V8_ENABLE_OOP_JIT
 
     CHECK(AddGrowableFunctionTable(
         &record->dynamic_table, record->runtime_function,
@@ -565,10 +611,12 @@ void RegisterNonABICompliantCodeRange(void* start, size_t size_in_bytes) {
         reinterpret_cast<DWORD64>(reinterpret_cast<uint8_t*>(start) +
                                   size_in_bytes)));
 
-    // Protect reserved page against modifications.
-    DWORD old_protect;
-    CHECK(VirtualProtect(start, sizeof(CodeRangeUnwindingRecord),
-                         PAGE_EXECUTE_READ, &old_protect));
+    if (!JitServer::IsEnabled()) {
+      // Protect reserved page against modifications.
+      DWORD old_protect;
+      CHECK(VirtualProtect(start, sizeof(CodeRangeUnwindingRecord),
+                           PAGE_EXECUTE_READ, &old_protect));
+    }
   }
 }
 
@@ -597,10 +645,12 @@ void UnregisterNonABICompliantCodeRange(void* start) {
       DeleteGrowableFunctionTable(record->dynamic_table);
     }
 
-    // Unprotect reserved page.
-    DWORD old_protect;
-    CHECK(VirtualProtect(start, sizeof(CodeRangeUnwindingRecord),
-                         PAGE_READWRITE, &old_protect));
+    if (!JitServer::IsEnabled()) {
+      // Unprotect reserved page.
+      DWORD old_protect;
+      CHECK(VirtualProtect(start, sizeof(CodeRangeUnwindingRecord),
+                           PAGE_READWRITE, &old_protect));
+    }
   }
 }
 

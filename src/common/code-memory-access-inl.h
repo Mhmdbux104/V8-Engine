@@ -47,7 +47,7 @@ WritableJitAllocation::~WritableJitAllocation() {
 
 WritableJitAllocation::WritableJitAllocation(
     Address addr, size_t size, ThreadIsolation::JitAllocationType type,
-    JitAllocationSource source, bool enforce_write_api)
+    JitAllocationSource source, bool enforce_write_api, bool executable)
     : address_(addr),
       // The order of these is important. We need to create the write scope
       // before we lookup the Jit page, since the latter will take a mutex in
@@ -68,19 +68,30 @@ WritableJitAllocation::WritableJitAllocation(
   // Suppress -Wunused-private-field warning.
   (void)enforce_write_api_;
 #endif
+#ifdef V8_ENABLE_OOP_JIT
+  if (executable && JitServer::IsEnabled()) {
+    transaction_.emplace();
+  }
+#endif  // V8_ENABLE_OOP_JIT
 }
 
 WritableJitAllocation::WritableJitAllocation(
     Address addr, size_t size, ThreadIsolation::JitAllocationType type,
-    bool enforce_write_api)
+    bool enforce_write_api, bool executable)
     : address_(addr),
       allocation_(size, type),
-      enforce_write_api_(enforce_write_api) {}
+      enforce_write_api_(enforce_write_api) {
+#ifdef V8_ENABLE_OOP_JIT
+  if (executable && JitServer::IsEnabled()) {
+    transaction_.emplace();
+  }
+#endif  // V8_ENABLE_OOP_JIT
+}
 
 // static
 WritableJitAllocation WritableJitAllocation::ForNonExecutableMemory(
     Address addr, size_t size, ThreadIsolation::JitAllocationType type) {
-  return WritableJitAllocation(addr, size, type, false);
+  return WritableJitAllocation(addr, size, type, false, false);
 }
 
 std::optional<RwxMemoryWriteScope>
@@ -129,6 +140,16 @@ WritableJumpTablePair::WritableJumpTablePair(Address jump_table_address,
 
 template <typename T, size_t offset>
 void WritableJitAllocation::WriteHeaderSlot(T value) {
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    if constexpr (offset == HeapObject::kMapOffset) {
+      transaction_->WriteTagged(address_, static_cast<Tagged_t>(value.ptr()));
+    } else {
+      transaction_->WriteValue<T>(address_ + offset, value);
+    }
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   std::optional<RwxMemoryWriteScope> write_scope =
       WriteScopeForApiEnforcement();
   // This assert is no strict requirement, it just guards against
@@ -145,6 +166,13 @@ void WritableJitAllocation::WriteHeaderSlot(T value) {
 
 template <typename T, size_t offset>
 void WritableJitAllocation::WriteHeaderSlot(Tagged<T> value, ReleaseStoreTag) {
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    transaction_->WriteTagged(address_ + offset,
+                              static_cast<Tagged_t>(value.ptr()));
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   std::optional<RwxMemoryWriteScope> write_scope =
       WriteScopeForApiEnforcement();
   // These asserts are no strict requirements, they just guard against
@@ -157,6 +185,13 @@ void WritableJitAllocation::WriteHeaderSlot(Tagged<T> value, ReleaseStoreTag) {
 
 template <typename T, size_t offset>
 void WritableJitAllocation::WriteHeaderSlot(Tagged<T> value, RelaxedStoreTag) {
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    transaction_->WriteTagged(address_ + offset,
+                              static_cast<Tagged_t>(value.ptr()));
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   std::optional<RwxMemoryWriteScope> write_scope =
       WriteScopeForApiEnforcement();
   if constexpr (offset == HeapObject::kMapOffset) {
@@ -171,6 +206,13 @@ void WritableJitAllocation::WriteHeaderSlot(Tagged<T> value, RelaxedStoreTag) {
 template <typename T, size_t offset>
 void WritableJitAllocation::WriteProtectedPointerHeaderSlot(Tagged<T> value,
                                                             RelaxedStoreTag) {
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    transaction_->WriteTagged(address_ + offset,
+                              static_cast<Tagged_t>(value.ptr()));
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   static_assert(offset != HeapObject::kMapOffset);
   std::optional<RwxMemoryWriteScope> write_scope =
       WriteScopeForApiEnforcement();
@@ -181,6 +223,13 @@ void WritableJitAllocation::WriteProtectedPointerHeaderSlot(Tagged<T> value,
 template <typename T, size_t offset>
 void WritableJitAllocation::WriteProtectedPointerHeaderSlot(Tagged<T> value,
                                                             ReleaseStoreTag) {
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    transaction_->WriteTagged(address_ + offset,
+                              static_cast<Tagged_t>(value.ptr()));
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   static_assert(offset != HeapObject::kMapOffset);
   std::optional<RwxMemoryWriteScope> write_scope =
       WriteScopeForApiEnforcement();
@@ -213,6 +262,12 @@ V8_INLINE void WritableJitAllocation::WriteHeaderSlot(Address address, T value,
 template <typename T>
 V8_INLINE void WritableJitAllocation::WriteUnalignedValue(Address address,
                                                           T value) {
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    transaction_->WriteValue<T>(address, value);
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   std::optional<RwxMemoryWriteScope> write_scope =
       WriteScopeForApiEnforcement();
   DCHECK_GE(address, address_);
@@ -222,6 +277,12 @@ V8_INLINE void WritableJitAllocation::WriteUnalignedValue(Address address,
 
 template <typename T>
 V8_INLINE void WritableJitAllocation::WriteValue(Address address, T value) {
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    transaction_->WriteValue<T>(address, value);
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   std::optional<RwxMemoryWriteScope> write_scope =
       WriteScopeForApiEnforcement();
   DCHECK_GE(address, address_);
@@ -232,6 +293,12 @@ V8_INLINE void WritableJitAllocation::WriteValue(Address address, T value) {
 template <typename T>
 V8_INLINE void WritableJitAllocation::WriteValue(Address address, T value,
                                                  RelaxedStoreTag) {
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    transaction_->WriteValue<T>(address, value);
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   std::optional<RwxMemoryWriteScope> write_scope =
       WriteScopeForApiEnforcement();
   DCHECK_GE(address, address_);
@@ -242,6 +309,12 @@ V8_INLINE void WritableJitAllocation::WriteValue(Address address, T value,
 
 void WritableJitAllocation::CopyCode(size_t dst_offset, const uint8_t* src,
                                      size_t num_bytes) {
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    transaction_->WriteBuf(address_ + dst_offset, src, num_bytes);
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   std::optional<RwxMemoryWriteScope> write_scope =
       WriteScopeForApiEnforcement();
   CopyBytes(reinterpret_cast<uint8_t*>(address_ + dst_offset), src, num_bytes);
@@ -249,12 +322,25 @@ void WritableJitAllocation::CopyCode(size_t dst_offset, const uint8_t* src,
 
 void WritableJitAllocation::CopyData(size_t dst_offset, const uint8_t* src,
                                      size_t num_bytes) {
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    transaction_->WriteBuf(address_ + dst_offset, src, num_bytes);
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   std::optional<RwxMemoryWriteScope> write_scope =
       WriteScopeForApiEnforcement();
   CopyBytes(reinterpret_cast<uint8_t*>(address_ + dst_offset), src, num_bytes);
 }
 
 void WritableJitAllocation::ClearBytes(size_t offset, size_t len) {
+  if (len == 0) return;
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    transaction_->ClearBytes(address_ + offset, len);
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   std::optional<RwxMemoryWriteScope> write_scope =
       WriteScopeForApiEnforcement();
   memset(reinterpret_cast<void*>(address_ + offset), 0, len);
@@ -289,11 +375,27 @@ WritableFreeSpace::ForNonExecutableMemory(base::Address addr, size_t size) {
 
 V8_INLINE WritableFreeSpace::WritableFreeSpace(base::Address addr, size_t size,
                                                bool executable)
-    : address_(addr), size_(static_cast<int>(size)), executable_(executable) {}
+    : address_(addr),
+      size_(static_cast<int>(size)),
+      executable_(executable)
+#ifdef V8_ENABLE_OOP_JIT
+      ,
+      transaction_((executable && JitServer::IsEnabled()) ? new JitTransaction()
+                                                          : nullptr)
+#endif  // V8_ENABLE_OOP_JIT
+{
+}
 
 template <typename T, size_t offset>
 void WritableFreeSpace::WriteHeaderSlot(Tagged<T> value,
                                         RelaxedStoreTag) const {
+#ifdef V8_ENABLE_OOP_JIT
+  if (transaction_) {
+    transaction_->WriteTagged(address_ + offset,
+                              static_cast<Tagged_t>(value.ptr()));
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
   Tagged<HeapObject> object = HeapObject::FromAddress(address_);
   // TODO(v8:13355): add validation before the write.
   if constexpr (offset == HeapObject::kMapOffset) {

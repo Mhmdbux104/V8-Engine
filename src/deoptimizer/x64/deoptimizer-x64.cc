@@ -45,6 +45,18 @@ void Deoptimizer::PatchToJump(Address pc, Address new_pc) {
     return;
   }
 
+  int offset = static_cast<int>(new_pc - pc);
+
+#ifdef V8_ENABLE_OOP_JIT
+  if (JitServer::IsEnabled()) {
+    JitTransaction t;
+    Assembler masm(AssemblerOptions{});
+    masm.jmp_rel(offset);
+    t.WriteBuf(pc, masm.buffer_start(), masm.instruction_size());
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
+
   RwxMemoryWriteScope rwx_write_scope("Patch jump to deopt trampoline");
   intptr_t displacement =
       new_pc - (pc + MacroAssembler::kIntraSegmentJmpInstrSize);
@@ -55,7 +67,6 @@ void Deoptimizer::PatchToJump(Address pc, Address new_pc) {
   Assembler masm(
       AssemblerOptions{},
       ExternalAssemblerBuffer(reinterpret_cast<uint8_t*>(pc), kSize));
-  int offset = static_cast<int>(new_pc - pc);
   masm.jmp_rel(offset);
   FlushInstructionCache(pc, kSize);
 }

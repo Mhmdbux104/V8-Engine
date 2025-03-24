@@ -177,6 +177,10 @@
 #include "src/diagnostics/etw-jit-win.h"
 #endif  // V8_ENABLE_ETW_STACK_WALKING
 
+#if defined(V8_ENABLE_OOP_JIT)
+#include "src/sandbox/oop-jit.h"
+#endif  // V8_ENABLE_OOP_JIT
+
 // Has to be the last include (doesn't have include guards):
 #include "src/api/api-macros.h"
 
@@ -6627,6 +6631,36 @@ bool v8::V8::IsSandboxConfiguredSecurely() {
   return !i::Sandbox::current()->is_partially_reserved();
 }
 #endif  // V8_ENABLE_SANDBOX
+
+#ifdef V8_ENABLE_OOP_JIT
+// static
+v8::JitServer* v8::JitServer::Get() {
+  return reinterpret_cast<v8::JitServer*>(i::GetJitServerBackend());
+}
+
+void v8::JitServer::Initialize(v8::JitProcessHandle process_handle) {
+  reinterpret_cast<i::JitServerBackend*>(this)->Initialize(process_handle);
+}
+
+bool v8::JitServer::ProcessMessage() {
+  return reinterpret_cast<i::JitServerBackend*>(this)->ProcessMessage();
+}
+
+// static
+void v8::OopJit::SetConnectToJitServerFn(JitServerConnectFn fn) {
+  i::SetConnectToJitServerFn(fn);
+}
+
+// static
+void v8::OopJit::SetSendJitMessageFn(SendJitMessageFn fn) {
+  i::SetSendJitMessageFn(fn);
+}
+
+// static
+void v8::OopJit::SetReceiveJitMessageFn(ReceiveJitMessageFn fn) {
+  i::SetReceiveJitMessageFn(fn);
+}
+#endif  // V8_ENABLE_OOP_JIT
 
 void V8::GetSharedMemoryStatistics(SharedMemoryStatistics* statistics) {
   i::ReadOnlyHeap::PopulateReadOnlySpaceStatistics(statistics);

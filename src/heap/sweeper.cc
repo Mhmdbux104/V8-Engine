@@ -914,7 +914,19 @@ V8_INLINE size_t Sweeper::FreeAndProcessFreedMemory(
   size_t size = static_cast<size_t>(free_end - free_start);
   if (free_space_treatment_mode == FreeSpaceTreatmentMode::kZapFreeSpace) {
     CodePageMemoryModificationScopeForDebugging memory_modification_scope(page);
+#ifdef V8_ENABLE_OOP_JIT
+    if (JitServer::IsEnabled() && page->Chunk()->executable()) {
+      JitTransaction transaction;
+      for (Address addr = free_start; addr < free_end; addr += kTaggedSize) {
+        transaction.WriteTagged(addr, static_cast<Tagged_t>(kZapValue));
+      }
+      transaction.Commit();
+    } else {
+      AtomicZapBlock(free_start, size);
+    }
+#else
     AtomicZapBlock(free_start, size);
+#endif  // V8_ENABLE_OOP_JIT
   }
   freed_bytes = reinterpret_cast<PagedSpaceBase*>(space)->FreeDuringSweep(
       free_start, size);
@@ -986,17 +998,29 @@ void Sweeper::ZeroOrDiscardUnusedMemory(PageMetadata* page, Address addr,
     }
 
     if (v8_flags.zero_unused_memory) {
-      // Now zero unused memory right before and after the discarded OS pages to
-      // help with OS page compression.
-      memset(reinterpret_cast<void*>(unused_start), 0,
-             discard_area->begin() - unused_start);
-      memset(reinterpret_cast<void*>(discard_area->end()), 0,
-             unused_end - discard_area->end());
+      if (JitServer::IsEnabled() && page->Chunk()->executable()) {
+        JitTransaction t;
+        t.ClearBytes(unused_start, discard_area->begin() - unused_start);
+        t.ClearBytes(discard_area->end(), unused_end - discard_area->end());
+      } else {
+        // Now zero unused memory right before and after the discarded OS pages
+        // to help with OS page compression.
+        memset(reinterpret_cast<void*>(unused_start), 0,
+               discard_area->begin() - unused_start);
+        memset(reinterpret_cast<void*>(discard_area->end()), 0,
+               unused_end - discard_area->end());
+      }
     }
   } else if (v8_flags.zero_unused_memory) {
     // Unused memory does not span a full OS page. Simply clear all of the
     // unused memory. This helps with OS page compression.
-    memset(reinterpret_cast<void*>(unused_start), 0, unused_end - unused_start);
+    if (JitServer::IsEnabled() && page->Chunk()->executable()) {
+      JitTransaction t;
+      t.ClearBytes(unused_start, unused_end - unused_start);
+    } else {
+      memset(reinterpret_cast<void*>(unused_start), 0,
+             unused_end - unused_start);
+    }
   }
 }
 

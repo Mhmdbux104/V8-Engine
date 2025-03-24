@@ -59,6 +59,14 @@ void MutablePageMetadata::SetOldGenerationPageFlags(MarkingMode marking_mode) {
   return Chunk()->SetOldGenerationPageFlags(marking_mode, owner_identity());
 }
 
+#ifdef V8_ENABLE_OOP_JIT
+void MutablePageMetadata::SetOldGenerationPageFlags(
+    MarkingMode marking_mode, JitTransaction* jit_transaction) {
+  return Chunk()->SetOldGenerationPageFlags(marking_mode, owner_identity(),
+                                            jit_transaction);
+}
+#endif  // V8_ENABLE_OOP_JIT
+
 template <AccessMode mode>
 void MutablePageMetadata::ClearLiveness() {
   marking_bitmap()->Clear<mode>();

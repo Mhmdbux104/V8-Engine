@@ -2986,6 +2986,13 @@ DEFINE_BOOL(cet_compatible, V8_CET_SHADOW_STACK_BOOL,
             "Generate Intel CET compatible code")
 DEFINE_NEG_IMPLICATION(cet_compatible, compact_code_space_with_stack)
 
+#if V8_ENABLE_OOP_JIT
+#define V8_OOP_JIT_BOOL true
+#else
+#define V8_OOP_JIT_BOOL false
+#endif
+DEFINE_BOOL(oop_jit, V8_OOP_JIT_BOOL, "Enable OOP JIT (experimental)")
+
 // mksnapshot.cc
 DEFINE_STRING(embedded_src, nullptr,
               "Path for the generated embedded data file. (mksnapshot only)")
