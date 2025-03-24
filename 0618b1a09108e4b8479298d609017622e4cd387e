@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "31a28e7f_d62d85ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-24T15:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a884da5_1678d454",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "0618b1a09108e4b8479298d609017622e4cd387e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dee3c9dd_6e7efef2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2025-03-24T15:32:01Z",
       "side": 1,
       "message": "I still have questions though: Why does the bot called \u0027android-arm64-rel` use `instruction-selector-arm.cc`?\nWhat\u0027s the name of the bot that builds the arm64 64bit executable for android that I think we have?",
+      "revId": "0618b1a09108e4b8479298d609017622e4cd387e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e89320_07b53873",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-24T15:37:18Z",
+      "side": 1,
+      "message": "Well, it\u0027s actually building both: https://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket/8719503741410829457/+/u/compile__with_patch_/stdout\nI don\u0027t really know what the bot is doing there, let\u0027s see if this fixes the issue (it\u0027s also consistent with the revec stuff) and otherwise we\u0027ll revert. 😊",
+      "parentUuid": "dee3c9dd_6e7efef2",
       "revId": "0618b1a09108e4b8479298d609017622e4cd387e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
