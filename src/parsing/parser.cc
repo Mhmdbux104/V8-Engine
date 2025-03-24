@@ -920,7 +920,12 @@ void Parser::ParseREPLProgram(ParseInfo* info, ScopedPtrList<Statement>* body,
 
   std::optional<VariableProxy*> maybe_result =
       Rewriter::RewriteBody(info, scope, block->statements());
-  if (!maybe_result) return;
+  if (!maybe_result) {
+    DCHECK(stack_overflow());
+    // Properly propagate stack overflow state from Rewriter to parser.
+    set_stack_overflow();
+    return;
+  }
   Expression* result_value =
       *maybe_result ? static_cast<Expression*>(*maybe_result)
                     : factory()->NewUndefinedLiteral(kNoSourcePosition);
