@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4d00acd_f98610e9",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t exactly get how the code enables support for this, but I am also not an expert in serialization or deserialization.\n\nWebAssembly.Memory objects can already be serialized, and they serialize their underlying ArrayBuffer [1]. WebAssembly.Memory and their ArrayBuffers are in a reference cycle, but only WebAssembly.Memory\u0027s serialization followed the edge to their ArrayBuffers, not the other way. There was no need to before, but with resizable buffers there is a need, as resizing an ArrayBuffer via the JS API for a buffer that\u0027s actually a wasm memory needs to do more work, like update instances.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/value-serializer.cc;l\u003d1161-1162;drc\u003dd58f9c7525941cfe9bded5b72c0cee8d2866e5f5\n\n\u003e Is there precedent for this?\n\nNot sure what \"this\" is referring to. That one object serializes another? If so, see [1] above for the other side of the cycle.",
+      "parentUuid": "34de78f0_2e0a0eee",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 984,
+        "endChar": 33
+      },
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e914e07_69d7adea",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 8
@@ -54,6 +78,24 @@
       "writtenOn": "2025-03-24T14:07:49Z",
       "side": 1,
       "message": "Did you mean `FixUpResizableArrayBuffer`? I can\u0027t find `FixUpGrowableSharedArrayBuffer`.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b58273_6cb1274a",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Oops, yes, I meant `FixUpResizableArrayBuffer`. Fixed.",
+      "parentUuid": "5e914e07_69d7adea",
       "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e41a732_8723241c",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8c5ef38_181364aa",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c46fd734_5d41592a",
@@ -88,6 +148,24 @@
       "writtenOn": "2025-03-24T14:07:49Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4534a476_ad311caf",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2113,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46fd734_5d41592a",
       "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38862e6b_10207add",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2719,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Yeah, `GetByteLength()` exists for growable SharedArrayBuffers, and to save on branch, `byte_length()` is faster when you know you don\u0027t have a GSAB.\n\nA `DCHECK` sounds like a good idea: https://crrev.com/c/6386944",
+      "parentUuid": "220719ed_63983fa0",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33c695e9_4ae4063a",
@@ -122,6 +218,24 @@
       "writtenOn": "2025-03-24T14:07:49Z",
       "side": 1,
       "message": "Hmpf, can also also add a newline before this while you are here?",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f85781_259e31c0",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33c695e9_4ae4063a",
       "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe40efb_fca175be",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Thanks for removing a dead flag. Reverted the change.",
+      "parentUuid": "63ccb8f2_91211d48",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd96bea1_15b8c191",
@@ -156,6 +288,24 @@
       "writtenOn": "2025-03-24T14:07:49Z",
       "side": 1,
       "message": "Indentation from this point on is off.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d99e074_d46cb2ed",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd96bea1_15b8c191",
       "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54b912a_78f5ac94",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Good idea, added an optimization.",
+      "parentUuid": "bffe0c0a_c5b461b1",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a33d8a5d_fbf68e65",
@@ -190,6 +358,24 @@
       "writtenOn": "2025-03-24T14:07:49Z",
       "side": 1,
       "message": "nit: Wouldn\u0027t it be slightly easier to read if this condition would not be negated? And you could make it an early return, i.e.\n\n    if (old_buffer-\u003eis_shared()) {\n      return RefreshSharedBuffer(...);\n    }\n    ... handle non-shared",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3a2bb2_e6a40090",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "That\u0027s fine. I tend to structure if/elses with the if branch being what I think is the more common outcome.",
+      "parentUuid": "a33d8a5d_fbf68e65",
       "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -211,6 +397,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "092b8469_deb7f92f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d5784c_583d6abd",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adeec5d4_bbef09dd",
@@ -224,6 +428,24 @@
       "writtenOn": "2025-03-24T14:07:49Z",
       "side": 1,
       "message": "Why? This is a static method that only does some integer arithmetic.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e51c595_ef85ab4b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Removed and inlined at the use site. I originally added it because it felt more appropriate to have wasm-specific logic inside `src/wasm/`.",
+      "parentUuid": "adeec5d4_bbef09dd",
       "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -251,6 +473,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "620b2388_7316e42a",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "330e1e00_3cec34d5",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 75
+      },
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59f31a79_be81ba89",
@@ -264,6 +510,24 @@
       "writtenOn": "2025-03-24T14:07:49Z",
       "side": 1,
       "message": "Same here; I think we should drop the argument.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2523cd2c_9e3d273f",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59f31a79_be81ba89",
       "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -285,6 +549,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fabfd19_1e0b8302",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "I\u0027ve removed this method and inlined the arithmetic into the callsite given the other comment.",
+      "parentUuid": "1e290e5a_0c37479a",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fcd735e_b047135c",
@@ -298,6 +580,24 @@
       "writtenOn": "2025-03-24T14:07:49Z",
       "side": 1,
       "message": "New files should get the current year for the copyright.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c893fe_dcb058e7",
+        "filename": "test/mjsunit/wasm/grow-huge-memory-resizable-buffer.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-24T23:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcd735e_b047135c",
       "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
