@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "9422225eb51c20a8c5c7ca1b31b6fadeef6c1623",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9014e7_3c819489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-24T13:48:38Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "9422225eb51c20a8c5c7ca1b31b6fadeef6c1623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5cc57f_0dfd1d0b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-24T13:48:38Z",
+      "side": 1,
+      "message": "nit: this is now `needed_size`",
+      "range": {
+        "startLine": 719,
+        "startChar": 31,
+        "endLine": 719,
+        "endChar": 49
+      },
+      "revId": "9422225eb51c20a8c5c7ca1b31b6fadeef6c1623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f02a11_90ccd814",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-24T13:48:38Z",
+      "side": 1,
+      "message": "For now. We do have an unfixed performance regression which we suspect is due to calling builtins from wrappers without the jump table. So, if this suspicion is confirmed, we might want to bring back table to wrapper code spaces. Of course it\u0027s fine to be accurate in the meantime.",
+      "range": {
+        "startLine": 761,
+        "startChar": 45,
+        "endLine": 761,
+        "endChar": 76
+      },
+      "revId": "9422225eb51c20a8c5c7ca1b31b6fadeef6c1623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
