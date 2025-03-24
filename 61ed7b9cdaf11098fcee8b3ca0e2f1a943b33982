@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0f3620_83ed98c8",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-24T11:05:35Z",
+      "side": 1,
+      "message": "In this case, we\u0027re swapping because the immediate could be used by a cmp but not the current ccmp. That\u0027s not to say the swap will be necessarily beneficial, but it shouldn\u0027t be any worse... I\u0027ve added a comment.",
+      "parentUuid": "a550fe5c_38eaaa2e",
+      "range": {
+        "startLine": 1746,
+        "startChar": 17,
+        "endLine": 1747,
+        "endChar": 70
+      },
+      "revId": "61ed7b9cdaf11098fcee8b3ca0e2f1a943b33982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65a87ad2_7c20f1ce",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-24T10:15:26Z",
       "side": 1,
       "message": "```suggestion\n    OpIndex cond_a \u003d m.TaggedEqual(m.Parameter(0), m.Parameter(1));\n```\n\n(same thing on the next line)",
+      "range": {
+        "startLine": 1728,
+        "startChar": 21,
+        "endLine": 1730,
+        "endChar": 73
+      },
+      "revId": "61ed7b9cdaf11098fcee8b3ca0e2f1a943b33982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c3c2b3_3cb96ef1",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-24T11:05:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a87ad2_7c20f1ce",
       "range": {
         "startLine": 1728,
         "startChar": 21,
