@@ -16,6 +16,46 @@
       "message": "PTAL. I recommend starting with `wasm-compiler-definitions.h`, then `turboshaft-graph-interface.cc`, then the rest.",
       "revId": "a0067fae7bd59009633476135036deb9ded4fd28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3538887_5e81aa1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-24T14:57:43Z",
+      "side": 1,
+      "message": "Thanks! LGTM with one nit.",
+      "revId": "a0067fae7bd59009633476135036deb9ded4fd28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb5f9bd_21b348f4",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4763,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-24T14:57:43Z",
+      "side": 1,
+      "message": "nit: Maybe explain that this is an optimization for final types?",
+      "range": {
+        "startLine": 4763,
+        "startChar": 8,
+        "endLine": 4763,
+        "endChar": 59
+      },
+      "revId": "a0067fae7bd59009633476135036deb9ded4fd28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
