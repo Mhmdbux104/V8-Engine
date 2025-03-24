@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b135bd0_9ad16b83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447167
+      },
+      "writtenOn": "2025-03-24T06:49:40Z",
+      "side": 1,
+      "message": "PTAnotherL, lost your votes after addressing Benedikt\u0027s comments.",
+      "revId": "714e2ca82a92f84446fa20c7523f2eb7651aeeb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
