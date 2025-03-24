@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb958d9_1c3a4bbd",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-24T09:30:43Z",
+      "side": 1,
+      "message": "Wow, I\u0027m not sure how I have been misuing these all along. Thanks!",
+      "parentUuid": "6e8d4ea5_036a0e3b",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 39
+      },
+      "revId": "2e7dd44843d52f72873b66d45137634443f64b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45d6be5e_59de0664",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-21T15:23:18Z",
       "side": 1,
       "message": "This is not enough. What if we don\u0027t have an index but the offset is !\u003d 0?\nthen `index \u003d __ IntPtrConstant(0);` but it should be `__ IntPtrConstant(offset);`",
+      "range": {
+        "startLine": 317,
+        "startChar": 8,
+        "endLine": 319,
+        "endChar": 9
+      },
+      "revId": "2e7dd44843d52f72873b66d45137634443f64b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2d2094_2f5dc600",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-24T09:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d6be5e_59de0664",
       "range": {
         "startLine": 317,
         "startChar": 8,
