@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70615915_1b4524e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-24T13:59:05Z",
+      "side": 1,
+      "message": "Igor, PTAL.\nThanks for the help for figuring this one out!",
+      "revId": "612542515673f60a9dc43ea221effc6f2e97058e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
