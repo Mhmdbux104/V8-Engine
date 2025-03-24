@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "fa2d67d9e86954791aa1869d69a0752f81141ad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "395af281_11ed651c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-24T13:39:42Z",
+      "side": 1,
+      "message": "LGTM. Bit of a hack, but the code savings are worth it 😊",
+      "revId": "fa2d67d9e86954791aa1869d69a0752f81141ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
