@@ -202,6 +202,7 @@ struct MaglevCallSiteInfo {
 
 class MaglevGraphBuilder {
  public:
+  class ForceLivenessInLazyDeoptScope;
   class DeoptFrameScope;
 
   explicit MaglevGraphBuilder(LocalIsolate* local_isolate,
@@ -3226,6 +3227,7 @@ class MaglevGraphBuilder {
   int inlining_id_ = SourcePosition::kNotInlined;
   int next_handler_table_index_ = 0;
 
+  compiler::BytecodeLivenessState* force_liveness_lazy_deopt_ = nullptr;
   DeoptFrameScope* current_deopt_scope_ = nullptr;
 
   struct HandlerTableEntry {
