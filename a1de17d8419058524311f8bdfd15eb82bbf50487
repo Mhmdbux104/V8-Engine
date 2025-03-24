@@ -16,6 +16,69 @@
       "message": "PTAL.",
       "revId": "a1de17d8419058524311f8bdfd15eb82bbf50487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408cb3d4_8818e769",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2078,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-24T16:22:56Z",
+      "side": 1,
+      "message": "This is unused, is this intended?",
+      "range": {
+        "startLine": 2078,
+        "startChar": 19,
+        "endLine": 2078,
+        "endChar": 29
+      },
+      "revId": "a1de17d8419058524311f8bdfd15eb82bbf50487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7922f669_5e79db88",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-24T16:22:56Z",
+      "side": 1,
+      "message": "This is quite hard to follow.\nAFAICT it fetches the canonical rtt for the described object, and allocates a subtype of that rtt. Why?\nThen that latter rtt gets a custom descriptor based on the passed map.\nCan we please add documentation?",
+      "revId": "a1de17d8419058524311f8bdfd15eb82bbf50487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f990739_0d63a1fe",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-24T16:22:56Z",
+      "side": 1,
+      "message": "nit: Unrelated to this CL, but can `sub_module` and `super_module` ever be different? Maybe we should simplify here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "a1de17d8419058524311f8bdfd15eb82bbf50487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
