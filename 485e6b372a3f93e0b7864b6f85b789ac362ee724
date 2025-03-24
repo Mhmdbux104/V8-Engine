@@ -1,0 +1,305 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0354710_80d45215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "Sorry for the delay. This generally looks good, left a number of comments and did not look at the tests yet.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34de78f0_2e0a0eee",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "I don\u0027t exactly get how the code enables support for this, but I am also not an expert in serialization or deserialization.\nIs there precedent for this?",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 984,
+        "endChar": 33
+      },
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e914e07_69d7adea",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "Did you mean `FixUpResizableArrayBuffer`? I can\u0027t find `FixUpGrowableSharedArrayBuffer`.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c5ef38_181364aa",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "`JSArrayBuffer::GetBackingStore()` is somewhat expensive. It reads from the external pointer table and in the end returns a `shared_ptr` by copy. Can we only do this once?",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46fd734_5d41592a",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220719ed_63983fa0",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2719,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "Why do we have both `byte_length()` and `GetByteLength()`?\nShould `byte_length()` have a `DCHECK` that we don\u0027t use it for shared or resizable array buffers?",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c695e9_4ae4063a",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "Hmpf, can also also add a newline before this while you are here?",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ccb8f2_91211d48",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "This might eventually be needed, but I think not yet; for now we can just remove a dead feature flag: https://crrev.com/c/6387038",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd96bea1_15b8c191",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "Indentation from this point on is off.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffe0c0a_c5b461b1",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "This does some unnecessary work. Iterating all instances and updating there memory information is only needed if either the base address or the size of the backing store changed.\nIs it worth optimizing this?",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33d8a5d_fbf68e65",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "nit: Wouldn\u0027t it be slightly easier to read if this condition would not be negated? And you could make it an early return, i.e.\n\n    if (old_buffer-\u003eis_shared()) {\n      return RefreshSharedBuffer(...);\n    }\n    ... handle non-shared",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d5784c_583d6abd",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adeec5d4_bbef09dd",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "Why? This is a static method that only does some integer arithmetic.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330e1e00_3cec34d5",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "I don\u0027t think that passing the `DisallowGarbageCollection` reference is worth it. It\u0027s a debug-only thing anyway, but this construct keeps the compiler from fully optimizing it away.\nThe fact that the interface is not handlified should be indication enough that we are not allowed to allocate. You can also open a separate `DisallowGarbageCollection` scope in the method to enforce this further. There\u0027s no issue with having multiple of them open.",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 75
+      },
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f31a79_be81ba89",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "Same here; I think we should drop the argument.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e290e5a_0c37479a",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "What is \"this memory\" if this is a static method?\nShould this say \"a Wasm memory\" instead?",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fcd735e_b047135c",
+        "filename": "test/mjsunit/wasm/grow-huge-memory-resizable-buffer.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T14:07:49Z",
+      "side": 1,
+      "message": "New files should get the current year for the copyright.",
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
