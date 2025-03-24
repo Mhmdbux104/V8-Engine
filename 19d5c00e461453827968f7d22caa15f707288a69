@@ -70,6 +70,24 @@
       "parentUuid": "499d4870_96fb3e2c",
       "revId": "19d5c00e461453827968f7d22caa15f707288a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373951b4_6b2c3907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-03-24T08:27:51Z",
+      "side": 1,
+      "message": "Here\u0027s why I want the change:\n\nThe IsolateGroup is part of the configuration of the isolate. As such I want to store it in a configuration object. But I also want to pass it to the isolate creation routine. I can do this sort of thing by passing a reference or a pointer to the V8::IsolateGroup, but then I have to worry about dangling references. Since there is already a reference counting mechanism built in this just seems like a waste of mental energy and an unneccessary design constraint.\n\nThe GetGroup() method of v8::Isolate creates a new IsolateGroup object. My configuration object can\u0027t do the same because there\u0027s no API.",
+      "parentUuid": "72a956ad_a2f2e823",
+      "revId": "19d5c00e461453827968f7d22caa15f707288a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
