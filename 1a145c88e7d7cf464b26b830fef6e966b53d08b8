@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d5bf89_b582bd30",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-24T12:25:09Z",
+      "side": 1,
+      "message": "nit: Maybe more robust is `exactness() \u003d\u003d Exactness::kExact`?",
+      "range": {
+        "startLine": 402,
+        "startChar": 43,
+        "endLine": 402,
+        "endChar": 54
+      },
+      "revId": "1a145c88e7d7cf464b26b830fef6e966b53d08b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
