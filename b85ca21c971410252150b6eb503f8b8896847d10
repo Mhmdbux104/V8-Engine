@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "294f77ba_a6ef87cd",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-24T10:52:24Z",
+      "side": 1,
+      "message": "Thanks. I assume we will need to change this again in the next CL if you stop pre-allocating pages and the first page would be null in this case, right?",
+      "parentUuid": "52e33796_a761a6d4",
+      "range": {
+        "startLine": 450,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 11
+      },
+      "revId": "b85ca21c971410252150b6eb503f8b8896847d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7741a679_72ac0d69",
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "Indeed I was only looking at page promotion in full GC and forgot about the scavenger pinning...",
       "parentUuid": "54ee1ceb_8dfe9af5",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 51
+      },
+      "revId": "b85ca21c971410252150b6eb503f8b8896847d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79dd4312_ba6f233e",
+        "filename": "src/heap/pretenuring-handler-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-24T10:52:24Z",
+      "side": 1,
+      "message": "To be clear, I meant to say that \"I\u0027m **not** 100% sure this holds with pinning\", but I think you got that already.",
+      "parentUuid": "ce6e80b5_040c1d99",
       "range": {
         "startLine": 102,
         "startChar": 5,

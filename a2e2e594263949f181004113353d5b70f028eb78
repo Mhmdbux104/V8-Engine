@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f88c9b6_31b47680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-24T10:52:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a2e2e594263949f181004113353d5b70f028eb78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9d5725_fa120a2f",
+        "filename": "src/heap/pretenuring-handler-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-24T10:52:24Z",
+      "side": 1,
+      "message": "nit: If you wanted to, you could also check that one of the pinning flags (precise or conservative) is enabled. This could probably be a DCHECK before returning.",
+      "range": {
+        "startLine": 102,
+        "startChar": 73,
+        "endLine": 102,
+        "endChar": 79
+      },
+      "revId": "a2e2e594263949f181004113353d5b70f028eb78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
