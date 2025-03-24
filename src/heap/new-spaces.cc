@@ -371,6 +371,7 @@ void SemiSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
   // to is moved to "to space" to keep pinned objects as live.
   DCHECK_EQ(kToSpace, id_);
   DCHECK(chunk->IsQuarantined());
+  DCHECK(!chunk->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED));
   DCHECK(chunk->IsFromPage());
   PageMetadata* page = PageMetadata::cast(chunk->Metadata());
   SemiSpace& from_space = heap_->semi_space_new_space()->from_space();
@@ -394,11 +395,13 @@ void SemiSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
 NewSpace::NewSpace(Heap* heap)
     : SpaceWithLinearArea(heap, NEW_SPACE, nullptr) {}
 
-void NewSpace::PromotePageToOldSpace(PageMetadata* page) {
+void NewSpace::PromotePageToOldSpace(PageMetadata* page,
+                                     bool should_relink_freelist) {
   DCHECK(!page->Chunk()->IsFlagSet(MemoryChunk::PAGE_NEW_OLD_PROMOTION));
   DCHECK(page->Chunk()->InYoungGeneration());
   RemovePage(page);
-  PageMetadata* new_page = PageMetadata::ConvertNewToOld(page);
+  PageMetadata* new_page =
+      PageMetadata::ConvertNewToOld(page, should_relink_freelist);
   DCHECK(!new_page->Chunk()->InYoungGeneration());
   USE(new_page);
 }
@@ -663,8 +666,7 @@ void SemiSpaceNewSpace::MakeUnusedPagesInToSpaceIterable() {
   }
 }
 
-bool SemiSpaceNewSpace::ShouldPageBePromoted(Address address) const {
-  MemoryChunk* chunk = MemoryChunk::FromAddress(address);
+bool SemiSpaceNewSpace::ShouldPageBePromoted(const MemoryChunk* chunk) const {
   if (!chunk->IsFlagSet(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK)) {
     return false;
   }
