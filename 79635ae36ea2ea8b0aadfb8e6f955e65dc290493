@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d546374e_12278465",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2025-03-24T23:06:38Z",
+      "side": 1,
+      "message": "OK, I see that \"CONTEXT_REG(t6, 18)\" was wrong because x28–31 correspond to t3–6 (from the table at https://en.wikipedia.org/wiki/RISC-V).  \"CONTEXT_REG(t6, 18)\" must have been copied from the LOONG64 case above.\n\nPresumably that broke this code on Linux, because it\u0027s the second argument of CONTEXT_REG that\u0027s used on Linux, not the first, right?\n\nI see that t6 would be the right register to use because of the definition \"kWasmTrapHandlerFaultAddressRegister \u003d t6\" here:\nhttps://chromium.googlesource.com/v8/v8/+/79635ae36ea2ea8b0aadfb8e6f955e65dc290493/src/codegen/riscv/register-riscv.h#314\n\nHow much of V8 is expected to work on RISC-V at the moment?\n\nIt would be nice to put some of the context above in the commit message.",
+      "revId": "79635ae36ea2ea8b0aadfb8e6f955e65dc290493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
