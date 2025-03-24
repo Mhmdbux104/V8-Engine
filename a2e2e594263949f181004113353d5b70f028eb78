@@ -39,6 +39,30 @@
       },
       "revId": "a2e2e594263949f181004113353d5b70f028eb78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f087679_2ffc4d3f",
+        "filename": "src/heap/pretenuring-handler-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-24T11:21:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bc9d5725_fa120a2f",
+      "range": {
+        "startLine": 102,
+        "startChar": 73,
+        "endLine": 102,
+        "endChar": 79
+      },
+      "revId": "a2e2e594263949f181004113353d5b70f028eb78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

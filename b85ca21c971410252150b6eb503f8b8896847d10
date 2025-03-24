@@ -213,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ee10e9_21d0af00",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-24T11:21:18Z",
+      "side": 1,
+      "message": "Exactly. In the current version of the follow-up CL I can just drop this line but other code has to be able to handle age_mark\u003d\u003dnull then.",
+      "parentUuid": "294f77ba_a6ef87cd",
+      "range": {
+        "startLine": 450,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 11
+      },
+      "revId": "b85ca21c971410252150b6eb503f8b8896847d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7741a679_72ac0d69",
