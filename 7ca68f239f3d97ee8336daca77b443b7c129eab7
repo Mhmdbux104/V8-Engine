@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7d7a9d_c00192ce",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 3521903
+      },
+      "writtenOn": "2025-03-24T13:31:29Z",
+      "side": 0,
+      "message": "Hi! Could you please clarify the motivation behind this change? \nFrom what I can tell, it modifies the default behavior of the disassembler, which might affect its analysis. The flag, on the other hand, added this as optional functionality.",
+      "revId": "7ca68f239f3d97ee8336daca77b443b7c129eab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
