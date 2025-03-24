@@ -2073,9 +2073,9 @@ DirectHandle<Object> Factory::NewWasmArrayFromElementSegment(
   return direct_handle(result, isolate());
 }
 
-#if V8_ENABLE_DRUMBRAKE
 Handle<WasmStruct> Factory::NewWasmStructUninitialized(
-    const wasm::StructType* type, DirectHandle<Map> map) {
+    const wasm::StructType* type, DirectHandle<Map> map,
+    AllocationType allocation) {
   Tagged<HeapObject> raw =
       AllocateRaw(WasmStruct::Size(type), AllocationType::kYoung);
   raw->set_map_after_allocation(isolate(), *map);
@@ -2083,7 +2083,6 @@ Handle<WasmStruct> Factory::NewWasmStructUninitialized(
   result->set_raw_properties_or_hash(*empty_fixed_array(), kRelaxedStore);
   return handle(result, isolate());
 }
-#endif  // V8_ENABLE_DRUMBRAKE
 
 DirectHandle<WasmStruct> Factory::NewWasmStruct(const wasm::StructType* type,
                                                 wasm::WasmValue* args,
