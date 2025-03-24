@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a550fe5c_38eaaa2e",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-24T10:15:26Z",
+      "side": 1,
+      "message": "This looks wrong (I\u0027m guessing that one of the `ccmp_right` should be a `cmp_right`)",
+      "range": {
+        "startLine": 1746,
+        "startChar": 17,
+        "endLine": 1747,
+        "endChar": 70
+      },
+      "revId": "61ed7b9cdaf11098fcee8b3ca0e2f1a943b33982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a87ad2_7c20f1ce",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-24T10:15:26Z",
+      "side": 1,
+      "message": "```suggestion\n    OpIndex cond_a \u003d m.TaggedEqual(m.Parameter(0), m.Parameter(1));\n```\n\n(same thing on the next line)",
+      "range": {
+        "startLine": 1728,
+        "startChar": 21,
+        "endLine": 1730,
+        "endChar": 73
+      },
+      "revId": "61ed7b9cdaf11098fcee8b3ca0e2f1a943b33982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
