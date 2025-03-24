@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3c6e97_4a94b327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-24T12:17:32Z",
+      "side": 1,
+      "message": "After the previous CLs, we can *finally* land this simple adjustment.",
+      "revId": "5d2d3e5b6d76265d2bfd26849c1ffa739a5f3eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
