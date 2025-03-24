@@ -16,6 +16,567 @@
       "message": "ptal - note that some of the regressions shown by Pinpoint are bogus (not there anymore in the next run). Prob Jetstream won\u0027t improve measurably, but microbenchmarks show this is doing something.",
       "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a8530b_5e1232da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "I guess some of the Maglev comments apply to Turbolev as well...",
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97de4de_c0c12bac",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15645,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "Why not `rhs_instance_type \u003d LoadInstanceType(CAST(rhs));` ?",
+      "range": {
+        "startLine": 15644,
+        "startChar": 0,
+        "endLine": 15645,
+        "endChar": 61
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54b991a_2729afc0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15659,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "How is this possible? Which path? The only one I can see is coming from label `if_rhsisnotsmi`, which will load the instance type and then perfom a `Branch` which ends up here.",
+      "range": {
+        "startLine": 15659,
+        "startChar": 12,
+        "endLine": 15659,
+        "endChar": 73
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2143ee9d_a70a14bb",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15705,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "The same here, how is it possible that we haven\u0027t loaded the instance yet?",
+      "range": {
+        "startLine": 15702,
+        "startChar": 0,
+        "endLine": 15705,
+        "endChar": 15
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5b7511_79fa40df",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15751,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "The map is loaded together with the first rhs_instance_type! 😊",
+      "range": {
+        "startLine": 15751,
+        "startChar": 36,
+        "endLine": 15751,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4949f77_98f02e73",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/codegen/code-stub-assembler.cc",
+              "range": {
+                "startLine": 15751,
+                "startChar": 0,
+                "endLine": 15752,
+                "endChar": 0
+              },
+              "replacement": "                GotoIf(IsBooleanMap(CAST(rhs)), \u0026if_not_equivalent_types);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aed4b1a_f66a4509",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15751,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "if_lhsisoddball ?",
+      "range": {
+        "startLine": 15751,
+        "startChar": 47,
+        "endLine": 15751,
+        "endChar": 70
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2acf828f_937896bd",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15768,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "Booleans are oddballs, right?",
+      "range": {
+        "startLine": 15768,
+        "startChar": 23,
+        "endLine": 15768,
+        "endChar": 35
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f79e7d6_5f48707b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3244,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "`kDisallow`? Better yet, `kOmitStringCheck`.",
+      "range": {
+        "startLine": 3244,
+        "startChar": 25,
+        "endLine": 3244,
+        "endChar": 39
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e5284b_6e3ea98d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "Nit: (maybe just add a todo): what happens if we know one of the inputs is an oddball? Maybe we can just lowered to ReferenceEqual. No need to emit the string comparaison. The node wouldn\u0027t even call anything.",
+      "range": {
+        "startLine": 3277,
+        "startChar": 0,
+        "endLine": 3284,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fc73614e_74a11863",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-graph-builder.cc",
+              "range": {
+                "startLine": 3277,
+                "startChar": 0,
+                "endLine": 3277,
+                "endChar": 0
+              },
+              "replacement": "        // TODO(victorgomes): If we know one of the inputs is an oddball, we can\n        // just lower to:\n        //   __ CmpTagged(left, right);\n        //   __ JumpIf(kEqual, \u0026if_equal);\n        //   __ JumpIfNotString(left, \u0026if_not_string);\n        //   __ CmpTagged(left, kEmptyString);\n        //   __ JumpIf(kEqual, \u0026if_empty_string);\n        //   __ JumpIfNotString(right, \u0026if_not_string);\n        //   __ CmpTagged(right, kEmptyString);\n        //   __ JumpIf(kEqual, \u0026if_empty_string);\n        //   __ Deoptimize(kStringOrOddballMismatch);\n        //   __ bind(\u0026if_equal);\n        //   __ Deoptimize(kStringOrOddballMismatch);\n        //   __ bind(\u0026if_empty_string);\n        //   __ Deoptimize(kStringOrOddballMismatch);\n        //   __ bind(\u0026if_not_string);\n        //   __ Deoptimize(kStringOrOddballMismatch);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3d1e08_43de3c7a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5316,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "We\u0027re emitting this 4 times! 2 for CheckStringOrOddball and 1 here.\n\nI wonder if there is a better way. Maybe we can instead lower to a StringOrOddballEqual and add a StringEqual in MaglevAssembler instead?\n\nIe:\n```\nvoid StringOrOddballEqual::GenerateCode(...) {\n  ...\n  __ CmpTagged(left, right);\n  __ JumpIf(kEqual, \u0026if_equal);\n  __ JumpIfNotString(left, \u0026if_not_equal);\n  __ JumpIfNotString(right, \u0026if_not_equal);\n  __ StringEqual(left, right, ...);\n  ...\n}\n```\n\nThis also means that maybe we don\u0027t need the kStringOrOddball type.",
+      "range": {
+        "startLine": 5316,
+        "startChar": 7,
+        "endLine": 5316,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8ec16fcd_8a39e809",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5306,
+                "startChar": 0,
+                "endLine": 5306,
+                "endChar": 0
+              },
+              "replacement": "  // This code is only used for strict equality. If either left or right is\n  // not a string, then they must be non-equal (they cannot be the same\n  // oddball, since that was checked above).\n  __ JumpIfNotString(left, \u0026if_not_equal);\n  __ JumpIfNotString(right, \u0026if_not_equal);\n\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5311,
+                "startChar": 0,
+                "endLine": 5319,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635dddeb_5784b1ba",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "Good luck trying to add this to the diagram above. 😄",
+      "range": {
+        "startLine": 668,
+        "startChar": 4,
+        "endLine": 668,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "28b8b9dd_43788782",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 668,
+                "startChar": 0,
+                "endLine": 670,
+                "endChar": 0
+              },
+              "replacement": "  V(Oddball, (1 \u003c\u003c 6) | kAnyHeapObject | kNumberOrOddball)                 \\\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 671,
+                "startChar": 0,
+                "endLine": 672,
+                "endChar": 0
+              },
+              "replacement": "  V(JSReceiverOrNullOrUndefined, (1 \u003c\u003c 7) | kAnyHeapObject)                   \\\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 673,
+                "startChar": 0,
+                "endLine": 682,
+                "endChar": 0
+              },
+              "replacement": "  V(Name, (1 \u003c\u003c 8) | kAnyHeapObject)                                          \\\n  V(StringOrStringWrapper, (1 \u003c\u003c 9) | kAnyHeapObject)                        \\\n  V(String, kName | kStringOrStringWrapper)                                    \\\n  V(NonThinString, (1 \u003c\u003c 10) | kString)                                       \\\n  V(InternalizedString, (1 \u003c\u003c 11) | kNonThinString)                           \\\n  V(Symbol, (1 \u003c\u003c 12) | kName)                                                \\\n  V(JSReceiver, (1 \u003c\u003c 13) | kJSReceiverOrNullOrUndefined)                     \\\n  V(JSArray, (1 \u003c\u003c 14) | kJSReceiver)                                         \\\n  V(Callable, (1 \u003c\u003c 15) | kJSReceiver)                                        \\\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 764,
+                "startChar": 0,
+                "endLine": 766,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 804,
+                "startChar": 0,
+                "endLine": 806,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 860,
+                "startChar": 0,
+                "endLine": 861,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 894,
+                "startChar": 0,
+                "endLine": 896,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6decb25_e39a1d70",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "I think we have a problem here. What is the intersection of \n`StringOrStringWrapper \\intersect StringOrOddball` ?\n\nI guess it is maybe safe, since it currently gives you `kAnyHeapObject` ?\nDoes this work with `HasDisjointType`? Maybe we need to update `kNodeTypeExclusivePairs` as well?\n\nOli spent some time thinking about this. Maybe he should have a look.",
+      "range": {
+        "startLine": 674,
+        "startChar": 4,
+        "endLine": 674,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8824234a_b1d88e89",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 674,
+                "startChar": 0,
+                "endLine": 676,
+                "endChar": 0
+              },
+              "replacement": "  V(String, kName | kStringOrOddball)                                         \\\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 681,
+                "startChar": 0,
+                "endLine": 683,
+                "endChar": 0
+              },
+              "replacement": "  V(Callable, (1 \u003c\u003c 16) | kJSReceiver)\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 712,
+                "startChar": 0,
+                "endLine": 716,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 768,
+                "startChar": 0,
+                "endLine": 769,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 777,
+                "startChar": 0,
+                "endLine": 779,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 783,
+                "startChar": 0,
+                "endLine": 790,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24700559_fac5f954",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4660,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-24T09:11:25Z",
+      "side": 1,
+      "message": "Nit: for consistency with other nodes that use\n```\nenum class CheckType { kCheckHeapObject, kOmitHeapObjectCheck };\n```\n\nMaybe add something like:\n```\nenum class CheckStringType { kCheckString, kOmitStringCheck };\n```",
+      "range": {
+        "startLine": 4660,
+        "startChar": 47,
+        "endLine": 4660,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "250062de_402ae72a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 4656,
+                "startChar": 0,
+                "endLine": 4656,
+                "endChar": 0
+              },
+              "replacement": "enum class CheckStringType { kCheckString, kOmitStringCheck };\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 4660,
+                "startChar": 0,
+                "endLine": 4662,
+                "endChar": 0
+              },
+              "replacement": "  explicit StringEqual(uint64_t bitfield, CheckStringType check_string_type)\n      : Base(bitfield), check_string_type_(check_string_type) {}\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 4670,
+                "startChar": 0,
+                "endLine": 4671,
+                "endChar": 0
+              },
+              "replacement": "  CheckStringType check_string_type() const {\n    return check_string_type_;\n  }\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 4677,
+                "startChar": 0,
+                "endLine": 4678,
+                "endChar": 0
+              },
+              "replacement": "  auto options() const { return std::tuple(check_string_type_); }\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 4680,
+                "startChar": 0,
+                "endLine": 4681,
+                "endChar": 0
+              },
+              "replacement": "  CheckStringType check_string_type_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
