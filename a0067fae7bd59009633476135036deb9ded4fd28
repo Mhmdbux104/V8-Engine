@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ade2356_f872a114",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-24T14:41:31Z",
+      "side": 1,
+      "message": "PTAL. I recommend starting with `wasm-compiler-definitions.h`, then `turboshaft-graph-interface.cc`, then the rest.",
+      "revId": "a0067fae7bd59009633476135036deb9ded4fd28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
