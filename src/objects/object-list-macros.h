@@ -153,6 +153,7 @@ namespace internal {
   V(JSDisposableStackBase)                      \
   V(JSSyncDisposableStack)                      \
   V(JSAsyncDisposableStack)                     \
+  V(JSCppHeapExternalObject)                    \
   V(JSExternalObject)                           \
   V(JSFinalizationRegistry)                     \
   V(JSFunction)                                 \

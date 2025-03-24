@@ -410,6 +410,17 @@ bool IsJSApiWrapperObject(Tagged<HeapObject> js_obj) {
   return IsJSApiWrapperObject(js_obj->map());
 }
 
+bool IsJSObjectWithCppHeapPointer(Tagged<Map> map) {
+  const InstanceType instance_type = map->instance_type();
+  return InstanceTypeChecker::IsJSAPIObjectWithEmbedderSlots(instance_type) ||
+         InstanceTypeChecker::IsJSSpecialObject(instance_type) ||
+         InstanceTypeChecker::IsJSCppHeapExternalObject(instance_type);
+}
+
+bool IsJSObjectWithCppHeapPointer(Tagged<HeapObject> js_obj) {
+  return IsJSObjectWithCppHeapPointer(js_obj->map());
+}
+
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsUniqueName) {
   return IsInternalizedString(obj, cage_base) || IsSymbol(obj, cage_base);
 }

@@ -174,6 +174,10 @@ size_t HeapVisitor<ConcreteVisitor>::Visit(Tagged<Map> map,
       return visitor->VisitJSApiObject(
           map, ConcreteVisitor::template Cast<JSObject>(object, heap_),
           maybe_object_size);
+    case kVisitJSCppHeapExternal:
+      return visitor->VisitJSCppHeapExternalObject(
+          map, ConcreteVisitor::template Cast<JSObject>(object, heap_),
+          maybe_object_size);
     case kVisitStruct:
       return visitor->VisitStruct(map, object, maybe_object_size);
     case kVisitFiller:
@@ -294,6 +298,16 @@ size_t HeapVisitor<ConcreteVisitor>::VisitJSApiObject(
   return static_cast<ConcreteVisitor*>(this)
       ->template VisitJSObjectSubclass<
           JSObject, JSAPIObjectWithEmbedderSlots::BodyDescriptor>(
+          map, object, maybe_object_size);
+}
+
+template <typename ConcreteVisitor>
+size_t HeapVisitor<ConcreteVisitor>::VisitJSCppHeapExternalObject(
+    Tagged<Map> map, Tagged<JSObject> object,
+    MaybeObjectSize maybe_object_size) {
+  return static_cast<ConcreteVisitor*>(this)
+      ->template VisitJSObjectSubclass<JSObject,
+                                       JSCppHeapExternalObject::BodyDescriptor>(
           map, object, maybe_object_size);
 }
 

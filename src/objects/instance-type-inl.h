@@ -462,7 +462,9 @@ V8_INLINE bool IsFreeSpaceOrFiller(Tagged<Map> map_object) {
 // They are not supposed to be ever leaked to user JS code and their maps
 // are not supposed to be ever extended or changed.
 V8_INLINE constexpr bool IsMaybeReadOnlyJSObject(InstanceType instance_type) {
-  return IsJSExternalObject(instance_type) || IsJSMessageObject(instance_type);
+  return IsJSExternalObject(instance_type) ||
+         IsJSMessageObject(instance_type) ||
+         IsJSCppHeapExternalObject(instance_type);
 }
 
 V8_INLINE bool IsMaybeReadOnlyJSObject(Tagged<Map> map_object) {
@@ -488,6 +490,7 @@ V8_INLINE constexpr bool IsNativeContextSpecific(InstanceType instance_type) {
   // Most of the JSReceivers are tied to some native context modulo the
   // following exceptions.
   if (instance_type == JS_MESSAGE_OBJECT_TYPE ||
+      instance_type == JS_CPP_HEAP_EXTERNAL_OBJECT_TYPE ||
       instance_type == JS_EXTERNAL_OBJECT_TYPE) {
     // These JSObject types are wrappers around a set of primitive values
     // and exist only for the purpose of passing the data across V8 Api.

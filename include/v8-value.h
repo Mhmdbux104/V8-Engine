@@ -142,6 +142,11 @@ class V8_EXPORT Value : public Data {
   bool IsExternal() const;
 
   /**
+   * Returns true if this value is a `CppHeapExternal` object.
+   */
+  bool IsCppHeapExternal() const;
+
+  /**
    * Returns true if this value is a 32-bit signed integer.
    */
   bool IsInt32() const;
