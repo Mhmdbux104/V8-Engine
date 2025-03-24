@@ -51,6 +51,24 @@
       "parentUuid": "1648e2a9_25192a3c",
       "revId": "2420d814d995b1e3020138b43da590229d2e6719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "130cdfd3_bb1fa8c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-24T14:15:56Z",
+      "side": 1,
+      "message": "I mean, we might want to measure adoption, not sure about it. 😊\nBack then we introduced a feature flag because it was tied to the `wasm-gc` feature which could change at runtime due to OTs.\nBut yeah, maybe we should have a flag and an optional histogram(?) to track usage if we care enough.",
+      "parentUuid": "837cc059_e51b2c56",
+      "revId": "2420d814d995b1e3020138b43da590229d2e6719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
