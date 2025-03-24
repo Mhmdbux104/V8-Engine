@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5cc2af_07371d55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-24T09:16:40Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "cc2d8fa457b5ea055804ba66dc748c144c4c9e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b956a358_6ae32247",
@@ -48,6 +65,30 @@
       "writtenOn": "2025-03-21T14:59:42Z",
       "side": 1,
       "message": "```suggestion\n    ScopedVar\u003cObject, AssemblerT\u003e result(\n        this, __ HeapConstant(local_factory_-\u003etrue_value()));\n\n    IF (__ TaggedEqual(entry, __ SmiConstant(Smi::FromInt(-1)))) {\n      result \u003d __ HeapConstant(local_factory_-\u003efalse_value());\n    }\n```",
+      "range": {
+        "startLine": 2114,
+        "startChar": 0,
+        "endLine": 2119,
+        "endChar": 5
+      },
+      "revId": "cc2d8fa457b5ea055804ba66dc748c144c4c9e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0989c01c_10113d25",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2119,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-24T09:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b956a358_6ae32247",
       "range": {
         "startLine": 2114,
         "startChar": 0,
@@ -95,6 +136,30 @@
       "side": 1,
       "message": "+1. The node still has the property \"Call\", regardless if it is only lowered in Turbolev or not.\n\nIf future optimizations for the Maglev graph builder distinguish between Call and other nodes, they might incorrectly handle this node.",
       "parentUuid": "6743714c_444f1a50",
+      "range": {
+        "startLine": 7490,
+        "startChar": 0,
+        "endLine": 7493,
+        "endChar": 30
+      },
+      "revId": "cc2d8fa457b5ea055804ba66dc748c144c4c9e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6560aba9_4abb026b",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7493,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-24T09:16:40Z",
+      "side": 1,
+      "message": "Done\n\n(I put UNREACHABLE(); to MaxCallStackArgs to be more future-proof (if I got that wrong now, nothing would fail immediately, but might fail in the future in a potentially confusing way.))",
+      "parentUuid": "4d1853b0_60b573a7",
       "range": {
         "startLine": 7490,
         "startChar": 0,
