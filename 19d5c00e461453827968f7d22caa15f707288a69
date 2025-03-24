@@ -88,6 +88,24 @@
       "parentUuid": "72a956ad_a2f2e823",
       "revId": "19d5c00e461453827968f7d22caa15f707288a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "921920ad_6f0d5e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-24T09:58:03Z",
+      "side": 1,
+      "message": "It\u0027s odd indeed that `v8::IsolateGroup` is a ref-counted wrapper of `v8::internal::IsolateGroup*`, but since it is, it makes sense for there to be a copy constructor.",
+      "parentUuid": "373951b4_6b2c3907",
+      "revId": "19d5c00e461453827968f7d22caa15f707288a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
