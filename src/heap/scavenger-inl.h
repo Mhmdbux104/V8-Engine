@@ -6,11 +6,13 @@
 #define V8_HEAP_SCAVENGER_INL_H_
 
 #include "src/codegen/assembler-inl.h"
+#include "src/flags/flags.h"
 #include "src/heap/evacuation-allocator-inl.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap-visitor-inl.h"
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/marking-state-inl.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/new-spaces.h"
 #include "src/heap/pretenuring-handler-inl.h"
@@ -204,8 +206,20 @@ SlotCallbackResult Scavenger::EvacuateObjectDefault(
     return KEEP_SLOT;
   }
 
+  if (v8_flags.scavenger_no_evacuation_from_quarantined_pages) {
+    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+    if (chunk->IsQuarantined()) {
+      PinAndPushObject(chunk, object, MapWord::FromMap(map));
+      return chunk->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED) ? REMOVE_SLOT
+                                                             : KEEP_SLOT;
+    }
+  }
+
   SLOW_DCHECK(static_cast<size_t>(object_size) <=
               MemoryChunkLayout::AllocatableMemoryInDataPage());
+
+  DCHECK_IMPLIES(v8_flags.scavenger_no_evacuation_from_quarantined_pages,
+                 !MemoryChunk::FromHeapObject(object)->IsQuarantined());
 
   if (!heap()->semi_space_new_space()->ShouldBePromoted(object.address())) {
     // A semi-space copy may fail due to fragmentation. In that case, we
@@ -372,6 +386,18 @@ SlotCallbackResult Scavenger::ScavengeObject(THeapObjectSlot p,
   // copied.
   if (first_word.IsForwardingAddress()) {
     Tagged<HeapObject> dest = first_word.ToForwardingAddress(object);
+    DCHECK_IMPLIES(v8_flags.scavenger_no_evacuation_from_quarantined_pages &&
+                       MemoryChunk::FromHeapObject(object)->IsQuarantined(),
+                   HeapLayout::IsSelfForwarded(object, first_word));
+    DCHECK_IMPLIES(HeapLayout::IsSelfForwarded(object, first_word),
+                   dest == object);
+    if (dest == object) {
+      return MemoryChunk::FromHeapObject(object)->IsFlagSet(
+                 MemoryChunk::WILL_BE_PROMOTED)
+                 ? REMOVE_SLOT
+                 : KEEP_SLOT;
+    }
+
     UpdateHeapObjectReferenceSlot(p, dest);
     SynchronizePageAccess(dest);
     // A forwarded object in new space is either in the second (to) semi space,
@@ -410,7 +436,9 @@ SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap, TSlot slot) {
     SlotCallbackResult result =
         ScavengeObject(THeapObjectSlot(slot), heap_object);
     DCHECK_IMPLIES(result == REMOVE_SLOT,
-                   !HeapLayout::InYoungGeneration((*slot).GetHeapObject()));
+                   !HeapLayout::InYoungGeneration((*slot).GetHeapObject()) ||
+                       MemoryChunk::FromHeapObject(heap_object)
+                           ->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED));
     return result;
   } else if (Heap::InToPage(object)) {
     // Already updated slot. This can happen when processing of the work list
