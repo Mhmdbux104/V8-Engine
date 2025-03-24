@@ -342,6 +342,7 @@ class ExceptionHandlerInfo;
   V(CheckNumber)                              \
   V(CheckSmi)                                 \
   V(CheckString)                              \
+  V(CheckStringOrOddball)                     \
   V(CheckStringOrStringWrapper)               \
   V(CheckSymbol)                              \
   V(CheckValue)                               \
@@ -656,27 +657,28 @@ inline constexpr bool IsZeroExtendedRepresentation(ValueRepresentation repr) {
  *
  * TODO(olivf): Rename Unknown to Any.
  */
-#define NODE_TYPE_LIST(V)                                     \
-  V(Unknown, 0)                                               \
-  V(NumberOrOddball, (1 << 1) | kUnknown)                     \
-  V(NumberOrBoolean, (1 << 2) | kNumberOrOddball)             \
-  V(Number, (1 << 3) | kNumberOrBoolean)                      \
-  V(Smi, (1 << 4) | kNumber)                                  \
-  V(AnyHeapObject, (1 << 5) | kUnknown)                       \
-  V(HeapNumber, kAnyHeapObject | kNumber)                     \
-  V(Oddball, (1 << 6) | kAnyHeapObject | kNumberOrOddball)    \
-  V(Boolean, kOddball | kNumberOrBoolean)                     \
-  V(JSReceiverOrNullOrUndefined, (1 << 7) | kAnyHeapObject)   \
-  V(NullOrUndefined, kOddball | kJSReceiverOrNullOrUndefined) \
-  V(Name, (1 << 8) | kAnyHeapObject)                          \
-  V(StringOrStringWrapper, (1 << 9) | kAnyHeapObject)         \
-  V(String, kName | kStringOrStringWrapper)                   \
-  V(NonThinString, (1 << 10) | kString)                       \
-  V(InternalizedString, (1 << 11) | kNonThinString)           \
-  V(Symbol, (1 << 12) | kName)                                \
-  V(JSReceiver, (1 << 13) | kJSReceiverOrNullOrUndefined)     \
-  V(JSArray, (1 << 14) | kJSReceiver)                         \
-  V(Callable, (1 << 15) | kJSReceiver)                        \
+#define NODE_TYPE_LIST(V)                                                     \
+  V(Unknown, 0)                                                               \
+  V(NumberOrOddball, (1 << 1) | kUnknown)                                     \
+  V(NumberOrBoolean, (1 << 2) | kNumberOrOddball)                             \
+  V(Number, (1 << 3) | kNumberOrBoolean)                                      \
+  V(Smi, (1 << 4) | kNumber)                                                  \
+  V(AnyHeapObject, (1 << 5) | kUnknown)                                       \
+  V(HeapNumber, kAnyHeapObject | kNumber)                                     \
+  V(StringOrOddball, (1 << 6) | kAnyHeapObject)                               \
+  V(Oddball, (1 << 7) | kAnyHeapObject | kNumberOrOddball | kStringOrOddball) \
+  V(Boolean, kOddball | kNumberOrBoolean)                                     \
+  V(JSReceiverOrNullOrUndefined, (1 << 8) | kAnyHeapObject)                   \
+  V(NullOrUndefined, kOddball | kJSReceiverOrNullOrUndefined)                 \
+  V(Name, (1 << 9) | kAnyHeapObject)                                          \
+  V(StringOrStringWrapper, (1 << 10) | kAnyHeapObject)                        \
+  V(String, kName | kStringOrStringWrapper | kStringOrOddball)                \
+  V(NonThinString, (1 << 11) | kString)                                       \
+  V(InternalizedString, (1 << 12) | kNonThinString)                           \
+  V(Symbol, (1 << 13) | kName)                                                \
+  V(JSReceiver, (1 << 14) | kJSReceiverOrNullOrUndefined)                     \
+  V(JSArray, (1 << 15) | kJSReceiver)                                         \
+  V(Callable, (1 << 16) | kJSReceiver)                                        \
   V(StringWrapper, kStringOrStringWrapper | kJSReceiver)
 
 enum class NodeType : uint32_t {
@@ -799,6 +801,8 @@ inline bool IsInstanceOfNodeType(compiler::MapRef map, NodeType type,
       return map.IsOddballMap() && !map.IsBooleanMap(broker);
     case NodeType::kJSReceiverOrNullOrUndefined:
       return map.IsJSReceiverMap() || map.is_undetectable();
+    case NodeType::kStringOrOddball:
+      return map.IsStringMap() || map.IsOddballMap();
   }
 
     // This is some composed type. We could speed this up by exploiting the tree
@@ -4653,7 +4657,8 @@ class StringEqual : public FixedInputValueNodeT<2, StringEqual> {
   using Base = FixedInputValueNodeT<2, StringEqual>;
 
  public:
-  explicit StringEqual(uint64_t bitfield) : Base(bitfield) {}
+  explicit StringEqual(uint64_t bitfield, bool allow_oddball)
+      : Base(bitfield), allow_oddball_(allow_oddball) {}
   static constexpr OpProperties kProperties =
       OpProperties::Call() | OpProperties::LazyDeopt();
 
@@ -4662,11 +4667,17 @@ class StringEqual : public FixedInputValueNodeT<2, StringEqual> {
 
   Input& lhs() { return Node::input(0); }
   Input& rhs() { return Node::input(1); }
+  bool allow_oddball() const { return allow_oddball_; }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+  auto options() const { return std::tuple(allow_oddball_); }
+
+ private:
+  bool allow_oddball_;
 };
 
 class TaggedEqual : public FixedInputValueNodeT<2, TaggedEqual> {
@@ -6946,6 +6957,31 @@ class CheckStringOrStringWrapper
 
  public:
   explicit CheckStringOrStringWrapper(uint64_t bitfield, CheckType check_type)
+      : Base(CheckTypeBitField::update(bitfield, check_type)) {}
+
+  static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  static constexpr int kReceiverIndex = 0;
+  Input& receiver_input() { return input(kReceiverIndex); }
+  CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+  auto options() const { return std::tuple{check_type()}; }
+
+ private:
+  using CheckTypeBitField = NextBitField<CheckType, 1>;
+};
+
+class CheckStringOrOddball : public FixedInputNodeT<1, CheckStringOrOddball> {
+  using Base = FixedInputNodeT<1, CheckStringOrOddball>;
+
+ public:
+  explicit CheckStringOrOddball(uint64_t bitfield, CheckType check_type)
       : Base(CheckTypeBitField::update(bitfield, check_type)) {}
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
