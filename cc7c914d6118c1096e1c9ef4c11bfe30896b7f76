@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c5640fb_bd272ddc",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-24T15:15:15Z",
+      "side": 1,
+      "message": "the API requires that the output buffer is large enough -- when will `processed_characters_return` be anything other than `length`?",
+      "range": {
+        "startLine": 232,
+        "startChar": 73,
+        "endLine": 233,
+        "endChar": 64
+      },
+      "revId": "cc7c914d6118c1096e1c9ef4c11bfe30896b7f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9cbd038_1c523d8d",
         "filename": "src/api/api.cc",
         "patchSetId": 6
