@@ -458,7 +458,7 @@ TEST_F(HeapTest, RememberedSet_InsertOnPromotingObjectToOld) {
     IsolateSafepointScope scope(heap);
     // New empty pages should remain in new space.
     heap->ExpandNewSpaceSizeForTesting();
-    CHECK(new_space->EnsureCurrentCapacity());
+    CHECK(new_space->EnsureCapacityForTesting());
   }
   InvokeMinorGC();
   CHECK(HeapLayout::InYoungGeneration(*arr));
