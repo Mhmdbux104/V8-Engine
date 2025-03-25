@@ -5,6 +5,9 @@
 #ifndef V8_CODEGEN_ARM64_MACRO_ASSEMBLER_ARM64_INL_H_
 #define V8_CODEGEN_ARM64_MACRO_ASSEMBLER_ARM64_INL_H_
 
+#include "src/codegen/arm64/macro-assembler-arm64.h"
+// Include the non-inl header before the rest of the headers.
+
 #include <ctype.h>
 
 #include "src/base/bits.h"
