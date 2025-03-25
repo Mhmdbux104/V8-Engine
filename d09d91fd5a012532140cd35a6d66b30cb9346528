@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28fc0008_3f7c7049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-25T10:25:36Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d09d91fd5a012532140cd35a6d66b30cb9346528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3088ded4_d9e55e94",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Yes, is_young shouldn\u0027t be true for full GCs.",
       "parentUuid": "3088ded4_d9e55e94",
+      "revId": "d09d91fd5a012532140cd35a6d66b30cb9346528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64510fef_700571dd",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-25T10:25:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e5e2aab3_a9b633a3",
       "revId": "d09d91fd5a012532140cd35a6d66b30cb9346528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
