@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d90b30cd_f3e5ae5d",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-25T09:37:51Z",
+      "side": 1,
+      "message": "Sorry, my question was pretty unclear. I don\u0027t see why the cycle in this case is more problematic than any other cycle between objects. When we try to write an object the second time, shouldn\u0027t we find it in the `id_map_` and just reuse the previous ID?\nWhy does this need special handling here?\n\nIf we would just always serialize the `WebAssembly.Memory` after an ArrayBuffer that\u0027s marked as Wasm in the backing store, shouldn\u0027t this just write the ID and that\u0027s it?\nIt sounds like you actually ran into recursion problem when trying that, but I don\u0027t see why.\n\nThe second question I had was who actually sets up the link back via the `array_buffer_wasm_memory_symbol`, but I found this now. It might be worth adding this as a little comment when reading the `WebAssembly.Memory` after the AB. We don\u0027t seem to do anything with this, but when allocating the `WebAssembly.Memory` we also link it from the AB.",
+      "parentUuid": "a4d00acd_f98610e9",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 984,
+        "endChar": 33
+      },
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e914e07_69d7adea",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 8
