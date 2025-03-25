@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f11cc0b_2e7455fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-25T09:10:07Z",
+      "side": 1,
+      "message": "Is there a `Bug:` you can mention here?",
+      "revId": "24da370eb042b98afcda903bdd694e713cd72b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5b2607_f7ede7e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-25T09:10:07Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "24da370eb042b98afcda903bdd694e713cd72b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
