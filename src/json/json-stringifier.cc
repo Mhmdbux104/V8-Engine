@@ -1914,6 +1914,7 @@ class ContinuationRecord {
     kObject,
     kArray,
     kObjectResume,
+    kObjectResume_PropertyArray,
     kArrayResume,
     kArrayResume_Holey,
     kArrayResume_WithInterrupts,
@@ -1962,6 +1963,15 @@ class ContinuationRecord {
                               nof_descriptors, in_object_properties,
                               in_object_properties_start, descriptors);
   }
+  static constexpr ContinuationRecord ForJSObjectResume_PropertyArray(
+      Tagged<JSAny> obj, uint16_t descriptor_idx, uint16_t nof_descriptors,
+      uint8_t in_object_properties = 0, uint8_t in_object_properties_start = 0,
+      Tagged<DescriptorArray> descriptors = Tagged<DescriptorArray>()) {
+    DCHECK(Is<JSObject>(obj));
+    return ContinuationRecord(
+        Type::kObjectResume_PropertyArray, obj, descriptor_idx, nof_descriptors,
+        in_object_properties, in_object_properties_start, descriptors);
+  }
   static constexpr ContinuationRecord ForObjectKey(Tagged<String> key,
                                                    bool comma) {
     return ContinuationRecord(Type::kObjectKey, key, comma);
@@ -1984,7 +1994,8 @@ class ContinuationRecord {
     return Cast<FixedArrayBase>(object_);
   }
   Tagged<JSObject> js_object() const {
-    DCHECK(type() == Type::kObject || type() == Type::kObjectResume);
+    DCHECK(type() == Type::kObject || type() == Type::kObjectResume ||
+           type() == Type::kObjectResume_PropertyArray);
     return Cast<JSObject>(object_);
   }
   Tagged<String> object_key() const {
@@ -2006,23 +2017,28 @@ class ContinuationRecord {
   }
 
   uint16_t object_descriptor_idx() const {
-    DCHECK_EQ(type(), Type::kObjectResume);
+    DCHECK(type() == Type::kObjectResume ||
+           type() == Type::kObjectResume_PropertyArray);
     return js_object_.descriptor_idx;
   }
   uint16_t object_nof_descriptors() const {
-    DCHECK_EQ(type(), Type::kObjectResume);
+    DCHECK(type() == Type::kObjectResume ||
+           type() == Type::kObjectResume_PropertyArray);
     return js_object_.nof_descriptors;
   }
   uint8_t object_in_object_properties() const {
-    DCHECK_EQ(type(), Type::kObjectResume);
+    DCHECK(type() == Type::kObjectResume ||
+           type() == Type::kObjectResume_PropertyArray);
     return js_object_.in_object_properties;
   }
   uint8_t object_in_object_properties_start() const {
-    DCHECK_EQ(type(), Type::kObjectResume);
+    DCHECK(type() == Type::kObjectResume ||
+           type() == Type::kObjectResume_PropertyArray);
     return js_object_.in_object_properties_start;
   }
   Tagged<DescriptorArray> object_descriptors() const {
-    DCHECK_EQ(type(), Type::kObjectResume);
+    DCHECK(type() == Type::kObjectResume ||
+           type() == Type::kObjectResume_PropertyArray);
     return js_object_.descriptors;
   }
 
@@ -2145,6 +2161,7 @@ class FastJsonStringifier {
       const DisallowGarbageCollection& no_gc);
   V8_INLINE FastJsonStringifierResult SerializeJSObject(
       Tagged<JSObject> obj, const DisallowGarbageCollection& no_gc);
+  template <bool in_object_props>
   V8_INLINE FastJsonStringifierResult ResumeJSObject(
       Tagged<JSObject> obj, uint16_t start_descriptor_idx,
       uint16_t nof_descriptors, uint8_t in_object_properties,
@@ -2697,11 +2714,20 @@ FastJsonStringifierResult FastJsonStringifier<Char>::SerializeJSObject(
   const uint8_t in_object_properties_start =
       map->GetInObjectPropertiesStartInWords();
   const Tagged<DescriptorArray> descriptors = map->instance_descriptors();
-  return ResumeJSObject(obj, 0, nof_descriptors, in_object_properties,
-                        in_object_properties_start, descriptors, false, no_gc);
+  if (nof_descriptors > in_object_properties) {
+    stack_.push_back(ContinuationRecord::ForJSObjectResume_PropertyArray(
+        obj, in_object_properties, nof_descriptors, in_object_properties,
+        in_object_properties_start, descriptors));
+  }
+  // return ResumeJSObject<true>(obj, 0, nof_descriptors, in_object_properties,
+  return ResumeJSObject<true>(
+      obj, 0, std::min<uint16_t>(in_object_properties, nof_descriptors),
+      in_object_properties, in_object_properties_start, descriptors, false,
+      no_gc);
 }
 
 template <typename Char>
+template <bool in_object_props>
 FastJsonStringifierResult FastJsonStringifier<Char>::ResumeJSObject(
     Tagged<JSObject> obj, uint16_t start_descriptor_idx,
     uint16_t nof_descriptors, uint8_t in_object_properties,
@@ -2731,9 +2757,9 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeJSObject(
     }
     DCHECK_EQ(PropertyKind::kData, details.kind());
     int property_index = details.field_index();
-    const bool is_inobject = property_index < in_object_properties;
     Tagged<JSAny> property;
-    if (is_inobject) {
+    DCHECK_EQ(in_object_props, property_index < in_object_properties);
+    if constexpr (in_object_props) {
       int offset = (in_object_properties_start + property_index) * kTaggedSize;
       property = TaggedField<JSAny>::Relaxed_Load(cage_base, obj, offset);
     } else {
@@ -2752,9 +2778,15 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeJSObject(
         break;
       case JS_OBJECT:
       case JS_ARRAY:
-        stack_.push_back(ContinuationRecord::ForJSObjectResume(
-            obj, descriptor_idx + 1, nof_descriptors, in_object_properties,
-            in_object_properties_start, descriptors));
+        if constexpr (in_object_props) {
+          stack_.push_back(ContinuationRecord::ForJSObjectResume(
+              obj, descriptor_idx + 1, nof_descriptors, in_object_properties,
+              in_object_properties_start, descriptors));
+        } else {
+          stack_.push_back(ContinuationRecord::ForJSObjectResume_PropertyArray(
+              obj, descriptor_idx + 1, nof_descriptors, in_object_properties,
+              in_object_properties_start, descriptors));
+        }
         stack_.push_back(ContinuationRecord::ForJSAny(property, result));
         result = SerializeObjectKey(key_name, comma, no_gc);
         if constexpr (is_one_byte) {
@@ -2768,9 +2800,17 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeJSObject(
       case CHANGE_ENCODING:
       case CHANGE_ENCODING_KEY:
         if constexpr (is_one_byte) {
-          stack_.push_back(ContinuationRecord::ForJSObjectResume(
-              obj, descriptor_idx + 1, nof_descriptors, in_object_properties,
-              in_object_properties_start, descriptors));
+          if constexpr (in_object_props) {
+            stack_.push_back(ContinuationRecord::ForJSObjectResume(
+                obj, descriptor_idx + 1, nof_descriptors, in_object_properties,
+                in_object_properties_start, descriptors));
+          } else {
+            stack_.push_back(
+                ContinuationRecord::ForJSObjectResume_PropertyArray(
+                    obj, descriptor_idx + 1, nof_descriptors,
+                    in_object_properties, in_object_properties_start,
+                    descriptors));
+          }
           stack_.push_back(ContinuationRecord::ForSimpleObject(property));
           if (result == CHANGE_ENCODING_KEY) {
             stack_.push_back(ContinuationRecord::ForObjectKey(key_name, comma));
@@ -3059,11 +3099,19 @@ FastJsonStringifierResult FastJsonStringifier<Char>::SerializeObject(
         break;
       }
       case ContinuationRecord::kObjectResume: {
-        result = ResumeJSObject(cont.js_object(), cont.object_descriptor_idx(),
-                                cont.object_nof_descriptors(),
-                                cont.object_in_object_properties(),
-                                cont.object_in_object_properties_start(),
-                                cont.object_descriptors(), true, no_gc);
+        result = ResumeJSObject<true>(
+            cont.js_object(), cont.object_descriptor_idx(),
+            cont.object_nof_descriptors(), cont.object_in_object_properties(),
+            cont.object_in_object_properties_start(), cont.object_descriptors(),
+            true, no_gc);
+        break;
+      }
+      case ContinuationRecord::kObjectResume_PropertyArray: {
+        result = ResumeJSObject<false>(
+            cont.js_object(), cont.object_descriptor_idx(),
+            cont.object_nof_descriptors(), cont.object_in_object_properties(),
+            cont.object_in_object_properties_start(), cont.object_descriptors(),
+            true, no_gc);
         break;
       }
       case ContinuationRecord::kArray: {
