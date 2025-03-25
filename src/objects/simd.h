@@ -22,6 +22,10 @@ uintptr_t ArrayIndexOfIncludesDouble(Address array_start, uintptr_t array_len,
                                      Address search_element);
 Tagged<Object> Uint8ArrayToHex(const char* bytes, size_t length,
                                DirectHandle<SeqOneByteString> string_output);
+template <typename T>
+bool ArrayBufferFromHex(Isolate* isolate, base::Vector<T> input_vector,
+                        size_t output_length,
+                        DirectHandle<JSArrayBuffer>& buffer);
 
 }  // namespace internal
 }  // namespace v8
