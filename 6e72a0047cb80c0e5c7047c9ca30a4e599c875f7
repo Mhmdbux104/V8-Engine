@@ -50,6 +50,24 @@
       "message": "We could consider pushing this to the `operations.h` and making it a function on the `Operation` itself as this isn\u0027t limited to instruction selection?",
       "revId": "6e72a0047cb80c0e5c7047c9ca30a4e599c875f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17047e51_95f9c1da",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-03-25T14:57:42Z",
+      "side": 1,
+      "message": "As discussed offline: Possible, but would lead to the potentially unexpected behavior that operations that are commutative would return `false` because we haven\u0027t implemented it. Hence, keeping it on the operations for which we have explicitly defined this for now.",
+      "parentUuid": "a4082f11_dc1752c8",
+      "revId": "6e72a0047cb80c0e5c7047c9ca30a4e599c875f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
