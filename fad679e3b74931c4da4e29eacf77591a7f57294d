@@ -34,6 +34,24 @@
       "parentUuid": "4a3685c2_a341f8c2",
       "revId": "fad679e3b74931c4da4e29eacf77591a7f57294d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50a5f69_cba923ba",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-25T21:30:50Z",
+      "side": 1,
+      "message": "Oh. I see how it works with `_mm_cmplt_epi8`. It took me a while to figure out why it is correct in all cases. I don\u0027t see any specific advantage in usage of `_mm_cmpeq_epi8(all_10, _mm_max_epu8(nibbles_09, all_10))` instead.",
+      "parentUuid": "5c24682d_a7c16c9e",
+      "revId": "fad679e3b74931c4da4e29eacf77591a7f57294d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
