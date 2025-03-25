@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e24dd00_601f3e14",
+        "filename": "BUILD.gn",
+        "patchSetId": 30
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-03-25T09:45:32Z",
+      "side": 1,
+      "message": "Revert before landing",
+      "range": {
+        "startLine": 470,
+        "startChar": 44,
+        "endLine": 470,
+        "endChar": 48
+      },
+      "revId": "5ce0dd9599881d7b175c9130f3cd144edc7f0f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
