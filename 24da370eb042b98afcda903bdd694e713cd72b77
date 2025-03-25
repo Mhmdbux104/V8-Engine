@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "12906075_4c5879c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2025-03-25T16:44:30Z",
+      "side": 1,
+      "message": "Mentioned the crasher I\u0027m trying to fix, and linked to the CL where I found the test regression.",
+      "parentUuid": "3f11cc0b_2e7455fb",
+      "revId": "24da370eb042b98afcda903bdd694e713cd72b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eb5b2607_f7ede7e3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
