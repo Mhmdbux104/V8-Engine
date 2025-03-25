@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3685c2_a341f8c2",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-25T02:27:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be `_mm_cmpeq_epi8` instead of `_mm_cmplt_epi8`? (and same for other masks)",
+      "revId": "fad679e3b74931c4da4e29eacf77591a7f57294d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
