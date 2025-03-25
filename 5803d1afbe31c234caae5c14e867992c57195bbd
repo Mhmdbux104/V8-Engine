@@ -50,6 +50,24 @@
       "message": "Unrelated to this CL: Maybe we should merge these two scopes?",
       "revId": "5803d1afbe31c234caae5c14e867992c57195bbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718eb4f8_ee671ed5",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-25T13:11:08Z",
+      "side": 1,
+      "message": "Yeah, it seems like whenever `SetCurrentIsolateScope` is needed, we also need `PtrComprCageAccessScope`, but not the other way around. I\u0027ll try to include the latter in the former.",
+      "parentUuid": "10bdb454_9e5beec1",
+      "revId": "5803d1afbe31c234caae5c14e867992c57195bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
