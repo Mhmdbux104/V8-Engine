@@ -212,7 +212,7 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
     return result;
   }
 
-  void PromotePageToOldSpace(PageMetadata* page);
+  void PromotePageToOldSpace(PageMetadata* page, bool should_relink_freelist);
 
   virtual size_t Capacity() const = 0;
   virtual size_t TotalCapacity() const = 0;
@@ -405,7 +405,7 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
 
   // Used for conservative stack scanning to determine if a page with pinned
   // objects should remain in new space or move to old space.
-  bool ShouldPageBePromoted(Address address) const;
+  bool ShouldPageBePromoted(const MemoryChunk* chunk) const;
 
   V8_INLINE bool ShouldBePromoted(Address object) const;
 
