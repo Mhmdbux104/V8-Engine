@@ -177,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25eb8443_6a4fd37c",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-25T00:11:37Z",
+      "side": 1,
+      "message": "Small remark first. I would expect here:\n```\n__m128i mask_af \u003d _mm_cmplt_epi8(nibbles_af, all_6);\n```\nBecause `f - a` results in 5.\n\nOverall,\nI assumed you can use unsigned less than bytewise, but apparently it is not availbe until AVX512. So, my approach doesn\u0027t work with signed values bacause when a byte value is less than range we compare with we get negative value after substracting and it is allways less than the range top border. Taking that in account I would expect `09` shouldn\u0027t work too. If you have `0x28` and sub `0x30`(ASCII for `\u00270\u0027`) it results in `0xFE` and then `_mm_cmplt_epi8(nibbles_09, all_10)` will mark it as valid false negatively. \nTo make it work again we can simulate unsigned comparisone with 2 instructions like explained here (https://stackoverflow.com/a/28383095). It still going to be a win, because we need 3 instructions(2 cmp + 1 and) to calculate mask now, but it will be replaced with 2(1 eq + 1 max).",
+      "parentUuid": "456e09f7_ea4d50b2",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2d43f13_14ee8036",
         "filename": "src/objects/simd.cc",
         "patchSetId": 9
