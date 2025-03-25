@@ -16,6 +16,23 @@
       "message": "Thanks for the review! \nIlya, I left one of your comments unresolved and asked a question in its response. Please take a look.",
       "revId": "ae185029da44a58f2311f51c1a4f20d72d617988",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26fcb2e0_9c506997",
+        "filename": "test/mjsunit/harmony/base64-from-hex-long-inputs.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-25T00:32:56Z",
+      "side": 1,
+      "message": "Please add a test cases to check all invalid hex characters are rejected.\nSomething like:\n```\nfor (let i \u003d 0; i \u003c 0xFF; i++) {\n  if ((i \u003e\u003d 0x30 \u0026\u0026 i \u003c\u003d 0x39/* 0-9 */) || (i \u003e\u003d 0x41 \u0026\u0026 i \u003c\u003d 0x46/* A-F */)  || (i \u003e\u003d 0x61 \u0026\u0026 i \u003c\u003d 0x66/* a-f */) continue;\n  const str \u003d String.fromCharCode.apply(String, Array(16).fill(ch));\n  assertThrows(() \u003d\u003e Uint8Array.fromHex(str), SyntaxError);\n}\n```",
+      "revId": "ae185029da44a58f2311f51c1a4f20d72d617988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
