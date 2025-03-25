@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "222b9f2b_a62e96b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-25T14:38:37Z",
+      "side": 1,
+      "message": "I keep hitting problems with wrong includes in inl headers (see https://crrev.com/c/6276458 and https://crrev.com/c/6387098). So I thought I\u0027d write a script to fix this one issue across the whole code base.\n\nIt looks like `clang-format` at some point kept the non-inl header as the first include, but now it mixes it into the other includes if it\u0027s not separated by a comment.\n\nCan you ENG-review this?",
+      "revId": "45739088fbc30d5b2c02aeb95b77a6e3052d4f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
