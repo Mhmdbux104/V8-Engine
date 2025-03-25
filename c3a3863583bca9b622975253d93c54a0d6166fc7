@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ea4738f_10174aa4",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-03-25T23:05:53Z",
+      "side": 1,
+      "message": "I thought ` 7. Let flags be ? ToString(? Get(rx, \"flags\")).` is related with here: https://tc39.es/ecma262/#sec-get-regexp.prototype.flags\n\n```\n22.2.6.4 get RegExp.prototype.flags\nRegExp.prototype.flags is an accessor property whose set accessor function is undefined. Its get accessor function performs the following steps when called:\n...\n6. Let global be ToBoolean(? Get(R, \"global\")).\n7. If global is true, append the code unit 0x0067 (LATIN SMALL LETTER G) to codeUnits.\n...\n14. Let unicode be ToBoolean(? Get(R, \"unicode\")).\n...\n20. Return the String value whose code units are the elements of the List codeUnits. If codeUnits has no elements, the empty String is returned.\n```\n\nIf not, should we delete regression test that I linked above?",
+      "parentUuid": "9e3b07b9_73f1d936",
+      "revId": "c3a3863583bca9b622975253d93c54a0d6166fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "896600cf_b6f5edca",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 2
