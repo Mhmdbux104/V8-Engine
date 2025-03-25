@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db007b0_91c76147",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-03-25T13:43:40Z",
+      "side": 1,
+      "message": "Shu, I think we should restore our removed \u0027RegExpBuiltinsAssembler::SlowFlagGetter\u0027 for @@match right before CL and implement to use that in @@match and @@matchAll.\n\n\u003e 22.2.6.4 get RegExp.prototype.flags\n\u003e RegExp.prototype.flags is an accessor property whose set accessor function is undefined. Its get accessor function performs the following steps when called:\n\u003e...\n\nI found this by using the regress test regarding on this case with the implementation of @@replace [2].\n\nWDYT? If so, I\u0027ll open CL as soon as possible.\n\nOr another direction that I think is to build flags string as the spec describe. \n\n[1] https://tc39.es/ecma262/#sec-get-regexp.prototype.flags\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/regress/regress-799813.js;l\u003d1?q\u003dtest%2Fmjsunit%2Fregress%2Fregress-799813.js\u0026sq\u003d",
+      "revId": "c3a3863583bca9b622975253d93c54a0d6166fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896600cf_b6f5edca",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-03-25T13:43:40Z",
+      "side": 1,
+      "message": "I think this might be different context for getting unicodeSets not from flags. So I\u0027ll implement this in a separate CL  with test code.",
+      "revId": "c3a3863583bca9b622975253d93c54a0d6166fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
