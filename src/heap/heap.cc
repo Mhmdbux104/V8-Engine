@@ -4745,6 +4745,9 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options,
     }
     v->Synchronize(VisitorSynchronization::kGlobalHandles);
 
+    // Iterate some isolate fields not on stack.
+    isolate_->IterateFields(v);
+
     if (!options.contains(SkipRoot::kStack)) {
       ClearStaleLeftTrimmedPointerVisitor left_trim_visitor(this, v);
       IterateStackRoots(&left_trim_visitor);
@@ -4855,7 +4858,7 @@ void Heap::IterateBuiltins(RootVisitor* v) {
   static_assert(Builtins::AllBuiltinsAreIsolateIndependent());
 }
 
-void Heap::IterateStackRoots(RootVisitor* v) { isolate_->Iterate(v); }
+void Heap::IterateStackRoots(RootVisitor* v) { isolate_->IterateStack(v); }
 
 void Heap::IterateConservativeStackRoots(RootVisitor* root_visitor,
                                          IterateRootsMode roots_mode) {
