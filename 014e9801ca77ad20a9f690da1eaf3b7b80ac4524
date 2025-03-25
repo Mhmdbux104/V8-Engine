@@ -195,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b81208b_03d1c148",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-25T01:32:02Z",
+      "side": 1,
+      "message": "Thank you Ilya for the detailed explanation. At first I also applied your suggestion about combining `nibbles_af` and `nibbles_AF` and save one `add` but then I had to add one `or` for their masks, so I think it would be same as what we already have.\n```\n  __m128i nibbles_afAF \u003d _mm_or_si128(nibbles_af, nibbles_AF);\n  __m128i mask_afAF \u003d _mm_or_si128(mask_af, mask_AF);\n  nibbles_afAF \u003d _mm_and_si128(_mm_add_epi8(nibbles_afAF, all_10), mask_afAF);\n```\nLet me know if you disagree.",
+      "parentUuid": "25eb8443_6a4fd37c",
+      "revId": "014e9801ca77ad20a9f690da1eaf3b7b80ac4524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2d43f13_14ee8036",
         "filename": "src/objects/simd.cc",
         "patchSetId": 9
