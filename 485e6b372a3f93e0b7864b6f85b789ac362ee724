@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb65dd31_99d5f161",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-25T14:59:50Z",
+      "side": 1,
+      "message": "Ah, I see. Indeed _writing_ any cycle is fine and unproblematic. The special handling here is so that the _reading_ the cycle doesn\u0027t fail.\n\nLook at `ReadWasmMemory` today: it first reads the JSArrayBuffer [1], then constructs itself and adds itself to the id map [2].\n\nCurrently, serializing JSArrayBuffers doesn\u0027t serialize their ArrayBuffer -\u003e WebAssembly.Memory edge, so `ReadJSArrayBuffer` from [1] above is unproblematic. \n\nThis CL add serialization of that edge, so inside `ReadJSArrayBuffer` in [1], naive deserialization will recursively call into `ReadWasmMemory`. But the `WasmMemoryObject` isn\u0027t done being constructed yet, so looking up its id in the map will return the hole value, and the deserialization fails.\n\nThis is the classic \"how to construct a cyclic data structure\" issue, so there\u0027re two ways to solve this. Either construct first, add to the id map, then initialize fields later, or break the cycle during serialization/deserialization. I chose the second approach here because only serialization has this issue, and being able to construct half-initialized objects has historically caused bugs and is easier to get wrong.\n\nDoes that make sense?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/value-serializer.cc;l\u003d2354;drc\u003dd58f9c7525941cfe9bded5b72c0cee8d2866e5f5\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/value-serializer.cc;l\u003d2362;drc\u003dd58f9c7525941cfe9bded5b72c0cee8d2866e5f5",
+      "parentUuid": "d90b30cd_f3e5ae5d",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 984,
+        "endChar": 33
+      },
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e914e07_69d7adea",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 8
