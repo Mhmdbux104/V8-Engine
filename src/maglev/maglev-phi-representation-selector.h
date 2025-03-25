@@ -215,6 +215,10 @@ class MaglevPhiRepresentationSelector {
   ZoneVector<Snapshot> predecessors_;
 
   ZoneVector<Node*> new_nodes_at_start_;
+
+  using MaybeSnapshot =
+      compiler::turboshaft::SnapshotTable<ValueNode*>::MaybeSnapshot;
+  std::vector<MaybeSnapshot> snapshots_;
 #ifdef DEBUG
   std::unordered_set<NodeBase*> new_nodes_;
 #endif
