@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t it be `_mm_cmpeq_epi8` instead of `_mm_cmplt_epi8`? (and same for other masks)",
       "revId": "fad679e3b74931c4da4e29eacf77591a7f57294d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c24682d_a7c16c9e",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-25T17:35:50Z",
+      "side": 1,
+      "message": "No, it does not work with `_mm_cmpeq_epi8`. Based on my understanding `_mm_cmplt_epi8` is correct. If the value is in the expected range (for `09` set is between 0-9), then it will be less than specified max (in this case 10) and the result for this corresponding value is `0xff`. For the rest of the values, it will never be less than itself (max in that case) and the result is `0x0`.\nAfter some more thinking, I think to use `_mm_cmpeq_epi8`, we should have `_mm_cmpeq_epi8(all_10, _mm_max_epu8(nibbles_09, all_10))`. Is there any advantage in using this instead of what we have?",
+      "parentUuid": "4a3685c2_a341f8c2",
+      "revId": "fad679e3b74931c4da4e29eacf77591a7f57294d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
