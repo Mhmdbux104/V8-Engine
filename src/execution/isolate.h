@@ -1115,10 +1115,14 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void RequestInvalidateNoProfilingProtector();
 
   // Administration
-  void Iterate(RootVisitor* v);
-  void Iterate(RootVisitor* v, ThreadLocalTop* t);
+  void IterateFields(RootVisitor* v);
+  void IterateFields(RootVisitor* v, ThreadLocalTop* t);
+
   char* Iterate(RootVisitor* v, char* t);
   void IterateThread(ThreadVisitor* v, char* t);
+
+  void IterateStack(RootVisitor* v);
+  void IterateStack(RootVisitor* v, ThreadLocalTop* t);
 
   // Returns the current native context.
   inline Handle<NativeContext> native_context();

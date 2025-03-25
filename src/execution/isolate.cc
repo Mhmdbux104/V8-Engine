@@ -588,7 +588,8 @@ Address Isolate::get_address_from_id(IsolateAddressId id) {
 
 char* Isolate::Iterate(RootVisitor* v, char* thread_storage) {
   ThreadLocalTop* thread = reinterpret_cast<ThreadLocalTop*>(thread_storage);
-  Iterate(v, thread);
+  IterateFields(v, thread);
+  IterateStack(v, thread);
   // Normally, ThreadLocalTop::topmost_script_having_context_ is visited weakly
   // but in order to simplify handling of frozen threads we just clear it.
   // Otherwise, we'd need to traverse the thread_storage again just to find this
@@ -602,7 +603,7 @@ void Isolate::IterateThread(ThreadVisitor* v, char* t) {
   v->VisitThread(this, thread);
 }
 
-void Isolate::Iterate(RootVisitor* v, ThreadLocalTop* thread) {
+void Isolate::IterateFields(RootVisitor* v, ThreadLocalTop* thread) {
   // Visit the roots from the top for a given thread.
   v->VisitRootPointer(Root::kStackRoots, nullptr,
                       FullObjectSlot(&thread->exception_));
@@ -625,7 +626,9 @@ void Isolate::Iterate(RootVisitor* v, ThreadLocalTop* thread) {
   v->VisitRootPointer(
       Root::kStackRoots, nullptr,
       FullObjectSlot(continuation_preserved_embedder_data_address()));
+}
 
+void Isolate::IterateStack(RootVisitor* v, ThreadLocalTop* thread) {
   // Iterate over pointers on native execution stack.
 #if V8_ENABLE_WEBASSEMBLY
   wasm::WasmCodeRefScope wasm_code_ref_scope;
@@ -647,9 +650,14 @@ void Isolate::Iterate(RootVisitor* v, ThreadLocalTop* thread) {
   }
 }
 
-void Isolate::Iterate(RootVisitor* v) {
+void Isolate::IterateFields(RootVisitor* v) {
   ThreadLocalTop* current_t = thread_local_top();
-  Iterate(v, current_t);
+  IterateFields(v, current_t);
+}
+
+void Isolate::IterateStack(RootVisitor* v) {
+  ThreadLocalTop* current_t = thread_local_top();
+  IterateStack(v, current_t);
 }
 
 void Isolate::RegisterTryCatchHandler(v8::TryCatch* that) {
