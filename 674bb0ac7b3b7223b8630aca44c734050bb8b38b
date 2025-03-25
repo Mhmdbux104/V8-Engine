@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7921df01_1b1ebec0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-25T18:44:40Z",
+      "side": 1,
+      "message": "Did you mean to mark this as ready for review? The conflict isn\u0027t resolved.",
+      "revId": "674bb0ac7b3b7223b8630aca44c734050bb8b38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
