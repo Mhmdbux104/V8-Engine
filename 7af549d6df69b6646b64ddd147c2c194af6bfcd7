@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f904ee9a_c361c8ff",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28a19847_56b87367",
+      "range": {
+        "startLine": 571,
+        "startChar": 28,
+        "endLine": 571,
+        "endChar": 38
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04283469_5ff28cbc",
@@ -84,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0116789_413cbb58",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "This will waste 1 entry if you use the id as an index into a vector or you have to do arithmetic to access it. I didn\u0027t like that...",
+      "parentUuid": "04283469_5ff28cbc",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 51
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd480730_a0c74d5c",
         "filename": "src/maglev/maglev-basic-block.h",
         "patchSetId": 6
@@ -95,6 +143,30 @@
       "writtenOn": "2025-03-25T09:33:00Z",
       "side": 1,
       "message": "If we use the id generator idea (see maglev-graph), we don\u0027t need to reset ids.",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 3
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f05a1f6_0483bd9b",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd480730_a0c74d5c",
       "range": {
         "startLine": 258,
         "startChar": 2,
@@ -128,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87e1819_1d0a001f",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3654a8c5_19fd6ad8",
+      "range": {
+        "startLine": 309,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 9
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd48f04_b5291622",
@@ -141,6 +237,30 @@
       "writtenOn": "2025-03-25T09:33:00Z",
       "side": 1,
       "message": "+1. I was also thinking of giving an id for the longest time! 😊",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 27
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dbbe30_d3eb40ca",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd48f04_b5291622",
       "range": {
         "startLine": 311,
         "startChar": 1,
@@ -176,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74802a18_26f14051",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "that does not work because nodes_ is private.",
+      "parentUuid": "b54598e4_e26bca4f",
+      "range": {
+        "startLine": 327,
+        "startChar": 17,
+        "endLine": 327,
+        "endChar": 29
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75479eb0_42033b70",
         "filename": "src/maglev/maglev-code-gen-state-inl.h",
         "patchSetId": 6
@@ -187,6 +331,30 @@
       "writtenOn": "2025-03-25T09:33:00Z",
       "side": 1,
       "message": "Nit: we could also resize once in the constructor.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6e96b8_65749ceb",
+        "filename": "src/maglev/maglev-code-gen-state-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75479eb0_42033b70",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -220,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "858dde37_db0ae96f",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d503df7_8a709bcd",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbba967a_79acbcf0",
@@ -233,6 +425,30 @@
       "writtenOn": "2025-03-25T09:33:00Z",
       "side": 1,
       "message": "So, these blocks will be added later and then change ids, right?\nI think it\u0027d be great if we could have stable ids.",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 5
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e65ead_0a134ece",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbba967a_79acbcf0",
       "range": {
         "startLine": 255,
         "startChar": 0,
@@ -266,6 +482,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "105ef247_b3568ab3",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6905406d_e903b543",
+      "range": {
+        "startLine": 1151,
+        "startChar": 0,
+        "endLine": 1153,
+        "endChar": 3
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "676da402_4d37f651",
@@ -289,6 +529,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3c441c_239256a2",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "I mean for a map we don\u0027t need Ids, we can just use the BB pointer 😊 The vector is  faster...",
+      "parentUuid": "676da402_4d37f651",
+      "range": {
+        "startLine": 221,
+        "startChar": 7,
+        "endLine": 221,
+        "endChar": 13
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d22d793_bd644109",
@@ -302,6 +566,30 @@
       "writtenOn": "2025-03-25T09:33:00Z",
       "side": 1,
       "message": "Are we passing this only for the zone? compilation_info_ already has a zone()!",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 16
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6e0b20_c2fe673d",
+        "filename": "src/maglev/maglev-pre-regalloc-codegen-processors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-25T12:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d22d793_bd644109",
       "range": {
         "startLine": 369,
         "startChar": 0,
