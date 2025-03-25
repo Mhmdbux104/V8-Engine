@@ -378,7 +378,7 @@ TEST_F(HeapTest, CollectingAllAvailableGarbageShrinksNewSpace) {
   }
   InvokeMemoryReducingMajorGCs();
   new_capacity = new_space->TotalCapacity();
-  CHECK_EQ(old_capacity, new_capacity);
+  CHECK_EQ(heap()->MinSemiSpaceSize(), new_capacity);
 }
 
 // Test that HAllocateObject will always return an object in new-space.
@@ -458,7 +458,7 @@ TEST_F(HeapTest, RememberedSet_InsertOnPromotingObjectToOld) {
     IsolateSafepointScope scope(heap);
     // New empty pages should remain in new space.
     heap->ExpandNewSpaceSizeForTesting();
-    CHECK(new_space->EnsureCurrentCapacity());
+    CHECK(new_space->EnsureCapacityForTesting());
   }
   InvokeMinorGC();
   CHECK(HeapLayout::InYoungGeneration(*arr));

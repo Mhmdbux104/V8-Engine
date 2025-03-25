@@ -737,6 +737,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Shared mutex for allowing thread-safe concurrent reads of FeedbackVectors.
   base::Mutex* feedback_vector_access() { return &feedback_vector_access_; }
 
+  bool is_main_isolate() const { return is_main_isolate_; }
+
   // Shared mutex for allowing thread-safe concurrent reads of
   // InternalizedStrings.
   base::Mutex* internalized_string_access() {
@@ -2757,6 +2759,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::atomic<uint32_t> next_unique_sfi_id_;
 
   unsigned next_module_async_evaluation_ordinal_;
+
+  bool is_main_isolate_ = false;
 
   // Vector of callbacks before a Call starts execution.
   std::vector<BeforeCallEnteredCallback> before_call_entered_callbacks_;
