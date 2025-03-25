@@ -1917,21 +1917,63 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
   }
 
   const uint32_t length = string->length();
+  bool global = false;
+  bool fullUnicode = false;
 
-  DirectHandle<Object> global_obj;
+  DirectHandle<Object> flags_obj;
+  DirectHandle<String> flags_string;
+
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, global_obj,
-      JSReceiver::GetProperty(isolate, recv, factory->global_string()));
-  const bool global = Object::BooleanValue(*global_obj, isolate);
+      isolate, flags_obj,
+      JSReceiver::GetProperty(isolate, recv, factory->flags_string()));
 
-  bool unicode = false;
-  if (global) {
-    DirectHandle<Object> unicode_obj;
+  if (!IsUndefined(*flags_obj)) {
+    // 7. Let flags be ? ToString(? Get(rx, "flags")).
+    // 8. If flags contains "g", let global be true. Otherwise, let global be
+    // false.
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, flags_string,
+                                       Object::ToString(isolate, flags_obj));
+    int global_index = String::IndexOf(
+        isolate, flags_string, factory->NewStringFromStaticChars("g"), 0);
+    global = global_index != -1;
+
+    if (global) {
+      // b. If flags contains "u" or flags contains "v", let fullUnicode be
+      // true. Otherwise, let fullUnicode be false.
+      auto u_string = factory->NewStringFromStaticChars("u");
+      auto v_string = factory->NewStringFromStaticChars("v");
+
+      fullUnicode = String::IndexOf(isolate, flags_string, u_string, 0) != -1 ||
+                    String::IndexOf(isolate, flags_string, v_string, 0) != -1;
+    }
+  } else {
+    // #sec-get-regexp.prototype.flags
+    // 6. Let global be ToBoolean(? Get(R, "global")).
+    // 7. If global is true, append the code unit 0x0067 (LATIN SMALL LETTER G)
+    // to codeUnits.
+    DirectHandle<Object> global_obj;
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, unicode_obj,
-        JSReceiver::GetProperty(isolate, recv, factory->unicode_string()));
-    unicode = Object::BooleanValue(*unicode_obj, isolate);
+        isolate, global_obj,
+        JSReceiver::GetProperty(isolate, recv, factory->global_string()));
+    global = Object::BooleanValue(*global_obj, isolate);
 
+    if (global) {
+      // 14. Let unicode be ToBoolean(? Get(R, "unicode")).
+      // 15. If unicode is true, append the code unit 0x0075
+      // (LATIN SMALL LETTER U) to codeUnits.
+      DirectHandle<Object> unicode_obj;
+      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+          isolate, unicode_obj,
+          JSReceiver::GetProperty(isolate, recv, factory->unicode_string()));
+      fullUnicode = Object::BooleanValue(*unicode_obj, isolate);
+
+      // TODO(seokho@): implement get unicodeSets
+      // 17. If unicodeSets is true,
+      // append the code unit 0x0076 (LATIN SMALL LETTER V) to codeUnits.
+    }
+  }
+
+  if (global) {
     RETURN_FAILURE_ON_EXCEPTION(isolate,
                                 RegExpUtils::SetLastIndex(isolate, recv, 0));
   }
@@ -1968,7 +2010,7 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
       if (match->length() == 0) {
         RETURN_FAILURE_ON_EXCEPTION(
             isolate, RegExpUtils::SetAdvancedStringIndex(isolate, recv, string,
-                                                         unicode));
+                                                         fullUnicode));
       }
     }
   }
