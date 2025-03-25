@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61451d6a_1f79dd58",
+        "filename": "src/sandbox/untrusted.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-25T10:29:42Z",
+      "side": 1,
+      "message": "Supposedly clang codegen for \u003c\u003d\u003e is not very good, so we should double check whether this generates the same assembly.",
+      "parentUuid": "45affa45_54c9f1b3",
+      "revId": "654bcf77510dab4406da88ad6fb32d6cec1ab7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d8b14e2_5844b60f",
         "filename": "src/sandbox/untrusted.h",
         "patchSetId": 9
