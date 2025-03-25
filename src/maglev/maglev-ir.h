@@ -48,6 +48,12 @@
 #include "src/utils/utils.h"
 #include "src/zone/zone.h"
 
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#define IF_UD(Macro, ...) Macro(__VA_ARGS__)
+#else
+#define IF_UD(Macro, ...)
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+
 namespace v8 {
 namespace internal {
 
@@ -279,6 +285,7 @@ class ExceptionHandlerInfo;
   V(CheckedNumberOrOddballToHoleyFloat64)           \
   V(CheckedHoleyFloat64ToFloat64)                   \
   V(HoleyFloat64ToMaybeNanFloat64)                  \
+  IF_UD(V, HoleyFloat64ToFloat64OrUndefined)        \
   V(HoleyFloat64IsHole)                             \
   V(LogicalNot)                                     \
   V(SetPendingMessage)                              \
@@ -657,6 +664,31 @@ inline constexpr bool IsZeroExtendedRepresentation(ValueRepresentation repr) {
  *
  * TODO(olivf): Rename Unknown to Any.
  */
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#define NODE_TYPE_LIST(V)                                     \
+  V(Unknown, 0)                                               \
+  V(NumberOrOddball, (1 << 1) | kUnknown)                     \
+  V(NumberOrBoolean, (1 << 2) | kNumberOrOddball)             \
+  V(NumberOrUndefined, (1 << 3) | kNumberOrOddball)           \
+  V(Number, (1 << 4) | kNumberOrBoolean | kNumberOrUndefined) \
+  V(Smi, (1 << 5) | kNumber)                                  \
+  V(AnyHeapObject, (1 << 6) | kUnknown)                       \
+  V(HeapNumber, kAnyHeapObject | kNumber)                     \
+  V(Oddball, (1 << 7) | kAnyHeapObject | kNumberOrOddball)    \
+  V(Boolean, kOddball | kNumberOrBoolean)                     \
+  V(JSReceiverOrNullOrUndefined, (1 << 8) | kAnyHeapObject)   \
+  V(NullOrUndefined, kOddball | kJSReceiverOrNullOrUndefined) \
+  V(Name, (1 << 9) | kAnyHeapObject)                          \
+  V(StringOrStringWrapper, (1 << 10) | kAnyHeapObject)        \
+  V(String, kName | kStringOrStringWrapper)                   \
+  V(NonThinString, (1 << 11) | kString)                       \
+  V(InternalizedString, (1 << 12) | kNonThinString)           \
+  V(Symbol, (1 << 13) | kName)                                \
+  V(JSReceiver, (1 << 14) | kJSReceiverOrNullOrUndefined)     \
+  V(JSArray, (1 << 15) | kJSReceiver)                         \
+  V(Callable, (1 << 16) | kJSReceiver)                        \
+  V(StringWrapper, kStringOrStringWrapper | kJSReceiver)
+#else
 #define NODE_TYPE_LIST(V)                                     \
   V(Unknown, 0)                                               \
   V(NumberOrOddball, (1 << 1) | kUnknown)                     \
@@ -679,6 +711,7 @@ inline constexpr bool IsZeroExtendedRepresentation(ValueRepresentation repr) {
   V(JSArray, (1 << 14) | kJSReceiver)                         \
   V(Callable, (1 << 15) | kJSReceiver)                        \
   V(StringWrapper, kStringOrStringWrapper | kJSReceiver)
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
 enum class NodeType : uint32_t {
 #define DEFINE_NODE_TYPE(Name, Value) k##Name = Value,
@@ -760,6 +793,10 @@ inline bool IsInstanceOfNodeType(compiler::MapRef map, NodeType type,
       return true;
     case NodeType::kNumberOrBoolean:
       return map.IsHeapNumberMap() || map.IsBooleanMap(broker);
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+    case NodeType::kNumberOrUndefined:
+      return map.IsHeapNumberMap() || map.IsUndefinedMap(broker);
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     case NodeType::kNumberOrOddball:
       return map.IsHeapNumberMap() || map.IsOddballMap();
     case NodeType::kSmi:
@@ -4482,6 +4519,28 @@ class HoleyFloat64ToMaybeNanFloat64
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
+
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+class HoleyFloat64ToFloat64OrUndefined
+    : public FixedInputValueNodeT<1, HoleyFloat64ToFloat64OrUndefined> {
+  using Base = FixedInputValueNodeT<1, HoleyFloat64ToFloat64OrUndefined>;
+
+ public:
+  explicit HoleyFloat64ToFloat64OrUndefined(uint64_t bitfield)
+      : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::HoleyFloat64();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
+
+  Input& input() { return Node::input(0); }
+
+  int MaxCallStackArgs() const { return 0; }
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
 class HoleyFloat64IsHole : public FixedInputValueNodeT<1, HoleyFloat64IsHole> {
   using Base = FixedInputValueNodeT<1, HoleyFloat64IsHole>;
