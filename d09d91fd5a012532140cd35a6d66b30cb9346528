@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d09d91fd5a012532140cd35a6d66b30cb9346528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3088ded4_d9e55e94",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-03-25T10:00:05Z",
+      "side": 1,
+      "message": "Here we\u0027re missing the `!is_young` from the first `if` in line 354.  \nI suppose that, if `is_young` then the event type will not be compatible, right?",
+      "revId": "d09d91fd5a012532140cd35a6d66b30cb9346528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
