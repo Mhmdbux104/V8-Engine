@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f96646_7be3d2ed",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-25T22:57:26Z",
+      "side": 1,
+      "message": "You can use `factory-\u003eg_string()`. Single-letter ASCII characters are already all in ReadOnlyRoots.",
+      "revId": "dfd08cd13ff8ad4250fd3f7addf2f13af04b3190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e37e1b_e8d31790",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-25T22:57:26Z",
+      "side": 1,
+      "message": "Similarly, `factory-\u003eu_string()` and `factory-\u003ev_string()`.",
+      "revId": "dfd08cd13ff8ad4250fd3f7addf2f13af04b3190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

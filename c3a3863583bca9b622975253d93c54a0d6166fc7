@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e3b07b9_73f1d936",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-25T22:57:26Z",
+      "side": 1,
+      "message": "Where are you getting the spec steps to lookup \"global\" and \"unicode\" if the flags property is undefined? I\u0027m not seeing it in https://tc39.es/ecma262/#sec-regexp.prototype-%symbol.replace%",
+      "parentUuid": "3db007b0_91c76147",
+      "revId": "c3a3863583bca9b622975253d93c54a0d6166fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "896600cf_b6f5edca",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 2
