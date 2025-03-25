@@ -34,6 +34,24 @@
       "parentUuid": "222b9f2b_a62e96b0",
       "revId": "45739088fbc30d5b2c02aeb95b77a6e3052d4f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513c8e60_c5f47e29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-25T17:19:52Z",
+      "side": 1,
+      "message": "Not directly, it currently introduces a few double newlines, which `git cl format` then removes again.\nIf we want something for presubmit, then instead of running `awk` over the files we would probably just want to check that the expected lines are there before the other includes.\nNot sure if this is worth it. If we see problems later again, we can run the script again. After fixing the 225 files in this CL we are probably good for another few years :)",
+      "parentUuid": "514c06f2_453e72c3",
+      "revId": "45739088fbc30d5b2c02aeb95b77a6e3052d4f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
