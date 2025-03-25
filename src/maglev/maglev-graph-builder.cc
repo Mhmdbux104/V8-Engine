@@ -5015,7 +5015,7 @@ class KnownMapsMerger {
   bool existing_known_maps_found_ = true;
   bool emit_check_with_migration_ = false;
   bool any_map_is_unstable_ = false;
-  NodeType node_type_ = static_cast<NodeType>(-1);
+  NodeType node_type_ = static_cast<NodeType>(0);
 
   Zone* zone() const { return zone_; }
 
