@@ -235,6 +235,11 @@ bool IsUnscavengedHeapObjectSlot(Heap* heap, FullObjectSlot p) {
   return IsUnscavengedHeapObject(heap, *p);
 }
 
+V8_INLINE bool IsScavengedHeapObject(Tagged<HeapObject> heap_object) {
+  return Heap::InFromPage(heap_object) &&
+         heap_object->map_word(kRelaxedLoad).IsForwardingAddress();
+}
+
 }  // namespace
 
 ScavengerCollector::JobTask::JobTask(
@@ -378,7 +383,11 @@ class GlobalHandlesWeakRootsUpdatingVisitor final : public RootVisitor {
       return;
     }
     UpdateHeapObjectReferenceSlot(FullHeapObjectSlot(p), dest);
-    DCHECK_IMPLIES(HeapLayout::InYoungGeneration(dest), Heap::InToPage(dest));
+    // The destination object should be in the "to" space. However, it could
+    // also be a large string that was evacuated from a shortcut.
+    DCHECK_IMPLIES(HeapLayout::InYoungGeneration(dest),
+                   Heap::InToPage(dest) || (Heap::IsLargeObject(dest) &&
+                                            IsScavengedHeapObject(dest)));
   }
 };
 
