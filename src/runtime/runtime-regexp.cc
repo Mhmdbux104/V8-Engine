@@ -1918,19 +1918,32 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
 
   const uint32_t length = string->length();
 
-  DirectHandle<Object> global_obj;
+  // 7. Let flags be ? ToString(? Get(rx, "flags")).
+  // 8. If flags contains "g", let global be true. Otherwise, let global be
+  // false.
+  DirectHandle<Object> flags_obj;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, global_obj,
-      JSReceiver::GetProperty(isolate, recv, factory->global_string()));
-  const bool global = Object::BooleanValue(*global_obj, isolate);
+      isolate, flags_obj,
+      JSReceiver::GetProperty(isolate, recv, factory->flags_string()));
 
-  bool unicode = false;
+  DirectHandle<String> flags_string;
+
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, flags_string,
+                                     Object::ToString(isolate, flags_obj));
+
+  int global_index = String::IndexOf(isolate, flags_string,
+                                     factory->NewStringFromStaticChars("g"), 0);
+  const bool global = global_index != -1;
+
+  bool fullUnicode = false;
   if (global) {
-    DirectHandle<Object> unicode_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, unicode_obj,
-        JSReceiver::GetProperty(isolate, recv, factory->unicode_string()));
-    unicode = Object::BooleanValue(*unicode_obj, isolate);
+    // b. If flags contains "u" or flags contains "v", let fullUnicode be true.
+    // Otherwise, let fullUnicode be false.
+    auto u_string = factory->NewStringFromStaticChars("u");
+    auto v_string = factory->NewStringFromStaticChars("v");
+
+    fullUnicode = String::IndexOf(isolate, flags_string, u_string, 0) != -1 ||
+                  String::IndexOf(isolate, flags_string, v_string, 0) != -1;
 
     RETURN_FAILURE_ON_EXCEPTION(isolate,
                                 RegExpUtils::SetLastIndex(isolate, recv, 0));
@@ -1968,7 +1981,7 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
       if (match->length() == 0) {
         RETURN_FAILURE_ON_EXCEPTION(
             isolate, RegExpUtils::SetAdvancedStringIndex(isolate, recv, string,
-                                                         unicode));
+                                                         fullUnicode));
       }
     }
   }
