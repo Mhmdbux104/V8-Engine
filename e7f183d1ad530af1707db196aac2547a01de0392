@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a6a0bc_5f781a3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-25T16:03:47Z",
+      "side": 1,
+      "message": "lgtm % suggested comment edit",
+      "revId": "e7f183d1ad530af1707db196aac2547a01de0392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15419fe3_8b967492",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-25T16:03:47Z",
+      "side": 1,
+      "message": "nit: \"However, it could also be a large string if the original object was a shortcut candidate.\"",
+      "range": {
+        "startLine": 381,
+        "startChar": 59,
+        "endLine": 382,
+        "endChar": 64
+      },
+      "revId": "e7f183d1ad530af1707db196aac2547a01de0392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
