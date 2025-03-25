@@ -6,11 +6,13 @@
 #define V8_HEAP_SCAVENGER_INL_H_
 
 #include "src/codegen/assembler-inl.h"
+#include "src/flags/flags.h"
 #include "src/heap/evacuation-allocator-inl.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap-visitor-inl.h"
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/marking-state-inl.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/new-spaces.h"
 #include "src/heap/pretenuring-handler-inl.h"
@@ -204,8 +206,20 @@ SlotCallbackResult Scavenger::EvacuateObjectDefault(
     return REMOVE_SLOT;
   }
 
+  if (v8_flags.scavenger_no_evacuation_from_quarantined_pages) {
+    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+    if (chunk->IsQuarantined()) {
+      PinAndPushObject(chunk, object, MapWord::FromMap(map));
+      return chunk->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED) ? REMOVE_SLOT
+                                                             : KEEP_SLOT;
+    }
+  }
+
   SLOW_DCHECK(static_cast<size_t>(object_size) <=
               MemoryChunkLayout::AllocatableMemoryInDataPage());
+
+  DCHECK_IMPLIES(v8_flags.scavenger_no_evacuation_from_quarantined_pages,
+                 !MemoryChunk::FromHeapObject(object)->IsQuarantined());
 
   if (!heap()->semi_space_new_space()->ShouldBePromoted(object.address())) {
     // A semi-space copy may fail due to fragmentation. In that case, we
