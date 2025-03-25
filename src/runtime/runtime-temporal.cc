@@ -8,7 +8,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_IsInvalidTemporalCalendarField) {
+RUNTIME_FUNCTION(IsInvalidTemporalCalendarField) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<String> s = args.at<String>(0);
