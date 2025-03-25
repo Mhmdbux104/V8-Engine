@@ -16,6 +16,29 @@
       "message": "ptal again.",
       "revId": "a96def1f0bbeba626d8509f425d70695ede1dfc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa86b040_a82db985",
+        "filename": "src/maglev/maglev-graph-verifier.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-25T13:06:17Z",
+      "side": 1,
+      "message": "Nit: do we still need to check that?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "a96def1f0bbeba626d8509f425d70695ede1dfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

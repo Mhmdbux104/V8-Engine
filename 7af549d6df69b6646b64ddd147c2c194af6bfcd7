@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0588be67_38538542",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-25T13:06:17Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "a0116789_413cbb58",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 51
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd480730_a0c74d5c",
@@ -308,6 +332,30 @@
       "side": 1,
       "message": "that does not work because nodes_ is private.",
       "parentUuid": "b54598e4_e26bca4f",
+      "range": {
+        "startLine": 327,
+        "startChar": 17,
+        "endLine": 327,
+        "endChar": 29
+      },
+      "revId": "7af549d6df69b6646b64ddd147c2c194af6bfcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f5fcd6_eed29ddf",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-25T13:06:17Z",
+      "side": 1,
+      "message": "I see... still feels wrong to me that this needs to be in a function, but I don\u0027t known C++ enough to fix that.",
+      "parentUuid": "74802a18_26f14051",
       "range": {
         "startLine": 327,
         "startChar": 17,
