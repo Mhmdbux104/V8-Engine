@@ -39,6 +39,23 @@
       },
       "revId": "1e11d495cbbcb2c7d6a01033404099f18090081e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad27a70_c02d2f42",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-26T20:14:17Z",
+      "side": 1,
+      "message": "Btw, why do you need `isolate` instance here and in `HexToUint8`? It seems to be unused.",
+      "revId": "1e11d495cbbcb2c7d6a01033404099f18090081e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
