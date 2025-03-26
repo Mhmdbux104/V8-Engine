@@ -14,7 +14,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_TransitionElementsKind) {
+RUNTIME_FUNCTION(TransitionElementsKind) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSObject> object = args.at<JSObject>(0);
@@ -24,7 +24,7 @@ RUNTIME_FUNCTION(Runtime_TransitionElementsKind) {
   return *object;
 }
 
-RUNTIME_FUNCTION(Runtime_TransitionElementsKindWithKind) {
+RUNTIME_FUNCTION(TransitionElementsKindWithKind) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSObject> object = args.at<JSObject>(0);
@@ -33,7 +33,7 @@ RUNTIME_FUNCTION(Runtime_TransitionElementsKindWithKind) {
   return *object;
 }
 
-RUNTIME_FUNCTION(Runtime_NewArray) {
+RUNTIME_FUNCTION(NewArray) {
   HandleScope scope(isolate);
   DCHECK_LE(3, args.length());
   int const argc = args.length() - 3;
@@ -138,7 +138,7 @@ RUNTIME_FUNCTION(Runtime_NewArray) {
   return *array;
 }
 
-RUNTIME_FUNCTION(Runtime_NormalizeElements) {
+RUNTIME_FUNCTION(NormalizeElements) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSObject> array = args.at<JSObject>(0);
@@ -150,7 +150,7 @@ RUNTIME_FUNCTION(Runtime_NormalizeElements) {
 
 // GrowArrayElements grows fast kind elements and returns a sentinel Smi if the
 // object was normalized or if the key is negative.
-RUNTIME_FUNCTION(Runtime_GrowArrayElements) {
+RUNTIME_FUNCTION(GrowArrayElements) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSObject> object = args.at<JSObject>(0);
@@ -187,7 +187,7 @@ RUNTIME_FUNCTION(Runtime_GrowArrayElements) {
 }
 
 // ES6 22.1.2.2 Array.isArray
-RUNTIME_FUNCTION(Runtime_ArrayIsArray) {
+RUNTIME_FUNCTION(ArrayIsArray) {
   HandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> object = args.at(0);
@@ -196,14 +196,14 @@ RUNTIME_FUNCTION(Runtime_ArrayIsArray) {
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_IsArray) {
+RUNTIME_FUNCTION(IsArray) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   Tagged<Object> obj = args[0];
   return isolate->heap()->ToBoolean(IsJSArray(obj));
 }
 
-RUNTIME_FUNCTION(Runtime_ArraySpeciesConstructor) {
+RUNTIME_FUNCTION(ArraySpeciesConstructor) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSAny> original_array = args.at<JSAny>(0);
@@ -212,7 +212,7 @@ RUNTIME_FUNCTION(Runtime_ArraySpeciesConstructor) {
 }
 
 // ES7 22.1.3.11 Array.prototype.includes
-RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
+RUNTIME_FUNCTION(ArrayIncludes_Slow) {
   HandleScope shs(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<Object> search_element = args.at(1);
@@ -304,7 +304,7 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
   return ReadOnlyRoots(isolate).false_value();
 }
 
-RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
+RUNTIME_FUNCTION(ArrayIndexOf) {
   HandleScope hs(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<Object> search_element = args.at(1);

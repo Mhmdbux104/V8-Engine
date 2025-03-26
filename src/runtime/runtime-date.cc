@@ -9,7 +9,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_DateCurrentTime) {
+RUNTIME_FUNCTION(DateCurrentTime) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   return *isolate->factory()->NewNumberFromInt64(
