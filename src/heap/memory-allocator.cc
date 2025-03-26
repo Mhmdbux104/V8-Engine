@@ -15,6 +15,7 @@
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/large-page-metadata.h"
 #include "src/heap/memory-chunk-metadata.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/page-pool.h"
@@ -504,6 +505,16 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(
 
   RecordMemoryChunkCreated(chunk);
   return metadata;
+}
+
+bool MemoryAllocator::ReallocateLargePage(LargePageMetadata* page,
+                                          size_t new_size) {
+  if (!page->reservation_.Grow(page->ChunkAddress(), new_size,
+                               PageAllocator::kReadWrite)) {
+    return false;
+  }
+
+  return true;
 }
 
 std::optional<MemoryAllocator::MemoryChunkAllocationResult>

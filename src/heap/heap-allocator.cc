@@ -9,6 +9,8 @@
 #include "src/execution/isolate.h"
 #include "src/heap/heap-allocator-inl.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/large-page-metadata.h"
+#include "src/heap/page-metadata.h"
 #include "src/logging/counters.h"
 
 namespace v8 {
@@ -172,6 +174,20 @@ AllocationResult HeapAllocator::RetryAllocateRaw(
       AllocateRaw(size_in_bytes, allocation, origin, alignment);
   local_heap_->SetRetryOfFailedAllocation(false);
   return result;
+}
+
+bool HeapAllocator::TryRealloc(Address object_address, size_t old_size,
+                               size_t new_size) {
+  PageMetadata* page = PageMetadata::FromAddress(object_address);
+  if (!page->IsLargePage()) return false;
+  DCHECK_EQ(page->area_size(), old_size);
+  Space* space = page->owner();
+  if (space->identity() != NEW_LO_SPACE && space->identity() != LO_SPACE) {
+    return false;
+  }
+  DCHECK_GT(new_size, old_size);
+  return heap_->memory_allocator()->ReallocateLargePage(
+      LargePageMetadata::cast(page), new_size);
 }
 
 void HeapAllocator::MakeLinearAllocationAreasIterable() {

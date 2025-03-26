@@ -6,6 +6,7 @@
 
 #include <stdlib.h>  // For free, malloc.
 
+#include "src/base/address-region.h"
 #include "src/base/bits.h"
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/lazy-instance.h"
@@ -19,6 +20,7 @@
 #include "src/init/v8.h"
 #include "src/sandbox/sandbox.h"
 #include "src/utils/memcopy.h"
+#include "v8-internal.h"
 
 #if V8_LIBC_BIONIC
 #include <malloc.h>
@@ -248,6 +250,18 @@ bool VirtualMemory::RecommitPages(Address address, size_t size,
   bool result = page_allocator_->RecommitPages(reinterpret_cast<void*>(address),
                                                size, access);
   return result;
+}
+
+bool VirtualMemory::Grow(Address address, size_t size,
+                         PageAllocator::Permission access) {
+  DCHECK_LT(region_.size(), size);
+  size_t grow_by = size - region_.size();
+  if (!page_allocator_->RecommitPages(reinterpret_cast<void*>(region_.end()),
+                                      grow_by, access)) {
+    return false;
+  }
+  region_.set_size(size);
+  return true;
 }
 
 bool VirtualMemory::DiscardSystemPages(Address address, size_t size) {
