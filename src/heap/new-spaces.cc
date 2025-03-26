@@ -395,11 +395,13 @@ void SemiSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
 NewSpace::NewSpace(Heap* heap)
     : SpaceWithLinearArea(heap, NEW_SPACE, nullptr) {}
 
-void NewSpace::PromotePageToOldSpace(PageMetadata* page) {
+void NewSpace::PromotePageToOldSpace(PageMetadata* page,
+                                     bool should_relink_freelist) {
   DCHECK(!page->Chunk()->IsFlagSet(MemoryChunk::PAGE_NEW_OLD_PROMOTION));
   DCHECK(page->Chunk()->InYoungGeneration());
   RemovePage(page);
-  PageMetadata* new_page = PageMetadata::ConvertNewToOld(page);
+  PageMetadata* new_page =
+      PageMetadata::ConvertNewToOld(page, should_relink_freelist);
   DCHECK(!new_page->Chunk()->InYoungGeneration());
   USE(new_page);
 }
