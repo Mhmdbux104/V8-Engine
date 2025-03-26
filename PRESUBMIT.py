@@ -378,6 +378,9 @@ def _CheckInlineHeadersIncludeNonInlineHeadersFirst(input_api, output_api):
 
   problems = []
   for f in input_api.AffectedSourceFiles(FilterFile):
+    non_inl_header_abs = f.AbsoluteLocalPath()[:-6] + ".h"
+    if not os.path.isfile(non_inl_header_abs):
+      continue
     non_inl_header = f.LocalPath()[:-6] + ".h"
     first_include = None
     for line in f.NewContents():
