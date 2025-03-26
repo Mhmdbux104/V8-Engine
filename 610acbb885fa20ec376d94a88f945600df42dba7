@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b44a94ef_74da2f05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-26T01:02:22Z",
+      "side": 1,
+      "message": "Please fix this release build failed",
+      "revId": "610acbb885fa20ec376d94a88f945600df42dba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d4abf3e_e70f0079",
         "filename": "src/diagnostics/riscv/disasm-riscv.cc",
         "patchSetId": 2
