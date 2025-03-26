@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f138dc9_466bfa6f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5873,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-26T13:58:42Z",
+      "side": 0,
+      "message": "what happened here before if it was a NaN? Why didn\u0027t we have a CheckFloat64IsNaN?",
+      "range": {
+        "startLine": 5873,
+        "startChar": 15,
+        "endLine": 5873,
+        "endChar": 23
+      },
+      "revId": "dbe1e7ec8f9b802c41ba4cd3172c675c5acf90c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
