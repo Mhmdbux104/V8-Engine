@@ -85,6 +85,24 @@
       "parentUuid": "8da94b1f_73752682",
       "revId": "ad9aeb178f873790bd4de607b294f3d89a6d231d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7c96f1_83b31edb",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2137,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-26T17:42:56Z",
+      "side": 1,
+      "message": "Makes sense, thanks for the explanations! :)",
+      "parentUuid": "41dddb54_0e2c4354",
+      "revId": "ad9aeb178f873790bd4de607b294f3d89a6d231d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
