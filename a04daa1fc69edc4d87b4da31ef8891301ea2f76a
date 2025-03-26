@@ -16,6 +16,23 @@
       "message": "PTAL, thanks",
       "revId": "a04daa1fc69edc4d87b4da31ef8891301ea2f76a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edcedd83_d0a08ce7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-26T11:43:25Z",
+      "side": 1,
+      "message": "LGTM\n\nSide-note: it might actually be nice to have a unified Call/TailCall view. I\u0027ve had a few cases where I want to treat CallOp and TailCallOp the same but end up having to either deconstruct them or write a wrapper around them, which isn\u0027t all that convenient. Or maybe we can just make remove TailCallOp and just add a `bool is_tail_call` field to CallOp?",
+      "revId": "a04daa1fc69edc4d87b4da31ef8891301ea2f76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
