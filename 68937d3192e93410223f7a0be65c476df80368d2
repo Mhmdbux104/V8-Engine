@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "68937d3192e93410223f7a0be65c476df80368d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46ba42a_8132e6e3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-26T08:24:56Z",
+      "side": 1,
+      "message": "Is this really the right Isolate we should check the deserialization flag on?\n\nIIUC, then what happens here is that a worker that is still deserializing requests a shared GC. This should be totally fine, no? We have the isolate-specific deserialization check in the GC entry point itself.",
+      "range": {
+        "startLine": 2375,
+        "startChar": 19,
+        "endLine": 2375,
+        "endChar": 44
+      },
+      "revId": "68937d3192e93410223f7a0be65c476df80368d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
