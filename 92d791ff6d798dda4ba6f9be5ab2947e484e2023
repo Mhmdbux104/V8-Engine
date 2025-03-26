@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a988c55_c850f5cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-26T14:33:57Z",
+      "side": 1,
+      "message": "It only checks changed files, and I tested a few violations, but never for an inl header without corresponding non-inl header...",
+      "parentUuid": "afe7973b_cb8a4749",
+      "revId": "92d791ff6d798dda4ba6f9be5ab2947e484e2023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73a20c97_ef56a25c",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-03-26T14:26:08Z",
       "side": 1,
       "message": "maybe worth pulling out into a variable (`suffix_len \u003d len(\"-inl.h\")`) or something like that",
+      "range": {
+        "startLine": 381,
+        "startChar": 49,
+        "endLine": 381,
+        "endChar": 50
+      },
+      "revId": "92d791ff6d798dda4ba6f9be5ab2947e484e2023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d751bda_67f3c899",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-26T14:33:57Z",
+      "side": 1,
+      "message": "Ack, done (pulled it all out into a little helper lambda):\n`to_non_inl \u003d lambda filename: filename[:-len(\"-inl.h\")] + \".h\"`",
+      "parentUuid": "73a20c97_ef56a25c",
       "range": {
         "startLine": 381,
         "startChar": 49,
