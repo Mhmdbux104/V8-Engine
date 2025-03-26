@@ -9,6 +9,7 @@
 #include <optional>
 
 #include "include/v8config.h"
+#include "src/base/lazy-instance.h"
 #include "src/base/macros.h"
 #include "src/base/sanitizer/asan.h"
 #include "src/heap/cppgc/memory.h"
@@ -20,6 +21,8 @@
 
 namespace cppgc {
 namespace internal {
+
+NormalPageMemoryPool* NormalPageMemoryPool::g_instance_ = nullptr;
 
 namespace {
 
@@ -112,7 +115,70 @@ void PageMemoryRegionTree::Remove(PageMemoryRegion* region) {
   DCHECK_EQ(1u, size);
 }
 
-void NormalPageMemoryPool::Add(PageMemoryRegion* pmr) {
+NormalPageMemoryPool& NormalPageMemoryPool::Instance() {
+  DCHECK_NOT_NULL(g_instance_);
+  return *g_instance_;
+}
+
+void NormalPageMemoryPool::Initialize(PageAllocator& page_allocator) {
+  DCHECK_NULL(g_instance_);
+  static v8::base::LeakyObject<NormalPageMemoryPool> instance(page_allocator);
+  g_instance_ = instance.get();
+}
+
+NormalPageMemoryPool::NormalPageMemoryPool(PageAllocator& page_allocator)
+    : page_allocator_(page_allocator) {}
+
+PageMemoryRegion* NormalPageMemoryPool::AllocatePageMemoryRegion() {
+  {
+    v8::base::MutexGuard guard(&mutex_);
+    if (!pool_.empty()) {
+      PooledPageMemoryRegion entry = pool_.back();
+      DCHECK_NOT_NULL(entry.region);
+      DCHECK_NE(normal_page_memory_regions_.end(),
+                normal_page_memory_regions_.find(entry.region));
+      pool_.pop_back();
+      void* base = entry.region->region().base();
+      const size_t size = entry.region->region().size();
+      ASAN_UNPOISON_MEMORY_REGION(base, size);
+      DCHECK_IMPLIES(!decommit_pooled_pages_, !entry.is_decommitted);
+      if (entry.is_decommitted) {
+        // Also need to make the pages accessible.
+        CHECK(entry.region->allocator().RecommitPages(
+            base, size, v8::PageAllocator::kReadWrite));
+        bool ok = entry.region->allocator().SetPermissions(
+            base, size, v8::PageAllocator::kReadWrite);
+        if (!ok) {
+#if V8_OS_POSIX
+          // Changing permissions can return ENOMEM in several cases, including
+          // (since there is PROT_WRITE) when it would exceed the RLIMIT_DATA
+          // resource limit, at least on Linux. Check errno in this case, and
+          // declare that this is an OOM in this case.
+          if (errno == ENOMEM) {
+            GetGlobalOOMHandler()("Cannot change page permissions");
+          }
+#endif
+          CHECK(false);
+        }
+      }
+#if DEBUG
+      CheckMemoryIsZero(base, size);
+#endif
+      return entry.region;
+    }
+  }
+  // Allocate a new page and insert it into the cache.
+  auto pmr = CreateNormalPageMemoryRegion(page_allocator_);
+  if (!pmr) return nullptr;
+  if (V8_UNLIKELY(!TryUnprotect(page_allocator_, pmr->region())))
+    return nullptr;
+  auto* pmr_raw = pmr.get();
+  v8::base::MutexGuard guard(&mutex_);
+  normal_page_memory_regions_.emplace(pmr.get(), std::move(pmr));
+  return pmr_raw;
+}
+
+void NormalPageMemoryPool::FreePageMemoryRegion(PageMemoryRegion* pmr) {
   DCHECK_NOT_NULL(pmr);
   DCHECK_EQ(pmr->region().size(), kPageSize);
   // Oilpan requires the pages to be zero-initialized.
@@ -122,42 +188,15 @@ void NormalPageMemoryPool::Add(PageMemoryRegion* pmr) {
     AsanUnpoisonScope unpoison_for_memset(base, size);
     std::memset(base, 0, size);
   }
+  v8::base::MutexGuard guard(&mutex_);
   pool_.emplace_back(PooledPageMemoryRegion(pmr));
+  DCHECK_NE(normal_page_memory_regions_.end(),
+            normal_page_memory_regions_.find(pmr));
 }
 
-PageMemoryRegion* NormalPageMemoryPool::Take() {
-  if (pool_.empty()) return nullptr;
-  PooledPageMemoryRegion entry = pool_.back();
-  DCHECK_NOT_NULL(entry.region);
-  pool_.pop_back();
-  void* base = entry.region->region().base();
-  const size_t size = entry.region->region().size();
-  ASAN_UNPOISON_MEMORY_REGION(base, size);
-
-  DCHECK_IMPLIES(!decommit_pooled_pages_, !entry.is_decommitted);
-  if (entry.is_decommitted) {
-    // Also need to make the pages accessible.
-    CHECK(entry.region->allocator().RecommitPages(
-        base, size, v8::PageAllocator::kReadWrite));
-    bool ok = entry.region->allocator().SetPermissions(
-        base, size, v8::PageAllocator::kReadWrite);
-    if (!ok) {
-#if V8_OS_POSIX
-      // Changing permissions can return ENOMEM in several cases, including
-      // (since there is PROT_WRITE) when it would exceed the RLIMIT_DATA
-      // resource limit, at least on Linux. Check errno in this case, and
-      // declare that this is an OOM in this case.
-      if (errno == ENOMEM) {
-        GetGlobalOOMHandler()("Cannot change page permissions");
-      }
-#endif
-      CHECK(false);
-    }
-  }
-#if DEBUG
-  CheckMemoryIsZero(base, size);
-#endif
-  return entry.region;
+size_t NormalPageMemoryPool::pooled() const {
+  v8::base::MutexGuard guard(&mutex_);
+  return pool_.size();
 }
 
 size_t NormalPageMemoryPool::PooledMemory() const {
@@ -171,8 +210,13 @@ size_t NormalPageMemoryPool::PooledMemory() const {
   return total_size;
 }
 
-void NormalPageMemoryPool::ReleasePooledPages(PageAllocator& page_allocator) {
-  for (auto& entry : pool_) {
+void NormalPageMemoryPool::ReleasePooledPages() {
+  decltype(pool_) copied_pool;
+  {
+    v8::base::MutexGuard guard(&mutex_);
+    copied_pool = pool_;
+  }
+  for (auto& entry : copied_pool) {
     DCHECK_NOT_NULL(entry.region);
     void* base = entry.region->region().base();
     size_t size = entry.region->region().size();
@@ -182,45 +226,40 @@ void NormalPageMemoryPool::ReleasePooledPages(PageAllocator& page_allocator) {
       if (entry.is_decommitted) {
         continue;
       }
-      CHECK(page_allocator.DecommitPages(base, size));
+      CHECK(page_allocator_.DecommitPages(base, size));
       entry.is_decommitted = true;
     } else {
       if (entry.is_discarded) {
         continue;
       }
-      CHECK(TryDiscard(page_allocator, entry.region->region()));
+      CHECK(TryDiscard(page_allocator_, entry.region->region()));
       entry.is_discarded = true;
     }
   }
 }
 
-PageBackend::PageBackend(PageAllocator& normal_page_allocator,
-                         PageAllocator& large_page_allocator)
-    : normal_page_allocator_(normal_page_allocator),
-      large_page_allocator_(large_page_allocator) {}
+void NormalPageMemoryPool::FlushPooledPagesForTesting() {
+  v8::base::MutexGuard guard(&mutex_);
+  pool_.clear();
+  normal_page_memory_regions_.clear();
+}
+
+void NormalPageMemoryPool::SetDecommitPooledPages(bool value) {
+  decommit_pooled_pages_ = value;
+}
+
+PageBackend::PageBackend(PageAllocator& large_page_allocator)
+    : large_page_allocator_(large_page_allocator) {}
 
 PageBackend::~PageBackend() = default;
 
 Address PageBackend::TryAllocateNormalPageMemory() {
-  v8::base::MutexGuard guard(&mutex_);
-  if (PageMemoryRegion* cached = page_pool_.Take()) {
-    const auto region = cached->region();
-    DCHECK_NE(normal_page_memory_regions_.end(),
-              normal_page_memory_regions_.find(cached));
-    page_memory_region_tree_.Add(cached);
-    return region.base();
-  }
-  auto pmr = CreateNormalPageMemoryRegion(normal_page_allocator_);
-  if (!pmr) {
-    return nullptr;
-  }
-  const auto memory_region = pmr->region();
-  if (V8_LIKELY(TryUnprotect(normal_page_allocator_, memory_region))) {
-    page_memory_region_tree_.Add(pmr.get());
-    normal_page_memory_regions_.emplace(pmr.get(), std::move(pmr));
-    return memory_region.base();
-  }
-  return nullptr;
+  PageMemoryRegion* cached =
+      NormalPageMemoryPool::Instance().AllocatePageMemoryRegion();
+  if (!cached) return nullptr;
+  const auto region = cached->region();
+  page_memory_region_tree_.Add(cached);
+  return region.base();
 }
 
 void PageBackend::FreeNormalPageMemory(Address writeable_base) {
@@ -228,7 +267,7 @@ void PageBackend::FreeNormalPageMemory(Address writeable_base) {
   auto* pmr = page_memory_region_tree_.Lookup(writeable_base);
   DCHECK_NOT_NULL(pmr);
   page_memory_region_tree_.Remove(pmr);
-  page_pool_.Add(pmr);
+  NormalPageMemoryPool::Instance().FreePageMemoryRegion(pmr);
 }
 
 Address PageBackend::TryAllocateLargePageMemory(size_t size) {
@@ -253,10 +292,6 @@ void PageBackend::FreeLargePageMemory(Address writeable_base) {
   auto size = large_page_memory_regions_.erase(pmr);
   USE(size);
   DCHECK_EQ(1u, size);
-}
-
-void PageBackend::ReleasePooledPages() {
-  page_pool_.ReleasePooledPages(normal_page_allocator_);
 }
 
 }  // namespace internal

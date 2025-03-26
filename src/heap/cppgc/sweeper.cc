@@ -964,7 +964,6 @@ class Sweeper::SweeperImpl final {
  public:
   explicit SweeperImpl(HeapBase& heap)
       : heap_(heap.raw_heap()),
-        page_pool_(heap.page_backend()->page_pool()),
         stats_collector_(heap.stats_collector()),
         platform_(heap.platform()) {
     CHECK_NOT_NULL(platform_);
@@ -1117,7 +1116,8 @@ class Sweeper::SweeperImpl final {
                                 v8::base::TimeDelta max_duration) {
     DCHECK(!space->is_large());
 
-    if (unused_destroyed_normal_pages_ > 0 && page_pool_.pooled() > 0) {
+    if (unused_destroyed_normal_pages_ > 0 &&
+        NormalPageMemoryPool::Instance().pooled() > 0) {
       unused_destroyed_normal_pages_--;
       // Destroyed pages during sweeping in tasks are generally sitting in the
       // page pool and can be reused without increasing memory footprint.
@@ -1323,7 +1323,7 @@ class Sweeper::SweeperImpl final {
     stats_collector_->NotifySweepingCompleted(config_.sweeping_type);
     if (config_.free_memory_handling ==
         FreeMemoryHandling::kDiscardWherePossible) {
-      heap_.heap()->page_backend()->ReleasePooledPages();
+      NormalPageMemoryPool::Instance().ReleasePooledPages();
     }
   }
 
@@ -1607,7 +1607,6 @@ class Sweeper::SweeperImpl final {
   }
 
   RawHeap& heap_;
-  NormalPageMemoryPool& page_pool_;
   StatsCollector* const stats_collector_;
   SpaceStates space_states_;
   // States for empty normal pages. These pages do have a space as owner which

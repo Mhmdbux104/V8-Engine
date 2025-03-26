@@ -744,7 +744,7 @@ void CppHeap::UpdateGCCapabilitiesFromFlags() {
                           ? CppHeap::SweepingType::kIncremental
                           : CppHeap::SweepingType::kIncrementalAndConcurrent;
 
-  page_backend_->page_pool().SetDecommitPooledPages(
+  cppgc::internal::NormalPageMemoryPool::Instance().SetDecommitPooledPages(
       v8_flags.decommit_pooled_pages);
 }
 

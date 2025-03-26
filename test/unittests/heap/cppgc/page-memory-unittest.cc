@@ -66,7 +66,7 @@ TEST(PageBackendDeathTest, ReservationIsFreed) {
   // and thus not crash.
   EXPECT_DEATH_IF_SUPPORTED(
       v8::base::PageAllocator allocator; Address base; {
-        PageBackend backend(allocator, allocator);
+        PageBackend backend(allocator);
         base = backend.TryAllocateLargePageMemory(1024);
       } access(*base);
       , "");
@@ -74,7 +74,7 @@ TEST(PageBackendDeathTest, ReservationIsFreed) {
 
 TEST(PageBackendTreeTest, AddNormalLookupRemove) {
   v8::base::PageAllocator allocator;
-  PageBackend backend(allocator, allocator);
+  PageBackend backend(allocator);
   auto* writable_base = backend.TryAllocateNormalPageMemory();
   auto* reserved_base = writable_base;
   auto& tree = backend.get_page_memory_region_tree_for_testing();
@@ -93,7 +93,7 @@ TEST(PageBackendTreeTest, AddLargeLookupRemove) {
   constexpr size_t kLargeSize = 5012;
   const size_t allocated_page_size =
       RoundUp(kLargeSize, allocator.AllocatePageSize());
-  PageBackend backend(allocator, allocator);
+  PageBackend backend(allocator);
   auto* writable_base = backend.TryAllocateLargePageMemory(kLargeSize);
   auto* reserved_base = writable_base;
   auto& tree = backend.get_page_memory_region_tree_for_testing();
@@ -114,7 +114,7 @@ TEST(PageBackendTreeTest, AddLookupRemoveMultiple) {
   const size_t allocated_page_size =
       RoundUp(kLargeSize, allocator.AllocatePageSize());
 
-  PageBackend backend(allocator, allocator);
+  PageBackend backend(allocator);
   auto& tree = backend.get_page_memory_region_tree_for_testing();
 
   auto* writable_normal_base = backend.TryAllocateNormalPageMemory();
@@ -149,17 +149,11 @@ TEST(PageBackendTreeTest, AddLookupRemoveMultiple) {
             tree.Lookup(reserved_large_base + allocated_page_size - 1));
 }
 
-TEST(PageBackendPoolTest, ConstructorEmpty) {
-  v8::base::PageAllocator allocator;
-  PageBackend backend(allocator, allocator);
-  auto& pool = backend.page_pool();
-  EXPECT_EQ(nullptr, pool.Take());
-}
-
 TEST(PageBackendPoolTest, AddTake) {
   v8::base::PageAllocator allocator;
-  PageBackend backend(allocator, allocator);
-  auto& pool = backend.page_pool();
+  PageBackend backend(allocator);
+  auto& pool = NormalPageMemoryPool::Instance();
+  pool.FlushPooledPagesForTesting();
   auto& raw_pool = pool.get_raw_pool_for_testing();
 
   EXPECT_TRUE(raw_pool.empty());
@@ -179,8 +173,9 @@ TEST(PageBackendPoolTest, AddTake) {
 namespace {
 void AddTakeWithDiscardInBetween(bool decommit_pooled_pages) {
   v8::base::PageAllocator allocator;
-  PageBackend backend(allocator, allocator);
-  auto& pool = backend.page_pool();
+  PageBackend backend(allocator);
+  auto& pool = NormalPageMemoryPool::Instance();
+  pool.FlushPooledPagesForTesting();
   pool.SetDecommitPooledPages(decommit_pooled_pages);
   auto& raw_pool = pool.get_raw_pool_for_testing();
 
@@ -196,7 +191,7 @@ void AddTakeWithDiscardInBetween(bool decommit_pooled_pages) {
   size_t size = raw_pool[0].region->region().size();
   EXPECT_EQ(size, pool.PooledMemory());
 
-  backend.ReleasePooledPages();
+  NormalPageMemoryPool::Instance().ReleasePooledPages();
   // Not couting discarded memory.
   EXPECT_EQ(0u, pool.PooledMemory());
 
@@ -219,8 +214,9 @@ TEST(PageBackendPoolTest, AddTakeWithDiscardInBetweenWithDecommit) {
 
 TEST(PageBackendPoolTest, PoolMemoryAccounting) {
   v8::base::PageAllocator allocator;
-  PageBackend backend(allocator, allocator);
-  auto& pool = backend.page_pool();
+  PageBackend backend(allocator);
+  auto& pool = NormalPageMemoryPool::Instance();
+  pool.FlushPooledPagesForTesting();
 
   auto* writable_base1 = backend.TryAllocateNormalPageMemory();
   auto* writable_base2 = backend.TryAllocateNormalPageMemory();
@@ -230,20 +226,20 @@ TEST(PageBackendPoolTest, PoolMemoryAccounting) {
       pool.get_raw_pool_for_testing()[0].region->region().size();
 
   EXPECT_EQ(2 * normal_page_size, pool.PooledMemory());
-  backend.ReleasePooledPages();
+  NormalPageMemoryPool::Instance().ReleasePooledPages();
   EXPECT_EQ(0u, pool.PooledMemory());
 
   auto* writable_base3 = backend.TryAllocateNormalPageMemory();
   backend.FreeNormalPageMemory(writable_base3);
   // One discarded, one not discarded.
   EXPECT_EQ(normal_page_size, pool.PooledMemory());
-  backend.ReleasePooledPages();
+  NormalPageMemoryPool::Instance().ReleasePooledPages();
   EXPECT_EQ(0u, pool.PooledMemory());
 }
 
 TEST(PageBackendTest, AllocateNormalUsesPool) {
   v8::base::PageAllocator allocator;
-  PageBackend backend(allocator, allocator);
+  PageBackend backend(allocator);
   Address writeable_base1 = backend.TryAllocateNormalPageMemory();
   EXPECT_NE(nullptr, writeable_base1);
   backend.FreeNormalPageMemory(writeable_base1);
@@ -254,7 +250,7 @@ TEST(PageBackendTest, AllocateNormalUsesPool) {
 
 TEST(PageBackendTest, AllocateLarge) {
   v8::base::PageAllocator allocator;
-  PageBackend backend(allocator, allocator);
+  PageBackend backend(allocator);
   Address writeable_base1 = backend.TryAllocateLargePageMemory(13731);
   EXPECT_NE(nullptr, writeable_base1);
   Address writeable_base2 = backend.TryAllocateLargePageMemory(9478);
@@ -266,7 +262,7 @@ TEST(PageBackendTest, AllocateLarge) {
 
 TEST(PageBackendTest, LookupNormal) {
   v8::base::PageAllocator allocator;
-  PageBackend backend(allocator, allocator);
+  PageBackend backend(allocator);
   Address writeable_base = backend.TryAllocateNormalPageMemory();
   EXPECT_EQ(nullptr, backend.Lookup(writeable_base - 1));
   EXPECT_EQ(writeable_base, backend.Lookup(writeable_base));
@@ -276,22 +272,12 @@ TEST(PageBackendTest, LookupNormal) {
 
 TEST(PageBackendTest, LookupLarge) {
   v8::base::PageAllocator allocator;
-  PageBackend backend(allocator, allocator);
+  PageBackend backend(allocator);
   constexpr size_t kSize = 7934;
   Address writeable_base = backend.TryAllocateLargePageMemory(kSize);
   EXPECT_EQ(nullptr, backend.Lookup(writeable_base - 1));
   EXPECT_EQ(writeable_base, backend.Lookup(writeable_base));
   EXPECT_EQ(writeable_base, backend.Lookup(writeable_base + kSize - 1));
-}
-
-TEST(PageBackendDeathTest, DestructingBackendDestroysPageMemory) {
-  v8::base::PageAllocator allocator;
-  Address base;
-  {
-    PageBackend backend(allocator, allocator);
-    base = backend.TryAllocateNormalPageMemory();
-  }
-  EXPECT_DEATH_IF_SUPPORTED(access(base[0]), "");
 }
 
 }  // namespace internal

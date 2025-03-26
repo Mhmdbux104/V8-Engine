@@ -151,10 +151,9 @@ std::unique_ptr<PageBackend> HeapBase::InitializePageBackend(
     PageAllocator& allocator) {
 #if defined(CPPGC_CAGED_HEAP)
   auto& caged_heap = CagedHeap::Instance();
-  return std::make_unique<PageBackend>(caged_heap.page_allocator(),
-                                       caged_heap.page_allocator());
+  return std::make_unique<PageBackend>(caged_heap.page_allocator());
 #else   // !CPPGC_CAGED_HEAP
-  return std::make_unique<PageBackend>(allocator, allocator);
+  return std::make_unique<PageBackend>(allocator);
 #endif  // !CPPGC_CAGED_HEAP
 }
 
@@ -299,7 +298,8 @@ void HeapBase::Terminate() {
 HeapStatistics HeapBase::CollectStatistics(
     HeapStatistics::DetailLevel detail_level) {
   if (detail_level == HeapStatistics::DetailLevel::kBrief) {
-    const size_t pooled_memory = page_backend_->page_pool().PooledMemory();
+    const size_t pooled_memory =
+        NormalPageMemoryPool::Instance().PooledMemory();
     const size_t committed_memory =
         stats_collector_->allocated_memory_size() + pooled_memory;
     const size_t resident_memory =

@@ -95,25 +95,40 @@ class V8_EXPORT_PRIVATE PageMemoryRegionTree final {
 // TODO (v8:14390): Consider sharing the page-pool across multiple threads.
 class V8_EXPORT_PRIVATE NormalPageMemoryPool final {
  public:
+  static NormalPageMemoryPool& Instance();
+  static void Initialize(PageAllocator& page_allocator);
+
+  NormalPageMemoryPool(const NormalPageMemoryPool&) = delete;
+  NormalPageMemoryPool& operator=(const NormalPageMemoryPool&) = delete;
+
+  // Takes a new entry entry from the pool or allocate a new one.
+  PageMemoryRegion* AllocatePageMemoryRegion();
   // Adds a new entry to the pool.
-  void Add(PageMemoryRegion*);
-  // Takes a new entry entry from the pool or nullptr in case the pool is empty.
-  PageMemoryRegion* Take();
+  void FreePageMemoryRegion(PageMemoryRegion*);
 
   // Returns the number of entries pooled.
-  size_t pooled() const { return pool_.size(); }
+  size_t pooled() const;
   // Memory in the pool which is neither discarded nor decommitted, i.e. the
   // actual cost of pooled memory.
   size_t PooledMemory() const;
 
-  void ReleasePooledPages(PageAllocator& allocator);
+  void ReleasePooledPages();
+
+  // Flushes the entire pool releasing all the pages.
+  void FlushPooledPagesForTesting();
 
   auto& get_raw_pool_for_testing() { return pool_; }
 
-  void SetDecommitPooledPages(bool value) { decommit_pooled_pages_ = value; }
+  void SetDecommitPooledPages(bool value);
+
   static constexpr bool kDefaultDecommitPooledPage = false;
 
  private:
+  friend v8::base::LeakyObject<NormalPageMemoryPool>;
+  explicit NormalPageMemoryPool(PageAllocator&);
+
+  static NormalPageMemoryPool* g_instance_;
+
   // The pool of pages that are not returned to the OS. Bounded by
   // `primary_pool_capacity_`.
   struct PooledPageMemoryRegion {
@@ -126,6 +141,12 @@ class V8_EXPORT_PRIVATE NormalPageMemoryPool final {
     bool is_discarded = false;
   };
   std::vector<PooledPageMemoryRegion> pool_;
+  // A PageMemoryRegion for a normal page is kept alive by the
+  // `normal_page_memory_regions_` and as such is always present there.
+  std::unordered_map<PageMemoryRegion*, std::unique_ptr<PageMemoryRegion>>
+      normal_page_memory_regions_;
+  mutable v8::base::Mutex mutex_;
+  PageAllocator& page_allocator_;
   bool decommit_pooled_pages_ = kDefaultDecommitPooledPage;
 };
 
@@ -135,8 +156,7 @@ class V8_EXPORT_PRIVATE NormalPageMemoryPool final {
 // regions alive.
 class V8_EXPORT_PRIVATE PageBackend final {
  public:
-  PageBackend(PageAllocator& normal_page_allocator,
-              PageAllocator& large_page_allocator);
+  explicit PageBackend(PageAllocator& large_page_allocator);
   ~PageBackend();
 
   // Allocates a normal page from the backend.
@@ -165,29 +185,17 @@ class V8_EXPORT_PRIVATE PageBackend final {
   PageBackend(const PageBackend&) = delete;
   PageBackend& operator=(const PageBackend&) = delete;
 
-  void ReleasePooledPages();
-
   PageMemoryRegionTree& get_page_memory_region_tree_for_testing() {
     return page_memory_region_tree_;
   }
 
-  NormalPageMemoryPool& page_pool() { return page_pool_; }
-
  private:
   // Guards against concurrent uses of `Lookup()`.
   mutable v8::base::Mutex mutex_;
-  PageAllocator& normal_page_allocator_;
   PageAllocator& large_page_allocator_;
 
-  // A PageMemoryRegion for a normal page is kept alive by the
-  // `normal_page_memory_regions_` and as such is always present there.
-  // It's present in:
-  //  - `page_pool_` when it's not used (and available for allocation),
-  //  - `page_memory_region_tree_` when used (i.e. allocated).
-  NormalPageMemoryPool page_pool_;
+  // A tree of all allocated pages for the backend instance.
   PageMemoryRegionTree page_memory_region_tree_;
-  std::unordered_map<PageMemoryRegion*, std::unique_ptr<PageMemoryRegion>>
-      normal_page_memory_regions_;
   std::unordered_map<PageMemoryRegion*, std::unique_ptr<PageMemoryRegion>>
       large_page_memory_regions_;
 };

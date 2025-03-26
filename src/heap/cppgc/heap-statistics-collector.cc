@@ -116,7 +116,7 @@ HeapStatistics HeapStatisticsCollector::CollectDetailedStatistics(
   DCHECK_GE(heap->stats_collector()->allocated_memory_size(),
             stats.resident_size_bytes);
 
-  size_t pooled_memory = heap->page_backend()->page_pool().PooledMemory();
+  size_t pooled_memory = NormalPageMemoryPool::Instance().PooledMemory();
   stats.committed_size_bytes += pooled_memory;
   stats.resident_size_bytes += pooled_memory;
   stats.pooled_memory_size_bytes = pooled_memory;
