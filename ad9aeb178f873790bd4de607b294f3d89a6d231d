@@ -16,6 +16,23 @@
       "message": "Thanks, LGTM.\nI didn\u0027t review each test individually, but thanks for writing so many!",
       "revId": "ad9aeb178f873790bd4de607b294f3d89a6d231d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "700906f7_76bd3677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-03-26T10:03:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ad9aeb178f873790bd4de607b294f3d89a6d231d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
