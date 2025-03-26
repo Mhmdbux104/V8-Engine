@@ -5682,6 +5682,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     shared_heap_object_cache_.push_back(ReadOnlyRoots(this).undefined_value());
   }
 
+  ThreadIsolation::InitializeThread();
   InitializeThreadLocal();
 
   // Profiler has to be created after ThreadLocal is initialized

@@ -258,6 +258,7 @@ ScavengerCollector::JobTask::JobTask(
                     GCTracer::Scope::SCAVENGER)) {}
 
 void ScavengerCollector::JobTask::Run(JobDelegate* delegate) {
+  ThreadIsolation::InitializeThread();
   DCHECK_LT(delegate->GetTaskId(), scavengers_->size());
   // In case multi-cage pointer compression mode is enabled ensure that
   // current thread's cage base values are properly initialized.
@@ -1136,22 +1137,23 @@ void Scavenger::ScavengePage(MutablePageMetadata* page) {
       page->ReleaseTypedSlotSet(OLD_TO_NEW);
     }
 
-    WritableJitPage jit_page = ThreadIsolation::LookupWritableJitPage(
-        page->area_start(), page->area_size());
-    for (auto& slot_update : slot_updates) {
-      Tagged<HeapObject> new_target = std::get<0>(slot_update);
-      SlotType slot_type = std::get<1>(slot_update);
-      Address slot_address = std::get<2>(slot_update);
+    ThreadIsolation::WithJitPage(
+        page->area_start(), page->area_size(), [&](WritableJitPage& jit_page) {
+          for (auto& slot_update : slot_updates) {
+            Tagged<HeapObject> new_target = std::get<0>(slot_update);
+            SlotType slot_type = std::get<1>(slot_update);
+            Address slot_address = std::get<2>(slot_update);
 
-      WritableJitAllocation jit_allocation =
-          jit_page.LookupAllocationContaining(slot_address);
-      UpdateTypedSlotHelper::UpdateTypedSlot(
-          jit_allocation, heap_, slot_type, slot_address,
-          [new_target](FullMaybeObjectSlot slot) {
-            slot.store(new_target);
-            return KEEP_SLOT;
-          });
-    }
+            WritableJitAllocation jit_allocation =
+                jit_page.LookupAllocationContaining(slot_address);
+            UpdateTypedSlotHelper::UpdateTypedSlot(
+                jit_allocation, heap_, slot_type, slot_address,
+                [new_target](FullMaybeObjectSlot slot) {
+                  slot.store(new_target);
+                  return KEEP_SLOT;
+                });
+          }
+        });
   } else {
     DCHECK_NULL(page->typed_slot_set<OLD_TO_NEW>());
   }

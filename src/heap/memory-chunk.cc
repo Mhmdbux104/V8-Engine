@@ -179,8 +179,8 @@ size_t MemoryChunk::OffsetMaybeOutOfRange(Address addr) const {
 
 void MemoryChunk::SetFlagSlow(Flag flag) {
   if (executable()) {
-    RwxMemoryWriteScope scope("Set a MemoryChunk flag in executable memory.");
-    SetFlagUnlocked(flag);
+    ThreadIsolation::WithMemoryChunk(
+        this, [&](MemoryChunk* chunk) { chunk->SetFlagUnlocked(flag); });
   } else {
     SetFlagNonExecutable(flag);
   }
@@ -188,8 +188,8 @@ void MemoryChunk::SetFlagSlow(Flag flag) {
 
 void MemoryChunk::ClearFlagSlow(Flag flag) {
   if (executable()) {
-    RwxMemoryWriteScope scope("Clear a MemoryChunk flag in executable memory.");
-    ClearFlagUnlocked(flag);
+    ThreadIsolation::WithMemoryChunk(
+        this, [&](MemoryChunk* chunk) { chunk->ClearFlagUnlocked(flag); });
   } else {
     ClearFlagNonExecutable(flag);
   }

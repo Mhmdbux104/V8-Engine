@@ -411,6 +411,7 @@ void LazyCompileDispatcher::DoBackgroundWork(JobDelegate* delegate) {
   LocalIsolate isolate(isolate_, ThreadKind::kBackground);
   UnparkedScope unparked_scope(&isolate);
   LocalHandleScope handle_scope(&isolate);
+  ThreadIsolation::InitializeThread();
 
   ReusableUnoptimizedCompileState reusable_state(&isolate);
 

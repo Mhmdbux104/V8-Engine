@@ -36,11 +36,10 @@ namespace internal {
 //     Same, but for use in testing.
 
 class RwxMemoryWriteScopeForTesting;
+class MemoryChunk;
 namespace wasm {
 class CodeSpaceWriteScope;
 }
-
-#if V8_HAS_PKU_JIT_WRITE_PROTECT
 
 // Alignment macros.
 // Adapted from partition_allocator/thread_isolation/alignment.h.
@@ -56,14 +55,6 @@ class CodeSpaceWriteScope;
   ((THREAD_ISOLATION_ALIGN_SZ -                      \
     ((size) & THREAD_ISOLATION_ALIGN_OFFSET_MASK)) % \
    THREAD_ISOLATION_ALIGN_SZ)
-
-#else  // V8_HAS_PKU_JIT_WRITE_PROTECT
-
-#define THREAD_ISOLATION_ALIGN_SZ 0
-#define THREAD_ISOLATION_ALIGN
-#define THREAD_ISOLATION_FILL_PAGE_SZ(size) 0
-
-#endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 
 // This scope is a wrapper for APRR/MAP_JIT machinery on MacOS on ARM64
 // ("Apple M1"/Apple Silicon) or Intel PKU (aka. memory protection keys)
@@ -140,9 +131,13 @@ class WritableJumpTablePair;
 // * check for dangling pointers on the shadow stack (not implemented)
 // * validate code writes like code creation, relocation, etc. (not implemented)
 class V8_EXPORT ThreadIsolation {
+ private:
+  struct TrustedData;
+
  public:
   static bool Enabled();
   static void Initialize(ThreadIsolatedAllocator* allocator);
+  static void InitializeThread();
 
   enum class JitAllocationType {
     kInstructionStream,
@@ -159,17 +154,15 @@ class V8_EXPORT ThreadIsolation {
   // Make a page executable. Needs to be registered first. Should only be called
   // if Enabled() is true.
   V8_NODISCARD static bool MakeExecutable(Address address, size_t size);
+  template <typename Callback>
+  static void WithNewJitAllocation(Address addr, size_t size,
+                                   JitAllocationType type, Callback callback);
 
   // Register a new JIT allocation for tracking and return a writable reference
   // to it. All writes should go through the returned WritableJitAllocation
   // object since it will perform additional validation required for CFI.
-  static WritableJitAllocation RegisterJitAllocation(
-      Address addr, size_t size, JitAllocationType type,
-      bool enforce_write_api = false);
-  // TODO(sroettger): remove this overwrite and use RegisterJitAllocation
-  // instead.
-  static WritableJitAllocation RegisterInstructionStreamAllocation(
-      Address addr, size_t size, bool enforce_write_api = false);
+  static void RegisterJitAllocation(Address addr, size_t size,
+                                    JitAllocationType type);
   // Register multiple consecutive allocations together.
   static void RegisterJitAllocations(Address start,
                                      const std::vector<size_t>& sizes,
@@ -180,21 +173,31 @@ class V8_EXPORT ThreadIsolation {
   // this is where we perform CFI validation.
   // If enforce_write_api is set, all writes to JIT memory need to go through
   // this object.
-  static WritableJitAllocation LookupJitAllocation(
-      Address addr, size_t size, JitAllocationType type,
-      bool enforce_write_api = false);
+  template <typename Callback>
+  static void WithJitAllocation(Address addr, size_t size,
+                                JitAllocationType type, Callback callback);
+
+  // Unlock a larger region. This allowsV us to lookup allocations in this
+  // region more quickly without switching the write permissions all the time.
+  template <typename Callback>
+  static void WithJitPage(Address addr, size_t size, Callback callback);
+
+  template <typename Callback>
+  static void WithMemoryChunk(MemoryChunk* chunk, Callback callback);
+
+  template <typename Callback>
+  static void WithAddressForTesting(Address addr, Callback callback);
 
 #ifdef V8_ENABLE_WEBASSEMBLY
   // A special case of LookupJitAllocation since in Wasm, we sometimes have to
   // unlock two allocations (jump tables) together.
-  static WritableJumpTablePair LookupJumpTableAllocations(
-      Address jump_table_address, size_t jump_table_size,
-      Address far_jump_table_address, size_t far_jump_table_size);
+  template <typename Callback>
+  static void WithJumpTableAllocations(Address jump_table_address,
+                                       size_t jump_table_size,
+                                       Address far_jump_table_address,
+                                       size_t far_jump_table_size,
+                                       Callback callback);
 #endif
-
-  // Unlock a larger region. This allowsV us to lookup allocations in this
-  // region more quickly without switching the write permissions all the time.
-  static WritableJitPage LookupWritableJitPage(Address addr, size_t size);
 
   static void UnregisterWasmAllocation(Address addr, size_t size);
 
@@ -267,7 +270,8 @@ class V8_EXPORT ThreadIsolation {
   // will guard it against concurrent access.
   class V8_EXPORT JitPageReference {
    public:
-    JitPageReference(class JitPage* page, Address address);
+    JitPageReference(TrustedData* trusted_data, class JitPage* page,
+                     base::Address address);
     JitPageReference(JitPageReference&&) V8_NOEXCEPT = default;
     JitPageReference(const JitPageReference&) = delete;
     JitPageReference& operator=(const JitPageReference&) = delete;
@@ -329,14 +333,16 @@ class V8_EXPORT ThreadIsolation {
 
   // We store pointers in the map since we want to use the entries without
   // keeping the map locked.
-  typedef std::map<Address, JitPage*, std::less<Address>,
-                   StlAllocator<std::pair<const Address, JitPage*>>>
-      JitPageMap;
+  using JitPageMap = std::map<Address, JitPage*, std::less<Address>,
+                              StlAllocator<std::pair<const Address, JitPage*>>>;
+
+  using ThreadMap = std::set<int, std::less<int>, StlAllocator<int>>;
 
   // The TrustedData needs to be page aligned so that we can protect it using
   // per-thread memory permissions (e.g. pkeys on x64).
   struct THREAD_ISOLATION_ALIGN TrustedData {
     ThreadIsolatedAllocator* allocator = nullptr;
+    PageAllocator* page_allocator = nullptr;
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
     int pkey = -1;
@@ -345,12 +351,21 @@ class V8_EXPORT ThreadIsolation {
     base::Mutex* jit_pages_mutex_;
     JitPageMap* jit_pages_;
 
+    base::Mutex* jit_threads_mutex_;
+    ThreadMap* jit_threads_;
+    uint8_t* stack_;
+
 #if DEBUG
     bool initialized = false;
 #endif
   };
 
+  struct THREAD_ISOLATION_ALIGN ThreadLocalTrustedData {
+    uint8_t* stack_;
+  };
+
   static struct TrustedData trusted_data_;
+  static thread_local struct ThreadLocalTrustedData thread_local_trusted_data_;
 
   static_assert(THREAD_ISOLATION_ALIGN_SZ == 0 ||
                 sizeof(trusted_data_) == THREAD_ISOLATION_ALIGN_SZ);
@@ -358,32 +373,62 @@ class V8_EXPORT ThreadIsolation {
   // Allocate and construct C++ objects using memory backed by the
   // ThreadIsolated allocator.
   template <typename T, typename... Args>
-  static void ConstructNew(T** ptr, Args&&... args);
+  static void ConstructNew(TrustedData* trusted_data, T** ptr, Args&&... args);
   template <typename T>
-  static void Delete(T* ptr);
+  static void Delete(TrustedData* trusted_data, T* ptr);
+  static uint8_t* AllocateStack(TrustedData* trusted_data);
 
   // Lookup a JitPage that spans a given range. Note that JitPages are not
   // required to align with OS pages. There are no minimum size requirements and
   // we can split and merge them under the hood for performance optimizations.
   // IOW, the returned JitPage is guaranteed to span the given range, but
   // doesn't need to be the exact previously registered JitPage.
-  static JitPageReference LookupJitPage(Address addr, size_t size);
-  static JitPageReference LookupJitPageLocked(Address addr, size_t size);
-  static std::optional<JitPageReference> TryLookupJitPage(Address addr,
-                                                          size_t size);
+  static JitPageReference LookupJitPage(TrustedData* trusted_data, Address addr,
+                                        size_t size);
+  static JitPageReference LookupJitPageLocked(TrustedData* trusted_data,
+                                              Address addr, size_t size);
+  static std::optional<JitPageReference> TryLookupJitPage(
+      TrustedData* trusted_data, Address addr, size_t size);
   // The caller needs to hold a lock of the jit_pages_mutex_
-  static std::optional<JitPageReference> TryLookupJitPageLocked(Address addr,
-                                                                size_t size);
-  static JitPageReference SplitJitPageLocked(Address addr, size_t size);
-  static JitPageReference SplitJitPage(Address addr, size_t size);
+  static std::optional<JitPageReference> TryLookupJitPageLocked(
+      TrustedData* trusted_data, Address addr, size_t size);
+  static JitPageReference SplitJitPageLocked(TrustedData* trusted_data,
+                                             Address addr, size_t size);
+  static JitPageReference SplitJitPage(TrustedData* trused_data, Address addr,
+                                       size_t size);
   static std::pair<JitPageReference, JitPageReference> SplitJitPages(
-      Address addr1, size_t size1, Address addr2, size_t size2);
+      TrustedData* trusted_data, Address addr1, size_t size1, Address addr2,
+      size_t size2);
+
+  template <typename Callback, typename R>
+  static R StackSwitchStub(TrustedData* trusted_data, void* closure);
+
+  template <typename R>
+  using Callback = R (*)(TrustedData*, void*);
+
+  enum class SwitchOption {
+    kDefault,
+    kGlobalStack,
+  };
+
+  template <SwitchOption kOption = SwitchOption::kDefault, typename R = void,
+            typename Callback>
+  static R WithImpl(Callback callback);
+
+  template <SwitchOption kOption, typename R>
+  static R StackSwitchAndCall(void* closure, Callback<R> callback);
+
+  template <SwitchOption kOption, typename R, typename Callback>
+  static V8_ALLOW_UNUSED V8_NOINLINE R StackSwitchImpl(void* closure,
+                                                       Callback callback);
 
   template <class T>
   friend struct StlAllocator;
   friend class WritableJitPage;
   friend class WritableJitAllocation;
   friend class WritableJumpTablePair;
+  friend class TrustedDataAccessor;
+  friend class CanSafelyAllocateScope;
 };
 
 // A scope class that temporarily makes the JitAllocation writable. All writes
@@ -393,10 +438,7 @@ class WritableJitAllocation {
  public:
   WritableJitAllocation(const WritableJitAllocation&) = delete;
   WritableJitAllocation& operator=(const WritableJitAllocation&) = delete;
-  V8_INLINE ~WritableJitAllocation();
-
-  static WritableJitAllocation ForInstructionStream(
-      Tagged<InstructionStream> istream);
+  ~WritableJitAllocation() {}
 
   // WritableJitAllocations are used during reloc iteration. But in some
   // cases, we relocate code off-heap, e.g. when growing AssemblerBuffers.
@@ -445,26 +487,12 @@ class WritableJitAllocation {
   size_t size() const { return allocation_.Size(); }
 
  private:
-  enum class JitAllocationSource {
-    kRegister,
-    kLookup,
-  };
-  V8_INLINE WritableJitAllocation(Address addr, size_t size,
-                                  ThreadIsolation::JitAllocationType type,
-                                  JitAllocationSource source,
-                                  bool enforce_write_api = false);
-  // Used for non-executable memory.
-  V8_INLINE WritableJitAllocation(Address addr, size_t size,
-                                  ThreadIsolation::JitAllocationType type,
-                                  bool enforce_write_api);
-
-  ThreadIsolation::JitPageReference& page_ref() { return page_ref_.value(); }
-
-  // In DEBUG mode, we only make RWX memory writable during the write operations
-  // themselves to ensure that all writes go through this object.
-  // This function returns a write scope that can be used for these writes.
-  V8_INLINE std::optional<RwxMemoryWriteScope> WriteScopeForApiEnforcement()
-      const;
+  WritableJitAllocation(Address addr,
+                        const ThreadIsolation::JitAllocation& allocation)
+      : address_(addr), allocation_(allocation) {}
+  WritableJitAllocation(Address addr, size_t size,
+                        ThreadIsolation::JitAllocationType type)
+      : address_(addr), allocation_(size, type) {}
 
   const Address address_;
   // TODO(sroettger): we can move the memory write scopes into the Write*
@@ -473,10 +501,7 @@ class WritableJitAllocation {
   // The scope and page reference are optional in case we're creating a
   // WritableJitAllocation for off-heap memory. See ForNonExecutableMemory
   // above.
-  std::optional<RwxMemoryWriteScope> write_scope_;
-  std::optional<ThreadIsolation::JitPageReference> page_ref_;
   const ThreadIsolation::JitAllocation allocation_;
-  bool enforce_write_api_ = false;
 
   friend class ThreadIsolation;
   friend class WritableJitPage;
@@ -527,12 +552,9 @@ extern template void WritableFreeSpace::ClearTagged<2 * kTaggedSize>(
 
 class WritableJitPage {
  public:
-  V8_INLINE WritableJitPage(Address addr, size_t size);
-
   WritableJitPage(const WritableJitPage&) = delete;
   WritableJitPage& operator=(const WritableJitPage&) = delete;
-  V8_INLINE ~WritableJitPage();
-  friend class ThreadIsolation;
+  ~WritableJitPage() {}
 
   V8_INLINE WritableJitAllocation LookupAllocationContaining(Address addr);
 
@@ -541,8 +563,12 @@ class WritableJitPage {
   bool Empty() const { return page_ref_.Empty(); }
 
  private:
-  RwxMemoryWriteScope write_scope_;
+  WritableJitPage(ThreadIsolation::JitPageReference&& page_ref)
+      : page_ref_(std::move(page_ref)) {}
+
   ThreadIsolation::JitPageReference page_ref_;
+
+  friend class ThreadIsolation;
 };
 
 #ifdef V8_ENABLE_WEBASSEMBLY
@@ -552,7 +578,7 @@ class V8_EXPORT_PRIVATE WritableJumpTablePair {
   WritableJitAllocation& jump_table() { return writable_jump_table_; }
   WritableJitAllocation& far_jump_table() { return writable_far_jump_table_; }
 
-  ~WritableJumpTablePair();
+  ~WritableJumpTablePair() {}
   WritableJumpTablePair(const WritableJumpTablePair&) = delete;
   WritableJumpTablePair& operator=(const WritableJumpTablePair&) = delete;
 
@@ -562,16 +588,28 @@ class V8_EXPORT_PRIVATE WritableJumpTablePair {
                                           size_t far_jump_table_size);
 
  private:
-  V8_INLINE WritableJumpTablePair(Address jump_table_address,
-                                  size_t jump_table_size,
-                                  Address far_jump_table_address,
-                                  size_t far_jump_table_size);
-
-  // This constructor is only used for testing.
-  struct ForTestingTag {};
   WritableJumpTablePair(Address jump_table_address, size_t jump_table_size,
                         Address far_jump_table_address,
-                        size_t far_jump_table_size, ForTestingTag);
+                        size_t far_jump_table_size)
+      : writable_jump_table_(
+            jump_table_address, jump_table_size,
+            ThreadIsolation::JitAllocationType::kWasmJumpTable),
+        writable_far_jump_table_(
+            far_jump_table_address, far_jump_table_size,
+            ThreadIsolation::JitAllocationType::kWasmFarJumpTable) {}
+
+  WritableJumpTablePair(
+      std::pair<ThreadIsolation::JitPageReference,
+                ThreadIsolation::JitPageReference>&& jump_table_pages,
+      Address jump_table_address, size_t jump_table_size,
+      Address far_jump_table_address, size_t far_jump_table_size)
+      : writable_jump_table_(
+            jump_table_address, jump_table_size,
+            ThreadIsolation::JitAllocationType::kWasmJumpTable),
+        writable_far_jump_table_(
+            far_jump_table_address, far_jump_table_size,
+            ThreadIsolation::JitAllocationType::kWasmFarJumpTable),
+        jump_table_pages_(std::move(jump_table_pages)) {}
 
   // The WritableJitAllocation objects need to come before the write scope since
   // we rely on the destructors to reset the write permissions in the right
@@ -579,7 +617,6 @@ class V8_EXPORT_PRIVATE WritableJumpTablePair {
   WritableJitAllocation writable_jump_table_;
   WritableJitAllocation writable_far_jump_table_;
 
-  RwxMemoryWriteScope write_scope_;
   std::optional<std::pair<ThreadIsolation::JitPageReference,
                           ThreadIsolation::JitPageReference>>
       jump_table_pages_;

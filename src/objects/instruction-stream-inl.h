@@ -41,39 +41,41 @@ Address InstructionStream::constant_pool() const { return kNullAddress; }
 Tagged<InstructionStream> InstructionStream::Initialize(
     Tagged<HeapObject> self, Tagged<Map> map, uint32_t body_size,
     int constant_pool_offset, Tagged<TrustedByteArray> reloc_info) {
-  {
-    WritableJitAllocation writable_allocation =
-        ThreadIsolation::RegisterInstructionStreamAllocation(
-            self.address(), InstructionStream::SizeFor(body_size));
-    CHECK_EQ(InstructionStream::SizeFor(body_size), writable_allocation.size());
+  ThreadIsolation::WithNewJitAllocation(
+      self.address(), InstructionStream::SizeFor(body_size),
+      ThreadIsolation::JitAllocationType::kInstructionStream,
+      [&](WritableJitAllocation& writable_allocation) {
+        CHECK_EQ(InstructionStream::SizeFor(body_size),
+                 writable_allocation.size());
 
-    writable_allocation.WriteHeaderSlot<Map, kMapOffset>(map, kRelaxedStore);
+        writable_allocation.WriteHeaderSlot<Map, kMapOffset>(map,
+                                                             kRelaxedStore);
 
-    writable_allocation.WriteHeaderSlot<uint32_t, kBodySizeOffset>(body_size);
+        writable_allocation.WriteHeaderSlot<uint32_t, kBodySizeOffset>(
+            body_size);
 
-    if constexpr (V8_EMBEDDED_CONSTANT_POOL_BOOL) {
-      writable_allocation.WriteHeaderSlot<int, kConstantPoolOffsetOffset>(
-          kHeaderSize + constant_pool_offset);
-    }
+        if constexpr (V8_EMBEDDED_CONSTANT_POOL_BOOL) {
+          writable_allocation.WriteHeaderSlot<int, kConstantPoolOffsetOffset>(
+              kHeaderSize + constant_pool_offset);
+        }
 
-    // During the Code initialization process, InstructionStream::code is
-    // briefly unset (the Code object has not been allocated yet). In this state
-    // it is only visible through heap iteration.
-    writable_allocation.WriteHeaderSlot<Smi, kCodeOffset>(Smi::zero(),
-                                                          kReleaseStore);
+        // During the Code initialization process, InstructionStream::code is
+        // briefly unset (the Code object has not been allocated yet). In this
+        // state it is only visible through heap iteration.
+        writable_allocation.WriteHeaderSlot<Smi, kCodeOffset>(Smi::zero(),
+                                                              kReleaseStore);
 
-    DCHECK(!HeapLayout::InYoungGeneration(reloc_info));
-    writable_allocation.WriteProtectedPointerHeaderSlot<TrustedByteArray,
-                                                        kRelocationInfoOffset>(
-        reloc_info, kRelaxedStore);
+        DCHECK(!HeapLayout::InYoungGeneration(reloc_info));
+        writable_allocation.WriteProtectedPointerHeaderSlot<
+            TrustedByteArray, kRelocationInfoOffset>(reloc_info, kRelaxedStore);
 
-    // Clear header padding
-    writable_allocation.ClearBytes(kUnalignedSize,
-                                   kHeaderSize - kUnalignedSize);
-    // Clear trailing padding.
-    writable_allocation.ClearBytes(kHeaderSize + body_size,
-                                   TrailingPaddingSizeFor(body_size));
-  }
+        // Clear header padding
+        writable_allocation.ClearBytes(kUnalignedSize,
+                                       kHeaderSize - kUnalignedSize);
+        // Clear trailing padding.
+        writable_allocation.ClearBytes(kHeaderSize + body_size,
+                                       TrailingPaddingSizeFor(body_size));
+      });
 
   Tagged<InstructionStream> istream = Cast<InstructionStream>(self);
 
@@ -129,30 +131,29 @@ void InstructionStream::Finalize(Tagged<Code> code,
   CopyBytes(reloc_info->begin(), desc.buffer + desc.reloc_offset,
             static_cast<size_t>(desc.reloc_size));
 
-  {
-    WritableJitAllocation writable_allocation =
-        ThreadIsolation::LookupJitAllocation(
-            address(), InstructionStream::SizeFor(body_size()),
-            ThreadIsolation::JitAllocationType::kInstructionStream, true);
+  ThreadIsolation::WithJitAllocation(
+      address(), InstructionStream::SizeFor(body_size()),
+      ThreadIsolation::JitAllocationType::kInstructionStream,
+      [&](WritableJitAllocation& writable_allocation) {
+        // Copy code and inline metadata.
+        static_assert(InstructionStream::kOnHeapBodyIsContiguous);
+        writable_allocation.CopyCode(kHeaderSize, desc.buffer,
+                                     static_cast<size_t>(desc.instr_size));
+        writable_allocation.CopyData(
+            kHeaderSize + desc.instr_size, desc.unwinding_info,
+            static_cast<size_t>(desc.unwinding_info_size));
+        DCHECK_EQ(desc.body_size(), desc.instr_size + desc.unwinding_info_size);
+        DCHECK_EQ(code->body_size(),
+                  code->instruction_size() + code->metadata_size());
 
-    // Copy code and inline metadata.
-    static_assert(InstructionStream::kOnHeapBodyIsContiguous);
-    writable_allocation.CopyCode(kHeaderSize, desc.buffer,
-                                 static_cast<size_t>(desc.instr_size));
-    writable_allocation.CopyData(kHeaderSize + desc.instr_size,
-                                 desc.unwinding_info,
-                                 static_cast<size_t>(desc.unwinding_info_size));
-    DCHECK_EQ(desc.body_size(), desc.instr_size + desc.unwinding_info_size);
-    DCHECK_EQ(code->body_size(),
-              code->instruction_size() + code->metadata_size());
+        promise.emplace(RelocateFromDesc(writable_allocation, heap, desc,
+                                         code->constant_pool(), no_gc));
 
-    promise.emplace(RelocateFromDesc(writable_allocation, heap, desc,
-                                     code->constant_pool(), no_gc));
-
-    // Publish the code pointer after the istream has been fully initialized.
-    writable_allocation.WriteProtectedPointerHeaderSlot<Code, kCodeOffset>(
-        code, kReleaseStore);
-  }
+        // Publish the code pointer after the istream has been fully
+        // initialized.
+        writable_allocation.WriteProtectedPointerHeaderSlot<Code, kCodeOffset>(
+            code, kReleaseStore);
+      });
 
   // Trigger the write barriers after we dropped the JIT write permissions.
   RelocateFromDescWriteBarriers(heap, desc, code->constant_pool(), *promise,

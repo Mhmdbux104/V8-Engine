@@ -2360,6 +2360,7 @@ class BackgroundCompileJob final : public JobTask {
         tier_(tier) {}
 
   void Run(JobDelegate* delegate) override {
+    ThreadIsolation::InitializeThread();
     auto engine_scope = engine_barrier_->TryLock();
     if (!engine_scope) return;
     ExecuteCompilationUnits(native_module_, async_counters_.get(), delegate,

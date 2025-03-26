@@ -37,6 +37,7 @@ class OptimizingCompileTaskExecutor::CompileTask : public v8::JobTask {
     OptimizingCompileTaskState& task_state =
         task_executor_->task_states_[delegate->GetTaskId()];
     bool should_yield = delegate->ShouldYield();
+    ThreadIsolation::InitializeThread();
 
     while (!should_yield) {
       // NextInput() sets the isolate for task_state to job->isolate() while

@@ -1536,21 +1536,22 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
       base->record_visitor_->Visit(dst->map(cage_base), dst, size);
     } else if (dest == CODE_SPACE) {
       DCHECK_CODEOBJECT_SIZE(size);
-      {
-        WritableJitAllocation writable_allocation =
-            ThreadIsolation::RegisterInstructionStreamAllocation(dst_addr,
-                                                                 size);
-        DCHECK_GT(size, InstructionStream::kHeaderSize);
-        writable_allocation.CopyData(0, reinterpret_cast<uint8_t*>(src_addr),
-                                     InstructionStream::kHeaderSize);
-        writable_allocation.CopyCode(
-            InstructionStream::kHeaderSize,
-            reinterpret_cast<uint8_t*>(src_addr +
-                                       InstructionStream::kHeaderSize),
-            size - InstructionStream::kHeaderSize);
-        Tagged<InstructionStream> istream = Cast<InstructionStream>(dst);
-        istream->Relocate(writable_allocation, dst_addr - src_addr);
-      }
+      ThreadIsolation::WithNewJitAllocation(
+          dst_addr, size,
+          ThreadIsolation::JitAllocationType::kInstructionStream,
+          [&](WritableJitAllocation& writable_allocation) {
+            DCHECK_GT(size, InstructionStream::kHeaderSize);
+            writable_allocation.CopyData(0,
+                                         reinterpret_cast<uint8_t*>(src_addr),
+                                         InstructionStream::kHeaderSize);
+            writable_allocation.CopyCode(
+                InstructionStream::kHeaderSize,
+                reinterpret_cast<uint8_t*>(src_addr +
+                                           InstructionStream::kHeaderSize),
+                size - InstructionStream::kHeaderSize);
+            Tagged<InstructionStream> istream = Cast<InstructionStream>(dst);
+            istream->Relocate(writable_allocation, dst_addr - src_addr);
+          });
       if (mode != MigrationMode::kFast) {
         base->ExecuteMigrationObservers(dest, src, dst, size);
       }
@@ -1567,11 +1568,13 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
     }
 
     if (dest == CODE_SPACE) {
-      WritableJitAllocation jit_allocation =
-          WritableJitAllocation::ForInstructionStream(
-              Cast<InstructionStream>(src));
-      jit_allocation.WriteHeaderSlot<MapWord, HeapObject::kMapOffset>(
-          MapWord::FromForwardingAddress(src, dst));
+      ThreadIsolation::WithJitAllocation(
+          src_addr, size,
+          ThreadIsolation::JitAllocationType::kInstructionStream,
+          [&](WritableJitAllocation& jit_allocation) {
+            jit_allocation.WriteHeaderSlot<MapWord, HeapObject::kMapOffset>(
+                MapWord::FromForwardingAddress(src, dst));
+          });
     } else {
       src->set_map_word_forwarded(dst, kRelaxedStore);
     }
@@ -4720,6 +4723,7 @@ class PageEvacuationJob : public v8::JobTask {
                   tracer_->CurrentEpoch(GCTracer::Scope::MC_EVACUATE)) {}
 
   void Run(JobDelegate* delegate) override {
+    ThreadIsolation::InitializeThread();
     // In case multi-cage pointer compression mode is enabled ensure that
     // current thread's cage base values are properly initialized.
     PtrComprCageAccessScope ptr_compr_cage_access_scope(
@@ -5092,6 +5096,7 @@ class PointersUpdatingJob : public v8::JobTask {
                   tracer_->CurrentEpoch(GCTracer::Scope::MC_EVACUATE)) {}
 
   void Run(JobDelegate* delegate) override {
+    ThreadIsolation::InitializeThread();
     // In case multi-cage pointer compression mode is enabled ensure that
     // current thread's cage base values are properly initialized.
     PtrComprCageAccessScope ptr_compr_cage_access_scope(
@@ -5278,22 +5283,25 @@ class RememberedSetUpdatingItem : public UpdatingItem {
 
     const PtrComprCageBase cage_base = heap_->isolate();
     if (chunk_->Chunk()->executable()) {
-      // When updating pointer in an InstructionStream (in particular, the
-      // pointer to relocation info), we need to use WriteProtectedSlots that
-      // ensure that the code page is unlocked.
-      WritableJitPage jit_page(chunk_->area_start(), chunk_->area_size());
-      RememberedSet<OLD_TO_OLD>::Iterate(
-          chunk_,
-          [&](MaybeObjectSlot slot) {
-            WritableJitAllocation jit_allocation =
-                jit_page.LookupAllocationContaining(slot.address());
-            UpdateSlot(cage_base, WriteProtectedSlot<ObjectSlot>(
-                                      jit_allocation, slot.address()));
-            // Always keep slot since all slots are dropped at once after
-            // iteration.
-            return KEEP_SLOT;
-          },
-          SlotSet::KEEP_EMPTY_BUCKETS);
+      ThreadIsolation::WithJitPage(
+          chunk_->area_start(), chunk_->area_size(),
+          [&](WritableJitPage& jit_page) {
+            // When updating pointer in an InstructionStream (in particular, the
+            // pointer to relocation info), we need to use WriteProtectedSlots
+            // that ensure that the code page is unlocked.
+            RememberedSet<OLD_TO_OLD>::Iterate(
+                chunk_,
+                [&](MaybeObjectSlot slot) {
+                  WritableJitAllocation jit_allocation =
+                      jit_page.LookupAllocationContaining(slot.address());
+                  UpdateSlot(cage_base, WriteProtectedSlot<ObjectSlot>(
+                                            jit_allocation, slot.address()));
+                  // Always keep slot since all slots are dropped at once after
+                  // iteration.
+                  return KEEP_SLOT;
+                },
+                SlotSet::KEEP_EMPTY_BUCKETS);
+          });
     } else {
       RememberedSet<OLD_TO_OLD>::Iterate(
           chunk_,
@@ -5373,23 +5381,26 @@ class RememberedSetUpdatingItem : public UpdatingItem {
     const PtrComprCageBase unused_cage_base(kNullAddress);
 
     if (chunk_->Chunk()->executable()) {
-      // When updating the InstructionStream -> Code pointer, we need to use
-      // WriteProtectedSlots that ensure that the code page is unlocked.
-      WritableJitPage jit_page(chunk_->area_start(), chunk_->area_size());
-
-      RememberedSet<TRUSTED_TO_TRUSTED>::Iterate(
-          chunk_,
-          [&](MaybeObjectSlot slot) {
-            WritableJitAllocation jit_allocation =
-                jit_page.LookupAllocationContaining(slot.address());
-            UpdateStrongSlot(unused_cage_base,
-                             WriteProtectedSlot<ProtectedPointerSlot>(
-                                 jit_allocation, slot.address()));
-            // Always keep slot since all slots are dropped at once after
-            // iteration.
-            return KEEP_SLOT;
-          },
-          SlotSet::FREE_EMPTY_BUCKETS);
+      ThreadIsolation::WithJitPage(
+          chunk_->area_start(), chunk_->area_size(),
+          [&](WritableJitPage& jit_page) {
+            // When updating the InstructionStream -> Code pointer, we need to
+            // use WriteProtectedSlots that ensure that the code page is
+            // unlocked.
+            RememberedSet<TRUSTED_TO_TRUSTED>::Iterate(
+                chunk_,
+                [&](MaybeObjectSlot slot) {
+                  WritableJitAllocation jit_allocation =
+                      jit_page.LookupAllocationContaining(slot.address());
+                  UpdateStrongSlot(unused_cage_base,
+                                   WriteProtectedSlot<ProtectedPointerSlot>(
+                                       jit_allocation, slot.address()));
+                  // Always keep slot since all slots are dropped at once after
+                  // iteration.
+                  return KEEP_SLOT;
+                },
+                SlotSet::FREE_EMPTY_BUCKETS);
+          });
     } else {
       RememberedSet<TRUSTED_TO_TRUSTED>::Iterate(
           chunk_,
@@ -5413,10 +5424,11 @@ class RememberedSetUpdatingItem : public UpdatingItem {
       return;
     }
 
-    WritableJitPage jit_page = ThreadIsolation::LookupWritableJitPage(
-        chunk_->area_start(), chunk_->area_size());
-    UpdateTypedOldToNewPointers(jit_page);
-    UpdateTypedOldToOldPointers(jit_page);
+    ThreadIsolation::WithJitPage(chunk_->area_start(), chunk_->area_size(),
+                                 [&](WritableJitPage& jit_page) {
+                                   UpdateTypedOldToNewPointers(jit_page);
+                                   UpdateTypedOldToOldPointers(jit_page);
+                                 });
   }
 
   void UpdateTypedOldToNewPointers(WritableJitPage& jit_page) {
@@ -5698,23 +5710,25 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
       continue;
     }
 
-    WritableJitPage jit_page = ThreadIsolation::LookupWritableJitPage(
-        page->area_start(), page->area_size());
-    const auto typed_slot_count = RememberedSet<OLD_TO_SHARED>::IterateTyped(
-        page, [this, &jit_page](SlotType slot_type, Address slot) {
-          // Using UpdateStrongSlot is OK here, because there are no weak
-          // typed slots.
-          PtrComprCageBase cage_base = heap_->isolate();
-          WritableJitAllocation jit_allocation =
-              jit_page.LookupAllocationContaining(slot);
-          return UpdateTypedSlotHelper::UpdateTypedSlot(
-              jit_allocation, heap_, slot_type, slot,
-              [cage_base](FullMaybeObjectSlot slot) {
-                return UpdateStrongOldToSharedSlot(cage_base, slot);
-              });
+    ThreadIsolation::WithJitPage(
+        page->area_start(), page->area_size(), [&](WritableJitPage& jit_page) {
+          const auto typed_slot_count =
+              RememberedSet<OLD_TO_SHARED>::IterateTyped(
+                  page, [this, &jit_page](SlotType slot_type, Address slot) {
+                    // Using UpdateStrongSlot is OK here, because there are no
+                    // weak typed slots.
+                    PtrComprCageBase cage_base = heap_->isolate();
+                    WritableJitAllocation jit_allocation =
+                        jit_page.LookupAllocationContaining(slot);
+                    return UpdateTypedSlotHelper::UpdateTypedSlot(
+                        jit_allocation, heap_, slot_type, slot,
+                        [cage_base](FullMaybeObjectSlot slot) {
+                          return UpdateStrongOldToSharedSlot(cage_base, slot);
+                        });
+                  });
+          if (typed_slot_count == 0 || chunk->InYoungGeneration())
+            page->ReleaseTypedSlotSet(OLD_TO_SHARED);
         });
-    if (typed_slot_count == 0 || chunk->InYoungGeneration())
-      page->ReleaseTypedSlotSet(OLD_TO_SHARED);
   }
 }
 
@@ -5950,11 +5964,13 @@ void MarkCompactCollector::ResetAndRelinkBlackAllocatedPage(
   DCHECK_EQ(page->live_bytes(), 0);
   DCHECK_GE(page->allocated_bytes(), 0);
   DCHECK(page->marking_bitmap()->IsClean());
-  std::optional<RwxMemoryWriteScope> scope;
   if (page->Chunk()->InCodeSpace()) {
-    scope.emplace("For writing flags.");
+    ThreadIsolation::WithMemoryChunk(page->Chunk(), [&](MemoryChunk* chunk) {
+      chunk->ClearFlagUnlocked(MemoryChunk::BLACK_ALLOCATED);
+    });
+  } else {
+    page->Chunk()->ClearFlagUnlocked(MemoryChunk::BLACK_ALLOCATED);
   }
-  page->Chunk()->ClearFlagUnlocked(MemoryChunk::BLACK_ALLOCATED);
   space->IncreaseAllocatedBytes(page->allocated_bytes(), page);
   space->RelinkFreeListCategories(page);
 }

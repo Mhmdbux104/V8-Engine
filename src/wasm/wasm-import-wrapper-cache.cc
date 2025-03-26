@@ -76,27 +76,27 @@ WasmCode* WasmImportWrapperCache::ModificationScope::AddWrapper(
   const int constant_pool_offset = desc.constant_pool_offset;
   const int code_comments_offset = desc.code_comments_offset;
   const int instr_size = desc.instr_size;
-  {
-    WritableJitAllocation jit_allocation =
-        ThreadIsolation::RegisterJitAllocation(
-            reinterpret_cast<Address>(code_space.begin()), code_space.size(),
-            ThreadIsolation::JitAllocationType::kWasmCode, true);
-    jit_allocation.CopyCode(0, desc.buffer, desc.instr_size);
+  ThreadIsolation::WithNewJitAllocation(
+      reinterpret_cast<Address>(code_space.begin()), code_space.size(),
+      ThreadIsolation::JitAllocationType::kWasmCode,
+      [&](WritableJitAllocation& jit_allocation) {
+        jit_allocation.CopyCode(0, desc.buffer, desc.instr_size);
 
-    intptr_t delta = code_space.begin() - desc.buffer;
-    Address code_start = reinterpret_cast<Address>(code_space.begin());
-    Address constant_pool_start = code_start + constant_pool_offset;
-    for (WritableRelocIterator it(jit_allocation, code_space, reloc_info,
-                                  constant_pool_start, RelocInfo::kApplyMask);
-         !it.done(); it.next()) {
-      // Wrappers should contain no direct calls to Wasm functions.
-      DCHECK(!RelocInfo::IsWasmCall(it.rinfo()->rmode()));
-      // Wrappers should not call builtins via a Wasm jump table.
-      DCHECK(!RelocInfo::IsWasmStubCall(it.rinfo()->rmode()));
-      it.rinfo()->apply(delta);
-    }
-  }
-  FlushInstructionCache(code_space.begin(), code_space.size());
+        intptr_t delta = code_space.begin() - desc.buffer;
+        Address code_start = reinterpret_cast<Address>(code_space.begin());
+        Address constant_pool_start = code_start + constant_pool_offset;
+        for (WritableRelocIterator it(jit_allocation, code_space, reloc_info,
+                                      constant_pool_start,
+                                      RelocInfo::kApplyMask);
+             !it.done(); it.next()) {
+          // Wrappers should contain no direct calls to Wasm functions.
+          DCHECK(!RelocInfo::IsWasmCall(it.rinfo()->rmode()));
+          // Wrappers should not call builtins via a Wasm jump table.
+          DCHECK(!RelocInfo::IsWasmStubCall(it.rinfo()->rmode()));
+          it.rinfo()->apply(delta);
+        }
+        FlushInstructionCache(code_space.begin(), code_space.size());
+      });
   const int frame_slot_count = result.frame_slot_count;
   const int ool_spill_count = result.ool_spill_count;
   constexpr bool frame_has_feedback_slot = false;

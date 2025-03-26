@@ -62,11 +62,13 @@ Tagged<FreeSpace> FreeListCategory::SearchForNodeInList(size_t minimum_size,
       }
       if (!prev_non_evac_node.is_null()) {
         if (MemoryChunk::FromHeapObject(prev_non_evac_node)->executable()) {
-          WritableJitPage jit_page(prev_non_evac_node->address(),
-                                   prev_non_evac_node->Size());
-          WritableFreeSpace free_space = jit_page.FreeRange(
-              prev_non_evac_node->address(), prev_non_evac_node->Size());
-          prev_non_evac_node->SetNext(free_space, cur_node->next());
+          ThreadIsolation::WithJitPage(
+              prev_non_evac_node->address(), prev_non_evac_node->Size(),
+              [&](WritableJitPage& jit_page) {
+                WritableFreeSpace free_space = jit_page.FreeRange(
+                    prev_non_evac_node->address(), prev_non_evac_node->Size());
+                prev_non_evac_node->SetNext(free_space, cur_node->next());
+              });
         } else {
           prev_non_evac_node->SetNext(
               WritableFreeSpace::ForNonExecutableMemory(

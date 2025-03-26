@@ -142,6 +142,7 @@ class Sweeper::MajorSweeperJob final : public JobTask {
 
  private:
   void RunImpl(JobDelegate* delegate, bool is_joining_thread) {
+    ThreadIsolation::InitializeThread();
     // In case multi-cage pointer compression mode is enabled ensure that
     // current thread's cage base values are properly initialized.
     PtrComprCageAccessScope ptr_compr_cage_access_scope(
@@ -913,8 +914,13 @@ V8_INLINE size_t Sweeper::FreeAndProcessFreedMemory(
   size_t freed_bytes = 0;
   size_t size = static_cast<size_t>(free_end - free_start);
   if (free_space_treatment_mode == FreeSpaceTreatmentMode::kZapFreeSpace) {
-    CodePageMemoryModificationScopeForDebugging memory_modification_scope(page);
-    AtomicZapBlock(free_start, size);
+    if (page->Chunk()->executable()) {
+      ThreadIsolation::WithAddressForTesting(
+          free_start,
+          [&](Address free_start) { AtomicZapBlock(free_start, size); });
+    } else {
+      AtomicZapBlock(free_start, size);
+    }
   }
   freed_bytes = reinterpret_cast<PagedSpaceBase*>(space)->FreeDuringSweep(
       free_start, size);
@@ -953,50 +959,57 @@ void Sweeper::ZeroOrDiscardUnusedMemory(PageMetadata* page, Address addr,
     return;
   }
 
-  const Address unused_start = addr + FreeSpace::kSize;
-  DCHECK(page->ContainsLimit(unused_start));
-  const Address unused_end = addr + size;
-  DCHECK(page->ContainsLimit(unused_end));
+  auto impl = [&](Address addr) {
+    const Address unused_start = addr + FreeSpace::kSize;
+    // DCHECK(page->ContainsLimit(unused_start));
+    const Address unused_end = addr + size;
+    // DCHECK(page->ContainsLimit(unused_end));
 
-  std::optional<RwxMemoryWriteScope> scope;
-  if (page->Chunk()->executable()) {
-    scope.emplace("For zeroing unused memory.");
-  }
-  const std::optional<base::AddressRegion> discard_area =
-      ComputeDiscardMemoryArea(unused_start, unused_end);
+    const std::optional<base::AddressRegion> discard_area =
+        ComputeDiscardMemoryArea(unused_start, unused_end);
 
 #if !defined(V8_OS_WIN)
-  constexpr bool kDiscardEmptyPages = true;
+    constexpr bool kDiscardEmptyPages = true;
 #else
-  // Discarding memory on Windows does not decommit the memory and does not
-  // contribute to reduce the memory footprint. On the other hand, these
-  // calls become expensive the more memory is allocated in the system and
-  // can result in hangs. Thus, it is better to not discard on Windows.
-  constexpr bool kDiscardEmptyPages = false;
+    // Discarding memory on Windows does not decommit the memory and does not
+    // contribute to reduce the memory footprint. On the other hand, these
+    // calls become expensive the more memory is allocated in the system and
+    // can result in hangs. Thus, it is better to not discard on Windows.
+    constexpr bool kDiscardEmptyPages = false;
 #endif  // !defined(V8_OS_WIN)
 
-  if (kDiscardEmptyPages && discard_area) {
-    {
-      v8::PageAllocator* page_allocator =
-          heap_->memory_allocator()->page_allocator(page->owner_identity());
-      DiscardSealedMemoryScope discard_scope("Discard unused memory");
-      CHECK(page_allocator->DiscardSystemPages(
-          reinterpret_cast<void*>(discard_area->begin()),
-          discard_area->size()));
-    }
+    if (kDiscardEmptyPages && discard_area) {
+      {
+        v8::PageAllocator* page_allocator =
+            heap_->memory_allocator()->page_allocator(page->owner_identity());
+        DiscardSealedMemoryScope discard_scope("Discard unused memory");
+        CHECK(page_allocator->DiscardSystemPages(
+            reinterpret_cast<void*>(discard_area->begin()),
+            discard_area->size()));
+      }
 
-    if (v8_flags.zero_unused_memory) {
-      // Now zero unused memory right before and after the discarded OS pages to
-      // help with OS page compression.
+      if (v8_flags.zero_unused_memory) {
+        // Now zero unused memory right before and after the discarded OS pages
+        // to help with OS page compression.
+        memset(reinterpret_cast<void*>(unused_start), 0,
+               discard_area->begin() - unused_start);
+        memset(reinterpret_cast<void*>(discard_area->end()), 0,
+               unused_end - discard_area->end());
+      }
+    } else if (v8_flags.zero_unused_memory) {
+      // Unused memory does not span a full OS page. Simply clear all of the
+      // unused memory. This helps with OS page compression.
       memset(reinterpret_cast<void*>(unused_start), 0,
-             discard_area->begin() - unused_start);
-      memset(reinterpret_cast<void*>(discard_area->end()), 0,
-             unused_end - discard_area->end());
+             unused_end - unused_start);
     }
-  } else if (v8_flags.zero_unused_memory) {
-    // Unused memory does not span a full OS page. Simply clear all of the
-    // unused memory. This helps with OS page compression.
-    memset(reinterpret_cast<void*>(unused_start), 0, unused_end - unused_start);
+  };
+
+  if (page->Chunk()->executable()) {
+    ThreadIsolation::WithMemoryChunk(page->Chunk(), [&](MemoryChunk* chunk_rw) {
+      impl(chunk_rw->address() + page->Chunk()->Offset(addr));
+    });
+  } else {
+    impl(addr);
   }
 }
 

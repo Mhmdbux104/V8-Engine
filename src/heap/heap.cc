@@ -3228,11 +3228,12 @@ void Heap::CreateFillerObjectAt(Address addr, int size,
                                 ClearFreedMemoryMode clear_memory_mode) {
   if (size == 0) return;
   if (MemoryChunk::FromAddress(addr)->executable()) {
-    WritableJitPage jit_page(addr, size);
-    WritableFreeSpace free_space = jit_page.FreeRange(addr, size);
-    CreateFillerObjectAtRaw(free_space, clear_memory_mode,
-                            ClearRecordedSlots::kNo,
-                            VerifyNoSlotsRecorded::kYes);
+    ThreadIsolation::WithJitPage(addr, size, [&](WritableJitPage& jit_page) {
+      WritableFreeSpace free_space = jit_page.FreeRange(addr, size);
+      CreateFillerObjectAtRaw(free_space, clear_memory_mode,
+                              ClearRecordedSlots::kNo,
+                              VerifyNoSlotsRecorded::kYes);
+    });
   } else {
     WritableFreeSpace free_space =
         WritableFreeSpace::ForNonExecutableMemory(addr, size);
@@ -3609,7 +3610,13 @@ void Heap::Unmark() {
   auto unmark_space = [](auto& space) {
     for (auto* page : space) {
       page->marking_bitmap()->template Clear<AccessMode::NON_ATOMIC>();
-      page->Chunk()->SetMajorGCInProgress();
+      if (page->Chunk()->executable()) {
+        ThreadIsolation::WithMemoryChunk(
+            page->Chunk(),
+            [&](MemoryChunk* chunk) { chunk->SetMajorGCInProgress(); });
+      } else {
+        page->Chunk()->SetMajorGCInProgress();
+      }
       page->SetLiveBytes(0);
     }
   };
@@ -3622,12 +3629,8 @@ void Heap::Unmark() {
     unmark_space(*shared_lo_space());
   }
 
-  {
-    RwxMemoryWriteScope scope("For writing flags.");
-    unmark_space(*code_space());
-    unmark_space(*code_lo_space());
-  }
-
+  unmark_space(*code_space());
+  unmark_space(*code_lo_space());
   unmark_space(*trusted_space());
   unmark_space(*trusted_lo_space());
 }

@@ -16,57 +16,62 @@ void JumpTableAssembler::GenerateLazyCompileTable(
     Address base, uint32_t num_slots, uint32_t num_imported_functions,
     Address wasm_compile_lazy_target) {
   uint32_t lazy_compile_table_size = num_slots * kLazyCompileTableSlotSize;
-  WritableJitAllocation jit_allocation = ThreadIsolation::LookupJitAllocation(
+  ThreadIsolation::WithJitAllocation(
       base, RoundUp<kCodeAlignment>(lazy_compile_table_size),
-      ThreadIsolation::JitAllocationType::kWasmLazyCompileTable);
-  // Assume enough space, so the Assembler does not try to grow the buffer.
-  JumpTableAssembler jtasm(jit_allocation, base);
-  for (uint32_t slot_index = 0; slot_index < num_slots; ++slot_index) {
-    DCHECK_EQ(slot_index * kLazyCompileTableSlotSize, jtasm.pc_offset());
-    jtasm.EmitLazyCompileJumpSlot(slot_index + num_imported_functions,
-                                  wasm_compile_lazy_target);
-  }
-  DCHECK_EQ(lazy_compile_table_size, jtasm.pc_offset());
-  FlushInstructionCache(base, lazy_compile_table_size);
+      ThreadIsolation::JitAllocationType::kWasmLazyCompileTable,
+      [&](WritableJitAllocation& jit_allocation) {
+        // Assume enough space, so the Assembler does not try to grow the
+        // buffer.
+        JumpTableAssembler jtasm(jit_allocation, base);
+        for (uint32_t slot_index = 0; slot_index < num_slots; ++slot_index) {
+          DCHECK_EQ(slot_index * kLazyCompileTableSlotSize, jtasm.pc_offset());
+          jtasm.EmitLazyCompileJumpSlot(slot_index + num_imported_functions,
+                                        wasm_compile_lazy_target);
+        }
+        DCHECK_EQ(lazy_compile_table_size, jtasm.pc_offset());
+        FlushInstructionCache(base, lazy_compile_table_size);
+      });
 }
 
 void JumpTableAssembler::InitializeJumpsToLazyCompileTable(
     Address base, uint32_t num_slots, Address lazy_compile_table_start) {
   uint32_t jump_table_size = SizeForNumberOfSlots(num_slots);
-  WritableJitAllocation jit_allocation = ThreadIsolation::LookupJitAllocation(
+  ThreadIsolation::WithJitAllocation(
       base, RoundUp<kCodeAlignment>(jump_table_size),
-      ThreadIsolation::JitAllocationType::kWasmJumpTable);
-  JumpTableAssembler jtasm(jit_allocation, base);
+      ThreadIsolation::JitAllocationType::kWasmJumpTable,
+      [&](WritableJitAllocation& jit_allocation) {
+        JumpTableAssembler jtasm(jit_allocation, base);
 
-  for (uint32_t slot_index = 0; slot_index < num_slots; ++slot_index) {
-    // Make sure we write at the correct offset.
-    int slot_offset =
-        static_cast<int>(JumpTableAssembler::JumpSlotIndexToOffset(slot_index));
+        for (uint32_t slot_index = 0; slot_index < num_slots; ++slot_index) {
+          // Make sure we write at the correct offset.
+          int slot_offset = static_cast<int>(
+              JumpTableAssembler::JumpSlotIndexToOffset(slot_index));
 
-    jtasm.SkipUntil(slot_offset);
+          jtasm.SkipUntil(slot_offset);
 
-    Address target =
-        lazy_compile_table_start +
-        JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
+          Address target =
+              lazy_compile_table_start +
+              JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
 
 #ifdef DEBUG
-    int offset_before_emit = jtasm.pc_offset();
+          int offset_before_emit = jtasm.pc_offset();
 #endif
-    // This function initializes the first jump table with jumps to the lazy
-    // compile table. Both get allocated in the constructor of the
-    // {NativeModule}, so they both should end up in the initial code space.
-    // Jumps within one code space can always be near jumps, so the following
-    // call to {EmitJumpSlot} should always succeed. If the call fails, then
-    // either the jump table allocation was changed incorrectly so that the lazy
-    // compile table was not within near-jump distance of the jump table
-    // anymore (e.g. the initial code space was too small to fit both tables),
-    // or the code space was allocated larger than the maximum near-jump
-    // distance.
-    CHECK(jtasm.EmitJumpSlot(target));
+          // This function initializes the first jump table with jumps to the
+          // lazy compile table. Both get allocated in the constructor of the
+          // {NativeModule}, so they both should end up in the initial code
+          // space. Jumps within one code space can always be near jumps, so the
+          // following call to {EmitJumpSlot} should always succeed. If the call
+          // fails, then either the jump table allocation was changed
+          // incorrectly so that the lazy compile table was not within near-jump
+          // distance of the jump table anymore (e.g. the initial code space was
+          // too small to fit both tables), or the code space was allocated
+          // larger than the maximum near-jump distance.
+          CHECK(jtasm.EmitJumpSlot(target));
 
-    DCHECK_EQ(kJumpTableSlotSize, jtasm.pc_offset() - offset_before_emit);
-  }
-  FlushInstructionCache(base, jump_table_size);
+          DCHECK_EQ(kJumpTableSlotSize, jtasm.pc_offset() - offset_before_emit);
+        }
+        FlushInstructionCache(base, jump_table_size);
+      });
 }
 
 template <typename T>

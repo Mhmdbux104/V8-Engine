@@ -1069,51 +1069,52 @@ WasmCode* NativeModule::AddCodeForTesting(DirectHandle<Code> code,
   base::RecursiveMutexGuard guard{&allocation_mutex_};
   base::Vector<uint8_t> dst_code_bytes =
       code_allocator_.AllocateForCode(this, instructions.size());
-  {
-    WritableJitAllocation jit_allocation =
-        ThreadIsolation::RegisterJitAllocation(
-            reinterpret_cast<Address>(dst_code_bytes.begin()),
-            dst_code_bytes.size(),
-            ThreadIsolation::JitAllocationType::kWasmCode, true);
-    jit_allocation.CopyCode(0, instructions.begin(), instructions.size());
+  ThreadIsolation::WithNewJitAllocation(
+      reinterpret_cast<Address>(dst_code_bytes.begin()), dst_code_bytes.size(),
+      ThreadIsolation::JitAllocationType::kWasmCode,
+      [&](WritableJitAllocation& jit_allocation) {
+        jit_allocation.CopyCode(0, instructions.begin(), instructions.size());
 
-    // Apply the relocation delta by iterating over the RelocInfo.
-    intptr_t delta = reinterpret_cast<Address>(dst_code_bytes.begin()) -
-                     code->instruction_start();
-    int mode_mask =
-        RelocInfo::kApplyMask | RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
-        RelocInfo::ModeMask(RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY);
-    auto jump_tables_ref =
-        FindJumpTablesForRegionLocked(base::AddressRegionOf(dst_code_bytes));
-    Address dst_code_addr = reinterpret_cast<Address>(dst_code_bytes.begin());
-    Address constant_pool_start = dst_code_addr + constant_pool_offset;
-    RelocIterator orig_it(*code, mode_mask);
-    for (WritableRelocIterator it(jit_allocation, dst_code_bytes,
-                                  reloc_info.as_vector(), constant_pool_start,
-                                  mode_mask);
-         !it.done(); it.next(), orig_it.next()) {
-      RelocInfo::Mode mode = it.rinfo()->rmode();
-      if (RelocInfo::IsWasmStubCall(mode)) {
-        uint32_t stub_call_tag = orig_it.rinfo()->wasm_call_tag();
-        DCHECK_LT(stub_call_tag,
-                  static_cast<uint32_t>(Builtin::kFirstBytecodeHandler));
-        Builtin builtin = static_cast<Builtin>(stub_call_tag);
-        Address entry = GetJumpTableEntryForBuiltin(builtin, jump_tables_ref);
-        it.rinfo()->set_wasm_stub_call_address(entry);
-      } else if (RelocInfo::IsWasmCodePointerTableEntry(mode)) {
-        uint32_t function_index =
-            it.rinfo()->wasm_code_pointer_table_entry().value();
-        WasmCodePointer target = GetCodePointerHandle(function_index);
-        it.rinfo()->set_wasm_code_pointer_table_entry(target,
-                                                      SKIP_ICACHE_FLUSH);
-      } else {
-        it.rinfo()->apply(delta);
-      }
-    }
-  }
+        // Apply the relocation delta by iterating over the RelocInfo.
+        intptr_t delta = reinterpret_cast<Address>(dst_code_bytes.begin()) -
+                         code->instruction_start();
+        int mode_mask =
+            RelocInfo::kApplyMask |
+            RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
+            RelocInfo::ModeMask(RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY);
+        auto jump_tables_ref = FindJumpTablesForRegionLocked(
+            base::AddressRegionOf(dst_code_bytes));
+        Address dst_code_addr =
+            reinterpret_cast<Address>(dst_code_bytes.begin());
+        Address constant_pool_start = dst_code_addr + constant_pool_offset;
+        RelocIterator orig_it(*code, mode_mask);
+        for (WritableRelocIterator it(jit_allocation, dst_code_bytes,
+                                      reloc_info.as_vector(),
+                                      constant_pool_start, mode_mask);
+             !it.done(); it.next(), orig_it.next()) {
+          RelocInfo::Mode mode = it.rinfo()->rmode();
+          if (RelocInfo::IsWasmStubCall(mode)) {
+            uint32_t stub_call_tag = orig_it.rinfo()->wasm_call_tag();
+            DCHECK_LT(stub_call_tag,
+                      static_cast<uint32_t>(Builtin::kFirstBytecodeHandler));
+            Builtin builtin = static_cast<Builtin>(stub_call_tag);
+            Address entry =
+                GetJumpTableEntryForBuiltin(builtin, jump_tables_ref);
+            it.rinfo()->set_wasm_stub_call_address(entry);
+          } else if (RelocInfo::IsWasmCodePointerTableEntry(mode)) {
+            uint32_t function_index =
+                it.rinfo()->wasm_code_pointer_table_entry().value();
+            WasmCodePointer target = GetCodePointerHandle(function_index);
+            it.rinfo()->set_wasm_code_pointer_table_entry(target,
+                                                          SKIP_ICACHE_FLUSH);
+          } else {
+            it.rinfo()->apply(delta);
+          }
+        }
 
-  // Flush the i-cache after relocation.
-  FlushInstructionCache(dst_code_bytes.begin(), dst_code_bytes.size());
+        // Flush the i-cache after relocation.
+        FlushInstructionCache(dst_code_bytes.begin(), dst_code_bytes.size());
+      });
 
   std::unique_ptr<WasmCode> new_code{
       new WasmCode{this,                     // native_module
@@ -1296,51 +1297,51 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
   const int code_comments_offset = desc.code_comments_offset;
   const int instr_size = desc.instr_size;
 
-  {
-    WritableJitAllocation jit_allocation = ThreadIsolation::LookupJitAllocation(
-        reinterpret_cast<Address>(dst_code_bytes.begin()),
-        dst_code_bytes.size(), ThreadIsolation::JitAllocationType::kWasmCode,
-        true);
-    jit_allocation.CopyCode(0, desc.buffer, desc.instr_size);
+  ThreadIsolation::WithJitAllocation(
+      reinterpret_cast<Address>(dst_code_bytes.begin()), dst_code_bytes.size(),
+      ThreadIsolation::JitAllocationType::kWasmCode,
+      [&](WritableJitAllocation& jit_allocation) {
+        jit_allocation.CopyCode(0, desc.buffer, desc.instr_size);
 
-    // Apply the relocation delta by iterating over the RelocInfo.
-    intptr_t delta = dst_code_bytes.begin() - desc.buffer;
-    int mode_mask =
-        RelocInfo::kApplyMask | RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
-        RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
-        RelocInfo::ModeMask(RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY);
-    Address code_start = reinterpret_cast<Address>(dst_code_bytes.begin());
-    Address constant_pool_start = code_start + constant_pool_offset;
+        // Apply the relocation delta by iterating over the RelocInfo.
+        intptr_t delta = dst_code_bytes.begin() - desc.buffer;
+        int mode_mask =
+            RelocInfo::kApplyMask | RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
+            RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
+            RelocInfo::ModeMask(RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY);
+        Address code_start = reinterpret_cast<Address>(dst_code_bytes.begin());
+        Address constant_pool_start = code_start + constant_pool_offset;
 
-    for (WritableRelocIterator it(jit_allocation, dst_code_bytes, reloc_info,
-                                  constant_pool_start, mode_mask);
-         !it.done(); it.next()) {
-      RelocInfo::Mode mode = it.rinfo()->rmode();
-      if (RelocInfo::IsWasmCall(mode)) {
-        uint32_t call_tag = it.rinfo()->wasm_call_tag();
-        Address target = GetNearCallTargetForFunction(call_tag, jump_tables);
-        it.rinfo()->set_wasm_call_address(target);
-      } else if (RelocInfo::IsWasmStubCall(mode)) {
-        uint32_t stub_call_tag = it.rinfo()->wasm_call_tag();
-        DCHECK_LT(stub_call_tag,
-                  static_cast<uint32_t>(Builtin::kFirstBytecodeHandler));
-        Builtin builtin = static_cast<Builtin>(stub_call_tag);
-        Address entry = GetJumpTableEntryForBuiltin(builtin, jump_tables);
-        it.rinfo()->set_wasm_stub_call_address(entry);
-      } else if (RelocInfo::IsWasmCodePointerTableEntry(mode)) {
-        uint32_t function_index =
-            it.rinfo()->wasm_code_pointer_table_entry().value();
-        WasmCodePointer target = GetCodePointerHandle(function_index);
-        it.rinfo()->set_wasm_code_pointer_table_entry(target,
-                                                      SKIP_ICACHE_FLUSH);
-      } else {
-        it.rinfo()->apply(delta);
-      }
-    }
-  }
-
-  // Flush the i-cache after relocation.
-  FlushInstructionCache(dst_code_bytes.begin(), dst_code_bytes.size());
+        for (WritableRelocIterator it(jit_allocation, dst_code_bytes,
+                                      reloc_info, constant_pool_start,
+                                      mode_mask);
+             !it.done(); it.next()) {
+          RelocInfo::Mode mode = it.rinfo()->rmode();
+          if (RelocInfo::IsWasmCall(mode)) {
+            uint32_t call_tag = it.rinfo()->wasm_call_tag();
+            Address target =
+                GetNearCallTargetForFunction(call_tag, jump_tables);
+            it.rinfo()->set_wasm_call_address(target);
+          } else if (RelocInfo::IsWasmStubCall(mode)) {
+            uint32_t stub_call_tag = it.rinfo()->wasm_call_tag();
+            DCHECK_LT(stub_call_tag,
+                      static_cast<uint32_t>(Builtin::kFirstBytecodeHandler));
+            Builtin builtin = static_cast<Builtin>(stub_call_tag);
+            Address entry = GetJumpTableEntryForBuiltin(builtin, jump_tables);
+            it.rinfo()->set_wasm_stub_call_address(entry);
+          } else if (RelocInfo::IsWasmCodePointerTableEntry(mode)) {
+            uint32_t function_index =
+                it.rinfo()->wasm_code_pointer_table_entry().value();
+            WasmCodePointer target = GetCodePointerHandle(function_index);
+            it.rinfo()->set_wasm_code_pointer_table_entry(target,
+                                                          SKIP_ICACHE_FLUSH);
+          } else {
+            it.rinfo()->apply(delta);
+          }
+        }
+        // Flush the i-cache after relocation.
+        FlushInstructionCache(dst_code_bytes.begin(), dst_code_bytes.size());
+      });
 
   // Liftoff code will not be relocated or serialized, thus do not store any
   // relocation information.
@@ -1696,13 +1697,11 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegionLocked(
       code_allocator_.AllocateForCodeInRegion(this, jump_table_size, region);
   DCHECK(!code_space.empty());
   UpdateCodeSize(jump_table_size, ExecutionTier::kNone, kNotForDebugging);
-  {
-    WritableJitAllocation jit_allocation =
-        ThreadIsolation::RegisterJitAllocation(
-            reinterpret_cast<Address>(code_space.begin()), code_space.size(),
-            ToAllocationType(type));
-    jit_allocation.ClearBytes(0, code_space.size());
-  }
+  ThreadIsolation::WithNewJitAllocation(
+      reinterpret_cast<Address>(code_space.begin()), code_space.size(),
+      ToAllocationType(type), [&](WritableJitAllocation& jit_allocation) {
+        jit_allocation.ClearBytes(0, code_space.size());
+      });
   std::unique_ptr<WasmCode> code{
       new WasmCode{this,                  // native_module
                    kAnonymousFuncIndex,   // index
@@ -1750,14 +1749,15 @@ void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target,
     // TODO(sroettger): need to unlock both jump tables together
     DCHECK_IMPLIES(code_space_data.jump_table, code_space_data.far_jump_table);
     if (!code_space_data.jump_table) continue;
-    WritableJumpTablePair writable_jump_tables =
-        ThreadIsolation::LookupJumpTableAllocations(
-            code_space_data.jump_table->instruction_start(),
-            code_space_data.jump_table->instructions_size_,
-            code_space_data.far_jump_table->instruction_start(),
-            code_space_data.far_jump_table->instructions_size_);
-    PatchJumpTableLocked(writable_jump_tables, code_space_data, slot_index,
-                         target);
+    ThreadIsolation::WithJumpTableAllocations(
+        code_space_data.jump_table->instruction_start(),
+        code_space_data.jump_table->instructions_size_,
+        code_space_data.far_jump_table->instruction_start(),
+        code_space_data.far_jump_table->instructions_size_,
+        [&](WritableJumpTablePair& writable_jump_tables) {
+          PatchJumpTableLocked(writable_jump_tables, code_space_data,
+                               slot_index, target);
+        });
   }
 }
 
@@ -1840,13 +1840,15 @@ void NativeModule::AddCodeSpaceLocked(base::AddressRegion region) {
       builtin_addresses[i] = embedded_data.InstructionStartOf(
           BuiltinLookup::BuiltinForJumptableIndex(i));
     }
-    WritableJitAllocation jit_allocation = ThreadIsolation::LookupJitAllocation(
+    ThreadIsolation::WithJitAllocation(
         far_jump_table->instruction_start(), far_jump_table->instructions_size_,
-        ThreadIsolation::JitAllocationType::kWasmFarJumpTable);
-
-    JumpTableAssembler::GenerateFarJumpTable(
-        jit_allocation, far_jump_table->instruction_start(), builtin_addresses,
-        BuiltinLookup::BuiltinCount(), num_function_slots);
+        ThreadIsolation::JitAllocationType::kWasmFarJumpTable,
+        [&](WritableJitAllocation& jit_allocation) {
+          JumpTableAssembler::GenerateFarJumpTable(
+              jit_allocation, far_jump_table->instruction_start(),
+              builtin_addresses, BuiltinLookup::BuiltinCount(),
+              num_function_slots);
+        });
   }
 
   if (is_first_code_space) {
@@ -1869,30 +1871,30 @@ void NativeModule::AddCodeSpaceLocked(base::AddressRegion region) {
     const CodeSpaceData& new_code_space_data = code_space_data_.back();
     // TODO(sroettger): need to create two write scopes? Or have a write scope
     // for multiple allocations.
-    WritableJumpTablePair writable_jump_tables =
-        ThreadIsolation::LookupJumpTableAllocations(
-            new_code_space_data.jump_table->instruction_start(),
-
-            new_code_space_data.jump_table->instructions_size_,
-            new_code_space_data.far_jump_table->instruction_start(),
-
-            new_code_space_data.far_jump_table->instructions_size_);
-    for (uint32_t slot_index = 0; slot_index < num_wasm_functions;
-         ++slot_index) {
-      if (code_table_[slot_index]) {
-        PatchJumpTableLocked(writable_jump_tables, new_code_space_data,
-                             slot_index,
-                             code_table_[slot_index]->instruction_start());
-      } else if (lazy_compile_table_) {
-        // Use the main jump table as the target so that we don't have to add a
-        // landing pad instruction to the lazy compile table entries.
-        Address main_jump_table_target =
-            main_jump_table_->instruction_start() +
-            JumpTableAssembler::JumpSlotIndexToOffset(slot_index);
-        PatchJumpTableLocked(writable_jump_tables, new_code_space_data,
-                             slot_index, main_jump_table_target);
-      }
-    }
+    ThreadIsolation::WithJumpTableAllocations(
+        new_code_space_data.jump_table->instruction_start(),
+        new_code_space_data.jump_table->instructions_size_,
+        new_code_space_data.far_jump_table->instruction_start(),
+        new_code_space_data.far_jump_table->instructions_size_,
+        [&](WritableJumpTablePair& writable_jump_tables) {
+          for (uint32_t slot_index = 0; slot_index < num_wasm_functions;
+               ++slot_index) {
+            if (code_table_[slot_index]) {
+              PatchJumpTableLocked(
+                  writable_jump_tables, new_code_space_data, slot_index,
+                  code_table_[slot_index]->instruction_start());
+            } else if (lazy_compile_table_) {
+              // Use the main jump table as the target so that we don't have to
+              // add a landing pad instruction to the lazy compile table
+              // entries.
+              Address main_jump_table_target =
+                  main_jump_table_->instruction_start() +
+                  JumpTableAssembler::JumpSlotIndexToOffset(slot_index);
+              PatchJumpTableLocked(writable_jump_tables, new_code_space_data,
+                                   slot_index, main_jump_table_target);
+            }
+          }
+        });
   }
 }
 

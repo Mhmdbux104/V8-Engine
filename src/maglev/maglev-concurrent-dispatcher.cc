@@ -276,6 +276,7 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
         isolate()->flush_denormals());
     LocalIsolate local_isolate(isolate(), ThreadKind::kBackground);
     DCHECK(local_isolate.heap()->IsParked());
+    ThreadIsolation::InitializeThread();
 
     std::unique_ptr<MaglevCompilationJob> job_to_destruct;
     while (!delegate->ShouldYield()) {

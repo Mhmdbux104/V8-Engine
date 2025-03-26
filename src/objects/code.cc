@@ -37,15 +37,18 @@ void Code::ClearEmbeddedObjects(Heap* heap) {
   Tagged<InstructionStream> istream = unchecked_instruction_stream();
   int mode_mask = RelocInfo::EmbeddedObjectModeMask();
   {
-    WritableJitAllocation jit_allocation = ThreadIsolation::LookupJitAllocation(
+    ThreadIsolation::WithJitAllocation(
         istream->address(), istream->Size(),
-        ThreadIsolation::JitAllocationType::kInstructionStream, true);
-    for (WritableRelocIterator it(jit_allocation, istream, constant_pool(),
-                                  mode_mask);
-         !it.done(); it.next()) {
-      DCHECK(RelocInfo::IsEmbeddedObjectMode(it.rinfo()->rmode()));
-      it.rinfo()->set_target_object(istream, undefined, SKIP_WRITE_BARRIER);
-    }
+        ThreadIsolation::JitAllocationType::kInstructionStream,
+        [&](WritableJitAllocation& jit_allocation) {
+          for (WritableRelocIterator it(jit_allocation, istream,
+                                        constant_pool(), mode_mask);
+               !it.done(); it.next()) {
+            DCHECK(RelocInfo::IsEmbeddedObjectMode(it.rinfo()->rmode()));
+            it.rinfo()->set_target_object(istream, undefined,
+                                          SKIP_WRITE_BARRIER);
+          }
+        });
   }
   set_embedded_objects_cleared(true);
 }

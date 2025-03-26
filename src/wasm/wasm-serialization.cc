@@ -963,84 +963,89 @@ DeserializationUnit NativeModuleDeserializer::ReadCode(int fn_index,
 
 void NativeModuleDeserializer::CopyAndRelocate(
     const DeserializationUnit& unit) {
-  WritableJitAllocation jit_allocation = ThreadIsolation::RegisterJitAllocation(
+  ThreadIsolation::WithNewJitAllocation(
       reinterpret_cast<Address>(unit.code->instructions().begin()),
       unit.code->instructions().size(),
-      ThreadIsolation::JitAllocationType::kWasmCode, false);
+      ThreadIsolation::JitAllocationType::kWasmCode,
+      [&](WritableJitAllocation& jit_allocation) {
+        jit_allocation.CopyCode(0, unit.src_code_buffer.begin(),
+                                unit.src_code_buffer.size());
 
-  jit_allocation.CopyCode(0, unit.src_code_buffer.begin(),
-                          unit.src_code_buffer.size());
+        // Relocate the code.
+        int kMask =
+            RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
+            RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
+            RelocInfo::ModeMask(RelocInfo::WASM_CANONICAL_SIG_ID) |
+            RelocInfo::ModeMask(RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY) |
+            RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
+            RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
+            RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED);
+        for (WritableRelocIterator iter(
+                 jit_allocation, unit.code->instructions(),
+                 unit.code->reloc_info(), unit.code->constant_pool(), kMask);
+             !iter.done(); iter.next()) {
+          RelocInfo::Mode mode = iter.rinfo()->rmode();
+          switch (mode) {
+            case RelocInfo::WASM_CALL: {
+              uint32_t tag = GetWasmCalleeTag(iter.rinfo());
+              Address target = native_module_->GetNearCallTargetForFunction(
+                  tag, unit.jump_tables);
+              iter.rinfo()->set_wasm_call_address(target);
+              break;
+            }
+            case RelocInfo::WASM_STUB_CALL: {
+              uint32_t tag = GetWasmCalleeTag(iter.rinfo());
+              Address target = native_module_->GetJumpTableEntryForBuiltin(
+                  static_cast<Builtin>(tag), unit.jump_tables);
+              iter.rinfo()->set_wasm_stub_call_address(target);
+              break;
+            }
+            case RelocInfo::WASM_CANONICAL_SIG_ID: {
+              // This is intentional: in serialized code, we patched embedded
+              // canonical signature IDs with their module-specific equivalents,
+              // so although the accessor is called "wasm_canonical_sig_id()",
+              // what we get back is actually a module-specific signature ID,
+              // which we now need to translate back to a canonical ID.
+              ModuleTypeIndex module_local_sig_id{
+                  iter.rinfo()->wasm_canonical_sig_id()};
+              CanonicalTypeIndex canonical_sig_id =
+                  native_module_->module()->canonical_sig_id(
+                      module_local_sig_id);
+              iter.rinfo()->set_wasm_canonical_sig_id(canonical_sig_id.index);
+            } break;
+            case RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY: {
+              Address function_index =
+                  iter.rinfo()->wasm_code_pointer_table_entry().value();
+              WasmCodePointer target = native_module_->GetCodePointerHandle(
+                  base::checked_cast<uint32_t>(function_index));
+              iter.rinfo()->set_wasm_code_pointer_table_entry(
+                  target, SKIP_ICACHE_FLUSH);
+            } break;
+            case RelocInfo::EXTERNAL_REFERENCE: {
+              uint32_t tag = GetWasmCalleeTag(iter.rinfo());
+              Address address =
+                  ExternalReferenceList::Get().address_from_tag(tag);
+              iter.rinfo()->set_target_external_reference(address,
+                                                          SKIP_ICACHE_FLUSH);
+              break;
+            }
+            case RelocInfo::INTERNAL_REFERENCE:
+            case RelocInfo::INTERNAL_REFERENCE_ENCODED: {
+              Address offset = iter.rinfo()->target_internal_reference();
+              Address target = unit.code->instruction_start() + offset;
+              Assembler::deserialization_set_target_internal_reference_at(
+                  iter.rinfo()->pc(), target, jit_allocation, mode);
+              break;
+            }
+            default:
+              UNREACHABLE();
+          }
+        }
 
-  // Relocate the code.
-  int kMask = RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
-              RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
-              RelocInfo::ModeMask(RelocInfo::WASM_CANONICAL_SIG_ID) |
-              RelocInfo::ModeMask(RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY) |
-              RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
-              RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
-              RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED);
-  for (WritableRelocIterator iter(jit_allocation, unit.code->instructions(),
-                                  unit.code->reloc_info(),
-                                  unit.code->constant_pool(), kMask);
-       !iter.done(); iter.next()) {
-    RelocInfo::Mode mode = iter.rinfo()->rmode();
-    switch (mode) {
-      case RelocInfo::WASM_CALL: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
-        Address target =
-            native_module_->GetNearCallTargetForFunction(tag, unit.jump_tables);
-        iter.rinfo()->set_wasm_call_address(target);
-        break;
-      }
-      case RelocInfo::WASM_STUB_CALL: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
-        Address target = native_module_->GetJumpTableEntryForBuiltin(
-            static_cast<Builtin>(tag), unit.jump_tables);
-        iter.rinfo()->set_wasm_stub_call_address(target);
-        break;
-      }
-      case RelocInfo::WASM_CANONICAL_SIG_ID: {
-        // This is intentional: in serialized code, we patched embedded
-        // canonical signature IDs with their module-specific equivalents,
-        // so although the accessor is called "wasm_canonical_sig_id()", what
-        // we get back is actually a module-specific signature ID, which we
-        // now need to translate back to a canonical ID.
-        ModuleTypeIndex module_local_sig_id{
-            iter.rinfo()->wasm_canonical_sig_id()};
-        CanonicalTypeIndex canonical_sig_id =
-            native_module_->module()->canonical_sig_id(module_local_sig_id);
-        iter.rinfo()->set_wasm_canonical_sig_id(canonical_sig_id.index);
-      } break;
-      case RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY: {
-        Address function_index =
-            iter.rinfo()->wasm_code_pointer_table_entry().value();
-        WasmCodePointer target = native_module_->GetCodePointerHandle(
-            base::checked_cast<uint32_t>(function_index));
-        iter.rinfo()->set_wasm_code_pointer_table_entry(target,
-                                                        SKIP_ICACHE_FLUSH);
-      } break;
-      case RelocInfo::EXTERNAL_REFERENCE: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
-        Address address = ExternalReferenceList::Get().address_from_tag(tag);
-        iter.rinfo()->set_target_external_reference(address, SKIP_ICACHE_FLUSH);
-        break;
-      }
-      case RelocInfo::INTERNAL_REFERENCE:
-      case RelocInfo::INTERNAL_REFERENCE_ENCODED: {
-        Address offset = iter.rinfo()->target_internal_reference();
-        Address target = unit.code->instruction_start() + offset;
-        Assembler::deserialization_set_target_internal_reference_at(
-            iter.rinfo()->pc(), target, jit_allocation, mode);
-        break;
-      }
-      default:
-        UNREACHABLE();
-    }
-  }
-
-  // Finally, flush the icache for that code.
-  FlushInstructionCache(unit.code->instructions().begin(),
-                        unit.code->instructions().size());
+        // Finally, flush the icache for that code.
+        FlushInstructionCache(unit.code->instructions().begin(),
+                              unit.code->instructions().size());
+      });
 }
 
 void NativeModuleDeserializer::ReadTieringBudget(Reader* reader) {

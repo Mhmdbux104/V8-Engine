@@ -224,15 +224,13 @@ template <typename Space>
 void SetGenerationPageFlags(Space* space, MarkingMode marking_mode) {
   if constexpr (std::is_same_v<Space, OldSpace> ||
                 std::is_same_v<Space, SharedSpace> ||
-                std::is_same_v<Space, TrustedSpace> ||
-                std::is_same_v<Space, CodeSpace>) {
+                std::is_same_v<Space, TrustedSpace>) {
     for (auto* p : *space) {
       p->SetOldGenerationPageFlags(marking_mode);
     }
   } else if constexpr (std::is_same_v<Space, OldLargeObjectSpace> ||
                        std::is_same_v<Space, SharedLargeObjectSpace> ||
-                       std::is_same_v<Space, TrustedLargeObjectSpace> ||
-                       std::is_same_v<Space, CodeLargeObjectSpace>) {
+                       std::is_same_v<Space, TrustedLargeObjectSpace>) {
     for (auto* p : *space) {
       DCHECK(p->Chunk()->IsLargePage());
       p->SetOldGenerationPageFlags(marking_mode);
@@ -241,11 +239,24 @@ void SetGenerationPageFlags(Space* space, MarkingMode marking_mode) {
     for (auto* p : *space) {
       p->SetYoungGenerationPageFlags(marking_mode);
     }
-  } else {
-    static_assert(std::is_same_v<Space, NewLargeObjectSpace>);
+  } else if constexpr (std::is_same_v<Space, NewLargeObjectSpace>) {
     for (auto* p : *space) {
       DCHECK(p->Chunk()->IsLargePage());
       p->SetYoungGenerationPageFlags(marking_mode);
+    }
+  } else if constexpr (std::is_same_v<Space, CodeSpace>) {
+    for (auto* p : *space) {
+      ThreadIsolation::WithMemoryChunk(p->Chunk(), [&](MemoryChunk* chunk) {
+        chunk->SetOldGenerationPageFlags(marking_mode, space->identity());
+      });
+    }
+  } else {
+    static_assert(std::is_same_v<Space, CodeLargeObjectSpace>);
+    for (auto* p : *space) {
+      DCHECK(p->Chunk()->IsLargePage());
+      ThreadIsolation::WithMemoryChunk(p->Chunk(), [&](MemoryChunk* chunk) {
+        chunk->SetOldGenerationPageFlags(marking_mode, space->identity());
+      });
     }
   }
 }
@@ -268,11 +279,8 @@ void ActivateSpaces(Heap* heap, MarkingMode marking_mode) {
     ActivateSpace(heap->new_space(), marking_mode);
   }
   ActivateSpace(heap->new_lo_space(), marking_mode);
-  {
-    RwxMemoryWriteScope scope("For writing flags.");
-    ActivateSpace(heap->code_space(), marking_mode);
-    ActivateSpace(heap->code_lo_space(), marking_mode);
-  }
+  ActivateSpace(heap->code_space(), marking_mode);
+  ActivateSpace(heap->code_lo_space(), marking_mode);
 
   if (marking_mode == MarkingMode::kMajorMarking) {
     if (heap->shared_space()) {
@@ -295,11 +303,8 @@ void DeactivateSpaces(Heap* heap, MarkingMode marking_mode) {
     DeactivateSpace(heap->new_space());
   }
   DeactivateSpace(heap->new_lo_space());
-  {
-    RwxMemoryWriteScope scope("For writing flags.");
-    DeactivateSpace(heap->code_space());
-    DeactivateSpace(heap->code_lo_space());
-  }
+  DeactivateSpace(heap->code_space());
+  DeactivateSpace(heap->code_lo_space());
 
   if (marking_mode == MarkingMode::kMajorMarking) {
     if (heap->shared_space()) {

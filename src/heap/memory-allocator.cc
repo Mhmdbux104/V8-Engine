@@ -236,10 +236,9 @@ MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
 
   if (heap::ShouldZapGarbage()) {
     if (executable == EXECUTABLE) {
-      CodePageMemoryModificationScopeForDebugging memory_write_scope(
-          isolate_->heap(), &reservation,
-          base::AddressRegion(base, chunk_size));
-      heap::ZapBlock(base, chunk_size, kZapValue);
+      ThreadIsolation::WithAddressForTesting(base, [&](Address base) {
+        heap::ZapBlock(base, chunk_size, kZapValue);
+      });
     } else {
       DCHECK_EQ(executable, NOT_EXECUTABLE);
       // Zap both page header and object area at once. No guard page in-between.

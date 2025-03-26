@@ -335,40 +335,44 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
        ++builtin) {
     Tagged<Code> code = builtins->code(builtin);
     Tagged<InstructionStream> istream = code->instruction_stream();
-    WritableJitAllocation jit_allocation = ThreadIsolation::LookupJitAllocation(
+    ThreadIsolation::WithJitAllocation(
         istream.address(), istream->Size(),
-        ThreadIsolation::JitAllocationType::kInstructionStream, true);
-    bool flush_icache = false;
-    for (WritableRelocIterator it(jit_allocation, istream,
-                                  code->constant_pool(), kRelocMask);
-         !it.done(); it.next()) {
-      WritableRelocInfo* rinfo = it.rinfo();
-      if (RelocInfo::IsCodeTargetMode(rinfo->rmode())) {
-        Tagged<Code> target_code =
-            Code::FromTargetAddress(rinfo->target_address());
-        DCHECK_IMPLIES(
-            RelocInfo::IsRelativeCodeTarget(rinfo->rmode()),
-            Builtins::IsIsolateIndependent(target_code->builtin_id()));
-        if (!target_code->is_builtin()) continue;
-        Tagged<Code> new_target = builtins->code(target_code->builtin_id());
-        rinfo->set_target_address(istream, new_target->instruction_start(),
-                                  UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
-      } else {
-        DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
-        Tagged<Object> object = rinfo->target_object(cage_base);
-        if (!IsCode(object, cage_base)) continue;
-        Tagged<Code> target = Cast<Code>(object);
-        if (!target->is_builtin()) continue;
-        Tagged<Code> new_target = builtins->code(target->builtin_id());
-        rinfo->set_target_object(istream, new_target, UPDATE_WRITE_BARRIER,
-                                 SKIP_ICACHE_FLUSH);
-      }
-      flush_icache = true;
-    }
-    if (flush_icache) {
-      FlushInstructionCache(code->instruction_start(),
-                            code->instruction_size());
-    }
+        ThreadIsolation::JitAllocationType::kInstructionStream,
+        [&](WritableJitAllocation& jit_allocation) {
+          bool flush_icache = false;
+          for (WritableRelocIterator it(jit_allocation, istream,
+                                        code->constant_pool(), kRelocMask);
+               !it.done(); it.next()) {
+            WritableRelocInfo* rinfo = it.rinfo();
+            if (RelocInfo::IsCodeTargetMode(rinfo->rmode())) {
+              Tagged<Code> target_code =
+                  Code::FromTargetAddress(rinfo->target_address());
+              DCHECK_IMPLIES(
+                  RelocInfo::IsRelativeCodeTarget(rinfo->rmode()),
+                  Builtins::IsIsolateIndependent(target_code->builtin_id()));
+              if (!target_code->is_builtin()) continue;
+              Tagged<Code> new_target =
+                  builtins->code(target_code->builtin_id());
+              rinfo->set_target_address(
+                  istream, new_target->instruction_start(),
+                  UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
+            } else {
+              DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
+              Tagged<Object> object = rinfo->target_object(cage_base);
+              if (!IsCode(object, cage_base)) continue;
+              Tagged<Code> target = Cast<Code>(object);
+              if (!target->is_builtin()) continue;
+              Tagged<Code> new_target = builtins->code(target->builtin_id());
+              rinfo->set_target_object(istream, new_target,
+                                       UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
+            }
+            flush_icache = true;
+          }
+          if (flush_icache) {
+            FlushInstructionCache(code->instruction_start(),
+                                  code->instruction_size());
+          }
+        });
   }
 }
 

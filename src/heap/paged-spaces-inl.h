@@ -87,11 +87,14 @@ size_t PagedSpaceBase::FreeInternal(Address start, size_t size_in_bytes) {
   if (size_in_bytes == 0) return 0;
   size_t wasted;
   if (executable_) {
-    WritableJitPage jit_page(start, size_in_bytes);
-    WritableFreeSpace free_space = jit_page.FreeRange(start, size_in_bytes);
-    heap()->CreateFillerObjectAtBackground(free_space);
-    wasted = free_list_->Free(
-        free_space, during_sweep ? kDoNotLinkCategory : kLinkCategory);
+    ThreadIsolation::WithJitPage(
+        start, size_in_bytes, [&](WritableJitPage& jit_page) {
+          WritableFreeSpace free_space =
+              jit_page.FreeRange(start, size_in_bytes);
+          heap()->CreateFillerObjectAtBackground(free_space);
+          wasted = free_list_->Free(
+              free_space, during_sweep ? kDoNotLinkCategory : kLinkCategory);
+        });
   } else {
     WritableFreeSpace free_space =
         WritableFreeSpace::ForNonExecutableMemory(start, size_in_bytes);
