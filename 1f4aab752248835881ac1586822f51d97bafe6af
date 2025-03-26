@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2b7c8d_54afd0a1",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-26T13:44:40Z",
+      "side": 1,
+      "message": "Right. It\u0027s documented as:\n```\nReturns an iterator over the lines in the new version of file.\n\nThe new version is the file in the user\u0027s workspace, i.e. the \u0027right hand\nside\u0027.\n```",
+      "parentUuid": "bb3a4581_53420bec",
+      "range": {
+        "startLine": 383,
+        "startChar": 8,
+        "endLine": 383,
+        "endChar": 32
+      },
+      "revId": "1f4aab752248835881ac1586822f51d97bafe6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c5f2030_ea5553bb",
@@ -225,6 +249,54 @@
           ]
         }
       ],
+      "revId": "1f4aab752248835881ac1586822f51d97bafe6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa609bf_c6adf815",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-26T13:44:40Z",
+      "side": 1,
+      "message": "Fix applied, undid changes to unrelated files, and formatted via `git cl format`.",
+      "parentUuid": "0c5f2030_ea5553bb",
+      "range": {
+        "startLine": 387,
+        "startChar": 23,
+        "endLine": 387,
+        "endChar": 63
+      },
+      "revId": "1f4aab752248835881ac1586822f51d97bafe6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277a4bc5_cafe465e",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-26T13:44:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "0c5f2030_ea5553bb",
+      "range": {
+        "startLine": 387,
+        "startChar": 23,
+        "endLine": 387,
+        "endChar": 63
+      },
       "revId": "1f4aab752248835881ac1586822f51d97bafe6af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
