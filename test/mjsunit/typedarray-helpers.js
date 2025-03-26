@@ -48,6 +48,13 @@ const intCtors = [
   MyBigInt64Array,
 ];
 
+function CtorsShard(whichShard, totalShards) {
+  let length = Math.round(ctors.length / totalShards);
+  let end = Math.min(whichShard * length, ctors.length);
+  let start = end - length;
+  return ctors.slice(start, end);
+}
+
 // Each element of the following array is [getter, setter, size, isBigInt].
 const dataViewAccessorsAndSizes = [[DataView.prototype.getUint8,
                                     DataView.prototype.setUint8, 1, false],
@@ -76,6 +83,16 @@ function CreateResizableArrayBuffer(byteLength, maxByteLength) {
 
 function CreateGrowableSharedArrayBuffer(byteLength, maxByteLength) {
   return new SharedArrayBuffer(byteLength, {maxByteLength: maxByteLength});
+}
+
+function CreateResizableArrayBufferViaWasm(initial, maximum) {
+  let mem = new WebAssembly.Memory({initial, maximum});
+  return mem.toResizableBuffer();
+}
+
+function CreateGrowableSharedArrayBufferViaWasm(initial, maximum) {
+  let mem = new WebAssembly.Memory({initial, maximum, shared: true});
+  return mem.toResizableBuffer();
 }
 
 function IsBigIntTypedArray(ta) {
