@@ -101,11 +101,6 @@ Address SkipFillers(PtrComprCageBase cage_base, Tagged<HeapObject> filler,
 #endif  // DEBUG
 
 size_t PageMetadata::ShrinkToHighWaterMark() {
-  // Shrinking only makes sense outside of the CodeRange, where we don't care
-  // about address space fragmentation.
-  VirtualMemory* reservation = reserved_memory();
-  if (!reservation->IsReserved()) return 0;
-
   // Shrink pages to high water mark. The water mark points either to a filler
   // or the area_end.
   Tagged<HeapObject> filler = HeapObject::FromAddress(HighWaterMark());
@@ -123,29 +118,8 @@ size_t PageMetadata::ShrinkToHighWaterMark() {
   DCHECK_NULL(slot_set<OLD_TO_NEW_BACKGROUND>());
   DCHECK_NULL(slot_set<OLD_TO_OLD>());
 
-  Chunk()->SetFlagNonExecutable(MemoryChunk::SHRINK_TO_HIGH_WATER_MARK);
-
-  size_t unused = RoundDown(static_cast<size_t>(area_end() - filler.address()),
-                            MemoryAllocator::GetCommitPageSize());
-  if (unused > 0) {
-    DCHECK_EQ(0u, unused % MemoryAllocator::GetCommitPageSize());
-    if (v8_flags.trace_gc_verbose) {
-      PrintIsolate(heap()->isolate(), "Shrinking page %p: end %p -> %p\n",
-                   reinterpret_cast<void*>(this),
-                   reinterpret_cast<void*>(area_end()),
-                   reinterpret_cast<void*>(area_end() - unused));
-    }
-    heap()->CreateFillerObjectAt(
-        filler.address(),
-        static_cast<int>(area_end() - filler.address() - unused));
-    heap()->memory_allocator()->PartialFreeMemory(
-        this, ChunkAddress() + size() - unused, unused, area_end() - unused);
-    if (filler.address() != area_end()) {
-      CHECK(IsFreeSpaceOrFiller(filler, cage_base));
-      CHECK_EQ(filler.address() + filler->Size(cage_base), area_end());
-    }
-  }
-  return unused;
+  return RoundDown(static_cast<size_t>(area_end() - filler.address()),
+                   MemoryAllocator::GetCommitPageSize());
 }
 
 void PageMetadata::CreateBlackArea(Address start, Address end) {
