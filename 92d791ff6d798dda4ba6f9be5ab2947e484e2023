@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52697f97_1b4a9757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-26T14:26:08Z",
+      "side": 1,
+      "message": "I somehow forgot about this case in the presubmit check, and Jakob promptly stumbled over it...",
+      "revId": "92d791ff6d798dda4ba6f9be5ab2947e484e2023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73a20c97_ef56a25c",
