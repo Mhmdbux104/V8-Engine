@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "532bd173_3a8ea517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-26T00:06:33Z",
+      "side": 1,
+      "message": "Shu, the gc problem has been resolved. Please take a look. Thanks!",
+      "revId": "38e589443c37c74825e9bb71c0fe39cfba953a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
