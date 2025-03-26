@@ -5869,9 +5869,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildStoreField(
       if (access_info.field_representation().IsDouble()) {
         std::optional<Float64> constant =
             TryFoldLoadConstantDoubleField(constant_value, access_info);
-        if (constant.has_value()) {
-          if (!constant->is_nan()) {
-            AddNewNode<CheckValueEqualsFloat64>(
+        if (!constant->is_nan()) {
+          if (constant.has_value()) {
+            AddNewNode<CheckFloat64SameValue>(
                 {GetAccumulator()}, constant.value(),
                 DeoptimizeReason::kStoreToConstant);
             return ReduceResult::Done();
@@ -10883,11 +10883,7 @@ ReduceResult MaglevGraphBuilder::BuildCheckNumericalValue(
     if (!NodeTypeIs(NodeType::kNumber, GetType(node))) {
       return EmitUnconditionalDeopt(reason);
     }
-    if (ref_value.is_nan()) {
-      AddNewNode<CheckFloat64IsNan>({node}, reason);
-    } else {
-      AddNewNode<CheckValueEqualsFloat64>({node}, ref_value, reason);
-    }
+    AddNewNode<CheckFloat64SameValue>({node}, ref_value, reason);
   }
 
   SetKnownValue(node, ref, NodeType::kNumber);
