@@ -39,6 +39,30 @@
       },
       "revId": "68937d3192e93410223f7a0be65c476df80368d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de8c8c5_7c965b26",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-26T09:28:48Z",
+      "side": 1,
+      "message": "Yes, it is the right isolate. You can see it also here that a few lines below we get to the shared space isolate. Also in the caller (HeapAllocator::CollectGarbage) we use the same isolate as for local GCs. And then I also checked in the debugger that this is actually the case.\n\nYes, a worker during isolate deserialization wants to allocate in the shared space and fails. I believe it\u0027s a Clusterfuzz issue because we just trigger a CHECK instead of the proper OOM failure.\n\nThe regular deserialization_complete() check in the GC entry point wouldn\u0027t catch this because it does this for the current isolate only (\u003dthe shared space isolate). Note that worker isolates don\u0027t perform the shared GC itself but request the GC from the main isolate and therefore go down a different code path. We also have CHECKs that worker isolates are all properly deserialized as part of the shared GC but those are CHECKs again and not OOM errors.\n\nSupporting shared GCs during worker deserialization might work but the devil is likely in the details and we would need to do more stuff to actually make this work (e.g. ensure that there are no objects in new space, threads are in the right state, etc.). I don\u0027t think this is worth it right now.",
+      "parentUuid": "a46ba42a_8132e6e3",
+      "range": {
+        "startLine": 2375,
+        "startChar": 19,
+        "endLine": 2375,
+        "endChar": 44
+      },
+      "revId": "68937d3192e93410223f7a0be65c476df80368d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
