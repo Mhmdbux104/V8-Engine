@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a4dfa9_8c6c6ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-26T15:01:41Z",
+      "side": 1,
+      "message": "Oopss.. I lost all +1s when I renamed the node. PTAL again!",
+      "revId": "4aedcda7920cf2f364ed7c07d14df8d4aeb92155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
