@@ -9,7 +9,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_Add) {
+RUNTIME_FUNCTION(Add) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Handle<Object> lhs = args.at(0);
@@ -17,8 +17,7 @@ RUNTIME_FUNCTION(Runtime_Add) {
   RETURN_RESULT_OR_FAILURE(isolate, Object::Add(isolate, lhs, rhs));
 }
 
-
-RUNTIME_FUNCTION(Runtime_Equal) {
+RUNTIME_FUNCTION(Equal) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> x = args.at(0);
@@ -28,7 +27,7 @@ RUNTIME_FUNCTION(Runtime_Equal) {
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_NotEqual) {
+RUNTIME_FUNCTION(NotEqual) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> x = args.at(0);
@@ -38,7 +37,7 @@ RUNTIME_FUNCTION(Runtime_NotEqual) {
   return isolate->heap()->ToBoolean(!result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_StrictEqual) {
+RUNTIME_FUNCTION(StrictEqual) {
   SealHandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Tagged<Object> x = args[0];
@@ -46,7 +45,7 @@ RUNTIME_FUNCTION(Runtime_StrictEqual) {
   return isolate->heap()->ToBoolean(Object::StrictEquals(x, y));
 }
 
-RUNTIME_FUNCTION(Runtime_StrictNotEqual) {
+RUNTIME_FUNCTION(StrictNotEqual) {
   SealHandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Tagged<Object> x = args[0];
@@ -54,7 +53,7 @@ RUNTIME_FUNCTION(Runtime_StrictNotEqual) {
   return isolate->heap()->ToBoolean(!Object::StrictEquals(x, y));
 }
 
-RUNTIME_FUNCTION(Runtime_ReferenceEqual) {
+RUNTIME_FUNCTION(ReferenceEqual) {
   SealHandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Tagged<Object> x = args[0];
@@ -62,7 +61,7 @@ RUNTIME_FUNCTION(Runtime_ReferenceEqual) {
   return isolate->heap()->ToBoolean(x == y);
 }
 
-RUNTIME_FUNCTION(Runtime_LessThan) {
+RUNTIME_FUNCTION(LessThan) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> x = args.at(0);
@@ -72,7 +71,7 @@ RUNTIME_FUNCTION(Runtime_LessThan) {
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_GreaterThan) {
+RUNTIME_FUNCTION(GreaterThan) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> x = args.at(0);
@@ -82,7 +81,7 @@ RUNTIME_FUNCTION(Runtime_GreaterThan) {
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_LessThanOrEqual) {
+RUNTIME_FUNCTION(LessThanOrEqual) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> x = args.at(0);
@@ -92,7 +91,7 @@ RUNTIME_FUNCTION(Runtime_LessThanOrEqual) {
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_GreaterThanOrEqual) {
+RUNTIME_FUNCTION(GreaterThanOrEqual) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> x = args.at(0);

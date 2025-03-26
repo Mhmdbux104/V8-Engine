@@ -11,13 +11,13 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_TheHole) {
+RUNTIME_FUNCTION(TheHole) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
   return ReadOnlyRoots(isolate).the_hole_value();
 }
 
-RUNTIME_FUNCTION(Runtime_OrderedHashSetGrow) {
+RUNTIME_FUNCTION(OrderedHashSetGrow) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Handle<OrderedHashSet> table = args.at<OrderedHashSet>(0);
@@ -34,7 +34,7 @@ RUNTIME_FUNCTION(Runtime_OrderedHashSetGrow) {
   return *table;
 }
 
-RUNTIME_FUNCTION(Runtime_SetGrow) {
+RUNTIME_FUNCTION(SetGrow) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSSet> holder = args.at<JSSet>(0);
@@ -54,7 +54,7 @@ RUNTIME_FUNCTION(Runtime_SetGrow) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_SetShrink) {
+RUNTIME_FUNCTION(SetShrink) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSSet> holder = args.at<JSSet>(0);
@@ -64,7 +64,7 @@ RUNTIME_FUNCTION(Runtime_SetShrink) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_OrderedHashSetShrink) {
+RUNTIME_FUNCTION(OrderedHashSetShrink) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<OrderedHashSet> table = args.at<OrderedHashSet>(0);
@@ -72,7 +72,7 @@ RUNTIME_FUNCTION(Runtime_OrderedHashSetShrink) {
   return *table;
 }
 
-RUNTIME_FUNCTION(Runtime_MapShrink) {
+RUNTIME_FUNCTION(MapShrink) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSMap> holder = args.at<JSMap>(0);
@@ -82,7 +82,7 @@ RUNTIME_FUNCTION(Runtime_MapShrink) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_MapGrow) {
+RUNTIME_FUNCTION(MapGrow) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSMap> holder = args.at<JSMap>(0);
@@ -102,7 +102,7 @@ RUNTIME_FUNCTION(Runtime_MapGrow) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_OrderedHashMapGrow) {
+RUNTIME_FUNCTION(OrderedHashMapGrow) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Handle<OrderedHashMap> table = args.at<OrderedHashMap>(0);
@@ -119,7 +119,7 @@ RUNTIME_FUNCTION(Runtime_OrderedHashMapGrow) {
   return *table;
 }
 
-RUNTIME_FUNCTION(Runtime_WeakCollectionDelete) {
+RUNTIME_FUNCTION(WeakCollectionDelete) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSWeakCollection> weak_collection = args.at<JSWeakCollection>(0);
@@ -141,7 +141,7 @@ RUNTIME_FUNCTION(Runtime_WeakCollectionDelete) {
   return isolate->heap()->ToBoolean(was_present);
 }
 
-RUNTIME_FUNCTION(Runtime_WeakCollectionSet) {
+RUNTIME_FUNCTION(WeakCollectionSet) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSWeakCollection> weak_collection = args.at<JSWeakCollection>(0);
