@@ -1096,9 +1096,16 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
         // happened to be true before allowing the loop to conclude in
         // `TryMergeLoop`. Some types which are known to cause issues are
         // generalized here.
-        NodeType initial_optimistic_type =
-            (unmerged_type == NodeType::kInternalizedString) ? NodeType::kString
-                                                             : unmerged_type;
+        NodeType initial_optimistic_type = unmerged_type;
+        int unmerged_type_int = static_cast<int>(unmerged_type);
+        int string_type_int = static_cast<int>(NodeType::kString);
+        if (unmerged_type_int & string_type_int) {
+          // Make sure we don't depend on something being an internalized string
+          // in particular, by setting the bits for all possible string
+          // subtypes.
+          initial_optimistic_type =
+              NodeType(unmerged_type_int | string_type_int);
+        }
         result->set_type(initial_optimistic_type);
       }
     } else {
