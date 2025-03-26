@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a20c97_ef56a25c",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-26T14:26:08Z",
+      "side": 1,
+      "message": "maybe worth pulling out into a variable (`suffix_len \u003d len(\"-inl.h\")`) or something like that",
+      "range": {
+        "startLine": 381,
+        "startChar": 49,
+        "endLine": 381,
+        "endChar": 50
+      },
+      "revId": "92d791ff6d798dda4ba6f9be5ab2947e484e2023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
