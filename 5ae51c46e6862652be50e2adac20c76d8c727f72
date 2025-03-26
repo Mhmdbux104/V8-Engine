@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4196976_f88c6caa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-26T16:58:18Z",
+      "side": 1,
+      "message": "Nit: Could you please give an explanation here for posterity.",
+      "revId": "5ae51c46e6862652be50e2adac20c76d8c727f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b56e6c2_dbfce01d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-26T16:58:18Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "5ae51c46e6862652be50e2adac20c76d8c727f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
