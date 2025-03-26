@@ -336,6 +336,9 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
     case JS_SPECIAL_API_OBJECT_TYPE:
       return kVisitJSApiObject;
 
+    case JS_CPP_HEAP_EXTERNAL_OBJECT_TYPE:
+      return kVisitJSCppHeapExternal;
+
     case JS_DATE_TYPE:
       return kVisitJSDate;
 

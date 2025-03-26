@@ -2893,6 +2893,14 @@ Handle<JSObject> Factory::NewExternal(void* value,
   return external;
 }
 
+Handle<JSObject> Factory::NewCppHeapExternal(AllocationType allocation_type) {
+  auto external = Cast<JSCppHeapExternalObject>(
+      NewJSObjectFromMap(cpp_heap_external_map(), allocation_type,
+                         DirectHandle<AllocationSite>::null(),
+                         NewJSObjectType::kObjectWithCppHeapWrapper));
+  return external;
+}
+
 DirectHandle<Code> Factory::NewCodeObjectForEmbeddedBuiltin(
     DirectHandle<Code> code, Address off_heap_entry) {
   CHECK_NOT_NULL(isolate()->embedded_blob_code());
@@ -3061,9 +3069,12 @@ Handle<JSGlobalObject> Factory::NewJSGlobalObject(
 }
 
 void Factory::InitializeCppHeapWrapper(Tagged<JSObject> obj) {
-  DCHECK(IsJSApiWrapperObject(obj));
-  DCHECK(IsJSAPIObjectWithEmbedderSlots(obj) || IsJSSpecialObject(obj));
+  DCHECK(IsJSObjectWithCppHeapPointer(obj));
+  DCHECK(IsJSAPIObjectWithEmbedderSlots(obj) || IsJSSpecialObject(obj) ||
+         IsJSCppHeapExternalObject(obj));
   static_assert(JSSpecialObject::kCppHeapWrappableOffset ==
+                JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset);
+  static_assert(JSCppHeapExternalObject::kCppHeapWrappableOffset ==
                 JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset);
   obj->SetupLazilyInitializedCppHeapPointerField(
       JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset);
@@ -3083,8 +3094,10 @@ void Factory::InitializeJSObjectFromMap(Tagged<JSObject> obj,
   // fixed array (e.g. Heap::empty_fixed_array()).  Currently, the object
   // verification code has to cope with (temporarily) invalid objects.  See
   // for example, JSArray::JSArrayVerify).
-  DCHECK_EQ(IsJSApiWrapperObject(map),
-            new_js_object_type == NewJSObjectType::kAPIWrapper);
+  DCHECK_EQ(IsJSObjectWithCppHeapPointer(map),
+            new_js_object_type == NewJSObjectType::kObjectWithCppHeapWrapper);
+  static_assert(NewJSObjectType::kAPIWrapper ==
+                NewJSObjectType::kObjectWithCppHeapWrapper);
   InitializeJSObjectBody(obj, map,
                          new_js_object_type == NewJSObjectType::kNoAPIWrapper
                              ? JSObject::kHeaderSize

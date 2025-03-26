@@ -814,6 +814,13 @@ void JSExternalObject::JSExternalObjectPrint(std::ostream& os) {
   JSObjectPrintBody(os, *this);
 }
 
+void JSCppHeapExternalObject::JSCppHeapExternalObjectPrint(std::ostream& os) {
+  JSObjectPrintHeader(os, *this, nullptr);
+  os << "\n - cpp_heap_wrappable: "
+     << ReadField<uint32_t>(JSCppHeapExternalObject::kCppHeapWrappableOffset);
+  JSObjectPrintBody(os, *this);
+}
+
 void JSGeneratorObject::JSGeneratorObjectPrint(std::ostream& os) {
   JSObjectPrintHeader(os, *this, "JSGeneratorObject");
   os << "\n - function: " << Brief(function());
