@@ -16,6 +16,23 @@
       "message": "PTAL (the idea here is that some builtins elide frames on their fast path, and so might not be visible to sampling profilers)",
       "revId": "eec8690361a5a9b3c70e674de74feb7a44e041e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a861fa_8d08487d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-03-26T09:35:53Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "eec8690361a5a9b3c70e674de74feb7a44e041e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
