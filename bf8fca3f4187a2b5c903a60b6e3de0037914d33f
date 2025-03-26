@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2c4860_0d1844f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-26T14:20:47Z",
+      "side": 1,
+      "message": "PTAL.\n\nNote: I expect this to fail the presubmit trybot until Clemens fixes the new check he added today :-)",
+      "revId": "bf8fca3f4187a2b5c903a60b6e3de0037914d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
