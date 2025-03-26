@@ -16,6 +16,24 @@
       "message": "Oops, thanks.",
       "revId": "ff471342a591e0658439e141e9bd8b1aa03bf6d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd008ca5_c776012c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-03-26T23:13:45Z",
+      "side": 1,
+      "message": "Seems like the original CL was reverted, will abandon this then, thanks.",
+      "parentUuid": "337db748_4ebd80cd",
+      "revId": "ff471342a591e0658439e141e9bd8b1aa03bf6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
