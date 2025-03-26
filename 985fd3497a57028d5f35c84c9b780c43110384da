@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a8ac82_b6b66ba4",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-26T16:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e88996b7_74b06bb7",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "985fd3497a57028d5f35c84c9b780c43110384da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5cb7caa_56de8ea2",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-03-26T16:16:11Z",
       "side": 1,
       "message": "Please rename to `target` :)",
+      "range": {
+        "startLine": 84,
+        "startChar": 9,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "985fd3497a57028d5f35c84c9b780c43110384da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394618f4_c68c4c51",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-26T16:54:32Z",
+      "side": 1,
+      "message": "I renamed last_non_dead, since it is more descriptive.",
+      "parentUuid": "b5cb7caa_56de8ea2",
       "range": {
         "startLine": 84,
         "startChar": 9,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3bfc7d3_69b1311f",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-26T16:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a1afb9_32fcf6dd",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 11
+      },
+      "revId": "985fd3497a57028d5f35c84c9b780c43110384da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7197e05a_68875573",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-03-26T16:16:11Z",
       "side": 1,
       "message": "It\u0027s a bit hard to understand how the algorithm work. Could you maybe add a comment?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 5
+      },
+      "revId": "985fd3497a57028d5f35c84c9b780c43110384da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b168801d_35e73ecb",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-26T16:54:32Z",
+      "side": 1,
+      "message": "I guess with the new names are easier to follow... simply put: we keep track of the last non-dead block position, and move the non-dead blocks there.",
+      "parentUuid": "7197e05a_68875573",
       "range": {
         "startLine": 83,
         "startChar": 0,
