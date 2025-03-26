@@ -16,6 +16,24 @@
       "message": "Hi leszeks\nCould you give me the rights to https://issues.chromium.org/issues/382005099.\nI want to port this to RISCV",
       "revId": "ee9fe68a6697da4e894037336b614cd5f5ed768f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedece0d_c7a1c273",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-26T09:30:49Z",
+      "side": 1,
+      "message": "I don\u0027t think the bug is helpful for porting this.\n\nThe key point is: if RISCV CPUs have configurable status that controls how they deal with \"denormal\" (aka \"subnormal\") floats (see https://en.wikipedia.org/wiki/IEEE_754#Subnormal_numbers), then V8 needs to be able to read and write that status. A quick web search seems to indicate to me that RISCV does not have such a mode (i.e. it always treats subnormal values the same way), which would mean there\u0027s nothing to do here.",
+      "parentUuid": "ba1a6624_1e7c3dcb",
+      "revId": "ee9fe68a6697da4e894037336b614cd5f5ed768f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
