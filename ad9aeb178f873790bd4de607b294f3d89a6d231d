@@ -67,6 +67,24 @@
       "message": "I am not very familiar with the value serializer / structured clone, but valid `WasmMemoryArrayBufferTag`s should always be only one of the three values above, so shouldn\u0027t this `default` case be `UNREACHABLE()`?\n\nMore generally: Shall we handle invalid input to the deserializer (i.e., data that was not produced by the respective serializer) gracefully? This seems to be how it\u0027s done right now, but I would expect that any unexpected input here is an implementation deficiency in V8, and we should fail early and \"loudly\", so to speak.\n\nAnother instance of this would be line 2115 `if (!ReadVarint\u003cuint8_t\u003e().To(\u0026resizable_subtag)) {`: IIUC, the serializer always produces this `resizable_subtag`, so couldn\u0027t we instead `CHECK(ReadVarint\u003cuint8_t\u003e().To(\u0026resizable_subtag))`?",
       "revId": "ad9aeb178f873790bd4de607b294f3d89a6d231d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41dddb54_0e2c4354",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2137,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-26T17:33:20Z",
+      "side": 1,
+      "message": "In general we do need to handle invalid input to the deserializer gracefully, so a `CHECK` would be out of place. My understanding is that this is primarily for UX reasons, with a secondary DX reason.\n\nThe value serializer/deserializer is used for two things primarily: structured cloning (i.e. sending values via postMessage), and serializing to disk for IndexedDB.\n\nFor IndexedDB, it\u0027s easy to see why you don\u0027t want to crash. If a user is trying to deserialize malicious input off the disk, you\u0027d want to present an error about clearing the cache and not crash the whole renderer.\n\nFor structured cloning which never persists to disk, I think `CHECK`s can make sense. But almost all of this code is agnostic to whether we\u0027re persisting to disk, so we don\u0027t maintain two separate paths.\n\nOn the DX side, since we do expect malicious input here, this is fuzzed by chromium. And `CHECK`s would harm the fuzzing effort, since it\u0027ll crash all the time.",
+      "parentUuid": "8da94b1f_73752682",
+      "revId": "ad9aeb178f873790bd4de607b294f3d89a6d231d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
