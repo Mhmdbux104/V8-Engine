@@ -33,6 +33,40 @@
       "message": "LGTM",
       "revId": "ad9aeb178f873790bd4de607b294f3d89a6d231d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b51d4c1_202e2ecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-26T15:54:06Z",
+      "side": 1,
+      "message": "LGTM with just one background question. This CL prompted me to read up on RAB/GSAB, JS/Wasm memory/AB API, backing stores etc., so thanks for adding me.",
+      "revId": "ad9aeb178f873790bd4de607b294f3d89a6d231d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da94b1f_73752682",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2137,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-03-26T15:54:06Z",
+      "side": 1,
+      "message": "I am not very familiar with the value serializer / structured clone, but valid `WasmMemoryArrayBufferTag`s should always be only one of the three values above, so shouldn\u0027t this `default` case be `UNREACHABLE()`?\n\nMore generally: Shall we handle invalid input to the deserializer (i.e., data that was not produced by the respective serializer) gracefully? This seems to be how it\u0027s done right now, but I would expect that any unexpected input here is an implementation deficiency in V8, and we should fail early and \"loudly\", so to speak.\n\nAnother instance of this would be line 2115 `if (!ReadVarint\u003cuint8_t\u003e().To(\u0026resizable_subtag)) {`: IIUC, the serializer always produces this `resizable_subtag`, so couldn\u0027t we instead `CHECK(ReadVarint\u003cuint8_t\u003e().To(\u0026resizable_subtag))`?",
+      "revId": "ad9aeb178f873790bd4de607b294f3d89a6d231d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
