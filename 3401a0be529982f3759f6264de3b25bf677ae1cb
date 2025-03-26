@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f11e49_7ed525ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-26T13:26:12Z",
+      "side": 1,
+      "message": "As proposed in a previous CL; PTAL.\nIt\u0027s merging two slightly different things, but we often want to do them together, so I think it\u0027s a good change overall.",
+      "revId": "3401a0be529982f3759f6264de3b25bf677ae1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
