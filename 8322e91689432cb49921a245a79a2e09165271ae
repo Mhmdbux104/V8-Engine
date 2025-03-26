@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caae9824_f9b1b3e6",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-26T15:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e06e19b_2d737b03",
+      "range": {
+        "startLine": 139,
+        "startChar": 5,
+        "endLine": 139,
+        "endChar": 28
+      },
+      "revId": "8322e91689432cb49921a245a79a2e09165271ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4594edb1_1b1fa782",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-03-26T13:58:42Z",
       "side": 1,
       "message": "add a comment that this is for both zero and minus zero",
+      "range": {
+        "startLine": 153,
+        "startChar": 16,
+        "endLine": 153,
+        "endChar": 26
+      },
+      "revId": "8322e91689432cb49921a245a79a2e09165271ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6deb5f6_9237297a",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-26T15:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4594edb1_1b1fa782",
       "range": {
         "startLine": 153,
         "startChar": 16,

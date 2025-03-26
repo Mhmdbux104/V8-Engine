@@ -22,6 +22,30 @@
       },
       "revId": "dbe1e7ec8f9b802c41ba4cd3172c675c5acf90c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2690e5_ba17b4d3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5873,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-26T15:00:13Z",
+      "side": 0,
+      "message": "We were emitting an uncoditional deopt. I guess we were prone to deopt loop before.\n\nIn any case, I am checking with Oli if this code is reachable. I don\u0027t think it is. So I reverted my changes here.",
+      "parentUuid": "7f138dc9_466bfa6f",
+      "range": {
+        "startLine": 5873,
+        "startChar": 15,
+        "endLine": 5873,
+        "endChar": 23
+      },
+      "revId": "dbe1e7ec8f9b802c41ba4cd3172c675c5acf90c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
