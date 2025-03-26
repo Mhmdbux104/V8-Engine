@@ -2133,6 +2133,8 @@ class NodeBase : public ZoneObject {
     set_properties(new_properties);
   }
 
+  inline void OverwriteWithIdentityTo(ValueNode* input);
+
   auto options() const { return std::tuple{}; }
 
   void ClearUnstableNodeAspects(KnownNodeAspects&);
@@ -2717,6 +2719,24 @@ class ValueNode : public Node {
   enum {kLastUse, kSpill} state_;
 #endif  // DEBUG
 };
+
+inline void NodeBase::OverwriteWithIdentityTo(ValueNode* node) {
+  // OverwriteWith() checks if the node we're overwriting to has the same
+  // input count and the same properties. Here we don't need to do that, since
+  // overwriting with a node with property pure, we only need to check if
+  // there is at least 1 input. Since the first input is always the one
+  // closest to the input_base().
+  DCHECK_GE(input_count(), 1);
+  set_opcode(NodeBase::opcode_of<Identity>);
+  set_properties(OpProperties::Pure());
+  bitfield_ = InputCountField::update(bitfield_, 1);
+  // Guarantee that we are not creating an identity that points to another.
+  if (node->Is<Identity>()) {
+    node = node->input(0).node();
+  }
+  DCHECK(!node->Is<Identity>());
+  change_input(0, node);
+}
 
 inline void NodeBase::initialize_input_null(int index) {
   // Should already be null in debug, make sure it's null on release too.

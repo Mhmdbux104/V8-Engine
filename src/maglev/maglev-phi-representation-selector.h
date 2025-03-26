@@ -64,8 +64,8 @@ class MaglevPhiRepresentationSelector {
     return ProcessResult::kRemove;
   }
 
-  template <class NodeT>
-  ProcessResult Process(NodeT* node, const ProcessingState& state) {
+  // template <class NodeT>
+  ProcessResult Process(NodeBase* node, const ProcessingState& state) {
     return UpdateNodeInputs(node, &state);
   }
 
