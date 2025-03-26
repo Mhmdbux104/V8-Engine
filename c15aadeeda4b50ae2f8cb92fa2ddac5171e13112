@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "101531e8_84bf9ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-26T18:16:14Z",
+      "side": 1,
+      "message": "I think this looks good.\n\nIgor, can you also have look to double check the various runtime getters?",
+      "revId": "c15aadeeda4b50ae2f8cb92fa2ddac5171e13112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57cf2c1_6bbd878f",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-26T18:16:14Z",
+      "side": 1,
+      "message": "Can we print the cpp heap value here as well?",
+      "revId": "c15aadeeda4b50ae2f8cb92fa2ddac5171e13112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7c0b47_ef14f26e",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3099,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-26T18:16:14Z",
+      "side": 1,
+      "message": "Instead of doing this dance you can rename `NewJSObjectType::kAPIWrapper` you can also add a `kObjectWithCppHeapWrapper \u003d kAPIWrapper` and then use that from the call site. I think that would be a bit more readable. Also, the path in here is very performance sensitive and we should avoid too many conditionals.",
+      "range": {
+        "startLine": 3098,
+        "startChar": 6,
+        "endLine": 3099,
+        "endChar": 73
+      },
+      "revId": "c15aadeeda4b50ae2f8cb92fa2ddac5171e13112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "186c2ec4_a18f6df0",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-26T18:16:14Z",
+      "side": 1,
+      "message": "They all use the same visitor, so the test you added should cover that.",
+      "parentUuid": "61876943_308c90a0",
+      "range": {
+        "startLine": 338,
+        "startChar": 13,
+        "endLine": 338,
+        "endChar": 30
+      },
+      "revId": "617a1e7dc3e5cdb66fbcf0bed030e5d10a2fa875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db4a1100_18ea6ee8",
