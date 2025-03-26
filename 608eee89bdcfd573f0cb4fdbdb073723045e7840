@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa5fe52_228fed1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-26T16:13:45Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "608eee89bdcfd573f0cb4fdbdb073723045e7840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b594ab_3af2bf1c",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4562,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-26T16:13:45Z",
+      "side": 1,
+      "message": "We don\u0027t really need to do the same on the compile fuzzer code as those can always use a `ref.as_non_null(ref.null T))` pattern to \"early return\" on such non-nullable references.\n(We are inside `GenerateWasmModuleForInitExpressions` here.)",
+      "revId": "608eee89bdcfd573f0cb4fdbdb073723045e7840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
