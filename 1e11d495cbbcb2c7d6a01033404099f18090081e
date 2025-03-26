@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d6847e_99da2938",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-26T19:07:15Z",
+      "side": 1,
+      "message": "Shu, I also added the comments you requested.",
+      "revId": "1e11d495cbbcb2c7d6a01033404099f18090081e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287fef59_eab682bd",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-26T19:07:15Z",
+      "side": 1,
+      "message": "Shu, I also added the comments you requested. While doing that, I realized that returning all_0 vector is wrong because 0 is a valid value and the input could actually be a vector of 0s.",
+      "range": {
+        "startLine": 642,
+        "startChar": 14,
+        "endLine": 642,
+        "endChar": 20
+      },
+      "revId": "1e11d495cbbcb2c7d6a01033404099f18090081e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70839bc2_32694e65",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-26T19:07:15Z",
+      "side": 1,
+      "message": "Your comment made me realize that I meant to send buffer by reference `DirectHandle\u003cJSArrayBuffer\u003e\u0026 buffer` (same as `ArrayBufferFromHex`) and that is why I kept it as the last parameter. Thinking more about it, we do not need to pass a pointer to the DirectHandle. Directhandle is a pointer itself. So I changed `ArrayBufferFromHex` as well. Thanks for the comment",
+      "parentUuid": "99b07ebb_1010cc15",
+      "revId": "38e589443c37c74825e9bb71c0fe39cfba953a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf6128b1_f74d056a",
@@ -92,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba3c7ac_96152c5d",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-26T19:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf6128b1_f74d056a",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 831,
+        "endChar": 17
+      },
+      "revId": "38e589443c37c74825e9bb71c0fe39cfba953a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21ba9375_15be65a2",
@@ -105,6 +147,30 @@
       "writtenOn": "2025-03-26T17:46:12Z",
       "side": 1,
       "message": "Out of curiosity, is this `f` -\u003e `F` an intentional change to test the SSE code?",
+      "range": {
+        "startLine": 8,
+        "startChar": 40,
+        "endLine": 8,
+        "endChar": 41
+      },
+      "revId": "38e589443c37c74825e9bb71c0fe39cfba953a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76103ed5_858da980",
+        "filename": "test/mjsunit/harmony/base64-from-hex-long-inputs.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-26T19:07:15Z",
+      "side": 1,
+      "message": "Yes, it is. Ilya had an example in one of his comments with `f` and `F`. When I was looking into the example I realized that we do not have capital letter in the test file and that caused not catching a mistake in the implementation. So I changed this one to make sure the fix is actually works.",
+      "parentUuid": "21ba9375_15be65a2",
       "range": {
         "startLine": 8,
         "startChar": 40,
