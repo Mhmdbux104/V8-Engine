@@ -283,8 +283,6 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   // using the high water mark.
   void ShrinkImmortalImmovablePages();
 
-  size_t ShrinkPageToHighWaterMark(PageMetadata* page);
-
   std::unique_ptr<ObjectIterator> GetObjectIterator(Heap* heap) override;
 
   void AddRangeToActiveSystemPages(PageMetadata* page, Address start,

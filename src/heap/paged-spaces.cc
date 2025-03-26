@@ -96,9 +96,7 @@ void PagedSpaceBase::TearDown() {
   while (!memory_chunk_list_.Empty()) {
     MutablePageMetadata* chunk = memory_chunk_list_.front();
     memory_chunk_list_.Remove(chunk);
-    auto mode = (id_ == NEW_SPACE || id_ == OLD_SPACE) &&
-                        !chunk->Chunk()->IsFlagSet(
-                            MemoryChunk::SHRINK_TO_HIGH_WATER_MARK)
+    auto mode = (id_ == NEW_SPACE || id_ == OLD_SPACE)
                     ? MemoryAllocator::FreeMode::kPool
                     : MemoryAllocator::FreeMode::kImmediately;
     heap()->memory_allocator()->Free(mode, chunk);
@@ -276,13 +274,6 @@ void PagedSpaceBase::RemovePage(PageMetadata* page) {
   DecrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
 }
 
-size_t PagedSpaceBase::ShrinkPageToHighWaterMark(PageMetadata* page) {
-  size_t unused = page->ShrinkToHighWaterMark();
-  accounting_stats_.DecreaseCapacity(static_cast<intptr_t>(unused));
-  AccountUncommitted(unused);
-  return unused;
-}
-
 void PagedSpaceBase::ResetFreeList() {
   for (PageMetadata* page : *this) {
     free_list_->EvictFreeListItems(page);
@@ -296,7 +287,7 @@ void PagedSpaceBase::ShrinkImmortalImmovablePages() {
   ResetFreeList();
   for (PageMetadata* page : *this) {
     DCHECK(page->Chunk()->IsFlagSet(MemoryChunk::NEVER_EVACUATE));
-    ShrinkPageToHighWaterMark(page);
+    page->ShrinkToHighWaterMark();
   }
 }
 
