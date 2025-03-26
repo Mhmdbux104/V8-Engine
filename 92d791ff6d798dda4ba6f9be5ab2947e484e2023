@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe7973b_cb8a4749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-26T14:30:42Z",
+      "side": 1,
+      "message": "I\u0027m surprised it didn\u0027t fail to check itself.",
+      "parentUuid": "52697f97_1b4a9757",
+      "revId": "92d791ff6d798dda4ba6f9be5ab2947e484e2023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73a20c97_ef56a25c",
