@@ -10,6 +10,8 @@
 
 #include "src/base/iterator.h"
 #include "src/base/template-utils.h"
+#include "src/builtins/builtins-effects.h"
+#include "src/builtins/builtins.h"
 #include "src/codegen/machine-type.h"
 #include "src/maglev/maglev-assembler.h"
 
@@ -724,6 +726,10 @@ inline void MaglevAssembler::CallBuiltin(Builtin builtin) {
   // Special case allowing calls to DoubleToI, which takes care to preserve all
   // registers and therefore doesn't require special spill handling.
   DCHECK(allow_call() || builtin == Builtin::kDoubleToI);
+
+  DCHECK_IMPLIES(!allow_allocate(),
+                 builtin == Builtin::kDoubleToI ||
+                     !kBuiltinCanAllocate[static_cast<int>(builtin)]);
 
   // Temporaries have to be reset before calling CallBuiltin, in case it uses
   // temporaries that alias register parameters.
