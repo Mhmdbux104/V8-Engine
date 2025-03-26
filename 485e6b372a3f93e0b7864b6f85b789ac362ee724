@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab7ce470_ed4331b5",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-26T09:53:07Z",
+      "side": 1,
+      "message": "Ah, yes, now this all makes sense. Thanks for the explanation, I learned something today :)",
+      "parentUuid": "fb65dd31_99d5f161",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 984,
+        "endChar": 33
+      },
+      "revId": "485e6b372a3f93e0b7864b6f85b789ac362ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e914e07_69d7adea",

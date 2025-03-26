@@ -33,6 +33,24 @@
       "message": "These two are still FAIL pending https://github.com/WebAssembly/spec/pull/1871, after which I\u0027ll update the tests.",
       "revId": "99b8311d973e07afa40cb7f741245f7e2348a39c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30c1e46_8f66afc0",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-26T09:53:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b2798e42_55f06294",
+      "revId": "99b8311d973e07afa40cb7f741245f7e2348a39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
