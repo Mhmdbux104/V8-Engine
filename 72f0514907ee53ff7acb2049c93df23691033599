@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5b5b09_ef17e83f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-26T09:45:18Z",
+      "side": 1,
+      "message": "Drive-by fix: using `jslimit()` here is wrong because it always returns the limit of the wasm stack even if it temporarily switched to the central stack. The jump buffer is filled with the current limit when we switch, so it holds the correct value.\nI think it works either way because we update the central stack state in `FoundHandler`, but let\u0027s not rely on that.",
+      "revId": "72f0514907ee53ff7acb2049c93df23691033599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
