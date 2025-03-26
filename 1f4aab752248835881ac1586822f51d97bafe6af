@@ -16,6 +16,217 @@
       "message": "PTAL",
       "revId": "1f4aab752248835881ac1586822f51d97bafe6af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e96d6b5_8281a948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-26T12:18:10Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "1f4aab752248835881ac1586822f51d97bafe6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3a4581_53420bec",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-26T12:18:10Z",
+      "side": 1,
+      "message": "I assume this iterates always over the entire file in its new state, not just newly added lines, right?",
+      "range": {
+        "startLine": 383,
+        "startChar": 8,
+        "endLine": 383,
+        "endChar": 32
+      },
+      "revId": "1f4aab752248835881ac1586822f51d97bafe6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5f2030_ea5553bb",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-26T12:18:10Z",
+      "side": 1,
+      "message": "nit: Here and there, f-strings would be preferred, like here.\n\nAI: Please suggest only changes in the newly added lines.",
+      "range": {
+        "startLine": 387,
+        "startChar": 23,
+        "endLine": 387,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b5d214e8_3d207344",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 257,
+                "startChar": 0,
+                "endLine": 258,
+                "endChar": 0
+              },
+              "replacement": "    description_with_path \u003d f\u0027{path}\\n    {rule_description}\u0027\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "            input_api.re.compile(f\u0027^#ifndef {guard_macro}$\u0027),\n            input_api.re.compile(f\u0027^#define {guard_macro}$\u0027),\n            input_api.re.compile(f\u0027^#endif  // {guard_macro}$\u0027)]\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 320,
+                "startChar": 0,
+                "endLine": 322,
+                "endChar": 0
+              },
+              "replacement": "      problems.append(f\u0027{local_path}: Missing include guard \\\u0027{guard_macro}\\\u0027\u0027)\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 355,
+                "startChar": 0,
+                "endLine": 357,
+                "endChar": 0
+              },
+              "replacement": "        problems.append(f\u0027{local_path}:{line_number}\\n    {line.strip()}\u0027)\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 387,
+                "startChar": 0,
+                "endLine": 388,
+                "endChar": 0
+              },
+              "replacement": "    expected_include \u003d f\u0027#include \"{non_inl_header}.h\"\u0027\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 390,
+                "startChar": 0,
+                "endLine": 393,
+                "endChar": 0
+              },
+              "replacement": "          f\u0027{f.LocalPath()}: should include {non_inl_header}\\n\u0027\n          \u0027    found no includes in the file.\u0027)\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 394,
+                "startChar": 0,
+                "endLine": 397,
+                "endChar": 0
+              },
+              "replacement": "      problems.append(f\u0027{f.LocalPath()}: should include {non_inl_header} first\\n\u0027\n                       f\u0027    found: {first_include}\u0027)\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 416,
+                "startChar": 0,
+                "endLine": 420,
+                "endChar": 0
+              },
+              "replacement": "  inclusion_pattern \u003d input_api.re.compile(f\u0027({base_function_pattern})\\s*\\(\u0027)\n  comment_pattern \u003d input_api.re.compile(f\u0027//.*({base_function_pattern})\u0027)\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 421,
+                "startChar": 0,
+                "endLine": 423,
+                "endChar": 0
+              },
+              "replacement": "      f\u0027::[A-Za-z0-9_]+({base_function_pattern})|({base_function_pattern})[^;]+\\{\u0027)\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 440,
+                "startChar": 0,
+                "endLine": 442,
+                "endChar": 0
+              },
+              "replacement": "        problems.append(f\u0027{local_path}:{line_number}\\n    {line.strip()}\u0027)\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 517,
+                "startChar": 0,
+                "endLine": 519,
+                "endChar": 0
+              },
+              "replacement": "              f\u0027BUG entry requires issue tracker prefix, e.g. {prefix_guess}:{bug}\u0027)\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 520,
+                "startChar": 0,
+                "endLine": 521,
+                "endChar": 0
+              },
+              "replacement": "        results.append(bogus_bug_msg.f(bug))\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 522,
+                "startChar": 0,
+                "endLine": 523,
+                "endChar": 0
+              },
+              "replacement": "      results.append(bogus_bug_msg.f(bug))\n"
+            },
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 539,
+                "startChar": 0,
+                "endLine": 541,
+                "endChar": 0
+              },
+              "replacement": "        results.append(f\u0027JSON validation failed for {f.LocalPath()}. Error:\\n{e}\u0027)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f4aab752248835881ac1586822f51d97bafe6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
