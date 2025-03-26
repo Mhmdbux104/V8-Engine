@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "db1629156ec27516f87c4684209f36298359ca3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb70ad69_b6b1c8e3",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-26T11:29:30Z",
+      "side": 1,
+      "message": "Why are we not just parsing a u32 here? The spec says this is a `typeidx` i.e. a u32, whereas parsing heap types involves s33 values.",
+      "revId": "db1629156ec27516f87c4684209f36298359ca3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3782a3f6_868db08b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-26T11:29:30Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 660,
+        "startChar": 27,
+        "endLine": 660,
+        "endChar": 44
+      },
+      "revId": "db1629156ec27516f87c4684209f36298359ca3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
