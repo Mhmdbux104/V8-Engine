@@ -16,6 +16,23 @@
       "message": "As proposed in a previous CL; PTAL.\nIt\u0027s merging two slightly different things, but we often want to do them together, so I think it\u0027s a good change overall.",
       "revId": "3401a0be529982f3759f6264de3b25bf677ae1cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff569c1_3f06bc21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-26T15:45:00Z",
+      "side": 1,
+      "message": "Thanks a lot for this! LGTM",
+      "revId": "3401a0be529982f3759f6264de3b25bf677ae1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
