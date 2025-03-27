@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nNote: I expect this to fail the presubmit trybot until Clemens fixes the new check he added today :-)",
       "revId": "bf8fca3f4187a2b5c903a60b6e3de0037914d33f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b888a7_39055996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-27T09:21:31Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "bf8fca3f4187a2b5c903a60b6e3de0037914d33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
