@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e167ca4_96571a3e",
+        "filename": "src/maglev/riscv/maglev-ir-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-03-27T08:11:10Z",
+      "side": 1,
+      "message": "__And in true and false branches seems to be same. So can be moved right before if()",
+      "revId": "401968d4bae12100ebe0392569bdafcfc9216cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
