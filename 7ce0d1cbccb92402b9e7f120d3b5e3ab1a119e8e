@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e9409f_d53fb944",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-27T08:36:45Z",
+      "side": 1,
+      "message": "Actually, can\u0027t you just implement this with `std::erase_if`? I think that this function is just\n```\ntemplate \u003ctypename Function\u003e\nvoid IterateGraphAndSweepDeadBlocks(Function\u0026\u0026 is_dead) {\n  std::erase_if(blocks_, is_dead);\n}\n```\n(or maybe `std::erase_if(blocks_, [\u0026](BasicBlock* block) { return is_dead(block); })`; not sure if you can pass `is_dead` directly)",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 5
+      },
+      "revId": "7ce0d1cbccb92402b9e7f120d3b5e3ab1a119e8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
