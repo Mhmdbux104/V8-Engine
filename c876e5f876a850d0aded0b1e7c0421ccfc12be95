@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95b14d8_bcd6e263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-27T16:51:28Z",
+      "side": 1,
+      "message": "overall looks good, just nits and a big question",
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc254b77_899c31b9",
+        "filename": "include/v8-cpp-heap-external.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-27T16:51:28Z",
+      "side": 1,
+      "message": "I wonder if we should make a brave decision and change `v8::External`, `v8::Message` and this class to inherit from `Data` and remove them from `JSObject` hierarchy.\n\nThis would require changing various callback data field types from `v8::Local\u003cValue\u003e` to `v8::Local\u003cData\u003e` too, but that seems fine to me.\n\nMichael, WDYT?",
+      "range": {
+        "startLine": 23,
+        "startChar": 41,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19079705_37298e01",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-27T16:51:28Z",
+      "side": 1,
+      "message": "Printing the handle is not super useful, you could get the actual pointer via `GetCppHeapWrappable(isolate, kAnyCppHeapPointer)` if you manage to get the isolate via `Isolate::TryGetCurrent()`.",
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68ab077_5648e496",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-27T16:51:28Z",
+      "side": 1,
+      "message": "Just `InstanceTypeChecker::IsMaybeReadOnlyJSObject(instance_type)`.",
+      "range": {
+        "startLine": 492,
+        "startChar": 6,
+        "endLine": 494,
+        "endChar": 46
+      },
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cbfd784_c287485a",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-27T16:51:28Z",
+      "side": 1,
+      "message": "Could you please \n1) move this and `IsJSApiWrapperObject(Tagged\u003cMap\u003e/InstanceType)` to InstanceTypeChecker namespace, see predicates for `MaybeReadOnlyJSObject` (`INSTANCE_TYPE_CHECKERS_CUSTOM` and `IsMaybeReadOnlyJSObject(..)`) for reference,\n2) reuse `InstanceTypeChecker::IsJSApiWrapperObject(instance_type)` here.",
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
