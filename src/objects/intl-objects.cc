@@ -392,8 +392,19 @@ MaybeHandle<String> Intl::ConvertToLower(Isolate* isolate,
 
 MaybeDirectHandle<String> Intl::ConvertToUpper(Isolate* isolate,
                                                DirectHandle<String> s) {
-  int32_t length = s->length();
+  uint32_t length = s->length();
   if (s->IsOneByteRepresentation() && length > 0) {
+    uint32_t upper_prefix;
+    {
+      DisallowGarbageCollection no_gc;
+      String::FlatContent flat = s->GetFlatContent(no_gc);
+      upper_prefix = FastAsciiCheck<false>(
+          reinterpret_cast<const char*>(flat.ToOneByteVector().begin()),
+          length);
+      if (upper_prefix == length) {
+        return indirect_handle(s, isolate);
+      }
+    }
     Handle<SeqOneByteString> result =
         isolate->factory()->NewRawOneByteString(length).ToHandleChecked();
 
@@ -406,14 +417,15 @@ MaybeDirectHandle<String> Intl::ConvertToUpper(Isolate* isolate,
       uint8_t* dest = result->GetChars(no_gc);
       if (flat.IsOneByte()) {
         base::Vector<const uint8_t> src = flat.ToOneByteVector();
+        std::memcpy(result->GetChars(no_gc), src.begin(), upper_prefix);
         bool has_changed_character = false;
-        int index_to_first_unprocessed = FastAsciiConvert<false>(
-            reinterpret_cast<char*>(result->GetChars(no_gc)),
-            reinterpret_cast<const char*>(src.begin()), length,
-            &has_changed_character);
-        if (index_to_first_unprocessed == length) {
-          return has_changed_character ? result : indirect_handle(s, isolate);
-        }
+        uint32_t index_to_first_unprocessed =
+            FastAsciiConvert<false>(
+                reinterpret_cast<char*>(result->GetChars(no_gc)) + upper_prefix,
+                reinterpret_cast<const char*>(src.begin()) + upper_prefix,
+                length - upper_prefix, &has_changed_character) +
+            upper_prefix;
+        if (index_to_first_unprocessed == length) return result;
         // If not ASCII, we keep the result up to index_to_first_unprocessed and
         // process the rest.
         is_result_single_byte =

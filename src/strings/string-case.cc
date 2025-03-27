@@ -59,6 +59,44 @@ static inline word_t AsciiRangeMask(word_t w, char m, char n) {
 }
 
 template <bool is_lower>
+uint32_t FastAsciiCheck(const char* src, uint32_t length) {
+  const char* saved_src = src;
+  DisallowGarbageCollection no_gc;
+  // We rely on the distance between upper and lower case letters
+  // being a known power of 2.
+  DCHECK_EQ('a' - 'A', 1 << 5);
+  // Boundaries for the range of input characters than require conversion.
+  static const char lo = is_lower ? 'A' - 1 : 'a' - 1;
+  static const char hi = is_lower ? 'Z' + 1 : 'z' + 1;
+  const char* const limit = src + length;
+
+  // Only attempt processing one word at a time if src is also aligned.
+  if (IsAligned(reinterpret_cast<Address>(src), sizeof(word_t))) {
+    // Process the prefix of the input that requires no conversion one aligned
+    // (machine) word at a time.
+    while (src <= limit - sizeof(word_t)) {
+      const word_t w = *reinterpret_cast<const word_t*>(src);
+      if ((w & kAsciiMask) != 0) return static_cast<int>(src - saved_src);
+      if (AsciiRangeMask(w, lo, hi) != 0) {
+        return static_cast<int>(src - saved_src);
+      }
+      src += sizeof(word_t);
+    }
+  }
+  // Process the last few bytes of the input (or the whole input if
+  // unaligned access is not supported).
+  for (; src < limit; ++src) {
+    char c = *src;
+    if ((c & kAsciiMask) != 0 || (lo < c && c < hi)) {
+      return static_cast<int>(src - saved_src);
+    }
+  }
+  return length;
+}
+
+template uint32_t FastAsciiCheck<false>(const char* src, uint32_t length);
+template uint32_t FastAsciiCheck<true>(const char* src, uint32_t length);
+template <bool is_lower>
 uint32_t FastAsciiConvert(char* dst, const char* src, uint32_t length,
                           bool* changed_out) {
 #ifdef DEBUG
@@ -76,9 +114,10 @@ uint32_t FastAsciiConvert(char* dst, const char* src, uint32_t length,
   const char* const limit = src + length;
 
   // dst is newly allocated and always aligned.
-  DCHECK(IsAligned(reinterpret_cast<Address>(dst), sizeof(word_t)));
-  // Only attempt processing one word at a time if src is also aligned.
-  if (IsAligned(reinterpret_cast<Address>(src), sizeof(word_t))) {
+  // Only attempt processing one word at a time if src and dst are aligned.
+
+  if (IsAligned(reinterpret_cast<Address>(dst), sizeof(word_t)) &&
+      IsAligned(reinterpret_cast<Address>(src), sizeof(word_t))) {
     // Process the prefix of the input that requires no conversion one aligned
     // (machine) word at a time.
     while (src <= limit - sizeof(word_t)) {
