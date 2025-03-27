@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5cc087_33122a41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3969365
+      },
+      "writtenOn": "2025-03-27T00:38:01Z",
+      "side": 1,
+      "message": "Attempt at adding a reviewer based on the RISCV_OWNERS file. New to Gerrit, so I\u0027m unsure if I\u0027ve done the right thing here :-).",
+      "revId": "f2e681eace44a80b1cf855a017a42d5b47007a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
