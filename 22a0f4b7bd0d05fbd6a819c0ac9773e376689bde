@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43da90c5_f8673e29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1596737
+      },
+      "writtenOn": "2025-03-27T09:52:39Z",
+      "side": 1,
+      "message": "Looks good, thanks!",
+      "revId": "22a0f4b7bd0d05fbd6a819c0ac9773e376689bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b03bcd_5bdb0f42",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1596737
+      },
+      "writtenOn": "2025-03-27T09:52:39Z",
+      "side": 1,
+      "message": "Having a `string_view` as a member seems problematic since callers of `set_edge_name` are now implicitly required to ensure that the `string_view` they pass outlives the `GraphBuildingVisitor` class. Since we\u0027re not using the passed view in `set_edge_name()` to only perform operations on it in the function, it\u0027s perhaps better to retain the member as `std::string`.",
+      "range": {
+        "startLine": 784,
+        "startChar": 2,
+        "endLine": 784,
+        "endChar": 18
+      },
+      "revId": "22a0f4b7bd0d05fbd6a819c0ac9773e376689bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
