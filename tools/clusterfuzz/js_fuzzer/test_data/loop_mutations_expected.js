@@ -39,7 +39,7 @@ let __v_4 = 0;
 let __v_5 = true;
 do {
   console.log(__v_4);
-} while (/* VariableMutator: Replaced __v_5 with __v_3 */__v_3);
+} while (/* VariableMutator: Replaced __v_5 with __v_1 */__v_1);
 const __v_6 = 10;
 for (const __v_8 = __v_6; __v_8 > 0; __v_8--) {
   console.log(/* VariableMutator: Replaced __v_8 with __v_8 */__v_8);
@@ -50,9 +50,9 @@ for (const __v_8 = __v_6; __v_8 > 0; __v_8--) {
     __v_8 = __v_6;
   }
 }
-console.log(/* VariableMutator: Replaced __v_0 with __v_6 */__v_6);
+console.log(/* VariableMutator: Replaced __v_0 with __v_1 */__v_1);
 /* VariableOrObjectMutator: Random mutation */
-__v_1 = __v_2;
+__v_1 = __v_1;
 /* VariableOrObjectMutator: Random mutation */
 __v_4 = __v_4;
-console.log(/* VariableMutator: Replaced __v_6 with __v_6 */__v_6);
+console.log(/* VariableMutator: Replaced __v_6 with __v_4 */__v_4);

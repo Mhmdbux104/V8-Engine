@@ -56,6 +56,7 @@ function defaultSettings() {
     MUTATE_VARIABLES: 0.075,
     SCRIPT_MUTATOR_EXTRA_MUTATIONS: 0.2,
     SCRIPT_MUTATOR_SHUFFLE: 0.2,
+    SCRIPT_MUTATOR_SLOPPY_EXECUTION_ORDER: 0.1,
     // Probability to remove certain types of closures: Anonymous parameterless
     // functions calling themselves, but not referencing themselves. These
     // appear often appear in test input and subsequent mutations are more
@@ -188,6 +189,12 @@ class ScriptMutator {
   mutate(source, context) {
     let mutators = this.mutators.slice();
     let annotations = [];
+    if (random.choose(this.settings.SCRIPT_MUTATOR_SLOPPY_EXECUTION_ORDER)){
+      annotations.push(' Script mutator: sloppy execution order');
+      common.STRICT_EXECUTION_ORDER = false;
+    } else {
+      common.STRICT_EXECUTION_ORDER = true;
+    }
     if (random.choose(this.settings.SCRIPT_MUTATOR_SHUFFLE)){
       annotations.push(' Script mutator: using shuffled mutators');
       random.shuffle(mutators);

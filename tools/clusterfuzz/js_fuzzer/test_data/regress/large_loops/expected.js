@@ -21,11 +21,11 @@ for (const __v_4 = -10000; __v_4 < 0; __v_4++) {
   console.log();
 }
 for (const __v_5 = 0n; __v_5 < 10000n; __v_5++) {
+  /* VariableOrObjectMutator: Random mutation */
+  __v_5[__getRandomProperty(__v_5, 512187)] = __v_5;
+  __v_5[__getRandomProperty(__v_5, 563500)] = __getRandomObject(118972);
   console.log();
 }
 for (const __v_6 = -0.3; __v_6 < 1000.1; __v_6 += 0.5) {
-  /* VariableOrObjectMutator: Random mutation */
-  __v_6[__getRandomProperty(__v_6, 512187)] = __v_6;
-  __v_6[__getRandomProperty(__v_6, 563500)] = __getRandomObject(118972);
   console.log();
 }
