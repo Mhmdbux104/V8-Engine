@@ -193,6 +193,30 @@
       },
       "revId": "e6b5222ca670e2e89a7c573e56b8d773117a2d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ec7b58_67d400ea",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-27T15:29:33Z",
+      "side": 1,
+      "message": "Nah, it\u0027s ok. No strong opinion here.",
+      "parentUuid": "10101708_504d2425",
+      "range": {
+        "startLine": 2814,
+        "startChar": 24,
+        "endLine": 2814,
+        "endChar": 68
+      },
+      "revId": "e6b5222ca670e2e89a7c573e56b8d773117a2d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
