@@ -9,12 +9,19 @@
 'use strict';
 
 const babelTraverse = require('@babel/traverse').default;
+const sinon = require('sinon');
 
 const common = require('../mutators/common.js');
 const helpers = require('./helpers.js');
 
+const sandbox = sinon.createSandbox();
+
 describe('Available variables and functions', () => {
-  it('test', () => {
+  afterEach(() => {
+    sandbox.restore();
+  });
+
+  function testAvailableIdentifiers(expected) {
     const source = helpers.loadTestData('available_variables.js');
     const result = new Array();
 
@@ -28,7 +35,15 @@ describe('Available variables and functions', () => {
     });
 
     helpers.assertExpectedResult(
-        'available_variables_expected.js',
-        JSON.stringify(result, null, 2));
+        expected, JSON.stringify(result, null, 2));
+  }
+
+  it('test with strict execution order', () => {
+    testAvailableIdentifiers('available_variables_expected.js');
+  });
+
+  it('test with sloppy execution order', () => {
+    sandbox.stub(common, 'STRICT_EXECUTION_ORDER').value(false);
+    testAvailableIdentifiers('available_variables_sloppy_expected.js');
   });
 });

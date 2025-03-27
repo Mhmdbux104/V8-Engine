@@ -93,6 +93,10 @@ const INTERESTING_NON_NUMBER_VALUES = [
 const LARGE_NODE_SIZE = 100;
 const MAX_ARGUMENT_COUNT = 10;
 
+// This is changed by the script mutator on a per-test basis dependent
+// on the setting: SCRIPT_MUTATOR_SLOPPY_EXECUTION_ORDER.
+let STRICT_EXECUTION_ORDER = true;
+
 function _identifier(identifier) {
   return babelTypes.identifier(identifier);
 }
@@ -141,6 +145,26 @@ function isInfiniteLoop(node) {
           node.test.value === true);
 }
 
+/**
+ * Return if `currentPath`` might execute before `otherPath`.
+ *
+ * With strict order, the estimate will be conservative, i.e. paths in
+ * functions are estimated to execute before paths outside the functions.
+ *
+ * This greatly limits the amount of available identifiers within functions.
+ * Without strict order, the estimate will include all identifiers
+ * whose execution status can't be guessed.
+ */
+function executesBefore(currentPath, otherPath) {
+  // Note, using _guessExecutionStatusRelativeTo might not be stable over time
+  // and might need to be adapted on @babel/traverse updates. It's the helper
+  // called inside of willIMaybeExecuteBefore.
+  return (
+      module.exports.STRICT_EXECUTION_ORDER &&
+      currentPath.willIMaybeExecuteBefore(otherPath) ||
+      currentPath._guessExecutionStatusRelativeTo(otherPath) == "before");
+}
+
 function* _availableIdentifierNamesGen(path, filter) {
   // TODO(ochang): Consider globals that aren't declared with let/var etc.
   const allBindings = path.scope.getAllBindings();
@@ -150,7 +174,7 @@ function* _availableIdentifierNamesGen(path, filter) {
     }
 
     if (filter === isVariableIdentifier &&
-        path.willIMaybeExecuteBefore(allBindings[key].path)) {
+        executesBefore(path, allBindings[key].path)) {
       continue;
     }
 
@@ -395,6 +419,7 @@ function isLargeNode(node) {
 }
 
 module.exports = {
+  STRICT_EXECUTION_ORDER: STRICT_EXECUTION_ORDER,
   callRandomFunction: callRandomFunction,
   concatFlags: concatFlags,
   concatPrograms: concatPrograms,
