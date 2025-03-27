@@ -110,7 +110,7 @@ class WithHeapInternals : public TMixin, HeapInternalsBase {
     IsolateSafepointScope scope(heap());
     NewSpace* new_space = heap()->new_space();
     heap()->ExpandNewSpaceSizeForTesting();
-    CHECK(new_space->EnsureCurrentCapacity());
+    CHECK(new_space->EnsureCapacityForTesting());
   }
 
   void SealCurrentObjects() {
