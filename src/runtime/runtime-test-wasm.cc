@@ -109,7 +109,7 @@ bool WasmInstanceOverride(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
 // Returns a callable object. The object returns the difference of its two
 // parameters when it is called.
-RUNTIME_FUNCTION(Runtime_SetWasmCompileControls) {
+RUNTIME_FUNCTION(SetWasmCompileControls) {
   HandleScope scope(isolate);
   if (args.length() != 2 || !IsSmi(args[0]) || !IsBoolean(args[1])) {
     return CrashUnlessFuzzing(isolate);
@@ -125,7 +125,7 @@ RUNTIME_FUNCTION(Runtime_SetWasmCompileControls) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_SetWasmInstantiateControls) {
+RUNTIME_FUNCTION(SetWasmInstantiateControls) {
   HandleScope scope(isolate);
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   v8_isolate->SetWasmInstanceCallback(WasmInstanceOverride);
@@ -155,7 +155,7 @@ int WasmStackSize(Isolate* isolate) {
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_CountUnoptimizedWasmToJSWrapper) {
+RUNTIME_FUNCTION(CountUnoptimizedWasmToJSWrapper) {
   SealHandleScope shs(isolate);
   if (args.length() != 1 || !IsWasmInstanceObject(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -194,7 +194,7 @@ RUNTIME_FUNCTION(Runtime_CountUnoptimizedWasmToJSWrapper) {
   return Smi::FromInt(result);
 }
 
-RUNTIME_FUNCTION(Runtime_HasUnoptimizedWasmToJSWrapper) {
+RUNTIME_FUNCTION(HasUnoptimizedWasmToJSWrapper) {
   SealHandleScope shs{isolate};
   if (args.length() != 1 || !IsJSFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -212,7 +212,7 @@ RUNTIME_FUNCTION(Runtime_HasUnoptimizedWasmToJSWrapper) {
           call_target, wrapper_entry));
 }
 
-RUNTIME_FUNCTION(Runtime_HasUnoptimizedJSToJSWrapper) {
+RUNTIME_FUNCTION(HasUnoptimizedJSToJSWrapper) {
   HandleScope shs(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -247,7 +247,7 @@ RUNTIME_FUNCTION(Runtime_HasUnoptimizedJSToJSWrapper) {
   return isolate->heap()->ToBoolean(true);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmTraceEnter) {
+RUNTIME_FUNCTION(WasmTraceEnter) {
   HandleScope shs(isolate);
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(0, args.length());
@@ -285,7 +285,7 @@ RUNTIME_FUNCTION(Runtime_WasmTraceEnter) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmTraceExit) {
+RUNTIME_FUNCTION(WasmTraceExit) {
   HandleScope shs(isolate);
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(1, args.length());
@@ -347,7 +347,7 @@ RUNTIME_FUNCTION(Runtime_WasmTraceExit) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_IsAsmWasmCode) {
+RUNTIME_FUNCTION(IsAsmWasmCode) {
   SealHandleScope shs(isolate);
   if (args.length() != 1 || !IsJSFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -373,7 +373,7 @@ bool DisallowWasmCodegenFromStringsCallback(v8::Local<v8::Context> context,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_DisallowWasmCodegen) {
+RUNTIME_FUNCTION(DisallowWasmCodegen) {
   SealHandleScope shs(isolate);
   if (args.length() != 1 || !IsBoolean(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -385,7 +385,7 @@ RUNTIME_FUNCTION(Runtime_DisallowWasmCodegen) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_IsWasmCode) {
+RUNTIME_FUNCTION(IsWasmCode) {
   SealHandleScope shs(isolate);
   if (args.length() != 1 || !IsJSFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -405,28 +405,28 @@ RUNTIME_FUNCTION(Runtime_IsWasmCode) {
   return isolate->heap()->ToBoolean(is_js_to_wasm);
 }
 
-RUNTIME_FUNCTION(Runtime_IsWasmTrapHandlerEnabled) {
+RUNTIME_FUNCTION(IsWasmTrapHandlerEnabled) {
   DisallowGarbageCollection no_gc;
   return isolate->heap()->ToBoolean(trap_handler::IsTrapHandlerEnabled());
 }
 
-RUNTIME_FUNCTION(Runtime_IsWasmPartialOOBWriteNoop) {
+RUNTIME_FUNCTION(IsWasmPartialOOBWriteNoop) {
   DisallowGarbageCollection no_gc;
   return isolate->heap()->ToBoolean(wasm::kPartialOOBWritesAreNoops);
 }
 
-RUNTIME_FUNCTION(Runtime_IsThreadInWasm) {
+RUNTIME_FUNCTION(IsThreadInWasm) {
   DisallowGarbageCollection no_gc;
   return isolate->heap()->ToBoolean(trap_handler::IsThreadInWasm());
 }
 
-RUNTIME_FUNCTION(Runtime_GetWasmRecoveredTrapCount) {
+RUNTIME_FUNCTION(GetWasmRecoveredTrapCount) {
   HandleScope scope(isolate);
   size_t trap_count = trap_handler::GetRecoveredTrapCount();
   return *isolate->factory()->NewNumberFromSize(trap_count);
 }
 
-RUNTIME_FUNCTION(Runtime_GetWasmExceptionTagId) {
+RUNTIME_FUNCTION(GetWasmExceptionTagId) {
   HandleScope scope(isolate);
   if (args.length() != 2 || !IsWasmExceptionPackage(args[0]) ||
       !IsWasmInstanceObject(args[1]) ||
@@ -451,7 +451,7 @@ RUNTIME_FUNCTION(Runtime_GetWasmExceptionTagId) {
   return CrashUnlessFuzzing(isolate);
 }
 
-RUNTIME_FUNCTION(Runtime_GetWasmExceptionValues) {
+RUNTIME_FUNCTION(GetWasmExceptionValues) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsWasmExceptionPackage(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -479,7 +479,7 @@ RUNTIME_FUNCTION(Runtime_GetWasmExceptionValues) {
   return *isolate->factory()->NewJSArrayWithElements(externalized_values);
 }
 
-RUNTIME_FUNCTION(Runtime_SerializeWasmModule) {
+RUNTIME_FUNCTION(SerializeWasmModule) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsWasmModuleObject(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -506,7 +506,7 @@ RUNTIME_FUNCTION(Runtime_SerializeWasmModule) {
 
 // Take an array buffer and attempt to reconstruct a compiled wasm module.
 // Return undefined if unsuccessful.
-RUNTIME_FUNCTION(Runtime_DeserializeWasmModule) {
+RUNTIME_FUNCTION(DeserializeWasmModule) {
   HandleScope scope(isolate);
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   CHECK_EQ(2, args.length());
@@ -540,7 +540,7 @@ RUNTIME_FUNCTION(Runtime_DeserializeWasmModule) {
   return *module_object;
 }
 
-RUNTIME_FUNCTION(Runtime_WasmGetNumberOfInstances) {
+RUNTIME_FUNCTION(WasmGetNumberOfInstances) {
   SealHandleScope shs(isolate);
   if (args.length() != 1 || !IsWasmModuleObject(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -555,7 +555,7 @@ RUNTIME_FUNCTION(Runtime_WasmGetNumberOfInstances) {
   return Smi::FromInt(instance_count);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmNumCodeSpaces) {
+RUNTIME_FUNCTION(WasmNumCodeSpaces) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsJSObject(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -598,7 +598,7 @@ void PrintRep(Address address, const char* str) {
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_WasmTraceMemory) {
+RUNTIME_FUNCTION(WasmTraceMemory) {
   SealHandleScope scope(isolate);
   if (args.length() != 1 || !IsSmi(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -698,7 +698,7 @@ bool ValidateFunctionNowIfNeeded(Isolate* isolate,
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_WasmTierUpFunction) {
+RUNTIME_FUNCTION(WasmTierUpFunction) {
   DCHECK(!v8_flags.wasm_jitless);
 
   HandleScope scope(isolate);
@@ -722,7 +722,7 @@ RUNTIME_FUNCTION(Runtime_WasmTierUpFunction) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmTriggerTierUpForTesting) {
+RUNTIME_FUNCTION(WasmTriggerTierUpForTesting) {
   DCHECK(!v8_flags.wasm_jitless);
 
   HandleScope scope(isolate);
@@ -746,7 +746,7 @@ RUNTIME_FUNCTION(Runtime_WasmTriggerTierUpForTesting) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmNull) {
+RUNTIME_FUNCTION(WasmNull) {
   // This isn't exposed to fuzzers. (Wasm nulls may not appear in JS.)
   HandleScope scope(isolate);
   return ReadOnlyRoots(isolate).wasm_null();
@@ -816,7 +816,7 @@ static Tagged<Object> CreateDummyWasmLookAlikeForFuzzing(Isolate* isolate) {
 }
 
 // Creates a new wasm struct with one i64 (value 0x7AADF00DBAADF00D).
-RUNTIME_FUNCTION(Runtime_WasmStruct) {
+RUNTIME_FUNCTION(WasmStruct) {
   HandleScope scope(isolate);
   if (v8_flags.jitless && !v8_flags.wasm_jitless) {
     return CreateDummyWasmLookAlikeForFuzzing(isolate);
@@ -840,7 +840,7 @@ RUNTIME_FUNCTION(Runtime_WasmStruct) {
 }
 
 // Creates a new wasm array of type i64 with one element (0x7AADF00DBAADF00D).
-RUNTIME_FUNCTION(Runtime_WasmArray) {
+RUNTIME_FUNCTION(WasmArray) {
   HandleScope scope(isolate);
   if (v8_flags.jitless && !v8_flags.wasm_jitless) {
     return CreateDummyWasmLookAlikeForFuzzing(isolate);
@@ -863,19 +863,19 @@ RUNTIME_FUNCTION(Runtime_WasmArray) {
   return CreateWasmObject(isolate, base::VectorOf(wasm_module_bytes), false);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmEnterDebugging) {
+RUNTIME_FUNCTION(WasmEnterDebugging) {
   HandleScope scope(isolate);
   wasm::GetWasmEngine()->EnterDebuggingForIsolate(isolate);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WasmLeaveDebugging) {
+RUNTIME_FUNCTION(WasmLeaveDebugging) {
   HandleScope scope(isolate);
   wasm::GetWasmEngine()->LeaveDebuggingForIsolate(isolate);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_IsWasmDebugFunction) {
+RUNTIME_FUNCTION(IsWasmDebugFunction) {
   HandleScope scope(isolate);
   if (args.length() != 1 ||
       !WasmExportedFunction::IsWasmExportedFunction(args[0])) {
@@ -895,7 +895,7 @@ RUNTIME_FUNCTION(Runtime_IsWasmDebugFunction) {
                                     code->for_debugging());
 }
 
-RUNTIME_FUNCTION(Runtime_IsLiftoffFunction) {
+RUNTIME_FUNCTION(IsLiftoffFunction) {
   HandleScope scope(isolate);
   if (args.length() != 1 ||
       !WasmExportedFunction::IsWasmExportedFunction(args[0])) {
@@ -914,7 +914,7 @@ RUNTIME_FUNCTION(Runtime_IsLiftoffFunction) {
   return isolate->heap()->ToBoolean(code && code->is_liftoff());
 }
 
-RUNTIME_FUNCTION(Runtime_IsTurboFanFunction) {
+RUNTIME_FUNCTION(IsTurboFanFunction) {
   HandleScope scope(isolate);
   if (args.length() != 1 ||
       !WasmExportedFunction::IsWasmExportedFunction(args[0])) {
@@ -933,7 +933,7 @@ RUNTIME_FUNCTION(Runtime_IsTurboFanFunction) {
   return isolate->heap()->ToBoolean(code && code->is_turbofan());
 }
 
-RUNTIME_FUNCTION(Runtime_IsUncompiledWasmFunction) {
+RUNTIME_FUNCTION(IsUncompiledWasmFunction) {
   HandleScope scope(isolate);
   if (args.length() != 1 ||
       !WasmExportedFunction::IsWasmExportedFunction(args[0])) {
@@ -950,7 +950,7 @@ RUNTIME_FUNCTION(Runtime_IsUncompiledWasmFunction) {
   return isolate->heap()->ToBoolean(!native_module->HasCode(func_index));
 }
 
-RUNTIME_FUNCTION(Runtime_FreezeWasmLazyCompilation) {
+RUNTIME_FUNCTION(FreezeWasmLazyCompilation) {
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(args.length(), 1);
   DCHECK(IsWasmInstanceObject(args[0]));
@@ -964,7 +964,7 @@ RUNTIME_FUNCTION(Runtime_FreezeWasmLazyCompilation) {
 
 // This runtime function enables WebAssembly imported strings through an
 // embedder callback and thereby bypasses the value in v8_flags.
-RUNTIME_FUNCTION(Runtime_SetWasmImportedStringsEnabled) {
+RUNTIME_FUNCTION(SetWasmImportedStringsEnabled) {
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
   }
@@ -981,22 +981,22 @@ RUNTIME_FUNCTION(Runtime_SetWasmImportedStringsEnabled) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_FlushLiftoffCode) {
+RUNTIME_FUNCTION(FlushLiftoffCode) {
   auto [code_size, metadata_size] = wasm::GetWasmEngine()->FlushLiftoffCode();
   return Smi::FromInt(static_cast<int>(code_size + metadata_size));
 }
 
-RUNTIME_FUNCTION(Runtime_WasmTriggerCodeGC) {
+RUNTIME_FUNCTION(WasmTriggerCodeGC) {
   wasm::GetWasmEngine()->TriggerCodeGCForTesting();
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_EstimateCurrentMemoryConsumption) {
+RUNTIME_FUNCTION(EstimateCurrentMemoryConsumption) {
   size_t result = wasm::GetWasmEngine()->EstimateCurrentMemoryConsumption();
   return Smi::FromInt(static_cast<int>(result));
 }
 
-RUNTIME_FUNCTION(Runtime_WasmCompiledExportWrappersCount) {
+RUNTIME_FUNCTION(WasmCompiledExportWrappersCount) {
   int count = isolate->counters()
                   ->wasm_compiled_export_wrapper()
                   ->GetInternalPointer()
@@ -1004,12 +1004,12 @@ RUNTIME_FUNCTION(Runtime_WasmCompiledExportWrappersCount) {
   return Smi::FromInt(count);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmDeoptsExecutedCount) {
+RUNTIME_FUNCTION(WasmDeoptsExecutedCount) {
   int count = wasm::GetWasmEngine()->GetDeoptsExecutedCount();
   return Smi::FromInt(count);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmDeoptsExecutedForFunction) {
+RUNTIME_FUNCTION(WasmDeoptsExecutedForFunction) {
   if (args.length() != 1 ||
       !WasmExportedFunction::IsWasmExportedFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -1032,12 +1032,12 @@ RUNTIME_FUNCTION(Runtime_WasmDeoptsExecutedForFunction) {
   return Smi::FromInt(entry->second);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmSwitchToTheCentralStackCount) {
+RUNTIME_FUNCTION(WasmSwitchToTheCentralStackCount) {
   int count = isolate->wasm_switch_to_the_central_stack_counter();
   return Smi::FromInt(count);
 }
 
-RUNTIME_FUNCTION(Runtime_CheckIsOnCentralStack) {
+RUNTIME_FUNCTION(CheckIsOnCentralStack) {
   // This function verifies that itself, and therefore the JS function that
   // called it, is running on the central stack. This is used to check that wasm
   // switches to the central stack to run JS imports.
@@ -1047,7 +1047,7 @@ RUNTIME_FUNCTION(Runtime_CheckIsOnCentralStack) {
 
 // Takes a type index, creates a ValueType for (ref $index) and returns its
 // raw bit field. Useful for sandbox tests.
-RUNTIME_FUNCTION(Runtime_BuildRefTypeBitfield) {
+RUNTIME_FUNCTION(BuildRefTypeBitfield) {
   SealHandleScope scope(isolate);
   if (args.length() != 2 || !IsSmi(args[0]) || !IsWasmInstanceObject(args[1])) {
     return CrashUnlessFuzzing(isolate);
@@ -1072,7 +1072,7 @@ RUNTIME_FUNCTION(Runtime_BuildRefTypeBitfield) {
 // builds (to save binary size). Hence also skip the runtime function in
 // official builds.
 #ifdef V8_WASM_RANDOM_FUZZERS
-RUNTIME_FUNCTION(Runtime_WasmGenerateRandomModule) {
+RUNTIME_FUNCTION(WasmGenerateRandomModule) {
   if (v8_flags.jitless) {
     return CrashUnlessFuzzing(isolate);
   }
