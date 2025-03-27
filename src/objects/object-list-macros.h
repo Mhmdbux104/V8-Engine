@@ -153,6 +153,7 @@ namespace internal {
   V(JSDisposableStackBase)                      \
   V(JSSyncDisposableStack)                      \
   V(JSAsyncDisposableStack)                     \
+  V(JSCppHeapExternalObject)                    \
   V(JSExternalObject)                           \
   V(JSFinalizationRegistry)                     \
   V(JSFunction)                                 \
@@ -415,6 +416,8 @@ namespace internal {
   V(FreeSpaceOrFiller)                       \
   V(FunctionContext)                         \
   V(JSApiObject)                             \
+  V(JSApiWrapperObject)                      \
+  V(JSObjectWithCppHeapPointer)              \
   V(JSClassConstructor)                      \
   V(JSLastDummyApiObject)                    \
   V(JSPromiseConstructor)                    \

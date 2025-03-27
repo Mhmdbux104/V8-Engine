@@ -258,7 +258,7 @@ void ContextSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
   // Object has not yet been serialized.  Serialize it here.
   ObjectSerializer serializer(this, obj, &sink_);
   serializer.Serialize(slot_type);
-  if (IsJSApiWrapperObject(obj->map())) {
+  if (InstanceTypeChecker::IsJSApiWrapperObject(instance_type)) {
     SerializeApiWrapperFields(Cast<JSObject>(obj));
   }
 }

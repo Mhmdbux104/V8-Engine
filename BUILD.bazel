@@ -685,6 +685,7 @@ filegroup(
         "include/v8-callbacks.h",
         "include/v8-container.h",
         "include/v8-context.h",
+        "include/v8-cpp-heap-external.h",
         "include/v8-cppgc.h",
         "include/v8-data.h",
         "include/v8-date.h",
