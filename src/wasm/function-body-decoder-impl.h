@@ -4383,6 +4383,50 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     return 1 + imm.length;
   }
 
+  bool IsSubtypeVec(base::Vector<const ValueType> sub,
+                    base::Vector<const ValueType> spr) {
+    if (sub.size() != spr.size()) return false;
+
+    auto spr_it = spr.begin();
+    for (ValueType sb_type : sub) {
+      if (!IsSubtypeOf(sb_type, *spr_it++, this->module_)) return false;
+    }
+    return true;
+  }
+
+  DECODE(Switch) {
+    CHECK_PROTOTYPE_OPCODE(wasmfx);
+    this->detected_->add_wasmfx();
+
+    ContIndexImmediate contimm(this, this->pc_ + 1, validate);
+    if (!this->ValidateCont(this->pc_ + 1, contimm)) return 0;
+
+    TagIndexImmediate tagimm(this, this->pc_ + 1, validate);
+    if (!this->Validate(this->pc_ + 1, tagimm)) return 0;
+
+    const FunctionSig* tag_sig = tagimm.tag->ToFunctionSig();
+    const FunctionSig* cont_sig =
+        this->module_->signature(contimm.cont_type->contfun_typeindex());
+
+    if (!VALIDATE(IsSubtypeVec(cont_sig->returns(), tag_sig->returns()))) {
+      this->DecodeError("return(s) from continuation %d do not match tag %d",
+                        contimm.index, tagimm.index);
+      return 0;
+    }
+
+    const base::Vector<const ValueType> cont_args = cont_sig->parameters();
+
+    if (!VALIDATE(cont_args.size() >= 1 &&
+                  IsSubtypeOf(cont_args.last(), kWasmContRef, this->module_))) {
+      this->DecodeError(
+          "expecting a (ref null? cont) as last paramater of type %d",
+          contimm.index);
+      return 0;
+    }
+
+    return 1 + contimm.length + tagimm.length;
+  }
+
   DECODE(Numeric) {
     auto [full_opcode, opcode_length] =
         this->template read_prefixed_opcode<ValidationTag>(this->pc_,
@@ -4511,6 +4555,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     DECODE_IMPL(ContNew);
     DECODE_IMPL(Resume);
     DECODE_IMPL(Suspend);
+    DECODE_IMPL(Switch);
     DECODE_IMPL(BrOnNull);
     DECODE_IMPL(BrOnNonNull);
     DECODE_IMPL(Loop);
