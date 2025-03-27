@@ -861,7 +861,7 @@
     },
 
     'debug': {
-      'gn_args': 'is_debug=true v8_enable_backtrace=true',
+      'gn_args': 'is_debug=true v8_enable_backtrace=true v8_allow_outdated_builtin_effects=false',
     },
 
     'debug_bot_no_slow_dchecks': {
@@ -973,7 +973,7 @@
     },
 
     'release': {
-      'gn_args': 'is_debug=false dcheck_always_on=false',
+      'gn_args': 'is_debug=false dcheck_always_on=false v8_allow_outdated_builtin_effects=false',
     },
 
     'backtrace': {
