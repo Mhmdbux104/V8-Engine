@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d190da84_c45a4bb4",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-03-27T14:58:35Z",
+      "side": 1,
+      "message": "Done (changed to `for which`)",
+      "parentUuid": "d55b0d1f_a20169e8",
+      "range": {
+        "startLine": 2290,
+        "startChar": 32,
+        "endLine": 2290,
+        "endChar": 36
+      },
+      "revId": "e6b5222ca670e2e89a7c573e56b8d773117a2d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d6b24ab_aa57cc6e",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1006163_bbbe3654",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-03-27T14:58:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6b24ab_aa57cc6e",
+      "revId": "e6b5222ca670e2e89a7c573e56b8d773117a2d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a5b2065_292c0827",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-03-27T14:46:56Z",
       "side": 1,
       "message": "Nit: adding `using enum FastJsonStringifierObjectKeyResult;` after the  enum definition might make the code look nicer.",
+      "range": {
+        "startLine": 2814,
+        "startChar": 24,
+        "endLine": 2814,
+        "endChar": 68
+      },
+      "revId": "e6b5222ca670e2e89a7c573e56b8d773117a2d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca3f5b7_ec18d34a",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-03-27T14:58:35Z",
+      "side": 1,
+      "message": "I also wanted to change `FastJsonStringifierResult` to the \"new\" style (e.g. `kSuccess` instead of `SUCCESS`). `using enum ...` wouldn\u0027t work for both of them then.",
+      "parentUuid": "8a5b2065_292c0827",
       "range": {
         "startLine": 2814,
         "startChar": 24,
