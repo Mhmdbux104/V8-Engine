@@ -112,6 +112,36 @@ bool BoundedPageAllocator::AllocatePagesAt(Address address, size_t size,
   return true;
 }
 
+bool BoundedPageAllocator::ReallocatePagesAt(void* address, size_t old_size,
+                                             size_t new_size,
+                                             PageAllocator::Permission access) {
+  MutexGuard guard(&mutex_);
+
+  Address address_at = reinterpret_cast<Address>(address);
+  DCHECK(IsAligned(old_size, allocate_page_size_));
+  DCHECK(IsAligned(new_size, allocate_page_size_));
+
+  DCHECK_GT(new_size, old_size);
+  DCHECK(region_allocator_.contains(address_at, new_size));
+
+  if (!region_allocator_.GrowRegion(address_at, new_size)) {
+    allocation_status_ = AllocationStatus::kHintedAddressTakenOrNotFound;
+    return false;
+  }
+
+  if (!page_allocator_->SetPermissions(
+          reinterpret_cast<void*>(address_at + old_size), new_size - old_size,
+          access)) {
+    // This most likely means that we ran out of memory.
+    CHECK_EQ(region_allocator_.FreeRegion(address_at), new_size);
+    allocation_status_ = AllocationStatus::kFailedToCommit;
+    return false;
+  }
+
+  allocation_status_ = AllocationStatus::kSuccess;
+  return true;
+}
+
 bool BoundedPageAllocator::ReserveForSharedMemoryMapping(void* ptr,
                                                          size_t size) {
   MutexGuard guard(&mutex_);

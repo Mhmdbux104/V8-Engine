@@ -15,6 +15,8 @@
 
 namespace v8::internal {
 
+class RootVisitor;
+
 class GCCallbacks final {
  public:
   using CallbackType = void (*)(v8::Isolate*, GCType, GCCallbackFlags, void*);
@@ -72,6 +74,11 @@ class GCCallbacks final {
   std::vector<CallbackData> callbacks_;
 };
 
+class GCRootsProvider {
+ public:
+  virtual void Iterate(RootVisitor* v) = 0;
+};
+
 class GCCallbacksInSafepoint final {
  public:
   using CallbackType = void (*)(void*);
@@ -99,6 +106,12 @@ class GCCallbacksInSafepoint final {
     }
   }
 
+  void IterateRoots(RootVisitor* v) const {
+    if (roots_provider_) {
+      roots_provider_->Iterate(v);
+    }
+  }
+
   bool IsEmpty() const { return callbacks_.empty(); }
 
  private:
@@ -121,6 +134,21 @@ class GCCallbacksInSafepoint final {
   }
 
   std::vector<CallbackData> callbacks_;
+  GCRootsProvider* roots_provider_ = nullptr;
+
+  friend class GCRootsProviderScope;
+};
+
+class GCRootsProviderScope {
+ public:
+  GCRootsProviderScope(LocalHeap* local_heap, GCRootsProvider* provider);
+  ~GCRootsProviderScope();
+
+  GCRootsProviderScope(GCRootsProviderScope&) = delete;
+  GCRootsProviderScope(GCRootsProviderScope&&) = delete;
+
+ private:
+  LocalHeap* local_heap_;
 };
 
 }  // namespace v8::internal
