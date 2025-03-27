@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2d05c4_b83b93ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-27T15:11:42Z",
+      "side": 1,
+      "message": "Please double check if this change makes sense. I am not sure if we really always have a process-global read only space.",
+      "revId": "7c7aacba2aecb14e4d35bedf4a106d6f45523caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
