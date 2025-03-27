@@ -16,6 +16,24 @@
       "message": "I have an updated patch with the requested changes but I\u0027m having some issues getting it uploaded to this CL. How can I commit those changes to this existing CL? I would rather not create a new CL to keep the context of this one.\n\n\n```diff\ndiff --git a/src/codegen/code-stub-assembler.cc b/src/codegen/code-stub-assembler.cc\nindex 60e10df6307..5d4906c26bc 100644\n--- a/src/codegen/code-stub-assembler.cc\n+++ b/src/codegen/code-stub-assembler.cc\n@@ -1940,8 +1940,18 @@ TNode\u003cCode\u003e CodeStubAssembler::LoadCodeObjectFromJSDispatchTable(\n   TNode\u003cUintPtrT\u003e value \u003d Load\u003cUintPtrT\u003e(table, offset);\n   // The LSB is used as marking bit by the js dispatch table, so here we have\n   // to set it using a bitwise OR as it may or may not be set.\n+\n+  TNode\u003cUintPtrT\u003e shifted_value;\n+  if (JSDispatchEntry::kObjectPointerShift \u003d\u003d 0) {\n+    shifted_value \u003d WordShr(value, UintPtrConstant(JSDispatchEntry::kObjectPointerShift));\n+  } else {\n+    shifted_value \u003d UintPtrAdd(\n+      WordShr(value, UintPtrConstant(JSDispatchEntry::kObjectPointerShift)),\n+      UintPtrConstant(JSDispatchEntry::kObjectPointerOffset));\n+  }\n+\n   value \u003d UncheckedCast\u003cUintPtrT\u003e(WordOr(\n-      UintPtrAdd(WordShr(value, UintPtrConstant(JSDispatchEntry::kObjectPointerShift)), UintPtrConstant(JSDispatchEntry::kObjectPointerOffset)),\n+      shifted_value,\n       UintPtrConstant(kHeapObjectTag)));\n   return CAST(BitcastWordToTagged(value));\n }\ndiff --git a/src/sandbox/js-dispatch-table-inl.h b/src/sandbox/js-dispatch-table-inl.h\nindex a7fa9d00a25..58bf2649ff5 100644\n--- a/src/sandbox/js-dispatch-table-inl.h\n+++ b/src/sandbox/js-dispatch-table-inl.h\n@@ -21,9 +21,9 @@ void JSDispatchEntry::MakeJSDispatchEntry(Address object, Address entrypoint,\n                                           uint16_t parameter_count,\n                                           bool mark_as_alive) {\n   DCHECK_EQ(object \u0026 kHeapObjectTag, 0);\n-#if !defined(_AIX)\n-  DCHECK_EQ((object \u003c\u003c kObjectPointerShift) \u003e\u003e kObjectPointerShift, object);\n-#endif\n+  DCHECK_EQ((((object - kObjectPointerOffset) \u003c\u003c kObjectPointerShift) \u003e\u003e kObjectPointerShift) + kObjectPointerOffset, object);\n+  DCHECK_EQ((object - kObjectPointerOffset) + kObjectPointerOffsetobject, object);\n+  DCHECK_LT((object - kObjectPointerOffset), 1L \u003c\u003c ((sizeof(encoded_word_) * 8) - kObjectPointerShift));\n \n   Address payload \u003d\n       ((object - kObjectPointerOffset) \u003c\u003c kObjectPointerShift) | (parameter_count \u0026 kParameterCountMask);\n```",
       "revId": "026cc4444c7ac38e15b9692153edf3b912e08c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47285dfb_fb39352c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-27T12:39:03Z",
+      "side": 1,
+      "message": "if you commit to the same branch and then `git cl upload` it should add it as a new patchset. \n\nIf that doesn\u0027t work here is an easy way to start from scratch:\n\n1. follow the instructions in: 3-dot menu -\u003e download patch -\u003e branch\n2. in the repo in that fresh branch do `git cl issue 6320599`\n3. commit changes and `git cl upload`",
+      "parentUuid": "a08b218b_a6b3597f",
+      "revId": "026cc4444c7ac38e15b9692153edf3b912e08c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
