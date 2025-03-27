@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df725b2_27f3d7a8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-27T14:23:24Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter. It only affects a experimental flag anyways.",
+      "parentUuid": "ec36d31c_84c453ff",
+      "range": {
+        "startLine": 658,
+        "startChar": 0,
+        "endLine": 658,
+        "endChar": 11
+      },
+      "revId": "7179d380cd3df5f9d73cbbe1e5e1d7a88a6dce2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3ae84af_931b5c38",
@@ -94,6 +118,30 @@
       "writtenOn": "2025-03-27T14:20:49Z",
       "side": 1,
       "message": "It would probably be faster to just make inlineable_call an ordered_set of some kind. Or is there a specific reason not to do it?",
+      "range": {
+        "startLine": 72,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "7179d380cd3df5f9d73cbbe1e5e1d7a88a6dce2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72acf511_5e2b93d6",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-03-27T14:23:24Z",
+      "side": 1,
+      "message": "I agree. And I will do this in the future. By for now, I think we should have a way to run in the same order as eager, to compare the \"cost\" of not doing any extra optimization. I felt that this is not critical and was easier to maintain the order with a vector.",
+      "parentUuid": "d3ae84af_931b5c38",
       "range": {
         "startLine": 72,
         "startChar": 14,
