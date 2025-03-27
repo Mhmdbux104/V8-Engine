@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf78e549_dc45ba3a",
+        "filename": "include/v8-cpp-heap-external.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-27T22:42:06Z",
+      "side": 1,
+      "message": "For my purposes, we\u0027d also need to change `[Get|Set]ContinuationPreservedEmbedderData()` (not sure if that\u0027s included in your comment).",
+      "parentUuid": "dc254b77_899c31b9",
+      "range": {
+        "startLine": 23,
+        "startChar": 41,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19079705_37298e01",
         "filename": "src/diagnostics/objects-printer.cc",
         "patchSetId": 15
@@ -54,6 +78,24 @@
       "writtenOn": "2025-03-27T16:51:28Z",
       "side": 1,
       "message": "Printing the handle is not super useful, you could get the actual pointer via `GetCppHeapWrappable(isolate, kAnyCppHeapPointer)` if you manage to get the isolate via `Isolate::TryGetCurrent()`.",
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5baf5f3c_c14acb93",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-27T22:42:06Z",
+      "side": 1,
+      "message": "Is `GetIsolate()` okay instead of `Isolate::TryGetCurrent()`? `JSObjectPrintHeader()` uses that. I guess this will have to change if breaking the inheritance from JSObject.\n\nAlso, it might be worth changing this for `JSAPIObjectWithEmbedderSlotsPrintHeader()` too.",
+      "parentUuid": "19079705_37298e01",
       "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e848d6_dbe727b9",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-27T22:42:06Z",
+      "side": 1,
+      "message": "Ah better; done.",
+      "parentUuid": "f68ab077_5648e496",
+      "range": {
+        "startLine": 492,
+        "startChar": 6,
+        "endLine": 494,
+        "endChar": 46
+      },
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cbfd784_c287485a",
@@ -94,6 +160,24 @@
       "writtenOn": "2025-03-27T16:51:28Z",
       "side": 1,
       "message": "Could you please \n1) move this and `IsJSApiWrapperObject(Tagged\u003cMap\u003e/InstanceType)` to InstanceTypeChecker namespace, see predicates for `MaybeReadOnlyJSObject` (`INSTANCE_TYPE_CHECKERS_CUSTOM` and `IsMaybeReadOnlyJSObject(..)`) for reference,\n2) reuse `InstanceTypeChecker::IsJSApiWrapperObject(instance_type)` here.",
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286b4fcb_c804dc62",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-03-27T22:42:06Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "2cbfd784_c287485a",
       "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
