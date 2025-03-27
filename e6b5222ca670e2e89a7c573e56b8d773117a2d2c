@@ -145,6 +145,30 @@
       },
       "revId": "e6b5222ca670e2e89a7c573e56b8d773117a2d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4019d456_c33a67a3",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-27T15:12:51Z",
+      "side": 1,
+      "message": "You could have renamed the key results to:\n  kKeySuccess,\n  kKeyNeedsEscaping,\n  kKeyChangeEncoding.",
+      "parentUuid": "bca3f5b7_ec18d34a",
+      "range": {
+        "startLine": 2814,
+        "startChar": 24,
+        "endLine": 2814,
+        "endChar": 68
+      },
+      "revId": "e6b5222ca670e2e89a7c573e56b8d773117a2d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
