@@ -17,43 +17,44 @@ try {
 } catch (e) {}
 try {
   if (foo) {
-    try {
+    baz();
+    baz();
+    if (bar) {
       baz();
-    } catch (e) {}
-    try {
       baz();
-    } catch (e) {}
-    try {
-      if (bar) {
-        try {
-          baz();
-        } catch (e) {}
-        try {
-          baz();
-        } catch (e) {}
-      }
-    } catch (e) {}
+    }
   }
 } catch (e) {}
 // Original: try_catch_distribution.js
+try {
+  baz();
+} catch (e) {}
+try {
+  baz();
+} catch (e) {}
+try {
+  if (foo) {
+    baz();
+    baz();
+    if (bar) {
+      baz();
+      baz();
+    }
+  }
+} catch (e) {}
+// Original: try_catch_distribution.js
+try {
+  baz();
+} catch (e) {}
 baz();
 try {
-  baz();
-} catch (e) {}
-try {
   if (foo) {
-    try {
+    baz();
+    baz();
+    if (bar) {
       baz();
-    } catch (e) {}
-    try {
       baz();
-    } catch (e) {}
-    try {
-      if (bar) {
-        baz();
-        baz();
-      }
-    } catch (e) {}
+    }
   }
 } catch (e) {}
 // Original: try_catch_distribution.js
@@ -75,33 +76,6 @@ try {
       if (bar) {
         baz();
         baz();
-      }
-    } catch (e) {}
-  }
-} catch (e) {}
-// Original: try_catch_distribution.js
-try {
-  baz();
-} catch (e) {}
-try {
-  baz();
-} catch (e) {}
-try {
-  if (foo) {
-    try {
-      baz();
-    } catch (e) {}
-    try {
-      baz();
-    } catch (e) {}
-    try {
-      if (bar) {
-        try {
-          baz();
-        } catch (e) {}
-        try {
-          baz();
-        } catch (e) {}
       }
     } catch (e) {}
   }
