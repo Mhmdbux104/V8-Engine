@@ -22,6 +22,30 @@
       },
       "revId": "1bf4e62d39af74dd0c3603604d51f624b81ba984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a755af7_c5f4f13b",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-27T09:47:22Z",
+      "side": 0,
+      "message": "Name is a combo type (String | Symbol), we will never say \"the type of this object is Name\", we\u0027ll only say \"the type of this object is a \u003csome-string-subtype\u003e\" or \"the type of this object is a Symbol\"",
+      "parentUuid": "beeca268_36fbac2c",
+      "range": {
+        "startLine": 710,
+        "startChar": 2,
+        "endLine": 710,
+        "endChar": 46
+      },
+      "revId": "1bf4e62d39af74dd0c3603604d51f624b81ba984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

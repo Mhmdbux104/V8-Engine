@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad38e39b_cf17e09f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4794,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-27T09:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd25989_79a2818d",
+      "range": {
+        "startLine": 4793,
+        "startChar": 0,
+        "endLine": 4794,
+        "endChar": 48
+      },
+      "revId": "b57cc5e60df095fcde84129bec20f9e0d1280b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d7019bf_b1e05e19",
@@ -88,6 +112,24 @@
       "writtenOn": "2025-03-26T12:38:37Z",
       "side": 1,
       "message": "This could now be an enum LeafNodeType, wdyt?",
+      "revId": "b57cc5e60df095fcde84129bec20f9e0d1280b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b554e4ff_7c6d3f22",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-27T09:47:22Z",
+      "side": 1,
+      "message": "As discussed, not doing this, too messy to have multiple enums for types.",
+      "parentUuid": "5d7019bf_b1e05e19",
       "revId": "b57cc5e60df095fcde84129bec20f9e0d1280b48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d47b2ac_6500b370",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-27T09:47:22Z",
+      "side": 1,
+      "message": "As discussed, instead of this, adding an assert that the Unknown type is set correctly.",
+      "parentUuid": "f3cdcd29_482562fc",
+      "revId": "b57cc5e60df095fcde84129bec20f9e0d1280b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a482bb7f_9f8f59bf",
@@ -122,6 +182,30 @@
       "writtenOn": "2025-03-26T12:30:15Z",
       "side": 1,
       "message": "Nit: EmptyNodeType",
+      "range": {
+        "startLine": 660,
+        "startChar": 26,
+        "endLine": 660,
+        "endChar": 44
+      },
+      "revId": "b57cc5e60df095fcde84129bec20f9e0d1280b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fcc10a_f8b7d5a8",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-27T09:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a482bb7f_9f8f59bf",
       "range": {
         "startLine": 660,
         "startChar": 26,
@@ -155,6 +239,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c646a9c_73ff2ddc",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-27T09:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d67c0833_d7ed67ed",
+      "range": {
+        "startLine": 703,
+        "startChar": 22,
+        "endLine": 703,
+        "endChar": 49
+      },
+      "revId": "b57cc5e60df095fcde84129bec20f9e0d1280b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8194f373_c84dd834",
@@ -168,6 +276,24 @@
       "writtenOn": "2025-03-26T12:38:37Z",
       "side": 1,
       "message": "We could now split off `IsInstanceOfLeafNodeType`. Then `IsInstanceOfNodeType` would just fall back to the individual bit tests. Then we don\u0027t need to implement a concrete type check for the composed types at all.",
+      "revId": "b57cc5e60df095fcde84129bec20f9e0d1280b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a7906bf_ea26bee0",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-27T09:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8194f373_c84dd834",
       "revId": "b57cc5e60df095fcde84129bec20f9e0d1280b48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
