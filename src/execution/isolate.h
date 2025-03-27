@@ -249,7 +249,7 @@ class WaiterQueueNode;
  * the contents of a MaybeHandle<X>, or the "exception" sentinel value.
  * Example usage:
  *
- * RUNTIME_FUNCTION(Runtime_Func) {
+ * RUNTIME_FUNCTION(Func) {
  *   ...
  *   RETURN_RESULT_OR_FAILURE(
  *       isolate,
@@ -351,7 +351,7 @@ class WaiterQueueNode;
  * return type Object, such as RUNTIME_FUNCTION(...) {...} or BUILTIN(...)
  * {...}. Example usage:
  *
- * RUNTIME_FUNCTION(Runtime_Func) {
+ * RUNTIME_FUNCTION(Func) {
  *   ...
  *   RETURN_FAILURE_ON_EXCEPTION(
  *       isolate,

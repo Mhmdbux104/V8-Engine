@@ -496,6 +496,12 @@ declare_args() {
   # Experimental testing mode where various limits are artificially set lower.
   v8_lower_limits_mode = false
 
+  # When running mksnapshot, if mksnapshot detects that
+  # builtins/builtin-effects.h is outdated, it will crash if
+  # {v8_allow_outdated_builtin_effects} is false, and just print a warning
+  # if it's true.
+  v8_allow_outdated_builtin_effects = true
+
   # Enables the use of partition_alloc as the default allocator for standalone
   # V8. This should be used for benchmarking and testing purposes to more
   # closely mimic in-browser behavior.
@@ -2543,6 +2549,10 @@ template("run_mksnapshot") {
       args += [ "--turboshaft-csa" ]
     }
 
+    if (!v8_allow_outdated_builtin_effects) {
+      args += [ "--fail-mksnapshot-if-outdated-builtins-effects" ]
+    }
+
     # This is needed to distinguish between generating code for the simulator
     # and cross-compiling. The latter may need to run code on the host with the
     # simulator but cannot use simulator-specific instructions.
@@ -3348,6 +3358,7 @@ v8_header_set("v8_internal_headers") {
     "src/builtins/builtins-constructor.h",
     "src/builtins/builtins-definitions.h",
     "src/builtins/builtins-descriptors.h",
+    "src/builtins/builtins-effects.h",
     "src/builtins/builtins-inl.h",
     "src/builtins/builtins-promise.h",
     "src/builtins/builtins-utils-inl.h",
@@ -3556,6 +3567,7 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/turboshaft/builtin-call-descriptors.h",
     "src/compiler/turboshaft/code-elimination-and-simplification-phase.h",
     "src/compiler/turboshaft/copying-phase.h",
+    "src/compiler/turboshaft/csa-effects-computation-phase.h",
     "src/compiler/turboshaft/csa-optimize-phase.h",
     "src/compiler/turboshaft/dataview-lowering-reducer.h",
     "src/compiler/turboshaft/dead-code-elimination-reducer.h",
@@ -5063,6 +5075,7 @@ v8_compiler_sources = [
   "src/compiler/turboshaft/build-graph-phase.cc",
   "src/compiler/turboshaft/code-elimination-and-simplification-phase.cc",
   "src/compiler/turboshaft/copying-phase.cc",
+  "src/compiler/turboshaft/csa-effects-computation.cc",
   "src/compiler/turboshaft/csa-optimize-phase.cc",
   "src/compiler/turboshaft/debug-feature-lowering-phase.cc",
   "src/compiler/turboshaft/decompression-optimization-phase.cc",
