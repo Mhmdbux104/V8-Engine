@@ -33,6 +33,24 @@
       "message": "LGTM, this will probably be helpful for Fuzzilli as there might be empty brackets (I haven\u0027t tried it yet with the new behavior.)",
       "revId": "d17072a91a91d84589f77e4d4acdd9b36913e53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb49615_34b4212f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-27T09:40:18Z",
+      "side": 1,
+      "message": "Yes, exactly: I minified a Fuzzilli report yesterday when I noticed this deficiency.",
+      "parentUuid": "e5446064_065533b6",
+      "revId": "d17072a91a91d84589f77e4d4acdd9b36913e53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
