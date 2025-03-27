@@ -33,6 +33,24 @@
       "message": "LGTM\n\nSide-note: it might actually be nice to have a unified Call/TailCall view. I\u0027ve had a few cases where I want to treat CallOp and TailCallOp the same but end up having to either deconstruct them or write a wrapper around them, which isn\u0027t all that convenient. Or maybe we can just make remove TailCallOp and just add a `bool is_tail_call` field to CallOp?",
       "revId": "a04daa1fc69edc4d87b4da31ef8891301ea2f76a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636f304a_0cb31b1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-03-27T09:20:01Z",
+      "side": 1,
+      "message": "Yes, I thought about keeping it for that matter. But it felt like the wrong way/place to do that. Fixing this on the operations seems also more reasonable to me than having this particular wrapper mostly built for ISel.",
+      "parentUuid": "edcedd83_d0a08ce7",
+      "revId": "a04daa1fc69edc4d87b4da31ef8891301ea2f76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
