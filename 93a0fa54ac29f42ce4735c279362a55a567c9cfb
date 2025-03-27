@@ -16,6 +16,23 @@
       "message": "@syg@chromium.org can you take a look? I\u0027m not sure if there is a better way of doing this using FunctionTemplate.",
       "revId": "93a0fa54ac29f42ce4735c279362a55a567c9cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31277ea_91a48995",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-27T00:04:01Z",
+      "side": 1,
+      "message": "lgtm. Yeah, I don\u0027t see a better way to do this via FunctionTemplate itself. It\u0027d just do ForceSetPrototype under the hood, anyway.",
+      "revId": "93a0fa54ac29f42ce4735c279362a55a567c9cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
