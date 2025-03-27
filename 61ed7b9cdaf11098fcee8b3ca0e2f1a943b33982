@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb037144_2ef20d22",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-27T10:36:11Z",
+      "side": 1,
+      "message": "Ok I see, thanks for adding the comment. Can you add test that this works as intended and can eventually allow the immediate to be used by another cmp?",
+      "parentUuid": "1a0f3620_83ed98c8",
+      "range": {
+        "startLine": 1746,
+        "startChar": 17,
+        "endLine": 1747,
+        "endChar": 70
+      },
+      "revId": "61ed7b9cdaf11098fcee8b3ca0e2f1a943b33982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65a87ad2_7c20f1ce",
         "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
         "patchSetId": 2
