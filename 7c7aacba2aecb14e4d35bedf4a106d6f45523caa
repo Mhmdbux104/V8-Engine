@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "397ee055_e6d64e68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-27T15:56:44Z",
+      "side": 1,
+      "message": "Nit: Something off here?",
+      "revId": "7c7aacba2aecb14e4d35bedf4a106d6f45523caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5b2d05c4_b83b93ad",
@@ -14,6 +31,41 @@
       "writtenOn": "2025-03-27T15:11:42Z",
       "side": 1,
       "message": "Please double check if this change makes sense. I am not sure if we really always have a process-global read only space.",
+      "revId": "7c7aacba2aecb14e4d35bedf4a106d6f45523caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec401422_2b001460",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-27T15:56:44Z",
+      "side": 1,
+      "message": "I just checked with Igor as well and this should be fine. RO space is guaranteed to be the same within an IsolateGroup and `GetReadOnlyRoots()` uses the current IsolateGroup to access the RO heap.",
+      "parentUuid": "5b2d05c4_b83b93ad",
+      "revId": "7c7aacba2aecb14e4d35bedf4a106d6f45523caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acc93fc_64d31a6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-27T15:56:44Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
       "revId": "7c7aacba2aecb14e4d35bedf4a106d6f45523caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
