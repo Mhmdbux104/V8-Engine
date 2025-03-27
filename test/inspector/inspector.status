@@ -62,6 +62,7 @@
   'cpu-profiler/console-profile-wasm': [SKIP],
   'runtime/get-properties': [SKIP],
   'regress/regress-crbug-349248170': [SKIP],
+  'regress/regress-403308742': [SKIP],
 }],  # not has_webassembly or variant == jitless
 
 ##############################################################################
