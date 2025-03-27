@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3a3196_29e6fdfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-27T12:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d38bf48_7baf20d4",
+      "revId": "c57922733a830d3022313f44f579795e7a1ba368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e20bb14_dec9a04c",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-27T11:49:11Z",
       "side": 1,
       "message": "Which should not happen because we have roots on them.",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "c57922733a830d3022313f44f579795e7a1ba368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b477bd_e8c21eb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-27T12:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e20bb14_dec9a04c",
       "range": {
         "startLine": 20,
         "startChar": 28,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a647de26_c16e3942",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-27T12:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1dfbef_79ce6313",
+      "revId": "c57922733a830d3022313f44f579795e7a1ba368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8155888_28b94b92",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-03-27T11:49:11Z",
       "side": 1,
       "message": "Lets use a specific tracking bug for this \"feature\" (removal).",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "c57922733a830d3022313f44f579795e7a1ba368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfcfb38_61d9d7ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-27T12:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8155888_28b94b92",
       "range": {
         "startLine": 24,
         "startChar": 5,
