@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0922846e_24a797d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-27T10:02:52Z",
+      "side": 1,
+      "message": "it\u0027s not really dynamic though, right?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "0cdcb4613765883ea1584999e04d51f137c40230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8234c85b_9b06d1bd",
@@ -14,6 +37,29 @@
       "writtenOn": "2025-03-27T09:50:48Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "0cdcb4613765883ea1584999e04d51f137c40230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995a8b4f_a297ff9a",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-27T10:02:52Z",
+      "side": 1,
+      "message": "we could make this (and code_objects_ size) a template parameter, and actually have a variable sized on-stack array.",
+      "range": {
+        "startLine": 3102,
+        "startChar": 16,
+        "endLine": 3102,
+        "endChar": 17
+      },
       "revId": "0cdcb4613765883ea1584999e04d51f137c40230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
