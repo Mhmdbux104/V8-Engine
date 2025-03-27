@@ -352,7 +352,7 @@ TEST(PagedNewSpace) {
                           MainAllocator::IsNewGeneration::kYes,
                           &allocation_info);
   CHECK(new_space->MaximumCapacity());
-  CHECK(new_space->EnsureCurrentCapacity());
+  CHECK(new_space->EnsureCapacityForTesting());
   CHECK_LT(0, new_space->TotalCapacity());
 
   size_t successful_allocations = 0;

@@ -285,6 +285,7 @@ void IsolateGroup::AddIsolate(Isolate* isolate) {
 
   if (!main_isolate_) {
     main_isolate_ = isolate;
+    isolate->is_main_isolate_ = true;
   }
 
   optimizing_compile_task_executor_->EnsureInitialized();
