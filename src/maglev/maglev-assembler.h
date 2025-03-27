@@ -454,6 +454,7 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
   inline void Move(DoubleRegister dst, double n);
   inline void Move(DoubleRegister dst, Float64 n);
   inline void Move(Register dst, Handle<HeapObject> obj);
+  inline void Move(Register dst, intptr_t p);
 
   inline void MoveTagged(Register dst, Handle<HeapObject> obj);
 
