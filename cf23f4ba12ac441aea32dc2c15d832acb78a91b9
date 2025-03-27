@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fbf80b5_92bef8d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-27T09:46:18Z",
+      "side": 1,
+      "message": "PTAL.\n\nI\u0027m unsure whether it would make sense to unify the function-body-decoder implementation of `RefCastDesc` and `RefCast` more. As you can see, for now I\u0027ve decided to keep them separate, but perhaps we\u0027ll change our minds about that in the future. I can also change it right now if you have a clear opinion on it 😊",
+      "revId": "cf23f4ba12ac441aea32dc2c15d832acb78a91b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
