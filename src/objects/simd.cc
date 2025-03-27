@@ -638,6 +638,29 @@ Maybe<uint8_t> HexToUint8(base::uc16 hex) {
   return Nothing<uint8_t>();
 }
 
+template <typename T>
+bool HandleRemainingHexValues(base::Vector<T> input_vector, size_t i,
+                              uint8_t& result) {
+  T higher = input_vector[i];
+  T lower = input_vector[i + 1];
+
+  uint8_t result_high = 0;
+  Maybe<uint8_t> maybe_result_high = HexToUint8(higher);
+  if (!maybe_result_high.To(&result_high)) {
+    return false;
+  }
+
+  uint8_t result_low = 0;
+  Maybe<uint8_t> maybe_result_low = HexToUint8(lower);
+  if (!maybe_result_low.To(&result_low)) {
+    return false;
+  }
+
+  result_high <<= 4;
+  result = result_high + result_low;
+  return true;
+}
+
 #ifdef __SSE3__
 const __m128i all_11 = _mm_set1_epi8(11);
 __m128i char_0 = _mm_set1_epi8('0');
@@ -804,29 +827,204 @@ bool Uint8ArrayFromHexWithSSE(base::Vector<T> input_vector,
   }
 
   // Handle remaining values
+  uint8_t result = 0;
   for (size_t j = i; j < output_length * 2; j += 2) {
-    T higher = input_vector[j];
-    T lower = input_vector[j + 1];
-
-    uint8_t result = 0;
-    Maybe<uint8_t> maybe_result = HexToUint8(higher);
-    if (!maybe_result.To(&result)) {
+    if (HandleRemainingHexValues(input_vector, j, result)) {
+      static_cast<uint8_t*>(buffer->backing_store())[j / 2] = result;
+    } else {
       return false;
     }
-
-    uint8_t result_low = 0;
-    Maybe<uint8_t> maybe_result_low = HexToUint8(lower);
-    if (!maybe_result_low.To(&result_low)) {
-      return false;
-    }
-
-    result <<= 4;
-    result += result_low;
-    static_cast<uint8_t*>(buffer->backing_store())[j / 2] = result;
   }
 
   return true;
 }
+#endif
+
+#ifdef NEON64
+
+inline uint8x16_t HexToUint8FastWithNeon(uint8x16_t nibbles) {
+  // Example:
+  // nibbles: (0x36, 0x66, 0x46, 0x32, 0x31, 0x32, 0x31, 0x32, 0x36, 0x66, 0x66,
+  // 0x32, 0x31, 0x32, 0x31, 0x66)
+
+  uint8x16_t char_0 = vdupq_n_u8('0');
+  uint8x16_t char_a = vdupq_n_u8('a');
+  uint8x16_t char_A = vdupq_n_u8('A');
+  uint8x16_t all_10 = vdupq_n_u8(10);
+  uint8x16_t all_6 = vdupq_n_u8(6);
+
+  // Create masks and nibbles for different character ranges
+
+  // mask_09: (0xff, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x00,
+  // 0xff, 0xff, 0xff, 0xff, 0x00) nibbles_09: (0x06, 0x00, 0x00, 0x02, 0x01,
+  // 0x02, 0x01, 0x02, 0x06, 0x00, 0x00, 0x02, 0x01, 0x02, 0x01, 0x00)
+  uint8x16_t nibbles_09 = vsubq_u8(nibbles, char_0);
+  uint8x16_t mask_09 = vcgtq_u8(all_10, nibbles_09);
+  nibbles_09 = vandq_u8(nibbles_09, mask_09);
+
+  // mask_af: (0x00, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff,
+  // 0x00, 0x00, 0x00, 0x00, 0xff) nibbles_af: (0x00, 0x0f, 0x00, 0x00, 0x00,
+  // 0x00, 0x00, 0x00, 0x00, 0x0f, 0x0f, 0x00, 0x00, 0x00, 0x00, 0x0f)
+  uint8x16_t nibbles_af = vsubq_u8(nibbles, char_a);
+  uint8x16_t mask_af = vcgtq_u8(all_6, nibbles_af);
+  nibbles_af = vandq_u8(vaddq_u8(nibbles_af, all_10), mask_af);
+
+  // mask_AF: (0x00, 0x00, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  // 0x00, 0x00, 0x00, 0x00, 0x00) nibbles_AF: (0x00, 0x00, 0x0f, 0x00, 0x00,
+  // 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00)
+  uint8x16_t nibbles_AF = vsubq_u8(nibbles, char_A);
+  uint8x16_t mask_AF = vcgtq_u8(all_6, nibbles_AF);
+  nibbles_AF = vandq_u8(vaddq_u8(nibbles_AF, all_10), mask_AF);
+
+  // Combine masks to check if all nibbles are valid hex values
+  // (0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+  // 0xff, 0xff, 0xff, 0xff)
+  uint8x16_t combined_mask = vorrq_u8(vorrq_u8(mask_af, mask_AF), mask_09);
+
+  // Check if all bytes are 0xFF
+  uint8x16_t all_ff = vdupq_n_u8(0xff);
+  uint8x16_t equality_result = vceqq_u8(combined_mask, all_ff);
+  uint64x2_t equality_result_64 = vreinterpretq_u64_u8(equality_result);
+  uint64_t high = vgetq_lane_u64(equality_result_64, 1);
+  uint64_t low = vgetq_lane_u64(equality_result_64, 0);
+
+  if (high != ~0ULL || low != ~0ULL) {
+    return vdupq_n_u8(11);
+  }
+
+  // Combine the results using bitwise OR
+  // returns (0x06, 0x0f, 0x0f, 0x02, 0x01, 0x02, 0x01, 0x02, 0x06, 0x0f, 0x0f,
+  // 0x02, 0x01, 0x02, 0x01, 0x0f)
+  return vorrq_u8(vorrq_u8(nibbles_af, nibbles_AF), nibbles_09);
+}
+
+template <typename T>
+bool Uint8ArrayFromHexWithNeon(base::Vector<T> input_vector,
+                               DirectHandle<JSArrayBuffer> buffer,
+                               size_t output_length) {
+  // Example: 666f6F6261726172666f6f62617261ff
+  CHECK_EQ(buffer->GetByteLength(), output_length);
+
+  size_t i;
+  for (i = 0; i + 32 <= output_length * 2; i += 32) {
+    // Load first batch of 16 hex characters into a Neon register
+    // (0x36, 0x36, 0x36, 0x66, 0x36, 0x46, 0x36, 0x32, 0x36, 0x31, 0x37, 0x32,
+    // 0x36, 0x31, 0x37, 0x32)
+    uint8x16_t first_patch =
+        vld1q_u8(reinterpret_cast<const uint8_t*>(&input_vector[i]));
+
+    // Handle TwoByteStrings
+    if constexpr (std::is_same_v<T, const base::uc16>) {
+      uint8x16_t second_part_first_patch =
+          vld1q_u8(reinterpret_cast<const uint8_t*>(&input_vector[i + 8]));
+      first_patch = vcombine_u8(vmovn_s16(first_patch),
+                                vmovn_s16(second_part_first_patch));
+    }
+
+    // Load second batch of 16 hex characters into a Neon register
+    // (0x36, 0x36, 0x36, 0x66, 0x36, 0x66, 0x36, 0x32, 0x36, 0x31, 0x37, 0x32,
+    // 0x36, 0x31, 0x66, 0x66)
+    uint8x16_t second_patch =
+        vld1q_u8(reinterpret_cast<const uint8_t*>(&input_vector[i + 16]));
+
+    if constexpr (std::is_same_v<T, const base::uc16>) {
+      uint8x16_t second_part_second_patch =
+          vld1q_u8(reinterpret_cast<const uint8_t*>(&input_vector[i + 24]));
+      second_patch = vcombine_u8(vmovn_s16(second_patch),
+                                 vmovn_s16(second_part_second_patch));
+    }
+
+    uint8x16_t mask = vdupq_n_u64(0x00ff00ff00ff00ffULL);
+
+    // (0x36, 0x00, 0x66, 0x00, 0x46, 0x00, 0x32, 0x00, 0x31, 0x00, 0x32, 0x00,
+    // 0x31, 0x00, 0x32, 0x00)
+    uint8x16_t first_batch_lo_nibbles =
+        vreinterpretq_u8_u16(vshrq_n_u16(vreinterpretq_u16_u8(first_patch), 8));
+
+    // (0x36, 0x00, 0x36, 0x00, 0x36, 0x00, 0x36, 0x00, 0x36, 0x00, 0x37, 0x00,
+    // 0x36, 0x00, 0x37, 0x00)
+    uint8x16_t first_batch_hi_nibbles = vandq_u8(first_patch, mask);
+
+    // (0x36, 0x00, 0x66, 0x00, 0x66, 0x00, 0x32, 0x00, 0x31, 0x00, 0x32, 0x00,
+    // 0x31, 0x00, 0x66, 0x00)
+    uint8x16_t second_batch_lo_nibbles = vreinterpretq_u8_u16(
+        vshrq_n_u16(vreinterpretq_u16_u8(second_patch), 8));
+
+    // (0x36, 0x00, 0x36, 0x00, 0x36, 0x00, 0x36, 0x00, 0x36, 0x00, 0x37, 0x00,
+    // 0x36, 0x00, 0x66, 0x00)
+    uint8x16_t second_batch_hi_nibbles = vandq_u8(second_patch, mask);
+
+    // (0x36, 0x66, 0x46, 0x32, 0x31, 0x32, 0x31, 0x32, 0x36, 0x66, 0x66, 0x32,
+    // 0x31, 0x32, 0x31, 0x66)
+    uint8x16_t lo_nibbles = vcombine_u8(vmovn_s16(first_batch_lo_nibbles),
+                                        vmovn_s16(second_batch_lo_nibbles));
+
+    // (0x36, 0x36, 0x36, 0x36, 0x36, 0x37, 0x36, 0x37, 0x36, 0x36, 0x36, 0x36,
+    // 0x36, 0x37, 0x36, 0x66)
+    uint8x16_t hi_nibbles = vcombine_u8(vmovn_s16(first_batch_hi_nibbles),
+                                        vmovn_s16(second_batch_hi_nibbles));
+
+    // (0x06, 0x0f, 0x0f, 0x02, 0x01, 0x02, 0x01, 0x02, 0x06, 0x0f, 0x0f, 0x02,
+    // 0x01, 0x02, 0x01, 0x0f)
+    uint8x16_t uint8_low_nibbles = HexToUint8FastWithNeon(lo_nibbles);
+
+    // Check it is not all_11 (includes invalid hex values)
+    uint8x16_t equality_result_low =
+        vceqq_u8(uint8_low_nibbles, vdupq_n_u8(11));
+    uint64x2_t equality_result_low_64 =
+        vreinterpretq_u64_u8(equality_result_low);
+    uint64_t high_low = vgetq_lane_u64(equality_result_low_64, 1);
+    uint64_t low_low = vgetq_lane_u64(equality_result_low_64, 0);
+
+    if (high_low == ~0ULL && low_low == ~0ULL) {
+      return false;
+    }
+
+    // (0x06, 0x06, 0x06, 0x06, 0x06, 0x07, 0x06, 0x07, 0x06, 0x06, 0x06, 0x06,
+    // 0x06, 0x07, 0x06, 0x0f)
+    uint8x16_t uint8_high_nibbles = HexToUint8FastWithNeon(hi_nibbles);
+
+    // // Check it is not all_11 (includes invalid hex values)
+    uint8x16_t equality_result_high =
+        vceqq_u8(uint8_high_nibbles, vdupq_n_u8(11));
+    uint64x2_t equality_result_high_64 =
+        vreinterpretq_u64_u8(equality_result_high);
+    uint64_t high_high = vgetq_lane_u64(equality_result_high_64, 1);
+    uint64_t low_high = vgetq_lane_u64(equality_result_high_64, 0);
+
+    if (high_high == ~0ULL && low_high == ~0ULL) {
+      return false;
+    }
+
+    // (0x60, 0x60, 0x60, 0x60, 0x60, 0x70, 0x60, 0x70, 0x60, 0x60, 0x60, 0x60,
+    // 0x60, 0x70, 0x60, 0xf0)
+    uint8x16_t uint8_shifted_high_nibbles =
+        vshlq_n_u64(vreinterpretq_u64_u8(uint8_high_nibbles), 4);
+
+    // (0x66, 0x6f, 0x6f, 0x62, 0x61, 0x72, 0x61, 0x72, 0x66, 0x6f, 0x6f, 0x62,
+    // 0x61, 0x72, 0x61, 0xff)
+    uint8x16_t final_result =
+        vorrq_u8(uint8_shifted_high_nibbles, uint8_low_nibbles);
+
+    // store result in a buffer and it is equivalent to
+    // [102,111,111,98,97,114,97,114,102,111,111,98,97,114,97,255]
+    vst1q_u8(reinterpret_cast<uint8_t*>(
+                 &(static_cast<uint8_t*>(buffer->backing_store())[i / 2])),
+             final_result);
+  }
+
+  // Handle remaining values
+  uint8_t result = 0;
+  for (size_t j = i; j < output_length * 2; j += 2) {
+    if (HandleRemainingHexValues(input_vector, j, result)) {
+      static_cast<uint8_t*>(buffer->backing_store())[j / 2] = result;
+    } else {
+      return false;
+    }
+  }
+  return true;
+}
+
 #endif
 
 }  // namespace
@@ -837,6 +1035,7 @@ bool ArrayBufferFromHex(base::Vector<T> input_vector,
                         size_t output_length) {
   size_t input_length = input_vector.size();
   DCHECK_EQ(output_length, input_length / 2);
+
 #ifdef __SSE3__
   if (get_vectorization_kind() == SimdKinds::kAVX2 ||
       get_vectorization_kind() == SimdKinds::kSSE) {
@@ -844,26 +1043,20 @@ bool ArrayBufferFromHex(base::Vector<T> input_vector,
   }
 #endif
 
+#ifdef NEON64
+  if (get_vectorization_kind() == SimdKinds::kNeon) {
+    return Uint8ArrayFromHexWithNeon(input_vector, buffer, output_length);
+  }
+#endif
+
   size_t index = 0;
+  uint8_t result = 0;
   for (uint32_t i = 0; i < input_length; i += 2) {
-    T higher = input_vector[i];
-    T lower = input_vector[i + 1];
-
-    uint8_t result = 0;
-    Maybe<uint8_t> maybe_result = HexToUint8(higher);
-    if (!maybe_result.To(&result)) {
+    if (HandleRemainingHexValues(input_vector, i, result)) {
+      reinterpret_cast<uint8_t*>(buffer->backing_store())[index++] = result;
+    } else {
       return false;
     }
-
-    uint8_t result_low = 0;
-    Maybe<uint8_t> maybe_result_low = HexToUint8(lower);
-    if (!maybe_result_low.To(&result_low)) {
-      return false;
-    }
-
-    result <<= 4;
-    result += result_low;
-    reinterpret_cast<uint8_t*>(buffer->backing_store())[index++] = result;
   }
   return true;
 }
