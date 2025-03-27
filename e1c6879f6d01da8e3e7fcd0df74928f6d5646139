@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ff4a96_4f805c5f",
+        "filename": ".gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2025-03-27T23:22:42Z",
+      "side": 1,
+      "message": "(this comment is now outdated; also this is the default setting for this and you don\u0027t need to set it at all I think.)",
+      "revId": "e1c6879f6d01da8e3e7fcd0df74928f6d5646139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9f090d74_9f5443db",
@@ -86,6 +103,23 @@
       "side": 1,
       "message": "Thank you for the information.",
       "parentUuid": "7e5f3bfd_d9f54259",
+      "revId": "e1c6879f6d01da8e3e7fcd0df74928f6d5646139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69c7c67_6337dff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2025-03-27T23:22:42Z",
+      "side": 1,
+      "message": "(I happened to look at this one file today:)",
       "revId": "e1c6879f6d01da8e3e7fcd0df74928f6d5646139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
