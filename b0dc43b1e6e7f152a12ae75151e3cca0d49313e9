@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "84281c3a_42cbbbd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-27T12:09:44Z",
+      "side": 1,
+      "message": "nit: remove; you have the \"Fixed\" line below",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "b0dc43b1e6e7f152a12ae75151e3cca0d49313e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d04dc131_953d05bf",
@@ -14,6 +37,23 @@
       "writtenOn": "2025-03-27T12:07:35Z",
       "side": 1,
       "message": "ptal",
+      "revId": "b0dc43b1e6e7f152a12ae75151e3cca0d49313e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1727bb_2bec9901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-27T12:09:44Z",
+      "side": 1,
+      "message": "LGTM. Btw, it seems like this is just a correctness issue and not a vulnerability, right? If so, maybe downgrade the issue to Type\u003dBug? :)",
       "revId": "b0dc43b1e6e7f152a12ae75151e3cca0d49313e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
