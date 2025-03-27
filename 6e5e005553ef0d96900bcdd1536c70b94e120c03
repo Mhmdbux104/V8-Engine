@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffaab198_e3bb3c94",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/available_variables.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-27T20:45:37Z",
+      "side": 0,
+      "message": "I actually think this comment was not accurate.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 64
+      },
+      "revId": "6e5e005553ef0d96900bcdd1536c70b94e120c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

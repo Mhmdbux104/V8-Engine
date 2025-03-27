@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2883d2a_518575de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-27T20:45:37Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "cb78e1d08426fea2c272f4172ee36bb34f4d22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e72c10_44e65f07",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/common.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-27T20:45:37Z",
+      "side": 1,
+      "message": "I\u0027m not entirely certain, but I think it\u0027s very unlikely at least in common code. And a certain wrongness would be ok in the fuzzer.\n\nI\u0027ve tried to come up with a counter example, but didn\u0027t find one... e.g. something like:\n```\nfoo();\nlet a;\nlet f \u003d function(){ reference `a` here? }\nf();\nfunction foo(){f();}\n```\nHere the call to `foo` would cause a reference error, but already because `f` is not available within `foo` and not because of `a` in `f`.",
+      "range": {
+        "startLine": 173,
+        "startChar": 33,
+        "endLine": 173,
+        "endChar": 41
+      },
+      "revId": "cb78e1d08426fea2c272f4172ee36bb34f4d22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29310cc_94123832",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/available_variables.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-27T20:45:37Z",
+      "side": 1,
+      "message": "What\u0027s in this log is just FYI and should resemble the test expectation. I\u0027ve set it to the strict version. I.e. here, only v2 is available, because the function f0 could be called before the declaration of v0 and v1. In the sloppy version we allow those as well however.",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "cb78e1d08426fea2c272f4172ee36bb34f4d22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afd4c1e_7d7e39a3",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/available_variables_fun_exp.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-27T20:45:37Z",
+      "side": 1,
+      "message": "In this function expression, the call can\u0027t be moved before the variable declarations. Here they should always be available.",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "cb78e1d08426fea2c272f4172ee36bb34f4d22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a09264a_31a3e147",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz_fuzzilli/expected_code_0.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-03-27T20:45:37Z",
+      "side": 1,
+      "message": "Here and the other test files below have only pseudo-random changes.",
+      "revId": "cb78e1d08426fea2c272f4172ee36bb34f4d22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
