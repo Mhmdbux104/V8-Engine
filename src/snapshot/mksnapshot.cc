@@ -307,6 +307,10 @@ int main(int argc, char** argv) {
                                         i::v8_flags.static_roots_src);
         }
 #endif
+
+        if (i::v8_flags.builtins_effects_src) {
+          i_isolate->builtins()->WriteEffects(i::v8_flags.builtins_effects_src);
+        }
       }
       isolate->Dispose();
     }
