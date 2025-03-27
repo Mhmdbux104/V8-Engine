@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19382190_39538d26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-27T09:49:05Z",
+      "side": 1,
+      "message": "PTAL, https://github.com/WebAssembly/website/pull/436#issuecomment-2730550313 has more context as well if needed. I think we should update the comment even if we remove the flag soon to avoid further confusion. 😊",
+      "revId": "b99f9ca5ea7f373de51c7f1ff1ac695aa0e62c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
