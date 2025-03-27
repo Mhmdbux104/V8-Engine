@@ -33,6 +33,23 @@
       "message": "Thanks for the ping, this one slipped my mind, sorry about that :/",
       "revId": "af44e97bcffe70a461b476a6c448ea043d6ae88c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e105d33_434a28fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-03-27T10:36:44Z",
+      "side": 1,
+      "message": "I\u0027ll LGTM now already, feel free to submit once the test is added :)",
+      "revId": "af44e97bcffe70a461b476a6c448ea043d6ae88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
