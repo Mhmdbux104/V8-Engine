@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81889df3_ca235e55",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-27T10:41:55Z",
+      "side": 1,
+      "message": "If I understand your question, that is the purpose of the second test I added.",
+      "parentUuid": "bb037144_2ef20d22",
+      "range": {
+        "startLine": 1746,
+        "startChar": 17,
+        "endLine": 1747,
+        "endChar": 70
+      },
+      "revId": "61ed7b9cdaf11098fcee8b3ca0e2f1a943b33982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65a87ad2_7c20f1ce",
