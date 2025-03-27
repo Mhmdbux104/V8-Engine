@@ -273,18 +273,13 @@ class MaglevInliner {
       BasicBlock* current = worklist.back();
       worklist.pop_back();
 
-      // TODO(victorgomes): This is expensive, maybe cache the blocks that can
-      // be reached via a throw in the block.
-      for (Node* node : current->nodes()) {
-        if (node->properties().can_throw()) {
-          ExceptionHandlerInfo* handler = node->exception_handler_info();
-          if (!handler->HasExceptionHandler()) continue;
-          if (handler->ShouldLazyDeopt()) continue;
-          BasicBlock* catch_block = handler->catch_block.block_ptr();
-          if (!reachable_blocks[catch_block->id()]) {
-            reachable_blocks[catch_block->id()] = true;
-            worklist.push_back(catch_block);
-          }
+      for (auto handler : current->exception_handlers()) {
+        DCHECK(handler->HasExceptionHandler());
+        DCHECK(!handler->ShouldLazyDeopt());
+        BasicBlock* catch_block = handler->catch_block();
+        if (!reachable_blocks[catch_block->id()]) {
+          reachable_blocks[catch_block->id()] = true;
+          worklist.push_back(catch_block);
         }
       }
 
