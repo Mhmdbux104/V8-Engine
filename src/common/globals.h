@@ -1611,6 +1611,7 @@ enum class ExternalBackingStoreType {
 enum class NewJSObjectType : uint8_t {
   kNoAPIWrapper,
   kAPIWrapper,
+  kObjectWithCppHeapWrapper = kAPIWrapper,
 };
 
 bool inline IsBaselineCodeFlushingEnabled(base::EnumSet<CodeFlushMode> mode) {

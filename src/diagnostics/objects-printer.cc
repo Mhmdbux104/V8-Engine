@@ -770,7 +770,7 @@ void JSAPIObjectWithEmbedderSlotsPrintHeader(std::ostream& os,
   JSObjectPrintHeader(os, obj, id);
   os << "\n - cpp_heap_wrappable: "
      << obj->ReadField<uint32_t>(
-            JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset);
+            JSCppHeapExternalObject::kCppHeapWrappableOffset);
 }
 
 void JSObjectPrintBody(std::ostream& os, Tagged<JSObject> obj,
@@ -811,6 +811,14 @@ void JSObject::JSObjectPrint(std::ostream& os) {
 void JSExternalObject::JSExternalObjectPrint(std::ostream& os) {
   JSObjectPrintHeader(os, *this, nullptr);
   os << "\n - external value: " << value();
+  JSObjectPrintBody(os, *this);
+}
+
+void JSCppHeapExternalObject::JSCppHeapExternalObjectPrint(std::ostream& os) {
+  JSObjectPrintHeader(os, *this, nullptr);
+  os << "\n - cpp_heap_wrappable: "
+     << JSCppHeapObjectWrapper(*this).GetCppHeapWrappable(GetIsolate(),
+                                                          kAnyCppHeapPointer);
   JSObjectPrintBody(os, *this);
 }
 

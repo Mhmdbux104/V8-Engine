@@ -12,6 +12,7 @@
 #include "src/heap/heap-inl.h"
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/objects/api-callbacks.h"
+#include "src/objects/instance-type-checker.h"
 #include "src/objects/lookup.h"
 #include "src/objects/templates.h"
 
@@ -330,7 +331,8 @@ MaybeHandle<JSObject> InstantiateObject(Isolate* isolate,
 
   const auto new_js_object_type =
       constructor->has_initial_map() &&
-              IsJSApiWrapperObject(constructor->initial_map())
+              InstanceTypeChecker::IsJSApiWrapperObject(
+                  constructor->initial_map())
           ? NewJSObjectType::kAPIWrapper
           : NewJSObjectType::kNoAPIWrapper;
   Handle<JSObject> object;

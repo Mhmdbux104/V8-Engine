@@ -70,7 +70,7 @@ BUILTIN(ErrorIsError) {
     // https://github.com/whatwg/webidl/pull/1421
     return *isolate->factory()->ToBoolean(
         InstanceTypeChecker::IsJSError(obj_map) ||
-        (IsJSApiWrapperObject(obj_map) &&
+        (InstanceTypeChecker::IsJSApiWrapperObject(obj_map) &&
          isolate->IsJSApiWrapperNativeError(Cast<JSReceiver>(obj))));
   } else {
     return ReadOnlyRoots(isolate).false_value();
