@@ -123,7 +123,7 @@ LocalHeap::~LocalHeap() {
     LocalHeap::SetCurrent(nullptr);
   }
 
-  DCHECK(gc_epilogue_callbacks_.IsEmpty());
+  DCHECK(gc_callbacks_.IsEmpty());
 }
 
 void LocalHeap::SetUpMainThreadForTesting() {
@@ -456,18 +456,23 @@ void LocalHeap::FreeSharedLinearAllocationAreasAndResetFreeLists() {
 void LocalHeap::AddGCEpilogueCallback(GCEpilogueCallback* callback, void* data,
                                       GCCallbacksInSafepoint::GCType gc_type) {
   DCHECK(IsRunning());
-  gc_epilogue_callbacks_.Add(callback, data, gc_type);
+  gc_callbacks_.Add(callback, data, gc_type);
 }
 
 void LocalHeap::RemoveGCEpilogueCallback(GCEpilogueCallback* callback,
                                          void* data) {
   DCHECK(IsRunning());
-  gc_epilogue_callbacks_.Remove(callback, data);
+  gc_callbacks_.Remove(callback, data);
+}
+
+void LocalHeap::Iterate(RootVisitor* visitor) {
+  handles_->Iterate(visitor);
+  gc_callbacks_.IterateRoots(visitor);
 }
 
 void LocalHeap::InvokeGCEpilogueCallbacksInSafepoint(
     GCCallbacksInSafepoint::GCType gc_type) {
-  gc_epilogue_callbacks_.Invoke(gc_type);
+  gc_callbacks_.Invoke(gc_type);
 }
 
 void LocalHeap::NotifyObjectSizeChange(
