@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "493b892e_7ea5eafa",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-27T23:42:14Z",
+      "side": 1,
+      "message": "If `rx` is an actual `RegExp` object, then it goes to that definition you linked. But there\u0027s no logic in the spec for if `rx.flags \u003d\u003d\u003d undefined`, then getting `rx.global`. Where is that from?",
+      "parentUuid": "7ea4738f_10174aa4",
+      "revId": "c3a3863583bca9b622975253d93c54a0d6166fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "896600cf_b6f5edca",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 2
