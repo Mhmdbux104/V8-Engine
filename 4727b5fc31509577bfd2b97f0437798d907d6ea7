@@ -16,6 +16,24 @@
       "message": "Hi! Thanks for fixing this. Do you think this flag should be enabled in builds without the disassembler? Without `ENABLE_DISASSEMBLER` define it might go unused. Perhaps it’s better to add a check in `disasm-riscv.cc`. What do you think would be the better approach?\n```\ndiff --git a/src/diagnostics/riscv/disasm-riscv.cc b/src/diagnostics/riscv/disasm-riscv.cc\nindex 2c7e23bd5d..d236370df6 100644\n--- a/src/diagnostics/riscv/disasm-riscv.cc\n+++ b/src/diagnostics/riscv/disasm-riscv.cc\n@@ -847,10 +847,12 @@ int Decoder::FormatOption(Instruction* instr, const char* format) {\n // the output buffer. All escaped options are handed to FormatOption to be\n // parsed further.\n void Decoder::Format(Instruction* instr, const char* format) {\n+#ifdef ENABLE_DISASSEMBLER\n   if (instr-\u003eIsShortInstruction() \u0026\u0026 !v8_flags.use_aliases \u0026\u0026 (out_buffer_pos_ \u003c (out_buffer_.length() - 2))) {\n     out_buffer_[out_buffer_pos_++] \u003d \u0027c\u0027;\n     out_buffer_[out_buffer_pos_++] \u003d \u0027.\u0027;\n   }\n+#endif\n   char cur \u003d *format++;\n   while ((cur !\u003d 0) \u0026\u0026 (out_buffer_pos_ \u003c (out_buffer_.length() - 1))) {\n     if (cur \u003d\u003d \u0027\\\u0027\u0027) {  // Single quote is used as the formatting escape.\n```",
       "revId": "4727b5fc31509577bfd2b97f0437798d907d6ea7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5215ddab_5d6f490b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-03-28T01:00:37Z",
+      "side": 1,
+      "message": "Even if there is no define ENABLE_DISASSEMBLER, can use --print-code. So we should define use_aliases by default",
+      "parentUuid": "980f5fae_cfed794f",
+      "revId": "4727b5fc31509577bfd2b97f0437798d907d6ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
