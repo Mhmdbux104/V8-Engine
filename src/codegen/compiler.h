@@ -491,10 +491,17 @@ class TurbofanCompilationJob : public OptimizedCompilationJob {
 
   Isolate* isolate() const { return isolate_; }
 
+  bool was_cancelled() const {
+    return cancelled_.load(std::memory_order_relaxed);
+  }
+
+  void cancel() { cancelled_.store(true, std::memory_order_relaxed); }
+
  private:
   Isolate* const isolate_;
   OptimizedCompilationInfo* const compilation_info_;
   uint64_t trace_id_;
+  std::atomic<bool> cancelled_;
 };
 
 class FinalizeUnoptimizedCompilationData {
