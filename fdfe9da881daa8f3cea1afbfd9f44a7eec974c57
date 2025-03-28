@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "fdfe9da881daa8f3cea1afbfd9f44a7eec974c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba03ac5_80ef069b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-28T10:02:47Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "fdfe9da881daa8f3cea1afbfd9f44a7eec974c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8704c11a_eaac63a3",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5104,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-03-28T10:02:47Z",
+      "side": 1,
+      "message": "```suggestion\n  using ConversionModeBitField \u003d NextBitField\u003cConversionMode, 2\u003e;\n```",
+      "revId": "fdfe9da881daa8f3cea1afbfd9f44a7eec974c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
