@@ -3190,6 +3190,37 @@ class GraphBuildingNodeProcessor {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(maglev::LoadUnsignedIntConstantTypedArrayElement* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
+    /*SetMap(node, BuildTypedArrayLoad(Map<JSTypedArray>(node->object_input()),
+                                     Map<Word32>(node->index_input()),
+                                     node->elements_kind()));
+    return maglev::ProcessResult::kContinue;*/
+  }
+  maglev::ProcessResult Process(maglev::LoadSignedIntConstantTypedArrayElement* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
+    /*SetMap(node, BuildTypedArrayLoad(Map<JSTypedArray>(node->object_input()),
+                                     Map<Word32>(node->index_input()),
+                                     node->elements_kind()));
+    return maglev::ProcessResult::kContinue;*/
+  }
+  maglev::ProcessResult Process(maglev::LoadDoubleConstantTypedArrayElement* node,
+                                const maglev::ProcessingState& state) {
+    DCHECK_EQ(node->elements_kind(),
+              any_of(FLOAT32_ELEMENTS, FLOAT64_ELEMENTS));
+    UNREACHABLE();
+    /*V<Float> value = V<Float>::Cast(BuildTypedArrayLoad(
+        Map<JSTypedArray>(node->object_input()),
+        Map<Word32>(node->index_input()), node->elements_kind()));
+    if (node->elements_kind() == FLOAT32_ELEMENTS) {
+      value = __ ChangeFloat32ToFloat64(V<Float32>::Cast(value));
+    }
+    SetMap(node, value);
+    return maglev::ProcessResult::kContinue;*/
+  }
+
   maglev::ProcessResult Process(maglev::StoreIntTypedArrayElement* node,
                                 const maglev::ProcessingState& state) {
     BuildTypedArrayStore(Map<JSTypedArray>(node->object_input()),
