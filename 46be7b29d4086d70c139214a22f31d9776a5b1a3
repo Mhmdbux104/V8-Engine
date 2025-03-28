@@ -56,6 +56,30 @@
       },
       "revId": "46be7b29d4086d70c139214a22f31d9776a5b1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13faded_d3286cb6",
+        "filename": "test/inspector/regress/regress-403308742.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-28T11:50:35Z",
+      "side": 1,
+      "message": "Ack, after some offline discussion and random hacking I managed to reduce the test significantly and make it a `mjsunit` test.\nThe change to the inspector test-runner wouldn\u0027t be needed any more now, but I think it\u0027s a good fix anyway, so keeping it in the CL.",
+      "parentUuid": "a681280c_03acdb87",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "46be7b29d4086d70c139214a22f31d9776a5b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
