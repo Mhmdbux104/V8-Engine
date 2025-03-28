@@ -383,6 +383,11 @@ void MacroAssembler::B(Condition cond, Label* label) {
   B(label, cond);
 }
 
+void MacroAssembler::Bc(Condition cond, Label* label) {
+  DCHECK(allow_macro_instructions());
+  Bc(label, cond);
+}
+
 void MacroAssembler::Bfi(const Register& rd, const Register& rn, unsigned lsb,
                          unsigned width) {
   DCHECK(allow_macro_instructions());
