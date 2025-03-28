@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "29dd7529_0bdf8f86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-28T10:36:40Z",
+      "side": 1,
+      "message": "Thanks, fixed the typo.",
+      "parentUuid": "397ee055_e6d64e68",
+      "revId": "7c7aacba2aecb14e4d35bedf4a106d6f45523caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5b2d05c4_b83b93ad",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
