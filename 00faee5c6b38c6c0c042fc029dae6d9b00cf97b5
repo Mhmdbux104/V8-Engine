@@ -112,6 +112,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb3ef65b_edc3524b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4314,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-28T12:43:31Z",
+      "side": 1,
+      "message": "Should this be incremented somewhere in the loop?\nOr we could use `handler_iterator.cur_index()` instead.",
+      "range": {
+        "startLine": 4314,
+        "startChar": 8,
+        "endLine": 4314,
+        "endChar": 9
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019faed3_a5879152",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4331,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-28T12:43:31Z",
+      "side": 1,
+      "message": "We need to validate the branch target at some point. `Validate()` already has an overload that takes a `BranchDepthImmediate` that you can use.",
+      "range": {
+        "startLine": 4331,
+        "startChar": 60,
+        "endLine": 4331,
+        "endChar": 65
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a49cb9_190a4936",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-28T12:43:31Z",
+      "side": 1,
+      "message": "nit: extra space (for consistency with the rest).",
+      "range": {
+        "startLine": 471,
+        "startChar": 16,
+        "endLine": 471,
+        "endChar": 17
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23eeb61f_32f34ab9",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-28T12:43:31Z",
+      "side": 1,
+      "message": "Also here.",
+      "range": {
+        "startLine": 479,
+        "startChar": 17,
+        "endLine": 479,
+        "endChar": 18
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c7b15e2_2a21d0eb",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 19
@@ -128,6 +220,29 @@
         "startChar": 10,
         "endLine": 5719,
         "endChar": 12
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6e5093_2010553f",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5753,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-03-28T12:43:31Z",
+      "side": 1,
+      "message": "Please consider adding a test with an invalid branch depth to check my comment above.",
+      "range": {
+        "startLine": 5753,
+        "startChar": 32,
+        "endLine": 5753,
+        "endChar": 50
       },
       "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
