@@ -140,6 +140,16 @@ class FlagsContinuationT final {
                               false_block);
   }
 
+#if V8_ENABLE_WEBASSEMBLY
+  static FlagsContinuationT ForHintedBranch(FlagsCondition condition,
+                                            turboshaft::Block* true_block,
+                                            turboshaft::Block* false_block,
+                                            BranchHint hint) {
+    return FlagsContinuationT(kFlags_branch, condition, true_block, false_block,
+                              hint);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
+
   // Creates a new flags continuation from the given conditional compare chain
   // and true/false blocks.
   static FlagsContinuationT ForConditionalBranch(
@@ -245,6 +255,12 @@ class FlagsContinuationT final {
     DCHECK(IsBranch() || IsConditionalBranch());
     return false_block_;
   }
+#if V8_ENABLE_WEBASSEMBLY
+  BranchHint hint() const {
+    DCHECK(IsBranch());
+    return hint_;
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
   turboshaft::OpIndex true_value() const {
     DCHECK(IsSelect());
     return true_value_;
@@ -329,6 +345,21 @@ class FlagsContinuationT final {
     DCHECK_NOT_NULL(false_block);
   }
 
+#if V8_ENABLE_WEBASSEMBLY
+  FlagsContinuationT(FlagsMode mode, FlagsCondition condition,
+                     turboshaft::Block* true_block,
+                     turboshaft::Block* false_block, BranchHint hint)
+      : mode_(mode),
+        condition_(condition),
+        true_block_(true_block),
+        false_block_(false_block),
+        hint_(hint) {
+    DCHECK(mode == kFlags_branch);
+    DCHECK_NOT_NULL(true_block);
+    DCHECK_NOT_NULL(false_block);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
+
   FlagsContinuationT(compare_chain_t& compares,
                      uint32_t num_conditional_compares,
                      FlagsCondition branch_condition,
@@ -412,6 +443,9 @@ class FlagsContinuationT final {
   TrapId trap_id_;                  // Only valid if mode_ == kFlags_trap.
   turboshaft::OpIndex true_value_;  // Only valid if mode_ == kFlags_select.
   turboshaft::OpIndex false_value_;  // Only valid if mode_ == kFlags_select.
+#if V8_ENABLE_WEBASSEMBLY
+  BranchHint hint_ = BranchHint::kNone;
+#endif  // V8_ENABLE_WEBASSEMBLY
 };
 
 // This struct connects nodes of parameters which are going to be pushed on the

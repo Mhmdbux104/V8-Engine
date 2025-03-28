@@ -36,6 +36,7 @@ struct BranchInfo {
   FlagsCondition condition;
   Label* true_label;
   Label* false_label;
+  bool hinted;
   bool fallthru;
 };
 
