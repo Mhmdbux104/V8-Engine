@@ -2757,6 +2757,7 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeJSObject(
     bool comma, const DisallowGarbageCollection& no_gc) {
   PtrComprCageBase cage_base = GetPtrComprCageBase();
   InternalIndex::Range range{start_descriptor_idx, nof_descriptors};
+  int property_index;
   for (InternalIndex i : range) {
     // We don't deal with dictionary mode objects on the fast-path, so the index
     // is guaranteed to be less than uint16_t::max.
@@ -2784,9 +2785,11 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeJSObject(
         return SLOW_PATH;
       }
       DCHECK_EQ(PropertyKind::kData, details.kind());
-      DCHECK_EQ(descriptor_idx, details.field_index());
+      property_index = details.field_index();
+    } else {
+      DCHECK_EQ(descriptor_idx, descriptors->GetDetails(i).field_index());
+      property_index = descriptor_idx;
     }
-    int property_index = descriptor_idx;
     const bool is_inobject = property_index < in_object_properties;
     Tagged<JSAny> property;
     if (is_inobject) {
