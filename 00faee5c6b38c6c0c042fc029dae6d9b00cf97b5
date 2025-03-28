@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d814e67_9cb61531",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4275,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cf562b19_bf046007",
+      "range": {
+        "startLine": 4275,
+        "startChar": 2,
+        "endLine": 4275,
+        "endChar": 36
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29078038_d92b85b3",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-28T11:02:13Z",
       "side": 1,
       "message": "This is what the `imm.heap_type()` accessor is for (which you defined in line 639).",
+      "range": {
+        "startLine": 4289,
+        "startChar": 24,
+        "endLine": 4289,
+        "endChar": 65
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff1bd9b_2c8b7389",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4289,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "29078038_d92b85b3",
       "range": {
         "startLine": 4289,
         "startChar": 24,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe697c8_7c196a30",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4303,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "894adbc4_91b5373b",
+      "range": {
+        "startLine": 4303,
+        "startChar": 27,
+        "endLine": 4303,
+        "endChar": 68
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1862d141_370a25e8",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-03-28T11:02:13Z",
       "side": 1,
       "message": "Shouldn\u0027t this be `1 + imm.length`?",
+      "range": {
+        "startLine": 4308,
+        "startChar": 36,
+        "endLine": 4308,
+        "endChar": 37
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc34a9f4_7befa3ca",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4308,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1862d141_370a25e8",
       "range": {
         "startLine": 4308,
         "startChar": 36,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88cba89f_a423c116",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4314,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cb3ef65b_edc3524b",
+      "range": {
+        "startLine": 4314,
+        "startChar": 8,
+        "endLine": 4314,
+        "endChar": 9
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "019faed3_a5879152",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-03-28T12:43:31Z",
       "side": 1,
       "message": "We need to validate the branch target at some point. `Validate()` already has an overload that takes a `BranchDepthImmediate` that you can use.",
+      "range": {
+        "startLine": 4331,
+        "startChar": 60,
+        "endLine": 4331,
+        "endChar": 65
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fcbd540_f33b097c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4331,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "019faed3_a5879152",
       "range": {
         "startLine": 4331,
         "startChar": 60,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f2583a_b4c7bd3a",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "51a49cb9_190a4936",
+      "range": {
+        "startLine": 471,
+        "startChar": 16,
+        "endLine": 471,
+        "endChar": 17
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23eeb61f_32f34ab9",
@@ -192,6 +360,30 @@
       "writtenOn": "2025-03-28T12:43:31Z",
       "side": 1,
       "message": "Also here.",
+      "range": {
+        "startLine": 479,
+        "startChar": 17,
+        "endLine": 479,
+        "endChar": 18
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc89aa53_a28e04be",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "23eeb61f_32f34ab9",
       "range": {
         "startLine": 479,
         "startChar": 17,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed8bb31_da0aed2c",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5719,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6c7b15e2_2a21d0eb",
+      "range": {
+        "startLine": 5719,
+        "startChar": 10,
+        "endLine": 5719,
+        "endChar": 12
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a6e5093_2010553f",
@@ -238,6 +454,30 @@
       "writtenOn": "2025-03-28T12:43:31Z",
       "side": 1,
       "message": "Please consider adding a test with an invalid branch depth to check my comment above.",
+      "range": {
+        "startLine": 5753,
+        "startChar": 32,
+        "endLine": 5753,
+        "endChar": 50
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563434a5_060dac86",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5753,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a6e5093_2010553f",
       "range": {
         "startLine": 5753,
         "startChar": 32,
@@ -271,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb51c4b_01b003d8",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5799,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Have done. I cargo culted these tags.",
+      "parentUuid": "6450a97f_5bc0eaa5",
+      "range": {
+        "startLine": 5799,
+        "startChar": 59,
+        "endLine": 5799,
+        "endChar": 61
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03665ee8_9b8b9902",
@@ -284,6 +548,30 @@
       "writtenOn": "2025-03-28T11:02:13Z",
       "side": 1,
       "message": "FYI, the point of this entire file is to generate mjsunit test cases from fuzzer findings and other bug reports. I don\u0027t see a definition of `kOnSuspend` in `test/mjsunit/wasm/wasm-module-builder.js`. It\u0027s fine to add it in a later CL as part of our general workflow to implement new features incrementally; I\u0027m just pointing out that emitting this here only becomes useful once `wasm-module-builder.js` has been updated to understand it. (Which is also the general rule of thumb here: whatever this file pipes into `out_` should add up to being a valid test case that our test suite can run, with no more than _minimal_ manual fixups.)",
+      "range": {
+        "startLine": 912,
+        "startChar": 17,
+        "endLine": 912,
+        "endChar": 27
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe8e998_abba93c5",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Thanks for the explanation.\nI will complete the module-builder in a later CL.",
+      "parentUuid": "03665ee8_9b8b9902",
       "range": {
         "startLine": 912,
         "startChar": 17,
@@ -317,6 +605,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b14f5a_e536cf1c",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "243ed95c_3b1a07c5",
+      "range": {
+        "startLine": 917,
+        "startChar": 22,
+        "endLine": 917,
+        "endChar": 31
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca2edd58_d2a9fc28",
@@ -330,6 +642,30 @@
       "writtenOn": "2025-03-28T11:02:13Z",
       "side": 1,
       "message": "`PrintTagReferenceLeb`. We need to emit bytes, `$tag500` could be too big.",
+      "range": {
+        "startLine": 923,
+        "startChar": 17,
+        "endLine": 923,
+        "endChar": 29
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6aeb9cf_adcbe458",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-03-28T23:44:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca2edd58_d2a9fc28",
       "range": {
         "startLine": 923,
         "startChar": 17,
