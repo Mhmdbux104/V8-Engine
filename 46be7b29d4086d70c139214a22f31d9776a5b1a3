@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "46be7b29d4086d70c139214a22f31d9776a5b1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7208284a_ee793cc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:30:56Z",
+      "side": 1,
+      "message": "The patch itself looks good to me, the test not so much.",
+      "revId": "46be7b29d4086d70c139214a22f31d9776a5b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a681280c_03acdb87",
+        "filename": "test/inspector/regress/regress-403308742.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:30:56Z",
+      "side": 1,
+      "message": "I\u0027d rather drop the test than check in an intentional endless loop where the bug is triggered by the test driver killing the endless test.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "46be7b29d4086d70c139214a22f31d9776a5b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
