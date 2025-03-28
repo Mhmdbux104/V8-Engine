@@ -193,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762b1bd6_5b88b3df",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T23:55:45Z",
+      "side": 1,
+      "message": "Sure. Done",
+      "parentUuid": "b815a28a_254e7e05",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81cc988b_e7520cc5",
@@ -487,6 +505,24 @@
       "side": 1,
       "message": "I think you misunderstand me here. I should word it better.\nI wanted to suggest to use only one cast + pointer arithmetic, so you don\u0027t need 2 casts.\n```\nvst1q_u8(reinterpret_cast\u003cuint8_t*\u003e(buffer-\u003ebacking_store()) + i / 2, final_result);\n```",
       "parentUuid": "85b60961_d376429b",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362865c0_7c3bf283",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T23:55:45Z",
+      "side": 1,
+      "message": "I worked on my Mac to compile and run this part but used my cloudtop to upload the code to gerrit. I applied the fix on Mac version of code but forgot to do it on cloudtop as well. Sorry about that. Done now.",
+      "parentUuid": "bb8019e0_33dfa707",
       "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
