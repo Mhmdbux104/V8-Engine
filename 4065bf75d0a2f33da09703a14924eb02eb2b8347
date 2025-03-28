@@ -177,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b815a28a_254e7e05",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T22:47:17Z",
+      "side": 1,
+      "message": "To catch cases like that let\u0027s extend a test at https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/harmony/base64-from-hex-long-inputs.js;l\u003d59\nSomething like\n```\n    const isValid \u003d (i \u003e\u003d 0x30 \u0026\u0026 i \u003c\u003d 0x39 /* 0-9 */) ||\n        (i \u003e\u003d 0x41 \u0026\u0026 i \u003c\u003d 0x46 /* A-F */) ||\n        (i \u003e\u003d 0x61 \u0026\u0026 i \u003c\u003d 0x66 /* a-f */);\n    const str \u003d String.fromCharCode.apply(String, Array(32).fill(i));\n    if (isValid) {\n      const byte \u003d parseInt(str.substr(0, 2), 16);\n      const arr \u003d Uint8Array.fromHex(str);\n      assertSame(Array(16).fill(byte).join(\u0027,\u0027), arr.join(\u0027,\u0027));\n    } else {\n      assertThrows(() \u003d\u003e Uint8Array.fromHex(str), SyntaxError);\n    }\n```",
+      "parentUuid": "50ca4643_32542569",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81cc988b_e7520cc5",
         "filename": "src/objects/simd.cc",
         "patchSetId": 9
