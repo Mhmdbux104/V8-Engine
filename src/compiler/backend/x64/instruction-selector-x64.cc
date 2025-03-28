@@ -1789,7 +1789,8 @@ void InstructionSelectorT::VisitStackPointerGreaterThan(
   StackCheckKind kind;
   kind = this->Get(node).template Cast<StackPointerGreaterThanOp>().kind;
   InstructionCode opcode =
-      kArchStackPointerGreaterThan | MiscField::encode(static_cast<int>(kind));
+      kArchStackPointerGreaterThan |
+      StackCheckField::encode(static_cast<StackCheckKind>(kind));
 
   int effect_level = GetEffectLevel(node, cont);
 
