@@ -5,6 +5,12 @@
 #ifndef V8_CODEGEN_ARM64_MACRO_ASSEMBLER_ARM64_INL_H_
 #define V8_CODEGEN_ARM64_MACRO_ASSEMBLER_ARM64_INL_H_
 
+// Satisfy cpplint check, but don't include platform-specific header. It is
+// included recursively via macro-assembler.h.
+#if 0
+#include "src/codegen/arm64/macro-assembler-arm64.h"
+#endif
+
 #include <ctype.h>
 
 #include "src/base/bits.h"
@@ -381,6 +387,11 @@ void MacroAssembler::B(Label* label) {
 void MacroAssembler::B(Condition cond, Label* label) {
   DCHECK(allow_macro_instructions());
   B(label, cond);
+}
+
+void MacroAssembler::Bc(Condition cond, Label* label) {
+  DCHECK(allow_macro_instructions());
+  Bc(label, cond);
 }
 
 void MacroAssembler::Bfi(const Register& rd, const Register& rn, unsigned lsb,
