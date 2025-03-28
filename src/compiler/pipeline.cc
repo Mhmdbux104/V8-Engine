@@ -765,6 +765,8 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
   turboshaft_data_.InitializeBrokerAndDependencies(data_.broker_ptr(),
                                                    data_.dependencies());
   turboshaft::Pipeline turboshaft_pipeline(&turboshaft_data_);
+  if (compilation_info_.was_cancelled())
+    return AbortOptimization(BailoutReason::kCancelled);
 
   if (V8_UNLIKELY(v8_flags.turbolev)) {
     if (!turboshaft_pipeline.CreateGraphWithMaglev(linkage_)) {
@@ -775,8 +777,13 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
       return AbortOptimization(BailoutReason::kGraphBuildingFailed);
     }
 
+    if (compilation_info_.was_cancelled())
+      return AbortOptimization(BailoutReason::kCancelled);
+
     // We selectively Unpark inside OptimizeTurbofanGraph.
     if (!pipeline_.OptimizeTurbofanGraph(linkage_)) return FAILED;
+    if (compilation_info_.was_cancelled())
+      return AbortOptimization(BailoutReason::kCancelled);
 
     // We convert the turbofan graph to turboshaft.
     if (!turboshaft_pipeline.CreateGraphFromTurbofan(&data_, linkage_)) {
@@ -785,10 +792,14 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
     }
   }
 
+  if (compilation_info_.was_cancelled())
+    return AbortOptimization(BailoutReason::kCancelled);
   if (!turboshaft_pipeline.OptimizeTurboshaftGraph(linkage_)) {
     return FAILED;
   }
 
+  if (compilation_info_.was_cancelled())
+    return AbortOptimization(BailoutReason::kCancelled);
   const bool success = GenerateCodeFromTurboshaftGraph(
       linkage_, turboshaft_pipeline, &pipeline_, data_.osr_helper_ptr());
   return success ? SUCCEEDED : FAILED;
@@ -1947,9 +1958,13 @@ bool PipelineImpl::CreateGraph(Linkage* linkage) {
   Run<GraphBuilderPhase>(linkage);
   RunPrintAndVerify(GraphBuilderPhase::phase_name(), true);
 
+  if (data->info()->was_cancelled()) return false;
+
   // Perform function context specialization and inlining (if enabled).
   Run<InliningPhase>();
   RunPrintAndVerify(InliningPhase::phase_name(), true);
+
+  if (data->info()->was_cancelled()) return false;
 
   // Determine the Typer operation flags.
   {
@@ -1981,13 +1996,19 @@ bool PipelineImpl::OptimizeTurbofanGraph(Linkage* linkage) {
   Run<EarlyGraphTrimmingPhase>();
   RunPrintAndVerify(EarlyGraphTrimmingPhase::phase_name(), true);
 
+  if (data->info()->was_cancelled()) return false;
+
   // Type the graph and keep the Typer running such that new nodes get
   // automatically typed when they are created.
   Run<TyperPhase>(data->CreateTyper());
   RunPrintAndVerify(TyperPhase::phase_name());
 
+  if (data->info()->was_cancelled()) return false;
+
   Run<TypedLoweringPhase>();
   RunPrintAndVerify(TypedLoweringPhase::phase_name());
+
+  if (data->info()->was_cancelled()) return false;
 
   if (data->info()->loop_peeling()) {
     Run<LoopPeelingPhase>();
@@ -1996,6 +2017,8 @@ bool PipelineImpl::OptimizeTurbofanGraph(Linkage* linkage) {
     Run<LoopExitEliminationPhase>();
     RunPrintAndVerify(LoopExitEliminationPhase::phase_name(), true);
   }
+
+  if (data->info()->was_cancelled()) return false;
 
   if (v8_flags.turbo_load_elimination) {
     Run<LoadEliminationPhase>();
@@ -2008,6 +2031,8 @@ bool PipelineImpl::OptimizeTurbofanGraph(Linkage* linkage) {
     RunPrintAndVerify(EscapeAnalysisPhase::phase_name());
   }
 
+  if (data->info()->was_cancelled()) return false;
+
   if (v8_flags.assert_types) {
     Run<TypeAssertionsPhase>();
     RunPrintAndVerify(TypeAssertionsPhase::phase_name());
@@ -2019,25 +2044,35 @@ bool PipelineImpl::OptimizeTurbofanGraph(Linkage* linkage) {
   Run<SimplifiedLoweringPhase>(linkage);
   RunPrintAndVerify(SimplifiedLoweringPhase::phase_name(), true);
 
+  if (data->info()->was_cancelled()) return false;
+
 #if V8_ENABLE_WEBASSEMBLY
   if (data->has_js_wasm_calls()) {
     DCHECK(data->info()->inline_js_wasm_calls());
     Run<JSWasmInliningPhase>();
     RunPrintAndVerify(JSWasmInliningPhase::phase_name(), true);
+    if (data->info()->was_cancelled()) return false;
+
     Run<WasmTypingPhase>(-1);
     RunPrintAndVerify(WasmTypingPhase::phase_name(), true);
+    if (data->info()->was_cancelled()) return false;
+
     if (v8_flags.wasm_opt) {
       Run<WasmGCOptimizationPhase>(data->wasm_module_for_inlining(),
                                    data->jsgraph());
       RunPrintAndVerify(WasmGCOptimizationPhase::phase_name(), true);
+      if (data->info()->was_cancelled()) return false;
     }
     Run<JSWasmLoweringPhase>();
     RunPrintAndVerify(JSWasmLoweringPhase::phase_name(), true);
+    if (data->info()->was_cancelled()) return false;
+
     if (v8_flags.turbo_optimize_inlined_js_wasm_wrappers && v8_flags.wasm_opt) {
       wasm::WasmDetectedFeatures detected({wasm::WasmDetectedFeature::gc});
       Run<WasmOptimizationPhase>(MachineOperatorReducer::kSilenceSignallingNan,
                                  detected);
       RunPrintAndVerify(WasmOptimizationPhase::phase_name(), true);
+      if (data->info()->was_cancelled()) return false;
     }
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -2053,11 +2088,13 @@ bool PipelineImpl::OptimizeTurbofanGraph(Linkage* linkage) {
 #ifdef DEBUG
   Run<UntyperPhase>();
   RunPrintAndVerify(UntyperPhase::phase_name(), true);
+  if (data->info()->was_cancelled()) return false;
 #endif
 
   // Run generic lowering pass.
   Run<GenericLoweringPhase>();
   RunPrintAndVerify(GenericLoweringPhase::phase_name(), true);
+  if (data->info()->was_cancelled()) return false;
 
   data->BeginPhaseKind("V8.TFBlockBuilding");
 
@@ -2066,6 +2103,7 @@ bool PipelineImpl::OptimizeTurbofanGraph(Linkage* linkage) {
   // Run early optimization pass.
   Run<EarlyOptimizationPhase>();
   RunPrintAndVerify(EarlyOptimizationPhase::phase_name(), true);
+  if (data->info()->was_cancelled()) return false;
 
   data->source_positions()->RemoveDecorator();
   if (data->info()->trace_turbo_json()) {
