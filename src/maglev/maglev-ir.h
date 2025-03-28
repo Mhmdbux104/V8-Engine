@@ -5080,7 +5080,7 @@ class ToString : public FixedInputValueNodeT<2, ToString> {
   using Base = FixedInputValueNodeT<2, ToString>;
 
  public:
-  enum ConversionMode { kConvertSymbol, kThrowOnSymbol };
+  enum ConversionMode { kConvertSymbol, kThrowOnSymbol, kForAdd };
   explicit ToString(uint64_t bitfield, ConversionMode mode)
       : Base(ConversionModeBitField::update(bitfield, mode)) {}
 
