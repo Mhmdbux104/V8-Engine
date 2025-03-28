@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33b9b16_3feb2ed1",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b308e52_dd6cb9d1",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "742186aa_09282067",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-03-27T23:56:48Z",
       "side": 1,
       "message": "Nit: I\u0027d prefer a `std::optional\u003cuint8_t\u003e` as the return type, instead of a bool + outparam.",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74cc8ece_6344a021",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "742186aa_09282067",
       "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad005e68_ccdbcd17",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "Interesting! Done",
+      "parentUuid": "67859e9d_ff03ee55",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62b90055_e4fcd17c",
@@ -99,6 +153,24 @@
       "writtenOn": "2025-03-28T16:35:56Z",
       "side": 1,
       "message": "Why `11` signals failure? isn\u0027t it overlap with a valid case of `\u0027BBBBBBBBBBBBBBBB\u0027` nibble string? Wouldn\u0027t `all_ff` be easier to detect later? Also, I would use something more explicit for an exception signaling(`std::optional`, out param + bool), so you don\u0027t need to check NEON register for all ones more than once.",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ca4643_32542569",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "That\u0027s a very good point. At first (in SSE version) we had all_0 and I realized that it would be a valid case so I changed it to all_11. In my understanding all_11 was not a valid output and I don\u0027t know how I missed that it actually is. I really like the idea of using std::optional. I changed the code and use that. Thanks.",
+      "parentUuid": "62b90055_e4fcd17c",
       "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffcfe6ba_f0f49ed0",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81cc988b_e7520cc5",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8331a93d_af7ba453",
@@ -133,6 +223,24 @@
       "writtenOn": "2025-03-28T16:35:56Z",
       "side": 1,
       "message": "nit: you name variables `patch` here, and `batch` later. I believe it should be `batch` both cases?",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27383aa9_0c91978f",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "oops, that\u0027s a typo. Thanks for catching it.",
+      "parentUuid": "8331a93d_af7ba453",
       "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8f8032_6a9db1bc",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e8fc738_0a09e82a",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2cc3f3_b556f3f8",
@@ -167,6 +293,24 @@
       "writtenOn": "2025-03-27T23:56:48Z",
       "side": 1,
       "message": "For the comments that show the example byte values, please write a sentence above them explaining the operation at a high level.",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4d78f1_13a14765",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf2cc3f3_b556f3f8",
       "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +332,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa17bbb5_068617c1",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "Really interesting! Yeah I checked and we do not need the mask anymore. Thanks!",
+      "parentUuid": "b583912b_37a2dc8e",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d6912f7_3a40e550",
@@ -201,6 +363,24 @@
       "writtenOn": "2025-03-28T16:35:56Z",
       "side": 1,
       "message": "```suggestion\n    uint8x16_t lo_nibbles \u003d vmovn_high_u16(vmovn_u16(first_batch_lo_nibbles), second_batch_lo_nibbles);\n```\nSame below.",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6557026b_65299368",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d6912f7_3a40e550",
       "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +402,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "851bfe96_a04599c9",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "I changed it and used `std::optional` instead.",
+      "parentUuid": "ebbc85db_eb868f86",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20c9eb1b_8331c488",
@@ -235,6 +433,24 @@
       "writtenOn": "2025-03-28T16:35:56Z",
       "side": 1,
       "message": "```suggestion\n    vst1q_u8(static_cast\u003cuint8_t*\u003e(buffer-\u003ebacking_store()) + i / 2, final_result);\n```",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b60961_d376429b",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-03-28T22:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20c9eb1b_8331c488",
       "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
