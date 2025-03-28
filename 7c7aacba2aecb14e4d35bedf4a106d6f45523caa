@@ -104,6 +104,24 @@
       "parentUuid": "ec401422_2b001460",
       "revId": "7c7aacba2aecb14e4d35bedf4a106d6f45523caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52221da7_55dbf3ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-28T12:36:28Z",
+      "side": 1,
+      "message": "I see, since this failure seems to have been caused by the shared heap, I can take this over.",
+      "parentUuid": "5381bd29_92b91209",
+      "revId": "7c7aacba2aecb14e4d35bedf4a106d6f45523caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
