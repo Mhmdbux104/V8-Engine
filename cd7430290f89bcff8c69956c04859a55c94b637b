@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "843239e8_81d04f10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-28T09:10:28Z",
+      "side": 1,
+      "message": "Nice! LGTM with comments",
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3c1828_0a540365",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-28T09:10:28Z",
+      "side": 1,
+      "message": "Could you please add here (or at one of the other uses) why we don\u0027t relink for minor ms? I suppose because the sweeper will do it?",
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122453bf_182e7230",
+        "filename": "src/heap/page-metadata.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-28T09:10:28Z",
+      "side": 1,
+      "message": "Nit: Can we introduce an enum for this? At the call sites of this method it\u0027s otherwise hard to see what the true/false stands for.",
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e961e4d_1883bb66",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-28T09:10:28Z",
+      "side": 1,
+      "message": "I like that this is a separate thing from the sweeper +1.",
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a912b8c_7f048bfc",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-28T09:10:28Z",
+      "side": 1,
+      "message": "What do you think about adding a dedicated `struct` for this? Right now the anonymous fields work well enough with destructuring but it may still be a bit nicer to have named fields for them.",
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
