@@ -184,20 +184,50 @@ class V8_EXPORT_PRIVATE Pipeline {
     }
 #endif  // !V8_ENABLE_WEBASSEMBLY
 
+    if (info()->was_cancelled()) {
+      info()->AbortOptimization(BailoutReason::kCancelled);
+      return false;
+    }
+
     Run<turboshaft::MachineLoweringPhase>();
+
+    if (info()->was_cancelled()) {
+      info()->AbortOptimization(BailoutReason::kCancelled);
+      return false;
+    }
+
+    if (info()->was_cancelled()) {
+      info()->AbortOptimization(BailoutReason::kCancelled);
+      return false;
+    }
 
     if (v8_flags.turboshaft_loop_unrolling) {
       Run<turboshaft::LoopUnrollingPhase>();
+    }
+
+    if (info()->was_cancelled()) {
+      info()->AbortOptimization(BailoutReason::kCancelled);
+      return false;
     }
 
     if (v8_flags.turbo_store_elimination) {
       Run<turboshaft::StoreStoreEliminationPhase>();
     }
 
+    if (info()->was_cancelled()) {
+      info()->AbortOptimization(BailoutReason::kCancelled);
+      return false;
+    }
+
     Run<turboshaft::OptimizePhase>();
 
     if (v8_flags.turboshaft_typed_optimizations) {
       Run<turboshaft::TypedOptimizationsPhase>();
+    }
+
+    if (info()->was_cancelled()) {
+      info()->AbortOptimization(BailoutReason::kCancelled);
+      return false;
     }
 
     if (v8_flags.turboshaft_assert_types) {
