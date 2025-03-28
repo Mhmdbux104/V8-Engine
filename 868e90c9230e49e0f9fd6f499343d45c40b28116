@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e3babac_38495705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-28T14:38:52Z",
+      "side": 1,
+      "message": "I jut realized that what is missing for this new type is heap snapshot support (exposed via DevTools). \n\nRight now these are handled in `cpp-snapshot.cc` (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc-js/cpp-snapshot.cc;l\u003d380;bpv\u003d1;bpt\u003d1) by starting at an Oilpan object and following the back reference from JS-\u003eC++. This works for API wrappers that always come in pairs (when the JS-\u003eC++ ref exists).\n\nThis is not the case here as we don\u0027t have a C++-\u003eJS ref to start with necessarily. Instead this needs to be implemented in heap-snapshot-generator.cc somehow. The problem is that the JS side doesn\u0027t know the internals of `BuildEmbedderGraph()` and vice versa at this point. \n\nThis doesn\u0027t need to happen for this CL but I don\u0027t think we should use this in Blink until the snapshot is working which is the tooling we use to diagnose memory problems. (We need a test for this in `unified-heap-snapshot-unittest.cc`)",
+      "revId": "868e90c9230e49e0f9fd6f499343d45c40b28116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c765ddad_7f89f67d",
         "filename": "src/api/api-natives.cc",
         "patchSetId": 18
