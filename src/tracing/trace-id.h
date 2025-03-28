@@ -5,11 +5,12 @@
 #ifndef V8_TRACING_TRACE_ID_H_
 #define V8_TRACING_TRACE_ID_H_
 
+#include "src/base/macros.h"
 #include "src/base/platform/platform.h"
 
 namespace v8 {
 namespace tracing {
-V8_INLINE uint64_t TraceId() {
+V8_EXPORT_PRIVATE V8_INLINE uint64_t TraceId() {
   static std::atomic<uint64_t> sequence_number(0);
   return sequence_number.fetch_add(1, std::memory_order_relaxed);
 }

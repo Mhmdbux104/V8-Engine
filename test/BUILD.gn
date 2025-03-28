@@ -170,7 +170,7 @@ group("v8_run_num_fuzzer") {
   ]
 }
 
-v8_header_set("common_test_headers") {
+v8_source_set("common_test_headers") {
   testonly = true
 
   configs = []
@@ -190,6 +190,7 @@ v8_header_set("common_test_headers") {
   if (v8_enable_webassembly) {
     sources += [
       "common/wasm/flag-utils.h",
+      "common/wasm/test-signatures.cc",
       "common/wasm/test-signatures.h",
       "common/wasm/wasm-macro-gen.h",
     ]

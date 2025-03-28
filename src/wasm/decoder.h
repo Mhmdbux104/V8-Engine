@@ -42,6 +42,7 @@ struct WasmFunction;
 
 class ITracer {
  public:
+  V8_EXPORT
   static constexpr ITracer* NoTrace = nullptr;
 
   // Hooks for extracting byte offsets of things.

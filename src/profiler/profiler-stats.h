@@ -7,6 +7,8 @@
 
 #include <atomic>
 
+#include "src/base/macros.h"
+
 namespace v8 {
 namespace internal {
 
@@ -27,6 +29,7 @@ class ProfilerStats {
     kNumberOfReasons,
   };
 
+  V8_EXPORT_PRIVATE
   static ProfilerStats* Instance() {
     static ProfilerStats stats;
     return &stats;

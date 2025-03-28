@@ -1624,9 +1624,11 @@ class ValueHelper final {
   static constexpr Address kTaggedNullAddress = 1;
 
   using InternalRepresentationType = internal::Address;
+  V8_EXPORT
   static constexpr InternalRepresentationType kEmpty = kTaggedNullAddress;
 #else
   using InternalRepresentationType = internal::Address*;
+  V8_EXPORT
   static constexpr InternalRepresentationType kEmpty = nullptr;
 #endif  // V8_ENABLE_DIRECT_HANDLE
 

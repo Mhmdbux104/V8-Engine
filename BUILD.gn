@@ -8047,6 +8047,7 @@ if (v8_enable_webassembly) {
 
   v8_wasm_fuzzer("wasm_code_fuzzer") {
     sources = [
+      "test/common/wasm/test-signatures.cc",
       "test/common/wasm/test-signatures.h",
       "test/fuzzer/wasm/code.cc",
     ]

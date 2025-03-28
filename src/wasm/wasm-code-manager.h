@@ -504,7 +504,8 @@ struct UnpublishedWasmCode {
   std::unique_ptr<WasmCode> code;
   std::unique_ptr<AssumptionsJournal> assumptions;
 
-  static constexpr AssumptionsJournal* kNoAssumptions = nullptr;
+  V8_EXPORT_PRIVATE static constexpr AssumptionsJournal* kNoAssumptions =
+      nullptr;
 };
 
 // Manages the code reservations and allocations of a single {NativeModule}.

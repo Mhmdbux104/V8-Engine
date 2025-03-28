@@ -59,7 +59,7 @@ struct EncodedCSignature {
   int FPParameterCount() const;
 
   static const EncodedCSignature& Invalid() {
-    static EncodedCSignature kInvalid = {0, kInvalidParamCount};
+    static const EncodedCSignature kInvalid = {0, kInvalidParamCount};
     return kInvalid;
   }
 
