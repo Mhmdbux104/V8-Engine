@@ -17448,6 +17448,27 @@ THREADED_TEST(GetHeapStatistics) {
   CHECK_NE(static_cast<int>(heap_statistics.total_heap_size()), 0);
 }
 
+THREADED_TEST(GetExternalMemory) {
+  LocalContext c1;
+  v8::HandleScope scope(c1->GetIsolate());
+  v8::HeapStatistics heap_statistics;
+  CHECK_EQ(0u, heap_statistics.total_heap_size());
+  CHECK_EQ(0u, heap_statistics.used_heap_size());
+  c1->GetIsolate()->GetHeapStatistics(&heap_statistics);
+  CHECK_EQ(c1->GetIsolate()->GetExternalMemory(),
+           heap_statistics.external_memory());
+}
+
+THREADED_TEST(GetHeapSize) {
+  LocalContext c1;
+  v8::HandleScope scope(c1->GetIsolate());
+  v8::HeapStatistics heap_statistics;
+  CHECK_EQ(0u, heap_statistics.total_heap_size());
+  CHECK_EQ(0u, heap_statistics.used_heap_size());
+  c1->GetIsolate()->GetHeapStatistics(&heap_statistics);
+  CHECK_EQ(c1->GetIsolate()->GetHeapSize(), heap_statistics.total_heap_size());
+}
+
 TEST(GetHeapSpaceStatistics) {
   // This test is incompatible with concurrent allocation, which may occur
   // while collecting the statistics and break the final `CHECK_EQ`s.

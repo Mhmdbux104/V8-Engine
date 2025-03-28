@@ -10346,6 +10346,14 @@ void Isolate::GetHeapStatistics(HeapStatistics* heap_statistics) {
 #endif  // V8_ENABLE_WEBASSEMBLY
 }
 
+int64_t Isolate::GetExternalMemory() {
+  return reinterpret_cast<i::Isolate*>(this)->heap()->external_memory();
+}
+
+size_t Isolate::GetHeapSize() {
+  return reinterpret_cast<i::Isolate*>(this)->heap()->CommittedMemory();
+}
+
 size_t Isolate::NumberOfHeapSpaces() {
   return i::LAST_SPACE - i::FIRST_SPACE + 1;
 }
