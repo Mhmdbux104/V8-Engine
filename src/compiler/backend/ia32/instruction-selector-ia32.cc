@@ -1251,8 +1251,9 @@ void InstructionSelectorT::VisitStackPointerGreaterThan(
   StackCheckKind kind =
       this->Get(node).template Cast<StackPointerGreaterThanOp>().kind;
   {  // Temporary scope to minimize indentation change churn below.
-    InstructionCode opcode = kArchStackPointerGreaterThan |
-                             MiscField::encode(static_cast<int>(kind));
+    InstructionCode opcode =
+        kArchStackPointerGreaterThan |
+        StackCheckField::encode(static_cast<StackCheckKind>(kind));
 
     int effect_level = GetEffectLevel(node, cont);
 

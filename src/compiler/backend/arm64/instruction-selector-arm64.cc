@@ -657,6 +657,10 @@ void VisitBinopImpl(InstructionSelectorT* selector, OpIndex binop_idx,
     inputs[input_count++] = g.TempImmediate(cont->final_condition());
     inputs[input_count++] =
         g.TempImmediate(static_cast<int32_t>(cont->num_conditional_compares()));
+#if V8_ENABLE_WEBASSEMBLY
+  } else if (cont->IsBranch() && cont->hint() != BranchHint::kNone) {
+    opcode |= BranchHintField::encode(true);
+#endif  // V8_ENABLE_WEBASSEMBLY
   }
 
   DCHECK_NE(0u, input_count);
@@ -2146,7 +2150,8 @@ void InstructionSelectorT::VisitStackPointerGreaterThan(
   kind = op.kind;
   value = op.stack_limit();
   InstructionCode opcode =
-      kArchStackPointerGreaterThan | MiscField::encode(static_cast<int>(kind));
+      kArchStackPointerGreaterThan |
+      StackCheckField::encode(static_cast<StackCheckKind>(kind));
 
   Arm64OperandGeneratorT g(this);
 
@@ -3233,6 +3238,12 @@ void EmitBranchOrDeoptimize(InstructionSelectorT* selector,
                             InstructionCode opcode, InstructionOperand value,
                             FlagsContinuationT* cont) {
   DCHECK(cont->IsBranch() || cont->IsDeoptimize());
+#if V8_ENABLE_WEBASSEMBLY
+  if ((cont->IsBranch() && cont->hint() != BranchHint::kNone) ||
+      cont->IsDeoptimize()) {
+    opcode |= BranchHintField::encode(true);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
   selector->EmitWithContinuation(opcode, value, cont);
 }
 

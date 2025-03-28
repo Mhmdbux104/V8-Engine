@@ -55,6 +55,8 @@ enum CpuFeature {
   PMULL1Q,
   // Half-precision NEON ops support.
   FP16,
+  // Hinted Conditional Branches
+  HBC,
 
 #elif V8_TARGET_ARCH_MIPS64
   FPU,
