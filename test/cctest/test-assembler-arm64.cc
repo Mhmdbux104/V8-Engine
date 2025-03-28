@@ -1841,6 +1841,93 @@ TEST(branch_cond) {
   CHECK_EQUAL_64(0x1, x0);
 }
 
+TEST(branch_cond_consistent) {
+  INIT_V8();
+  SETUP();
+
+  Label wrong;
+
+  START();
+  __ Mov(x0, 0x1);
+  __ Mov(x1, 0x1);
+  __ Mov(x2, 0x8000000000000000L);
+
+  // For each 'cmp' instruction below, condition codes other than the ones
+  // following it would branch.
+
+  __ Cmp(x1, 0);
+  __ Bc(&wrong, eq);
+  __ Bc(&wrong, lo);
+  __ Bc(&wrong, mi);
+  __ Bc(&wrong, vs);
+  __ Bc(&wrong, ls);
+  __ Bc(&wrong, lt);
+  __ Bc(&wrong, le);
+  Label ok_1;
+  __ Bc(&ok_1, ne);
+  __ Mov(x0, 0x0);
+  __ Bind(&ok_1);
+
+  __ Cmp(x1, 1);
+  __ Bc(&wrong, ne);
+  __ Bc(&wrong, lo);
+  __ Bc(&wrong, mi);
+  __ Bc(&wrong, vs);
+  __ Bc(&wrong, hi);
+  __ Bc(&wrong, lt);
+  __ Bc(&wrong, gt);
+  Label ok_2;
+  __ Bc(&ok_2, pl);
+  __ Mov(x0, 0x0);
+  __ Bind(&ok_2);
+
+  __ Cmp(x1, 2);
+  __ Bc(&wrong, eq);
+  __ Bc(&wrong, hs);
+  __ Bc(&wrong, pl);
+  __ Bc(&wrong, vs);
+  __ Bc(&wrong, hi);
+  __ Bc(&wrong, ge);
+  __ Bc(&wrong, gt);
+  Label ok_3;
+  __ Bc(&ok_3, vc);
+  __ Mov(x0, 0x0);
+  __ Bind(&ok_3);
+
+  __ Cmp(x2, 1);
+  __ Bc(&wrong, eq);
+  __ Bc(&wrong, lo);
+  __ Bc(&wrong, mi);
+  __ Bc(&wrong, vc);
+  __ Bc(&wrong, ls);
+  __ Bc(&wrong, ge);
+  __ Bc(&wrong, gt);
+  Label ok_4;
+  __ Bc(&ok_4, le);
+  __ Mov(x0, 0x0);
+  __ Bind(&ok_4);
+
+  Label ok_5;
+  __ bc(&ok_5, al);
+  __ Mov(x0, 0x0);
+  __ Bind(&ok_5);
+
+  Label ok_6;
+  __ bc(&ok_6, nv);
+  __ Mov(x0, 0x0);
+  __ Bind(&ok_6);
+
+  END();
+
+  __ Bind(&wrong);
+  __ Mov(x0, 0x0);
+  END();
+
+  RUN();
+
+  CHECK_EQUAL_64(0x1, x0);
+}
+
 TEST(branch_to_reg) {
   INIT_V8();
   SETUP();
