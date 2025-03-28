@@ -33,6 +33,23 @@
       "message": "Thanks for the review!",
       "revId": "d0c145adda2d5a29a3d4548c5a708f9fc5e0be60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3a0a7c_87101d03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-28T14:48:41Z",
+      "side": 1,
+      "message": "Ah, that\u0027s an elegant fix :) \nLGTM.",
+      "revId": "d0c145adda2d5a29a3d4548c5a708f9fc5e0be60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
