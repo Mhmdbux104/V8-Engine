@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0ead238_c17f8e44",
+        "filename": "include/v8-cpp-heap-external.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-28T14:23:28Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "0ea748ab_b8196fb5",
+      "range": {
+        "startLine": 23,
+        "startChar": 41,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19079705_37298e01",
         "filename": "src/diagnostics/objects-printer.cc",
         "patchSetId": 15
@@ -138,6 +162,24 @@
       "side": 1,
       "message": "IIUC, then the object printers are not used in production (security relevant code). You can use `GetIsolate()` for that reason and we clean that up when we remove that from V8 overall.\n\n(There\u0027s some security problems with it.)",
       "parentUuid": "5baf5f3c_c14acb93",
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c5e072_9684a70a",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-28T14:23:28Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "4ee61538_8cd73d3e",
       "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

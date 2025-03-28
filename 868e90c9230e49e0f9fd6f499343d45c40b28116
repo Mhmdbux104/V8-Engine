@@ -33,6 +33,138 @@
       "message": "Thanks for being so thorough here!",
       "revId": "868e90c9230e49e0f9fd6f499343d45c40b28116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9137208_ee672870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-28T14:23:28Z",
+      "side": 1,
+      "message": "final nits",
+      "revId": "868e90c9230e49e0f9fd6f499343d45c40b28116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c765ddad_7f89f67d",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-28T14:23:28Z",
+      "side": 1,
+      "message": "Nit: there are nicer helpers for maps: `IsJSApiWrapperObjectMap(..)`.",
+      "range": {
+        "startLine": 334,
+        "startChar": 14,
+        "endLine": 334,
+        "endChar": 55
+      },
+      "revId": "868e90c9230e49e0f9fd6f499343d45c40b28116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c09b41_900cb029",
+        "filename": "src/builtins/builtins-error.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-28T14:23:28Z",
+      "side": 1,
+      "message": "`IsJSErrorMap(obj_map)`.",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 38
+      },
+      "revId": "868e90c9230e49e0f9fd6f499343d45c40b28116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa27b85_16a86626",
+        "filename": "src/builtins/builtins-error.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-28T14:23:28Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 50
+      },
+      "revId": "868e90c9230e49e0f9fd6f499343d45c40b28116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6776f42d_e3b3df4b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-28T14:23:28Z",
+      "side": 1,
+      "message": "Ditto: `IsJSObjectWithCppHeapPointerMap(map)`",
+      "range": {
+        "startLine": 3097,
+        "startChar": 12,
+        "endLine": 3097,
+        "endChar": 61
+      },
+      "revId": "868e90c9230e49e0f9fd6f499343d45c40b28116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2444a90_378fd41c",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-28T14:23:28Z",
+      "side": 1,
+      "message": "Ditto: `IsJSApiWrapperObjectMap(...)`.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 9,
+        "endLine": 1137,
+        "endChar": 50
+      },
+      "revId": "868e90c9230e49e0f9fd6f499343d45c40b28116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
