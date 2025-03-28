@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_FACTORY_BASE_INL_H_
 #define V8_HEAP_FACTORY_BASE_INL_H_
 
+#include <type_traits>
+
 #include "src/heap/factory-base.h"
 // Include the non-inl header before the rest of the headers.
 
@@ -131,7 +133,12 @@ Tagged<StructType> FactoryBase<Impl>::NewStructInternal(
     InstanceType type, AllocationType allocation) {
   ReadOnlyRoots roots = read_only_roots();
   Tagged<Map> map = Map::GetMapFor(roots, type);
-  int size = StructType::kSize;
+  int size;
+  if constexpr (std::is_base_of_v<StructLayout, StructType>) {
+    size = sizeof(StructType);
+  } else {
+    size = StructType::kSize;
+  }
   return Cast<StructType>(NewStructInternal(roots, map, size, allocation));
 }
 
