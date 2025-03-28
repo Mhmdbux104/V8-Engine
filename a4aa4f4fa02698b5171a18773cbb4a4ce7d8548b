@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377dc321_0495d377",
+        "filename": "src/objects/allocation-site.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-28T16:13:57Z",
+      "side": 1,
+      "message": "note: right now I\u0027m making these public, to avoid needing to figure out all the friend classes -- I\u0027ll do that in a followup.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "a4aa4f4fa02698b5171a18773cbb4a4ce7d8548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
