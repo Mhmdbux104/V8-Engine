@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a4a4e8_badee419",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2025-03-28T16:50:55Z",
+      "side": 1,
+      "message": "`transition_groups` is never used again; it seems silly to copy in this loop just to move the vector below.",
+      "range": {
+        "startLine": 908,
+        "startChar": 21,
+        "endLine": 908,
+        "endChar": 38
+      },
+      "revId": "d021ec2ffe2d507cc13d94bbf85fa5e71459f10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0818d409_4d2bf3cc",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2025-03-28T16:50:55Z",
+      "side": 1,
+      "message": "I wonder if this should be a `flat_hash_map`, but that\u0027s something for another time.",
+      "revId": "d021ec2ffe2d507cc13d94bbf85fa5e71459f10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70abd181_4bc393a6",
+        "filename": "src/ic/ic-stats.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2025-03-28T16:50:55Z",
+      "side": 1,
+      "message": "I think this was a bug, though probably not particularly consequential.",
+      "revId": "d021ec2ffe2d507cc13d94bbf85fa5e71459f10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
