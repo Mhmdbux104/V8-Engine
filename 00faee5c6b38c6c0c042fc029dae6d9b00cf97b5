@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "421624ab_301dfb05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:02:13Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with how these instructions should behave, so I\u0027ve just reviewed this from a general perspective.",
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf562b19_bf046007",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4275,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:02:13Z",
+      "side": 1,
+      "message": "nit: useless comment",
+      "range": {
+        "startLine": 4275,
+        "startChar": 2,
+        "endLine": 4275,
+        "endChar": 36
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29078038_d92b85b3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4289,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:02:13Z",
+      "side": 1,
+      "message": "This is what the `imm.heap_type()` accessor is for (which you defined in line 639).",
+      "range": {
+        "startLine": 4289,
+        "startChar": 24,
+        "endLine": 4289,
+        "endChar": 65
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894adbc4_91b5373b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4303,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:02:13Z",
+      "side": 1,
+      "message": "`imm.heap_type()`",
+      "range": {
+        "startLine": 4303,
+        "startChar": 27,
+        "endLine": 4303,
+        "endChar": 68
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1862d141_370a25e8",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4308,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:02:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `1 + imm.length`?",
+      "range": {
+        "startLine": 4308,
+        "startChar": 36,
+        "endLine": 4308,
+        "endChar": 37
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7b15e2_2a21d0eb",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5719,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:02:13Z",
+      "side": 1,
+      "message": "I guess \"bd\" means \"bad\"? Please avoid abbreviations that hinder readability.",
+      "range": {
+        "startLine": 5719,
+        "startChar": 10,
+        "endLine": 5719,
+        "endChar": 12
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6450a97f_5bc0eaa5",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5799,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:02:13Z",
+      "side": 1,
+      "message": "Oh, suddenly \"bd\" isn\u0027t \"bad\"? Well, then just name them `tag_i_i` and `tag_v_v` or something.",
+      "range": {
+        "startLine": 5799,
+        "startChar": 59,
+        "endLine": 5799,
+        "endChar": 61
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03665ee8_9b8b9902",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:02:13Z",
+      "side": 1,
+      "message": "FYI, the point of this entire file is to generate mjsunit test cases from fuzzer findings and other bug reports. I don\u0027t see a definition of `kOnSuspend` in `test/mjsunit/wasm/wasm-module-builder.js`. It\u0027s fine to add it in a later CL as part of our general workflow to implement new features incrementally; I\u0027m just pointing out that emitting this here only becomes useful once `wasm-module-builder.js` has been updated to understand it. (Which is also the general rule of thumb here: whatever this file pipes into `out_` should add up to being a valid test case that our test suite can run, with no more than _minimal_ manual fixups.)",
+      "range": {
+        "startLine": 912,
+        "startChar": 17,
+        "endLine": 912,
+        "endChar": 27
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243ed95c_3b1a07c5",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:02:13Z",
+      "side": 1,
+      "message": "`label_length`?",
+      "range": {
+        "startLine": 917,
+        "startChar": 22,
+        "endLine": 917,
+        "endChar": 31
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2edd58_d2a9fc28",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-28T11:02:13Z",
+      "side": 1,
+      "message": "`PrintTagReferenceLeb`. We need to emit bytes, `$tag500` could be too big.",
+      "range": {
+        "startLine": 923,
+        "startChar": 17,
+        "endLine": 923,
+        "endChar": 29
+      },
+      "revId": "00faee5c6b38c6c0c042fc029dae6d9b00cf97b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
