@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc65926_7cacd123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-28T08:48:50Z",
+      "side": 1,
+      "message": "Addressed comments. I removed change detection support from the FastConvert case as well now since we really shouldn\u0027t convert at all in that case. I didn\u0027t add it to ToLower yet though, since it\u0027s a bit messy due to direct calls from CSA...",
+      "revId": "7ff68c0491889a01f9aa69182cbd20323576f950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

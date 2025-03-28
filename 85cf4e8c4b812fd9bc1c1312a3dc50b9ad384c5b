@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c29aa7_c5dd310f",
+        "filename": "src/strings/string-case.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-28T08:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccdde7c7_62faa895",
+      "range": {
+        "startLine": 50,
+        "startChar": 46,
+        "endLine": 50,
+        "endChar": 60
+      },
+      "revId": "85cf4e8c4b812fd9bc1c1312a3dc50b9ad384c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85f6d52_f97b8636",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-03-27T19:09:49Z",
       "side": 1,
       "message": "that",
+      "range": {
+        "startLine": 68,
+        "startChar": 50,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "85cf4e8c4b812fd9bc1c1312a3dc50b9ad384c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c39c11_868a5d85",
+        "filename": "src/strings/string-case.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-28T08:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f85f6d52_f97b8636",
       "range": {
         "startLine": 68,
         "startChar": 50,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ecbe066_02dad31b",
+        "filename": "src/strings/string-case.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-28T08:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d15fb9e_a5b19423",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "revId": "85cf4e8c4b812fd9bc1c1312a3dc50b9ad384c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8c4f58d_27338cb2",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-03-27T19:09:49Z",
       "side": 1,
       "message": "This was a bit confusing for me to understand. Is an enum with `kExpectAllLowerCase` maybe better?",
+      "range": {
+        "startLine": 13,
+        "startChar": 15,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "85cf4e8c4b812fd9bc1c1312a3dc50b9ad384c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05d3606_0dbe2905",
+        "filename": "src/strings/string-case.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-28T08:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c4f58d_27338cb2",
       "range": {
         "startLine": 13,
         "startChar": 15,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf407ed1_982e6c96",
+        "filename": "src/strings/string-case.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-28T08:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92a46271_e444e193",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "85cf4e8c4b812fd9bc1c1312a3dc50b9ad384c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90f8a39e_26a6d29d",
@@ -163,6 +283,24 @@
       "writtenOn": "2025-03-27T19:09:49Z",
       "side": 1,
       "message": "Since you are here: Documentation please :)",
+      "revId": "85cf4e8c4b812fd9bc1c1312a3dc50b9ad384c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28651a58_d278af9a",
+        "filename": "src/strings/string-case.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-03-28T08:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f8a39e_26a6d29d",
       "revId": "85cf4e8c4b812fd9bc1c1312a3dc50b9ad384c5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
