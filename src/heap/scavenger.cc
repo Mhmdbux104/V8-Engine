@@ -714,7 +714,7 @@ void RestoreAndQuarantinePinnedObjects(SemiSpaceNewSpace& new_space,
     free_list->increase_wasted_bytes(wasted);
   };
   size_t quarantined_objects_size = 0;
-  for (auto it : pages_with_pinned_objects) {
+  for (auto& it : pages_with_pinned_objects) {
     MemoryChunk* chunk = it.first;
     std::vector<std::pair<Address, size_t>>& pinned_objects_and_sizes =
         it.second;
