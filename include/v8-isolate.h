@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <utility>
@@ -1018,6 +1019,20 @@ class V8_EXPORT Isolate {
    */
   V8_DEPRECATE_SOON("Use ExternalMemoryAccounter instead.")
   int64_t AdjustAmountOfExternalAllocatedMemory(int64_t change_in_bytes);
+
+  /**
+   * Gets the current amount of external memory.
+   *
+   * \returns the amount of external memory registered.
+   */
+  int64_t GetExternalMemory();
+
+  /**
+   * Gets the current total size of the heap (internal memory).
+   *
+   * \returns the current total size of the heap.
+   */
+  size_t GetHeapSize();
 
   /**
    * Returns heap profiler for this isolate. Will return NULL until the isolate
