@@ -453,6 +453,24 @@
       "parentUuid": "20c9eb1b_8331c488",
       "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8019e0_33dfa707",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T22:32:04Z",
+      "side": 1,
+      "message": "I think you misunderstand me here. I should word it better.\nI wanted to suggest to use only one cast + pointer arithmetic, so you don\u0027t need 2 casts.\n```\nvst1q_u8(reinterpret_cast\u003cuint8_t*\u003e(buffer-\u003ebacking_store()) + i / 2, final_result);\n```",
+      "parentUuid": "85b60961_d376429b",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
