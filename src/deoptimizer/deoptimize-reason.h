@@ -92,6 +92,7 @@ namespace internal {
   V(WrongEnumIndices, "wrong enum indices")                                    \
   V(WrongFeedbackCell, "wrong feedback cell")                                  \
   V(WrongInstanceType, "wrong instance type")                                  \
+  V(WrongType, "wrong type")                                                   \
   V(WrongMap, "wrong map")                                                     \
   V(WrongMapDynamic, "map changed during operation")                           \
   V(WrongName, "wrong name")                                                   \
