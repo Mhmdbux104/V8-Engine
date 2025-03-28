@@ -765,6 +765,8 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
   turboshaft_data_.InitializeBrokerAndDependencies(data_.broker_ptr(),
                                                    data_.dependencies());
   turboshaft::Pipeline turboshaft_pipeline(&turboshaft_data_);
+  if (compilation_info_.was_cancelled())
+    return AbortOptimization(BailoutReason::kCancelled);
 
   if (V8_UNLIKELY(v8_flags.turbolev)) {
     if (!turboshaft_pipeline.CreateGraphWithMaglev(linkage_)) {
@@ -775,8 +777,13 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
       return AbortOptimization(BailoutReason::kGraphBuildingFailed);
     }
 
+    if (compilation_info_.was_cancelled())
+      return AbortOptimization(BailoutReason::kCancelled);
+
     // We selectively Unpark inside OptimizeTurbofanGraph.
     if (!pipeline_.OptimizeTurbofanGraph(linkage_)) return FAILED;
+    if (compilation_info_.was_cancelled())
+      return AbortOptimization(BailoutReason::kCancelled);
 
     // We convert the turbofan graph to turboshaft.
     if (!turboshaft_pipeline.CreateGraphFromTurbofan(&data_, linkage_)) {
@@ -785,10 +792,14 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
     }
   }
 
+  if (compilation_info_.was_cancelled())
+    return AbortOptimization(BailoutReason::kCancelled);
   if (!turboshaft_pipeline.OptimizeTurboshaftGraph(linkage_)) {
     return FAILED;
   }
 
+  if (compilation_info_.was_cancelled())
+    return AbortOptimization(BailoutReason::kCancelled);
   const bool success = GenerateCodeFromTurboshaftGraph(
       linkage_, turboshaft_pipeline, &pipeline_, data_.osr_helper_ptr());
   return success ? SUCCEEDED : FAILED;

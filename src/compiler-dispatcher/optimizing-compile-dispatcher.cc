@@ -57,14 +57,14 @@ class OptimizingCompileTaskExecutor::CompileTask : public v8::JobTask {
         DCHECK(local_isolate.heap()->IsParked());
 
         do {
-          RunCompilationJob(isolate, local_isolate, job);
+          RunCompilationJob(task_state, isolate, local_isolate, job);
 
           should_yield = delegate->ShouldYield();
           if (should_yield) break;
 
           // Reuse the LocalIsolate if the next worklist item has the same
           // isolate.
-          job = task_executor_->NextInputIfIsolateMatches(isolate);
+          job = task_executor_->NextInputIfIsolateMatches(task_state);
         } while (job);
       }
 
@@ -81,7 +81,8 @@ class OptimizingCompileTaskExecutor::CompileTask : public v8::JobTask {
     DCHECK_NULL(task_state.isolate);
   }
 
-  void RunCompilationJob(Isolate* isolate, LocalIsolate& local_isolate,
+  void RunCompilationJob(OptimizingCompileTaskState& task_state,
+                         Isolate* isolate, LocalIsolate& local_isolate,
                          TurbofanCompilationJob* job) {
     TRACE_EVENT_WITH_FLOW0(
         TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.OptimizeBackground",
@@ -96,7 +97,7 @@ class OptimizingCompileTaskExecutor::CompileTask : public v8::JobTask {
     RCS_SCOPE(&local_isolate,
               RuntimeCallCounterId::kOptimizeBackgroundTurbofan);
 
-    task_executor_->CompileNext(isolate, local_isolate, job);
+    task_executor_->CompileNext(task_state, isolate, local_isolate, job);
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
@@ -151,13 +152,14 @@ TurbofanCompilationJob* OptimizingCompileTaskExecutor::NextInput(
 }
 
 TurbofanCompilationJob*
-OptimizingCompileTaskExecutor::NextInputIfIsolateMatches(Isolate* isolate) {
-  return input_queue_.DequeueIfIsolateMatches(isolate);
+OptimizingCompileTaskExecutor::NextInputIfIsolateMatches(
+    OptimizingCompileTaskState& task_state) {
+  return input_queue_.DequeueIfIsolateMatches(task_state);
 }
 
-void OptimizingCompileTaskExecutor::CompileNext(Isolate* isolate,
-                                                LocalIsolate& local_isolate,
-                                                TurbofanCompilationJob* job) {
+void OptimizingCompileTaskExecutor::CompileNext(
+    OptimizingCompileTaskState& task_state, Isolate* isolate,
+    LocalIsolate& local_isolate, TurbofanCompilationJob* job) {
   DCHECK_NOT_NULL(job);
 
   // The function may have already been optimized by OSR.  Simply continue.
@@ -165,6 +167,7 @@ void OptimizingCompileTaskExecutor::CompileNext(Isolate* isolate,
       job->ExecuteJob(local_isolate.runtime_call_stats(), &local_isolate);
   USE(status);  // Prevent an unused-variable error.
 
+  ResetTaskSetJob(task_state);
   isolate->optimizing_compile_dispatcher()->QueueFinishedJob(job);
 }
 
@@ -192,7 +195,16 @@ void OptimizingCompileTaskExecutor::ClearTaskState(
   base::MutexGuard guard(input_queue_.mutex_);
   DCHECK_NOT_NULL(task_state.isolate);
   task_state.isolate = nullptr;
+  DCHECK_NULL(task_state.job);
   input_queue_.task_finished_.NotifyAll();
+}
+
+void OptimizingCompileTaskExecutor::ResetTaskSetJob(
+    OptimizingCompileTaskState& task_state) {
+  base::MutexGuard guard(input_queue_.mutex_);
+  DCHECK_NOT_NULL(task_state.isolate);
+  DCHECK_NOT_NULL(task_state.job);
+  task_state.job = nullptr;
 }
 
 bool OptimizingCompileTaskExecutor::TryQueueForOptimization(
@@ -227,6 +239,22 @@ void OptimizingCompileTaskExecutor::WaitUntilCompilationJobsDoneForIsolate(
   }
 }
 
+void OptimizingCompileTaskExecutor::CancelCompilationJobsForIsolate(
+    Isolate* isolate) {
+  base::MutexGuard guard(&input_queue_.mutex_);
+  DCHECK(!input_queue_.HasJobForIsolate(isolate));
+
+  for (auto& task_state : task_states_) {
+    if (task_state.isolate == isolate && task_state.job) {
+      task_state.job->Cancel();
+    }
+  }
+
+  while (IsTaskRunningForIsolate(isolate)) {
+    input_queue_.task_finished_.Wait(&input_queue_.mutex_);
+  }
+}
+
 OptimizingCompileDispatcher::OptimizingCompileDispatcher(
     Isolate* isolate, OptimizingCompileTaskExecutor* task_executor)
     : isolate_(isolate), task_executor_(task_executor) {}
@@ -251,7 +279,7 @@ void OptimizingCompileDispatcher::FlushOutputQueue() {
 }
 
 void OptimizingCompileDispatcher::FinishTearDown() {
-  task_executor_->WaitUntilCompilationJobsDoneForIsolate(isolate_);
+  task_executor_->CancelCompilationJobsForIsolate(isolate_);
 
   HandleScope handle_scope(isolate_);
   FlushOutputQueue();
@@ -401,16 +429,19 @@ TurbofanCompilationJob* OptimizingCompileInputQueue::Dequeue(
   queue_.pop_front();
   DCHECK_NOT_NULL(job);
   task_state.isolate = job->isolate();
+  task_state.job = job;
   return job;
 }
 
 TurbofanCompilationJob* OptimizingCompileInputQueue::DequeueIfIsolateMatches(
-    Isolate* isolate) {
+    OptimizingCompileTaskState& task_state) {
   base::MutexGuard access(&mutex_);
   if (queue_.empty()) return nullptr;
   TurbofanCompilationJob* job = queue_.front();
   DCHECK_NOT_NULL(job);
-  if (job->isolate() != isolate) return nullptr;
+  if (job->isolate() != task_state.isolate) return nullptr;
+  DCHECK_NULL(task_state.job);
+  task_state.job = job;
   queue_.pop_front();
   return job;
 }
