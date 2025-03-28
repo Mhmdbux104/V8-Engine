@@ -33,6 +33,24 @@
       "message": "Shouldn\u0027t we deopt with whatever the below check (which would fail otherwise) returns? E.g., here DeoptimizeReason::kSmi.",
       "revId": "0fbf6382da8ec0121bc3bbe1fb0dab0b32805b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "015e2f53_ca3998c7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4895,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-03-28T13:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb0c42a_d7a95cd0",
+      "revId": "0fbf6382da8ec0121bc3bbe1fb0dab0b32805b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
