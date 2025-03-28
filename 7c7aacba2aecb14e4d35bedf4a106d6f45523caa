@@ -86,6 +86,24 @@
       "message": "Thanks, LGTM",
       "revId": "7c7aacba2aecb14e4d35bedf4a106d6f45523caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5381bd29_92b91209",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-03-28T12:24:33Z",
+      "side": 1,
+      "message": "Looks like it wasn\u0027t fine after all :) \n(see revert https://crrev.com/c/6407771)\n\nThis is stuff I don\u0027t fully understand, and I\u0027ll be out for two weeks, can one of you pick this up?",
+      "parentUuid": "ec401422_2b001460",
+      "revId": "7c7aacba2aecb14e4d35bedf4a106d6f45523caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
