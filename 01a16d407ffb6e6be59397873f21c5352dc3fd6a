@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c839a1_36742b25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-28T15:56:07Z",
+      "side": 1,
+      "message": "Marja, PTAL. Serializing GSABs only comes up during stress-snapshot, so we could add some DCHECKs to that area of serializer. Seemed easier to just use GetByteLength, though.",
+      "revId": "01a16d407ffb6e6be59397873f21c5352dc3fd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
