@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbff1647_0fd794ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-28T09:54:53Z",
+      "side": 1,
+      "message": "Sorry for the delay. There\u0027s one thing here that bothered me and I spent some time thinking about it.\n\nIntuitively, I expected you would always return empty pages to the pool. Technically that would mean that `SemiSpace::EnsureCapacity` would only ever be called for to space, from space would always be decomitted, `current_page_-\u003enext_page()` would always be `nullptr`, and from space would always have no pages (outside of scavenges). If that was the case, I think the code would be simpler and it would be easier to reason about space capacities which would also simplify the tests. Essentially I assumed we would never have pre-allocated pages and always allocate a page (from the pool) when needed.\n\nIn this CL you took a different approach that I would describe as more opportunistic. You never allocate pages for growing the space, but you keep the pages you already have (rather than return them to the pool). I think it\u0027s more complicated to reason about (e.g. harder to predict how many pages a space holds) but I suppose it might be better for performance and benchmark scores (since we don\u0027t need to go to the pool for every page).\n\nMy question is whether you also tried/evaluated the approach I describe above and know whether the tradeoff is noticable on benchmark scores?\nI wonder if returning from space to the pool may be beneficial for bomb-workers as the pool will have more pages for other workers to use.",
+      "revId": "a508176f4af74afac55a40d4549d6cd8bfe7e759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d86356_0ac95601",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-28T09:54:53Z",
+      "side": 1,
+      "message": "I would prefer to keep all of this in a `Reset` method like it was before. I find it more readable.",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 733,
+        "endChar": 3
+      },
+      "revId": "a508176f4af74afac55a40d4549d6cd8bfe7e759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f60579_47ca795d",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-28T09:54:53Z",
+      "side": 1,
+      "message": "I think we should not need `kEnsureExactSize`. It is only used for testing and I think it would be preferable to adjust the test to expect spaces to not be pre-allocated, rather than keep the test as is and test something that is not used in production.",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 20
+      },
+      "revId": "a508176f4af74afac55a40d4549d6cd8bfe7e759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

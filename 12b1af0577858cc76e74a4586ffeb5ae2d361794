@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d4550c_4d8f6869",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-28T09:54:53Z",
+      "side": 0,
+      "message": "Just a thought: We could replace this if an early bailout. If to space is empty, not swapping should be equivalent to swapping. However, to space being empty is so unlikely that this is probably not worth it.",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 8
+      },
+      "revId": "12b1af0577858cc76e74a4586ffeb5ae2d361794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
