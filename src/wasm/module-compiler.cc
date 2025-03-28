@@ -802,7 +802,7 @@ class CompilationStateImpl {
   // The amount of generated top tier code since the last
   // {kFinishedCompilationChunk} event.
   size_t bytes_since_last_chunk_ = 0;
-  std::vector<uint8_t> compilation_progress_;
+  std::vector<std::atomic<uint8_t>> compilation_progress_;
 
   // The timestamp of the last top-tier compilation.
   // This field is updated on every publishing of top-tier code, and is reset
@@ -3608,7 +3608,7 @@ bool CompilationStateImpl::cancelled() const {
 void CompilationStateImpl::ApplyCompilationHintToInitialProgress(
     const WasmCompilationHint& hint, size_t hint_idx) {
   // Get old information.
-  uint8_t& progress = compilation_progress_[hint_idx];
+  uint8_t progress = compilation_progress_[hint_idx].load();
   ExecutionTier old_baseline_tier = RequiredBaselineTierField::decode(progress);
   ExecutionTier old_top_tier = RequiredTopTierField::decode(progress);
 
@@ -3641,6 +3641,7 @@ void CompilationStateImpl::ApplyCompilationHintToInitialProgress(
 
   progress = RequiredBaselineTierField::update(progress, new_baseline_tier);
   progress = RequiredTopTierField::update(progress, new_top_tier);
+  compilation_progress_[hint_idx].store(progress);
 
   // Update counter for outstanding baseline units.
   outstanding_baseline_units_ += (new_baseline_tier != ExecutionTier::kNone) -
@@ -3653,8 +3654,9 @@ void CompilationStateImpl::ApplyPgoInfoToInitialProgress(
   // Liftoff.
   const WasmModule* module = native_module_->module();
   for (int func_index : pgo_info->executed_functions()) {
-    uint8_t& progress =
-        compilation_progress_[declared_function_index(module, func_index)];
+    uint8_t progress =
+        compilation_progress_[declared_function_index(module, func_index)]
+            .load();
     ExecutionTier old_baseline_tier =
         RequiredBaselineTierField::decode(progress);
     // If the function is already marked for eager compilation, we are good.
@@ -3665,14 +3667,18 @@ void CompilationStateImpl::ApplyPgoInfoToInitialProgress(
     // is enabled.
     progress =
         RequiredBaselineTierField::update(progress, ExecutionTier::kLiftoff);
+    compilation_progress_[declared_function_index(module, func_index)].store(
+        progress);
+
     ++outstanding_baseline_units_;
   }
 
   // Functions that were tiered up during PGO generation are eagerly compiled to
   // TurboFan (in the background, not blocking instantiation).
   for (int func_index : pgo_info->tiered_up_functions()) {
-    uint8_t& progress =
-        compilation_progress_[declared_function_index(module, func_index)];
+    uint8_t progress =
+        compilation_progress_[declared_function_index(module, func_index)]
+            .load();
     ExecutionTier old_baseline_tier =
         RequiredBaselineTierField::decode(progress);
     ExecutionTier old_top_tier = RequiredTopTierField::decode(progress);
@@ -3684,6 +3690,8 @@ void CompilationStateImpl::ApplyPgoInfoToInitialProgress(
     // Set top tier to TurboFan, so we eagerly trigger compilation in the
     // background.
     progress = RequiredTopTierField::update(progress, ExecutionTier::kTurbofan);
+    compilation_progress_[declared_function_index(module, func_index)].store(
+        progress);
   }
 }
 
@@ -3696,8 +3704,9 @@ void CompilationStateImpl::ApplyPgoInfoLate(ProfileInformation* pgo_info) {
   // Functions that were executed in the profiling run are eagerly compiled to
   // Liftoff (in the background).
   for (int func_index : pgo_info->executed_functions()) {
-    uint8_t& progress =
-        compilation_progress_[declared_function_index(module, func_index)];
+    uint8_t progress =
+        compilation_progress_[declared_function_index(module, func_index)]
+            .load();
     ExecutionTier old_baseline_tier =
         RequiredBaselineTierField::decode(progress);
     // If the function is already marked for eager compilation, we are good.
@@ -3710,6 +3719,9 @@ void CompilationStateImpl::ApplyPgoInfoLate(ProfileInformation* pgo_info) {
     // Set the baseline tier to Liftoff and schedule a compilation unit.
     progress =
         RequiredBaselineTierField::update(progress, ExecutionTier::kLiftoff);
+    compilation_progress_[declared_function_index(module, func_index)].store(
+        progress);
+
     // Add this as a "top tier unit" since it does not contribute to initial
     // compilation ("baseline finished" might already be triggered).
     // TODO(clemensb): Rename "baseline finished" to "initial compile finished".
@@ -3721,8 +3733,9 @@ void CompilationStateImpl::ApplyPgoInfoLate(ProfileInformation* pgo_info) {
   // Functions that were tiered up during PGO generation are eagerly compiled to
   // TurboFan in the background.
   for (int func_index : pgo_info->tiered_up_functions()) {
-    uint8_t& progress =
-        compilation_progress_[declared_function_index(module, func_index)];
+    uint8_t progress =
+        compilation_progress_[declared_function_index(module, func_index)]
+            .load();
     ExecutionTier old_baseline_tier =
         RequiredBaselineTierField::decode(progress);
     ExecutionTier old_top_tier = RequiredTopTierField::decode(progress);
@@ -3737,6 +3750,9 @@ void CompilationStateImpl::ApplyPgoInfoLate(ProfileInformation* pgo_info) {
 
     // Set top tier to TurboFan and schedule a compilation unit.
     progress = RequiredTopTierField::update(progress, ExecutionTier::kTurbofan);
+    compilation_progress_[declared_function_index(module, func_index)].store(
+        progress);
+
     builder.AddTopTierUnit(func_index, ExecutionTier::kTurbofan);
   }
   builder.Commit();
@@ -3760,8 +3776,11 @@ void CompilationStateImpl::InitializeCompilationProgress(
         RequiredBaselineTierField::encode(default_tiers.baseline_tier) |
         RequiredTopTierField::encode(default_tiers.top_tier) |
         ReachedTierField::encode(ExecutionTier::kNone);
-    compilation_progress_.assign(module->num_declared_functions,
-                                 default_progress);
+    compilation_progress_ =
+        std::vector<std::atomic<uint8_t>>(module->num_declared_functions);
+    for (uint32_t i = 0; i < module->num_declared_functions; ++i) {
+      compilation_progress_[i].store(default_progress);
+    }
     if (default_tiers.baseline_tier != ExecutionTier::kNone) {
       outstanding_baseline_units_ += module->num_declared_functions;
     }
@@ -3829,7 +3848,7 @@ void CompilationStateImpl::InitializeCompilationUnits(
       base::MutexGuard guard(&callbacks_mutex_);
 
       for (size_t i = 0, e = compilation_progress_.size(); i < e; ++i) {
-        uint8_t function_progress = compilation_progress_[i];
+        uint8_t function_progress = compilation_progress_[i].load();
         int func_index = offset + static_cast<int>(i);
         AddCompilationUnitInternal(builder.get(), func_index,
                                    function_progress);
@@ -3841,8 +3860,6 @@ void CompilationStateImpl::InitializeCompilationUnits(
 
 void CompilationStateImpl::AddCompilationUnit(CompilationUnitBuilder* builder,
                                               int func_index) {
-  int offset = native_module_->module()->num_imported_functions;
-  int progress_index = func_index - offset;
   uint8_t function_progress = 0;
   if (!v8_flags.wasm_jitless) {
     // TODO(ahaas): This lock may cause overhead. If so, we could get rid of the
@@ -3851,8 +3868,11 @@ void CompilationStateImpl::AddCompilationUnit(CompilationUnitBuilder* builder,
     // lock-free.
     // 2) Have a copy of compilation_progress_ that we use for initialization.
     // 3) Just re-calculate the content of compilation_progress_.
-    base::MutexGuard guard(&callbacks_mutex_);
-    function_progress = compilation_progress_[progress_index];
+    // base::MutexGuard guard(&callbacks_mutex_);
+    function_progress =
+        compilation_progress_[declared_function_index(native_module_->module(),
+                                                      func_index)]
+            .load();
   }
   AddCompilationUnitInternal(builder, func_index, function_progress);
 }
@@ -3880,8 +3900,9 @@ void CompilationStateImpl::InitializeCompilationProgressAfterDeserialization(
         RequiredBaselineTierField::encode(ExecutionTier::kLiftoff) |
         RequiredTopTierField::encode(ExecutionTier::kTurbofan) |
         ReachedTierField::encode(ExecutionTier::kTurbofan);
-    compilation_progress_.assign(module->num_declared_functions,
-                                 kProgressAfterTurbofanDeserialization);
+    for (uint32_t i = 0; i < module->num_declared_functions; ++i) {
+      compilation_progress_[i].store(kProgressAfterTurbofanDeserialization);
+    }
 
     // Update compilation state for lazy functions.
     constexpr uint8_t kProgressForLazyFunctions =
