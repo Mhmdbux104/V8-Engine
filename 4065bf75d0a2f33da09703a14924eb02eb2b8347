@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b308e52_dd6cb9d1",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T16:35:56Z",
+      "side": 1,
+      "message": "IIRC, `base::Vector` doesn\u0027t copy backing data by default, but I still think `base::Vector\u003cT\u003e\u0026` whould be better here.",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "742186aa_09282067",
         "filename": "src/objects/simd.cc",
         "patchSetId": 9
@@ -54,6 +71,91 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67859e9d_ff03ee55",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T16:35:56Z",
+      "side": 1,
+      "message": "You can use a horizontal min for that purpose\n`if (vminvq_u8(combined_mask) !\u003d 0xFF) return vdupq_n_u8(11);`",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b90055_e4fcd17c",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T16:35:56Z",
+      "side": 1,
+      "message": "Why `11` signals failure? isn\u0027t it overlap with a valid case of `\u0027BBBBBBBBBBBBBBBB\u0027` nibble string? Wouldn\u0027t `all_ff` be easier to detect later? Also, I would use something more explicit for an exception signaling(`std::optional`, out param + bool), so you don\u0027t need to check NEON register for all ones more than once.",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81cc988b_e7520cc5",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T16:35:56Z",
+      "side": 1,
+      "message": "Same argument about `base::Vector\u003cT\u003e\u0026`",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8331a93d_af7ba453",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T16:35:56Z",
+      "side": 1,
+      "message": "nit: you name variables `patch` here, and `batch` later. I believe it should be `batch` both cases?",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8fc738_0a09e82a",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T16:35:56Z",
+      "side": 1,
+      "message": "```suggestion\n      second_patch \u003d vmovn_high_u16(vmovn_u16(second_patch), second_part_second_patch);\n```\nSame above.",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf2cc3f3_b556f3f8",
         "filename": "src/objects/simd.cc",
         "patchSetId": 9
@@ -65,6 +167,74 @@
       "writtenOn": "2025-03-27T23:56:48Z",
       "side": 1,
       "message": "For the comments that show the example byte values, please write a sentence above them explaining the operation at a high level.",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b583912b_37a2dc8e",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T16:35:56Z",
+      "side": 1,
+      "message": "IIRC(but worth checking), `vmovn_high_u16` and `vmovn_u16`(which you use later) narrow input words by simply dropping most significant byte. so you don\u0027t need to zero it explicitly with `mask`.",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6912f7_3a40e550",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T16:35:56Z",
+      "side": 1,
+      "message": "```suggestion\n    uint8x16_t lo_nibbles \u003d vmovn_high_u16(vmovn_u16(first_batch_lo_nibbles), second_batch_lo_nibbles);\n```\nSame below.",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbc85db_eb868f86",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T16:35:56Z",
+      "side": 1,
+      "message": "If you signal error with `all_ff` you don\u0027t need equality check here.\nAlso, you can use horizontal min trick here to do it with 1 instruction.\nOr, I would recommend change it to another way of signaling exceptional outcome.",
+      "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c9eb1b_8331c488",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-03-28T16:35:56Z",
+      "side": 1,
+      "message": "```suggestion\n    vst1q_u8(static_cast\u003cuint8_t*\u003e(buffer-\u003ebacking_store()) + i / 2, final_result);\n```",
       "revId": "4065bf75d0a2f33da09703a14924eb02eb2b8347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
