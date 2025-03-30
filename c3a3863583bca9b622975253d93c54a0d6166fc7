@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07ee3be6_5ea89e5d",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-03-30T09:53:58Z",
+      "side": 1,
+      "message": "Ah yes. I misunderstand the spec and the currently implemented behavior. My original proposal is not spec compliant, so I withdraw my proposal with removing code to manually access  \u0027global\u0027 or \u0027unicode\u0027 in the implementation.\n\nin the following code in regress-799813.js, \n ` RegExp.prototype[Symbol.replace].call(customRegexp);`\n\ncustomRegexp is not a RegExp object so Get(rx, flags\u0027) is undefined and never call RegExp.prototype.flags.\n\nBut the purpose of the test seems to be related to \u0027lastIndex\u0027. \nSo I added a flags getter and removed unnecessary accessors in the regress-799813.js.",
+      "parentUuid": "493b892e_7ea5eafa",
+      "revId": "c3a3863583bca9b622975253d93c54a0d6166fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "896600cf_b6f5edca",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 2
@@ -85,6 +103,24 @@
       "writtenOn": "2025-03-25T13:43:40Z",
       "side": 1,
       "message": "I think this might be different context for getting unicodeSets not from flags. So I\u0027ll implement this in a separate CL  with test code.",
+      "revId": "c3a3863583bca9b622975253d93c54a0d6166fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f925a19_ed279911",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-03-30T09:53:58Z",
+      "side": 1,
+      "message": "Discarded plan",
+      "parentUuid": "896600cf_b6f5edca",
       "revId": "c3a3863583bca9b622975253d93c54a0d6166fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
