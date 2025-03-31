@@ -284,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e16fa4bb_7b125970",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-31T12:26:58Z",
+      "side": 1,
+      "message": "Then what do we get from doing this in here? I don\u0027t think we should split the calls unless we get a real benefit (in e.g. performance) from doing that.",
+      "parentUuid": "22086e8f_a35424ac",
+      "range": {
+        "startLine": 1057,
+        "startChar": 21,
+        "endLine": 1057,
+        "endChar": 55
+      },
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a912b8c_7f048bfc",
         "filename": "src/heap/scavenger.h",
         "patchSetId": 32
