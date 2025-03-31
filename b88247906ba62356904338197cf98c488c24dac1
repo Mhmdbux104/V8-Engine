@@ -16,6 +16,23 @@
       "message": "PTAL. Just adding `{}`, the rest of the diff is formatting (and a comment).",
       "revId": "b88247906ba62356904338197cf98c488c24dac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "235da392_115f5f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-31T14:34:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b88247906ba62356904338197cf98c488c24dac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
