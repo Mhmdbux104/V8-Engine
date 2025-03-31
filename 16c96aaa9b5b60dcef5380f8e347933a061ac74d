@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f799d1_711cfb97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-31T08:36:01Z",
+      "side": 1,
+      "message": "LGTM modulo the build failures 😊",
+      "revId": "16c96aaa9b5b60dcef5380f8e347933a061ac74d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c07a126_f07d84dc",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-03-31T08:36:01Z",
+      "side": 1,
+      "message": "Are they replaced with a custom implementation on x64 or what is this `#ifndef` for?",
+      "revId": "16c96aaa9b5b60dcef5380f8e347933a061ac74d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
