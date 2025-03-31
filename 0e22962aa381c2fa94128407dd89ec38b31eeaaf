@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9187c27c_9e9f9274",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-31T15:16:41Z",
+      "side": 1,
+      "message": "The next allocation just sets up another LAB. This is done for preciseness without adding maintainance cost.\n\nI am asking for the use case as this has been used on our own CI, perf waterfalls and on UMA for 2 years without anybody complaining.",
+      "parentUuid": "91c92fed_2e83d455",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "0e22962aa381c2fa94128407dd89ec38b31eeaaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4977451d_4e8e41f2",
