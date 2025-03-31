@@ -1814,13 +1814,12 @@ class RepresentationSelector {
         // This case handles addition where the result might be truncated to
         // word32. Even if the inputs might be larger than 2^32, we can safely
         // perform 32-bit addition *here* if the inputs are in the additive safe
-        // range. We *must* propagate the CheckedSafeIntTruncatingWord32
+        // range. We *must* propagate the CheckedSafeIntAsWord32
         // information. This is because we need to ensure that we deoptimize if
         // either input is not an integer, or not in the range.
         // => Int32Add/Sub
-        VisitBinop<T>(node,
-                      UseInfo::CheckedSafeIntTruncatingWord32(FeedbackSource{}),
-                      MachineRepresentation::kWord32);
+        VisitBinop<T>(node, UseInfo::CheckedSafeIntAsWord32(FeedbackSource{}),
+                      MachineRepresentation::kWord32, type_cache_->kInt32);
         if (lower<T>()) ChangeToPureOp(node, Int32Op(node));
         return;
       }

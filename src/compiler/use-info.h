@@ -246,10 +246,9 @@ class UseInfo {
     return UseInfo(MachineRepresentation::kFloat16,
                    Truncation::OddballAndBigIntToNumber(identify_zeros));
   }
-  static UseInfo CheckedSafeIntTruncatingWord32(
-      const FeedbackSource& feedback) {
+  static UseInfo CheckedSafeIntAsWord32(const FeedbackSource& feedback) {
     DCHECK(Is64());
-    return UseInfo(MachineRepresentation::kWord32, Truncation::Word32(),
+    return UseInfo(MachineRepresentation::kWord32, Truncation::Any(),
                    TypeCheckKind::kAdditiveSafeInteger, feedback);
   }
   static UseInfo CheckedSafeIntAsWord64(const FeedbackSource& feedback) {
