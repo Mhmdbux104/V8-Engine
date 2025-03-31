@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4977451d_4e8e41f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T06:11:21Z",
+      "side": 1,
+      "message": "Michael, how do you feel about exposing these stats on the API? Seems harmless to me but want to double check.",
+      "revId": "0e22962aa381c2fa94128407dd89ec38b31eeaaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
