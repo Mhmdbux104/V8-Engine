@@ -3571,6 +3571,9 @@ void AccessorForSerialization(v8::Local<v8::Name> property,
   info.GetReturnValue().Set(v8_num(2017));
 }
 
+void MessageCallbackForSerialization(Local<Message> message,
+                                     Local<Value> data) {}
+
 SerializerOneByteResource serializable_one_byte_resource("one_byte", 8);
 SerializerTwoByteResource serializable_two_byte_resource(
     AsciiToTwoByteString(u"two_byte 🤓"), 11);
@@ -3583,6 +3586,7 @@ intptr_t original_external_references[] = {
     reinterpret_cast<intptr_t>(&serialized_static_field),  // duplicate entry
     reinterpret_cast<intptr_t>(&serializable_one_byte_resource),
     reinterpret_cast<intptr_t>(&serializable_two_byte_resource),
+    reinterpret_cast<intptr_t>(&MessageCallbackForSerialization),
     0};
 
 intptr_t replaced_external_references[] = {
@@ -3593,6 +3597,7 @@ intptr_t replaced_external_references[] = {
     reinterpret_cast<intptr_t>(&serialized_static_field),
     reinterpret_cast<intptr_t>(&serializable_one_byte_resource),
     reinterpret_cast<intptr_t>(&serializable_two_byte_resource),
+    reinterpret_cast<intptr_t>(&MessageCallbackForSerialization),
     0};
 
 intptr_t short_external_references[] = {
@@ -4046,7 +4051,8 @@ UNINITIALIZED_TEST(SnapshotCreatorUnknownExternalReferences) {
   FreeCurrentEmbeddedBlob();
 }
 
-UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
+namespace {
+void TestSnapshotCreatorTemplates(bool promote_templates_to_read_only) {
   DisableAlwaysOpt();
   DisableEmbeddedBlobRefcounting();
   v8::StartupData blob;
@@ -4061,14 +4067,25 @@ UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
     v8::Isolate* isolate = creator.GetIsolate();
     {
       v8::HandleScope handle_scope(isolate);
+      CHECK(isolate->AddMessageListener(MessageCallbackForSerialization));
+
       v8::ExtensionConfiguration* no_extension = nullptr;
+      v8::Local<v8::FunctionTemplate> global_template_constructor =
+          v8::FunctionTemplate::New(isolate);
       v8::Local<v8::ObjectTemplate> global_template =
-          v8::ObjectTemplate::New(isolate);
+          v8::ObjectTemplate::New(isolate, global_template_constructor);
       v8::Local<v8::External> external =
           v8::External::New(isolate, &serialized_static_field);
       v8::Local<v8::FunctionTemplate> callback =
           v8::FunctionTemplate::New(isolate, SerializedCallback, external);
       global_template->Set(isolate, "f", callback);
+
+      if (promote_templates_to_read_only) {
+        callback->SealAndPrepareForPromotionToReadOnly();
+        global_template->SealAndPrepareForPromotionToReadOnly();
+        global_template_constructor->SealAndPrepareForPromotionToReadOnly();
+      }
+
       v8::Local<v8::Context> context =
           v8::Context::New(isolate, no_extension, global_template);
       creator.SetDefaultContext(context);
@@ -4131,6 +4148,10 @@ UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
       {
         // Create a new context without a new object template.
         v8::HandleScope handle_scope(isolate);
+        // Ensure that the message listeners ArrayList didn't end up in the RO
+        // space.
+        isolate->RemoveMessageListeners(MessageCallbackForSerialization);
+
         v8::Local<v8::Context> context =
             v8::Context::FromSnapshot(
                 isolate, 0,
@@ -4146,6 +4167,12 @@ UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
             isolate->GetDataFromSnapshotOnce<v8::ObjectTemplate>(1)
                 .ToLocalChecked();
         CHECK(!obj_template.IsEmpty());
+        if (promote_templates_to_read_only) {
+          auto obj_template_info = Utils::OpenHandle(*obj_template);
+          CHECK(obj_template_info->should_promote_to_read_only());
+          CHECK(HeapLayout::InReadOnlySpace(*obj_template_info));
+        }
+
         v8::Local<v8::Object> object =
             obj_template->NewInstance(context).ToLocalChecked();
         CHECK(context->Global()->Set(context, v8_str("o"), object).FromJust());
@@ -4159,6 +4186,11 @@ UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
             isolate->GetDataFromSnapshotOnce<v8::FunctionTemplate>(0)
                 .ToLocalChecked();
         CHECK(!fun_template.IsEmpty());
+        if (promote_templates_to_read_only) {
+          auto fun_template_info = Utils::OpenHandle(*fun_template);
+          CHECK(fun_template_info->should_promote_to_read_only());
+          CHECK(HeapLayout::InReadOnlySpace(*fun_template_info));
+        }
         v8::Local<v8::Function> fun =
             fun_template->GetFunction(context).ToLocalChecked();
         CHECK(context->Global()->Set(context, v8_str("g"), fun).FromJust());
@@ -4223,6 +4255,17 @@ UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
   }
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
+}
+}  // namespace
+
+UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
+  const bool promote_templates_to_read_only = false;
+  TestSnapshotCreatorTemplates(promote_templates_to_read_only);
+}
+
+UNINITIALIZED_TEST(SnapshotCreatorTemplatesReadOnlyPromotion) {
+  const bool promote_templates_to_read_only = true;
+  TestSnapshotCreatorTemplates(promote_templates_to_read_only);
 }
 
 namespace context_data_test {
