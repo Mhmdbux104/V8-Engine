@@ -16,6 +16,24 @@
       "message": "Just to double check the commit policy. Do I need +1 from an owner for each of the sub-directories?",
       "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3940664d_669b238a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-31T19:10:41Z",
+      "side": 1,
+      "message": "Yes. So in addition to Darius reviewing `src/compiler/`, you\u0027ll need an owner for `src/base/`. When you add them, please let them know what they\u0027re supposed to review (e.g. we often write messages like \"Alice for `src/base` and `src/foo/`\" or \"Bob, please do an OWNERS review for `src/bar`\").\n\nIn most cases it\u0027s not difficult to find a reasonably small set of owners to cover the CL. If it ever gets complicated, you can use `git cl owners` to get some support; please don\u0027t feel compelled to follow the tool\u0027s random suggestions if you have a better idea for some parts of the CL.",
+      "parentUuid": "d0f8b250_dc6b25c0",
+      "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
