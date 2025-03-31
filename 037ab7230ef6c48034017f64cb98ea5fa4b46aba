@@ -16,6 +16,115 @@
       "message": "Thanks for the review! PTALA I\u0027ve updated the CL.",
       "revId": "037ab7230ef6c48034017f64cb98ea5fa4b46aba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ebc836_00a73b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T10:51:33Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "037ab7230ef6c48034017f64cb98ea5fa4b46aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4554084_7f9513fa",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T10:51:33Z",
+      "side": 1,
+      "message": "`Grow(maximum_capacity);`",
+      "range": {
+        "startLine": 438,
+        "startChar": 2,
+        "endLine": 439,
+        "endChar": 39
+      },
+      "revId": "037ab7230ef6c48034017f64cb98ea5fa4b46aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be9f0f1c_ea41d270",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T10:51:33Z",
+      "side": 1,
+      "message": "If we go with the proposed followup, we could move this to `SemiSpace::Reset()` and it would just bail out for `from_space_` since there will be no pages.",
+      "range": {
+        "startLine": 710,
+        "startChar": 2,
+        "endLine": 719,
+        "endChar": 3
+      },
+      "revId": "037ab7230ef6c48034017f64cb98ea5fa4b46aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85b4e4c_f1753902",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T10:51:33Z",
+      "side": 1,
+      "message": "`Grow(max_capacity_);`",
+      "range": {
+        "startLine": 878,
+        "startChar": 2,
+        "endLine": 879,
+        "endChar": 35
+      },
+      "revId": "037ab7230ef6c48034017f64cb98ea5fa4b46aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897da56b_45b3d849",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T10:51:33Z",
+      "side": 1,
+      "message": "nit: Remove the implementation in the .cc file and delegate here to `PagedSpaceForNewSpace::GrowToMaximumCapacityForTesting` to maintain the same patten that we have for all other methods.",
+      "range": {
+        "startLine": 707,
+        "startChar": 7,
+        "endLine": 707,
+        "endChar": 38
+      },
+      "revId": "037ab7230ef6c48034017f64cb98ea5fa4b46aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
