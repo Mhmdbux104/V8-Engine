@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c92fed_2e83d455",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-03-31T15:09:50Z",
+      "side": 1,
+      "message": "If the labs are freed will the next labs be the same as they were?\nIt feels a little icky to be changing the state of the allocator just because we want to query a value.",
+      "parentUuid": "5f7ac529_e4a0e83c",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "0e22962aa381c2fa94128407dd89ec38b31eeaaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4977451d_4e8e41f2",
