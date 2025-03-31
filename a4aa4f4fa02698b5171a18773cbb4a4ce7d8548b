@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0163c52_99842fec",
+        "filename": "src/objects/allocation-site.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T11:24:03Z",
+      "side": 1,
+      "message": "Actually, I just did it, wasn\u0027t that much effort in the end.",
+      "parentUuid": "64cbb0d5_8daa1b71",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "a4aa4f4fa02698b5171a18773cbb4a4ce7d8548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cec7ea45_b37082e7",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d97dd4_acd82e77",
+        "filename": "src/objects/allocation-site.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T11:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cec7ea45_b37082e7",
+      "range": {
+        "startLine": 157,
+        "startChar": 5,
+        "endLine": 157,
+        "endChar": 19
+      },
+      "revId": "a4aa4f4fa02698b5171a18773cbb4a4ce7d8548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcc20416_5550a8a9",
@@ -101,6 +149,30 @@
       "writtenOn": "2025-03-31T09:27:35Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"updateing\" is a possible misspelling of \"updating\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"updateing\" is a possible misspelling of \"updating\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 173,
+        "startChar": 22,
+        "endLine": 173,
+        "endChar": 31
+      },
+      "revId": "a4aa4f4fa02698b5171a18773cbb4a4ce7d8548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3485c90_928c535c",
+        "filename": "src/objects/allocation-site.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T11:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcc20416_5550a8a9",
       "range": {
         "startLine": 173,
         "startChar": 22,
