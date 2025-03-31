@@ -22,6 +22,30 @@
       },
       "revId": "12b1af0577858cc76e74a4586ffeb5ae2d361794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63add15b_fe045dc3",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-31T10:03:48Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "e5d4550c_4d8f6869",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 8
+      },
+      "revId": "12b1af0577858cc76e74a4586ffeb5ae2d361794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

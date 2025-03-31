@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2563d65b_7297f8b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-31T10:03:48Z",
+      "side": 1,
+      "message": "I have thought about this mode. I didn\u0027t do it initially because I was worried a bit of what this would do to the non-bomb workers use cases. Like weird overall regressions or eating bomb-workers improvements, as measuring and investigating this is quite time consuming. I was already weird because we might move page allocations to the scoring phase in some scenarios with this mode already. But hopefully the cost of re-allocation is hopefully quite small (because the page pool is always there) and we might indeed help bomb-workers. However, I would only do this as a follow-up as a separate CL. Then we can measure this independently without stalling this CL. I also agree that it\u0027s conceptually simpler+nicer because we don\u0027t need the EnsureCapacity (now ShrinkCapacityTo) anymore.",
+      "parentUuid": "dbff1647_0fd794ed",
+      "revId": "a508176f4af74afac55a40d4549d6cd8bfe7e759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3d86356_0ac95601",
         "filename": "src/heap/new-spaces.cc",
         "patchSetId": 17
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-28T09:54:53Z",
       "side": 1,
       "message": "I would prefer to keep all of this in a `Reset` method like it was before. I find it more readable.",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 733,
+        "endChar": 3
+      },
+      "revId": "a508176f4af74afac55a40d4549d6cd8bfe7e759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13262c7_3fa4f60a",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-31T10:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d86356_0ac95601",
       "range": {
         "startLine": 713,
         "startChar": 0,
@@ -54,6 +96,30 @@
       "writtenOn": "2025-03-28T09:54:53Z",
       "side": 1,
       "message": "I think we should not need `kEnsureExactSize`. It is only used for testing and I think it would be preferable to adjust the test to expect spaces to not be pre-allocated, rather than keep the test as is and test something that is not used in production.",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 20
+      },
+      "revId": "a508176f4af74afac55a40d4549d6cd8bfe7e759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47b9f06_a0699cb8",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-03-31T10:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f60579_47ca795d",
       "range": {
         "startLine": 150,
         "startChar": 4,
