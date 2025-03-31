@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c2b5be_ab1c1afd",
+        "filename": "test/mjsunit/wasm/custom-descriptors-validity.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-03-31T11:59:22Z",
+      "side": 1,
+      "message": "nit: This and following error messages could be more specific. I don\u0027t know how practical it is to improve them though.",
+      "range": {
+        "startLine": 132,
+        "startChar": 13,
+        "endLine": 132,
+        "endChar": 54
+      },
+      "revId": "214fa4c7ee27613436d89d1376df6c379bb40332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
