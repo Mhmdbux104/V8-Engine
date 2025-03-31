@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d21bb7c_7fb28dd8",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-31T12:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d2b025_b603d5eb",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "290dd94178307595993408da8ec7d197a80c18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62cc035e_ea10eb96",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-31T12:14:55Z",
       "side": 1,
       "message": "Just to check my understanding: the `bc` instruction doesn\u0027t care whether the branch is likely or unlikely to be taken, as long as it\u0027s the same decision 99% of the time?",
+      "range": {
+        "startLine": 3477,
+        "startChar": 41,
+        "endLine": 3477,
+        "endChar": 55
+      },
+      "revId": "290dd94178307595993408da8ec7d197a80c18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfcb3339_19f575c7",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-03-31T12:53:20Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "62cc035e_ea10eb96",
       "range": {
         "startLine": 3477,
         "startChar": 41,
