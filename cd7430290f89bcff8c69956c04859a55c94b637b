@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b739c50_c48a86eb",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T12:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "282064fe_791a513d",
+      "range": {
+        "startLine": 516,
+        "startChar": 29,
+        "endLine": 516,
+        "endChar": 37
+      },
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68ac5834_7a4af862",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e8dfe7_f4228b81",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T12:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ac5834_7a4af862",
+      "range": {
+        "startLine": 318,
+        "startChar": 7,
+        "endLine": 318,
+        "endChar": 34
+      },
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad3c1828_0a540365",
@@ -77,6 +125,24 @@
       "writtenOn": "2025-03-28T09:10:28Z",
       "side": 1,
       "message": "Could you please add here (or at one of the other uses) why we don\u0027t relink for minor ms? I suppose because the sweeper will do it?",
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d9d253_a680e989",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T12:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3c1828_0a540365",
       "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0bcf088_b36cd0f7",
+        "filename": "src/heap/page-metadata.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T12:22:08Z",
+      "side": 1,
+      "message": "Done (reused existing `FreeMode`)",
+      "parentUuid": "80ac7a2a_731b2be0",
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e961e4d_1883bb66",
@@ -133,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "998f7769_1768135c",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T12:22:08Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "4e961e4d_1883bb66",
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfdd5690_60d89321",
@@ -146,6 +248,30 @@
       "writtenOn": "2025-03-28T09:17:28Z",
       "side": 1,
       "message": "Why the \"NoStop\" version here?",
+      "range": {
+        "startLine": 1057,
+        "startChar": 21,
+        "endLine": 1057,
+        "endChar": 55
+      },
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22086e8f_a35424ac",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T12:22:08Z",
+      "side": 1,
+      "message": "On ToT we stop the cycle later in `Heap::CollectGarbage` after returning from the scavenger. I wanted to maintain that for the non-pinning scavengers.",
+      "parentUuid": "cfdd5690_60d89321",
       "range": {
         "startLine": 1057,
         "startChar": 21,
@@ -187,6 +313,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "6a912b8c_7f048bfc",
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2070d9_e8c9403c",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T12:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e7134a_be33cdc3",
       "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
