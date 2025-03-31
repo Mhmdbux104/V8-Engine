@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1b23a8_931ea87b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-31T12:20:46Z",
+      "side": 1,
+      "message": "Thanks for the review! Landing.",
+      "revId": "214fa4c7ee27613436d89d1376df6c379bb40332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01c2b5be_ab1c1afd",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-03-31T11:59:22Z",
       "side": 1,
       "message": "nit: This and following error messages could be more specific. I don\u0027t know how practical it is to improve them though.",
+      "range": {
+        "startLine": 132,
+        "startChar": 13,
+        "endLine": 132,
+        "endChar": 54
+      },
+      "revId": "214fa4c7ee27613436d89d1376df6c379bb40332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1cf4e38_0def740b",
+        "filename": "test/mjsunit/wasm/custom-descriptors-validity.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-31T12:20:46Z",
+      "side": 1,
+      "message": "Sufficiently impractical to improve it separately: the module decoder calls the subtyping subsystem\u0027s `ValidSubtypeDefinition(...)` which only returns a `bool` and no particular error information. It\u0027s not entirely obvious how best to refactor that to get more expressive error messages; and it\u0027s also not clear how important that is since it\u0027s just for error messages.\n(We have an existing workaround [1] that could also be dropped if the generic system was more capable.)\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-decoder-impl.h;l\u003d904?q\u003dmodule-decoder-impl.h%20%22redundant%22",
+      "parentUuid": "01c2b5be_ab1c1afd",
       "range": {
         "startLine": 132,
         "startChar": 13,
