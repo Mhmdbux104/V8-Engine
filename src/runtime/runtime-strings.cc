@@ -96,14 +96,18 @@ MaybeDirectHandle<String> StringReplaceOneCharWithString(
     int index = String::IndexOf(isolate, subject, search, 0);
     if (index == -1) return subject;
     *found = true;
-    DirectHandle<String> first =
-        isolate->factory()->NewSubString(subject, 0, index);
-    DirectHandle<String> cons1;
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, cons1, isolate->factory()->NewConsString(first, replace));
+
+    auto f = isolate->factory();
+    DirectHandle<String> first = f->NewProperSubString(subject, 0, index);
     DirectHandle<String> second =
-        isolate->factory()->NewSubString(subject, index + 1, subject->length());
-    return isolate->factory()->NewConsString(cons1, second);
+        f->NewProperSubString(subject, index + 1, subject->length());
+    if (*replace == ReadOnlyRoots(isolate).empty_string()) {
+      return f->NewConsString(first, second);
+    }
+    DirectHandle<String> cons1;
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, cons1,
+                               f->NewConsString(first, replace));
+    return f->NewConsString(cons1, second);
   }
 }
 

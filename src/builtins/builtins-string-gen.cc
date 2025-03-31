@@ -1241,15 +1241,10 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
     Label next(this);
 
     GotoIfNot(WordEqual(search_length, IntPtrConstant(1)), &next);
-    GotoIfNot(IntPtrGreaterThan(subject_length, IntPtrConstant(0xFF)), &next);
     GotoIf(TaggedIsSmi(replace), &next);
     GotoIfNot(IsString(CAST(replace)), &next);
 
     TNode<String> replace_string = CAST(replace);
-    const TNode<Uint16T> subject_instance_type =
-        LoadInstanceType(subject_string);
-    GotoIfNot(IsConsStringInstanceType(subject_instance_type), &next);
-
     GotoIf(TaggedIsPositiveSmi(IndexOfDollarChar(context, replace_string)),
            &next);
 
