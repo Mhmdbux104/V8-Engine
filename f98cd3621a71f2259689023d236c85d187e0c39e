@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf1540b_567b059f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-31T11:42:54Z",
+      "side": 1,
+      "message": "Thanks for the review! Rebasing (ps2) should make the tests pass; they needed the `br_on_cast_desc` CL which just landed.",
+      "revId": "f98cd3621a71f2259689023d236c85d187e0c39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
