@@ -16,6 +16,23 @@
       "message": "@ishell: PTAL again. I had to move that test again such that the test will be disabled correctly both because of shared memory and wasm.",
       "revId": "e9d78929db28e1137eb2c507983152ac9367068e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab8e9b4_947e4f3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-03-31T08:10:28Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e9d78929db28e1137eb2c507983152ac9367068e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
