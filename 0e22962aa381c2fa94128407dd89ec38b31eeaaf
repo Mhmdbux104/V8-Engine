@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7ac529_e4a0e83c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-31T07:30:19Z",
+      "side": 1,
+      "message": "What\u0027s the non-trivial part? The freeing of LABs?\n\nThis API is used in all kinds of heap samplers. I am surprised to hear that this is slow. How is this used?",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "0e22962aa381c2fa94128407dd89ec38b31eeaaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4977451d_4e8e41f2",
@@ -14,6 +37,24 @@
       "writtenOn": "2025-03-31T06:11:21Z",
       "side": 1,
       "message": "Michael, how do you feel about exposing these stats on the API? Seems harmless to me but want to double check.",
+      "revId": "0e22962aa381c2fa94128407dd89ec38b31eeaaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d49bc74_663f6e3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-31T07:30:19Z",
+      "side": 1,
+      "message": "I would prefer not cluttering this API here into X accessors. We use this one accross the CI, and all the in-the-wild samplers. It\u0027s a little surprising that this is \"slow\".",
+      "parentUuid": "4977451d_4e8e41f2",
       "revId": "0e22962aa381c2fa94128407dd89ec38b31eeaaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
