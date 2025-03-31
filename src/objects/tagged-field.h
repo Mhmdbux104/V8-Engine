@@ -144,6 +144,7 @@ static_assert(sizeof(UnalignedDoubleMember) == sizeof(double));
   Type flexible_array_member_data_[0];                                     \
                                                                            \
  public:                                                                   \
+  using FlexibleDataElementType = Type;                                    \
   template <typename Class>                                                \
   static constexpr auto OffsetOfDataStart() {                              \
     /* Produce a compiler error if {Class} is not this class */            \
