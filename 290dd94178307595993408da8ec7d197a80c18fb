@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996e7118_7c35f294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-31T12:14:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "290dd94178307595993408da8ec7d197a80c18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d2b025_b603d5eb",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-31T12:14:55Z",
+      "side": 1,
+      "message": "https://crrev.com/c/6407500 has landed, so it should be possible to drop this again.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "290dd94178307595993408da8ec7d197a80c18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62cc035e_ea10eb96",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-31T12:14:55Z",
+      "side": 1,
+      "message": "Just to check my understanding: the `bc` instruction doesn\u0027t care whether the branch is likely or unlikely to be taken, as long as it\u0027s the same decision 99% of the time?",
+      "range": {
+        "startLine": 3477,
+        "startChar": 41,
+        "endLine": 3477,
+        "endChar": 55
+      },
+      "revId": "290dd94178307595993408da8ec7d197a80c18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6a2663_4b746533",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-31T12:14:55Z",
+      "side": 1,
+      "message": "I suppose we might want to generalize this to use two bits to store the actual hint (\"likely\"|\"unlikely\"|\"no hint\"), but we can defer that until there is a platform that can make use of that information.",
+      "range": {
+        "startLine": 455,
+        "startChar": 46,
+        "endLine": 455,
+        "endChar": 53
+      },
+      "revId": "290dd94178307595993408da8ec7d197a80c18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
