@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9858b30d_c4ad3a19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-03-31T14:31:05Z",
+      "side": 1,
+      "message": "PTAL. Just adding `{}`, the rest of the diff is formatting (and a comment).",
+      "revId": "b88247906ba62356904338197cf98c488c24dac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
