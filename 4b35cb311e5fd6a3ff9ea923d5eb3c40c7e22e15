@@ -16,6 +16,23 @@
       "message": "lgtm, thanks",
       "revId": "4b35cb311e5fd6a3ff9ea923d5eb3c40c7e22e15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f755cb_9617b6d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2025-03-31T18:45:00Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t realize I needed two votes.\n\n@omerkatz@chromium.org, since you\u0027re already CCed, mind CR+1ing if you\u0027re happy?",
+      "revId": "4b35cb311e5fd6a3ff9ea923d5eb3c40c7e22e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
