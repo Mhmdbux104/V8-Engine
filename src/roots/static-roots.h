@@ -116,57 +116,57 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kRegisteredSymbolTableMap = 0xc91;
   static constexpr Tagged_t kArrayListMap = 0xcb9;
   static constexpr Tagged_t kAccessorInfoMap = 0xce1;
-  static constexpr Tagged_t kPreparseDataMap = 0xd09;
-  static constexpr Tagged_t kSharedFunctionInfoMap = 0xd31;
-  static constexpr Tagged_t kCodeMap = 0xd59;
-  static constexpr Tagged_t kHashSeed = 0xd81;
-  static constexpr Tagged_t kprototype_string = 0xd91;
-  static constexpr Tagged_t kname_string = 0xda9;
-  static constexpr Tagged_t kenumerable_string = 0xdb9;
-  static constexpr Tagged_t kconfigurable_string = 0xdd1;
-  static constexpr Tagged_t kvalue_string = 0xde9;
-  static constexpr Tagged_t kwritable_string = 0xdfd;
-  static constexpr Tagged_t knot_mapped_symbol = 0xe11;
-  static constexpr Tagged_t kuninitialized_symbol = 0xe21;
-  static constexpr Tagged_t kmegamorphic_symbol = 0xe31;
-  static constexpr Tagged_t kelements_transition_symbol = 0xe41;
-  static constexpr Tagged_t kmega_dom_symbol = 0xe51;
-  static constexpr Tagged_t kEmptyPropertyDictionary = 0xe61;
-  static constexpr Tagged_t kEmptyOrderedPropertyDictionary = 0xe8d;
-  static constexpr Tagged_t kEmptyByteArray = 0xea5;
-  static constexpr Tagged_t kEmptyScopeInfo = 0xead;
-  static constexpr Tagged_t kEmptyPropertyArray = 0xec5;
-  static constexpr Tagged_t kMinusZeroValue = 0xecd;
-  static constexpr Tagged_t kNanValue = 0xed9;
-  static constexpr Tagged_t kHoleNanValue = 0xee5;
-  static constexpr Tagged_t kInfinityValue = 0xef1;
-  static constexpr Tagged_t kMinusInfinityValue = 0xefd;
-  static constexpr Tagged_t kMaxSafeInteger = 0xf09;
-  static constexpr Tagged_t kMaxUInt32 = 0xf15;
-  static constexpr Tagged_t kSmiMinValue = 0xf21;
-  static constexpr Tagged_t kSmiMaxValuePlusOne = 0xf2d;
-  static constexpr Tagged_t kPromiseFulfillReactionJobTaskMap = 0xf39;
-  static constexpr Tagged_t kPromiseRejectReactionJobTaskMap = 0xf61;
-  static constexpr Tagged_t kCallableTaskMap = 0xf89;
-  static constexpr Tagged_t kCallbackTaskMap = 0xfb1;
-  static constexpr Tagged_t kPromiseResolveThenableJobTaskMap = 0xfd9;
-  static constexpr Tagged_t kAccessCheckInfoMap = 0x1001;
-  static constexpr Tagged_t kAccessorPairMap = 0x1029;
-  static constexpr Tagged_t kAliasedArgumentsEntryMap = 0x1051;
-  static constexpr Tagged_t kAllocationMementoMap = 0x1079;
-  static constexpr Tagged_t kArrayBoilerplateDescriptionMap = 0x10a1;
-  static constexpr Tagged_t kAsmWasmDataMap = 0x10c9;
-  static constexpr Tagged_t kAsyncGeneratorRequestMap = 0x10f1;
-  static constexpr Tagged_t kBreakPointMap = 0x1119;
-  static constexpr Tagged_t kBreakPointInfoMap = 0x1141;
-  static constexpr Tagged_t kBytecodeWrapperMap = 0x1169;
-  static constexpr Tagged_t kClassBoilerplateMap = 0x1191;
-  static constexpr Tagged_t kClassPositionsMap = 0x11b9;
-  static constexpr Tagged_t kCodeWrapperMap = 0x11e1;
-  static constexpr Tagged_t kDebugInfoMap = 0x1209;
-  static constexpr Tagged_t kErrorStackDataMap = 0x1231;
-  static constexpr Tagged_t kFunctionTemplateRareDataMap = 0x1259;
-  static constexpr Tagged_t kInterceptorInfoMap = 0x1281;
+  static constexpr Tagged_t kInterceptorInfoMap = 0xd09;
+  static constexpr Tagged_t kPreparseDataMap = 0xd31;
+  static constexpr Tagged_t kSharedFunctionInfoMap = 0xd59;
+  static constexpr Tagged_t kCodeMap = 0xd81;
+  static constexpr Tagged_t kHashSeed = 0xda9;
+  static constexpr Tagged_t kprototype_string = 0xdb9;
+  static constexpr Tagged_t kname_string = 0xdd1;
+  static constexpr Tagged_t kenumerable_string = 0xde1;
+  static constexpr Tagged_t kconfigurable_string = 0xdf9;
+  static constexpr Tagged_t kvalue_string = 0xe11;
+  static constexpr Tagged_t kwritable_string = 0xe25;
+  static constexpr Tagged_t knot_mapped_symbol = 0xe39;
+  static constexpr Tagged_t kuninitialized_symbol = 0xe49;
+  static constexpr Tagged_t kmegamorphic_symbol = 0xe59;
+  static constexpr Tagged_t kelements_transition_symbol = 0xe69;
+  static constexpr Tagged_t kmega_dom_symbol = 0xe79;
+  static constexpr Tagged_t kEmptyPropertyDictionary = 0xe89;
+  static constexpr Tagged_t kEmptyOrderedPropertyDictionary = 0xeb5;
+  static constexpr Tagged_t kEmptyByteArray = 0xecd;
+  static constexpr Tagged_t kEmptyScopeInfo = 0xed5;
+  static constexpr Tagged_t kEmptyPropertyArray = 0xeed;
+  static constexpr Tagged_t kMinusZeroValue = 0xef5;
+  static constexpr Tagged_t kNanValue = 0xf01;
+  static constexpr Tagged_t kHoleNanValue = 0xf0d;
+  static constexpr Tagged_t kInfinityValue = 0xf19;
+  static constexpr Tagged_t kMinusInfinityValue = 0xf25;
+  static constexpr Tagged_t kMaxSafeInteger = 0xf31;
+  static constexpr Tagged_t kMaxUInt32 = 0xf3d;
+  static constexpr Tagged_t kSmiMinValue = 0xf49;
+  static constexpr Tagged_t kSmiMaxValuePlusOne = 0xf55;
+  static constexpr Tagged_t kPromiseFulfillReactionJobTaskMap = 0xf61;
+  static constexpr Tagged_t kPromiseRejectReactionJobTaskMap = 0xf89;
+  static constexpr Tagged_t kCallableTaskMap = 0xfb1;
+  static constexpr Tagged_t kCallbackTaskMap = 0xfd9;
+  static constexpr Tagged_t kPromiseResolveThenableJobTaskMap = 0x1001;
+  static constexpr Tagged_t kAccessCheckInfoMap = 0x1029;
+  static constexpr Tagged_t kAccessorPairMap = 0x1051;
+  static constexpr Tagged_t kAliasedArgumentsEntryMap = 0x1079;
+  static constexpr Tagged_t kAllocationMementoMap = 0x10a1;
+  static constexpr Tagged_t kArrayBoilerplateDescriptionMap = 0x10c9;
+  static constexpr Tagged_t kAsmWasmDataMap = 0x10f1;
+  static constexpr Tagged_t kAsyncGeneratorRequestMap = 0x1119;
+  static constexpr Tagged_t kBreakPointMap = 0x1141;
+  static constexpr Tagged_t kBreakPointInfoMap = 0x1169;
+  static constexpr Tagged_t kBytecodeWrapperMap = 0x1191;
+  static constexpr Tagged_t kClassBoilerplateMap = 0x11b9;
+  static constexpr Tagged_t kClassPositionsMap = 0x11e1;
+  static constexpr Tagged_t kCodeWrapperMap = 0x1209;
+  static constexpr Tagged_t kDebugInfoMap = 0x1231;
+  static constexpr Tagged_t kErrorStackDataMap = 0x1259;
+  static constexpr Tagged_t kFunctionTemplateRareDataMap = 0x1281;
   static constexpr Tagged_t kModuleRequestMap = 0x12a9;
   static constexpr Tagged_t kPromiseCapabilityMap = 0x12d1;
   static constexpr Tagged_t kPromiseReactionMap = 0x12f9;
@@ -1129,6 +1129,7 @@ static constexpr std::array<Tagged_t, 1028> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kPreparseDataMap,
     StaticReadOnlyRoot::kPropertyArrayMap,
     StaticReadOnlyRoot::kAccessorInfoMap,
+    StaticReadOnlyRoot::kInterceptorInfoMap,
     StaticReadOnlyRoot::kRegExpMatchInfoMap,
     StaticReadOnlyRoot::kRegExpDataMap,
     StaticReadOnlyRoot::kAtomRegExpDataMap,
@@ -2015,7 +2016,6 @@ static constexpr std::array<Tagged_t, 1028> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kEnumCacheMap,
     StaticReadOnlyRoot::kErrorStackDataMap,
     StaticReadOnlyRoot::kFunctionTemplateRareDataMap,
-    StaticReadOnlyRoot::kInterceptorInfoMap,
     StaticReadOnlyRoot::kModuleRequestMap,
     StaticReadOnlyRoot::kPromiseCapabilityMap,
     StaticReadOnlyRoot::kPromiseReactionMap,

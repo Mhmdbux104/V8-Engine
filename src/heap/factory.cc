@@ -1526,6 +1526,27 @@ DirectHandle<AccessorInfo> Factory::NewAccessorInfo() {
   return direct_handle(info, isolate());
 }
 
+DirectHandle<InterceptorInfo> Factory::NewInterceptorInfo(
+    AllocationType allocation) {
+  Tagged<InterceptorInfo> info =
+      Cast<InterceptorInfo>(New(interceptor_info_map(), allocation));
+  DisallowGarbageCollection no_gc;
+  info->set_data(*undefined_value());
+  info->set_flags(0);
+
+  // Initialization of these lazy-initialized callback fields is the same
+  // for named and indexed versions.
+  info->init_named_getter();
+  info->init_named_setter();
+  info->init_named_query();
+  info->init_named_descriptor();
+  info->init_named_deleter();
+  info->init_named_enumerator();
+  info->init_named_definer();
+
+  return direct_handle(info, isolate());
+}
+
 DirectHandle<ErrorStackData> Factory::NewErrorStackData(
     DirectHandle<UnionOf<JSAny, FixedArray>> call_site_infos_or_formatted_stack,
     DirectHandle<StackTraceInfo> stack_trace) {
