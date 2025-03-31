@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9497d23_401dc3b3",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 32
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T14:59:37Z",
+      "side": 1,
+      "message": "maybe unrelated, but should we do this here too?",
+      "range": {
+        "startLine": 1501,
+        "startChar": 12,
+        "endLine": 1501,
+        "endChar": 13
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37905719_b40c0265",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 3299,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T14:59:37Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 3299,
+        "startChar": 0,
+        "endLine": 3299,
+        "endChar": 5
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf862d92_2edcaa95",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 3448,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T14:59:37Z",
+      "side": 1,
+      "message": "can you add a static assert that this is distinct from kHoleNanUpper32, for documentation?",
+      "range": {
+        "startLine": 3448,
+        "startChar": 49,
+        "endLine": 3448,
+        "endChar": 69
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39660ae5_070af805",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 3828,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T14:59:37Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 3828,
+        "startChar": 3,
+        "endLine": 3828,
+        "endChar": 4
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2008179a_4b52c364",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 4034,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T14:59:37Z",
+      "side": 1,
+      "message": "there\u0027s a lot of DCHECKs like this, guarded behind ifdef. Is it worth having them in here unconditionally? Even if undefined double is not enabled, we still don\u0027t expect to see undefined NaNs flowing in here.",
+      "range": {
+        "startLine": 4034,
+        "startChar": 1,
+        "endLine": 4034,
+        "endChar": 6
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ecee1b_f128a9d5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 13592,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T14:59:37Z",
+      "side": 1,
+      "message": "comment",
+      "range": {
+        "startLine": 13592,
+        "startChar": 3,
+        "endLine": 13592,
+        "endChar": 4
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47a6282_ff3b97a2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 13677,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T14:59:37Z",
+      "side": 1,
+      "message": "maybe just grep for `// Print`",
+      "range": {
+        "startLine": 13677,
+        "startChar": 4,
+        "endLine": 13677,
+        "endChar": 12
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e8af2bb_11109ebe",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T14:59:37Z",
+      "side": 1,
+      "message": "this fallback code won\u0027t work for TypedArray-generated undefined NaNs, right? Maybe we could assert that special NaNs are only present when the input is a TypedArray load?",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 723,
+        "endChar": 63
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e5b002_4a2ba6a5",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T14:59:37Z",
+      "side": 1,
+      "message": "make this a CHECK, we\u0027ve had a lot of bugs from `else` on an enum",
+      "range": {
+        "startLine": 864,
+        "startChar": 12,
+        "endLine": 864,
+        "endChar": 21
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b3822b_4583a8e7",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T14:59:37Z",
+      "side": 1,
+      "message": "also here",
+      "range": {
+        "startLine": 901,
+        "startChar": 12,
+        "endLine": 901,
+        "endChar": 21
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa2442c_2d34436c",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-03-31T14:59:37Z",
+      "side": 1,
+      "message": "I\u0027m still not sure \"silencing excluding Undefined\" is the right concept here. In particular, I\u0027m not sure what scenario exists where we\u0027d want to silence the Hole nan (i.e. convert hole to number), but not silence the Undefined nan (i.e. not convert undefined to number). It seems to me that cases where we want to keep the undefined nan unmodified are cases where we want to convert the hole nan to the undefined nan, not to a canonical quiet nan.",
+      "range": {
+        "startLine": 1231,
+        "startChar": 10,
+        "endLine": 1231,
+        "endChar": 44
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
