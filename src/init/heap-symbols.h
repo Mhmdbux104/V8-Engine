@@ -129,6 +129,7 @@
   V(_, strict_string, "strict")                                     \
   V(_, stripIfInteger_string, "stripIfInteger")                     \
   V(_, style_string, "style")                                       \
+  V(_, read_string, "read")                                         \
   V(_, term_string, "term")                                         \
   V(_, textInfo_string, "textInfo")                                 \
   V(_, timeStyle_string, "timeStyle")                               \
@@ -147,6 +148,7 @@
   V(_, weekend_string, "weekend")                                   \
   V(_, weeksDisplay_string, "weeksDisplay")                         \
   V(_, weekInfo_string, "weekInfo")                                 \
+  V(_, written_string, "written")                                   \
   V(_, yearName_string, "yearName")                                 \
   V(_, yearsDisplay_string, "yearsDisplay")
 #else  // V8_INTL_SUPPORT
