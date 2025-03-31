@@ -85,6 +85,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "307d3e30_136fa1ef",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T09:30:41Z",
+      "side": 1,
+      "message": "I tried a `flat_hash_map` in `MemoryAllocator` for recording pages.\nAt the time, that change didn\u0027t seem to have impact so I never bothered testing it here (when profiling, this method has less impact than the page lookup so I assume there\u0027s also less to gain).\nAfter crrev.com/c/6272884 this map is moved entirely to a background thread, so perf impact is even less.",
+      "parentUuid": "d00cb844_fda0383b",
+      "revId": "d021ec2ffe2d507cc13d94bbf85fa5e71459f10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "70abd181_4bc393a6",
         "filename": "src/ic/ic-stats.cc",
         "patchSetId": 1
