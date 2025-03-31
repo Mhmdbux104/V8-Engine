@@ -36,6 +36,25 @@ bool Contains(const HeapObjectMap& s, Tagged<HeapObject> o) {
   return s.count(o) != 0;
 }
 
+enum class PromoRecommendation {
+  // Do not promote this object.
+  kDoNotPromote,
+  // Do promote this object.
+  kPromote,
+
+  // Promote if it's referenced by an object that must be promoted, otherwise
+  // do not promote.
+  // This is a rare case when by looking at an object itself it's not clear
+  // whether it should be promoted or not. The decision can be made later
+  // only taking into account where it's used.
+  // One of such examples is ArrayList which shouldn't be promoted unless
+  // it's a value of TemplateInfoWithProperties::property_list or
+  // TemplateInfoWithProperties::property_accessors of a template that
+  // should be promoted to RO space.
+  kMaybePromote,
+};
+using enum PromoRecommendation;
+
 class Committee final {
  public:
   static HeapObjectList DeterminePromotees(
@@ -78,7 +97,7 @@ class Committee final {
       HeapObjectSet accepted_subgraph;  // Either all are accepted or none.
       HeapObjectList accepted_subgraph_list;
       HeapObjectSet visited;            // Cycle detection.
-      if (!EvaluateSubgraph(o, &accepted_subgraph, &visited,
+      if (!EvaluateSubgraph(std::nullopt, o, &accepted_subgraph, &visited,
                             &accepted_subgraph_list)) {
         continue;
       }
@@ -115,22 +134,39 @@ class Committee final {
   // Returns `false` if the subgraph rooted at `o` is rejected.
   // Returns `true` if it is accepted, or if we've reached a cycle and `o`
   // will be processed further up the callchain.
-  bool EvaluateSubgraph(Tagged<HeapObject> o, HeapObjectSet* accepted_subgraph,
+  bool EvaluateSubgraph(std::optional<Tagged<HeapObject>> maybe_host,
+                        Tagged<HeapObject> o, HeapObjectSet* accepted_subgraph,
                         HeapObjectSet* visited, HeapObjectList* promotees) {
     if (HeapLayout::InReadOnlySpace(o)) return true;
     if (Contains(promo_rejected_, o)) return false;
     if (Contains(promo_accepted_, o)) return true;
     if (Contains(*visited, o)) return true;
     visited->insert(o);
-    if (!IsPromoCandidate(this, isolate_, o)) {
-      const auto& [it, inserted] = promo_rejected_.insert(o);
-      if (V8_UNLIKELY(v8_flags.trace_read_only_promotion) && inserted) {
-        LogRejectedPromotionForFailedPredicate(o);
+    PromoRecommendation recommendation =
+        GetPromoRecommendation(this, isolate_, o);
+    switch (recommendation) {
+      case kPromote:
+        break;
+      case kDoNotPromote: {
+        const auto& [it, inserted] = promo_rejected_.insert(o);
+        if (V8_UNLIKELY(v8_flags.trace_read_only_promotion) && inserted) {
+          LogRejectedPromotionForFailedPredicate(o);
+        }
+        return false;
       }
-      return false;
+      case kMaybePromote:
+        if (maybe_host.has_value()) {
+          // This object is referenced by another promotion candidate, so
+          // let this one be promoted too.
+          break;
+        }
+        // We've met this object during regular heap iteration and don't know
+        // how it's used. Postpone the decision for later.
+        visited->erase(o);
+        return false;
     }
     // Recurse into outgoing pointers.
-    CandidateVisitor v(this, accepted_subgraph, visited, promotees);
+    CandidateVisitor v(this, accepted_subgraph, visited, promotees, maybe_host);
     VisitObject(isolate_, o, &v);
     if (!v.all_slots_are_promo_candidates()) {
       const auto& [it, inserted] = promo_rejected_.insert(o);
@@ -155,10 +191,13 @@ class Committee final {
 #define PROMO_CANDIDATE_TYPE_LIST(V) \
   V(AccessCheckInfo)                 \
   V(AccessorInfo)                    \
+  V(ArrayList)                       \
   V(Code)                            \
   V(CodeWrapper)                     \
   V(JSExternalObject)                \
+  V(ObjectTemplateInfo)              \
   V(FunctionTemplateInfo)            \
+  V(FunctionTemplateRareData)        \
   V(InterceptorInfo)                 \
   V(ScopeInfo)                       \
   V(SharedFunctionInfo)              \
@@ -166,63 +205,73 @@ class Committee final {
   // TODO(jgruber): Don't forget to extend ReadOnlyPromotionImpl::Verify when
   // adding new object types here.
 
-  static bool IsPromoCandidate(Committee* committee, Isolate* isolate,
-                               Tagged<HeapObject> o) {
+  static PromoRecommendation GetPromoRecommendation(Committee* committee,
+                                                    Isolate* isolate,
+                                                    Tagged<HeapObject> o) {
     const InstanceType itype = o->map(isolate)->instance_type();
-#define V(TYPE)                                                       \
-  if (InstanceTypeChecker::Is##TYPE(itype)) {                         \
-    return IsPromoCandidate##TYPE(committee, isolate, Cast<TYPE>(o)); \
-    /* NOLINTNEXTLINE(readability/braces) */                          \
+#define V(TYPE)                                                             \
+  if (InstanceTypeChecker::Is##TYPE(itype)) {                               \
+    return GetPromoRecommendation##TYPE(committee, isolate, Cast<TYPE>(o)); \
+    /* NOLINTNEXTLINE(readability/braces) */                                \
   } else
     PROMO_CANDIDATE_TYPE_LIST(V)
     /* if { ... } else */ {
-      return false;
+      return kDoNotPromote;
     }
 #undef V
     UNREACHABLE();
   }
 #undef PROMO_CANDIDATE_TYPE_LIST
 
-#define DEF_PROMO_CANDIDATE(Type)                                            \
-  static bool IsPromoCandidate##Type(Committee* committee, Isolate* isolate, \
-                                     Tagged<Type> o) {                       \
-    return true;                                                             \
+#define DEF_PROMO_CANDIDATE(Type)                               \
+  static PromoRecommendation GetPromoRecommendation##Type(      \
+      Committee* committee, Isolate* isolate, Tagged<Type> o) { \
+    return kPromote;                                            \
+  }
+#define DEF_MAYBE_CANDIDATE(Type)                               \
+  static PromoRecommendation GetPromoRecommendation##Type(      \
+      Committee* committee, Isolate* isolate, Tagged<Type> o) { \
+    return kMaybePromote;                                       \
   }
 
   DEF_PROMO_CANDIDATE(AccessCheckInfo)
   DEF_PROMO_CANDIDATE(AccessorInfo)
+  DEF_MAYBE_CANDIDATE(ArrayList)
+  DEF_PROMO_CANDIDATE(JSExternalObject)
 
-  static bool IsPromoCandidateJSExternalObject(Committee* committee,
-                                               Isolate* isolate,
-                                               Tagged<JSExternalObject> o) {
-    // Check if the external pointer value is serializable.
-    DCHECK(IsNull(o->map()->map()->native_context_or_null()));
-    Address address = reinterpret_cast<Address>(o->value());
-    auto maybe_index = committee->ref_encoder().TryEncode(address);
-    return !maybe_index.IsNothing();
-  }
-  static bool IsPromoCandidateFunctionTemplateInfo(
+  static PromoRecommendation GetPromoRecommendationFunctionTemplateInfo(
       Committee* committee, Isolate* isolate, Tagged<FunctionTemplateInfo> o) {
     // This flag is set by the embedder explicitly by calling
     // v8::FunctionTemplate::SealAndPrepareForPromotionToReadOnly(..).
-    return o->should_promote_to_read_only();
+    return o->should_promote_to_read_only() ? kPromote : kDoNotPromote;
   }
-  static bool IsPromoCandidateCode(Committee* committee, Isolate* isolate,
-                                   Tagged<Code> o) {
-    return Builtins::kCodeObjectsAreInROSpace && o->is_builtin();
+  DEF_PROMO_CANDIDATE(FunctionTemplateRareData)
+
+  static PromoRecommendation GetPromoRecommendationCode(Committee* committee,
+                                                        Isolate* isolate,
+                                                        Tagged<Code> o) {
+    return Builtins::kCodeObjectsAreInROSpace && o->is_builtin()
+               ? kPromote
+               : kDoNotPromote;
   }
-  static bool IsPromoCandidateCodeWrapper(Committee* committee,
-                                          Isolate* isolate,
-                                          Tagged<CodeWrapper> o) {
-    return IsPromoCandidateCode(committee, isolate, o->code(isolate));
+  static PromoRecommendation GetPromoRecommendationCodeWrapper(
+      Committee* committee, Isolate* isolate, Tagged<CodeWrapper> o) {
+    return GetPromoRecommendationCode(committee, isolate, o->code(isolate));
   }
   DEF_PROMO_CANDIDATE(InterceptorInfo)
+
+  static PromoRecommendation GetPromoRecommendationObjectTemplateInfo(
+      Committee* committee, Isolate* isolate, Tagged<ObjectTemplateInfo> o) {
+    // This flag is set by the embedder explicitly by calling
+    // v8::ObjectTemplate::SealAndPrepareForPromotionToReadOnly(..).
+    return o->should_promote_to_read_only() ? kPromote : kDoNotPromote;
+  }
+
   DEF_PROMO_CANDIDATE(ScopeInfo)
-  static bool IsPromoCandidateSharedFunctionInfo(Committee* committee,
-                                                 Isolate* isolate,
-                                                 Tagged<SharedFunctionInfo> o) {
+  static PromoRecommendation GetPromoRecommendationSharedFunctionInfo(
+      Committee* committee, Isolate* isolate, Tagged<SharedFunctionInfo> o) {
     // Only internal SFIs are guaranteed to remain immutable.
-    if (o->has_script(kAcquireLoad)) return false;
+    if (o->has_script(kAcquireLoad)) return kDoNotPromote;
     // kIllegal is used for js_global_object_function, which is created during
     // bootstrapping but never rooted. We currently assumed that all objects in
     // the snapshot are live. But RO space is 1) not GC'd and 2) serialized
@@ -232,11 +281,11 @@ class Committee final {
     // test-heap-profiler.cc)? Overwrite dead RO objects with fillers
     // pre-serialization? Implement a RO GC pass pre-serialization?
     if (o->HasBuiltinId() && o->builtin_id() != Builtin::kIllegal) {
-      return true;
+      return kPromote;
     }
     // Api functions are good candidates for promotion.
-    if (o->IsApiFunction()) return true;
-    return false;
+    if (o->IsApiFunction()) return kPromote;
+    return kDoNotPromote;
   }
   DEF_PROMO_CANDIDATE(Symbol)
 
@@ -247,11 +296,16 @@ class Committee final {
   class CandidateVisitor : public ObjectVisitor {
    public:
     CandidateVisitor(Committee* committee, HeapObjectSet* accepted_subgraph,
-                     HeapObjectSet* visited, HeapObjectList* promotees)
+                     HeapObjectSet* visited, HeapObjectList* promotees,
+                     std::optional<Tagged<HeapObject>> maybe_host)
         : committee_(committee),
           accepted_subgraph_(accepted_subgraph),
           visited_(visited),
-          promotees_(promotees) {}
+          promotees_(promotees),
+          maybe_host_(maybe_host) {}
+
+    // Supposed to be used by "context"-dependent decisions.
+    std::optional<Tagged<HeapObject>> maybe_host() const { return maybe_host_; }
 
     int first_rejected_slot_offset() const {
       return first_rejected_slot_offset_;
@@ -267,8 +321,9 @@ class Committee final {
         Tagged<MaybeObject> maybe_object = slot.load(committee_->isolate_);
         Tagged<HeapObject> heap_object;
         if (!maybe_object.GetHeapObject(&heap_object)) continue;
-        if (!committee_->EvaluateSubgraph(heap_object, accepted_subgraph_,
-                                          visited_, promotees_)) {
+        if (!committee_->EvaluateSubgraph({host}, heap_object,
+                                          accepted_subgraph_, visited_,
+                                          promotees_)) {
           first_rejected_slot_offset_ =
               static_cast<int>(slot.address() - host.address());
           DCHECK_GE(first_rejected_slot_offset_, 0);
@@ -294,6 +349,7 @@ class Committee final {
     HeapObjectSet* const accepted_subgraph_;
     HeapObjectSet* const visited_;
     HeapObjectList* const promotees_;
+    std::optional<Tagged<HeapObject>> maybe_host_;
     int first_rejected_slot_offset_ = -1;
   };
 
@@ -496,8 +552,15 @@ class ReadOnlyPromotionImpl final : public AllStatic {
       // read_only_external_pointer_space) now.
       RecordProcessedSlotIfDebug(slot.address());
       Address slot_value = slot.load(isolate_);
-      DCHECK(slot.ExactTagIsKnown());
-      slot.init(isolate_, host, slot_value, slot.exact_tag());
+      if (IsForeign(host)) {
+        // Foreign objects tags are too generic, read the exact tag value
+        // from the external pointer table.
+        ExternalPointerTag tag = slot.load_tag(isolate_);
+        slot.init(isolate_, host, slot_value, tag);
+      } else {
+        DCHECK(slot.ExactTagIsKnown());
+        slot.init(isolate_, host, slot_value, slot.exact_tag());
+      }
 
       if (V8_UNLIKELY(v8_flags.trace_read_only_promotion_verbose)) {
         LogUpdatedExternalPointerTableEntry(host, slot, slot_value);
