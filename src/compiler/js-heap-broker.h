@@ -230,6 +230,8 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
       FeedbackSource const& source, AccessMode mode,
       OptionalNameRef static_name);
 
+  InlineCacheHint GetTypeHintForPropertyAccess(FeedbackSource const& source);
+
   ProcessedFeedback const& ProcessFeedbackForBinaryOperation(
       FeedbackSource const& source);
   ProcessedFeedback const& ProcessFeedbackForCompareOperation(

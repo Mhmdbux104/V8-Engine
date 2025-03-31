@@ -5,11 +5,11 @@
 #ifndef V8_BASELINE_BASELINE_ASSEMBLER_INL_H_
 #define V8_BASELINE_BASELINE_ASSEMBLER_INL_H_
 
-#include "src/baseline/baseline-assembler.h"
-
 #include <type_traits>
 #include <unordered_map>
 
+#include "src/baseline/baseline-assembler.h"
+#include "src/baseline/baseline-optimizer.h"
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/objects/feedback-cell.h"
@@ -63,6 +63,15 @@ void BaselineAssembler::CallRuntime(Runtime::FunctionId function, int nargs) {
 void BaselineAssembler::CallBuiltin(Builtin builtin) {
   // BaselineAssemblerOptions defines how builtin calls are generated.
   __ CallBuiltin(builtin);
+}
+
+void BaselineAssembler::CallPatchableBuiltin(Builtin builtin,
+                                             int feedback_slot_index) {
+  // BaselineAssemblerOptions defines how builtin calls are generated.
+  intptr_t reloc_info_data = BaselineOptimizer::RelocInfoData(
+                                 feedback_slot_index, InlineCacheHint::kNone)
+                                 .data();
+  __ CallPatchableBuiltinFromBaseline(builtin, reloc_info_data);
 }
 
 void BaselineAssembler::TailCallBuiltin(Builtin builtin) {

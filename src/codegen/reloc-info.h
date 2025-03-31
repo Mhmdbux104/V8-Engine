@@ -134,6 +134,7 @@ class RelocInfo {
     // An off-heap instruction stream target. See http://goo.gl/Z2HUiM.
     // TODO(ishell): rename to BUILTIN_ENTRY.
     OFF_HEAP_TARGET,  // FIRST_BUILTIN_ENTRY_MODE
+    PATCHABLE_BASELINE_NEAR_BUILTIN_ENTRY,
     // An un-embedded off-heap instruction stream target.
     // See http://crbug.com/v8/11527 for details.
     NEAR_BUILTIN_ENTRY,  // LAST_BUILTIN_ENTRY_MODE
@@ -245,7 +246,8 @@ class RelocInfo {
     return mode == OFF_HEAP_TARGET;
   }
   static constexpr bool IsNearBuiltinEntry(Mode mode) {
-    return mode == NEAR_BUILTIN_ENTRY;
+    return mode == NEAR_BUILTIN_ENTRY ||
+           mode == PATCHABLE_BASELINE_NEAR_BUILTIN_ENTRY;
   }
   static constexpr bool IsBuiltinEntryMode(Mode mode) {
     return base::IsInRange(mode, FIRST_BUILTIN_ENTRY_MODE,
@@ -387,6 +389,7 @@ class RelocInfo {
     return ModeMask(RelocInfo::CODE_TARGET) |
            ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
            ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
+           ModeMask(RelocInfo::PATCHABLE_BASELINE_NEAR_BUILTIN_ENTRY) |
            ModeMask(RelocInfo::NEAR_BUILTIN_ENTRY) |
            ModeMask(RelocInfo::WASM_STUB_CALL) |
            ModeMask(RelocInfo::RELATIVE_CODE_TARGET) | kApplyMask;
@@ -434,6 +437,8 @@ class WritableRelocInfo : public RelocInfo {
   // Use this overload only when an InstructionStream host is not available.
   void set_target_address(Address target, ICacheFlushMode icache_flush_mode =
                                               FLUSH_ICACHE_IF_NEEDED);
+
+  void set_data(intptr_t data);
 
   V8_INLINE void set_target_object(
       Tagged<InstructionStream> host, Tagged<HeapObject> target,

@@ -1338,6 +1338,8 @@ filegroup(
         "src/baseline/baseline-batch-compiler.h",
         "src/baseline/baseline-compiler.cc",
         "src/baseline/baseline-compiler.h",
+        "src/baseline/baseline-optimizer.cc",
+        "src/baseline/baseline-optimizer.h",
         "src/baseline/bytecode-offset-iterator.cc",
         "src/baseline/bytecode-offset-iterator.h",
         "src/builtins/accessors.cc",

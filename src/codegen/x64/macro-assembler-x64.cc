@@ -3235,6 +3235,18 @@ void MacroAssembler::CallBuiltin(Builtin builtin) {
   }
 }
 
+void MacroAssembler::CallPatchableBuiltinFromBaseline(
+    Builtin builtin, intptr_t reloc_info_data) {
+  if (options().builtin_call_jump_mode == BuiltinCallJumpMode::kPCRelative) {
+    ASM_CODE_COMMENT_STRING(this, CommentForOffHeapTrampoline("call", builtin));
+    near_call(static_cast<intptr_t>(builtin),
+              RelocInfo::PATCHABLE_BASELINE_NEAR_BUILTIN_ENTRY,
+              reloc_info_data);
+  } else {
+    CallBuiltin(builtin);
+  }
+}
+
 void MacroAssembler::TailCallBuiltin(Builtin builtin) {
   ASM_CODE_COMMENT_STRING(this,
                           CommentForOffHeapTrampoline("tail call", builtin));

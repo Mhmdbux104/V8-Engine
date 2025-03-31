@@ -291,6 +291,7 @@ RUNTIME_FUNCTION(Runtime_CompileOptimized) {
       break;
     case TieringState::kNone:
     case TieringState::kInProgress:
+    case TieringState::kRequest_Sparkplug_Plus:
       UNREACHABLE();
   }
 

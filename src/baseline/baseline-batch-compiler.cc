@@ -266,6 +266,9 @@ void BaselineBatchCompiler::EnqueueFunction(DirectHandle<JSFunction> function) {
                               &is_compiled_scope);
     return;
   }
+  IsCompiledScope is_compiled_scope = shared->is_compiled_scope(isolate_);
+  DCHECK(is_compiled_scope.is_compiled());
+  JSFunction::EnsureFeedbackVector(isolate_, function, &is_compiled_scope);
   if (ShouldCompileBatch(*shared)) {
     if (concurrent()) {
       CompileBatchConcurrent(*shared);
@@ -384,6 +387,7 @@ bool BaselineBatchCompiler::MaybeCompileFunction(
   if (!shared->is_compiled()) return false;
 
   IsCompiledScope is_compiled_scope(shared->is_compiled_scope(isolate_));
+  // TODO(hao): support Sparkplug+.
   return Compiler::CompileSharedWithBaseline(
       isolate_, shared, Compiler::CLEAR_EXCEPTION, &is_compiled_scope);
 }

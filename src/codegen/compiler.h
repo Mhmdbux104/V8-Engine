@@ -94,10 +94,11 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
       ParseInfo* parse_info, Handle<Script> script, Isolate* isolate,
       IsCompiledScope* is_compiled_scope);
 
-  static bool CompileSharedWithBaseline(Isolate* isolate,
-                                        Handle<SharedFunctionInfo> shared,
-                                        ClearExceptionFlag flag,
-                                        IsCompiledScope* is_compiled_scope);
+  static bool CompileSharedWithBaseline(
+      Isolate* isolate, Handle<SharedFunctionInfo> shared,
+      ClearExceptionFlag flag, IsCompiledScope* is_compiled_scope,
+      MaybeHandle<FeedbackVector> feedback_vector =
+          MaybeHandle<FeedbackVector>());
   static bool CompileBaseline(Isolate* isolate,
                               DirectHandle<JSFunction> function,
                               ClearExceptionFlag flag,

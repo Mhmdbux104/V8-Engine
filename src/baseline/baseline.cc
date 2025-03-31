@@ -11,6 +11,7 @@
 
 #include "src/baseline/baseline-assembler-inl.h"
 #include "src/baseline/baseline-compiler.h"
+#include "src/baseline/baseline-optimizer.h"
 #include "src/debug/debug.h"
 #include "src/heap/factory-inl.h"
 #include "src/logging/runtime-call-stats-scope.h"
@@ -54,13 +55,19 @@ bool CanCompileWithBaseline(Isolate* isolate,
 }
 
 MaybeDirectHandle<Code> GenerateBaselineCode(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared) {
+    Isolate* isolate, Handle<SharedFunctionInfo> shared,
+    MaybeHandle<FeedbackVector> feedback_vector) {
   RCS_SCOPE(isolate, RuntimeCallCounterId::kCompileBaseline);
   Handle<BytecodeArray> bytecode(shared->GetBytecodeArray(isolate), isolate);
   LocalIsolate* local_isolate = isolate->main_thread_local_isolate();
   baseline::BaselineCompiler compiler(local_isolate, shared, bytecode);
   compiler.GenerateCode();
   MaybeDirectHandle<Code> code = compiler.Build();
+  if (!code.is_null() && !feedback_vector.is_null()) {
+    baseline::BaselineOptimizer optimizer(isolate, code.ToHandleChecked(),
+                                          feedback_vector.ToHandleChecked());
+    optimizer.OptimizeBaselineCode();
+  }
   if (v8_flags.print_code && !code.is_null()) {
     Print(*code.ToHandleChecked());
   }
@@ -85,7 +92,8 @@ bool CanCompileWithBaseline(Isolate* isolate,
 }
 
 MaybeDirectHandle<Code> GenerateBaselineCode(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared) {
+    Isolate* isolate, Handle<SharedFunctionInfo> shared,
+    MaybeHandle<FeedbackVector> feedback_vector) {
   UNREACHABLE();
 }
 

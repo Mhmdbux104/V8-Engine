@@ -656,6 +656,25 @@ void BaselineCompiler::CallBuiltin(Args... args) {
 }
 
 template <Builtin kBuiltin, typename... Args>
+void BaselineCompiler::CallPatchableBuiltin(int32_t feedback_slot_index,
+                                            Args... args) {
+#ifdef DEBUG
+  effect_state_.CheckEffect();
+  if (BuiltinMayDeopt(kBuiltin)) {
+    effect_state_.MayDeopt();
+  }
+#endif
+  ASM_CODE_COMMENT(&masm_);
+  detail::MoveArgumentsForBuiltin<kBuiltin>(&basm_, args...);
+  __ CallPatchableBuiltin(kBuiltin, feedback_slot_index);
+#ifdef V8_ENABLE_CET_SHADOW_STACK
+  if (BuiltinMayDeopt(kBuiltin)) {
+    __ MaybeEmitPlaceHolderForDeopt();
+  }
+#endif  // V8_ENABLE_CET_SHADOW_STACK
+}
+
+template <Builtin kBuiltin, typename... Args>
 void BaselineCompiler::TailCallBuiltin(Args... args) {
 #ifdef DEBUG
   effect_state_.CheckEffect();
@@ -940,9 +959,28 @@ void BaselineCompiler::VisitMov() {
 }
 
 void BaselineCompiler::VisitGetNamedProperty() {
-  CallBuiltin<Builtin::kLoadICBaseline>(RegisterOperand(0),  // object
-                                        Constant<Name>(1),   // name
-                                        IndexAsTagged(2));   // slot
+  int feedback_slot_index = Index(2);
+  // Handle<v8::internal::FeedbackVector> feedback_vector;
+  // if (maybe_feedback_vector_.ToHandle(&feedback_vector)) {
+  //   FeedbackNexus nexus(feedback_vector,
+  //                       FeedbackVector::ToSlot(feedback_slot_index));
+  //   if (nexus.ic_hint() == InlineCacheHint::kLoadInObjectNonDoubleField) {
+  //     printf("hit opt\n");
+  //     CallPatchableBuiltin<Builtin::kLoadICBaseline>(
+  //         feedback_slot_index,  // slot
+  //         RegisterOperand(0),   // object
+  //         Constant<Name>(1),    // name
+  //         IndexAsTagged(2));    // slot
+  //     return;
+  //   }
+  // }
+  CallPatchableBuiltin<Builtin::kLoadICBaseline>(feedback_slot_index,  // slot
+                                                 RegisterOperand(0),   // object
+                                                 Constant<Name>(1),    // name
+                                                 IndexAsTagged(2));    // slot
+  // CallBuiltin<Builtin::kLoadICBaseline>(RegisterOperand(0),  // object
+  //                                       Constant<Name>(1),   // name
+  //                                       IndexAsTagged(2));   // slot
 }
 
 void BaselineCompiler::VisitGetNamedPropertyFromSuper() {

@@ -4488,6 +4488,60 @@ void AccessorAssembler::GenerateLoadICBaseline() {
   TailCallBuiltin(Builtin::kLoadIC, context, receiver, name, slot, vector);
 }
 
+void AccessorAssembler::GenerateLoadInObjectNonDoubleFieldICBaseline() {
+  using Descriptor = LoadBaselineDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+
+  ExitPoint direct_exit(this);
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this), miss(this, Label::kDeferred);
+
+  GotoIf(TaggedIsSmi(receiver), &miss);
+  TNode<Map> map = LoadMap(UncheckedCast<HeapObject>(receiver));
+  TNode<HeapObjectReference> weak_map = MakeWeak(map);
+
+  TryMonomorphicCase(slot, vector, weak_map, &if_handler, &var_handler, &miss);
+
+  BIND(&if_handler);
+  {
+    CSA_DCHECK(this, TaggedIsSmi(var_handler.value()));
+    TNode<Smi> smi_handler = CAST(var_handler.value());
+    TNode<Int32T> handler_word = SmiToInt32(smi_handler);
+    GotoIfNot(Word32Equal(DecodeWord32<LoadHandler::KindBits>(handler_word),
+                          LOAD_KIND(kField)),
+              &miss);
+    GotoIfNot(IsSetWord32<LoadHandler::IsInobjectBits>(handler_word), &miss);
+    GotoIfNot(IsNotSetWord32<LoadHandler::IsDoubleBits>(handler_word), &miss);
+    TNode<IntPtrT> index =
+        Signed(DecodeWordFromWord32<LoadHandler::FieldIndexBits>(handler_word));
+    TNode<IntPtrT> offset = IntPtrMul(index, IntPtrConstant(kTaggedSize));
+    TNode<HeapObject> holder = CAST(receiver);
+    TNode<Object> value = LoadObjectField(holder, offset);
+    direct_exit.Return(value);
+  }
+
+  BIND(&miss);
+  {
+    TNode<Context> context = LoadContextFromBaseline();
+    // TODO(hao): set feedback_vector.flags().request_patch_ic_from_baseline
+    TNode<Uint16T> flags =
+        LoadObjectField<Uint16T>(vector, FeedbackVector::kFlagsOffset);
+    Label done(this);
+    GotoIf(IsSetWord32<FeedbackVector::IcChangeFromBaselineBit>(flags), &done);
+    StoreObjectField<Uint16T>(
+        vector, FeedbackVector::kFlagsOffset,
+        Word32Or(flags, Int32Constant(
+                            FeedbackVector::IcChangeFromBaselineBit::kMask)));
+    Goto(&done);
+    BIND(&done);
+    TailCallBuiltin(Builtin::kLoadIC, context, receiver, name, slot, vector);
+  }
+}
+
 void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {
   using Descriptor = LoadDescriptor;
 

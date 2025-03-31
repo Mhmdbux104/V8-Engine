@@ -35,6 +35,11 @@ void Builtins::Generate_LoadICBaseline(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLoadICBaseline();
 }
+void Builtins::Generate_LoadInObjectNonDoubleFieldICBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadInObjectNonDoubleFieldICBaseline();
+}
 void Builtins::Generate_LoadICTrampoline_Megamorphic(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);

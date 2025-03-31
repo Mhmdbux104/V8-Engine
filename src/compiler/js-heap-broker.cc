@@ -831,6 +831,10 @@ ProcessedFeedback const& JSHeapBroker::GetFeedbackForPropertyAccess(
   return feedback;
 }
 
+// InlineCacheHint JSHeapBroker::GetTypeHintForPropertyAccess(
+//     FeedbackSource const& source) {
+//       }
+
 ProcessedFeedback const& JSHeapBroker::GetFeedbackForInstanceOf(
     FeedbackSource const& source) {
   if (HasFeedback(source)) return GetFeedback(source);

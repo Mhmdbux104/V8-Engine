@@ -1276,6 +1276,10 @@ config("features") {
   if (v8_enable_cet_shadow_stack) {
     defines += [ "V8_ENABLE_CET_SHADOW_STACK" ]
   }
+
+  # if (v8_enable_sparkplug_plus) {
+  #   defines += [ "V8_ENABLE_SPARKPLUG_PLUS" ]
+  # }
   if (v8_enable_cet_ibt) {
     defines += [ "V8_ENABLE_CET_IBT" ]
   }
@@ -4284,6 +4288,7 @@ v8_header_set("v8_internal_headers") {
       "src/baseline/baseline-assembler.h",
       "src/baseline/baseline-batch-compiler.h",
       "src/baseline/baseline-compiler.h",
+      "src/baseline/baseline-optimizer.h",
     ]
   }
 
@@ -5755,6 +5760,7 @@ v8_source_set("v8_base_without_compiler") {
     sources += [
       "src/baseline/baseline-batch-compiler.cc",
       "src/baseline/baseline-compiler.cc",
+      "src/baseline/baseline-optimizer.cc",
     ]
   }
 

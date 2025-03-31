@@ -19,7 +19,6 @@
 #include "src/objects/map.h"
 #include "src/objects/tagged-index.h"
 #include "src/utils/bit-vector.h"
-
 namespace v8 {
 namespace internal {
 
@@ -132,6 +131,8 @@ class BaselineCompiler {
   // Call helpers.
   template <Builtin kBuiltin, typename... Args>
   void CallBuiltin(Args... args);
+  template <Builtin kBuiltin, typename... Args>
+  void CallPatchableBuiltin(int feedback_slot_index, Args... args);
   template <typename... Args>
   void CallRuntime(Runtime::FunctionId function, Args... args);
 
