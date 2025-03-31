@@ -308,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d18bef63_e8d5fc79",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T12:57:29Z",
+      "side": 1,
+      "message": "We need a call here because we need to mark sweeping as completed and, since this call is only for the case where there are no pages to sweep (and thus we don\u0027t start a sweep), there will be no call for it later. Otherwise, `StopCycle` will bailout since it was never notified that sweeping is done.\n\nI didn\u0027t call `NotifyYoungSweepingCompleted`, which would transitively call `StopCycle`, to avoid making changes to ToT.\n\nDoes that answer your question? If not, then I\u0027m not sure I understand what exactly you\u0027re asking.\n\n(btw, your question made me realize that the call I had above to `CompleteSweepingQuarantinedPagesIfNeeded` was redundant, so I dropped it now)",
+      "parentUuid": "e16fa4bb_7b125970",
+      "range": {
+        "startLine": 1057,
+        "startChar": 21,
+        "endLine": 1057,
+        "endChar": 55
+      },
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a912b8c_7f048bfc",
         "filename": "src/heap/scavenger.h",
         "patchSetId": 32
