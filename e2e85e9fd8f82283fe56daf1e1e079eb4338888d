@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "043d1282_5232f61c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-31T18:48:37Z",
+      "side": 1,
+      "message": "lgtm, though if possible I\u0027d prefer Jakob\u0027s optional comment to be done in this CL instead of a follow-on.",
+      "revId": "e2e85e9fd8f82283fe56daf1e1e079eb4338888d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "961fc3a0_0c4233aa",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-03-31T08:36:05Z",
       "side": 1,
       "message": "Optional: IndexOf does a lot of duplicate work (especially since it\u0027s potentially called 3 times here).. Going through GetFlatContent and then StringSearch will be faster.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/string.h;l\u003d308;drc\u003d8db16e651ff456e0eea6e576045623d2039a1d34\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/strings/string-search.h;l\u003d59;drc\u003d0bc728366fa6228bd6b3a82062a37826591e3fa9",
+      "revId": "e2e85e9fd8f82283fe56daf1e1e079eb4338888d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c10d78_9d39c25c",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-03-31T18:48:37Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "961fc3a0_0c4233aa",
       "revId": "e2e85e9fd8f82283fe56daf1e1e079eb4338888d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
