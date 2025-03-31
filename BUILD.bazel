@@ -4315,6 +4315,10 @@ cc_library(
         "src/torque/kythe-data.h",
         "src/torque/torque-compiler.h",
     ],
+    deps = select({
+        "@v8//bazel/config:is_macos": ["@com_google_absl//absl/synchronization"],
+        "//conditions:default": [],
+    }),
     copts = ["-Wno-implicit-fallthrough"],
     include_prefix = "third_party/v8",
     includes = ["."],
