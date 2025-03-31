@@ -330,6 +330,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b8f9409_88f8a266",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-03-31T13:35:30Z",
+      "side": 1,
+      "message": "Discussed offline and decided to rename `NotifyYoungSweepingCompleted` to `NotifyFullSweepingCompletedAndStopCycleIfFinished` and `NotifyFullSweepingCompletedNoStop` to `NotifyFullSweepingCompleted`",
+      "parentUuid": "d18bef63_e8d5fc79",
+      "range": {
+        "startLine": 1057,
+        "startChar": 21,
+        "endLine": 1057,
+        "endChar": 55
+      },
+      "revId": "cd7430290f89bcff8c69956c04859a55c94b637b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a912b8c_7f048bfc",
