@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae4ee91_64c27223",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-31T15:40:48Z",
+      "side": 1,
+      "message": "Please use the conditions below in the loop header",
+      "range": {
+        "startLine": 459,
+        "startChar": 9,
+        "endLine": 459,
+        "endChar": 11
+      },
+      "revId": "693cfec9207a1f77ce8600c0d3d1e1ea696c07d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ceed14_92805c90",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-31T15:40:48Z",
+      "side": 1,
+      "message": "Unrelated: Why would need to free the LABs in `GetHeapStatistics()` if the `Size()` here already takes the LAB into account?",
+      "range": {
+        "startLine": 677,
+        "startChar": 31,
+        "endLine": 677,
+        "endChar": 34
+      },
+      "revId": "693cfec9207a1f77ce8600c0d3d1e1ea696c07d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f7e4da_87d33dd3",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-31T15:40:48Z",
+      "side": 1,
+      "message": "This can move to line 768?",
+      "range": {
+        "startLine": 763,
+        "startChar": 4,
+        "endLine": 763,
+        "endChar": 35
+      },
+      "revId": "693cfec9207a1f77ce8600c0d3d1e1ea696c07d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6cd19e5_c594573d",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-03-31T15:40:48Z",
+      "side": 1,
+      "message": "I think we need to add somewhere that these pages are at the front of the chunks list.",
+      "range": {
+        "startLine": 167,
+        "startChar": 9,
+        "endLine": 167,
+        "endChar": 33
+      },
+      "revId": "693cfec9207a1f77ce8600c0d3d1e1ea696c07d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
