@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76e5e61e_0d05d9e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-01T14:21:18Z",
+      "side": 1,
+      "message": "Gentle ping on the question above.",
+      "parentUuid": "283619eb_31d2bc21",
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b3518b3_4412d1f1",
         "filename": "src/wasm/stacks.cc",
         "patchSetId": 1
@@ -161,6 +179,30 @@
       "side": 1,
       "message": "This param makes sense only if we need to know stack limit for a specific stack frame in the segmented stack and it is used during stack iteration.\nFor other cases we just need to know current stack limit to update for execution of generated code, so we don\u0027t have any specific stack_address to ask for.\nA comment was added.",
       "parentUuid": "940ba821_e7c5ab84",
+      "range": {
+        "startLine": 74,
+        "startChar": 40,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75d9cb4_f8a9dda3",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-01T14:21:18Z",
+      "side": 1,
+      "message": "An alternative could be to have a separate function that returns the segment containing a given address. The call site for exception handling would then look something like `iter.wasm_stack()-\u003eSegmentAt(stack_address)-\u003elimit()` which is a bit more explicit.\nJust an idea. I\u0027m not blocking the CL on that.",
+      "parentUuid": "17d34139_9547ed55",
       "range": {
         "startLine": 74,
         "startChar": 40,

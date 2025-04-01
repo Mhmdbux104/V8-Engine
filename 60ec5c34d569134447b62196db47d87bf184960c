@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60b247c_3c01e62e",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-01T14:21:18Z",
+      "side": 1,
+      "message": "Grammar nits:\n```suggestion\n  // If stack_address is passed, returns jslimit of the stack segment\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 67
+      },
+      "revId": "60ec5c34d569134447b62196db47d87bf184960c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
