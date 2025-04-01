@@ -33,6 +33,24 @@
       "message": "The `noop_interceptor_info` object became bigger (to make the RO heap layout not depend on `ExternalPointer` size), so I moved it further away, since it\u0027s rarely used anyway.",
       "revId": "b97c0492a097034068a4282de4a5f671840b7d2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36ad39b_a0e277e3",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-01T13:57:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0e2bf403_5223337e",
+      "revId": "b97c0492a097034068a4282de4a5f671840b7d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
