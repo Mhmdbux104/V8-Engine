@@ -815,6 +815,10 @@ bool Data::IsContext() const {
   return i::IsContext(*Utils::OpenDirectHandle(this));
 }
 
+bool Data::IsCppHeapExternal() const {
+  return IsCppHeapExternalObject(*Utils::OpenDirectHandle(this));
+}
+
 void Context::Enter() {
   i::DisallowGarbageCollection no_gc;
   i::Tagged<i::NativeContext> env = *Utils::OpenDirectHandle(this);
@@ -4022,6 +4026,11 @@ void v8::WasmModuleObject::CheckCast(Value* that) {
                   "Value is not a WasmModuleObject");
 }
 
+void v8::CppHeapExternal::CheckCast(v8::Data* that) {
+  Utils::ApiCheck(that->IsCppHeapExternal(), "v8::CppHeapExternal::Cast",
+                  "Value is not a CppHeapExternal");
+}
+
 v8::BackingStore::~BackingStore() {
   auto i_this = reinterpret_cast<const i::BackingStore*>(this);
   i_this->~BackingStore();  // manually call internal destructor
@@ -6904,7 +6913,8 @@ bool RequiresEmbedderSupportToFreeze(i::InstanceType obj_type) {
 
   return (i::InstanceTypeChecker::IsJSApiObject(obj_type) ||
           i::InstanceTypeChecker::IsJSExternalObject(obj_type) ||
-          i::InstanceTypeChecker::IsJSAPIObjectWithEmbedderSlots(obj_type));
+          i::InstanceTypeChecker::IsJSAPIObjectWithEmbedderSlots(obj_type) ||
+          i::InstanceTypeChecker::IsCppHeapExternalObject(obj_type));
 }
 
 bool IsJSReceiverSafeToFreeze(i::InstanceType obj_type) {
@@ -7527,6 +7537,29 @@ void* External::Value() const {
   i::IsolateForSandbox isolate = i::GetCurrentIsolateForSandbox();
   return i::Cast<i::JSExternalObject>(*Utils::OpenDirectHandle(this))
       ->value(isolate);
+}
+
+Local<CppHeapExternal> v8::CppHeapExternal::NewImpl(Isolate* v8_isolate,
+                                                    void* value,
+                                                    CppHeapPointerTag tag) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  API_RCS_SCOPE(i_isolate, CppHeapExternal, New);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  i::DirectHandle<i::HeapObject> external =
+      i_isolate->factory()->NewCppHeapExternal();
+  i::CppHeapObjectWrapper(*external,
+                          i::CppHeapExternalObject::kCppHeapWrappableOffset)
+      .SetCppHeapWrappable(i_isolate, value, tag);
+  return Utils::CppHeapExternalToLocal(external);
+}
+
+void* CppHeapExternal::ValueImpl(v8::Isolate* isolate,
+                                 CppHeapPointerTagRange tag_range) const {
+  DCHECK_LE(tag_range.lower_bound, tag_range.upper_bound);
+  auto self = Utils::OpenDirectHandle(this);
+  return i::CppHeapObjectWrapper(
+             *self, i::CppHeapExternalObject::kCppHeapWrappableOffset)
+      .GetCppHeapWrappable(reinterpret_cast<i::Isolate*>(isolate), tag_range);
 }
 
 // anonymous namespace for string creation helper functions
