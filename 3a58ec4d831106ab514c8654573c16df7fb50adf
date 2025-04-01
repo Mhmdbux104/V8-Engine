@@ -16,6 +16,24 @@
       "message": "Thanks a lot, LGTM! Great catch, btw.",
       "revId": "3a58ec4d831106ab514c8654573c16df7fb50adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389ddc5d_23f74871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-01T09:07:09Z",
+      "side": 1,
+      "message": "Not a catch. Some bot complained 😊",
+      "parentUuid": "989a1212_481adab6",
+      "revId": "3a58ec4d831106ab514c8654573c16df7fb50adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
