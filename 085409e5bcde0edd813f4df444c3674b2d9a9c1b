@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8842b2_e97de23b",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-04-01T14:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b3518b3_4412d1f1",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cf5c76c_56e227ac",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-04-01T09:34:36Z",
       "side": 1,
       "message": "`UNREACHABLE`?",
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc2bf63_2b175ba3",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-04-01T14:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cf5c76c_56e227ac",
       "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -95,6 +137,30 @@
       "side": 1,
       "message": "Is it feasible to not have a default value at all? Defaults make it easy to forget to pass a required parameter.\nIf we can\u0027t require the parameter to be explicit, how should callers decide whether they need to pass a value or not? Can you add a comment explaining the criteria?",
       "parentUuid": "4c903dd1_8dc09cb7",
+      "range": {
+        "startLine": 74,
+        "startChar": 40,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d34139_9547ed55",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-04-01T14:01:00Z",
+      "side": 1,
+      "message": "This param makes sense only if we need to know stack limit for a specific stack frame in the segmented stack and it is used during stack iteration.\nFor other cases we just need to know current stack limit to update for execution of generated code, so we don\u0027t have any specific stack_address to ask for.\nA comment was added.",
+      "parentUuid": "940ba821_e7c5ab84",
       "range": {
         "startLine": 74,
         "startChar": 40,
