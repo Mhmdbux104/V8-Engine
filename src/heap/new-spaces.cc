@@ -61,42 +61,28 @@ SemiSpace::~SemiSpace() {
   }
 }
 
-void SemiSpace::ShrinkCapacityTo(size_t capacity) {
-  DCHECK_IMPLIES(!IsCommitted(), CommittedMemory() == 0);
-  // Only the to-space is allowed to have quarantined pages.
-  DCHECK_IMPLIES(id_ != kToSpace, quarantined_pages_count_ == 0);
-  DCHECK_GE(memory_chunk_list_.size(), quarantined_pages_count_);
-
-  const size_t quarantined_pages =
-      id_ == kToSpace ? quarantined_pages_count_ : 0;
-  // Quarantined pages are not accounted against the capacity of the space.
-  const int pages_available_for_allocation =
-      static_cast<int>(memory_chunk_list_.size() - quarantined_pages);
-  const int num_pages = static_cast<int>((capacity / PageMetadata::kPageSize)) -
-                        pages_available_for_allocation;
-  if (num_pages >= 0) {
-    // The space is already smaller than it needs to be.
-    return;
-  }
-
-  RewindPages(-num_pages);
-
-  DCHECK_EQ(capacity + quarantined_pages * PageMetadata::kPageSize,
-            CommittedMemory());
-  DCHECK_EQ(
-      static_cast<int>(capacity / PageMetadata::kPageSize) + quarantined_pages,
-      memory_chunk_list_.size());
-}
-
 void SemiSpace::Uncommit() {
   DCHECK_EQ(CommittedMemory(),
             memory_chunk_list_.size() * PageMetadata::kPageSize);
-  if (!memory_chunk_list_.Empty()) {
-    RewindPages(static_cast<int>(memory_chunk_list_.size()));
+
+  size_t uncommitted = 0;
+  size_t uncommitted_physical_memory = 0;
+
+  while (!memory_chunk_list_.Empty()) {
+    MutablePageMetadata* last = last_page();
+    CHECK_NOT_NULL(last);
+
+    uncommitted += PageMetadata::kPageSize;
+    uncommitted_physical_memory += last->CommittedPhysicalMemory();
+
+    memory_chunk_list_.Remove(last);
+    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, last);
   }
-  current_page_ = nullptr;
-  current_capacity_ = 0;
-  quarantined_pages_count_ = 0;
+
+  AccountUncommitted(uncommitted);
+  DecrementCommittedPhysicalMemory(uncommitted_physical_memory);
+
+  Reset();
   DCHECK_EQ(CommittedPhysicalMemory(), 0);
   DCHECK_EQ(CommittedMemory(), 0);
   DCHECK(!IsCommitted());
@@ -120,22 +106,6 @@ bool SemiSpace::AllocateFreshPage() {
   heap()->CreateFillerObjectAt(new_page->area_start(),
                                static_cast<int>(new_page->area_size()));
   return true;
-}
-
-void SemiSpace::RewindPages(int num_pages) {
-  DCHECK_GT(num_pages, 0);
-  DCHECK(last_page());
-  AccountUncommitted(num_pages * PageMetadata::kPageSize);
-  size_t uncommitted_physical_memory = 0;
-  while (num_pages > 0) {
-    MutablePageMetadata* last = last_page();
-    CHECK_NOT_NULL(last);
-    uncommitted_physical_memory += last->CommittedPhysicalMemory();
-    memory_chunk_list_.Remove(last);
-    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, last);
-    num_pages--;
-  }
-  DecrementCommittedPhysicalMemory(uncommitted_physical_memory);
 }
 
 void SemiSpace::FixPagesFlags() {
@@ -476,7 +446,12 @@ void SemiSpaceNewSpace::Shrink(size_t new_capacity) {
   DCHECK_LE(target_capacity_, maximum_capacity_);
 
   target_capacity_ = new_capacity;
-  to_space_.ShrinkCapacityTo(new_capacity);
+  // Shrinking will never shrink new space below the current live size. Since
+  // pages are allocated lazily as well, we should never have to free pages when
+  // shrinking.
+  const size_t pages =
+      to_space_.memory_chunk_list_.size() - to_space_.quarantined_pages_count_;
+  CHECK_LE(pages * PageMetadata::kPageSize, new_capacity);
   if (allocation_top()) {
     DCHECK_SEMISPACE_ALLOCATION_TOP(allocation_top(), to_space_);
   }
@@ -615,33 +590,8 @@ void SemiSpaceNewSpace::VerifyObjects(Isolate* isolate,
 #endif  // VERIFY_HEAP
 
 void SemiSpaceNewSpace::MakeIterable() {
-  MakeAllPagesInFromSpaceIterable();
-  MakeUnusedPagesInToSpaceIterable();
-}
-
-void SemiSpaceNewSpace::MakeAllPagesInFromSpaceIterable() {
-  if (!IsFromSpaceCommitted()) return;
-
-  // Fix all pages in the "from" semispace.
-  for (PageMetadata* page : from_space()) {
-    heap()->CreateFillerObjectAt(page->area_start(),
-                                 static_cast<int>(page->area_size()));
-  }
-}
-
-void SemiSpaceNewSpace::MakeUnusedPagesInToSpaceIterable() {
-  if (!to_space().current_page()) {
-    DCHECK(to_space().memory_chunk_list().Empty());
-    return;
-  }
-
-  PageIterator it(to_space().current_page());
-
-  // Fix the remaining unused pages in the "to" semispace.
-  for (PageMetadata* page = *(++it); page != nullptr; page = *(++it)) {
-    heap()->CreateFillerObjectAt(page->area_start(),
-                                 static_cast<int>(page->area_size()));
-  }
+  DCHECK(from_space_.memory_chunk_list_.Empty());
+  DCHECK(to_space_.memory_chunk_list_.Empty());
 }
 
 bool SemiSpaceNewSpace::ShouldPageBePromoted(const MemoryChunk* chunk) const {
@@ -700,6 +650,8 @@ void SemiSpaceNewSpace::GarbageCollectionPrologue() {
 }
 
 void SemiSpaceNewSpace::SwapSemiSpaces() {
+  DCHECK(from_space_.memory_chunk_list().Empty());
+
   // Flip the semispaces. After flipping, to space is empty and from space has
   // live objects.
   SemiSpace::Swap(&from_space_, &to_space_);
@@ -730,11 +682,10 @@ void SemiSpaceNewSpace::GarbageCollectionEpilogue() {
     ZapUnusedMemory();
   }
 
-  // Shrink from-space down to target_capacity_ if necessary.
-  from_space_.ShrinkCapacityTo(target_capacity_);
+  // Give from-space pages back to page pool after every GC.
+  from_space_.Uncommit();
   // to-space always fits into target_capacity_ after the GC.
   DCHECK_LE(to_space_.current_capacity(), target_capacity_);
-  MakeAllPagesInFromSpaceIterable();
 }
 
 void SemiSpaceNewSpace::ZapUnusedMemory() {
