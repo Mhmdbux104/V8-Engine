@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958c6864_a5680f16",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-01T18:56:32Z",
+      "side": 1,
+      "message": "Please flatten the string with `String::Flatten` before doing `GetFlatContent` here.",
+      "revId": "3904986052f5a06141727b8350c8ef4c48b527da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
