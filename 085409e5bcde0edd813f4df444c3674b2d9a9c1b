@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bff8396b_5591e6fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-04-01T14:46:47Z",
+      "side": 1,
+      "message": "Oopsi, I\u0027ve missed that question somehow.\nYou are right. I haven\u0027t though about it.\nTo address that issue I\u0027m going to rework the CL by introduction `ShrinkTo(stack_address)` method. This way I don\u0027t need to change `jslimit` at all.",
+      "parentUuid": "76e5e61e_0d05d9e1",
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b3518b3_4412d1f1",
         "filename": "src/wasm/stacks.cc",
         "patchSetId": 1
@@ -203,6 +221,30 @@
       "side": 1,
       "message": "An alternative could be to have a separate function that returns the segment containing a given address. The call site for exception handling would then look something like `iter.wasm_stack()-\u003eSegmentAt(stack_address)-\u003elimit()` which is a bit more explicit.\nJust an idea. I\u0027m not blocking the CL on that.",
       "parentUuid": "17d34139_9547ed55",
+      "range": {
+        "startLine": 74,
+        "startChar": 40,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb30b5a0_8104cb1a",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-04-01T14:46:47Z",
+      "side": 1,
+      "message": "I considered that option, but I wanted to keep segmented stacks as an implementation detail and not expose it to call sites.",
+      "parentUuid": "e75d9cb4_f8a9dda3",
       "range": {
         "startLine": 74,
         "startChar": 40,

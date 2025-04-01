@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c3cba4_42cefd3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-04-01T14:46:47Z",
+      "side": 1,
+      "message": "Thanks for the review. I\u0027m going to rework it a little bit.",
+      "revId": "60ec5c34d569134447b62196db47d87bf184960c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b60b247c_3c01e62e",
