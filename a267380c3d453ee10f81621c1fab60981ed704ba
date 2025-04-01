@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e65a64f_0efc4cc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-01T09:54:41Z",
+      "side": 1,
+      "message": "Hi, thanks a lot for contributing to V8\nSee some comments attached.\nI\u0027ll write a more detailed reply and further guidance on the bug for better visibility. Looking into load elimination is something that especially Jakob and me wanted to look into for so long but so far we haven\u0027t got to prioritize it, yet, so I\u0027m happy to see that there is interest in it. 😊",
+      "revId": "a267380c3d453ee10f81621c1fab60981ed704ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a755831e_eb5db8f6",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-01T09:54:41Z",
+      "side": 1,
+      "message": "This doesn\u0027t work as easily.\nLet\u0027s say we have the following pattern in wasm:\n```\nlet array \u003d [0, 1];\nlet x \u003d array[1];\nlet y \u003d array[2];\n```\nWe can\u0027t simply replace the bounds check for `array[1]` with the one of `array[2]`.\nIf we did that and it traps, the source location would be line 3 instead of line 2.\nIt would be possible to emit deferred code to first do the more aggressive bounds check against `array.len \u003e 2` and if that fails, perform a more fine-grained bounds-check in deferred code to emit a trap with the right source location but that might be non-trivial.\n\nIgnoring source locations, I don\u0027t think this would be handled correctly:\n```\nlet x \u003d arr[1];\narr[1] \u003d 123;\nlet y \u003d arr[2];\n```\nIf the array has only 2 elements, the `array.set` operation in line 2 needs to happen before we trap, otherwise this would be creating an observable difference (which would be fine for wasm as traps are fatal but isn\u0027t OK in combination with JS because one can catch the trap and still access `arr` afterwards.)\n\nIn either case, it\u0027d be nice to make these cases mjsunit tests. 😊",
+      "range": {
+        "startLine": 565,
+        "startChar": 10,
+        "endLine": 568,
+        "endChar": 27
+      },
+      "revId": "a267380c3d453ee10f81621c1fab60981ed704ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "457e02bb_45b117d6",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-01T09:54:41Z",
+      "side": 1,
+      "message": "As discussed above, this condition is too relaxed.",
+      "revId": "a267380c3d453ee10f81621c1fab60981ed704ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9437cf_d04f4645",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-01T09:54:41Z",
+      "side": 1,
+      "message": "```suggestion\n  const ComparisonOp\u0026 condition \u003d\n      graph_.Get(trap_if.condition()).Cast\u003cComparisonOp\u003e();\n```",
+      "range": {
+        "startLine": 904,
+        "startChar": 0,
+        "endLine": 906,
+        "endChar": 20
+      },
+      "revId": "a267380c3d453ee10f81621c1fab60981ed704ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50f07ac_c9d9ccde",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-01T09:54:41Z",
+      "side": 1,
+      "message": "```suggestion\n    const ArrayLengthOp\u0026 array_length \u003d\n        graph_.Get(condition-\u003eright()).Cast\u003cArrayLengthOp\u003e();\n```",
+      "range": {
+        "startLine": 914,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 25
+      },
+      "revId": "a267380c3d453ee10f81621c1fab60981ed704ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0bce8c_3e00f118",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-01T09:54:41Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n      const Operation\u0026 prev_trap_if \u003d graph_.Get(reference);\n```",
+      "revId": "a267380c3d453ee10f81621c1fab60981ed704ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28a20725_48da9780",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-01T09:54:41Z",
+      "side": 1,
+      "message": "```suggestion\n      const ComparisonOp\u0026 prev_condition \u003d\n```",
+      "revId": "a267380c3d453ee10f81621c1fab60981ed704ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
