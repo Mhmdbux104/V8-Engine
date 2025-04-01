@@ -28,7 +28,18 @@ StackMemory::~StackMemory() {
   }
 }
 
-void* StackMemory::jslimit() const {
+void* StackMemory::jslimit(Address stack_address) const {
+  if (stack_address != 0 && active_segment_) {
+    auto segment = active_segment_;
+    while (segment) {
+      if (stack_address <= segment->base() &&
+          stack_address >= reinterpret_cast<Address>(segment->limit_)) {
+        return segment->limit_ + SimulatorStack::JSStackLimitMargin();
+      }
+      segment = segment->prev_segment_;
+    }
+    return nullptr;
+  }
   return (active_segment_ ? active_segment_->limit_ : limit_) +
          SimulatorStack::JSStackLimitMargin();
 }
