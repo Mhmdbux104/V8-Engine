@@ -581,7 +581,8 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(
   if (IsConsString(source, isolate)) {
     DCHECK(!source->IsFlat());
     buffer.Reset(length);
-    String::WriteToFlat(source, buffer.Data(), 0, length, access_guard);
+    String::WriteToFlat2(buffer.Data(), Cast<ConsString>(source), 0, length,
+                         access_guard, no_gc);
     chars = buffer.Data();
   } else {
     chars = source->GetDirectStringChars<Char>(no_gc, access_guard) + start;
