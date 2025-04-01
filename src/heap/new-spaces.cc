@@ -615,33 +615,8 @@ void SemiSpaceNewSpace::VerifyObjects(Isolate* isolate,
 #endif  // VERIFY_HEAP
 
 void SemiSpaceNewSpace::MakeIterable() {
-  MakeAllPagesInFromSpaceIterable();
-  MakeUnusedPagesInToSpaceIterable();
-}
-
-void SemiSpaceNewSpace::MakeAllPagesInFromSpaceIterable() {
-  if (!IsFromSpaceCommitted()) return;
-
-  // Fix all pages in the "from" semispace.
-  for (PageMetadata* page : from_space()) {
-    heap()->CreateFillerObjectAt(page->area_start(),
-                                 static_cast<int>(page->area_size()));
-  }
-}
-
-void SemiSpaceNewSpace::MakeUnusedPagesInToSpaceIterable() {
-  if (!to_space().current_page()) {
-    DCHECK(to_space().memory_chunk_list().Empty());
-    return;
-  }
-
-  PageIterator it(to_space().current_page());
-
-  // Fix the remaining unused pages in the "to" semispace.
-  for (PageMetadata* page = *(++it); page != nullptr; page = *(++it)) {
-    heap()->CreateFillerObjectAt(page->area_start(),
-                                 static_cast<int>(page->area_size()));
-  }
+  DCHECK(from_space_.memory_chunk_list_.Empty());
+  DCHECK(to_space_.memory_chunk_list_.Empty());
 }
 
 bool SemiSpaceNewSpace::ShouldPageBePromoted(const MemoryChunk* chunk) const {
@@ -700,6 +675,8 @@ void SemiSpaceNewSpace::GarbageCollectionPrologue() {
 }
 
 void SemiSpaceNewSpace::SwapSemiSpaces() {
+  DCHECK(from_space_.memory_chunk_list().Empty());
+
   // Flip the semispaces. After flipping, to space is empty and from space has
   // live objects.
   SemiSpace::Swap(&from_space_, &to_space_);
@@ -730,11 +707,10 @@ void SemiSpaceNewSpace::GarbageCollectionEpilogue() {
     ZapUnusedMemory();
   }
 
-  // Shrink from-space down to target_capacity_ if necessary.
-  from_space_.ShrinkCapacityTo(target_capacity_);
+  // Give from-space pages back to page pool after every GC.
+  from_space_.Uncommit();
   // to-space always fits into target_capacity_ after the GC.
   DCHECK_LE(to_space_.current_capacity(), target_capacity_);
-  MakeAllPagesInFromSpaceIterable();
 }
 
 void SemiSpaceNewSpace::ZapUnusedMemory() {

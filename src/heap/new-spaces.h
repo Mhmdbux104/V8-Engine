@@ -373,9 +373,6 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
 
   void MakeIterable() override;
 
-  void MakeAllPagesInFromSpaceIterable();
-  void MakeUnusedPagesInToSpaceIterable();
-
   PageMetadata* first_page() final { return to_space_.first_page(); }
   PageMetadata* last_page() final { return to_space_.last_page(); }
 
