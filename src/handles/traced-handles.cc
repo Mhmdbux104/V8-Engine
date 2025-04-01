@@ -179,9 +179,7 @@ void TracedHandles::Destroy(TracedNodeBlock& node_block, TracedNode& node) {
   }
 
   if (is_marking_) {
-    // Incremental/concurrent marking is running. This also covers the scavenge
-    // case which prohibits eagerly reclaiming nodes when marking is on during a
-    // scavenge.
+    // Incremental/concurrent marking is running.
     //
     // On-heap traced nodes are released in the atomic pause in
     // `ResetDeadNodes()` when they are discovered as not marked. Eagerly clear
