@@ -3512,6 +3512,30 @@ void CheckTypedArrayBounds::GenerateCode(MaglevAssembler* masm,
       __ GetDeoptLabel(this, DeoptimizeReason::kOutOfBounds));
 }
 
+void CheckConstantTypedArrayBounds::SetValueLocationConstraints() {
+  UseRegister(index_input());
+  set_temporaries_needed(1);
+}
+
+void CheckConstantTypedArrayBounds::GenerateCode(MaglevAssembler* masm,
+                                         const ProcessingState& state) {
+  Register index = ToRegister(index_input());
+
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register temp_length = temps.Acquire();
+  __ Move(temp_length, length());
+
+  // The index must be a zero-extended Uint32 for this to work.
+#ifdef V8_TARGET_ARCH_RISCV64
+  // All Word32 values are been signed-extended in Register in RISCV.
+  __ ZeroExtendWord(index, index);
+#endif
+  __ AssertZeroExtended(index);
+  __ CompareIntPtrAndJumpIf(
+      index, temp_length, kUnsignedGreaterThanEqual,
+      __ GetDeoptLabel(this, DeoptimizeReason::kOutOfBounds));
+}
+
 void CheckInt32Condition::SetValueLocationConstraints() {
   UseRegister(left_input());
   UseRegister(right_input());
@@ -6873,6 +6897,44 @@ void GenerateTypedArrayLoad(MaglevAssembler* masm, NodeT* node, Register object,
   }
 }
 
+template <typename ResultReg, typename NodeT>
+void GenerateConstantTypedArrayLoad(MaglevAssembler* masm, NodeT* node,
+                            Register index, ResultReg result_reg,
+                            ElementsKind kind) {
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register data_pointer = temps.Acquire();
+  __ Move(data_pointer, reinterpret_cast<intptr_t>(node->typed_array().data_ptr()));
+
+  // FIXME: can refactor this part
+  int element_size = ElementsKindToByteSize(kind);
+  MemOperand operand =
+      __ TypedArrayElementOperand(data_pointer, index, element_size);
+  if constexpr (std::is_same_v<ResultReg, Register>) {
+    if (IsSignedIntTypedArrayElementsKind(kind)) {
+      __ LoadSignedField(result_reg, operand, element_size);
+    } else {
+      DCHECK(IsUnsignedIntTypedArrayElementsKind(kind));
+      __ LoadUnsignedField(result_reg, operand, element_size);
+    }
+  } else {
+#ifdef DEBUG
+    bool result_reg_is_double = std::is_same_v<ResultReg, DoubleRegister>;
+    DCHECK(result_reg_is_double);
+    DCHECK(IsFloatTypedArrayElementsKind(kind));
+#endif
+    switch (kind) {
+      case FLOAT32_ELEMENTS:
+        __ LoadFloat32(result_reg, operand);
+        break;
+      case FLOAT64_ELEMENTS:
+        __ LoadFloat64(result_reg, operand);
+        break;
+      default:
+        UNREACHABLE();
+    }
+  }
+}
+
 template <typename ValueReg, typename NodeT>
 void GenerateTypedArrayStore(MaglevAssembler* masm, NodeT* node,
                              Register object, Register index, ValueReg value,
@@ -6940,6 +7002,29 @@ DEF_LOAD_TYPED_ARRAY(LoadUnsignedIntTypedArrayElement, Register, ToRegister)
 DEF_LOAD_TYPED_ARRAY(LoadDoubleTypedArrayElement, DoubleRegister,
                      ToDoubleRegister)
 #undef DEF_LOAD_TYPED_ARRAY
+
+#define DEF_LOAD_CONSTANT_TYPED_ARRAY(Name, ResultReg, ToResultReg)        \
+  void Name::SetValueLocationConstraints() {                      \
+    UseRegister(index_input());                                   \
+    DefineAsRegister(this);                                       \
+    set_temporaries_needed(1);                                    \
+  }                                                               \
+  void Name::GenerateCode(MaglevAssembler* masm,                  \
+                          const ProcessingState& state) {         \
+    Register index = ToRegister(index_input());                   \
+    ResultReg result_reg = ToResultReg(result());                 \
+                                                                  \
+    GenerateConstantTypedArrayLoad(masm, this, index, result_reg, \
+                           elements_kind_);                       \
+  }
+
+DEF_LOAD_CONSTANT_TYPED_ARRAY(LoadSignedIntConstantTypedArrayElement, Register, ToRegister)
+
+DEF_LOAD_CONSTANT_TYPED_ARRAY(LoadUnsignedIntConstantTypedArrayElement, Register, ToRegister)
+
+DEF_LOAD_CONSTANT_TYPED_ARRAY(LoadDoubleConstantTypedArrayElement, DoubleRegister,
+                     ToDoubleRegister)
+#undef DEF_LOAD_CONSTANT_TYPED_ARRAY
 
 #define DEF_STORE_TYPED_ARRAY(Name, ValueReg, ToValueReg)                      \
   void Name::SetValueLocationConstraints() {                                   \
@@ -8032,6 +8117,11 @@ void BranchIfTypeOf::PrintParams(std::ostream& os,
 void ExtendPropertiesBackingStore::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(" << old_length_ << ")";
+}
+
+void CheckConstantTypedArrayBounds::PrintParams(std::ostream& os,
+                                   MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << length() << ")";
 }
 
 // Keeping track of the effects this instruction has on known node aspects.

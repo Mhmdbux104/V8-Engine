@@ -3162,6 +3162,18 @@ class GraphBuildingNodeProcessor {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(maglev::CheckConstantTypedArrayBounds* node,
+                                const maglev::ProcessingState& state) {
+    /*GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
+    __ DeoptimizeIfNot(
+        __ UintPtrLessThan(__ ChangeUint32ToUintPtr(Map(node->index_input())),
+                           Map(node->length_input())),
+        frame_state, DeoptimizeReason::kOutOfBounds,
+        node->eager_deopt_info()->feedback_to_update());
+    return maglev::ProcessResult::kContinue;*/
+    UNREACHABLE();
+  }
+
   maglev::ProcessResult Process(maglev::LoadUnsignedIntTypedArrayElement* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, BuildTypedArrayLoad(Map<JSTypedArray>(node->object_input()),
@@ -3188,6 +3200,37 @@ class GraphBuildingNodeProcessor {
     }
     SetMap(node, value);
     return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::LoadUnsignedIntConstantTypedArrayElement* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
+    /*SetMap(node, BuildTypedArrayLoad(Map<JSTypedArray>(node->object_input()),
+                                     Map<Word32>(node->index_input()),
+                                     node->elements_kind()));
+    return maglev::ProcessResult::kContinue;*/
+  }
+  maglev::ProcessResult Process(maglev::LoadSignedIntConstantTypedArrayElement* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
+    /*SetMap(node, BuildTypedArrayLoad(Map<JSTypedArray>(node->object_input()),
+                                     Map<Word32>(node->index_input()),
+                                     node->elements_kind()));
+    return maglev::ProcessResult::kContinue;*/
+  }
+  maglev::ProcessResult Process(maglev::LoadDoubleConstantTypedArrayElement* node,
+                                const maglev::ProcessingState& state) {
+    DCHECK_EQ(node->elements_kind(),
+              any_of(FLOAT32_ELEMENTS, FLOAT64_ELEMENTS));
+    UNREACHABLE();
+    /*V<Float> value = V<Float>::Cast(BuildTypedArrayLoad(
+        Map<JSTypedArray>(node->object_input()),
+        Map<Word32>(node->index_input()), node->elements_kind()));
+    if (node->elements_kind() == FLOAT32_ELEMENTS) {
+      value = __ ChangeFloat32ToFloat64(V<Float32>::Cast(value));
+    }
+    SetMap(node, value);
+    return maglev::ProcessResult::kContinue;*/
   }
 
   maglev::ProcessResult Process(maglev::StoreIntTypedArrayElement* node,
