@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "283619eb_31d2bc21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-01T09:34:36Z",
+      "side": 1,
+      "message": "We also need to shrink the stack (update the active segment, etc.) if the exception is caught in a different segment, don\u0027t we? It\u0027s fine to do it in a separate CL, just want to confirm.",
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3518b3_4412d1f1",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-01T09:34:36Z",
+      "side": 1,
+      "message": "```suggestion\n  if (stack_address !\u003d kNullAddress \u0026\u0026 active_segment_) {\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf5c76c_56e227ac",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-01T09:34:36Z",
+      "side": 1,
+      "message": "`UNREACHABLE`?",
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c903dd1_8dc09cb7",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-01T09:34:36Z",
+      "side": 1,
+      "message": "```suggestion\n  void* jslimit(Address stack_address \u003d kNullAddress) const;\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 40,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
