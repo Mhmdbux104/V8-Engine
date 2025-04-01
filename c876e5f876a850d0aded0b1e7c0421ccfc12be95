@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c1e31f2_404ccd38",
+        "filename": "include/v8-cpp-heap-external.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-01T03:36:45Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve updated this so that CppHeapExternal extends Data, and CppHeapExternalObject extends HeapObject.\n\n\u003e Scott, I guess that\u0027s the only API you directly need?\n\nYes, that\u0027s all I should directly need. But note I\u0027ll have to deprecate those since the function signatures are changing, so I\u0027ll have to add V2 versions as a follow-up to this.",
+      "parentUuid": "a0ead238_c17f8e44",
+      "range": {
+        "startLine": 23,
+        "startChar": 41,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "c876e5f876a850d0aded0b1e7c0421ccfc12be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19079705_37298e01",
         "filename": "src/diagnostics/objects-printer.cc",
         "patchSetId": 15

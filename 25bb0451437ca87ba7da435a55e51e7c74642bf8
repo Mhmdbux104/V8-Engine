@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27552be_43ff4296",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-01T03:36:45Z",
+      "side": 1,
+      "message": "Feel free to make a better suggestion here.",
+      "revId": "25bb0451437ca87ba7da435a55e51e7c74642bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3172df_bfe3f604",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-01T03:36:45Z",
+      "side": 1,
+      "message": "Note: since this as only being used with the CrossHeapRememberedSet, and that should only contain actual cpp heap pointers, I changed the condition on the left to a DCHECK.\n\nAlso, note below is the only place where we don\u0027t know the offset for the cpp pointer field.",
+      "revId": "25bb0451437ca87ba7da435a55e51e7c74642bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
