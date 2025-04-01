@@ -2773,5 +2773,12 @@
 # https://issues.chromium.org/issues/404881599
 ['(arch == arm64) and simulator_run', {
 'wasm/growable-stacks': [SKIP],
-}]
+}],
+
+##############################################################################
+['variant == minor_ms', {
+  # Flag contradiction due to --trace-gc-object-stats.
+  'debugPrint': [SKIP],
+  'regress/regress-374812617': [SKIP],
+}]  # variant == minor_ms
 ]

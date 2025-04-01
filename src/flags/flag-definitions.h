@@ -3045,6 +3045,12 @@ DEFINE_BOOL(minor_ms, false, "perform young generation mark sweep GCs")
 DEFINE_IMPLICATION(minor_ms, separate_gc_phases)
 DEFINE_IMPLICATION(minor_ms, page_promotion)
 
+// To use --trace-gc-object-stats with --minor-ms, MinorMS would need to sweep
+// promoted pages. Since it currently doesn't, promoted pages reach a full GC
+// containing dead old-to-new references to memory that could unmapped or
+// already reallocated.
+DEFINE_NEG_IMPLICATION(minor_ms, track_gc_object_stats)
+
 DEFINE_BOOL(concurrent_minor_ms_marking, true,
             "perform young generation marking concurrently")
 DEFINE_NEG_NEG_IMPLICATION(concurrent_marking, concurrent_minor_ms_marking)

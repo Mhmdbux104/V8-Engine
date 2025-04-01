@@ -196,6 +196,7 @@ INCOMPATIBLE_FLAGS_PER_VARIANT = {
         "--always-turbofan",
         "--stress-concurrent-inlining",
     ],
+    "minor_ms": ["--track-gc-object-stats"],
     "stress_maglev": ["--jitless"],
     "stress_maglev_non_eager_inlining": ["--jitless"],
     "stress_maglev_future": ["--jitless", "--no-maglev", "--no-maglev-future"],
@@ -301,6 +302,8 @@ INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG = {
     "--parallel-compile-tasks-for-eager-toplevel": ["--predictable"],
     "--parallel-compile-tasks-for-lazy": ["--predictable"],
     "--gc-interval=*": ["--gc-interval=*"],
+    "--minor-ms":
+        INCOMPATIBLE_FLAGS_PER_VARIANT["minor_ms"],
     "--stress_concurrent_allocation":
         INCOMPATIBLE_FLAGS_PER_VARIANT["stress_concurrent_allocation"],
     "--stress-concurrent-inlining":
