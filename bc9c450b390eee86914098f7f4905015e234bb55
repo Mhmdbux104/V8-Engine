@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b92c0e7_62578903",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-01T07:13:00Z",
+      "side": 1,
+      "message": "Clemens has merged this scope into `SetCurrentIsolateScope` and has started to make the isolate TLS variables available on all threads. I think it would be good to use that scope as well.",
+      "revId": "bc9c450b390eee86914098f7f4905015e234bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
