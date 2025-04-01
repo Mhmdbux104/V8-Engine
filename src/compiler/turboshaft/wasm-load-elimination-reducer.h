@@ -41,6 +41,7 @@ static constexpr int kStringPrepareForGetCodeunitIndex = -2;
 static constexpr int kStringAsWtf16Index = -3;
 static constexpr int kAnyConvertExternIndex = -4;
 static constexpr int kAssertNotNullIndex = -5;
+static constexpr int kBoundsCheckIndex = -6;
 
 // All "load-like" special cases use the same fake size and type. The specific
 // values we use don't matter; for accurate alias analysis, the type should
@@ -456,6 +457,8 @@ class WasmLoadEliminationAnalyzer {
       OpIndex op_idx, const StringPrepareForGetCodeUnitOp& op);
   void ProcessAnyConvertExtern(OpIndex op_idx, const AnyConvertExternOp& op);
   void ProcessAssertNotNull(OpIndex op_idx, const AssertNotNullOp& op);
+  void ProcessTrapIf(OpIndex op_idx, const TrapIfOp& trap_if,
+                     const Block& block, OpIndex reordering_limit);
   void ProcessAllocate(OpIndex op_idx, const AllocateOp& op);
   void ProcessCall(OpIndex op_idx, const CallOp& op);
   void ProcessPhi(OpIndex op_idx, const PhiOp& op);
@@ -550,6 +553,45 @@ class WasmLoadEliminationReducer : public Next {
     return Next::ReduceInputGraphStructSet(ig_index, op);
   }
 
+  OpIndex REDUCE_INPUT_GRAPH(TrapIf)(OpIndex ig_index,
+                                     const TrapIfOp& trap_if) {
+    if (v8_flags.turboshaft_wasm_load_elimination) {
+      OpIndex ig_replacement_index = analyzer_.Replacement(ig_index);
+      if (ig_replacement_index.valid()) {
+        if (ig_replacement_index == ig_index) {
+          // "replace with itself" means that the bounds check is redundant
+          return OpIndex::Invalid();
+        } else {
+          // "replace with other" means that the bounds check should be
+          // replaced by a latter bounds check. We extract the constant
+          // index of this latter check and build a new bounds check using
+          // this constant.
+          const TrapIfOp& other_trap_if = __ input_graph()
+                                              .Get(ig_replacement_index)
+                                              .template Cast<TrapIfOp>();
+          const ComparisonOp& other_condition =
+              __ input_graph()
+                  .Get(other_trap_if.condition())
+                  .template Cast<ComparisonOp>();
+          uint32_t index = __ input_graph()
+                               .Get(other_condition.left())
+                               .template Cast<ConstantOp>()
+                               .word32();
+          const ComparisonOp& prev_condition =
+              __ input_graph()
+                  .Get(trap_if.condition())
+                  .template Cast<ComparisonOp>();
+          OpIndex length = __ MapToNewGraph(prev_condition.right());
+          OpIndex index_const = __ Word32Constant(index);
+          OpIndex condition = __ Uint32LessThan(index_const, length);
+          __ TrapIfNot(condition, TrapId::kTrapArrayOutOfBounds);
+          return OpIndex::Invalid();
+        }
+      }
+    }
+    return Next::ReduceInputGraphTrapIf(ig_index, trap_if);
+  }
+
  private:
   WasmLoadEliminationAnalyzer analyzer_{
       Asm().data(), Asm().modifiable_input_graph(), Asm().phase_zone()};
@@ -569,6 +611,11 @@ void WasmLoadEliminationAnalyzer::ProcessBlock(const Block& block,
     // invalidates loads which are eliminatable on the forward edge.
     StoreLoopSnapshotInForwardPredecessor(block);
   }
+
+  // We can replace bounds checks within a block with latter bounds
+  // checks as long as this is sound. This index keeps track of how
+  // far we can move a bounds check.
+  OpIndex reordering_limit = OpIndex::Invalid();
 
   for (OpIndex op_idx : graph_.OperationIndices(block)) {
     Operation& op = graph_.Get(op_idx);
@@ -601,6 +648,9 @@ void WasmLoadEliminationAnalyzer::ProcessBlock(const Block& block,
         // TODO(14108): We'll probably want to handle WasmTypeCast as
         // a "load-like" instruction too, to eliminate repeated casts.
         ProcessAssertNotNull(op_idx, op.Cast<AssertNotNullOp>());
+        break;
+      case Opcode::kTrapIf:
+        ProcessTrapIf(op_idx, op.Cast<TrapIfOp>(), block, reordering_limit);
         break;
       case Opcode::kArraySet:
         break;
@@ -650,7 +700,6 @@ void WasmLoadEliminationAnalyzer::ProcessBlock(const Block& block,
       case Opcode::kFrameState:
       case Opcode::kDeoptimizeIf:
       case Opcode::kComparison:
-      case Opcode::kTrapIf:
         // We explicitly break for these opcodes so that we don't call
         // InvalidateAllNonAliasingInputs on their inputs, since they don't
         // really create aliases. (and also, they don't write so it's
@@ -685,6 +734,14 @@ void WasmLoadEliminationAnalyzer::ProcessBlock(const Block& block,
         InvalidateAllNonAliasingInputs(op);
 
         break;
+    }
+    // We cannot move a bounds check across a control flow instruction,
+    // except across another bounds check.
+    if (op.Effects().produces.control_flow) {
+      if (TrapIfOp* trap_if = op.TryCast<TrapIfOp>();
+          !trap_if || trap_if->trap_id != TrapId::kTrapArrayOutOfBounds) {
+        reordering_limit = op_idx;
+      }
     }
   }
 
@@ -831,6 +888,69 @@ void WasmLoadEliminationAnalyzer::ProcessAssertNotNull(
   }
   replacements_[op_idx] = OpIndex::Invalid();
   memory_.InsertLoadLike(assert.object(), offset, op_idx);
+}
+
+void WasmLoadEliminationAnalyzer::ProcessTrapIf(OpIndex op_idx,
+                                                const TrapIfOp& trap_if,
+                                                const Block& block,
+                                                OpIndex reordering_limit) {
+  // This detects redundant array bounds checks where the index is a
+  // constant.
+  if (trap_if.trap_id != TrapId::kTrapArrayOutOfBounds) {
+    return;
+  }
+  static constexpr int offset = wle::kBoundsCheckIndex;
+  DCHECK(trap_if.negated);
+  ComparisonOp* condition =
+      graph_.Get(trap_if.condition()).TryCast<ComparisonOp>();
+  DCHECK(condition);
+  DCHECK_EQ(condition->kind, ComparisonOp::Kind::kUnsignedLessThan);
+  DCHECK_EQ(condition->rep, V<Word32>::rep);
+  if (ConstantOp* index_const =
+          graph_.Get(condition->left()).TryCast<ConstantOp>()) {
+    // We have a bounds check with a constant index
+    DCHECK_EQ(index_const->kind, ConstantOp::Kind::kWord32);
+    uint32_t index = index_const->word32();
+    ArrayLengthOp* array_length =
+        graph_.Get(condition->right()).TryCast<ArrayLengthOp>();
+    DCHECK(array_length);
+    OpIndex existing = memory_.FindLoadLike(array_length->array(), offset);
+    if (existing.valid()) {
+      // We have a previous bounds check for the same array
+      OpIndex reference = existing;
+      // Check whether it has actually been replaced by a stronger check
+      if (replacements_[existing].valid()) {
+        reference = replacements_[existing];
+      }
+      // Get the index used for this previous bounds check
+      Operation& prev_trap_if = graph_.Get(reference);
+      DCHECK_EQ(Opcode::kTrapIf, prev_trap_if.opcode);
+      ComparisonOp& prev_condition =
+          graph_.Get(prev_trap_if.Cast<TrapIfOp>().condition())
+              .Cast<ComparisonOp>();
+      uint32_t prev_index =
+          graph_.Get(prev_condition.left()).Cast<ConstantOp>().word32();
+      if (prev_index >= index) {
+        // The previous index is larger that the current index. So we
+        // mark this bounds check as redundant, using "replace with
+        // itself" as a sentinel.
+        replacements_[op_idx] = op_idx;
+        return;
+      } else if ((!reordering_limit.valid() || existing > reordering_limit) &&
+                 block.Contains(existing)) {
+        // The previous index is strictly smaller than the current
+        // index, and we can replace the previous bounds checks by
+        // this bounds checks, also marking the current bounds check
+        // For deletion.
+        replacements_[op_idx] = op_idx;
+        replacements_[existing] = op_idx;
+        return;
+      }
+    }
+    // This bounds check has to be kept. Keep track of it.
+    replacements_[op_idx] = OpIndex::Invalid();
+    memory_.InsertLoadLike(array_length->array(), offset, op_idx);
+  }
 }
 
 // Since we only loosely keep track of what can or can't alias, we assume that
