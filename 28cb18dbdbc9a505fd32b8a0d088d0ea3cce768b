@@ -16,6 +16,24 @@
       "message": "I\u0027m not comfortable changing the public API of value serializer without discussion of the use case and implications. Please file an issue.",
       "revId": "28cb18dbdbc9a505fd32b8a0d088d0ea3cce768b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3d3ba4_cadbb538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-04-01T18:05:38Z",
+      "side": 1,
+      "message": "I created an issue: https://issues.chromium.org/issues/407785174",
+      "parentUuid": "62418b31_5cae76f8",
+      "revId": "28cb18dbdbc9a505fd32b8a0d088d0ea3cce768b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
