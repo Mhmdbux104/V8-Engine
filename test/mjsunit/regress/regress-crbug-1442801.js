@@ -8,4 +8,4 @@ d8.debugger.enable();
 eval(`import('I-do-not-exist.js');`);
 // Cause a pending termination that needs to be handled
 // in DoHostImportModuleDynamically.
-d8.terminate();
+d8.requestTermination();
