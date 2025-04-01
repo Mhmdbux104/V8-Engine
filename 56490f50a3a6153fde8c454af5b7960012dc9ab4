@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87938e27_4bf842a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-01T13:13:18Z",
+      "side": 1,
+      "message": "some suggestions",
+      "revId": "56490f50a3a6153fde8c454af5b7960012dc9ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef7f653_40d3fc33",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-01T13:13:18Z",
+      "side": 1,
+      "message": "Here and below: please consider using `i::UnionOf\u003ci::JSObject, i::CppHeapExternalObject\u003e` to be strict.\nOr you could introduce `using Blah \u003d UnionOf\u003ci::JSObject, i::CppHeapExternalObject\u003e` somewhere.",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 51
+      },
+      "revId": "56490f50a3a6153fde8c454af5b7960012dc9ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b1f373b_cf321664",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-01T13:13:18Z",
+      "side": 1,
+      "message": "You could split it to two constructors: with `Tagged\u003cJSObject\u003e` and with `Tagged\u003cCppHeapExternalObject\u003e` and avoid the need to pass the offset.",
+      "range": {
+        "startLine": 649,
+        "startChar": 55,
+        "endLine": 649,
+        "endChar": 65
+      },
+      "revId": "56490f50a3a6153fde8c454af5b7960012dc9ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8e1ef3_2da911e7",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-01T13:13:18Z",
+      "side": 1,
+      "message": "Here and below: could you please use `UnionOf\u003cJSObject, CppHeapExternalObject\u003e` to be stricter.",
+      "range": {
+        "startLine": 1089,
+        "startChar": 52,
+        "endLine": 1089,
+        "endChar": 62
+      },
+      "revId": "56490f50a3a6153fde8c454af5b7960012dc9ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
