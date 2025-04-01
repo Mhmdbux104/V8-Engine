@@ -816,6 +816,17 @@ void JSExternalObject::JSExternalObjectPrint(std::ostream& os) {
   JSObjectPrintBody(os, *this);
 }
 
+void CppHeapExternalObject::CppHeapExternalObjectPrint(std::ostream& os) {
+  if (i::Isolate* isolate = i::Isolate::TryGetCurrent()) {
+    os << "\n - cpp_heap_wrappable: "
+       << CppHeapObjectWrapper(*this,
+                               CppHeapExternalObject::kCppHeapWrappableOffset)
+              .GetCppHeapWrappable(isolate, kAnyCppHeapPointer);
+  } else {
+    os << "\n - cpp_heap_wrappable: <object>";
+  }
+}
+
 void JSGeneratorObject::JSGeneratorObjectPrint(std::ostream& os) {
   JSObjectPrintHeader(os, *this, "JSGeneratorObject");
   os << "\n - function: " << Brief(function());

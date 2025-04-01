@@ -17,7 +17,7 @@ class HeapBase;
 
 namespace v8::internal {
 
-class JSObject;
+class HeapObject;
 
 // The class is used to remember V8 to Oilpan references.
 class V8_EXPORT_PRIVATE CrossHeapRememberedSet final {
@@ -28,7 +28,7 @@ class V8_EXPORT_PRIVATE CrossHeapRememberedSet final {
   CrossHeapRememberedSet(const CrossHeapRememberedSet&) = delete;
   CrossHeapRememberedSet(CrossHeapRememberedSet&&) = delete;
 
-  void RememberReferenceIfNeeded(Isolate& isolate, Tagged<JSObject> host_obj,
+  void RememberReferenceIfNeeded(Isolate& isolate, Tagged<HeapObject> host_obj,
                                  void* cppgc_object);
   void Reset(Isolate& isolate);
 
@@ -41,7 +41,7 @@ class V8_EXPORT_PRIVATE CrossHeapRememberedSet final {
   cppgc::internal::HeapBase& heap_base_;
   // The vector keeps handles to remembered V8 objects that have outgoing
   // references to the cppgc heap. Please note that the handles are global.
-  std::vector<IndirectHandle<JSObject>> remembered_v8_to_cppgc_references_;
+  std::vector<IndirectHandle<HeapObject>> remembered_v8_to_cppgc_references_;
 };
 
 template <typename F>
