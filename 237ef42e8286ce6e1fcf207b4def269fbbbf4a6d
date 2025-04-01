@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7866af2a_7c824cd4",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-01T18:35:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f63f8da6_933d9b34",
+      "revId": "237ef42e8286ce6e1fcf207b4def269fbbbf4a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e6d84e4_9bda97ee",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-04-01T18:19:15Z",
       "side": 1,
       "message": "I guess ``IsMarking()` is strong enough?",
+      "revId": "237ef42e8286ce6e1fcf207b4def269fbbbf4a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19173e7e_2eaee978",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-01T18:35:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6d84e4_9bda97ee",
       "revId": "237ef42e8286ce6e1fcf207b4def269fbbbf4a6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
