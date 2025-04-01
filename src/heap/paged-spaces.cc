@@ -96,9 +96,12 @@ void PagedSpaceBase::TearDown() {
   while (!memory_chunk_list_.Empty()) {
     MutablePageMetadata* chunk = memory_chunk_list_.front();
     memory_chunk_list_.Remove(chunk);
-    auto mode = (id_ == NEW_SPACE || id_ == OLD_SPACE)
-                    ? MemoryAllocator::FreeMode::kPool
-                    : MemoryAllocator::FreeMode::kImmediately;
+    const auto mode = (id_ == NEW_SPACE || id_ == OLD_SPACE)
+                          ? MemoryAllocator::FreeMode::kPool
+                          : MemoryAllocator::FreeMode::kImmediately;
+    if (mode == MemoryAllocator::FreeMode::kPool) {
+      chunk->ClearLiveness();
+    }
     heap()->memory_allocator()->Free(mode, chunk);
   }
   accounting_stats_.Clear();

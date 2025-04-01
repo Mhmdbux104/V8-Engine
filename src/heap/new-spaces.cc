@@ -55,10 +55,20 @@ SemiSpace::SemiSpace(Heap* heap, SemiSpaceId semispace)
     : Space(heap, NEW_SPACE, nullptr), id_(semispace) {}
 
 SemiSpace::~SemiSpace() {
-  // Properly uncommit memory to keep the allocator counters in sync.
-  if (IsCommitted()) {
-    Uncommit();
+  size_t uncommitted = 0;
+  size_t uncommitted_physical_memory = 0;
+
+  while (!memory_chunk_list_.Empty()) {
+    MutablePageMetadata* page = memory_chunk_list_.front();
+    uncommitted += PageMetadata::kPageSize;
+    uncommitted_physical_memory += page->CommittedPhysicalMemory();
+    memory_chunk_list_.Remove(page);
+    page->ClearLiveness();
+    heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, page);
   }
+
+  AccountUncommitted(uncommitted);
+  DecrementCommittedPhysicalMemory(uncommitted_physical_memory);
 }
 
 void SemiSpace::ShrinkCapacityTo(size_t capacity) {
