@@ -325,6 +325,10 @@ void ValueSerializer::SetTreatArrayBufferViewsAsHostObjects(bool mode) {
   treat_array_buffer_views_as_host_objects_ = mode;
 }
 
+void ValueSerializer::SetTreatFunctionsAsHostObjects(bool mode) {
+  treat_functions_as_host_objects_ = mode;
+}
+
 void ValueSerializer::WriteTag(SerializationTag tag) {
   uint8_t raw_tag = static_cast<uint8_t>(tag);
   WriteRawBytes(&raw_tag, sizeof(raw_tag));
@@ -594,8 +598,13 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(
 
   // Eliminate callable and exotic objects, which should not be serialized.
   InstanceType instance_type = receiver->map()->instance_type();
-  if (IsCallable(*receiver) || (IsSpecialReceiverInstanceType(instance_type) &&
-                                instance_type != JS_SPECIAL_API_OBJECT_TYPE)) {
+  if (IsCallable(*receiver)) {
+    if (treat_functions_as_host_objects_) {
+      return WriteHostObject(Cast<JSObject>(receiver));
+    }
+    return ThrowDataCloneError(MessageTemplate::kDataCloneError, receiver);
+  } else if (IsSpecialReceiverInstanceType(instance_type) &&
+             instance_type != JS_SPECIAL_API_OBJECT_TYPE) {
     return ThrowDataCloneError(MessageTemplate::kDataCloneError, receiver);
   }
 
