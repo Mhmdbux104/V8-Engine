@@ -1349,6 +1349,11 @@ Coverage Coverage::CollectBestEffort(Isolate* isolate) {
       i::Coverage::CollectBestEffort(reinterpret_cast<i::Isolate*>(isolate)));
 }
 
+Coverage Coverage::CollectPreciseWasmData(Isolate* isolate) {
+  return Coverage(i::Coverage::CollectPreciseWasmData(
+      reinterpret_cast<i::Isolate*>(isolate)));
+}
+
 void Coverage::SelectMode(Isolate* isolate, CoverageMode mode) {
   i::Coverage::SelectMode(reinterpret_cast<i::Isolate*>(isolate), mode);
 }

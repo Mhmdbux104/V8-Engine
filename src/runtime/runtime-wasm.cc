@@ -2012,6 +2012,34 @@ RUNTIME_FUNCTION(Runtime_WasmTraceEndExecution) {
 }
 #endif  // V8_ENABLE_DRUMBRAKE
 
+RUNTIME_FUNCTION(Runtime_WasmLiftoffIncBlockCounter) {
+  ClearThreadInWasmScope flag_scope(isolate);
+  DCHECK_EQ(3, args.length());
+  HandleScope scope(isolate);
+  DirectHandle<WasmTrustedInstanceData> trusted_instance_data(
+      Cast<WasmTrustedInstanceData>(args[0]), isolate);
+  wasm::NativeModule* native_module = trusted_instance_data->native_module();
+  uint32_t function_index = args.positive_smi_value_at(1);
+  uint32_t block_index = args.positive_smi_value_at(2);
+  native_module->IncBlockCounter(wasm::ExecutionTier::kLiftoff, function_index,
+                                 block_index);
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_WasmTurbofanIncBlockCounter) {
+  ClearThreadInWasmScope flag_scope(isolate);
+  DCHECK_EQ(3, args.length());
+  HandleScope scope(isolate);
+  DirectHandle<WasmTrustedInstanceData> trusted_instance_data(
+      Cast<WasmTrustedInstanceData>(args[0]), isolate);
+  wasm::NativeModule* native_module = trusted_instance_data->native_module();
+  uint32_t function_index = args.positive_smi_value_at(1);
+  uint32_t block_index = args.positive_smi_value_at(2);
+  native_module->IncBlockCounter(wasm::ExecutionTier::kTurbofan, function_index,
+                                 block_index);
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_WasmStringFromCodePoint) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());

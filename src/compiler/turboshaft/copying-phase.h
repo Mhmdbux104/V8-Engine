@@ -156,6 +156,8 @@ class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
     }
 
     input_graph_.SwapWithCompanion();
+
+    Next::Finalize();
   }
 
   const Block* current_input_block() { return current_input_block_; }

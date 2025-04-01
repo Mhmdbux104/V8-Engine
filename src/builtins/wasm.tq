@@ -83,6 +83,11 @@ extern runtime WasmLiftoffDeoptFinish(NoContext, WasmTrustedInstanceData):
     Undefined;
 
 extern runtime PropagateException(NoContext): JSAny;
+
+extern runtime WasmLiftoffIncBlockCounter(
+    NoContext, WasmTrustedInstanceData, Smi, Smi): Undefined;
+extern runtime WasmTurbofanIncBlockCounter(
+    NoContext, WasmTrustedInstanceData, Smi, Smi): Undefined;
 }
 
 extern operator '.wasm_exported_function_data' macro
@@ -1561,4 +1566,19 @@ builtin WasmFastApiCallTypeCheckAndUpdateIC(
     runtime::WasmThrowTypeError(context, SmiConstant(error), Convert<Smi>(0));
   }
 }
+
+builtin WasmLiftoffIncBlockCounter(funcIndex: Smi, blockIndex: Smi):
+    Undefined {
+  const trustedData = LoadInstanceDataFromFrame();
+  tail runtime::WasmLiftoffIncBlockCounter(
+      kNoContext, trustedData, funcIndex, blockIndex);
+}
+
+builtin WasmTurbofanIncBlockCounter(funcIndex: Smi, blockIndex: Smi):
+    Undefined {
+  const trustedData = LoadInstanceDataFromFrame();
+  tail runtime::WasmTurbofanIncBlockCounter(
+      kNoContext, trustedData, funcIndex, blockIndex);
+}
+
 }  // namespace wasm

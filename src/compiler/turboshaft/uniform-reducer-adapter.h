@@ -119,6 +119,8 @@ class UniformReducerAdapter : public Next {
     return Continuation{this}.ReduceInputGraph(ig_index, operation);
   }
 
+  void Finalize() {}
+
 #define REDUCE(op)                                                           \
   struct Reduce##op##Continuation final {                                    \
     explicit Reduce##op##Continuation(Next* _this) : this_(_this) {}         \

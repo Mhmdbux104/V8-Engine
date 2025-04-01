@@ -1074,6 +1074,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     }
   }
 
+  void EndBasicBlock(FullDecoder* decoder) {}
+
   void DoReturn(FullDecoder* decoder, uint32_t drop_values) {
     size_t return_count = decoder->sig_->return_count();
     SmallZoneVector<OpIndex, 16> return_values(return_count, decoder->zone_);

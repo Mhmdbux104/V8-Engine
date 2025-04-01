@@ -733,7 +733,9 @@ namespace internal {
   F(WasmStringViewWtf8Slice, 3, 1)            \
   F(WasmStringFromCodePoint, 1, 1)            \
   F(WasmStringHash, 1, 1)                     \
-  F(WasmSubstring, 3, 1)
+  F(WasmSubstring, 3, 1)                      \
+  F(WasmLiftoffIncBlockCounter, 3, 1)         \
+  F(WasmTurbofanIncBlockCounter, 3, 1)
 
 #define FOR_EACH_INTRINSIC_WASM_TEST(F, I)                      \
   F(BuildRefTypeBitfield, 2, 1)                                 \

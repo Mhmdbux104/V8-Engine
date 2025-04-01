@@ -73,6 +73,8 @@
 #include "src/tasks/cancelable-task.h"
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
+#include "src/wasm/function-body-decoder.h"
+#include "src/wasm/wasm-code-manager.h"
 
 #ifdef V8_OS_DARWIN
 #include <mach/mach.h>
@@ -4359,6 +4361,18 @@ void WriteLcovDataForRange(std::vector<uint32_t>* lines, int start_line,
   for (int k = start_line + 1; k < end_line; k++) (*lines)[k] = count;
 }
 
+void AddLcovDataForRange(std::vector<uint32_t>* lines, int start_line,
+                         int end_line, uint32_t count) {
+  // Ensure space in the array.
+  lines->resize(std::max(static_cast<size_t>(end_line + 1), lines->size()), 0);
+  // Boundary lines could be shared between two functions with different
+  // invocation counts. Take the maximum.
+  (*lines)[start_line] = std::max((*lines)[start_line], count);
+  (*lines)[end_line] = std::max((*lines)[end_line], count);
+  // Invocation counts for non-boundary lines are overwritten.
+  for (int k = start_line + 1; k < end_line; k++) (*lines)[k] += count;
+}
+
 void WriteLcovDataForNamedRange(std::ostream& sink,
                                 std::vector<uint32_t>* lines,
                                 const std::string& name, int start_line,
@@ -4369,9 +4383,137 @@ void WriteLcovDataForNamedRange(std::ostream& sink,
 }
 }  // namespace
 
+void Shell::WriteWasmLcovData(v8::Isolate* isolate, const char* file) {
+  HandleScope handle_scope(isolate);
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i::Zone zone(i_isolate->allocator(), ZONE_NAME);
+  debug::Coverage coverage = debug::Coverage::CollectPreciseWasmData(isolate);
+
+  std::string wasm_lcov_file = std::string(file) + ".wasm-lcov";
+  std::ofstream sink(wasm_lcov_file.c_str(), std::ofstream::app);
+
+  for (size_t i = 0; i < coverage.ScriptCount(); i++) {
+    debug::Coverage::ScriptData script_data = coverage.GetScriptData(i);
+    Local<debug::Script> script = script_data.GetScript();
+    auto wasm_script = Utils::OpenDirectHandle(*script);
+    i::wasm::NativeModule* native_module = wasm_script->wasm_native_module();
+    const i::wasm::WasmModule* wasm_module = native_module->module();
+
+    std::unique_ptr<char[]> module_name =
+        Cast<i::String>(wasm_script->name())->ToCString();
+    printf("%s\n", const_cast<const char*>(module_name.get()));
+
+#if defined(V8_OS_WIN)
+    constexpr size_t kMaxPath = MAX_PATH;
+#else
+    constexpr size_t kMaxPath = PATH_MAX;
+#endif
+    char file_path[kMaxPath];
+    snprintf(file_path, kMaxPath, "%s/wasm-module-%zu.disasm",
+             DirName(NormalizePath(file, GetWorkingDirectory())).c_str(), i);
+    std::ofstream disasm_file(file_path);
+    std::vector<int> function_body_offsets;
+    std::map<uint32_t, uint32_t> bytecode_disasm_offsets;
+    uint32_t lines_count;
+    native_module->Disassemble(disasm_file, function_body_offsets,
+                               bytecode_disasm_offsets, &lines_count);
+
+    std::vector<uint32_t> lines;
+    lines.resize(lines_count);
+
+    sink << "SF:";
+    sink << NormalizePath(file_path, GetWorkingDirectory()) << std::endl;
+
+    DCHECK_EQ(script_data.FunctionCount(), wasm_module->functions.size() * 2);
+
+    for (size_t function_index =
+             wasm_module
+                 ->num_imported_functions;  // TODO(paolosev@microsoft.com)
+                                            // - skip imported functions.
+         function_index < wasm_module->functions.size(); function_index++) {
+      debug::Coverage::FunctionData liftoff_function_data =
+          script_data.GetFunctionData(function_index);
+      debug::Coverage::FunctionData turbofan_function_data =
+          script_data.GetFunctionData(function_index +
+                                      wasm_module->functions.size());
+      const i::wasm::WasmFunction& function =
+          wasm_module->functions[function_index];
+
+      // Write function stats.
+      {
+        // {function_body_offsets} contains 2 * num_defined_functions entries,
+        // for each not imported function it contains the bytecode offset of the
+        // first instruction in the function, followed by the end offset.
+        int start_line = bytecode_disasm_offsets[function.code.offset()];
+        uint32_t first_instruction_offset = function_body_offsets
+            [(function_index - wasm_module->num_imported_functions) * 2];
+        int first_instruction_line =
+            bytecode_disasm_offsets[first_instruction_offset];
+        uint32_t count = liftoff_function_data.BlockCount() == 0
+                             ? 0
+                             : liftoff_function_data.GetBlockData(0).Count();
+        // TODO(paolosev@microsoft.com) Also count TurboFan blocks?
+
+        Local<String> function_name;
+        std::stringstream name_stream;
+        if (liftoff_function_data.Name().ToLocal(&function_name)) {
+          name_stream << ToSTLString(isolate, function_name);
+        } else {
+          name_stream << "<" << start_line << ">";
+        }
+
+        // Function header.
+        WriteLcovDataForNamedRange(sink, &lines, name_stream.str(), start_line,
+                                   first_instruction_line, count);
+      }
+
+      // Process inner blocks.
+
+      // Liftoff coverage.
+      for (size_t k = 0; k < liftoff_function_data.BlockCount(); k++) {
+        debug::Coverage::BlockData block_data =
+            liftoff_function_data.GetBlockData(k);
+        int start_offset = block_data.StartOffset() + function.code.offset();
+        auto it = bytecode_disasm_offsets.upper_bound(start_offset);
+        int start_line =
+            (it != bytecode_disasm_offsets.begin()) ? (--it)->second : 0;
+        int end_offset = block_data.EndOffset() + function.code.offset();
+        it = bytecode_disasm_offsets.upper_bound(end_offset);
+        int end_line =
+            (it != bytecode_disasm_offsets.begin()) ? (--it)->second : 0;
+        uint32_t count = block_data.Count();
+        WriteLcovDataForRange(&lines, start_line, end_line, count);
+      }
+      // TurboFan coverage.
+      for (size_t k = 0; k < turbofan_function_data.BlockCount(); k++) {
+        debug::Coverage::BlockData block_data =
+            turbofan_function_data.GetBlockData(k);
+        int start_offset = block_data.StartOffset() + function.code.offset();
+        auto it = bytecode_disasm_offsets.upper_bound(start_offset);
+        int start_line =
+            (it != bytecode_disasm_offsets.begin()) ? (--it)->second : 0;
+        int end_offset = block_data.EndOffset() + function.code.offset();
+        it = bytecode_disasm_offsets.upper_bound(end_offset);
+        int end_line =
+            (it != bytecode_disasm_offsets.begin()) ? (--it)->second : 0;
+        uint32_t count = block_data.Count();
+        AddLcovDataForRange(&lines, start_line, end_line, count);
+      }
+    }
+    // Write per-line coverage. LCOV uses 1-based line numbers.
+    for (size_t j = 0; j < lines.size(); j++) {
+      sink << "DA:" << (j + 1) << "," << lines[j] << std::endl;
+    }
+    sink << "end_of_record" << std::endl;
+  }
+}
+
 // Write coverage data in LCOV format. See man page for geninfo(1).
 void Shell::WriteLcovData(v8::Isolate* isolate, const char* file) {
   if (!file) return;
+  if (i::v8_flags.wasm_code_coverage) {
+    WriteWasmLcovData(isolate, file);
+  }
   HandleScope handle_scope(isolate);
   debug::Coverage coverage = debug::Coverage::CollectPrecise(isolate);
   std::ofstream sink(file, std::ofstream::app);

@@ -1534,6 +1534,9 @@ DEFINE_BOOL(turboshaft_enable_debug_features, false,
 DEFINE_BOOL(turboshaft_wasm_load_elimination, true,
             "enable Turboshaft's WasmLoadElimination")
 
+DEFINE_BOOL(wasm_code_coverage, false,
+            "enable Wasm code coverage in Turboshaft")
+
 DEFINE_EXPERIMENTAL_FEATURE(
     turboshaft_wasm_in_js_inlining,
     "inline Wasm code into JS functions via Turboshaft (instead of via "

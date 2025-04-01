@@ -16,6 +16,7 @@
 #include "src/codegen/compiler.h"
 #include "src/wasm/compilation-environment.h"
 #include "src/wasm/function-body-decoder.h"
+#include "src/wasm/wasm-code-coverage.h"
 #include "src/wasm/wasm-deopt-data.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
@@ -84,6 +85,7 @@ struct WasmCompilationResult {
   base::OwnedVector<uint8_t> inlining_positions;
   base::OwnedVector<uint8_t> protected_instructions_data;
   base::OwnedVector<uint8_t> deopt_data;
+  base::OwnedVector<WasmCodeRange> coverage_code_ranges;
   std::unique_ptr<AssumptionsJournal> assumptions;
   std::unique_ptr<LiftoffFrameDescriptionForDeopt> liftoff_frame_descriptions;
   int func_index = kAnonymousFuncIndex;
@@ -95,8 +97,12 @@ struct WasmCompilationResult {
 
 class V8_EXPORT_PRIVATE WasmCompilationUnit final {
  public:
-  WasmCompilationUnit(int index, ExecutionTier tier, ForDebugging for_debugging)
-      : func_index_(index), tier_(tier), for_debugging_(for_debugging) {
+  WasmCompilationUnit(NativeModule* native_module, int index,
+                      ExecutionTier tier, ForDebugging for_debugging)
+      : native_module_(native_module),
+        func_index_(index),
+        tier_(tier),
+        for_debugging_(for_debugging) {
     DCHECK_IMPLIES(for_debugging != ForDebugging::kNotForDebugging,
                    tier_ == ExecutionTier::kLiftoff);
   }
@@ -114,6 +120,7 @@ class V8_EXPORT_PRIVATE WasmCompilationUnit final {
                                   const WasmFunction*, ExecutionTier);
 
  private:
+  NativeModule* native_module_;
   int func_index_;
   ExecutionTier tier_;
   ForDebugging for_debugging_;

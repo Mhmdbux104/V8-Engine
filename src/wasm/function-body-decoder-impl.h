@@ -1325,6 +1325,7 @@ struct ControlBase : public PcForErrors<ValidationTag::validate> {
   F(If, const Value& cond, Control* if_block)                                  \
   F(FallThruTo, Control* c)                                                    \
   F(PopControl, Control* block)                                                \
+  F(EndBasicBlock)                                                             \
   /* Instructions: */                                                          \
   F(RefAsNonNull, const Value& arg, Value* result)                             \
   F(Drop)                                                                      \
@@ -3111,7 +3112,6 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         }
         this->pc_ += len;
       }
-
     } else {
       // Decode the function body.
       while (this->pc_ < this->end_) {
@@ -4617,6 +4617,10 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 
   void EndControl() {
     DCHECK(!control_.empty());
+
+    // For code coverage.
+    CALL_INTERFACE_IF_OK_AND_REACHABLE(EndBasicBlock);
+
     Control* current = &control_.back();
     stack_.shrink_to(current->stack_depth);
     current->reachability = kUnreachable;
@@ -4797,6 +4801,9 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     if (!parent_reached) SetSucceedingCodeDynamicallyUnreachable();
     current_code_reachable_and_ok_ =
         VALIDATE(this->ok()) && control_.back().reachable();
+
+    // For code coverage.
+    CALL_INTERFACE_IF_OK_AND_REACHABLE(EndBasicBlock);
   }
 
   int DecodeLoadMem(LoadType type, int prefix_len = 1) {
