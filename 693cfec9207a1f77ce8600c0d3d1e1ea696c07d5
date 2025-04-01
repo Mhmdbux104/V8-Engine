@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c6ebdc_1c110d04",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-01T06:35:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "60a52b4e_035cbad3",
+      "range": {
+        "startLine": 677,
+        "startChar": 31,
+        "endLine": 677,
+        "endChar": 34
+      },
+      "revId": "693cfec9207a1f77ce8600c0d3d1e1ea696c07d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41f7e4da_87d33dd3",
