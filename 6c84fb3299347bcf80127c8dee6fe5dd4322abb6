@@ -22,6 +22,30 @@
       },
       "revId": "6c84fb3299347bcf80127c8dee6fe5dd4322abb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa6557f_94031908",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-01T14:34:45Z",
+      "side": 1,
+      "message": "Yes, we can relax the check and allow ISX and respective non-ISX code objects to be swapped.",
+      "parentUuid": "0a1c2afa_bee2eead",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 44
+      },
+      "revId": "6c84fb3299347bcf80127c8dee6fe5dd4322abb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

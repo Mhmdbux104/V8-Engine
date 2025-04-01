@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84c250b0_87d99da8",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-01T14:34:45Z",
+      "side": 1,
+      "message": "We are at C++20, so I think this should just work: `return s.ends_with(\"_ISX\");`.",
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "833faa06_2cb4c21f",
         "filename": "src/heap/heap.cc",
         "patchSetId": 58
@@ -49,6 +66,47 @@
       "writtenOn": "2025-03-21T10:22:25Z",
       "side": 1,
       "message": "I moved the builtin swap here, it happens with initialization of builtin table, so I guess it\u0027s OK for use to aviod wrong reference of the builtin code object\u0027s pointer.\n\nThe reason why I didn\u0027t place it on `PostprocessCode` is that in this function, we could just got the current builtin code object, but it\u0027s hard to get the another `ISX/General` variant, so I did the swap here, WDYT, is that make sense?",
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e8438a_713df2c2",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-01T14:34:45Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right place for doing this kind of processing because it\u0027s called on every GC.\n\n--------\n\nI still think the `PostProcessCode` is the right place for builtins swapping but indeed it gets a bit more complicated that it looked initially. Let me get a second opinion on this approach and get back to you.\n\n--------\n\nJust to summarize my initial idea (please correct me if I\u0027m missing some obstacles):\n\n1) let the snapshot always be in default unswapped state - the state we have after builtins creation,\n\n2) RO deserializer will swap `Code`\u0027s fields for General\u003c-\u003eISX if necessary. We can do that once when we process the second object of the Generic-ISX pair or we can collect the Code objects pairs that require swapping and then process them.\n\n3) RO serializer will unswap if necessary (again, to ensure that the snapshot contains builtins Code objects in the default state),\n\n4) As a result on machines with ISX we\u0027ll have the non-ISX Code objects referring to ISX versions (they\u0027ll have updated builtin id, code size and other values) and in this mode the `builtins()-\u003ecode(kSomeBuiltin)-\u003ebuiltin_id()` will be equal to `kSomeBuiltin_ISX` but that\u0027s ok.",
+      "parentUuid": "833faa06_2cb4c21f",
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2646dc0f_716203f8",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-01T14:34:45Z",
+      "side": 1,
+      "message": "Typo: `builtin`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 26
+      },
       "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
