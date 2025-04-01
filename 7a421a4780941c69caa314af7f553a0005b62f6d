@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a36deb3e_4a48a0a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-01T08:23:23Z",
+      "side": 1,
+      "message": "PTAL.\n\nNo regression test because this is slow to repro in d8 (need to fill up 8GB with ArrayBuffers that are each strictly less than 64KB large).\n\nArguably it would be nice if `NewJSArrayBufferAndBackingStore` took care of throwing an exception, but it has callers where that wouldn\u0027t be convenient.",
+      "revId": "7a421a4780941c69caa314af7f553a0005b62f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
