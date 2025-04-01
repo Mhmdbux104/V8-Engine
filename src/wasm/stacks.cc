@@ -130,6 +130,20 @@ Address StackMemory::Shrink() {
   return old_fp;
 }
 
+void StackMemory::ShrinkTo(Address stack_address) {
+  if (!owned_ || !active_segment_) {
+    return;
+  }
+  while (active_segment_) {
+    if (stack_address <= active_segment_->base() &&
+        stack_address >= reinterpret_cast<Address>(active_segment_->limit_)) {
+      return;
+    }
+    Shrink();
+  }
+  UNREACHABLE();
+}
+
 void StackMemory::Reset() {
   active_segment_ = first_segment_;
   size_ = active_segment_->size_;
