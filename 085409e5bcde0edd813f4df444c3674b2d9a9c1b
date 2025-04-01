@@ -79,6 +79,30 @@
       },
       "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940ba821_e7c5ab84",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-01T10:31:13Z",
+      "side": 1,
+      "message": "Is it feasible to not have a default value at all? Defaults make it easy to forget to pass a required parameter.\nIf we can\u0027t require the parameter to be explicit, how should callers decide whether they need to pass a value or not? Can you add a comment explaining the criteria?",
+      "parentUuid": "4c903dd1_8dc09cb7",
+      "range": {
+        "startLine": 74,
+        "startChar": 40,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "085409e5bcde0edd813f4df444c3674b2d9a9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
