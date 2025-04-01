@@ -234,18 +234,10 @@ inline void CopyImpl(T* dst_ptr, const T* src_ptr, size_t count) {
   DCHECK(((src <= dst) && ((src + count * kTWordSize) <= dst)) ||
          ((dst <= src) && ((dst + count * kTWordSize) <= src)));
 #endif
-  if (count == 0) return;
-
-  // Use block copying MemCopy if the segment we're copying is
-  // enough to justify the extra call/setup overhead.
-  if (count < kBlockCopyLimit) {
-    do {
-      count--;
-      *dst_ptr++ = *src_ptr++;
-    } while (count > 0);
-  } else {
-    MemCopy(dst_ptr, src_ptr, count * kTWordSize);
+  if (count == 0) {
+    return;
   }
+  MemCopy(dst_ptr, src_ptr, count * kTWordSize);
 }
 
 // Copies kSystemPointerSize-sized words from |src| to |dst|. The data spans
