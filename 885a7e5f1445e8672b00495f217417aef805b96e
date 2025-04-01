@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d31d06_67ce0400",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-01T19:24:08Z",
+      "side": 1,
+      "message": "Can you update this as well?",
+      "range": {
+        "startLine": 378,
+        "startChar": 2,
+        "endLine": 383,
+        "endChar": 3
+      },
+      "revId": "885a7e5f1445e8672b00495f217417aef805b96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

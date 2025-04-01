@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1ece8d_5dedc018",
+        "filename": "test/cctest/test-api-interceptors.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6031,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-01T19:24:08Z",
+      "side": 0,
+      "message": "Ditto?",
+      "range": {
+        "startLine": 6031,
+        "startChar": 16,
+        "endLine": 6031,
+        "endChar": 40
+      },
+      "revId": "489f22e1c7d3e70bd4ee42655cdd055cc59bfe88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3e9c41_edd73b4f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12090,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-01T19:24:08Z",
+      "side": 0,
+      "message": "This should not be part of this CL?",
+      "range": {
+        "startLine": 12090,
+        "startChar": 5,
+        "endLine": 12090,
+        "endChar": 36
+      },
+      "revId": "489f22e1c7d3e70bd4ee42655cdd055cc59bfe88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
