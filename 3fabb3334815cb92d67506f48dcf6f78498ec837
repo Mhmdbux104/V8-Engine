@@ -33,6 +33,137 @@
       "message": "node-ci bot failure is because the version of simdutf is not the same as the version in copybara, I am going to fix it now.",
       "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4523b91c_48cfb0e5",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-01T18:38:51Z",
+      "side": 1,
+      "message": "Is `Maybe` needed? This function always returns a `simdutf::result`.",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 5
+      },
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "123b752a_4c4995c3",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-01T18:38:51Z",
+      "side": 1,
+      "message": "Please put outparams last.",
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b859d39_148298a5",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-01T18:38:51Z",
+      "side": 1,
+      "message": "This method isn\u0027t safe when `typed_array` is backed by a `SharedArrayBuffer`. It\u0027s fine to do it in a followup. Please add a TODO with an `UNIMPLEMENTED` for that case.",
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb40465_8fe8f530",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-01T18:38:51Z",
+      "side": 1,
+      "message": "So the reason we had to allocate a temporary buffer then do a copy for `fromBase64` was because the true output length wasn\u0027t known until after decoding, and we needed to allocate a new `ArrayBuffer` of the exact right length.\n\nBut in the case for `setFromBase64`, we don\u0027t need a temporary buffer. We also don\u0027t need to calculate `output_length` (but we do need it as an outparam). Seems fine to pass the destination TypedArray\u0027s length as the output length to `base64_to_binary_safe` to make sure it doesn\u0027t write out-of-bounds.",
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e608d94_6779887a",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-01T18:38:51Z",
+      "side": 1,
+      "message": "Is this options bag handling exactly the same as `fromBase64`? If so, probably worth it to refactor them.",
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbab4c77_8334be0b",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-01T18:38:51Z",
+      "side": 1,
+      "message": "Wait, don\u0027t we? The documentation for simdutf says\n\n```\n * @return a result pair struct (of type simdutf::result containing the two\n * fields error and count) with an error code and position of the\n * INVALID_BASE64_CHARACTER error (in the input in units) if any, or the number\n * of units processed if successful.\n```\n\nSounds like `result.count` always has the amount of input that was read.",
+      "range": {
+        "startLine": 751,
+        "startChar": 73,
+        "endLine": 752,
+        "endChar": 33
+      },
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d26396_e3f68467",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-01T18:38:51Z",
+      "side": 1,
+      "message": "We can do better here by caching the map corresponding to object literals with the shape `{read, written}`, like we do for iterator result objects.\n\n1. Create and cache a map like for iterator result objects: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/bootstrapper.cc;l\u003d4820-4823;drc\u003d9823ffa568cbb16d70ed19c424382b8373947a5f\n\n2. Use it like so: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-objects.h;l\u003d1171;drc\u003df228ae7c24a16a1f5966bbba7bc292db1bece381\n\nand\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/factory.cc;l\u003d3553-3564;drc\u003d3c6460c337750475ee691a80d3e2542bbddc6a64",
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
