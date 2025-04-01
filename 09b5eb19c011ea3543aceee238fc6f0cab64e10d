@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95e0ae1_e6b87c91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-01T06:34:41Z",
+      "side": 1,
+      "message": "heap lgtm, only skimmed the rest",
+      "revId": "09b5eb19c011ea3543aceee238fc6f0cab64e10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9d02ab2_eb04b158",
@@ -31,6 +48,29 @@
       "writtenOn": "2025-03-31T21:42:55Z",
       "side": 1,
       "message": "Added this for symmetry.",
+      "revId": "09b5eb19c011ea3543aceee238fc6f0cab64e10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df371f3c_b280a19f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-01T06:34:41Z",
+      "side": 1,
+      "message": "nit: Maybe `init_callback_fields()` is better here and the bundling should happen via macro on the II side?",
+      "range": {
+        "startLine": 1539,
+        "startChar": 8,
+        "endLine": 1539,
+        "endChar": 25
+      },
       "revId": "09b5eb19c011ea3543aceee238fc6f0cab64e10d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
