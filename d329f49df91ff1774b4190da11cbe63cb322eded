@@ -105,6 +105,24 @@
       "message": "Hi. I\u0027m maintaining https://github.com/tommie/v8go. I\u0027m seeing build failures in `string-hasher.cc` on Linux ARM64 (but not Android or Darwin on ARM64)\n\n```\n2025-03-31T03:49:55.1088518Z ../../v8/src/strings/string-hasher.cc:32:55: note: use ‘-flax-vector-conversions’ to permit conversions between vectors with differing element types or numbers of subparts\n2025-03-31T03:49:55.1089876Z    32 |     return vget_lane_u64(vreinterpret_u64_u8(vmovn_u16(x)), 0);\n2025-03-31T03:49:55.1090405Z       |                                              ~~~~~~~~~^~~\n2025-03-31T03:49:55.1091394Z ../../v8/src/strings/string-hasher.cc:32:56: error: cannot convert ‘int16x8_t’ to ‘uint16x8_t’\n2025-03-31T03:49:55.1099422Z ../../v8/src/strings/string-hasher.cc:53:37: error: cannot convert ‘int8x8_t’ to ‘uint64x1_t’\n2025-03-31T03:49:55.1104548Z ../../v8/src/strings/string-hasher.cc:54:56: error: cannot convert ‘int16x8_t’ to ‘uint16x8_t’\n```\n\nhttps://github.com/tommie/v8go/actions/runs/14162311946/job/39669701794\n\nSince these functions return unsigned integers, should the variables be declared signed?\n\nThis patch makes it pass the build (though no tests run): https://github.com/tommie/v8go/blob/9faf082bd572d4d1f954dd206f85870059d83543/patches/20250331-stringhasher-arm64.patch\n\n(I can\u0027t find any match for `-flax-vector-conversions` in the source.)",
       "revId": "d329f49df91ff1774b4190da11cbe63cb322eded",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3777b23e_054e9e6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-01T13:00:37Z",
+      "side": 1,
+      "message": "We\u0027re not strict in V8 at the moment with signed vs unsigned, so that seems entirely plausible. I see you\u0027re compiling with gcc? We\u0027re using clang (and only support gcc as best effort), so the set of warnings available/enabled can be different.",
+      "parentUuid": "db3154d5_9625ceb0",
+      "revId": "d329f49df91ff1774b4190da11cbe63cb322eded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
