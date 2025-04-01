@@ -16,6 +16,29 @@
       "message": "Oh feels good haha. Is it a new feature?",
       "revId": "fdf7808971ad7d71a626682d0e24ffe0508fa650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0176b82_e515474d",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1960,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-01T22:02:27Z",
+      "side": 1,
+      "message": "The `Flatten` call can allocate, and needs to be outside of the `DisallowGarbageCollection`.",
+      "range": {
+        "startLine": 1960,
+        "startChar": 16,
+        "endLine": 1960,
+        "endChar": 23
+      },
+      "revId": "fdf7808971ad7d71a626682d0e24ffe0508fa650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
