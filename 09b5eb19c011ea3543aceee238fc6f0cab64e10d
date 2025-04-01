@@ -73,6 +73,30 @@
       },
       "revId": "09b5eb19c011ea3543aceee238fc6f0cab64e10d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5190993d_7cee02e5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-01T10:44:18Z",
+      "side": 1,
+      "message": "Good point! I used the macro.",
+      "parentUuid": "df371f3c_b280a19f",
+      "range": {
+        "startLine": 1539,
+        "startChar": 8,
+        "endLine": 1539,
+        "endChar": 25
+      },
+      "revId": "09b5eb19c011ea3543aceee238fc6f0cab64e10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
