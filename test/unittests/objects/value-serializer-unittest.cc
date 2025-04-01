@@ -299,6 +299,21 @@ class ValueSerializerTest : public TestWithIsolate {
     return Uint8Array::New(ab, 0, sizeof(data));
   }
 
+  Local<Object> NewDummyFunction() {
+    EscapableHandleScope scope(isolate());
+    Local<FunctionTemplate> tpl = FunctionTemplate::New(
+        isolate(), [](const FunctionCallbackInfo<Value>& args) {
+          auto isolate_ = v8::Isolate::GetCurrent();
+          args.GetReturnValue().Set(v8::Uint32::New(isolate_, 42));
+        });
+
+    Local<Function> fn =
+        tpl->GetFunction(isolate()->GetCurrentContext()).ToLocalChecked();
+    fn->SetName(
+        String::NewFromUtf8(isolate(), "dummyFunction").ToLocalChecked());
+    return scope.Escape(fn);
+  }
+
  private:
   Global<Context> serialization_context_;
   Global<Context> deserialization_context_;
@@ -3169,6 +3184,34 @@ TEST_F(ValueSerializerTestWithHostArrayBufferView, RoundTripUint8ArrayInput) {
   ExpectScriptTrue("result.a instanceof Uint8Array");
   ExpectScriptTrue("result.a.toString() === '4,5,6'");
   ExpectScriptTrue("result.a === result.b");
+}
+
+class ValueSerializerTestWithHostFunctions
+    : public ValueSerializerTestWithHostObject {
+ protected:
+  void BeforeEncode(ValueSerializer* serializer) override {
+    ValueSerializerTestWithHostObject::BeforeEncode(serializer);
+    serializer_->SetTreatFunctionsAsHostObjects(true);
+  }
+};
+
+TEST_F(ValueSerializerTestWithHostFunctions, RoundTripFunctionInput) {
+  i::DisableHandleChecksForMockingScope mocking_scope;
+
+  EXPECT_CALL(serializer_delegate_, WriteHostObject(isolate(), _))
+      .WillOnce(Invoke([this](Isolate*, Local<Object> object) {
+        EXPECT_TRUE(object->IsFunction());
+        WriteExampleHostObjectTag();
+        return Just(true);
+      }));
+  EXPECT_CALL(deserializer_delegate_, ReadHostObject(isolate()))
+      .WillOnce(Invoke([this](Isolate*) {
+        EXPECT_TRUE(ReadExampleHostObjectTag());
+        return NewDummyFunction();
+      }));
+  RoundTripTest("({ fn: function() { return 42; }})");
+  ExpectScriptTrue("result.fn != null && typeof result.fn === 'function'");
+  ExpectScriptTrue("result.fn() === 42");
 }
 
 #if V8_ENABLE_WEBASSEMBLY

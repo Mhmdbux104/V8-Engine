@@ -191,6 +191,15 @@ class V8_EXPORT ValueSerializer {
   void SetTreatArrayBufferViewsAsHostObjects(bool mode);
 
   /**
+   * Indicate whether to treat Function objects as host objects,
+   * i.e. pass them to Delegate::WriteHostObject. This should not be
+   * called when no Delegate was passed.
+   *
+   * The default is not to treat Function objects as host objects.
+   */
+  void SetTreatFunctionsAsHostObjects(bool mode);
+
+  /**
    * Write raw data in various common formats to the buffer.
    * Note that integer types are written in base-128 varint format, not with a
    * binary copy. For use during an override of Delegate::WriteHostObject.
