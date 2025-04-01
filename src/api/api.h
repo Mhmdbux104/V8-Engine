@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "include/v8-container.h"
+#include "include/v8-cpp-heap-external.h"
 #include "include/v8-external.h"
 #include "include/v8-function-callback.h"
 #include "include/v8-proxy.h"
@@ -126,6 +127,7 @@ class RegisteredExtension {
   V(Uint32ToLocal, Object, Uint32)                                      \
   V(ToLocal, BigInt, BigInt)                                            \
   V(ExternalToLocal, JSObject, External)                                \
+  V(CppHeapExternalToLocal, HeapObject, CppHeapExternal)                \
   V(CallableToLocal, JSReceiver, Function)                              \
   V(ToLocalPrimitive, Object, Primitive)                                \
   V(FixedArrayToLocal, FixedArray, FixedArray)                          \
@@ -146,6 +148,7 @@ class RegisteredExtension {
   V(IntegerToLocal)           \
   V(Uint32ToLocal)            \
   V(ExternalToLocal)          \
+  V(CppHeapExternalToLocal)   \
   V(CallableToLocal)          \
   V(ToLocalPrimitive)         \
   V(FixedArrayToLocal)        \
@@ -206,6 +209,7 @@ class RegisteredExtension {
   V(ScriptOrModule, ScriptOrModule)                            \
   V(FixedArray, FixedArray)                                    \
   V(ModuleRequest, ModuleRequest)                              \
+  V(CppHeapExternal, CppHeapExternalObject)                    \
   IF_WASM(V, WasmMemoryMapDescriptor, WasmMemoryMapDescriptor) \
   IF_WASM(V, WasmMemoryObject, WasmMemoryObject)
 

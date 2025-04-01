@@ -36,6 +36,8 @@ class Map;
   V(FreeSpaceOrFiller)                   \
   V(GcSafeCode)                          \
   V(InternalizedString)                  \
+  V(JSApiWrapperObject)                  \
+  V(HeapObjectWithCppHeapPointer)        \
   V(MaybeReadOnlyJSObject)               \
   V(PropertyDictionary)
 

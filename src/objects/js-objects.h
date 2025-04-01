@@ -1082,10 +1082,14 @@ class JSSpecialObject
   TQ_OBJECT_CONSTRUCTORS(JSSpecialObject)
 };
 
-// Helper union that doesn't actually exist as type. Use by value.
-class JSApiWrapper {
+// Helper union that doesn't actually exist as type. Used to get and set the Cpp
+// heap pointer for objects that are associated with one. Use by value.
+class CppHeapObjectWrapper {
  public:
-  V8_INLINE explicit JSApiWrapper(Tagged<JSObject> object);
+  V8_INLINE static CppHeapObjectWrapper From(Tagged<HeapObject> object);
+
+  V8_INLINE explicit CppHeapObjectWrapper(Tagged<HeapObject> object,
+                                          int offset);
 
   template <CppHeapPointerTag tag>
   V8_INLINE void SetCppHeapWrappable(IsolateForPointerCompression isolate,
@@ -1099,12 +1103,20 @@ class JSApiWrapper {
                                       CppHeapPointerTagRange tag_range) const;
 
  private:
+  Tagged<HeapObject> object_;
+  int offset_;
+};
+
+// A `CppHeapObjectWrapper` that only allows JS API objects.
+class JSApiWrapper : public CppHeapObjectWrapper {
+ public:
+  V8_INLINE explicit JSApiWrapper(Tagged<JSObject> object);
+
+ private:
   static_assert(JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset ==
                 JSSpecialObject::kCppHeapWrappableOffset);
   static constexpr int kCppHeapWrappableOffset =
       JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset;
-
-  Tagged<JSObject> object_;
 };
 
 // JSAccessorPropertyDescriptor is just a JSObject with a specific initial

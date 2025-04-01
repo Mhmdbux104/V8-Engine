@@ -349,7 +349,7 @@ void WriteBarrier::MarkingFromTracedHandle(Tagged<Object> value) {
 }
 
 // static
-void WriteBarrier::ForCppHeapPointer(Tagged<JSObject> host,
+void WriteBarrier::ForCppHeapPointer(Tagged<HeapObject> host,
                                      CppHeapPointerSlot slot, void* value) {
   // Note: this is currently a combined barrier for marking both the
   // CppHeapPointerTable entry and the referenced object.
@@ -376,7 +376,7 @@ void WriteBarrier::ForCppHeapPointer(Tagged<JSObject> host,
 }
 
 // static
-void WriteBarrier::GenerationalBarrierForCppHeapPointer(Tagged<JSObject> host,
+void WriteBarrier::GenerationalBarrierForCppHeapPointer(Tagged<HeapObject> host,
                                                         void* value) {
   if (!value) {
     return;
