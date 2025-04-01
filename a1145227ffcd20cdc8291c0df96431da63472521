@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db26728c_bf251cf5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 8878,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2025-04-01T17:57:08Z",
+      "side": 1,
+      "message": "For Node.js, it would be very useful to have these lines (from `i::Handle\u003ci::HeapObject\u003e previous_snapshot \u003d ...` to `... .store(*new_snapshot);`) exposed as their own individual function as part of V8\u0027s public API, because it would make it possible for them to rewrite their `AsyncLocalStorage` API on top of the V8-provided `AsyncContext` API (Node.js has an `.enterWith` method that allows setting the current snapshot without then restoring it on exit).\n\nDo you think it would be possible to expose it?",
+      "revId": "a1145227ffcd20cdc8291c0df96431da63472521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
