@@ -47,7 +47,7 @@ class StringTable::OffHeapStringHashSet
                          Tagged<Object> obj) {
     auto string = Cast<String>(obj);
     if (string->hash() != key->hash()) return false;
-    if (string->length() != key->length()) return false;
+    if (string->UncheckedLength() != key->length()) return false;
     return key->IsMatch(isolate, string);
   }
 
@@ -181,7 +181,7 @@ int StringTable::NumberOfElements() const {
 class InternalizedStringKey final : public StringTableKey {
  public:
   explicit InternalizedStringKey(DirectHandle<String> string, uint32_t hash)
-      : StringTableKey(hash, string->length()), string_(string) {
+      : StringTableKey(hash, string->UncheckedLength()), string_(string) {
     // When sharing the string table, it's possible that another thread already
     // internalized the key, in which case StringTable::LookupKey will perform a
     // redundant lookup and return the already internalized copy.
@@ -556,11 +556,12 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(
 
   DisallowGarbageCollection no_gc;
 
-  uint32_t length = string->length();
+  uint32_t length = string->UncheckedLength();
   // The source hash is usable if it is not from a sliced string.
   // For sliced strings we need to recalculate the hash from the given offset
   // with the correct length.
-  const bool is_source_hash_usable = start == 0 && length == source->length();
+  const bool is_source_hash_usable =
+      start == 0 && length == source->UncheckedLength();
 
   // First check if the string constains a forwarding index.
   uint32_t raw_hash_field = source->raw_hash_field(kAcquireLoad);
