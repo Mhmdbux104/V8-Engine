@@ -16,6 +16,46 @@
       "message": "PTAL on the updated version.\nInstead of asking for a specific segment\u0027s limit it shrinks a stack first and then\njslimit returns correct value.",
       "revId": "85cc93e8385571ec77f4d7e45a7eb5a9a2ba824f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad54331a_bfc07b53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-01T17:14:29Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "85cc93e8385571ec77f4d7e45a7eb5a9a2ba824f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c144120f_97164974",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-01T17:14:29Z",
+      "side": 1,
+      "message": "I think that these two conditions are redundant.\nAnd we don\u0027t expect this to be called on the central stack so this can just be a `DCHECK_NOT_NULL(active_segment_)`.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "85cc93e8385571ec77f4d7e45a7eb5a9a2ba824f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
