@@ -2301,8 +2301,8 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
         handler_sp != kNullAddress ? handler_sp : handler_fp;
     if (!IsOnCentralStack(stack_address)) {
       thread_local_top()->is_on_central_stack_flag_ = false;
-      uintptr_t limit =
-          reinterpret_cast<uintptr_t>(iter.wasm_stack()->jslimit());
+      uintptr_t limit = reinterpret_cast<uintptr_t>(
+          iter.wasm_stack()->jslimit(stack_address));
       stack_guard()->SetStackLimitForStackSwitching(limit);
       thread_local_top()->secondary_stack_limit_ = 0;
       thread_local_top()->secondary_stack_sp_ = 0;

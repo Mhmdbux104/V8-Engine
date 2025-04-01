@@ -71,7 +71,10 @@ class StackMemory {
   static StackMemory* GetCentralStackView(Isolate* isolate);
 
   ~StackMemory();
-  void* jslimit() const;
+  // If stack_address is passed returns jslimit for a stack segment
+  // which contains that address.
+  // Otherwise it returns the active stack jslimit.
+  void* jslimit(Address stack_address = kNullAddress) const;
   Address base() const {
     Address memory_limit = active_segment_
                                ? active_segment_->base()
