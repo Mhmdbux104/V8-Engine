@@ -39,6 +39,30 @@
       },
       "revId": "60ec5c34d569134447b62196db47d87bf184960c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "099065cf_2bb2ee26",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-04-01T16:14:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b60b247c_3c01e62e",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 67
+      },
+      "revId": "60ec5c34d569134447b62196db47d87bf184960c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

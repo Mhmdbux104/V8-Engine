@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bad8ab4_9fc5caf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-04-01T16:14:14Z",
+      "side": 1,
+      "message": "PTAL on the updated version.\nInstead of asking for a specific segment\u0027s limit it shrinks a stack first and then\njslimit returns correct value.",
+      "revId": "85cc93e8385571ec77f4d7e45a7eb5a9a2ba824f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
