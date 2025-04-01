@@ -7,6 +7,7 @@
 
 #include "include/v8-promise.h"
 #include "src/handles/handles.h"
+#include "src/objects/dependent-code.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/ordered-hash-table.h"
@@ -18,7 +19,9 @@
 namespace v8 {
 namespace internal {
 
-class ContextSidePropertyCell;
+namespace maglev {
+class MaglevGraphBuilder;
+}
 class JSGlobalObject;
 class JSGlobalProxy;
 class MicrotaskQueue;
@@ -420,6 +423,52 @@ enum ContextLookupFlags {
 
 #include "torque-generated/src/objects/contexts-tq.inc"
 
+V8_OBJECT class ExtendedContextSlot : public HeapObjectLayout {
+ public:
+  enum State : int32_t {
+    kConst = 0,
+    kSmi = 1,
+    kInt32 = 2,
+    kFloat64 = 3,
+  };
+  DECL_VERIFIER(ExtendedContextSlot)
+  DECL_PRINTER(ExtendedContextSlot)
+
+  State state() const { return state_; }
+
+  inline Tagged<DependentCode> dependent_code() const;
+  inline void set_dependent_code(Tagged<DependentCode> value,
+                                 WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  inline Tagged<Object> tagged_value() const;
+  inline double float64_value() const;
+  inline int32_t int32_value() const;
+
+  inline void set_smi(Tagged<Smi> value);
+  inline void set_int32(int32_t value);
+  inline void set_float64(double value);
+
+ private:
+  friend class CodeStubAssembler;
+  friend struct ObjectTraits<ExtendedContextSlot>;
+  friend class TorqueGeneratedExtendedContextSlotAsserts;
+  friend class maglev::MaglevGraphBuilder;
+  friend class compiler::AccessBuilder;
+
+  TaggedMember<Object> tagged_value_;
+  TaggedMember<DependentCode> dependent_code_;
+  State state_;
+  UnalignedDoubleMember value_;
+} V8_OBJECT_END;
+
+template <>
+struct ObjectTraits<ExtendedContextSlot> {
+  using BodyDescriptor =
+      FixedBodyDescriptor<offsetof(ExtendedContextSlot, tagged_value_),
+                          offsetof(ExtendedContextSlot, dependent_code_),
+                          sizeof(ExtendedContextSlot)>;
+};
+
 // JSFunctions are pairs (context, function code), sometimes also called
 // closures. A Context object is used to represent function contexts and
 // dynamically pushed 'with' contexts (or 'scopes' in ECMA-262 speak).
@@ -680,11 +729,7 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
 
   inline Tagged<Map> GetInitialJSArrayMap(ElementsKind kind) const;
 
-  static Tagged<ContextSidePropertyCell> GetOrCreateContextSidePropertyCell(
-      DirectHandle<Context> context, size_t index,
-      ContextSidePropertyCell::Property property, Isolate* isolate);
-
-  std::optional<ContextSidePropertyCell::Property> GetScriptContextSideProperty(
+  std::optional<ExtendedContextSlot::State> GetExtendedSlotState(
       size_t index) const;
 
   static DirectHandle<Object> LoadScriptContextElement(

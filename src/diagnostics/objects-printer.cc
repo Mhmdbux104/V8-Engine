@@ -23,6 +23,7 @@
 #include "src/interpreter/bytecodes.h"
 #include "src/objects/all-objects-inl.h"
 #include "src/objects/code-kind.h"
+#include "src/objects/contexts.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-function-inl.h"
 #include "src/objects/js-objects.h"
@@ -1263,6 +1264,25 @@ void NativeContext::NativeContextPrint(std::ostream& os) {
   os << " - microtask_queue: " << microtask_queue() << "\n";
 }
 
+void ExtendedContextSlot::ExtendedContextSlotPrint(std::ostream& os) {
+  PrintHeader(os, "ExtendedContextSlot");
+  os << "\n - state: " << state()
+     << "\n - dependent_code: " << Brief(dependent_code());
+  switch (state()) {
+    case kConst:
+    case kSmi:
+      os << "\n - tagged_value: " << Brief(tagged_value());
+      break;
+    case kInt32:
+      os << "\n - int32_value: " << int32_value();
+      break;
+    case kFloat64:
+      os << "\n - float64_value: " << float64_value();
+      break;
+  }
+  os << "\n";
+}
+
 namespace {
 using DataPrinter = std::function<void(InternalIndex)>;
 
@@ -2420,13 +2440,6 @@ void PropertyCell::PropertyCellPrint(std::ostream& os) {
   details.PrintAsSlowTo(os, true);
   os << "\n - cell_type: " << details.cell_type();
   os << "\n - dependent code: " << dependent_code();
-  os << "\n";
-}
-
-void ContextSidePropertyCell::ContextSidePropertyCellPrint(std::ostream& os) {
-  PrintHeader(os, "ContextSidePropertyCell");
-  os << "\n - dependent code: " << dependent_code();
-  os << "\n - cell_type: " << context_side_property_raw(kAcquireLoad);
   os << "\n";
 }
 
@@ -3708,10 +3721,6 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {
       ShortPrint(cell->value(kAcquireLoad), &accumulator);
       os << accumulator.ToCString().get();
       os << '>';
-      break;
-    }
-    case CONTEXT_SIDE_PROPERTY_CELL_TYPE: {
-      os << "<ContextSidePropertyCell>";
       break;
     }
     case ACCESSOR_INFO_TYPE: {

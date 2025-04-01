@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "src/base/logging.h"
 #include "src/compiler/feedback-source.h"
 #include "src/compiler/globals.h"
 #include "src/compiler/turboshaft/assembler.h"
@@ -131,40 +132,42 @@ class MaglevEarlyLoweringReducer : public Next {
   }
 
   V<Object> LoadScriptContextPropertyFromSideData(V<Object> side_data) {
-    ScopedVar<Object> property(this, side_data);
-    IF_NOT (__ IsSmi(side_data)) {
-      property = __ LoadTaggedField(
-          side_data, ContextSidePropertyCell::kPropertyDetailsRawOffset);
-    }
-    return property;
+    UNREACHABLE();
+    // ScopedVar<Object> property(this, side_data);
+    // IF_NOT (__ IsSmi(side_data)) {
+    //   property = __ LoadTaggedField(
+    //       side_data, ContextSidePropertyCell::kPropertyDetailsRawOffset);
+    // }
+    // return property;
   }
 
   V<Object> LoadHeapNumberFromScriptContext(V<Context> script_context,
                                             int index,
                                             V<HeapNumber> heap_number) {
-    V<Object> data = __ LoadScriptContextSideData(script_context, index);
-    V<Object> property = __ LoadScriptContextPropertyFromSideData(data);
-    ScopedVar<HeapNumber> result(this, heap_number);
-    Label<> done(this);
-    if (v8_flags.script_context_mutable_heap_int32) {
-      IF (__ TaggedEqual(
-              property,
-              __ SmiConstant(ContextSidePropertyCell::MutableInt32()))) {
-        result = __ AllocateHeapNumberWithValue(
-            __ ChangeInt32ToFloat64(__ LoadHeapInt32Value(heap_number)),
-            isolate_->factory());
-        GOTO(done);
-      }
-    }
-    IF (__ TaggedEqual(
-            property,
-            __ SmiConstant(ContextSidePropertyCell::MutableHeapNumber()))) {
-      result = __ AllocateHeapNumberWithValue(
-          __ LoadHeapNumberValue(heap_number), isolate_->factory());
-    }
-    GOTO(done);
-    BIND(done);
-    return result;
+    UNREACHABLE();
+    // V<Object> data = __ LoadScriptContextSideData(script_context, index);
+    // V<Object> property = __ LoadScriptContextPropertyFromSideData(data);
+    // ScopedVar<HeapNumber> result(this, heap_number);
+    // Label<> done(this);
+    // if (v8_flags.script_context_mutable_heap_int32) {
+    //   IF (__ TaggedEqual(
+    //           property,
+    //           __ SmiConstant(ContextSidePropertyCell::MutableInt32()))) {
+    //     result = __ AllocateHeapNumberWithValue(
+    //         __ ChangeInt32ToFloat64(__ LoadHeapInt32Value(heap_number)),
+    //         isolate_->factory());
+    //     GOTO(done);
+    //   }
+    // }
+    // IF (__ TaggedEqual(
+    //         property,
+    //         __ SmiConstant(ContextSidePropertyCell::MutableHeapNumber()))) {
+    //   result = __ AllocateHeapNumberWithValue(
+    //       __ LoadHeapNumberValue(heap_number), isolate_->factory());
+    // }
+    // GOTO(done);
+    // BIND(done);
+    // return result;
   }
 
   void StoreScriptContextSlowPath(V<Context> script_context,
@@ -173,64 +176,69 @@ class MaglevEarlyLoweringReducer : public Next {
                                   V<FrameState> frame_state,
                                   const FeedbackSource& feedback,
                                   Label<>& done) {
-    // Check if Undefined.
-    __ DeoptimizeIf(
-        __ RootEqual(side_data, RootIndex::kUndefinedValue, isolate_),
-        frame_state, DeoptimizeReason::kWrongValue, feedback);
-    V<Object> property = __ LoadScriptContextPropertyFromSideData(side_data);
-    // Check for const case.
-    __ DeoptimizeIf(
-        __ TaggedEqual(property,
-                       __ SmiConstant(ContextSidePropertyCell::Const())),
-        frame_state, DeoptimizeReason::kWrongValue, feedback);
-    if (v8_flags.script_context_mutable_heap_number) {
-      // Check for smi case.
-      IF (__ TaggedEqual(
-              property, __ SmiConstant(ContextSidePropertyCell::SmiMarker()))) {
-        __ DeoptimizeIfNot(__ IsSmi(new_value), frame_state,
-                           DeoptimizeReason::kWrongValue, feedback);
-      } ELSE {
-        if (v8_flags.script_context_mutable_heap_int32) {
-          // Check for mutable heap int32 case.
-          IF (__ TaggedEqual(
-                  property,
-                  __ SmiConstant(ContextSidePropertyCell::MutableInt32()))) {
-            ScopedVar<Word32> number_value(this);
-            IF (__ IsSmi(new_value)) {
-              number_value = __ UntagSmi(V<Smi>::Cast(new_value));
-            } ELSE {
-              V<i::Map> map = __ LoadMapField(new_value);
-              __ DeoptimizeIfNot(
-                  __ TaggedEqual(map,
-                                 __ HeapConstant(factory_->heap_number_map())),
-                  frame_state, DeoptimizeReason::kWrongValue, feedback);
-              number_value = __ ChangeFloat64ToInt32OrDeopt(
-                  __ LoadHeapNumberValue(V<HeapNumber>::Cast(new_value)),
-                  frame_state, CheckForMinusZeroMode::kCheckForMinusZero,
-                  feedback);
-            }
-            __ StoreField(old_value, AccessBuilder::ForHeapInt32Value(),
-                          number_value);
-            GOTO(done);
-          }
-        }
-        // It must be a mutable heap number case.
-        ScopedVar<Float64> number_value(this);
-        IF (__ IsSmi(new_value)) {
-          number_value =
-              __ ChangeInt32ToFloat64(__ UntagSmi(V<Smi>::Cast(new_value)));
-        } ELSE {
-          V<i::Map> map = __ LoadMapField(new_value);
-          __ DeoptimizeIfNot(
-              __ TaggedEqual(map, __ HeapConstant(factory_->heap_number_map())),
-              frame_state, DeoptimizeReason::kWrongValue, feedback);
-          number_value = __ LoadHeapNumberValue(V<HeapNumber>::Cast(new_value));
-        }
-        __ StoreField(old_value, AccessBuilder::ForHeapNumberValue(),
-                      number_value);
-        GOTO(done);
-      }
-    }
+    UNREACHABLE();
+    // // Check if Undefined.
+    // __ DeoptimizeIf(
+    //     __ RootEqual(side_data, RootIndex::kUndefinedValue, isolate_),
+    //     frame_state, DeoptimizeReason::kWrongValue, feedback);
+    // V<Object> property = __ LoadScriptContextPropertyFromSideData(side_data);
+    // // Check for const case.
+    // __ DeoptimizeIf(
+    //     __ TaggedEqual(property,
+    //                    __ SmiConstant(ContextSidePropertyCell::Const())),
+    //     frame_state, DeoptimizeReason::kWrongValue, feedback);
+    // if (v8_flags.script_context_mutable_heap_number) {
+    //   // Check for smi case.
+    //   IF (__ TaggedEqual(
+    //           property, __
+    //           SmiConstant(ContextSidePropertyCell::SmiMarker()))) {
+    //     __ DeoptimizeIfNot(__ IsSmi(new_value), frame_state,
+    //                        DeoptimizeReason::kWrongValue, feedback);
+    //   } ELSE {
+    //     if (v8_flags.script_context_mutable_heap_int32) {
+    //       // Check for mutable heap int32 case.
+    //       IF (__ TaggedEqual(
+    //               property,
+    //               __ SmiConstant(ContextSidePropertyCell::MutableInt32()))) {
+    //         ScopedVar<Word32> number_value(this);
+    //         IF (__ IsSmi(new_value)) {
+    //           number_value = __ UntagSmi(V<Smi>::Cast(new_value));
+    //         } ELSE {
+    //           V<i::Map> map = __ LoadMapField(new_value);
+    //           __ DeoptimizeIfNot(
+    //               __ TaggedEqual(map,
+    //                              __
+    //                              HeapConstant(factory_->heap_number_map())),
+    //               frame_state, DeoptimizeReason::kWrongValue, feedback);
+    //           number_value = __ ChangeFloat64ToInt32OrDeopt(
+    //               __ LoadHeapNumberValue(V<HeapNumber>::Cast(new_value)),
+    //               frame_state, CheckForMinusZeroMode::kCheckForMinusZero,
+    //               feedback);
+    //         }
+    //         __ StoreField(old_value, AccessBuilder::ForHeapInt32Value(),
+    //                       number_value);
+    //         GOTO(done);
+    //       }
+    //     }
+    //     // It must be a mutable heap number case.
+    //     ScopedVar<Float64> number_value(this);
+    //     IF (__ IsSmi(new_value)) {
+    //       number_value =
+    //           __ ChangeInt32ToFloat64(__ UntagSmi(V<Smi>::Cast(new_value)));
+    //     } ELSE {
+    //       V<i::Map> map = __ LoadMapField(new_value);
+    //       __ DeoptimizeIfNot(
+    //           __ TaggedEqual(map, __
+    //           HeapConstant(factory_->heap_number_map())), frame_state,
+    //           DeoptimizeReason::kWrongValue, feedback);
+    //       number_value = __
+    //       LoadHeapNumberValue(V<HeapNumber>::Cast(new_value));
+    //     }
+    //     __ StoreField(old_value, AccessBuilder::ForHeapNumberValue(),
+    //                   number_value);
+    //     GOTO(done);
+    //   }
+    // }
   }
 
   V<Object> CheckConstructResult(V<Object> construct_result,

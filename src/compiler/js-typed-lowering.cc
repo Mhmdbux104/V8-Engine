@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "src/ast/modules.h"
+#include "src/base/logging.h"
 #include "src/builtins/builtins-inl.h"
 #include "src/builtins/builtins-utils.h"
 #include "src/codegen/code-factory.h"
@@ -1604,132 +1605,138 @@ Reduction JSTypedLowering::ReduceJSLoadContext(Node* node) {
 }
 
 Reduction JSTypedLowering::ReduceJSLoadScriptContext(Node* node) {
-  DCHECK_EQ(IrOpcode::kJSLoadScriptContext, node->opcode());
-  ContextAccess const& access = ContextAccessOf(node->op());
-  Node* effect = NodeProperties::GetEffectInput(node);
-  Node* control = NodeProperties::GetControlInput(node);
-  JSGraphAssembler gasm(broker(), jsgraph(), jsgraph()->zone(),
-                        BranchSemantics::kJS);
-  gasm.InitializeEffectControl(effect, control);
+  UNREACHABLE();
+  // DCHECK_EQ(IrOpcode::kJSLoadScriptContext, node->opcode());
+  // ContextAccess const& access = ContextAccessOf(node->op());
+  // Node* effect = NodeProperties::GetEffectInput(node);
+  // Node* control = NodeProperties::GetControlInput(node);
+  // JSGraphAssembler gasm(broker(), jsgraph(), jsgraph()->zone(),
+  //                       BranchSemantics::kJS);
+  // gasm.InitializeEffectControl(effect, control);
 
-  TNode<Context> context =
-      TNode<Context>::UncheckedCast(NodeProperties::GetContextInput(node));
-  for (size_t i = 0; i < access.depth(); ++i) {
-    context = gasm.LoadField<Context>(
-        AccessBuilder::ForContextSlotKnownPointer(Context::PREVIOUS_INDEX),
-        context);
-  }
+  // TNode<Context> context =
+  //     TNode<Context>::UncheckedCast(NodeProperties::GetContextInput(node));
+  // for (size_t i = 0; i < access.depth(); ++i) {
+  //   context = gasm.LoadField<Context>(
+  //       AccessBuilder::ForContextSlotKnownPointer(Context::PREVIOUS_INDEX),
+  //       context);
+  // }
 
-  TNode<Object> value = gasm.LoadField<Object>(
-      AccessBuilder::ForContextSlot(access.index()), context);
-  TNode<Object> result =
-      gasm.SelectIf<Object>(gasm.ObjectIsSmi(value))
-          .Then([&] { return value; })
-          .Else([&] {
-            TNode<Map> value_map =
-                gasm.LoadMap(TNode<HeapObject>::UncheckedCast(value));
-            return gasm.SelectIf<Object>(gasm.IsHeapNumberMap(value_map))
-                .Then([&] {
-                  size_t side_data_index =
-                      access.index() - Context::MIN_CONTEXT_EXTENDED_SLOTS;
-                  TNode<FixedArray> side_data = gasm.LoadField<FixedArray>(
-                      AccessBuilder::ForContextSlot(
-                          Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX),
-                      context);
-                  TNode<Object> data = gasm.LoadField<Object>(
-                      AccessBuilder::ForFixedArraySlot(side_data_index),
-                      side_data);
-                  TNode<Object> property =
-                      gasm.SelectIf<Object>(gasm.ObjectIsSmi(data))
-                          .Then([&] { return data; })
-                          .Else([&] {
-                            return gasm.LoadField<Object>(
-                                AccessBuilder::ForContextSideProperty(),
-                                TNode<HeapObject>::UncheckedCast(data));
-                          })
-                          .Value();
-                  if (v8_flags.script_context_mutable_heap_int32) {
-                    return gasm
-                        .SelectIf<Object>(gasm.ReferenceEqual(
-                            property,
-                            TNode<Object>::UncheckedCast(gasm.SmiConstant(
-                                ContextSidePropertyCell::kMutableInt32))))
-                        .Then([&] {
-                          Node* number = gasm.LoadField(
-                              AccessBuilder::ForHeapInt32Value(), value);
-                          // Allocate a new HeapNumber.
-                          AllocationBuilder a(jsgraph(), broker(),
-                                              gasm.effect(), gasm.control());
-                          a.Allocate(sizeof(HeapNumber), AllocationType::kYoung,
-                                     Type::OtherInternal());
-                          a.Store(AccessBuilder::ForMap(),
-                                  broker()->heap_number_map());
-                          a.Store(AccessBuilder::ForHeapNumberValue(), number);
-                          Node* new_heap_number = a.Finish();
-                          gasm.UpdateEffectControlWith(new_heap_number);
-                          return TNode<Object>::UncheckedCast(new_heap_number);
-                        })
-                        .Else([&] {
-                          return gasm
-                              .SelectIf<Object>(gasm.ReferenceEqual(
-                                  property,
-                                  TNode<Object>::UncheckedCast(gasm.SmiConstant(
-                                      ContextSidePropertyCell::
-                                          kMutableHeapNumber))))
-                              .Then([&] {
-                                Node* number = gasm.LoadHeapNumberValue(value);
-                                // Allocate a new HeapNumber.
-                                AllocationBuilder a(jsgraph(), broker(),
-                                                    gasm.effect(),
-                                                    gasm.control());
-                                a.Allocate(sizeof(HeapNumber),
-                                           AllocationType::kYoung,
-                                           Type::OtherInternal());
-                                a.Store(AccessBuilder::ForMap(),
-                                        broker()->heap_number_map());
-                                a.Store(AccessBuilder::ForHeapNumberValue(),
-                                        number);
-                                Node* new_heap_number = a.Finish();
-                                gasm.UpdateEffectControlWith(new_heap_number);
-                                return TNode<Object>::UncheckedCast(
-                                    new_heap_number);
-                              })
-                              .Else([&] { return value; })
-                              .Value();
-                        })
-                        .Value();
-                  } else {
-                    return gasm
-                        .SelectIf<Object>(gasm.ReferenceEqual(
-                            property,
-                            TNode<Object>::UncheckedCast(gasm.SmiConstant(
-                                ContextSidePropertyCell::kMutableHeapNumber))))
-                        .Then([&] {
-                          Node* number = gasm.LoadHeapNumberValue(value);
-                          // Allocate a new HeapNumber.
-                          AllocationBuilder a(jsgraph(), broker(),
-                                              gasm.effect(), gasm.control());
-                          a.Allocate(sizeof(HeapNumber), AllocationType::kYoung,
-                                     Type::OtherInternal());
-                          a.Store(AccessBuilder::ForMap(),
-                                  broker()->heap_number_map());
-                          a.Store(AccessBuilder::ForHeapNumberValue(), number);
-                          Node* new_heap_number = a.Finish();
-                          gasm.UpdateEffectControlWith(new_heap_number);
-                          return TNode<Object>::UncheckedCast(new_heap_number);
-                        })
-                        .Else([&] { return value; })
-                        .Value();
-                  }
-                })
-                .Else([&] { return value; })
-                .ExpectFalse()
-                .Value();
-          })
-          .Value();
+  // TNode<Object> value = gasm.LoadField<Object>(
+  //     AccessBuilder::ForContextSlot(access.index()), context);
+  // TNode<Object> result =
+  //     gasm.SelectIf<Object>(gasm.ObjectIsSmi(value))
+  //         .Then([&] { return value; })
+  //         .Else([&] {
+  //           TNode<Map> value_map =
+  //               gasm.LoadMap(TNode<HeapObject>::UncheckedCast(value));
+  //           return gasm.SelectIf<Object>(gasm.IsHeapNumberMap(value_map))
+  //               .Then([&] {
+  //                 size_t side_data_index =
+  //                     access.index() - Context::MIN_CONTEXT_EXTENDED_SLOTS;
+  //                 TNode<FixedArray> side_data = gasm.LoadField<FixedArray>(
+  //                     AccessBuilder::ForContextSlot(
+  //                         Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX),
+  //                     context);
+  //                 TNode<Object> data = gasm.LoadField<Object>(
+  //                     AccessBuilder::ForFixedArraySlot(side_data_index),
+  //                     side_data);
+  //                 TNode<Object> property =
+  //                     gasm.SelectIf<Object>(gasm.ObjectIsSmi(data))
+  //                         .Then([&] { return data; })
+  //                         .Else([&] {
+  //                           return gasm.LoadField<Object>(
+  //                               AccessBuilder::ForContextSideProperty(),
+  //                               TNode<HeapObject>::UncheckedCast(data));
+  //                         })
+  //                         .Value();
+  //                 if (v8_flags.script_context_mutable_heap_int32) {
+  //                   return gasm
+  //                       .SelectIf<Object>(gasm.ReferenceEqual(
+  //                           property,
+  //                           TNode<Object>::UncheckedCast(gasm.SmiConstant(
+  //                               ContextSidePropertyCell::kMutableInt32))))
+  //                       .Then([&] {
+  //                         Node* number = gasm.LoadField(
+  //                             AccessBuilder::ForHeapInt32Value(), value);
+  //                         // Allocate a new HeapNumber.
+  //                         AllocationBuilder a(jsgraph(), broker(),
+  //                                             gasm.effect(), gasm.control());
+  //                         a.Allocate(sizeof(HeapNumber),
+  //                         AllocationType::kYoung,
+  //                                    Type::OtherInternal());
+  //                         a.Store(AccessBuilder::ForMap(),
+  //                                 broker()->heap_number_map());
+  //                         a.Store(AccessBuilder::ForHeapNumberValue(),
+  //                         number); Node* new_heap_number = a.Finish();
+  //                         gasm.UpdateEffectControlWith(new_heap_number);
+  //                         return
+  //                         TNode<Object>::UncheckedCast(new_heap_number);
+  //                       })
+  //                       .Else([&] {
+  //                         return gasm
+  //                             .SelectIf<Object>(gasm.ReferenceEqual(
+  //                                 property,
+  //                                 TNode<Object>::UncheckedCast(gasm.SmiConstant(
+  //                                     ContextSidePropertyCell::
+  //                                         kMutableHeapNumber))))
+  //                             .Then([&] {
+  //                               Node* number =
+  //                               gasm.LoadHeapNumberValue(value);
+  //                               // Allocate a new HeapNumber.
+  //                               AllocationBuilder a(jsgraph(), broker(),
+  //                                                   gasm.effect(),
+  //                                                   gasm.control());
+  //                               a.Allocate(sizeof(HeapNumber),
+  //                                          AllocationType::kYoung,
+  //                                          Type::OtherInternal());
+  //                               a.Store(AccessBuilder::ForMap(),
+  //                                       broker()->heap_number_map());
+  //                               a.Store(AccessBuilder::ForHeapNumberValue(),
+  //                                       number);
+  //                               Node* new_heap_number = a.Finish();
+  //                               gasm.UpdateEffectControlWith(new_heap_number);
+  //                               return TNode<Object>::UncheckedCast(
+  //                                   new_heap_number);
+  //                             })
+  //                             .Else([&] { return value; })
+  //                             .Value();
+  //                       })
+  //                       .Value();
+  //                 } else {
+  //                   return gasm
+  //                       .SelectIf<Object>(gasm.ReferenceEqual(
+  //                           property,
+  //                           TNode<Object>::UncheckedCast(gasm.SmiConstant(
+  //                               ContextSidePropertyCell::kMutableHeapNumber))))
+  //                       .Then([&] {
+  //                         Node* number = gasm.LoadHeapNumberValue(value);
+  //                         // Allocate a new HeapNumber.
+  //                         AllocationBuilder a(jsgraph(), broker(),
+  //                                             gasm.effect(), gasm.control());
+  //                         a.Allocate(sizeof(HeapNumber),
+  //                         AllocationType::kYoung,
+  //                                    Type::OtherInternal());
+  //                         a.Store(AccessBuilder::ForMap(),
+  //                                 broker()->heap_number_map());
+  //                         a.Store(AccessBuilder::ForHeapNumberValue(),
+  //                         number); Node* new_heap_number = a.Finish();
+  //                         gasm.UpdateEffectControlWith(new_heap_number);
+  //                         return
+  //                         TNode<Object>::UncheckedCast(new_heap_number);
+  //                       })
+  //                       .Else([&] { return value; })
+  //                       .Value();
+  //                 }
+  //               })
+  //               .Else([&] { return value; })
+  //               .ExpectFalse()
+  //               .Value();
+  //         })
+  //         .Value();
 
-  ReplaceWithValue(node, result, gasm.effect(), gasm.control());
-  return Changed(node);
+  // ReplaceWithValue(node, result, gasm.effect(), gasm.control());
+  // return Changed(node);
 }
 
 Reduction JSTypedLowering::ReduceJSStoreContext(Node* node) {
@@ -1755,110 +1762,112 @@ Reduction JSTypedLowering::ReduceJSStoreContext(Node* node) {
 }
 
 Reduction JSTypedLowering::ReduceJSStoreScriptContext(Node* node) {
-  DCHECK_EQ(IrOpcode::kJSStoreScriptContext, node->opcode());
-  ContextAccess const& access = ContextAccessOf(node->op());
-  Node* effect = NodeProperties::GetEffectInput(node);
-  Node* control = NodeProperties::GetControlInput(node);
-  JSGraphAssembler gasm(broker(), jsgraph(), jsgraph()->zone(),
-                        BranchSemantics::kJS);
-  gasm.InitializeEffectControl(effect, control);
+  UNREACHABLE();
+  // DCHECK_EQ(IrOpcode::kJSStoreScriptContext, node->opcode());
+  // ContextAccess const& access = ContextAccessOf(node->op());
+  // Node* effect = NodeProperties::GetEffectInput(node);
+  // Node* control = NodeProperties::GetControlInput(node);
+  // JSGraphAssembler gasm(broker(), jsgraph(), jsgraph()->zone(),
+  //                       BranchSemantics::kJS);
+  // gasm.InitializeEffectControl(effect, control);
 
-  TNode<Context> context =
-      TNode<Context>::UncheckedCast(NodeProperties::GetContextInput(node));
-  for (size_t i = 0; i < access.depth(); ++i) {
-    context = gasm.LoadField<Context>(
-        AccessBuilder::ForContextSlotKnownPointer(Context::PREVIOUS_INDEX),
-        context);
-  }
+  // TNode<Context> context =
+  //     TNode<Context>::UncheckedCast(NodeProperties::GetContextInput(node));
+  // for (size_t i = 0; i < access.depth(); ++i) {
+  //   context = gasm.LoadField<Context>(
+  //       AccessBuilder::ForContextSlotKnownPointer(Context::PREVIOUS_INDEX),
+  //       context);
+  // }
 
-  TNode<Object> old_value = gasm.LoadField<Object>(
-      AccessBuilder::ForContextSlot(access.index()), context);
-  TNode<Object> new_value =
-      TNode<Object>::UncheckedCast(NodeProperties::GetValueInput(node, 0));
+  // TNode<Object> old_value = gasm.LoadField<Object>(
+  //     AccessBuilder::ForContextSlot(access.index()), context);
+  // TNode<Object> new_value =
+  //     TNode<Object>::UncheckedCast(NodeProperties::GetValueInput(node, 0));
 
-  gasm.IfNot(gasm.ReferenceEqual(old_value, new_value)).Then([&] {
-    size_t side_data_index =
-        access.index() - Context::MIN_CONTEXT_EXTENDED_SLOTS;
-    TNode<FixedArray> side_data = gasm.LoadField<FixedArray>(
-        AccessBuilder::ForContextSlot(
-            Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX),
-        context);
-    TNode<Object> data = gasm.LoadField<Object>(
-        AccessBuilder::ForFixedArraySlot(side_data_index), side_data);
+  // gasm.IfNot(gasm.ReferenceEqual(old_value, new_value)).Then([&] {
+  //   size_t side_data_index =
+  //       access.index() - Context::MIN_CONTEXT_EXTENDED_SLOTS;
+  //   TNode<FixedArray> side_data = gasm.LoadField<FixedArray>(
+  //       AccessBuilder::ForContextSlot(
+  //           Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX),
+  //       context);
+  //   TNode<Object> data = gasm.LoadField<Object>(
+  //       AccessBuilder::ForFixedArraySlot(side_data_index), side_data);
 
-    TNode<Boolean> is_other = gasm.ReferenceEqual(
-        data, TNode<Object>::UncheckedCast(
-                  gasm.SmiConstant(ContextSidePropertyCell::kOther)));
-    gasm.If(is_other)
-        .Then([&] {
-          gasm.StoreField(AccessBuilder::ForContextSlot(access.index()),
-                          context, new_value);
-        })
-        .Else([&] {
-          gasm.CheckIf(gasm.BooleanNot(gasm.IsUndefined(data)),
-                       DeoptimizeReason::kWrongValue);
-          TNode<Object> property =
-              gasm.SelectIf<Object>(gasm.ObjectIsSmi(data))
-                  .Then([&] { return data; })
-                  .Else([&] {
-                    return gasm.LoadField<Object>(
-                        AccessBuilder::ForContextSideProperty(),
-                        TNode<HeapObject>::UncheckedCast(data));
-                  })
-                  .Value();
-          TNode<Boolean> is_const = gasm.ReferenceEqual(
-              property, TNode<Object>::UncheckedCast(
-                            gasm.SmiConstant(ContextSidePropertyCell::kConst)));
-          gasm.CheckIf(gasm.BooleanNot(is_const),
-                       DeoptimizeReason::kWrongValue);
-          if (v8_flags.script_context_mutable_heap_number) {
-            TNode<Boolean> is_smi_marker = gasm.ReferenceEqual(
-                property, TNode<Object>::UncheckedCast(
-                              gasm.SmiConstant(ContextSidePropertyCell::kSmi)));
-            gasm.If(is_smi_marker)
-                .Then([&] {
-                  Node* smi_value = gasm.CheckSmi(new_value);
-                  gasm.StoreField(
-                      AccessBuilder::ForContextSlotSmi(access.index()), context,
-                      smi_value);
-                })
-                .Else([&] {
-                  if (v8_flags.script_context_mutable_heap_int32) {
-                    TNode<Boolean> is_mutable_int32 = gasm.ReferenceEqual(
-                        property, TNode<Object>::UncheckedCast(gasm.SmiConstant(
-                                      ContextSidePropertyCell::kMutableInt32)));
-                    gasm.If(is_mutable_int32)
-                        .Then([&] {
-                          // It is a mutable int32 number.
-                          Node* number_value =
-                              gasm.CheckNumberFitsInt32(new_value);
-                          gasm.StoreField(AccessBuilder::ForHeapInt32Value(),
-                                          old_value, number_value);
-                        })
-                        .Else([&] {
-                          // It must be a mutable heap number in this case.
-                          Node* number_value = gasm.CheckNumber(new_value);
-                          gasm.StoreField(AccessBuilder::ForHeapNumberValue(),
-                                          old_value, number_value);
-                        });
+  //   TNode<Boolean> is_other = gasm.ReferenceEqual(
+  //       data, TNode<Object>::UncheckedCast(
+  //                 gasm.SmiConstant(ContextSidePropertyCell::kOther)));
+  //   gasm.If(is_other)
+  //       .Then([&] {
+  //         gasm.StoreField(AccessBuilder::ForContextSlot(access.index()),
+  //                         context, new_value);
+  //       })
+  //       .Else([&] {
+  //         gasm.CheckIf(gasm.BooleanNot(gasm.IsUndefined(data)),
+  //                      DeoptimizeReason::kWrongValue);
+  //         TNode<Object> property =
+  //             gasm.SelectIf<Object>(gasm.ObjectIsSmi(data))
+  //                 .Then([&] { return data; })
+  //                 .Else([&] {
+  //                   return gasm.LoadField<Object>(
+  //                       AccessBuilder::ForContextSideProperty(),
+  //                       TNode<HeapObject>::UncheckedCast(data));
+  //                 })
+  //                 .Value();
+  //         TNode<Boolean> is_const = gasm.ReferenceEqual(
+  //             property, TNode<Object>::UncheckedCast(
+  //                           gasm.SmiConstant(ContextSidePropertyCell::kConst)));
+  //         gasm.CheckIf(gasm.BooleanNot(is_const),
+  //                      DeoptimizeReason::kWrongValue);
+  //         if (v8_flags.script_context_mutable_heap_number) {
+  //           TNode<Boolean> is_smi_marker = gasm.ReferenceEqual(
+  //               property, TNode<Object>::UncheckedCast(
+  //                             gasm.SmiConstant(ContextSidePropertyCell::kSmi)));
+  //           gasm.If(is_smi_marker)
+  //               .Then([&] {
+  //                 Node* smi_value = gasm.CheckSmi(new_value);
+  //                 gasm.StoreField(
+  //                     AccessBuilder::ForContextSlotSmi(access.index()),
+  //                     context, smi_value);
+  //               })
+  //               .Else([&] {
+  //                 if (v8_flags.script_context_mutable_heap_int32) {
+  //                   TNode<Boolean> is_mutable_int32 = gasm.ReferenceEqual(
+  //                       property,
+  //                       TNode<Object>::UncheckedCast(gasm.SmiConstant(
+  //                                     ContextSidePropertyCell::kMutableInt32)));
+  //                   gasm.If(is_mutable_int32)
+  //                       .Then([&] {
+  //                         // It is a mutable int32 number.
+  //                         Node* number_value =
+  //                             gasm.CheckNumberFitsInt32(new_value);
+  //                         gasm.StoreField(AccessBuilder::ForHeapInt32Value(),
+  //                                         old_value, number_value);
+  //                       })
+  //                       .Else([&] {
+  //                         // It must be a mutable heap number in this case.
+  //                         Node* number_value = gasm.CheckNumber(new_value);
+  //                         gasm.StoreField(AccessBuilder::ForHeapNumberValue(),
+  //                                         old_value, number_value);
+  //                       });
 
-                  } else {
-                    // It must be a mutable heap number in this case.
-                    Node* number_value = gasm.CheckNumber(new_value);
-                    gasm.StoreField(AccessBuilder::ForHeapNumberValue(),
-                                    old_value, number_value);
-                  }
-                });
+  //                 } else {
+  //                   // It must be a mutable heap number in this case.
+  //                   Node* number_value = gasm.CheckNumber(new_value);
+  //                   gasm.StoreField(AccessBuilder::ForHeapNumberValue(),
+  //                                   old_value, number_value);
+  //                 }
+  //               });
 
-          } else {
-            gasm.StoreField(AccessBuilder::ForContextSlot(access.index()),
-                            context, new_value);
-          }
-        })
-        .ExpectTrue();
-  });
-  ReplaceWithValue(node, gasm.effect(), gasm.effect(), gasm.control());
-  return Changed(node);
+  //         } else {
+  //           gasm.StoreField(AccessBuilder::ForContextSlot(access.index()),
+  //                           context, new_value);
+  //         }
+  //       })
+  //       .ExpectTrue();
+  // });
+  // ReplaceWithValue(node, gasm.effect(), gasm.effect(), gasm.control());
+  // return Changed(node);
 }
 
 Node* JSTypedLowering::BuildGetModuleCell(Node* node) {

@@ -7,8 +7,10 @@
 #include "src/base/bits.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/objects/allocation-site-inl.h"
+#include "src/objects/contexts.h"
 #include "src/objects/dependent-code-inl.h"
 #include "src/objects/map.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {
@@ -21,8 +23,8 @@ Tagged<DependentCode> DependentCode::GetDependentCode(
     return Cast<PropertyCell>(object)->dependent_code();
   } else if (IsAllocationSite(object)) {
     return Cast<AllocationSite>(object)->dependent_code();
-  } else if (IsContextSidePropertyCell(object)) {
-    return Cast<ContextSidePropertyCell>(object)->dependent_code();
+  } else if (IsExtendedContextSlot(object)) {
+    return Cast<ExtendedContextSlot>(object)->dependent_code();
   } else if (IsScopeInfo(object)) {
     return Cast<ScopeInfo>(object)->dependent_code();
   }
@@ -37,8 +39,8 @@ void DependentCode::SetDependentCode(DirectHandle<HeapObject> object,
     Cast<PropertyCell>(object)->set_dependent_code(*dep);
   } else if (IsAllocationSite(*object)) {
     Cast<AllocationSite>(object)->set_dependent_code(*dep);
-  } else if (IsContextSidePropertyCell(*object)) {
-    Cast<ContextSidePropertyCell>(object)->set_dependent_code(*dep);
+  } else if (IsExtendedContextSlot(*object)) {
+    Cast<ExtendedContextSlot>(object)->set_dependent_code(*dep);
   } else if (IsScopeInfo(*object)) {
     Cast<ScopeInfo>(object)->set_dependent_code(*dep);
   } else {

@@ -2225,20 +2225,6 @@ Handle<PropertyCell> Factory::NewPropertyCell(DirectHandle<Name> name,
   return handle(cell, isolate());
 }
 
-DirectHandle<ContextSidePropertyCell> Factory::NewContextSidePropertyCell(
-    ContextSidePropertyCell::Property property, AllocationType allocation) {
-  static_assert(ContextSidePropertyCell::kSize <= kMaxRegularHeapObjectSize);
-  Tagged<ContextSidePropertyCell> cell = Cast<ContextSidePropertyCell>(
-      AllocateRawWithImmortalMap(ContextSidePropertyCell::kSize, allocation,
-                                 *global_context_side_property_cell_map()));
-  DisallowGarbageCollection no_gc;
-  cell->set_context_side_property_raw(Smi::FromInt(property), kReleaseStore);
-  cell->set_dependent_code(
-      DependentCode::empty_dependent_code(ReadOnlyRoots(isolate())),
-      SKIP_WRITE_BARRIER);
-  return direct_handle(cell, isolate());
-}
-
 DirectHandle<PropertyCell> Factory::NewProtector() {
   return NewPropertyCell(
       empty_string(), PropertyDetails::Empty(PropertyCellType::kConstantType),

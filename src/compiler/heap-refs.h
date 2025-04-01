@@ -137,6 +137,7 @@ enum class RefSerializationKind {
   BACKGROUND_SERIALIZED(FixedArrayBase)                                       \
   NEVER_SERIALIZED(FunctionTemplateInfo)                                      \
   NEVER_SERIALIZED(HeapNumber)                                                \
+  NEVER_SERIALIZED(ExtendedContextSlot)                                       \
   BACKGROUND_SERIALIZED(JSReceiver)                                           \
   BACKGROUND_SERIALIZED(Map)                                                  \
   NEVER_SERIALIZED(Name)                                                      \
@@ -698,6 +699,16 @@ class HeapNumberRef : public HeapObjectRef {
 
   double value() const;
   uint64_t value_as_bits() const;
+};
+
+class ExtendedContextSlotRef : public HeapObjectRef {
+ public:
+  DEFINE_REF_CONSTRUCTOR(ExtendedContextSlot, HeapObjectRef)
+
+  IndirectHandle<ExtendedContextSlot> object() const;
+
+  ExtendedContextSlot::State state() const;
+  ObjectRef tagged_value(JSHeapBroker* broker) const;
 };
 
 class ContextRef : public HeapObjectRef {

@@ -3004,28 +3004,29 @@ class GraphBuildingNodeProcessor {
   maglev::ProcessResult Process(
       maglev::StoreScriptContextSlotWithWriteBarrier* node,
       const maglev::ProcessingState& state) {
-    Label<> done(this);
-    V<Context> context = V<i::Context>::Cast(Map(node->context_input()));
-    V<Object> new_value = Map(node->new_value_input());
-    V<Object> old_value = __ LoadTaggedField(context, node->offset());
-    IF_NOT (__ TaggedEqual(old_value, new_value)) {
-      V<Object> side_data =
-          __ LoadScriptContextSideData(context, node->index());
-      IF_NOT (UNLIKELY(__ TaggedEqual(
-                  side_data,
-                  __ SmiConstant(ContextSidePropertyCell::Other())))) {
-        GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
-        __ StoreScriptContextSlowPath(
-            context, old_value, new_value, side_data, frame_state,
-            node->eager_deopt_info()->feedback_to_update(), done);
-      }
-      __ Store(context, new_value, StoreOp::Kind::TaggedBase(),
-               MemoryRepresentation::AnyTagged(),
-               WriteBarrierKind::kFullWriteBarrier, node->offset(), false);
-    }
-    GOTO(done);
-    BIND(done);
-    return maglev::ProcessResult::kContinue;
+    UNREACHABLE();
+    // Label<> done(this);
+    // V<Context> context = V<i::Context>::Cast(Map(node->context_input()));
+    // V<Object> new_value = Map(node->new_value_input());
+    // V<Object> old_value = __ LoadTaggedField(context, node->offset());
+    // IF_NOT (__ TaggedEqual(old_value, new_value)) {
+    //   V<Object> side_data =
+    //       __ LoadScriptContextSideData(context, node->index());
+    //   IF_NOT (UNLIKELY(__ TaggedEqual(
+    //               side_data,
+    //               __ SmiConstant(ContextSidePropertyCell::Other())))) {
+    //     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
+    //     __ StoreScriptContextSlowPath(
+    //         context, old_value, new_value, side_data, frame_state,
+    //         node->eager_deopt_info()->feedback_to_update(), done);
+    //   }
+    //   __ Store(context, new_value, StoreOp::Kind::TaggedBase(),
+    //            MemoryRepresentation::AnyTagged(),
+    //            WriteBarrierKind::kFullWriteBarrier, node->offset(), false);
+    // }
+    // GOTO(done);
+    // BIND(done);
+    // return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::StoreDoubleField* node,
                                 const maglev::ProcessingState& state) {

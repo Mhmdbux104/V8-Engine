@@ -2552,77 +2552,78 @@ void LoadTaggedFieldForScriptContextSlot::SetValueLocationConstraints() {
 
 void LoadTaggedFieldForScriptContextSlot::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register script_context = ToRegister(context());
-  Register value = ToRegister(result());
-  Register scratch = temps.Acquire();
-  ZoneLabelRef done(masm);
-  __ AssertObjectType(script_context, SCRIPT_CONTEXT_TYPE,
-                      AbortReason::kUnexpectedInstanceType);
+  UNREACHABLE();
+  // MaglevAssembler::TemporaryRegisterScope temps(masm);
+  // Register script_context = ToRegister(context());
+  // Register value = ToRegister(result());
+  // Register scratch = temps.Acquire();
+  // ZoneLabelRef done(masm);
+  // __ AssertObjectType(script_context, SCRIPT_CONTEXT_TYPE,
+  //                     AbortReason::kUnexpectedInstanceType);
 
-  // Be sure to not clobber script_context.
-  if (value == script_context) {
-    Register tmp = temps.Acquire();
-    __ Move(tmp, script_context);
-    script_context = tmp;
-  }
+  // // Be sure to not clobber script_context.
+  // if (value == script_context) {
+  //   Register tmp = temps.Acquire();
+  //   __ Move(tmp, script_context);
+  //   script_context = tmp;
+  // }
 
-  // Load value from context.
-  __ LoadTaggedField(value, script_context, offset());
+  // // Load value from context.
+  // __ LoadTaggedField(value, script_context, offset());
 
-  // Check side table if HeapNumber.
-  __ JumpIfSmi(value, *done);
-  __ CompareMapWithRoot(value, RootIndex::kHeapNumberMap, scratch);
-  __ JumpToDeferredIf(
-      kEqual,
-      [](MaglevAssembler* masm, Register script_context, Register result_reg,
-         Register scratch, LoadTaggedFieldForScriptContextSlot* node,
-         ZoneLabelRef done) {
-        Label property_loaded;
-        Label check_heap_number, allocate;
-        // Load side table.
-        // TODO(victorgomes): Should we hoist the side_table?
-        __ LoadTaggedField(scratch, script_context,
-                           Context::OffsetOfElementAt(
-                               Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-        __ LoadTaggedField(
-            scratch, scratch,
-            FixedArray::OffsetOfElementAt(node->index() -
-                                          Context::MIN_CONTEXT_EXTENDED_SLOTS));
+  // // Check side table if HeapNumber.
+  // __ JumpIfSmi(value, *done);
+  // __ CompareMapWithRoot(value, RootIndex::kHeapNumberMap, scratch);
+  // __ JumpToDeferredIf(
+  //     kEqual,
+  //     [](MaglevAssembler* masm, Register script_context, Register result_reg,
+  //        Register scratch, LoadTaggedFieldForScriptContextSlot* node,
+  //        ZoneLabelRef done) {
+  //       Label property_loaded;
+  //       Label check_heap_number, allocate;
+  //       // Load side table.
+  //       // TODO(victorgomes): Should we hoist the side_table?
+  //       __ LoadTaggedField(scratch, script_context,
+  //                          Context::OffsetOfElementAt(
+  //                              Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
+  //       __ LoadTaggedField(
+  //           scratch, scratch,
+  //           FixedArray::OffsetOfElementAt(node->index() -
+  //                                         Context::MIN_CONTEXT_EXTENDED_SLOTS));
 
-        __ JumpIfSmi(scratch, &property_loaded);
-        __ AssertObjectType(scratch, CONTEXT_SIDE_PROPERTY_CELL_TYPE,
-                            AbortReason::kUnexpectedInstanceType);
-        __ LoadTaggedField(scratch, scratch,
-                           ContextSidePropertyCell::kPropertyDetailsRawOffset);
-        __ bind(&property_loaded);
+  //       __ JumpIfSmi(scratch, &property_loaded);
+  //       __ AssertObjectType(scratch, CONTEXT_SIDE_PROPERTY_CELL_TYPE,
+  //                           AbortReason::kUnexpectedInstanceType);
+  //       __ LoadTaggedField(scratch, scratch,
+  //                          ContextSidePropertyCell::kPropertyDetailsRawOffset);
+  //       __ bind(&property_loaded);
 
-        MaglevAssembler::TemporaryRegisterScope temps(masm);
-        DoubleRegister double_value = temps.AcquireDouble();
+  //       MaglevAssembler::TemporaryRegisterScope temps(masm);
+  //       DoubleRegister double_value = temps.AcquireDouble();
 
-        if (v8_flags.script_context_mutable_heap_int32) {
-          __ CompareTaggedAndJumpIf(scratch,
-                                    ContextSidePropertyCell::MutableInt32(),
-                                    kNotEqual, &check_heap_number);
-          __ LoadHeapInt32Value(scratch, result_reg);
-          __ Int32ToDouble(double_value, scratch);
-          __ Jump(&allocate, Label::kNear);
-        }
+  //       if (v8_flags.script_context_mutable_heap_int32) {
+  //         __ CompareTaggedAndJumpIf(scratch,
+  //                                   ContextSidePropertyCell::MutableInt32(),
+  //                                   kNotEqual, &check_heap_number);
+  //         __ LoadHeapInt32Value(scratch, result_reg);
+  //         __ Int32ToDouble(double_value, scratch);
+  //         __ Jump(&allocate, Label::kNear);
+  //       }
 
-        __ bind(&check_heap_number);
-        __ CompareTaggedAndJumpIf(scratch,
-                                  ContextSidePropertyCell::MutableHeapNumber(),
-                                  kNotEqual, *done);
-        __ LoadHeapNumberValue(double_value, result_reg);
+  //       __ bind(&check_heap_number);
+  //       __ CompareTaggedAndJumpIf(scratch,
+  //                                 ContextSidePropertyCell::MutableHeapNumber(),
+  //                                 kNotEqual, *done);
+  //       __ LoadHeapNumberValue(double_value, result_reg);
 
-        __ bind(&allocate);
-        __ AllocateHeapNumber(node->register_snapshot(), result_reg,
-                              double_value);
-        __ Jump(*done);
-      },
-      script_context, value, scratch, this, done);
+  //       __ bind(&allocate);
+  //       __ AllocateHeapNumber(node->register_snapshot(), result_reg,
+  //                             double_value);
+  //       __ Jump(*done);
+  //     },
+  //     script_context, value, scratch, this, done);
 
-  __ bind(*done);
+  // __ bind(*done);
 }
 
 void LoadTaggedFieldByFieldIndex::SetValueLocationConstraints() {
@@ -3536,134 +3537,139 @@ void StoreScriptContextSlotWithWriteBarrier::SetValueLocationConstraints() {
 
 void StoreScriptContextSlotWithWriteBarrier::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  __ RecordComment("StoreScriptContextSlotWithWriteBarrier");
-  ZoneLabelRef done(masm);
-  ZoneLabelRef do_normal_store(masm);
+  UNREACHABLE();
+  // __ RecordComment("StoreScriptContextSlotWithWriteBarrier");
+  // ZoneLabelRef done(masm);
+  // ZoneLabelRef do_normal_store(masm);
 
-  // TODO(leszeks): Consider making this an arbitrary register and push/popping
-  // in the deferred path.
-  Register context = WriteBarrierDescriptor::ObjectRegister();
-  Register new_value = ToRegister(new_value_input());
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register scratch = temps.Acquire();
-  Register old_value = temps.Acquire();
+  // // TODO(leszeks): Consider making this an arbitrary register and
+  // push/popping
+  // // in the deferred path.
+  // Register context = WriteBarrierDescriptor::ObjectRegister();
+  // Register new_value = ToRegister(new_value_input());
+  // MaglevAssembler::TemporaryRegisterScope temps(masm);
+  // Register scratch = temps.Acquire();
+  // Register old_value = temps.Acquire();
 
-  __ AssertObjectType(context, SCRIPT_CONTEXT_TYPE,
-                      AbortReason::kUnexpectedInstanceType);
+  // __ AssertObjectType(context, SCRIPT_CONTEXT_TYPE,
+  //                     AbortReason::kUnexpectedInstanceType);
 
-  __ LoadTaggedField(old_value, context, offset());
-  __ CompareTaggedAndJumpIf(old_value, new_value, kEqual, *done);
+  // __ LoadTaggedField(old_value, context, offset());
+  // __ CompareTaggedAndJumpIf(old_value, new_value, kEqual, *done);
 
-  // Load property.
-  // TODO(victorgomes): Should we hoist the side_table?
-  __ LoadTaggedField(
-      scratch, context,
-      Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-  __ LoadTaggedField(scratch, scratch,
-                     FixedArray::OffsetOfElementAt(
-                         index() - Context::MIN_CONTEXT_EXTENDED_SLOTS));
+  // // Load property.
+  // // TODO(victorgomes): Should we hoist the side_table?
+  // __ LoadTaggedField(
+  //     scratch, context,
+  //     Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
+  // __ LoadTaggedField(scratch, scratch,
+  //                    FixedArray::OffsetOfElementAt(
+  //                        index() - Context::MIN_CONTEXT_EXTENDED_SLOTS));
 
-  __ CompareTaggedAndJumpIf(
-      scratch, ContextSidePropertyCell::Other(), kNotEqual,
-      __ MakeDeferredCode(
-          [](MaglevAssembler* masm, Register context, Register old_value,
-             Register new_value, Register property,
-             StoreScriptContextSlotWithWriteBarrier* node, ZoneLabelRef done,
-             ZoneLabelRef do_normal_store) {
-            Label check_smi, check_mutable_int32, mutable_heap_number;
-            __ CompareRootAndEmitEagerDeoptIf(
-                property, RootIndex::kUndefinedValue, kEqual,
-                DeoptimizeReason::kStoreToConstant, node);
-            __ JumpIfSmi(property, &check_smi);
-            __ AssertObjectType(property, CONTEXT_SIDE_PROPERTY_CELL_TYPE,
-                                AbortReason::kUnexpectedInstanceType);
-            __ LoadTaggedField(
-                property, property,
-                ContextSidePropertyCell::kPropertyDetailsRawOffset);
-            __ bind(&check_smi);
+  // __ CompareTaggedAndJumpIf(
+  //     scratch, ContextSidePropertyCell::Other(), kNotEqual,
+  //     __ MakeDeferredCode(
+  //         [](MaglevAssembler* masm, Register context, Register old_value,
+  //            Register new_value, Register property,
+  //            StoreScriptContextSlotWithWriteBarrier* node, ZoneLabelRef done,
+  //            ZoneLabelRef do_normal_store) {
+  //           Label check_smi, check_mutable_int32, mutable_heap_number;
+  //           __ CompareRootAndEmitEagerDeoptIf(
+  //               property, RootIndex::kUndefinedValue, kEqual,
+  //               DeoptimizeReason::kStoreToConstant, node);
+  //           __ JumpIfSmi(property, &check_smi);
+  //           __ AssertObjectType(property, CONTEXT_SIDE_PROPERTY_CELL_TYPE,
+  //                               AbortReason::kUnexpectedInstanceType);
+  //           __ LoadTaggedField(
+  //               property, property,
+  //               ContextSidePropertyCell::kPropertyDetailsRawOffset);
+  //           __ bind(&check_smi);
 
-            // Check for const case.
-            __ CompareTaggedAndJumpIf(
-                property, ContextSidePropertyCell::Const(), kEqual,
-                __ GetDeoptLabel(node, DeoptimizeReason::kStoreToConstant));
+  //           // Check for const case.
+  //           __ CompareTaggedAndJumpIf(
+  //               property, ContextSidePropertyCell::Const(), kEqual,
+  //               __ GetDeoptLabel(node, DeoptimizeReason::kStoreToConstant));
 
-            if (v8_flags.script_context_mutable_heap_number) {
-              // Check for smi case
-              __ CompareTaggedAndJumpIf(property,
-                                        ContextSidePropertyCell::SmiMarker(),
-                                        kNotEqual, &check_mutable_int32);
-              __ EmitEagerDeoptIfNotSmi(node, new_value,
-                                        DeoptimizeReason::kStoreToConstant);
-              __ Jump(*do_normal_store);
+  //           if (v8_flags.script_context_mutable_heap_number) {
+  //             // Check for smi case
+  //             __ CompareTaggedAndJumpIf(property,
+  //                                       ContextSidePropertyCell::SmiMarker(),
+  //                                       kNotEqual, &check_mutable_int32);
+  //             __ EmitEagerDeoptIfNotSmi(node, new_value,
+  //                                       DeoptimizeReason::kStoreToConstant);
+  //             __ Jump(*do_normal_store);
 
-              MaglevAssembler::TemporaryRegisterScope temps(masm);
-              DoubleRegister double_scratch = temps.AcquireDouble();
+  //             MaglevAssembler::TemporaryRegisterScope temps(masm);
+  //             DoubleRegister double_scratch = temps.AcquireDouble();
 
-              // Check mutable int32 case.
-              __ bind(&check_mutable_int32);
-              if (v8_flags.script_context_mutable_heap_int32) {
-                __ CompareTaggedAndJumpIf(
-                    property, ContextSidePropertyCell::MutableInt32(),
-                    kNotEqual, &mutable_heap_number);
-                {
-                  Label new_value_is_not_smi;
-                  Register new_value_int32 = property;
-                  __ JumpIfNotSmi(new_value, &new_value_is_not_smi);
-                  __ SmiUntag(new_value_int32, new_value);
-                  __ StoreHeapInt32Value(new_value_int32, old_value);
-                  __ Jump(*done);
+  //             // Check mutable int32 case.
+  //             __ bind(&check_mutable_int32);
+  //             if (v8_flags.script_context_mutable_heap_int32) {
+  //               __ CompareTaggedAndJumpIf(
+  //                   property, ContextSidePropertyCell::MutableInt32(),
+  //                   kNotEqual, &mutable_heap_number);
+  //               {
+  //                 Label new_value_is_not_smi;
+  //                 Register new_value_int32 = property;
+  //                 __ JumpIfNotSmi(new_value, &new_value_is_not_smi);
+  //                 __ SmiUntag(new_value_int32, new_value);
+  //                 __ StoreHeapInt32Value(new_value_int32, old_value);
+  //                 __ Jump(*done);
 
-                  __ bind(&new_value_is_not_smi);
-                  __ CompareMapWithRoot(new_value, RootIndex::kHeapNumberMap,
-                                        property);
-                  __ EmitEagerDeoptIf(kNotEqual,
-                                      DeoptimizeReason::kStoreToConstant, node);
+  //                 __ bind(&new_value_is_not_smi);
+  //                 __ CompareMapWithRoot(new_value, RootIndex::kHeapNumberMap,
+  //                                       property);
+  //                 __ EmitEagerDeoptIf(kNotEqual,
+  //                                     DeoptimizeReason::kStoreToConstant,
+  //                                     node);
 
-                  __ LoadHeapNumberValue(double_scratch, new_value);
-                  __ TryTruncateDoubleToInt32(
-                      new_value_int32, double_scratch,
-                      __ GetDeoptLabel(node,
-                                       DeoptimizeReason::kStoreToConstant));
-                  __ StoreHeapInt32Value(new_value_int32, old_value);
-                  __ Jump(*done);
-                }
-              }
+  //                 __ LoadHeapNumberValue(double_scratch, new_value);
+  //                 __ TryTruncateDoubleToInt32(
+  //                     new_value_int32, double_scratch,
+  //                     __ GetDeoptLabel(node,
+  //                                      DeoptimizeReason::kStoreToConstant));
+  //                 __ StoreHeapInt32Value(new_value_int32, old_value);
+  //                 __ Jump(*done);
+  //               }
+  //             }
 
-              // Check mutable heap number case.
-              __ bind(&mutable_heap_number);
-              {
-                Label new_value_is_not_smi;
-                Register new_value_int32 = property;
-                __ JumpIfNotSmi(new_value, &new_value_is_not_smi);
-                __ SmiUntag(new_value_int32, new_value);
-                __ Int32ToDouble(double_scratch, new_value_int32);
-                __ StoreHeapNumberValue(double_scratch, old_value);
-                __ Jump(*done);
+  //             // Check mutable heap number case.
+  //             __ bind(&mutable_heap_number);
+  //             {
+  //               Label new_value_is_not_smi;
+  //               Register new_value_int32 = property;
+  //               __ JumpIfNotSmi(new_value, &new_value_is_not_smi);
+  //               __ SmiUntag(new_value_int32, new_value);
+  //               __ Int32ToDouble(double_scratch, new_value_int32);
+  //               __ StoreHeapNumberValue(double_scratch, old_value);
+  //               __ Jump(*done);
 
-                __ bind(&new_value_is_not_smi);
-                __ CompareMapWithRoot(new_value, RootIndex::kHeapNumberMap,
-                                      property);
-                __ EmitEagerDeoptIf(kNotEqual,
-                                    DeoptimizeReason::kStoreToConstant, node);
-                __ LoadHeapNumberValue(double_scratch, new_value);
-                __ StoreHeapNumberValue(double_scratch, old_value);
-                __ Jump(*done);
-              }
-            } else {
-              __ Jump(*do_normal_store);
-            }
-          },
-          context, old_value, new_value, scratch, this, done, do_normal_store));
+  //               __ bind(&new_value_is_not_smi);
+  //               __ CompareMapWithRoot(new_value, RootIndex::kHeapNumberMap,
+  //                                     property);
+  //               __ EmitEagerDeoptIf(kNotEqual,
+  //                                   DeoptimizeReason::kStoreToConstant,
+  //                                   node);
+  //               __ LoadHeapNumberValue(double_scratch, new_value);
+  //               __ StoreHeapNumberValue(double_scratch, old_value);
+  //               __ Jump(*done);
+  //             }
+  //           } else {
+  //             __ Jump(*do_normal_store);
+  //           }
+  //         },
+  //         context, old_value, new_value, scratch, this, done,
+  //         do_normal_store));
 
-  __ bind(*do_normal_store);
-  __ StoreTaggedFieldWithWriteBarrier(
-      context, offset(), new_value, register_snapshot(),
-      new_value_input().node()->decompresses_tagged_result()
-          ? MaglevAssembler::kValueIsDecompressed
-          : MaglevAssembler::kValueIsCompressed,
-      MaglevAssembler::kValueCanBeSmi);
+  // __ bind(*do_normal_store);
+  // __ StoreTaggedFieldWithWriteBarrier(
+  //     context, offset(), new_value, register_snapshot(),
+  //     new_value_input().node()->decompresses_tagged_result()
+  //         ? MaglevAssembler::kValueIsDecompressed
+  //         : MaglevAssembler::kValueIsCompressed,
+  //     MaglevAssembler::kValueCanBeSmi);
 
-  __ bind(*done);
+  // __ bind(*done);
 }
 
 void CheckString::SetValueLocationConstraints() {

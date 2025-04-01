@@ -1290,6 +1290,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Float64T> LoadHeapNumberValue(TNode<HeapObject> object);
   TNode<Int32T> LoadHeapInt32Value(TNode<HeapObject> object);
   void StoreHeapInt32Value(TNode<HeapObject> object, TNode<Int32T> value);
+  TNode<Int32T> LoadExtendedContextSlotInt32Value(
+      TNode<ExtendedContextSlot> object);
+  void StoreExtendedContextSlotInt32Value(TNode<ExtendedContextSlot> object,
+                                          TNode<Int32T> value);
   // Load the Map of an HeapObject.
   TNode<Map> LoadMap(TNode<HeapObject> object);
   // Load the instance type of an HeapObject.
@@ -1974,6 +1978,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return AllocateHeapNumberWithValue(Float64Constant(value));
   }
   TNode<HeapNumber> AllocateHeapInt32WithValue(TNode<Int32T> value);
+
+  TNode<ExtendedContextSlot> AllocateExtendedSlot(TNode<Object> value);
 
   // Allocate a BigInt with {length} digits. Sets the sign bit to {false}.
   // Does not initialize the digits.

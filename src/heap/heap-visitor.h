@@ -53,13 +53,13 @@ class MaybeObjectSize final {
   V(Cell)                             \
   V(CodeWrapper)                      \
   V(ConsString)                       \
-  V(ContextSidePropertyCell)          \
   V(CoverageInfo)                     \
   V(DataHandler)                      \
   V(DebugInfo)                        \
   V(EmbedderDataArray)                \
   V(EphemeronHashTable)               \
   V(ExternalString)                   \
+  V(ExtendedContextSlot)              \
   V(FeedbackCell)                     \
   V(FeedbackMetadata)                 \
   V(Foreign)                          \

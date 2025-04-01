@@ -1599,6 +1599,12 @@ uint64_t HeapNumberRef::value_as_bits() const {
   return object()->value_as_bits();
 }
 
+HEAP_ACCESSOR_C(ExtendedContextSlot, ExtendedContextSlot::State, state)
+
+ObjectRef ExtendedContextSlotRef::tagged_value(JSHeapBroker* broker) const {
+  return MakeRefAssumeMemoryFence(broker, object()->tagged_value());
+}
+
 JSReceiverRef JSBoundFunctionRef::bound_target_function(
     JSHeapBroker* broker) const {
   // Immutable after initialization.

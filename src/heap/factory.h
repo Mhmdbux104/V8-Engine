@@ -496,9 +496,6 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       DirectHandle<Name> name, PropertyDetails details,
       DirectHandle<Object> value,
       AllocationType allocation = AllocationType::kOld);
-  DirectHandle<ContextSidePropertyCell> NewContextSidePropertyCell(
-      ContextSidePropertyCell::Property property,
-      AllocationType allocation = AllocationType::kOld);
   DirectHandle<PropertyCell> NewProtector();
 
   DirectHandle<FeedbackCell> NewNoClosuresCell();

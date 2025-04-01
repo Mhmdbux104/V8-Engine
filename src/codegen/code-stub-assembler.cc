@@ -24,7 +24,9 @@
 #include "src/logging/counters.h"
 #include "src/numbers/integer-literal-inl.h"
 #include "src/objects/api-callbacks.h"
+#include "src/objects/casting.h"
 #include "src/objects/cell.h"
+#include "src/objects/contexts.h"
 #include "src/objects/descriptor-array.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/heap-number.h"
@@ -2132,6 +2134,20 @@ TNode<Float64T> CodeStubAssembler::LoadHeapNumberValue(
   return LoadObjectField<Float64T>(object, offsetof(HeapNumber, value_));
 }
 
+TNode<Int32T> CodeStubAssembler::LoadExtendedContextSlotInt32Value(
+    TNode<ExtendedContextSlot> object) {
+  return LoadObjectField<Int32T>(object, offsetof(ExtendedContextSlot, value_) +
+                                             kIeeeDoubleMantissaWordOffset);
+}
+
+void CodeStubAssembler::StoreExtendedContextSlotInt32Value(
+    TNode<ExtendedContextSlot> object, TNode<Int32T> value) {
+  StoreObjectFieldNoWriteBarrier(
+      object,
+      offsetof(ExtendedContextSlot, value_) + kIeeeDoubleMantissaWordOffset,
+      value);
+}
+
 TNode<Int32T> CodeStubAssembler::LoadHeapInt32Value(TNode<HeapObject> object) {
   return LoadObjectField<Int32T>(
       object, offsetof(HeapNumber, value_) + kIeeeDoubleMantissaWordOffset);
@@ -4232,6 +4248,20 @@ TNode<HeapNumber> CodeStubAssembler::AllocateHeapNumberWithValue(
   TNode<HeapNumber> result = AllocateHeapNumber();
   StoreHeapNumberValue(result, value);
   return result;
+}
+
+TNode<ExtendedContextSlot> CodeStubAssembler::AllocateExtendedSlot(
+    TNode<Object> tagged_value) {
+  TNode<HeapObject> result =
+      Allocate(sizeof(ExtendedContextSlot), AllocationFlag::kNone);
+  StoreMapNoWriteBarrier(result, RootIndex::kExtendedContextSlotMap);
+  StoreObjectField(result, offsetof(ExtendedContextSlot, tagged_value_),
+                   tagged_value);
+  StoreObjectField(result, offsetof(ExtendedContextSlot, dependent_code_),
+                   LoadRoot(RootIndex::kTheHoleValue));
+  StoreObjectFieldNoWriteBarrier(result, offsetof(ExtendedContextSlot, state_),
+                                 Int32Constant(ExtendedContextSlot::kConst));
+  return UncheckedCast<ExtendedContextSlot>(result);
 }
 
 TNode<HeapNumber> CodeStubAssembler::AllocateHeapInt32WithValue(
