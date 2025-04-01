@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3a424b_8c8496a4",
+        "filename": "src/base/numerics/basic_ops_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-04-01T10:50:01Z",
+      "side": 1,
+      "message": "It would be nicer to use `// NOLINTBEGIN(runtime/int)` for these, but that didn\u0027t work and I don\u0027t know why.",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "45ecd2b7b2103cedbb97c60dd9f4ec930cf13873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
