@@ -16,6 +16,57 @@
       "message": "Fyi, I will only land this CL after V8 starts rolling again.\nI don\u0027t want it to be part of that first huge roll after a branch.",
       "revId": "237ef42e8286ce6e1fcf207b4def269fbbbf4a6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f36096_14cb50f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-01T18:19:15Z",
+      "side": 1,
+      "message": "Awesome! LGTM\n\nI added some comments but don\u0027t let the CL get delayed because of those.",
+      "revId": "237ef42e8286ce6e1fcf207b4def269fbbbf4a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63f8da6_933d9b34",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-01T18:19:15Z",
+      "side": 1,
+      "message": "I would `DCHECK(!IsMarking())` here instead. And if that\u0027s the issue have an DCHECK somewhere that `IsCompacting()` implies `IsMarking()`. But only do this if it isn\u0027t too much work.",
+      "revId": "237ef42e8286ce6e1fcf207b4def269fbbbf4a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6d84e4_9bda97ee",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-01T18:19:15Z",
+      "side": 1,
+      "message": "I guess ``IsMarking()` is strong enough?",
+      "revId": "237ef42e8286ce6e1fcf207b4def269fbbbf4a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
