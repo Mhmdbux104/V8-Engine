@@ -16,6 +16,23 @@
       "message": "ptala. +1s were reset due to change in files list 😞",
       "revId": "8e06a0c6263dfc3bafc198f8cc5a8a0db05c2c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5bc3be4_09e1eb6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-02T07:00:23Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "8e06a0c6263dfc3bafc198f8cc5a8a0db05c2c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
