@@ -16,6 +16,24 @@
       "message": "LGTM\n\nSorry for the delay; it took me some time to realize that this was a legit CL and not an April fool\u0027s day joke... 😊",
       "revId": "70eeb96c05b7d552070274e84941cdd7b512d0df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47c2706_4c19082b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2025-04-02T19:21:08Z",
+      "side": 1,
+      "message": "ha ha ha. no. This is real. I have more crazy stuff at https://unicode-org.atlassian.net/browse/ICU-23007 and https://unicode-org.atlassian.net/browse/ICU-23070 to fix and those looks more like April 1st but still real bug.....",
+      "parentUuid": "a65a0879_fcba0f5c",
+      "revId": "70eeb96c05b7d552070274e84941cdd7b512d0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
