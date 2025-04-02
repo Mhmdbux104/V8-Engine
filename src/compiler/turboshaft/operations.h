@@ -263,9 +263,11 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(LoadMessage)                                \
   V(LoadStackArgument)                          \
   V(LoadTypedElement)                           \
+  V(LoadTypedElementFromConstantTypedArray)     \
   V(StoreDataViewElement)                       \
   V(StoreMessage)                               \
   V(StoreTypedElement)                          \
+  V(StoreTypedElementToConstantTypedArray)      \
   V(MaybeGrowFastElements)                      \
   V(NewArgumentsElements)                       \
   V(NewArray)                                   \
@@ -5865,6 +5867,38 @@ struct LoadTypedElementOp : FixedArityOperationT<4, LoadTypedElementOp> {
   auto options() const { return std::tuple{array_type}; }
 };
 
+struct LoadTypedElementFromConstantTypedArrayOp : FixedArityOperationT<3, LoadTypedElementFromConstantTypedArrayOp> {
+  ExternalArrayType array_type;
+
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We read mutable memory.
+          .CanReadMemory()
+          // We rely on the input type and a valid index.
+          .CanDependOnChecks();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return VectorForRep(RegisterRepresentationForArrayType(array_type));
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged(),
+                          MaybeRegisterRepresentation::WordPtr(),
+                          MaybeRegisterRepresentation::WordPtr()>();
+  }
+
+  OpIndex buffer() const { return Base::input(0); }
+  OpIndex data_ptr() const { return Base::input(1); }
+  OpIndex index() const { return Base::input(2); }
+
+  LoadTypedElementFromConstantTypedArrayOp(OpIndex buffer, OpIndex data_ptr,
+                     OpIndex index, ExternalArrayType array_type)
+      : Base(buffer, data_ptr, index), array_type(array_type) {}
+
+
+  auto options() const { return std::tuple{array_type}; }
+};
+
 struct LoadDataViewElementOp : FixedArityOperationT<4, LoadDataViewElementOp> {
   ExternalArrayType element_type;
 
@@ -5956,6 +5990,41 @@ struct StoreTypedElementOp : FixedArityOperationT<5, StoreTypedElementOp> {
                       OpIndex index, OpIndex value,
                       ExternalArrayType array_type)
       : Base(buffer, base, external, index, value), array_type(array_type) {}
+
+
+  auto options() const { return std::tuple{array_type}; }
+};
+
+struct StoreTypedElementToConstantTypedArrayOp : FixedArityOperationT<4, StoreTypedElementToConstantTypedArrayOp> {
+  ExternalArrayType array_type;
+
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We are reading the backing store pointer and writing into it.
+          .CanReadMemory()
+          .CanWriteMemory()
+          // We rely on the input type and a valid index.
+          .CanDependOnChecks();
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return InitVectorOf(
+        storage,
+        {RegisterRepresentation::Tagged(),
+         RegisterRepresentation::WordPtr(), RegisterRepresentation::WordPtr(),
+         RegisterRepresentationForArrayType(array_type)});
+  }
+
+  OpIndex buffer() const { return Base::input(0); }
+  OpIndex data_ptr() const { return Base::input(1); }
+  OpIndex index() const { return Base::input(2); }
+  OpIndex value() const { return Base::input(3); }
+
+  StoreTypedElementToConstantTypedArrayOp(OpIndex buffer, OpIndex data_ptr,
+                      OpIndex index, OpIndex value,
+                      ExternalArrayType array_type)
+      : Base(buffer, data_ptr, index, value), array_type(array_type) {}
 
 
   auto options() const { return std::tuple{array_type}; }

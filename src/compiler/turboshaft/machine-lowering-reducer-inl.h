@@ -2548,6 +2548,19 @@ class MachineLoweringReducer : public Next {
     return result;
   }
 
+  V<Any> REDUCE(LoadTypedElementFromConstantTypedArray)(OpIndex buffer,
+                                  V<WordPtr> data_ptr, V<WordPtr> index,
+                                  ExternalArrayType array_type) {
+    // Perform the actual typed element access.
+    V<Any> result = __ LoadArrayBufferElement(
+        data_ptr, AccessBuilder::ForTypedArrayElement(array_type, true), index);
+
+    // We need to keep the {buffer} alive so that the GC will not release the
+    // ArrayBuffer (if there's any) as long as we are still operating on it.
+    __ Retain(buffer);
+    return result;
+  }
+
   V<Object> REDUCE(LoadStackArgument)(V<WordPtr> base, V<WordPtr> index) {
     // Note that this is a load of a Tagged value
     // (MemoryRepresentation::TaggedPointer()), but since it's on the stack
@@ -2573,6 +2586,21 @@ class MachineLoweringReducer : public Next {
                                     ExternalArrayType array_type) {
     V<WordPtr> data_ptr = BuildTypedArrayDataPointer(base, external);
 
+    // Perform the actual typed element access.
+    __ StoreArrayBufferElement(
+        data_ptr, AccessBuilder::ForTypedArrayElement(array_type, true), index,
+        value);
+
+    // We need to keep the {buffer} alive so that the GC will not release the
+    // ArrayBuffer (if there's any) as long as we are still operating on it.
+    __ Retain(buffer);
+    return {};
+  }
+
+  V<None> REDUCE(StoreTypedElementToConstantTypedArray)(OpIndex buffer,
+                                    V<WordPtr> data_ptr, V<WordPtr> index,
+                                    V<Any> value,
+                                    ExternalArrayType array_type) {
     // Perform the actual typed element access.
     __ StoreArrayBufferElement(
         data_ptr, AccessBuilder::ForTypedArrayElement(array_type, true), index,
