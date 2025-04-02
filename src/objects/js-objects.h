@@ -15,6 +15,7 @@
 #include "src/objects/internal-index.h"
 #include "src/objects/objects.h"
 #include "src/objects/property-array.h"
+#include "src/objects/union.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -1080,31 +1081,6 @@ class JSSpecialObject
                                             JSCustomElementsObject> {
  public:
   TQ_OBJECT_CONSTRUCTORS(JSSpecialObject)
-};
-
-// Helper union that doesn't actually exist as type. Use by value.
-class JSApiWrapper {
- public:
-  V8_INLINE explicit JSApiWrapper(Tagged<JSObject> object);
-
-  template <CppHeapPointerTag tag>
-  V8_INLINE void SetCppHeapWrappable(IsolateForPointerCompression isolate,
-                                     void*);
-  V8_INLINE void SetCppHeapWrappable(IsolateForPointerCompression isolate,
-                                     void*, CppHeapPointerTag tag);
-  template <CppHeapPointerTag lower_bound, CppHeapPointerTag upper_bound>
-  V8_INLINE void* GetCppHeapWrappable(
-      IsolateForPointerCompression isolate) const;
-  V8_INLINE void* GetCppHeapWrappable(IsolateForPointerCompression isolate,
-                                      CppHeapPointerTagRange tag_range) const;
-
- private:
-  static_assert(JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset ==
-                JSSpecialObject::kCppHeapWrappableOffset);
-  static constexpr int kCppHeapWrappableOffset =
-      JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset;
-
-  Tagged<JSObject> object_;
 };
 
 // JSAccessorPropertyDescriptor is just a JSObject with a specific initial
