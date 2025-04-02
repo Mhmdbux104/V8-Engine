@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0941f99a_76dfdb7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-02T13:34:44Z",
+      "side": 1,
+      "message": "`DetachednessFromWrapper` should be be `kUnknown` if anything. It\u0027s not really an API wrapper so, I am not sure we need to call this.\n\nI have thought about this a bit and we could do the following.\na. Traverse the V8 graph, keeping track of the new `CppHeapExternal` objects after processing them on the JS side.\nb. Invoke BuildEmbedderGraph() with transferring whatever we kept track.\nc. Materialize the edges and state objects in `cpp-snapshot.cc` on the Oilpan side.\n\nThis would probably work. \n\nUnfortunately, the `BuildEmbedderGraph()` callback is still on V8\u0027s API. Fortunately, we actually have now a `CppHeap` in V8 by default and we can add an additional internal API that circumvents API changes as we only need to wire up things internally.",
+      "parentUuid": "9fe79e12_2be00103",
+      "revId": "868e90c9230e49e0f9fd6f499343d45c40b28116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c765ddad_7f89f67d",
         "filename": "src/api/api-natives.cc",
         "patchSetId": 18
