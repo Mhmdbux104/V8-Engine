@@ -19,7 +19,7 @@ void SimplificationAndNormalizationPhase::Run(PipelineData* data,
                InstructionSelectionNormalizationReducer>::Run(data, temp_zone);
 }
 
-void Pipeline::AllocateRegisters(const RegisterConfiguration* config,
+bool Pipeline::AllocateRegisters(const RegisterConfiguration* config,
                                  CallDescriptor* call_descriptor,
                                  bool run_verifier) {
   // Don't track usage for this zone in compiler stats.
@@ -42,10 +42,10 @@ void Pipeline::AllocateRegisters(const RegisterConfiguration* config,
 
   data_->InitializeRegisterComponent(config, call_descriptor);
 
-  Run<MeetRegisterConstraintsPhase>();
-  Run<ResolvePhisPhase>();
-  Run<BuildLiveRangesPhase>();
-  Run<BuildLiveRangeBundlesPhase>();
+  if (!Run<MeetRegisterConstraintsPhase>()) return false;
+  if (!Run<ResolvePhisPhase>()) return false;
+  if (!Run<BuildLiveRangesPhase>()) return false;
+  if (!Run<BuildLiveRangeBundlesPhase>()) return false;
 
   TraceSequence("before register allocation");
   if (verifier != nullptr) {
@@ -60,20 +60,21 @@ void Pipeline::AllocateRegisters(const RegisterConfiguration* config,
                                        data_->register_allocation_data());
   }
 
-  Run<AllocateGeneralRegistersPhase<LinearScanAllocator>>();
+  if (!Run<AllocateGeneralRegistersPhase<LinearScanAllocator>>()) return false;
 
   if (data_->sequence()->HasFPVirtualRegisters()) {
-    Run<AllocateFPRegistersPhase<LinearScanAllocator>>();
+    if (!Run<AllocateFPRegistersPhase<LinearScanAllocator>>()) return false;
   }
 
   if (data_->sequence()->HasSimd128VirtualRegisters() &&
       (kFPAliasing == AliasingKind::kIndependent)) {
-    Run<AllocateSimd128RegistersPhase<LinearScanAllocator>>();
+    if (!Run<AllocateSimd128RegistersPhase<LinearScanAllocator>>())
+      return false;
   }
 
-  Run<DecideSpillingModePhase>();
-  Run<AssignSpillSlotsPhase>();
-  Run<CommitAssignmentPhase>();
+  if (!Run<DecideSpillingModePhase>()) return false;
+  if (!Run<AssignSpillSlotsPhase>()) return false;
+  if (!Run<CommitAssignmentPhase>()) return false;
 
   // TODO(chromium:725559): remove this check once
   // we understand the cause of the bug. We keep just the
@@ -82,14 +83,14 @@ void Pipeline::AllocateRegisters(const RegisterConfiguration* config,
     verifier->VerifyAssignment("Immediately after CommitAssignmentPhase.");
   }
 
-  Run<ConnectRangesPhase>();
+  if (!Run<ConnectRangesPhase>()) return false;
 
-  Run<ResolveControlFlowPhase>();
+  if (!Run<ResolveControlFlowPhase>()) return false;
 
-  Run<PopulateReferenceMapsPhase>();
+  if (!Run<PopulateReferenceMapsPhase>()) return false;
 
   if (v8_flags.turbo_move_optimization) {
-    Run<OptimizeMovesPhase>();
+    if (!Run<OptimizeMovesPhase>()) return false;
   }
 
   TraceSequence("after register allocation");
@@ -106,6 +107,7 @@ void Pipeline::AllocateRegisters(const RegisterConfiguration* config,
   }
 
   data()->ClearRegisterComponent();
+  return true;
 }
 
 [[nodiscard]] bool Pipeline::GenerateCode(
@@ -116,10 +118,10 @@ void Pipeline::AllocateRegisters(const RegisterConfiguration* config,
   data()->InitializeCodegenComponent(osr_helper, jump_optimization_info);
 
   // Perform instruction selection and register allocation.
-  PrepareForInstructionSelection(profile);
-  CHECK(SelectInstructions(linkage));
-  CHECK(AllocateRegisters(linkage->GetIncomingDescriptor()));
-  AssembleCode(linkage);
+  if (!PrepareForInstructionSelection(profile)) return false;
+  if (!SelectInstructions(linkage)) return false;
+  if (!AllocateRegisters(linkage->GetIncomingDescriptor())) return false;
+  if (!AssembleCode(linkage)) return false;
 
   if (v8_flags.turbo_profiling) {
     info()->profiler_data()->SetHash(initial_graph_hash);
@@ -135,9 +137,9 @@ void Pipeline::AllocateRegisters(const RegisterConfiguration* config,
     if (!SelectInstructions(linkage)) {
       return false;
     }
-    AllocateRegisters(linkage->GetIncomingDescriptor());
+    if (!AllocateRegisters(linkage->GetIncomingDescriptor())) return false;
     // Generate the final machine code.
-    AssembleCode(linkage);
+    if (!AssembleCode(linkage)) return false;
   }
   return true;
 }
@@ -145,17 +147,17 @@ void Pipeline::AllocateRegisters(const RegisterConfiguration* config,
 void BuiltinPipeline::OptimizeBuiltin() {
   Tracing::Scope tracing_scope(data()->info());
 
-  Run<CsaEarlyMachineOptimizationPhase>();
-  Run<CsaLoadEliminationPhase>();
-  Run<CsaLateEscapeAnalysisPhase>();
-  Run<CsaBranchEliminationPhase>();
-  Run<CsaOptimizePhase>();
+  CHECK(Run<CsaEarlyMachineOptimizationPhase>());
+  CHECK(Run<CsaLoadEliminationPhase>());
+  CHECK(Run<CsaLateEscapeAnalysisPhase>());
+  CHECK(Run<CsaBranchEliminationPhase>());
+  CHECK(Run<CsaOptimizePhase>());
 
   if (v8_flags.turboshaft_enable_debug_features) {
-    Run<DebugFeatureLoweringPhase>();
+    CHECK(Run<DebugFeatureLoweringPhase>());
   }
 
-  Run<CodeEliminationAndSimplificationPhase>();
+  CHECK(Run<CodeEliminationAndSimplificationPhase>());
 }
 
 }  // namespace v8::internal::compiler::turboshaft
