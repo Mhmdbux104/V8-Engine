@@ -30,6 +30,67 @@ namespace internal {
 
 #include "torque-generated/src/objects/contexts-tq-inl.inc"
 
+inline std::ostream& operator<<(std::ostream& os,
+                                ExtendedContextSlot::State state) {
+  switch (state) {
+    case ExtendedContextSlot::kConst:
+      os << "const";
+      break;
+    case ExtendedContextSlot::kSmi:
+      os << "smi";
+      break;
+    case ExtendedContextSlot::kInt32:
+      os << "int32";
+      break;
+    case ExtendedContextSlot::kFloat64:
+      os << "float64";
+      break;
+  }
+  return os;
+}
+
+Tagged<DependentCode> ExtendedContextSlot::dependent_code() const {
+  return dependent_code_.load();
+}
+
+void ExtendedContextSlot::set_dependent_code(Tagged<DependentCode> value,
+                                             WriteBarrierMode mode) {
+  dependent_code_.store(this, value, mode);
+}
+
+Tagged<Object> ExtendedContextSlot::tagged_value() const {
+  DCHECK(state() == kConst || state() == kSmi);
+  return tagged_value_.load();
+}
+
+double ExtendedContextSlot::float64_value() const {
+  DCHECK_EQ(state(), kFloat64);
+  return value_.value();
+}
+
+int32_t ExtendedContextSlot::int32_value() const {
+  DCHECK_EQ(state(), kInt32);
+  return *reinterpret_cast<const int32_t*>(&value_);
+}
+
+void ExtendedContextSlot::set_smi(Tagged<Smi> value) {
+  DCHECK_LE(state(), kSmi);
+  state_ = kSmi;
+  tagged_value_.store(this, value);
+}
+
+void ExtendedContextSlot::set_int32(int32_t value) {
+  DCHECK_LE(state(), kInt32);
+  state_ = kInt32;
+  *reinterpret_cast<int32_t*>(&value_) = value;
+}
+
+void ExtendedContextSlot::set_float64(double value) {
+  DCHECK_LE(state(), kFloat64);
+  state_ = kFloat64;
+  value_.set_value(value);
+}
+
 int ScriptContextTable::length(AcquireLoadTag) const {
   return length_.Acquire_Load().value();
 }

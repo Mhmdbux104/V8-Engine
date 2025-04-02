@@ -1256,6 +1256,31 @@ inline void MaglevAssembler::TestUint8AndJumpIfAllClear(
   JumpIf(kZero, target, distance);
 }
 
+inline void MaglevAssembler::LoadExtendedSlotState(Register state,
+                                                   Register slot) {
+  movl(state, FieldMemOperand(slot, offsetof(ExtendedContextSlot, state_)));
+}
+
+inline void MaglevAssembler::LoadExtendedSlotInt32Value(Register value,
+                                                        Register slot) {
+  movl(value, FieldMemOperand(slot, offsetof(ExtendedContextSlot, value_)));
+}
+
+inline void MaglevAssembler::LoadExtendedSlotFloat64Value(DoubleRegister value,
+                                                          Register slot) {
+  Movsd(value, FieldOperand(slot, offsetof(ExtendedContextSlot, value_)));
+}
+
+inline void MaglevAssembler::StoreExtendedSlotInt32Value(Register slot,
+                                                         Register value) {
+  movl(FieldMemOperand(slot, offsetof(ExtendedContextSlot, value_)), value);
+}
+
+inline void MaglevAssembler::StoreExtendedSlotFloat64Value(
+    Register slot, DoubleRegister value) {
+  Movsd(FieldOperand(slot, offsetof(ExtendedContextSlot, value_)), value);
+}
+
 inline void MaglevAssembler::LoadHeapNumberValue(DoubleRegister result,
                                                  Register heap_number) {
   Movsd(result, FieldOperand(heap_number, offsetof(HeapNumber, value_)));
