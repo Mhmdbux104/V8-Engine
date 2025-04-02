@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03273d41_0173d564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-02T13:11:13Z",
+      "side": 1,
+      "message": "LGTM with comments. I\u0027m rubberstamping `src/wasm/interpreter/*`, only took an extremely cursory look at those parts.",
+      "revId": "ffa7595de1e1a5d905b39475f02ee9140a316d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f90ad95_054112d7",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4097,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-02T13:11:13Z",
+      "side": 1,
+      "message": "I think it should be possible to undo the changes in this file. The early returns you\u0027re adding in `isolate.cc` should subsume this; installing the function that lets testcases request JSPI should be harmless. Am I missing something?\n\nIn other words, allowing test cases to call `enableJSPI()` should be the same as browsing to a website that sends the JSPI Origin Trial header.",
+      "range": {
+        "startLine": 4095,
+        "startChar": 0,
+        "endLine": 4097,
+        "endChar": 32
+      },
+      "revId": "ffa7595de1e1a5d905b39475f02ee9140a316d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f2f0ef_19a08870",
+        "filename": "src/wasm/interpreter/wasm-interpreter-runtime.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-02T13:11:13Z",
+      "side": 1,
+      "message": "Did you mean `kWasmRefString` as in line 140? One is nullable, the other is not. (I know the names are confusing; they\u0027re the C++ equivalents of the wat format expressions `stringref` (which is the shorthand for `(ref null string)`) and `(ref string)`, respectively.)\n\nThat said, this entire line is quite confusing to me. What does stringref have to do with anything? Are you abusing \"stringref\" as sentinel for \"non-nullable reference\"?",
+      "range": {
+        "startLine": 167,
+        "startChar": 54,
+        "endLine": 167,
+        "endChar": 68
+      },
+      "revId": "ffa7595de1e1a5d905b39475f02ee9140a316d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a7a3f9_7aa3ed66",
+        "filename": "src/wasm/interpreter/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11196,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-02T13:11:13Z",
+      "side": 1,
+      "message": "FYI, here and several times below: the `module_-\u003eheap_type(...)` helper makes this more convenient as it takes care of the `shared` bit and the `RefTypeKind`. But spelling it out is okay too.",
+      "range": {
+        "startLine": 11195,
+        "startChar": 25,
+        "endLine": 11196,
+        "endChar": 54
+      },
+      "revId": "ffa7595de1e1a5d905b39475f02ee9140a316d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
