@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a676aac9_ff5198c3",
+        "filename": "src/heap/heap-visitor-inl.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-02T17:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1c37829_ca68777c",
+      "range": {
+        "startLine": 181,
+        "startChar": 46,
+        "endLine": 181,
+        "endChar": 56
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f640bb7_5f478425",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-04-02T10:36:21Z",
       "side": 1,
       "message": "Maybe `CppHeapExternalObject` too?",
+      "range": {
+        "startLine": 271,
+        "startChar": 53,
+        "endLine": 271,
+        "endChar": 63
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146612de_c105d8eb",
+        "filename": "src/heap/heap-visitor.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-02T17:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f640bb7_5f478425",
       "range": {
         "startLine": 271,
         "startChar": 53,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b49a44f_1dcfcde6",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-02T17:15:53Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "5398e50b_d3705c9b",
+      "range": {
+        "startLine": 843,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 0
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a94c5c44_c295a5c5",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-04-02T10:36:21Z",
       "side": 1,
       "message": "Please remove this part since this new object is not part of JSObject hierarchy.",
+      "range": {
+        "startLine": 466,
+        "startChar": 41,
+        "endLine": 467,
+        "endChar": 47
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7d04e9_2d9fb62d",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-02T17:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a94c5c44_c295a5c5",
       "range": {
         "startLine": 466,
         "startChar": 41,
@@ -152,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b219a36_ab10a960",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-02T17:15:53Z",
+      "side": 1,
+      "message": "I started down that path before, but aligning these results in compile errors because there would be two conflicting types: the declaration created by the object macros resulting from adding `CppHeapPointerWrapperObject` to object-list-macros.h vs. the union.\n\nI renamed this to `IsCppHeapPointerWrapperObject()` to get them close.\n\nThe other unfortunate thing is that `CppHeapPointerWrapperObjectT` can technically hold objects that don\u0027t actually wrap cpp heap pointers, since `JSObject` is too broad. It might be possible to make this match, but the sites passing `JSObject` would need to change.",
+      "parentUuid": "f95c170c_c53d9ad8",
+      "range": {
+        "startLine": 524,
+        "startChar": 27,
+        "endLine": 524,
+        "endChar": 55
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b86d0292_2a7dbcf0",
         "filename": "src/profiler/heap-profiler.cc",
         "patchSetId": 26
@@ -163,6 +283,30 @@
       "writtenOn": "2025-04-02T13:34:44Z",
       "side": 1,
       "message": "I find the union weird here. The backref and merging logic really only works for API wrappers (where the JS and C++ object are merged in the heap snapshot).\n\nThat will not work for the newly introduced object.",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 24
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19630a63_fd3d33fe",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-02T17:15:53Z",
+      "side": 1,
+      "message": "Note this isn\u0027t the UnionOf union, but the cpp-pointer-extractor class (not sure if you meant the former or the latter).\n\nI removed `JSApiWrapper` in favor of the generic `CppHeapObjectWrapper` because `JSApiWrapper` had become solely an alias for `CppHeapObjectWrapper(Tagged\u003cJSObject\u003e)`.The constructor used here only works with API wrappers, and it\u0027s checked in the line above (so the new type will be excluded).\n\nWould it help readability to keep `JSApiWrapper` around as an alias?",
+      "parentUuid": "b86d0292_2a7dbcf0",
       "range": {
         "startLine": 63,
         "startChar": 4,
