@@ -20,6 +20,7 @@
 #include "src/objects/smi.h"
 #include "src/objects/tagged.h"
 #include "src/sandbox/external-pointer.h"
+#include "src/sandbox/untrusted.h"
 #include "src/strings/unicode-decoder.h"
 #include "third_party/simdutf/simdutf.h"
 
@@ -228,8 +229,9 @@ V8_OBJECT class String : public Name {
   const uint8_t* AddressOfCharacterAt(uint32_t start_index,
                                       const DisallowGarbageCollection& no_gc);
 
-  inline uint32_t length() const;
-  inline uint32_t length(AcquireLoadTag) const;
+  inline Untrusted<uint32_t> length() const;
+  inline uint32_t UncheckedLength() const;
+  inline uint32_t UncheckedLength(AcquireLoadTag) const;
 
   inline void set_length(uint32_t hash);
   inline void set_length(uint32_t hash, ReleaseStoreTag);
@@ -635,7 +637,7 @@ V8_OBJECT class String : public Name {
 
   template <class Visitor>
   static inline Tagged<ConsString> VisitFlat(
-      Visitor* visitor, Tagged<String> string, int offset,
+      Visitor* visitor, Tagged<String> string, uint32_t offset,
       const SharedStringAccessGuardIfNeeded& access_guard);
 
   static uint32_t constexpr kInlineLineEndsSize = 32;
@@ -1118,7 +1120,7 @@ V8_OBJECT class SlicedString : public String {
   inline void set_parent(Tagged<String> parent,
                          WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
-  inline int32_t offset() const;
+  inline uint32_t offset() const;
   inline void set_offset(int32_t offset);
 
   // Dispatched behavior.

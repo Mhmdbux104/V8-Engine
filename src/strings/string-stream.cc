@@ -194,7 +194,7 @@ void StringStream::Add(base::Vector<const char> format,
 void StringStream::PrintObject(Tagged<Object> o) {
   ShortPrint(o, this);
   if (IsString(o)) {
-    if (Cast<String>(o)->length() <= String::kMaxShortPrintLength) {
+    if (Cast<String>(o)->UncheckedLength() <= String::kMaxShortPrintLength) {
       return;
     }
   } else if (IsNumber(o) || IsOddball(o)) {
@@ -269,7 +269,7 @@ bool StringStream::IsMentionedObjectCacheClear(Isolate* isolate) {
 #endif
 
 bool StringStream::Put(Tagged<String> str) {
-  return Put(str, 0, str->length());
+  return Put(str, 0, str->UncheckedLength());
 }
 
 bool StringStream::Put(Tagged<String> str, int start, int end) {
@@ -289,7 +289,7 @@ bool StringStream::Put(Tagged<String> str, int start, int end) {
 void StringStream::PrintName(Tagged<Object> name) {
   if (IsString(name)) {
     Tagged<String> str = Cast<String>(name);
-    if (str->length() > 0) {
+    if (str->UncheckedLength() > 0) {
       Put(str);
     } else {
       Add("/* anonymous */");
@@ -308,9 +308,9 @@ void StringStream::PrintUsingMap(Isolate* isolate, Tagged<JSObject> js_object) {
       DCHECK_EQ(PropertyKind::kData, details.kind());
       Tagged<Object> key = descs->GetKey(i);
       if (IsString(key) || IsNumber(key)) {
-        int len = 3;
+        uint32_t len = 3;
         if (IsString(key)) {
-          len = Cast<String>(key)->length();
+          len = Cast<String>(key)->UncheckedLength();
         }
         for (; len < 18; len++) Put(' ');
         if (IsString(key)) {
@@ -438,7 +438,7 @@ void StringStream::PrintPrototype(Isolate* isolate, Tagged<JSFunction> fun,
             !Cast<String>(name)->Equals(Cast<String>(key))) {
           print_name = true;
         }
-        if (IsString(name) && Cast<String>(name)->length() == 0) {
+        if (IsString(name) && Cast<String>(name)->UncheckedLength() == 0) {
           print_name = false;
         }
         name = key;

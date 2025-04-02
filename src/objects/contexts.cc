@@ -802,7 +802,7 @@ namespace {
 // extensions.
 bool IsContexExtensionTestObject(Tagged<HeapObject> extension) {
   return IsInternalizedString(extension) &&
-         Cast<String>(extension)->length() == 1;
+         Cast<String>(extension)->UncheckedLength() == 1;
 }
 }  // namespace
 

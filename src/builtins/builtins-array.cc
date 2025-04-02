@@ -1121,7 +1121,7 @@ void CollectElementIndices(Isolate* isolate, DirectHandle<JSObject> object,
       auto js_value = Cast<JSPrimitiveWrapper>(object);
       DCHECK(IsString(js_value->value()));
       DirectHandle<String> string(Cast<String>(js_value->value()), isolate);
-      uint32_t length = static_cast<uint32_t>(string->length());
+      uint32_t length = string->UncheckedLength();
       uint32_t i = 0;
       uint32_t limit = std::min(length, range);
       for (; i < limit; i++) {

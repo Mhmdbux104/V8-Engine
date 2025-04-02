@@ -78,7 +78,7 @@ bool ParseFunction(ParseInfo* info,
   Handle<String> source(Cast<String>(script->source()), isolate);
   uint32_t start_pos = shared_info->StartPosition();
   uint32_t end_pos = shared_info->EndPosition();
-  if (end_pos > source->length()) {
+  if (end_pos > source->UncheckedLength()) {
     isolate->PushStackTraceAndDie(reinterpret_cast<void*>(script->ptr()),
                                   reinterpret_cast<void*>(source->ptr()));
   }

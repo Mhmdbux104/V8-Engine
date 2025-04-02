@@ -147,7 +147,7 @@ class LineEndsWrapper {
  public:
   explicit LineEndsWrapper(Isolate* isolate, DirectHandle<String> string)
       : ends_array_(String::CalculateLineEnds(isolate, string, false)),
-        string_len_(string->length()) {}
+        string_len_(string->UncheckedLength()) {}
   int length() {
     return ends_array_->length() + 1;
   }
