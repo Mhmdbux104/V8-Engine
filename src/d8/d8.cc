@@ -4093,7 +4093,7 @@ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
     // Enable JavaScript Promise Integration at runtime, to simulate
     // Origin Trial behavior.
     test_template->Set(isolate, "enableJSPI",
-                       FunctionTemplate::New(isolate, Shell::EnableJSPI));
+                        FunctionTemplate::New(isolate, Shell::EnableJSPI));
 
     test_template->Set(
         isolate, "setFlushDenormals",
