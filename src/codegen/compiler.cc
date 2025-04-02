@@ -1335,6 +1335,8 @@ MaybeHandle<Code> CompileMaglev(Isolate* isolate, Handle<JSFunction> function,
   function->SetInterruptBudget(isolate, BudgetModification::kRaise,
                                CodeKind::MAGLEV);
 
+  isolate->maglev_concurrent_dispatcher()->TriggerStaleJobsEagerly(isolate);
+
   return {};
 #else   // V8_ENABLE_MAGLEV
   UNREACHABLE();
@@ -4485,7 +4487,9 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
   DirectHandle<JSFunction> function = job->function();
   BytecodeOffset osr_offset = job->osr_offset();
 
-  if (function->ActiveTierIsTurbofan(isolate) && !job->is_osr()) {
+  if ((function->ActiveTierIsMaglev(isolate) ||
+       function->ActiveTierIsTurbofan(isolate)) &&
+      !job->is_osr()) {
     function->SetTieringInProgress(false, osr_offset);
     CompilerTracer::TraceAbortedMaglevCompile(
         isolate, function, BailoutReason::kHigherTierAvailable);

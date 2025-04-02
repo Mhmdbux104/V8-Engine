@@ -288,11 +288,14 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
             TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
         RCS_SCOPE(&local_isolate,
                   RuntimeCallCounterId::kOptimizeBackgroundMaglev);
-        CompilationJob::Status status =
-            job->ExecuteJob(local_isolate.runtime_call_stats(), &local_isolate);
-        if (status == CompilationJob::SUCCEEDED) {
-          outgoing_queue()->Enqueue(std::move(job));
-          isolate()->stack_guard()->RequestInstallMaglevCode();
+        // Skip if the function is already compiled.
+        if (job->is_osr() || !job->function()->ActiveTierIsMaglev(isolate())) {
+          CompilationJob::Status status = job->ExecuteJob(
+              local_isolate.runtime_call_stats(), &local_isolate);
+          if (status == CompilationJob::SUCCEEDED) {
+            outgoing_queue()->Enqueue(std::move(job));
+            isolate()->stack_guard()->RequestInstallMaglevCode();
+          }
         }
       } else if (destruction_queue()->Dequeue(&job)) {
         // Maglev jobs aren't cheap to destruct, so destroy them here in the
@@ -410,6 +413,27 @@ void MaglevConcurrentDispatcher::AwaitCompileJobs() {
   job_handle_ = V8::GetCurrentPlatform()->PostJob(
       priority, std::make_unique<JobTask>(this));
   DCHECK(incoming_queue_.IsEmpty());
+}
+
+void MaglevConcurrentDispatcher::TriggerStaleJobsEagerly(Isolate* isolate) {
+  QueueT::Node* h;
+  {
+    base::MutexGuard guard(&incoming_queue_.head_mutex_);
+    h = incoming_queue_.head_;
+  }
+  base::MutexGuard guard2(&incoming_queue_.tail_mutex_);
+  while (h->value && h != incoming_queue_.tail_) {
+    auto function = h->value->function();
+    if (isolate == function->GetIsolate()) {
+      if ((INT_MAX / 2) -
+              function->raw_feedback_cell(kAcquireLoad)->interrupt_budget() >
+          v8_flags.maglev_max_concurrent_recompilation_wait) {
+        function->RequestOptimization(isolate, CodeKind::MAGLEV,
+                                      ConcurrencyMode::kSynchronous);
+      }
+    }
+    h = h->next.Value();
+  }
 }
 
 void MaglevConcurrentDispatcher::Flush(BlockingBehavior behavior) {

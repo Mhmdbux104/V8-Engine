@@ -1174,9 +1174,8 @@ DEFINE_INT(concurrent_recompilation_queue_length, 8,
            "the length of the concurrent compilation queue")
 DEFINE_INT(concurrent_recompilation_delay, 0,
            "artificial compilation delay in ms")
-DEFINE_BOOL(concurrent_recompilation_front_running, true,
-            "move compile jobs to the front if recompilation is requested "
-            "multiple times")
+DEFINE_INT(maglev_max_concurrent_recompilation_wait, 100000,
+           "max wait before forcing eager maglev compile")
 DEFINE_UINT(
     concurrent_turbofan_max_threads, 4,
     "max number of threads that concurrent Turbofan can use (0 for unbounded)")

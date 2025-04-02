@@ -31,7 +31,6 @@ class LockedQueue final {
   inline bool Peek(Record* record) const;
   inline size_t size() const;
 
- private:
   struct Node;
 
   mutable base::Mutex head_mutex_;
