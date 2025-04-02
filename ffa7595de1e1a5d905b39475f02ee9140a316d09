@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4feb5e2b_0e7146a7",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4097,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-04-02T18:26:19Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "0f90ad95_054112d7",
+      "range": {
+        "startLine": 4095,
+        "startChar": 0,
+        "endLine": 4097,
+        "endChar": 32
+      },
+      "revId": "ffa7595de1e1a5d905b39475f02ee9140a316d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f2f0ef_19a08870",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a5b05f_fa725490",
+        "filename": "src/wasm/interpreter/wasm-interpreter-runtime.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-04-02T18:26:19Z",
+      "side": 1,
+      "message": "True! It was quite wrong, the interpreter does not even support wasm-stringref... I can\u0027t find the commit where we introduced that code, but it\u0027s certainly bad.",
+      "parentUuid": "68f2f0ef_19a08870",
+      "range": {
+        "startLine": 167,
+        "startChar": 54,
+        "endLine": 167,
+        "endChar": 68
+      },
+      "revId": "ffa7595de1e1a5d905b39475f02ee9140a316d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80a7a3f9_7aa3ed66",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-04-02T13:11:13Z",
       "side": 1,
       "message": "FYI, here and several times below: the `module_-\u003eheap_type(...)` helper makes this more convenient as it takes care of the `shared` bit and the `RefTypeKind`. But spelling it out is okay too.",
+      "range": {
+        "startLine": 11195,
+        "startChar": 25,
+        "endLine": 11196,
+        "endChar": 54
+      },
+      "revId": "ffa7595de1e1a5d905b39475f02ee9140a316d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbecc7e8_77a980b0",
+        "filename": "src/wasm/interpreter/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11196,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-04-02T18:26:19Z",
+      "side": 1,
+      "message": "Thanks for the suggestion!",
+      "parentUuid": "80a7a3f9_7aa3ed66",
       "range": {
         "startLine": 11195,
         "startChar": 25,
