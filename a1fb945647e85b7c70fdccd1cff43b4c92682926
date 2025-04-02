@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37f7e9c_190ebb6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-02T09:00:03Z",
+      "side": 1,
+      "message": "nico, could you review this? This is just a reland-as-is (except added a regression test), since the problem was fixed in another CL.",
+      "revId": "a1fb945647e85b7c70fdccd1cff43b4c92682926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
