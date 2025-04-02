@@ -462,6 +462,14 @@ DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsThinString) {
   return StringShape(Cast<String>(obj)->map()).IsThin();
 }
 
+DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsFatThinString) {
+  if (!IsString(obj, cage_base)) return false;
+  auto r = GetReadOnlyRoots();
+  auto m = obj->map();
+  return m == r.fat_thin_two_byte_string_map() ||
+         m == r.fat_thin_one_byte_string_map();
+}
+
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsSlicedString) {
   if (!IsString(obj, cage_base)) return false;
   return StringShape(Cast<String>(obj)->map()).IsSliced();

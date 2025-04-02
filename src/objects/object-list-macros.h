@@ -256,6 +256,7 @@ namespace internal {
   V(TemplateInfoWithProperties)                 \
   V(TemplateLiteralObject)                      \
   V(ThinString)                                 \
+  V(FatThinString)                              \
   V(TransitionArray)                            \
   V(TurboshaftFloat64RangeType)                 \
   V(TurboshaftFloat64SetType)                   \
