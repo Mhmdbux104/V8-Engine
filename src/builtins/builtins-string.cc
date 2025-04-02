@@ -154,8 +154,8 @@ BUILTIN(StringPrototypeLocaleCompare) {
                                      Object::ToString(isolate, args.at(1)));
 
   if (str1.is_identical_to(str2)) return Smi::zero();  // Equal.
-  int str1_length = str1->length();
-  int str2_length = str2->length();
+  int str1_length = str1->length().TrustNow();
+  int str2_length = str2->length().TrustNow();
 
   // Decide trivial cases without flattening.
   if (str1_length == 0) {
@@ -334,7 +334,7 @@ V8_WARN_UNUSED_RESULT static Tagged<Object> ConvertCase(
     DirectHandle<String> s, Isolate* isolate,
     unibrow::Mapping<Converter, 128>* mapping) {
   s = String::Flatten(isolate, s);
-  uint32_t length = s->length();
+  uint32_t length = s->length().TrustNow();
   // Assume that the string is not empty; we need this assumption later
   if (length == 0) return *s;
 

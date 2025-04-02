@@ -137,7 +137,7 @@ BUILTIN(RegExpRightContextGetter) {
   DirectHandle<RegExpMatchInfo> match_info = isolate->regexp_last_match_info();
   const int start_index = match_info->capture(1);
   Handle<String> last_subject(match_info->last_subject(), isolate);
-  const int len = last_subject->length();
+  const uint32_t len = last_subject->UncheckedLength();
   return *isolate->factory()->NewSubString(last_subject, start_index, len);
 }
 
@@ -357,7 +357,7 @@ BUILTIN(RegExpEscape) {
   }
   Handle<String> str = Cast<String>(value);
 
-  if (str->length() == 0) return ReadOnlyRoots(isolate).empty_string();
+  if (str->UncheckedLength() == 0) return ReadOnlyRoots(isolate).empty_string();
 
   DirectHandle<String> escaped;
 

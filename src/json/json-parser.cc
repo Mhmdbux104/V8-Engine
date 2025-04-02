@@ -306,7 +306,7 @@ JsonParser<Char>::JsonParser(Isolate* isolate, Handle<String> source)
       object_constructor_(isolate_->object_function()),
       original_source_(source) {
   size_t start = 0;
-  size_t length = source->length();
+  size_t length = source->UncheckedLength();
   PtrComprCageBase cage_base(isolate);
   if (IsSlicedString(*source, cage_base)) {
     Tagged<SlicedString> string = Cast<SlicedString>(*source);
@@ -338,10 +338,10 @@ template <typename Char>
 bool JsonParser<Char>::IsSpecialString() {
   // The special cases are undefined, NaN, Infinity, and {} being passed to the
   // parse method
-  int offset = IsSlicedString(*original_source_)
-                   ? Cast<SlicedString>(*original_source_)->offset()
-                   : 0;
-  size_t length = original_source_->length();
+  uint32_t offset = IsSlicedString(*original_source_)
+                        ? Cast<SlicedString>(*original_source_)->offset()
+                        : 0;
+  size_t length = original_source_->UncheckedLength();
 #define CASES(V)       \
   V("[object Object]") \
   V("undefined")       \
@@ -361,16 +361,16 @@ bool JsonParser<Char>::IsSpecialString() {
 
 template <typename Char>
 MessageTemplate JsonParser<Char>::GetErrorMessageWithEllipses(
-    DirectHandle<Object>& arg, DirectHandle<Object>& arg2, int pos) {
+    DirectHandle<Object>& arg, DirectHandle<Object>& arg2, uint32_t pos) {
   MessageTemplate message;
   Factory* factory = this->factory();
   arg = factory->LookupSingleCharacterStringFromCode(*cursor_);
-  int origin_source_length = original_source_->length();
+  uint32_t origin_source_length = original_source_->UncheckedLength();
   // Only provide context for strings with at least
   // kMinOriginalSourceLengthForContext characters in length.
   if (origin_source_length >= kMinOriginalSourceLengthForContext) {
-    int substring_start = 0;
-    int substring_end = origin_source_length;
+    uint32_t substring_start = 0;
+    uint32_t substring_end = origin_source_length;
     if (pos < kMaxContextCharacters) {
       message =
           MessageTemplate::kJsonParseUnexpectedTokenStartStringWithContext;
@@ -403,7 +403,7 @@ MessageTemplate JsonParser<Char>::GetErrorMessageWithEllipses(
 template <typename Char>
 MessageTemplate JsonParser<Char>::LookUpErrorMessageForJsonToken(
     JsonToken token, DirectHandle<Object>& arg, DirectHandle<Object>& arg2,
-    int pos) {
+    uint32_t pos) {
   MessageTemplate message;
   switch (token) {
     case JsonToken::EOS:
@@ -466,11 +466,12 @@ void JsonParser<Char>::ReportUnexpectedToken(
 
   // Parse failed. Current character is the unexpected token.
   Factory* factory = this->factory();
-  int offset = IsSlicedString(*original_source_)
-                   ? Cast<SlicedString>(*original_source_)->offset()
-                   : 0;
-  int pos = position() - offset;
-  DirectHandle<Object> arg(Smi::FromInt(pos), isolate());
+  uint32_t offset = IsSlicedString(*original_source_)
+                        ? Cast<SlicedString>(*original_source_)->offset()
+                        : 0;
+  uint32_t pos = position() - offset;
+  DirectHandle<Object> arg(Smi::FromInt(base::checked_cast<int32_t>(pos)),
+                           isolate());
   DirectHandle<Object> arg2;
   DirectHandle<Object> arg3;
   CalculateFileLocation(arg2, arg3);

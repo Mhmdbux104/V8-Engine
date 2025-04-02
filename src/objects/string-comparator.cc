@@ -49,12 +49,12 @@ void StringComparator::State::Advance(
 bool StringComparator::Equals(
     Tagged<String> string_1, Tagged<String> string_2,
     const SharedStringAccessGuardIfNeeded& access_guard) {
-  int length = string_1->length();
+  uint32_t length = string_1->UncheckedLength();
   state_1_.Init(string_1, access_guard);
   state_2_.Init(string_2, access_guard);
   while (true) {
-    int to_check = std::min(state_1_.length_, state_2_.length_);
-    DCHECK(to_check > 0 && to_check <= length);
+    uint32_t to_check = std::min(state_1_.length_, state_2_.length_);
+    DCHECK_LE(to_check, length);
     bool is_equal;
     if (state_1_.is_one_byte_) {
       if (state_2_.is_one_byte_) {

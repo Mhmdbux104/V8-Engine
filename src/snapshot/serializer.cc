@@ -712,7 +712,7 @@ void Serializer::ObjectSerializer::SerializeExternalStringAsSequentialString() {
   PtrComprCageBase cage_base(isolate());
   DCHECK(IsExternalString(*object_, cage_base));
   DirectHandle<ExternalString> string = Cast<ExternalString>(object_);
-  uint32_t length = string->length();
+  Untrusted<uint32_t> length = string->length();
   Tagged<Map> map;
   int content_size;
   int allocation_size;
@@ -722,15 +722,15 @@ void Serializer::ObjectSerializer::SerializeExternalStringAsSequentialString() {
   if (IsExternalOneByteString(*object_, cage_base)) {
     map = internalized ? roots.internalized_one_byte_string_map()
                        : roots.seq_one_byte_string_map();
-    allocation_size = SeqOneByteString::SizeFor(length);
-    content_size = length * kCharSize;
+    content_size = (length * kCharSize).Bounded(0, String::kMaxLength + 1);
+    allocation_size = SeqOneByteString::SizeFor(length.TrustNow());
     resource = reinterpret_cast<const uint8_t*>(
         Cast<ExternalOneByteString>(string)->resource()->data());
   } else {
     map = internalized ? roots.internalized_two_byte_string_map()
                        : roots.seq_two_byte_string_map();
-    allocation_size = SeqTwoByteString::SizeFor(length);
-    content_size = length * kShortSize;
+    content_size = (length * kShortSize).Bounded(0, String::kMaxLength + 1);
+    allocation_size = SeqTwoByteString::SizeFor(length.TrustNow());
     resource = reinterpret_cast<const uint8_t*>(
         Cast<ExternalTwoByteString>(string)->resource()->data());
   }
