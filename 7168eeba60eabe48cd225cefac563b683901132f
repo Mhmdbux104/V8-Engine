@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bec4395_de21f586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-02T13:42:18Z",
+      "side": 1,
+      "message": "Igor: PTAL. I considered dropping the `LookupIterator::WASM_OBJECT` state entirely, but the `LookupIterator` itself doesn\u0027t know _why_ we\u0027re performing a lookup, and for any kind of store we still want to bail out right away. By keeping the state and updating use sites of the LookupIterator, we can tailor this change such that only reads go up the prototype chain.\n\nManos: FYI.",
+      "revId": "7168eeba60eabe48cd225cefac563b683901132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
