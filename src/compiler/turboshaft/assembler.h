@@ -4620,6 +4620,14 @@ class TurboshaftAssemblerOpInterface
                                              array_type);
   }
 
+  OpIndex LoadTypedElementFromConstantTypedArray(OpIndex buffer,
+                                                 V<WordPtr> data_ptr,
+                                                 V<WordPtr> index,
+                                                 ExternalArrayType array_type) {
+    return ReduceIfReachableLoadTypedElementFromConstantTypedArray(
+        buffer, data_ptr, index, array_type);
+  }
+
   OpIndex LoadDataViewElement(V<Object> object, V<WordPtr> storage,
                               V<WordPtr> index, V<Word32> is_little_endian,
                               ExternalArrayType element_type) {
@@ -4636,6 +4644,14 @@ class TurboshaftAssemblerOpInterface
                          ExternalArrayType array_type) {
     ReduceIfReachableStoreTypedElement(buffer, base, external, index, value,
                                        array_type);
+  }
+
+  void StoreTypedElementToConstantTypedArray(OpIndex buffer,
+                                             V<WordPtr> data_ptr,
+                                             V<WordPtr> index, OpIndex value,
+                                             ExternalArrayType array_type) {
+    ReduceIfReachableStoreTypedElementToConstantTypedArray(
+        buffer, data_ptr, index, value, array_type);
   }
 
   void StoreDataViewElement(V<Object> object, V<WordPtr> storage,
