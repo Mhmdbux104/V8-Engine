@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dff6f552_f2b2272d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-02T16:49:38Z",
+      "side": 1,
+      "message": "I discussed this with colleagues, this approach should work.\n\nThere\u0027s also another idea which might be easier to implement than the above one:\n\n1) for each multi-version builtin define 3 builtin IDs: `Foo`, `Foo_impl_generic`, `Foo_impl_ISX`:\n - `Foo` will not be generated, they\u0027ll just be a copy of `Illegal`\u0027s builtin\u0027s `Code` object, it\u0027s just a placeholder for the selected version, we\u0027ll use this ID for referencing multi-version builtins,\n - `Foo_impl_generic`, `Foo_impl_ISX` - these are the actual variants compiled in respective CPU modes,\n \n2) RO deserializer will copy contents of all `impl_generic`/`impl_ISX` Code objects to `selected` Code object (this can be done right before the RO space sealing),\n\n3) RO deserializer will clear contents of all `selected` builtins by copying contents of `kIllegal`\u0027s `Code` object.\n\nWith this approach, there\u0027s no \"swapping\" and there\u0027s no need to keep track of whether the builtins were swapped or not - we always copy `Code` object contents in one direction `Foo_impl_generic`/`Foo_impl_ISX` -\u003e `Foo` or `Illegal` -\u003e `Foo`.\nThis approach will also allow us to support more versions than just two if we ever need them.\n\nWDYT?",
+      "parentUuid": "80e8438a_713df2c2",
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2646dc0f_716203f8",
         "filename": "src/snapshot/startup-deserializer.cc",
         "patchSetId": 58
