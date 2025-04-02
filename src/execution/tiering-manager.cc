@@ -181,8 +181,10 @@ int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
                        Tagged<JSFunction> function,
                        CachedTieringDecision cached_tiering_decision,
                        int bytecode_length) {
-  // Avoid interrupts while we're already tiering.
-  if (function->tiering_in_progress()) return INT_MAX / 2;
+  // Avoid hammering interrupts while we're already tiering.
+  if (function->tiering_in_progress()) {
+    return v8_flags.invocation_count_for_turbofan * bytecode_length;
+  }
 
   const std::optional<CodeKind> existing_request =
       function->GetRequestedOptimizationIfAny(isolate);
@@ -300,14 +302,15 @@ void TieringManager::MaybeOptimizeFrame(Tagged<JSFunction> function,
   static_assert(kTieringStateInProgressBlocksTierup);
   if (V8_UNLIKELY(tiering_in_progress) || V8_UNLIKELY(osr_in_progress)) {
     if (v8_flags.concurrent_recompilation_front_running &&
-        ((tiering_in_progress && function->ActiveTierIsMaglev(isolate_)) ||
-         (osr_in_progress &&
-          function->feedback_vector()->maybe_has_optimized_osr_code()))) {
-      // TODO(olivf): In the case of Maglev we tried a queue with two
-      // priorities, but it seems not actually beneficial. More
-      // investigation is needed.
-      isolate_->IncreaseConcurrentOptimizationPriority(CodeKind::TURBOFAN_JS,
-                                                       function->shared());
+        (tiering_in_progress || osr_in_progress)) {
+      if (function->ActiveTierIsMaglev(isolate_) ||
+          function->ActiveTierIsTurbofan(isolate_)) {
+        isolate_->IncreaseConcurrentOptimizationPriority(CodeKind::TURBOFAN_JS,
+                                                         function->shared());
+      } else if (tiering_in_progress) {
+        function->RequestOptimization(isolate_, CodeKind::MAGLEV,
+                                      ConcurrencyMode::kSynchronous);
+      }
     }
     // Note: This effectively disables further tiering actions (e.g. OSR, or
     // tiering up into Maglev) for the function while it is being compiled.
