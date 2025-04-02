@@ -159,7 +159,7 @@ BUILTIN(Trace) {
   }
 
   DirectHandle<String> name_str = Cast<String>(name_arg);
-  if (name_str->length() == 0) {
+  if (name_str->UncheckedLength() == 0) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kTraceEventNameLengthError));
   }

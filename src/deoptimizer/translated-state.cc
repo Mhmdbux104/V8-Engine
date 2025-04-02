@@ -573,18 +573,19 @@ Tagged<Object> TranslatedValue::GetRawValue() const {
         // the fast string builder optimization of Turbofan's
         // StringBuilderOptimizer/EffectControlLinearizer.
         Tagged<SlicedString> string = Cast<SlicedString>(object);
-        if (string->length() < SlicedString::kMinLength) {
+        if (string->UncheckedLength() < SlicedString::kMinLength) {
           Tagged<String> backing_store = string->parent();
           CHECK(IsSeqString(backing_store));
 
           // Creating filler at the end of the backing store if needed.
           int string_size =
               IsSeqOneByteString(backing_store)
-                  ? SeqOneByteString::SizeFor(backing_store->length())
-                  : SeqTwoByteString::SizeFor(backing_store->length());
-          int needed_size = IsSeqOneByteString(backing_store)
-                                ? SeqOneByteString::SizeFor(string->length())
-                                : SeqTwoByteString::SizeFor(string->length());
+                  ? SeqOneByteString::SizeFor(backing_store->UncheckedLength())
+                  : SeqTwoByteString::SizeFor(backing_store->UncheckedLength());
+          int needed_size =
+              IsSeqOneByteString(backing_store)
+                  ? SeqOneByteString::SizeFor(string->UncheckedLength())
+                  : SeqTwoByteString::SizeFor(string->UncheckedLength());
           if (needed_size < string_size) {
             Address new_end = backing_store.address() + needed_size;
             isolate()->heap()->CreateFillerObjectAt(
@@ -592,7 +593,7 @@ Tagged<Object> TranslatedValue::GetRawValue() const {
           }
 
           // Updating backing store's length, effectively trimming it.
-          backing_store->set_length(string->length());
+          backing_store->set_length(string->UncheckedLength());
 
           // Zeroing the padding bytes of {backing_store}.
           SeqString::DataAndPaddingSizes sz =

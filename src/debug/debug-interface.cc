@@ -79,7 +79,10 @@ i::Handle<i::String> GetBigIntStringPresentationHandle(
               ->NewConsString(
                   i_isolate->factory()->NewStringFromAsciiChecked("-0x"),
                   i_isolate->factory()->NewProperSubString(
-                      string_value, 1, string_value->length() - 1))
+                      string_value, 1,
+                      string_value->length().Bounded(1,
+                                                     String::kMaxLength + 1) -
+                          1))
               .ToHandleChecked();
     } else {
       string_value =
@@ -434,7 +437,8 @@ bool CanBreakProgram(Isolate* v8_isolate) {
 size_t ScriptSource::Length() const {
   auto source = Utils::OpenDirectHandle(this);
   if (IsString(*source)) {
-    return i::Cast<i::String>(source)->length();
+    return i::Cast<i::String>(source)->length().Bounded(0,
+                                                        String::kMaxLength + 1);
   }
   return Size();
 }
@@ -449,7 +453,13 @@ size_t ScriptSource::Size() const {
   auto source = Utils::OpenDirectHandle(this);
   if (!IsString(*source)) return 0;
   auto string = i::Cast<i::String>(source);
-  return string->length() * (string->IsTwoByteRepresentation() ? 2 : 1);
+  i::Untrusted<uint32_t> length = string->length();
+
+  if (string->IsTwoByteRepresentation()) {
+    length *= 2;
+  }
+
+  return length.Bounded(0, String::kMaxLength + 1);
 }
 
 MaybeLocal<String> ScriptSource::JavaScriptCode() const {
@@ -509,7 +519,7 @@ int Script::EndLine() const {
   i::HandleScope scope(isolate);
   i::Script::PositionInfo info;
   i::Script::GetPositionInfo(
-      script, i::Cast<i::String>(script->source())->length(), &info);
+      script, i::Cast<i::String>(script->source())->UncheckedLength(), &info);
   return info.line;
 }
 
@@ -527,7 +537,7 @@ int Script::EndColumn() const {
   i::HandleScope scope(isolate);
   i::Script::PositionInfo info;
   i::Script::GetPositionInfo(
-      script, i::Cast<i::String>(script->source())->length(), &info);
+      script, i::Cast<i::String>(script->source())->UncheckedLength(), &info);
   return info.column;
 }
 
