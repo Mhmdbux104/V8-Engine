@@ -288,11 +288,13 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
             TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
         RCS_SCOPE(&local_isolate,
                   RuntimeCallCounterId::kOptimizeBackgroundMaglev);
-        CompilationJob::Status status =
-            job->ExecuteJob(local_isolate.runtime_call_stats(), &local_isolate);
-        if (status == CompilationJob::SUCCEEDED) {
-          outgoing_queue()->Enqueue(std::move(job));
-          isolate()->stack_guard()->RequestInstallMaglevCode();
+        if (!job->function()->ActiveTierIsMaglev(isolate())) {
+          CompilationJob::Status status = job->ExecuteJob(
+              local_isolate.runtime_call_stats(), &local_isolate);
+          if (status == CompilationJob::SUCCEEDED) {
+            outgoing_queue()->Enqueue(std::move(job));
+            isolate()->stack_guard()->RequestInstallMaglevCode();
+          }
         }
       } else if (destruction_queue()->Dequeue(&job)) {
         // Maglev jobs aren't cheap to destruct, so destroy them here in the
