@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574389f9_2572d121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-02T10:36:21Z",
+      "side": 1,
+      "message": "lgtm with final nits",
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c37829_ca68777c",
+        "filename": "src/heap/heap-visitor-inl.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-02T10:36:21Z",
+      "side": 1,
+      "message": "Ditto: `CppHeapExternalObject`.",
+      "range": {
+        "startLine": 181,
+        "startChar": 46,
+        "endLine": 181,
+        "endChar": 56
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f640bb7_5f478425",
+        "filename": "src/heap/heap-visitor.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-02T10:36:21Z",
+      "side": 1,
+      "message": "Maybe `CppHeapExternalObject` too?",
+      "range": {
+        "startLine": 271,
+        "startChar": 53,
+        "endLine": 271,
+        "endChar": 63
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5398e50b_d3705c9b",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-02T10:36:21Z",
+      "side": 1,
+      "message": "These two are no longer necessary since this object is not a part of JSObject hierarchy.",
+      "range": {
+        "startLine": 843,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 0
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a94c5c44_c295a5c5",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-02T10:36:21Z",
+      "side": 1,
+      "message": "Please remove this part since this new object is not part of JSObject hierarchy.",
+      "range": {
+        "startLine": 466,
+        "startChar": 41,
+        "endLine": 467,
+        "endChar": 47
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95c170c_c53d9ad8",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-02T10:36:21Z",
+      "side": 1,
+      "message": "It would be nice to make the name of this predicate match the name of the `CppHeapPointerWrapperObjectT` type. How about dropping the \"T\" from the latter and renaming this one to `IsCppHeapPointerWrapperObject(..)`?",
+      "range": {
+        "startLine": 524,
+        "startChar": 27,
+        "endLine": 524,
+        "endChar": 55
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
