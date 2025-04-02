@@ -34,6 +34,24 @@
       "parentUuid": "a08b218b_a6b3597f",
       "revId": "026cc4444c7ac38e15b9692153edf3b912e08c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c3fa20_931d0add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-04-02T15:00:44Z",
+      "side": 1,
+      "message": "Thank you! I was able to update the CL with your tips!",
+      "parentUuid": "47285dfb_fb39352c",
+      "revId": "026cc4444c7ac38e15b9692153edf3b912e08c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
