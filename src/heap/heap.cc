@@ -1746,6 +1746,9 @@ void Heap::CollectGarbage(AllocationSpace space,
     StartIncrementalMarkingIfAllocationLimitIsReached(
         main_thread_local_heap(), GCFlagsForIncrementalMarking(),
         kGCCallbackScheduleIdleGarbageCollection);
+    if (v8_flags.minor_ms) {
+      StartMinorMSIncrementalMarkingIfNeeded();
+    }
   }
 
   if (!CanExpandOldGeneration(0)) {
