@@ -16,6 +16,108 @@
       "message": "PTAL",
       "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5100ec_63f2c25a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-04-02T06:21:47Z",
+      "side": 1,
+      "message": "High-level comment: I\u0027m not sure about the ArrayList/maybe-promote approach. I think it might lead to issues of needlessly invalidating some acceptance subgraphs, and it makes the algorithm a bit more complex.\n\nMy preferred approach is to assign dedicated instance types to these 2 ArrayList uses. (Also, then all my comments below become obsolete :)",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6cf1e2_276ec4e5",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-04-02T06:21:47Z",
+      "side": 1,
+      "message": "suggestion: kReject?",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9c0f8c_3ba7fc68",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-04-02T06:21:47Z",
+      "side": 1,
+      "message": "So any \u0027maybe\u0027 object that is referenced by any other \u0027yes|maybe\u0027 object becomes part of the acceptance graph?\n\nCan this cause problems involving other, unexpected ArrayLists (i.e. not hanging off `property_list` or `property_accessors`. Such objects could invalidate the entire acceptance subgraph, no?",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc93940d_b3cfafb8",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-04-02T06:21:47Z",
+      "side": 1,
+      "message": "What if there is no \u0027later\u0027 and we never encounter this object again? In particular, it won\u0027t be inserted into `promo_rejected` and we won\u0027t call `LogRejectedPromotionForFailedPredicate`.\n\nPlease add logging output for this case.",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f294950_a3014cac",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-04-02T06:21:47Z",
+      "side": 1,
+      "message": "Can this lead to endless recursion if `o` directly references itself?",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129bca37_8db49aa0",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-04-02T06:21:47Z",
+      "side": 1,
+      "message": "Since \"context\" is such an overloaded term in V8, please elaborate :)\n\nAnd maybe_host_ appears to be unused.",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
