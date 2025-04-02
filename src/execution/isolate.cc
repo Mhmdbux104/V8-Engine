@@ -3659,6 +3659,8 @@ bool Isolate::IsWasmStringRefEnabled(DirectHandle<NativeContext> context) {
 
 bool Isolate::IsWasmJSPIRequested(DirectHandle<NativeContext> context) {
 #ifdef V8_ENABLE_WEBASSEMBLY
+  if (v8_flags.wasm_jitless) return false;
+
   v8::WasmJSPIEnabledCallback jspi_callback = wasm_jspi_enabled_callback();
   if (jspi_callback) {
     v8::Local<v8::Context> api_context = v8::Utils::ToLocal(context);
@@ -6451,6 +6453,8 @@ void Isolate::FireCallCompletedCallbackInternal(
 
 #ifdef V8_ENABLE_WEBASSEMBLY
 void Isolate::WasmInitJSPIFeature() {
+  if (v8_flags.wasm_jitless) return;
+
   if (IsUndefined(root(RootIndex::kActiveContinuation))) {
     wasm::StackMemory* stack(wasm::StackMemory::GetCentralStackView(this));
     this->wasm_stacks().emplace_back(stack);
