@@ -12,6 +12,7 @@
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/objects/allocation-site-inl.h"
+#include "src/objects/contexts.h"
 #include "src/objects/internal-index.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-function-inl.h"
@@ -41,7 +42,7 @@ namespace compiler {
   V(PretenureMode)                      \
   V(Protector)                          \
   V(PrototypeProperty)                  \
-  V(ScriptContextSlotProperty)          \
+  V(ExtendedContextSlot)                \
   V(StableMap)                          \
   V(Transition)                         \
   V(ObjectSlotValue)
@@ -906,50 +907,38 @@ class GlobalPropertyDependency final : public CompilationDependency {
   const bool read_only_;
 };
 
-class ScriptContextSlotPropertyDependency final : public CompilationDependency {
+class ExtendedContextSlotDependency final : public CompilationDependency {
  public:
-  ScriptContextSlotPropertyDependency(
-      ContextRef script_context, size_t index,
-      ContextSidePropertyCell::Property property)
-      : CompilationDependency(kScriptContextSlotProperty),
-        script_context_(script_context),
-        index_(index),
-        property_(property) {
-    DCHECK(v8_flags.script_context_mutable_heap_number ||
-           v8_flags.const_tracking_let);
-  }
+  ExtendedContextSlotDependency(ExtendedContextSlotRef slot,
+                                ExtendedContextSlot::State state)
+      : CompilationDependency(kExtendedContextSlot),
+        slot_(slot),
+        state_(state) {}
 
   bool IsValid(JSHeapBroker* broker) const override {
-    return script_context_.object()->GetScriptContextSideProperty(index_) ==
-           property_;
+    return slot_.state() == state_;
   }
 
   void Install(JSHeapBroker* broker, PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid(broker));
-    Isolate* isolate = broker->isolate();
-    deps->Register(
-        handle(Context::GetOrCreateContextSidePropertyCell(
-                   script_context_.object(), index_, property_, isolate),
-               isolate),
-        DependentCode::kScriptContextSlotPropertyChangedGroup);
+    deps->Register(slot_.object(),
+                   DependentCode::kExtendedContextSlotChangedGroup);
   }
 
  private:
   size_t Hash() const override {
     ObjectRef::Hash h;
-    return base::hash_combine(h(script_context_), index_);
+    return base::hash_combine(h(slot_), state_);
   }
 
   bool Equals(const CompilationDependency* that) const override {
-    const ScriptContextSlotPropertyDependency* const zat =
-        that->AsScriptContextSlotProperty();
-    return script_context_.equals(zat->script_context_) &&
-           index_ == zat->index_ && property_ == zat->property_;
+    const ExtendedContextSlotDependency* const zat =
+        that->AsExtendedContextSlot();
+    return slot_.equals(zat->slot_) && state_ == zat->state_;
   }
 
-  const ContextRef script_context_;
-  size_t index_;
-  ContextSidePropertyCell::Property property_;
+  const ExtendedContextSlotRef slot_;
+  const ExtendedContextSlot::State state_;
 };
 
 class EmptyContextExtensionDependency final : public CompilationDependency {
@@ -1302,19 +1291,28 @@ void CompilationDependencies::DependOnGlobalProperty(PropertyCellRef cell) {
   RecordDependency(zone_->New<GlobalPropertyDependency>(cell, type, read_only));
 }
 
-bool CompilationDependencies::DependOnScriptContextSlotProperty(
-    ContextRef script_context, size_t index,
-    ContextSidePropertyCell::Property property, JSHeapBroker* broker) {
+bool CompilationDependencies::DependOnExtendedContextSlot(
+    ContextRef script_context, size_t index, ExtendedContextSlot::State state,
+    JSHeapBroker* broker) {
   if ((v8_flags.const_tracking_let ||
        v8_flags.script_context_mutable_heap_number) &&
-      script_context.object()->IsScriptContext() &&
-      script_context.object()->GetScriptContextSideProperty(index) ==
-          property) {
-    RecordDependency(zone_->New<ScriptContextSlotPropertyDependency>(
-        script_context, index, property));
+      script_context.object()->IsScriptContext()) {
+    auto value = script_context.get(broker, static_cast<int>(index));
+    if (!value || !value->IsExtendedContextSlot()) {
+      return false;
+    }
+    auto slot = value->AsExtendedContextSlot();
+    RecordDependency(zone_->New<ExtendedContextSlotDependency>(slot, state));
     return true;
   }
   return false;
+}
+
+bool CompilationDependencies::DependOnExtendedContextSlot(
+    ExtendedContextSlotRef slot) {
+  RecordDependency(
+      zone_->New<ExtendedContextSlotDependency>(slot, slot.state()));
+  return true;
 }
 
 bool CompilationDependencies::DependOnEmptyContextExtension(
