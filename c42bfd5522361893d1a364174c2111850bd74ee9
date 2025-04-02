@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3d6b67_1afc29a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-02T13:49:47Z",
+      "side": 1,
+      "message": "PTAL: Manos as primary reviewer, Michael for `src/heap/`.\n\nUses (and tests) will follow.",
+      "revId": "c42bfd5522361893d1a364174c2111850bd74ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d1c847_9832abdc",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-02T13:49:47Z",
+      "side": 1,
+      "message": "Both flags added here are still unused as of this CL (but uses will follow soon).\n\nThe fact that they default to `true` doesn\u0027t affect production code, because the behavior they control is hidden behind `--experimental-wasm-custom-descriptors` anyway.\n\nI introduced separate flags so that later experiments can turn off the performance and behavioral impact of any option they\u0027re not interested in testing.",
+      "range": {
+        "startLine": 1833,
+        "startChar": 12,
+        "endLine": 1833,
+        "endChar": 42
+      },
+      "revId": "c42bfd5522361893d1a364174c2111850bd74ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
