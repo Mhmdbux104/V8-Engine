@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad02236_d14117c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-02T13:32:31Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "82e1de42635bdc364c28eea5a2aaa2aa7fcf9826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa969853_792ea174",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-02T13:32:31Z",
+      "side": 1,
+      "message": "This comment seems to be outdated.",
+      "revId": "82e1de42635bdc364c28eea5a2aaa2aa7fcf9826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
