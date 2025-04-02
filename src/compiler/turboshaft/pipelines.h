@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "src/base/base-export.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/compiler/backend/register-allocator-verifier.h"
 #include "src/compiler/basic-block-instrumentor.h"
@@ -62,7 +63,7 @@ class V8_EXPORT_PRIVATE Pipeline {
   }
 
   template <TurboshaftPhase Phase, typename... Args>
-  auto Run(Args&&... args) {
+  V8_WARN_UNUSED_RESULT auto Run(Args&&... args) {
     // Setup run scope.
     PhaseScope phase_scope(data_->pipeline_statistics(), Phase::phase_name());
     ZoneWithName<Phase::kPhaseName> temp_zone(data_->zone_stats(),
@@ -83,13 +84,13 @@ class V8_EXPORT_PRIVATE Pipeline {
       if constexpr (produces_printable_graph<Phase>::value) {
         PrintGraph(temp_zone, Phase::phase_name());
       }
-      return;
+      return !data_->info()->was_cancelled();
     } else {
       auto result = phase.Run(data_, temp_zone, std::forward<Args>(args)...);
       if constexpr (produces_printable_graph<Phase>::value) {
         PrintGraph(temp_zone, Phase::phase_name());
       }
-      return result;
+      return !data_->info()->was_cancelled() ? result : std::nullopt;
     }
     UNREACHABLE();
   }
@@ -180,56 +181,57 @@ class V8_EXPORT_PRIVATE Pipeline {
     // `MachineLoweringPhase` since we can reuse the `DataViewLoweringReducer`
     // there and avoid a separate phase.
     if (v8_flags.turboshaft_wasm_in_js_inlining) {
-      Run<turboshaft::WasmInJSInliningPhase>();
+      if (!Run<turboshaft::WasmInJSInliningPhase>()) return false;
     }
 #endif  // !V8_ENABLE_WEBASSEMBLY
 
-    Run<turboshaft::MachineLoweringPhase>();
+    if (!Run<turboshaft::MachineLoweringPhase>()) return false;
 
     if (v8_flags.turboshaft_loop_unrolling) {
-      Run<turboshaft::LoopUnrollingPhase>();
+      if (!Run<turboshaft::LoopUnrollingPhase>()) return false;
     }
 
     if (v8_flags.turbo_store_elimination) {
-      Run<turboshaft::StoreStoreEliminationPhase>();
+      if (!Run<turboshaft::StoreStoreEliminationPhase>()) return false;
     }
 
-    Run<turboshaft::OptimizePhase>();
+    if (!Run<turboshaft::OptimizePhase>()) return false;
 
     if (v8_flags.turboshaft_typed_optimizations) {
-      Run<turboshaft::TypedOptimizationsPhase>();
+      if (!Run<turboshaft::TypedOptimizationsPhase>()) return false;
     }
 
     if (v8_flags.turboshaft_assert_types) {
-      Run<turboshaft::TypeAssertionsPhase>();
+      if (!Run<turboshaft::TypeAssertionsPhase>()) return false;
     }
 
     // Perform dead code elimination, reduce stack checks, simplify loads on
     // platforms where required, ...
-    Run<turboshaft::CodeEliminationAndSimplificationPhase>();
+    if (!Run<turboshaft::CodeEliminationAndSimplificationPhase>()) return false;
 
 #ifdef V8_ENABLE_DEBUG_CODE
     if (V8_UNLIKELY(v8_flags.turboshaft_enable_debug_features)) {
       // This phase has to run very late to allow all previous phases to use
       // debug features.
-      Run<turboshaft::DebugFeatureLoweringPhase>();
+      if (!Run<turboshaft::DebugFeatureLoweringPhase>()) return false;
     }
 #endif  // V8_ENABLE_DEBUG_CODE
 
     return true;
   }
 
-  void RunSimplificationAndNormalizationPhase() {
-    Run<SimplificationAndNormalizationPhase>();
+  V8_WARN_UNUSED_RESULT bool RunSimplificationAndNormalizationPhase() {
+    if (!Run<SimplificationAndNormalizationPhase>()) return false;
+    return true;
   }
 
-  void PrepareForInstructionSelection(
+  V8_WARN_UNUSED_RESULT bool PrepareForInstructionSelection(
       const ProfileDataFromFile* profile = nullptr) {
     if (V8_UNLIKELY(data()->pipeline_kind() == TurboshaftPipelineKind::kCSA ||
                     data()->pipeline_kind() ==
                         TurboshaftPipelineKind::kTSABuiltin)) {
       if (profile) {
-        Run<ProfileApplicationPhase>(profile);
+        if (!Run<ProfileApplicationPhase>(profile)) return false;
       }
 
       if (v8_flags.reorder_builtins &&
@@ -259,7 +261,7 @@ class V8_EXPORT_PRIVATE Pipeline {
 
         info()->set_profiler_data(profiler_data);
 
-        Run<BlockInstrumentationPhase>();
+        if (!Run<BlockInstrumentationPhase>()) return false;
       } else {
         // We run an empty copying phase to make sure that we have the same
         // control flow as when taking the profile.
@@ -272,9 +274,9 @@ class V8_EXPORT_PRIVATE Pipeline {
     // DecompressionOptimization has to run as the last phase because it
     // constructs an (slightly) invalid graph that mixes Tagged and Compressed
     // representations.
-    Run<DecompressionOptimizationPhase>();
+    if (!Run<DecompressionOptimizationPhase>()) return false;
 
-    Run<SpecialRPOSchedulingPhase>();
+    return Run<SpecialRPOSchedulingPhase>();
   }
 
   [[nodiscard]] bool SelectInstructions(Linkage* linkage) {
@@ -326,7 +328,8 @@ class V8_EXPORT_PRIVATE Pipeline {
     // }
   }
 
-  bool AllocateRegisters(CallDescriptor* call_descriptor) {
+  V8_WARN_UNUSED_RESULT bool AllocateRegisters(
+      CallDescriptor* call_descriptor) {
     BeginPhaseKind("V8.TFRegisterAllocation");
 
     bool run_verifier = v8_flags.turbo_verify_allocation;
@@ -341,24 +344,24 @@ class V8_EXPORT_PRIVATE Pipeline {
           RegisterConfiguration::RestrictGeneralRegisters(registers));
       config = restricted_config.get();
     }
-    AllocateRegisters(config, call_descriptor, run_verifier);
+    if (!AllocateRegisters(config, call_descriptor, run_verifier)) return false;
 
     // Verify the instruction sequence has the same hash in two stages.
     VerifyGeneratedCodeIsIdempotent();
 
-    Run<FrameElisionPhase>();
+    if (!Run<FrameElisionPhase>()) return false;
 
     // TODO(mtrofin): move this off to the register allocator.
     bool generate_frame_at_start =
         data_->sequence()->instruction_blocks().front()->must_construct_frame();
     // Optimimize jumps.
     if (v8_flags.turbo_jt) {
-      Run<JumpThreadingPhase>(generate_frame_at_start);
+      if (!Run<JumpThreadingPhase>(generate_frame_at_start)) return false;
     }
 
     EndPhaseKind();
 
-    return true;
+    return !info()->was_cancelled();
   }
 
   bool MayHaveUnverifiableGraph() const {
@@ -389,16 +392,17 @@ class V8_EXPORT_PRIVATE Pipeline {
     }
   }
 
-  void AllocateRegisters(const RegisterConfiguration* config,
-                         CallDescriptor* call_descriptor, bool run_verifier);
+  V8_WARN_UNUSED_RESULT bool AllocateRegisters(
+      const RegisterConfiguration* config, CallDescriptor* call_descriptor,
+      bool run_verifier);
 
-  void AssembleCode(Linkage* linkage) {
+  V8_WARN_UNUSED_RESULT bool AssembleCode(Linkage* linkage) {
     BeginPhaseKind("V8.TFCodeGeneration");
     data()->InitializeCodeGenerator(linkage);
 
     UnparkedScopeIfNeeded unparked_scope(data()->broker());
 
-    Run<AssembleCodePhase>();
+    if (!Run<AssembleCodePhase>()) return false;
     if (info()->trace_turbo_json()) {
       TurboJsonFile json_of(info(), std::ios_base::app);
       json_of
@@ -411,16 +415,17 @@ class V8_EXPORT_PRIVATE Pipeline {
 
     data()->ClearInstructionComponent();
     EndPhaseKind();
+    return !info()->was_cancelled();
   }
 
   MaybeHandle<Code> GenerateCode(CallDescriptor* call_descriptor) {
     Linkage linkage(call_descriptor);
-    PrepareForInstructionSelection();
+    if (!PrepareForInstructionSelection()) return {};
     if (!SelectInstructions(&linkage)) {
       return MaybeHandle<Code>();
     }
-    AllocateRegisters(linkage.GetIncomingDescriptor());
-    AssembleCode(&linkage);
+    if (!AllocateRegisters(linkage.GetIncomingDescriptor())) return {};
+    if (!AssembleCode(&linkage)) return {};
     return FinalizeCode();
   }
 
@@ -436,7 +441,7 @@ class V8_EXPORT_PRIVATE Pipeline {
     if (data_->broker() && retire_broker) {
       data_->broker()->Retire();
     }
-    Run<FinalizeCodePhase>();
+    if (!Run<FinalizeCodePhase>()) return {};
 
     MaybeIndirectHandle<Code> maybe_code = data_->code();
     IndirectHandle<Code> code;
