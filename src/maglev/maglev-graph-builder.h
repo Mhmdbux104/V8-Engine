@@ -1329,7 +1329,8 @@ class MaglevGraphBuilder {
                                                ValueNode* property_array);
 
   template <Builtin kBuiltin>
-  CallBuiltin* BuildCallBuiltin(std::initializer_list<ValueNode*> inputs) {
+  CallBuiltin* BuildCallBuiltin(std::initializer_list<ValueNode*> inputs,
+                                ValueNode* context = nullptr) {
     using Descriptor = typename CallInterfaceDescriptorFor<kBuiltin>::type;
     if constexpr (Descriptor::HasContextParameter()) {
       return AddNewNode<CallBuiltin>(
@@ -1340,8 +1341,9 @@ class MaglevGraphBuilder {
               call_builtin->set_arg(arg_index++, input);
             }
           },
-          kBuiltin, GetContext());
+          kBuiltin, context ? context : GetContext());
     } else {
+      DCHECK_NULL(context);
       return AddNewNode<CallBuiltin>(
           inputs.size(),
           [&](CallBuiltin* call_builtin) {
@@ -2135,6 +2137,7 @@ class MaglevGraphBuilder {
   V(StringPrototypeCodePointAt)                \
   V(StringPrototypeIterator)                   \
   IF_INTL(V, StringPrototypeLocaleCompareIntl) \
+  V(RegExpPrototypeTest)                       \
   CONTINUATION_PRESERVED_EMBEDDER_DATA_LIST(V) \
   IEEE_754_UNARY_LIST(V)
 

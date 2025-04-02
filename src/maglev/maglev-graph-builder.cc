@@ -9391,6 +9391,99 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeLocaleCompareIntl(
 
 #endif  // V8_INTL_SUPPORT
 
+MaybeReduceResult MaglevGraphBuilder::TryReduceRegExpPrototypeTest(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (v8_flags.force_slow_path) return {};
+  if (args.count() < 1) return {};
+  if (!CanSpeculateCall()) return {};
+
+  ValueNode* regexp = args.receiver();
+
+  // Only the initial JSRegExp map is valid here, since the following lastIndex
+  // check as well as the lowered builtin call rely on a known location of the
+  // lastIndex field.
+  compiler::MapRef regexp_initial_map =
+      broker()->target_native_context().regexp_function(broker()).initial_map(
+          broker());
+
+  auto regexp_node_info = known_node_aspects().TryGetInfoFor(regexp);
+  if (!regexp_node_info || !regexp_node_info->possible_maps_are_known()) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout
+          << "  ! Failed to reduce RegExp.prototype.test - unknown receiver map"
+          << std::endl;
+    }
+    return {};
+  }
+  if (regexp_node_info->possible_maps().size() != 1 ||
+      regexp_node_info->possible_maps()[0] != regexp_initial_map) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  ! Failed to reduce RegExp.prototype.test - receiver map "
+                   "not the regexp initial map"
+                << std::endl;
+    }
+    return {};
+  }
+
+  // Get the access info for receiver.exec from the initial map, and validate
+  // that it matches the expected RegExp exec function.
+  compiler::PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
+      regexp_initial_map, broker()->exec_string(), compiler::AccessMode::kLoad);
+  if (access_info.IsInvalid()) return {};
+  if (!access_info.IsFastDataConstant()) return {};
+
+  // Do not reduce if the exec method is not on the prototype chain.
+  compiler::OptionalJSObjectRef holder = access_info.holder();
+  if (!holder.has_value()) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  ! Failed to reduce RegExp.prototype.test - non-constant "
+                   "holder for regexp.exec"
+                << std::endl;
+    }
+    return {};
+  }
+
+  // Bail out if the exec method is not the original one.
+  if (access_info.field_representation().IsDouble()) return {};
+  compiler::OptionalObjectRef constant = holder->GetOwnFastConstantDataProperty(
+      broker(), access_info.field_representation(), access_info.field_index(),
+      broker()->dependencies());
+  if (!constant.has_value() ||
+      !constant->equals(
+          broker()->target_native_context().regexp_exec_function(broker()))) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  ! Failed to reduce RegExp.prototype.test - regexp.exec "
+                   "does not return the original RegExp.prototype.exec function"
+                << std::endl;
+    }
+    return {};
+  }
+
+  access_info.RecordDependencies(broker()->dependencies());
+  // Add proper dependencies on the {regexp}s [[Prototype]]s.
+  broker()->dependencies()->DependOnStablePrototypeChains(
+      access_info.lookup_start_object_maps(), kStartAtPrototype,
+      holder.value());
+
+  // Get the search string.
+  ValueNode* search_string = args[0];
+  RETURN_IF_ABORT(BuildCheckString(search_string));
+
+  // Check that the last index is non-negative.
+  ValueNode* last_index =
+      BuildLoadTaggedField(regexp, JSRegExp::kLastIndexOffset);
+  ValueNode* last_index_int32;
+  GET_VALUE_OR_ABORT(last_index_int32, BuildSmiUntag(last_index));
+  RETURN_IF_ABORT(TryBuildCheckInt32Condition(
+      last_index_int32, GetInt32Constant(0), AssertCondition::kGreaterThanEqual,
+      DeoptimizeReason::kNotASmi));
+
+  compiler::NativeContextRef native_context = broker()->target_native_context();
+  ValueNode* context = GetConstant(native_context);
+  return BuildCallBuiltin<Builtin::kRegExpPrototypeTestFast>(
+      {regexp, search_string}, context);
+}
+
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
 MaybeReduceResult
 MaglevGraphBuilder::TryReduceGetContinuationPreservedEmbedderData(
@@ -10449,16 +10542,34 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceBuiltin(
     std::cout << "  ! Trying to reduce builtin "
               << Builtins::name(shared.builtin_id()) << std::endl;
   }
+  MaybeReduceResult result;
   switch (shared.builtin_id()) {
-#define CASE(Name, ...)  \
-  case Builtin::k##Name: \
-    return TryReduce##Name(target, args);
+#define CASE(Name, ...)                     \
+  case Builtin::k##Name:                    \
+    result = TryReduce##Name(target, args); \
+    break;
     MAGLEV_REDUCED_BUILTIN(CASE)
 #undef CASE
     default:
       // TODO(v8:7700): Inline more builtins.
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  ! Reduction doesn't exist for "
+                  << Builtins::name(shared.builtin_id()) << std::endl;
+      }
       return {};
   }
+  if (v8_flags.trace_maglev_graph_building) {
+    if (result.IsDone()) {
+      std::cout << "  ! Success reducing builtin "
+                << Builtins::name(shared.builtin_id()) << std::endl;
+    } else {
+      if (result.IsDone()) {
+        std::cout << "  ! Failed to reduce builtin "
+                  << Builtins::name(shared.builtin_id()) << std::endl;
+      }
+    }
+  }
+  return result;
 }
 
 ValueNode* MaglevGraphBuilder::GetConvertReceiver(
