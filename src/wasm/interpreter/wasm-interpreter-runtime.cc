@@ -164,9 +164,7 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
           }
 
           wasm_args[i] = wasm::WasmValue(
-              ref,
-              anyref ? wasm::kWasmAnyRef
-                     : wasm::CanonicalValueType::Ref(wasm::HeapType::kString));
+              ref, anyref ? wasm::kWasmAnyRef : wasm::kWasmStringRef);
           arg_buf_ptr += kSystemPointerSize;
           break;
         }
@@ -312,7 +310,7 @@ IndirectFunctionTableEntry::IndirectFunctionTableEntry(
 
 WasmInterpreterRuntime::WasmInterpreterRuntime(
     const WasmModule* module, Isolate* isolate,
-    DirectHandle<WasmInstanceObject> instance_object,
+    IndirectHandle<WasmInstanceObject> instance_object,
     WasmInterpreter::CodeMap* codemap)
     : isolate_(isolate),
       module_(module),
@@ -991,24 +989,12 @@ void WasmInterpreterRuntime::BeginExecution(
           p += sizeof(double);
           break;
         case kRef:
-        case kRefNull: {
-          DirectHandle<Object> ref = value.to_ref();
-          if (IsJSFunction(*ref, isolate_)) {
-            Tagged<SharedFunctionInfo> sfi = Cast<JSFunction>(ref)->shared();
-            if (sfi->HasWasmExportedFunctionData()) {
-              Tagged<WasmExportedFunctionData> wasm_exported_function_data =
-                  sfi->wasm_exported_function_data();
-              ref = direct_handle(
-                  wasm_exported_function_data->func_ref()->internal(isolate_),
-                  isolate_);
-            }
-          }
-          ref_args.push_back(ref);
+        case kRefNull:
+          ref_args.push_back(value.to_ref());
           base::WriteUnalignedValue<uint64_t>(reinterpret_cast<Address>(p),
                                               kSlotsZapValue);
           p += sizeof(WasmRef);
           break;
-        }
         case kS128:
         default:
           UNREACHABLE();
@@ -1139,9 +1125,8 @@ void WasmInterpreterRuntime::ContinueExecution(WasmInterpreterThread* thread,
                   ExtractWasmRef(ref_result_slot_index++);
               ref = WasmToJSObject(ref);
               function_result_[index] = WasmValue(
-                  ref, sig->GetReturn(index).kind() == kRef
-                           ? CanonicalValueType::Ref(HeapType::kString)
-                           : kWasmAnyRef);
+                  ref, sig->GetReturn(index).kind() == kRef ? kWasmStringRef
+                                                            : kWasmAnyRef);
               dst += sizeof(WasmRef) / kSlotSize;
               break;
             }
@@ -1755,9 +1740,11 @@ void WasmInterpreterRuntime::UpdateIndirectCallTable(
 bool WasmInterpreterRuntime::CheckIndirectCallSignature(
     uint32_t table_index, uint32_t entry_index, uint32_t sig_index) const {
   const WasmTable& table = module_->tables[table_index];
-  bool needs_type_check = !EquivalentTypes(
-      table.type.AsNonNull(), ValueType::Ref(ModuleTypeIndex({sig_index})),
-      module_, module_);
+  bool needs_type_check =
+      !EquivalentTypes(table.type.AsNonNull(),
+                       ValueType::Ref(ModuleTypeIndex({sig_index}), false,
+                                      RefTypeKind::kFunction),
+                       module_, module_);
   bool needs_null_check = table.type.is_nullable();
 
   // Copied from Liftoff.
@@ -2206,8 +2193,11 @@ void WasmInterpreterRuntime::CallWasmToJSBuiltin(
 #else
   stack_handler.padding = 0;
 #endif
+  // {saved_c_entry_fp} can be null if we run the interpreter directly from the
+  // fuzzer, not from JS. In this case, we need to break the handler chain.
   isolate->thread_local_top()->handler_ =
-      reinterpret_cast<Address>(&stack_handler);
+      saved_c_entry_fp ? reinterpret_cast<Address>(&stack_handler)
+                       : kNullAddress;
   if (trap_handler::IsThreadInWasm()) {
     trap_handler::ClearThreadInWasm();
   }
@@ -2217,7 +2207,7 @@ void WasmInterpreterRuntime::CallWasmToJSBuiltin(
     Address result = generic_wasm_to_js_interpreter_wrapper_fn_.Call(
         (*js_function).ptr(), packed_args, isolate->isolate_root(), sig,
         saved_c_entry_fp, (*callable).ptr());
-    if (result != kNullAddress) {
+    if (result != WasmToJSInterpreterFrameConstants::kSuccess) {
       isolate->set_exception(Tagged<Object>(result));
       if (trap_handler::IsThreadInWasm()) {
         trap_handler::ClearThreadInWasm();
@@ -2542,21 +2532,11 @@ WasmRef WasmInterpreterRuntime::WasmJSToWasmObject(
 
 WasmRef WasmInterpreterRuntime::JSToWasmObject(WasmRef extern_ref,
                                                ValueType type) const {
-  wasm::CanonicalTypeIndex canonical_index;
-  if (type.has_index()) {
-    canonical_index =
-        module_->isorecursive_canonical_type_ids[type.ref_index().index];
-    type = wasm::ValueType::RefMaybeNull(ModuleTypeIndex({canonical_index}),
-                                         type.nullability());
-  }
+  DirectHandle<Object> result;
   const char* error_message;
-  {
-    DirectHandle<Object> result;
-    if (wasm::JSToWasmObject(isolate_, extern_ref, (CanonicalValueType)type,
-                             &error_message)
-            .ToHandle(&result)) {
-      return result;
-    }
+  if (wasm::JSToWasmObject(isolate_, module_, extern_ref, type, &error_message)
+          .ToHandle(&result)) {
+    return result;
   }
 
   {
@@ -2566,9 +2546,9 @@ WasmRef WasmInterpreterRuntime::JSToWasmObject(WasmRef extern_ref,
     if (v8_flags.wasm_jitless && trap_handler::IsThreadInWasm()) {
       trap_handler::ClearThreadInWasm();
     }
-    Tagged<Object> result = isolate_->Throw(*isolate_->factory()->NewTypeError(
+    Tagged<Object> error = isolate_->Throw(*isolate_->factory()->NewTypeError(
         MessageTemplate::kWasmTrapJSTypeError));
-    return direct_handle(result, isolate_);
+    return direct_handle(error, isolate_);
   }
 }
 
@@ -2633,8 +2613,7 @@ bool WasmInterpreterRuntime::SubtypeCheck(const WasmRef obj,
   }
 
   // Add Smi check if the source type may store a Smi (i31ref or JS Smi).
-  ValueType i31ref = ValueType::Ref(HeapType::kI31);
-  if (IsSubtypeOf(i31ref, obj_type, module_) && IsSmi(*obj)) {
+  if (IsSubtypeOf(kWasmRefI31, obj_type, module_) && IsSmi(*obj)) {
     return false;
   }
 
