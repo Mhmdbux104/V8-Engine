@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5bcfc8_2063650a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3242306
+      },
+      "writtenOn": "2025-04-02T07:06:08Z",
+      "side": 1,
+      "message": "Hi. I\u0027m maintaining https://github.com/tommie/v8go.\n\nI just wanted to mention that the use of backslashes at the end of comment lines continues the comment to the next line. That\u0027s not an issue with this change, since the next lines are also comments. As the backslashes are not meant to be multiline comments (but rather ASCII art), perhaps they should be padded.\n\nIf I enable aggressive `-Werror`, GCC says\n\n```\ndeps/include/v8-internal.h:429:1: error: multi-line comment [-Werror\u003dcomment]\n  429 | //         / \\\n      | ^\ndeps/include/v8-internal.h:431:1: error: multi-line comment [-Werror\u003dcomment]\n  431 | //       / \\\n      | ^\ncc1plus: all warnings being treated as errors\n```",
+      "revId": "c310bfa7b81db3b36c34bacdbdeac938ed4937c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
