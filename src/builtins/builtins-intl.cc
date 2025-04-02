@@ -1002,13 +1002,13 @@ bool IsFastLocale(Tagged<Object> maybe_locale) {
   }
   auto locale = Cast<SeqOneByteString>(maybe_locale);
   uint8_t* chars = locale->GetChars(no_gc);
-  if (locale->length() < 2 || !std::isalpha(chars[0]) ||
+  if (locale->UncheckedLength() < 2 || !std::isalpha(chars[0]) ||
       !std::isalpha(chars[1])) {
     return false;
   }
-  if (locale->length() != 2 &&
-      (locale->length() != 5 || chars[2] != '-' || !std::isalpha(chars[3]) ||
-       !std::isalpha(chars[4]))) {
+  if (locale->UncheckedLength() != 2 &&
+      (locale->UncheckedLength() != 5 || chars[2] != '-' ||
+       !std::isalpha(chars[3]) || !std::isalpha(chars[4]))) {
     return false;
   }
   char first = chars[0] | 0x20;

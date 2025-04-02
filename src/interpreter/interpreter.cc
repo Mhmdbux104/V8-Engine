@@ -223,7 +223,7 @@ void InterpreterCompilationJob::CheckAndPrintBytecodeMismatch(
     MaybeDirectHandle<String> maybe_name =
         parse_info()->literal()->GetName(isolate);
     DirectHandle<String> name;
-    if (maybe_name.ToHandle(&name) && name->length() != 0) {
+    if (maybe_name.ToHandle(&name) && name->UncheckedLength() != 0) {
       name->PrintUC16(std::cerr);
     } else {
       std::cerr << "anonymous";

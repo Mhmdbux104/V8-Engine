@@ -875,12 +875,12 @@ HandleType<String>::MaybeType FactoryBase<Impl>::NewConsString(
   if (IsThinString(*right)) {
     right = HandleType<String>(Cast<ThinString>(*right)->actual(), isolate());
   }
-  uint32_t left_length = left->length();
-  if (left_length == 0) return right;
-  uint32_t right_length = right->length();
-  if (right_length == 0) return left;
+  Untrusted<uint32_t> left_length = left->length();
+  if (left_length.TrustNow() == 0) return right;
+  Untrusted<uint32_t> right_length = right->length();
+  if (right_length.TrustNow() == 0) return left;
 
-  uint32_t length = left_length + right_length;
+  uint32_t length = (left_length + right_length).TrustNow();
 
   if (length == 2) {
     uint16_t c1 = left->Get(0, isolate());
@@ -890,9 +890,11 @@ HandleType<String>::MaybeType FactoryBase<Impl>::NewConsString(
 
   // Make sure that an out of memory exception is thrown if the length
   // of the new cons string is too large.
-  if (length > String::kMaxLength || length < 0) {
+  if (length > String::kMaxLength) {
     THROW_NEW_ERROR(isolate(), NewInvalidStringLengthError());
   }
+  uint32_t checked_left_length = left_length.TrustNow();
+  uint32_t checked_right_length = right_length.TrustNow();
 
   bool left_is_one_byte = left->IsOneByteRepresentation();
   bool right_is_one_byte = right->IsOneByteRepresentation();
@@ -916,13 +918,13 @@ HandleType<String>::MaybeType FactoryBase<Impl>::NewConsString(
       {
         const uint8_t* src =
             left->template GetDirectStringChars<uint8_t>(no_gc, access_guard);
-        CopyChars(dest, src, left_length);
+        CopyChars(dest, src, checked_left_length);
       }
       // Copy right part.
       {
         const uint8_t* src =
             right->template GetDirectStringChars<uint8_t>(no_gc, access_guard);
-        CopyChars(dest + left_length, src, right_length);
+        CopyChars(dest + checked_left_length, src, checked_right_length);
       }
       return result;
     }
@@ -933,9 +935,9 @@ HandleType<String>::MaybeType FactoryBase<Impl>::NewConsString(
     DisallowGarbageCollection no_gc;
     SharedStringAccessGuardIfNeeded access_guard(isolate());
     base::uc16* sink = result->GetChars(no_gc, access_guard);
-    String::WriteToFlat(*left, sink, 0, left->length(), access_guard);
-    String::WriteToFlat(*right, sink + left->length(), 0, right->length(),
-                        access_guard);
+    String::WriteToFlat(*left, sink, 0, checked_left_length, access_guard);
+    String::WriteToFlat(*right, sink + checked_left_length, 0,
+                        checked_right_length, access_guard);
     return result;
   }
 
@@ -1094,7 +1096,7 @@ inline Handle<String> FactoryBase<Impl>::SmiToString(Tagged<Smi> number,
     if (raw->raw_hash_field() == String::kEmptyHashField &&
         number.value() >= 0) {
       uint32_t raw_hash_field = StringHasher::MakeArrayIndexHash(
-          static_cast<uint32_t>(number.value()), raw->length());
+          static_cast<uint32_t>(number.value()), raw->UncheckedLength());
       raw->set_raw_hash_field(raw_hash_field);
     }
   }

@@ -187,7 +187,8 @@ bool RegExpUtils::IsUnmodifiedRegExp(Isolate* isolate,
 uint64_t RegExpUtils::AdvanceStringIndex(Tagged<String> string, uint64_t index,
                                          bool unicode) {
   DCHECK_LE(static_cast<double>(index), kMaxSafeInteger);
-  const uint64_t string_length = static_cast<uint64_t>(string->length());
+  const uint64_t string_length =
+      static_cast<uint64_t>(string->UncheckedLength());
   if (unicode && index < string_length) {
     const uint16_t first = string->Get(static_cast<uint32_t>(index));
     if (first >= 0xD800 && first <= 0xDBFF && index + 1 < string_length) {

@@ -990,7 +990,7 @@ DirectHandle<StringClass> Factory::InternalizeExternalString(
   DisallowGarbageCollection no_gc;
   external_string->InitExternalPointerFields(isolate());
   Tagged<StringClass> cast_string = Cast<StringClass>(*string);
-  external_string->set_length(cast_string->length());
+  external_string->set_length(cast_string->UncheckedLength());
   external_string->set_raw_hash_field(cast_string->raw_hash_field());
   external_string->SetResource(isolate(), nullptr);
   isolate()->heap()->RegisterExternalString(external_string);
@@ -1115,7 +1115,7 @@ Handle<String> Factory::NewProperSubString(DirectHandle<String> str,
     return NewCopiedSubstring(str, begin, length);
   }
 
-  int offset = begin;
+  uint32_t offset = begin;
 
   if (IsSlicedString(*str)) {
     auto slice = Cast<SlicedString>(str);
@@ -3971,7 +3971,7 @@ Handle<String> Factory::SizeToString(size_t value, bool check_cache) {
     if (value <= JSArray::kMaxArrayIndex &&
         raw->raw_hash_field() == String::kEmptyHashField) {
       uint32_t raw_hash_field = StringHasher::MakeArrayIndexHash(
-          static_cast<uint32_t>(value), raw->length());
+          static_cast<uint32_t>(value), raw->UncheckedLength());
       raw->set_raw_hash_field(raw_hash_field);
     }
   }

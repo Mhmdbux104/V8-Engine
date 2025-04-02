@@ -1211,8 +1211,9 @@ void JSDate::JSDateVerify(Isolate* isolate) {
 void String::StringVerify(Isolate* isolate) {
   PrimitiveHeapObjectVerify(isolate);
   CHECK(IsString(this, isolate));
-  CHECK(length() >= 0 && length() <= Smi::kMaxValue);
-  CHECK_IMPLIES(length() == 0, this == ReadOnlyRoots(isolate).empty_string());
+  CHECK(UncheckedLength() >= 0 && UncheckedLength() <= Smi::kMaxValue);
+  CHECK_IMPLIES(UncheckedLength() == 0,
+                this == ReadOnlyRoots(isolate).empty_string());
   if (IsInternalizedString(this)) {
     CHECK(HasHashCode());
     CHECK(!HeapLayout::InYoungGeneration(this));
@@ -1222,8 +1223,9 @@ void String::StringVerify(Isolate* isolate) {
 void ConsString::ConsStringVerify(Isolate* isolate) {
   StringVerify(isolate);
   CHECK(IsConsString(this, isolate));
-  CHECK_GE(length(), ConsString::kMinLength);
-  CHECK(length() == first()->length() + second()->length());
+  CHECK_GE(UncheckedLength(), ConsString::kMinLength);
+  CHECK(UncheckedLength() ==
+        first()->UncheckedLength() + second()->UncheckedLength());
   if (IsFlat()) {
     // A flat cons can only be created by String::SlowFlatten.
     // Afterwards, the first part may be externalized or internalized.
@@ -1251,7 +1253,7 @@ void SlicedString::SlicedStringVerify(Isolate* isolate) {
     // are less than SlicedString::kMinLength characters. Their live range and
     // scope are pretty limited, but they can be visible to the GC, which
     // shouldn't treat them as invalid.
-    CHECK_GE(length(), SlicedString::kMinLength);
+    CHECK_GE(UncheckedLength(), SlicedString::kMinLength);
   }
 #endif
 }
