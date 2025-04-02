@@ -807,9 +807,9 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreContextSlot(Register context,
                                                              Variable* variable,
                                                              int depth) {
   int slot_index = variable->index();
-  if ((v8_flags.script_context_mutable_heap_number ||
-       (v8_flags.const_tracking_let &&
-        variable->mode() == VariableMode::kLet)) &&
+  if (((v8_flags.script_context_mutable_heap_number ||
+        v8_flags.const_tracking_let) &&
+       variable->mode() == VariableMode::kLet) &&
       variable->scope()->is_script_scope()) {
     if (context.is_current_context() && depth == 0) {
       OutputStaCurrentScriptContextSlot(slot_index);

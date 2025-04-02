@@ -147,6 +147,10 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   Variable var3(&scope, name, VariableMode::kVar, VariableKind::NORMAL_VARIABLE,
                 InitializationFlag::kCreatedInitialized);
   var3.AllocateTo(VariableLocation::CONTEXT, 3);
+  Variable var4(&scope, name, VariableMode::kVar, VariableKind::NORMAL_VARIABLE,
+                InitializationFlag::kCreatedInitialized,
+                MaybeAssignedFlag::kMaybeAssigned);
+  var4.AllocateTo(VariableLocation::CONTEXT, 3);
 
   // Emit context operations which operate on the script context.
   builder.PushContext(reg)
@@ -154,7 +158,8 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
       .LoadContextSlot(reg, &var1, 0, BytecodeArrayBuilder::kMutableSlot)
       .StoreContextSlot(reg, &var1, 0)
       .LoadContextSlot(reg, &var2, 0, BytecodeArrayBuilder::kImmutableSlot)
-      .StoreContextSlot(reg, &var3, 0);
+      .StoreContextSlot(reg, &var3, 0)
+      .StoreContextSlot(reg, &var4, 0);
 
   // Emit context operations which operate on the local context.
   builder
@@ -164,6 +169,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
       .LoadContextSlot(Register::current_context(), &var2, 0,
                        BytecodeArrayBuilder::kImmutableSlot)
       .StoreContextSlot(Register::current_context(), &var3, 0)
+      .StoreContextSlot(Register::current_context(), &var4, 0)
       .LoadContextSlot(Register::current_context(), &var1, 0,
                        BytecodeArrayBuilder::kMutableSlot);
 

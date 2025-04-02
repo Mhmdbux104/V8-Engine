@@ -777,7 +777,7 @@ void BaselineCompiler::VisitLdaScriptContextSlot() {
                     BaselineAssembler::CompressionMode::kForceDecompression);
   __ JumpIfSmi(kInterpreterAccumulatorRegister, &done);
   __ JumpIfObjectTypeFast(kNotEqual, kInterpreterAccumulatorRegister,
-                          HEAP_NUMBER_TYPE, &done, Label::kNear);
+                          EXTENDED_CONTEXT_SLOT_TYPE, &done, Label::kNear);
   CallBuiltin<Builtin::kAllocateIfMutableHeapNumberScriptContextSlot>(
       kInterpreterAccumulatorRegister,  // heap number
       context,                          // context
@@ -805,7 +805,8 @@ void BaselineCompiler::VisitLdaCurrentScriptContextSlot() {
                      Context::OffsetOfElementAt(index));
   __ JumpIfSmi(kInterpreterAccumulatorRegister, &done);
   __ JumpIfObjectTypeFast(kNotEqual, kInterpreterAccumulatorRegister,
-                          HEAP_NUMBER_TYPE, &done, Label::kNear);
+                          EXTENDED_CONTEXT_SLOT_TYPE, &done, Label::kNear);
+  // TODO(victorgomes): We could inline the whole builtin here?
   CallBuiltin<Builtin::kAllocateIfMutableHeapNumberScriptContextSlot>(
       kInterpreterAccumulatorRegister,  // heap number
       context,                          // context

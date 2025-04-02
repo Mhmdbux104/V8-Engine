@@ -11,12 +11,15 @@
 
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/macro-assembler-inl.h"
+#include "src/codegen/macro-assembler.h"
 #include "src/codegen/x64/assembler-x64.h"
 #include "src/common/globals.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/maglev/maglev-assembler.h"
 #include "src/maglev/maglev-basic-block.h"
 #include "src/maglev/maglev-code-gen-state.h"
+#include "src/maglev/maglev-ir.h"
+#include "src/objects/contexts.h"
 
 namespace v8 {
 namespace internal {
@@ -1254,6 +1257,42 @@ inline void MaglevAssembler::TestUint8AndJumpIfAllClear(
     MemOperand operand, uint8_t mask, Label* target, Label::Distance distance) {
   testb(operand, Immediate(mask));
   JumpIf(kZero, target, distance);
+}
+
+inline void MaglevAssembler::LoadExtendedSlotState(Register state,
+                                                   Register slot) {
+  movl(state, FieldMemOperand(slot, offsetof(ExtendedContextSlot, state_)));
+}
+
+inline void MaglevAssembler::LoadExtendedSlotTaggedValue(Register value,
+                                                         Register slot) {
+  LoadTaggedField(value, slot, offsetof(ExtendedContextSlot, tagged_value_));
+}
+
+inline void MaglevAssembler::LoadExtendedSlotInt32Value(Register value,
+                                                        Register slot) {
+  movl(value, FieldMemOperand(slot, offsetof(ExtendedContextSlot, value_)));
+}
+
+inline void MaglevAssembler::LoadExtendedSlotFloat64Value(DoubleRegister value,
+                                                          Register slot) {
+  Movsd(value, FieldOperand(slot, offsetof(ExtendedContextSlot, value_)));
+}
+
+inline void MaglevAssembler::StoreExtendedSlotSmiValue(Register slot,
+                                                       Register value) {
+  StoreTaggedFieldNoWriteBarrier(
+      slot, offsetof(ExtendedContextSlot, tagged_value_), value);
+}
+
+inline void MaglevAssembler::StoreExtendedSlotInt32Value(Register slot,
+                                                         Register value) {
+  movl(FieldMemOperand(slot, offsetof(ExtendedContextSlot, value_)), value);
+}
+
+inline void MaglevAssembler::StoreExtendedSlotFloat64Value(
+    Register slot, DoubleRegister value) {
+  Movsd(FieldOperand(slot, offsetof(ExtendedContextSlot, value_)), value);
 }
 
 inline void MaglevAssembler::LoadHeapNumberValue(DoubleRegister result,

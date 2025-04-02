@@ -292,6 +292,7 @@ V8_EXPORT_PRIVATE std::string ToString(InstanceType instance_type);
   V(_, InstructionStreamMap, instruction_stream_map, InstructionStream)        \
   V(_, CodeMap, code_map, Code)                                                \
   V(_, CoverageInfoMap, coverage_info_map, CoverageInfo)                       \
+  V(_, ExtendedContextSlotMap, extended_context_slot_map, ExtendedContextSlot) \
   V(_, DebugInfoMap, debug_info_map, DebugInfo)                                \
   V(_, FreeSpaceMap, free_space_map, FreeSpace)                                \
   V(_, FeedbackVectorMap, feedback_vector_map, FeedbackVector)                 \
@@ -323,8 +324,6 @@ V8_EXPORT_PRIVATE std::string ToString(InstanceType instance_type);
     OrderedNameDictionary)                                            \
   V(_, GlobalDictionaryMap, global_dictionary_map, GlobalDictionary)  \
   V(_, GlobalPropertyCellMap, global_property_cell_map, PropertyCell) \
-  V(_, GlobalContextSidePropertyCellMap,                              \
-    global_context_side_property_cell_map, ContextSidePropertyCell)   \
   V(_, HeapNumberMap, heap_number_map, HeapNumber)                    \
   V(_, WeakFixedArrayMap, weak_fixed_array_map, WeakFixedArray)       \
   V(_, ScopeInfoMap, scope_info_map, ScopeInfo)                       \

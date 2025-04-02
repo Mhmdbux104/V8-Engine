@@ -1288,8 +1288,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   // Load the floating point value of a HeapNumber.
   TNode<Float64T> LoadHeapNumberValue(TNode<HeapObject> object);
-  TNode<Int32T> LoadHeapInt32Value(TNode<HeapObject> object);
-  void StoreHeapInt32Value(TNode<HeapObject> object, TNode<Int32T> value);
+  TNode<Int32T> LoadExtendedContextSlotInt32Value(
+      TNode<ExtendedContextSlot> object);
+  void StoreExtendedContextSlotInt32Value(TNode<ExtendedContextSlot> object,
+                                          TNode<Int32T> value);
   // Load the Map of an HeapObject.
   TNode<Map> LoadMap(TNode<HeapObject> object);
   // Load the instance type of an HeapObject.
@@ -1973,7 +1975,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<HeapNumber> AllocateHeapNumberWithValue(double value) {
     return AllocateHeapNumberWithValue(Float64Constant(value));
   }
-  TNode<HeapNumber> AllocateHeapInt32WithValue(TNode<Int32T> value);
+
+  TNode<ExtendedContextSlot> AllocateExtendedSlot(TNode<Object> value);
 
   // Allocate a BigInt with {length} digits. Sets the sign bit to {false}.
   // Does not initialize the digits.
@@ -2860,6 +2863,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsUndetectableMap(TNode<Map> map);
   TNode<BoolT> IsNotWeakFixedArraySubclass(TNode<HeapObject> object);
   TNode<BoolT> IsZeroOrContext(TNode<Object> object);
+  TNode<BoolT> IsEmptyDependentCode(TNode<Object> object);
 
   TNode<BoolT> IsPromiseResolveProtectorCellInvalid();
   TNode<BoolT> IsPromiseThenProtectorCellInvalid();

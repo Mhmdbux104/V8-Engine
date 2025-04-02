@@ -24,7 +24,9 @@
 #include "src/logging/counters.h"
 #include "src/numbers/integer-literal-inl.h"
 #include "src/objects/api-callbacks.h"
+#include "src/objects/casting.h"
 #include "src/objects/cell.h"
+#include "src/objects/contexts.h"
 #include "src/objects/descriptor-array.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/heap-number.h"
@@ -2132,15 +2134,17 @@ TNode<Float64T> CodeStubAssembler::LoadHeapNumberValue(
   return LoadObjectField<Float64T>(object, offsetof(HeapNumber, value_));
 }
 
-TNode<Int32T> CodeStubAssembler::LoadHeapInt32Value(TNode<HeapObject> object) {
-  return LoadObjectField<Int32T>(
-      object, offsetof(HeapNumber, value_) + kIeeeDoubleMantissaWordOffset);
+TNode<Int32T> CodeStubAssembler::LoadExtendedContextSlotInt32Value(
+    TNode<ExtendedContextSlot> object) {
+  return LoadObjectField<Int32T>(object, offsetof(ExtendedContextSlot, value_) +
+                                             kIeeeDoubleMantissaWordOffset);
 }
 
-void CodeStubAssembler::StoreHeapInt32Value(TNode<HeapObject> object,
-                                            TNode<Int32T> value) {
+void CodeStubAssembler::StoreExtendedContextSlotInt32Value(
+    TNode<ExtendedContextSlot> object, TNode<Int32T> value) {
   StoreObjectFieldNoWriteBarrier(
-      object, offsetof(HeapNumber, value_) + kIeeeDoubleMantissaWordOffset,
+      object,
+      offsetof(ExtendedContextSlot, value_) + kIeeeDoubleMantissaWordOffset,
       value);
 }
 
@@ -4234,14 +4238,18 @@ TNode<HeapNumber> CodeStubAssembler::AllocateHeapNumberWithValue(
   return result;
 }
 
-TNode<HeapNumber> CodeStubAssembler::AllocateHeapInt32WithValue(
-    TNode<Int32T> value) {
-  TNode<HeapNumber> result = AllocateHeapNumber();
-  StoreHeapInt32Value(result, value);
-  StoreObjectFieldNoWriteBarrier(
-      result, offsetof(HeapNumber, value_) + kIeeeDoubleExponentWordOffset,
-      Int32Constant(kHoleNanUpper32));
-  return result;
+TNode<ExtendedContextSlot> CodeStubAssembler::AllocateExtendedSlot(
+    TNode<Object> tagged_value) {
+  TNode<HeapObject> result =
+      Allocate(sizeof(ExtendedContextSlot), AllocationFlag::kNone);
+  StoreMapNoWriteBarrier(result, RootIndex::kExtendedContextSlotMap);
+  StoreObjectField(result, offsetof(ExtendedContextSlot, tagged_value_),
+                   tagged_value);
+  StoreObjectField(result, offsetof(ExtendedContextSlot, dependent_code_),
+                   LoadRoot(RootIndex::kEmptyWeakArrayList));
+  StoreObjectFieldNoWriteBarrier(result, offsetof(ExtendedContextSlot, state_),
+                                 Int32Constant(ExtendedContextSlot::kConst));
+  return UncheckedCast<ExtendedContextSlot>(result);
 }
 
 TNode<Object> CodeStubAssembler::CloneIfMutablePrimitive(TNode<Object> object) {
@@ -4436,6 +4444,10 @@ TNode<BoolT> CodeStubAssembler::IsZeroOrContext(TNode<Object> object) {
       TaggedEqual(object, SmiConstant(0)),
       [=, this] { return Int32TrueConstant(); },
       [=, this] { return IsContext(CAST(object)); });
+}
+
+TNode<BoolT> CodeStubAssembler::IsEmptyDependentCode(TNode<Object> object) {
+  return TaggedEqual(object, EmptyWeakArrayListConstant());
 }
 
 TNode<String> CodeStubAssembler::AllocateSeqTwoByteString(
