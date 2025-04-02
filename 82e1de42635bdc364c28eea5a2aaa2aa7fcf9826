@@ -33,6 +33,24 @@
       "message": "This comment seems to be outdated.",
       "revId": "82e1de42635bdc364c28eea5a2aaa2aa7fcf9826",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69bbf85_9d7a699f",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-02T13:35:14Z",
+      "side": 1,
+      "message": "Actually it\u0027s still ok.",
+      "parentUuid": "fa969853_792ea174",
+      "revId": "82e1de42635bdc364c28eea5a2aaa2aa7fcf9826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
