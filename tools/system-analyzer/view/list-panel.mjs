@@ -34,7 +34,7 @@ DOM.defineCustomElement(
 
       attributeChangedCallback(name, oldValue, newValue) {
         if (name == 'title') {
-          this.$('#title').innerHTML = newValue;
+          this.$('#title').innerText = newValue;
         }
       }
 
