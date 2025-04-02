@@ -88,6 +88,7 @@ class MaybeObjectSize final {
   V(Symbol)                           \
   V(SyntheticModule)                  \
   V(ThinString)                       \
+  V(FatThinString)                    \
   V(TransitionArray)                  \
   V(WeakCell)                         \
   IF_WASM(V, WasmArray)               \

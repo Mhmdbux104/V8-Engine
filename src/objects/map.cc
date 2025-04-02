@@ -90,6 +90,9 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
         return kVisitExternalString;
 
       case kThinStringTag:
+        if (map->instance_size() == sizeof(FatThinString)) {
+          return kVisitFatThinString;
+        }
         return kVisitThinString;
     }
     UNREACHABLE();
