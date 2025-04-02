@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65a0879_fcba0f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-04-02T13:07:56Z",
+      "side": 1,
+      "message": "LGTM\n\nSorry for the delay; it took me some time to realize that this was a legit CL and not an April fool\u0027s day joke... 😊",
+      "revId": "70eeb96c05b7d552070274e84941cdd7b512d0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
