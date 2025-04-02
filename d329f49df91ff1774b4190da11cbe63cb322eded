@@ -123,6 +123,24 @@
       "parentUuid": "db3154d5_9625ceb0",
       "revId": "d329f49df91ff1774b4190da11cbe63cb322eded",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec02bd99_d0961b70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3242306
+      },
+      "writtenOn": "2025-04-02T07:21:45Z",
+      "side": 1,
+      "message": "Could be. Now that you mention it, it looks like some parts of the build use clang and some use gcc. string-hasher.cc is compiled with both, but the clang invocation doesn\u0027t set `-D__ARM_NEON__\u003d1. There are other files compiled with clang that do set it, though.\n\n(There\u0027s only one \"gn gen\" and one \"ninja v8_monolith\" invocation in the build script, so this is something the V8 build system decides to do. Could be that we\u0027re setting something wrong, as I keep seeing these spurious issues that Chromium builds don\u0027t.)",
+      "parentUuid": "3777b23e_054e9e6f",
+      "revId": "d329f49df91ff1774b4190da11cbe63cb322eded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
