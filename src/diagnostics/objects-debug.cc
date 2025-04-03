@@ -663,6 +663,14 @@ void Map::MapVerify(Isolate* isolate) {
     CHECK_EQ(map(), GetReadOnlyRoots().meta_map());
   }
 
+  if (instance_type() == WASM_STRUCT_TYPE) {
+    // Wasm structs are sometimes shared. In this case, the meta map of this map
+    // has to be the context-free RO meta map.
+    if (HeapLayout::InAnySharedSpace(*this)) {
+      CHECK_EQ(map(), GetReadOnlyRoots().meta_map());
+    }
+  }
+
   if (IsJSObjectMap(*this)) {
     int header_end_offset = JSObject::GetHeaderSize(*this);
     int inobject_fields_start_offset = GetInObjectPropertyOffset(0);

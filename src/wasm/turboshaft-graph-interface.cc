@@ -8226,7 +8226,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           BuiltinCallDescriptor::WasmAllocateDescriptorStruct>(
           decoder, {rtt, __ Word32Constant(imm.index.index)});
     } else {
-      struct_value = __ WasmAllocateStruct(rtt, imm.struct_type);
+      const bool shared = type.is_shared;
+      struct_value = __ WasmAllocateStruct(rtt, imm.struct_type, shared);
     }
 
     for (uint32_t i = 0; i < imm.struct_type->field_count(); ++i) {

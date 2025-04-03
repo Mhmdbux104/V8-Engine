@@ -1909,6 +1909,8 @@ bool IsShared(Tagged<Object> obj) {
     case SHARED_UNCACHED_EXTERNAL_ONE_BYTE_STRING_TYPE:
       DCHECK(HeapLayout::InAnySharedSpace(object));
       return true;
+    case WASM_STRUCT_TYPE:
+      return HeapLayout::InAnySharedSpace(object);
     case INTERNALIZED_TWO_BYTE_STRING_TYPE:
     case INTERNALIZED_ONE_BYTE_STRING_TYPE:
     case EXTERNAL_INTERNALIZED_TWO_BYTE_STRING_TYPE:
@@ -1946,6 +1948,7 @@ bool Object::CanBeHeldWeakly(Tagged<Object> obj) {
     // to shared values in weak collections. For now, disallow them as weak
     // collection keys.
     if (v8_flags.harmony_struct) {
+      // TODO(manoskouk): Also wasm shared structs/arrays?
       return !IsJSSharedStruct(obj) && !IsJSSharedArray(obj);
     }
     return true;
