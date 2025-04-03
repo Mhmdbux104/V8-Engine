@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd70c3d_50df208a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-03T10:34:24Z",
+      "side": 1,
+      "message": "Nice simplification! LGTM with a nit.",
+      "revId": "1627987c93e8dca5c35f1bf5bb9d2674ee4b5bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c64dd4c_ef5f3bce",
@@ -104,6 +121,29 @@
         "startChar": 14,
         "endLine": 208,
         "endChar": 36
+      },
+      "revId": "1627987c93e8dca5c35f1bf5bb9d2674ee4b5bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1beea2bc_d902872e",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-03T10:34:24Z",
+      "side": 1,
+      "message": "nit: `wasm::StackMemory` like in line 1031",
+      "range": {
+        "startLine": 1042,
+        "startChar": 2,
+        "endLine": 1042,
+        "endChar": 6
       },
       "revId": "1627987c93e8dca5c35f1bf5bb9d2674ee4b5bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
