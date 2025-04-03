@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07a9325_7dc8e2fb",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T20:42:58Z",
+      "side": 1,
+      "message": "You may be wondering why I did not use `ASSIGN_RETURN_ON_EXCEPTION_VALUE`. It seems that compiler is not smart enough to understand that the return value `Nothing\u003cstd::pair\u003csimdutf::base64_options, simdutf::last_chunk_handling_options\u003e\u003e()` is correct. I kept getting compiler error `too many arguments provided to function-like macro invocation` on it. \nOne option was change the return type to `Maybe\u003cbool\u003e` and then have two options as output parameters, but I think it is not a good solution.",
+      "range": {
+        "startLine": 412,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 3
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f3a40c_e9084567",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T20:42:58Z",
+      "side": 1,
+      "message": "The same happened here with `MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE`",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 438,
+        "endChar": 41
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

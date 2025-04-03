@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8312c50_94550150",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T20:42:58Z",
+      "side": 1,
+      "message": "No it\u0027s not needed. Done",
+      "parentUuid": "4523b91c_48cfb0e5",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 5
+      },
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "123b752a_4c4995c3",
@@ -71,6 +95,24 @@
       "writtenOn": "2025-04-01T18:38:51Z",
       "side": 1,
       "message": "Please put outparams last.",
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab51ab5_67e71e86",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T20:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "123b752a_4c4995c3",
       "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48352e2_89d45086",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T20:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b859d39_148298a5",
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb40465_8fe8f530",
@@ -109,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce607230_0868f43d",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T20:42:58Z",
+      "side": 1,
+      "message": "I agree with your points. Done",
+      "parentUuid": "bdb40465_8fe8f530",
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e608d94_6779887a",
@@ -122,6 +200,24 @@
       "writtenOn": "2025-04-01T18:38:51Z",
       "side": 1,
       "message": "Is this options bag handling exactly the same as `fromBase64`? If so, probably worth it to refactor them.",
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784f4b0e_2aa2789b",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T20:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e608d94_6779887a",
       "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +245,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "778624e7_de3fb269",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T20:42:58Z",
+      "side": 1,
+      "message": "Previously, because I passed `maximal_binary_length_from_base64` to simdutf function, the `result.count` was not always the right number (in case of having `stop_before_partial` last chunk handling option). Now that we changed the code to passing `array_length`, the `result.count` includes the right number of characters read from input.",
+      "parentUuid": "bbab4c77_8334be0b",
+      "range": {
+        "startLine": 751,
+        "startChar": 73,
+        "endLine": 752,
+        "endChar": 33
+      },
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1d26396_e3f68467",
@@ -162,6 +282,24 @@
       "writtenOn": "2025-04-01T18:38:51Z",
       "side": 1,
       "message": "We can do better here by caching the map corresponding to object literals with the shape `{read, written}`, like we do for iterator result objects.\n\n1. Create and cache a map like for iterator result objects: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/bootstrapper.cc;l\u003d4820-4823;drc\u003d9823ffa568cbb16d70ed19c424382b8373947a5f\n\n2. Use it like so: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-objects.h;l\u003d1171;drc\u003df228ae7c24a16a1f5966bbba7bc292db1bece381\n\nand\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/factory.cc;l\u003d3553-3564;drc\u003d3c6460c337750475ee691a80d3e2542bbddc6a64",
+      "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "259f345e_c2c06dcc",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T20:42:58Z",
+      "side": 1,
+      "message": "Sure, done",
+      "parentUuid": "d1d26396_e3f68467",
       "revId": "3fabb3334815cb92d67506f48dcf6f78498ec837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
