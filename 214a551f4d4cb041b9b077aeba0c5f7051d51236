@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c237e107_dbc6a35d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T21:19:48Z",
+      "side": 1,
+      "message": "lgtm! Lots of comments, but mostly nits and naming.",
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e07a9325_7dc8e2fb",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-04-03T20:42:58Z",
       "side": 1,
       "message": "You may be wondering why I did not use `ASSIGN_RETURN_ON_EXCEPTION_VALUE`. It seems that compiler is not smart enough to understand that the return value `Nothing\u003cstd::pair\u003csimdutf::base64_options, simdutf::last_chunk_handling_options\u003e\u003e()` is correct. I kept getting compiler error `too many arguments provided to function-like macro invocation` on it. \nOne option was change the return type to `Maybe\u003cbool\u003e` and then have two options as output parameters, but I think it is not a good solution.",
+      "range": {
+        "startLine": 412,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 3
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ef8ced_f6bfc3b4",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T21:19:48Z",
+      "side": 1,
+      "message": "Oh lol, I think it\u0027s because the C pre-processor macros are such old technology they don\u0027t know what C++ templates are. When you\u0027re doing `ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, dst, call, Nothing\u003cstd::pair\u003csimdutf::base64_options, simdutf::last_chunk_handling_options\u003e\u003e())`, the pre-processor doesn\u0027t understand that `\u003c` is a C++ template, so it thinks the 4th argument is actually `Nothing\u003cstd::pair\u003csimdutf::base64_options`, and that `simdutf::last_chunk_handling_options\u003e\u003e())` is the 5th argument.\n\nIf you still want to use the macro, you can parenthesize the whole thing, like `ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, dst, call, (Nothing\u003cstd::pair\u003csimdutf::base64_options, simdutf::last_chunk_handling_options\u003e\u003e()))`. But what you have here is also fine.",
+      "parentUuid": "e07a9325_7dc8e2fb",
       "range": {
         "startLine": 412,
         "startChar": 2,
@@ -42,6 +83,162 @@
         "startChar": 4,
         "endLine": 438,
         "endChar": 41
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc07d3ee_61c4e323",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T21:19:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "28f3a40c_e9084567",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 438,
+        "endChar": 41
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02a06f6_f9a532c8",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T21:19:48Z",
+      "side": 1,
+      "message": "Nit: Does `Just(std::make_pair(...))` work (without the explicit template parameters)?",
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ab8d1f_57f5d939",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T21:19:48Z",
+      "side": 1,
+      "message": "What\u0027s going on here with `const_cast` of a `reinterpret_cast`?",
+      "range": {
+        "startLine": 538,
+        "startChar": 6,
+        "endLine": 538,
+        "endChar": 78
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d595982_798b6f40",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T21:19:48Z",
+      "side": 1,
+      "message": "I would copy/paste these steps to `HandleOptionsBag`, and say something like \"steps 3-8 handled in HandleOptionsBag\".",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 59
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b73fdb5_472540a5",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T21:19:48Z",
+      "side": 1,
+      "message": "I would copy/paste these steps to `HandleOptionsBag`, and say something like \"steps 3-8 handled in HandleOptionsBag\".",
+      "range": {
+        "startLine": 655,
+        "startChar": 0,
+        "endLine": 663,
+        "endChar": 60
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148e5c7a_330459e3",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T21:19:48Z",
+      "side": 1,
+      "message": "The getters need to be `Tagged\u003cObject\u003e`s, because this object is exposed to user-code and could be mutated arbitrarily.\n\nI think the setters can be `Tagged\u003cNumber\u003e` in that they\u0027ll only be used by V8 internally.",
+      "range": {
+        "startLine": 1047,
+        "startChar": 42,
+        "endLine": 1047,
+        "endChar": 56
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcc70ff_321f2523",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T21:19:48Z",
+      "side": 1,
+      "message": "`JSUint8ArraySetFromBase64Result`? `SetUint8Array` sounds like it could be for `TypedArray.prototype.set`, which is an existing method.",
+      "range": {
+        "startLine": 1476,
+        "startChar": 6,
+        "endLine": 1476,
+        "endChar": 27
       },
       "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
