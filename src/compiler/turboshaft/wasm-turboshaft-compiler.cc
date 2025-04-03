@@ -21,8 +21,10 @@ namespace v8::internal::compiler::turboshaft {
 wasm::WasmCompilationResult ExecuteTurboshaftWasmCompilation(
     wasm::CompilationEnv* env, compiler::WasmCompilationData& data,
     wasm::WasmDetectedFeatures* detected, Counters* counters) {
-  wasm::WasmCompilationResult result =
+  std::optional<wasm::WasmCompilationResult> opt_result =
       Pipeline::GenerateWasmCode(env, data, detected, counters);
+  CHECK(opt_result);
+  wasm::WasmCompilationResult result = std::move(opt_result.value());
   DCHECK(result.succeeded());
   DCHECK_EQ(wasm::ExecutionTier::kTurbofan, result.result_tier);
   DCHECK_NULL(result.assumptions);

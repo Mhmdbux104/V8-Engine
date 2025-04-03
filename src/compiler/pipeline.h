@@ -114,7 +114,7 @@ class Pipeline : public AllStatic {
       const char* debug_name, const AssemblerOptions& assembler_options,
       SourcePositionTable* source_positions);
 
-  static wasm::WasmCompilationResult GenerateWasmCode(
+  static std::optional<wasm::WasmCompilationResult> GenerateWasmCode(
       wasm::CompilationEnv* env, WasmCompilationData& compilation_data,
       wasm::WasmDetectedFeatures* detected, Counters* counters);
 
