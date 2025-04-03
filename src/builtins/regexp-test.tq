@@ -27,9 +27,14 @@ transitioning javascript builtin RegExpPrototypeTest(
 }
 
 transitioning builtin RegExpPrototypeTestFast(
-    implicit context: Context)(receiver: JSRegExp, string: String): Object {
-  RegExpPrototypeExecBodyWithoutResultFast(receiver, string)
-      otherwise return False;
-  return True;
+    implicit context: Context)(receiver: JSRegExp, subject: JSAny): Object {
+  const str: String = ToString_Inline(subject);
+  if (IsFastRegExpPermissive(receiver)) {
+    RegExpPrototypeExecBodyWithoutResultFast(receiver, str)
+        otherwise return False;
+    return True;
+  }
+  const matchIndices = RegExpExec(receiver, str);
+  return SelectBooleanConstant(matchIndices != Null);
 }
 }

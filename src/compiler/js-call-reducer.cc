@@ -8705,73 +8705,12 @@ Reduction JSCallReducer::ReduceRegExpPrototypeTest(Node* node) {
   Control control = n.control();
   Node* regexp = n.receiver();
 
-  // Only the initial JSRegExp map is valid here, since the following lastIndex
-  // check as well as the lowered builtin call rely on a known location of the
-  // lastIndex field.
-  MapRef regexp_initial_map =
-      native_context().regexp_function(broker()).initial_map(broker());
-
-  MapInference inference(broker(), regexp, effect);
-  if (!inference.Is(regexp_initial_map)) return inference.NoChange();
-  ZoneRefSet<Map> const& regexp_maps = inference.GetMaps();
-
-  ZoneVector<PropertyAccessInfo> access_infos(graph()->zone());
-  AccessInfoFactory access_info_factory(broker(), graph()->zone());
-
-  for (MapRef map : regexp_maps) {
-    access_infos.push_back(broker()->GetPropertyAccessInfo(
-        map, broker()->exec_string(), AccessMode::kLoad));
-  }
-
-  PropertyAccessInfo ai_exec =
-      access_info_factory.FinalizePropertyAccessInfosAsOne(access_infos,
-                                                           AccessMode::kLoad);
-  if (ai_exec.IsInvalid()) return inference.NoChange();
-  if (!ai_exec.IsFastDataConstant()) return inference.NoChange();
-
-  // Do not reduce if the exec method is not on the prototype chain.
-  OptionalJSObjectRef holder = ai_exec.holder();
-  if (!holder.has_value()) return inference.NoChange();
-
-  // Bail out if the exec method is not the original one.
-  if (ai_exec.field_representation().IsDouble()) return inference.NoChange();
-  OptionalObjectRef constant = holder->GetOwnFastConstantDataProperty(
-      broker(), ai_exec.field_representation(), ai_exec.field_index(),
-      dependencies());
-  if (!constant.has_value() ||
-      !constant->equals(native_context().regexp_exec_function(broker()))) {
-    return inference.NoChange();
-  }
-
-  // Add proper dependencies on the {regexp}s [[Prototype]]s.
-  dependencies()->DependOnStablePrototypeChains(
-      ai_exec.lookup_start_object_maps(), kStartAtPrototype, holder.value());
-
-  inference.RelyOnMapsPreferStability(dependencies(), jsgraph(), &effect,
-                                      control, p.feedback());
-
   Node* context = n.context();
   FrameState frame_state = n.frame_state();
   Node* search = n.Argument(0);
-  Node* search_string = effect = graph()->NewNode(
-      simplified()->CheckString(p.feedback()), search, effect, control);
-
-  Node* lastIndex = effect = graph()->NewNode(
-      simplified()->LoadField(AccessBuilder::ForJSRegExpLastIndex()), regexp,
-      effect, control);
-
-  Node* lastIndexSmi = effect = graph()->NewNode(
-      simplified()->CheckSmi(p.feedback()), lastIndex, effect, control);
-
-  Node* is_positive = graph()->NewNode(simplified()->NumberLessThanOrEqual(),
-                                       jsgraph()->ZeroConstant(), lastIndexSmi);
-
-  effect = graph()->NewNode(
-      simplified()->CheckIf(DeoptimizeReason::kNotASmi, p.feedback()),
-      is_positive, effect, control);
 
   node->ReplaceInput(0, regexp);
-  node->ReplaceInput(1, search_string);
+  node->ReplaceInput(1, search);
   node->ReplaceInput(2, context);
   node->ReplaceInput(3, frame_state);
   node->ReplaceInput(4, effect);
