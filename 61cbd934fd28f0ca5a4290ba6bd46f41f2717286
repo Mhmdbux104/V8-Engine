@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff380a24_acb8d496",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T22:51:50Z",
+      "side": 1,
+      "message": "Please reword the commit message to describe the actual behavior being fixed here. The spec description is very cryptic. IIUC the behavior is when a TypedArray appears on the prototype chain, and there\u0027s an attempt to set an indexed property, V8 incorrectly performs ToNumber/ToBigInt coercions when it shouldn\u0027t.",
+      "revId": "61cbd934fd28f0ca5a4290ba6bd46f41f2717286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f3deeb_8f38ab27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T22:51:50Z",
+      "side": 1,
+      "message": "Please file an issue for this fix, and link it here.",
+      "revId": "61cbd934fd28f0ca5a4290ba6bd46f41f2717286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86558010_fb2789ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-03T22:51:50Z",
+      "side": 1,
+      "message": "The change itself lgtm, but would like the description to be better.",
+      "revId": "61cbd934fd28f0ca5a4290ba6bd46f41f2717286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
