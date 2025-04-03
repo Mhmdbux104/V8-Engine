@@ -339,6 +339,30 @@
       },
       "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef5b86a_6c54a823",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-03T10:37:59Z",
+      "side": 1,
+      "message": "Not sure it would actually improve this. We have the `IsJSApiWrapperObject()` above. Usually, we then cast to such an object an use whatever accessors we want.\n\nThe non-materialized union for access provides a different pattern that merges (well... union) two unrelated types. I think it\u0027s okay for now but I am not sure this is the right abstraction in the longer run.",
+      "parentUuid": "19630a63_fd3d33fe",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 24
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
