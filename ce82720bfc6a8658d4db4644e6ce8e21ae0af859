@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "831e2e2b_8563b566",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2998,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-03T10:40:28Z",
+      "side": 1,
+      "message": "I\u0027ve removed the CHECK and there is now a single CHECK for wasm compilations.",
+      "parentUuid": "94088bb5_32bf3a97",
+      "range": {
+        "startLine": 2934,
+        "startChar": 2,
+        "endLine": 2998,
+        "endChar": 76
+      },
+      "revId": "ce82720bfc6a8658d4db4644e6ce8e21ae0af859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5fc2ad4_655978f8",
