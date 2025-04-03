@@ -6060,6 +6060,8 @@ void Heap::StartTearDown() {
     CppHeap::From(cpp_heap_)->StartDetachingIsolate();
   }
 
+  CollectAllAvailableGarbage(GarbageCollectionReason::kTesting);
+
   // Finish any ongoing sweeping to avoid stray background tasks still accessing
   // the heap during teardown.
   CompleteSweepingFull();
