@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f9c03ef_e94c0131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2025-04-03T05:24:10Z",
+      "side": 1,
+      "message": "Leszek, could you please take a look? and please feel free to suggest any better way to achieve aligned memory access here :)",
+      "revId": "a56759d194a76bdcbd440affe6b24d46c2aa93be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
