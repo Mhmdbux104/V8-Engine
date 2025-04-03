@@ -34,6 +34,115 @@
       "parentUuid": "d0f8b250_dc6b25c0",
       "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af4a126_6ece0844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:35:46Z",
+      "side": 1,
+      "message": "Any reason for only enabling for Wasm? It looks like it could also be good for JS.\n\nAlso, have you been able to benchmark this? I\u0027m curious as to what performance impact this could have (including on JavaScript, on something like JetStream2 for instance) :)",
+      "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ccb758d_cf2d6d8c",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:35:46Z",
+      "side": 1,
+      "message": "I know that `B` was already doing the same thing, but what\u0027s the reasoning for having 2 `Bc` functions with the same arguments but inverted? I\u0027m predicting that folks will randomly use one or the other, so having a single one would be better imo (unless there is a good reason for having 2 of course)",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 40
+      },
+      "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e005c7_38cfd914",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:35:46Z",
+      "side": 1,
+      "message": "maybe rename to `has_hint` rather than `hinted` to make it less ambiguous (ie, `hinted\u003dtrue` could be interpreted as \"the hint is true\").",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637f2582_b150bc5c",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:35:46Z",
+      "side": 1,
+      "message": "Much better comment, thanks :)",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 2
+      },
+      "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82aebe58_5c033c01",
+        "filename": "src/compiler/backend/instruction-selector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:35:46Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ",
+      "range": {
+        "startLine": 357,
+        "startChar": 4,
+        "endLine": 357,
+        "endChar": 10
+      },
+      "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
