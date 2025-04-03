@@ -13666,8 +13666,10 @@ void ApiTestFuzzer::ContextSwitch() {
   // If the new thread is the same as the current thread there is nothing to do.
   if (!NextThread()) return;
   // Mark the stack of this background thread for conservative stack scanning.
+  ::heap::base::Stack::SegmentInfo info;
+  CcTest::i_isolate()->FillStackSegmentInfo(&info);
   CcTest::i_isolate()->heap()->stack().SetMarkerForBackgroundThreadAndCallback(
-      i::ThreadId::Current().ToInteger(), [this]() {
+      i::ThreadId::Current().ToInteger(), &info, [this]() {
         // Exit the isolate from this thread.
         CcTest::i_isolate()->Exit();
         {

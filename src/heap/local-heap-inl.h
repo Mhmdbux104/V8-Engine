@@ -70,11 +70,13 @@ V8_INLINE void LocalHeap::ParkAndExecuteCallback(Callback callback) {
 
 template <typename Callback>
 V8_INLINE void LocalHeap::ExecuteWithStackMarker(Callback callback) {
+  ::heap::base::Stack::SegmentInfo info;
+  heap()->isolate()->FillStackSegmentInfo(&info);
   if (is_main_thread()) {
-    heap()->stack().SetMarkerAndCallback(callback);
+    heap()->stack().SetMarkerAndCallback(&info, callback);
   } else {
     heap()->stack().SetMarkerForBackgroundThreadAndCallback(
-        ThreadId::Current().ToInteger(), callback);
+        ThreadId::Current().ToInteger(), &info, callback);
   }
 }
 
@@ -87,16 +89,20 @@ V8_INLINE void LocalHeap::ExecuteWhileParked(Callback callback) {
 template <typename Callback>
 V8_INLINE void LocalHeap::ExecuteMainThreadWhileParked(Callback callback) {
   DCHECK(is_main_thread());
+  ::heap::base::Stack::SegmentInfo info;
+  heap()->isolate()->FillStackSegmentInfo(&info);
   heap()->stack().SetMarkerAndCallback(
-      [this, callback]() { ParkAndExecuteCallback(callback); });
+      &info, [this, callback]() { ParkAndExecuteCallback(callback); });
 }
 
 template <typename Callback>
 V8_INLINE void LocalHeap::ExecuteBackgroundThreadWhileParked(
     Callback callback) {
   DCHECK(!is_main_thread());
+  ::heap::base::Stack::SegmentInfo info;
+  heap()->isolate()->FillStackSegmentInfo(&info);
   heap()->stack().SetMarkerForBackgroundThreadAndCallback(
-      ThreadId::Current().ToInteger(),
+      ThreadId::Current().ToInteger(), &info,
       [this, callback]() { ParkAndExecuteCallback(callback); });
 }
 

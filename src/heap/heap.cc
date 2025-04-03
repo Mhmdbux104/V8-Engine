@@ -1628,8 +1628,11 @@ void Heap::CollectGarbage(AllocationSpace space,
   //
   // TODO(chromium:1056170): Consider adding a component that keeps track
   // of relevant GC stack regions where interesting pointers can be found.
-  stack().SetMarkerIfNeededAndCallback([this, collector, gc_reason,
-                                        collector_reason, gc_callback_flags]() {
+  ::heap::base::Stack::SegmentInfo info;
+  isolate()->FillStackSegmentInfo(&info);
+  stack().SetMarkerIfNeededAndCallback(&info, [this, collector, gc_reason,
+                                               collector_reason,
+                                               gc_callback_flags]() {
     DisallowGarbageCollection no_gc_during_gc;
 
     size_t committed_memory_before =
@@ -4839,12 +4842,43 @@ void Heap::IterateConservativeStackRoots(RootVisitor* root_visitor,
 #endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 }
 
+// static Heap::
+::heap::base::Stack::ExludedStackRangeVector CalculateExcludedStackRanges(
+    const ::heap::base::Stack::SegmentInfo& info) {
+  ::heap::base::Stack::ExludedStackRangeVector result;
+  const void* last = nullptr;
+  for (StackFrameIterator it(info); !it.done(); it.Advance()) {
+    const void* end = reinterpret_cast<const void*>(it.frame()->caller_sp());
+    if (it.frame()->is_optimized_js()) {
+      const void* start = it.frame()->InFastCCall()
+                              ? last
+                              : reinterpret_cast<const void*>(it.frame()->sp());
+      DCHECK_EQ(start, last);
+      // If we don't know the stack frame's start (because we're in a fast C
+      // call) then we play it safe and we don't exclude this range.
+      if (start == nullptr) continue;
+      DCHECK_IMPLIES(end != nullptr, start < end);
+      DCHECK_IMPLIES(!result.empty(), result.back().second != nullptr);
+      if (!result.empty() && result.back().second == start) {
+        result.back().second = end;
+      } else {
+        DCHECK_IMPLIES(!result.empty(), result.back().second < start);
+        result.emplace_back(start, end);
+      }
+    }
+    last = end;
+  }
+  return result;
+}
+
 void Heap::IterateConservativeStackRoots(
     ::heap::base::StackVisitor* stack_visitor) {
   DCHECK(IsGCWithStack());
 
   if (IsGCWithMainThreadStack()) {
-    stack().IteratePointersUntilMarker(stack_visitor);
+    auto excluded_stack_ranges =
+        CalculateExcludedStackRanges(stack().current_segment_info());
+    stack().IteratePointersUntilMarker(stack_visitor, excluded_stack_ranges);
   }
   stack().IterateBackgroundStacks(stack_visitor);
 }
@@ -6592,8 +6626,10 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
 
   void MarkReachableObjects() {
     MarkingVisitor visitor(this);
+    ::heap::base::Stack::SegmentInfo info;
+    heap_->isolate()->FillStackSegmentInfo(&info);
     heap_->stack().SetMarkerIfNeededAndCallback(
-        [this, &visitor]() { heap_->IterateRoots(&visitor, {}); });
+        &info, [this, &visitor]() { heap_->IterateRoots(&visitor, {}); });
     visitor.TransitiveClosure();
   }
 

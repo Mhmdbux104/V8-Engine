@@ -11,6 +11,7 @@
 #include "src/codegen/safepoint-table.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
+#include "src/heap/base/stack.h"
 #include "src/objects/code.h"
 #include "src/objects/deoptimization-data.h"
 #include "src/objects/objects.h"
@@ -1720,6 +1721,9 @@ class StackFrameIterator : public StackFrameIteratorBase {
                                        wasm::StackMemory* stack);
 #endif
 
+  V8_EXPORT_PRIVATE StackFrameIterator(
+      const ::heap::base::Stack::SegmentInfo& info);
+
   StackFrameIterator(const StackFrameIterator&) = delete;
   StackFrameIterator& operator=(const StackFrameIterator&) = delete;
 
@@ -1744,6 +1748,7 @@ class StackFrameIterator : public StackFrameIteratorBase {
  private:
   // Go back to the first frame.
   void Reset(ThreadLocalTop* top);
+  void Reset(const ::heap::base::Stack::SegmentInfo& info);
 };
 
 // A wrapper around StackFrameIterator that skips over all non-JS frames.

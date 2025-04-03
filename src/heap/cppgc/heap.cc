@@ -168,8 +168,10 @@ void Heap::StartGarbageCollection(GCConfig config) {
 }
 
 void Heap::FinalizeGarbageCollection(StackState stack_state) {
-  stack()->SetMarkerIfNeededAndCallback(
-      [this, stack_state]() { FinalizeGarbageCollectionImpl(stack_state); });
+  ::heap::base::Stack::SegmentInfo info;
+  stack()->SetMarkerIfNeededAndCallback(&info, [this, stack_state]() {
+    FinalizeGarbageCollectionImpl(stack_state);
+  });
 }
 
 void Heap::FinalizeGarbageCollectionImpl(StackState stack_state) {

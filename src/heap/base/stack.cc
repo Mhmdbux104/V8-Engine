@@ -124,8 +124,9 @@ DISABLE_HWASAN
 // thread, e.g., for interrupt handling. Atomic reads are not enough as the
 // other thread may use a lock to synchronize the access.
 DISABLE_TSAN
-void IteratePointersInStack(StackVisitor* visitor,
-                            const Stack::Segment& segment) {
+void IteratePointersInStack(
+    StackVisitor* visitor, const Stack::Segment& segment,
+    Stack::ExludedStackRangeSpan excluded_stack_ranges = {}) {
   CHECK_NOT_NULL(segment.top);
   CHECK_NOT_NULL(segment.start);
   CHECK_GE(segment.start, segment.top);
@@ -137,9 +138,34 @@ void IteratePointersInStack(StackVisitor* visitor,
   CHECK_EQ(0u, reinterpret_cast<uintptr_t>(segment.start) &
                    (kMinStackAlignment - 1));
 
+#ifdef REPORT
+  size_t excluded_total = 0;
+  size_t scanned_total = 0;
+#endif
+  auto excluded_it = excluded_stack_ranges.begin();
+  const void* const* next_to_exclude =
+      excluded_it != excluded_stack_ranges.end()
+          ? reinterpret_cast<const void* const*>(excluded_it->first)
+          : nullptr;
+
   for (const void* const* current =
            reinterpret_cast<const void* const*>(segment.top);
        current < segment.start; ++current) {
+    DCHECK_IMPLIES(next_to_exclude != nullptr, current <= next_to_exclude);
+    if (current == next_to_exclude) {
+      current = reinterpret_cast<const void* const*>(
+          excluded_it->second != nullptr ? excluded_it->second : segment.start);
+#ifdef REPORT
+      excluded_total +=
+          current - reinterpret_cast<const void* const*>(excluded_it->first);
+#endif
+      ++excluded_it;
+      next_to_exclude =
+          excluded_it != excluded_stack_ranges.end()
+              ? reinterpret_cast<const void* const*>(excluded_it->first)
+              : nullptr;
+      continue;
+    }
     // MSAN: Instead of unpoisoning the whole stack, the slot's value is copied
     // into a local which is unpoisoned.
     const void* address = *current;
@@ -149,21 +175,33 @@ void IteratePointersInStack(StackVisitor* visitor,
     }
     visitor->VisitPointer(address);
     IterateAsanFakeFrameIfNecessary(visitor, segment, address);
+#ifdef REPORT
+    ++scanned_total;
+#endif
   }
+#ifdef REPORT
+  printf("%zu stack slot(s) were scanned and %zu excluded in %zu range(s)\n",
+         scanned_total, excluded_total, excluded_stack_ranges.size());
+#endif
 }
 
 }  // namespace
 
 void Stack::IteratePointersForTesting(StackVisitor* visitor) {
-  SetMarkerAndCallback([this, visitor]() { IteratePointers(visitor); });
+  SegmentInfo dummy;
+  SetMarkerAndCallback(&dummy, [this, visitor]() {
+    IteratePointersUntilMarker(visitor);
+    IterateBackgroundStacks(visitor);
+  });
 }
 
-void Stack::IteratePointersUntilMarker(StackVisitor* visitor) const {
+void Stack::IteratePointersUntilMarker(
+    StackVisitor* visitor, ExludedStackRangeSpan excluded_stack_ranges) const {
   // Temporarily stop checking MTE tags whilst scanning the stack (whilst V8
   // may not be tagging its portion of the stack, higher frames from the OS or
   // libc could be using stack tagging.)
   SuspendTagCheckingScope s;
-  IteratePointersInStack(visitor, current_segment_);
+  IteratePointersInStack(visitor, current_segment_, excluded_stack_ranges);
   IteratePointersInUnsafeStackIfNecessary(visitor, current_segment_);
   if (scan_simulator_callback_) {
     scan_simulator_callback_(visitor);

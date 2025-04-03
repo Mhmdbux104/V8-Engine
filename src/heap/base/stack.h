@@ -6,6 +6,7 @@
 #define V8_HEAP_BASE_STACK_H_
 
 #include <map>
+#include <span>
 #include <vector>
 
 #include "src/base/macros.h"
@@ -50,14 +51,24 @@ class V8_EXPORT_PRIVATE Stack final {
   // considers the ASAN stack and SafeStack.
   static bool IsOnStack(const void* slot);
 
-  void IteratePointers(StackVisitor* visitor) const {
-    IteratePointersUntilMarker(visitor);
-    IterateBackgroundStacks(visitor);
-  }
+  // Information about a stack segment, to be used for calculating exclusion
+  // ranges when iterating through pointers.
+  struct SegmentInfo {
+    void* isolate = nullptr;
+    const void* c_entry_fp = nullptr;
+    const void* handler = nullptr;
+  };
+
+  using ExludedStackRangeVector =
+      std::vector<std::pair<const void*, const void*>>;
+  using ExludedStackRangeSpan =
+      std::span<const std::pair<const void*, const void*>>;
 
   // Word-aligned iteration of the stack, starting at the `stack_marker_`
   // and going to the stack start. Slot values are passed on to `visitor`.
-  void IteratePointersUntilMarker(StackVisitor* visitor) const;
+  void IteratePointersUntilMarker(
+      StackVisitor* visitor,
+      ExludedStackRangeSpan excluded_stack_ranges = {}) const;
 
   // Iterate just the background stacks, if any.
   void IterateBackgroundStacks(StackVisitor* visitor) const;
@@ -65,15 +76,18 @@ class V8_EXPORT_PRIVATE Stack final {
   // Push callee-saved registers to the stack, set the stack marker to the
   // current stack top and invoke the callback.
   template <typename Callback>
-  V8_INLINE void SetMarkerAndCallback(Callback callback) {
-    TrampolineCallbackHelper(static_cast<void*>(&callback),
+  V8_INLINE void SetMarkerAndCallback(SegmentInfo* info, Callback callback) {
+    std::tuple<SegmentInfo*, Callback*> argument{info, &callback};
+    TrampolineCallbackHelper(static_cast<void*>(&argument),
                              &SetMarkerAndCallbackImpl<Callback>);
   }
 
   template <typename Callback>
-  V8_INLINE void SetMarkerIfNeededAndCallback(Callback callback) {
+  V8_INLINE void SetMarkerIfNeededAndCallback(SegmentInfo* info,
+                                              Callback callback) {
     if (!IsMarkerSet()) {
-      TrampolineCallbackHelper(static_cast<void*>(&callback),
+      std::tuple<SegmentInfo*, Callback*> argument{info, &callback};
+      TrampolineCallbackHelper(static_cast<void*>(&argument),
                                &SetMarkerAndCallbackImpl<Callback>);
     } else {
       DCHECK(IsOnCurrentStack(current_segment_.top));
@@ -85,19 +99,22 @@ class V8_EXPORT_PRIVATE Stack final {
 
   template <typename Callback>
   V8_INLINE void SetMarkerForBackgroundThreadAndCallback(ThreadId thread,
+                                                         SegmentInfo* info,
                                                          Callback callback) {
-    std::pair<ThreadId, Callback*> info{thread, &callback};
+    std::tuple<ThreadId, SegmentInfo*, Callback*> argument{thread, info,
+                                                           &callback};
     TrampolineCallbackHelper(
-        static_cast<void*>(&info),
+        static_cast<void*>(&argument),
         &SetMarkerForBackgroundThreadAndCallbackImpl<Callback>);
   }
 
   using IterateStackCallback = void (*)(Stack*, void*, const void*);
 
-  // This method combines SetMarkerAndCallback with IteratePointers.
-  // Callee-saved registers are pushed to the stack and then a word-aligned
-  // iteration of the stack is performed. Slot values are passed on to
-  // `visitor`. To be used for testing.
+  // This method combines SetMarkerAndCallback with IteratePointersUntilMarker
+  // and IterateBackgroundStacks. Callee-saved registers are pushed to the stack
+  // and then a word-aligned iteration of the stack is performed, as well as
+  // background stacks. Slot values are passed on to `visitor`. To be used for
+  // testing.
   void IteratePointersForTesting(StackVisitor* visitor);
 
   bool IsMarkerSet() const { return current_segment_.top != nullptr; }
@@ -140,9 +157,12 @@ class V8_EXPORT_PRIVATE Stack final {
     const void* unsafe_stack_top = nullptr;
 #endif  // V8_USE_SAFE_STACK
 
+    SegmentInfo info;
+
     Segment() = default;
-    Segment(const void* stack_start, const void* stack_top)
-        : start(stack_start), top(stack_top) {
+    Segment(const void* stack_start, const void* stack_top,
+            const SegmentInfo& segment_info)
+        : start(stack_start), top(stack_top), info(segment_info) {
 #ifdef V8_USE_ADDRESS_SANITIZER
       asan_fake_stack = __asan_get_current_fake_stack();
 #endif  // V8_USE_ADDRESS_SANITIZER
@@ -152,6 +172,10 @@ class V8_EXPORT_PRIVATE Stack final {
 #endif  // V8_USE_SAFE_STACK
     }
   };
+
+  const SegmentInfo& current_segment_info() const {
+    return current_segment_.info;
+  }
 
  private:
 #ifdef DEBUG
@@ -170,7 +194,9 @@ class V8_EXPORT_PRIVATE Stack final {
     stack->current_segment_.unsafe_stack_top =
         __builtin___get_unsafe_stack_ptr();
 #endif  // V8_USE_SAFE_STACK
-    Callback* callback = static_cast<Callback*>(argument);
+    auto [info, callback] =
+        *static_cast<std::tuple<SegmentInfo*, Callback*>*>(argument);
+    stack->current_segment_.info = *info;
     (*callback)();
     stack->current_segment_ = previous_segment;
   }
@@ -179,8 +205,8 @@ class V8_EXPORT_PRIVATE Stack final {
   static void SetMarkerForBackgroundThreadAndCallbackImpl(
       Stack* stack, void* argument, const void* stack_end) {
     DCHECK(IsOnCurrentStack(stack_end));
-    auto [thread, callback] =
-        *static_cast<std::pair<ThreadId, Callback*>*>(argument);
+    auto [thread, info, callback] =
+        *static_cast<std::tuple<ThreadId, SegmentInfo*, Callback*>*>(argument);
     auto& background_stacks = stack->background_stacks_;
     Segment previous_segment;
     {
@@ -197,7 +223,7 @@ class V8_EXPORT_PRIVATE Stack final {
       // - unsafe stack start
       // - unsafe stack top
       background_stacks[thread] =
-          Segment(v8::base::Stack::GetStackStart(), stack_end);
+          Segment(v8::base::Stack::GetStackStart(), stack_end, *info);
     }
     (*callback)();
     {

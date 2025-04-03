@@ -7673,7 +7673,14 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
 #endif  // V8_STATIC_DISPATCH_HANDLES_BOOL
     }
   }
-#endif
+#endif  // V8_ENABLE_LEAPTIERING
+}
+
+void Isolate::FillStackSegmentInfo(::heap::base::Stack::SegmentInfo* info) {
+  info->isolate = static_cast<void*>(this);
+  ThreadLocalTop* top = thread_local_top();
+  info->c_entry_fp = reinterpret_cast<const void*>(Isolate::c_entry_fp(top));
+  info->handler = reinterpret_cast<const void*>(Isolate::handler(top));
 }
 
 }  // namespace internal

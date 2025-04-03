@@ -2430,6 +2430,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   std::shared_ptr<v8::TaskRunner> task_runner() const { return task_runner_; }
 
+  void FillStackSegmentInfo(::heap::base::Stack::SegmentInfo* info);
+
  private:
   explicit Isolate(IsolateGroup* isolate_group);
   ~Isolate();

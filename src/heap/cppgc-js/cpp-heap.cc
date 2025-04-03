@@ -1103,7 +1103,9 @@ void CppHeap::CollectGarbageForTesting(CollectionType collection_type,
     return;
   }
 
-  stack()->SetMarkerIfNeededAndCallback([this, collection_type, stack_state]() {
+  ::heap::base::Stack::SegmentInfo dummy;
+  stack()->SetMarkerIfNeededAndCallback(&dummy, [this, collection_type,
+                                                 stack_state]() {
     // Perform an atomic GC, with starting incremental/concurrent marking and
     // immediately finalizing the garbage collection.
     if (!IsMarking()) {

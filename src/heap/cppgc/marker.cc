@@ -504,7 +504,8 @@ void MarkerBase::VisitLocalRoots(StackState stack_state) {
   if (stack_state != StackState::kNoHeapPointers) {
     StatsCollector::DisabledScope stack_stats_scope(
         heap().stats_collector(), StatsCollector::kMarkVisitStack);
-    heap().stack()->SetMarkerIfNeededAndCallback([this]() {
+    ::heap::base::Stack::SegmentInfo info;
+    heap().stack()->SetMarkerIfNeededAndCallback(&info, [this]() {
       heap().stack()->IteratePointersUntilMarker(&stack_visitor());
     });
   }

@@ -24,8 +24,9 @@ class MarkingVerifierTest : public testing::TestWithHeap {
   V8_NOINLINE void VerifyMarking(HeapBase& heap, StackState stack_state,
                                  size_t expected_marked_bytes) {
     Heap::From(GetHeap())->object_allocator().ResetLinearAllocationBuffers();
+    ::heap::base::Stack::SegmentInfo info;
     Heap::From(GetHeap())->stack()->SetMarkerAndCallback(
-        [&heap, stack_state, expected_marked_bytes]() {
+        &info, [&heap, stack_state, expected_marked_bytes]() {
           MarkingVerifier verifier(heap, CollectionType::kMajor);
           verifier.Run(stack_state, expected_marked_bytes);
         });

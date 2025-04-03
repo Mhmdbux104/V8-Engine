@@ -124,7 +124,10 @@ HeapSnapshot* HeapProfiler::TakeSnapshot(
   // We need a stack marker here to allow deterministic passes over the stack.
   // The garbage collection and the filling of references in GenerateSnapshot
   // should scan the same part of the stack.
-  heap()->stack().SetMarkerIfNeededAndCallback([this, &options, &result]() {
+  ::heap::base::Stack::SegmentInfo info;
+  heap()->isolate()->FillStackSegmentInfo(&info);
+  heap()->stack().SetMarkerIfNeededAndCallback(&info, [this, &options,
+                                                       &result]() {
     std::optional<CppClassNamesAsHeapObjectNameScope> use_cpp_class_name;
     if (result->expose_internals() && heap()->cpp_heap()) {
       use_cpp_class_name.emplace(heap()->cpp_heap());
@@ -171,7 +174,9 @@ class FileOutputStream : public v8::OutputStream {
 void HeapProfiler::WriteSnapshotToDiskAfterGC(HeapSnapshotMode snapshot_mode) {
   // We need to set a stack marker for the stack walk performed by the
   // snapshot generator to work.
-  heap()->stack().SetMarkerIfNeededAndCallback([this, snapshot_mode]() {
+  ::heap::base::Stack::SegmentInfo info;
+  heap()->isolate()->FillStackSegmentInfo(&info);
+  heap()->stack().SetMarkerIfNeededAndCallback(&info, [this, snapshot_mode]() {
     int64_t time = V8::GetCurrentPlatform()->CurrentClockTimeMilliseconds();
     std::string filename = "v8-heap-" + std::to_string(time) + ".heapsnapshot";
     v8::HeapProfiler::HeapSnapshotOptions options;
@@ -330,7 +335,10 @@ void HeapProfiler::QueryObjects(DirectHandle<Context> context,
   // We need a stack marker here to allow deterministic passes over the stack.
   // The garbage collection and the two object heap iterators should scan the
   // same part of the stack.
-  heap()->stack().SetMarkerIfNeededAndCallback([this, predicate, objects]() {
+  ::heap::base::Stack::SegmentInfo info;
+  heap()->isolate()->FillStackSegmentInfo(&info);
+  heap()->stack().SetMarkerIfNeededAndCallback(&info, [this, predicate,
+                                                       objects]() {
     {
       HandleScope handle_scope(isolate());
       std::vector<Handle<JSTypedArray>> on_heap_typed_arrays;

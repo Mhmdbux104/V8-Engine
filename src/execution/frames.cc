@@ -158,6 +158,13 @@ StackFrameIterator::StackFrameIterator(Isolate* isolate,
 }
 #endif
 
+StackFrameIterator::StackFrameIterator(
+    const ::heap::base::Stack::SegmentInfo& info)
+    : StackFrameIteratorBase(static_cast<Isolate*>(info.isolate)) {
+  DCHECK_NOT_NULL(info.isolate);
+  Reset(info);
+}
+
 void StackFrameIterator::Advance() {
   DCHECK(!done());
   // Compute the state of the calling frame before restoring
@@ -271,6 +278,31 @@ void StackFrameIterator::Reset(ThreadLocalTop* top) {
   wasm_stack_ = isolate_->isolate_data()->active_stack();
 #endif
   handler_ = StackHandler::FromAddress(Isolate::handler(top));
+  SetNewFrame(type, &state);
+}
+
+void StackFrameIterator::Reset(const ::heap::base::Stack::SegmentInfo& info) {
+  DCHECK_NOT_NULL(info.isolate);
+  StackFrame::State state;
+  StackFrame::Type type;
+
+  const Address fast_c_call_caller_fp =
+      isolate_->isolate_data()->fast_c_call_caller_fp();
+  if (fast_c_call_caller_fp != kNullAddress) {
+    const Address caller_pc = isolate_->isolate_data()->fast_c_call_caller_pc();
+    const Address caller_pc_address =
+        isolate_->isolate_data()->fast_c_call_caller_pc_address();
+    type = GetStateForFastCCallCallerFP(isolate_, fast_c_call_caller_fp,
+                                        caller_pc, caller_pc_address, &state);
+  } else {
+    Address c_entry_fp = reinterpret_cast<Address>(info.c_entry_fp);
+    type = ExitFrame::GetStateForFramePointer(c_entry_fp, &state);
+  }
+#if V8_ENABLE_WEBASSEMBLY
+  wasm_stack_ = isolate_->isolate_data()->active_stack();
+#endif
+  Address handler = reinterpret_cast<Address>(info.handler);
+  handler_ = StackHandler::FromAddress(handler);
   SetNewFrame(type, &state);
 }
 
