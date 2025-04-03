@@ -42,6 +42,8 @@
 #include "src/heap/zapping.h"
 #include "src/objects/data-handler-inl.h"
 #include "src/objects/embedder-data-array-inl.h"
+#include "src/objects/heap-object.h"
+#include "src/objects/instance-type-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/objects-body-descriptors-inl.h"
 #include "src/objects/objects.h"
@@ -55,7 +57,7 @@ namespace internal {
 class IterateAndScavengePromotedObjectsVisitor final
     : public HeapVisitor<IterateAndScavengePromotedObjectsVisitor> {
  public:
-  IterateAndScavengePromotedObjectsVisitor(Scavenger* scavenger)
+  explicit IterateAndScavengePromotedObjectsVisitor(Scavenger* scavenger)
       : HeapVisitor(scavenger->heap()->isolate()), scavenger_(scavenger) {}
 
   V8_INLINE static constexpr bool ShouldUseUncheckedCast() { return true; }
@@ -429,7 +431,6 @@ class YoungGenerationConservativeStackVisitor
                                  MarkingBitmap* bitmap) {
     DCHECK_EQ(map_word, object->map_word(kRelaxedLoad));
     if (map_word.IsForwardingAddress()) {
-      DCHECK(HeapLayout::IsSelfForwarded(object));
       DCHECK(
           MarkingBitmap::MarkBitFromAddress(bitmap, object->address()).Get());
       return false;
@@ -484,7 +485,7 @@ class ObjectPinningVisitorBase : public RootVisitor {
   void HandleHeapObject(Tagged<HeapObject> object) {
     DCHECK(!HasWeakHeapObjectTag(object));
     DCHECK(!MapWord::IsPacked(object.ptr()));
-    DCHECK(!HeapLayout::IsSelfForwarded(object));
+    DCHECK(!object->map_word(kRelaxedLoad).IsForwardingAddress());
     if (IsAllocationMemento(object)) {
       // Don't pin allocation mementos since they should not survive a GC.
       return;
@@ -562,7 +563,7 @@ class PreciseObjectPinningVisitor final
     if (!MemoryChunk::FromHeapObject(heap_object)->IsFromPage()) {
       return;
     }
-    if (HeapLayout::IsSelfForwarded(heap_object)) {
+    if (heap_object->map_word(kRelaxedLoad).IsForwardingAddress()) {
       return;
     }
     HandleHeapObject(heap_object);
@@ -620,16 +621,17 @@ void RestorePinnedObjects(
   // for sweeping the quarantined pages (since there are no markbits).
   DCHECK_EQ(0, new_space.QuarantinedPageCount());
   size_t quarantined_objects_size = 0;
-  for (const auto& [object_address, map_word, object_size] : pinned_objects) {
-    DCHECK(!map_word.IsForwardingAddress());
-    Tagged<HeapObject> object = HeapObject::FromAddress(object_address);
-    DCHECK(HeapLayout::IsSelfForwarded(object));
-    object->set_map_word(map_word.ToMap(), kRelaxedStore);
-    DCHECK(!HeapLayout::IsSelfForwarded(object));
+  for (const ScavengerCollector::PinnedObjectEntry& entry : pinned_objects) {
+    DCHECK(!entry.map_word.IsForwardingAddress());
+    Tagged<HeapObject> object = HeapObject::FromAddress(entry.address);
+    DCHECK(HeapLayout::IsSelfForwarded(object) ||
+           InstanceTypeChecker::IsThinString(entry.map_word.ToMap()));
+    object->set_map_word(entry.map_word.ToMap(), kRelaxedStore);
+    DCHECK(!object->map_word(kRelaxedLoad).IsForwardingAddress());
     MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
     DCHECK(chunk->IsQuarantined());
     if (!chunk->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED)) {
-      quarantined_objects_size += object_size;
+      quarantined_objects_size += entry.size;
     }
   }
   new_space.SetQuarantinedSize(quarantined_objects_size);
@@ -690,8 +692,9 @@ void ScavengerCollector::QuarantinedPageSweeper::JobTask::Run(
   if (pinned_object_per_page_.empty()) {
     // Populate the per page map.
     for (const PinnedObjectEntry& entry : pinned_objects_) {
-      DCHECK(!HeapLayout::IsSelfForwarded(
-          HeapObject::FromAddress(entry.address), heap_->isolate()));
+      DCHECK(!HeapObject::FromAddress(entry.address)
+                  ->map_word(kRelaxedLoad)
+                  .IsForwardingAddress());
       MemoryChunk* chunk = MemoryChunk::FromAddress(entry.address);
       DCHECK(!chunk->IsQuarantined());
       ObjectsAndSizes& objects_for_page = pinned_object_per_page_[chunk];
@@ -1346,8 +1349,7 @@ void Scavenger::Finalize() {
     DCHECK_IMPLIES(
         !MemoryChunk::FromHeapObject(it.first)->IsLargePage(),
         !HeapLayout::InYoungGeneration(it.first) ||
-            (HeapLayout::IsSelfForwarded(it.first) &&
-             MemoryChunk::FromHeapObject(it.first)->IsQuarantined() &&
+            (MemoryChunk::FromHeapObject(it.first)->IsQuarantined() &&
              MemoryChunk::FromHeapObject(it.first)->IsFlagSet(
                  MemoryChunk::WILL_BE_PROMOTED)));
     heap()->ephemeron_remembered_set()->RecordEphemeronKeyWrites(
@@ -1407,6 +1409,23 @@ bool Scavenger::PromoteIfLargeObject(Tagged<HeapObject> object) {
                            Map::ObjectFieldsFrom(map->visitor_id()));
 }
 
+bool Scavenger::TryShortcutPinnedObject(Tagged<HeapObject> object,
+                                        Tagged<Map> map) {
+  if (!shortcut_strings_) {
+    return false;
+  }
+  const VisitorId visitor_id = map->visitor_id();
+  if (visitor_id != kVisitThinString) {
+    return false;
+  }
+  Tagged<String> actual = GCSafeCast<ThinString>(object, heap_)->actual();
+  // ThinStrings always refer to internalized strings, which are always in old
+  // space.
+  DCHECK(!HeapLayout::InYoungGeneration(actual));
+  object->set_map_word_forwarded(actual, kRelaxedStore);
+  return true;
+}
+
 void Scavenger::PinAndPushObject(MemoryChunk* chunk, Tagged<HeapObject> object,
                                  MapWord map_word) {
   DCHECK(chunk->Metadata()->Contains(object->address()));
@@ -1415,9 +1434,11 @@ void Scavenger::PinAndPushObject(MemoryChunk* chunk, Tagged<HeapObject> object,
   int object_size = object->SizeFromMap(map);
   PretenuringHandler::UpdateAllocationSite(heap_, map, object, object_size,
                                            &local_pretenuring_feedback_);
-  object->set_map_word_forwarded(object, kRelaxedStore);
+  if (!TryShortcutPinnedObject(object, map)) {
+    object->set_map_word_forwarded(object, kRelaxedStore);
+    DCHECK(HeapLayout::IsSelfForwarded(object));
+  }
   DCHECK(object->map_word(kRelaxedLoad).IsForwardingAddress());
-  DCHECK(HeapLayout::IsSelfForwarded(object));
   if (chunk->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED)) {
     PushPinnedPromotedObject(object, map, object_size);
   } else {
@@ -1427,7 +1448,9 @@ void Scavenger::PinAndPushObject(MemoryChunk* chunk, Tagged<HeapObject> object,
 
 void Scavenger::PushPinnedObject(Tagged<HeapObject> object, Tagged<Map> map,
                                  int object_size) {
-  DCHECK(HeapLayout::IsSelfForwarded(object));
+  DCHECK(object->map_word(kRelaxedLoad).IsForwardingAddress());
+  DCHECK(HeapLayout::IsSelfForwarded(object) ||
+         InstanceTypeChecker::IsThinString(map));
   DCHECK(!MemoryChunk::FromHeapObject(object)->IsFlagSet(
       MemoryChunk::WILL_BE_PROMOTED));
   DCHECK_EQ(object_size, object->SizeFromMap(map));
@@ -1437,7 +1460,9 @@ void Scavenger::PushPinnedObject(Tagged<HeapObject> object, Tagged<Map> map,
 
 void Scavenger::PushPinnedPromotedObject(Tagged<HeapObject> object,
                                          Tagged<Map> map, int object_size) {
-  DCHECK(HeapLayout::IsSelfForwarded(object));
+  DCHECK(object->map_word(kRelaxedLoad).IsForwardingAddress());
+  DCHECK(HeapLayout::IsSelfForwarded(object) ||
+         InstanceTypeChecker::IsThinString(map));
   DCHECK(MemoryChunk::FromHeapObject(object)->IsFlagSet(
       MemoryChunk::WILL_BE_PROMOTED));
   DCHECK_EQ(object_size, object->SizeFromMap(map));
@@ -1450,7 +1475,9 @@ void Scavenger::VisitPinnedObjects() {
 
   ObjectAndMap object_and_map;
   while (local_pinned_list_.Pop(&object_and_map)) {
-    DCHECK(HeapLayout::IsSelfForwarded(object_and_map.first));
+    DCHECK(object_and_map.first->map_word(kRelaxedLoad).IsForwardingAddress());
+    DCHECK(HeapLayout::IsSelfForwarded(object_and_map.first) ||
+           InstanceTypeChecker::IsThinString(object_and_map.second));
     scavenge_visitor.Visit(object_and_map.second, object_and_map.first);
   }
 }
