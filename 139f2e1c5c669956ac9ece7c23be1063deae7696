@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "18b391fb_8dc14d17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T09:23:24Z",
+      "side": 1,
+      "message": "And welcome to V8 :)",
+      "revId": "139f2e1c5c669956ac9ece7c23be1063deae7696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "23c58563_98affe39",
         "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
         "patchSetId": 4
@@ -54,6 +71,30 @@
       "writtenOn": "2025-04-03T09:21:55Z",
       "side": 1,
       "message": "I\u0027m surprised that this works, given that `S128Xor` is not marked as commutative (and thus I\u0027d expect the DCHECK(IsCommutative) in SimdBinopMatcherTurboshaft to trigger).\n\nAm I missing something? If not, then something is off with your tests, since they don\u0027t trigger this. My guess: our native arm64 bots don\u0027t have the SHA3 extension, and the dry-run only runs release version of the simulator. I\u0027ve manually triggered debug versions of the arm64 simulator, we\u0027ll see if they run into the crash. (if these bots run into the failing DCHECK, no need to update the tests, just add S128Xor to the IsCommutative list: while they don\u0027t run in dry-run, they should eventually run somewhere, so we\u0027ll have coverage)",
+      "range": {
+        "startLine": 5104,
+        "startChar": 2,
+        "endLine": 5104,
+        "endChar": 47
+      },
+      "revId": "139f2e1c5c669956ac9ece7c23be1063deae7696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26977e30_76c6c82c",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5104,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T09:23:24Z",
+      "side": 1,
+      "message": "Updated: the DCHECK fails indeed :)",
+      "parentUuid": "0099203a_d268dad6",
       "range": {
         "startLine": 5104,
         "startChar": 2,
