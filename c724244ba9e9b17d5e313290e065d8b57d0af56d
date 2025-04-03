@@ -77,6 +77,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c6d6b19_45011de1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-03T13:28:54Z",
+      "side": 1,
+      "message": "The problem is that we need to lift the load to IR nodes so that Maglev\u0027s load elimination would pick this up.\nWhen we wrote this, we didn\u0027t have RawPtr types in Maglev and didn\u0027t want to implement, since TypedArrays were never our priority. Maybe now with load elimination, we should?",
+      "parentUuid": "2ab49e75_e00be283",
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d976dd14_71064bda",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 10
@@ -93,6 +111,121 @@
         "startChar": 0,
         "endLine": 5902,
         "endChar": 0
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f31a928_1233850c",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-03T13:28:54Z",
+      "side": 1,
+      "message": "intptr is valid for int32 as well, right?\n\nIf we want only for 64bit arch, why not int64_t?\n\nIf we want for 32bit archs, why not `MoveIntptr(Register, intptr_t)`. I guess currently the overloading is not valid for 32-bit archs, due to `Move(Register, int32_t)`",
+      "range": {
+        "startLine": 454,
+        "startChar": 33,
+        "endLine": 454,
+        "endChar": 41
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1293e82b_de026171",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6696,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-03T13:28:54Z",
+      "side": 1,
+      "message": "Why not a `static_assert(ArrayBuffer::kMaxLength \u003c\u003d std::numeric_limits\u003cintptr_t\u003e::max())` instead of the comment?",
+      "range": {
+        "startLine": 6695,
+        "startChar": 10,
+        "endLine": 6696,
+        "endChar": 20
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d959bb8_73c81561",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3497,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-03T13:28:54Z",
+      "side": 1,
+      "message": "Why not reuse this node? We can check if index_input is a constant here and do an UseAny insteard.",
+      "range": {
+        "startLine": 3497,
+        "startChar": 2,
+        "endLine": 3497,
+        "endChar": 13
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b3f889_396a5b4a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3536,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-03T13:28:54Z",
+      "side": 1,
+      "message": "We are not doing anything smarter here than CheckTypedArrayBounds. We can use the same node with UseAny and FromAnyToRegister.",
+      "range": {
+        "startLine": 3528,
+        "startChar": 0,
+        "endLine": 3536,
+        "endChar": 62
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53905c8_6ac495d5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6987,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-03T13:28:54Z",
+      "side": 1,
+      "message": "I guess the same here... we can just check if this is a constant.",
+      "range": {
+        "startLine": 6987,
+        "startChar": 4,
+        "endLine": 6987,
+        "endChar": 15
       },
       "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
