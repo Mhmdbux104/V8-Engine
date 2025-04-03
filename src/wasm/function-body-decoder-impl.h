@@ -4303,6 +4303,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     return 1;
   }
 
+  // Decode the WasmFx instructions.
   DECODE(ContNew) {
     CHECK_PROTOTYPE_OPCODE(wasmfx);
     this->detected_->add_wasmfx();
@@ -4335,8 +4336,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     EffectHandlerTableImmediate handler_table_imm(
         this, this->pc_ + 1 + imm.length, validate);
 
-    if (!this->Validate(this->pc_ + imm.length + 1, handler_table_imm))
-      return 0;
+    if (!this->Validate(this->pc_ + 2, handler_table_imm)) return 0;
     EffectHandlerTableIterator<ValidationTag> handle_iterator(
         this, handler_table_imm);
     base::Vector<HandlerCase> handlers =
@@ -4359,12 +4359,6 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
                                   this->zone_);
         for (ValueType type : sig->parameters()) Push(type);
         push_count += sig->parameter_count();
-
-        if (!VALIDATE((this->Validate(this->pc_, handler.maybe_depth.br,
-                                      control_depth())))) {
-          return 0;
-        }
-
         Control* target = control_at(handler.maybe_depth.br.depth);
         if (!VALIDATE(push_count == target->br_merge()->arity)) {
           this->DecodeError(
@@ -4373,7 +4367,6 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
               target->br_merge()->arity);
           return 0;
         }
-
         if (!VALIDATE((
                 TypeCheckBranch<PushBranchValues::kYes, RewriteStackTypes::kNo>(
                     target)))) {
@@ -4385,7 +4378,6 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         this->DecodeError("invalid handler kind %d", handler.kind);
         return 0;
       }
-      i++;
     }
     // The continuation might return, treat Resume like a function call.
     const FunctionSig* contFunSig =
@@ -4420,6 +4412,80 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     // CALL_INTERFACE_IF_OK_AND_REACHABLE(Suspend, imm, args.data());
 
     return 1 + imm.length;
+  }
+
+  bool IsSubtypeVec(base::Vector<const ValueType> sub,
+                    base::Vector<const ValueType> spr) {
+    if (sub.size() != spr.size()) return false;
+
+    auto spr_it = spr.begin();
+    for (ValueType sb_type : sub) {
+      if (!IsSubtypeOf(sb_type, *spr_it++, this->module_)) return false;
+    }
+    return true;
+  }
+
+  DECODE(Switch) {
+    CHECK_PROTOTYPE_OPCODE(wasmfx);
+    this->detected_->add_wasmfx();
+
+    ContIndexImmediate contimm(this, this->pc_ + 1, validate);
+    if (!this->ValidateCont(this->pc_ + 1, contimm)) return 0;
+
+    TagIndexImmediate tagimm(this, this->pc_ + contimm.length + 1, validate);
+    if (!this->Validate(this->pc_ + contimm.length + 1, tagimm)) return 0;
+
+    const FunctionSig* tag_sig = tagimm.tag->ToFunctionSig();
+    const FunctionSig* cont_sig =
+        this->module_->signature(contimm.cont_type->contfun_typeindex());
+
+    if (!VALIDATE(IsSubtypeVec(cont_sig->returns(), tag_sig->returns()))) {
+      this->DecodeError("return(s) from continuation %d do not match tag %d",
+                        contimm.index, tagimm.index);
+      return 0;
+    }
+
+    const base::Vector<const ValueType> cont_args = cont_sig->parameters();
+
+    if (!VALIDATE(cont_args.size() >= 1 &&
+                  IsSubtypeOf(cont_args.last(), kWasmContRef, this->module_))) {
+      this->DecodeError(
+          "expecting a (ref null? cont) as last parameter of type %d",
+          contimm.index);
+      return 0;
+    }
+
+    const ValueType rtn_type = cont_args.last();
+
+    if (!VALIDATE(rtn_type.has_index() &&
+                  this->module_->has_cont_type(rtn_type.ref_index()))) {
+      this->DecodeError(
+          "expecting a defined cont type as last parameter of type %d",
+          contimm.index);
+      return 0;
+    }
+    const ContType* rtnCont = this->module_->cont_type(rtn_type.ref_index());
+    const FunctionSig* rtn_sig =
+        this->module_->signature(rtnCont->contfun_typeindex());
+
+    if (!VALIDATE(IsSubtypeVec(tag_sig->returns(), rtn_sig->returns()))) {
+      this->DecodeError(
+          "tag %d's return types should be a subtype of return continuation "
+          "%d's return types",
+          tagimm.index, cont_args.last().ref_index());
+      return 0;
+    }
+
+    // TODO(fgm): uncomment when implementing switch
+    // Value cont_ref =
+    Pop(ValueType::RefNull(contimm.heap_type()));
+    //  PoppedArgVector args =
+    PopSomeArgs(cont_sig, static_cast<int>(cont_args.size()) - 1);
+
+    // Value* returns =
+    PushParameters(rtn_sig);
+
+    return 1 + contimm.length + tagimm.length;
   }
 
   DECODE(Numeric) {
@@ -4550,6 +4616,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     DECODE_IMPL(ContNew);
     DECODE_IMPL(Resume);
     DECODE_IMPL(Suspend);
+    DECODE_IMPL(Switch);
     DECODE_IMPL(BrOnNull);
     DECODE_IMPL(BrOnNonNull);
     DECODE_IMPL(Loop);
@@ -4720,6 +4787,26 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   // vector.
   V8_INLINE PoppedArgVector PopArgs(const FunctionSig* sig) {
     int count = static_cast<int>(sig->parameter_count());
+    EnsureStackArguments(count);
+    DCHECK_LE(control_.back().stack_depth, stack_size());
+    DCHECK_GE(stack_size() - control_.back().stack_depth, count);
+    Value* args_base = stack_.end() - count;
+    for (int i = 0; i < count; ++i) {
+      ValidateStackValue(i, args_base[i], sig->GetParam(i));
+    }
+    // Note: Popping from the {FastZoneVector} does not invalidate the old (now
+    // out-of-range) elements.
+    stack_.pop(count);
+    return PoppedArgVector{base::VectorOf(args_base, count)};
+  }
+
+  // Pops some of the arguments as required by signature and count.
+  V8_INLINE PoppedArgVector PopSomeArgs(const FunctionSig* sig, int count) {
+    int param_count = static_cast<int>(sig->parameter_count());
+    if (!VALIDATE(count <= param_count)) {
+      NotEnoughArgumentsError(count, param_count);
+    }
+
     EnsureStackArguments(count);
     DCHECK_LE(control_.back().stack_depth, stack_size());
     DCHECK_GE(stack_size() - control_.back().stack_depth, count);
@@ -6697,6 +6784,15 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   V8_INLINE void PushReturns(ReturnVector values) {
     stack_.EnsureMoreCapacity(static_cast<int>(values.size()), this->zone_);
     for (Value& value : values) Push(value);
+  }
+
+  Value* PushParameters(const FunctionSig* sig) {
+    size_t parameter_count = sig->parameter_count();
+    stack_.EnsureMoreCapacity(static_cast<int>(parameter_count), this->zone_);
+    for (size_t i = 0; i < parameter_count; ++i) {
+      Push(sig->GetParam(i));
+    }
+    return stack_.end() - parameter_count;
   }
 
   Value* PushReturns(const FunctionSig* sig) {
