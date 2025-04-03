@@ -39,6 +39,10 @@ void Locker::Initialize(v8::Isolate* isolate) {
   // Get the big lock if necessary.
   if (!isolate_->thread_manager()->IsLockedByCurrentThread()) {
     isolate_->thread_manager()->Lock();
+    if (auto* cpp_heap =
+            v8::internal::CppHeap::From(isolate_->heap()->cpp_heap())) {
+      cpp_heap->NotifyThreadChange();
+    }
     has_lock_ = true;
 
     // This may be a locker within an unlocker in which case we have to

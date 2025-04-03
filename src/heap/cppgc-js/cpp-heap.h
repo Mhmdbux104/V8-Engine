@@ -202,6 +202,7 @@ class V8_EXPORT_PRIVATE CppHeap final
   void UpdateGCCapabilitiesFromFlagsForTesting();
 
   bool CurrentThreadIsHeapThread() const final;
+  void NotifyThreadChange();
 
  private:
   void UpdateGCCapabilitiesFromFlags();
