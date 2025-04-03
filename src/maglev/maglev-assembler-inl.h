@@ -284,6 +284,17 @@ inline void MaglevAssembler::SmiToDouble(DoubleRegister result, Register smi) {
   Int32ToDouble(result, smi);
 }
 
+inline void MaglevAssembler::LoadExtendedSlotTaggedValue(Register value,
+                                                         Register slot) {
+  LoadTaggedField(value, slot, offsetof(ExtendedContextSlot, tagged_value_));
+}
+
+inline void MaglevAssembler::StoreExtendedSlotSmiValue(Register slot,
+                                                       Register value) {
+  StoreTaggedFieldNoWriteBarrier(
+      slot, offsetof(ExtendedContextSlot, tagged_value_), value);
+}
+
 #if !defined(V8_TARGET_ARCH_RISCV64)
 
 inline void MaglevAssembler::CompareInstanceTypeAndJumpIf(
