@@ -378,7 +378,7 @@ export class DisassemblyView extends TextView {
         if (!matches) return true;
         const blockId = matches[0];
         fragment.dataset.blockId = blockId;
-        fragment.innerHTML = text;
+        fragment.textContent = text;
         fragment.className = "com block";
         return true;
       }
