@@ -5534,6 +5534,7 @@ void Heap::DisableInlineAllocation() {
 }
 
 void Heap::SetUp(LocalHeap* main_thread_local_heap) {
+  CHECK(configured_);
   DCHECK_NULL(main_thread_local_heap_);
   DCHECK_NULL(heap_allocator_);
   main_thread_local_heap_ = main_thread_local_heap;
@@ -5546,14 +5547,6 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   heap_allocator_->UpdateAllocationTimeout();
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
-
-  // Initialize heap spaces and initial maps and objects.
-  //
-  // If the heap is not yet configured (e.g. through the API), configure it.
-  // Configuration is based on the flags new-space-size (really the semispace
-  // size) and old-space-size if set or the initial values of semispace_size_
-  // and old_generation_size_ otherwise.
-  if (!configured_) ConfigureHeapDefault();
 
   mmap_region_base_ =
       reinterpret_cast<uintptr_t>(v8::internal::GetRandomMmapAddr()) &
