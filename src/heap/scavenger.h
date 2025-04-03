@@ -18,6 +18,7 @@
 #include "src/heap/parallel-work-item.h"
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/slot-set.h"
+#include "src/objects/string.h"
 
 namespace v8 {
 namespace internal {
@@ -87,6 +88,8 @@ class Scavenger {
   void PinAndPushObject(MemoryChunk* chunk, Tagged<HeapObject> object,
                         MapWord map_word);
   void VisitPinnedObjects();
+
+  void ShortcutPinnedConsStrings();
 
   size_t bytes_copied() const { return copied_size_; }
   size_t bytes_promoted() const { return promoted_size_; }
@@ -191,6 +194,8 @@ class Scavenger {
 
   bool TryShortcutPinnedObject(Tagged<HeapObject> object, Tagged<Map> map);
 
+  void ShortcutPinnedConsString(Tagged<ConsString> cons_string);
+
   ScavengerCollector* const collector_;
   Heap* const heap_;
   EmptyChunksList::Local local_empty_chunks_;
@@ -204,6 +209,8 @@ class Scavenger {
   size_t copied_size_{0};
   size_t promoted_size_{0};
   EvacuationAllocator allocator_;
+
+  std::vector<Address> pinned_consstrings_to_shortcut_;
 
   const bool is_logging_;
   const bool shared_string_table_;

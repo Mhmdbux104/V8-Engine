@@ -48,6 +48,7 @@
 #include "src/objects/objects-body-descriptors-inl.h"
 #include "src/objects/objects.h"
 #include "src/objects/slots.h"
+#include "src/objects/string.h"
 #include "src/objects/transitions-inl.h"
 #include "src/utils/utils-inl.h"
 
@@ -625,7 +626,8 @@ void RestorePinnedObjects(
     DCHECK(!entry.map_word.IsForwardingAddress());
     Tagged<HeapObject> object = HeapObject::FromAddress(entry.address);
     DCHECK(HeapLayout::IsSelfForwarded(object) ||
-           InstanceTypeChecker::IsThinString(entry.map_word.ToMap()));
+           InstanceTypeChecker::IsThinString(entry.map_word.ToMap()) ||
+           InstanceTypeChecker::IsConsString(entry.map_word.ToMap()));
     object->set_map_word(entry.map_word.ToMap(), kRelaxedStore);
     DCHECK(!object->map_word(kRelaxedLoad).IsForwardingAddress());
     MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
@@ -896,6 +898,8 @@ void ScavengerCollector::CollectGarbage() {
           heap_, &precise_pinning_visitor);
       heap_->IterateRootsForPrecisePinning(&left_trim_visitor);
     }
+
+    main_thread_scavenger.ShortcutPinnedConsStrings();
 
     // Scavenger treats all weak roots except for global handles as strong.
     // That is why we don't set skip_weak = true here and instead visit
@@ -1415,15 +1419,27 @@ bool Scavenger::TryShortcutPinnedObject(Tagged<HeapObject> object,
     return false;
   }
   const VisitorId visitor_id = map->visitor_id();
-  if (visitor_id != kVisitThinString) {
-    return false;
+  switch (visitor_id) {
+    case kVisitThinString: {
+      Tagged<String> actual = Cast<ThinString>(object)->actual();
+      // ThinStrings always refer to internalized strings, which are always in
+      // old space.
+      DCHECK(!HeapLayout::InYoungGeneration(actual));
+      object->set_map_word_forwarded(actual, kRelaxedStore);
+      return true;
+    }
+    case kVisitShortcutCandidate:
+      if (Cast<ConsString>(object)->unchecked_second() ==
+          ReadOnlyRoots(heap()).empty_string()) {
+        pinned_consstrings_to_shortcut_.push_back(object->address());
+      }
+      // Temporarily set a self forwarding address to mark the object as pinned.
+      // Later processing will replace it with a real forwarding address.
+      object->set_map_word_forwarded(object, kRelaxedStore);
+      return true;
+    default:
+      return false;
   }
-  Tagged<String> actual = GCSafeCast<ThinString>(object, heap_)->actual();
-  // ThinStrings always refer to internalized strings, which are always in old
-  // space.
-  DCHECK(!HeapLayout::InYoungGeneration(actual));
-  object->set_map_word_forwarded(actual, kRelaxedStore);
-  return true;
 }
 
 void Scavenger::PinAndPushObject(MemoryChunk* chunk, Tagged<HeapObject> object,
@@ -1477,9 +1493,59 @@ void Scavenger::VisitPinnedObjects() {
   while (local_pinned_list_.Pop(&object_and_map)) {
     DCHECK(object_and_map.first->map_word(kRelaxedLoad).IsForwardingAddress());
     DCHECK(HeapLayout::IsSelfForwarded(object_and_map.first) ||
-           InstanceTypeChecker::IsThinString(object_and_map.second));
+           InstanceTypeChecker::IsThinString(object_and_map.second) ||
+           InstanceTypeChecker::IsConsString(object_and_map.second));
     scavenge_visitor.Visit(object_and_map.second, object_and_map.first);
   }
+}
+
+void Scavenger::ShortcutPinnedConsStrings() {
+  DCHECK_IMPLIES(!pinned_consstrings_to_shortcut_.empty(), shortcut_strings_);
+  for (Address address : pinned_consstrings_to_shortcut_) {
+    Tagged<HeapObject> object = HeapObject::FromAddress(address);
+    if (!HeapLayout::IsSelfForwarded(object)) {
+      continue;
+    }
+    Tagged<ConsString> cons_string = GCSafeCast<ConsString>(object, heap_);
+    DCHECK(cons_string->unchecked_second() ==
+           ReadOnlyRoots(heap()).empty_string());
+    ShortcutPinnedConsString(cons_string);
+    DCHECK((!HeapLayout::IsSelfForwarded(cons_string)));
+  }
+  pinned_consstrings_to_shortcut_.clear();
+}
+
+void Scavenger::ShortcutPinnedConsString(Tagged<ConsString> cons_string) {
+  Tagged<HeapObject> first = Cast<HeapObject>(cons_string->unchecked_first());
+
+  if (!HeapLayout::InYoungGeneration(first) ||
+      MemoryChunk::FromHeapObject(first)->IsLargePage()) {
+    cons_string->set_map_word_forwarded(first, kRelaxedStore);
+    return;
+  }
+
+  MapWord first_word = first->map_word(kRelaxedLoad);
+  if (first_word.IsForwardingAddress()) {
+    if (HeapLayout::IsSelfForwarded(first, first_word) &&
+        (std::find(pinned_consstrings_to_shortcut_.begin(),
+                   pinned_consstrings_to_shortcut_.end(), first->address()) !=
+         pinned_consstrings_to_shortcut_.end())) {
+      Tagged<ConsString> other_cons_string =
+          GCSafeCast<ConsString>(first, heap_);
+      ShortcutPinnedConsString(other_cons_string);
+      DCHECK((!HeapLayout::IsSelfForwarded(other_cons_string)));
+    }
+    Tagged<HeapObject> target = first_word.ToForwardingAddress(first);
+    cons_string->set_map_word_forwarded(target, kRelaxedStore);
+    return;
+  }
+  Tagged<Map> first_map = first_word.ToMap();
+  FullHeapObjectSlot fake_slot(&first);
+  EvacuateObjectDefault(first_map, fake_slot, first,
+                        first->SizeFromMap(first_map),
+                        Map::ObjectFieldsFrom(first_map->visitor_id()));
+  cons_string->set_map_word_forwarded(fake_slot.ToHeapObject(), kRelaxedStore);
+  return;
 }
 
 void RootScavengeVisitor::VisitRootPointer(Root root, const char* description,

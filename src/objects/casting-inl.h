@@ -39,7 +39,7 @@ bool GCAwareObjectTypeCheck(Tagged<Object> object, const Heap* heap) {
        v8_flags.scavenger_precise_object_pinning) &&
       map_word.IsForwardingAddress() &&
       (HeapLayout::IsSelfForwarded(heap_object) ||
-       (std::is_same_v<ThinString, T> &&
+       ((std::is_same_v<ThinString, T> || std::is_same_v<ConsString, T>) &&
         IsString(map_word.ToForwardingAddress(heap_object))))) {
     return true;
   }
