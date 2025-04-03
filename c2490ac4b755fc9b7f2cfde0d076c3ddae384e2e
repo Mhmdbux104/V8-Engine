@@ -116,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "654c3945_7e5b069a",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:38:33Z",
+      "side": 1,
+      "message": "Nevermind, \"hinted\" is in the name of the feature, so probably better to stick with this. Maybe add a comment here though, quickly explaining what hinted branches are?",
+      "parentUuid": "d2e005c7_38cfd914",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "637f2582_b150bc5c",
