@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f02a88_764c6fc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-03T11:53:47Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "28dd9a92e762d61294538d7f67605d360a14aa93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10074e92_722ab8f1",
+        "filename": "test/cctest/compiler/turboshaft-test-compare-combine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-03T11:53:47Z",
+      "side": 1,
+      "message": "Is there a reason this doesn\u0027t just use `0.0`? (Same below.)",
+      "range": {
+        "startLine": 684,
+        "startChar": 37,
+        "endLine": 684,
+        "endChar": 62
+      },
+      "revId": "28dd9a92e762d61294538d7f67605d360a14aa93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
