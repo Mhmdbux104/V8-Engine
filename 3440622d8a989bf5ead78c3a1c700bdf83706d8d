@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8238ade_f8e4062e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-03T14:06:29Z",
+      "side": 1,
+      "message": "I\u0027ve used USE now. We don\u0027t need the bailout in production and it may just clutter the code a bit more.",
+      "parentUuid": "3744c9ce_cd16676e",
+      "range": {
+        "startLine": 1921,
+        "startChar": 5,
+        "endLine": 1921,
+        "endChar": 9
+      },
+      "revId": "3440622d8a989bf5ead78c3a1c700bdf83706d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "230e1374_15e958dd",
@@ -88,6 +112,30 @@
       "writtenOn": "2025-04-03T10:47:31Z",
       "side": 1,
       "message": "why spell out the `if` here but use a macro elsewhere?",
+      "range": {
+        "startLine": 2746,
+        "startChar": 8,
+        "endLine": 2746,
+        "endChar": 14
+      },
+      "revId": "3440622d8a989bf5ead78c3a1c700bdf83706d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d318ee21_f56eacf2",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2746,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-03T14:06:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "230e1374_15e958dd",
       "range": {
         "startLine": 2746,
         "startChar": 8,
