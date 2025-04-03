@@ -6056,6 +6056,8 @@ const ::heap::base::Stack& Heap::stack() const {
 }
 
 void Heap::StartTearDown() {
+  CollectAllAvailableGarbage(GarbageCollectionReason::kTesting);
+
   if (cpp_heap_) {
     CppHeap::From(cpp_heap_)->StartDetachingIsolate();
   }
