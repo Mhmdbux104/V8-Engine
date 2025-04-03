@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96de7ff9_86fabd94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-03T13:47:08Z",
+      "side": 1,
+      "message": "ptal.\n\nI ran a couple of pinpoint jobs and -0.1% and +0.3% on JS2 overall score, so this appears to be a small improvement for the conservative scavenger.",
+      "revId": "608c407b6009bc865e256a4ad5bdc37dd5a55da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
