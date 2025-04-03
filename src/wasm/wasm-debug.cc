@@ -1250,7 +1250,7 @@ namespace {
 
 bool CheckBreakPoint(Isolate* isolate, DirectHandle<BreakPoint> break_point,
                      StackFrameId frame_id) {
-  if (break_point->condition()->length() == 0) return true;
+  if (break_point->condition()->UncheckedLength() == 0) return true;
 
   HandleScope scope(isolate);
   DirectHandle<String> condition(break_point->condition(), isolate);

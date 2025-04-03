@@ -218,7 +218,8 @@ RUNTIME_FUNCTION(Runtime_ObjectHasOwnProperty) {
   } else if (IsString(*object)) {
     return isolate->heap()->ToBoolean(
         key.is_element()
-            ? key.index() < static_cast<size_t>(Cast<String>(*object)->length())
+            ? key.index() <
+                  static_cast<size_t>(Cast<String>(*object)->UncheckedLength())
             : key.name()->Equals(ReadOnlyRoots(isolate).length_string()));
   } else if (IsNullOrUndefined(*object, isolate)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -708,7 +709,7 @@ RUNTIME_FUNCTION(Runtime_GetProperty) {
     // Fast case for string indexing using [] with a smi index.
     DirectHandle<String> str = Cast<String>(lookup_start_obj);
     uint32_t smi_index = Cast<Smi>(*key_obj).value();
-    if (smi_index < str->length()) {
+    if (smi_index < str->UncheckedLength()) {
       Factory* factory = isolate->factory();
       return *factory->LookupSingleCharacterStringFromCode(
           String::Flatten(isolate, str)->Get(smi_index));
@@ -1078,7 +1079,7 @@ RUNTIME_FUNCTION(Runtime_DefineGetterPropertyUnchecked) {
   DirectHandle<JSFunction> getter = args.at<JSFunction>(2);
   auto attrs = PropertyAttributesFromInt(args.smi_value_at(3));
 
-  if (Cast<String>(getter->shared()->Name())->length() == 0) {
+  if (Cast<String>(getter->shared()->Name())->UncheckedLength() == 0) {
     DirectHandle<Map> getter_map(getter->map(), isolate);
     if (!JSFunction::SetName(getter, name, isolate->factory()->get_string())) {
       return ReadOnlyRoots(isolate).exception();
@@ -1224,7 +1225,7 @@ RUNTIME_FUNCTION(Runtime_DefineSetterPropertyUnchecked) {
   DirectHandle<JSFunction> setter = args.at<JSFunction>(2);
   auto attrs = PropertyAttributesFromInt(args.smi_value_at(3));
 
-  if (Cast<String>(setter->shared()->Name())->length() == 0) {
+  if (Cast<String>(setter->shared()->Name())->UncheckedLength() == 0) {
     DirectHandle<Map> setter_map(setter->map(), isolate);
     if (!JSFunction::SetName(setter, name, isolate->factory()->set_string())) {
       return ReadOnlyRoots(isolate).exception();

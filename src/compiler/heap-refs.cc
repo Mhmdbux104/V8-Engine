@@ -1439,7 +1439,9 @@ std::optional<Handle<String>> StringRef::ObjectIfContentAccessible(
   }
 }
 
-uint32_t StringRef::length() const { return object()->length(kAcquireLoad); }
+uint32_t StringRef::length() const {
+  return object()->UncheckedLength(kAcquireLoad);
+}
 
 std::optional<uint16_t> StringRef::GetFirstChar(JSHeapBroker* broker) const {
   return GetChar(broker, 0);

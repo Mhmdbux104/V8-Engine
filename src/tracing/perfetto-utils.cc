@@ -17,15 +17,15 @@ PerfettoV8String::PerfettoV8String(Tagged<String> string)
   if (string->length() <= 0) {
     return;
   }
-  size_ = static_cast<size_t>(string->length()) *
+  size_ = static_cast<size_t>(string->length().TrustNow()) *
           (string->IsOneByteRepresentation() ? sizeof(uint8_t)
                                              : sizeof(base::uc16));
   buffer_.reset(new uint8_t[size_]);
   if (is_one_byte_) {
-    String::WriteToFlat(string, buffer_.get(), 0, string->length());
+    String::WriteToFlat(string, buffer_.get(), 0, string->length().TrustNow());
   } else {
     String::WriteToFlat(string, reinterpret_cast<base::uc16*>(buffer_.get()), 0,
-                        string->length());
+                        string->length().TrustNow());
   }
 }
 
