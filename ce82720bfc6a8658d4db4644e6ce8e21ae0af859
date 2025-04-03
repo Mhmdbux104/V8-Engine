@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6908fdd7_2190cd7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T08:38:27Z",
+      "side": 1,
+      "message": "LGTM % small comments, thanks :)",
+      "revId": "ce82720bfc6a8658d4db4644e6ce8e21ae0af859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c8bc00_cd196022",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2998,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T08:38:27Z",
+      "side": 1,
+      "message": "Why `CHECK`s in here? Can\u0027t Wasm compilation jobs get cancelled?",
+      "range": {
+        "startLine": 2934,
+        "startChar": 2,
+        "endLine": 2998,
+        "endChar": 76
+      },
+      "revId": "ce82720bfc6a8658d4db4644e6ce8e21ae0af859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5fc2ad4_655978f8",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3207,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T08:38:27Z",
+      "side": 1,
+      "message": "Maybe `CHECK` here instead: this is a testing function only used in cctests/unittests, so compilation jobs should not get cancelled I think (same thing below).",
+      "range": {
+        "startLine": 3205,
+        "startChar": 4,
+        "endLine": 3207,
+        "endChar": 5
+      },
+      "revId": "ce82720bfc6a8658d4db4644e6ce8e21ae0af859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30d5414_15dc1407",
+        "filename": "src/compiler/turboshaft/pipelines.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T08:38:27Z",
+      "side": 1,
+      "message": "What about:\n```\n#define RUN_MAYBE_ABORT(phase) if (V8_UNLIKELY(!Run\u003cphase\u003e())) return false;\n```\n\nAnd then\n```\nRUN_MAYBE_ABORT(turboshaft::WasmInJSInliningPhase)\netc.\n```",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 66
+      },
+      "revId": "ce82720bfc6a8658d4db4644e6ce8e21ae0af859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637b7b1b_7592e225",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T08:38:27Z",
+      "side": 0,
+      "message": "Thanks for cleaning the comments, but the remaining comments are still outdated; I\u0027ll try to remember to update them after your CL has landed :)",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 43
+      },
+      "revId": "c6b22d20ce944cb02850fa34eb65bac5f31d3cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
