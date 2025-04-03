@@ -63,6 +63,8 @@ class TestSignatures {
   // Returning one f64 value.
   SIG(d_d, MakeSig1Return, kWasmF64, kWasmF64)
   SIG(d_dd, MakeSig1Return, kWasmF64, kWasmF64, kWasmF64)
+  SIG(d_ii, MakeSig1Return, kWasmF64, kWasmI32, kWasmI32)
+  SIG(d_v, MakeSig1Return, kWasmF64)
 
   // Returning other values.
   SIG(a_v, MakeSig1Return, kWasmExternRef)
