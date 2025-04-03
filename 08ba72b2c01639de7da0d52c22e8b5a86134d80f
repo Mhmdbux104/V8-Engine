@@ -16,6 +16,24 @@
       "message": "Hi,\n\nThis is follow-up to a CL that introduced a position-independent way to implement table switches where we pushed the need to insert a `bti` landing pad instruction on switch case blocks (https://chromium-review.googlesource.com/c/v8/v8/+/5999545). However, this was accidentally done for all switches, and binary search switch do *not* require the landing pad instruction.\n\nAs a result, we have quite a lot of extra `bti` instructions, especially in the builtins where jump table switches are not enabled (yet!). This CL reduces the overall size of the builtins by 0.5% as a result.\n\nI ended up changing how we mark switch targets during isel, let me know how that looks.\n\nThanks,\nPierre",
       "revId": "08ba72b2c01639de7da0d52c22e8b5a86134d80f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e13a00e_bacd3b9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2025-04-03T16:08:24Z",
+      "side": 1,
+      "message": "\u003e Hi,\n\u003e \n\u003e This is follow-up to a CL that introduced a position-independent way to implement table switches where we pushed the need to insert a `bti` landing pad instruction on switch case blocks (https://chromium-review.googlesource.com/c/v8/v8/+/5999545). \n\nOh sorry, wrong link, I meant to refer to this CL: https://chromium-review.googlesource.com/c/v8/v8/+/5850429",
+      "parentUuid": "b178fd09_ac3fbd2a",
+      "revId": "08ba72b2c01639de7da0d52c22e8b5a86134d80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
