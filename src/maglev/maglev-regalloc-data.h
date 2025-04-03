@@ -69,6 +69,7 @@ struct RegisterMerge {
   compiler::InstructionOperand& operand(size_t i) { return operands()[i]; }
 
   ValueNode* node;
+  alignas(alignof(compiler::AllocatedOperand)) char padding[0];
 };
 
 inline bool LoadMergeState(RegisterState state, RegisterMerge** merge) {
