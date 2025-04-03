@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5490adad_b6ef3987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T13:30:42Z",
+      "side": 1,
+      "message": "LGTM, cool that you extracted VisitCompareChain out of VisitBinopImpl :)",
+      "revId": "1a94e707c1062070f6486c17de14de555ec144f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961e311c_b2cb80e2",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3620,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T13:30:42Z",
+      "side": 1,
+      "message": "nit\n```suggestion\n      DCHECK_EQ(code, kArm64Float32Cmp);\n```",
+      "range": {
+        "startLine": 3620,
+        "startChar": 6,
+        "endLine": 3620,
+        "endChar": 12
+      },
+      "revId": "1a94e707c1062070f6486c17de14de555ec144f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711f81f9_3b4c7a49",
+        "filename": "test/cctest/compiler/turboshaft-test-compare-combine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T13:30:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be necessary (same thing below x2)",
+      "range": {
+        "startLine": 682,
+        "startChar": 37,
+        "endLine": 682,
+        "endChar": 56
+      },
+      "revId": "1a94e707c1062070f6486c17de14de555ec144f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047d2484_f9e92bbb",
+        "filename": "test/cctest/compiler/turboshaft-test-compare-combine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T13:30:42Z",
+      "side": 1,
+      "message": "```suggestion\n    bool fcmp0 \u003d 0.0f \u003c\u003d c;\n```",
+      "range": {
+        "startLine": 1166,
+        "startChar": 17,
+        "endLine": 1166,
+        "endChar": 20
+      },
+      "revId": "1a94e707c1062070f6486c17de14de555ec144f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce85de62_8a305fbe",
+        "filename": "test/cctest/compiler/turboshaft-test-compare-combine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T13:30:42Z",
+      "side": 1,
+      "message": "```suggestion\n    bool fcmp1 \u003d c \u003c -1.0f;\n```",
+      "range": {
+        "startLine": 1169,
+        "startChar": 21,
+        "endLine": 1169,
+        "endChar": 25
+      },
+      "revId": "1a94e707c1062070f6486c17de14de555ec144f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
