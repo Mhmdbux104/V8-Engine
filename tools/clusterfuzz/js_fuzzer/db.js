@@ -499,6 +499,14 @@ class MutateDb {
       yield JSON.parse(fs.readFileSync(path), 'utf-8');
     }
   }
+
+    writeIndex() {
+    this.index.sort((a, b) => a.path.localeCompare(b.path));
+
+    fs.writeFileSync(
+        fsPath.join(this.outputDir, 'index.json'),
+        JSON.stringify(this.index, null, 2));
+  }
 }
 
 module.exports = {
