@@ -55,9 +55,14 @@ SemiSpace::SemiSpace(Heap* heap, SemiSpaceId semispace)
     : Space(heap, NEW_SPACE, nullptr), id_(semispace) {}
 
 SemiSpace::~SemiSpace() {
-  // Properly uncommit memory to keep the allocator counters in sync.
-  if (IsCommitted()) {
-    Uncommit();
+  const bool is_marking = heap_->isolate()->isolate_data()->is_marking();
+  while (!memory_chunk_list_.Empty()) {
+    MutablePageMetadata* page = memory_chunk_list_.front();
+    memory_chunk_list_.Remove(page);
+    if (is_marking) {
+      page->ClearLiveness();
+    }
+    heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, page);
   }
 }
 
@@ -709,16 +714,11 @@ void SemiSpaceNewSpace::SwapSemiSpaces() {
   allocation_top_ = kNullAddress;
   DCHECK_EQ(0u, Size());
 
-  // Clear all mark-bits in the to-space.
+#if DEBUG
   for (PageMetadata* p : to_space_) {
-    if (!v8_flags.separate_gc_phases) {
-      p->ClearLiveness();
-    } else {
-      DCHECK(p->IsLivenessClear());
-    }
-    // Concurrent marking may have local live bytes for this page.
-    heap()->concurrent_marking()->ClearMemoryChunkData(p);
+    DCHECK(p->IsLivenessClear());
   }
+#endif  // DEBUG
 }
 
 void SemiSpaceNewSpace::GarbageCollectionEpilogue() {

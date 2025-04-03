@@ -38,7 +38,7 @@
 #include "src/heap/heap-utils-inl.h"
 #include "src/heap/heap-visitor-inl.h"
 #include "src/heap/heap.h"
-#include "src/heap/incremental-marking-inl.h"
+#include "src/heap/incremental-marking.h"
 #include "src/heap/index-generator.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/live-object-range-inl.h"
@@ -328,6 +328,18 @@ static void TraceFragmentation(PagedSpace* space) {
          static_cast<double>(free) * 100 / reserved);
 }
 
+namespace {
+bool ShouldCompactWithStack() {
+  if (!v8_flags.compact_with_stack) {
+    return false;
+  }
+  if (ConservativePinningScope::IsEnabled()) {
+    return false;
+  }
+  return true;
+}
+}  // namespace
+
 bool MarkCompactCollector::StartCompaction(StartCompactionMode mode) {
   DCHECK(!compacting_);
   DCHECK(evacuation_candidates_.empty());
@@ -335,7 +347,7 @@ bool MarkCompactCollector::StartCompaction(StartCompactionMode mode) {
   // Bailouts for completely disabled compaction.
   if (!v8_flags.compact ||
       (mode == StartCompactionMode::kAtomic && heap_->IsGCWithStack() &&
-       !v8_flags.compact_with_stack) ||
+       !ShouldCompactWithStack()) ||
       (v8_flags.gc_experiment_less_compaction &&
        !heap_->ShouldReduceMemory()) ||
       heap_->isolate()->serializer_enabled()) {
@@ -1909,6 +1921,9 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
   PtrComprCageBase cage_base(client);
   Heap* client_heap = client->heap();
 
+  // Finish sweeping quarantined pages for Scavenger's new space in order to
+  // iterate objects in it.
+  client_heap->EnsureQuarantinedPagesSweepingCompleted();
   // Finish sweeping for new space in order to iterate objects in it.
   client_heap->sweeper()->FinishMinorJobs();
   // Finish sweeping for old generation in order to iterate OLD_TO_SHARED.
@@ -4921,7 +4936,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
   // Evacuation of new space pages cannot be aborted, so it needs to run
   // before old space evacuation.
   bool force_page_promotion =
-      heap_->IsGCWithStack() && !v8_flags.compact_with_stack;
+      heap_->IsGCWithStack() && !ShouldCompactWithStack();
   for (PageMetadata* page : new_space_evacuation_pages_) {
     intptr_t live_bytes_on_page = page->live_bytes();
     DCHECK_LT(0, live_bytes_on_page);
@@ -4942,7 +4957,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
   }
 
   if (heap_->IsGCWithStack()) {
-    if (!v8_flags.compact_with_stack) {
+    if (!ShouldCompactWithStack()) {
       for (PageMetadata* page : old_space_evacuation_pages_) {
         ReportAbortedEvacuationCandidateDueToFlags(page, page->Chunk());
       }
@@ -5034,7 +5049,6 @@ class EvacuationWeakObjectRetainer : public WeakObjectRetainer {
 
 void MarkCompactCollector::Evacuate() {
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_EVACUATE);
-  base::MutexGuard guard(heap_->relocation_mutex());
 
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_EVACUATE_PROLOGUE);

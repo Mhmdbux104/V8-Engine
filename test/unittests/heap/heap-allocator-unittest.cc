@@ -1,0 +1,43 @@
+// Copyright 2025 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "include/v8-isolate.h"
+#include "src/common/assert-scope.h"
+#include "src/common/globals.h"
+#include "src/handles/handles-inl.h"
+#include "src/handles/handles.h"
+#include "src/heap/local-factory-inl.h"
+#include "src/objects/fixed-array.h"
+#include "test/unittests/test-utils.h"
+
+namespace v8 {
+namespace internal {
+
+using HeapAllocatorTest = TestWithIsolate;
+
+TEST_F(HeapAllocatorTest, ReallocateLargePage) {
+  if (!COMPRESS_POINTERS_BOOL) return;
+  Isolate* i_isolate = this->i_isolate();
+  HeapAllocator* allocator = i_isolate->main_thread_local_heap()->allocator();
+  v8::Isolate::Scope isolate_scope(this->v8_isolate());
+  HandleScope scope(i_isolate);
+  constexpr size_t kInitialElements = 64 * KB;
+  constexpr size_t kResizedElements = 2 * kInitialElements;
+  Handle<FixedArray> array = i_isolate->factory()->NewFixedArray(
+      kInitialElements, AllocationType::kYoung);
+  CHECK(allocator->TryRealloc(array->address(),
+                              FixedArray::SizeFor(kInitialElements),
+                              FixedArray::SizeFor(kResizedElements)));
+  array->set_capacity(kResizedElements);
+  ReadOnlyRoots roots{i_isolate};
+  MemsetTagged((*array)->RawFieldOfElementAt(kInitialElements),
+               roots.undefined_value(), kResizedElements - kInitialElements);
+  // for (size_t i = 0; i < kResizedElements; i++) {
+  //   Tagged<Object> el = (*array)->get(i);
+  //   CHECK_EQ(roots.undefined_value(), el);
+  // }
+}
+
+}  // namespace internal
+}  // namespace v8

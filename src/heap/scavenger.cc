@@ -55,28 +55,14 @@ namespace internal {
 class IterateAndScavengePromotedObjectsVisitor final
     : public HeapVisitor<IterateAndScavengePromotedObjectsVisitor> {
  public:
-  IterateAndScavengePromotedObjectsVisitor(Scavenger* scavenger,
-                                           bool record_slots)
-      : HeapVisitor(scavenger->heap()->isolate()),
-        scavenger_(scavenger),
-        record_slots_(record_slots) {}
+  explicit IterateAndScavengePromotedObjectsVisitor(Scavenger* scavenger)
+      : HeapVisitor(scavenger->heap()->isolate()), scavenger_(scavenger) {}
 
   V8_INLINE static constexpr bool ShouldUseUncheckedCast() { return true; }
 
   V8_INLINE static constexpr bool UsePrecomputedObjectSize() { return true; }
 
-  V8_INLINE void VisitMapPointer(Tagged<HeapObject> host) final {
-    if (!record_slots_) return;
-    MapWord map_word = host->map_word(kRelaxedLoad);
-    if (map_word.IsForwardingAddress()) {
-      // Surviving new large objects and pinned objects have forwarding pointers
-      // in the map word.
-      DCHECK(MemoryChunk::FromHeapObject(host)->InNewLargeObjectSpace() ||
-             v8_flags.scavenger_conservative_object_pinning);
-      return;
-    }
-    HandleSlot(host, HeapObjectSlot(host->map_slot()), map_word.ToMap());
-  }
+  V8_INLINE void VisitMapPointer(Tagged<HeapObject> host) final {}
 
   V8_INLINE void VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
                                ObjectSlot end) final {
@@ -116,15 +102,13 @@ class IterateAndScavengePromotedObjectsVisitor final
 
     // For survivor objects, the scavenger marks their EPT entries when they are
     // copied and then sweeps the young EPT space at the end of collection,
-    // reclaiming unmarked EPT entries.  (Exception: if an incremental mark is
-    // in progress, the scavenger neither marks nor sweeps, as it will be the
-    // major GC's responsibility.)
+    // reclaiming unmarked EPT entries.
     //
     // However when promoting, we just evacuate the entry from new to old space.
-    // Usually the entry will be unmarked, unless an incremental mark is in
-    // progress, or the slot was initialized since the last GC (external pointer
-    // tags have the mark bit set), in which case it may be marked already.  In
-    // any case, transfer the color from new to old EPT space.
+    // Usually the entry will be unmarked, unless the slot was initialized since
+    // the last GC (external pointer tags have the mark bit set), in which case
+    // it may be marked already.  In any case, transfer the color from new to
+    // old EPT space.
     table.Evacuate(heap->young_external_pointer_space(),
                    heap->old_external_pointer_space(), handle, slot.address(),
                    ExternalPointerTable::EvacuateMarkMode::kTransferMark);
@@ -187,24 +171,6 @@ class IterateAndScavengePromotedObjectsVisitor final
             page, chunk->Offset(slot.address()));
       }
       DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(target));
-    } else if (record_slots_ &&
-               MarkCompactCollector::IsOnEvacuationCandidate(target)) {
-      // We should never try to record off-heap slots.
-      DCHECK((std::is_same<THeapObjectSlot, HeapObjectSlot>::value));
-      // InstructionStream slots never appear in new space because
-      // Code objects, the only object that can contain code pointers, are
-      // always allocated in the old space.
-      DCHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL,
-                     !MemoryChunk::FromHeapObject(target)->IsFlagSet(
-                         MemoryChunk::IS_EXECUTABLE));
-
-      // We cannot call MarkCompactCollector::RecordSlot because that checks
-      // that the host page is not in young generation, which does not hold
-      // for pending large pages.
-      MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
-      MutablePageMetadata* page = MutablePageMetadata::cast(chunk->Metadata());
-      RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
-          page, chunk->Offset(slot.address()));
     }
 
     if (HeapLayout::InWritableSharedSpace(target)) {
@@ -216,7 +182,6 @@ class IterateAndScavengePromotedObjectsVisitor final
   }
 
   Scavenger* const scavenger_;
-  const bool record_slots_;
 };
 
 namespace {
@@ -418,7 +383,8 @@ class YoungGenerationConservativeStackVisitor
   YoungGenerationConservativeStackVisitor(Isolate* isolate,
                                           RootVisitor* root_visitor)
       : ConservativeStackVisitorBase(isolate, root_visitor), isolate_(isolate) {
-    DCHECK(v8_flags.scavenger_conservative_object_pinning);
+    DCHECK(v8_flags.scavenger_conservative_object_pinning ||
+           ConservativePinningScope::IsEnabled());
     DCHECK(!v8_flags.minor_ms);
     DCHECK(!v8_flags.sticky_mark_bits);
     DCHECK(std::all_of(
@@ -712,6 +678,9 @@ ScavengerCollector::QuarantinedPageSweeper::JobTask::JobTask(
 
 void ScavengerCollector::QuarantinedPageSweeper::JobTask::Run(
     JobDelegate* delegate) {
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+  SetCurrentIsolateScope current_isolate_scope(heap_->isolate());
+#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
   TRACE_GC_EPOCH_WITH_FLOW(
       heap_->tracer(),
       GCTracer::Scope::SCAVENGER_BACKGROUND_QUARANTINED_PAGE_SWEEPING,
@@ -722,8 +691,8 @@ void ScavengerCollector::QuarantinedPageSweeper::JobTask::Run(
   if (pinned_object_per_page_.empty()) {
     // Populate the per page map.
     for (const PinnedObjectEntry& entry : pinned_objects_) {
-      DCHECK(
-          !HeapLayout::IsSelfForwarded(HeapObject::FromAddress(entry.address)));
+      DCHECK(!HeapLayout::IsSelfForwarded(
+          HeapObject::FromAddress(entry.address), heap_->isolate()));
       MemoryChunk* chunk = MemoryChunk::FromAddress(entry.address);
       DCHECK(!chunk->IsQuarantined());
       ObjectsAndSizes& objects_for_page = pinned_object_per_page_[chunk];
@@ -860,150 +829,152 @@ void ScavengerCollector::CollectGarbage() {
 
   const int num_scavenge_tasks = NumberOfScavengeTasks();
   std::vector<std::unique_ptr<Scavenger>> scavengers;
+
+  const bool is_logging = isolate_->log_object_relocation();
+  for (int i = 0; i < num_scavenge_tasks; ++i) {
+    scavengers.emplace_back(
+        new Scavenger(this, heap_, is_logging, &empty_chunks, &copied_list,
+                      &pinned_list, &promoted_list, &ephemeron_table_list));
+  }
+  Scavenger& main_thread_scavenger = *scavengers[kMainThreadId].get();
+
   {
-    const bool is_logging = isolate_->log_object_relocation();
-    for (int i = 0; i < num_scavenge_tasks; ++i) {
-      scavengers.emplace_back(
-          new Scavenger(this, heap_, is_logging, &empty_chunks, &copied_list,
-                        &pinned_list, &promoted_list, &ephemeron_table_list));
-    }
-    Scavenger& main_thread_scavenger = *scavengers[kMainThreadId].get();
+    // Identify weak unmodified handles. Requires an unmodified graph.
+    TRACE_GC(heap_->tracer(),
+             GCTracer::Scope::SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY);
+    isolate_->traced_handles()->ComputeWeaknessForYoungObjects();
+  }
 
-    {
-      // Identify weak unmodified handles. Requires an unmodified graph.
-      TRACE_GC(
-          heap_->tracer(),
-          GCTracer::Scope::SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY);
-      isolate_->traced_handles()->ComputeWeaknessForYoungObjects();
-    }
+  std::vector<std::pair<ParallelWorkItem, MutablePageMetadata*>>
+      old_to_new_chunks;
+  {
+    // Copy roots.
+    TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_ROOTS);
 
-    std::vector<std::pair<ParallelWorkItem, MutablePageMetadata*>>
-        old_to_new_chunks;
-    {
-      // Copy roots.
-      TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_ROOTS);
+    // We must collect old-to-new pages before starting Scavenge because
+    // pages could be removed from the old generation for allocation which
+    // hides them from the iteration.
+    OldGenerationMemoryChunkIterator::ForAll(
+        heap_, [&old_to_new_chunks](MutablePageMetadata* chunk) {
+          if (chunk->slot_set<OLD_TO_NEW>() ||
+              chunk->typed_slot_set<OLD_TO_NEW>() ||
+              chunk->slot_set<OLD_TO_NEW_BACKGROUND>()) {
+            old_to_new_chunks.emplace_back(ParallelWorkItem{}, chunk);
+          }
+        });
 
-      // We must collect old-to-new pages before starting Scavenge because
-      // pages could be removed from the old generation for allocation which
-      // hides them from the iteration.
-      OldGenerationMemoryChunkIterator::ForAll(
-          heap_, [&old_to_new_chunks](MutablePageMetadata* chunk) {
-            if (chunk->slot_set<OLD_TO_NEW>() ||
-                chunk->typed_slot_set<OLD_TO_NEW>() ||
-                chunk->slot_set<OLD_TO_NEW_BACKGROUND>()) {
-              old_to_new_chunks.emplace_back(ParallelWorkItem{}, chunk);
-            }
-          });
-
-      if (v8_flags.scavenger_conservative_object_pinning &&
-          heap_->IsGCWithStack()) {
-        // Pinning objects must be the first step and must happen before
-        // scavenging any objects. Specifically we must all pin all objects
-        // before visiting other pinned objects. If we scavenge some object X
-        // and move it before all stack-reachable objects are pinned, and we
-        // later find that we need to pin X, it will be too late to undo the
-        // moving.
-        TRACE_GC(heap_->tracer(),
-                 GCTracer::Scope::SCAVENGER_SCAVENGE_PIN_OBJECTS);
-        ConservativeObjectPinningVisitor conservative_pinning_visitor(
-            heap_, main_thread_scavenger, pinned_objects);
-        // Scavenger reuses the page's marking bitmap as a temporary object
-        // start bitmap. Stack scanning will incrementally build the map as it
-        // searches through pages.
-        YoungGenerationConservativeStackVisitor stack_visitor(
-            isolate_, &conservative_pinning_visitor);
-        // Marker was already set by Heap::CollectGarbage.
+    DCHECK_IMPLIES(ConservativePinningScope::IsEnabled(),
+                   heap_->IsGCWithStack());
+    if ((v8_flags.scavenger_conservative_object_pinning &&
+         heap_->IsGCWithStack()) ||
+        ConservativePinningScope::IsEnabled()) {
+      // Pinning objects must be the first step and must happen before
+      // scavenging any objects. Specifically we must all pin all objects
+      // before visiting other pinned objects. If we scavenge some object X
+      // and move it before all stack-reachable objects are pinned, and we
+      // later find that we need to pin X, it will be too late to undo the
+      // moving.
+      TRACE_GC(heap_->tracer(),
+               GCTracer::Scope::SCAVENGER_SCAVENGE_PIN_OBJECTS);
+      ConservativeObjectPinningVisitor conservative_pinning_visitor(
+          heap_, main_thread_scavenger, pinned_objects);
+      // Scavenger reuses the page's marking bitmap as a temporary object
+      // start bitmap. Stack scanning will incrementally build the map as it
+      // searches through pages.
+      YoungGenerationConservativeStackVisitor stack_visitor(
+          isolate_, &conservative_pinning_visitor);
+      // Marker was already set by Heap::CollectGarbage.
+      if (v8_flags.scavenger_conservative_object_pinning) {
         heap_->IterateConservativeStackRoots(&stack_visitor);
         if (V8_UNLIKELY(
                 v8_flags.stress_scavenger_conservative_object_pinning)) {
           TreatConservativelyVisitor handles_visitor(&stack_visitor, heap_);
           heap_->IterateRootsForPrecisePinning(&handles_visitor);
         }
+      } else {
+        DCHECK(ConservativePinningScope::IsEnabled());
+        heap_->stack().IteratePointersFromAddressUntilMarker(
+            &stack_visitor, ConservativePinningScope::GetStackAddress());
       }
-      if (v8_flags.scavenger_precise_object_pinning) {
-        PreciseObjectPinningVisitor precise_pinning_visitor(
-            heap_, main_thread_scavenger, pinned_objects);
-        ClearStaleLeftTrimmedPointerVisitor left_trim_visitor(
-            heap_, &precise_pinning_visitor);
-        heap_->IterateRootsForPrecisePinning(&left_trim_visitor);
-      }
-
-      // Scavenger treats all weak roots except for global handles as strong.
-      // That is why we don't set skip_weak = true here and instead visit
-      // global handles separately.
-      base::EnumSet<SkipRoot> options(
-          {SkipRoot::kExternalStringTable, SkipRoot::kGlobalHandles,
-           SkipRoot::kTracedHandles, SkipRoot::kOldGeneration,
-           SkipRoot::kConservativeStack, SkipRoot::kReadOnlyBuiltins});
-      if (v8_flags.scavenger_precise_object_pinning) {
-        options.Add({SkipRoot::kMainThreadHandles, SkipRoot::kStack});
-      }
-      RootScavengeVisitor root_scavenge_visitor(main_thread_scavenger);
-
-      heap_->IterateRoots(&root_scavenge_visitor, options);
-      isolate_->global_handles()->IterateYoungStrongAndDependentRoots(
-          &root_scavenge_visitor);
-      isolate_->traced_handles()->IterateYoungRoots(&root_scavenge_visitor);
     }
-    {
-      // Parallel phase scavenging all copied and promoted objects.
-      TRACE_GC_ARG1(
-          heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_PARALLEL_PHASE,
-          "UseBackgroundThreads", heap_->ShouldUseBackgroundThreads());
-
-      auto job = std::make_unique<JobTask>(
-          this, &scavengers, std::move(old_to_new_chunks), copied_list,
-          pinned_list, promoted_list);
-      TRACE_GC_NOTE_WITH_FLOW("Parallel scavenge started", job->trace_id(),
-                              TRACE_EVENT_FLAG_FLOW_OUT);
-      V8::GetCurrentPlatform()
-          ->CreateJob(v8::TaskPriority::kUserBlocking, std::move(job))
-          ->Join();
-      DCHECK(copied_list.IsEmpty());
-      DCHECK(pinned_list.IsEmpty());
-      DCHECK(promoted_list.IsEmpty());
+    if (v8_flags.scavenger_precise_object_pinning) {
+      PreciseObjectPinningVisitor precise_pinning_visitor(
+          heap_, main_thread_scavenger, pinned_objects);
+      ClearStaleLeftTrimmedPointerVisitor left_trim_visitor(
+          heap_, &precise_pinning_visitor);
+      heap_->IterateRootsForPrecisePinning(&left_trim_visitor);
     }
 
-    {
-      // Scavenge weak global handles.
-      TRACE_GC(heap_->tracer(),
-               GCTracer::Scope::SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS);
-      GlobalHandlesWeakRootsUpdatingVisitor visitor;
-      isolate_->global_handles()->ProcessWeakYoungObjects(
-          &visitor, &IsUnscavengedHeapObjectSlot);
-      isolate_->traced_handles()->ProcessWeakYoungObjects(
-          &visitor, &IsUnscavengedHeapObjectSlot);
+    // Scavenger treats all weak roots except for global handles as strong.
+    // That is why we don't set skip_weak = true here and instead visit
+    // global handles separately.
+    base::EnumSet<SkipRoot> options(
+        {SkipRoot::kExternalStringTable, SkipRoot::kGlobalHandles,
+         SkipRoot::kTracedHandles, SkipRoot::kOldGeneration,
+         SkipRoot::kConservativeStack, SkipRoot::kReadOnlyBuiltins});
+    if (v8_flags.scavenger_precise_object_pinning) {
+      options.Add({SkipRoot::kMainThreadHandles, SkipRoot::kStack});
     }
+    RootScavengeVisitor root_scavenge_visitor(main_thread_scavenger);
 
-    {
-      // Finalize parallel scavenging.
-      TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_FINALIZE);
+    heap_->IterateRoots(&root_scavenge_visitor, options);
+    isolate_->global_handles()->IterateYoungStrongAndDependentRoots(
+        &root_scavenge_visitor);
+    isolate_->traced_handles()->IterateYoungRoots(&root_scavenge_visitor);
+  }
+  {
+    // Parallel phase scavenging all copied and promoted objects.
+    TRACE_GC_ARG1(heap_->tracer(),
+                  GCTracer::Scope::SCAVENGER_SCAVENGE_PARALLEL_PHASE,
+                  "UseBackgroundThreads", heap_->ShouldUseBackgroundThreads());
 
-      DCHECK(surviving_new_large_objects_.empty());
+    auto job = std::make_unique<JobTask>(
+        this, &scavengers, std::move(old_to_new_chunks), copied_list,
+        pinned_list, promoted_list);
+    TRACE_GC_NOTE_WITH_FLOW("Parallel scavenge started", job->trace_id(),
+                            TRACE_EVENT_FLAG_FLOW_OUT);
+    V8::GetCurrentPlatform()
+        ->CreateJob(v8::TaskPriority::kUserBlocking, std::move(job))
+        ->Join();
+    DCHECK(copied_list.IsEmpty());
+    DCHECK(pinned_list.IsEmpty());
+    DCHECK(promoted_list.IsEmpty());
+  }
 
-      for (auto& scavenger : scavengers) {
-        scavenger->Finalize();
-      }
-      scavengers.clear();
+  {
+    // Scavenge weak global handles.
+    TRACE_GC(heap_->tracer(),
+             GCTracer::Scope::SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS);
+    GlobalHandlesWeakRootsUpdatingVisitor visitor;
+    isolate_->global_handles()->ProcessWeakYoungObjects(
+        &visitor, &IsUnscavengedHeapObjectSlot);
+    isolate_->traced_handles()->ProcessWeakYoungObjects(
+        &visitor, &IsUnscavengedHeapObjectSlot);
+  }
+
+  {
+    // Finalize parallel scavenging.
+    TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_FINALIZE);
+
+    DCHECK(surviving_new_large_objects_.empty());
+
+    for (auto& scavenger : scavengers) {
+      scavenger->Finalize();
+    }
+    scavengers.clear();
 
 #ifdef V8_COMPRESS_POINTERS
-      // Sweep the external pointer table, unless an incremental mark is in
-      // progress, in which case leave sweeping to the end of the
-      // already-scheduled major GC cycle.  (If we swept here we'd clear EPT
-      // marks that the major marker was using, which would be an error.)
-      DCHECK(heap_->concurrent_marking()->IsStopped());
-      if (!heap_->incremental_marking()->IsMajorMarking()) {
-        heap_->isolate()->external_pointer_table().Sweep(
-            heap_->young_external_pointer_space(),
-            heap_->isolate()->counters());
-      }
+    // Sweep the external pointer table.
+    DCHECK(heap_->concurrent_marking()->IsStopped());
+    DCHECK(!heap_->incremental_marking()->IsMajorMarking());
+    heap_->isolate()->external_pointer_table().Sweep(
+        heap_->young_external_pointer_space(), heap_->isolate()->counters());
 #endif  // V8_COMPRESS_POINTERS
 
-      HandleSurvivingNewLargeObjects();
+    HandleSurvivingNewLargeObjects();
 
-      heap_->tracer()->SampleConcurrencyEsimate(
-          FetchAndResetConcurrencyEstimate());
-    }
+    heap_->tracer()->SampleConcurrencyEsimate(
+        FetchAndResetConcurrencyEstimate());
   }
 
   {
@@ -1012,20 +983,8 @@ void ScavengerCollector::CollectGarbage() {
     heap_->UpdateYoungReferencesInExternalStringTable(
         &Heap::UpdateYoungReferenceInExternalStringTableEntry);
 
-    heap_->incremental_marking()->UpdateMarkingWorklistAfterScavenge();
-    heap_->incremental_marking()->UpdateExternalPointerTableAfterScavenge();
-
     if (V8_UNLIKELY(v8_flags.always_use_string_forwarding_table)) {
       isolate_->string_forwarding_table()->UpdateAfterYoungEvacuation();
-    }
-  }
-
-  if (v8_flags.concurrent_marking) {
-    // Ensure that concurrent marker does not track pages that are
-    // going to be unmapped.
-    for (PageMetadata* p :
-         PageRange(new_space->from_space().first_page(), nullptr)) {
-      heap_->concurrent_marking()->ClearMemoryChunkData(p);
     }
   }
 
@@ -1104,8 +1063,7 @@ void ScavengerCollector::SweepArrayBufferExtensions() {
 }
 
 void ScavengerCollector::HandleSurvivingNewLargeObjects() {
-  const bool is_compacting = heap_->incremental_marking()->IsCompacting();
-  MarkingState* marking_state = heap_->marking_state();
+  DCHECK(!heap_->incremental_marking()->IsMarking());
 
   for (SurvivingNewLargeObjectMapEntry update_info :
        surviving_new_large_objects_) {
@@ -1115,13 +1073,6 @@ void ScavengerCollector::HandleSurvivingNewLargeObjects() {
     // to meta-data like size during page promotion.
     object->set_map_word(map, kRelaxedStore);
 
-    if (is_compacting && marking_state->IsMarked(object) &&
-        MarkCompactCollector::IsOnEvacuationCandidate(map)) {
-      MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-      MutablePageMetadata* page = MutablePageMetadata::cast(chunk->Metadata());
-      RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
-          page, chunk->Offset(object->map_slot().address()));
-    }
     LargePageMetadata* page = LargePageMetadata::FromHeapObject(object);
     heap_->lo_space()->PromoteNewLargeObject(page);
   }
@@ -1180,15 +1131,12 @@ Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
       local_pretenuring_feedback_(PretenuringHandler::kInitialFeedbackCapacity),
       allocator_(heap, CompactionSpaceKind::kCompactionSpaceForScavenge),
       is_logging_(is_logging),
-      is_incremental_marking_(heap->incremental_marking()->IsMarking()),
-      is_compacting_(heap->incremental_marking()->IsCompacting()),
       shared_string_table_(v8_flags.shared_string_table &&
                            heap->isolate()->has_shared_space()),
       mark_shared_heap_(heap->isolate()->is_shared_space_isolate()),
       shortcut_strings_(
           heap->CanShortcutStringsDuringGC(GarbageCollector::SCAVENGER)) {
-  DCHECK_IMPLIES(is_incremental_marking_,
-                 heap->incremental_marking()->IsMajorMarking());
+  DCHECK(!heap->incremental_marking()->IsMarking());
 }
 
 void Scavenger::IterateAndScavengePromotedObject(Tagged<HeapObject> target,
@@ -1199,11 +1147,7 @@ void Scavenger::IterateAndScavengePromotedObject(Tagged<HeapObject> target,
   // object's slots would be rescanned. White object might not survive until
   // the end of collection it would be a violation of the invariant to record
   // its slots.
-  const bool record_slots =
-      is_compacting_ && heap()->marking_state()->IsMarked(target);
-  DCHECK_IMPLIES(v8_flags.separate_gc_phases, !record_slots);
-
-  IterateAndScavengePromotedObjectsVisitor visitor(this, record_slots);
+  IterateAndScavengePromotedObjectsVisitor visitor(this);
 
   // Iterate all outgoing pointers including map word.
   visitor.Visit(map, target, size);
@@ -1491,6 +1435,7 @@ void Scavenger::PinAndPushObject(MemoryChunk* chunk, Tagged<HeapObject> object,
     PushPinnedObject(object, map, object_size);
   }
 }
+
 void Scavenger::PushPinnedObject(Tagged<HeapObject> object, Tagged<Map> map,
                                  int object_size) {
   DCHECK(HeapLayout::IsSelfForwarded(object));

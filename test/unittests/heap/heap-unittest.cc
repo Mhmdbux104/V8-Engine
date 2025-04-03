@@ -277,12 +277,12 @@ void ShrinkNewSpace(NewSpace* new_space) {
   tracer->StopObservablePause(GarbageCollector::MARK_COMPACTOR,
                               base::TimeTicks::Now());
   if (heap->cpp_heap()) {
-    using namespace cppgc::internal;
-    StatsCollector* stats_collector =
+    cppgc::internal::StatsCollector* stats_collector =
         CppHeap::From(heap->cpp_heap())->stats_collector();
     stats_collector->NotifyMarkingStarted(
-        CollectionType::kMajor, cppgc::Heap::MarkingType::kAtomic,
-        MarkingConfig::IsForcedGC::kNotForced);
+        cppgc::internal::CollectionType::kMajor,
+        cppgc::Heap::MarkingType::kAtomic,
+        cppgc::internal::MarkingConfig::IsForcedGC::kNotForced);
     stats_collector->NotifyMarkingCompleted(0);
     stats_collector->NotifySweepingCompleted(
         cppgc::Heap::SweepingType::kAtomic);
@@ -522,7 +522,6 @@ TEST_F(HeapTest, SemiSpaceNewSpaceGrowsDuringFullGCIncrementalMarking) {
   if (!v8_flags.incremental_marking) return;
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
-  v8_flags.separate_gc_phases = true;
   ManualGCScope manual_gc_scope(isolate());
 
   HandleScope handle_scope(isolate());
@@ -710,79 +709,9 @@ TEST_F(HeapTest, ContainsSlow) {
   CHECK(!heap->lo_space()->ContainsSlow(0));
 }
 
-#if defined(V8_COMPRESS_POINTERS) && defined(V8_ENABLE_SANDBOX)
-TEST_F(HeapTest, Regress364396306) {
-  if (v8_flags.single_generation) return;
-  if (v8_flags.separate_gc_phases) return;
-  if (v8_flags.minor_ms) return;
-
-  auto* iso = i_isolate();
-  auto* heap = iso->heap();
-  auto* space = heap->young_external_pointer_space();
-  ManualGCScope manual_gc_scope(iso);
-
-  int* external_int = new int;
-
-  {
-    {
-      // Almost fill a segment with unreachable entries. Leave behind one unused
-      // entry.
-      v8::HandleScope scope(reinterpret_cast<v8::Isolate*>(iso));
-      do {
-        iso->factory()->NewExternal(external_int);
-      } while (space->freelist_length() > 1);
-    }
-    {
-      v8::HandleScope scope(reinterpret_cast<v8::Isolate*>(iso));
-      // Allocate one reachable entry on the same segment to prevent discarding
-      // the segment.
-      iso->factory()->NewExternal(external_int);
-      CHECK_EQ(1, space->NumSegmentsForTesting());
-      // Allocate an entry on a new segment that will later be evacuated.
-      DirectHandle<JSObject> to_be_evacuated =
-          iso->factory()->NewExternal(external_int);
-      CHECK_EQ(2, space->NumSegmentsForTesting());
-      CHECK(HeapLayout::InYoungGeneration(*to_be_evacuated));
-      // Unmark to-be-evacuated entry and populate the freelist.
-      InvokeMinorGC();
-      CHECK(HeapLayout::InYoungGeneration(*to_be_evacuated));
-      // Set up a global to make sure `to_be_evacuated` is visited before the
-      // atomic pause.
-      Global<JSObject> global_to_be_evacuated(
-          v8_isolate(), Utils::Convert<JSObject, JSObject>(to_be_evacuated));
-      // Make sure compaction is enabled for the space so that an evacuation
-      // entry is created for `to_be_evacuated`.
-      bool old_stress_compaction_flag =
-          std::exchange(v8_flags.stress_compaction, true);
-      heap->StartIncrementalMarking(GCFlag::kNoFlags,
-                                    GarbageCollectionReason::kTesting);
-      // Finish all available marking work to make sure the to-be-evacuated
-      // entry is already marked.
-      heap->incremental_marking()->AdvanceForTesting(
-          v8::base::TimeDelta::Max());
-      // Reset the `stress_compaction` flag. If it remains enabled, the minor
-      // GCs below will be overriden with full GCs.
-      v8_flags.stress_compaction = old_stress_compaction_flag;
-    }
-
-    // The to-be-evacuated entry is no longer reachable. Scavenger will override
-    // the evacuation entry with a null address.
-    InvokeMinorGC();
-    // Iterating over segments again should not crash because of the null
-    // address set by the previous Scavenger.
-    InvokeMinorGC();
-  }
-
-  // Finalize the incremental GC so there are no references to `external_int`
-  // before we free it.
-  InvokeMajorGC();
-
-  delete external_int;
-}
-#endif  // defined(V8_COMPRESS_POINTERS) && defined(V8_ENABLE_SANDBOX)
-
-TEST_F(HeapTest,
-       PinningScavengerDoesntMoveObjectReachableFromStackNoPromotion) {
+TEST_F(
+    HeapTest,
+    ConservativePinningScavengerDoesntMoveObjectReachableFromStackNoPromotion) {
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
   v8_flags.scavenger_conservative_object_pinning = true;
@@ -816,7 +745,8 @@ TEST_F(HeapTest,
   CHECK_NE(number_address, number->address());
 }
 
-TEST_F(HeapTest, PinningScavengerDoesntMoveObjectReachableFromStack) {
+TEST_F(HeapTest,
+       ConservativePinningScavengerDoesntMoveObjectReachableFromStack) {
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
   v8_flags.scavenger_conservative_object_pinning = true;
@@ -844,7 +774,7 @@ TEST_F(HeapTest, PinningScavengerDoesntMoveObjectReachableFromStack) {
   CHECK_EQ(number_address, number->address());
 }
 
-TEST_F(HeapTest, PinningScavengerObjectWithSelfReference) {
+TEST_F(HeapTest, ConservativePinningScavengerObjectWithSelfReference) {
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
   v8_flags.scavenger_conservative_object_pinning = true;
@@ -951,6 +881,88 @@ TEST_F(HeapTest, PrecisePinningFullGCDoesntMoveOldObjectReachableFromHandles) {
   InvokeMajorGC();
 
   CHECK_EQ(number_address, number->address());
+}
+
+TEST_F(
+    HeapTest,
+    ConservativePinningScopeScavnegeDoesntMoveObjectReachableFromStackNoPromotion) {  // NOLINT(whitespace/line_length)
+  if (v8_flags.single_generation) return;
+  if (v8_flags.minor_ms) return;
+  v8_flags.scavenger_conservative_object_pinning = false;
+  v8_flags.scavenger_precise_object_pinning = false;
+  v8_flags.scavenger_promote_quarantined_pages = false;
+  ManualGCScope manual_gc_scope(isolate());
+
+  ConservativePinningScope conservative_pinning_scope;
+
+  IndirectHandle<HeapObject> number =
+      isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
+
+  // The conservative stack visitor will find this on the stack, so `number`
+  // will not move during GCs with stack.
+  Address number_address = number->address();
+
+  CHECK(HeapLayout::InYoungGeneration(*number));
+
+  for (int i = 0; i < 10; i++) {
+    InvokeMinorGC();
+    CHECK(HeapLayout::InYoungGeneration(*number));
+    CHECK_EQ(number_address, number->address());
+  }
+}
+
+TEST_F(HeapTest,
+       ConservativePinningScopeScavengeDoesntMoveObjectReachableFromStack) {
+  if (v8_flags.single_generation) return;
+  if (v8_flags.minor_ms) return;
+  v8_flags.scavenger_conservative_object_pinning = false;
+  v8_flags.scavenger_precise_object_pinning = false;
+  v8_flags.scavenger_promote_quarantined_pages = true;
+  ManualGCScope manual_gc_scope(isolate());
+
+  ConservativePinningScope conservative_pinning_scope;
+
+  IndirectHandle<HeapObject> number =
+      isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
+
+  // The conservative stack visitor will find this on the stack, so `number`
+  // will not move during a GC with stack.
+  Address number_address = number->address();
+
+  CHECK(HeapLayout::InYoungGeneration(*number));
+
+  InvokeMinorGC();
+  CHECK(HeapLayout::InYoungGeneration(*number));
+  CHECK_EQ(number_address, number->address());
+
+  // `number` is already in the intermediate generation. Another GC should
+  // now promote the page to the old generation, again not moving the object.
+  InvokeMinorGC();
+  CHECK(!HeapLayout::InYoungGeneration(*number));
+  CHECK_EQ(number_address, number->address());
+}
+
+TEST_F(HeapTest,
+       ConservativePinningScopeMarkComapctDoesntMoveObjectReachableFromStack) {
+  v8_flags.manual_evacuation_candidates_selection = true;
+  v8_flags.compact_with_stack = true;
+  ManualGCScope manual_gc_scope(isolate());
+
+  ConservativePinningScope conservative_pinning_scope;
+
+  IndirectHandle<HeapObject> number =
+      isolate()->factory()->NewHeapNumber<AllocationType::kOld>(42);
+
+  // The conservative stack visitor will find this on the stack, so `number`
+  // will not move during a GC with stack.
+  Address number_address = number->address();
+
+  for (int i = 0; i < 10; i++) {
+    i::MemoryChunk::FromHeapObject(*number)->SetFlagNonExecutable(
+        i::MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
+    InvokeMajorGC();
+    CHECK_EQ(number_address, number->address());
+  }
 }
 
 }  // namespace internal

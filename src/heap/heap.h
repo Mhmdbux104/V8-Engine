@@ -23,6 +23,7 @@
 #include "src/base/enum-set.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
+#include "src/base/platform/platform.h"
 #include "src/base/small-vector.h"
 #include "src/builtins/accessors.h"
 #include "src/common/assert-scope.h"
@@ -280,10 +281,6 @@ class Heap final {
     // Caches the amount of external memory registered at the last MC.
     std::atomic<uint64_t> low_since_mark_compact_{0};
   };
-
-  // Taking this mutex prevents the GC from entering a phase that relocates
-  // object references.
-  base::Mutex* relocation_mutex() { return &relocation_mutex_; }
 
   // Support for context snapshots.  After calling this we have a linear
   // space to write objects in each space.
@@ -1554,6 +1551,7 @@ class Heap final {
   V8_EXPORT_PRIVATE void EnsureSweepingCompleted(
       SweepingForcedFinalizationMode mode);
   void EnsureYoungSweepingCompleted();
+  void EnsureQuarantinedPagesSweepingCompleted();
 
   // =============================================================================
 
@@ -2368,8 +2366,6 @@ class Heap final {
 
   const AllocationType allocation_type_for_in_place_internalizable_strings_;
 
-  base::Mutex relocation_mutex_;
-
   std::unique_ptr<CollectionBarrier> collection_barrier_;
 
   int ignore_local_gc_requests_depth_ = 0;
@@ -2769,6 +2765,22 @@ class ClearStaleLeftTrimmedPointerVisitor : public RootVisitor {
 #if V8_COMPRESS_POINTERS
   const PtrComprCageBase cage_base_;
 #endif  // V8_COMPRESS_POINTERS
+};
+
+class V8_EXPORT_PRIVATE ConservativePinningScope {
+ public:
+  explicit ConservativePinningScope(
+      void* stack_address = v8::base::Stack::GetCurrentFrameAddress()) {
+    DCHECK_NULL(stack_address_);
+    stack_address_ = stack_address;
+  }
+  ~ConservativePinningScope() { stack_address_ = nullptr; }
+
+  static bool IsEnabled() { return stack_address_ != nullptr; }
+  static void* GetStackAddress() { return stack_address_; }
+
+ private:
+  static void* stack_address_;
 };
 
 }  // namespace internal
