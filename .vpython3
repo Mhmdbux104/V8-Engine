@@ -51,8 +51,13 @@ wheel: <
 >
 
 wheel: <
- name: "infra/python/wheels/pbr-py2_py3"
+ name: "infra/python/wheels/pbr-py3"
  version: "version:3.0.0"
+>
+
+wheel: <
+ name: "infra/python/wheels/filecheck-py2_py3"
+ version: "version:1.0.1"
 >
 
 wheel: <

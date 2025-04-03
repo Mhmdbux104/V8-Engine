@@ -7750,6 +7750,7 @@ v8_executable("d8") {
     ":v8_libbase",
     ":v8_libplatform",
     ":v8_tracing",
+    "test/filecheck:v8_filecheck_resources",
     "//build/win:default_exe_manifest",
     "//third_party/simdutf:simdutf",
   ]
