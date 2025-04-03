@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "425804c1_c64a8338",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T23:09:20Z",
+      "side": 1,
+      "message": "yeah, exactly. The use of parenthesize is a nice trick.",
+      "parentUuid": "28ef8ced_f6bfc3b4",
+      "range": {
+        "startLine": 412,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 3
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28f3a40c_e9084567",
@@ -129,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "988f7c81_b5e2d2a5",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T23:09:20Z",
+      "side": 1,
+      "message": "It works.",
+      "parentUuid": "a02a06f6_f9a532c8",
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01ab8d1f_57f5d939",
@@ -142,6 +184,30 @@
       "writtenOn": "2025-04-03T21:19:48Z",
       "side": 1,
       "message": "What\u0027s going on here with `const_cast` of a `reinterpret_cast`?",
+      "range": {
+        "startLine": 538,
+        "startChar": 6,
+        "endLine": 538,
+        "endChar": 78
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e468201f_09d58ab6",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T23:09:20Z",
+      "side": 1,
+      "message": "`const` was a mistake here and this casting was unnecessarily complicated. Thanks for catching this.",
+      "parentUuid": "01ab8d1f_57f5d939",
       "range": {
         "startLine": 538,
         "startChar": 6,
@@ -175,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e264627_622d77f3",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T23:09:20Z",
+      "side": 1,
+      "message": "I had already copy/pasted steps to `HandleOptionsBag`. Just removed them from here and below.",
+      "parentUuid": "2d595982_798b6f40",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 59
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b73fdb5_472540a5",
@@ -188,6 +278,30 @@
       "writtenOn": "2025-04-03T21:19:48Z",
       "side": 1,
       "message": "I would copy/paste these steps to `HandleOptionsBag`, and say something like \"steps 3-8 handled in HandleOptionsBag\".",
+      "range": {
+        "startLine": 655,
+        "startChar": 0,
+        "endLine": 663,
+        "endChar": 60
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a3c409_115adff2",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T23:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b73fdb5_472540a5",
       "range": {
         "startLine": 655,
         "startChar": 0,
@@ -221,6 +335,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d2dced_c5ccb16a",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T23:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "148e5c7a_330459e3",
+      "range": {
+        "startLine": 1047,
+        "startChar": 42,
+        "endLine": 1047,
+        "endChar": 56
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adcc70ff_321f2523",
@@ -234,6 +372,30 @@
       "writtenOn": "2025-04-03T21:19:48Z",
       "side": 1,
       "message": "`JSUint8ArraySetFromBase64Result`? `SetUint8Array` sounds like it could be for `TypedArray.prototype.set`, which is an existing method.",
+      "range": {
+        "startLine": 1476,
+        "startChar": 6,
+        "endLine": 1476,
+        "endChar": 27
+      },
+      "revId": "214a551f4d4cb041b9b077aeba0c5f7051d51236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39864ecb_1c69d18d",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-03T23:09:20Z",
+      "side": 1,
+      "message": "fair enough. I renamed it to `JSUint8ArraySetFromResult` because we will use it for `setFromHex` as well and `JSUint8ArraySetFromBase64OrHexResult` is too long.",
+      "parentUuid": "adcc70ff_321f2523",
       "range": {
         "startLine": 1476,
         "startChar": 6,
