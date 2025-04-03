@@ -1864,7 +1864,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf16) {
   uint32_t start = args.positive_smi_value_at(4);
   uint32_t length = args.positive_smi_value_at(5);
 
-  DCHECK(base::IsInBounds<uint32_t>(start, length, string->length()));
+  DCHECK(base::IsInBounds<uint32_t>(start, length, string->UncheckedLength()));
 
   size_t mem_size = trusted_instance_data->memory_size(memory);
   static_assert(String::kMaxLength <=

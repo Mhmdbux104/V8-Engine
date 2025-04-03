@@ -708,7 +708,7 @@ BUILTIN(Uint8ArrayFromHex) {
   // 4. Let resultLength be the length of result.[[Bytes]].
   DirectHandle<JSArrayBuffer> buffer;
 
-  size_t input_length = input_string->length();
+  size_t input_length = input_string->UncheckedLength();
   if (input_length % 2 != 0) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewSyntaxError(MessageTemplate::kInvalidHexString));

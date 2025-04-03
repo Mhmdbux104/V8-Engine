@@ -4502,7 +4502,7 @@ bool IsUTC(Isolate* isolate, DirectHandle<String> time_zone) {
   // 4. Let tzUpper be ! CodePointsToString(tzUpperText).
   // 5. If tzUpper and "UTC" are the same sequence of code points, return true.
   // 6. Return false.
-  if (time_zone->length() != 3) return false;
+  if (time_zone->UncheckedLength() != 3) return false;
   time_zone = String::Flatten(isolate, time_zone);
   DisallowGarbageCollection no_gc;
   const String::FlatContent& flat = time_zone->GetFlatContent(no_gc);
@@ -4597,7 +4597,7 @@ bool IsBuiltinCalendar(Isolate* isolate, DirectHandle<String> id) {
 
   // Fast path
   if (isolate->factory()->iso8601_string()->Equals(*id)) return true;
-  if (id->length() != 7) return false;
+  if (id->length().TrustNow() != 7) return false;
   id = String::Flatten(isolate, id);
 
   DisallowGarbageCollection no_gc;
@@ -9680,7 +9680,7 @@ Maybe<int32_t> ResolveISOMonth(Isolate* isolate,
                                    Nothing<int32_t>());
   // 5. Let monthLength be the length of monthCode.
   // 6. If monthLength is not 3, throw a RangeError exception.
-  if (month_code->length() != 3) {
+  if (month_code->UncheckedLength() != 3) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
         NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
