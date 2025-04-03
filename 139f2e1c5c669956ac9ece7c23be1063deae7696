@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d32cea4_49487bad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T09:21:55Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "139f2e1c5c669956ac9ece7c23be1063deae7696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c58563_98affe39",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T09:21:55Z",
+      "side": 1,
+      "message": "Lol 😄",
+      "range": {
+        "startLine": 752,
+        "startChar": 12,
+        "endLine": 752,
+        "endChar": 20
+      },
+      "revId": "139f2e1c5c669956ac9ece7c23be1063deae7696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0099203a_d268dad6",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5104,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T09:21:55Z",
+      "side": 1,
+      "message": "I\u0027m surprised that this works, given that `S128Xor` is not marked as commutative (and thus I\u0027d expect the DCHECK(IsCommutative) in SimdBinopMatcherTurboshaft to trigger).\n\nAm I missing something? If not, then something is off with your tests, since they don\u0027t trigger this. My guess: our native arm64 bots don\u0027t have the SHA3 extension, and the dry-run only runs release version of the simulator. I\u0027ve manually triggered debug versions of the arm64 simulator, we\u0027ll see if they run into the crash. (if these bots run into the failing DCHECK, no need to update the tests, just add S128Xor to the IsCommutative list: while they don\u0027t run in dry-run, they should eventually run somewhere, so we\u0027ll have coverage)",
+      "range": {
+        "startLine": 5104,
+        "startChar": 2,
+        "endLine": 5104,
+        "endChar": 47
+      },
+      "revId": "139f2e1c5c669956ac9ece7c23be1063deae7696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd61e75_592a5346",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5125,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T09:21:55Z",
+      "side": 1,
+      "message": "nit: you shouldn\u0027t need `turboshaft::` anymore (same thing on next line)",
+      "range": {
+        "startLine": 5125,
+        "startChar": 17,
+        "endLine": 5125,
+        "endChar": 29
+      },
+      "revId": "139f2e1c5c669956ac9ece7c23be1063deae7696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1fbeb9_ebed92f5",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5133,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T09:21:55Z",
+      "side": 1,
+      "message": "I don\u0027t think that this is necessary: there is a top-level `using namespace turboshaft` at the top of this file (since last month).",
+      "range": {
+        "startLine": 5133,
+        "startChar": 2,
+        "endLine": 5133,
+        "endChar": 58
+      },
+      "revId": "139f2e1c5c669956ac9ece7c23be1063deae7696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
