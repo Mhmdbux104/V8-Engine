@@ -631,8 +631,6 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal(
                                          regexp, JSRegExp::kDataOffset,
                                          kRegExpDataIndirectPointerTag)));
 
-  ToDirectStringAssembler to_direct(state(), string);
-
   TVARIABLE(UintPtrT, var_result, UintPtrConstant(0));
   Label out(this), atom(this), runtime(this, Label::kDeferred),
       retry_experimental(this, Label::kDeferred);
@@ -651,16 +649,6 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal(
 
   GotoIf(UintPtrGreaterThan(int_last_index, int_string_length), &out,
          GotoHint::kFallthrough);
-
-  // Unpack the string. Note that due to SlicedString unpacking (which extracts
-  // the parent string and offset), it's not valid to replace `string` with the
-  // result of ToDirect here. Instead, we rely on in-place flattening done by
-  // String::Flatten.
-  // TODO(jgruber): Consider changing ToDirectStringAssembler behavior here
-  // since this aspect is surprising. The result of `ToDirect` could always
-  // equal the input in length and contents. SlicedString unpacking could
-  // happen in `TryToSequential`.
-  to_direct.ToDirect();
 
   // Dispatch on the type of the RegExp.
   // Since the type tag is in trusted space, it is safe to interpret
@@ -706,6 +694,18 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal(
   TVARIABLE(Object, var_bytecode);
 
   {
+    ToDirectStringAssembler to_direct(state(), string);
+
+    // Unpack the string. Note that due to SlicedString unpacking (which
+    // extracts the parent string and offset), it's not valid to replace
+    // `string` with the result of ToDirect here. Instead, we rely on in-place
+    // flattening done by String::Flatten.
+    // TODO(jgruber): Consider changing ToDirectStringAssembler behavior here
+    // since this aspect is surprising. The result of `ToDirect` could always
+    // equal the input in length and contents. SlicedString unpacking could
+    // happen in `TryToSequential`.
+    to_direct.ToDirect();
+
     TNode<RawPtrT> direct_string_data = to_direct.PointerToData(&runtime);
 
     Label next(this), if_isonebyte(this), if_istwobyte(this, Label::kDeferred);
