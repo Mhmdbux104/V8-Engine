@@ -198,9 +198,11 @@ class BaselineAssembler {
   // Loads the feedback cell from the function, and sets flags on add so that
   // we can compare afterward.
   inline void AddToInterruptBudgetAndJumpIfNotExceeded(
-      int32_t weight, Label* skip_interrupt_label);
+      int32_t weight, Label* skip_interrupt_label,
+      Label::Distance distance = Label::kFar);
   inline void AddToInterruptBudgetAndJumpIfNotExceeded(
-      Register weight, Label* skip_interrupt_label);
+      Register weight, Label* skip_interrupt_label,
+      Label::Distance distance = Label::kFar);
 
   // By default, the output register may be compressed on 64-bit architectures
   // that support pointer compression.
