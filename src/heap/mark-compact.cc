@@ -436,11 +436,9 @@ void MarkCompactCollector::StartMarking(
   heap_->tracer()->NotifyMarkingStart();
   code_flush_mode_ = GetCodeFlushMode(heap_->isolate());
   marking_worklists_.CreateContextWorklists(contexts);
-  auto* cpp_heap = CppHeap::From(heap_->cpp_heap_);
   local_marking_worklists_ = std::make_unique<MarkingWorklists::Local>(
       &marking_worklists_,
-      cpp_heap ? cpp_heap->CreateCppMarkingStateForMutatorThread()
-               : MarkingWorklists::Local::kNoCppMarkingState);
+      heap_->cpp_heap()->CreateCppMarkingStateForMutatorThread());
   local_weak_objects_ = std::make_unique<WeakObjects::Local>(weak_objects());
   marking_visitor_ = std::make_unique<MainMarkingVisitor>(
       local_marking_worklists_.get(), local_weak_objects_.get(), heap_, epoch(),
@@ -475,10 +473,7 @@ void MarkCompactCollector::MaybeEnableBackgroundThreadsInCycle(
     if (use_background_threads_in_cycle_) {
       heap_->concurrent_marking()->RescheduleJobIfNeeded(
           GarbageCollector::MARK_COMPACTOR);
-
-      if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap_)) {
-        cpp_heap->ReEnableConcurrentMarking();
-      }
+      heap_->cpp_heap()->ReEnableConcurrentMarking();
     }
   }
 }
@@ -492,9 +487,7 @@ void MarkCompactCollector::CollectGarbage() {
 
   MarkLiveObjects();
 
-  if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap_)) {
-    cpp_heap->ProcessCrossThreadWeakness();
-  }
+  heap_->cpp_heap()->ProcessCrossThreadWeakness();
 
   // This will walk dead object graphs and so requires that all references are
   // still intact.
@@ -502,9 +495,7 @@ void MarkCompactCollector::CollectGarbage() {
   ClearNonLiveReferences();
   VerifyMarking();
 
-  if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap_)) {
-    cpp_heap->FinishMarkingAndProcessWeakness();
-  }
+  heap_->cpp_heap()->FinishMarkingAndProcessWeakness();
 
   heap_->memory_measurement()->FinishProcessing(native_context_stats_);
 
@@ -773,12 +764,11 @@ void MarkCompactCollector::Prepare() {
   if (!heap_->incremental_marking()->IsMarking()) {
     StartCompaction(StartCompactionMode::kAtomic);
     StartMarking();
-    if (heap_->cpp_heap_) {
-      TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_EMBEDDER_PROLOGUE);
-      // `StartMarking()` immediately starts marking which requires V8 worklists
-      // to be set up.
-      CppHeap::From(heap_->cpp_heap_)->StartMarking();
-    }
+
+    TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_EMBEDDER_PROLOGUE);
+    // `StartMarking()` immediately starts marking which requires V8 worklists
+    // to be set up.
+    heap_->cpp_heap()->StartMarking();
   }
   if (auto* new_space = heap_->new_space()) {
     new_space->GarbageCollectionPrologue();
@@ -800,9 +790,7 @@ void MarkCompactCollector::FinishConcurrentMarking() {
     heap_->concurrent_marking()->FlushMemoryChunkData();
     heap_->concurrent_marking()->FlushNativeContexts(&native_context_stats_);
   }
-  if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap_)) {
-    cpp_heap->FinishConcurrentMarkingIfNeeded();
-  }
+  heap_->cpp_heap()->FinishConcurrentMarkingIfNeeded();
 }
 
 void MarkCompactCollector::VerifyMarking() {
@@ -2166,11 +2154,8 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
 }
 
 void MarkCompactCollector::PerformWrapperTracing() {
-  auto* cpp_heap = CppHeap::From(heap_->cpp_heap_);
-  if (!cpp_heap) return;
-
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_EMBEDDER_TRACING);
-  cpp_heap->AdvanceMarking(v8::base::TimeDelta::Max(), SIZE_MAX);
+  heap_->cpp_heap()->AdvanceMarking(v8::base::TimeDelta::Max(), SIZE_MAX);
 }
 
 namespace {
@@ -2479,10 +2464,7 @@ void MarkCompactCollector::MarkLiveObjects() {
   state_ = MARK_LIVE_OBJECTS;
 #endif
 
-  if (heap_->cpp_heap_) {
-    CppHeap::From(heap_->cpp_heap_)
-        ->EnterFinalPause(heap_->embedder_stack_state_);
-  }
+  heap_->cpp_heap()->EnterFinalPause(heap_->embedder_stack_state_);
 
   RootMarkingVisitor root_visitor(this);
 

@@ -1337,11 +1337,9 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
     js_roots += isolate()->global_handles()->handles_count();
     js_roots += isolate()->eternal_handles()->handles_count();
     size_t cpp_roots = 0;
-    if (auto* cpp_heap = CppHeap::From(cpp_heap_)) {
-      cpp_roots += cpp_heap->GetStrongPersistentRegion().NodesInUse();
-      cpp_roots +=
-          cpp_heap->GetStrongCrossThreadPersistentRegion().NodesInUse();
-    }
+    cpp_roots += cpp_heap()->GetStrongPersistentRegion().NodesInUse();
+    cpp_roots +=
+        cpp_heap()->GetStrongCrossThreadPersistentRegion().NodesInUse();
     return js_roots + cpp_roots;
   };
 
@@ -4908,6 +4906,13 @@ size_t Heap::OldGenerationToSemiSpaceRatioLowMemory() {
 void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
                          v8::CppHeap* cpp_heap) {
   CHECK(!configured_);
+
+  if (!cpp_heap) {
+    cpp_heap =
+        CppHeap::Create(i::V8::GetCurrentPlatform(), CppHeapCreateParams{{}})
+            .release();
+  }
+
   // Initialize max_semi_space_size_.
   {
     max_semi_space_size_ = DefaultMaxSemiSpaceSize();
@@ -5080,10 +5085,12 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
   code_range_size_ = constraints.code_range_size_in_bytes();
 
   heap_profiler_ = std::make_unique<HeapProfiler>(this);
-  if (cpp_heap) {
-    AttachCppHeap(cpp_heap);
-    owning_cpp_heap_.reset(CppHeap::From(cpp_heap));
-  }
+
+  CHECK_IMPLIES(incremental_marking(), !incremental_marking()->IsMarking());
+  CppHeap::From(cpp_heap)->AttachIsolate(isolate());
+  // Only a single CppHeap can be attached at a time.
+  CHECK(!cpp_heap_);
+  cpp_heap_.reset(CppHeap::From(cpp_heap));
 
   configured_ = true;
 }
@@ -5209,9 +5216,7 @@ size_t Heap::YoungGenerationConsumedBytes() const {
          new_lo_space()->SizeOfObjects();
 }
 
-size_t Heap::EmbedderSizeOfObjects() const {
-  return cpp_heap_ ? CppHeap::From(cpp_heap_)->used_size() : 0;
-}
+size_t Heap::EmbedderSizeOfObjects() const { return cpp_heap()->used_size(); }
 
 size_t Heap::GlobalSizeOfObjects() const {
   return OldGenerationSizeOfObjects() + EmbedderSizeOfObjects() +
@@ -6024,15 +6029,6 @@ EmbedderRootsHandler* Heap::GetEmbedderRootsHandler() const {
   return embedder_roots_handler_;
 }
 
-void Heap::AttachCppHeap(v8::CppHeap* cpp_heap) {
-  // Only a single CppHeap can be attached at a time.
-  CHECK(!owning_cpp_heap_);
-
-  CHECK_IMPLIES(incremental_marking(), !incremental_marking()->IsMarking());
-  CppHeap::From(cpp_heap)->AttachIsolate(isolate());
-  cpp_heap_ = cpp_heap;
-}
-
 std::optional<StackState> Heap::overridden_stack_state() const {
   if (!embedder_stack_state_origin_) return {};
   return embedder_stack_state_;
@@ -6056,9 +6052,7 @@ const ::heap::base::Stack& Heap::stack() const {
 }
 
 void Heap::StartTearDown() {
-  if (cpp_heap_) {
-    CppHeap::From(cpp_heap_)->StartDetachingIsolate();
-  }
+  cpp_heap()->StartDetachingIsolate();
 
   // Finish any ongoing sweeping to avoid stray background tasks still accessing
   // the heap during teardown.
@@ -6125,11 +6119,8 @@ void Heap::TearDown() {
     }
   }
 
-  if (cpp_heap_) {
-    CppHeap::From(cpp_heap_)->DetachIsolate();
-    cpp_heap_ = nullptr;
-    isolate_->RunReleaseCppHeapCallback(std::move(owning_cpp_heap_));
-  }
+  cpp_heap()->DetachIsolate();
+  isolate_->RunReleaseCppHeapCallback(std::move(cpp_heap_));
 
   minor_gc_job_.reset();
 
@@ -7057,7 +7048,7 @@ bool Heap::AllowedToBeMigrated(Tagged<Map> map, Tagged<HeapObject> object,
 }
 
 size_t Heap::EmbedderAllocationCounter() const {
-  return cpp_heap_ ? CppHeap::From(cpp_heap_)->allocated_size() : 0;
+  return cpp_heap()->allocated_size();
 }
 
 void Heap::CreateObjectStats() {

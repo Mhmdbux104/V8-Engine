@@ -1109,7 +1109,8 @@ class Heap final {
   // Unified heap (C++) support. ===============================================
   // ===========================================================================
 
-  v8::CppHeap* cpp_heap() const { return cpp_heap_; }
+  v8::CppHeap* v8_cpp_heap() const { return cpp_heap_.get(); }
+  CppHeap* cpp_heap() const { return CppHeap::From(cpp_heap_.get()); }
 
   std::optional<StackState> overridden_stack_state() const;
 
@@ -1649,8 +1650,6 @@ class Heap final {
 
  private:
   class AllocationTrackerForDebugging;
-
-  void AttachCppHeap(v8::CppHeap* cpp_heap);
 
   using ExternalStringTableUpdaterCallback =
       Tagged<String> (*)(Heap* heap, FullObjectSlot pointer);
@@ -2295,14 +2294,9 @@ class Heap final {
   std::unique_ptr<CodeRange> code_range_;
 #endif
 
-  // V8 configuration where V8 owns the heap which is either created or passed
-  // in during Isolate initialization.
-  std::unique_ptr<CppHeap> owning_cpp_heap_;
-  // Deprecated API where the heap is owned by the embedder. This field is
-  // always set, independent of which CppHeap configuration (owned, unowned) is
-  // used. As soon as Isolate::AttachCppHeap() is removed, this field should
-  // also be removed and we should exclusively rely on the owning version.
-  v8::CppHeap* cpp_heap_ = nullptr;
+  // CppHeap that is either passed from the embedder or created internally.
+  // Either way, it is owned by V8 for the lifetime of an Isolate.
+  std::unique_ptr<CppHeap> cpp_heap_;
   EmbedderRootsHandler* embedder_roots_handler_ =
       nullptr;  // Owned by the embedder.
 
