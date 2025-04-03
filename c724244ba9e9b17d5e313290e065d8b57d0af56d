@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d502511f_dac5c1cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T12:58:03Z",
+      "side": 1,
+      "message": "\"Constant-folding around TypedArrays loads and stores\" would be more descriptive.",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f2601d76_3235ef8c",
@@ -31,6 +54,46 @@
       "writtenOn": "2025-04-03T11:47:17Z",
       "side": 1,
       "message": "dmercadier, ptal compiler",
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab49e75_e00be283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T12:58:03Z",
+      "side": 1,
+      "message": "General note: for on-heap TypedArrays, Turbofan lowers earlier the loading of the base_pointer and external_pointer, which allows load-elimination to eliminate those loads. A simple example:\n\n```\nlet arr \u003d new Int32Array(2);\narr[0] \u003d 40;\narr[1] \u003d 2;\n\nfunction foo() {\n  return arr[0] + arr[1];\n}\n\n%PrepareFunctionForOptimization(foo);                                                           \nprint(foo());                                                                                       \nprint(foo());                                                                                       \n                                                                                                      \n%OptimizeFunctionOnNextCall(foo);                                                               \nprint(foo()); \n```\n\nHere, Turbofan will only load base+external once, whereas Maglev will load them twice (Turbolev will eventually remove the duplicated loads during LateLoadElimination, but Maglev\u0027s load elimination should be powerful enough to remove them during graph building I think (or even Maglev\u0027s GVN-with-epoch should remove them in this specific example actually)).",
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d976dd14_71064bda",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 5902,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T12:58:03Z",
+      "side": 1,
+      "message": "I don\u0027t think that you need a new operation for this: just use `LoadTypedElementOp` and pass `0` for `base` (I\u0027ll confess that I\u0027m not entirely sure what the type of `base` is supposed to be, so you might need either `__ SmiZeroConstant` or `__ WordPtrConstant(0)`)\n\nSame thing for the Store below.",
+      "range": {
+        "startLine": 5869,
+        "startChar": 0,
+        "endLine": 5902,
+        "endChar": 0
+      },
       "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
