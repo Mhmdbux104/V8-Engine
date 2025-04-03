@@ -1043,6 +1043,9 @@ inline int JSGlobalProxy::SizeWithEmbedderFields(int embedder_field_count) {
 ACCESSORS(JSIteratorResult, value, Tagged<Object>, kValueOffset)
 ACCESSORS(JSIteratorResult, done, Tagged<Object>, kDoneOffset)
 
+ACCESSORS(JSSetUint8ArrayResult, read, Tagged<Number>, kReadOffset)
+ACCESSORS(JSSetUint8ArrayResult, written, Tagged<Number>, kWrittenOffset)
+
 // If the fast-case backing storage takes up much more memory than a dictionary
 // backing storage would, the object should have slow elements.
 // static
