@@ -162,6 +162,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07838de_45df270e",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5125,
+      "author": {
+        "id": 1606033
+      },
+      "writtenOn": "2025-04-03T13:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fd61e75_592a5346",
+      "range": {
+        "startLine": 5125,
+        "startChar": 17,
+        "endLine": 5125,
+        "endChar": 29
+      },
+      "revId": "139f2e1c5c669956ac9ece7c23be1063deae7696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af1fbeb9_ebed92f5",
@@ -175,6 +199,30 @@
       "writtenOn": "2025-04-03T09:21:55Z",
       "side": 1,
       "message": "I don\u0027t think that this is necessary: there is a top-level `using namespace turboshaft` at the top of this file (since last month).",
+      "range": {
+        "startLine": 5133,
+        "startChar": 2,
+        "endLine": 5133,
+        "endChar": 58
+      },
+      "revId": "139f2e1c5c669956ac9ece7c23be1063deae7696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c003a01_d8cf1e1d",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5133,
+      "author": {
+        "id": 1606033
+      },
+      "writtenOn": "2025-04-03T13:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1fbeb9_ebed92f5",
       "range": {
         "startLine": 5133,
         "startChar": 2,
