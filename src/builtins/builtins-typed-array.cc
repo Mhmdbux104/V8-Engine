@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/builtins/builtins.h"
 #include "src/common/message-template.h"
@@ -392,6 +393,11 @@ Maybe<T> MapOptionToEnum(
   return Nothing<T>();
 }
 
+// void HandleOptionBag (DirectHandle<Object> options, simdutf::base64_options&
+// alphabet, simdutf::last_chunk_handling_options& last_chunk_handling) {
+
+// }
+
 MessageTemplate ToMessageTemplate(simdutf::error_code error) {
   switch (error) {
     case simdutf::error_code::INVALID_BASE64_CHARACTER:
@@ -408,9 +414,9 @@ MessageTemplate ToMessageTemplate(simdutf::error_code error) {
 template <typename T>
 Maybe<simdutf::result> ArrayBufferFromBase64(
     Isolate* isolate, T input_vector, size_t input_length,
-    size_t& output_length, simdutf::base64_options alphabet,
+    simdutf::base64_options alphabet,
     simdutf::last_chunk_handling_options last_chunk_handling,
-    DirectHandle<JSArrayBuffer>& buffer) {
+    DirectHandle<JSArrayBuffer>& buffer, size_t& output_length) {
   const char method_name[] = "Uint8Array.fromBase64";
 
   output_length = simdutf::maximal_binary_length_from_base64(
@@ -435,6 +441,25 @@ Maybe<simdutf::result> ArrayBufferFromBase64(
     memcpy(buffer->backing_store(), output.get(), output_length);
   }
   return Just<simdutf::result>(simd_result);
+}
+
+template <typename T>
+simdutf::result ArrayBufferSetFromBase64(
+    T input_vector, size_t input_length, size_t array_length,
+    simdutf::base64_options alphabet,
+    simdutf::last_chunk_handling_options last_chunk_handling,
+    DirectHandle<JSTypedArray> typed_array, size_t& output_length) {
+  // TODO(rezvan): Add path for typed arrays backed by SharedArrayBuffer
+  if (typed_array->buffer()->is_shared()) {
+    UNIMPLEMENTED();
+  }
+  output_length = array_length;
+  simdutf::result simd_result = simdutf::base64_to_binary_safe(
+      reinterpret_cast<const T>(input_vector), input_length,
+      const_cast<char*>(reinterpret_cast<const char*>(typed_array->DataPtr())),
+      output_length, alphabet, last_chunk_handling);
+
+  return simd_result;
 }
 
 }  // namespace
@@ -532,8 +557,8 @@ BUILTIN(Uint8ArrayFromBase64) {
           isolate, simd_result,
           ArrayBufferFromBase64(isolate,
                                 reinterpret_cast<const char*>(input_vector),
-                                input_length, output_length, alphabet,
-                                last_chunk_handling, buffer));
+                                input_length, alphabet, last_chunk_handling,
+                                buffer, output_length));
     } else {
       const base::uc16* input_vector = input_content.ToUC16Vector().data();
       input_length = input_content.ToUC16Vector().size();
@@ -541,8 +566,8 @@ BUILTIN(Uint8ArrayFromBase64) {
           isolate, simd_result,
           ArrayBufferFromBase64(isolate,
                                 reinterpret_cast<const char16_t*>(input_vector),
-                                input_length, output_length, alphabet,
-                                last_chunk_handling, buffer));
+                                input_length, alphabet, last_chunk_handling,
+                                buffer, output_length));
     }
   }
 
@@ -564,6 +589,178 @@ BUILTIN(Uint8ArrayFromBase64) {
       isolate->factory()->NewJSTypedArray(kExternalUint8Array, buffer, 0,
                                           output_length);
   return *result_typed_array;
+}
+
+// https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.prototype.setfrombase64
+BUILTIN(Uint8ArrayPrototypeSetFromBase64) {
+  HandleScope scope(isolate);
+  const char method_name[] = "Uint8Array.prototype.setFromBase64";
+
+  // 1. Let into be the this value.
+  // 2. Perform ? ValidateUint8Array(into).
+  CHECK_RECEIVER(JSTypedArray, uint8array, method_name);
+  if (uint8array->GetElementsKind() != ElementsKind::UINT8_ELEMENTS) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kIncompatibleMethodReceiver,
+                              isolate->factory()->NewStringFromAsciiChecked(
+                                  method_name)));
+  }
+
+  // 3. If string is not a String, throw a TypeError exception.
+  DirectHandle<Object> input = args.atOrUndefined(isolate, 1);
+  if (!IsString(*input)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kArgumentIsNonString,
+                              isolate->factory()->input_string()));
+  }
+
+  DirectHandle<String> input_string =
+      String::Flatten(isolate, Cast<String>(input));
+
+  // 4. Let opts be ? GetOptionsObject(options).
+  DirectHandle<Object> options = args.atOrUndefined(isolate, 2);
+  simdutf::base64_options alphabet;
+  simdutf::last_chunk_handling_options last_chunk_handling;
+  // HandleOptionsBag(options, alphabet, last_chunk_handling);
+  // 5. Let alphabet be ? Get(opts, "alphabet").
+  DirectHandle<Object> opt_alphabet;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, opt_alphabet,
+      JSObject::ReadFromOptionsBag(
+          options, isolate->factory()->alphabet_string(), isolate));
+
+  // 6. If alphabet is undefined, set alphabet to "base64".
+
+  if (IsUndefined(*opt_alphabet)) {
+    alphabet = simdutf::base64_default;
+  } else if (!IsString(*opt_alphabet)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kInvalidOption, opt_alphabet));
+  } else {
+    // 7. If alphabet is neither "base64" nor "base64url", throw a TypeError
+    //    exception.
+    DirectHandle<String> alphabet_string = Cast<String>(opt_alphabet);
+
+    MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, alphabet,
+        MapOptionToEnum(isolate, alphabet_string,
+                        SimdutfBase64OptionsVector()));
+  }
+
+  // 8. Let lastChunkHandling be ? Get(opts, "lastChunkHandling").
+  DirectHandle<Object> opt_last_chunk_handling;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, opt_last_chunk_handling,
+      JSObject::ReadFromOptionsBag(
+          options, isolate->factory()->last_chunk_handling_string(), isolate));
+
+  // 9. If lastChunkHandling is undefined, set lastChunkHandling to "loose".
+
+  if (IsUndefined(*opt_last_chunk_handling)) {
+    last_chunk_handling = simdutf::last_chunk_handling_options::loose;
+  } else if (!IsString(*opt_last_chunk_handling)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewTypeError(MessageTemplate::kInvalidOption, opt_last_chunk_handling));
+  } else {
+    // 10. If lastChunkHandling is not one of "loose", "strict", or
+    //     "stop-before-partial", throw a TypeError exception.
+    DirectHandle<String> last_chunk_handling_string =
+        Cast<String>(opt_last_chunk_handling);
+
+    std::vector<
+        std::tuple<const char*, size_t, simdutf::last_chunk_handling_options>>
+        last_chunk_handling_vector = {
+            {"loose", 5, simdutf::last_chunk_handling_options::loose},
+            {"strict", 6, simdutf::last_chunk_handling_options::strict},
+            {"stop-before-partial", 19,
+             simdutf::last_chunk_handling_options::stop_before_partial}};
+    MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, last_chunk_handling,
+        MapOptionToEnum(isolate, last_chunk_handling_string,
+                        last_chunk_handling_vector));
+  }
+
+  // 11. Let taRecord be MakeTypedArrayWithBufferWitnessRecord(into, seq-cst).
+  // 12. If IsTypedArrayOutOfBounds(taRecord) is true, throw a TypeError
+  //     exception.
+  // 13. Let byteLength be TypedArrayLength(taRecord).
+  bool out_of_bounds = false;
+  size_t array_length = uint8array->GetLengthOrOutOfBounds(out_of_bounds);
+
+  if (out_of_bounds || uint8array->WasDetached()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kDetachedOperation,
+                              isolate->factory()->NewStringFromAsciiChecked(
+                                  method_name)));
+  }
+
+  // 14. Let result be FromBase64(string, alphabet, lastChunkHandling,
+  //     byteLength).
+  // 15. Let bytes be result.[[Bytes]].
+  // 16. Let written be the length of bytes.
+  // 17. NOTE: FromBase64 does not invoke any user code, so the ArrayBuffer
+  //     backing into cannot have been detached or shrunk.
+  size_t input_length;
+  size_t output_length;
+  simdutf::result simd_result;
+  {
+    DisallowGarbageCollection no_gc;
+    String::FlatContent input_content = input_string->GetFlatContent(no_gc);
+    if (input_content.IsOneByte()) {
+      const unsigned char* input_vector =
+          input_content.ToOneByteVector().data();
+      input_length = input_content.ToOneByteVector().size();
+      simd_result = ArrayBufferSetFromBase64(
+          reinterpret_cast<const char*>(input_vector), input_length,
+          array_length, alphabet, last_chunk_handling, uint8array,
+          output_length);
+    } else {
+      const base::uc16* input_vector = input_content.ToUC16Vector().data();
+      input_length = input_content.ToUC16Vector().size();
+      simd_result = ArrayBufferSetFromBase64(
+          reinterpret_cast<const char16_t*>(input_vector), input_length,
+          array_length, alphabet, last_chunk_handling, uint8array,
+          output_length);
+    }
+  }
+
+  // 18. Assert: written ≤ byteLength.
+  DCHECK_LE(output_length, array_length);
+  // 19. Perform SetUint8ArrayBytes(into, bytes).
+  // already done in ArrayBufferSetFromBase64.
+
+  // 20. If result.[[Error]] is not none, then
+  //    a. Throw result.[[Error]].
+  // the typed array length may be less than the required output length. In that
+  // case, the result has written in typed array to the available length and
+  // we should not throw here.
+  if (simd_result.error != simdutf::error_code::SUCCESS &&
+      simd_result.error != simdutf::error_code::OUTPUT_BUFFER_TOO_SMALL) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewSyntaxError(ToMessageTemplate(simd_result.error)));
+  }
+
+  // 21. Let resultObject be OrdinaryObjectCreate(%Object.prototype%).
+  // DirectHandle<JSObject> result_object =
+  //     isolate->factory()->NewJSObject(isolate->object_function());
+  // 22. Perform ! CreateDataPropertyOrThrow(resultObject, "read",
+  //     𝔽(result.[[Read]])).
+  // CHECK(JSReceiver::CreateDataProperty(
+  //           isolate, result_object, isolate->factory()->read_string(),
+  //           isolate->factory()->NewNumberFromSize(simd_result.count),
+  //           Just(kDontThrow)) .FromJust());
+  // 23. Perform ! CreateDataPropertyOrThrow(resultObject, "written",
+  //     𝔽(written)).
+  // CHECK(JSReceiver::CreateDataProperty(
+  //           isolate, result_object, isolate->factory()->written_string(),
+  //           isolate->factory()->NewNumberFromSize(output_length),
+  //           Just(kDontThrow))
+  //           .FromJust());
+  // 24. Return resultObject.
+  return *isolate->factory()->NewJSSetUint8ArrayResult(
+      isolate->factory()->NewNumberFromSize(simd_result.count),
+      isolate->factory()->NewNumberFromSize(output_length));
 }
 
 // https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.prototype.tobase64

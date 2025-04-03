@@ -1471,6 +1471,32 @@ class JSPromiseWithResolversResult : public JSObject {
   OBJECT_CONSTRUCTORS(JSPromiseWithResolversResult, JSObject);
 };
 
+// JSSetUint8ArrayResult is just a JSObject with a specific initial map.
+// This initial map adds in-object properties for "read" and "written",
+class JSSetUint8ArrayResult : public JSObject {
+ public:
+  DECL_ACCESSORS(read, Tagged<Number>)
+
+  DECL_ACCESSORS(written, Tagged<Number>)
+
+  // Layout description.
+#define JS_SET_UINT8_Array_RESULT_FIELDS(V) \
+  V(kReadOffset, kTaggedSize)               \
+  V(kWrittenOffset, kTaggedSize)            \
+  /* Total size. */                         \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
+                                JS_SET_UINT8_Array_RESULT_FIELDS)
+#undef JS_SET_UINT8_Array_RESULT_FIELDS
+
+  // Indices of in-object properties.
+  static const int kReadIndex = 0;
+  static const int kWrittenIndex = 1;
+
+  OBJECT_CONSTRUCTORS(JSSetUint8ArrayResult, JSObject);
+};
+
 }  // namespace v8::internal
 
 #include "src/objects/object-macros-undef.h"
