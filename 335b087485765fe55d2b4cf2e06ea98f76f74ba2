@@ -16,6 +16,23 @@
       "message": "Thanks. I need another +1 due to the test.",
       "revId": "335b087485765fe55d2b4cf2e06ea98f76f74ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a63fe8_36e991e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T13:11:08Z",
+      "side": 1,
+      "message": "Still LGTM :)",
+      "revId": "335b087485765fe55d2b4cf2e06ea98f76f74ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
