@@ -81,6 +81,56 @@ FieldAccess AccessBuilder::ForHeapInt32UpperValue() {
 }
 
 // static
+FieldAccess AccessBuilder::ForExtendedContextSlotState() {
+  FieldAccess access = {kTaggedBase,
+                        offsetof(ExtendedContextSlot, state_),
+                        MaybeHandle<Name>(),
+                        OptionalMapRef(),
+                        TypeCache::Get()->kInt32,
+                        MachineType::Int32(),
+                        kNoWriteBarrier,
+                        "ForExtendedContextSlotState"};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForExtendedContextSlotTaggedValue() {
+  FieldAccess access = {
+      kTaggedBase,         offsetof(ExtendedContextSlot, tagged_value_),
+      MaybeHandle<Name>(), OptionalMapRef(),
+      Type::Any(),         MachineType::AnyTagged(),
+      kFullWriteBarrier,   "ForExtendedContextSlotTaggedValue"};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForExtendedContextSlotInt32Value() {
+  FieldAccess access = {
+      kTaggedBase,
+      offsetof(ExtendedContextSlot, value_) + kIeeeDoubleMantissaWordOffset,
+      MaybeHandle<Name>(),
+      OptionalMapRef(),
+      TypeCache::Get()->kInt32,
+      MachineType::Int32(),
+      kNoWriteBarrier,
+      "ForExtendedContextSlotInt32Value"};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForExtendedContextSlotFloat64Value() {
+  FieldAccess access = {kTaggedBase,
+                        offsetof(ExtendedContextSlot, value_),
+                        MaybeHandle<Name>(),
+                        OptionalMapRef(),
+                        TypeCache::Get()->kFloat64,
+                        MachineType::Float64(),
+                        kNoWriteBarrier,
+                        "ExtendedContextSlotFloat64Value"};
+  return access;
+}
+
+// static
 FieldAccess AccessBuilder::ForHeapNumberOrOddballOrHoleValue() {
   STATIC_ASSERT_FIELD_OFFSETS_EQUAL(offsetof(HeapNumber, value_),
                                     offsetof(Oddball, to_number_raw_));
@@ -1587,16 +1637,6 @@ FieldAccess AccessBuilder::ForWasmDispatchTableLength() {
           "WasmDispatchTableLength"};
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
-
-// static
-FieldAccess AccessBuilder::ForContextSideProperty() {
-  FieldAccess access = {
-      kTaggedBase,         ContextSidePropertyCell::kPropertyDetailsRawOffset,
-      MaybeHandle<Name>(), OptionalMapRef(),
-      Type::SignedSmall(), MachineType::TaggedSigned(),
-      kNoWriteBarrier,     "ContextSidePropertyDetails"};
-  return access;
-}
 
 }  // namespace compiler
 }  // namespace internal

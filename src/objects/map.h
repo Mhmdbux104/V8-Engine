@@ -49,11 +49,11 @@ enum InstanceType : uint16_t;
   V(Cell)                             \
   V(CodeWrapper)                      \
   V(ConsString)                       \
-  V(ContextSidePropertyCell)          \
   V(DataHandler)                      \
   V(DebugInfo)                        \
   V(EmbedderDataArray)                \
   V(EphemeronHashTable)               \
+  V(ExtendedContextSlot)              \
   V(ExternalString)                   \
   V(FeedbackCell)                     \
   V(Foreign)                          \
