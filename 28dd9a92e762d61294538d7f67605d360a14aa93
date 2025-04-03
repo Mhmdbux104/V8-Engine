@@ -39,6 +39,30 @@
       },
       "revId": "28dd9a92e762d61294538d7f67605d360a14aa93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5a8583_7a9f36bb",
+        "filename": "test/cctest/compiler/turboshaft-test-compare-combine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-04-03T12:03:04Z",
+      "side": 1,
+      "message": "No... also fixed up float32_test_array.",
+      "parentUuid": "10074e92_722ab8f1",
+      "range": {
+        "startLine": 684,
+        "startChar": 37,
+        "endLine": 684,
+        "endChar": 62
+      },
+      "revId": "28dd9a92e762d61294538d7f67605d360a14aa93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
