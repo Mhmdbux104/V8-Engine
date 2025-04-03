@@ -306,6 +306,75 @@ Tagged<Map> NativeContext::TypedArrayElementsKindToRabGsabCtorMap(
 
 OBJECT_CONSTRUCTORS_IMPL(NativeContext, Context)
 
+inline std::ostream& operator<<(std::ostream& os,
+                                ExtendedContextSlot::State state) {
+  switch (state) {
+    case ExtendedContextSlot::kConst:
+      os << "const";
+      break;
+    case ExtendedContextSlot::kSmi:
+      os << "smi";
+      break;
+    case ExtendedContextSlot::kInt32:
+      os << "int32";
+      break;
+    case ExtendedContextSlot::kFloat64:
+      os << "float64";
+      break;
+  }
+  return os;
+}
+
+ExtendedContextSlot::State ExtendedContextSlot::state() const {
+  return state_.load(std::memory_order_acquire);
+}
+
+void ExtendedContextSlot::set_state(ExtendedContextSlot::State state) {
+  return state_.store(state, std::memory_order_release);
+}
+
+Tagged<DependentCode> ExtendedContextSlot::dependent_code() const {
+  return dependent_code_.load();
+}
+
+void ExtendedContextSlot::set_dependent_code(Tagged<DependentCode> value,
+                                             WriteBarrierMode mode) {
+  dependent_code_.store(this, value, mode);
+}
+
+Tagged<Object> ExtendedContextSlot::tagged_value() const {
+  DCHECK(state() == kConst || state() == kSmi);
+  return tagged_value_.Acquire_Load();
+}
+
+double ExtendedContextSlot::float64_value() const {
+  DCHECK_EQ(state(), kFloat64);
+  return value_.value();
+}
+
+int32_t ExtendedContextSlot::int32_value() const {
+  DCHECK_EQ(state(), kInt32);
+  return *reinterpret_cast<const int32_t*>(&value_);
+}
+
+void ExtendedContextSlot::set_smi(Tagged<Smi> value) {
+  DCHECK_LE(state(), kSmi);
+  set_state(kSmi);
+  tagged_value_.store(this, value);
+}
+
+void ExtendedContextSlot::set_int32(int32_t value) {
+  DCHECK_LE(state(), kInt32);
+  set_state(kInt32);
+  *reinterpret_cast<int32_t*>(&value_) = value;
+}
+
+void ExtendedContextSlot::set_float64(double value) {
+  DCHECK_LE(state(), kFloat64);
+  set_state(kFloat64);
+  value_.set_value(value);
+}
+
 }  // namespace internal
 }  // namespace v8
 

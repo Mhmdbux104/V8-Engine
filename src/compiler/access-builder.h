@@ -39,6 +39,11 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   static FieldAccess ForHeapInt32Value();
   static FieldAccess ForHeapInt32UpperValue();
 
+  static FieldAccess ForExtendedContextSlotState();
+  static FieldAccess ForExtendedContextSlotTaggedValue();
+  static FieldAccess ForExtendedContextSlotInt32Value();
+  static FieldAccess ForExtendedContextSlotFloat64Value();
+
   // Provides access to HeapNumber::value() and Oddball::to_number_raw() fields.
   // This is the same as ForHeapNumberValue, except it documents (and static
   // asserts) that both inputs are valid.

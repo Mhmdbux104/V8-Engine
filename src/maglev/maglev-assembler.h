@@ -765,6 +765,16 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
 
   inline void SetMapAsRoot(Register object, RootIndex map);
 
+  inline void LoadExtendedSlotState(Register state, Register slot);
+  inline void LoadExtendedSlotTaggedValue(Register value, Register slot);
+  inline void LoadExtendedSlotInt32Value(Register value, Register slot);
+  inline void LoadExtendedSlotFloat64Value(DoubleRegister value, Register slot);
+
+  inline void StoreExtendedSlotSmiValue(Register slot, Register value);
+  inline void StoreExtendedSlotInt32Value(Register slot, Register value);
+  inline void StoreExtendedSlotFloat64Value(Register slot,
+                                            DoubleRegister value);
+
   inline void LoadHeapNumberValue(DoubleRegister result, Register heap_number);
   inline void StoreHeapNumberValue(DoubleRegister value, Register heap_number);
 
@@ -781,9 +791,6 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
                                   Label* eager_deopt_entry,
                                   size_t lazy_deopt_count,
                                   Label* lazy_deopt_entry);
-
-  void GenerateCheckConstTrackingLetCellFooter(Register context, Register data,
-                                               int index, Label* done);
 
   void TryMigrateInstance(Register object, RegisterSnapshot& register_snapshot,
                           Label* fail);

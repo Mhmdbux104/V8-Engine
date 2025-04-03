@@ -138,13 +138,13 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
       .StoreGlobal(name, sloppy_store_global_slot.ToInt());
 
   // Emit context operations.
-  Variable var1(&scope, name, VariableMode::kVar, VariableKind::NORMAL_VARIABLE,
+  Variable var1(&scope, name, VariableMode::kLet, VariableKind::NORMAL_VARIABLE,
                 InitializationFlag::kCreatedInitialized);
   var1.AllocateTo(VariableLocation::CONTEXT, 1);
-  Variable var2(&scope, name, VariableMode::kVar, VariableKind::NORMAL_VARIABLE,
+  Variable var2(&scope, name, VariableMode::kLet, VariableKind::NORMAL_VARIABLE,
                 InitializationFlag::kCreatedInitialized);
   var2.AllocateTo(VariableLocation::CONTEXT, 1);
-  Variable var3(&scope, name, VariableMode::kVar, VariableKind::NORMAL_VARIABLE,
+  Variable var3(&scope, name, VariableMode::kLet, VariableKind::NORMAL_VARIABLE,
                 InitializationFlag::kCreatedInitialized);
   var3.AllocateTo(VariableLocation::CONTEXT, 3);
 

@@ -738,6 +738,11 @@ DEFINE_BOOL(const_tracking_let, true,
 DEFINE_BOOL(script_context_mutable_heap_number, true,
             "Use mutable heap numbers in script contexts")
 
+DEFINE_BOOL(extended_slots, true,
+            "Use extended context slots in script contexts")
+DEFINE_WEAK_IMPLICATION(const_tracking_let, extended_slots)
+DEFINE_WEAK_IMPLICATION(script_context_mutable_heap_number, extended_slots)
+
 #if defined(V8_31BIT_SMIS_ON_64BIT_ARCH) || defined(V8_TARGET_ARCH_32_BIT)
 #define SUPPORT_SCRIPT_CONTEXT_MUTABLE_HEAP_INT32
 DEFINE_BOOL(script_context_mutable_heap_int32, true,
