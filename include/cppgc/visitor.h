@@ -108,6 +108,8 @@ class V8_EXPORT Visitor {
                   "T must be GarbageCollected or GarbageCollectedMixin type");
     static_assert(!internal::IsAllocatedOnCompactableSpace<T>::value,
                   "Weak references to compactable objects are not allowed");
+    static_assert(!internal::HasUsingAdditionalBytesMarker<T>::value ||
+                  IsGarbageCollectedTypeV<T>);
 
     const T* value = weak_member.GetRawAtomic();
 
@@ -137,9 +139,11 @@ class V8_EXPORT Visitor {
 
   template <typename T>
   void TraceMultiple(const subtle::UncompressedMember<T>* start, size_t len) {
-    static_assert(sizeof(T), "Pointee type must be fully defined.");
     static_assert(internal::IsGarbageCollectedOrMixinType<T>::value,
                   "T must be GarbageCollected or GarbageCollectedMixin type");
+    static_assert(sizeof(T), "Pointee type must be fully defined.");
+    static_assert(!internal::HasUsingAdditionalBytesMarker<T>::value ||
+                  IsGarbageCollectedTypeV<T>);
     VisitMultipleUncompressedMember(start, len,
                                     &TraceTrait<T>::GetTraceDescriptor);
   }
@@ -151,6 +155,8 @@ class V8_EXPORT Visitor {
     static_assert(sizeof(T), "Pointee type must be fully defined.");
     static_assert(internal::IsGarbageCollectedOrMixinType<T>::value,
                   "T must be GarbageCollected or GarbageCollectedMixin type");
+    static_assert(!internal::HasUsingAdditionalBytesMarker<T>::value ||
+                  IsGarbageCollectedTypeV<T>);
 #if defined(CPPGC_POINTER_COMPRESSION)
     static_assert(std::is_same_v<Member<T>, subtle::CompressedMember<T>>,
                   "Member and CompressedMember must be the same.");
@@ -267,6 +273,8 @@ class V8_EXPORT Visitor {
                       const ValueType* value) {
     static_assert(!IsGarbageCollectedOrMixinTypeV<ValueType>,
                   "garbage-collected types must use WeakMember and Member");
+    static_assert(!internal::HasUsingAdditionalBytesMarker<ValueType>::value ||
+                  IsGarbageCollectedTypeV<ValueType>);
     const KeyType* key = weak_member_key.GetRawAtomic();
     if (!key) return;
 
@@ -435,6 +443,8 @@ class V8_EXPORT Visitor {
     static_assert(sizeof(T), "Pointee type must be fully defined.");
     static_assert(internal::IsGarbageCollectedOrMixinType<T>::value,
                   "T must be GarbageCollected or GarbageCollectedMixin type");
+    static_assert(!internal::HasUsingAdditionalBytesMarker<T>::value ||
+                  IsGarbageCollectedTypeV<T>);
     if (!t) {
       return;
     }
@@ -510,6 +520,9 @@ class V8_EXPORT RootVisitor {
     static_assert(internal::IsGarbageCollectedOrMixinType<PointeeType>::value,
                   "Persistent's pointee type must be GarbageCollected or "
                   "GarbageCollectedMixin");
+    static_assert(
+        !internal::HasUsingAdditionalBytesMarker<PointeeType>::value ||
+        IsGarbageCollectedTypeV<PointeeType>);
     return p.GetFromGC();
   }
 
