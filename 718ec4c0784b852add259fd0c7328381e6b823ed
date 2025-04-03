@@ -270,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd024eb_d35d1d9f",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-03T09:23:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8b219a36_ab10a960",
+      "range": {
+        "startLine": 524,
+        "startChar": 27,
+        "endLine": 524,
+        "endChar": 55
+      },
+      "revId": "718ec4c0784b852add259fd0c7328381e6b823ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b86d0292_2a7dbcf0",
