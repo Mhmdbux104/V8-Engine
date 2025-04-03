@@ -33,6 +33,24 @@
       "message": "Are they replaced with a custom implementation on x64 or what is this `#ifndef` for?",
       "revId": "16c96aaa9b5b60dcef5380f8e347933a061ac74d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "135cfbc0_cc2e41a0",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-04-03T10:42:25Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the purpose of this CL to inline those into the x64 selector. Since this is a huge (mostly manual) change, I did do only a single selector at once.",
+      "parentUuid": "7c07a126_f07d84dc",
+      "revId": "16c96aaa9b5b60dcef5380f8e347933a061ac74d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
