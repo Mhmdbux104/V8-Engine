@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64661faa_ea9f8b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "LFRTMBIALCCLSIWBTI100%C (Looks Fairly Reasonable To Me But It\u0027s A Large Complex CL So I Wouldn\u0027t Bet That It\u0027s 100% Correct 😄)\n\nAs discussed offline, I\u0027ll be out for a month starting now, and I don\u0027t want to block landing this (in particular since the sooner it lands, the sooner fuzzers can help us find bugs). Given that most of the new code is behind a build flag, I think that it\u0027s reasonable to land; and if needed I\u0027ll post-review things when I\u0027m back :)",
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9497d23_401dc3b3",
@@ -164,6 +181,161 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e84add0b_6db69d54",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 3604,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "As far as I can see, the only difference with this and the `#else` is the `ChangeFloat64HoleToTagged` over there that is a `ChangeFloat64OrUndefinedOrHoleToTagged` here. Could you make only this part behind `V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE`?",
+      "range": {
+        "startLine": 3583,
+        "startChar": 0,
+        "endLine": 3604,
+        "endChar": 49
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0652ffbc_41935568",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this depend on SilenceNanMode? For SilenceNanMode::kSilenceUndefined, I would have expected the type to be Number rather than NumberOrUndefined.",
+      "range": {
+        "startLine": 609,
+        "startChar": 6,
+        "endLine": 609,
+        "endChar": 39
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc4be19_9a233005",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "Not your CL, but why is there an undefined here? As far as I can see, CheckFloat64Hole just deopts for holes, and otherwise returns its float64 input, so shouldn\u0027t the type here be just Number?",
+      "range": {
+        "startLine": 1361,
+        "startChar": 29,
+        "endLine": 1361,
+        "endChar": 46
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cf1008_a61dce8e",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "outdated (this is what TruncateTaggedToFloat64PreserveUndefined does if I\u0027m not mistaken)",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 895,
+        "endChar": 67
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd56a815_27d7ee65",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "Sounds like this should happen earlier, like in SimplifiedOperatorReducer.\n(if you don\u0027t want to move it now, maybe just add a TODO?)",
+      "range": {
+        "startLine": 701,
+        "startChar": 6,
+        "endLine": 707,
+        "endChar": 7
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1946ee2a_93f777ff",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "Can this be simplified by using an Opmask in the TryCast maybe? (not sure if it\u0027s easy to find a good name for this opmask, so feel free to ignore this suggestion)",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 716,
+        "endChar": 78
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55752212_2a59958c",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "You should probably also DCHECK that the input has a single use",
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e8af2bb_11109ebe",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 32
@@ -180,6 +352,52 @@
         "startChar": 0,
         "endLine": 723,
         "endChar": 63
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb50b2e5_50147c2a",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "We usually only do this after checking that the value is NaN, but maybe don\u0027t both now since it\u0027s behind a `#if 0` anyways",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 56
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3533b3_da2c6165",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "Rename to NotHoleOrUndefined maybe?",
+      "range": {
+        "startLine": 198,
+        "startChar": 35,
+        "endLine": 198,
+        "endChar": 49
       },
       "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -233,6 +451,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20155983_7355a5fe",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "I don\u0027t think that the ISEL optimized `GOTO_IF(a or b)`, which means that `GOTO_IF(a); GOTO_IF(b)` would be better. And this would probably allow to simplify the code a bit to something like\n```\nif (input_interp \u003d\u003d DoubleOrHole || input_interp \u003d\u003d DoubleOrUndefinedOrHole) {\n  GOTO_IF(high_word32 is kHoleNanUpper32, \u003csomewhere\u003e);\n}\nif (input_interp \u003d\u003d DoubleOrUndefined || input_interp \u003d\u003d DoubleOrUndefinedOrHole) {\n  GOTO_IF(high_word32 is kUndefinedNanUpper32, \u003csomewhere\u003e);\n}\n```",
+      "range": {
+        "startLine": 990,
+        "startChar": 19,
+        "endLine": 990,
+        "endChar": 34
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fa2442c_2d34436c",
         "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
         "patchSetId": 32
@@ -249,6 +490,69 @@
         "startChar": 10,
         "endLine": 1231,
         "endChar": 44
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e2a432_fa9b238f",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 4398,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "Maybe:\n\n```\nScopedVar\u003cFloat64, AssemblerT\u003e result(this, input);\nIF (__ Float64IsHole(input)) {\n  result \u003d __ Float64Constant(UndefinedNan());\n}\n```",
+      "range": {
+        "startLine": 4394,
+        "startChar": 0,
+        "endLine": 4398,
+        "endChar": 23
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05184fef_60a5e637",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "Maybe DCHECK that the kind isn\u0027t Word32/Word64/Float32/Float64?\n(could also be done in a follow up so that if this DCHECK fails, it\u0027s easier to pinpoint why it\u0027s failing (\u003d probably not because of the undefined double stuff))",
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc814199_98d42ead",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-04-03T15:10:38Z",
+      "side": 1,
+      "message": "\"Hole NaNs and undefined NaNs\"",
+      "range": {
+        "startLine": 669,
+        "startChar": 11,
+        "endLine": 669,
+        "endChar": 21
       },
       "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
