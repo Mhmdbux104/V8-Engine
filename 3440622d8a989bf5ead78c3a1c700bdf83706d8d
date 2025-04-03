@@ -16,6 +16,69 @@
       "message": "I believe I\u0027ve addressed your comments. PTALA. It would anyways be good and also I\u0027ve lost the +1.",
       "revId": "3440622d8a989bf5ead78c3a1c700bdf83706d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a23216_144f9565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-03T10:47:31Z",
+      "side": 1,
+      "message": "General +1, a few code consistency nits",
+      "revId": "3440622d8a989bf5ead78c3a1c700bdf83706d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3744c9ce_cd16676e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-03T10:47:31Z",
+      "side": 1,
+      "message": "`USE`\n\nThough you could make RunPrintAndVerify also return a `bool` and add a macro for maybe aborting after RunPrintAndVerify. Maybe even make RUN_MAYBE_ABORT call RunPrintAndVerify directly.",
+      "range": {
+        "startLine": 1921,
+        "startChar": 5,
+        "endLine": 1921,
+        "endChar": 9
+      },
+      "revId": "3440622d8a989bf5ead78c3a1c700bdf83706d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "230e1374_15e958dd",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2746,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-03T10:47:31Z",
+      "side": 1,
+      "message": "why spell out the `if` here but use a macro elsewhere?",
+      "range": {
+        "startLine": 2746,
+        "startChar": 8,
+        "endLine": 2746,
+        "endChar": 14
+      },
+      "revId": "3440622d8a989bf5ead78c3a1c700bdf83706d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
