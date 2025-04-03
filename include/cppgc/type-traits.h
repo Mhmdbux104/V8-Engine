@@ -55,6 +55,10 @@ struct IsTraceable<
                 "Trace methods should be marked as const.");
 };
 
+template <typename T, typename U>
+struct IsTraceable<std::pair<T, U>>
+    : std::bool_constant<IsTraceable<T>::value || IsTraceable<U>::value> {};
+
 template <typename T>
 constexpr bool IsTraceableV = IsTraceable<T>::value;
 
@@ -80,6 +84,19 @@ template <typename T>
 struct HasGarbageCollectedTypeMarker<
     T,
     std::void_t<typename std::remove_const_t<T>::IsGarbageCollectedTypeMarker>>
+    : std::true_type {
+  static_assert(sizeof(T), "T must be fully defined");
+};
+
+template <typename T, typename = void>
+struct HasUsingAdditionalBytesMarker : std::false_type {
+  static_assert(sizeof(T), "T must be fully defined");
+};
+
+template <typename T>
+struct HasUsingAdditionalBytesMarker<
+    T,
+    std::void_t<typename std::remove_const_t<T>::IsUsingAdditionalBytesMarker>>
     : std::true_type {
   static_assert(sizeof(T), "T must be fully defined");
 };

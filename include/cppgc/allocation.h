@@ -216,6 +216,9 @@ class MakeGarbageCollectedTraitBase
  * \endcode
  */
 struct AdditionalBytes {
+  // TODO (v8:14604): Make ctor private and befriend
+  // DynamicallySizedGarbageCollectedMixin once all users of AdditionalBytes
+  // have been migrated.
   constexpr explicit AdditionalBytes(size_t bytes) : value(bytes) {}
   const size_t value;
 };
@@ -294,6 +297,9 @@ template <typename T, typename... Args>
 V8_INLINE T* MakeGarbageCollected(AllocationHandle& handle,
                                   AdditionalBytes additional_bytes,
                                   Args&&... args) {
+  // TODO(v8:14604): Enable static_assert once all users of AdditionalBytes have
+  // been migrated.
+  // static_assert(internal::HasUsingAdditionalBytesMarker<T>::value);
   T* object = MakeGarbageCollectedTrait<T>::Call(handle, additional_bytes,
                                                  std::forward<Args>(args)...);
   PostConstructionCallbackTrait<T>::Call(object);
