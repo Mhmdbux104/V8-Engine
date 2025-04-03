@@ -4908,6 +4908,13 @@ size_t Heap::OldGenerationToSemiSpaceRatioLowMemory() {
 void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
                          v8::CppHeap* cpp_heap) {
   CHECK(!configured_);
+
+  if (!cpp_heap) {
+    cpp_heap =
+        CppHeap::Create(i::V8::GetCurrentPlatform(), CppHeapCreateParams{{}})
+            .release();
+  }
+
   // Initialize max_semi_space_size_.
   {
     max_semi_space_size_ = DefaultMaxSemiSpaceSize();
