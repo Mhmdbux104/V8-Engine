@@ -1690,6 +1690,13 @@ void InstructionSelectorT::VisitFloat64Tanh(OpIndex node) {
   VisitFloat64Ieee754Unop(node, kIeee754Float64Tanh);
 }
 
+void InstructionSelectorT::MarkAsTableSwitchTarget(
+    const turboshaft::Block* block) {
+  sequence()
+      ->InstructionBlockAt(this->rpo_number(block))
+      ->set_table_switch_target(true);
+}
+
 void InstructionSelectorT::EmitTableSwitch(
     const SwitchInfo& sw, InstructionOperand const& index_operand) {
   OperandGenerator g(this);
@@ -1698,6 +1705,7 @@ void InstructionSelectorT::EmitTableSwitch(
   auto* inputs =
       zone()->template AllocateArray<InstructionOperand>(input_count);
   inputs[0] = index_operand;
+  MarkAsTableSwitchTarget(sw.default_branch());
   InstructionOperand default_operand = g.Label(sw.default_branch());
   std::fill(&inputs[1], &inputs[input_count], default_operand);
   for (const CaseInfo& c : sw.CasesUnsorted()) {
@@ -1705,6 +1713,7 @@ void InstructionSelectorT::EmitTableSwitch(
     DCHECK_LE(0u, value);
     DCHECK_LT(value + 2, input_count);
     inputs[value + 2] = g.Label(c.branch);
+    MarkAsTableSwitchTarget(c.branch);
   }
   Emit(kArchTableSwitch, 0, nullptr, input_count, inputs, 0, nullptr);
 }
