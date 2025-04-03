@@ -9,4 +9,6 @@ include_rules = [
   "+cppgc/internal/write-barrier.h",
   "+cppgc/visitor.h",
   "+perfetto",
+  # Used by v8-traced-handle.h to specialize IsTraceable
+  "+cppgc/type-traits.h",
 ]
