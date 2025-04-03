@@ -482,6 +482,9 @@ class TestCase(object):
   def get_shell(self):
     raise NotImplementedError()
 
+  def get_command_prefix(self, shell_dir):
+    return []
+
   def path_and_suffix(self, suffix):
     return self.path.with_name(self.path.name + suffix)
 
@@ -495,7 +498,8 @@ class TestCase(object):
 
   def _create_cmd(self, ctx, params, env, timeout):
     return ctx.command(
-        cmd_prefix=self.test_config.command_prefix,
+        cmd_prefix=self.get_command_prefix(self.test_config.shell_dir) or
+        self.test_config.command_prefix,
         shell=ctx.platform_shell(self.get_shell(), params,
                                  self.test_config.shell_dir),
         args=params,
