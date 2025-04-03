@@ -4114,6 +4114,12 @@ std::atomic<size_t> Isolate::non_disposed_isolates_;
 // static
 Isolate* Isolate::New() { return New(IsolateGroup::AcquireDefault()); }
 
+namespace {
+bool HasFlagThatRequiresSharedHeap() {
+  return v8_flags.harmony_struct || v8_flags.experimental_wasm_shared;
+}
+}  // namespace
+
 // static
 Isolate* Isolate::New(IsolateGroup* group) { return Allocate(group); }
 
@@ -4456,7 +4462,7 @@ void Isolate::Deinit() {
   recorder_context_id_map_.clear();
 
   FutexEmulation::IsolateDeinit(this);
-  if (v8_flags.harmony_struct) {
+  if (HasFlagThatRequiresSharedHeap()) {
     JSSynchronizationPrimitive::IsolateDeinit(this);
   } else {
     DCHECK(async_waiter_queue_nodes_.empty());
@@ -5878,7 +5884,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     SLOW_DCHECK(SharedFunctionInfo::UniqueIdsAreUnique(this));
   }
 
-  if (v8_flags.harmony_struct) {
+  if (HasFlagThatRequiresSharedHeap()) {
     // Initialize or get the struct type registry shared by all isolates.
     if (is_shared_space_isolate()) {
       shared_struct_type_registry_ =
