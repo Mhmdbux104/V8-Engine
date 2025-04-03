@@ -446,7 +446,8 @@ uint32_t ComputeRawHashField(IsolateT* isolate, Tagged<String> string) {
 StringTableInsertionKey::StringTableInsertionKey(
     Isolate* isolate, DirectHandle<String> string,
     DeserializingUserCodeOption deserializing_user_code)
-    : StringTableKey(ComputeRawHashField(isolate, *string), string->length()),
+    : StringTableKey(ComputeRawHashField(isolate, *string),
+                     string->UncheckedLength()),
       string_(string) {
 #ifdef DEBUG
   deserializing_user_code_ = deserializing_user_code;
@@ -457,7 +458,8 @@ StringTableInsertionKey::StringTableInsertionKey(
 StringTableInsertionKey::StringTableInsertionKey(
     LocalIsolate* isolate, DirectHandle<String> string,
     DeserializingUserCodeOption deserializing_user_code)
-    : StringTableKey(ComputeRawHashField(isolate, *string), string->length()),
+    : StringTableKey(ComputeRawHashField(isolate, *string),
+                     string->UncheckedLength()),
       string_(string) {
 #ifdef DEBUG
   deserializing_user_code_ = deserializing_user_code;

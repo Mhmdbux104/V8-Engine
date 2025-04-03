@@ -153,7 +153,7 @@ class JsonStringifier {
 
   void AppendStringByCopy(Tagged<String> string, size_t length,
                           const DisallowGarbageCollection& no_gc) {
-    DCHECK_EQ(length, string->length());
+    DCHECK_EQ(static_cast<uint32_t>(length), string->length());
     DCHECK(encoding_ == String::TWO_BYTE_ENCODING ||
            (string->IsFlat() &&
             String::IsOneByteRepresentationUnderneath(string)));
@@ -193,7 +193,7 @@ class JsonStringifier {
           (string->IsFlat() &&
            String::IsOneByteRepresentationUnderneath(string));
       if (representation_ok) {
-        size_t length = string->length();
+        size_t length = string->length().Bounded(0, String::kMaxLength + 1);
         while (!CurrentPartCanFit(length + 1)) {
           Extend();
           if (V8_UNLIKELY(overflowed_)) return;
@@ -678,8 +678,9 @@ bool JsonStringifier::InitializeGap(Handle<Object> gap) {
 
   if (IsString(*gap)) {
     auto gap_string = Cast<String>(gap);
-    if (gap_string->length() > 0) {
-      uint32_t gap_length = std::min(gap_string->length(), 10u);
+    uint32_t gap_string_length = gap_string->UncheckedLength();
+    if (gap_string_length > 0) {
+      uint32_t gap_length = std::min(gap_string_length, 10u);
       gap_ = NewArray<base::uc16>(gap_length + 1);
       String::WriteToFlat(*gap_string, gap_, 0, gap_length);
       for (uint32_t i = 0; i < gap_length; i++) {
@@ -845,7 +846,7 @@ class CircularStructureMessageBuilder {
 
     CHECK(IsString(*key));
     DirectHandle<String> key_as_string = Cast<String>(key);
-    if (key_as_string->length() == 0) {
+    if (key_as_string->UncheckedLength() == 0) {
       builder_.AppendCStringLiteral("<anonymous>");
     } else {
       builder_.AppendCStringLiteral("property '");
@@ -1633,7 +1634,7 @@ bool JsonStringifier::TrySerializeSimplePropertyKey(
   if (!key_cache_.Contains(key)) {
     return false;
   }
-  size_t length = key->length();
+  size_t length = key->UncheckedLength();
   size_t copy_length = length;
   if constexpr (sizeof(DestChar) == 1) {
     // CopyChars has fast paths for small integer lengths, and is generally a
@@ -2435,7 +2436,9 @@ namespace {
 
 // The worst case length of an escaped character is 6. Shifting the string
 // length left by 3 is a more pessimistic estimate, but faster to calculate.
-size_t MaxEscapedStringLength(uint32_t length) { return length << 3; }
+Untrusted<uint32_t> MaxEscapedStringLength(Untrusted<uint32_t> length) {
+  return length << 3;
+}
 
 }  // namespace
 
@@ -2462,23 +2465,23 @@ FastJsonStringifier<Char>::SerializeObjectKey(
     } else {
       chars = string->GetChars();
     }
-    const uint32_t length = string->length();
-    size_t max_length;
-    if constexpr (no_escaping) {
-      max_length = length;
-    } else {
-      max_length = MaxEscapedStringLength(length);
-    }
+    const Untrusted<uint32_t> length = string->length();
+    Untrusted<uint32_t> max_length =
+        no_escaping ? length : MaxEscapedStringLength(length);
     max_length += 4 /* optional comma + 2x double quote + colon */;
-    EnsureCapacity(max_length);
+    EnsureCapacity(max_length.TrustNow());
+    // We can now trust the length since we ensured the capacity with max length
+    // and we know max_length is larger than length, since we performed the
+    // calculations using checked arithmetic.
+    uint32_t trusted_length = length.TrustNow();
     SeparatorUnchecked(comma);
     AppendCharacterUnchecked('"');
     FastJsonStringifierObjectKeyResult result;
     if constexpr (no_escaping) {
-      AppendStringNoEscapes(chars, length, no_gc);
+      AppendStringNoEscapes(chars, trusted_length, no_gc);
       result = FastJsonStringifierObjectKeyResult::kSuccess;
     } else {
-      bool needs_escaping = AppendString(chars, length, no_gc);
+      bool needs_escaping = AppendString(chars, trusted_length, no_gc);
       result = needs_escaping
                    ? FastJsonStringifierObjectKeyResult::kNeedsEscaping
                    : FastJsonStringifierObjectKeyResult::kSuccess;
@@ -2504,10 +2507,11 @@ FastJsonStringifierResult FastJsonStringifier<Char>::SerializeString(
     } else {
       chars = string->GetChars();
     }
-    const uint32_t length = string->length();
-    EnsureCapacity(MaxEscapedStringLength(length) + 2 /* 2x double quote */);
+    const Untrusted<uint32_t> length = string->length();
+    Untrusted<uint32_t> length_with_quotes = MaxEscapedStringLength(length) + 2;
+    EnsureCapacity(length_with_quotes.TrustNow());
     AppendCharacterUnchecked('"');
-    AppendString(chars, length, no_gc);
+    AppendString(chars, length.TrustNow(), no_gc);
     AppendCharacterUnchecked('"');
     return SUCCESS;
   }

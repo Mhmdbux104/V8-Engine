@@ -1119,7 +1119,8 @@ int IrregexpInterpreter::Match(Isolate* isolate,
       // TODO(jgruber): Use AdvanceStringIndex based on flat contents instead.
       next_start_position = static_cast<int>(RegExpUtils::AdvanceStringIndex(
           subject_string, next_start_position, is_any_unicode));
-      if (next_start_position > static_cast<int>(subject_string->length())) {
+      if (next_start_position >
+          static_cast<int>(subject_string->UncheckedLength())) {
         break;
       }
     }

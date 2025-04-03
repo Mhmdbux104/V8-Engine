@@ -351,11 +351,11 @@ class JsonParser final {
   bool IsSpecialString();
   MessageTemplate GetErrorMessageWithEllipses(DirectHandle<Object>& arg,
                                               DirectHandle<Object>& arg2,
-                                              int pos);
+                                              uint32_t pos);
   MessageTemplate LookUpErrorMessageForJsonToken(JsonToken token,
                                                  DirectHandle<Object>& arg,
                                                  DirectHandle<Object>& arg2,
-                                                 int pos);
+                                                 uint32_t pos);
 
   // Calculate line and column based on the current cursor position.
   // Both values start at 1.
