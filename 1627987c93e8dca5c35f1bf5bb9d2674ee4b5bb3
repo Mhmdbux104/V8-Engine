@@ -103,6 +103,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "457cd100_4f69174b",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-03T12:07:34Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "5c64dd4c_ef5f3bce",
+      "revId": "1627987c93e8dca5c35f1bf5bb9d2674ee4b5bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb5f6ef1_7dfc239c",
@@ -126,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b27409_d10c91bd",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-03T12:07:34Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bb5f6ef1_7dfc239c",
+      "range": {
+        "startLine": 208,
+        "startChar": 14,
+        "endLine": 208,
+        "endChar": 36
+      },
+      "revId": "1627987c93e8dca5c35f1bf5bb9d2674ee4b5bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1beea2bc_d902872e",
@@ -139,6 +181,30 @@
       "writtenOn": "2025-04-03T10:34:24Z",
       "side": 1,
       "message": "nit: `wasm::StackMemory` like in line 1031",
+      "range": {
+        "startLine": 1042,
+        "startChar": 2,
+        "endLine": 1042,
+        "endChar": 6
+      },
+      "revId": "1627987c93e8dca5c35f1bf5bb9d2674ee4b5bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cbb9fba_44b26ea5",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-03T12:07:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1beea2bc_d902872e",
       "range": {
         "startLine": 1042,
         "startChar": 2,
