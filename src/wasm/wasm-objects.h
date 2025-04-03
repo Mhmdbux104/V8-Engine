@@ -1512,6 +1512,16 @@ class WasmArray : public TorqueGeneratedWasmArray<WasmArray, WasmObject> {
   TQ_OBJECT_CONSTRUCTORS(WasmArray)
 };
 
+class WasmDescriptorOptions
+    : public TorqueGeneratedWasmDescriptorOptions<WasmDescriptorOptions,
+                                                  JSObject> {
+ public:
+  static DirectHandle<WasmDescriptorOptions> New(
+      Isolate* isolate, DirectHandle<Object> prototype);
+  DECL_PRINTER(WasmDescriptorOptions)
+  TQ_OBJECT_CONSTRUCTORS(WasmDescriptorOptions)
+};
+
 // A wasm delimited continuation.
 class WasmContinuationObject
     : public TorqueGeneratedWasmContinuationObject<WasmContinuationObject,
