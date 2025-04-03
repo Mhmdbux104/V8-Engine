@@ -16,6 +16,29 @@
       "message": "Please file a bug with a proof-of-concept for the XSS vulnerabilities you point out and link it with a \"Fixed: bugnumber\" tag.",
       "revId": "26e8603c4d3c12f7b4ad5c9769322a13577c4033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70b61bf6_e3e7a4b6",
+        "filename": "tools/turbolizer/src/views/range-view.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-04-03T08:11:09Z",
+      "side": 1,
+      "message": "did you test this? Just above, we\u0027re assigning html to the string which wouldn\u0027t work anymore?",
+      "range": {
+        "startLine": 698,
+        "startChar": 12,
+        "endLine": 698,
+        "endChar": 21
+      },
+      "revId": "26e8603c4d3c12f7b4ad5c9769322a13577c4033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
