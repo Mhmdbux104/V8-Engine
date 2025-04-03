@@ -50,6 +50,63 @@
       "message": "`src/deoptimizer` LGTM",
       "revId": "1627987c93e8dca5c35f1bf5bb9d2674ee4b5bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e668ab4_ebc7e4b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-04-03T09:09:12Z",
+      "side": 1,
+      "message": "LGTM with two suggestions in comments.",
+      "revId": "1627987c93e8dca5c35f1bf5bb9d2674ee4b5bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c64dd4c_ef5f3bce",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-04-03T09:09:12Z",
+      "side": 1,
+      "message": "If it\u0027s just `wasm::StackMemory*` that we need, could we forward-declare it instead of including?",
+      "revId": "1627987c93e8dca5c35f1bf5bb9d2674ee4b5bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb5f6ef1_7dfc239c",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-04-03T09:09:12Z",
+      "side": 1,
+      "message": "Possibly `kStackLimitOffset`? Does the repetition mean something?",
+      "range": {
+        "startLine": 208,
+        "startChar": 14,
+        "endLine": 208,
+        "endChar": 36
+      },
+      "revId": "1627987c93e8dca5c35f1bf5bb9d2674ee4b5bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
