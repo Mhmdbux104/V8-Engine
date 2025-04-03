@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11354128_67fb222d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-03T22:57:29Z",
+      "side": 1,
+      "message": "This is the decoder for the Switch instruction. Gnarly.\nSee https://github.com/WebAssembly/stack-switching/blob/main/proposals/stack-switching/Explainer.md#instructions for the specification.",
+      "revId": "b99930804ed867300456cb188a5730f1580c354b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
