@@ -71,7 +71,7 @@ void LargeObjectSpace::TearDown() {
                     reinterpret_cast<void*>(page->ChunkAddress())));
     memory_chunk_list_.Remove(page);
     heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
-                                     page);
+                                     page, identity());
   }
 }
 
@@ -418,7 +418,7 @@ void NewLargeObjectSpace::FreeDeadObjects(
     if (is_dead(object)) {
       RemovePage(page);
       heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
-                                       page);
+                                       page, identity());
     } else {
       surviving_object_size += static_cast<size_t>(object->Size(cage_base));
     }
