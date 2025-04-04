@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "7c9e41027abc361a3a9a72d658686194d033018b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb67e8e2_a6ccd3b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-04T10:47:23Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "7c9e41027abc361a3a9a72d658686194d033018b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee61dad_9d2e7052",
+        "filename": "test/fuzzer/wasm/code.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-04T10:47:23Z",
+      "side": 1,
+      "message": "nit: I\u0027d slightly prefer the `USE` macro as our established pattern for this kind of situation, i.e.:\n\n```\nint valid \u003d ...;\nUSE(valid);\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "7c9e41027abc361a3a9a72d658686194d033018b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3888c2_a66b3ccf",
+        "filename": "test/fuzzer/wasm/module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-04T10:47:23Z",
+      "side": 1,
+      "message": "Same.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "7c9e41027abc361a3a9a72d658686194d033018b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
