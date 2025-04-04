@@ -16,6 +16,46 @@
       "message": "ptal.\n\nI ran a couple of pinpoint jobs and -0.1% and +0.3% on JS2 overall score, so this appears to be a small improvement for the conservative scavenger.",
       "revId": "608c407b6009bc865e256a4ad5bdc37dd5a55da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54e223c4_94e83f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-04T07:56:38Z",
+      "side": 1,
+      "message": "Given that we probably will only selectively enable CSS we should stop putting complexity into this until we know what is actually necessary.",
+      "revId": "608c407b6009bc865e256a4ad5bdc37dd5a55da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "852a371e_8004f601",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-04T07:56:38Z",
+      "side": 1,
+      "message": "This is a type of load that we should generally avoid in the fast path. I think it\u0027s probably okay because you already computed `SizeFromMap()` before and so the id is in cache.\n\nHowever, since the thing string map should be in RO space you can use static roots to speed this up even further.",
+      "range": {
+        "startLine": 1417,
+        "startChar": 36,
+        "endLine": 1417,
+        "endChar": 46
+      },
+      "revId": "608c407b6009bc865e256a4ad5bdc37dd5a55da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
