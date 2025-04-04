@@ -6,7 +6,7 @@
 #define V8_HEAP_BASE_STACK_H_
 
 #include <map>
-#include <vector>
+#include <span>
 
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
@@ -50,14 +50,14 @@ class V8_EXPORT_PRIVATE Stack final {
   // considers the ASAN stack and SafeStack.
   static bool IsOnStack(const void* slot);
 
-  void IteratePointers(StackVisitor* visitor) const {
-    IteratePointersUntilMarker(visitor);
-    IterateBackgroundStacks(visitor);
-  }
+  using ExcludedStackRanges =
+      std::span<const std::pair<const void*, const void*>>;
 
   // Word-aligned iteration of the stack, starting at the `stack_marker_`
   // and going to the stack start. Slot values are passed on to `visitor`.
-  void IteratePointersUntilMarker(StackVisitor* visitor) const;
+  void IteratePointersUntilMarker(
+      StackVisitor* visitor,
+      ExcludedStackRanges excluded_stack_ranges = {}) const;
 
   // Iterate just the background stacks, if any.
   void IterateBackgroundStacks(StackVisitor* visitor) const;
@@ -94,10 +94,11 @@ class V8_EXPORT_PRIVATE Stack final {
 
   using IterateStackCallback = void (*)(Stack*, void*, const void*);
 
-  // This method combines SetMarkerAndCallback with IteratePointers.
-  // Callee-saved registers are pushed to the stack and then a word-aligned
-  // iteration of the stack is performed. Slot values are passed on to
-  // `visitor`. To be used for testing.
+  // This method combines SetMarkerAndCallback with IteratePointersUntilMarker
+  // and IterateBackgroundStacks. Callee-saved registers are pushed to the stack
+  // and then a word-aligned iteration of the stack is performed, as well as
+  // background stacks. Slot values are passed on to `visitor`. To be used for
+  // testing.
   void IteratePointersForTesting(StackVisitor* visitor);
 
   bool IsMarkerSet() const { return current_segment_.top != nullptr; }

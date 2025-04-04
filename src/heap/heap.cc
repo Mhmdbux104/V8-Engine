@@ -4848,12 +4848,41 @@ void Heap::IterateConservativeStackRoots(RootVisitor* root_visitor,
 #endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 }
 
+std::vector<std::pair<const void*, const void*>>
+Heap::CalculateExcludedStackRanges() {
+  std::vector<std::pair<const void*, const void*>> result;
+  const void* last = nullptr;
+  for (StackFrameIterator it(isolate()); !it.done(); it.Advance()) {
+    const void* end = reinterpret_cast<const void*>(it.frame()->caller_sp());
+    if (it.frame()->is_optimized_js()) {
+      const void* start = it.frame()->InFastCCall()
+                              ? last
+                              : reinterpret_cast<const void*>(it.frame()->sp());
+      DCHECK_EQ(start, last);
+      // If we don't know the stack frame's start (because we're in a fast C
+      // call) then we play it safe and we don't exclude this range.
+      if (start == nullptr) continue;
+      DCHECK_IMPLIES(end != nullptr, start < end);
+      DCHECK_IMPLIES(!result.empty(), result.back().second != nullptr);
+      if (!result.empty() && result.back().second == start) {
+        result.back().second = end;
+      } else {
+        DCHECK_IMPLIES(!result.empty(), result.back().second < start);
+        result.emplace_back(start, end);
+      }
+    }
+    last = end;
+  }
+  return result;
+}
+
 void Heap::IterateConservativeStackRoots(
     ::heap::base::StackVisitor* stack_visitor) {
   DCHECK(IsGCWithStack());
 
   if (IsGCWithMainThreadStack()) {
-    stack().IteratePointersUntilMarker(stack_visitor);
+    stack().IteratePointersUntilMarker(stack_visitor,
+                                       CalculateExcludedStackRanges());
   }
   stack().IterateBackgroundStacks(stack_visitor);
 }

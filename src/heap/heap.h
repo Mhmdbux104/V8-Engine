@@ -1007,6 +1007,9 @@ class Heap final {
 
   void IterateRootsForPrecisePinning(RootVisitor* visitor);
 
+  std::vector<std::pair<const void*, const void*>>
+  CalculateExcludedStackRanges();
+
   // ===========================================================================
   // Remembered set API. =======================================================
   // ===========================================================================

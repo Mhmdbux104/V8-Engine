@@ -1056,7 +1056,9 @@ void CppGraphBuilderImpl::Run() {
     GraphBuildingRootVisitor root_object_visitor(*this, parent_scope);
     GraphBuildingStackVisitor stack_visitor(*this, cpp_heap_,
                                             root_object_visitor);
-    cpp_heap_.stack()->IteratePointersUntilMarker(&stack_visitor);
+    cpp_heap_.stack()->IteratePointersUntilMarker(
+        &stack_visitor,
+        cpp_heap_.isolate()->heap()->CalculateExcludedStackRanges());
   }
 }
 
