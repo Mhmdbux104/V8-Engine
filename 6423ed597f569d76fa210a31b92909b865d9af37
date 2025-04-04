@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcd5986_6e313ce1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "Naming suggestion: `ContextCell` might be a better name for this thing because\n1) various `XxxSlot` in the code base usually represent an address of some value in V8 heap,\n2) `XxxCell` naming will be aligned with existing `PropertyCell` - a wrapper around global object\u0027s property value + some metadata + dependent code.",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "98074cf4_2a2947fa",
@@ -14,6 +37,309 @@
       "writtenOn": "2025-04-03T11:42:44Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fe8f71_ffa50f5e",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "Here and below: maybe `BoolT` would be more suitable?",
+      "range": {
+        "startLine": 1296,
+        "startChar": 41,
+        "endLine": 1296,
+        "endChar": 48
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150c6896_9d7b5183",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "Assuming that the `state` field will be a \"synchronization point\" (stored last, read first) this could be just a relaxed load.",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a75ac66_3950c1ca",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "Here and below: we should read from `\u0026value_ + kIeeeDoubleMantissaWordOffset`.",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e686d6_ebbd7e72",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "`JSAny`?",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb71c954_f146fdf7",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "Nit: why not just `DependentCode`?",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8fe6ec_3a8ae277",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "Nit: given the number of value fields in this object it might be nicer to call this one `double_value` or something.",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066deda5_1cd2e7ab",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "newValue",
+      "range": {
+        "startLine": 332,
+        "startChar": 41,
+        "endLine": 332,
+        "endChar": 51
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c4c8da_f31943ec",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "It would be nice to have a macro for this. BTW, we don\u0027t need to pass `context` value anymore.",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 7
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4586e163_a8c45764",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "Here and below: how about dropping these flags and simplify the code by having just one big switch? Maybe as a pre-work?",
+      "range": {
+        "startLine": 340,
+        "startChar": 9,
+        "endLine": 340,
+        "endChar": 45
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ad25d3_4f7eef24",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "Here and below: if we write the state tag last and read it first then we could avoid background threads from seeing a potentially inconsistent state.",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f8035d_6aad67f3",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "We should also clear the `tagged_value` here in order to avoid memory leaks.",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e94b72_5ed1ea9b",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "Maybe also clear the `tagged_value` just to make the object contents more predictable.",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf9695c_4a31dc3a",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "Here and in other places: `typeswitch` might generate a slightly better code by avoiding double checking:\n```\n  typeswitch (newValue) {\n    case (newNumber: Smi): {\n      ...\n    }\n    case (newNumber: HeapNumber): {\n      ...\n    }\n    case (Object): {\n      ...\n    }\n```",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 3
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f86264_b4de7f5f",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "BTW, we could write it this way to avoid double checking:\n```\n  const slot \u003d Cast\u003cExtendedContextSlot\u003e(val) otherwise return val;\n```",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 68
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96924d5_aa2bc2d1",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T09:45:52Z",
+      "side": 1,
+      "message": "Idea: we could have recorded the fact that this value was converted to a float from a Smi and just return that instead of allocating a new HN here. We could use \"tagged_value\" field for that.\nAnd same for int32\u0027s.",
       "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
