@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c3c2c3_41f19122",
+        "filename": "src/compiler/turboshaft/pipelines.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-04-04T15:19:05Z",
+      "side": 1,
+      "message": "Hi Dominik,\n\nThis is crashing many tests on powerpc as our Simd registers are separate from fp registers (kFPAliasing \u003d AliasingKind::kIndependent). Is there a reason this is returning false here?",
+      "revId": "ed8020aa3a26e19b54f0178ea69dedc4252f6cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
