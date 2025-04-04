@@ -16,6 +16,172 @@
       "message": "This is the decoder for the Switch instruction. Gnarly.\nSee https://github.com/WebAssembly/stack-switching/blob/main/proposals/stack-switching/Explainer.md#instructions for the specification.",
       "revId": "b99930804ed867300456cb188a5730f1580c354b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9739da0_6e70baa2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 4424,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-04T17:03:35Z",
+      "side": 1,
+      "message": "Please avoid unnecessary abbreviations, let\u0027s spell these out as `subtypes`/`supertypes`. See:\nhttps://google.github.io/styleguide/cppguide.html#General_Naming_Rules",
+      "range": {
+        "startLine": 4424,
+        "startChar": 50,
+        "endLine": 4424,
+        "endChar": 53
+      },
+      "revId": "b99930804ed867300456cb188a5730f1580c354b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d5d47d_2facb92c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 4436,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-04T17:03:35Z",
+      "side": 1,
+      "message": "This is already handled by the `CHECK_PROTOTYPE_OPCODE` macro above.",
+      "revId": "b99930804ed867300456cb188a5730f1580c354b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce014b3_d028990f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 4464,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-04T17:03:35Z",
+      "side": 1,
+      "message": "Unnecessary abbrevation.",
+      "range": {
+        "startLine": 4464,
+        "startChar": 20,
+        "endLine": 4464,
+        "endChar": 28
+      },
+      "revId": "b99930804ed867300456cb188a5730f1580c354b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7738ae31_b324fe04",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 4473,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-04T17:03:35Z",
+      "side": 1,
+      "message": "Unnecessary abbreviation.\nAlso variables should use snake case.",
+      "range": {
+        "startLine": 4473,
+        "startChar": 20,
+        "endLine": 4473,
+        "endChar": 27
+      },
+      "revId": "b99930804ed867300456cb188a5730f1580c354b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ccad30_96d535b2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 4474,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-04T17:03:35Z",
+      "side": 1,
+      "message": "Unnecessary abbreviation.",
+      "range": {
+        "startLine": 4474,
+        "startChar": 23,
+        "endLine": 4474,
+        "endChar": 30
+      },
+      "revId": "b99930804ed867300456cb188a5730f1580c354b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d974414c_b707731c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 4810,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-04T17:03:35Z",
+      "side": 1,
+      "message": "This function repeats a lot of code from `PopArgs`. Since this one is more generic, can we reuse it in `PopArgs`, by passing the signature parameter count as the `count` argument?",
+      "revId": "b99930804ed867300456cb188a5730f1580c354b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a86f36d_a3c716fe",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 4815,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-04T17:03:35Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a `DCHECK` rather than a validation error? We expect this to always hold regardless of the bytecode, right?",
+      "range": {
+        "startLine": 4812,
+        "startChar": 0,
+        "endLine": 4815,
+        "endChar": 0
+      },
+      "revId": "b99930804ed867300456cb188a5730f1580c354b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51330217_17d2fee7",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 6795,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-04T17:03:35Z",
+      "side": 1,
+      "message": "This is almost identical to `PushReturns`. How about keeping a single function that takes a `base::Vector\u003cconst ValueType\u003e` and then calling it as `PushValues(sig-\u003ereturns())` or `PushValues(sig-\u003eparameters())` to avoid the repetition?",
+      "revId": "b99930804ed867300456cb188a5730f1580c354b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
