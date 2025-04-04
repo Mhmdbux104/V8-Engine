@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c941ee1_48a69c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T11:40:57Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "aaae854fe63dfdba552775085a847ac8724bbc78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab7f65f_1d879d9f",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/regress/duplicates/duplicates_expected.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T11:40:57Z",
+      "side": 1,
+      "message": "Pseudo-random test artifact...",
+      "revId": "aaae854fe63dfdba552775085a847ac8724bbc78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29166b6f_63369edc",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/regress/super/super_member_db/index.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T11:40:57Z",
+      "side": 1,
+      "message": "In this test data we assume that the validation has run on this index. The test verifies that there\u0027s a try-catch around this expression.",
+      "range": {
+        "startLine": 2,
+        "startChar": 50,
+        "endLine": 2,
+        "endChar": 62
+      },
+      "revId": "aaae854fe63dfdba552775085a847ac8724bbc78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
