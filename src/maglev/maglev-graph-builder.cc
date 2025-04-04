@@ -4596,6 +4596,9 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kLoadSignedIntTypedArrayElement:
     case Opcode::kLoadUnsignedIntTypedArrayElement:
     case Opcode::kLoadDoubleTypedArrayElement:
+    case Opcode::kLoadSignedIntConstantTypedArrayElement:
+    case Opcode::kLoadUnsignedIntConstantTypedArrayElement:
+    case Opcode::kLoadDoubleConstantTypedArrayElement:
     case Opcode::kLoadEnumCacheLength:
     case Opcode::kLoadGlobal:
     case Opcode::kLoadNamedGeneric:
@@ -4653,6 +4656,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kFloat64Constant:
     case Opcode::kInt32Constant:
     case Opcode::kUint32Constant:
+    case Opcode::kIntPtrConstant:
     case Opcode::kTaggedIndexConstant:
     case Opcode::kTrustedConstant:
     case Opcode::kInt32AbsWithOverflow:
@@ -6055,6 +6059,18 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
         // instead of implementing special handling for it.
         return EmitUnconditionalDeopt(DeoptimizeReason::kWrongMap);
       }
+      if (auto const_object =
+              TryGetConstant(broker(), local_isolate(), lookup_start_object)) {
+        if (const_object->IsJSTypedArray()) {
+          auto const_typed_array = const_object->AsJSTypedArray();
+          if (!const_typed_array.is_on_heap()) {
+            size_t length = const_typed_array.length();
+            if (length <= std::numeric_limits<int32_t>::max()) {
+              return GetInt32Constant(static_cast<int32_t>(length));
+            }
+          }
+        }
+      }
       return BuildLoadTypedArrayLength(lookup_start_object,
                                        access_info.elements_kind());
     }
@@ -6526,6 +6542,32 @@ ValueNode* MaglevGraphBuilder::BuildLoadTypedArrayElement(
 #undef BUILD_AND_RETURN_LOAD_TYPED_ARRAY
 }
 
+ValueNode* MaglevGraphBuilder::BuildLoadConstantTypedArrayElement(
+    compiler::JSTypedArrayRef typed_array, ValueNode* index,
+    ElementsKind elements_kind) {
+#define BUILD_AND_RETURN_LOAD_TYPED_ARRAY(Type)             \
+  return AddNewNode<Load##Type##ConstantTypedArrayElement>( \
+      {index}, typed_array, elements_kind);
+
+  switch (elements_kind) {
+    case INT8_ELEMENTS:
+    case INT16_ELEMENTS:
+    case INT32_ELEMENTS:
+      BUILD_AND_RETURN_LOAD_TYPED_ARRAY(SignedInt);
+    case UINT8_CLAMPED_ELEMENTS:
+    case UINT8_ELEMENTS:
+    case UINT16_ELEMENTS:
+    case UINT32_ELEMENTS:
+      BUILD_AND_RETURN_LOAD_TYPED_ARRAY(UnsignedInt);
+    case FLOAT32_ELEMENTS:
+    case FLOAT64_ELEMENTS:
+      BUILD_AND_RETURN_LOAD_TYPED_ARRAY(Double);
+    default:
+      UNREACHABLE();
+  }
+#undef BUILD_AND_RETURN_LOAD_TYPED_ARRAY
+}
+
 void MaglevGraphBuilder::BuildStoreTypedArrayElement(
     ValueNode* object, ValueNode* index, ElementsKind elements_kind) {
 #define BUILD_STORE_TYPED_ARRAY(Type, value)                           \
@@ -6564,6 +6606,46 @@ void MaglevGraphBuilder::BuildStoreTypedArrayElement(
 #undef BUILD_STORE_TYPED_ARRAY
 }
 
+void MaglevGraphBuilder::BuildStoreConstantTypedArrayElement(
+    compiler::JSTypedArrayRef typed_array, ValueNode* index,
+    ElementsKind elements_kind) {
+#define BUILD_STORE_CONSTANT_TYPED_ARRAY(Type, value) \
+  AddNewNode<Store##Type##ConstantTypedArrayElement>( \
+      {index, (value)}, typed_array, elements_kind);
+
+  // TODO(leszeks): These operations have a deopt loop when the ToNumber
+  // conversion sees a type other than number or oddball. Turbofan has the same
+  // deopt loop, but ideally we'd avoid it.
+  switch (elements_kind) {
+    case UINT8_CLAMPED_ELEMENTS: {
+      BUILD_STORE_CONSTANT_TYPED_ARRAY(Int,
+                                       GetAccumulatorUint8ClampedForToNumber())
+      break;
+    }
+    case INT8_ELEMENTS:
+    case INT16_ELEMENTS:
+    case INT32_ELEMENTS:
+    case UINT8_ELEMENTS:
+    case UINT16_ELEMENTS:
+    case UINT32_ELEMENTS:
+      BUILD_STORE_CONSTANT_TYPED_ARRAY(
+          Int, GetAccumulatorTruncatedInt32ForToNumber(
+                   NodeType::kNumberOrOddball,
+                   TaggedToFloat64ConversionType::kNumberOrOddball))
+      break;
+    case FLOAT32_ELEMENTS:
+    case FLOAT64_ELEMENTS:
+      BUILD_STORE_CONSTANT_TYPED_ARRAY(
+          Double, GetAccumulatorHoleyFloat64ForToNumber(
+                      NodeType::kNumberOrOddball,
+                      TaggedToFloat64ConversionType::kNumberOrOddball))
+      break;
+    default:
+      UNREACHABLE();
+  }
+#undef BUILD_STORE_CONSTANT_TYPED_ARRAY
+}
+
 MaybeReduceResult MaglevGraphBuilder::TryBuildElementAccessOnTypedArray(
     ValueNode* object, ValueNode* index_object,
     const compiler::ElementAccessInfo& access_info,
@@ -6598,9 +6680,38 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementAccessOnTypedArray(
     // TODO(leszeks): Eliminate this check.
     AddNewNode<CheckTypedArrayNotDetached>({object});
   }
+
   ValueNode* index;
-  ValueNode* length;
   GET_VALUE_OR_ABORT(index, GetUint32ElementIndex(index_object));
+
+  // The constant handling below cannot handle RAB/GSAB TypedArrays.
+  CHECK(!IsRabGsabTypedArrayElementsKind(elements_kind));
+  if ((keyed_mode.access_mode() == compiler::AccessMode::kLoad ||
+       keyed_mode.access_mode() == compiler::AccessMode::kStore)) {
+    if (auto const_object = TryGetConstant(broker(), local_isolate(), object)) {
+      if (const_object->IsJSTypedArray()) {
+        auto const_typed_array = const_object->AsJSTypedArray();
+        if (!const_typed_array.is_on_heap()) {
+          size_t length = const_typed_array.length();
+          static_assert(ArrayBuffer::kMaxLength <=
+                        std::numeric_limits<intptr_t>::max());
+          AddNewNode<CheckTypedArrayBounds>(
+              {index, GetIntPtrConstant(static_cast<intptr_t>(length))});
+          if (keyed_mode.access_mode() == compiler::AccessMode::kLoad) {
+            return BuildLoadConstantTypedArrayElement(const_typed_array, index,
+                                                      elements_kind);
+          } else {
+            DCHECK_EQ(keyed_mode.access_mode(), compiler::AccessMode::kStore);
+            BuildStoreConstantTypedArrayElement(const_typed_array, index,
+                                                elements_kind);
+            return ReduceResult::Done();
+          }
+        }
+      }
+    }
+  }
+
+  ValueNode* length;
   GET_VALUE_OR_ABORT(length, BuildLoadTypedArrayLength(object, elements_kind));
   AddNewNode<CheckTypedArrayBounds>({index, length});
   switch (keyed_mode.access_mode()) {

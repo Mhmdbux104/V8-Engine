@@ -1072,6 +1072,13 @@ class GraphBuildingNodeProcessor {
     SetMap(node, __ Word32SignHintUnsigned(__ Word32Constant(node->value())));
     return maglev::ProcessResult::kContinue;
   }
+
+  maglev::ProcessResult Process(maglev::IntPtrConstant* node,
+                                const maglev::ProcessingState& state) {
+    SetMap(node, __ WordPtrConstant(node->value()));
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::Float64Constant* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, __ Float64Constant(node->value()));
@@ -3190,6 +3197,37 @@ class GraphBuildingNodeProcessor {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(
+      maglev::LoadUnsignedIntConstantTypedArrayElement* node,
+      const maglev::ProcessingState& state) {
+    SetMap(node, BuildConstantTypedArrayLoad(node->typed_array(),
+                                             Map<Word32>(node->index_input()),
+                                             node->elements_kind()));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(
+      maglev::LoadSignedIntConstantTypedArrayElement* node,
+      const maglev::ProcessingState& state) {
+    SetMap(node, BuildConstantTypedArrayLoad(node->typed_array(),
+                                             Map<Word32>(node->index_input()),
+                                             node->elements_kind()));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(
+      maglev::LoadDoubleConstantTypedArrayElement* node,
+      const maglev::ProcessingState& state) {
+    DCHECK_EQ(node->elements_kind(),
+              any_of(FLOAT32_ELEMENTS, FLOAT64_ELEMENTS));
+    V<Float> value = V<Float>::Cast(BuildConstantTypedArrayLoad(
+        node->typed_array(), Map<Word32>(node->index_input()),
+        node->elements_kind()));
+    if (node->elements_kind() == FLOAT32_ELEMENTS) {
+      value = __ ChangeFloat32ToFloat64(V<Float32>::Cast(value));
+    }
+    SetMap(node, value);
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::StoreIntTypedArrayElement* node,
                                 const maglev::ProcessingState& state) {
     BuildTypedArrayStore(Map<JSTypedArray>(node->object_input()),
@@ -3209,6 +3247,28 @@ class GraphBuildingNodeProcessor {
     BuildTypedArrayStore(Map<JSTypedArray>(node->object_input()),
                          Map<Word32>(node->index_input()), value,
                          node->elements_kind());
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::StoreIntConstantTypedArrayElement* node,
+                                const maglev::ProcessingState& state) {
+    BuildConstantTypedArrayStore(
+        node->typed_array(), Map<Word32>(node->index_input()),
+        Map<Untagged>(node->value_input()), node->elements_kind());
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(
+      maglev::StoreDoubleConstantTypedArrayElement* node,
+      const maglev::ProcessingState& state) {
+    DCHECK_EQ(node->elements_kind(),
+              any_of(FLOAT32_ELEMENTS, FLOAT64_ELEMENTS));
+    V<Float> value = Map<Float>(node->value_input());
+    if (node->elements_kind() == FLOAT32_ELEMENTS) {
+      value = __ TruncateFloat64ToFloat32(Map(node->value_input()));
+    }
+    BuildConstantTypedArrayStore(node->typed_array(),
+                                 Map<Word32>(node->index_input()), value,
+                                 node->elements_kind());
     return maglev::ProcessResult::kContinue;
   }
 
@@ -5476,6 +5536,18 @@ class GraphBuildingNodeProcessor {
                                __ ChangeUint32ToUintPtr(index),
                                GetArrayTypeFromElementsKind(kind));
   }
+
+  V<Untagged> BuildConstantTypedArrayLoad(compiler::JSTypedArrayRef typed_array,
+                                          V<Word32> index, ElementsKind kind) {
+    // Using the raw data pointer (without the base pointer) is fine, since the
+    // typed array is not on the heap.
+    DCHECK(!typed_array.is_on_heap());
+    return __ LoadTypedElementFromConstantTypedArray(
+        __ HeapConstant(typed_array.object()),
+        __ WordPtrConstant(reinterpret_cast<uintptr_t>(typed_array.data_ptr())),
+        __ ChangeUint32ToUintPtr(index), GetArrayTypeFromElementsKind(kind));
+  }
+
   void BuildTypedArrayStore(V<JSTypedArray> typed_array, V<Word32> index,
                             V<Untagged> value, ElementsKind kind) {
     auto [data_pointer, base_pointer] =
@@ -5483,6 +5555,19 @@ class GraphBuildingNodeProcessor {
     __ StoreTypedElement(typed_array, base_pointer, data_pointer,
                          __ ChangeUint32ToUintPtr(index), value,
                          GetArrayTypeFromElementsKind(kind));
+  }
+
+  void BuildConstantTypedArrayStore(compiler::JSTypedArrayRef typed_array,
+                                    V<Word32> index, V<Untagged> value,
+                                    ElementsKind kind) {
+    // Using the raw data pointer (without the base pointer) is fine, since the
+    // typed array is not on the heap.
+    DCHECK(!typed_array.is_on_heap());
+    __ StoreTypedElementToConstantTypedArray(
+        __ HeapConstant(typed_array.object()),
+        __ WordPtrConstant(reinterpret_cast<uintptr_t>(typed_array.data_ptr())),
+        __ ChangeUint32ToUintPtr(index), value,
+        GetArrayTypeFromElementsKind(kind));
   }
 
   V<Number> Float64ToTagged(
