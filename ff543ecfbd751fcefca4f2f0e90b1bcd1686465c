@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1ed515_19e4335e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-04T23:18:29Z",
+      "side": 1,
+      "message": "Hi Michael, can you PTAL? I tested this in Blink too with a TracedReference, and it worked as expected.",
+      "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a9e5f5_0a5062cc",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-04T23:18:29Z",
+      "side": 1,
+      "message": "The assumption is that the state object should exist, which IIUC should be true since the CppHeapExternalObject is keeping it alive -- so the cpp object should have been visited, and a state object should exist.",
+      "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca37283_bdd3625f",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-04T23:18:29Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure about a name here. I also thought about removing/eliding these, but thought seeing it in the snapshot could be helpful.",
+      "range": {
+        "startLine": 968,
+        "startChar": 48,
+        "endLine": 968,
+        "endChar": 74
+      },
+      "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e508408_b16371fb",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-04T23:18:29Z",
+      "side": 1,
+      "message": "This apparently works with CSS too (added the trybot), but not sure if I should rely on this? This might be better if I use CPED, but I need to add a new version to support v8::Data.",
+      "range": {
+        "startLine": 953,
+        "startChar": 19,
+        "endLine": 953,
+        "endChar": 48
+      },
+      "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
