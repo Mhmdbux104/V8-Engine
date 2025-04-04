@@ -108,7 +108,6 @@ namespace internal {
   V(Cell)                                       \
   V(CompilationCacheTable)                      \
   V(ConsString)                                 \
-  V(ContextSidePropertyCell)                    \
   V(Context)                                    \
   V(CoverageInfo)                               \
   V(DataHandler)                                \
@@ -118,6 +117,7 @@ namespace internal {
   V(DictionaryTemplateInfo)                     \
   V(EmbedderDataArray)                          \
   V(EphemeronHashTable)                         \
+  V(ContextCell)                                \
   V(ExternalOneByteString)                      \
   V(ExternalString)                             \
   V(ExternalTwoByteString)                      \
