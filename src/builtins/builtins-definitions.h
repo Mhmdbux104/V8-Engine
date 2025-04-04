@@ -1109,6 +1109,8 @@ namespace internal {
   CPP(Uint8ArrayFromBase64, kDontAdaptArgumentsSentinel)                       \
   /* proposal-arraybuffer-base64 #sec-uint8array.fromhex */                    \
   CPP(Uint8ArrayFromHex, kDontAdaptArgumentsSentinel)                          \
+  /* proposal-arraybuffer-base64 #sec-uint8array.prototype.setFromhex */       \
+  CPP(Uint8ArraySetFromHex, kDontAdaptArgumentsSentinel)                       \
   /* proposal-arraybuffer-base64 #sec-uint8array.prototype.tobase64 */         \
   CPP(Uint8ArrayPrototypeToBase64, kDontAdaptArgumentsSentinel)                \
   /* proposal-arraybuffer-base64 #sec-uint8array.prototype.tohex */            \
