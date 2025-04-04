@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68653feb_dba0048d",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-04T12:58:28Z",
+      "side": 1,
+      "message": "Thanks for the explanation and adding a comment to the code! 😊",
+      "parentUuid": "9e822832_b1799d03",
+      "revId": "08ba72b2c01639de7da0d52c22e8b5a86134d80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d182f16f_14e51953",
@@ -143,6 +161,30 @@
       "side": 1,
       "message": "The idea is that the input to a switch has to be a 32-bit value zero-extended to the full 64-bit width of a register. This is why by default, in the previous test, we have `kArm64Mov32` as the first instruction. However, if we have a binop like `Word32BitwiseAnd()`, the operation already implicitly zero-extends the input, and we no longer need the extra mov.\n\nThis new test isn\u0027t related to changes in this CL, but I figured I could add one while I\u0027m here. It exercises the code here, with [ZeroExtendsWord32ToWord64()](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/arm64/instruction-selector-arm64.cc;l\u003d4045;drc\u003d5c595adf56abcb89251882a2dbf800972500989a)\n\nAdmittedly, I picked `Word32BitwiseAnd()` a little bit at random, just to have a quick test. Ideally we should cover all the different operations that produce a zero-extended 32-bit value and check that the `mov` is omitted.",
       "parentUuid": "d182f16f_14e51953",
+      "range": {
+        "startLine": 2238,
+        "startChar": 8,
+        "endLine": 2238,
+        "endChar": 24
+      },
+      "revId": "08ba72b2c01639de7da0d52c22e8b5a86134d80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38db68fe_ff1aa6db",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-04T12:58:28Z",
+      "side": 1,
+      "message": "\u003e Ideally we should cover all the different operations that produce a zero-extended 32-bit value and check that the mov is omitted.\n\nGiven that we have a generic `ZeroExtendsWord32ToWord64()`, I\u0027d say we don\u0027t need to test all the combinations.\n\nYour explanation makes sense, thanks.",
+      "parentUuid": "85458869_877b3052",
       "range": {
         "startLine": 2238,
         "startChar": 8,
