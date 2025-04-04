@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aaa5e5b_478407c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-04T11:58:10Z",
+      "side": 1,
+      "message": "ptal\n\nIgor, this is the patch you sent me. Seems to do the trick, thanks!",
+      "revId": "1d320ac0486a90e3810be4e98071651cbd4f4660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
