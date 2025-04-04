@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09c81894_200a795a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-04T12:07:53Z",
+      "side": 1,
+      "message": "Thank you! I looked into the detailed behavior and made updates accordingly. PTAL and let me know if further changes are needed.",
+      "parentUuid": "ff380a24_acb8d496",
+      "revId": "61cbd934fd28f0ca5a4290ba6bd46f41f2717286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4f3deeb_8f38ab27",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-03T22:51:50Z",
       "side": 1,
       "message": "Please file an issue for this fix, and link it here.",
+      "revId": "61cbd934fd28f0ca5a4290ba6bd46f41f2717286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7901809d_2d1bb5aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-04T12:07:53Z",
+      "side": 1,
+      "message": "I\u0027m afraid you\u0027re missing the following:\n\nFixed: 408118033",
+      "parentUuid": "f4f3deeb_8f38ab27",
       "revId": "61cbd934fd28f0ca5a4290ba6bd46f41f2717286",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
