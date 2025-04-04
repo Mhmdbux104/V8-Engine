@@ -6,6 +6,7 @@
  * @fileoverview Mutation Db.
  */
 
+const assert = require('assert');
 const crypto = require('crypto');
 const fs = require('fs');
 const fsPath = require('path');
@@ -22,6 +23,8 @@ const sourceHelpers = require('./source_helpers.js');
 // The probabiliy to choose a snippet with the super keyword in places
 // where it can be inserted.
 const CHOOSE_SUPER_PROB = 0.2;
+
+const MAX_SNIPPET_SIZE = 64;
 
 const globalIdentifiers = new Set(Object.keys(globals.builtin));
 const propertyNames = new Set([
@@ -213,14 +216,11 @@ const propertyNames = new Set([
 const MAX_DEPENDENCIES = 2;
 
 class Expression {
-  constructor(type, source, isStatement, originalPath,
-              dependencies, needsSuper) {
+  constructor(type, source, originalPath, dependencies) {
     this.type = type;
     this.source = source;
-    this.isStatement = isStatement;
-    this.originalPath = originalPath;
+    this.path = originalPath;
     this.dependencies = dependencies;
-    this.needsSuper = needsSuper;
   }
 }
 
@@ -417,17 +417,23 @@ class MutateDbWriter {
 
         // Make the template.
         let generated = babelGenerator(path.node, { concise: true }).code;
+        assert(path.parentPath.isExpressionStatement());
         let expression = new Expression(
             path.node.type,
             generated,
-            path.parentPath.isExpressionStatement(),
             source.relPath,
-            path.node.__idDependencies,
-            Boolean(path.node.__needsSuper));
+            path.node.__idDependencies);
 
         // Try to de-dupe similar expressions.
-        let key = dedupKey(expression);
+        const sha1sum = crypto.createHash('sha1');
+        sha1sum.update(dedupKey(expression));
+        const key = sha1sum.digest('hex').substring(0, 8);
         if (self.seen.has(key)) {
+          return;
+        }
+
+        // Ignore large samples.
+        if (expression.source.length > MAX_SNIPPET_SIZE) {
           return;
         }
 
@@ -442,17 +448,15 @@ class MutateDbWriter {
           fs.mkdirSync(dirPath);
         }
 
-        let sha1sum = crypto.createHash('sha1');
-        sha1sum.update(key);
-
-        let filePath = fsPath.join(dirPath, sha1sum.digest('hex') + '.json');
+        const filePath = fsPath.join(dirPath, key + '.json');
         fs.writeFileSync(filePath, JSON.stringify(expression));
 
-        let relPath = fsPath.relative(self.outputDir, filePath);
+        const relPath = fsPath.relative(self.outputDir, filePath);
 
         // Update index.
         self.seen.add(key);
-        self.index.push({path: relPath, super: expression.needsSuper});
+        self.index.push(
+            {path: relPath, super: Boolean(path.node.__needsSuper)});
       }
     });
   }
@@ -493,6 +497,7 @@ class MutateDb {
     const path = fsPath.join(this.outputDir, record.path);
     const expression = JSON.parse(fs.readFileSync(path), 'utf-8');
     expression.needsTryCatch = record.tc;
+    expression.needsSuper = record.super;
     return expression;
   }
 
