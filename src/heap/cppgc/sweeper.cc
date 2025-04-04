@@ -986,6 +986,14 @@ class Sweeper::SweeperImpl final {
           platform_->GetForegroundTaskRunner(kForegroundRegularPriority);
       low_priority_foreground_task_runner_ =
           platform_->GetForegroundTaskRunner(kForegroundLowPriority);
+      if (!foreground_task_runner_->NonNestableTasksEnabled() ||
+          !foreground_task_runner_->NonNestableDelayedTasksEnabled() ||
+          !low_priority_foreground_task_runner_->NonNestableTasksEnabled() ||
+          !low_priority_foreground_task_runner_
+               ->NonNestableDelayedTasksEnabled()) {
+        foreground_task_runner_.reset();
+        low_priority_foreground_task_runner_.reset();
+      }
       // Having a low priority runner implies having a regular runner as well.
       CHECK_IMPLIES(low_priority_foreground_task_runner_.get(),
                     foreground_task_runner_.get());
@@ -1447,9 +1455,10 @@ class Sweeper::SweeperImpl final {
       auto task = std::make_unique<IncrementalSweepTask>(sweeper, priority);
       auto handle = task->handle_;
       if (delay.has_value()) {
-        runner->PostDelayedTask(std::move(task), delay->InSecondsF());
+        runner->PostNonNestableDelayedTask(std::move(task),
+                                           delay->InSecondsF());
       } else {
-        runner->PostTask(std::move(task));
+        runner->PostNonNestableTask(std::move(task));
       }
       return handle;
     }
