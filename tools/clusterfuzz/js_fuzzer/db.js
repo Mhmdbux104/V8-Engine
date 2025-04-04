@@ -471,11 +471,11 @@ class MutateDb {
     this.all = [];
     for (const expression of index) {
       if (expression.super) {
-        this.superStatements.push(expression.path);
+        this.superStatements.push(expression);
       } else {
-        this.statements.push(expression.path);
+        this.statements.push(expression);
       }
-      this.all.push(expression.path);
+      this.all.push(expression);
     }
   }
 
@@ -488,16 +488,24 @@ class MutateDb {
       choices = this.statements;
     }
 
-    let path = fsPath.join(
-        this.outputDir, choices[random.randInt(0, choices.length - 1)]);
+    const record = choices[random.randInt(0, choices.length - 1)];
+    const path = fsPath.join(this.outputDir, record.path);
     return JSON.parse(fs.readFileSync(path), 'utf-8');
   }
 
   *iterateStatements() {
     for (const exp of this.all) {
-      const path = fsPath.join(this.outputDir, exp);
+      const path = fsPath.join(this.outputDir, exp.path);
       yield JSON.parse(fs.readFileSync(path), 'utf-8');
     }
+  }
+
+  writeIndex() {
+    this.index.sort((a, b) => a.path.localeCompare(b.path));
+
+    fs.writeFileSync(
+        fsPath.join(this.outputDir, 'index.json'),
+        JSON.stringify(this.index, null, 2));
   }
 }
 

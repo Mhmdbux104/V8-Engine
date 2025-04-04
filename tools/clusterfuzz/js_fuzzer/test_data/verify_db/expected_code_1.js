@@ -3,8 +3,8 @@
 // found in the LICENSE file.
 
 // Original: resources/cross_over_template_3.js
-let __v_0 = 0;
-let __v_1 = 0;
+let __v_0 = {};
+let __v_1 = {};
 class __c_0 {
   foo() {}
 }
