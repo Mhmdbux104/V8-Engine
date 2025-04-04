@@ -16,6 +16,24 @@
       "message": "Accidentally pushed a patchset meant for a separate review, feel free to ignore.",
       "revId": "997004c5c1daf62b69a40a755428f8eca03e66c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af2628e_61a3294e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1606033
+      },
+      "writtenOn": "2025-04-04T14:45:16Z",
+      "side": 1,
+      "message": "Hi @leszeks@chromium.org, looks like this incorrect push reset all +1 votes... Can you help re-adding them, or +1 the changes @dmercadier@chromium.org voted for? Thanks!",
+      "parentUuid": "20c69046_c648b707",
+      "revId": "997004c5c1daf62b69a40a755428f8eca03e66c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
