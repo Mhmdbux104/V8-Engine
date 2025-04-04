@@ -6060,7 +6060,9 @@ void Heap::StartTearDown() {
     CppHeap::From(cpp_heap_)->StartDetachingIsolate();
   }
 
-  // Finish any ongoing sweeping to avoid stray background tasks still accessing
+  // TODO(mlippautz): Put behind stress flag.
+  CollectGarbage(OLD_SPACE, GarbageCollectionReason::kTesting);
+
   // the heap during teardown.
   CompleteSweepingFull();
 
