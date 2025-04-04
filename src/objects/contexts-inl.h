@@ -306,6 +306,80 @@ Tagged<Map> NativeContext::TypedArrayElementsKindToRabGsabCtorMap(
 
 OBJECT_CONSTRUCTORS_IMPL(NativeContext, Context)
 
+inline std::ostream& operator<<(std::ostream& os, ContextCell::State state) {
+  switch (state) {
+    case ContextCell::kConst:
+      os << "const";
+      break;
+    case ContextCell::kSmi:
+      os << "smi";
+      break;
+    case ContextCell::kInt32:
+      os << "int32";
+      break;
+    case ContextCell::kFloat64:
+      os << "float64";
+      break;
+  }
+  return os;
+}
+
+ContextCell::State ContextCell::state() const {
+  return state_.load(std::memory_order_acquire);
+}
+
+void ContextCell::set_state(ContextCell::State state) {
+  return state_.store(state, std::memory_order_release);
+}
+
+Tagged<DependentCode> ContextCell::dependent_code() const {
+  return dependent_code_.load();
+}
+
+void ContextCell::set_dependent_code(Tagged<DependentCode> value,
+                                     WriteBarrierMode mode) {
+  dependent_code_.store(this, value, mode);
+}
+
+Tagged<Object> ContextCell::tagged_value() const {
+  DCHECK(state() == kConst || state() == kSmi);
+  return tagged_value_.Relaxed_Load();
+}
+
+void ContextCell::clear_tagged_value() {
+  tagged_value_.Relaxed_Store(this, Smi::FromInt(0));
+}
+
+double ContextCell::float64_value() const {
+  DCHECK_EQ(state(), kFloat64);
+  return double_value_.value();
+}
+
+int32_t ContextCell::int32_value() const {
+  DCHECK_EQ(state(), kInt32);
+  return *reinterpret_cast<const int32_t*>(&double_value_ +
+                                           kIeeeDoubleMantissaWordOffset);
+}
+
+void ContextCell::set_smi(Tagged<Smi> value) {
+  DCHECK_LE(state(), kSmi);
+  tagged_value_.Relaxed_Store(this, value);
+  set_state(kSmi);
+}
+
+void ContextCell::set_int32(int32_t value) {
+  DCHECK_LE(state(), kInt32);
+  *reinterpret_cast<int32_t*>(&double_value_ + kIeeeDoubleMantissaWordOffset) =
+      value;
+  set_state(kInt32);
+}
+
+void ContextCell::set_float64(double value) {
+  DCHECK_LE(state(), kFloat64);
+  double_value_.set_value(value);
+  set_state(kFloat64);
+}
+
 }  // namespace internal
 }  // namespace v8
 
