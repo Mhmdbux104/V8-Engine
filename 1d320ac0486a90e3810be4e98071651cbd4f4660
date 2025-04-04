@@ -33,6 +33,40 @@
       "message": "non-GC changes lgtm",
       "revId": "1d320ac0486a90e3810be4e98071651cbd4f4660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17cbead_5ebefe76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-04T13:01:33Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "1d320ac0486a90e3810be4e98071651cbd4f4660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb330367_d024dc17",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6060,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-04T13:01:33Z",
+      "side": 1,
+      "message": "Nit: Can you please add a comment here and at the call site of StartTearDown in Isolate::Deinit() that a GC might happen here.",
+      "revId": "1d320ac0486a90e3810be4e98071651cbd4f4660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
