@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94903d8f_083f2ca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T14:23:29Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "fe7bce39e5d56eadf1175e61456b73919ba3d847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b856c9_ba7879ab",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/db/e2e_expected/CallExpression/1876a21a.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T14:23:29Z",
+      "side": 1,
+      "message": "All these jsons have shorter names and the content has only relevant info left. The essential content didn\u0027t change.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 102
+      },
+      "revId": "fe7bce39e5d56eadf1175e61456b73919ba3d847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
