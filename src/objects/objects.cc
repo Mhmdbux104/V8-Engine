@@ -2367,15 +2367,17 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
         // anyways.
         DirectHandle<JSTypedArray> holder = it->GetHolder<JSTypedArray>();
         DirectHandle<Object> converted_value;
-        if (holder->type() == kExternalBigInt64Array ||
-            holder->type() == kExternalBigUint64Array) {
-          ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-              it->isolate(), converted_value,
-              BigInt::FromObject(it->isolate(), value), Nothing<bool>());
-        } else {
-          ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-              it->isolate(), converted_value,
-              Object::ToNumber(it->isolate(), value), Nothing<bool>());
+        if (it->HolderIsReceiver()) {
+          if (holder->type() == kExternalBigInt64Array ||
+              holder->type() == kExternalBigUint64Array) {
+            ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+                it->isolate(), converted_value,
+                BigInt::FromObject(it->isolate(), value), Nothing<bool>());
+          } else {
+            ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+                it->isolate(), converted_value,
+                Object::ToNumber(it->isolate(), value), Nothing<bool>());
+          }
         }
 
         // For RAB/GSABs, the above conversion might grow the buffer so that the
