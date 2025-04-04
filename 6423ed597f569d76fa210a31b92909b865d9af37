@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7e7afbd1_dbda9911",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebcd5986_6e313ce1",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "98074cf4_2a2947fa",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cca2b5a2_038abe0d",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "I followed the same pattern as in IfBuilder1::Value.",
+      "parentUuid": "15fe8f71_ffa50f5e",
+      "range": {
+        "startLine": 1296,
+        "startChar": 41,
+        "endLine": 1296,
+        "endChar": 48
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "150c6896_9d7b5183",
         "filename": "src/objects/contexts-inl.h",
         "patchSetId": 8
@@ -77,6 +125,24 @@
       "writtenOn": "2025-04-04T09:45:52Z",
       "side": 1,
       "message": "Assuming that the `state` field will be a \"synchronization point\" (stored last, read first) this could be just a relaxed load.",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e242cf_eecf5d0a",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "150c6896_9d7b5183",
       "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc1bd28_171d7893",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5a75ac66_3950c1ca",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2e686d6_ebbd7e72",
@@ -111,6 +195,30 @@
       "writtenOn": "2025-04-04T09:45:52Z",
       "side": 1,
       "message": "`JSAny`?",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47aa1132_ca1f21d1",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "We would need to propagate the type to all Context stores, which currently gets an Object. I can do this in a follow up. I wrote a TODO.",
+      "parentUuid": "e2e686d6_ebbd7e72",
       "range": {
         "startLine": 27,
         "startChar": 16,
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8a8c88_169285c7",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Previously I used the hole as \"no code\", but I swapped to EmptyWeakArray. So no need for TheHole here anymore.\n\nThanks!",
+      "parentUuid": "eb71c954_f146fdf7",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb8fe6ec_3a8ae277",
@@ -161,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb44b2d_fcf0f66e",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8fe6ec_3a8ae277",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "066deda5_1cd2e7ab",
@@ -174,6 +324,30 @@
       "writtenOn": "2025-04-04T09:45:52Z",
       "side": 1,
       "message": "newValue",
+      "range": {
+        "startLine": 332,
+        "startChar": 41,
+        "endLine": 332,
+        "endChar": 51
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6913991_c34634e9",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Nice catch! Thanks!",
+      "parentUuid": "066deda5_1cd2e7ab",
       "range": {
         "startLine": 332,
         "startChar": 41,
@@ -207,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb3db59_f34f580d",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Done. Using the kNoConstant instead.",
+      "parentUuid": "26c4c8da_f31943ec",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 7
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4586e163_a8c45764",
@@ -220,6 +418,30 @@
       "writtenOn": "2025-04-04T09:45:52Z",
       "side": 1,
       "message": "Here and below: how about dropping these flags and simplify the code by having just one big switch? Maybe as a pre-work?",
+      "range": {
+        "startLine": 340,
+        "startChar": 9,
+        "endLine": 340,
+        "endChar": 45
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cd0206_446efa53",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "I totally agree, I think we should only use --script-context-cells.",
+      "parentUuid": "4586e163_a8c45764",
       "range": {
         "startLine": 340,
         "startChar": 9,
@@ -247,6 +469,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1250b657_b94e3c34",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91ad25d3_4f7eef24",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62f8035d_6aad67f3",
@@ -260,6 +500,24 @@
       "writtenOn": "2025-04-04T09:45:52Z",
       "side": 1,
       "message": "We should also clear the `tagged_value` here in order to avoid memory leaks.",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37563712_f80e6343",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62f8035d_6aad67f3",
       "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -281,6 +539,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70d4ec4_c8914437",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e94b72_5ed1ea9b",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cf9695c_4a31dc3a",
@@ -294,6 +570,30 @@
       "writtenOn": "2025-04-04T09:45:52Z",
       "side": 1,
       "message": "Here and in other places: `typeswitch` might generate a slightly better code by avoiding double checking:\n```\n  typeswitch (newValue) {\n    case (newNumber: Smi): {\n      ...\n    }\n    case (newNumber: HeapNumber): {\n      ...\n    }\n    case (Object): {\n      ...\n    }\n```",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 3
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf436f5_061d5c7f",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "4cf9695c_4a31dc3a",
       "range": {
         "startLine": 425,
         "startChar": 0,
@@ -327,6 +627,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87bcf920_c3eec30d",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f86264_b4de7f5f",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 68
+      },
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e96924d5_aa2bc2d1",
@@ -340,6 +664,24 @@
       "writtenOn": "2025-04-04T09:45:52Z",
       "side": 1,
       "message": "Idea: we could have recorded the fact that this value was converted to a float from a Smi and just return that instead of allocating a new HN here. We could use \"tagged_value\" field for that.\nAnd same for int32\u0027s.",
+      "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da69e697_b1e9960a",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "I like it, but I\u0027ll do this in a follow up. Add a TODO.",
+      "parentUuid": "e96924d5_aa2bc2d1",
       "revId": "6423ed597f569d76fa210a31b92909b865d9af37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

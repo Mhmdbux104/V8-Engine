@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312c242f_1a853304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-04T13:35:01Z",
+      "side": 1,
+      "message": "Thanks for the review! Here\u0027s the _small_ CL! PTAL again!",
+      "revId": "173976bee841628b0f89aaff8b4d8432294da3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
