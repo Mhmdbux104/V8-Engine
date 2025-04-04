@@ -8746,6 +8746,7 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
   Label if_isthin(this);
   Label out(this);
 
+  Comment("ToDirectStringAssembler::TryToDirect");
 #if V8_STATIC_ROOTS_BOOL
   // The seq string check is in the dispatch.
   Goto(&dispatch);
@@ -8918,6 +8919,7 @@ TNode<BoolT> ToDirectStringAssembler::IsOneByte() {
 
 TNode<RawPtrT> ToDirectStringAssembler::TryToSequential(
     StringPointerKind ptr_kind, Label* if_bailout) {
+  Comment("ToDirectStringAssembler::TryToSequential");
   CHECK(ptr_kind == PTR_TO_DATA || ptr_kind == PTR_TO_STRING);
 
   TVARIABLE(RawPtrT, var_result);
