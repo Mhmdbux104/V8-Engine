@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47bdf0e6_6a5e93d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-04T09:55:47Z",
+      "side": 1,
+      "message": "+Nico as reviewer as Darius is OOO.",
+      "revId": "08ba72b2c01639de7da0d52c22e8b5a86134d80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d62f2af_2c548259",
@@ -49,6 +66,47 @@
       "writtenOn": "2025-04-03T18:44:38Z",
       "side": 1,
       "message": "I just realised this can be optimised a little bit, as the default branch may not need a `bti` instruction **if** it\u0027s not included in the final `inputs[2...input_count`. Something like:\n\n```\n  // initialise inputs with default\n  std::fill(\u0026inputs[1], \u0026inputs[input_count], default_operand);\n  for (const CaseInfo\u0026 c : sw.CasesUnsorted()) {\n    ...\n    // override input with new label\n    inputs[value + 2] \u003d g.Label(c.branch);\n  }\n  // Only mark the default block if the cases covered all the inputs\n  if (std::find(\u0026inputs[2], \u0026inputs[input_count], default_operand) \u003d\u003d\n      \u0026inputs[input_count]) {\n    MarkAsTableSwitchTarget(sw.default_branch());\n  }\n```\n\nI suppose iterating over the inputs an additional time is marginal",
+      "revId": "08ba72b2c01639de7da0d52c22e8b5a86134d80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4770e7d_d5bc0c93",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-04T09:55:47Z",
+      "side": 1,
+      "message": "I don\u0027t know if I fully understand it.\nWe don\u0027t have range analysis, right, so we we\u0027d always have a default? Is it about whether the default is only used \"outside of the jump table\" for \"all other values\" or also for one or more slots within the jump table range?",
+      "parentUuid": "0d62f2af_2c548259",
+      "revId": "08ba72b2c01639de7da0d52c22e8b5a86134d80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d182f16f_14e51953",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-04T09:55:47Z",
+      "side": 1,
+      "message": "What\u0027s the effect of this on the jump table? I\u0027d assume we still don\u0027t generate 255 entries?",
+      "range": {
+        "startLine": 2238,
+        "startChar": 8,
+        "endLine": 2238,
+        "endChar": 24
+      },
       "revId": "08ba72b2c01639de7da0d52c22e8b5a86134d80f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
