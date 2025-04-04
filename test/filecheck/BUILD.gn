@@ -1,0 +1,23 @@
+# Copyright 2025 the V8 project authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+group("v8_filecheck") {
+  testonly = true
+
+  data_deps = [
+    ":v8_filecheck_resources",
+    "../../:d8",
+    "../../tools/:v8_testrunner",
+  ]
+
+  data = [ "./" ]
+}
+
+# TODO(mliedtke): Given that we don't use the wrapper as a shell any more, is it
+# still the best idea to copy it into the out_dir or should we consume it from
+# source like the .js files as well?
+copy("v8_filecheck_resources") {
+  sources = [ "filecheck_wrapper.py" ]
+  outputs = [ "$root_out_dir/{{source_file_part}}" ]
+}
