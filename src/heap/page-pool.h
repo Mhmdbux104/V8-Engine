@@ -18,6 +18,8 @@ class MutablePageMetadata;
 // Pool keeps pages allocated and accessible until explicitly flushed.
 class PagePool {
  public:
+  enum class PageKind { Regular, Trusted, Code };
+
   PagePool() = default;
   ~PagePool();
 
@@ -59,11 +61,19 @@ class PagePool {
   size_t GetTotalCount() const;
 
  private:
-  absl::flat_hash_map<Isolate*, std::vector<MutablePageMetadata*>> local_pools;
+  struct PoolsPerKind {
+    std::vector<MutablePageMetadata*> regular;
+    std::vector<MutablePageMetadata*> trusted;
+    std::vector<MutablePageMetadata*> code;
+
+    MutablePageMetadata* TryPop();
+    void Push(MutablePageMetadata*);
+  };
+
+  absl::flat_hash_map<Isolate*, PoolsPerKind> local_pools_;
   // Shared pages are tracked with a logical time. This allows `ReleaseUpTo()`
   // to free all those pages where enough time has passed.
-  std::vector<std::pair<std::vector<MutablePageMetadata*>, size_t>>
-      shared_pool_;
+  std::vector<std::pair<PoolsPerKind, size_t>> shared_pool_;
   size_t next_id_ = 1;
 
   mutable base::Mutex mutex_;
