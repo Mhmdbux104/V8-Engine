@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ee762c_181baba3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-04T15:07:51Z",
+      "side": 1,
+      "message": "LookupIterator is used for all property lookups, not special to Reflect.set.",
+      "revId": "94583dccb6e2e3b3880a45b3ea84d027b4250fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c272ac02_e139e8fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-04T15:07:51Z",
+      "side": 1,
+      "message": "Currently, I don\u0027t think it does the write with a TYPED_ARRAY_INDEX_NOT_FOUND, but it does do the coercion.",
+      "revId": "94583dccb6e2e3b3880a45b3ea84d027b4250fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

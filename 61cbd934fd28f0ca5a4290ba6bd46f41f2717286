@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1bfdd4_634132a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-04T15:07:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "09c81894_200a795a",
+      "revId": "61cbd934fd28f0ca5a4290ba6bd46f41f2717286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4f3deeb_8f38ab27",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I\u0027m afraid you\u0027re missing the following:\n\nFixed: 408118033",
       "parentUuid": "f4f3deeb_8f38ab27",
+      "revId": "61cbd934fd28f0ca5a4290ba6bd46f41f2717286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2987be9f_b420dc37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-04T15:07:51Z",
+      "side": 1,
+      "message": "Oh, oops! Thanks for pointing this out.",
+      "parentUuid": "7901809d_2d1bb5aa",
       "revId": "61cbd934fd28f0ca5a4290ba6bd46f41f2717286",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
