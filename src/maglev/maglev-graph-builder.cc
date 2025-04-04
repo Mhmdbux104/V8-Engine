@@ -4653,6 +4653,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kFloat64Constant:
     case Opcode::kInt32Constant:
     case Opcode::kUint32Constant:
+    case Opcode::kIntPtrConstant:
     case Opcode::kTaggedIndexConstant:
     case Opcode::kTrustedConstant:
     case Opcode::kInt32AbsWithOverflow:
@@ -6055,6 +6056,18 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
         // instead of implementing special handling for it.
         return EmitUnconditionalDeopt(DeoptimizeReason::kWrongMap);
       }
+      if (auto const_object =
+              TryGetConstant(broker(), local_isolate(), lookup_start_object)) {
+        if (const_object->IsJSTypedArray()) {
+          auto const_typed_array = const_object->AsJSTypedArray();
+          if (!const_typed_array.is_on_heap()) {
+            size_t length = const_typed_array.length();
+            if (length <= std::numeric_limits<int32_t>::max()) {
+              return GetInt32Constant(static_cast<int32_t>(length));
+            }
+          }
+        }
+      }
       return BuildLoadTypedArrayLength(lookup_start_object,
                                        access_info.elements_kind());
     }
@@ -6598,11 +6611,31 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementAccessOnTypedArray(
     // TODO(leszeks): Eliminate this check.
     AddNewNode<CheckTypedArrayNotDetached>({object});
   }
+
   ValueNode* index;
-  ValueNode* length;
   GET_VALUE_OR_ABORT(index, GetUint32ElementIndex(index_object));
-  GET_VALUE_OR_ABORT(length, BuildLoadTypedArrayLength(object, elements_kind));
-  AddNewNode<CheckTypedArrayBounds>({index, length});
+
+  // The constant handling below cannot handle RAB/GSAB TypedArrays.
+  bool constant_bounds_check_added = false;
+  CHECK(!IsRabGsabTypedArrayElementsKind(elements_kind));
+  if (auto const_object = TryGetConstant(broker(), local_isolate(), object)) {
+    auto const_typed_array = const_object->AsJSTypedArray();
+    if (!const_typed_array.is_on_heap()) {
+      size_t length = const_typed_array.length();
+      static_assert(ArrayBuffer::kMaxByteLength <=
+                    std::numeric_limits<intptr_t>::max());
+      AddNewNode<CheckTypedArrayBounds>(
+          {index, GetIntPtrConstant(static_cast<intptr_t>(length))});
+      constant_bounds_check_added = true;
+    }
+  }
+
+  if (!constant_bounds_check_added) {
+    ValueNode* length;
+    GET_VALUE_OR_ABORT(length,
+                       BuildLoadTypedArrayLength(object, elements_kind));
+    AddNewNode<CheckTypedArrayBounds>({index, length});
+  }
   switch (keyed_mode.access_mode()) {
     case compiler::AccessMode::kLoad:
       DCHECK(!LoadModeHandlesOOB(keyed_mode.load_mode()));
