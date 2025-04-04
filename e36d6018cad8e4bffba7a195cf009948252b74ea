@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f0c6ba_254a311b",
+        "filename": "tools/clusterfuzz/js_fuzzer/runner.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T09:33:25Z",
+      "side": 0,
+      "message": "This code partially moved into the new script.",
+      "revId": "e36d6018cad8e4bffba7a195cf009948252b74ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c390e5c_74016b38",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T09:33:25Z",
+      "side": 0,
+      "message": "This code partially moved into the new script.",
+      "revId": "e36d6018cad8e4bffba7a195cf009948252b74ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

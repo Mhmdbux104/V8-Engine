@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df643d2_4764b59d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T09:33:25Z",
+      "side": 1,
+      "message": "PTAL. Since this is a bit larger, I left a few review guidelines below.",
+      "revId": "12bda13d61a6bb6bd0af1e2807189e866e0a1a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1522a026_85a5a3f9",
+        "filename": "tools/clusterfuzz/js_fuzzer/db.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T09:33:25Z",
+      "side": 1,
+      "message": "Just small refactorings in this file.",
+      "revId": "12bda13d61a6bb6bd0af1e2807189e866e0a1a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5bc2b70_25e034c5",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/crossover_mutator.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T09:33:25Z",
+      "side": 1,
+      "message": "This is to nullify this probability when used from the new script. We want to do the test insertions without try-catch.",
+      "revId": "12bda13d61a6bb6bd0af1e2807189e866e0a1a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b914d75b_e9570dac",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T09:33:25Z",
+      "side": 1,
+      "message": "Similar to above, but for files that can\u0027t have a copyright header. Like here a json file.",
+      "revId": "12bda13d61a6bb6bd0af1e2807189e866e0a1a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15fe7ba1_60793310",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/db/validate/input.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T09:33:25Z",
+      "side": 1,
+      "message": "The first two will be marked as try-catch required.",
+      "revId": "12bda13d61a6bb6bd0af1e2807189e866e0a1a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546edcdd_ce391aaf",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/db/validate/input.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T09:33:25Z",
+      "side": 1,
+      "message": "This one will be dropped by the validation, because it causes syntax errors in strict mode.",
+      "revId": "12bda13d61a6bb6bd0af1e2807189e866e0a1a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "717bdae8_cec64a03",
+        "filename": "tools/clusterfuzz/js_fuzzer/validate_db.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T09:33:25Z",
+      "side": 1,
+      "message": "This selection partially moved from the old runner code.",
+      "revId": "12bda13d61a6bb6bd0af1e2807189e866e0a1a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac2ed7b_2c515a3c",
+        "filename": "tools/clusterfuzz/js_fuzzer/validate_db.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T09:33:25Z",
+      "side": 1,
+      "message": "This traversal moved from the old script mutator code.",
+      "revId": "12bda13d61a6bb6bd0af1e2807189e866e0a1a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
