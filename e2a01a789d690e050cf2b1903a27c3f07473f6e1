@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abd856d_126e8c3c",
+        "filename": "tools/clusterfuzz/js_fuzzer/validate_db.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-04T13:14:02Z",
+      "side": 1,
+      "message": "Fly-by fix after testing this locally. Some expressions in the DB tried to re-declare variables, which led to earlier errors and would normally lead to the cross-over mutator bailing out entirely. I\u0027ll treat these the same as syntax errors and just don\u0027t use these statements any longer.",
+      "revId": "e2a01a789d690e050cf2b1903a27c3f07473f6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
