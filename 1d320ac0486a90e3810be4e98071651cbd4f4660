@@ -67,6 +67,24 @@
       "message": "Nit: Can you please add a comment here and at the call site of StartTearDown in Isolate::Deinit() that a GC might happen here.",
       "revId": "1d320ac0486a90e3810be4e98071651cbd4f4660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c856ddba_059884fc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6060,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-04T13:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb330367_d024dc17",
+      "revId": "1d320ac0486a90e3810be4e98071651cbd4f4660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
