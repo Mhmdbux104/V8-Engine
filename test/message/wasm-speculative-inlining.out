@@ -73,3 +73,4 @@ Test return_call_indirect speculative inlining with 5 different callees during f
 [function 0: call #0: megamorphic]
 [function 0: expanding topmost caller... budget=min(50, 7000), size 9->9 queueing 1 callee(s)]
 [function 0: emitted {NUMBER} nodes]
+Adding a non-matching line.
