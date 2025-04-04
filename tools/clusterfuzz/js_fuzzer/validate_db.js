@@ -92,7 +92,7 @@ function main() {
   }
 
   const mutateDb = new db.MutateDb(program.input_dir);
-  const crossover = new CrossOverMutator(undefined, mutateDb, 0.0);
+  const crossover = new CrossOverMutator(undefined, mutateDb);
 
   result = [];
   for (const record of mutateDb.all) {
