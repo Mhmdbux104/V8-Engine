@@ -1,0 +1,363 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f55eae_11d4c24a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Typo: `side`.",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d03aea_6cc9b99b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "second round",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8a9699_d6560ac7",
+        "filename": "src/heap/heap-visitor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "It seems there was an alphabetical order here.",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e84ef1f_92cdafdc",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Here and on other archs: and `+ kIeeeDoubleMantissaWordOffset`.\nMaybe we should make a macro or something?",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a5aba5_a4976afd",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Ditto: and `+ kIeeeDoubleMantissaWordOffset`.",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47593149_57b44a59",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Don\u0027t forget to remove these at some point.",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3a4cd6_c89b633a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3432,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "offset!",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "216874d9_6b446779",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3537,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Can we store without a write barrier here?",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aee8304_5f5b18a2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3543,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "offset!",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c786ac6_b0fe7504",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "V8_INLINE maybe?",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d48a8d_ab7893dc",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "How about `NotifyContextCellChanged` or something?",
+      "range": {
+        "startLine": 501,
+        "startChar": 5,
+        "endLine": 501,
+        "endChar": 21
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345a5a70_8aa324d8",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "`\u003cHeapNumber\u003e` would be nicer.\nV8_INLINE maybe?",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db3105b_fa126567",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Here and below: maybe `Cast\u003cHeapObject\u003e(*new_value)` to avoid second Smi check? I wonder if compiler is smart enough to eliminate it.",
+      "range": {
+        "startLine": 579,
+        "startChar": 30,
+        "endLine": 579,
+        "endChar": 41
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba7e84b_2ac878d1",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 592,
+        "startChar": 25,
+        "endLine": 592,
+        "endChar": 36
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a179ad_5736fac0",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 603,
+        "startChar": 30,
+        "endLine": 603,
+        "endChar": 42
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "258bc1e6_70431743",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5c804f_ed507bd1",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Ditto: name.",
+      "range": {
+        "startLine": 305,
+        "startChar": 6,
+        "endLine": 305,
+        "endChar": 22
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edb65e8_f5a21291",
+        "filename": "src/objects/map.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Alphabetical order.",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa884a1_a35ac068",
+        "filename": "src/objects/object-list-macros.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T14:35:14Z",
+      "side": 1,
+      "message": "Order!",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
