@@ -16,6 +16,23 @@
       "message": "Lost the approval bits due to merge conflicts, can you please re-stamp? Thanks, and thanks for the reviews and patience.",
       "revId": "944738d5edba6060bcb1ef2b5e97b4861c37e92c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bada3e4e_b588fb27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-04T10:29:09Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "944738d5edba6060bcb1ef2b5e97b4861c37e92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
