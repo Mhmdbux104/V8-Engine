@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "112d57b7_4921a38a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-04T15:39:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "07f5a192_0e0448e7",
+      "revId": "94583dccb6e2e3b3880a45b3ea84d027b4250fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c272ac02_e139e8fc",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "PTAL, let me know it seems awkward or missing something :)",
       "parentUuid": "c272ac02_e139e8fc",
+      "revId": "94583dccb6e2e3b3880a45b3ea84d027b4250fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2e4c9c_b716f428",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-04T15:39:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b32b084d_07695476",
       "revId": "94583dccb6e2e3b3880a45b3ea84d027b4250fdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
