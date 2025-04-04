@@ -148,15 +148,12 @@ class SemiSpace final : public Space {
  private:
   bool AllocateFreshPage();
 
-  void RewindPages(int num_pages);
-
   // Iterates all pages and properly initializes page flags for this space.
   void FixPagesFlags();
 
   void IncrementCommittedPhysicalMemory(size_t increment_value);
   void DecrementCommittedPhysicalMemory(size_t decrement_value);
 
-  void ShrinkCapacityTo(size_t capacity);
   void Reset();
 
   // The currently committed space capacity.
@@ -376,9 +373,6 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
 #endif
 
   void MakeIterable() override;
-
-  void MakeAllPagesInFromSpaceIterable();
-  void MakeUnusedPagesInToSpaceIterable();
 
   PageMetadata* first_page() final { return to_space_.first_page(); }
   PageMetadata* last_page() final { return to_space_.last_page(); }
