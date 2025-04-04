@@ -397,6 +397,7 @@ void RegExpBuiltinsAssembler::GetStringPointers(
     TNode<IntPtrT> last_index, TNode<IntPtrT> string_length,
     String::Encoding encoding, TVariable<RawPtrT>* var_string_start,
     TVariable<RawPtrT>* var_string_end) {
+  Comment("RegExpBuiltinsAssembler::GetStringPointers");
   DCHECK_EQ(var_string_start->rep(), MachineType::PointerRepresentation());
   DCHECK_EQ(var_string_end->rep(), MachineType::PointerRepresentation());
 
@@ -634,7 +635,7 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal(
   ToDirectStringAssembler to_direct(state(), string);
 
   TVARIABLE(UintPtrT, var_result, UintPtrConstant(0));
-  Label out(this), atom(this), runtime(this, Label::kDeferred),
+  Label out(this), irregexp(this), atom(this), runtime(this, Label::kDeferred),
       retry_experimental(this, Label::kDeferred);
 
   // At this point, last_index is definitely a canonicalized non-negative
@@ -666,26 +667,28 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal(
   // Since the type tag is in trusted space, it is safe to interpret
   // RegExpData as IrRegExpData/AtomRegExpData in the respective branches
   // without checks.
+  TNode<Smi> tag = LoadObjectField<Smi>(data, RegExpData::kTypeTagOffset);
+  Branch(SmiEqual(tag, SmiConstant(RegExpData::Type::ATOM)), &atom, &irregexp);
+
+  // This is moved to the top because, confusingly, this makes it get scheduled
+  // _after_ the irregexp path.
+  // TODO(leszeks): Fix the scheduler so that this is more intuitive.
+  BIND(&atom);
   {
-    Label next(this), unreachable(this, Label::kDeferred);
-    TNode<Int32T> tag =
-        SmiToInt32(LoadObjectField<Smi>(data, RegExpData::kTypeTagOffset));
-
-    int32_t values[] = {
-        static_cast<uint8_t>(RegExpData::Type::IRREGEXP),
-        static_cast<uint8_t>(RegExpData::Type::ATOM),
-        static_cast<uint8_t>(RegExpData::Type::EXPERIMENTAL),
-    };
-    Label* labels[] = {&next, &atom, &next};
-
-    static_assert(arraysize(values) == arraysize(labels));
-    Switch(tag, &unreachable, values, labels, arraysize(values));
-
-    BIND(&unreachable);
-    Unreachable();
-
-    BIND(&next);
+    CSA_DCHECK(this,
+               SmiEqual(LoadObjectField<Smi>(data, RegExpData::kTypeTagOffset),
+                        SmiConstant(RegExpData::Type::ATOM)));
+    var_result =
+        RegExpExecAtom(context, CAST(data), string, CAST(last_index),
+                       result_offsets_vector, result_offsets_vector_length);
+    Goto(&out);
   }
+
+  BIND(&irregexp);
+  CSA_DCHECK(
+      this,
+      Word32Or(SmiEqual(tag, SmiConstant(RegExpData::Type::IRREGEXP)),
+               SmiEqual(tag, SmiConstant(RegExpData::Type::EXPERIMENTAL))));
 
   // Check (number_of_captures + 1) * 2 <= offsets vector size.
   CSA_DCHECK(
@@ -750,6 +753,7 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal(
   Label if_exception(this, Label::kDeferred);
 
   {
+    Comment("Call irregexp code");
     IncrementCounter(isolate()->counters()->regexp_entry_native(), 1);
 
     // Set up args for the final call into generated Irregexp code.
@@ -898,14 +902,6 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal(
     StoreNoWriteBarrier(MachineType::PointerRepresentation(), vector_arg,
                         IntPtrConstant(0));
 #endif  // DEBUG
-    Goto(&out);
-  }
-
-  BIND(&atom);
-  {
-    var_result =
-        RegExpExecAtom(context, CAST(data), string, CAST(last_index),
-                       result_offsets_vector, result_offsets_vector_length);
     Goto(&out);
   }
 
