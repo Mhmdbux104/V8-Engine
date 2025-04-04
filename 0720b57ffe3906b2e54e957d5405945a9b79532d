@@ -16,6 +16,70 @@
       "message": "Followed suggestions.",
       "revId": "0720b57ffe3906b2e54e957d5405945a9b79532d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc51ddd0_d89e50b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-04T20:28:50Z",
+      "side": 1,
+      "message": "Thanks! LGTM with small nits.",
+      "parentUuid": "0fae5447_263fe3e4",
+      "revId": "0720b57ffe3906b2e54e957d5405945a9b79532d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58e3648_f7e56ef0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 4788,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-04T20:28:50Z",
+      "side": 1,
+      "message": "nit:\n\n```suggestion\n    DCHECK_LE(count, static_cast\u003cint\u003e(sig-\u003eparameter_count()));\n```",
+      "range": {
+        "startLine": 4788,
+        "startChar": 4,
+        "endLine": 4788,
+        "endChar": 10
+      },
+      "revId": "0720b57ffe3906b2e54e957d5405945a9b79532d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db67fc68_59d96c2c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 6790,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-04T20:28:50Z",
+      "side": 1,
+      "message": "I meant that we could even remove these two functions and just use `PushValueTypes` everywhere. But keeping them also seems fine so feel free to ignore.",
+      "range": {
+        "startLine": 6783,
+        "startChar": 0,
+        "endLine": 6790,
+        "endChar": 0
+      },
+      "revId": "0720b57ffe3906b2e54e957d5405945a9b79532d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
