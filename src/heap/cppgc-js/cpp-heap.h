@@ -25,10 +25,12 @@ static_assert(
 #include "src/logging/metrics.h"
 #include "src/objects/cpp-heap-object-wrapper.h"
 #include "src/objects/js-objects.h"
+#include "src/profiler/heap-snapshot-util.h"
 
 namespace v8 {
 
 class Isolate;
+class EmbedderGraph;
 
 namespace internal {
 
