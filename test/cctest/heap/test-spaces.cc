@@ -150,7 +150,8 @@ static void VerifyMemoryChunk(Isolate* isolate, Heap* heap,
         memory_chunk->ChunkAddress() + memory_chunk->size());
   CHECK(static_cast<size_t>(memory_chunk->area_size()) == area_size);
 
-  memory_allocator->Free(MemoryAllocator::FreeMode::kImmediately, memory_chunk);
+  memory_allocator->Free(MemoryAllocator::FreeMode::kImmediately, memory_chunk,
+                         space->identity());
 }
 
 static unsigned int PseudorandomAreaSize() {
