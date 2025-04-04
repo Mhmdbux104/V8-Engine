@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58aad21c_b664b59b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-04-04T09:20:06Z",
+      "side": 1,
+      "message": "To be honest, I originally thought the BranchHints were introduced for WebAssembly and then forgot when I found out otherwise. I\u0027ve removed the restriction. Performance wise, no... it\u0027s a feature coming in the future and we\u0027re just trying to be proactive. I will benchmark and revisit this when possible.",
+      "parentUuid": "9af4a126_6ece0844",
+      "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ccb758d_cf2d6d8c",
@@ -101,6 +119,30 @@
       "writtenOn": "2025-04-03T15:35:46Z",
       "side": 1,
       "message": "I know that `B` was already doing the same thing, but what\u0027s the reasoning for having 2 `Bc` functions with the same arguments but inverted? I\u0027m predicting that folks will randomly use one or the other, so having a single one would be better imo (unless there is a good reason for having 2 of course)",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 40
+      },
+      "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f4e4bd_ef39511e",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-04-04T09:20:06Z",
+      "side": 1,
+      "message": "There are many whys of the macro-assembler elude me! I assumed this was something to do with, weird, header organisation. But nothing whs fallen over with one removed.",
+      "parentUuid": "5ccb758d_cf2d6d8c",
       "range": {
         "startLine": 562,
         "startChar": 0,
@@ -218,6 +260,30 @@
       "writtenOn": "2025-04-03T15:35:46Z",
       "side": 1,
       "message": "nit: DCHECK_EQ",
+      "range": {
+        "startLine": 357,
+        "startChar": 4,
+        "endLine": 357,
+        "endChar": 10
+      },
+      "revId": "c2490ac4b755fc9b7f2cfde0d076c3ddae384e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48f1d3a_293dda65",
+        "filename": "src/compiler/backend/instruction-selector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-04-04T09:20:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82aebe58_5c033c01",
       "range": {
         "startLine": 357,
         "startChar": 4,
