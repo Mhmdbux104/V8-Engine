@@ -103,7 +103,7 @@ class MemoryAllocator {
       ::v8::PageAllocator::SharedMemory* shared_memory, Address new_address);
 
   V8_EXPORT_PRIVATE void Free(MemoryAllocator::FreeMode mode,
-                              MutablePageMetadata* chunk);
+                              MutablePageMetadata* chunk, AllocationSpace id);
   void FreeReadOnlyPage(ReadOnlyPageMetadata* chunk);
 
   // Returns allocated spaces in bytes.
