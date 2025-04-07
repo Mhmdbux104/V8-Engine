@@ -16,6 +16,107 @@
       "message": "thanks, ptal again!\njgruber: could you review heap-refs.cc since we talked about it\nnicohartmann: darius is now ooo, could you review the compiler parts?\n\nthanks!",
       "revId": "0969bb613120acabd3b50d971383c951b264d920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4a072f_76a12162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T11:50:44Z",
+      "side": 1,
+      "message": "Nice! LGTM!",
+      "revId": "0969bb613120acabd3b50d971383c951b264d920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2cea67d_0b146e1d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6509,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T11:50:44Z",
+      "side": 1,
+      "message": "Nit: is it worth recording the property here? Would we always ended up in this code anyways?",
+      "range": {
+        "startLine": 6505,
+        "startChar": 0,
+        "endLine": 6509,
+        "endChar": 53
+      },
+      "revId": "0969bb613120acabd3b50d971383c951b264d920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6bdc1e6_300b7238",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6903,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T11:50:44Z",
+      "side": 1,
+      "message": "Nit: could you add a TODO here \"Consider hoisting array data pointer\" (you can put in my name).",
+      "range": {
+        "startLine": 6903,
+        "startChar": 0,
+        "endLine": 6903,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3cb83036_9d16bc52",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 5856,
+                "startChar": 0,
+                "endLine": 5857,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 6903,
+                "startChar": 0,
+                "endLine": 6903,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(leszeks): Consider hoisting array data pointer.\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir.cc",
+              "range": {
+                "startLine": 6965,
+                "startChar": 0,
+                "endLine": 6965,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(leszeks): Consider hoisting array data pointer.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0969bb613120acabd3b50d971383c951b264d920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
