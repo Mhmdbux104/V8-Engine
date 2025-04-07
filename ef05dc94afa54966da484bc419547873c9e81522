@@ -22,6 +22,30 @@
       },
       "revId": "ef05dc94afa54966da484bc419547873c9e81522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649d9a62_2654dcf6",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-04-07T15:19:03Z",
+      "side": 0,
+      "message": "The code below is able to handle a null isolate.\n\nWhen there is no sandbox, the array buffer backing does not have to be in a particular place and the default allocator (which just uses calloc) is fine.",
+      "parentUuid": "056216af_25937179",
+      "range": {
+        "startLine": 329,
+        "startChar": 17,
+        "endLine": 329,
+        "endChar": 24
+      },
+      "revId": "ef05dc94afa54966da484bc419547873c9e81522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
