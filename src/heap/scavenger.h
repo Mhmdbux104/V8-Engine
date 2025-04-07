@@ -189,6 +189,8 @@ class Scavenger {
   void PushPinnedPromotedObject(Tagged<HeapObject> object, Tagged<Map> map,
                                 int object_size);
 
+  bool TryShortcutPinnedObject(Tagged<HeapObject> object, Tagged<Map> map);
+
   ScavengerCollector* const collector_;
   Heap* const heap_;
   EmptyChunksList::Local local_empty_chunks_;
