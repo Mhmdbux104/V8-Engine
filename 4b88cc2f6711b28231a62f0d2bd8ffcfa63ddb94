@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b12344_fb42ae46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2025-04-07T15:55:01Z",
+      "side": 1,
+      "message": "Hi,\n\nI\u0027ve been looking into enabling jump-table switches for builtins on arm64, as we use position-independent code already. However I noticed we didn\u0027t disassemble them correctly, so I thought I\u0027d fix that first.\n\nWDYT?",
+      "revId": "4b88cc2f6711b28231a62f0d2bd8ffcfa63ddb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
