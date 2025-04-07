@@ -378,7 +378,7 @@ TEST_F(PoolTest, UnmapOnTeardown) {
   tracking_page_allocator()->CheckPagePermissions(chunk_address, page_size,
                                                   PageAllocator::kReadWrite);
 
-  allocator()->Free(MemoryAllocator::FreeMode::kPool, page);
+  allocator()->Free(MemoryAllocator::FreeMode::kPool, page, OLD_SPACE);
   tracking_page_allocator()->CheckPagePermissions(chunk_address, page_size,
                                                   PageAllocator::kReadWrite);
   pool()->ReleaseImmediately(i_isolate());
