@@ -8,6 +8,7 @@
 #include "absl/container/flat_hash_map.h"
 #include "include/v8-platform.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
 
 namespace v8 {
 namespace internal {
@@ -25,13 +26,13 @@ class PagePool {
   PagePool& operator=(const PagePool&) = delete;
 
   // Adds page to the pool.
-  void Add(Isolate* isolate, MutablePageMetadata* chunk);
+  void Add(Isolate* isolate, AllocationSpace id, MutablePageMetadata* chunk);
 
   // Tries to get page from the pool. Order of priority for pools:
   //   (1) Local pool for the isolate.
   //   (2) Shared pool.
   //   (3) Steal from another isolate.
-  MutablePageMetadata* Remove(Isolate* isolate);
+  MutablePageMetadata* Remove(Isolate* isolate, AllocationSpace id);
 
   // Used to release the local page pool for this isolate on isolate teardown.
   // If a task can be scheduled on another isolate, freeing of pooled pages will
@@ -59,11 +60,22 @@ class PagePool {
   size_t GetTotalCount() const;
 
  private:
-  absl::flat_hash_map<Isolate*, std::vector<MutablePageMetadata*>> local_pools;
+  struct PoolsPerKind {
+    std::vector<MutablePageMetadata*> regular;
+    std::vector<MutablePageMetadata*> trusted;
+    std::vector<MutablePageMetadata*> code;
+
+    MutablePageMetadata* TryPop(AllocationSpace id);
+    void Push(AllocationSpace id, MutablePageMetadata* page);
+    size_t DeleteAll();
+
+    std::vector<MutablePageMetadata*>& pages_for_id(AllocationSpace id);
+  };
+
+  absl::flat_hash_map<Isolate*, PoolsPerKind> local_pools_;
   // Shared pages are tracked with a logical time. This allows `ReleaseUpTo()`
   // to free all those pages where enough time has passed.
-  std::vector<std::pair<std::vector<MutablePageMetadata*>, size_t>>
-      shared_pool_;
+  std::vector<std::pair<PoolsPerKind, size_t>> shared_pool_;
   size_t next_id_ = 1;
 
   mutable base::Mutex mutex_;
