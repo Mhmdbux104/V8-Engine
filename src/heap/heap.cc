@@ -4853,7 +4853,8 @@ void Heap::IterateConservativeStackRoots(
   DCHECK(IsGCWithStack());
 
   if (IsGCWithMainThreadStack()) {
-    stack().IteratePointersUntilMarker(stack_visitor);
+    stack().IteratePointersUntilMarker(
+        stack_visitor, isolate()->CalculateExcludedStackRanges());
   }
   stack().IterateBackgroundStacks(stack_visitor);
 }
