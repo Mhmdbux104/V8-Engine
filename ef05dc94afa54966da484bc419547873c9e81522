@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056216af_25937179",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-07T13:37:48Z",
+      "side": 0,
+      "message": "What\u0027s the rationale of not requiring to enter an isolate?",
+      "range": {
+        "startLine": 329,
+        "startChar": 17,
+        "endLine": 329,
+        "endChar": 24
+      },
+      "revId": "ef05dc94afa54966da484bc419547873c9e81522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
