@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3fa3c1b_de8c8b16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-07T12:28:57Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "0969bb613120acabd3b50d971383c951b264d920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2cea67d_0b146e1d",
@@ -48,6 +65,30 @@
       "writtenOn": "2025-04-07T11:50:44Z",
       "side": 1,
       "message": "Nit: is it worth recording the property here? Would we always ended up in this code anyways?",
+      "range": {
+        "startLine": 6505,
+        "startChar": 0,
+        "endLine": 6509,
+        "endChar": 53
+      },
+      "revId": "0969bb613120acabd3b50d971383c951b264d920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f53ddb_b6c3ef28",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6509,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-07T12:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2cea67d_0b146e1d",
       "range": {
         "startLine": 6505,
         "startChar": 0,
@@ -115,6 +156,30 @@
           ]
         }
       ],
+      "revId": "0969bb613120acabd3b50d971383c951b264d920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82b8b27_305b222f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6903,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-07T12:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6bdc1e6_300b7238",
+      "range": {
+        "startLine": 6903,
+        "startChar": 0,
+        "endLine": 6903,
+        "endChar": 54
+      },
       "revId": "0969bb613120acabd3b50d971383c951b264d920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
