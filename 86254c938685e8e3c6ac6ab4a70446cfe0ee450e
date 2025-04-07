@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8735af_1f938036",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3782,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 0,
+      "message": "Please make it print `\u003cContextCell\u003e`.",
+      "revId": "86254c938685e8e3c6ac6ab4a70446cfe0ee450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f514b19_298f479f",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 0,
+      "message": "I think in this case we should allocate `ContextCell` in `kConst` mode.",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 613,
+        "endChar": 0
+      },
+      "revId": "86254c938685e8e3c6ac6ab4a70446cfe0ee450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b17517e_dc44d045",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 0,
+      "message": "`case CONTEXT_SIDE_CELL_TYPE:`",
+      "revId": "86254c938685e8e3c6ac6ab4a70446cfe0ee450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

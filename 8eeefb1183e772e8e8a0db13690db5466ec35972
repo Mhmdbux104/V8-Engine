@@ -16,6 +16,487 @@
       "message": "PTAL again!",
       "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0918cd92_05e308c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "getting there...",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6f8c83_0e5e7b2f",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s store `int32` values at `\u0026double_value_`.",
+      "range": {
+        "startLine": 78,
+        "startChar": 42,
+        "endLine": 78,
+        "endChar": 74
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cda8f9_2f0be10d",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "It seems we should do this only if we managed to get a constant value.",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe826fc_42a2f4cd",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Please add `static_assert`s documenting assumptions on the `ContextCell::State` values.",
+      "range": {
+        "startLine": 1641,
+        "startChar": 52,
+        "endLine": 1641,
+        "endChar": 72
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae72c86_a7b66bc0",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "IIRC, you wanted to skip this case when 32-bit Smis are enabled.",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5650904_b6e8b162",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Nit here and in other places: `cell` to be consistent.",
+      "range": {
+        "startLine": 1760,
+        "startChar": 33,
+        "endLine": 1760,
+        "endChar": 37
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a945d12_a9385a2d",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1775,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Ditto: not for 32-bit smis.",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f33f42_f79394ba",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2921,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Ditto: `static_assert`s about assumtions.",
+      "range": {
+        "startLine": 2921,
+        "startChar": 15,
+        "endLine": 2921,
+        "endChar": 35
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac76b2d_4494d005",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2928,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Ditto: not for 32-bit Smis.",
+      "range": {
+        "startLine": 2928,
+        "startChar": 47,
+        "endLine": 2928,
+        "endChar": 66
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e229caa7_3ddbe061",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3049,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Ditto: not for 32-bit Smis.",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc80f510_fbccbc69",
+        "filename": "src/deoptimizer/deoptimize-reason.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "context cell",
+      "range": {
+        "startLine": 118,
+        "startChar": 34,
+        "endLine": 118,
+        "endChar": 55
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee151a4_4c323d00",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Nit: it would be nice to make `state` accessors return/accept `ContextCell::State` type.",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 963,
+        "endChar": 0
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf35af45_e1ab2738",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Please verify `tagged_value` too.",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bdcc47a_5896c2f8",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Please add `static_assert`s regarding used assumptions.",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a201fec_6679ec27",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Maybe `NotifyContextCellChanged` or `NotifyContextCellStateChanged`?",
+      "range": {
+        "startLine": 502,
+        "startChar": 15,
+        "endLine": 502,
+        "endChar": 32
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c38ef34_2a7245df",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Extra parenthesis.",
+      "range": {
+        "startLine": 605,
+        "startChar": 29,
+        "endLine": 605,
+        "endChar": 31
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "825c6ce1_347222a3",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "I think it\u0027s better to split value setters from state setters. Otherwise we are forced to update state even when it\u0027s not necessary.",
+      "range": {
+        "startLine": 882,
+        "startChar": 0,
+        "endLine": 885,
+        "endChar": 0
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1fe2fb3_6a4035e6",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Once we decide the name for `NotifyContextCell` we can use it here too.",
+      "range": {
+        "startLine": 307,
+        "startChar": 15,
+        "endLine": 307,
+        "endChar": 36
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3de726d_96648326",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Here and below: we should first store value and then state. \nQuestion: how to enforce acquire/release fence from Torque?",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc51699_4caa2c76",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Suggestion: how about passing \"from\" state as constexpr parameter and let the function figure out whether it should \"invalidate if not int32\" or not. This way it would be easier to read this code.",
+      "range": {
+        "startLine": 371,
+        "startChar": 30,
+        "endLine": 371,
+        "endChar": 51
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efdfff00_37937801",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Here and below: `kZero`.",
+      "range": {
+        "startLine": 372,
+        "startChar": 28,
+        "endLine": 372,
+        "endChar": 42
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084350ce_792e7a44",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "Maybe `dcheck` about state value assumptions?",
+      "range": {
+        "startLine": 440,
+        "startChar": 6,
+        "endLine": 440,
+        "endChar": 35
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65d5988_52d59c5c",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T20:38:47Z",
+      "side": 1,
+      "message": "TODO(victorgomes): and in this case `tagged_value` could have contained the `HeapNumber` from which this `double_value` value was initialized.",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
