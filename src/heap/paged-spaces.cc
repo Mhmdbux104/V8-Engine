@@ -97,14 +97,11 @@ void PagedSpaceBase::TearDown() {
   while (!memory_chunk_list_.Empty()) {
     MutablePageMetadata* chunk = memory_chunk_list_.front();
     memory_chunk_list_.Remove(chunk);
-    const auto mode = (id_ == NEW_SPACE || id_ == OLD_SPACE)
-                          ? MemoryAllocator::FreeMode::kPool
-                          : MemoryAllocator::FreeMode::kImmediately;
-    if (mode == MemoryAllocator::FreeMode::kPool &&
-        (is_marking || V8_ENABLE_STICKY_MARK_BITS_BOOL)) {
+    if (is_marking || V8_ENABLE_STICKY_MARK_BITS_BOOL) {
       chunk->ClearLiveness();
     }
-    heap()->memory_allocator()->Free(mode, chunk);
+    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, chunk,
+                                     identity());
   }
   accounting_stats_.Clear();
 }
@@ -299,9 +296,7 @@ bool PagedSpaceBase::TryExpand(LocalHeap* local_heap, AllocationOrigin origin) {
     }
   }
   const MemoryAllocator::AllocationMode allocation_mode =
-      (identity() == NEW_SPACE || identity() == OLD_SPACE)
-          ? MemoryAllocator::AllocationMode::kUsePool
-          : MemoryAllocator::AllocationMode::kRegular;
+      MemoryAllocator::AllocationMode::kUsePool;
   PageMetadata* page = heap()->memory_allocator()->AllocatePage(
       allocation_mode, this, executable());
   if (page == nullptr) return false;
@@ -330,7 +325,7 @@ size_t PagedSpaceBase::Waste() const {
 }
 
 void PagedSpaceBase::ReleasePage(PageMetadata* page) {
-  ReleasePageImpl(page, MemoryAllocator::FreeMode::kImmediately);
+  ReleasePageImpl(page, MemoryAllocator::FreeMode::kPool);
 }
 
 void PagedSpaceBase::ReleasePageImpl(PageMetadata* page,
@@ -353,7 +348,7 @@ void PagedSpaceBase::ReleasePageImpl(PageMetadata* page,
   AccountUncommitted(page->size());
   DecrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
   accounting_stats_.DecreaseCapacity(page->area_size());
-  heap()->memory_allocator()->Free(free_mode, page);
+  heap()->memory_allocator()->Free(free_mode, page, identity());
 }
 
 std::unique_ptr<ObjectIterator> PagedSpaceBase::GetObjectIterator(Heap* heap) {
@@ -644,10 +639,6 @@ void OldSpace::AddPromotedPage(PageMetadata* page, FreeMode free_mode) {
   if (free_mode == FreeMode::kLinkCategory) {
     RelinkFreeListCategories(page);
   }
-}
-
-void OldSpace::ReleasePage(PageMetadata* page) {
-  ReleasePageImpl(page, MemoryAllocator::FreeMode::kPool);
 }
 
 void OldSpace::RelinkQuarantinedPageFreeList(PageMetadata* page,
