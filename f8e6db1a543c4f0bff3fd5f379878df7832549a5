@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "52b1f547_a014df05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09f55eae_11d4c24a",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "53d03aea_6cc9b99b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21912ed1_99284b57",
+        "filename": "src/heap/heap-visitor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Due to renaming... It was Exntended before! 😊\nDone.",
+      "parentUuid": "0d8a9699_d6560ac7",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e84ef1f_92cdafdc",
@@ -71,6 +113,24 @@
       "writtenOn": "2025-04-04T14:35:14Z",
       "side": 1,
       "message": "Here and on other archs: and `+ kIeeeDoubleMantissaWordOffset`.\nMaybe we should make a macro or something?",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec781a3_0f6f4911",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "As suggested offline, I\u0027m removing all the kIeeeDoubleMantissaWordOffset, since we don\u0027t care of maintaining this a NaN value.",
+      "parentUuid": "8e84ef1f_92cdafdc",
       "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0265302d_61b40d15",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a5aba5_a4976afd",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47593149_57b44a59",
@@ -105,6 +183,24 @@
       "writtenOn": "2025-04-04T14:35:14Z",
       "side": 1,
       "message": "Don\u0027t forget to remove these at some point.",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9284acd2_5ae000e7",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47593149_57b44a59",
       "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +239,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "716bb4cc_5431127e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3537,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "I guess so. In any case, the write barrier will be elided here automagically.\nBuildCheckSmi asserts the {value} to be Smi.\nBuildStoreTaggedField calls CanElideWriteBarrier\nCanElideWriteBarrier will see that {values} is a Smi an returns true.\n\nBut I guess we can avoid all this by calling BuildStoreTaggedFieldNoWriteBarrier.\nDone.",
+      "parentUuid": "216874d9_6b446779",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aee8304_5f5b18a2",
@@ -177,6 +291,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "235005ad_54960748",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Done, but afaik a small function in unnamed namespace is _basically_ equivalent to a the keyword inline (which does not force the compiler to necessary inline the function).",
+      "parentUuid": "9c786ac6_b0fe7504",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d48a8d_ab7893dc",
@@ -190,6 +322,30 @@
       "writtenOn": "2025-04-04T14:35:14Z",
       "side": 1,
       "message": "How about `NotifyContextCellChanged` or something?",
+      "range": {
+        "startLine": 501,
+        "startChar": 5,
+        "endLine": 501,
+        "endChar": 21
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb17649_584b19c1",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Nice. Done.",
+      "parentUuid": "06d48a8d_ab7893dc",
       "range": {
         "startLine": 501,
         "startChar": 5,
@@ -217,6 +373,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b58f68_57086346",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "345a5a70_8aa324d8",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2db3105b_fa126567",
@@ -230,6 +404,30 @@
       "writtenOn": "2025-04-04T14:35:14Z",
       "side": 1,
       "message": "Here and below: maybe `Cast\u003cHeapObject\u003e(*new_value)` to avoid second Smi check? I wonder if compiler is smart enough to eliminate it.",
+      "range": {
+        "startLine": 579,
+        "startChar": 30,
+        "endLine": 579,
+        "endChar": 41
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d6ef11_a1960373",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Are you talking about the Smi check inside the IsHeapNumber? It should.\n\nA quick objdump suggested that as well:\n\n```\n// Checking for sminess\n 181ad96:\t41 f6 c7 01          \ttest   $0x1,%r15b\n 181ad9a:\t75 10                \tjne    181adac \u003c_ZN2v88internal7Context25StoreScriptContextElementENS0_12DirectHandleIS1_EEiNS2_INS0_6ObjectEEEPNS0_7IsolateE+0x6c\u003e\n // ... do smi case ...\n // Return (as a jmp to a cleaning block).\n 181adaa:\teb 61                \tjmp    181ae0d \u003c_ZN2v88internal7Context25StoreScriptContextElementENS0_12DirectHandleIS1_EEiNS2_INS0_6ObjectEEEPNS0_7IsolateE+0xcd\u003e\n // Load map.\n 181adac:\t41 8b 47 ff          \tmov    -0x1(%r15),%eax\n // Check is HeapNumber.\n 181adb0:\t3d 15 05 00 00       \tcmp    $0x515,%eax\n 181adb5:\t75 0b                \tjne    181adc2 \u003c_ZN2v88internal7Context25StoreScriptContextElementENS0_12DirectHandleIS1_EEiNS2_INS0_6ObjectEEEPNS0_7IsolateE+0x82\u003e\n // ...\n```\n\nI think is more readable with a cascading Is\u003c\u003e...",
+      "parentUuid": "2db3105b_fa126567",
       "range": {
         "startLine": 579,
         "startChar": 30,
@@ -263,6 +461,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87abb06d_2da1fb0c",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba7e84b_2ac878d1",
+      "range": {
+        "startLine": 592,
+        "startChar": 25,
+        "endLine": 592,
+        "endChar": 36
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90a179ad_5736fac0",
@@ -276,6 +498,30 @@
       "writtenOn": "2025-04-04T14:35:14Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 603,
+        "startChar": 30,
+        "endLine": 603,
+        "endChar": 42
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f7c525_206e25e5",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90a179ad_5736fac0",
       "range": {
         "startLine": 603,
         "startChar": 30,
@@ -303,6 +549,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cca42a4_8aa56024",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "258bc1e6_70431743",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da5c804f_ed507bd1",
@@ -316,6 +580,30 @@
       "writtenOn": "2025-04-04T14:35:14Z",
       "side": 1,
       "message": "Ditto: name.",
+      "range": {
+        "startLine": 305,
+        "startChar": 6,
+        "endLine": 305,
+        "endChar": 22
+      },
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fb6c1d_83781825",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da5c804f_ed507bd1",
       "range": {
         "startLine": 305,
         "startChar": 6,
@@ -343,6 +631,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c0e04a_46e01328",
+        "filename": "src/objects/map.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8edb65e8_f5a21291",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fa884a1_a35ac068",
@@ -356,6 +662,24 @@
       "writtenOn": "2025-04-04T14:35:14Z",
       "side": 1,
       "message": "Order!",
+      "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942e52b4_ba23fa61",
+        "filename": "src/objects/object-list-macros.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-07T08:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa884a1_a35ac068",
       "revId": "f8e6db1a543c4f0bff3fd5f379878df7832549a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
