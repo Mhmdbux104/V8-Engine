@@ -1782,6 +1782,11 @@ class RepresentationSelector {
         NumberOperationHint::kAdditiveSafeInteger) {
       return false;
     }
+    if (!TypeOf(node).Is(type_cache_->kAdditiveSafeInteger)) {
+      // If the result of the addition is outside the additive safe integer
+      // range type, we should not try to speculate.
+      return false;
+    }
     DCHECK_EQ(2, node->op()->ValueInputCount());
     Node* lhs = node->InputAt(0);
     auto lhs_restriction_type = GetInfo(lhs)->restriction_type();
