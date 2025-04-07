@@ -103,7 +103,7 @@ class MemoryAllocator {
       ::v8::PageAllocator::SharedMemory* shared_memory, Address new_address);
 
   V8_EXPORT_PRIVATE void Free(MemoryAllocator::FreeMode mode,
-                              MutablePageMetadata* chunk);
+                              MutablePageMetadata* chunk, AllocationSpace id);
   void FreeReadOnlyPage(ReadOnlyPageMetadata* chunk);
 
   // Returns allocated spaces in bytes.
@@ -292,7 +292,7 @@ class MemoryAllocator {
   // See AllocatePage for public interface. Note that currently we only
   // support pools for NOT_EXECUTABLE pages of size MemoryChunk::kPageSize.
   std::optional<MemoryChunkAllocationResult> AllocateUninitializedPageFromPool(
-      Space* space);
+      Space* space, Executability executable);
 
   // Initializes pages in a chunk. Returns the first page address.
   // This function and GetChunkId() are provided for the mark-compact

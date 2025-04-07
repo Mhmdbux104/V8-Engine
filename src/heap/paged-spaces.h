@@ -451,8 +451,6 @@ class V8_EXPORT_PRIVATE OldSpace : public PagedSpace {
 
   void AddPromotedPage(PageMetadata* page, FreeMode free_mode);
 
-  void ReleasePage(PageMetadata* page) override;
-
   size_t ExternalBackingStoreBytes(ExternalBackingStoreType type) const final {
     if (type == ExternalBackingStoreType::kArrayBuffer)
       return heap()->OldArrayBufferBytes();
