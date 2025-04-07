@@ -356,7 +356,8 @@ void MemoryAllocator::PerformFreeMemory(MutablePageMetadata* chunk_metadata) {
 }
 
 void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
-                           MutablePageMetadata* chunk_metadata) {
+                           MutablePageMetadata* chunk_metadata,
+                           AllocationSpace id) {
   MemoryChunk* chunk = chunk_metadata->Chunk();
   RecordMemoryChunkDestroyed(chunk);
   PreFreeMemory(chunk_metadata);
@@ -377,9 +378,8 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
       DCHECK(chunk_metadata->IsLivenessClear());
       DCHECK_EQ(chunk_metadata->size(),
                 static_cast<size_t>(MutablePageMetadata::kPageSize));
-      DCHECK_EQ(chunk->executable(), NOT_EXECUTABLE);
       // The chunks added to this queue will be cached until memory reducing GC.
-      pool()->Add(isolate_, chunk_metadata);
+      pool()->Add(isolate_, id, chunk_metadata);
       break;
   }
 }
@@ -512,7 +512,8 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(
 
 std::optional<MemoryAllocator::MemoryChunkAllocationResult>
 MemoryAllocator::AllocateUninitializedPageFromPool(Space* space) {
-  MemoryChunkMetadata* chunk_metadata = pool()->Remove(isolate_);
+  MemoryChunkMetadata* chunk_metadata =
+      pool()->Remove(isolate_, space->identity());
   if (chunk_metadata == nullptr) return {};
   const int size = MutablePageMetadata::kPageSize;
   const Address start = chunk_metadata->ChunkAddress();
@@ -520,10 +521,7 @@ MemoryAllocator::AllocateUninitializedPageFromPool(Space* space) {
       start +
       MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space->identity());
   const Address area_end = start + size;
-  // Pooled pages are always regular data pages.
-  DCHECK_NE(CODE_SPACE, space->identity());
-  DCHECK_NE(TRUSTED_SPACE, space->identity());
-  VirtualMemory reservation(data_page_allocator(), start, size);
+  VirtualMemory reservation(page_allocator(space->identity()), start, size);
   if (heap::ShouldZapGarbage()) {
     heap::ZapBlock(start, size, kZapValue);
   }

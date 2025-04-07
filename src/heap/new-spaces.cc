@@ -62,7 +62,8 @@ SemiSpace::~SemiSpace() {
     if (is_marking) {
       page->ClearLiveness();
     }
-    heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, page);
+    heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, page,
+                                    NEW_SPACE);
   }
 }
 
@@ -137,7 +138,8 @@ void SemiSpace::RewindPages(int num_pages) {
     CHECK_NOT_NULL(last);
     uncommitted_physical_memory += last->CommittedPhysicalMemory();
     memory_chunk_list_.Remove(last);
-    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, last);
+    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, last,
+                                     NEW_SPACE);
     num_pages--;
   }
   DecrementCommittedPhysicalMemory(uncommitted_physical_memory);
