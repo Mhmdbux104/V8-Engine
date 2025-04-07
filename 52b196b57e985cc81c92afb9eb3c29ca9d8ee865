@@ -373,6 +373,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "058f1f5c_96d85dbb",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-07T15:08:45Z",
+      "side": 1,
+      "message": "Also obsolete since the rewrite of the `ValueType` implementation.",
+      "parentUuid": "6b65fa2b_b78a81be",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a83851d3_f56c56eb",
