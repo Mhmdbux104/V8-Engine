@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2464c261_efcaef44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-07T08:46:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d502511f_dac5c1cf",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f2601d76_3235ef8c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -93,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aec5091_8e5055b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-07T08:46:32Z",
+      "side": 1,
+      "message": "Adding this observation to the bug as a follow up work item",
+      "parentUuid": "4c6d6b19_45011de1",
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d976dd14_71064bda",
@@ -106,6 +148,30 @@
       "writtenOn": "2025-04-03T12:58:03Z",
       "side": 1,
       "message": "I don\u0027t think that you need a new operation for this: just use `LoadTypedElementOp` and pass `0` for `base` (I\u0027ll confess that I\u0027m not entirely sure what the type of `base` is supposed to be, so you might need either `__ SmiZeroConstant` or `__ WordPtrConstant(0)`)\n\nSame thing for the Store below.",
+      "range": {
+        "startLine": 5869,
+        "startChar": 0,
+        "endLine": 5902,
+        "endChar": 0
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d114f7_3cc56936",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 5902,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-07T08:46:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d976dd14_71064bda",
       "range": {
         "startLine": 5869,
         "startChar": 0,
@@ -139,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8dd1b51_68a1c16c",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-07T08:46:32Z",
+      "side": 1,
+      "message": "Indeed I cannot add the intptr_t version\n\nThe mac-arm64 didn\u0027t like this being int64_t (weird!) so keeping it intptr_t",
+      "parentUuid": "3f31a928_1233850c",
+      "range": {
+        "startLine": 454,
+        "startChar": 33,
+        "endLine": 454,
+        "endChar": 41
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1293e82b_de026171",
@@ -152,6 +242,30 @@
       "writtenOn": "2025-04-03T13:28:54Z",
       "side": 1,
       "message": "Why not a `static_assert(ArrayBuffer::kMaxLength \u003c\u003d std::numeric_limits\u003cintptr_t\u003e::max())` instead of the comment?",
+      "range": {
+        "startLine": 6695,
+        "startChar": 10,
+        "endLine": 6696,
+        "endChar": 20
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f22255_edb3c1bf",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6696,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-07T08:46:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1293e82b_de026171",
       "range": {
         "startLine": 6695,
         "startChar": 10,
@@ -185,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb19f28_a4b7a383",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3497,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-07T08:46:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d959bb8_73c81561",
+      "range": {
+        "startLine": 3497,
+        "startChar": 2,
+        "endLine": 3497,
+        "endChar": 13
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8b3f889_396a5b4a",
@@ -208,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e90737_f93d2564",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3536,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-07T08:46:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8b3f889_396a5b4a",
+      "range": {
+        "startLine": 3528,
+        "startChar": 0,
+        "endLine": 3536,
+        "endChar": 62
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e53905c8_6ac495d5",
@@ -221,6 +383,30 @@
       "writtenOn": "2025-04-03T13:28:54Z",
       "side": 1,
       "message": "I guess the same here... we can just check if this is a constant.",
+      "range": {
+        "startLine": 6987,
+        "startChar": 4,
+        "endLine": 6987,
+        "endChar": 15
+      },
+      "revId": "c724244ba9e9b17d5e313290e065d8b57d0af56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998a6e88_c6ec1500",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6987,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-07T08:46:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e53905c8_6ac495d5",
       "range": {
         "startLine": 6987,
         "startChar": 4,
