@@ -12,6 +12,7 @@
 #include "src/compiler/turboshaft/zone-with-name.h"
 #include "src/compiler/zone-stats.h"
 #include "src/execution/isolate.h"
+#include "src/objects/string-inl.h"
 
 namespace v8::internal::compiler::turboshaft {
 

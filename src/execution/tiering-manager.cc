@@ -164,8 +164,13 @@ bool FirstTimeTierUpToSparkplug(Isolate* isolate, Tagged<JSFunction> function) {
          // events; see JSFunction::InitializeFeedbackCell()).
          (function->ActiveTierIsIgnition(isolate) &&
           CanCompileWithBaseline(isolate, function->shared()) &&
-          function->shared()->cached_tiering_decision() ==
-              CachedTieringDecision::kPending);
+          IsScript(function->shared()->script()) &&
+          static_cast<CachedTieringDecision>(
+              (Cast<Script>(function->shared()->script())
+                   ->cached_tiering_decisions()
+                   ->get(function->shared()->function_literal_id() / 2) >>
+               ((function->shared()->function_literal_id() % 2) * 4)) &
+              0xF) == CachedTieringDecision::kPending);
 }
 
 bool TiersUpToMaglev(CodeKind code_kind) {
@@ -243,11 +248,21 @@ int TieringManager::InterruptBudgetFor(
     // operation for forward jump.
     return INT_MAX / 2;
   }
+  CachedTieringDecision cached_tiering_decision =
+      CachedTieringDecision::kPending;
+  if (IsScript(function->shared()->script())) {
+    Tagged<Script> script = Cast<Script>(function->shared()->script());
+    int function_literal_id = function->shared()->function_literal_id(),
+        index = function_literal_id / 2,
+        bits_offset = (function_literal_id % 2) * 4;
+    cached_tiering_decision = static_cast<CachedTieringDecision>(
+        (script->cached_tiering_decisions()->get(index) >> bits_offset) & 0xF);
+  }
   return ::i::InterruptBudgetFor(
       isolate,
       override_active_tier ? override_active_tier
                            : function->GetActiveTier(isolate),
-      function, function->shared()->cached_tiering_decision(), bytecode_length);
+      function, cached_tiering_decision, bytecode_length);
 }
 
 namespace {
@@ -393,10 +408,18 @@ OptimizationDecision TieringManager::ShouldOptimize(
   if (TiersUpToMaglev(current_code_kind) &&
       shared->PassesFilter(v8_flags.maglev_filter) &&
       !shared->maglev_compilation_failed()) {
-    if (v8_flags.profile_guided_optimization &&
-        shared->cached_tiering_decision() ==
-            CachedTieringDecision::kEarlyTurbofan) {
-      return OptimizationDecision::TurbofanHotAndStable();
+    if (v8_flags.profile_guided_optimization && IsScript(shared->script())) {
+      Tagged<Script> script = Cast<Script>(shared->script());
+      int function_literal_id = shared->function_literal_id(),
+          index = function_literal_id / 2,
+          bits_offset = (function_literal_id % 2) * 4;
+      CachedTieringDecision cached_tiering_decision =
+          static_cast<CachedTieringDecision>(
+              (script->cached_tiering_decisions()->get(index) >> bits_offset) &
+              0xF);
+      if (cached_tiering_decision == CachedTieringDecision::kEarlyTurbofan) {
+        return OptimizationDecision::TurbofanHotAndStable();
+      }
     }
     return OptimizationDecision::Maglev();
   }
@@ -458,11 +481,22 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
 
   if (code_kind == CodeKind::INTERPRETED_FUNCTION &&
       CanCompileWithBaseline(isolate_, vector->shared_function_info()) &&
-      vector->shared_function_info()->cached_tiering_decision() ==
-          CachedTieringDecision::kPending) {
-    // Don't delay tier-up if we haven't tiered up to baseline yet, but will --
-    // baseline code is feedback independent.
-    return;
+      IsScript(vector->shared_function_info())) {
+    Tagged<Script> script =
+        Cast<Script>(vector->shared_function_info()->script());
+    int function_literal_id =
+            vector->shared_function_info()->function_literal_id(),
+        index = function_literal_id / 2,
+        bits_offset = (function_literal_id % 2) * 4;
+    CachedTieringDecision cached_tiering_decision =
+        static_cast<CachedTieringDecision>(
+            (script->cached_tiering_decisions()->get(index) >> bits_offset) &
+            0xF);
+    if (cached_tiering_decision == CachedTieringDecision::kPending) {
+      // Don't delay tier-up if we haven't tiered up to baseline yet, but will
+      // -- baseline code is feedback independent.
+      return;
+    }
   }
 
   OptimizationDecision decision = ShouldOptimize(vector, code_kind);
@@ -474,58 +508,81 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
     int bytecodes = std::min(bytecode_length, (kMaxInt >> 1) / invocations);
     int new_budget = invocations * bytecodes;
     int current_budget = cell->interrupt_budget();
-    if (v8_flags.profile_guided_optimization &&
-        shared->cached_tiering_decision() <=
-            CachedTieringDecision::kEarlySparkplug) {
-      DCHECK_LT(v8_flags.invocation_count_for_early_optimization,
-                FeedbackVector::kInvocationCountBeforeStableDeoptSentinel);
-      if (vector->invocation_count_before_stable() <
-          v8_flags.invocation_count_for_early_optimization) {
-        // Record how many invocation count were consumed before the last IC
-        // change.
-        int new_invocation_count_before_stable;
-        if (vector->interrupt_budget_reset_by_ic_change()) {
-          // Initial interrupt budget is
-          // v8_flags.minimum_invocations_after_ic_update * bytecodes
-          int new_consumed_budget = new_budget - current_budget;
-          new_invocation_count_before_stable =
-              vector->invocation_count_before_stable(kRelaxedLoad) +
-              std::ceil(static_cast<float>(new_consumed_budget) / bytecodes);
-        } else {
-          // Initial interrupt budget is
-          // v8_flags.invocation_count_for_{maglev|turbofan} * bytecodes
-          int total_consumed_budget =
-              (maglev::IsMaglevEnabled()
-                   ? v8_flags.invocation_count_for_maglev
-                   : v8_flags.invocation_count_for_turbofan) *
-                  bytecodes -
-              current_budget;
-          new_invocation_count_before_stable =
-              std::ceil(static_cast<float>(total_consumed_budget) / bytecodes);
-        }
-        if (new_invocation_count_before_stable >=
+    if (v8_flags.profile_guided_optimization && IsScript(shared->script())) {
+      Tagged<Script> script =
+          Cast<Script>(vector->shared_function_info()->script());
+      int function_literal_id = shared->function_literal_id(),
+          index = function_literal_id / 2,
+          bits_offset = (function_literal_id % 2) * 4;
+      uint8_t cached_tiering_decisions =
+          script->cached_tiering_decisions()->get(index);
+      CachedTieringDecision cached_tiering_decision =
+          static_cast<CachedTieringDecision>(
+              (cached_tiering_decisions >> bits_offset) & 0xF);
+      if (cached_tiering_decision <= CachedTieringDecision::kEarlySparkplug) {
+        DCHECK_LT(v8_flags.invocation_count_for_early_optimization,
+                  FeedbackVector::kInvocationCountBeforeStableDeoptSentinel);
+        if (vector->invocation_count_before_stable() <
             v8_flags.invocation_count_for_early_optimization) {
-          vector->set_invocation_count_before_stable(
-              v8_flags.invocation_count_for_early_optimization, kRelaxedStore);
-          shared->set_cached_tiering_decision(CachedTieringDecision::kNormal);
+          // Record how many invocation count were consumed before the last IC
+          // change.
+          int new_invocation_count_before_stable;
+          if (vector->interrupt_budget_reset_by_ic_change()) {
+            // Initial interrupt budget is
+            // v8_flags.minimum_invocations_after_ic_update * bytecodes
+            int new_consumed_budget = new_budget - current_budget;
+            new_invocation_count_before_stable =
+                vector->invocation_count_before_stable(kRelaxedLoad) +
+                std::ceil(static_cast<float>(new_consumed_budget) / bytecodes);
+          } else {
+            // Initial interrupt budget is
+            // v8_flags.invocation_count_for_{maglev|turbofan} * bytecodes
+            int total_consumed_budget =
+                (maglev::IsMaglevEnabled()
+                     ? v8_flags.invocation_count_for_maglev
+                     : v8_flags.invocation_count_for_turbofan) *
+                    bytecodes -
+                current_budget;
+            new_invocation_count_before_stable = std::ceil(
+                static_cast<float>(total_consumed_budget) / bytecodes);
+          }
+          if (new_invocation_count_before_stable >=
+              v8_flags.invocation_count_for_early_optimization) {
+            vector->set_invocation_count_before_stable(
+                v8_flags.invocation_count_for_early_optimization,
+                kRelaxedStore);
+            script->cached_tiering_decisions()->set(
+                index, (cached_tiering_decisions & (~(0xF << bits_offset))) |
+                           (static_cast<uint8_t>(CachedTieringDecision::kNormal)
+                            << bits_offset));
+          } else {
+            vector->set_invocation_count_before_stable(
+                new_invocation_count_before_stable, kRelaxedStore);
+          }
         } else {
-          vector->set_invocation_count_before_stable(
-              new_invocation_count_before_stable, kRelaxedStore);
+          script->cached_tiering_decisions()->set(
+              index, (cached_tiering_decisions & (~(0xF << bits_offset))) |
+                         (static_cast<uint8_t>(CachedTieringDecision::kNormal)
+                          << bits_offset));
         }
-      } else {
-        shared->set_cached_tiering_decision(CachedTieringDecision::kNormal);
       }
-    }
-    if (!v8_flags.profile_guided_optimization ||
-        ShouldResetInterruptBudgetByICChange(
-            shared->cached_tiering_decision())) {
-      if (new_budget > current_budget) {
-        if (v8_flags.trace_opt_verbose) {
-          PrintF("[delaying optimization of %s, IC changed]\n",
-                 shared->DebugNameCStr().get());
+      if (!v8_flags.profile_guided_optimization ||
+          !IsScript(shared->script()) ||
+          ShouldResetInterruptBudgetByICChange(
+              static_cast<CachedTieringDecision>(
+                  (Cast<Script>(shared->script())
+                       ->cached_tiering_decisions()
+                       ->get(index) >>
+                   bits_offset) &
+                  0xF))) {
+        if (new_budget > current_budget) {
+          if (v8_flags.trace_opt_verbose) {
+            PrintF("[delaying optimization of %s, IC changed]\n",
+                   shared->DebugNameCStr().get());
+          }
+          vector->set_interrupt_budget_reset_by_ic_change(true);
+          cell->set_interrupt_budget(new_budget);
         }
-        vector->set_interrupt_budget_reset_by_ic_change(true);
-        cell->set_interrupt_budget(new_budget);
       }
     }
   }
@@ -559,13 +616,27 @@ void TieringManager::OnInterruptTick(DirectHandle<JSFunction> function,
 
   // Ensure that the feedback vector has been allocated.
   if (!had_feedback_vector) {
-    if (compile_sparkplug && function->shared()->cached_tiering_decision() ==
-                                 CachedTieringDecision::kPending) {
-      // Mark the function as compiled with sparkplug before the feedback
-      // vector is created to initialize the interrupt budget for the next
-      // tier.
-      function->shared()->set_cached_tiering_decision(
-          CachedTieringDecision::kEarlySparkplug);
+    if (compile_sparkplug && IsScript(function->shared()->script())) {
+      Tagged<Script> script = Cast<Script>(function->shared()->script());
+      int function_literal_id = function->shared()->function_literal_id(),
+          index = function_literal_id / 2,
+          bits_offset = (function_literal_id % 2) * 4;
+      uint8_t cached_tiering_decisions =
+          script->cached_tiering_decisions()->get(index);
+      CachedTieringDecision cached_tiering_decision =
+          static_cast<CachedTieringDecision>(
+              (script->cached_tiering_decisions()->get(index) >> bits_offset) &
+              0xF);
+      if (cached_tiering_decision == CachedTieringDecision::kPending) {
+        // Mark the function as compiled with sparkplug before the feedback
+        // vector is created to initialize the interrupt budget for the next
+        // tier.
+        script->cached_tiering_decisions()->set(
+            index,
+            (cached_tiering_decisions & (~(0xF << bits_offset))) |
+                (static_cast<uint8_t>(CachedTieringDecision::kEarlySparkplug)
+                 << bits_offset));
+      }
     }
     JSFunction::CreateAndAttachFeedbackVector(isolate_, function,
                                               &is_compiled_scope);
@@ -608,11 +679,22 @@ void TieringManager::OnInterruptTick(DirectHandle<JSFunction> function,
     // If we didn't have a feedback vector, the interrupt budget has already
     // been set by JSFunction::CreateAndAttachFeedbackVector, so no need to
     // set it again.
-    if (had_feedback_vector) {
-      if (function->shared()->cached_tiering_decision() ==
-          CachedTieringDecision::kPending) {
-        function->shared()->set_cached_tiering_decision(
-            CachedTieringDecision::kEarlySparkplug);
+    if (had_feedback_vector && IsScript(function->shared()->script())) {
+      Tagged<Script> script = Cast<Script>(function->shared()->script());
+      int function_literal_id = function->shared()->function_literal_id(),
+          index = function_literal_id / 2,
+          bits_offset = (function_literal_id % 2) * 4;
+      uint8_t cached_tiering_decisions =
+          script->cached_tiering_decisions()->get(index);
+      CachedTieringDecision cached_tiering_decision =
+          static_cast<CachedTieringDecision>(
+              (cached_tiering_decisions >> bits_offset) & 0xF);
+      if (cached_tiering_decision == CachedTieringDecision::kPending) {
+        script->cached_tiering_decisions()->set(
+            index,
+            (cached_tiering_decisions & (~(0xF << bits_offset))) |
+                (static_cast<uint8_t>(CachedTieringDecision::kEarlySparkplug)
+                 << bits_offset));
       }
       function->SetInterruptBudget(isolate_, BudgetModification::kRaise);
     }

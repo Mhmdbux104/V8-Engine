@@ -1690,14 +1690,30 @@ void Deoptimizer::DoComputeOutputFrames() {
                                        bytecode_offset_in_outermost_frame_,
                                        compiled_code_->osr_offset())))) {
     if (v8_flags.profile_guided_optimization &&
-        function_->shared()->cached_tiering_decision() !=
-            CachedTieringDecision::kDelayMaglev) {
-      if (DeoptimizedMaglevvedCodeEarly(isolate(), function_, compiled_code_)) {
-        function_->shared()->set_cached_tiering_decision(
-            CachedTieringDecision::kDelayMaglev);
-      } else {
-        function_->shared()->set_cached_tiering_decision(
-            CachedTieringDecision::kNormal);
+        IsScript(function_->shared()->script())) {
+      Tagged<Script> script = Cast<Script>(function_->shared()->script());
+      int function_literal_id = function_->shared()->function_literal_id(),
+          index = function_literal_id / 2,
+          bits_offset = (function_literal_id % 2) * 4;
+      uint32_t cached_tiering_decisions =
+          script->cached_tiering_decisions()->get(index);
+      CachedTieringDecision cached_tiering_decision =
+          static_cast<CachedTieringDecision>(
+              (cached_tiering_decisions >> bits_offset) & 0xF);
+      if (cached_tiering_decision != CachedTieringDecision::kDelayMaglev) {
+        if (DeoptimizedMaglevvedCodeEarly(isolate(), function_,
+                                          compiled_code_)) {
+          script->cached_tiering_decisions()->set(
+              index,
+              (cached_tiering_decisions & (~(0xF << bits_offset))) |
+                  (static_cast<uint32_t>(CachedTieringDecision::kDelayMaglev)
+                   << bits_offset));
+        } else {
+          script->cached_tiering_decisions()->set(
+              index, (cached_tiering_decisions & (~(0xF << bits_offset))) |
+                         (static_cast<uint32_t>(CachedTieringDecision::kNormal)
+                          << bits_offset));
+        }
       }
     }
     function_->ResetTieringRequests();

@@ -99,6 +99,7 @@ ScriptCompiler::CachedData* CodeSerializer::Serialize(
                                      ScriptCompiler::CachedData::BufferOwned);
   cached_data->ReleaseDataOwnership();
   delete cached_data;
+  script->set_maybe_has_code_cache(true);
 
   return result;
 }
@@ -167,7 +168,6 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
     return;
   } else if (InstanceTypeChecker::IsSharedFunctionInfo(instance_type)) {
     DirectHandle<DebugInfo> debug_info;
-    CachedTieringDecision cached_tiering_decision;
     bool restore_bytecode = false;
     {
       DisallowGarbageCollection no_gc;
@@ -188,13 +188,6 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
               debug_info->OriginalBytecodeArray(isolate()), isolate());
         }
       }
-      if (v8_flags.profile_guided_optimization) {
-        cached_tiering_decision = sfi->cached_tiering_decision();
-        if (cached_tiering_decision > CachedTieringDecision::kEarlySparkplug) {
-          sfi->set_cached_tiering_decision(
-              CachedTieringDecision::kEarlySparkplug);
-        }
-      }
     }
     SerializeGeneric(obj, slot_type);
     DisallowGarbageCollection no_gc;
@@ -202,10 +195,6 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
     if (restore_bytecode) {
       sfi->SetActiveBytecodeArray(debug_info->DebugBytecodeArray(isolate()),
                                   isolate());
-    }
-    if (v8_flags.profile_guided_optimization &&
-        cached_tiering_decision > CachedTieringDecision::kEarlySparkplug) {
-      sfi->set_cached_tiering_decision(cached_tiering_decision);
     }
     return;
   } else if (InstanceTypeChecker::IsUncompiledDataWithoutPreparseDataWithJob(
@@ -443,7 +432,14 @@ void BaselineBatchCompileIfSparkplugCompiled(Isolate* isolate,
     SharedFunctionInfo::ScriptIterator iter(isolate, script);
     for (Tagged<SharedFunctionInfo> info = iter.Next(); !info.is_null();
          info = iter.Next()) {
-      if (info->cached_tiering_decision() != CachedTieringDecision::kPending &&
+      int function_literal_id = info->function_literal_id(),
+          index = function_literal_id / 2,
+          bits_offset = (function_literal_id % 2) * 4;
+      CachedTieringDecision cached_tiering_decision =
+          static_cast<CachedTieringDecision>(
+              (script->cached_tiering_decisions()->get(index) >> bits_offset) &
+              0xF);
+      if (cached_tiering_decision != CachedTieringDecision::kPending &&
           CanCompileWithBaseline(isolate, info)) {
         isolate->baseline_batch_compiler()->EnqueueSFI(info);
       }

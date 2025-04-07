@@ -805,6 +805,11 @@ class V8_EXPORT Isolate {
   void SetPrepareStackTraceCallback(PrepareStackTraceCallback callback);
 
   /**
+   * Set the callback that update code cache.
+   */
+  void SetUpdateCodeCacheCallback(UpdateCodeCacheCallback callback);
+
+  /**
    * Get the stackTraceLimit property of Error.
    */
   int GetStackTraceLimit();

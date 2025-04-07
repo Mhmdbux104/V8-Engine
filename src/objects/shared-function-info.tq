@@ -53,7 +53,6 @@ bitfield struct SharedFunctionInfoFlags2 extends uint8 {
   // only 4 bits.
   is_sparkplug_compiling: bool: 1 bit;
   maglev_compilation_failed: bool: 1 bit;
-  cached_tiering_decision: CachedTieringDecision: 3 bit;
   function_context_independent_compiled: bool: 1 bit;
 }
 

@@ -621,10 +621,23 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
   counters->turbofan_optimize_total_foreground()->AddSample(
       static_cast<int>(time_foreground.InMicroseconds()));
 
-  if (v8_flags.profile_guided_optimization &&
-      shared->cached_tiering_decision() ==
-          CachedTieringDecision::kEarlyMaglev) {
-    shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyTurbofan);
+  if (v8_flags.profile_guided_optimization && IsScript(shared->script())) {
+    Tagged<Script> script = Cast<Script>(shared->script());
+    int function_literal_id = shared->function_literal_id(),
+        index = function_literal_id / 2,
+        bits_offset = (function_literal_id % 2) * 4;
+    uint8_t cached_tiering_decisions =
+        script->cached_tiering_decisions()->get(index);
+    CachedTieringDecision cached_tiering_decision =
+        static_cast<CachedTieringDecision>(
+            (cached_tiering_decisions >> bits_offset) & 0xF);
+    if (cached_tiering_decision == CachedTieringDecision::kEarlyMaglev) {
+      script->cached_tiering_decisions()->set(
+          index,
+          (cached_tiering_decisions & (~(0xF << bits_offset))) |
+              (static_cast<uint8_t>(CachedTieringDecision::kEarlyTurbofan)
+               << bits_offset));
+    }
   }
 }
 
@@ -767,6 +780,11 @@ void EnsureInfosArrayOnScript(DirectHandle<Script> script,
   DirectHandle<WeakFixedArray> infos(isolate->factory()->NewWeakFixedArray(
       parse_info->max_info_id() + 1, AllocationType::kOld));
   script->set_infos(*infos);
+  int length = std::ceil(static_cast<float>(parse_info->max_info_id() + 1) / 2);
+  Handle<ByteArray> cached_tiering_decisions =
+      ByteArray::New(isolate, length, AllocationType::kOld);
+  for (int i = 0; i < length; i++) cached_tiering_decisions->set(i, 0);
+  script->set_cached_tiering_decisions(*cached_tiering_decisions);
 }
 
 void UpdateSharedFunctionFlagsAfterCompilation(FunctionLiteral* literal) {
@@ -4530,10 +4548,34 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     RecordMaglevFunctionCompilation(isolate, function,
                                     Cast<AbstractCode>(code));
     job->RecordCompilationStats(isolate);
-    if (v8_flags.profile_guided_optimization &&
-        shared->cached_tiering_decision() <=
-            CachedTieringDecision::kEarlySparkplug) {
-      shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyMaglev);
+    if (v8_flags.profile_guided_optimization && IsScript(shared->script())) {
+      Tagged<Script> script = Cast<Script>(shared->script());
+      int function_literal_id = shared->function_literal_id(),
+          index = function_literal_id / 2,
+          bits_offset = (function_literal_id % 2) * 4;
+      uint8_t cached_tiering_decisions =
+          script->cached_tiering_decisions()->get(index);
+      CachedTieringDecision cached_tiering_decision =
+          static_cast<CachedTieringDecision>(
+              (cached_tiering_decisions >> bits_offset) & 0xF);
+      if (cached_tiering_decision <= CachedTieringDecision::kEarlySparkplug) {
+        uint8_t value =
+            (cached_tiering_decisions & (~(0xF << bits_offset))) |
+            (static_cast<uint32_t>(CachedTieringDecision::kEarlyMaglev)
+             << bits_offset);
+        script->cached_tiering_decisions()->set(index, value);
+        if (script->maybe_has_code_cache() && IsString(script->name())) {
+          Tagged<String> script_name = Cast<String>(script->name());
+          std::string url(script_name->ToCString().get(),
+                          script_name->length());
+          if (auto update_code_cache_callback =
+                  isolate->update_code_cache_callback()) {
+            update_code_cache_callback(
+                v8::Utils::ToLocal(isolate->native_context()), index, value,
+                url);
+          }
+        }
+      }
     }
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),

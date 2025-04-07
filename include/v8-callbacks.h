@@ -520,6 +520,10 @@ using FilterETWSessionByURL2Callback = FilterETWSessionByURLResult (*)(
     Local<Context> context, const std::string& etw_filter_payload);
 #endif  // V8_OS_WIN
 
+// --- Callback for updating code cache ---
+using UpdateCodeCacheCallback = void (*)(Local<Context> context, int index,
+                                         uint8_t value, const std::string& url);
+
 }  // namespace v8
 
 #endif  // INCLUDE_V8_ISOLATE_CALLBACKS_H_

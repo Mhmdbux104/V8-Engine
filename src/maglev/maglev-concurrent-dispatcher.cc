@@ -158,11 +158,25 @@ CompilationJob::Status MaglevCompilationJob::FinalizeJobImpl(Isolate* isolate) {
   // Functions with many inline candidates are sensitive to correct call
   // frequency feedback and should therefore not be tiered up early.
   if (v8_flags.profile_guided_optimization &&
-      info()->could_not_inline_all_candidates() &&
-      info()->toplevel_function()->shared()->cached_tiering_decision() !=
-          CachedTieringDecision::kDelayMaglev) {
-    info()->toplevel_function()->shared()->set_cached_tiering_decision(
-        CachedTieringDecision::kNormal);
+      info()->could_not_inline_all_candidates()) {
+    Tagged<SharedFunctionInfo> shared = info()->toplevel_function()->shared();
+    if (IsScript(shared->script())) {
+      Tagged<Script> script = Cast<Script>(shared->script());
+      int function_literal_id = shared->function_literal_id();
+      int index = function_literal_id / 2,
+          bits_offset = (function_literal_id % 2) * 4;
+      uint8_t cached_tiering_decisions =
+          script->cached_tiering_decisions()->get(index);
+      CachedTieringDecision cached_tiering_decision =
+          static_cast<CachedTieringDecision>(
+              (cached_tiering_decisions >> bits_offset) & 0xF);
+      if (cached_tiering_decision != CachedTieringDecision::kDelayMaglev) {
+        script->cached_tiering_decisions()->set(
+            index, (cached_tiering_decisions & (~(0xF << bits_offset))) |
+                       (static_cast<uint8_t>(CachedTieringDecision::kNormal)
+                        << bits_offset));
+      }
+    }
   }
   info()->set_code(code);
   GlobalHandleVector<Map> maps = CollectRetainedMaps(isolate, code);

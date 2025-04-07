@@ -59,6 +59,8 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   // Script compilation state.
   enum class CompilationState { kInitial = 0, kCompiled = 1 };
 
+  DECL_ACCESSORS(cached_tiering_decisions, Tagged<ByteArray>)
+
   // [type]: the script type.
   DECL_PRIMITIVE_ACCESSORS(type, Type)
 
@@ -131,6 +133,9 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
 
   inline bool deserialized() const;
   inline void set_deserialized(bool value);
+
+  inline bool maybe_has_code_cache() const;
+  inline void set_maybe_has_code_cache(bool value);
 
   // [compilation_state]: determines whether the script has already been
   // compiled. Encoded in the 'flags' field.

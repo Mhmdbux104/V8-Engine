@@ -26,6 +26,16 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(Script)
 
 NEVER_READ_ONLY_SPACE_IMPL(Script)
 
+DEF_GETTER(Script, cached_tiering_decisions, Tagged<ByteArray>) {
+  return TaggedField<ByteArray, kCachedTieringDecisionsOffset>::load(*this);
+}
+
+void Script::set_cached_tiering_decisions(Tagged<ByteArray> value,
+                                          WriteBarrierMode mode) {
+  TaggedField<ByteArray, kCachedTieringDecisionsOffset>::store(*this, value);
+  CONDITIONAL_WRITE_BARRIER(*this, kCachedTieringDecisionsOffset, value, mode);
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 ACCESSORS_CHECKED(Script, wasm_breakpoint_infos, Tagged<FixedArray>,
                   kEvalFromSharedOrWrappedArgumentsOffset,
@@ -158,6 +168,14 @@ bool Script::deserialized() const { return DeserializedBit::decode(flags()); }
 
 void Script::set_deserialized(bool value) {
   set_flags(DeserializedBit::update(flags(), value));
+}
+
+bool Script::maybe_has_code_cache() const {
+  return MaybeHasCodeCacheBit::decode(flags());
+}
+
+void Script::set_maybe_has_code_cache(bool value) {
+  set_flags(MaybeHasCodeCacheBit::update(flags(), value));
 }
 
 bool Script::is_repl_mode() const { return IsReplModeBit::decode(flags()); }

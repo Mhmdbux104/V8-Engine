@@ -728,12 +728,20 @@ void JSFunction::CreateAndAttachFeedbackVector(
 
   if (v8_flags.profile_guided_optimization &&
       v8_flags.profile_guided_optimization_for_empty_feedback_vector &&
-      function->feedback_vector()->length() == 0) {
-    if (function->shared()->cached_tiering_decision() ==
-        CachedTieringDecision::kEarlyMaglev) {
+      function->feedback_vector()->length() == 0 &&
+      IsScript(function->shared()->script())) {
+    Tagged<Script> script = Cast<Script>(function->shared()->script());
+    int function_literal_id = function->shared()->function_literal_id(),
+        index = function_literal_id / 2,
+        bits_offset = (function_literal_id % 2) * 4;
+    CachedTieringDecision cached_tiering_decision =
+        static_cast<CachedTieringDecision>(
+            (script->cached_tiering_decisions()->get(index) >> bits_offset) &
+            0xF);
+    if (cached_tiering_decision == CachedTieringDecision::kEarlyMaglev) {
       function->RequestOptimization(isolate, CodeKind::MAGLEV,
                                     ConcurrencyMode::kConcurrent);
-    } else if (function->shared()->cached_tiering_decision() ==
+    } else if (cached_tiering_decision ==
                CachedTieringDecision::kEarlyTurbofan) {
       function->RequestOptimization(isolate, CodeKind::TURBOFAN_JS,
                                     ConcurrencyMode::kConcurrent);
@@ -769,14 +777,23 @@ void JSFunction::InitializeFeedbackCell(
         function->shared()->feedback_metadata()->create_closure_slot_count());
   }
 
+  CachedTieringDecision cached_tiering_decision =
+      CachedTieringDecision::kPending;
+  if (IsScript(function->shared()->script())) {
+    Tagged<Script> script = Cast<Script>(function->shared()->script());
+    int function_literal_id = function->shared()->function_literal_id(),
+        index = function_literal_id / 2,
+        bits_offset = (function_literal_id % 2) * 4;
+    cached_tiering_decision = static_cast<CachedTieringDecision>(
+        (script->cached_tiering_decisions()->get(index) >> bits_offset) & 0xF);
+  }
   const bool needs_feedback_vector =
       !v8_flags.lazy_feedback_allocation || v8_flags.always_turbofan ||
       // We also need a feedback vector for certain log events, collecting type
       // profile and more precise code coverage.
       v8_flags.log_function_events ||
       !isolate->is_best_effort_code_coverage() ||
-      function->shared()->cached_tiering_decision() !=
-          CachedTieringDecision::kPending;
+      cached_tiering_decision != CachedTieringDecision::kPending;
 
   if (needs_feedback_vector) {
     CreateAndAttachFeedbackVector(isolate, function, is_compiled_scope);
@@ -793,8 +810,7 @@ void JSFunction::InitializeFeedbackCell(
   }
 #ifdef V8_ENABLE_SPARKPLUG
   // TODO(jgruber): Unduplicate these conditions from tiering-manager.cc.
-  if (function->shared()->cached_tiering_decision() !=
-          CachedTieringDecision::kPending &&
+  if (cached_tiering_decision != CachedTieringDecision::kPending &&
       CanCompileWithBaseline(isolate, function->shared()) &&
       function->ActiveTierIsIgnition(isolate)) {
     if (v8_flags.baseline_batch_compilation) {

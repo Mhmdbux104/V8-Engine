@@ -14,9 +14,12 @@ bitfield struct ScriptFlags extends uint31 {
   break_on_entry: bool: 1 bit;
   produce_compile_hints: bool: 1 bit;
   deserialized: bool: 1 bit;
+  maybe_has_code_cache: bool: 1 bit;
 }
 
 extern class Script extends Struct {
+  cached_tiering_decisions: ByteArray|Undefined;
+
   // [source]: the script source.
   source: String|Undefined;
 
