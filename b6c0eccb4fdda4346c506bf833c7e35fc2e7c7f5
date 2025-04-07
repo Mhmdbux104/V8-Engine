@@ -34,6 +34,24 @@
       "parentUuid": "413b3727_22f79694",
       "revId": "b6c0eccb4fdda4346c506bf833c7e35fc2e7c7f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e68acb_60f2567b",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-07T15:15:30Z",
+      "side": 1,
+      "message": "I think the right way would be to use `HolderIsReceiver()` here (since we are not dealing with `JSGlobalObject`s).\nPlease extend the DCHECK with `|| state_ \u003d\u003d TYPED_ARRAY_INDEX_NOT_FOUND`.",
+      "parentUuid": "ec179fea_53bd38c0",
+      "revId": "b6c0eccb4fdda4346c506bf833c7e35fc2e7c7f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
