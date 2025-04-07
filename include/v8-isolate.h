@@ -1165,8 +1165,7 @@ class V8_EXPORT Isolate {
 
   /**
    * Sets an embedder roots handle that V8 should consider when performing
-   * non-unified heap garbage collections. The intended use case is for setting
-   * a custom handler after invoking `AttachCppHeap()`.
+   * non-unified heap garbage collections.
    *
    * V8 does not take ownership of the handler.
    */
@@ -1182,8 +1181,8 @@ class V8_EXPORT Isolate {
   void SetReleaseCppHeapCallbackForTesting(ReleaseCppHeapCallback callback);
 
   /**
-   * \returns the C++ heap managed by V8. Only available if such a heap has been
-   *   attached using `AttachCppHeap()`.
+   * \returns the C++ heap managed by V8. This is either a CppHeap passed via
+   * CreationParams or default-configured CppHeap.
    */
   CppHeap* GetCppHeap() const;
 
