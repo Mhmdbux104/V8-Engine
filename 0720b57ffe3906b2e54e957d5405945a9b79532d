@@ -152,6 +152,30 @@
       },
       "revId": "0720b57ffe3906b2e54e957d5405945a9b79532d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3054a4_db34ebf3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 6790,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-07T16:01:17Z",
+      "side": 1,
+      "message": "The call site would look like `PushValueTypes(sig-\u003ereturns())` or `PushValueTypes(sig-\u003eparameters())`, so it would be clear from the argument name what is being pushed. (But I still don\u0027t mind).",
+      "parentUuid": "8b2dd86e_e4e3f62b",
+      "range": {
+        "startLine": 6783,
+        "startChar": 0,
+        "endLine": 6790,
+        "endChar": 0
+      },
+      "revId": "0720b57ffe3906b2e54e957d5405945a9b79532d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
