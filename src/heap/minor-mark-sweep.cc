@@ -1043,7 +1043,7 @@ bool MinorMarkSweepCollector::SweepNewLargeSpace() {
       // Object is dead and page can be released.
       new_lo_space->RemovePage(current);
       heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
-                                      current);
+                                      current, new_lo_space->identity());
       continue;
     }
     chunk->ClearFlagNonExecutable(MemoryChunk::TO_PAGE);
