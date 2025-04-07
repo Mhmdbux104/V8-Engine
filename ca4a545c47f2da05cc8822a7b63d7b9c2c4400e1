@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0789cda7_a431831b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-04-07T12:36:08Z",
+      "side": 1,
+      "message": "LG from my side but please wait for Igor to have a look.",
+      "revId": "ca4a545c47f2da05cc8822a7b63d7b9c2c4400e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
