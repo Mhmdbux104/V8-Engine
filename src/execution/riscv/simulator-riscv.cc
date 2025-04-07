@@ -8377,6 +8377,8 @@ void Simulator::CallImpl(Address entry, CallArgument* args) {
               << " a2 (func/target) = 0x" << get_register(a2)
               << " a3 (receiver) = 0x" << get_register(a3) << " a4 (argc) = 0x"
               << get_register(a4) << " a5 (argv) = 0x" << get_register(a5)
+              << " fa0 0x" << get_fpu_register(fa0) << " fa1 0x"
+              << get_fpu_register(fa1) << " fa2 0x" << get_fpu_register(fa2)
               << std::endl;
   }
   // Remaining arguments passed on stack.
