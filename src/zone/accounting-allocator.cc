@@ -23,7 +23,69 @@ const size_t ZoneCompression::kReservationAlignment;
 
 namespace {
 
+class ZoneMemoryCache final {
+ public:
+  static ZoneMemoryCache& Instance();
+
+  ZoneMemoryCache() = default;
+
+  void Put(VirtualMemory&& memory) {
+    base::MutexGuard guard(&mutex_);
+    cache_.emplace_back(std::move(memory));
+  }
+
+  std::optional<VirtualMemory> TryGet() {
+    base::MutexGuard guard(&mutex_);
+    if (cache_.empty()) {
+      return std::nullopt;
+    }
+    auto result = std::move(cache_.back());
+    cache_.pop_back();
+    return std::move(result);
+  }
+
+ private:
+  base::Mutex mutex_;
+  std::vector<VirtualMemory> cache_;
+};
+
+// static
+ZoneMemoryCache& ZoneMemoryCache::Instance() {
+  static base::LazyInstance<ZoneMemoryCache>::type cache =
+      LAZY_INSTANCE_INITIALIZER;
+  return *cache.Pointer();
+}
+
 static constexpr size_t kZonePageSize = 256 * KB;
+static constexpr size_t kZoneReservationSize = size_t{4} * GB;
+static constexpr bool kUseVirtualMemoryCache = true;
+
+VirtualMemory ReserveAddressSpaceForCache(
+    v8::PageAllocator* platform_allocator) {
+  DCHECK(
+      IsAligned(kZoneReservationSize, platform_allocator->AllocatePageSize()));
+
+  VirtualMemory memory(platform_allocator, kZoneReservationSize, nullptr,
+                       kZonePageSize);
+  if (V8_UNLIKELY(!memory.IsReserved())) {
+    base::FatalOOM(base::OOMType::kProcess,
+                   "Failed to reserve memory for zones");
+  }
+  CHECK(IsAligned(memory.address(), kZonePageSize));
+  return memory;
+}
+
+std::unique_ptr<v8::base::BoundedPageAllocator> CreateBoundedAllocatorForCache(
+    v8::PageAllocator* platform_allocator, Address reservation_start) {
+  CHECK(reservation_start);
+  CHECK(IsAligned(reservation_start, kZonePageSize));
+
+  return std::make_unique<v8::base::BoundedPageAllocator>(
+      platform_allocator, reservation_start, kZoneReservationSize,
+      kZonePageSize,
+      base::PageInitializationMode::kAllocatedPagesCanBeUninitialized,
+      base::PageFreeingMode::kMakeInaccessible);
+}
 
 VirtualMemory ReserveAddressSpace(v8::PageAllocator* platform_allocator) {
   DCHECK(IsAligned(ZoneCompression::kReservationSize,
@@ -72,10 +134,24 @@ AccountingAllocator::AccountingAllocator() {
     reserved_area_ = std::make_unique<VirtualMemory>(std::move(memory));
     bounded_page_allocator_ = CreateBoundedAllocator(platform_page_allocator,
                                                      reserved_area_->address());
+  } else if constexpr (kUseVirtualMemoryCache) {
+    v8::PageAllocator* platform_page_allocator = GetPlatformPageAllocator();
+    auto memory = ZoneMemoryCache::Instance().TryGet();
+    if (!memory) {
+      memory.emplace(ReserveAddressSpaceForCache(platform_page_allocator));
+    }
+    reserved_area_ = std::make_unique<VirtualMemory>(std::move(memory.value()));
+    bounded_page_allocator_ = CreateBoundedAllocatorForCache(
+        platform_page_allocator, reserved_area_->address());
   }
 }
 
-AccountingAllocator::~AccountingAllocator() = default;
+AccountingAllocator::~AccountingAllocator() {
+  if constexpr (kUseVirtualMemoryCache) {
+    VirtualMemory memory = std::move(*reserved_area_);
+    ZoneMemoryCache::Instance().Put(std::move(memory));
+  }
+}
 
 Segment* AccountingAllocator::AllocateSegment(size_t bytes,
                                               bool supports_compression) {
@@ -85,6 +161,10 @@ Segment* AccountingAllocator::AllocateSegment(size_t bytes,
     memory = AllocatePages(bounded_page_allocator_.get(), nullptr, bytes,
                            kZonePageSize, PageAllocator::kReadWrite);
 
+  } else if constexpr (kUseVirtualMemoryCache) {
+    bytes = RoundUp(bytes, kZonePageSize);
+    memory = AllocatePages(bounded_page_allocator_.get(), nullptr, bytes,
+                           kZonePageSize, PageAllocator::kReadWrite);
   } else {
     auto result = AllocAtLeastWithRetry(bytes);
     memory = result.ptr;
@@ -110,6 +190,8 @@ void AccountingAllocator::ReturnSegment(Segment* segment,
   current_memory_usage_.fetch_sub(segment_size, std::memory_order_relaxed);
   segment->ZapHeader();
   if (COMPRESS_ZONES_BOOL && supports_compression) {
+    FreePages(bounded_page_allocator_.get(), segment, segment_size);
+  } else if constexpr (kUseVirtualMemoryCache) {
     FreePages(bounded_page_allocator_.get(), segment, segment_size);
   } else {
     free(segment);
