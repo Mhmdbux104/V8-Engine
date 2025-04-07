@@ -50,7 +50,8 @@ class InnerPointerResolutionTest
 
   ~InnerPointerResolutionTest() override {
     for (auto [id, page] : pages_)
-      allocator()->Free(MemoryAllocator::FreeMode::kImmediately, page);
+      allocator()->Free(MemoryAllocator::FreeMode::kImmediately, page,
+                        page->owner_identity());
   }
 
   InnerPointerResolutionTest(const InnerPointerResolutionTest&) = delete;
@@ -90,7 +91,9 @@ class InnerPointerResolutionTest
     DCHECK_LE(0, page_id);
     auto it = pages_.find(page_id);
     DCHECK_NE(pages_.end(), it);
-    allocator()->Free(MemoryAllocator::FreeMode::kImmediately, it->second);
+    MutablePageMetadata* page = it->second;
+    allocator()->Free(MemoryAllocator::FreeMode::kImmediately, page,
+                      page->owner_identity());
     pages_.erase(it);
   }
 
@@ -790,7 +793,8 @@ TEST_F(InnerPointerResolutionHeapTest, LargePageAfterEnd) {
   EXPECT_EQ(kNullAddress, ResolveInnerPointer(inner_ptr));
 
   // Deallocate the page.
-  allocator->Free(MemoryAllocator::FreeMode::kImmediately, page);
+  allocator->Free(MemoryAllocator::FreeMode::kImmediately, page,
+                  lo_space->identity());
 }
 
 }  // namespace internal
