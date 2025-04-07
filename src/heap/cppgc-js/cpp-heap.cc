@@ -605,8 +605,10 @@ void CppHeap::AttachIsolate(Isolate* isolate) {
   CHECK_NULL(isolate_);
   isolate_ = isolate;
   heap_ = isolate->heap();
+#ifdef USE_SIMULATOR
   stack_->SetScanSimulatorCallback(
       Isolate::IterateRegistersAndStackOfSimulator);
+#endif
   static_cast<CppgcPlatformAdapter*>(platform())
       ->SetIsolate(reinterpret_cast<v8::Isolate*>(isolate_));
   if (auto* heap_profiler = heap()->heap_profiler()) {
