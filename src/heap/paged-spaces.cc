@@ -396,7 +396,7 @@ void PagedSpaceBase::Verify(Isolate* isolate,
       CHECK(object.address() + size <= top);
       end_of_previous_object = object.address() + size;
 
-      if (IsExternalString(object, cage_base)) {
+      if (IsString(object, cage_base) && IsExternalString(object, cage_base)) {
         Tagged<ExternalString> external_string = Cast<ExternalString>(object);
         size_t payload_size = external_string->ExternalPayloadSize();
         external_page_bytes[static_cast<int>(

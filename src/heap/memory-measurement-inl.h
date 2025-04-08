@@ -32,7 +32,8 @@ bool NativeContextInferrer::Infer(PtrComprCageBase cage_base, Tagged<Map> map,
 V8_INLINE bool NativeContextStats::HasExternalBytes(Tagged<Map> map) {
   InstanceType instance_type = map->instance_type();
   return (instance_type == JS_ARRAY_BUFFER_TYPE ||
-          InstanceTypeChecker::IsExternalString(instance_type));
+          (InstanceTypeChecker::IsString(instance_type) &&
+           InstanceTypeChecker::IsExternalString(instance_type)));
 }
 
 V8_INLINE void NativeContextStats::IncrementSize(Address context,

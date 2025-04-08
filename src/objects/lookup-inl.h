@@ -328,7 +328,7 @@ void LookupIterator::UpdateProtector(Isolate* isolate,
                                      DirectHandle<JSAny> receiver,
                                      DirectHandle<Name> name) {
   RCS_SCOPE(isolate, RuntimeCallCounterId::kUpdateProtector);
-  DCHECK(IsInternalizedString(*name) || IsSymbol(*name));
+  DCHECK(IsSymbol(*name) || IsInternalizedString(*name));
 
   // This check must be kept in sync with
   // CodeStubAssembler::CheckForAssociatedProtector!

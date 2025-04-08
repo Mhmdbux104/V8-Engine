@@ -59,7 +59,8 @@ namespace internal {
 #define SIMPLE_HEAP_OBJECT_LIST2(V) \
   SIMPLE_HEAP_OBJECT_LIST_GENERATOR(SIMPLE_HEAP_OBJECT_LIST2_ADAPTER, V)
 
-// Types in this list may be allocated in large object spaces.
+// Types in this list may be allocated in large object spaces. String types
+// should be last in this list.
 #define DYNAMICALLY_SIZED_HEAP_OBJECT_LIST(V) \
   V(ArrayList)                                \
   V(BigInt)                                   \
@@ -68,7 +69,6 @@ namespace internal {
   V(ClosureFeedbackCellArray)                 \
   V(Code)                                     \
   V(Context)                                  \
-  V(ExternalString)                           \
   V(FeedbackMetadata)                         \
   V(FeedbackVector)                           \
   V(FixedArray)                               \
@@ -83,10 +83,8 @@ namespace internal {
   V(RegExpMatchInfo)                          \
   V(ScopeInfo)                                \
   V(ScriptContextTable)                       \
-  V(SeqString)                                \
   V(SloppyArgumentsElements)                  \
   V(SwissNameDictionary)                      \
-  V(ThinString)                               \
   V(TrustedByteArray)                         \
   V(TrustedFixedArray)                        \
   V(TrustedWeakFixedArray)                    \
@@ -95,7 +93,10 @@ namespace internal {
   V(WeakFixedArray)                           \
   IF_WASM(V, WasmArray)                       \
   IF_WASM(V, WasmDispatchTable)               \
-  IF_WASM(V, WasmStruct)
+  IF_WASM(V, WasmStruct)                      \
+  V(ExternalString)                           \
+  V(SeqString)                                \
+  V(ThinString)
 
 // TODO(jgruber): Move more types to SIMPLE_HEAP_OBJECT_LIST_GENERATOR.
 #define HEAP_OBJECT_ORDINARY_TYPE_LIST_BASE(V)  \
