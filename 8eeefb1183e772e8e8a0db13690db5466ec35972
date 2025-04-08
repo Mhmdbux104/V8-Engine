@@ -811,6 +811,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "127bcd07_775026fe",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T10:05:26Z",
+      "side": 1,
+      "message": "I guess this is to generate atomic accessors in C++ code. Maybe we should try to emit atomic accessors with CSA in a follow up?",
+      "parentUuid": "d4e28d63_621ae9ba",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fc51699_4caa2c76",
         "filename": "src/objects/contexts.tq",
         "patchSetId": 15
