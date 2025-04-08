@@ -21,6 +21,7 @@
 #include "src/base/platform/semaphore.h"
 #include "src/common/globals.h"
 #include "src/heap/code-range.h"
+#include "src/heap/large-page-metadata.h"
 #include "src/heap/memory-chunk-metadata.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/spaces.h"
@@ -95,6 +96,8 @@ class MemoryAllocator {
 
   V8_EXPORT_PRIVATE LargePageMetadata* AllocateLargePage(
       LargeObjectSpace* space, size_t object_size, Executability executable);
+
+  bool ReallocateLargePage(LargePageMetadata* page, size_t new_object_size);
 
   ReadOnlyPageMetadata* AllocateReadOnlyPage(ReadOnlySpace* space,
                                              Address hint = kNullAddress);
