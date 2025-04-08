@@ -833,6 +833,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2beed97e_d6b4da48",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-08T15:28:52Z",
+      "side": 1,
+      "message": "Follow-up SGTM.",
+      "parentUuid": "127bcd07_775026fe",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fc51699_4caa2c76",
