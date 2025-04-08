@@ -494,7 +494,7 @@ void HeapVerification::VerifyObjectMap(Tagged<HeapObject> object) {
     CHECK(!IsMap(object, cage_base_));
     CHECK(!IsAbstractCode(object, cage_base_));
   } else if (current_space_identity() == RO_SPACE) {
-    CHECK(!IsExternalString(object));
+    CHECK(!IsString(object) || !IsExternalString(object));
     CHECK(!IsJSArrayBuffer(object));
   }
 }

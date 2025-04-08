@@ -192,7 +192,7 @@ void ContextSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
   DCHECK(!startup_serializer_->ReferenceMapContains(obj));
   // All the internalized strings that the context snapshot needs should be
   // either in the root table or in the shared heap object cache.
-  DCHECK(!IsInternalizedString(*obj));
+  DCHECK(!IsString(*obj) || !IsInternalizedString(*obj));
   // Function and object templates are not context specific.
   DCHECK(!IsTemplateInfo(*obj));
 

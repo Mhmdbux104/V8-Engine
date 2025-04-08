@@ -112,8 +112,6 @@ enum class RefSerializationKind {
   /* Subtypes of FixedArray */                                                \
   NEVER_SERIALIZED(ObjectBoilerplateDescription)                              \
   BACKGROUND_SERIALIZED(ScriptContextTable)                                   \
-  /* Subtypes of String */                                                    \
-  NEVER_SERIALIZED(InternalizedString)                                        \
   /* Subtypes of FixedArrayBase */                                            \
   BACKGROUND_SERIALIZED(FixedArray)                                           \
   NEVER_SERIALIZED(FixedDoubleArray)                                          \
@@ -147,7 +145,9 @@ enum class RefSerializationKind {
   NEVER_SERIALIZED(SourceTextModule)                                          \
   NEVER_SERIALIZED(TemplateObjectDescription)                                 \
   /* Subtypes of Object */                                                    \
-  BACKGROUND_SERIALIZED(HeapObject)
+  BACKGROUND_SERIALIZED(HeapObject)                                           \
+  /* Subtypes of String */                                                    \
+  NEVER_SERIALIZED(InternalizedString)
 
 #define HEAP_BROKER_OBJECT_LIST(V) HEAP_BROKER_OBJECT_LIST_BASE(V, V)
 #define IGNORE_CASE(...)
