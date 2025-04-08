@@ -990,7 +990,9 @@ extern macro IsElementsKindInRange(
 
 extern macro IsFastElementsKind(constexpr ElementsKind): constexpr bool;
 extern macro IsFastPackedElementsKind(constexpr ElementsKind): constexpr bool;
+extern macro IsSmiElementsKind(constexpr ElementsKind): constexpr bool;
 extern macro IsDoubleElementsKind(constexpr ElementsKind): constexpr bool;
+extern macro IsHoleyElementsKind(constexpr ElementsKind): constexpr bool;
 
 extern macro GetNonRabGsabElementsKind(ElementsKind): ElementsKind;
 
