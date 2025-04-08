@@ -831,7 +831,8 @@ void Serializer::ObjectSerializer::Serialize(SlotType slot_type) {
 
   PtrComprCageBase cage_base(isolate());
   InstanceType instance_type = object_->map(cage_base)->instance_type();
-  if (InstanceTypeChecker::IsExternalString(instance_type)) {
+  if (InstanceTypeChecker::IsString(instance_type) &&
+      InstanceTypeChecker::IsExternalString(instance_type)) {
     SerializeExternalString();
     return;
   }
@@ -1180,8 +1181,6 @@ void Serializer::ObjectSerializer::VisitExternalPointer(
         InstanceTypeChecker::IsJSTypedArray(instance_type) ||
         // See ObjectSerializer::SerializeJSArrayBuffer().
         InstanceTypeChecker::IsJSArrayBuffer(instance_type) ||
-        // See ObjectSerializer::SerializeExternalString().
-        InstanceTypeChecker::IsExternalString(instance_type) ||
         // See ObjectSerializer::SanitizeNativeContextScope.
         InstanceTypeChecker::IsNativeContext(instance_type) ||
         // Serialization of external pointers stored in
@@ -1191,7 +1190,9 @@ void Serializer::ObjectSerializer::VisitExternalPointer(
         InstanceTypeChecker::IsJSSynchronizationPrimitive(instance_type) ||
         // See ContextSerializer::SerializeObjectWithEmbedderFields().
         (InstanceTypeChecker::IsJSObject(instance_type) &&
-         Cast<JSObject>(host)->GetEmbedderFieldCount() > 0));
+         Cast<JSObject>(host)->GetEmbedderFieldCount() > 0) ||
+        // See ObjectSerializer::SerializeExternalString().
+        InstanceTypeChecker::IsExternalString(instance_type));
   }
 }
 
