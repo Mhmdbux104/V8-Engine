@@ -11,6 +11,8 @@
 
 #include "src/codegen/code-desc.h"
 #include "src/objects/trusted-object.h"
+// #include "src/compiler/js-heap-broker.h"
+// #include "src/compiler/feedback-source.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -112,6 +114,9 @@ class InstructionStream : public TrustedObject {
 
   // Relocate the code by delta bytes.
   void Relocate(WritableJitAllocation& jit_allocation, intptr_t delta);
+
+  // void PatchBaselineCode(JSHeapBroker* broker, FeedbackSource& feedback,
+  // WritableJitAllocation& jit_allocation);
 
   static V8_INLINE Tagged<InstructionStream> Initialize(
       Tagged<HeapObject> self, Tagged<Map> map, uint32_t body_size,

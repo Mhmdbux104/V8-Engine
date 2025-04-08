@@ -6,6 +6,7 @@
 #define V8_BASELINE_BASELINE_H_
 
 #include "src/handles/handles.h"
+#include "src/handles/maybe-handles.h"
 
 namespace v8 {
 namespace internal {
@@ -17,8 +18,10 @@ class MacroAssembler;
 bool CanCompileWithBaseline(Isolate* isolate,
                             Tagged<SharedFunctionInfo> shared);
 
-MaybeDirectHandle<Code> GenerateBaselineCode(Isolate* isolate,
-                                             Handle<SharedFunctionInfo> shared);
+MaybeDirectHandle<Code> GenerateBaselineCode(
+    Isolate* isolate, Handle<SharedFunctionInfo> shared,
+    MaybeHandle<FeedbackVector> feedback_vector =
+        MaybeHandle<FeedbackVector>());
 
 void EmitReturnBaseline(MacroAssembler* masm);
 

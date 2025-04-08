@@ -110,18 +110,20 @@ bool Code::IsIsolateIndependent(Isolate* isolate) {
       ~RelocInfo::ModeMask(RelocInfo::VENEER_POOL) &
       ~RelocInfo::ModeMask(RelocInfo::WASM_CANONICAL_SIG_ID) &
       ~RelocInfo::ModeMask(RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY);
-  static_assert(kModeMask ==
-                (RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
-                 RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET) |
-                 RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
-                 RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
-                 RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
-                 RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
-                 RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED) |
-                 RelocInfo::ModeMask(RelocInfo::JS_DISPATCH_HANDLE) |
-                 RelocInfo::ModeMask(RelocInfo::NEAR_BUILTIN_ENTRY) |
-                 RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
-                 RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL)));
+  static_assert(
+      kModeMask ==
+      (RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+       RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET) |
+       RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
+       RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
+       RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
+       RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
+       RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED) |
+       RelocInfo::ModeMask(RelocInfo::JS_DISPATCH_HANDLE) |
+       RelocInfo::ModeMask(RelocInfo::PATCHABLE_BASELINE_NEAR_BUILTIN_ENTRY) |
+       RelocInfo::ModeMask(RelocInfo::NEAR_BUILTIN_ENTRY) |
+       RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
+       RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL)));
 
 #if defined(V8_TARGET_ARCH_PPC64) || defined(V8_TARGET_ARCH_MIPS64)
   return RelocIterator(*this, kModeMask).done();

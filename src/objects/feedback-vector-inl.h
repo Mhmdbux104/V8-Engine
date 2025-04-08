@@ -193,6 +193,14 @@ void FeedbackVector::set_interrupt_budget_reset_by_ic_change(bool value) {
   set_flags(InterruptBudgetResetByIcChangeBit::update(flags(), value));
 }
 
+bool FeedbackVector::request_baseline_optimization() const {
+  return RequestBaselineOptimizationBit::decode(flags());
+}
+
+void FeedbackVector::set_request_baseline_optimization(bool value) {
+  set_flags(RequestBaselineOptimizationBit::update(flags(), value));
+}
+
 bool FeedbackVector::was_once_deoptimized() const {
   return invocation_count_before_stable(kRelaxedLoad) ==
          kInvocationCountBeforeStableDeoptSentinel;

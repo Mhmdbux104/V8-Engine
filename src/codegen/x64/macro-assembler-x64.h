@@ -518,6 +518,8 @@ class V8_EXPORT_PRIVATE MacroAssembler
   Operand EntryFromBuiltinIndexAsOperand(Register builtin_index);
   void CallBuiltinByIndex(Register builtin_index);
   void CallBuiltin(Builtin builtin);
+  void CallPatchableBuiltinFromBaseline(Builtin builtin,
+                                        intptr_t reloc_info_data);
   void TailCallBuiltin(Builtin builtin);
   void TailCallBuiltin(Builtin builtin, Condition cc);
 

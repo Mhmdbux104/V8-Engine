@@ -303,6 +303,11 @@ void IC::OnFeedbackChanged(const char* reason) {
   vector_set_ = true;
   Tagged<FeedbackVector> vector = nexus()->vector();
   FeedbackSlot slot = nexus()->slot();
+
+  if (IsLoadIC() && !vector->request_baseline_optimization()) {
+    vector->set_request_baseline_optimization(true);
+  }
+
   OnFeedbackChanged(isolate(), vector, slot, reason);
 }
 
@@ -314,7 +319,6 @@ void IC::OnFeedbackChanged(Isolate* isolate, Tagged<FeedbackVector> vector,
     FeedbackVector::TraceFeedbackChange(isolate, vector, slot, reason);
   }
 #endif
-
   isolate->tiering_manager()->NotifyICChanged(vector);
 }
 
