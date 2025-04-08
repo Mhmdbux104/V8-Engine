@@ -458,11 +458,15 @@ class V8_EXPORT_PRIVATE Coverage {
   static Coverage CollectPrecise(Isolate* isolate);
   static Coverage CollectBestEffort(Isolate* isolate);
 
+  static Coverage CollectPreciseWasmData(Isolate* isolate);
+
   static void SelectMode(Isolate* isolate, CoverageMode mode);
 
   size_t ScriptCount() const;
   ScriptData GetScriptData(size_t i) const;
   bool IsEmpty() const { return coverage_ == nullptr; }
+
+  void Dump();
 
  private:
   explicit Coverage(std::shared_ptr<i::Coverage> coverage)

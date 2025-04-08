@@ -574,7 +574,7 @@ class CompilationStateImpl {
     if (baseline_compile_job_->IsValid()) {
       baseline_compile_job_->CancelAndDetach();
     }
-    if (top_tier_compile_job_->IsValid()) {
+    if (top_tier_compile_job_ && top_tier_compile_job_->IsValid()) {
       top_tier_compile_job_->CancelAndDetach();
     }
   }
