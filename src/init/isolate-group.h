@@ -79,7 +79,7 @@ class SandboxedArrayBufferAllocator {
   // The backing memory's accessible region is grown in chunks of this size.
   static constexpr size_t kChunkSize = 1 * MB;
 
-  std::unique_ptr<base::RegionAllocator> region_alloc_;
+  std::unique_ptr<base::RegionAllocator<>> region_alloc_;
   size_t end_of_accessible_region_ = 0;
   Sandbox* sandbox_ = nullptr;
   base::Mutex mutex_;
