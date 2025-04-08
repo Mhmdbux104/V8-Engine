@@ -6,6 +6,7 @@
 
 #include "src/api/api-inl.h"
 #include "src/api/api.h"
+#include "src/baseline/baseline-optimizer.h"
 #include "src/builtins/builtins.h"
 #include "src/common/message-template.h"
 #include "src/execution/arguments-inl.h"
@@ -434,6 +435,21 @@ RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterrupt_Maglev) {
 
 RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterruptWithStackCheck_Maglev) {
   return BytecodeBudgetInterruptWithStackCheck(isolate, args, CodeKind::MAGLEV);
+}
+
+RUNTIME_FUNCTION(Runtime_OptimizeBaselineCode) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  DirectHandle<JSFunction> function = args.at<JSFunction>(0);
+  Handle<FeedbackVector> feedback_vector =
+      Handle<FeedbackVector>(function->feedback_vector(), isolate);
+  DirectHandle<Code> code = DirectHandle<Code>(
+      function->shared()->baseline_code(kAcquireLoad), isolate);
+
+  baseline::BaselineOptimizer optimizer(isolate, code, feedback_vector);
+  optimizer.OptimizeBaselineCode();
+
+  return ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {

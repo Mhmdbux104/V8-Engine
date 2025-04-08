@@ -1143,12 +1143,13 @@ void Assembler::call(Handle<Code> target, RelocInfo::Mode rmode) {
   emitl(code_target_index);
 }
 
-void Assembler::near_call(intptr_t disp, RelocInfo::Mode rmode) {
+void Assembler::near_call(intptr_t disp, RelocInfo::Mode rmode,
+                          intptr_t reloc_info_data) {
   EnsureSpace ensure_space(this);
   // 1110 1000 #32-bit disp.
   emit(0xE8);
   DCHECK(is_int32(disp));
-  RecordRelocInfo(rmode);
+  RecordRelocInfo(rmode, reloc_info_data);
   emitl(static_cast<int32_t>(disp));
 }
 
@@ -4722,6 +4723,7 @@ void Assembler::RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data) {
 
 const int RelocInfo::kApplyMask =
     RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+    RelocInfo::ModeMask(RelocInfo::PATCHABLE_BASELINE_NEAR_BUILTIN_ENTRY) |
     RelocInfo::ModeMask(RelocInfo::NEAR_BUILTIN_ENTRY) |
     RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
     RelocInfo::ModeMask(RelocInfo::WASM_CALL) |

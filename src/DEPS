@@ -6,6 +6,7 @@ include_rules = [
   "+src/baseline/baseline.h",
   "+src/baseline/baseline-batch-compiler.h",
   "+src/baseline/bytecode-offset-iterator.h",
+  "+src/baseline/baseline-optimizer.h",
   "-src/bigint",
   "+src/bigint/bigint.h",
   "-src/compiler",

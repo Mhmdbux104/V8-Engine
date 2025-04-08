@@ -151,6 +151,7 @@ class BaselineAssembler {
   inline void Pop(T... registers);
 
   inline void CallBuiltin(Builtin builtin);
+  inline void CallPatchableBuiltin(Builtin builtin, int feedback_slot_index);
   inline void TailCallBuiltin(Builtin builtin);
   inline void CallRuntime(Runtime::FunctionId function, int nargs);
 

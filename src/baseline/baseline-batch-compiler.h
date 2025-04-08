@@ -17,6 +17,8 @@ namespace baseline {
 class BaselineCompiler;
 class ConcurrentBaselineCompiler;
 
+// class BaselineBatchOptimizer {};
+
 class BaselineBatchCompiler {
  public:
   static const int kInitialQueueSize = 32;

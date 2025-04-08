@@ -923,6 +923,42 @@ InlineCacheState FeedbackNexus::ic_state() const {
   return InlineCacheState::UNINITIALIZED;
 }
 
+InlineCacheHint FeedbackNexus::ic_hint() const {
+  switch (kind()) {
+    case FeedbackSlotKind::kLoadProperty: {
+      Tagged<MaybeObject> feedback, extra;
+      std::tie(feedback, extra) = GetFeedbackPair();
+      if (feedback.IsWeakOrCleared()) {
+        // Monomorphic feedback.
+        if (IsSmi(extra)) {
+          int handler = extra.ToSmi().value();
+          LoadHandler::Kind handler_kind =
+              LoadHandler::KindBits::decode(handler);
+          if (handler_kind == LoadHandler::Kind::kField) {
+            bool is_inobject = LoadHandler::IsInobjectBits::decode(handler);
+            bool is_double = LoadHandler::IsDoubleBits::decode(handler);
+            if (is_inobject && !is_double) {
+              return InlineCacheHint::kLoadInObjectNonDoubleFieldIC;
+            }
+          }
+        }
+      } else if (feedback == MegamorphicSentinel()) {
+        return InlineCacheHint::kLoadICMegamorphic;
+      } else {
+        Tagged<HeapObject> heap_object;
+        if (feedback.GetHeapObjectIfStrong(&heap_object)) {
+          if (IsWeakFixedArray(heap_object)) {
+            return InlineCacheHint::kLoadICPolymorphic;
+          }
+        }
+      }
+      return InlineCacheHint::kNone;
+    }
+    default:
+      return InlineCacheHint::kNone;
+  }
+}
+
 void FeedbackNexus::ConfigurePropertyCellMode(DirectHandle<PropertyCell> cell) {
   DCHECK(IsGlobalICKind(kind()));
   SetFeedback(MakeWeak(*cell), UPDATE_WRITE_BARRIER, UninitializedSentinel(),
