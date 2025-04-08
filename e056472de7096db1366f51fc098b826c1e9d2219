@@ -106,6 +106,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47941b30_e1b301c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-08T21:36:26Z",
+      "side": 1,
+      "message": "Found failure elsewhere.",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac23208_1afb995f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-08T21:36:26Z",
+      "side": 1,
+      "message": "\u003e I\u0027m gonna try an alteration of the 0xffff marker in the dispatch code ALONG with the changes here and my change above next.\n\nNope, failed in the same way. Now this COULD be something akin to \"OF COURSE THIS WILL NOT WORK BY ITSELF ON 13.4,\" but I honestly don\u0027t know.\n\nThere is, in node, and alternate branch with a bring-in of 13.6, but it has problems independent of illumos so I\u0027m not going to work on THAT one until Node solves whatever problem with 13.6 and supersede the 13.4 bring-in, or decides to just go whole-hog with 13.4.",
+      "parentUuid": "2e7c7a97_9691deb4",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "694c427d_22d71ec1",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
