@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "src/base/address-region.h"
+#include "src/base/macros.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/flags/flags.h"
@@ -15,6 +16,7 @@
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/large-page-metadata.h"
 #include "src/heap/memory-chunk-metadata.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/page-pool.h"
@@ -508,6 +510,43 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(
 
   RecordMemoryChunkCreated(chunk);
   return metadata;
+}
+
+bool MemoryAllocator::ResizeLargePage(LargePageMetadata* page,
+                                      size_t old_objects_size,
+                                      size_t new_object_size) {
+  const size_t old_reservation_size = page->reservation_.size();
+  const size_t old_page_end = page->reservation_.end();
+  const Address new_area_end = page->area_start() + new_object_size;
+  const Address new_page_end = RoundUp(new_area_end, GetCommitPageSize());
+  const size_t new_page_size = new_page_end - page->ChunkAddress();
+
+  if (old_page_end == new_page_end) {
+    // We were able to grow the object without growing its owning page.
+    page->set_area_end(new_area_end);
+    return true;
+  }
+
+  // Currently we only support growing.
+  DCHECK_LT(old_page_end, new_page_end);
+
+  if (!page->reservation_.Resize(page->ChunkAddress(), new_page_size,
+                                 PageAllocator::kReadWrite)) {
+    return false;
+  }
+
+  page->set_area_end(new_area_end);
+  page->set_size(new_page_size);
+
+  AllocationSpace space = page->owner_identity();
+  DCHECK(space == NEW_LO_SPACE || space == LO_SPACE);
+  UpdateAllocatedSpaceLimits(page->ChunkAddress(), new_page_end,
+                             Executability::NOT_EXECUTABLE);
+
+  size_ -= old_reservation_size;
+  size_ += page->reservation_.size();
+
+  return true;
 }
 
 std::optional<MemoryAllocator::MemoryChunkAllocationResult>

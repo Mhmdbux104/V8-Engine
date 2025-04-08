@@ -6,6 +6,7 @@
 
 #include <stdlib.h>  // For free, malloc.
 
+#include "src/base/address-region.h"
 #include "src/base/bits.h"
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/lazy-instance.h"
@@ -248,6 +249,30 @@ bool VirtualMemory::RecommitPages(Address address, size_t size,
   bool result = page_allocator_->RecommitPages(reinterpret_cast<void*>(address),
                                                size, access);
   return result;
+}
+
+bool VirtualMemory::Resize(Address address, size_t new_size,
+                           PageAllocator::Permission access) {
+  DCHECK(IsAligned(new_size, page_allocator_->CommitPageSize()));
+  const size_t alloc_page_size = page_allocator_->AllocatePageSize();
+  const size_t aligned_old_size = RoundUp(region_.size(), alloc_page_size);
+  const size_t aligned_new_size = RoundUp(new_size, alloc_page_size);
+
+  DCHECK_LE(aligned_old_size, aligned_new_size);
+
+  if (aligned_old_size == aligned_new_size) {
+    // New page size is within the current reservation boundaries.
+    region_.set_size(new_size);
+    return true;
+  }
+
+  if (!page_allocator_->ResizeAllocationAt(reinterpret_cast<void*>(address),
+                                           aligned_old_size, aligned_new_size,
+                                           access)) {
+    return false;
+  }
+  region_.set_size(new_size);
+  return true;
 }
 
 bool VirtualMemory::DiscardSystemPages(Address address, size_t size) {
