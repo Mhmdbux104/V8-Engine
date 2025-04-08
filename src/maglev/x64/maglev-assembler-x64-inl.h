@@ -1256,19 +1256,34 @@ inline void MaglevAssembler::TestUint8AndJumpIfAllClear(
   JumpIf(kZero, target, distance);
 }
 
+inline void MaglevAssembler::LoadContextCellState(Register state,
+                                                  Register slot) {
+  movl(state, FieldMemOperand(slot, offsetof(ContextCell, state_)));
+}
+
+inline void MaglevAssembler::LoadContextCellInt32Value(Register value,
+                                                       Register slot) {
+  movl(value, FieldMemOperand(slot, offsetof(ContextCell, double_value_)));
+}
+
+inline void MaglevAssembler::LoadContextCellFloat64Value(DoubleRegister value,
+                                                         Register slot) {
+  Movsd(value, FieldOperand(slot, offsetof(ContextCell, double_value_)));
+}
+
+inline void MaglevAssembler::StoreContextCellInt32Value(Register slot,
+                                                        Register value) {
+  movl(FieldMemOperand(slot, offsetof(ContextCell, double_value_)), value);
+}
+
+inline void MaglevAssembler::StoreContextCellFloat64Value(
+    Register slot, DoubleRegister value) {
+  Movsd(FieldOperand(slot, offsetof(ContextCell, double_value_)), value);
+}
+
 inline void MaglevAssembler::LoadHeapNumberValue(DoubleRegister result,
                                                  Register heap_number) {
   Movsd(result, FieldOperand(heap_number, offsetof(HeapNumber, value_)));
-}
-
-inline void MaglevAssembler::LoadHeapInt32Value(Register result,
-                                                Register heap_number) {
-  movl(result, FieldOperand(heap_number, offsetof(HeapNumber, value_)));
-}
-
-inline void MaglevAssembler::StoreHeapInt32Value(Register value,
-                                                 Register heap_number) {
-  movl(FieldOperand(heap_number, offsetof(HeapNumber, value_)), value);
 }
 
 inline void MaglevAssembler::Int32ToDouble(DoubleRegister result,
