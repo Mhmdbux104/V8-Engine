@@ -1517,8 +1517,8 @@ InstructionOperand* ConstraintBuilder::AllocateFixed(
                          operand->fixed_register_index()));
     } else if (rep == MachineRepresentation::kSimd128) {
       DCHECK_IMPLIES(is_input || is_output,
-                     data()->config()->IsAllocatableSimd128Code(
-                         operand->fixed_register_index()));
+                      data()->config()->IsAllocatableSimd128Code(
+                          operand->fixed_register_index()));
     } else {
       UNREACHABLE();
     }
