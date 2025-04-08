@@ -513,6 +513,7 @@ DirectHandle<JSArray> GetImports(Isolate* isolate,
   }
 
   array_object->set_length(Smi::FromInt(cursor));
+  CHECK(false);
   return array_object;
 }
 
