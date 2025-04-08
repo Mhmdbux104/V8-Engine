@@ -33,6 +33,24 @@
       "message": "LGTM, thanks!\n\nIf you put the regression test into `test/mjsunit/regress/wasm/`, it\u0027ll automatically be skipped in jitless mode.",
       "revId": "39b8b7bf4a4de10cedc912666d146aac78659c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c613b7_f4c0e03b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-08T16:35:28Z",
+      "side": 1,
+      "message": "Thanks, done -- I need a new stamp for the completely new file",
+      "parentUuid": "4950dbe0_7cc7dc18",
+      "revId": "39b8b7bf4a4de10cedc912666d146aac78659c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
