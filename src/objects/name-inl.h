@@ -75,8 +75,8 @@ DEF_HEAP_OBJECT_PREDICATE(Name, IsUniqueName) {
 
 bool Name::Equals(Tagged<Name> other) {
   if (other == this) return true;
-  if ((IsInternalizedString(this) && IsInternalizedString(other)) ||
-      IsSymbol(this) || IsSymbol(other)) {
+  if (IsSymbol(this) || IsSymbol(other) ||
+      (IsInternalizedString(this) && IsInternalizedString(other))) {
     return false;
   }
   return Cast<String>(this)->SlowEquals(Cast<String>(other));
@@ -85,8 +85,8 @@ bool Name::Equals(Tagged<Name> other) {
 bool Name::Equals(Isolate* isolate, DirectHandle<Name> one,
                   DirectHandle<Name> two) {
   if (one.is_identical_to(two)) return true;
-  if ((IsInternalizedString(*one) && IsInternalizedString(*two)) ||
-      IsSymbol(*one) || IsSymbol(*two)) {
+  if (IsSymbol(*one) || IsSymbol(*two) ||
+      (IsInternalizedString(*one) && IsInternalizedString(*two))) {
     return false;
   }
   return String::SlowEquals(isolate, Cast<String>(one), Cast<String>(two));

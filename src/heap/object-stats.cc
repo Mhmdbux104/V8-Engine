@@ -831,7 +831,8 @@ void ObjectStatsCollectorImpl::CollectStatistics(
       break;
     case kPhase2:
       size_t over_allocated = ObjectStats::kNoOverAllocation;
-      if (InstanceTypeChecker::IsExternalString(instance_type)) {
+      if (InstanceTypeChecker::IsString(instance_type) &&
+          InstanceTypeChecker::IsExternalString(instance_type)) {
         // This has to be in Phase2 to avoid conflicting with recording Script
         // sources. We still want to run RecordObjectStats after though.
         RecordVirtualExternalStringDetails(Cast<ExternalString>(obj));
