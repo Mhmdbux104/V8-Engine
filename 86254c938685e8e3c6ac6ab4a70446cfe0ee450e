@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "756fad39_976cd44d",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3782,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3d8735af_1f938036",
+      "revId": "86254c938685e8e3c6ac6ab4a70446cfe0ee450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f514b19_298f479f",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be809282_4189ea8e",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 0,
+      "message": "I wasn\u0027t sure. I think this path only happens in \"weird\" cases. So this was basically disabling the optimization. But sure let me do it...",
+      "parentUuid": "6f514b19_298f479f",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 613,
+        "endChar": 0
+      },
+      "revId": "86254c938685e8e3c6ac6ab4a70446cfe0ee450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b17517e_dc44d045",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-04-07T20:38:47Z",
       "side": 0,
       "message": "`case CONTEXT_SIDE_CELL_TYPE:`",
+      "revId": "86254c938685e8e3c6ac6ab4a70446cfe0ee450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e228ec2_bb350bcd",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7b17517e_dc44d045",
       "revId": "86254c938685e8e3c6ac6ab4a70446cfe0ee450e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

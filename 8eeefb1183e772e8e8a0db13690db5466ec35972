@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea56d92_4a4ca2a7",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff6f8c83_0e5e7b2f",
+      "range": {
+        "startLine": 78,
+        "startChar": 42,
+        "endLine": 78,
+        "endChar": 74
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93cda8f9_2f0be10d",
@@ -71,6 +95,24 @@
       "writtenOn": "2025-04-07T20:38:47Z",
       "side": 1,
       "message": "It seems we should do this only if we managed to get a constant value.",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c394f23_063008bf",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Correct. Thanks.",
+      "parentUuid": "93cda8f9_2f0be10d",
       "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c578dca_debed8b4",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe826fc_42a2f4cd",
+      "range": {
+        "startLine": 1641,
+        "startChar": 52,
+        "endLine": 1641,
+        "endChar": 72
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ae72c86_a7b66bc0",
@@ -111,6 +177,24 @@
       "writtenOn": "2025-04-07T20:38:47Z",
       "side": 1,
       "message": "IIRC, you wanted to skip this case when 32-bit Smis are enabled.",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c677a82_06ac6334",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ae72c86_a7b66bc0",
       "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26b0e23_d3255c88",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5650904_b6e8b162",
+      "range": {
+        "startLine": 1760,
+        "startChar": 33,
+        "endLine": 1760,
+        "endChar": 37
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a945d12_a9385a2d",
@@ -155,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f77a24_d4cc40e9",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1775,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a945d12_a9385a2d",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04f33f42_f79394ba",
@@ -168,6 +294,30 @@
       "writtenOn": "2025-04-07T20:38:47Z",
       "side": 1,
       "message": "Ditto: `static_assert`s about assumtions.",
+      "range": {
+        "startLine": 2921,
+        "startChar": 15,
+        "endLine": 2921,
+        "endChar": 35
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ed4afe_84724920",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2921,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04f33f42_f79394ba",
       "range": {
         "startLine": 2921,
         "startChar": 15,
@@ -201,6 +351,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b333a7fc_ed94d9a3",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2928,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ac76b2d_4494d005",
+      "range": {
+        "startLine": 2928,
+        "startChar": 47,
+        "endLine": 2928,
+        "endChar": 66
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e229caa7_3ddbe061",
@@ -218,6 +392,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c27feae_a7430d66",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3049,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e229caa7_3ddbe061",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc80f510_fbccbc69",
@@ -231,6 +423,30 @@
       "writtenOn": "2025-04-07T20:38:47Z",
       "side": 1,
       "message": "context cell",
+      "range": {
+        "startLine": 118,
+        "startChar": 34,
+        "endLine": 118,
+        "endChar": 55
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d736f5_171c9d81",
+        "filename": "src/deoptimizer/deoptimize-reason.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc80f510_fbccbc69",
       "range": {
         "startLine": 118,
         "startChar": 34,
@@ -264,6 +480,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45593daa_be8f786c",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5ee151a4_4c323d00",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 963,
+        "endChar": 0
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf35af45_e1ab2738",
@@ -277,6 +517,24 @@
       "writtenOn": "2025-04-07T20:38:47Z",
       "side": 1,
       "message": "Please verify `tagged_value` too.",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5252711b_29ea653b",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf35af45_e1ab2738",
       "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -298,6 +556,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed85197_62f38c48",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bdcc47a_5896c2f8",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a201fec_6679ec27",
@@ -311,6 +587,30 @@
       "writtenOn": "2025-04-07T20:38:47Z",
       "side": 1,
       "message": "Maybe `NotifyContextCellChanged` or `NotifyContextCellStateChanged`?",
+      "range": {
+        "startLine": 502,
+        "startChar": 15,
+        "endLine": 502,
+        "endChar": 32
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3eb5d9_e4a707dd",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "More like NotifyContextCellStateWillChange, since it happens before the cell change the state.",
+      "parentUuid": "4a201fec_6679ec27",
       "range": {
         "startLine": 502,
         "startChar": 15,
@@ -344,6 +644,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf249cf_f9a86b69",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c38ef34_2a7245df",
+      "range": {
+        "startLine": 605,
+        "startChar": 29,
+        "endLine": 605,
+        "endChar": 31
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "825c6ce1_347222a3",
@@ -357,6 +681,30 @@
       "writtenOn": "2025-04-07T20:38:47Z",
       "side": 1,
       "message": "I think it\u0027s better to split value setters from state setters. Otherwise we are forced to update state even when it\u0027s not necessary.",
+      "range": {
+        "startLine": 882,
+        "startChar": 0,
+        "endLine": 885,
+        "endChar": 0
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b018c9bc_8c7a82df",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "825c6ce1_347222a3",
       "range": {
         "startLine": 882,
         "startChar": 0,
@@ -390,6 +738,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee17378f_2e233770",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1fe2fb3_6a4035e6",
+      "range": {
+        "startLine": 307,
+        "startChar": 15,
+        "endLine": 307,
+        "endChar": 36
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3de726d_96648326",
@@ -403,6 +775,30 @@
       "writtenOn": "2025-04-07T20:38:47Z",
       "side": 1,
       "message": "Here and below: we should first store value and then state. \nQuestion: how to enforce acquire/release fence from Torque?",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e28d63_621ae9ba",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "I guess the @cppAcquireLoad @cppReleaseStore annotations in the field should do it.",
+      "parentUuid": "f3de726d_96648326",
       "range": {
         "startLine": 317,
         "startChar": 0,
@@ -436,6 +832,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b680957_56d3333d",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fc51699_4caa2c76",
+      "range": {
+        "startLine": 371,
+        "startChar": 30,
+        "endLine": 371,
+        "endChar": 51
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efdfff00_37937801",
@@ -449,6 +869,30 @@
       "writtenOn": "2025-04-07T20:38:47Z",
       "side": 1,
       "message": "Here and below: `kZero`.",
+      "range": {
+        "startLine": 372,
+        "startChar": 28,
+        "endLine": 372,
+        "endChar": 42
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5e03f4_2a5b378a",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efdfff00_37937801",
       "range": {
         "startLine": 372,
         "startChar": 28,
@@ -482,6 +926,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f5331bf_23b93a50",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084350ce_792e7a44",
+      "range": {
+        "startLine": 440,
+        "startChar": 6,
+        "endLine": 440,
+        "endChar": 35
+      },
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f65d5988_52d59c5c",
@@ -495,6 +963,24 @@
       "writtenOn": "2025-04-07T20:38:47Z",
       "side": 1,
       "message": "TODO(victorgomes): and in this case `tagged_value` could have contained the `HeapNumber` from which this `double_value` value was initialized.",
+      "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bfc88f3_dac77394",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-08T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f65d5988_52d59c5c",
       "revId": "8eeefb1183e772e8e8a0db13690db5466ec35972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
