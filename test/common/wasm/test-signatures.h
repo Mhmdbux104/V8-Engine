@@ -48,6 +48,8 @@ class TestSignatures {
   SIG(i_aa, MakeSig1Return, kWasmI32, kWasmExternRef, kWasmExternRef)
   SIG(i_c, MakeSig1Return, kWasmI32, kWasmFuncRef)
   SIG(i_s, MakeSig1Return, kWasmI32, kWasmS128)
+  SIG(i_id, MakeSig1Return, kWasmI32, kWasmI32, kWasmF64)
+  SIG(i_di, MakeSig1Return, kWasmI32, kWasmF64, kWasmI32)
 
   // Returning one i64 value.
   SIG(l_v, MakeSig1Return, kWasmI64)
