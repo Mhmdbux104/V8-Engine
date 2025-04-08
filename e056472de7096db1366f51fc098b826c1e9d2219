@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "978378ee_7d1b9d2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-08T15:05:21Z",
+      "side": 1,
+      "message": "I was introduced to this review by @oli and it shows promise. Because I discovered this in a downstream consumer of v8 (Node) on a different OS (illumos) I will not be able to test this immediately.\n\nIn general, I wish V8 would clearly document its assumptions about pointers provided by an operating system. This way OS vendors can do one or more of:\n\n- Provide runtime enviroment alterations (e.g. link-time) to satisfy the assumptions.\n\n- Provide feedback about what pointer bits can/cannot be used for marking, etc.  (When 5-level paging on amd64/x64 is available, 57 bits of physical address are possible, e.g.)\n\nI may put up a smaller patch that focusses on the `0xffff000000000000` tag, but I\u0027m not happy enough with what I have yet to post it.",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "694c427d_22d71ec1",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
@@ -65,6 +82,23 @@
       "writtenOn": "2025-04-08T06:49:35Z",
       "side": 1,
       "message": "There seems to be a typo here, or what is `kObjectPointerOffsetobject`? Please at least check that the CL compiles and passes tests.",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbe13a4_6c50e46d",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-08T15:05:21Z",
+      "side": 1,
+      "message": "It would be nice if this changeset explains *with comments* the how-and-why of kObjectPointerOffset.  I believe this will be useful in having other platforms adopt this solution.\n\nIndependently (in the context of Node) I\u0027m looking at something smaller, but this might be a more generalizable solution.  I might put the something-smaller up here for inspection.",
       "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
