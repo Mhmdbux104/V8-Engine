@@ -6,6 +6,7 @@
 
 #include "src/base/export-template.h"
 #include "src/base/logging.h"
+#include "src/base/vlq.h"
 #include "src/common/assert-scope.h"
 #include "src/heap/local-factory-inl.h"
 #include "src/objects/objects-inl.h"
@@ -43,6 +44,7 @@ void AddAndSetEntry(PositionTableEntry* value,
   value->source_position += other.source_position;
   DCHECK_LE(0, value->source_position);
   value->is_statement = other.is_statement;
+  value->is_breakable = other.is_breakable;
 }
 
 // Helper: Subtract the offsets from 'other' from 'value'.
@@ -79,9 +81,12 @@ void EncodeEntry(ZoneVector<uint8_t>* bytes, const PositionTableEntry& entry) {
   // the same position).
   // TODO(11496): This DCHECK fails tests.
   // DCHECK_IMPLIES(!bytes->empty(), entry.code_offset > 0);
-  // Since code_offset is not negative, we use sign to encode is_statement.
-  EncodeInt(bytes,
-            entry.is_statement ? entry.code_offset : -entry.code_offset - 1);
+  // The least significant bit is used to encode is_breakable.
+  // The second least significant bit is used to encode is_statement.
+  uint32_t encoded_entry = (entry.code_offset << 2) |
+                           (entry.is_breakable << 1) | (entry.is_statement);
+
+  EncodeInt(bytes, encoded_entry);
   EncodeInt(bytes, entry.source_position);
 }
 
@@ -106,14 +111,12 @@ T DecodeInt(base::Vector<const uint8_t> bytes, int* index) {
 
 void DecodeEntry(base::Vector<const uint8_t> bytes, int* index,
                  PositionTableEntry* entry) {
+  // The least significant bit is used to encode is_breakable.
+  // The second least significant bit is used to encode is_statement.
   int tmp = DecodeInt<int>(bytes, index);
-  if (tmp >= 0) {
-    entry->is_statement = true;
-    entry->code_offset = tmp;
-  } else {
-    entry->is_statement = false;
-    entry->code_offset = -(tmp + 1);
-  }
+  entry->code_offset = tmp >> 2;
+  entry->is_breakable = (tmp & 0b10) >> 1;
+  entry->is_statement = tmp & 1;
   entry->source_position = DecodeInt<int64_t>(bytes, index);
 }
 
@@ -152,11 +155,12 @@ SourcePositionTableBuilder::SourcePositionTableBuilder(
 
 void SourcePositionTableBuilder::AddPosition(size_t code_offset,
                                              SourcePosition source_position,
-                                             bool is_statement) {
+                                             bool is_statement,
+                                             bool is_breakable) {
   if (Omit()) return;
   DCHECK(source_position.IsKnown());
   int offset = static_cast<int>(code_offset);
-  AddEntry({offset, source_position.raw(), is_statement});
+  AddEntry({offset, source_position.raw(), is_statement, is_breakable});
 }
 
 V8_INLINE void SourcePositionTableBuilder::AddEntry(
