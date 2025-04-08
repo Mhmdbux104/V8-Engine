@@ -103,7 +103,8 @@ transitioning javascript builtin TypedArrayFrom(
             // source object directly, taking advantage of the special-case code
             // in TypedArrayCopyElements
             finalLength = Convert<uintptr>(sourceArray.length);
-            finalSource = source;
+            finalSource = iterator::FastIterableToList(sourceArray) otherwise
+            UseUserProvidedIterator;
           }
           case (sourceTypedArray: JSTypedArray): {
             finalLength =
