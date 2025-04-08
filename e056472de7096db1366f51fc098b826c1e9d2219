@@ -71,6 +71,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9ed216c_d0800c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-08T19:04:20Z",
+      "side": 1,
+      "message": "Testing of this patch in Node + a port of V13.4 into it shows there\u0027s more work needed to be done SOMEWHERE.  Included details in case this makes anyone here have an L1-L3 brain-cache hit on something.",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7c7a97_9691deb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-08T19:04:20Z",
+      "side": 1,
+      "message": "It failed at build time.  I received one coredump from `mksnapshot`, but not in a place I\u0027d seen dispatch errors before, so that\u0027s good.\n\nNOTE:  This is in a version of `node` (node24 approx) that is attempting an import of V8 version 13.4.  I applied this patch along with an illumos extra:\n\n```\n@@ -76,6 +76,19 @@ struct JSDispatchEntry {\n100a101,105\n+#elif defined(__illumos__)\n+  // illumos by default sets USERLIMIT to 0xfffffc7fffe00000.\n+  // Since kObjectPointerShift is currently 16, we need to preserve the top\n+  // 16 bits, i.e. 0xffff.\n+  static constexpr uintptr_t kObjectPointerOffset \u003d 0xffff000000000000;\n```\n\nThe stack I got was:\n\n```\n\u003e $C\nfffffc7fffde2b00 v8::internal::MarkCompactCollector::ProcessMarkingWorklist+0x267b()\nfffffc7fffde2b40 v8::internal::MarkCompactCollector::ProcessEphemerons+0xb2()\nfffffc7fffde2bf0 v8::internal::MarkCompactCollector::MarkTransitiveClosureUntilFixpoint+0x127()\nfffffc7fffde2c20 v8::internal::MarkCompactCollector::MarkTransitiveClosure+0x37()\nfffffc7fffde2d60 v8::internal::MarkCompactCollector::MarkLiveObjects+0x241()\nfffffc7fffde2d80 v8::internal::MarkCompactCollector::CollectGarbage+0x2a()\nfffffc7fffde2de0 v8::internal::Heap::MarkCompact+0xfa()\nfffffc7fffde2f40 v8::internal::Heap::PerformGarbageCollection+0x82d()\nfffffc7fffde3010 v8::internal::Heap::CollectGarbage+0x1b9()\nfffffc7fffde3040 void heap::base::Stack::SetMarkerAndCallbackImpl\u003cv8::internal::Heap::CollectGarbage+0x20()\nfffffc7fffde3080 PushAllRegistersAndIterateStack+0x1b()\nfffffc7fffde3120 v8::internal::Heap::CollectGarbage+0x245()\nfffffc7fffde3280 v8::internal::Heap::CollectAllAvailableGarbage+0xbc()\nfffffc7fffde33f0 v8::internal::SnapshotCreatorImpl::CreateBlob+0x377()\nfffffc7fffdff480 main+0x45e()\nfffffc7fffdff4b0 _start_crt+0x87()\nfffffc7fffdff4c0 _start+0x18()\n\u003e ::status\ndebugging core file of mksnapshot (64-bit) from smartos-build-2024\nfile: /zones/e8518b9c-8cf9-49df-814f-3ba8d9977e0f/root/home/danmcd/targos-v8-134/out/Release/mksnapshot\ninitial argv: /home/danmcd/targos-v8-134/out/Release/mksnapshot --turbo_instruction_schedulin\nthreading model: native threads\nstatus: process terminated by SIGSEGV (Segmentation Fault), addr\u003d198a72b\n\u003e \n```\n\nNow to be fair, our base has 0xffff which matches the 16-bit is-free-list ID you all are using.  So I *might* need to alter that marker as well.  OTOH, I\u0027m not sure if there are other pointer-manipulators here in V8 that might have additional problems with either AIX\u0027s or illumos\u0027s pointer start points.\n\nI\u0027m gonna try an alteration of the 0xfff marker in the dispatch code ALONG with the changes here and my change above next.",
+      "parentUuid": "2aaafda2_a8b9aca3",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "694c427d_22d71ec1",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
