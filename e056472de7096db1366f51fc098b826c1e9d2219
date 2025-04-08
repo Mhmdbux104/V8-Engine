@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2aaafda2_a8b9aca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-08T15:30:21Z",
+      "side": 1,
+      "message": "Gonna try this out with an extra ifdef-ed value.",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "694c427d_22d71ec1",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
@@ -99,6 +116,24 @@
       "writtenOn": "2025-04-08T15:05:21Z",
       "side": 1,
       "message": "It would be nice if this changeset explains *with comments* the how-and-why of kObjectPointerOffset.  I believe this will be useful in having other platforms adopt this solution.\n\nIndependently (in the context of Node) I\u0027m looking at something smaller, but this might be a more generalizable solution.  I might put the something-smaller up here for inspection.",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55916435_5c1eaa7f",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-08T15:30:21Z",
+      "side": 1,
+      "message": "Upon further review... I like this one a whole lot better, and I\u0027m going to test it with one more ifdef-clause in it for illumos.",
+      "parentUuid": "bdbe13a4_6c50e46d",
       "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
