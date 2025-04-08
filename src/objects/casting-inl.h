@@ -8,11 +8,14 @@
 #include "src/objects/casting.h"
 // Include the non-inl header before the rest of the headers.
 
+#include <type_traits>
+
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/heap/heap-layout.h"
 #include "src/heap/heap.h"
 #include "src/objects/heap-object.h"
+#include "src/objects/string.h"
 
 namespace v8::internal {
 
@@ -35,7 +38,9 @@ bool GCAwareObjectTypeCheck(Tagged<Object> object, const Heap* heap) {
       (v8_flags.scavenger_conservative_object_pinning ||
        v8_flags.scavenger_precise_object_pinning) &&
       map_word.IsForwardingAddress() &&
-      HeapLayout::IsSelfForwarded(heap_object)) {
+      (HeapLayout::IsSelfForwarded(heap_object) ||
+       (std::is_same_v<ThinString, T> &&
+        IsString(map_word.ToForwardingAddress(heap_object))))) {
     return true;
   }
   // 3) A GC is ongoing, `object` was evacuated, and the new instance is a
