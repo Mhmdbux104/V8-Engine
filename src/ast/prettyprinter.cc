@@ -408,25 +408,27 @@ void CallPrinter::VisitOptionalChain(OptionalChain* node) {
 void CallPrinter::VisitProperty(Property* node) {
   Expression* key = node->key();
   Literal* literal = key->AsLiteral();
-  if (literal != nullptr &&
-      IsInternalizedString(*literal->BuildValue(isolate_))) {
-    Find(node->obj(), true);
-    if (node->is_optional_chain_link()) {
-      Print("?");
+  if (literal != nullptr) {
+    Tagged<Object> value = *literal->BuildValue(isolate_);
+    if (IsString(value) && IsInternalizedString(value)) {
+      Find(node->obj(), true);
+      if (node->is_optional_chain_link()) {
+        Print("?");
+      }
+      Print(".");
+      // TODO(adamk): Teach Literal how to print its values without
+      // allocating on the heap.
+      PrintLiteral(literal->BuildValue(isolate_), false);
+      return;
     }
-    Print(".");
-    // TODO(adamk): Teach Literal how to print its values without
-    // allocating on the heap.
-    PrintLiteral(literal->BuildValue(isolate_), false);
-  } else {
-    Find(node->obj(), true);
-    if (node->is_optional_chain_link()) {
-      Print("?.");
-    }
-    Print("[");
-    Find(key, true);
-    Print("]");
   }
+  Find(node->obj(), true);
+  if (node->is_optional_chain_link()) {
+    Print("?.");
+  }
+  Print("[");
+  Find(key, true);
+  Print("]");
 }
 
 void CallPrinter::VisitCall(Call* node) {

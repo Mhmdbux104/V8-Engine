@@ -595,7 +595,8 @@ void Deserializer<IsolateT>::PostProcessNewObject(DirectHandle<Map> map,
     }
 
     if (deserializing_user_code()) {
-      if (InstanceTypeChecker::IsInternalizedString(instance_type)) {
+      if (InstanceTypeChecker::IsString(instance_type) &&
+          InstanceTypeChecker::IsInternalizedString(instance_type)) {
         // Canonicalize the internalized string. If it already exists in the
         // string table, set the string to point to the existing one and patch
         // the deserialized string handle to point to the existing one.
@@ -669,7 +670,8 @@ void Deserializer<IsolateT>::PostProcessNewObject(DirectHandle<Map> map,
 #ifdef USE_SIMULATOR
     function_template_infos_.push_back(Cast<FunctionTemplateInfo>(obj));
 #endif
-  } else if (InstanceTypeChecker::IsExternalString(instance_type)) {
+  } else if (InstanceTypeChecker::IsString(instance_type) &&
+             InstanceTypeChecker::IsExternalString(instance_type)) {
     PostProcessExternalString(Cast<ExternalString>(raw_obj),
                               main_thread_isolate());
   } else if (InstanceTypeChecker::IsJSReceiver(instance_type)) {
@@ -766,8 +768,9 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   // TODO(12007): When shipping, add a new SharedOld SnapshotSpace.
   if (v8_flags.shared_string_table) {
     InstanceType instance_type = map->instance_type();
-    if (InstanceTypeChecker::IsInternalizedString(instance_type) ||
-        String::IsInPlaceInternalizable(instance_type)) {
+    if (String::IsInPlaceInternalizable(instance_type) ||
+        (InstanceTypeChecker::IsString(instance_type) &&
+         InstanceTypeChecker::IsInternalizedString(instance_type))) {
       allocation = isolate()
                        ->factory()
                        ->RefineAllocationTypeForInPlaceInternalizableString(

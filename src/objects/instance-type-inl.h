@@ -301,6 +301,7 @@ V8_INLINE constexpr bool IsHeapObject(InstanceType instance_type) {
 
 V8_INLINE constexpr bool IsInternalizedString(InstanceType instance_type) {
   static_assert(kNotInternalizedTag != 0);
+  DCHECK(IsString(instance_type));
   return (instance_type & (kIsNotStringMask | kIsNotInternalizedMask)) ==
          (kStringTag | kInternalizedTag);
 }
@@ -315,6 +316,7 @@ V8_INLINE bool IsInternalizedString(Tagged<Map> map_object) {
 }
 
 V8_INLINE constexpr bool IsSeqString(InstanceType instance_type) {
+  DCHECK(IsString(instance_type));
   return (instance_type & (kIsNotStringMask | kStringRepresentationMask)) ==
          kSeqStringTag;
 }
@@ -329,6 +331,7 @@ V8_INLINE bool IsSeqString(Tagged<Map> map_object) {
 }
 
 V8_INLINE constexpr bool IsExternalString(InstanceType instance_type) {
+  DCHECK(IsString(instance_type));
   return (instance_type & (kIsNotStringMask | kStringRepresentationMask)) ==
          kExternalStringTag;
 }
@@ -343,6 +346,7 @@ V8_INLINE bool IsExternalString(Tagged<Map> map_object) {
 }
 
 V8_INLINE constexpr bool IsUncachedExternalString(InstanceType instance_type) {
+  DCHECK(IsString(instance_type));
   return (instance_type & (kIsNotStringMask | kUncachedExternalStringMask |
                            kStringRepresentationMask)) ==
          (kExternalStringTag | kUncachedExternalStringTag);
@@ -358,6 +362,7 @@ V8_INLINE bool IsUncachedExternalString(Tagged<Map> map_object) {
 }
 
 V8_INLINE constexpr bool IsConsString(InstanceType instance_type) {
+  DCHECK(IsString(instance_type));
   return (instance_type & kStringRepresentationMask) == kConsStringTag;
 }
 
@@ -371,6 +376,7 @@ V8_INLINE bool IsConsString(Tagged<Map> map_object) {
 }
 
 V8_INLINE constexpr bool IsSlicedString(InstanceType instance_type) {
+  DCHECK(IsString(instance_type));
   return (instance_type & kStringRepresentationMask) == kSlicedStringTag;
 }
 
@@ -384,6 +390,7 @@ V8_INLINE bool IsSlicedString(Tagged<Map> map_object) {
 }
 
 V8_INLINE constexpr bool IsThinString(InstanceType instance_type) {
+  DCHECK(IsString(instance_type));
   return (instance_type & kStringRepresentationMask) == kThinStringTag;
 }
 

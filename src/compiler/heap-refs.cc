@@ -2334,7 +2334,7 @@ SharedFunctionInfoRef FeedbackVectorRef::shared_function_info(
 
 bool NameRef::IsUniqueName() const {
   // Must match Name::IsUniqueName.
-  return IsInternalizedString() || IsSymbol();
+  return IsSymbol() || IsInternalizedString();
 }
 
 IndirectHandle<Object> ObjectRef::object() const { return data_->object(); }

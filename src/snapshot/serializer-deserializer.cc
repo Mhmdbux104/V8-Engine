@@ -66,7 +66,7 @@ bool SerializerDeserializer::CanBeDeferred(Tagged<HeapObject> o,
   //   identify the object.
   // TODO(leszeks): Could we defer string serialization if forward references
   // were resolved after object post processing?
-  return !IsInternalizedString(o) &&
+  return !(IsString(o) && IsInternalizedString(o)) &&
          !(IsJSObject(o) && Cast<JSObject>(o)->GetEmbedderFieldCount() > 0) &&
          !IsByteArray(o) &&
          !(IsEmbedderDataArray(o) && Cast<EmbedderDataArray>(o)->length() > 0);
