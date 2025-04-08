@@ -574,7 +574,7 @@ class CompilationStateImpl {
     if (baseline_compile_job_->IsValid()) {
       baseline_compile_job_->CancelAndDetach();
     }
-    if (top_tier_compile_job_->IsValid()) {
+    if (top_tier_compile_job_ && top_tier_compile_job_->IsValid()) {
       top_tier_compile_job_->CancelAndDetach();
     }
   }
@@ -1094,7 +1094,8 @@ class CompilationUnitBuilder {
   explicit CompilationUnitBuilder(NativeModule* native_module)
       : native_module_(native_module) {}
 
-  void AddBaselineUnit(int func_index, ExecutionTier tier) {
+  void AddBaselineUnit(NativeModule* native_module, int func_index,
+                       ExecutionTier tier) {
     baseline_units_.emplace_back(func_index, tier, kNotForDebugging);
   }
 
@@ -3576,10 +3577,12 @@ void CompilationStateImpl::InitCompileJob() {
       TaskPriority::kUserVisible,
       std::make_unique<BackgroundCompileJob>(
           native_module_weak_, async_counters_, CompilationTier::kBaseline));
-  top_tier_compile_job_ = V8::GetCurrentPlatform()->CreateJob(
-      TaskPriority::kUserVisible,
-      std::make_unique<BackgroundCompileJob>(
-          native_module_weak_, async_counters_, CompilationTier::kTopTier));
+  if (v8_flags.wasm_tier_up) {
+    top_tier_compile_job_ = V8::GetCurrentPlatform()->CreateJob(
+        TaskPriority::kUserVisible,
+        std::make_unique<BackgroundCompileJob>(
+            native_module_weak_, async_counters_, CompilationTier::kTopTier));
+  }
 }
 
 void CompilationStateImpl::CancelCompilation(
@@ -3820,7 +3823,8 @@ void CompilationStateImpl::AddCompilationUnitInternal(
       CompilationStateImpl::ReachedTierField::decode(function_progress);
 
   if (reached_tier < required_baseline_tier) {
-    builder->AddBaselineUnit(function_index, required_baseline_tier);
+    builder->AddBaselineUnit(native_module_, function_index,
+                             required_baseline_tier);
   }
   if (reached_tier < required_top_tier &&
       required_baseline_tier != required_top_tier) {

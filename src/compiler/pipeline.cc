@@ -124,12 +124,15 @@
 #include "src/compiler/wasm-gc-operator-reducer.h"
 #include "src/compiler/wasm-load-elimination.h"
 #include "src/compiler/wasm-typer.h"
+#include "src/wasm/basic-block-calculator.h"
 #include "src/wasm/function-body-decoder.h"
 #include "src/wasm/function-compiler.h"
 #include "src/wasm/turboshaft-graph-interface.h"
 #include "src/wasm/wasm-builtin-list.h"
+#include "src/wasm/wasm-code-coverage.h"
 #include "src/wasm/wasm-disassembler.h"
 #include "src/wasm/wasm-engine.h"
+#include "src/wasm/wasm-opcodes-inl.h"
 
 #if V8_TARGET_ARCH_ARM64
 #include "src/compiler/turboshaft/wasm-simd-phase.h"
@@ -2881,13 +2884,31 @@ wasm::WasmCompilationResult Pipeline::GenerateWasmCode(
   Zone inlining_positions_zone(wasm_engine->allocator(), ZONE_NAME);
   ZoneVector<WasmInliningPosition> inlining_positions(&inlining_positions_zone);
 
+  std::vector<wasm::WasmCodeRange> basic_block_ranges;
+  uint32_t* coverage_counts = nullptr;
+  if (V8_UNLIKELY(v8_flags.wasm_code_coverage)) {
+    wasm::WasmFullDecoder<wasm::Decoder::NoValidationTag,
+                          wasm::BasicBlockCalculator>
+        basic_block_calculator(&graph_zone, module, env->enabled_features,
+                               detected, compilation_data.func_body);
+    basic_block_calculator.Decode();
+    // basic_block_calculator.interface().DumpCodeRanges();
+    basic_block_ranges = basic_block_calculator.interface().GetCodeRanges();
+    coverage_counts = env->native_module->InstallCoverageData(
+        wasm::ExecutionTier::kTurbofan, compilation_data.func_index,
+        base::OwnedCopyOf(basic_block_ranges.data(),
+                          basic_block_ranges.size()));
+  }
+
   turboshaft::PipelineData turboshaft_data(
       &zone_stats, turboshaft::TurboshaftPipelineKind::kWasm, nullptr, &info,
       options);
   turboshaft_data.set_pipeline_statistics(pipeline_statistics.get());
   const wasm::FunctionSig* sig = compilation_data.func_body.sig;
-  turboshaft_data.SetIsWasmFunction(env->module, sig,
-                                    compilation_data.func_body.is_shared);
+  std::vector<wasm::WasmCodeRange> coverage_code_ranges;
+  turboshaft_data.SetIsWasmFunction(env->module, compilation_data.func_index,
+                                    sig, compilation_data.func_body.is_shared,
+                                    &basic_block_ranges, coverage_counts);
   DCHECK_NOT_NULL(turboshaft_data.wasm_module());
 
   // TODO(nicohartmann): This only works here because source positions are not
@@ -2915,6 +2936,10 @@ wasm::WasmCompilationResult Pipeline::GenerateWasmCode(
 
   data.BeginPhaseKind("V8.WasmOptimization");
   turboshaft::Pipeline turboshaft_pipeline(&turboshaft_data);
+
+  if (V8_UNLIKELY(v8_flags.wasm_code_coverage)) {
+    turboshaft_pipeline.Run<turboshaft::WasmBlockCodeCoveragePhase>();
+  }
 
 #if defined(V8_ENABLE_WASM_SIMD256_REVEC) && defined(V8_TARGET_ARCH_X64)
   if (v8_flags.experimental_wasm_revectorize) {
@@ -3015,6 +3040,9 @@ wasm::WasmCompilationResult Pipeline::GenerateWasmCode(
       code_generator->GetProtectedInstructionsData();
   result.deopt_data = code_generator->GenerateWasmDeoptimizationData();
   result.result_tier = wasm::ExecutionTier::kTurbofan;
+  // result.coverage_code_ranges =
+  // base::OwnedCopyOf(coverage_code_ranges.data(),
+  //                                                 coverage_code_ranges.size());
 
   if (data.info()->trace_turbo_json()) {
     TurboJsonFile json_of(data.info(), std::ios_base::app);

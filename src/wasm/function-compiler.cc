@@ -117,7 +117,6 @@ WasmCompilationResult WasmCompilationUnit::ExecuteCompilation(
           if (!for_debugging_) options.set_for_debugging(kForDebugging);
         }
         result = ExecuteLiftoffCompilation(env, func_body, options);
-        if (result.succeeded()) break;
       }
 
       // If --liftoff-only, do not fall back to turbofan, even if compilation
@@ -174,7 +173,8 @@ void WasmCompilationUnit::CompileWasmFunction(Counters* counters,
 
   DCHECK_LE(native_module->num_imported_functions(), function->func_index);
   DCHECK_LT(function->func_index, native_module->num_functions());
-  WasmCompilationUnit unit(function->func_index, tier, kNotForDebugging);
+  WasmCompilationUnit unit(/*native_module,*/ function->func_index, tier,
+                           kNotForDebugging);
   CompilationEnv env = CompilationEnv::ForModule(native_module);
   base::FlushDenormalsScope disable_denormals(
       tier == ExecutionTier::kTurbofan &&

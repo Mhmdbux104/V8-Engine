@@ -52,6 +52,9 @@ struct CompilationEnv {
   // A pointer to the decoded module's static representation.
   const WasmModule* const module;
 
+  // A pointer to the NativeModule.
+  const NativeModule* const native_module;
+
   // Features enabled for this compilation.
   const WasmEnabledFeatures enabled_features;
 
@@ -68,10 +71,12 @@ struct CompilationEnv {
 
  private:
   constexpr CompilationEnv(
-      const WasmModule* module, WasmEnabledFeatures enabled_features,
+      const WasmModule* module, const NativeModule* native_module,
+      WasmEnabledFeatures enabled_features,
       std::atomic<Address>* fast_api_targets,
       std::atomic<const MachineSignature*>* fast_api_signatures)
       : module(module),
+        native_module(native_module),
         enabled_features(enabled_features),
         fast_api_targets(fast_api_targets),
         fast_api_signatures(fast_api_signatures) {}

@@ -3136,7 +3136,6 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         }
         this->pc_ += len;
       }
-
     } else {
       // Decode the function body.
       while (this->pc_ < this->end_) {
