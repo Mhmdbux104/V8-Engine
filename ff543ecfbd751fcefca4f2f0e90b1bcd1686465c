@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bcd9e184_aca6630a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-08T18:22:31Z",
+      "side": 1,
+      "message": "Thanks for reviewing! Look like I\u0027ll need a re-stamp.",
+      "parentUuid": "c48ebac3_b1a171e9",
+      "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e700a4a5_ed466af4",
         "filename": "src/heap/cppgc-js/cpp-heap.cc",
         "patchSetId": 7
@@ -177,6 +195,30 @@
       "side": 1,
       "message": "I think this should alays work, also with CSS because we need to find the object on stack somehow.\n\nThat said, you can rewrite this test by using a `v8::Global` to create an explicit root and make you independent of stack scanning. I guess that\u0027s a little more robust going forward.",
       "parentUuid": "5e508408_b16371fb",
+      "range": {
+        "startLine": 953,
+        "startChar": 19,
+        "endLine": 953,
+        "endChar": 48
+      },
+      "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55bf6675_e3839322",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-08T18:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf1da8d_e5f7e927",
       "range": {
         "startLine": 953,
         "startChar": 19,
