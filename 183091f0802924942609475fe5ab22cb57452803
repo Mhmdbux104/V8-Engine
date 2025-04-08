@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "183091f0802924942609475fe5ab22cb57452803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b72137_4e5469d4",
+        "filename": "test/unittests/heap/local-heap-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-08T12:10:19Z",
+      "side": 1,
+      "message": "Is this test representative for the use case or just simplified down to GC handling?\n\nIf this is the use case: Why is the call site not using a FixedArray itself?",
+      "range": {
+        "startLine": 210,
+        "startChar": 13,
+        "endLine": 210,
+        "endChar": 52
+      },
+      "revId": "183091f0802924942609475fe5ab22cb57452803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
