@@ -383,7 +383,9 @@ DebugBreakType BreakIterator::GetDebugBreakType() {
     bytecode = interpreter::Bytecodes::FromByte(
         bytecode_array->get(code_offset() + 1));
   }
-
+  if (!source_position_iterator_.is_breakable()) {
+    return NOT_DEBUG_BREAK;
+  }
   if (bytecode == interpreter::Bytecode::kDebugger) {
     return DEBUGGER_STATEMENT;
   } else if (bytecode == interpreter::Bytecode::kReturn) {
