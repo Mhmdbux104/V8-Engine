@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d6c21e_9a9f245a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-08T14:52:07Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "6e231e7b4d8191f43cddab0379dff78e0dc54c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02e6cb8_c89c60c3",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-08T14:52:07Z",
+      "side": 1,
+      "message": "The added checks are in this file. The rest of the changes are to address cases where we called this methods with something that\u0027s not a string.",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 8
+      },
+      "revId": "6e231e7b4d8191f43cddab0379dff78e0dc54c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
