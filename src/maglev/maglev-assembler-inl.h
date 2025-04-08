@@ -284,6 +284,17 @@ inline void MaglevAssembler::SmiToDouble(DoubleRegister result, Register smi) {
   Int32ToDouble(result, smi);
 }
 
+inline void MaglevAssembler::LoadContextCellTaggedValue(Register value,
+                                                        Register slot) {
+  LoadTaggedField(value, slot, offsetof(ContextCell, tagged_value_));
+}
+
+inline void MaglevAssembler::StoreContextCellSmiValue(Register slot,
+                                                      Register value) {
+  StoreTaggedFieldNoWriteBarrier(slot, offsetof(ContextCell, tagged_value_),
+                                 value);
+}
+
 #if !defined(V8_TARGET_ARCH_RISCV64)
 
 inline void MaglevAssembler::CompareInstanceTypeAndJumpIf(
