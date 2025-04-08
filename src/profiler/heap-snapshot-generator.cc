@@ -565,7 +565,7 @@ int SizeForSnapshot(Tagged<HeapObject> object, PtrComprCageBase cage_base) {
   // as having zero size.
   if (HeapLayout::InReadOnlySpace(object)) return 0;
   int size = object->Size(cage_base);
-  if (IsExternalString(object, cage_base)) {
+  if (IsString(object, cage_base) && IsExternalString(object, cage_base)) {
     size +=
         ExternalStringSizeForSnapshot(Cast<ExternalString>(object), cage_base);
   }

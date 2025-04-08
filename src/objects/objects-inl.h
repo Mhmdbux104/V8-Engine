@@ -422,7 +422,7 @@ bool IsJSApiWrapperObject(Tagged<HeapObject> js_obj) {
 }
 
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsUniqueName) {
-  return IsInternalizedString(obj, cage_base) || IsSymbol(obj, cage_base);
+  return IsSymbol(obj, cage_base) || IsInternalizedString(obj, cage_base);
 }
 
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsCallable) {
