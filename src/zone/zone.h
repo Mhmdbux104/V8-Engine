@@ -38,6 +38,7 @@ namespace internal {
 // Note: The implementation is inherently not thread safe. Do not use
 // from multi-threaded code.
 
+class BumpPointerAllocator;
 class ZoneSnapshot;
 
 class V8_EXPORT_PRIVATE Zone final {
@@ -264,6 +265,7 @@ class V8_EXPORT_PRIVATE Zone final {
   Address limit_ = 0;
 
   AccountingAllocator* allocator_;
+  std::unique_ptr<BumpPointerAllocator> allocator2_;
 
   Segment* segment_head_ = nullptr;
   const char* name_;

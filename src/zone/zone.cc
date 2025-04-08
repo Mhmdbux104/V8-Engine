@@ -5,10 +5,13 @@
 #include "src/zone/zone.h"
 
 #include <cstring>
+#include <map>
 #include <memory>
 
+#include "src/base/platform/mutex.h"
 #include "src/base/sanitizer/asan.h"
 #include "src/init/v8.h"
+#include "src/utils/allocation.h"
 #include "src/utils/utils.h"
 #include "src/zone/type-stats.h"
 
@@ -27,11 +30,100 @@ constexpr size_t kASanRedzoneBytes = 0;
 
 #endif  // V8_USE_ADDRESS_SANITIZER
 
+class ZoneMemoryCache final {
+ public:
+  static ZoneMemoryCache& Instance();
+
+  ZoneMemoryCache() = default;
+
+  void Put(VirtualMemory&& memory, size_t high_water_mark) {
+    base::MutexGuard guard(&mutex_);
+    const auto it =
+        std::upper_bound(cache_.begin(), cache_.end(), high_water_mark,
+                         [](Address high_water_mark,
+                            const std::pair<Address, VirtualMemory>& elem) {
+                           return high_water_mark < elem.first;
+                         });
+    cache_.emplace(it, std::pair<Address, VirtualMemory>{high_water_mark,
+                                                         std::move(memory)});
+  }
+
+  std::optional<std::pair<VirtualMemory, size_t>> TryGet() {
+    base::MutexGuard guard(&mutex_);
+    if (cache_.empty()) {
+      return std::nullopt;
+    }
+    auto result = std::move(cache_.back());
+    cache_.pop_back();
+    return std::pair<VirtualMemory, size_t>{std::move(result.second),
+                                            result.first};
+  }
+
+ private:
+  base::Mutex mutex_;
+  std::vector<std::pair<size_t, VirtualMemory>> cache_;
+};
+
+// static
+ZoneMemoryCache& ZoneMemoryCache::Instance() {
+  static base::LazyInstance<ZoneMemoryCache>::type cache =
+      LAZY_INSTANCE_INITIALIZER;
+  return *cache.Pointer();
+}
+
 }  // namespace
+
+class BumpPointerAllocator final {
+ public:
+  BumpPointerAllocator() {
+    auto cached_memory = ZoneMemoryCache::Instance().TryGet();
+    if (cached_memory) {
+      memory_ = std::move(cached_memory.value().first);
+      previous_high_water_mark_ = cached_memory.value().second;
+      top_ = memory_.address();
+      limit_ = memory_.end();
+      return;
+    }
+    static constexpr size_t kReservationSize = size_t{4} * GB;
+    static constexpr size_t kReservationAlignment = size_t{256} * KB;
+    v8::PageAllocator* platform_page_allocator = GetPlatformPageAllocator();
+    memory_ = VirtualMemory(platform_page_allocator, kReservationSize, nullptr,
+                            kReservationAlignment, PageAllocator::kReadWrite);
+    if (V8_UNLIKELY(!memory_.IsReserved())) {
+      base::FatalOOM(base::OOMType::kProcess,
+                     "Failed to reserve memory for zones");
+    }
+    top_ = memory_.address();
+    limit_ = memory_.end();
+  }
+
+  ~BumpPointerAllocator() {
+    ZoneMemoryCache::Instance().Put(
+        std::move(memory_), previous_high_water_mark_ > top_ - memory_.address()
+                                ? previous_high_water_mark_
+                                : top_ - memory_.address());
+  }
+
+  void* Allocate(size_t bytes) {
+    if (V8_UNLIKELY((top_ + bytes) >= limit_)) {
+      base::FatalOOM(base::OOMType::kProcess, "Exceeded zone reservation.");
+    }
+    const auto result = top_;
+    top_ += bytes;
+    return reinterpret_cast<void*>(result);
+  }
+
+ private:
+  VirtualMemory memory_;
+  Address top_ = kNullAddress;
+  Address limit_ = kNullAddress;
+  size_t previous_high_water_mark_ = kNullAddress;
+};
 
 Zone::Zone(AccountingAllocator* allocator, const char* name,
            bool support_compression)
     : allocator_(allocator),
+      allocator2_(std::make_unique<BumpPointerAllocator>()),
       name_(name),
       supports_compression_(support_compression) {
   allocator_->TraceZoneCreation(this);
@@ -140,7 +232,7 @@ void Zone::ReleaseSegment(Segment* segment) {
   // Un-poison the segment content so we can reuse or zap it later.
   ASAN_UNPOISON_MEMORY_REGION(reinterpret_cast<void*>(segment->start()),
                               segment->capacity());
-  allocator_->ReturnSegment(segment, supports_compression());
+  // allocator_->ReturnSegment(segment, supports_compression());
 }
 
 void Zone::Expand(size_t size) {
@@ -175,11 +267,16 @@ void Zone::Expand(size_t size) {
   if (new_size > INT_MAX) {
     V8::FatalProcessOutOfMemory(nullptr, "Zone");
   }
-  Segment* segment =
-      allocator_->AllocateSegment(new_size, supports_compression());
-  if (segment == nullptr) {
+  // Segment* segment =
+  //     allocator_->AllocateSegment(new_size, supports_compression());
+  void* buffer = allocator2_->Allocate(new_size);
+  if (!buffer) {
     V8::FatalProcessOutOfMemory(nullptr, "Zone");
   }
+  Segment* segment = new (buffer) Segment(new_size);
+  // if (segment == nullptr) {
+  //   V8::FatalProcessOutOfMemory(nullptr, "Zone");
+  // }
 
   DCHECK_GE(segment->total_size(), new_size);
   segment_bytes_allocated_ += segment->total_size();

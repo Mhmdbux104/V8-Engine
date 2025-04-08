@@ -46,6 +46,7 @@ class Segment {
  private:
   // Segments are only created by the AccountingAllocator.
   friend class AccountingAllocator;
+  friend class Zone;
 
   explicit Segment(size_t size) : size_(size) {}
 
