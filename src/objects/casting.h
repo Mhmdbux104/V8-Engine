@@ -144,6 +144,8 @@ Tagged<T> GCSafeCast(Tagged<Object> object, const Heap* heap) {
   return UncheckedCast<T>(object);
 }
 
+class FatThinString;
+
 // `Cast<T>(value)` casts `value` to a tagged object of type `T`, with a debug
 // check that `value` is a tagged object of type `T`.
 template <typename To, typename From>

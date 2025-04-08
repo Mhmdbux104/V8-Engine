@@ -151,12 +151,28 @@ void String::MakeThin(IsolateT* isolate, Tagged<String> internalized) {
   }
 #endif
 
-  bool may_contain_recorded_slots = initial_shape.IsIndirect();
-  int old_size = SizeFromMap(initial_map);
+  const bool may_contain_recorded_slots = initial_shape.IsIndirect();
+  const int old_size = SizeFromMap(initial_map);
   ReadOnlyRoots roots(isolate);
-  Tagged<Map> target_map = internalized->IsOneByteRepresentation()
-                               ? roots.thin_one_byte_string_map()
-                               : roots.thin_two_byte_string_map();
+  Tagged<Map> target_map;
+  int new_size;
+  if (internalized->IsOneByteRepresentation()) {
+    if (old_size == sizeof(ConsString)) {
+      target_map = roots.fat_thin_one_byte_string_map();
+      new_size = sizeof(FatThinString);
+    } else {
+      target_map = roots.thin_one_byte_string_map();
+      new_size = sizeof(ThinString);
+    }
+  } else {
+    if (old_size == sizeof(ConsString)) {
+      target_map = roots.fat_thin_two_byte_string_map();
+      new_size = sizeof(FatThinString);
+    } else {
+      target_map = roots.thin_two_byte_string_map();
+      new_size = sizeof(ThinString);
+    }
+  }
   if (initial_shape.IsExternal()) {
     // Notify GC about the layout change before the transition to avoid
     // concurrent marking from observing any in-between state (e.g.
@@ -166,29 +182,39 @@ void String::MakeThin(IsolateT* isolate, Tagged<String> internalized) {
     // main-thread.
     isolate->AsIsolate()->heap()->NotifyObjectLayoutChange(
         Tagged(this), no_gc, InvalidateRecordedSlots::kYes,
-        InvalidateExternalPointerSlots::kYes, sizeof(ThinString));
+        InvalidateExternalPointerSlots::kYes, new_size);
     MigrateExternalString(isolate->AsIsolate(), this, internalized);
   }
 
-  // Update actual first and then do release store on the map word. This ensures
-  // that the concurrent marker will read the pointer when visiting a
-  // ThinString.
-  Tagged<ThinString> thin = UncheckedCast<ThinString>(Tagged(this));
-  thin->set_actual(internalized);
+  if (new_size == sizeof(FatThinString)) {
+    // Update actual first and then do release store on the map word. This
+    // ensures that the concurrent marker will read the pointer when visiting a
+    // ThinString.
+    Tagged<FatThinString> thin = UncheckedCast<FatThinString>(Tagged(this));
+    thin->set_actual(internalized);
+    thin->dummy_.store(this, Smi::zero(), SKIP_WRITE_BARRIER);
+    DCHECK_EQ(old_size, new_size);
+  } else {
+    // Update actual first and then do release store on the map word. This
+    // ensures that the concurrent marker will read the pointer when visiting a
+    // ThinString.
+    Tagged<ThinString> thin = UncheckedCast<ThinString>(Tagged(this));
+    thin->set_actual(internalized);
 
-  DCHECK_GE(old_size, sizeof(ThinString));
-  int size_delta = old_size - sizeof(ThinString);
-  if (size_delta != 0) {
-    if (!Heap::IsLargeObject(thin)) {
-      isolate->heap()->NotifyObjectSizeChange(
-          thin, old_size, sizeof(ThinString),
-          may_contain_recorded_slots ? ClearRecordedSlots::kYes
-                                     : ClearRecordedSlots::kNo);
-    } else {
-      // We don't need special handling for the combination IsLargeObject &&
-      // may_contain_recorded_slots, because indirect strings never get that
-      // large.
-      DCHECK(!may_contain_recorded_slots);
+    DCHECK_GE(old_size, sizeof(ThinString));
+    int size_delta = old_size - sizeof(ThinString);
+    if (size_delta != 0) {
+      if (!Heap::IsLargeObject(thin)) {
+        isolate->heap()->NotifyObjectSizeChange(
+            thin, old_size, sizeof(ThinString),
+            may_contain_recorded_slots ? ClearRecordedSlots::kYes
+                                       : ClearRecordedSlots::kNo);
+      } else {
+        // We don't need special handling for the combination IsLargeObject &&
+        // may_contain_recorded_slots, because indirect strings never get that
+        // large.
+        DCHECK(!may_contain_recorded_slots);
+      }
     }
   }
 

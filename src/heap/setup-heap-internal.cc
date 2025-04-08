@@ -137,6 +137,10 @@ constexpr std::initializer_list<StringTypeInit> kStringTypeTable{
   {type, size, RootIndex::k##CamelName##Map},
     STRING_TYPE_LIST(STRING_TYPE_ELEMENT)
 #undef STRING_TYPE_ELEMENT
+        {THIN_TWO_BYTE_STRING_TYPE, sizeof(FatThinString),
+         RootIndex::kFatThinTwoByteStringMap},
+    {THIN_ONE_BYTE_STRING_TYPE, sizeof(FatThinString),
+     RootIndex::kFatThinOneByteStringMap},
 };
 
 struct StructInit {

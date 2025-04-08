@@ -1063,6 +1063,7 @@ struct ObjectTraits<ConsString> {
 // internalized version (which is allocated as a new object).
 // In terms of memory layout and most algorithms operating on strings,
 // ThinStrings can be thought of as "one-part cons strings".
+class FatThinString;
 V8_OBJECT class ThinString : public String {
  public:
   inline Tagged<String> actual() const;
@@ -1089,6 +1090,7 @@ V8_OBJECT class ThinString : public String {
   friend class compiler::AccessBuilder;
   friend class FullStringForwardingTableCleaner;
   friend class TorqueGeneratedThinStringAsserts;
+  friend struct ObjectTraits<FatThinString>;  // TODO;
 
   friend Tagged<String> String::GetUnderlying() const;
 
@@ -1100,6 +1102,21 @@ struct ObjectTraits<ThinString> {
   using BodyDescriptor =
       FixedBodyDescriptor<offsetof(ThinString, actual_), sizeof(ThinString),
                           sizeof(ThinString)>;
+};
+
+V8_OBJECT class FatThinString : public ThinString {
+ public:
+ private:
+  friend class TorqueGeneratedFatThinStringAsserts;
+  friend class String;
+  TaggedMember<Smi> dummy_;
+} V8_OBJECT_END;
+
+template <>
+struct ObjectTraits<FatThinString> {
+  using BodyDescriptor =
+      FixedBodyDescriptor<offsetof(ThinString, actual_), sizeof(FatThinString),
+                          sizeof(FatThinString)>;
 };
 
 // The Sliced String class describes strings that are substrings of another

@@ -98,6 +98,7 @@ enum InstanceType : uint16_t;
   V(Symbol)                           \
   V(SyntheticModule)                  \
   V(ThinString)                       \
+  V(FatThinString)                    \
   V(TransitionArray)                  \
   IF_WASM(V, WasmArray)               \
   IF_WASM(V, WasmFuncRef)             \
