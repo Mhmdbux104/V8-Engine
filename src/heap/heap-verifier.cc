@@ -891,7 +891,9 @@ void HeapVerifier::VerifySafeMapTransition(Heap* heap,
 
   if (IsString(object, cage_base) &&
       (new_map == ReadOnlyRoots(heap).thin_two_byte_string_map() ||
-       new_map == ReadOnlyRoots(heap).thin_one_byte_string_map())) {
+       new_map == ReadOnlyRoots(heap).thin_one_byte_string_map() ||
+       new_map == ReadOnlyRoots(heap).fat_thin_two_byte_string_map() ||
+       new_map == ReadOnlyRoots(heap).fat_thin_one_byte_string_map())) {
     // When transitioning a string to ThinString,
     // Heap::NotifyObjectLayoutChange doesn't need to be invoked because only
     // tagged fields are introduced.

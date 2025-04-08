@@ -127,7 +127,7 @@ struct kUniqueMapRangeOfStringType {
       StaticReadOnlyRoot::kSlicedOneByteStringMap};
   static constexpr TaggedAddressRange kThinString = {
       StaticReadOnlyRoot::kThinTwoByteStringMap,
-      StaticReadOnlyRoot::kThinOneByteStringMap};
+      StaticReadOnlyRoot::kFatThinOneByteStringMap};
 };
 
 // This one is very sneaky. String maps are laid out sequentially, and
