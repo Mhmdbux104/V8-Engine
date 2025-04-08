@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48ebac3_b1a171e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-08T12:32:46Z",
+      "side": 1,
+      "message": "lgtm, congrats",
+      "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e700a4a5_ed466af4",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-08T12:32:46Z",
+      "side": 1,
+      "message": "Cool that this works. It\u0027s not super great to have the different callback but at least we don\u0027t expose public APIs, so we could change this any time we like (which is a big plus)",
+      "range": {
+        "startLine": 613,
+        "startChar": 19,
+        "endLine": 613,
+        "endChar": 56
+      },
+      "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8a9e5f5_0a5062cc",
@@ -31,6 +71,24 @@
       "writtenOn": "2025-04-04T23:18:29Z",
       "side": 1,
       "message": "The assumption is that the state object should exist, which IIUC should be true since the CppHeapExternalObject is keeping it alive -- so the cpp object should have been visited, and a state object should exist.",
+      "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "950d8873_50290ddc",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-08T12:32:46Z",
+      "side": 1,
+      "message": "Yes, I think this makes sense.",
+      "parentUuid": "a8a9e5f5_0a5062cc",
       "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b139cf14_591f1ff7",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-08T12:32:46Z",
+      "side": 1,
+      "message": "I think that\u0027s an unsolved problem. I personally would want to see these objects.",
+      "parentUuid": "7ca37283_bdd3625f",
+      "range": {
+        "startLine": 968,
+        "startChar": 48,
+        "endLine": 968,
+        "endChar": 74
+      },
+      "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e508408_b16371fb",
@@ -71,6 +153,30 @@
       "writtenOn": "2025-04-04T23:18:29Z",
       "side": 1,
       "message": "This apparently works with CSS too (added the trybot), but not sure if I should rely on this? This might be better if I use CPED, but I need to add a new version to support v8::Data.",
+      "range": {
+        "startLine": 953,
+        "startChar": 19,
+        "endLine": 953,
+        "endChar": 48
+      },
+      "revId": "ff543ecfbd751fcefca4f2f0e90b1bcd1686465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf1da8d_e5f7e927",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-08T12:32:46Z",
+      "side": 1,
+      "message": "I think this should alays work, also with CSS because we need to find the object on stack somehow.\n\nThat said, you can rewrite this test by using a `v8::Global` to create an explicit root and make you independent of stack scanning. I guess that\u0027s a little more robust going forward.",
+      "parentUuid": "5e508408_b16371fb",
       "range": {
         "startLine": 953,
         "startChar": 19,
