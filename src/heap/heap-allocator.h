@@ -12,6 +12,7 @@
 #include "src/common/globals.h"
 #include "src/heap/allocation-result.h"
 #include "src/heap/main-allocator.h"
+#include "src/objects/heap-object.h"
 
 namespace v8 {
 namespace internal {
@@ -66,6 +67,9 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
       int size, AllocationType allocation,
       AllocationOrigin origin = AllocationOrigin::kRuntime,
       AllocationAlignment alignment = kTaggedAligned);
+
+  bool TryResizeLargeObject(Tagged<HeapObject> object, size_t old_size,
+                            size_t new_size);
 
   V8_INLINE bool CanAllocateInReadOnlySpace() const;
 
