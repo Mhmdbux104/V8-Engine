@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6993c213_5301286e",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T14:25:26Z",
+      "side": 1,
+      "message": "isn\u0027t this an unsafe double read (first for `length \u003c\u003d untrusted_first_copy_len`, then for `first_copy_len`)? Setting aside the detail that this is a \"safe\" untrusted given that it\u0027s the result of arithmetic.",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 832,
+        "endChar": 76
+      },
+      "revId": "29722f857993acb63fed2f3afa0a0709eacd5cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
