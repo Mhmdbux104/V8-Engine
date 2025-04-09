@@ -33,6 +33,23 @@
       "message": "-me +Jakob who has more context",
       "revId": "704ec83e8f640c0447d86203ec4372388c51ff71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f6869a_a4c59a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-04-09T11:22:47Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "704ec83e8f640c0447d86203ec4372388c51ff71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
