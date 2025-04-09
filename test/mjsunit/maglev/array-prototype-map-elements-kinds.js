@@ -82,13 +82,13 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedSmiElements(result));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result));
 
   %OptimizeMaglevOnNextCall(foo);
 
   const array2 = [1, 2, 3];
   const result2 = foo(array2);
-  assertTrue(HasPackedSmiElements(result2));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result2));
   assertTrue(isMaglevved(foo));
 })();
 
@@ -100,13 +100,13 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedSmiElements(result));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result));
 
   %OptimizeMaglevOnNextCall(foo);
 
   const array2 = [1, 2, 3];
   const result2 = foo(array2);
-  assertTrue(HasPackedSmiElements(result2));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result2));
   assertTrue(isMaglevved(foo));
 })();
 
@@ -136,13 +136,13 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3.3];
   const result = foo(array);
-  assertTrue(HasPackedDoubleElements(result));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result));
 
   %OptimizeMaglevOnNextCall(foo);
 
   const array2 = [1, 2, 3.3];
   const result2 = foo(array2);
-  assertTrue(HasPackedDoubleElements(result2));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result2));
   assertTrue(isMaglevved(foo));
 })();
 
@@ -154,13 +154,13 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedDoubleElements(result));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result));
 
   %OptimizeMaglevOnNextCall(foo);
 
   const array2 = [1, 2, 3];
   const result2 = foo(array2);
-  assertTrue(HasPackedDoubleElements(result2));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result2));
   assertTrue(isMaglevved(foo));
 })();
 
@@ -208,13 +208,13 @@ function resetTransitionFunctions() {
 
   const array = [{a: 1}, {a: 2}, {a: 3}];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 
   %OptimizeMaglevOnNextCall(foo);
 
   const array2 = [{a: 1}, {a: 2}, {a: 3}];
   const result2 = foo(array2);
-  assertTrue(HasPackedObjectElements(result2));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result2));
   assertTrue(isMaglevved(foo));
 })();
 
@@ -226,13 +226,13 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 
   %OptimizeMaglevOnNextCall(foo);
 
   const array2 = [1, 2, 3];
   const result2 = foo(array2);
-  assertTrue(HasPackedObjectElements(result2));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result2));
   assertTrue(isMaglevved(foo));
 })();
 
@@ -281,12 +281,12 @@ function resetTransitionFunctions() {
   const array = [{a: 1}, {a: 2}, {a: 3}];
   const array2 = [{a: 1}, {a: 2}, {a: 3}];
   const result = foo(array);
-  assertTrue(HasPackedSmiElements(result));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result));
 
   %OptimizeMaglevOnNextCall(foo);
 
   const result2 = foo(array2);
-  assertTrue(HasPackedSmiElements(result2));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result2));
   assertTrue(isMaglevved(foo));
 })();
 
@@ -319,13 +319,13 @@ function resetTransitionFunctions() {
   const array = [0, 0, 0];
   const array2 = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedDoubleElements(result));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result));
 
   %OptimizeMaglevOnNextCall(foo);
   resetTransitionFunctions();
 
   const result2 = foo(array2);
-  assertTrue(HasPackedDoubleElements(result2));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result2));
   assertTrue(isMaglevved(foo));
 })();
 
@@ -361,13 +361,13 @@ function resetTransitionFunctions() {
   const array = [0, 0, 0];
   const array2 = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 
   %OptimizeMaglevOnNextCall(foo);
   resetTransitionFunctions();
 
   const result2 = foo(array2);
-  assertTrue(HasPackedObjectElements(result2));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result2));
   assertTrue(isMaglevved(foo));
 })();
 
@@ -403,13 +403,13 @@ function resetTransitionFunctions() {
   const array = [0, 0, 0];
   const array2 = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 
   %OptimizeMaglevOnNextCall(foo);
   resetTransitionFunctions();
 
   const result2 = foo(array2);
-  assertTrue(HasPackedObjectElements(result2));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result2));
   assertTrue(isMaglevved(foo));
 })();
 
@@ -445,13 +445,13 @@ function resetTransitionFunctions() {
   const array = [0, 0, 0];
   const array2 = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 
   %OptimizeMaglevOnNextCall(foo);
   resetTransitionFunctions();
 
   const result2 = foo(array2);
-  assertTrue(HasPackedObjectElements(result2));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result2));
   assertTrue(isMaglevved(foo));
 })();
 

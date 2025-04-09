@@ -604,6 +604,7 @@ namespace internal {
   F(IsConcurrentRecompilationSupported, 0, 1) \
   F(IsDictPropertyConstTrackingEnabled, 0, 1) \
   F(IsEfficiencyModeEnabled, 0, 1)            \
+  F(IsForceSlowPath, 0, 1)                    \
   F(IsInPlaceInternalizableString, 1, 1)      \
   F(IsInternalizedString, 1, 1)               \
   F(StringToCString, 1, 1)                    \

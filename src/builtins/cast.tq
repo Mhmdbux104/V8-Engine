@@ -547,6 +547,8 @@ Cast<FastJSArray>(implicit context: Context)(o: HeapObject): FastJSArray
 Cast<FastJSArrayForRead>(
     implicit context: Context)(o: HeapObject): FastJSArrayForRead
     labels CastError {
+  if (IsForceSlowPath()) goto CastError;
+
   if (!Is<JSArray>(o)) goto CastError;
 
   // Bailout if receiver has slow elements.

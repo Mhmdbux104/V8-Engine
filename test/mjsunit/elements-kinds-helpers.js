@@ -28,6 +28,36 @@ function HasHoleyObjectElements(xs) {
   return %HasHoleyElements(xs) && %HasObjectElements(xs);
 }
 
+function HasPackedSmiElementsUnlessForceSlowPath(xs) {
+  if (%IsForceSlowPath()) {
+    // --force-slow-path forces some builtins to create holey arrays according
+    // to the spec. See https://tc39.es/ecma262/#sec-arrayspeciescreate.
+    return HasHoleySmiElements(xs);
+  } else {
+    return HasPackedSmiElements(xs);
+  }
+}
+
+function HasPackedDoubleElementsUnlessForceSlowPath(xs) {
+  if (%IsForceSlowPath()) {
+    // --force-slow-path forces some builtins to create holey arrays according
+    // to the spec. See https://tc39.es/ecma262/#sec-arrayspeciescreate.
+    return HasHoleyDoubleElements(xs);
+  } else {
+    return HasPackedDoubleElements(xs);
+  }
+}
+
+function HasPackedObjectElementsUnlessForceSlowPath(xs) {
+  if (%IsForceSlowPath()) {
+    // --force-slow-path forces some builtins to create holey arrays according
+    // to the spec. See https://tc39.es/ecma262/#sec-arrayspeciescreate.
+    return HasHoleyObjectElements(xs);
+  } else {
+    return HasPackedObjectElements(xs);
+  }
+}
+
 function MakeArrayDictionaryMode(array, elementCreationCallback) {
   // Add elements into the array until it turns dictionary mode.
   let i = 0;
