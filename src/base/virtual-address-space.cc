@@ -247,7 +247,7 @@ Address VirtualAddressSubspace::AllocatePages(Address hint, size_t size,
   MutexGuard guard(&mutex_);
 
   Address address = region_allocator_.AllocateRegion(hint, size, alignment);
-  if (address == RegionAllocator::kAllocationFailure) return kNullAddress;
+  if (address == RegionAllocator<>::kAllocationFailure) return kNullAddress;
 
   if (!reservation_.Allocate(reinterpret_cast<void*>(address), size,
                              static_cast<OS::MemoryPermission>(permissions))) {
@@ -316,7 +316,7 @@ Address VirtualAddressSubspace::AllocateSharedPages(
 
   Address address =
       region_allocator_.AllocateRegion(hint, size, allocation_granularity());
-  if (address == RegionAllocator::kAllocationFailure) return kNullAddress;
+  if (address == RegionAllocator<>::kAllocationFailure) return kNullAddress;
 
   if (!reservation_.AllocateShared(
           reinterpret_cast<void*>(address), size,
@@ -352,7 +352,7 @@ VirtualAddressSubspace::AllocateSubspace(Address hint, size_t size,
   MutexGuard guard(&mutex_);
 
   Address address = region_allocator_.AllocateRegion(hint, size, alignment);
-  if (address == RegionAllocator::kAllocationFailure) {
+  if (address == RegionAllocator<>::kAllocationFailure) {
     return std::unique_ptr<v8::VirtualAddressSpace>();
   }
 
