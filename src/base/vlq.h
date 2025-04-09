@@ -74,6 +74,15 @@ inline void VLQEncodeUnsigned(std::vector<uint8_t, A>* data, uint32_t value) {
   VLQEncodeUnsigned([data](uint8_t value) { data->push_back(value); }, value);
 }
 
+template <typename Function>
+inline void VLQEncode64(Function&& process_byte, int64_t value) {
+  uint32_t low_bits = static_cast<uint32_t>(value & 0xFFFFFFFF);
+  int32_t high_bits = static_cast<int32_t>(value >> 32);
+
+  base::VLQEncodeUnsigned(std::forward<Function>(process_byte), low_bits);
+  base::VLQEncode(std::forward<Function>(process_byte), high_bits);
+}
+
 // Decodes a variable-length encoded unsigned value from bytes returned by
 // successive calls to the given function.
 template <typename GetNextFunction>
@@ -109,6 +118,14 @@ inline int32_t VLQDecode(const uint8_t* data_start, int* index) {
   bool is_negative = (bits & 1) == 1;
   int32_t result = bits >> 1;
   return is_negative ? -result : result;
+}
+
+template <typename GetNextFunction>
+inline int64_t VLQDecode64(GetNextFunction&& get_next, int* index) {
+  int32_t low_bits = VLQDecode(get_next, index);
+  int32_t high_bits = VLQDecode(get_next, index);
+  return static_cast<int64_t>(static_cast<uint32_t>(low_bits)) |
+         (static_cast<int64_t>(high_bits) << 32);
 }
 
 }  // namespace base
