@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f07573_fe4dccb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T14:04:08Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "0a5889383239af9b341a84c2196cf14ae89a70e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b2b56b_616f4b51",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T14:04:08Z",
+      "side": 1,
+      "message": "super nit: I\u0027d move that below to the other DCHECK",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 11
+      },
+      "revId": "0a5889383239af9b341a84c2196cf14ae89a70e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141a2883_12aca3e7",
+        "filename": "src/heap/heap-allocator.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T14:04:08Z",
+      "side": 1,
+      "message": "Since you are here: Do we need that include? Other methods seem to use `HeapObject` without it. Can we just forward declare it? (I guess we only need `Tagged` to be available)",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "0a5889383239af9b341a84c2196cf14ae89a70e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b29dfa3_564f1d79",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T14:04:08Z",
+      "side": 1,
+      "message": "Not sure what to name it by `ResizeObject()` doesn\u0027t actually resize an object. It adjusts accounting after an object was resized.",
+      "range": {
+        "startLine": 258,
+        "startChar": 23,
+        "endLine": 258,
+        "endChar": 35
+      },
+      "revId": "0a5889383239af9b341a84c2196cf14ae89a70e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecbea0d_06c624e1",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T14:04:08Z",
+      "side": 1,
+      "message": "Same here: This merely adjust accounting? (or well, area size as well...)\n\n(Feel free to ignore)",
+      "range": {
+        "startLine": 495,
+        "startChar": 22,
+        "endLine": 495,
+        "endChar": 37
+      },
+      "revId": "0a5889383239af9b341a84c2196cf14ae89a70e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4747e4cb_c89e6589",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T14:04:08Z",
+      "side": 1,
+      "message": "Can we get a unit test for this in isolation as well? Do we have tests for the other utilities?\n\nWould be nice to get this started -- no need for it to be exhaustive.",
+      "range": {
+        "startLine": 254,
+        "startChar": 20,
+        "endLine": 254,
+        "endChar": 26
+      },
+      "revId": "0a5889383239af9b341a84c2196cf14ae89a70e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
