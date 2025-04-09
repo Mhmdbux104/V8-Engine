@@ -171,6 +171,7 @@ Handle<Code> StoreHandler::StoreFastElementBuiltin(Isolate* isolate,
                                                    KeyedAccessStoreMode mode) {
   switch (mode) {
     case KeyedAccessStoreMode::kInBounds:
+      // printf("get handler StoreFastElementBuiltin\n");
       return BUILTIN_CODE(isolate, StoreFastElementIC_InBounds);
     case KeyedAccessStoreMode::kGrowAndHandleCOW:
       return BUILTIN_CODE(isolate,

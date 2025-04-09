@@ -2295,6 +2295,14 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     using IsDebugActive = HasAsyncEventDelegate::Next<bool, 1>;
   };
 
+  // #if V8_ENABLE_ISX_BUILTIN
+  //   bool buitlin_table_isx_swapped() const { return
+  //   buitlin_table_isx_swapped_; } void set_buitlin_table_isx_swapped(bool
+  //   swapped) {
+  //     buitlin_table_isx_swapped_ = swapped;
+  //   }
+  // #endif  // V8_ENABLE_ISX_BUILTIN
+
   // Returns true when this isolate contains the shared spaces.
   bool is_shared_space_isolate() const { return is_shared_space_isolate_; }
 
@@ -2541,6 +2549,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // and compiled code (including assembly stubs, builtins, interpreter bytecode
   // handlers and optimized code).
   IsolateData isolate_data_;
+
+  // #if V8_ENABLE_ISX_BUILTIN
+  //   bool buitlin_table_isx_swapped_{false};
+  // #endif  // V8_ENABLE_ISX_BUILTIN
 
   // Set to true if this isolate is used as main isolate with a shared space.
   bool is_shared_space_isolate_{false};

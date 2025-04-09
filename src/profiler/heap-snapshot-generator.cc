@@ -236,6 +236,9 @@ HeapEntry::HeapEntry(HeapSnapshot* snapshot, int index, Type type,
       name_(name),
       id_(id),
       trace_node_id_(trace_node_id) {
+  // if(id == 22171){
+  //   printf("22171 entry constructor!\n");
+  // }
   DCHECK_GE(index, 0);
 }
 
@@ -942,6 +945,13 @@ HeapEntry* V8HeapExplorer::AddEntry(Tagged<HeapObject> object) {
 
   } else if (InstanceTypeChecker::IsInstructionStream(instance_type) ||
              InstanceTypeChecker::IsCode(instance_type)) {
+    // Tagged<Code> c = Cast<Code>(object);
+    // if(c->is_builtin()) {
+    //   if(c->builtin_id() == Builtin::kStoreFastElementIC_InBounds ||
+    //   c->builtin_id() == Builtin::kStoreFastElementIC_InBounds_ISX) {
+    //     printf("ISX builtin found!\n");
+    //   }
+    // }
     return AddEntry(object, HeapEntry::kCode, "");
 
   } else if (InstanceTypeChecker::IsSharedFunctionInfo(instance_type)) {
@@ -2713,6 +2723,25 @@ void V8HeapExplorer::SetHiddenReference(Tagged<HeapObject> parent_obj,
     parent_entry->SetIndexedReference(HeapGraphEdge::kHidden, index,
                                       child_entry, generator_);
   }
+#if V8_ENABLE_ISX_BUILTIN
+  if (IsCode(child_obj)) {
+    Tagged<Code> c = Cast<Code>(child_obj);
+    if (c->is_builtin()) {
+      Builtin id = c->builtin_id();
+
+      if (Builtins::IsCPUSupportISX() && Builtins::IsISXBuiltin(id)) {
+        child_entry->SetNamedReference(HeapGraphEdge::kInternal,
+                                       "a hack workaround for ISX builtin",
+                                       parent_entry, generator_);
+      }
+      if (!Builtins::IsCPUSupportISX() && Builtins::IsGenericBuiltin(id)) {
+        child_entry->SetNamedReference(HeapGraphEdge::kInternal,
+                                       "a hack workaround for Generic builtin",
+                                       parent_entry, generator_);
+      }
+    }
+  }
+#endif
 }
 
 void V8HeapExplorer::SetWeakReference(

@@ -218,6 +218,10 @@ void CodeAssembler::BuiltinCompilationScheduler::FinalizeJobOnMainThread(
   builtins_installed_count_++;
 }
 
+void CodeAssembler::BuiltinCompilationScheduler::FakeCompile() {
+  builtins_installed_count_++;
+}
+
 void CodeAssembler::BuiltinCompilationScheduler::AwaitAndFinalizeCurrentBatch(
     Isolate* isolate) {
   if (v8_flags.concurrent_builtin_generation) {

@@ -447,6 +447,9 @@ class V8_EXPORT_PRIVATE CodeAssembler {
     void CompileCode(Isolate* isolate,
                      std::unique_ptr<TurbofanCompilationJob> job);
 
+    // Fake compile just used for advancing builtins_installed_count_.
+    void FakeCompile();
+
     void AwaitAndFinalizeCurrentBatch(Isolate* isolate);
 
    private:

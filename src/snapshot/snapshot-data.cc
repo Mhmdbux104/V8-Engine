@@ -36,6 +36,11 @@ SnapshotData::SnapshotData(const Serializer* serializer) {
   // Set header values.
   SetMagicNumber();
   SetHeaderValue(kPayloadLengthOffset, static_cast<int>(payload->size()));
+  // #if V8_ENABLE_ISX_BUILTIN
+  //   SetHeaderValue(kISXSwapOffset,
+  //                  serializer->isolate()->buitlin_table_isx_swapped() ? 1 :
+  //                  0);
+  // #endif  // V8_ENABLE_ISX_BUILTIN
 
   // Copy serialized data.
   CopyBytes(data_ + kHeaderSize, payload->data(),

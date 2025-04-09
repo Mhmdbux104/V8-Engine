@@ -286,9 +286,87 @@ class ObjectPostProcessor final {
                kFunctionTemplateInfoCallbackTag));
     if (USE_SIMULATOR_BOOL) o->init_callback_redirection(isolate_);
   }
+
+#if V8_ENABLE_ISX_BUILTIN
+  V8_INLINE void UpdateISXbuiltin(Tagged<Code> code) {
+    static Tagged<Code> preceding_code;
+    static Tagged<Code> second_preceding_code;
+    Builtin cur_builtin_id = code->builtin_id();
+    if (Builtins::HasVariants(cur_builtin_id)) {
+      // printf("try UpdateISXbuiltin\n");
+      void* des_code_ptr = reinterpret_cast<void*>(code->address());
+      void* src_code_ptr = nullptr;
+      const int code_size = code->Size();
+      if (Builtins::IsCPUSupportISX()) {
+        DCHECK(Builtins::IsISXBuiltin(preceding_code->builtin_id()));
+        // printf("use preceding_code: %s\n",
+        // Builtins::name(preceding_code->builtin_id()));
+        src_code_ptr = reinterpret_cast<void*>(preceding_code->address());
+      } else {
+        DCHECK(Builtins::IsGenericBuiltin(second_preceding_code->builtin_id()));
+        // printf("use second_preceding_code: %s\n",
+        // Builtins::name(second_preceding_code->builtin_id()));
+        src_code_ptr =
+            reinterpret_cast<void*>(second_preceding_code->address());
+      }
+      memcpy(des_code_ptr, src_code_ptr, code_size);
+    }
+    second_preceding_code = preceding_code;
+    preceding_code = code;
+  }
+#endif
+
   void PostProcessCode(Tagged<Code> o) {
     o->init_self_indirect_pointer(isolate_);
     o->wrapper()->set_code(o);
+    // if(o->is_builtin()){
+    //   printf("PostProcessCode builtin: %s\n",
+    //   Builtins::name(o->builtin_id()));
+    // }
+
+#if V8_ENABLE_ISX_BUILTIN
+    // if (Builtins::IsCPUSupportISX()) {
+    //   auto maybe_isx = Builtins::GetISXVariant(o->builtin_id());
+    //   auto maybe_general = Builtins::GetGeneralVariant(o->builtin_id());
+    //   if (maybe_isx.has_value()) {
+    //     printf("swap builtin previous_code: %s\n",
+    //     Builtins::name(o->builtin_id()));
+    //     o->set_builtin_id(maybe_isx.value());
+    //     printf("after swap builtin previous_code: %s\n",
+    //     Builtins::name(o->builtin_id()));
+    //   } else if (maybe_general.has_value()) {
+    //     printf("swap builtin o: %s\n", Builtins::name(o->builtin_id()));
+    //     o->set_builtin_id(maybe_general.value());
+    //     printf("after swap builtin o: %s\n",
+    //     Builtins::name(o->builtin_id()));
+    //   }
+    // }
+
+    // static Code* previous_code_ptr = nullptr;
+    // previous_code_ptr = o->address();
+
+    // static Tagged<Code> previous_code;
+    // if (Builtins::IsCPUSupportISX()) {
+    //   auto maybe_general = Builtins::GetGeneralVariant(o->builtin_id());
+    //   if (maybe_general.has_value()) {
+    //     printf("swap builtin o: %s\n", Builtins::name(o->builtin_id()));
+    //     printf("swap builtin previous_code: %s\n",
+    //     Builtins::name(previous_code->builtin_id())); Tagged<Code>
+    //     previous_code(previous_code_ptr); Builtin tmp =
+    //     previous_code->builtin_id();
+    //     previous_code->set_builtin_id(o->builtin_id());
+    //     o->set_builtin_id(tmp);
+    //     printf("after swap builtin o: %s\n",
+    //     Builtins::name(o->builtin_id())); printf("after swap builtin
+    //     previous_code: %s\n", Builtins::name(previous_code->builtin_id()));
+    //   }
+    // }
+
+    // previous_code = o;
+    // printf("o address: %lu\n", o->address());
+    // printf("previous_code address: %lu\n", previous_code->address());
+#endif  // V8_ENABLE_ISX_BUILTIN
+
     // RO space only contains builtin Code objects which don't have an
     // attached InstructionStream.
     DCHECK(o->is_builtin());
@@ -296,6 +374,43 @@ class ObjectPostProcessor final {
     o->SetInstructionStartForOffHeapBuiltin(
         isolate_,
         EmbeddedData::FromBlob(isolate_).InstructionStartOf(o->builtin_id()));
+
+#if V8_ENABLE_ISX_BUILTIN
+    UpdateISXbuiltin(o);
+    // static Tagged<Code> previous_code;
+    // if (Builtins::IsCPUSupportISX()) {
+    //   auto maybe_general = Builtins::GetGeneralVariant(o->builtin_id());
+    //   if (maybe_general.has_value()) {
+    // printf("swap builtin o: %s\n", Builtins::name(o->builtin_id()));
+    // printf("swap builtin previous_code: %s\n",
+    // Builtins::name(previous_code->builtin_id()));
+
+    // Note: Below is feild copy
+    // Builtin tmp = previous_code->builtin_id();
+    // previous_code->set_builtin_id(o->builtin_id());
+    // o->set_builtin_id(tmp);
+
+    // Address tmp_add = previous_code->instruction_start();
+    // previous_code->SetInstructionStartForOffHeapBuiltin(isolate_,
+    // o->instruction_start());
+    // o->SetInstructionStartForOffHeapBuiltin(isolate_, tmp_add);
+
+    // Note: Try copy whole object
+    // const int code_size = o->Size();
+    // void* tmp_code = malloc(code_size);
+    // memcpy(tmp_code, reinterpret_cast<void*>(previous_code->address()),
+    // code_size); memcpy(reinterpret_cast<void*>(previous_code->address()),
+    // reinterpret_cast<void*>(o->address()), code_size);
+    // memcpy(reinterpret_cast<void*>(o->address()), tmp_code, code_size);
+    // free(tmp_code);
+
+    // printf("after swap builtin o: %s\n", Builtins::name(o->builtin_id()));
+    // printf("after swap builtin previous_code: %s\n",
+    // Builtins::name(previous_code->builtin_id()));
+    //   }
+    // }
+    // previous_code = o;
+#endif
   }
   void PostProcessSharedFunctionInfo(Tagged<SharedFunctionInfo> o) {
     // Reset the id to avoid collisions - it must be unique in this isolate.

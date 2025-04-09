@@ -44,6 +44,37 @@ BUILTIN_LIST_C(FORWARD_DECLARE)
 
 namespace {
 
+#if V8_ENABLE_ISX_BUILTIN
+class InstructionSetExtensionScope {
+ public:
+  InstructionSetExtensionScope() {
+#if DEBUG
+    old_features = CpuFeatures::SupportedFeatures();
+#else
+    unsigned old_features = CpuFeatures::SupportedFeatures();
+#endif
+    CpuFeatures::SetSupported(SSE4_1);
+    unsigned new_features = CpuFeatures::SupportedFeatures();
+    if (new_features != old_features) is_set = true;
+  }
+
+  ~InstructionSetExtensionScope() {
+    if (is_set) {
+      CpuFeatures::SetUnsupported(SSE4_1);
+      is_set = false;
+    }
+    DCHECK_EQ(CpuFeatures::SupportedFeatures(), old_features);
+  }
+
+ private:
+  bool is_set = false;
+#if DEBUG
+  unsigned old_features = 0;
+#endif
+};
+
+#endif  // V8_ENABLE_ISX_BUILTIN
+
 using BuiltinCompilationScheduler =
     compiler::CodeAssembler::BuiltinCompilationScheduler;
 
@@ -269,6 +300,16 @@ void CompileCSLinkageCodeStubBuiltin(Isolate* isolate, Builtin builtin,
                                      BuiltinCompilationScheduler& scheduler) {
   // TODO(nicohartmann): Remove this once `BuildWithTurboshaftAssemblerCS` has
   // an actual use.
+#if V8_ENABLE_ISX_BUILTIN
+  // if(Builtins::HasVariants(builtin)) {
+  //   // We use Builtin::kIllegal for the placeholder, so we shouldn't do
+  //   anything here. scheduler.FakeCompile(); return;
+  // }
+  std::optional<InstructionSetExtensionScope> isx_scope;
+  if (Builtins::IsISXBuiltin(builtin)) {
+    isx_scope.emplace();
+  }
+#endif  // V8_ENABLE_ISX_BUILTIN
   USE(&BuildWithTurboshaftAssemblerCS);
   std::unique_ptr<TurbofanCompilationJob> job(
       compiler::Pipeline::NewCSLinkageCodeStubBuiltinCompilationJob(
@@ -302,7 +343,8 @@ void CompileBytecodeHandler(
 // static
 void SetupIsolateDelegate::AddBuiltin(Builtins* builtins, Builtin builtin,
                                       Tagged<Code> code) {
-  DCHECK_EQ(builtin, code->builtin_id());
+  // TODO(Wenqin): we may add Builtin::kIllegal to some ISX placeholder, relax
+  // this check later. DCHECK_EQ(builtin, code->builtin_id());
   builtins->set_code(builtin, code);
 }
 
@@ -488,10 +530,21 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   scheduler.AwaitAndFinalizeCurrentBatch(isolate);
   CHECK_EQ(Builtins::kBuiltinCount, builtins_built_without_job_count +
                                         scheduler.builtins_installed_count());
+  // USE(builtins_built_without_job_count);
 
   // Add the generated builtins to the isolate.
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
+#if V8_ENABLE_ISX_BUILTIN
+    // if(Builtins::HasVariants(builtin)) {
+    //   AddBuiltin(builtins, builtin,
+    //            *generated_builtins[Builtins::ToInt(Builtin::kIllegal)]);
+    //   printf("after SetupBuiltinsInternal\n");
+    //   builtins->code(builtin)->Print();
+    //   // builtins->code(builtin)->set_builtin_id(builtin);
+    //   continue;
+    // }
+#endif  // V8_ENABLE_ISX_BUILTIN
     AddBuiltin(builtins, builtin,
                *generated_builtins[Builtins::ToInt(builtin)]);
   }

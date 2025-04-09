@@ -77,12 +77,28 @@ class ObjectPreProcessor final {
             kFunctionTemplateInfoCallbackTag),
         o->callback(isolate_));  // Pass the non-redirected value.
   }
+#if V8_ENABLE_ISX_BUILTIN
+  V8_INLINE void ClearISXbuiltin(Tagged<Code> code) {
+    // Builtin cur_builtin_id = code->builtin_id();
+    // if(Builtins::HasVariants(cur_builtin_id)) {
+    //   printf("cur_builtin_id: %s\n", Builtins::name(cur_builtin_id));
+    //   void* des_code_ptr = reinterpret_cast<void*>(code->address());
+    //   void* src_code_ptr =
+    //   reinterpret_cast<void*>(isolate_->builtins()->code(Builtin::kIllegal)->address());
+    //   const int code_size = code->Size();
+    //   memcpy(des_code_ptr, src_code_ptr, code_size);
+    // }
+  }
+#endif
   void PreProcessCode(Tagged<Code> o) {
     o->ClearInstructionStartForSerialization(isolate_);
     CHECK(!o->has_source_position_table_or_bytecode_offset_table());
     CHECK(!o->has_deoptimization_data_or_interpreter_data());
 #ifdef V8_ENABLE_LEAPTIERING
     CHECK_EQ(o->js_dispatch_handle(), kNullJSDispatchHandle);
+#endif
+#if V8_ENABLE_ISX_BUILTIN
+    ClearISXbuiltin(o);
 #endif
   }
 

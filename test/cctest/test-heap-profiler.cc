@@ -262,6 +262,12 @@ static bool ValidateSnapshot(const v8::HeapSnapshot* snapshot, int depth = 3) {
   v8::base::HashMap visited;
   std::deque<i::HeapGraphEdge>& edges = heap_snapshot->edges();
   for (size_t i = 0; i < edges.size(); ++i) {
+    // if(i == 1311) {
+    //   printf("it's 1311!\n");
+    // }
+    // if(i == 1311 + 22) {
+    //   printf("it's 1311 + 22!\n");
+    // }
     v8::base::HashMap::Entry* entry = visited.LookupOrInsert(
         reinterpret_cast<void*>(edges[i].to()),
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edges[i].to())));
