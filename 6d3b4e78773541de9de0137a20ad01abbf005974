@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a67abd5_7fdc47b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-09T08:22:39Z",
+      "side": 1,
+      "message": "Thanks! LGTM with last suggestions/questions.",
+      "revId": "6d3b4e78773541de9de0137a20ad01abbf005974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4686d311_4b8c535b",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-09T08:22:39Z",
+      "side": 1,
+      "message": "I would prefer a separate flag that disables resizing.\nE.g. `--stress-compaction-random` would also be affected. In addition other flags like `--stress-marking` or `--stress-scavenge` in combination with a new flag to disable resizing might make it easier to write regression tests in the future.\nIn general I think a separate flag is more future proof.",
+      "range": {
+        "startLine": 187,
+        "startChar": 27,
+        "endLine": 187,
+        "endChar": 44
+      },
+      "revId": "6d3b4e78773541de9de0137a20ad01abbf005974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185ddb18_3caa85fa",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-09T08:22:39Z",
+      "side": 1,
+      "message": "Will that be enough to understand why resizing failed? Or should we add more tracing also to region-/bounded-page-allocator etc?",
+      "range": {
+        "startLine": 203,
+        "startChar": 11,
+        "endLine": 203,
+        "endChar": 19
+      },
+      "revId": "6d3b4e78773541de9de0137a20ad01abbf005974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
