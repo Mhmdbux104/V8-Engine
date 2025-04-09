@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc17ed63_caa4c5ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-04-09T20:43:13Z",
+      "side": 1,
+      "message": "Wondering if we want to trace \u003e25MB scripts regardless but instead of including the source, replace the source with a message in sourceText field (something like \"Script not captured due to size \u003e 25MB\") so it\u0027ll be visible in rehydrated session on why this script content is not being shown when the user clicks through the mentioned script.",
+      "revId": "292ecc78b53f58d96da97902d01a11472c85fae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
