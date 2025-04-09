@@ -33,6 +33,24 @@
       "message": "I love the internet. +1 if I could, but I\u0027m not permitted to vote in v8.",
       "revId": "292ecc78b53f58d96da97902d01a11472c85fae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6294a88_3228fb08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378407
+      },
+      "writtenOn": "2025-04-09T20:49:11Z",
+      "side": 1,
+      "message": "sure, but i\u0027ll be more explicit about it and add a \"TooLargeScriptCatchup\" variant of this trace event",
+      "parentUuid": "dc17ed63_caa4c5ad",
+      "revId": "292ecc78b53f58d96da97902d01a11472c85fae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
