@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f05f3f_08083a36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-09T23:03:00Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "70448ab00c0abf871cc6f170c5762a93f8edf913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a5e647_f0856dfa",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4691,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-09T23:03:00Z",
+      "side": 1,
+      "message": "Not sure if the name of the function is clear enough, I wanted something clear and short here.",
+      "range": {
+        "startLine": 4691,
+        "startChar": 24,
+        "endLine": 4691,
+        "endChar": 54
+      },
+      "revId": "70448ab00c0abf871cc6f170c5762a93f8edf913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
