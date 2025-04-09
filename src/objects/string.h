@@ -20,6 +20,7 @@
 #include "src/objects/smi.h"
 #include "src/objects/tagged.h"
 #include "src/sandbox/external-pointer.h"
+#include "src/sandbox/untrusted.h"
 #include "src/strings/unicode-decoder.h"
 #include "third_party/simdutf/simdutf.h"
 
@@ -230,6 +231,9 @@ V8_OBJECT class String : public Name {
 
   inline uint32_t length() const;
   inline uint32_t length(AcquireLoadTag) const;
+  // Read the length as an Untrusted<T> value. This function will eventually
+  // replace length() once all callers moved to it.
+  inline Untrusted<uint32_t> UntrustedLength() const;
 
   inline void set_length(uint32_t hash);
   inline void set_length(uint32_t hash, ReleaseStoreTag);
