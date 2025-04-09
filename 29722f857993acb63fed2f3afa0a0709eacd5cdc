@@ -22,6 +22,30 @@
       },
       "revId": "29722f857993acb63fed2f3afa0a0709eacd5cdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "836aea37_e8965ac0",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T14:29:03Z",
+      "side": 1,
+      "message": "Oh I see, it\u0027s not a double read because it\u0027s two accesses to a variable. I\u0027m not sure this is very obvious.",
+      "parentUuid": "6993c213_5301286e",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 832,
+        "endChar": 76
+      },
+      "revId": "29722f857993acb63fed2f3afa0a0709eacd5cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
