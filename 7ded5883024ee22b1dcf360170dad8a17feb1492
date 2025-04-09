@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a32d01d_b7bf619c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-09T15:09:42Z",
+      "side": 1,
+      "message": "@machenbach@chromium.org: PTAL 😊",
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9145e378_e60db441",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-09T15:09:42Z",
+      "side": 1,
+      "message": "Other than adding `filecheck` to each of these, those are whitespace-changes by `git cl format` that were also enforced by the presubmit, once I touched this line.",
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598a303d_d23808b8",
+        "filename": "tools/testrunner/outproc/filecheck.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-09T15:09:42Z",
+      "side": 1,
+      "message": "This wasn\u0027t needed for the CI bots but I needed it on my Windows cloudtop as `vpython3` otherwise wouldn\u0027t be found (as it needed the shell environment to find it via the path?)",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7781ba8_6dade401",
+        "filename": "tools/testrunner/outproc/filecheck.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-09T15:09:42Z",
+      "side": 1,
+      "message": "I guess, this is a hack but if I just print an error here, the CI will not display it to the user as the python output doesn\u0027t seem to be piped to the error reporting.\nAny concerns about this? 😊",
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
