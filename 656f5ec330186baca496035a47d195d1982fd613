@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de4bcc40_85061fd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-09T11:39:46Z",
+      "side": 1,
+      "message": "Please wrap the line to fit into 72 chars.",
+      "revId": "656f5ec330186baca496035a47d195d1982fd613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fde81b7_efbbfc8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-09T11:39:46Z",
+      "side": 1,
+      "message": "lgtm with very last nit",
+      "revId": "656f5ec330186baca496035a47d195d1982fd613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
