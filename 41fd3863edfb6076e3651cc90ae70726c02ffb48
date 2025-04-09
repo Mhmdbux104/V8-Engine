@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "73199c33_643af00f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-09T11:35:16Z",
+      "side": 1,
+      "message": "The title is term \"SameValue(O, receiver)\" in the spec, so I think we should change L17, but not strong opinion.\n\nSo I changed L17 to match with impl. PTAL :)",
+      "parentUuid": "decff391_c1afc02d",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "41fd3863edfb6076e3651cc90ae70726c02ffb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "de8a9a5f_b404b4c3",
