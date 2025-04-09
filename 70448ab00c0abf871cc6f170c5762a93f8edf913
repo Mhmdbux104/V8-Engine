@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3a6118_5aad66ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T23:15:05Z",
+      "side": 1,
+      "message": "lgtm % fixing test.",
+      "revId": "70448ab00c0abf871cc6f170c5762a93f8edf913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66a5e647_f0856dfa",
@@ -37,6 +54,47 @@
         "endLine": 4691,
         "endChar": 54
       },
+      "revId": "70448ab00c0abf871cc6f170c5762a93f8edf913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82b6690_22cb7838",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4691,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T23:15:05Z",
+      "side": 1,
+      "message": "Ack. Name seems good to me.\n\nAn alternative is to move the `HasHoleCheckUseInSameClosureScope()` back out, and duplicate it, so this helper does one logical thing instead of two. It\u0027s a one-liner `if` so doesn\u0027t seem like a big deal to duplicate.",
+      "parentUuid": "66a5e647_f0856dfa",
+      "range": {
+        "startLine": 4691,
+        "startChar": 24,
+        "endLine": 4691,
+        "endChar": 54
+      },
+      "revId": "70448ab00c0abf871cc6f170c5762a93f8edf913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593a89cd_67d6b210",
+        "filename": "test/mjsunit/harmony/regress/regress-409478039.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T23:15:05Z",
+      "side": 1,
+      "message": "This test doesn\u0027t test the bug, since `listener` isn\u0027t used in a closure. You need an inner function that uses `listener`. Something like\n\n```\nlet g;\n{\n  using listener \u003d new Test();\n  g \u003d () \u003d\u003e listener;\n}\ng().f();\n\nassertEquals(log, [42, 43]);\n```",
       "revId": "70448ab00c0abf871cc6f170c5762a93f8edf913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
