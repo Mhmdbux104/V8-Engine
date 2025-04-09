@@ -37,6 +37,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d44feb61_40431f6b",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T12:42:17Z",
+      "side": 1,
+      "message": "I think this should say \"resize\" in the docs here to stay general enough to be extended in future.",
+      "range": {
+        "startLine": 510,
+        "startChar": 32,
+        "endLine": 510,
+        "endChar": 37
+      },
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf9e7ca_f19688ba",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T12:42:17Z",
+      "side": 1,
+      "message": "The API docs only mentions \"resize\". We only support growing here.\n\nHow avoud leaving the API docs in place and just returning false for `new_size \u003c\u003d old_size`?\n\nI think a `CHECK()` is also okay given that this is internal.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 11
+      },
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7577a62_57610f08",
         "filename": "src/base/region-allocator.cc",
         "patchSetId": 21
@@ -48,6 +94,52 @@
       "writtenOn": "2025-04-09T12:26:28Z",
       "side": 1,
       "message": "`AllocateRegionAt` does the first check but not second one. The other callers seem to rely on `DCHECK(..contains(..))`. WDYT about moving the check to `AllocateRegionAt` to make all the cases safe?",
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16832922_cb2b2fdc",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T12:42:17Z",
+      "side": 1,
+      "message": "I guess the caller will always have old size around?",
+      "range": {
+        "startLine": 183,
+        "startChar": 48,
+        "endLine": 183,
+        "endChar": 63
+      },
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ddf254f_bb85b244",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T12:42:17Z",
+      "side": 1,
+      "message": "Doesn\u0027t these two checks here imply `IsLargePage()`? If so, I think we can just `DCHECK(IsLargePage())` instead of branching above.",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 4
+      },
       "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
