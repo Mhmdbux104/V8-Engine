@@ -16,6 +16,46 @@
       "message": "as discussed - ptal",
       "revId": "b8c84e267eeea25de90f86f553a1acc50d647201",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc49967_ac4026eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T09:38:36Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "b8c84e267eeea25de90f86f553a1acc50d647201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7608b9a1_ced5c4c8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6493,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T09:38:36Z",
+      "side": 1,
+      "message": "Nit: I wonder if we could templatize this pattern so that you can write instead:\n```\nif (auto const_type_array \u003d TryGetConstant\u003cTypedArray\u003e(...)) {\n```",
+      "range": {
+        "startLine": 6492,
+        "startChar": 0,
+        "endLine": 6493,
+        "endChar": 43
+      },
+      "revId": "b8c84e267eeea25de90f86f553a1acc50d647201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
