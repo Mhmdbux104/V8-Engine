@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "1b82241c74599e9fc8069c00c7e072d41734f933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28deec51_af74053a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T15:10:57Z",
+      "side": 1,
+      "message": "LGTM with a nit",
+      "revId": "1b82241c74599e9fc8069c00c7e072d41734f933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f63e96c_82089145",
+        "filename": "tools/callstats.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T15:10:57Z",
+      "side": 1,
+      "message": "What\u0027s that? The sum of both? Or just synchronous?\nIf the later, write optimize-maglev-synchronous, otherwise optimize-maglev-total?",
+      "range": {
+        "startLine": 1941,
+        "startChar": 22,
+        "endLine": 1941,
+        "endChar": 44
+      },
+      "revId": "1b82241c74599e9fc8069c00c7e072d41734f933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
