@@ -6490,11 +6490,13 @@ ReduceResult MaglevGraphBuilder::BuildLoadTypedArrayLength(
 
   if (!is_variable_length) {
     if (auto const_object = TryGetConstant(broker(), local_isolate(), object)) {
-      auto const_typed_array = const_object->AsJSTypedArray();
-      size_t length = const_typed_array.length();
-      static_assert(ArrayBuffer::kMaxByteLength <=
-                    std::numeric_limits<intptr_t>::max());
-      return GetIntPtrConstant(static_cast<intptr_t>(length));
+      if (const_object->IsJSTypedArray()) {
+        auto const_typed_array = const_object->AsJSTypedArray();
+        size_t length = const_typed_array.length();
+        static_assert(ArrayBuffer::kMaxByteLength <=
+                      std::numeric_limits<intptr_t>::max());
+        return GetIntPtrConstant(static_cast<intptr_t>(length));
+      }
     }
 
     // Note: We can't use broker()->length_string() here, because it could

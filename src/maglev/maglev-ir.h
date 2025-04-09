@@ -8359,7 +8359,9 @@ class LoadDoubleDataViewElement
     ElementsKind elements_kind() const { return elements_kind_; }       \
     bool has_off_heap_constant_typed_array() {                          \
       if (auto constant = object_input().node()->TryCast<Constant>()) { \
-        return !constant->object().AsJSTypedArray().is_on_heap();       \
+        compiler::HeapObjectRef object = constant->object();            \
+        return object.IsJSTypedArray() &&                               \
+               !object.AsJSTypedArray().is_on_heap();                   \
       }                                                                 \
       return false;                                                     \
     }                                                                   \
