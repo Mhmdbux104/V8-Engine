@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafad992_059e90fc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4691,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-09T23:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c82b6690_22cb7838",
+      "range": {
+        "startLine": 4691,
+        "startChar": 24,
+        "endLine": 4691,
+        "endChar": 54
+      },
+      "revId": "70448ab00c0abf871cc6f170c5762a93f8edf913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "593a89cd_67d6b210",
@@ -95,6 +119,24 @@
       "writtenOn": "2025-04-09T23:15:05Z",
       "side": 1,
       "message": "This test doesn\u0027t test the bug, since `listener` isn\u0027t used in a closure. You need an inner function that uses `listener`. Something like\n\n```\nlet g;\n{\n  using listener \u003d new Test();\n  g \u003d () \u003d\u003e listener;\n}\ng().f();\n\nassertEquals(log, [42, 43]);\n```",
+      "revId": "70448ab00c0abf871cc6f170c5762a93f8edf913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb38d75_077cef26",
+        "filename": "test/mjsunit/harmony/regress/regress-409478039.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-09T23:48:44Z",
+      "side": 1,
+      "message": "Interesting. I did not understand why `setTimeout` was used in the reported bug. So it was because of using disposable variable in a closure. Thanks for the explanation. Done.",
+      "parentUuid": "593a89cd_67d6b210",
       "revId": "70448ab00c0abf871cc6f170c5762a93f8edf913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
