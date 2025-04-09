@@ -8694,7 +8694,9 @@ Reduction JSCallReducer::ReduceNumberParseInt(Node* node) {
 Reduction JSCallReducer::ReduceRegExpPrototypeTest(Node* node) {
   JSCallNode n(node);
   CallParameters const& p = n.Parameters();
+#ifdef V8_ENABLE_FORCE_SLOW_PATH
   if (v8_flags.force_slow_path) return NoChange();
+#endif
   if (n.ArgumentCount() < 1) return NoChange();
 
   if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {

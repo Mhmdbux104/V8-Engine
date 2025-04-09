@@ -71,7 +71,7 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedSmiElements(result));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result));
 })();
 
 (function testPackedSmiElements() {
@@ -81,7 +81,7 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedSmiElements(result));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result));
 })();
 
 (function testHoleySmiElements() {
@@ -101,7 +101,7 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3.3];
   const result = foo(array);
-  assertTrue(HasPackedDoubleElements(result));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result));
 })();
 
 (function testPackedDoubleElements2() {
@@ -111,7 +111,7 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedDoubleElements(result));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result));
 })();
 
 (function testHoleyDoubleElements1() {
@@ -141,7 +141,7 @@ function resetTransitionFunctions() {
 
   const array = [{a: 1}, {a: 2}, {a: 3}];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 })();
 
 (function testPackedElements2() {
@@ -151,7 +151,7 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 })();
 
 (function testHoleyObjectElements1() {
@@ -181,7 +181,7 @@ function resetTransitionFunctions() {
 
   const array = [{a: 1}, {a: 2}, {a: 3}];
   const result = foo(array);
-  assertTrue(HasPackedSmiElements(result));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result));
 })();
 
 (function testFromObjectToHoleySmi() {
@@ -203,7 +203,7 @@ function resetTransitionFunctions() {
 
   const array = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedDoubleElements(result));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result));
 })();
 
 (function testTransitionFromHoleySmiToDoubleWhileMapping() {
@@ -227,7 +227,7 @@ function resetTransitionFunctions() {
 
   const array = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 })();
 
 (function testTransitionFromHoleySmiToObjectWhileMapping() {
@@ -251,7 +251,7 @@ function resetTransitionFunctions() {
 
   const array = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 })();
 
 (function testTransitionFromHoleySmiToDoubleToObjectWhileMapping() {
@@ -275,7 +275,7 @@ function resetTransitionFunctions() {
 
   const array = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 })();
 
 (function testTransitionFromHoleySmiToObjectToDoubleWhileMapping() {
