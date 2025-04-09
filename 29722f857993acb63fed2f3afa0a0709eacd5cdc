@@ -70,6 +70,30 @@
       },
       "revId": "29722f857993acb63fed2f3afa0a0709eacd5cdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de91812_fdc7b833",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T14:45:22Z",
+      "side": 1,
+      "message": "Talking to Jakob offline, I think we agree that this code doesn\u0027t \"look\" safe, and doesn\u0027t give me the guarantee that unsafe code \"looks\" unsafe. We\u0027ve come to the conclusion that it\u0027s because it\u0027s the constructor of the Untrusted that (ironically) makes the code safe, not the TrustNow; I could imagine refactoring\n\n```\nUntrusted\u003cuint32_t\u003e first_len \u003d first-\u003eUntrustedLength();\nUntrusted\u003cuint32_t\u003e untrusted_first_copy_len \u003d first_len - start;\nif (length \u003c\u003d untrusted_first_copy_len) {\n  source \u003d cons_string-\u003efirst();\n  return false;\n}\nuint32_t first_copy_len \u003d untrusted_first_copy_len.TrustNow();\n```\nto\n```\nif (length \u003c\u003d (first-\u003eUntrustedLength() - start)) {\n  source \u003d cons_string-\u003efirst();\n  return false;\n}\nuint32_t first_copy_len \u003d (first-\u003eUntrustedLength() - start).TrustNow();\n```\nand it\u0027s the repeated `UntrustedLength` that provides the signal that this is unsafe, not the TrustNow giving me confidence that it is.\n\nWith this example, I\u0027m not seeing the value of Untrusted\u003cT\u003e over a change to the naming convention which moves string-\u003elength() to string-\u003eUntrustedLength(), and inspecting the call sites in code review. I could imagine the value if the conversion from untrusted to trusted also guaranteed that a trustworthy operation happened, for example\n\n```\nUntrusted\u003cuint32_t\u003e first_len \u003d first-\u003eUntrustedLength();\nUntrusted\u003cuint32_t\u003e untrusted_first_copy_len \u003d first_len - start;\nuint32_t first_copy_len;\nif (!untrusted_first_copy_len.CheckLessThan(length, \u0026first_copy_len)) {\n  source \u003d cons_string-\u003efirst();\n  return false;\n}\n```\n\nalthough in this case it\u0027s not even the case that it\u0027s wrong for untrusted_first_copy_len to be less than length and it\u0027s not clear to me as a code reviewer very familiar with this code what \"trusting\" the value here even means or guarantees. Certainly I don\u0027t think TrustNow is helping avoid the problem of double reads.",
+      "parentUuid": "4433f0b7_849ec711",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 832,
+        "endChar": 76
+      },
+      "revId": "29722f857993acb63fed2f3afa0a0709eacd5cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
