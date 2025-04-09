@@ -1408,10 +1408,15 @@ struct ControlBase : public PcForErrors<ValidationTag::validate> {
   F(CatchAll, Control* block)                                                  \
   F(ContNew, const Value& func_ref, const ContIndexImmediate* imm,             \
     Value* result)                                                             \
-  F(Resume, const ContIndexImmediate* imm, base::Vector<HandlerCase> handlers, \
+  F(ContBind, const ContIndexImmediate& orig_imm, Value* args,                 \
+    const ContIndexImmediate* new_imm, Value* result)                          \
+  F(Resume, const ContIndexImmediate& imm, base::Vector<HandlerCase> handlers, \
     const Value args[], const Value returns[])                                 \
   F(Suspend, const TagIndexImmediate& imm, const Value args[],                 \
     const Value returns[])                                                     \
+  F(Switch, const TagIndexImmediate& tag_imm,                                  \
+    const ContIndexImmediate& con_imm, const Value args[],                     \
+    const Value cont_ref, const Value returns[])                               \
   F(AtomicOp, WasmOpcode opcode, const Value args[], const size_t argc,        \
     const MemoryAccessImmediate& imm, Value* result)                           \
   F(AtomicFence)                                                               \
@@ -4359,6 +4364,17 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     return 1;
   }
 
+  bool IsSubtypeVec(base::Vector<const ValueType> subtypes,
+                    base::Vector<const ValueType> supertypes) {
+    if (subtypes.size() != supertypes.size()) return false;
+
+    auto super_it = supertypes.begin();
+    for (ValueType subtype : subtypes) {
+      if (!IsSubtypeOf(subtype, *super_it++, this->module_)) return false;
+    }
+    return true;
+  }
+
   DECODE(ContNew) {
     CHECK_PROTOTYPE_OPCODE(wasmfx);
     ContIndexImmediate imm(this, this->pc_ + 1, validate);
@@ -4376,6 +4392,67 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     //    CALL_INTERFACE_IF_OK_AND_REACHABLE(ContNew, func_ref, imm.index,
     //    value);
     return 1 + imm.length;
+  }
+
+  DECODE(ContBind) {
+    CHECK_PROTOTYPE_OPCODE(wasmfx);
+    ContIndexImmediate ct_imm(this, this->pc_ + 1, validate);
+    if (!this->ValidateCont(this->pc_ + 1, ct_imm)) return 0;
+
+    ContIndexImmediate ct_new_imm(this, this->pc_ + ct_imm.length + 1,
+                                  validate);
+    if (!this->ValidateCont(this->pc_ + 1, ct_new_imm)) return 0;
+
+    const FunctionSig* ct_fun_sig =
+        this->module_->signature(ct_imm.cont_type->contfun_typeindex());
+
+    const FunctionSig* ct_new_fun_sig =
+        this->module_->signature(ct_new_imm.cont_type->contfun_typeindex());
+
+    if (!VALIDATE(
+            IsSubtypeVec(ct_fun_sig->returns(), ct_new_fun_sig->returns()))) {
+      this->DecodeError("expecting returns of %d to match returns of %d",
+                        ct_imm.index, ct_new_imm.index);
+      return 0;
+    }
+
+    int delta = static_cast<int>(ct_fun_sig->parameters().size()) -
+                static_cast<int>(ct_new_fun_sig->parameters().size());
+
+    if (!VALIDATE(delta >= 0)) {
+      this->DecodeError(
+          "source cont type %d has fewer parameters than target %d",
+          ct_imm.index, ct_new_imm.index);
+      return 0;
+    }
+
+    const base::Vector<const ValueType> sig_parameters =
+        ct_fun_sig->parameters();
+    const base::Vector<const ValueType> new_sig_parameters =
+        ct_new_fun_sig->parameters();
+
+    for (size_t ix = 0; ix < new_sig_parameters.size(); ix++) {
+      if (!VALIDATE(IsSubtypeOf(new_sig_parameters[ix],
+                                sig_parameters[ix + delta], this->module_))) {
+        this->DecodeError(
+            "parameter %d of %d should be a subtype of parameter %d of %d", ix,
+            ct_new_imm.index, ix + delta, ct_imm.index);
+        return 0;
+      }
+    }
+
+    // Value *orig_cont =
+    Pop(ValueType::RefNull(ct_imm.heap_type()));
+
+    //  PoppedArgVector args =
+    PopSomeArgs(ct_fun_sig, delta);
+
+    // Value* new_cont =
+    Push(ValueType::Ref(ct_new_imm.heap_type()));
+    // TODO(fgm): uncomment when implementing Cont.new
+    //    CALL_INTERFACE_IF_OK_AND_REACHABLE(ContBind, orig_cont, args,
+    //    ct_imm.index, ct_new_imm.index, new_cont);
+    return 1 + ct_imm.length + ct_new_imm.length;
   }
 
   DECODE(Resume) {
@@ -4471,17 +4548,6 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     return 1 + imm.length;
   }
 
-  bool IsSubtypeVec(base::Vector<const ValueType> subtypes,
-                    base::Vector<const ValueType> supertypes) {
-    if (subtypes.size() != supertypes.size()) return false;
-
-    auto super_it = supertypes.begin();
-    for (ValueType subtype : subtypes) {
-      if (!IsSubtypeOf(subtype, *super_it++, this->module_)) return false;
-    }
-    return true;
-  }
-
   DECODE(Switch) {
     CHECK_PROTOTYPE_OPCODE(wasmfx);
     ContIndexImmediate contimm(this, this->pc_ + 1, validate);
@@ -4540,6 +4606,9 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 
     // Value* returns =
     PushParameters(return_sig);
+
+    // CALL_INTERFACE_IF_OK_AND_REACHABLE(Switch, tagimm, contimm, cont_ref,
+    // args.data(), returns);
 
     return 1 + contimm.length + tagimm.length;
   }
@@ -4670,6 +4739,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     DECODE_IMPL(Delegate);
     DECODE_IMPL(CatchAll);
     DECODE_IMPL(ContNew);
+    DECODE_IMPL(ContBind);
     DECODE_IMPL(Resume);
     DECODE_IMPL(Suspend);
     DECODE_IMPL(Switch);
