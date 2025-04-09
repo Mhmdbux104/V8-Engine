@@ -6049,16 +6049,6 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
         // instead of implementing special handling for it.
         return EmitUnconditionalDeopt(DeoptimizeReason::kWrongMap);
       }
-      if (auto const_object =
-              TryGetConstant(broker(), local_isolate(), lookup_start_object)) {
-        if (const_object->IsJSTypedArray()) {
-          auto const_typed_array = const_object->AsJSTypedArray();
-          size_t length = const_typed_array.length();
-          static_assert(ArrayBuffer::kMaxByteLength <=
-                        std::numeric_limits<intptr_t>::max());
-          return GetIntPtrConstant(static_cast<intptr_t>(length));
-        }
-      }
       return BuildLoadTypedArrayLength(lookup_start_object,
                                        access_info.elements_kind());
     }
@@ -6490,11 +6480,17 @@ ReduceResult MaglevGraphBuilder::BuildLoadTypedArrayLength(
 
   if (!is_variable_length) {
     if (auto const_object = TryGetConstant(broker(), local_isolate(), object)) {
-      auto const_typed_array = const_object->AsJSTypedArray();
-      size_t length = const_typed_array.length();
-      static_assert(ArrayBuffer::kMaxByteLength <=
-                    std::numeric_limits<intptr_t>::max());
-      return GetIntPtrConstant(static_cast<intptr_t>(length));
+      if (const_object->IsJSTypedArray()) {
+        auto const_typed_array = const_object->AsJSTypedArray();
+        if (!const_typed_array.is_on_heap() &&
+            !IsRabGsabTypedArrayElementsKind(
+                const_typed_array.elements_kind(broker()))) {
+          size_t length = const_typed_array.length();
+          static_assert(ArrayBuffer::kMaxByteLength <=
+                        std::numeric_limits<intptr_t>::max());
+          return GetIntPtrConstant(static_cast<intptr_t>(length));
+        }
+      }
     }
 
     // Note: We can't use broker()->length_string() here, because it could
