@@ -16,6 +16,213 @@
       "message": "Leszek, PTAL at dirs Igor and I are not owners.",
       "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb137705_794d4d85",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T11:11:24Z",
+      "side": 1,
+      "message": "this is going to be the common case now I guess, maybe it\u0027s worth (in a followup?) inlining some of the builtin to fast-path the case where it\u0027s a trivial constant value field read.",
+      "range": {
+        "startLine": 779,
+        "startChar": 5,
+        "endLine": 779,
+        "endChar": 25
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55da7bc0_cae943da",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T11:11:24Z",
+      "side": 1,
+      "message": "what if we made `DependOnContextCell` read the state, depend on it, and return it to the caller? To avoid accidentally getting into a situation where we read the state but forget to depend on it. There\u0027s plenty of precedent here with e.g. `DependOnFieldConstness`",
+      "range": {
+        "startLine": 293,
+        "startChar": 38,
+        "endLine": 293,
+        "endChar": 43
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36aa27af_c02caf00",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T11:11:24Z",
+      "side": 1,
+      "message": "will the tagged_value always be safe to read, even if there is a racy change to the state away from Const?",
+      "range": {
+        "startLine": 421,
+        "startChar": 31,
+        "endLine": 421,
+        "endChar": 43
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f012ce61_dfa4131a",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T11:11:24Z",
+      "side": 1,
+      "message": "would it make sense to add this as a helper to `JSGraphAssembler`?",
+      "range": {
+        "startLine": 1608,
+        "startChar": 7,
+        "endLine": 1608,
+        "endChar": 27
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99528be7_dd76b556",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T11:11:24Z",
+      "side": 1,
+      "message": "do we know, on this path, that a can\u0027t have kInt32? If yes, can we assert it somehow?",
+      "range": {
+        "startLine": 1641,
+        "startChar": 38,
+        "endLine": 1641,
+        "endChar": 56
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d80f22_ee84a37f",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2929,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T11:11:24Z",
+      "side": 1,
+      "message": "it\u0027s a repeated pattern in this CL to have \n```\nauto foo \u003d [\u0026](){...}\nif constexpr (SmiValuesAre32Bits()) {\n  foo();\n} else {\n  GenerateIf(ContextCell::kInt32);\n    ...int32_handling...\n  GenerateElse();\n    foo()\n  GenerateEndIf();\n}\n```\nI\u0027m wondering if there could be a way to reduce this repetition, either by accepting sub-optimal code that redundantly checks for Int32 on SmisAre32 builds (not our default anyway), or by making the graph builders aware that this Int32 check is always false.",
+      "range": {
+        "startLine": 2929,
+        "startChar": 24,
+        "endLine": 2929,
+        "endChar": 42
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db57bc18_0007729d",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T11:11:24Z",
+      "side": 1,
+      "message": "print something for \"const\" maybe?",
+      "range": {
+        "startLine": 1328,
+        "startChar": 9,
+        "endLine": 1328,
+        "endChar": 15
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b177eb_15fa3c31",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T11:11:24Z",
+      "side": 1,
+      "message": "bad include",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0673c5db_0ee19421",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T11:11:24Z",
+      "side": 1,
+      "message": "maybe add some debug asserts that the cell status is correct?",
+      "range": {
+        "startLine": 1269,
+        "startChar": 0,
+        "endLine": 1269,
+        "endChar": 6
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
