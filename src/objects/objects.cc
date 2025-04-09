@@ -4447,7 +4447,11 @@ void Script::TraceScriptRundownSources() {
   Tagged<String> source = Cast<String>(this->source());
   auto script_id = this->id();
   int32_t source_length = source->length();
-  const int32_t kSplitMaxLength = 1000000;
+
+  const int32_t kSourceMaxLength = 25000000;  // 25mb
+  if (source_length > kSourceMaxLength) return;
+
+  const int32_t kSplitMaxLength = 1000000;  // 1mb
   if (source_length <= kSplitMaxLength) {
     auto value = v8::tracing::TracedValue::Create();
     value->SetUnsignedInteger("isolate", isolate->debug()->IsolateId());
