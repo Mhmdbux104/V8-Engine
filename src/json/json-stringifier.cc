@@ -11,6 +11,7 @@
 #include "src/common/assert-scope.h"
 #include "src/common/message-template.h"
 #include "src/execution/protectors-inl.h"
+#include "src/heap/gc-callbacks-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/heap-number-inl.h"
@@ -1768,9 +1769,14 @@ void JsonStringifier::ChangeEncoding() {
 template <typename Char>
 class OutBuffer {
  public:
-  explicit OutBuffer(AccountingAllocator* allocator) : allocator_(allocator) {
-    cur_ = stack_buffer_;
-    segment_end_ = cur_ + kStackBufferSize;
+  using StringType = std::conditional<std::is_same_v<Char, uint16_t>, SeqTwoByteString, SeqOneByteString>::type;
+
+  explicit OutBuffer(Isolate* isolate, HeapAllocator* allocator, Tagged<StringType> initial_buffer) : isolate_(isolate), allocator_(allocator), buffer_(initial_buffer) {
+    capacity_ = initial_buffer->length();
+    DisallowGarbageCollection no_gc;
+    start_ = initial_buffer->GetChars(no_gc);
+    cur_ = start_;
+    segment_end_ = cur_ + capacity_;
   }
   template <typename SrcChar>
     requires(sizeof(Char) >= sizeof(SrcChar))
@@ -1787,15 +1793,16 @@ class OutBuffer {
     CopyChars(cur_, chars, length);
     cur_ += length;
   }
-  void EnsureCapacity(size_t size) {
+  void EnsureCapacity(size_t size, GCRootsProvider* roots_provider) {
 #ifdef DEBUG
     current_requested_capacity_ = size;
 #endif
     if (V8_LIKELY(size <= SegmentFreeChars())) return;
-    Extend(size);
-    DCHECK_GE(CurSegmentCapacity(), size);
+    Extend(size, roots_provider);
+    //DCHECK_GE(CurSegmentCapacity(), size);
   }
   size_t length() const {
+    /*
     if (ZoneUsed()) {
       DCHECK_GT(segments_->length(), 0);
       size_t length = stack_buffer_size_;
@@ -1807,9 +1814,12 @@ class OutBuffer {
     } else {
       return StackBufferLength();
     }
+    */
+    return CurSegmentLength();
   }
   template <typename Dst>
   void CopyTo(Dst* dst) {
+    /*
     if (ZoneUsed()) {
       // Copy stack segment.
       CopyChars(dst, stack_buffer_, stack_buffer_size_);
@@ -1829,9 +1839,40 @@ class OutBuffer {
       // Copy (partially filled) stack segment.
       CopyChars(dst, stack_buffer_, StackBufferLength());
     }
+    */
+    UNREACHABLE();
   }
 
+  void Skip(size_t characters) {
+    DCHECK_GE(SegmentFreeChars(), characters);
+    DCHECK_EQ(cur_, start_);
+    cur_ += characters;
+  }
+
+  Tagged<StringType> Finalize() {
+    const uint32_t old_size = buffer_->Size();
+    const uint32_t new_length = static_cast<uint32_t>(CurSegmentLength());
+    // Fill padding with zeroes.
+    const uint32_t padded_buffer_length = RoundUp(new_length, kObjectAlignment);
+    const Char* padded_buffer_end = start_ + padded_buffer_length;
+    for (Char* pad = cur_; pad < padded_buffer_end; pad++) *pad = '\0';
+    // Shrink buffer.
+    DCHECK_LT(new_length, buffer_->length());
+    buffer_->set_length(new_length);
+    const uint32_t new_size = buffer_->Size();
+    DCHECK_LE(new_size, old_size);
+    if (!Heap::IsLargeObject(buffer_)) {
+      isolate_->heap()->NotifyObjectSizeChange(buffer_, old_size, new_size, ClearRecordedSlots::kNo);
+    }
+
+    return buffer_;
+  }
+
+  void Iterate(RootVisitor* v) {
+    v->VisitRootPointer(Root::kStrongRoots, "JSON.stringify OutBuffer", FullObjectSlot(&buffer_));
+  }
  private:
+ /*
   static constexpr uint32_t kInitialSegmentSize = 2 * KB;
   static constexpr uint32_t kMaxSegmentSize = 32 * KB;
   static_assert(base::bits::IsPowerOfTwo(kInitialSegmentSize));
@@ -1843,8 +1884,10 @@ class OutBuffer {
   static constexpr uint8_t kNumVariableSegments =
       kMaxSegmentSizeHighestBit - kInitialSegmentSizeHighestBit;
   static constexpr size_t kStackBufferSize = 256;
+  */
 
-  V8_NOINLINE V8_PRESERVE_MOST void Extend(size_t min_size) {
+  V8_NOINLINE V8_PRESERVE_MOST void Extend(size_t min_size, GCRootsProvider* roots_provider) {
+    /*
     if (ZoneUsed()) {
       segments_->last().Truncate(CurSegmentLength());
     } else {
@@ -1858,16 +1901,58 @@ class OutBuffer {
                    &zone_.value());
     cur_ = segments_->last().begin();
     segment_end_ = segments_->last().end();
+    */
+    uint32_t new_capacity = std::max<uint32_t>(capacity_ * 2, capacity_ + static_cast<uint32_t>(min_size));
+    if (!allocator_->TryResizeLargeObject(buffer_, capacity_ + 12 /* Map + length + hash */, new_capacity + 12)) {
+      //std::cout << "Can't realloc\n";
+      AllowGarbageCollection allow_gc;
+      Heap* heap = isolate_->heap();
+      GCRootsProviderScope provider_scope(heap->main_thread_local_heap(), roots_provider);
+      DirectHandle<StringType> new_buffer;
+      if constexpr (sizeof(Char) == sizeof(uint8_t)) {
+        new_buffer = isolate_->factory()->NewRawOneByteString(new_capacity).ToHandleChecked();
+      } else {
+        new_buffer = isolate_->factory()->NewRawTwoByteString(new_capacity).ToHandleChecked();
+      }
+      DisallowGarbageCollection no_gc;
+      // Fixup current pointers.
+      // TODO: Store buffer as Handle instead
+      Char* new_start = buffer_->GetChars(no_gc);
+      if (start_ != new_start) {
+        size_t length = CurSegmentLength();
+        start_ = new_start;
+        segment_end_ = start_ + capacity_;
+        cur_ = start_ + length;
+      }
+      new_start = new_buffer->GetChars(no_gc);
+      size_t old_length = CurSegmentLength();
+      //std::cout << "old: " << old_length << "/" << capacity_ << " --> " << new_capacity << std::endl;
+      CopyChars(new_start, start_, old_length);
+      buffer_ = *new_buffer;
+      start_ = new_start;
+      cur_ = start_ + old_length;
+      segment_end_ = start_ + new_capacity;
+      //std::cout << "  length: " << CurSegmentLength() << std::endl;
+    } else {
+      //std::cout << "Successful realloc " << capacity_ << " --> " << new_capacity << std::endl;
+      segment_end_ = start_ + new_capacity;
+    }
+    capacity_ = new_capacity;
+    //std::cout << "  free: " << SegmentFreeChars() << std::endl;
   }
   V8_INLINE size_t SegmentFreeChars() const { return segment_end_ - cur_; }
+  /*
   V8_INLINE size_t StackBufferLength() const {
     DCHECK(!ZoneUsed());
     return cur_ - stack_buffer_;
   }
+  */
   V8_INLINE size_t CurSegmentLength() const {
-    DCHECK(ZoneUsed());
-    return cur_ - segments_->last().begin();
+    //DCHECK(ZoneUsed());
+    //return cur_ - segments_->last().begin();
+    return cur_ - start_;
   }
+  /*
   V8_INLINE size_t SegmentCapacity(size_t segment) {
     return 1u << std::min<size_t>(segment + kInitialSegmentSizeHighestBit,
                                   kMaxSegmentSizeHighestBit);
@@ -1877,21 +1962,28 @@ class OutBuffer {
     DCHECK_GT(segments_->length(), 0);
     return segments_->last().size();
   }
+  */
   V8_INLINE void ReduceCurrentCapacity(size_t size) {
 #ifdef DEBUG
     DCHECK_LE(size, current_requested_capacity_);
     current_requested_capacity_ -= size;
 #endif
   }
-  V8_INLINE bool ZoneUsed() const { return zone_.has_value(); }
+  //V8_INLINE bool ZoneUsed() const { return zone_.has_value(); }
 
-  AccountingAllocator* allocator_;
-  Char stack_buffer_[kStackBufferSize];
-  size_t stack_buffer_size_;
+  Isolate* isolate_;
+  HeapAllocator* allocator_;
+  //AccountingAllocator* allocator_;
+  //Char stack_buffer_[kStackBufferSize];
+  //size_t stack_buffer_size_;
+  Char* start_;
   Char* cur_;
   Char* segment_end_;
-  std::optional<Zone> zone_;
-  std::optional<ZoneList<base::Vector<Char>>> segments_;
+  //std::optional<Zone> zone_;
+  //std::optional<ZoneList<base::Vector<Char>>> segments_;
+  uint32_t capacity_;
+  // TODO: buffer should be a handle
+  Tagged<StringType> buffer_;
 #ifdef DEBUG
   size_t current_requested_capacity_;
 #endif
@@ -2066,6 +2158,30 @@ class ContinuationRecord {
            type == Type::kArrayResume_Holey_WithInterrupts;
   }
 
+  void Iterate(RootVisitor* v) {
+    switch (type()) {
+      case kObjectResume_WithMapCache:
+      case kObjectResume_WithoutMapCache:
+      case kObjectResume_BuildingMapCache:
+        v->VisitRootPointer(Root::kStrongRoots, "JSON.stringify stack",
+                            FullObjectSlot(&js_object_.descriptors));
+        v->VisitRootPointer(Root::kStrongRoots, "JSON.stringify stack",
+                            FullObjectSlot(&js_object_.map));
+        [[fallthrough]];
+      case kObject:
+      case kArray:
+      case kArrayResume:
+      case kArrayResume_Holey:
+      case kArrayResume_WithInterrupts:
+      case kArrayResume_Holey_WithInterrupts:
+      case kSimpleObject:
+      case kObjectKey:
+        v->VisitRootPointer(Root::kStrongRoots, "JSON.stringify stack",
+                            FullObjectSlot(&object_));
+        break;
+    }
+  }
+
  private:
   constexpr ContinuationRecord(Type type, Tagged<ObjectT> obj, uint32_t index,
                                uint32_t length)
@@ -2131,14 +2247,17 @@ class ContinuationRecord {
 };
 
 template <typename Char>
-class FastJsonStringifier {
+class FastJsonStringifier final : public GCRootsProvider {
  public:
-  explicit FastJsonStringifier(Isolate* isolate);
+  explicit FastJsonStringifier(Isolate* isolate, Tagged<typename OutBuffer<Char>::StringType> initial_buffer);
 
   size_t ResultLength() const { return buffer_.length(); }
   template <typename DstChar>
   void CopyResultTo(DstChar* out_buffer) {
     buffer_.CopyTo(out_buffer);
+  }
+  Tagged<typename OutBuffer<Char>::StringType> GetResult() {
+    return buffer_.Finalize();
   }
   V8_INLINE FastJsonStringifierResult
   SerializeObject(Tagged<JSAny> object, const DisallowGarbageCollection& no_gc);
@@ -2148,6 +2267,14 @@ class FastJsonStringifier {
   V8_NOINLINE FastJsonStringifierResult
   ResumeFrom(FastJsonStringifier<OldChar>& old_stringifier,
              const DisallowGarbageCollection& no_gc);
+
+  void Iterate(RootVisitor* v) final {
+    for (ContinuationRecord& rec : stack_) {
+      rec.Iterate(v);
+    }
+    buffer_.Iterate(v);
+    map_cache_.clear();
+  }
 
  private:
   static constexpr bool is_one_byte = sizeof(Char) == sizeof(uint8_t);
@@ -2197,7 +2324,7 @@ class FastJsonStringifier {
   V8_NOINLINE FastJsonStringifierResult HandleInterruptAndCheckCycle();
   V8_NOINLINE bool CheckCycle();
 
-  V8_INLINE void EnsureCapacity(size_t size) { buffer_.EnsureCapacity(size); }
+  V8_INLINE void EnsureCapacity(size_t size) { buffer_.EnsureCapacity(size, this); }
   template <typename SrcChar>
   V8_INLINE void AppendCharacterUnchecked(SrcChar c) {
     buffer_.AppendCharacter(c);
@@ -2332,10 +2459,10 @@ V8_INLINE bool CanFastSerializeJSObjectFastPath(
 }  // namespace
 
 template <typename Char>
-FastJsonStringifier<Char>::FastJsonStringifier(Isolate* isolate)
+FastJsonStringifier<Char>::FastJsonStringifier(Isolate* isolate, Tagged<typename OutBuffer<Char>::StringType> initial_buffer)
     : isolate_(isolate),
       zone_(isolate->allocator(), kJsonStringifierZoneName),
-      buffer_(isolate->allocator()),
+      buffer_(isolate, isolate->main_thread_local_heap()->allocator(), initial_buffer),
       map_cache_(&zone_) {}
 
 template <typename Char>
@@ -3060,6 +3187,10 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeFrom(
   DCHECK(stack_.empty());
   DCHECK(!old_stringifier.stack_.empty());
 
+  // Leave enough space for the 1-byte result in the current buffer.
+  //std::cout << "old stringifier result length: " << old_stringifier.ResultLength() << std::endl;
+  buffer_.Skip(old_stringifier.ResultLength());
+
   initial_jsobject_proto_ = old_stringifier.initial_jsobject_proto_;
   initial_jsarray_proto_ = old_stringifier.initial_jsarray_proto_;
   map_cache_ = old_stringifier.map_cache_;
@@ -3473,60 +3604,54 @@ bool CanUseFastStringifier(DirectHandle<JSAny> replacer,
 
 MaybeDirectHandle<Object> FastJsonStringify(Isolate* isolate,
                                             Handle<JSAny> object) {
-  DisallowGarbageCollection no_gc;
+  DirectHandle<SeqOneByteString> buffer;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, buffer, isolate->factory()->NewRawOneByteString(256));
 
-  FastJsonStringifier<uint8_t> one_byte_stringifier(isolate);
-  std::optional<FastJsonStringifier<base::uc16>> two_byte_stringifier;
-  FastJsonStringifierResult result =
-      one_byte_stringifier.SerializeObject(*object, no_gc);
-  bool result_is_one_byte = true;
+  FastJsonStringifierResult result;
+  {
+    ConservativePinningScope conservative_pinning;
+    DisallowGarbageCollection no_gc;
+    FastJsonStringifier<uint8_t> one_byte_stringifier(isolate, *buffer);
+    DirectHandle<SeqOneByteString> one_byte_result;
+    uint32_t one_byte_length;
+    std::optional<FastJsonStringifier<base::uc16>> two_byte_stringifier;
+    bool result_is_one_byte = true;
+    result = one_byte_stringifier.SerializeObject(*object, no_gc);
 
-  if (result == CHANGE_ENCODING) {
-    two_byte_stringifier.emplace(isolate);
-    result = two_byte_stringifier->ResumeFrom(one_byte_stringifier, no_gc);
-    DCHECK_NE(result, CHANGE_ENCODING);
-    result_is_one_byte = false;
+    if (result == CHANGE_ENCODING) {
+      // TODO: Handle length > String::kMaxLength somwehere.
+      one_byte_length = static_cast<uint32_t>(one_byte_stringifier.ResultLength());
+      if (one_byte_length != 0) {
+        one_byte_result = direct_handle(one_byte_stringifier.GetResult(), isolate);
+      }
+      DirectHandle<SeqTwoByteString> two_byte_buffer;
+      {
+        // TODO: We need to Update one_byte_stringifier's ContinuationStack here if a gc happens
+        AllowGarbageCollection allow_gc;
+        GCRootsProviderScope provider_scope(isolate->heap()->main_thread_local_heap(), &one_byte_stringifier);
+        ASSIGN_RETURN_ON_EXCEPTION(isolate, two_byte_buffer, isolate->factory()->NewRawTwoByteString(std::max<uint32_t>(one_byte_length*2, 256)));
+      }
+      two_byte_stringifier.emplace(isolate, *two_byte_buffer);
+      result = two_byte_stringifier->ResumeFrom(one_byte_stringifier, no_gc);
+      DCHECK_NE(result, CHANGE_ENCODING);
+      result_is_one_byte = false;
+    }
+
+    if (V8_LIKELY(result == SUCCESS)) {
+      if (result_is_one_byte) {
+        return direct_handle(one_byte_stringifier.GetResult(), isolate);
+      } else {
+        DCHECK(two_byte_stringifier.has_value());
+        Tagged<SeqTwoByteString> two_byte_result = two_byte_stringifier->GetResult();
+        if (one_byte_length != 0) {
+          CopyChars(two_byte_result->GetChars(no_gc), one_byte_result->GetChars(no_gc), one_byte_result->length());
+        }
+        return direct_handle(two_byte_result, isolate);
+      }
+    }
   }
 
-  if (V8_LIKELY(result == SUCCESS)) {
-    if (result_is_one_byte) {
-      const size_t length = one_byte_stringifier.ResultLength();
-      DirectHandle<SeqOneByteString> ret;
-      {
-        AllowGarbageCollection allow_gc;
-        if (length > String::kMaxLength) {
-          THROW_NEW_ERROR(isolate, NewInvalidStringLengthError());
-        }
-        ASSIGN_RETURN_ON_EXCEPTION(
-            isolate, ret,
-            isolate->factory()->NewRawOneByteString(static_cast<int>(length)));
-      }
-      one_byte_stringifier.CopyResultTo(ret->GetChars(no_gc));
-      return ret;
-    } else {
-      DCHECK(two_byte_stringifier.has_value());
-      const size_t one_byte_length = one_byte_stringifier.ResultLength();
-      const size_t two_byte_length = two_byte_stringifier->ResultLength();
-      const size_t total_length = one_byte_length + two_byte_length;
-      DirectHandle<SeqTwoByteString> ret;
-      {
-        AllowGarbageCollection allow_gc;
-        if (total_length > String::kMaxLength) {
-          THROW_NEW_ERROR(isolate, NewInvalidStringLengthError());
-        }
-        ASSIGN_RETURN_ON_EXCEPTION(isolate, ret,
-                                   isolate->factory()->NewRawTwoByteString(
-                                       static_cast<int>(total_length)));
-      }
-      base::uc16* chars = ret->GetChars(no_gc);
-      if (one_byte_length > 0) {
-        one_byte_stringifier.CopyResultTo(chars);
-      }
-      DCHECK_GT(two_byte_length, 0);
-      two_byte_stringifier->CopyResultTo(chars + one_byte_length);
-      return ret;
-    }
-  } else if (result == UNDEFINED) {
+  if (result == UNDEFINED) {
     return isolate->factory()->undefined_value();
   } else if (result == SLOW_PATH) {
     // TODO(pthier): Resume instead of restarting.

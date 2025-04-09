@@ -20,6 +20,7 @@
 #include "src/init/v8.h"
 #include "src/sandbox/sandbox.h"
 #include "src/utils/memcopy.h"
+#include "v8-internal.h"
 
 #if V8_LIBC_BIONIC
 #include <malloc.h>

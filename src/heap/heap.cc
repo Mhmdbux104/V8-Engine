@@ -142,6 +142,8 @@
 namespace v8 {
 namespace internal {
 
+void* ConservativePinningScope::stack_address_ = nullptr;
+
 void Heap::SetConstructStubCreateDeoptPCOffset(int pc_offset) {
   DCHECK_EQ(Smi::zero(), construct_stub_create_deopt_pc_offset());
   set_construct_stub_create_deopt_pc_offset(Smi::FromInt(pc_offset));
