@@ -56,6 +56,30 @@
       },
       "revId": "1b82241c74599e9fc8069c00c7e072d41734f933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d820b1_753d0be2",
+        "filename": "tools/callstats.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-04-09T15:25:02Z",
+      "side": 1,
+      "message": "This just the synchronous part, aka `optimize-maglev-background` and `optimize-maglev` are disjoint (the naming is historic baggage... I\u0027ve kept it in sync with the old ones, even though I\u0027d prefer to add \"-synchronous` or so)",
+      "parentUuid": "6f63e96c_82089145",
+      "range": {
+        "startLine": 1941,
+        "startChar": 22,
+        "endLine": 1941,
+        "endChar": 44
+      },
+      "revId": "1b82241c74599e9fc8069c00c7e072d41734f933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
