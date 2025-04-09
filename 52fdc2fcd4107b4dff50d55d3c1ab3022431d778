@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a50a16_f5358159",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-09T21:43:46Z",
+      "side": 1,
+      "message": "To be able to reuse `ArrayBufferFromHex` and its simd versions, I passed the pointer to backing store here. We were writing directly to the backing store and had a check to make sure that we would not write out of bound. I brought the check to line 876 of this file.",
+      "range": {
+        "startLine": 886,
+        "startChar": 26,
+        "endLine": 886,
+        "endChar": 73
+      },
+      "revId": "52fdc2fcd4107b4dff50d55d3c1ab3022431d778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a9eaf7_e8349ee5",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-09T21:43:46Z",
+      "side": 1,
+      "message": "So we would never write out of bound in `ArrayBufferFromHex`.",
+      "range": {
+        "startLine": 960,
+        "startChar": 2,
+        "endLine": 960,
+        "endChar": 56
+      },
+      "revId": "52fdc2fcd4107b4dff50d55d3c1ab3022431d778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
