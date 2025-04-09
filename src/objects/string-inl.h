@@ -130,6 +130,10 @@ uint32_t String::length(AcquireLoadTag) const {
   return base::AsAtomic32::Acquire_Load(&length_);
 }
 
+Untrusted<uint32_t> String::UntrustedLength() const {
+  return Untrusted<uint32_t>{length_};
+}
+
 void String::set_length(uint32_t value) { length_ = value; }
 
 void String::set_length(uint32_t value, ReleaseStoreTag) {
