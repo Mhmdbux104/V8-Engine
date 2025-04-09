@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "817f17d0_5040f944",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-09T07:56:25Z",
+      "side": 1,
+      "message": "Nice, Thanks!\n\nSuggestions:\n1) Could you add tracing? Since there are multiple reasons why resize can fail, this might be useful.\n2) Maybe add a flag that disables resizing? I think adding this flag to the gc-stress variants might be useful.",
+      "revId": "c14b3bd7407e785a3c1c714d9f2b69c064497ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ddf4d6_bdfab4c3",
+        "filename": "test/unittests/heap/heap-allocator-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-09T07:56:25Z",
+      "side": 1,
+      "message": "```suggestion\n  for (size_t i \u003d kInitialElements; i \u003c kResizedElements; i++) {\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 10
+      },
+      "revId": "c14b3bd7407e785a3c1c714d9f2b69c064497ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
