@@ -26,6 +26,7 @@
 #include "src/utils/utils.h"
 #include "src/wasm/baseline/liftoff-assembler-inl.h"
 #include "src/wasm/baseline/liftoff-register.h"
+#include "src/wasm/basic-block-calculator.h"
 #include "src/wasm/compilation-environment-inl.h"
 #include "src/wasm/function-body-decoder-impl.h"
 #include "src/wasm/function-compiler.h"
@@ -615,6 +616,9 @@ class LiftoffCompiler {
         safepoint_table_builder_(zone_),
         next_breakpoint_ptr_(options.breakpoints.begin()),
         next_breakpoint_end_(options.breakpoints.end()),
+        coverage_code_ranges_(options.coverage_code_ranges),
+        coverage_current_code_range_(0),
+        coverage_counts_(options.coverage_counts),
         dead_breakpoint_(options.dead_breakpoint),
         handlers_(zone),
         max_steps_(options.max_steps),
@@ -1373,6 +1377,22 @@ class LiftoffCompiler {
     // Add a single check, so that the fast path can be inlined while
     // {EmitDebuggingInfo} stays outlined.
     if (V8_UNLIKELY(for_debugging_)) EmitDebuggingInfo(decoder, opcode);
+
+    if (V8_UNLIKELY(v8_flags.wasm_code_coverage)) {
+      if (coverage_current_code_range_ < coverage_code_ranges_.size()) {
+        // printf("\t%d vs %d\n",
+        //        coverage_code_ranges_[coverage_current_code_range_].start,
+        //        decoder->position());
+        if (coverage_code_ranges_[coverage_current_code_range_].start <=
+            decoder->position()) {
+          // Emit code coverage instrumentation.
+          // LiftoffRegister counters = __ GetUnusedRegister(kGpReg, {});
+          __ emit_inc_block_counter(reinterpret_cast<Address>(coverage_counts_),
+                                    coverage_current_code_range_);
+          coverage_current_code_range_++;
+        }
+      }
+    }
   }
 
   void EmitBreakpoint(FullDecoder* decoder) {
@@ -8520,6 +8540,11 @@ class LiftoffCompiler {
     // Nothing to do here.
   }
 
+  // base::OwnedVector<WasmCodeRange> GetCoverageCodeRanges() const {
+  //   return base::OwnedCopyOf(basic_block_ranges_.data(),
+  //                            basic_block_ranges_.size());
+  // }
+
  private:
   void CallDirect(FullDecoder* decoder, const CallFunctionImmediate& imm,
                   const Value args[], Value returns[],
@@ -9456,6 +9481,11 @@ class LiftoffCompiler {
   const int* next_breakpoint_ptr_ = nullptr;
   const int* next_breakpoint_end_ = nullptr;
 
+  // Code coverage;
+  std::vector<WasmCodeRange> coverage_code_ranges_;
+  uint32_t coverage_current_code_range_;
+  uint32_t* coverage_counts_;
+
   // Introduce a dead breakpoint to ensure that the calculation of the return
   // address in OSR is correct.
   int dead_breakpoint_ = 0;
@@ -9504,6 +9534,9 @@ class LiftoffCompiler {
           ? compiler::NullCheckStrategy::kTrapHandler
           : compiler::NullCheckStrategy::kExplicit;
 
+  // For code coverage, keeps track of the current "basic block".
+  std::vector<WasmCodeRange> basic_block_ranges_;
+
   DISALLOW_IMPLICIT_CONSTRUCTORS(LiftoffCompiler);
 };
 
@@ -9551,6 +9584,27 @@ WasmCompilationResult ExecuteLiftoffCompilation(
   DCHECK_IMPLIES(compiler_options.max_steps,
                  compiler_options.for_debugging == kForDebugging);
   WasmDetectedFeatures unused_detected_features;
+
+  std::vector<WasmCodeRange> basic_block_ranges;
+  if (V8_UNLIKELY(v8_flags.wasm_code_coverage)) {
+    WasmFullDecoder<Decoder::NoValidationTag, BasicBlockCalculator>
+        basic_block_calculator(&zone, env->module, env->enabled_features,
+                               compiler_options.detected_features
+                                   ? compiler_options.detected_features
+                                   : &unused_detected_features,
+                               func_body);
+    basic_block_calculator.Decode();
+    // basic_block_calculator.interface().DumpCodeRanges();
+    basic_block_ranges = basic_block_calculator.interface().GetCodeRanges();
+    uint32_t* coverage_counts = env->native_module->InstallCoverageData(
+        ExecutionTier::kLiftoff, compiler_options.func_index,
+        base::OwnedCopyOf(basic_block_ranges.data(),
+                          basic_block_ranges.size()));
+    const_cast<LiftoffOptions&>(compiler_options)
+        .set_coverage_code_ranges(basic_block_ranges);
+    const_cast<LiftoffOptions&>(compiler_options)
+        .set_coverage_counts(coverage_counts);
+  }
 
   WasmFullDecoder<Decoder::NoValidationTag, LiftoffCompiler> decoder(
       &zone, env->module, env->enabled_features,

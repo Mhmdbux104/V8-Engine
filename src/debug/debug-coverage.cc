@@ -13,6 +13,8 @@
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
 #include "src/objects/objects.h"
+#include "src/wasm/names-provider.h"
+#include "src/wasm/wasm-code-coverage.h"
 
 namespace v8 {
 namespace internal {
@@ -612,8 +614,109 @@ std::unique_ptr<Coverage> Coverage::CollectPrecise(Isolate* isolate) {
   return result;
 }
 
+std::unique_ptr<Coverage> Coverage::CollectPreciseWasmData(Isolate* isolate) {
+  // DCHECK(!isolate->is_best_effort_code_coverage());
+  std::unique_ptr<Coverage> result =
+      CollectWasmData(isolate, isolate->code_coverage_mode());
+  return result;
+}
+
 std::unique_ptr<Coverage> Coverage::CollectBestEffort(Isolate* isolate) {
   return Collect(isolate, v8::debug::CoverageMode::kBestEffort);
+}
+
+std::unique_ptr<Coverage> Coverage::CollectWasmData(
+    Isolate* isolate, v8::debug::CoverageMode collectionMode) {
+  // Unsupported if jitless mode is enabled at build-time since related
+  // optimizations deactivate invocation count updates.
+  CHECK(!V8_JITLESS_BOOL);
+
+  // Iterate shared function infos of every script and build a mapping
+  // between source ranges and invocation counts.
+  std::unique_ptr<Coverage> result(new Coverage());
+
+  std::vector<Handle<Script>> wasm_scripts;
+  Script::Iterator scriptIt(isolate);
+  for (Tagged<Script> script = scriptIt.Next(); !script.is_null();
+       script = scriptIt.Next()) {
+    if (script->type() == Script::Type::kWasm) {
+      wasm_scripts.push_back(handle(script, isolate));
+    }
+  }
+
+  for (Handle<Script> script : wasm_scripts) {
+    // Create and add new script data.
+    result->emplace_back(script);
+    std::vector<CoverageFunction>* functions = &result->back().functions;
+    const wasm::NativeModule* native_module = script->wasm_native_module();
+    const wasm::WasmModule* wasm_module = native_module->module();
+    {
+      const wasm::WasmModuleCoverageData& coverage_data =
+          native_module->liftoff_coverage_data();
+      for (int function_index = 0;
+           function_index < static_cast<int>(coverage_data.GetFunctionCount());
+           function_index++) {
+        AllowSafepoints asp;     // TODO!
+        AllowHeapAllocation gc;  // TODO!
+
+        wasm::NamesProvider names_provider(wasm_module,
+                                           native_module->wire_bytes());
+        std::string name_str = names_provider.GetFunctionName(function_index);
+        Handle<String> name = isolate->factory()
+                                  ->NewStringFromUtf8(base::Vector<const char>(
+                                      name_str.c_str(), name_str.length()))
+                                  .ToHandleChecked();
+
+        CoverageFunction liftoff_function(0, 0, 0, name);
+        const wasm::WasmFunctionCoverageData* function_coverage =
+            coverage_data.GetFunctionCoverageData(function_index);
+        if (function_coverage) {
+          for (size_t slot = 0; slot < function_coverage->SlotCount(); slot++) {
+            liftoff_function.blocks.emplace_back(
+                function_coverage->StartPosition(slot),
+                function_coverage->EndPosition(slot),
+                function_coverage->HitCount(slot));
+          }
+        }
+        functions->emplace_back(liftoff_function);
+      }
+    }
+    {
+      const wasm::WasmModuleCoverageData& coverage_data =
+          native_module->turbofan_coverage_data();
+      for (int function_index = 0;
+           function_index < static_cast<int>(coverage_data.GetFunctionCount());
+           function_index++) {
+        AllowSafepoints asp;     // TODO!
+        AllowHeapAllocation gc;  // TODO!
+
+        wasm::NamesProvider names_provider(wasm_module,
+                                           native_module->wire_bytes());
+        std::string name_str = names_provider.GetFunctionName(function_index);
+        Handle<String> name = isolate->factory()
+                                  ->NewStringFromUtf8(base::Vector<const char>(
+                                      name_str.c_str(), name_str.length()))
+                                  .ToHandleChecked();
+
+        CoverageFunction turbofan_function(0, 0, 0, name);
+        const wasm::WasmFunctionCoverageData* function_coverage =
+            coverage_data.GetFunctionCoverageData(function_index);
+        if (function_coverage) {
+          for (size_t slot = 0; slot < function_coverage->SlotCount(); slot++) {
+            turbofan_function.blocks.emplace_back(
+                function_coverage->StartPosition(slot),
+                function_coverage->EndPosition(slot),
+                function_coverage->HitCount(slot));
+          }
+        }
+        functions->emplace_back(turbofan_function);
+      }
+    }
+
+    // Remove entries for scripts that have no coverage.
+    if (functions->empty()) result->pop_back();
+  }
+  return result;
 }
 
 std::unique_ptr<Coverage> Coverage::Collect(
@@ -634,7 +737,9 @@ std::unique_ptr<Coverage> Coverage::Collect(
   Script::Iterator scriptIt(isolate);
   for (Tagged<Script> script = scriptIt.Next(); !script.is_null();
        script = scriptIt.Next()) {
-    if (script->IsUserJavaScript()) scripts.push_back(handle(script, isolate));
+    if (script->IsUserJavaScript()) {
+      scripts.push_back(handle(script, isolate));
+    }
   }
 
   for (Handle<Script> script : scripts) {
