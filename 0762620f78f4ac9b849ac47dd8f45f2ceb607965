@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc14e78_d19e9a01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-09T12:26:28Z",
+      "side": 1,
+      "message": "looks good",
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7577a62_57610f08",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-09T12:26:28Z",
+      "side": 1,
+      "message": "`AllocateRegionAt` does the first check but not second one. The other callers seem to rely on `DCHECK(..contains(..))`. WDYT about moving the check to `AllocateRegionAt` to make all the cases safe?",
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbfa273_0eda6df4",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-09T12:26:28Z",
+      "side": 1,
+      "message": "IIRC, the new pages part might not be committed yet. See `VirtualMemory::Release`.",
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0005adfd_a0cafc16",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-09T12:26:28Z",
+      "side": 1,
+      "message": "It might make sense to not commit the unused part of the large page yet: `[address + new_size, address + aligned_new_size)`.",
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
