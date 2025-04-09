@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fa88b2_bef238dd",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T13:05:01Z",
+      "side": 1,
+      "message": "Nice idea, I added a TODO.",
+      "parentUuid": "eb137705_794d4d85",
+      "range": {
+        "startLine": 779,
+        "startChar": 5,
+        "endLine": 779,
+        "endChar": 25
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55da7bc0_cae943da",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-09T11:11:24Z",
       "side": 1,
       "message": "what if we made `DependOnContextCell` read the state, depend on it, and return it to the caller? To avoid accidentally getting into a situation where we read the state but forget to depend on it. There\u0027s plenty of precedent here with e.g. `DependOnFieldConstness`",
+      "range": {
+        "startLine": 293,
+        "startChar": 38,
+        "endLine": 293,
+        "endChar": 43
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e767f9d_a02caa85",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T13:05:01Z",
+      "side": 1,
+      "message": "I added a TODO for a followup. The logic can get a bit tricky, since we currently check if the constant is non internalized string and do not emit the optimization.",
+      "parentUuid": "55da7bc0_cae943da",
       "range": {
         "startLine": 293,
         "startChar": 38,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "626cd923_af49f65b",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T13:05:01Z",
+      "side": 1,
+      "message": "Yes, the state variable ensures synchronization here. If code is optimized assuming state \u003d\u003d kConst, but tagged_value is modified before installation, a dependency violation prevents using the optimized code. The installation process re-checks the state on the main thread (where all state updates happen). If it\u0027s no longer kConst (due to the tagged_value change), the dependency fails, and the stale code is dropped.",
+      "parentUuid": "36aa27af_c02caf00",
+      "range": {
+        "startLine": 421,
+        "startChar": 31,
+        "endLine": 421,
+        "endChar": 43
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f012ce61_dfa4131a",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-04-09T11:11:24Z",
       "side": 1,
       "message": "would it make sense to add this as a helper to `JSGraphAssembler`?",
+      "range": {
+        "startLine": 1608,
+        "startChar": 7,
+        "endLine": 1608,
+        "endChar": 27
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9101a2e4_e9a47b71",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T13:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f012ce61_dfa4131a",
       "range": {
         "startLine": 1608,
         "startChar": 7,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ae7e86_4f9a3a3a",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T13:05:01Z",
+      "side": 1,
+      "message": "There are only 2 paths to transition to kInt32, both called TransitionContextCellToUntagged (in context.tq and contexts.cc).\n\nBoth protected by SmiValuesAre31Bits.\n\nI guess heap corruption could change the state, but it will only give wherever is the interpretation of double as int.\n\nIn any case, we\u0027re reverting this to always include kInt32.",
+      "parentUuid": "99528be7_dd76b556",
+      "range": {
+        "startLine": 1641,
+        "startChar": 38,
+        "endLine": 1641,
+        "endChar": 56
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42d80f22_ee84a37f",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-04-09T11:11:24Z",
       "side": 1,
       "message": "it\u0027s a repeated pattern in this CL to have \n```\nauto foo \u003d [\u0026](){...}\nif constexpr (SmiValuesAre32Bits()) {\n  foo();\n} else {\n  GenerateIf(ContextCell::kInt32);\n    ...int32_handling...\n  GenerateElse();\n    foo()\n  GenerateEndIf();\n}\n```\nI\u0027m wondering if there could be a way to reduce this repetition, either by accepting sub-optimal code that redundantly checks for Int32 on SmisAre32 builds (not our default anyway), or by making the graph builders aware that this Int32 check is always false.",
+      "range": {
+        "startLine": 2929,
+        "startChar": 24,
+        "endLine": 2929,
+        "endChar": 42
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f276e4_59e8797e",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2929,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T13:05:01Z",
+      "side": 1,
+      "message": "As discussed offline, we\u0027re reverting this to always include kInt32.",
+      "parentUuid": "42d80f22_ee84a37f",
       "range": {
         "startLine": 2929,
         "startChar": 24,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30548797_f28466f9",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T13:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db57bc18_0007729d",
+      "range": {
+        "startLine": 1328,
+        "startChar": 9,
+        "endLine": 1328,
+        "endChar": 15
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6b177eb_15fa3c31",
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaea94b1_c8a9aa7b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T13:05:01Z",
+      "side": 1,
+      "message": "I hate clangd! :/",
+      "parentUuid": "c6b177eb_15fa3c31",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0673c5db_0ee19421",
@@ -215,6 +407,30 @@
       "writtenOn": "2025-04-09T11:11:24Z",
       "side": 1,
       "message": "maybe add some debug asserts that the cell status is correct?",
+      "range": {
+        "startLine": 1269,
+        "startChar": 0,
+        "endLine": 1269,
+        "endChar": 6
+      },
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0027ea_76c066e7",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T13:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0673c5db_0ee19421",
       "range": {
         "startLine": 1269,
         "startChar": 0,
