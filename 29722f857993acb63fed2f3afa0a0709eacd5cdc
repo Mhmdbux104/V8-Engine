@@ -46,6 +46,30 @@
       },
       "revId": "29722f857993acb63fed2f3afa0a0709eacd5cdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4433f0b7_849ec711",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T14:30:02Z",
+      "side": 1,
+      "message": "I now see that Jakob had the same comment, independently. I think that\u0027s a bad sign for the design, we need to think a bit harder.",
+      "parentUuid": "836aea37_e8965ac0",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 832,
+        "endChar": 76
+      },
+      "revId": "29722f857993acb63fed2f3afa0a0709eacd5cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
