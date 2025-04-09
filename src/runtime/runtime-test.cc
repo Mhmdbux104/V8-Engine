@@ -1486,6 +1486,15 @@ RUNTIME_FUNCTION(Runtime_SystemBreak) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_IsForceSlowPath) {
+#ifdef V8_ENABLE_FORCE_SLOW_PATH
+  if (isolate->force_slow_path()) {
+    return ReadOnlyRoots(isolate).true_value();
+  }
+#endif
+  return ReadOnlyRoots(isolate).false_value();
+}
+
 RUNTIME_FUNCTION(Runtime_SetForceSlowPath) {
   SealHandleScope shs(isolate);
   if (args.length() != 1) {

@@ -82,7 +82,7 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedSmiElements(result));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result));
 
   %OptimizeFunctionOnNextCall(foo);
 
@@ -92,7 +92,7 @@ function resetTransitionFunctions() {
 
   // TODO(399393885): Make the optimized version use the same elements kind as
   // the unoptimized version.
-  // assertTrue(HasPackedSmiElements(result2));
+  // assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result2));
   assertTrue(HasHoleySmiElements(result2));
 
   assertOptimized(foo);
@@ -106,7 +106,7 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedSmiElements(result));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result));
 
   %OptimizeFunctionOnNextCall(foo);
 
@@ -116,7 +116,7 @@ function resetTransitionFunctions() {
 
   // TODO(399393885): Make the optimized version use the same elements kind as
   // the unoptimized version.
-  // assertTrue(HasPackedSmiElements(result2));
+  // assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result2));
   assertTrue(HasHoleySmiElements(result2));
 
   assertOptimized(foo);
@@ -149,7 +149,7 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3.3];
   const result = foo(array);
-  assertTrue(HasPackedDoubleElements(result));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result));
 
   %OptimizeFunctionOnNextCall(foo);
 
@@ -159,7 +159,7 @@ function resetTransitionFunctions() {
 
   // TODO(399393885): Make the optimized version use the same elements kind as
   // the unoptimized version.
-  // assertTrue(HasPackedDoubleElements(result2));
+  // assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result2));
   assertTrue(HasHoleyDoubleElements(result2));
 
   assertOptimized(foo);
@@ -173,7 +173,7 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedDoubleElements(result));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result));
 
   %OptimizeFunctionOnNextCall(foo);
 
@@ -183,7 +183,7 @@ function resetTransitionFunctions() {
 
   // TODO(399393885): Make the optimized version use the same elements kind as
   // the unoptimized version.
-  // assertTrue(HasPackedDoubleElements(result2));
+  // assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result2));
   assertTrue(HasHoleyDoubleElements(result2));
 
   assertOptimized(foo);
@@ -235,7 +235,7 @@ function resetTransitionFunctions() {
 
   const array = [{a: 1}, {a: 2}, {a: 3}];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 
   %OptimizeFunctionOnNextCall(foo);
 
@@ -244,7 +244,7 @@ function resetTransitionFunctions() {
   assertEquals(result, result2);
   // TODO(399393885): Make the optimized version use the same elements kind as
   // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
+  // assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result2));
   assertTrue(HasHoleyObjectElements(result2));
 
   assertOptimized(foo);
@@ -258,7 +258,7 @@ function resetTransitionFunctions() {
 
   const array = [1, 2, 3];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 
   %OptimizeFunctionOnNextCall(foo);
 
@@ -268,7 +268,7 @@ function resetTransitionFunctions() {
 
   // TODO(399393885): Make the optimized version use the same elements kind as
   // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
+  // assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result2));
   assertTrue(HasHoleyObjectElements(result2));
 
   assertOptimized(foo);
@@ -321,7 +321,7 @@ function resetTransitionFunctions() {
   const array = [{a: 1}, {a: 2}, {a: 3}];
   const array2 = [{a: 1}, {a: 2}, {a: 3}];
   const result = foo(array);
-  assertTrue(HasPackedSmiElements(result));
+  assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result));
 
   %OptimizeFunctionOnNextCall(foo);
 
@@ -330,7 +330,7 @@ function resetTransitionFunctions() {
 
   // TODO(399393885): Make the optimized version use the same elements kind as
   // the unoptimized version.
-  // assertTrue(HasPackedSmiElements(result2));
+  // assertTrue(HasPackedSmiElementsUnlessForceSlowPath(result2));
   assertTrue(HasHoleySmiElements(result2));
 
   assertOptimized(foo);
@@ -366,7 +366,7 @@ function resetTransitionFunctions() {
   const array = [0, 0, 0];
   const array2 = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedDoubleElements(result));
+  assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result));
 
   %OptimizeFunctionOnNextCall(foo);
   resetTransitionFunctions();
@@ -376,7 +376,7 @@ function resetTransitionFunctions() {
 
   // TODO(399393885): Make the optimized version use the same elements kind as
   // the unoptimized version.
-  // assertTrue(HasPackedDoubleElements(result2));
+  // assertTrue(HasPackedDoubleElementsUnlessForceSlowPath(result2));
   assertTrue(HasHoleyDoubleElements(result2));
 
   assertOptimized(foo);
@@ -415,7 +415,7 @@ function resetTransitionFunctions() {
   const array = [0, 0, 0];
   const array2 = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 
   %OptimizeFunctionOnNextCall(foo);
   resetTransitionFunctions();
@@ -425,7 +425,7 @@ function resetTransitionFunctions() {
 
   // TODO(399393885): Make the optimized version use the same elements kind as
   // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
+  // assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result2));
   assertTrue(HasHoleyObjectElements(result2));
 
   assertOptimized(foo);
@@ -464,7 +464,7 @@ function resetTransitionFunctions() {
   const array = [0, 0, 0];
   const array2 = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 
   %OptimizeFunctionOnNextCall(foo);
   resetTransitionFunctions();
@@ -474,7 +474,7 @@ function resetTransitionFunctions() {
 
   // TODO(399393885): Make the optimized version use the same elements kind as
   // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
+  // assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result2));
   assertTrue(HasHoleyObjectElements(result2));
 
   assertOptimized(foo);
@@ -513,7 +513,7 @@ function resetTransitionFunctions() {
   const array = [0, 0, 0];
   const array2 = [0, 0, 0];
   const result = foo(array);
-  assertTrue(HasPackedObjectElements(result));
+  assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result));
 
   %OptimizeFunctionOnNextCall(foo);
   resetTransitionFunctions();
@@ -523,7 +523,7 @@ function resetTransitionFunctions() {
 
   // TODO(399393885): Make the optimized version use the same elements kind as
   // the unoptimized version.
-  // assertTrue(HasPackedObjectElements(result2));
+  // assertTrue(HasPackedObjectElementsUnlessForceSlowPath(result2));
   assertTrue(HasHoleyObjectElements(result2));
 
   // The callback will deopt.
