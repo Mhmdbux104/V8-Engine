@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f3ec09_f50eb04a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T08:52:51Z",
+      "side": 1,
+      "message": "Leszek, PTAL at dirs Igor and I are not owners.",
+      "revId": "215c2831fc49bcac74aa04259df1b30fbadbde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
