@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f9b304_4e433a20",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-09T13:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44feb61_40431f6b",
+      "range": {
+        "startLine": 510,
+        "startChar": 32,
+        "endLine": 510,
+        "endChar": 37
+      },
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daf9e7ca_f19688ba",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-04-09T12:42:17Z",
       "side": 1,
       "message": "The API docs only mentions \"resize\". We only support growing here.\n\nHow avoud leaving the API docs in place and just returning false for `new_size \u003c\u003d old_size`?\n\nI think a `CHECK()` is also okay given that this is internal.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 11
+      },
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0453eda6_907e8379",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-09T13:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf9e7ca_f19688ba",
       "range": {
         "startLine": 124,
         "startChar": 2,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba586966_d2a36e29",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-09T13:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7577a62_57610f08",
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16832922_cb2b2fdc",
@@ -111,6 +177,30 @@
       "writtenOn": "2025-04-09T12:42:17Z",
       "side": 1,
       "message": "I guess the caller will always have old size around?",
+      "range": {
+        "startLine": 183,
+        "startChar": 48,
+        "endLine": 183,
+        "endChar": 63
+      },
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f77510c_812c7cb1",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-09T13:55:16Z",
+      "side": 1,
+      "message": "Yes, I think so. We currently don\u0027t use the old size apart from a DCHECK but it may become more useful if we extend this to LABs as well.",
+      "parentUuid": "16832922_cb2b2fdc",
       "range": {
         "startLine": 183,
         "startChar": 48,
