@@ -22,6 +22,30 @@
       },
       "revId": "e5f76fd7b3cb30350fe0c88c744f52016c6a8489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2e4dad_a4015739",
+        "filename": "test/mjsunit/turbolev/regress-409351652.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-09T14:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c39a96b_7b58fc4e",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "e5f76fd7b3cb30350fe0c88c744f52016c6a8489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
