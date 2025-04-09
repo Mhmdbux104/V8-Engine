@@ -94,6 +94,30 @@
       },
       "revId": "29722f857993acb63fed2f3afa0a0709eacd5cdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4b0b00_2356b534",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-09T16:52:45Z",
+      "side": 1,
+      "message": "Relaying other parts of our offline conversation here:\n\n- it would probably help to rename `TrustNow` to something more descriptive, perhaps `ExtractUnchecked` or similar.\n\n- it would probably help alleviate Leszek\u0027s concerns if we didn\u0027t perform arithmetic and comparisons on the untrusted values, so that we\u0027d get closer to a mental model of \"`Untrusted` is the thing you immediately get from the heap, and before doing _anything_ with it you need to unpack it -- ideally by using one of the provided convenient combined check+unpack helpers, but with the `ExtractUnchecked` escape hatch in cases where those aren\u0027t a good fit\".",
+      "parentUuid": "9de91812_fdc7b833",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 832,
+        "endChar": 76
+      },
+      "revId": "29722f857993acb63fed2f3afa0a0709eacd5cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
