@@ -62,6 +62,30 @@
       },
       "revId": "6d3b4e78773541de9de0137a20ad01abbf005974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d797113_df9b9984",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-09T08:31:36Z",
+      "side": 1,
+      "message": "I think we only really care about whether the resize fails. If it fails there is not enough virtual memory afterwards. The only other alternative is that committing of pages failed (so OOM) - which we would see. So while we could add more debugging there, I am not sure this adds more useful information. Wdyt?",
+      "parentUuid": "185ddb18_3caa85fa",
+      "range": {
+        "startLine": 203,
+        "startChar": 11,
+        "endLine": 203,
+        "endChar": 19
+      },
+      "revId": "6d3b4e78773541de9de0137a20ad01abbf005974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

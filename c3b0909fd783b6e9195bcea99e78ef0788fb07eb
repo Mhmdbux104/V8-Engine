@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15322fd5_f79a8e3b",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-09T08:31:36Z",
+      "side": 1,
+      "message": "Note that non-pointer compressed build cannot resize large objects for now.",
+      "revId": "c3b0909fd783b6e9195bcea99e78ef0788fb07eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
