@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "91d1bf47_6056a388",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T18:58:22Z",
+      "side": 1,
+      "message": "Read your comments on the thread about the 0-offset. Man, that\u0027s unfortunate.",
+      "revId": "6ddc97faecae204f27b44843c40ea7d2fb3d332b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f5c15b4a_c5b2f276",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -14,6 +31,40 @@
       "writtenOn": "2025-04-09T09:00:29Z",
       "side": 1,
       "message": "syg, wdyt?\n\nThis is a bit unfortunate, but I think we need to match how detached buffers behave across the API.",
+      "revId": "6ddc97faecae204f27b44843c40ea7d2fb3d332b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "459ba8e3_52a9df01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T18:58:22Z",
+      "side": 1,
+      "message": "lgtm, thanks for the fix.",
+      "revId": "6ddc97faecae204f27b44843c40ea7d2fb3d332b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447a5018_eed7e04b",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T18:58:22Z",
+      "side": 1,
+      "message": "```suggestion\n      backing_buffer-\u003eGetBackingStore()-\u003ebyte_length();\n```\n\nThe default memory order (relaxed) should be fine, since we explicitly don\u0027t care about GSABs.",
       "revId": "6ddc97faecae204f27b44843c40ea7d2fb3d332b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
