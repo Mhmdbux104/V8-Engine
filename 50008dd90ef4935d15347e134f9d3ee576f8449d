@@ -34,6 +34,24 @@
       "parentUuid": "ce50e358_e1d8abd8",
       "revId": "50008dd90ef4935d15347e134f9d3ee576f8449d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa7e2f3_acc3dae4",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-09T17:21:33Z",
+      "side": 1,
+      "message": "Wrong link. I meant here\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-arraybuffer.cc;l\u003d76;drc\u003d10d39cde3307a7249d2dd106684cf5467692f8de?q\u003dbuiltins-array\u0026ss\u003dchromium%2Fchromium%2Fsrc\n(I think better message here is `InvalidArrayBufferlength` instead of `InvalidArrayBufferMaxlength` and I still think reusing the existing messages is preferred.)",
+      "parentUuid": "e5460fa0_e8e35a6c",
+      "revId": "50008dd90ef4935d15347e134f9d3ee576f8449d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
