@@ -63,6 +63,30 @@
       },
       "revId": "6e231e7b4d8191f43cddab0379dff78e0dc54c5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1a6579_834e0cd9",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-04-09T06:59:37Z",
+      "side": 1,
+      "message": "Ah, I read your CL message after my comment. What about adding kIsNotStringMask logic to all string predicates instead?",
+      "parentUuid": "bb0d51e8_079e2989",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 8
+      },
+      "revId": "6e231e7b4d8191f43cddab0379dff78e0dc54c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
