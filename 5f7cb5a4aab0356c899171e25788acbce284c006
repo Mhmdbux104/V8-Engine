@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6411c66_46993418",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4459,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-04-09T20:56:46Z",
+      "side": 1,
+      "message": "With this change, the rehydrated session experience on clicking into one of these large scripts will be simply displaying nothing in source panel due to the lack of sourceText field. Could we also have sourceText field filled up with message so from rehydrated session point of view when the user clicks into the script it will be obvious that the script is not captured due to size?\n\nWe can also special case this trace name \"TooLargeScriptCatchup\" in rehydrated session to run different behavior. Wdyt?",
+      "range": {
+        "startLine": 4459,
+        "startChar": 4,
+        "endLine": 4459,
+        "endChar": 16
+      },
+      "revId": "5f7cb5a4aab0356c899171e25788acbce284c006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
