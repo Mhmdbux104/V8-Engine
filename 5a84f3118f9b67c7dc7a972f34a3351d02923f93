@@ -111,6 +111,30 @@
       },
       "revId": "5a84f3118f9b67c7dc7a972f34a3351d02923f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53bb3ee9_a1be8d79",
+        "filename": "src/codegen/source-position-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-09T08:50:42Z",
+      "side": 1,
+      "message": "In that case please add an Encode/DecodeUint because otherwise you\u0027re wasting a bit on the zig-zag encoding -- or we can go back to the sign-bit encoding and clean this up separately.",
+      "parentUuid": "7682e975_f14bdc20",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 11
+      },
+      "revId": "5a84f3118f9b67c7dc7a972f34a3351d02923f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
