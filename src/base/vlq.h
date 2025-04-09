@@ -95,6 +95,23 @@ inline uint32_t VLQDecodeUnsigned(GetNextFunction&& get_next)
   return bits;
 }
 
+template <typename Function>
+inline void VLQEncode64(Function&& process_byte, int64_t value) {
+  int32_t low_bits = static_cast<int32_t>(value & 0xFFFFFFFF);
+  int32_t high_bits = static_cast<int32_t>(value >> 32);
+
+  base::VLQEncode(std::forward<Function>(process_byte), low_bits);
+  base::VLQEncode(std::forward<Function>(process_byte), high_bits);
+}
+
+template <typename GetNextFunction>
+inline int64_t VLQDecode64(GetNextFunction&& get_next, int* index) {
+  int32_t low_bits = base::VLQDecode(get_next, index);
+  int32_t high_bits = base::VLQDecode(get_next, index);
+  return static_cast<int64_t>(static_cast<uint32_t>(low_bits)) |
+         (static_cast<int64_t>(high_bits) << 32);
+}
+
 // Decodes a variable-length encoded unsigned value stored in contiguous memory
 // starting at data_start + index, updating index to where the next encoded
 // value starts.
