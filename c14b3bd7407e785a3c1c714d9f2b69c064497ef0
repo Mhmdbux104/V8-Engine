@@ -39,6 +39,30 @@
       },
       "revId": "c14b3bd7407e785a3c1c714d9f2b69c064497ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e41958_ac857218",
+        "filename": "test/unittests/heap/heap-allocator-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-09T08:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6ddf4d6_bdfab4c3",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 10
+      },
+      "revId": "c14b3bd7407e785a3c1c714d9f2b69c064497ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
