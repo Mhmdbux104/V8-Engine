@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ac5df1_9b434dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-04-09T15:34:18Z",
+      "side": 1,
+      "message": "Hello, I fixed the merge conflicts, but I don\u0027t have permission to start a CQ dry run. Do you have any comments?",
+      "revId": "2acbaf39a834e7a2f663e76fcb1cab8e34c89f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
