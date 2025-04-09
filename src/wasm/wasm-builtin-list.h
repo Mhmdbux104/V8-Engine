@@ -100,6 +100,7 @@ namespace v8::internal::wasm {
   V(WasmArrayInitSegment)                                                      \
   V(WasmAllocateStructWithRtt)                                                 \
   V(WasmAllocateDescriptorStruct)                                              \
+  V(WasmAllocateStructWithRttInSharedHeap)                                     \
   V(WasmOnStackReplace)                                                        \
   V(WasmReject)                                                                \
   V(WasmStringNewWtf8)                                                         \
