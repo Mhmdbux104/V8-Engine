@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f848e885_030c4fb8",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-09T17:08:55Z",
+      "side": 1,
+      "message": "I think this check is done here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-arraybuffer.cc;l\u003d130?q\u003dbuiltins-array\u0026ss\u003dchromium%2Fchromium%2Fsrc\nI guess a better solution is to reorder the code there:\n```\nauto [backing_store, range_error] \u003d TryAllocateBackingStore(\n      isolate, shared, resizable, length, max_length, initialized);\nconst bool backing_store_creation_failed \u003d !backing_store;\nif (backing_store_creation_failed) {\n    CHECK(range_error.has_value());\n    THROW_NEW_ERROR_RETURN_FAILURE(isolate, NewRangeError(range_error.value()));\n  }\n  \n  DirectHandle\u003cJSObject\u003e result;\n  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(\n      isolate, result,\n      JSObject::New(target, new_target, {}, NewJSObjectType::kAPIWrapper));\n  auto array_buffer \u003d Cast\u003cJSArrayBuffer\u003e(result);\n  array_buffer-\u003eSetup(shared, resizable, std::move(backing_store), isolate);\n\n```",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "8e2fa68a7207857a5e7dbb82bbcfddb9505ca6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

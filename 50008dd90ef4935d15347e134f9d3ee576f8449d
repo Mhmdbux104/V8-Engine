@@ -16,6 +16,24 @@
       "message": "I considered to reuse this, but it feels lack of detail why error throw. So I added new template below. But this is not strong opinion, feel free to suggest reuse or further change.",
       "revId": "50008dd90ef4935d15347e134f9d3ee576f8449d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5460fa0_e8e35a6c",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-09T17:08:55Z",
+      "side": 1,
+      "message": "Considering what is done here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-arraybuffer.cc;l\u003d130?q\u003dbuiltins-array\u0026ss\u003dchromium%2Fchromium%2Fsrc \nI would suggest reusing this message.",
+      "parentUuid": "ce50e358_e1d8abd8",
+      "revId": "50008dd90ef4935d15347e134f9d3ee576f8449d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
