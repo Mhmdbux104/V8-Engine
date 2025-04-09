@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c15b4a_c5b2f276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-09T09:00:29Z",
+      "side": 1,
+      "message": "syg, wdyt?\n\nThis is a bit unfortunate, but I think we need to match how detached buffers behave across the API.",
+      "revId": "6ddc97faecae204f27b44843c40ea7d2fb3d332b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
