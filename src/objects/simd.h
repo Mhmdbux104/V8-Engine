@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "include/v8-internal.h"
+#include "src/objects/js-array-buffer.h"
 #include "src/objects/string.h"
 
 namespace v8 {
@@ -23,8 +24,7 @@ uintptr_t ArrayIndexOfIncludesDouble(Address array_start, uintptr_t array_len,
 Tagged<Object> Uint8ArrayToHex(const char* bytes, size_t length,
                                DirectHandle<SeqOneByteString> string_output);
 template <typename T>
-bool ArrayBufferFromHex(base::Vector<T>& input_vector,
-                        DirectHandle<JSArrayBuffer> buffer,
+bool ArrayBufferFromHex(base::Vector<T>& input_vector, uint8_t* buffer,
                         size_t output_length);
 
 }  // namespace internal
