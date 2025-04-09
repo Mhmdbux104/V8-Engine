@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "032eb793_a30a5788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-09T14:43:54Z",
+      "side": 1,
+      "message": "Done Igor\u0027s nit! 😊",
+      "revId": "c6ac7e66a99d17565fa26e4f0bcdd15f311aba68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
