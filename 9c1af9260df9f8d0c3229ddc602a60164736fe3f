@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45557c3e_a006208c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-09T13:21:55Z",
+      "side": 1,
+      "message": "leszeks, ptal @ compiler\n\nThey\u0027re basically reverting back to the simpler-but-also-stupider implementation of having separate Maglev nodes for constant typed array loads / stores",
+      "revId": "9c1af9260df9f8d0c3229ddc602a60164736fe3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
