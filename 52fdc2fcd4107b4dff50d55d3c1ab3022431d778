@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d04c16d_ec9050bb",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T22:58:13Z",
+      "side": 1,
+      "message": "Ack, but I don\u0027t think you need the `CHECK` anymore since `buffer` is clearly returned by allocating something of `output_length`. When it was in the helper function, it was there to prevent misuse by other possible future callers of `ArrayBufferFromHex`.",
+      "parentUuid": "41a50a16_f5358159",
+      "range": {
+        "startLine": 886,
+        "startChar": 26,
+        "endLine": 886,
+        "endChar": 73
+      },
+      "revId": "52fdc2fcd4107b4dff50d55d3c1ab3022431d778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9a9eaf7_e8349ee5",
         "filename": "src/builtins/builtins-typed-array.cc",
         "patchSetId": 4

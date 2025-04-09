@@ -16,6 +16,91 @@
       "message": "This CL is ready for review, PTAL. Thanks!",
       "revId": "325b20635bc77e72d496cd186cb394cca79ce695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad7acb4_3b5470ce",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T22:58:13Z",
+      "side": 1,
+      "message": "`output_length` isn\u0027t an outparam in `ArrayBufferFomHex`, so this `DCHECK` doesn\u0027t do anything.",
+      "revId": "325b20635bc77e72d496cd186cb394cca79ce695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef97843d_7ca5131e",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T22:58:13Z",
+      "side": 1,
+      "message": "I may be missing something. Why is the `min` needed here? Is `output_length * 2` sometimes incorrect?",
+      "revId": "325b20635bc77e72d496cd186cb394cca79ce695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ba0f81_2ca0fba1",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T22:58:13Z",
+      "side": 1,
+      "message": "Ditto here, can this be a const reference?",
+      "revId": "325b20635bc77e72d496cd186cb394cca79ce695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28fe339_44cf038b",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T22:58:13Z",
+      "side": 1,
+      "message": "Ditto here, can this be a const reference?",
+      "revId": "325b20635bc77e72d496cd186cb394cca79ce695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00406662_0e5aa8fa",
+        "filename": "src/objects/simd.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-09T22:58:13Z",
+      "side": 1,
+      "message": "Existing, but can this `Vector` be a `const base::Vector\u003cT\u003e\u0026`?",
+      "revId": "325b20635bc77e72d496cd186cb394cca79ce695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
