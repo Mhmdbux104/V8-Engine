@@ -87,6 +87,30 @@
       },
       "revId": "6e231e7b4d8191f43cddab0379dff78e0dc54c5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309f2cdb_a30da452",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-09T09:58:08Z",
+      "side": 1,
+      "message": "Thanks. I think using `kIsNotStringMask` is a good idea and I\u0027ll give that a shot. I didn\u0027t notice it earlier. I\u0027m moving this CL back to WIP in the meantime.",
+      "parentUuid": "5a1a6579_834e0cd9",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 8
+      },
+      "revId": "6e231e7b4d8191f43cddab0379dff78e0dc54c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
