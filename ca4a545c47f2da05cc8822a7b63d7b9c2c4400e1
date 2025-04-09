@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b802fc_9ccf001a",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-09T00:43:42Z",
+      "side": 1,
+      "message": "Ah thanks for the explanation! Done",
+      "parentUuid": "44c6d9dd_1319549b",
+      "range": {
+        "startLine": 2387,
+        "startChar": 0,
+        "endLine": 2390,
+        "endChar": 38
+      },
+      "revId": "ca4a545c47f2da05cc8822a7b63d7b9c2c4400e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9f4c0e4_7fff051a",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-04-07T15:15:30Z",
       "side": 1,
       "message": "Please move this line inside the `if` too. Otherwise it might be overwritten with an empty handle. And please move the declaration of `converted_value` inside `if` too.",
+      "revId": "ca4a545c47f2da05cc8822a7b63d7b9c2c4400e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0eca01_fb4d60c6",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-09T00:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f4c0e4_7fff051a",
       "revId": "ca4a545c47f2da05cc8822a7b63d7b9c2c4400e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
