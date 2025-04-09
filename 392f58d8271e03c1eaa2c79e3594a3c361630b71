@@ -16,6 +16,46 @@
       "message": "I\u0027m moving this back to WIP for now and will revisit in a couple of weeks depending on the status of CSS in general.",
       "revId": "392f58d8271e03c1eaa2c79e3594a3c361630b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19311984_65ec019a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T07:09:41Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "392f58d8271e03c1eaa2c79e3594a3c361630b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95592d52_da321c58",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-09T07:09:41Z",
+      "side": 1,
+      "message": "IsSelfForwarded implices that the map word is a forwarding address? Lets remove the separate DCHECK here and below if this is already covered.",
+      "range": {
+        "startLine": 1457,
+        "startChar": 21,
+        "endLine": 1457,
+        "endChar": 36
+      },
+      "revId": "392f58d8271e03c1eaa2c79e3594a3c361630b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
