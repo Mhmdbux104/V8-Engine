@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c39013_53b4b934",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-09T23:25:26Z",
+      "side": 1,
+      "message": "I see, okay. I removed the `CHECK`.",
+      "parentUuid": "7d04c16d_ec9050bb",
+      "range": {
+        "startLine": 886,
+        "startChar": 26,
+        "endLine": 886,
+        "endChar": 73
+      },
+      "revId": "52fdc2fcd4107b4dff50d55d3c1ab3022431d778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9a9eaf7_e8349ee5",
@@ -61,6 +85,30 @@
       "writtenOn": "2025-04-09T21:43:46Z",
       "side": 1,
       "message": "So we would never write out of bound in `ArrayBufferFromHex`.",
+      "range": {
+        "startLine": 960,
+        "startChar": 2,
+        "endLine": 960,
+        "endChar": 56
+      },
+      "revId": "52fdc2fcd4107b4dff50d55d3c1ab3022431d778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f116c4_707ac59a",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-09T23:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9a9eaf7_e8349ee5",
       "range": {
         "startLine": 960,
         "startChar": 2,
