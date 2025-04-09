@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6eacfccd1187856b371d663d9c22f7a74ccb7925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea657a4e_c0c8563f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2025-04-09T14:30:08Z",
+      "side": 1,
+      "message": "Hm with this change it can never return undefined, right? \nIt definitely changes how things behave that we wrap. We can do this, if this is what we want. Alternatively we might want to have to versions of the try-catch wrapper? one that returns a dummy and one that does not?",
+      "revId": "6eacfccd1187856b371d663d9c22f7a74ccb7925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
