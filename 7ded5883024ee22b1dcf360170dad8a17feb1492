@@ -20,6 +20,213 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f05ba100_4a819c24",
+        "filename": "test/filecheck/deopt-too-much-feedback.js",
+        "patchSetId": 32
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-10T07:57:41Z",
+      "side": 1,
+      "message": "nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c807c80f_1fbf894e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/filecheck/deopt-too-much-feedback.js",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright 2025 the V8 project authors. All rights reserved.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c3fabb8_8d0b1777",
+        "filename": "test/filecheck/filecheck.status",
+        "patchSetId": 32
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-10T07:57:41Z",
+      "side": 1,
+      "message": "nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e1ea0d3b_72b0b9b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/filecheck/filecheck.status",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "# Copyright 2025 the V8 project authors. All rights reserved.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ac4a8e_8a968ab0",
+        "filename": "test/filecheck/filecheck.status",
+        "patchSetId": 32
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-10T07:57:41Z",
+      "side": 1,
+      "message": "I\u0027ve also triggered the predictable bot, which is also a one-off here and runs tings multiple times. Could be enforced by adding this to the CL footer, though I don\u0027t know how flaky it is at the moment:\nCq-Include-Trybots: luci.v8.try:v8_linux64_predictable_rel\n\nIn case predictable doesn\u0027t work, I believe you could also override skip_predictable from the testcase impl.\n\nAlso maybe include one numfuzz trybot, I started it already, could be included with:\nCq-Include-Trybots: luci.v8.try:v8_numfuzz_dbg",
+      "range": {
+        "startLine": 8,
+        "startChar": 17,
+        "endLine": 8,
+        "endChar": 31
+      },
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b608925_348b762f",
+        "filename": "test/filecheck/testcfg.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-10T07:57:41Z",
+      "side": 1,
+      "message": "nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ff941e94_30f3bd33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/filecheck/testcfg.py",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "# Copyright 2025 the V8 project authors. All rights reserved.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1403bad_59c4ce0c",
+        "filename": "test/filecheck/testcfg.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-10T07:57:41Z",
+      "side": 1,
+      "message": "Since this is using d8, maybe inherit from D8TestCase? Though I\u0027m noe sure if you need a different behavior for the `--test` flag?",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "482a2680_bd14561d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/filecheck/testcfg.py",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "from testrunner.local.testcase import D8TestCase\n"
+            },
+            {
+              "path": "test/filecheck/testcfg.py",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "class FileCheckTestCase(D8TestCase):\n"
+            },
+            {
+              "path": "test/filecheck/testcfg.py",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9145e378_e60db441",
         "filename": "tools/testrunner/base_runner.py",
         "patchSetId": 32
@@ -31,6 +238,24 @@
       "writtenOn": "2025-04-09T15:09:42Z",
       "side": 1,
       "message": "Other than adding `filecheck` to each of these, those are whitespace-changes by `git cl format` that were also enforced by the presubmit, once I touched this line.",
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6291bf53_3034d344",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-10T07:57:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9145e378_e60db441",
       "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +273,30 @@
       "writtenOn": "2025-04-09T15:09:42Z",
       "side": 1,
       "message": "This wasn\u0027t needed for the CI bots but I needed it on my Windows cloudtop as `vpython3` otherwise wouldn\u0027t be found (as it needed the shell environment to find it via the path?)",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4ea891c_5831ddf0",
+        "filename": "tools/testrunner/outproc/filecheck.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-10T07:57:41Z",
+      "side": 1,
+      "message": "You could also try using `sys.executable` here instead of \"vpython3\".\n\nIt\u0027ll use the same python interpreter that was used to start the surrounding script. Which is vpython on the bots. For developers this might mean that we need to enforce vpython slightly earlier. E.g. also here https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/dev/gm.py;l\u003d479?q\u003dgm.py testing is started with sys.executable, and the gm.py script shebang line only defines python3. But that could be changed....",
+      "parentUuid": "598a303d_d23808b8",
       "range": {
         "startLine": 28,
         "startChar": 8,
