@@ -152,6 +152,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f44a027b_d1102598",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-10T09:41:15Z",
+      "side": 1,
+      "message": "There is a DCHECK in the RUNTIME_FUNCTION itself now:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6415952\n\nSo this one is redundant (and I need to remove it in some other places).\n\nFrom a quick look, the builtins that this is called from are not listed in wasm-builtin-list.h. You might need to add them there or we would not switch to the central stack:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-builtin-list.h;drc\u003d5eebf6f33d68f530253031f6938b2884fa3e3527;l\u003d149",
+      "parentUuid": "34c99b63_9ab907c2",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 38
+      },
+      "revId": "64dba33193e4d0046b75494bf37ae2f8dbfffa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7d79863_6355629f",
         "filename": "src/wasm/module-decoder-impl.h",
         "patchSetId": 15
