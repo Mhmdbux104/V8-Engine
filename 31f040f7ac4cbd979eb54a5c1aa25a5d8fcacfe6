@@ -16,6 +16,23 @@
       "message": "PTAL! It doesn\u0027t look to me like the reason for clobbering the registers is still relevant, but if you\u0027d prefer to keep it, an alternative is to add the clobbered registers to the inline assembly clobber list to avoid breaking the ABI.",
       "revId": "31f040f7ac4cbd979eb54a5c1aa25a5d8fcacfe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe604d6_487e87f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-10T10:36:26Z",
+      "side": 1,
+      "message": "what\u0027s the correct ABI, that double registers are callee-saved?",
+      "revId": "31f040f7ac4cbd979eb54a5c1aa25a5d8fcacfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
