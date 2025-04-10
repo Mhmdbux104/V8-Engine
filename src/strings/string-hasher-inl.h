@@ -87,15 +87,7 @@ uint32_t RunningStringHasher::Finalize() {
   return detail::ConvertRawHashToUsableHash(running_hash_);
 }
 
-uint32_t StringHasher::GetTrivialHash(uint32_t length) {
-  DCHECK_GT(length, String::kMaxHashCalcLength);
-  // The hash of a large string is simply computed from the length.
-  // Ensure that the max length is small enough to be encoded without losing
-  // information.
-  static_assert(String::kMaxLength <= String::HashBits::kMax);
-  uint32_t hash = length;
-  return String::CreateHashFieldValue(hash, String::HashFieldType::kHash);
-}
+uint32_t StringHasher::GetTrivialHash(uint32_t length) { UNREACHABLE(); }
 
 uint32_t StringHasher::MakeArrayIndexHash(uint32_t value, uint32_t length) {
   // For array indexes mix the length into the hash as an array index could
@@ -276,11 +268,6 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw,
       }
       // If the we failed to compute an index hash, this falls through into the
       // non-index hash case.
-    } else if (length > String::kMaxHashCalcLength) {
-      // We should never go down this path if we might have an index value.
-      static_assert(String::kMaxHashCalcLength > String::kMaxIntegerIndexSize);
-      static_assert(String::kMaxHashCalcLength > String::kMaxArrayIndexSize);
-      return GetTrivialHash(length);
     }
   }
 
