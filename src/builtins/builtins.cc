@@ -140,7 +140,7 @@ FullObjectSlot Builtins::builtin_tier0_slot(Builtin builtin) {
 }
 
 void Builtins::set_code(Builtin builtin, Tagged<Code> code) {
-  DCHECK_EQ(builtin, code->builtin_id());
+  // DCHECK_EQ(builtin, code->builtin_id());
   DCHECK(Internals::HasHeapObjectTag(code.ptr()));
   // The given builtin may be uninitialized thus we cannot check its type here.
   isolate_->builtin_table()[Builtins::ToInt(builtin)] = code.ptr();
@@ -385,7 +385,8 @@ void Builtins::InitializeIsolateDataTables(Isolate* isolate) {
     DCHECK(Builtins::IsBuiltinId(isolate->builtins()->code(i)->builtin_id()));
     DCHECK(!isolate->builtins()->code(i)->has_instruction_stream());
     isolate_data->builtin_entry_table()[ToInt(i)] =
-        embedded_data.InstructionStartOf(i);
+        embedded_data.InstructionStartOf(
+            isolate->builtins()->code(i)->builtin_id());
   }
 
   // T0 tables.

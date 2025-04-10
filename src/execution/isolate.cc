@@ -468,6 +468,12 @@ size_t Isolate::HashIsolateForEmbeddedBlob() {
   // Hash data sections of builtin code objects.
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
+#if V8_ENABLE_ISX_BUILTIN
+    if (Builtins::HasVariants(builtin)) {
+      // We ignore the placeholder builtin when enable ISX.
+      continue;
+    }
+#endif
     Tagged<Code> code = builtins()->code(builtin);
 
     DCHECK(Internals::HasHeapObjectTag(code.ptr()));
