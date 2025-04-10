@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d7998b_509335c9",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-10T10:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a9fddaa_000f33f1",
+      "range": {
+        "startLine": 515,
+        "startChar": 8,
+        "endLine": 515,
+        "endChar": 45
+      },
+      "revId": "64dba33193e4d0046b75494bf37ae2f8dbfffa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "451e75bd_9d4204b2",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-09T10:12:07Z",
       "side": 1,
       "message": "What\u0027s this?",
+      "range": {
+        "startLine": 368,
+        "startChar": 7,
+        "endLine": 368,
+        "endChar": 23
+      },
+      "revId": "64dba33193e4d0046b75494bf37ae2f8dbfffa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f70c44_22cd2e5b",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-10T10:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451e75bd_9d4204b2",
       "range": {
         "startLine": 368,
         "startChar": 7,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f689da03_8c3d452d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1997,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-10T10:58:58Z",
+      "side": 1,
+      "message": "Following up on offline discussion:\nEven if an attacker manages to point the map to the wrong heap, this would only lead to more in-sandbox corruption as the allocated object is also in-sandbox.\nSo this should be fine.",
+      "parentUuid": "59cd1a65_e314a8c4",
+      "range": {
+        "startLine": 1997,
+        "startChar": 39,
+        "endLine": 1997,
+        "endChar": 67
+      },
+      "revId": "64dba33193e4d0046b75494bf37ae2f8dbfffa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ad48b71_63a9d496",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9850fdac_c673313d",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-10T10:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad48b71_63a9d496",
+      "range": {
+        "startLine": 746,
+        "startChar": 70,
+        "endLine": 746,
+        "endChar": 78
+      },
+      "revId": "64dba33193e4d0046b75494bf37ae2f8dbfffa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f7a23a2_a6ec01c5",
@@ -123,6 +219,24 @@
       "writtenOn": "2025-04-09T10:12:07Z",
       "side": 1,
       "message": "Let\u0027s just be conservative for now and add wasm shared objects as well (but outside of the `harmony_struct` flag).",
+      "revId": "64dba33193e4d0046b75494bf37ae2f8dbfffa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f6c4e4_3204ede1",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-10T10:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f7a23a2_a6ec01c5",
       "revId": "64dba33193e4d0046b75494bf37ae2f8dbfffa0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -198,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5fff0d_f6cc8908",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-10T10:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0cac30a_080578aa",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 38
+      },
+      "revId": "64dba33193e4d0046b75494bf37ae2f8dbfffa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7d79863_6355629f",
@@ -211,6 +349,54 @@
       "writtenOn": "2025-04-09T10:12:07Z",
       "side": 1,
       "message": "Should we add a `TODO` comment to all these \"error for now\" cases?",
+      "range": {
+        "startLine": 588,
+        "startChar": 10,
+        "endLine": 588,
+        "endChar": 15
+      },
+      "revId": "64dba33193e4d0046b75494bf37ae2f8dbfffa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a56433_e4248c7d",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-10T10:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7d79863_6355629f",
+      "range": {
+        "startLine": 588,
+        "startChar": 10,
+        "endLine": 588,
+        "endChar": 15
+      },
+      "revId": "64dba33193e4d0046b75494bf37ae2f8dbfffa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af671aaf_57c30f91",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-10T10:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7d79863_6355629f",
       "range": {
         "startLine": 588,
         "startChar": 10,
