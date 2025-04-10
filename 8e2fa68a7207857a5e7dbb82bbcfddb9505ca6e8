@@ -70,6 +70,30 @@
       },
       "revId": "8e2fa68a7207857a5e7dbb82bbcfddb9505ca6e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef83c8a1_223af8fe",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-10T18:28:19Z",
+      "side": 1,
+      "message": "Looking at the comment here \nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-arraybuffer.cc;l\u003d107;drc\u003d0577aa4f99f2f1b2a85ac99d7b129cf87aa104bc;bpv\u003d1;bpt\u003d1\nmy first suggestion about reordering was incorrect. Sorry for misleading you.\nAlso, I didn\u0027t follow the suggestion in your latest comment.",
+      "parentUuid": "b1bade89_b5c0822e",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "8e2fa68a7207857a5e7dbb82bbcfddb9505ca6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
