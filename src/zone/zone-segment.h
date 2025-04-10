@@ -6,6 +6,7 @@
 #define V8_ZONE_ZONE_SEGMENT_H_
 
 #include "src/init/v8.h"
+#include "src/utils/allocation.h"
 
 // Segments represent chunks of memory: They have starting address
 // (encoded in the this pointer) and a size in bytes. Segments are
@@ -13,6 +14,8 @@
 // available as segment_head_. Segments are allocated using malloc()
 // and de-allocated using free().
 namespace v8 {
+
+class PageAllocator;
 namespace internal {
 
 // Forward declarations.
