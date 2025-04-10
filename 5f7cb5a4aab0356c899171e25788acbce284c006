@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d73751a_4adc097c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-04-10T06:57:06Z",
+      "side": 1,
+      "message": "can you add a quick description why you chose this limit?",
+      "range": {
+        "startLine": 7,
+        "startChar": 62,
+        "endLine": 7,
+        "endChar": 69
+      },
+      "revId": "5f7cb5a4aab0356c899171e25788acbce284c006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6411c66_46993418",
         "filename": "src/objects/objects.cc",
         "patchSetId": 3
