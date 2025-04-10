@@ -510,10 +510,6 @@ V8_OBJECT class String : public Name {
   // See include/v8.h for the definition.
   static const uint32_t kMaxLength = v8::String::kMaxLength;
 
-  // Max length for computing hash. For strings longer than this limit the
-  // string length is used as the hash value.
-  static const uint32_t kMaxHashCalcLength = 16383;
-
   // Limit for truncation in short printing.
   static const uint32_t kMaxShortPrintLength = 1024;
 
