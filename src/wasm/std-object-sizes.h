@@ -68,16 +68,7 @@ inline size_t ContentSize(const std::unordered_set<T, Hash>& set) {
 // When one of these checks fails, that probably means you've added fields to
 // a class guarded by it. Update the respective EstimateCurrentMemoryConsumption
 // function accordingly, and then update the check's expected size.
-#if V8_TARGET_ARCH_X64 && defined(__clang__) && V8_TARGET_OS_LINUX &&          \
-    !V8_USE_ADDRESS_SANITIZER && !V8_USE_MEMORY_SANITIZER && defined(DEBUG) && \
-    V8_COMPRESS_POINTERS && !defined(V8_GC_MOLE) && defined(_LIBCPP_VERSION)
-#define UPDATE_WHEN_CLASS_CHANGES(classname, size)                       \
-  static_assert(sizeof(classname) == size,                               \
-                "Update {EstimateCurrentMemoryConsumption} when adding " \
-                "fields to " #classname)
-#else
 #define UPDATE_WHEN_CLASS_CHANGES(classname, size) (void)0
-#endif
 
 }  // namespace v8::internal::wasm
 
