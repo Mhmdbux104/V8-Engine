@@ -278,8 +278,8 @@ uint32_t RegisteredSymbolTableShape::HashForObject(ReadOnlyRoots roots,
   return Cast<String>(object)->EnsureHash();
 }
 
-bool NameToIndexShape::IsMatch(DirectHandle<Name> key, Tagged<Object> other) {
-  return *key == other;
+bool NameToIndexShape::IsMatch(Tagged<Name> key, Tagged<Object> other) {
+  return key == other;
 }
 
 uint32_t NameToIndexShape::HashForObject(ReadOnlyRoots roots,
@@ -287,7 +287,7 @@ uint32_t NameToIndexShape::HashForObject(ReadOnlyRoots roots,
   return Cast<Name>(other)->hash();
 }
 
-uint32_t NameToIndexShape::Hash(ReadOnlyRoots roots, DirectHandle<Name> key) {
+uint32_t NameToIndexShape::Hash(ReadOnlyRoots roots, Tagged<Name> key) {
   return key->hash();
 }
 
