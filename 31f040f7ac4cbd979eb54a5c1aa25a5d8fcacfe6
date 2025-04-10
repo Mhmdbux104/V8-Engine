@@ -33,6 +33,24 @@
       "message": "what\u0027s the correct ABI, that double registers are callee-saved?",
       "revId": "31f040f7ac4cbd979eb54a5c1aa25a5d8fcacfe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890e61ec_f8508325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2025-04-10T11:43:35Z",
+      "side": 1,
+      "message": "For aarch64, some are caller-saved and some are callee-saved (https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst#simd-and-floating-point-registers).\nThe compiler here doesn\u0027t know that some of the callee-saved registers are modified by the function at all, so it won\u0027t emit code to save/restore them as it should.\n\nWe could have similar issues for caller-saved registers too, if the function itself was using some of these registers, but this isn\u0027t the case here (the compiler would still technically be allowed to use them, though, even though it doesn\u0027t make sense, so in general it doesn\u0027t seem worth clobbering any registers in inline asm without listing them in the clobber list, particularly in a helper function that could be used from anywhere).\n\nDo you think clobbering double registers still has value here? The original commit that introduced it suggests it has something to do with a bug in stub failure support, which hasn\u0027t existed in the codebase for a long time.",
+      "parentUuid": "0fe604d6_487e87f4",
+      "revId": "31f040f7ac4cbd979eb54a5c1aa25a5d8fcacfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
