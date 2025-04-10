@@ -1619,24 +1619,28 @@ CheckType GetCheckType(NodeType type) {
 ValueNode* MaglevGraphBuilder::GetInternalizedString(
     interpreter::Register reg) {
   ValueNode* node = current_interpreter_frame_.get(reg);
-  NodeType old_type;
-  if (CheckType(node, NodeType::kInternalizedString, &old_type)) return node;
   NodeInfo* known_info = GetOrCreateInfoFor(node);
+  ValueNode* maybe_unwrapping_node = nullptr;
+
+  if (CheckType(node, NodeType::kInternalizedString)) return node;
   if (known_info->alternative().checked_value()) {
     node = known_info->alternative().checked_value();
-    if (CheckType(node, NodeType::kInternalizedString, &old_type)) return node;
+    if (CheckType(node, NodeType::kInternalizedString)) return node;
   }
 
-  if (!NodeTypeIs(old_type, NodeType::kString)) {
-    known_info->CombineType(NodeType::kString);
+  // Make sure that we don't set the type of `node` too early, otherwise we
+  // might have a node with an empty type as an input to
+  // CheckedInternalizedString.
+  if (EnsureType(node, NodeType::kInternalizedString, [&](NodeType old_type) {
+        // This node may unwrap ThinStrings.
+        maybe_unwrapping_node = AddNewNode<CheckedInternalizedString>(
+            {node}, GetCheckType(old_type));
+        known_info->alternative().set_checked_value(maybe_unwrapping_node);
+        current_interpreter_frame_.set(reg, maybe_unwrapping_node);
+      })) {
+    // Already checked above.
+    UNREACHABLE();
   }
-
-  // This node may unwrap ThinStrings.
-  ValueNode* maybe_unwrapping_node =
-      AddNewNode<CheckedInternalizedString>({node}, GetCheckType(old_type));
-  known_info->alternative().set_checked_value(maybe_unwrapping_node);
-
-  current_interpreter_frame_.set(reg, maybe_unwrapping_node);
   return maybe_unwrapping_node;
 }
 
