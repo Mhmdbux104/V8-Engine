@@ -16,6 +16,23 @@
       "message": "Done Igor\u0027s nit! 😊",
       "revId": "c6ac7e66a99d17565fa26e4f0bcdd15f311aba68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba625c44_f42eafcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-10T08:32:47Z",
+      "side": 1,
+      "message": "Igor and Leszek, thank you for putting in the effort on such an extensive review. It\u0027s greatly appreciated.",
+      "revId": "c6ac7e66a99d17565fa26e4f0bcdd15f311aba68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
