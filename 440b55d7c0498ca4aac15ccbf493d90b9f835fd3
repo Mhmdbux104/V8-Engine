@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd090ec0_094a6140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-10T14:49:17Z",
+      "side": 1,
+      "message": "Just a missing SLOW_DCHECK...",
+      "parentUuid": "02b9f179_c1433c1b",
+      "revId": "440b55d7c0498ca4aac15ccbf493d90b9f835fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e89a58dc_b0ec788a",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-10T13:46:45Z",
       "side": 1,
       "message": "Leftover.",
+      "revId": "440b55d7c0498ca4aac15ccbf493d90b9f835fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c0917c_2b46daa5",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-10T14:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e89a58dc_b0ec788a",
       "revId": "440b55d7c0498ca4aac15ccbf493d90b9f835fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
