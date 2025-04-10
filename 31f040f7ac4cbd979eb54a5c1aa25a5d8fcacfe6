@@ -51,6 +51,24 @@
       "parentUuid": "0fe604d6_487e87f4",
       "revId": "31f040f7ac4cbd979eb54a5c1aa25a5d8fcacfe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79ccc13_c3bb7659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-10T12:13:28Z",
+      "side": 1,
+      "message": "I think the clobbering here is intended to be on call*er*-saved registers, to make sure that callers that forget to save them don\u0027t accidentally work; I think it\u0027s written under the assumption that all double registers are caller saved. It was introduced for a stub that doesn\u0027t exist anymore, but that doesn\u0027t mean it\u0027s not verifying stubs that still exist.",
+      "parentUuid": "890e61ec_f8508325",
+      "revId": "31f040f7ac4cbd979eb54a5c1aa25a5d8fcacfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
