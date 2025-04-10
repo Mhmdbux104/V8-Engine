@@ -16,6 +16,40 @@
       "message": "PTAL!",
       "revId": "440b55d7c0498ca4aac15ccbf493d90b9f835fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b9f179_c1433c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-10T13:46:45Z",
+      "side": 1,
+      "message": "looks good modulo redness",
+      "revId": "440b55d7c0498ca4aac15ccbf493d90b9f835fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89a58dc_b0ec788a",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-10T13:46:45Z",
+      "side": 1,
+      "message": "Leftover.",
+      "revId": "440b55d7c0498ca4aac15ccbf493d90b9f835fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
