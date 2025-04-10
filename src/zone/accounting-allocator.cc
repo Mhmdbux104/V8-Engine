@@ -9,6 +9,8 @@
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/execution/isolate.h"
+#include "src/heap/page-pool.h"
 #include "src/utils/allocation.h"
 #include "src/zone/zone-compression.h"
 #include "src/zone/zone-segment.h"
@@ -22,6 +24,30 @@ const size_t ZoneCompression::kReservationSize;
 const size_t ZoneCompression::kReservationAlignment;
 
 namespace {
+
+static constexpr size_t kMinZonePageSize = 256 * KB;
+static constexpr size_t kMinZonePageAlignment = 16 * KB;
+
+std::optional<VirtualMemory> GetOrCreateMemoryForSegment(Isolate* isolate,
+                                                         size_t bytes) {
+  DCHECK_EQ(0, bytes % kMinZonePageSize);
+  if (isolate && bytes == kMinZonePageSize) {
+    auto maybe_reservation =
+        IsolateGroup::current()->page_pool()->RemoveZoneReservation(isolate);
+    if (maybe_reservation) {
+      return maybe_reservation;
+    }
+  }
+
+  v8::PageAllocator* platform_page_allocator = GetPlatformPageAllocator();
+  VirtualMemory memory(platform_page_allocator, bytes, nullptr,
+                       kMinZonePageAlignment, v8::PageAllocator::kReadWrite);
+  if (V8_UNLIKELY(!memory.IsReserved())) {
+    return std::nullopt;
+  }
+  CHECK(IsAligned(memory.address(), kMinZonePageAlignment));
+  return memory;
+}
 
 static constexpr size_t kZonePageSize = 256 * KB;
 
@@ -75,22 +101,44 @@ AccountingAllocator::AccountingAllocator() {
   }
 }
 
+AccountingAllocator::AccountingAllocator(Isolate* isolate) : isolate_(isolate) {
+  if (COMPRESS_ZONES_BOOL) {
+    v8::PageAllocator* platform_page_allocator = GetPlatformPageAllocator();
+    VirtualMemory memory = ReserveAddressSpace(platform_page_allocator);
+    reserved_area_ = std::make_unique<VirtualMemory>(std::move(memory));
+    bounded_page_allocator_ = CreateBoundedAllocator(platform_page_allocator,
+                                                     reserved_area_->address());
+  }
+}
+
 AccountingAllocator::~AccountingAllocator() = default;
 
 Segment* AccountingAllocator::AllocateSegment(size_t bytes,
                                               bool supports_compression) {
-  void* memory;
-  if (COMPRESS_ZONES_BOOL && supports_compression) {
-    bytes = RoundUp(bytes, kZonePageSize);
-    memory = AllocatePages(bounded_page_allocator_.get(), nullptr, bytes,
-                           kZonePageSize, PageAllocator::kReadWrite);
-
-  } else {
-    auto result = AllocAtLeastWithRetry(bytes);
-    memory = result.ptr;
-    bytes = result.count;
+  bytes = RoundUp(bytes, kZonePageSize);
+  std::optional<VirtualMemory> maybe_reservation =
+      GetOrCreateMemoryForSegment(isolate_, bytes);
+  if (V8_UNLIKELY(!maybe_reservation)) {
+    return nullptr;
   }
-  if (memory == nullptr) return nullptr;
+  VirtualMemory reservation = std::move(maybe_reservation.value());
+  CHECK(reservation.IsReserved());
+  DCHECK_GE(reservation.size(), bytes);
+
+  // void* memory;
+  // if (COMPRESS_ZONES_BOOL && supports_compression) {
+  //   bytes = RoundUp(bytes, kZonePageSize);
+  //   memory = AllocatePages(bounded_page_allocator_.get(), nullptr, bytes,
+  //                          kZonePageSize, PageAllocator::kReadWrite);
+
+  // } else {
+  //   auto result = AllocAtLeastWithRetry(bytes);
+  //   memory = result.ptr;
+  //   bytes = result.count;
+  // }
+  // if (memory == nullptr) {
+  //   return nullptr;
+  // }
 
   size_t current =
       current_memory_usage_.fetch_add(bytes, std::memory_order_relaxed) + bytes;
@@ -100,7 +148,10 @@ Segment* AccountingAllocator::AllocateSegment(size_t bytes,
     // {max} was updated by {compare_exchange_weak}; retry.
   }
   DCHECK_LE(sizeof(Segment), bytes);
-  return new (memory) Segment(bytes);
+  Segment* segment = new (reinterpret_cast<void*>(reservation.address()))
+      Segment(reservation.size());
+  reservation.Reset();
+  return segment;
 }
 
 void AccountingAllocator::ReturnSegment(Segment* segment,
@@ -109,10 +160,16 @@ void AccountingAllocator::ReturnSegment(Segment* segment,
   size_t segment_size = segment->total_size();
   current_memory_usage_.fetch_sub(segment_size, std::memory_order_relaxed);
   segment->ZapHeader();
-  if (COMPRESS_ZONES_BOOL && supports_compression) {
-    FreePages(bounded_page_allocator_.get(), segment, segment_size);
-  } else {
-    free(segment);
+  // if (COMPRESS_ZONES_BOOL && supports_compression) {
+  //   FreePages(bounded_page_allocator_.get(), segment, segment_size);
+  // } else {
+  //   free(segment);
+  // }
+  VirtualMemory reservation(GetPlatformPageAllocator(),
+                            reinterpret_cast<Address>(segment), segment_size);
+  if (isolate_ && reservation.size() == kMinZonePageSize) {
+    IsolateGroup::current()->page_pool()->AddZoneReservation(
+        isolate_, std::move(reservation));
   }
 }
 
