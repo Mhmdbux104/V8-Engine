@@ -22,6 +22,54 @@
       },
       "revId": "8e2fa68a7207857a5e7dbb82bbcfddb9505ca6e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1bade89_b5c0822e",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-10T14:29:02Z",
+      "side": 1,
+      "message": "Humm, that causes test failures which is resizable case:\n\n`test/built-ins/ArrayBuffer/data-allocation-after-object-creation.js`\n\nI assume that our check needs to must be applied with `maxByteLength` is provided. And also there are missing length \u003e maxLength in `TryAllocateBackingStore` [1] so we probably we need to change that there that as well. But there are feeling change gonna wider. How about left here WDYT? \n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-arraybuffer.cc;l\u003d66-68;drc\u003d0577aa4f99f2f1b2a85ac99d7b129cf87aa104bc?q\u003dbuiltins-array\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "f848e885_030c4fb8",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "8e2fa68a7207857a5e7dbb82bbcfddb9505ca6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "608138fe_e64aa870",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-10T14:29:02Z",
+      "side": 1,
+      "message": "hum.. but max_length is",
+      "parentUuid": "f848e885_030c4fb8",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "8e2fa68a7207857a5e7dbb82bbcfddb9505ca6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
