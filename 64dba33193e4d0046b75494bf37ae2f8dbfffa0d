@@ -176,6 +176,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0cac30a_080578aa",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-10T09:49:05Z",
+      "side": 1,
+      "message": "And a quick way to check this would be to run your tests with `--stress-wasm-stack-switching`, which runs the wasm code on a secondary stack without having to insert JSPI  wrappers.",
+      "parentUuid": "f44a027b_d1102598",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 38
+      },
+      "revId": "64dba33193e4d0046b75494bf37ae2f8dbfffa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7d79863_6355629f",
         "filename": "src/wasm/module-decoder-impl.h",
         "patchSetId": 15
