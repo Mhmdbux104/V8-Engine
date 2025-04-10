@@ -1519,15 +1519,19 @@ ValueNode* MaglevGraphBuilder::GetTaggedValue(
     return alt;
   }
 
+  // We might already have an empty type for `value` here. Make sure we don't
+  // add unsafe conversion nodes in that case.
+  // TODO(marja): That condition can be removed after we're able to bail out
+  // earlier.
   switch (representation) {
     case ValueRepresentation::kInt32: {
-      if (NodeTypeIsSmi(node_info->type())) {
+      if (NodeTypeIsSmi(node_info->type(), NodeTypeCheckType::kDisallowEmpty)) {
         return alternative.set_tagged(AddNewNode<UnsafeSmiTagInt32>({value}));
       }
       return alternative.set_tagged(AddNewNode<Int32ToNumber>({value}));
     }
     case ValueRepresentation::kUint32: {
-      if (NodeTypeIsSmi(node_info->type())) {
+      if (NodeTypeIsSmi(node_info->type(), NodeTypeCheckType::kDisallowEmpty)) {
         return alternative.set_tagged(AddNewNode<UnsafeSmiTagUint32>({value}));
       }
       return alternative.set_tagged(AddNewNode<Uint32ToNumber>({value}));
@@ -1542,7 +1546,7 @@ ValueNode* MaglevGraphBuilder::GetTaggedValue(
     }
 
     case ValueRepresentation::kIntPtr:
-      if (NodeTypeIsSmi(node_info->type())) {
+      if (NodeTypeIsSmi(node_info->type(), NodeTypeCheckType::kDisallowEmpty)) {
         return alternative.set_tagged(AddNewNode<UnsafeSmiTagIntPtr>({value}));
       }
       return alternative.set_tagged(AddNewNode<IntPtrToNumber>({value}));
@@ -1934,18 +1938,21 @@ ValueNode* MaglevGraphBuilder::GetFloat64ForToNumber(
   switch (representation) {
     case ValueRepresentation::kTagged: {
       auto combined_type = CombineType(allowed_input_type, node_info->type());
-      if (NodeTypeIs(combined_type, NodeType::kSmi)) {
+      if (NodeTypeIs(combined_type, NodeType::kSmi,
+                     NodeTypeCheckType::kDisallowEmpty)) {
         // Get the float64 value of a Smi value its int32 representation.
         return GetFloat64(GetInt32(value));
       }
-      if (NodeTypeIs(combined_type, NodeType::kNumber)) {
+      if (NodeTypeIs(combined_type, NodeType::kNumber,
+                     NodeTypeCheckType::kDisallowEmpty)) {
         // Number->Float64 conversions are exact alternatives, so they can
         // also become the canonical float64_alternative.
         return alternative.set_float64(BuildNumberOrOddballToFloat64(
             value, NodeType::kNumber,
             TaggedToFloat64ConversionType::kOnlyNumber));
       }
-      if (NodeTypeIs(combined_type, NodeType::kNumberOrOddball)) {
+      if (NodeTypeIs(combined_type, NodeType::kNumberOrOddball,
+                     NodeTypeCheckType::kDisallowEmpty)) {
         // NumberOrOddball->Float64 conversions are not exact alternatives,
         // since they lose the information that this is an oddball, so they
         // can only become the canonical float64_alternative if they are a
@@ -4712,18 +4719,20 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
 }
 
 bool MaglevGraphBuilder::CheckStaticType(ValueNode* node, NodeType type,
-                                         NodeType* current_type) {
+                                         NodeType* current_type,
+                                         NodeTypeCheckType should_allow_empty) {
   NodeType static_type = StaticTypeForNode(broker(), local_isolate(), node);
   if (current_type) *current_type = static_type;
-  return NodeTypeIs(static_type, type);
+  return NodeTypeIs(static_type, type, should_allow_empty);
 }
 
 bool MaglevGraphBuilder::EnsureType(ValueNode* node, NodeType type,
-                                    NodeType* old_type) {
-  if (CheckStaticType(node, type, old_type)) return true;
+                                    NodeType* old_type,
+                                    NodeTypeCheckType should_allow_empty) {
+  if (CheckStaticType(node, type, old_type, should_allow_empty)) return true;
   NodeInfo* known_info = GetOrCreateInfoFor(node);
   if (old_type) *old_type = known_info->type();
-  if (NodeTypeIs(known_info->type(), type)) return true;
+  if (NodeTypeIs(known_info->type(), type, should_allow_empty)) return true;
   known_info->CombineType(type);
   if (auto phi = node->TryCast<Phi>()) {
     known_info->CombineType(phi->type());
@@ -4822,7 +4831,8 @@ bool MaglevGraphBuilder::MayBeNullOrUndefined(ValueNode* node) {
 }
 
 ValueNode* MaglevGraphBuilder::BuildSmiUntag(ValueNode* node) {
-  if (EnsureType(node, NodeType::kSmi)) {
+  if (EnsureType(node, NodeType::kSmi, nullptr,
+                 NodeTypeCheckType::kDisallowEmpty)) {
     if (SmiValuesAre31Bits()) {
       if (auto phi = node->TryCast<Phi>()) {
         phi->SetUseRequires31BitValue();

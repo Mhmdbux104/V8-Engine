@@ -556,10 +556,14 @@ class MaglevGraphBuilder {
   class CallSpeculationScope;
   class SaveCallSpeculationScope;
 
-  bool CheckStaticType(ValueNode* node, NodeType type, NodeType* old = nullptr);
+  bool CheckStaticType(
+      ValueNode* node, NodeType type, NodeType* old = nullptr,
+      NodeTypeCheckType should_allow_empty = NodeTypeCheckType::kAllowEmpty);
   bool CheckType(ValueNode* node, NodeType type, NodeType* old = nullptr);
   NodeType CheckTypes(ValueNode* node, std::initializer_list<NodeType> types);
-  bool EnsureType(ValueNode* node, NodeType type, NodeType* old = nullptr);
+  bool EnsureType(
+      ValueNode* node, NodeType type, NodeType* old = nullptr,
+      NodeTypeCheckType should_allow_empty = NodeTypeCheckType::kAllowEmpty);
   NodeType GetType(ValueNode* node);
   NodeInfo* GetOrCreateInfoFor(ValueNode* node) {
     return known_node_aspects().GetOrCreateInfoFor(node, broker(),
@@ -1050,6 +1054,8 @@ class MaglevGraphBuilder {
       int i = 0;
       constexpr UseReprHintRecording hint = ShouldRecordUseReprHint<NodeT>();
       for (ValueNode* raw_input : raw_inputs) {
+        // TODO(marja): Here we might already have an impossible type for the
+        // node. Generate a deopt and make callers handle it.
         inputs[i] = ConvertInputTo<hint>(raw_input, NodeT::kInputTypes[i]);
         i++;
       }

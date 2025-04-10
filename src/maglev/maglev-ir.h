@@ -667,7 +667,21 @@ inline constexpr NodeType IntersectType(NodeType left, NodeType right) {
   return static_cast<NodeType>(static_cast<int>(left) |
                                static_cast<int>(right));
 }
-inline constexpr bool NodeTypeIs(NodeType type, NodeType to_check) {
+
+inline constexpr bool IsEmptyNodeType(NodeType type) {
+  // No bits are set.
+  return static_cast<int>(type) == 0;
+}
+
+enum NodeTypeCheckType { kAllowEmpty = 0, kDisallowEmpty = 1 };
+
+inline constexpr bool NodeTypeIs(
+    NodeType type, NodeType to_check,
+    NodeTypeCheckType should_allow_empty = NodeTypeCheckType::kAllowEmpty) {
+  if (should_allow_empty == NodeTypeCheckType::kDisallowEmpty &&
+      IsEmptyNodeType(type)) {
+    return false;
+  }
   int right = static_cast<int>(to_check);
   return (static_cast<int>(type) & (~right)) == 0;
 }
@@ -702,11 +716,6 @@ inline NodeType StaticTypeForMap(compiler::MapRef map,
     return NodeType::kOtherJSReceiver;
   }
   return NodeType::kOtherHeapObject;
-}
-
-inline constexpr bool IsEmptyNodeType(NodeType type) {
-  // No bits are set.
-  return static_cast<int>(type) == 0;
 }
 
 inline NodeType StaticTypeForConstant(compiler::JSHeapBroker* broker,
@@ -796,9 +805,11 @@ inline std::ostream& operator<<(std::ostream& out, const NodeType& type) {
   return out;
 }
 
-#define DEFINE_NODE_TYPE_CHECK(Type, _)         \
-  inline bool NodeTypeIs##Type(NodeType type) { \
-    return NodeTypeIs(type, NodeType::k##Type); \
+#define DEFINE_NODE_TYPE_CHECK(Type, _)                                        \
+  inline bool NodeTypeIs##Type(                                                \
+      NodeType type,                                                           \
+      NodeTypeCheckType should_allow_empty = NodeTypeCheckType::kAllowEmpty) { \
+    return NodeTypeIs(type, NodeType::k##Type, should_allow_empty);            \
   }
 NODE_TYPE_LIST(DEFINE_NODE_TYPE_CHECK)
 #undef DEFINE_NODE_TYPE_CHECK
