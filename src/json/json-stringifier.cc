@@ -502,6 +502,7 @@ constexpr bool JsonDoNotEscapeFlagTable[] = {
 template <typename Char>
 constexpr bool DoNotEscape(Char c);
 
+// Keep logic in sync with String::DoesNotContainEscapeCharacters().
 template <>
 constexpr bool DoNotEscape(uint8_t c) {
   // https://tc39.github.io/ecma262/#table-json-single-character-escapes
@@ -2479,6 +2480,8 @@ FastJsonStringifier<Char>::SerializeObjectKey(
       result = FastJsonStringifierObjectKeyResult::kSuccess;
     } else {
       bool needs_escaping = AppendString(chars, length, no_gc);
+      SLOW_DCHECK(needs_escaping !=
+                  String::DoesNotContainEscapeCharacters(obj));
       result = needs_escaping
                    ? FastJsonStringifierObjectKeyResult::kNeedsEscaping
                    : FastJsonStringifierObjectKeyResult::kSuccess;
