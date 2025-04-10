@@ -205,7 +205,9 @@ StraightForwardRegisterAllocator::StraightForwardRegisterAllocator(
     : compilation_info_(compilation_info),
       graph_(graph),
       patches_(compilation_info_->zone()),
-      regalloc_info_(regalloc_info) {
+      regalloc_info_(regalloc_info) {}
+
+void StraightForwardRegisterAllocator::Apply() {
   ComputePostDominatingHoles();
   AllocateRegisters();
   uint32_t tagged_stack_slots = tagged_.top;
@@ -2167,7 +2169,7 @@ bool StraightForwardRegisterAllocator::IsForwardReachable(
 template <typename RegisterT>
 void StraightForwardRegisterAllocator::HoistLoopReloads(
     BasicBlock* target, RegisterFrameState<RegisterT>& registers) {
-  auto info = regalloc_info_->loop_info_.find(target->id());
+  auto info = regalloc_info_->loop_info_.find(target);
   if (info == regalloc_info_->loop_info_.end()) return;
   for (ValueNode* node : info->second.reload_hints_) {
     DCHECK(general_registers_.blocked().is_empty());
@@ -2197,7 +2199,7 @@ void StraightForwardRegisterAllocator::HoistLoopReloads(
 // first call and after the last call of the loop, keep it spilled in the merge
 // state to avoid an unnecessary reload + spill on every iteration.
 void StraightForwardRegisterAllocator::HoistLoopSpills(BasicBlock* target) {
-  auto info = regalloc_info_->loop_info_.find(target->id());
+  auto info = regalloc_info_->loop_info_.find(target);
   if (info == regalloc_info_->loop_info_.end()) return;
   for (ValueNode* node : info->second.spill_hints_) {
     if (!node->has_register()) continue;

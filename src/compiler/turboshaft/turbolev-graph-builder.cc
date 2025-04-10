@@ -4609,6 +4609,12 @@ class GraphBuildingNodeProcessor {
     // doesn't run when using Maglev as a frontend for Turboshaft.
     UNREACHABLE();
   }
+  maglev::ProcessResult Process(maglev::ParallelGapMove*,
+                                const maglev::ProcessingState&) {
+    // ConstantGapMove nodes are created by Maglev's register allocator, which
+    // doesn't run when using Maglev as a frontend for Turboshaft.
+    UNREACHABLE();
+  }
 
   maglev::ProcessResult Process(maglev::VirtualObject*,
                                 const maglev::ProcessingState&) {

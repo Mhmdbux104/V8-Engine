@@ -1422,6 +1422,67 @@ void GapMove::GenerateCode(MaglevAssembler* masm,
   }
 }
 
+void ParallelGapMove::SetValueLocationConstraints() { UNREACHABLE(); }
+void ParallelGapMove::GenerateCode(MaglevAssembler* masm,
+                                   const ProcessingState& state) {
+  ParallelMoveResolver<Register, false> register_moves(masm);
+  ParallelMoveResolver<DoubleRegister, false> double_register_moves(masm);
+
+  for (auto move : moves()) {
+    auto [source, target] = move;
+    DCHECK_EQ(source.representation(), target.representation());
+    if (source.IsRegister()) {
+      if (target.IsAnyRegister()) {
+        DCHECK(target.IsRegister());
+        register_moves.RecordMove(nullptr, source, target, false);
+      }
+    } else if (source.IsDoubleRegister()) {
+      if (target.IsAnyRegister()) {
+        DCHECK(target.IsDoubleRegister());
+        double_register_moves.RecordMove(nullptr, source, target, false);
+      }
+    } else {
+      DCHECK(source.IsAnyStackSlot());
+    }
+  }
+
+  {
+    MaglevAssembler::TemporaryRegisterScope temps(masm);
+    register_moves.EmitMoves(temps.AcquireScratch());
+    double_register_moves.EmitMoves(temps.AcquireScratchDouble());
+  }
+
+  for (auto move : moves()) {
+    auto [source, target] = move;
+    DCHECK_EQ(source.representation(), target.representation());
+    MachineRepresentation repr = source.representation();
+    if (source.IsRegister()) {
+      Register source_reg = ToRegister(source);
+      if (!target.IsAnyRegister()) {
+        __ MoveRepr(repr, masm->ToMemOperand(target), source_reg);
+      }
+    } else if (source.IsDoubleRegister()) {
+      DoubleRegister source_reg = ToDoubleRegister(source);
+      if (!target.IsAnyRegister()) {
+        __ StoreFloat64(masm->ToMemOperand(target), source_reg);
+      }
+    } else {
+      DCHECK(source.IsAnyStackSlot());
+      MemOperand source_op = masm->ToMemOperand(source);
+      if (target.IsRegister()) {
+        __ MoveRepr(MachineRepresentation::kTaggedPointer, ToRegister(target),
+                    source_op);
+      } else if (target.IsDoubleRegister()) {
+        __ LoadFloat64(ToDoubleRegister(target), source_op);
+      } else {
+        DCHECK(target.IsAnyStackSlot());
+        DCHECK_EQ(ElementSizeInBytes(repr), kSystemPointerSize);
+        __ MoveRepr(repr, masm->ToMemOperand(target), source_op);
+      }
+    }
+  }
+}
+
 void AssertInt32::SetValueLocationConstraints() {
   UseRegister(left_input());
   UseRegister(right_input());
@@ -7848,6 +7909,16 @@ void DefineNamedOwnGeneric::PrintParams(
 void HasInPrototypeChain::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(" << *prototype_.object() << ")";
+}
+
+void ParallelGapMove::PrintParams(std::ostream& os,
+                                  MaglevGraphLabeller* graph_labeller) const {
+  os << "(";
+  for (auto move : moves()) {
+    auto [source, target] = move;
+    os << source << " → " << target << " ";
+  }
+  os << ")";
 }
 
 void GapMove::PrintParams(std::ostream& os,

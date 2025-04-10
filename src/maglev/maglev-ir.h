@@ -316,6 +316,7 @@ class ExceptionHandlerInfo;
 
 #define GAP_MOVE_NODE_LIST(V) \
   V(ConstantGapMove)          \
+  V(ParallelGapMove)          \
   V(GapMove)
 
 #define NON_VALUE_NODE_LIST(V)                \
@@ -9340,6 +9341,26 @@ class GapMove : public FixedInputNodeT<0, GapMove> {
  private:
   compiler::AllocatedOperand source_;
   compiler::AllocatedOperand target_;
+};
+
+class ParallelGapMove : public FixedInputNodeT<0, ParallelGapMove> {
+  using Base = FixedInputNodeT<0, ParallelGapMove>;
+
+ public:
+  using Moves = std::list<
+      std::pair<compiler::AllocatedOperand, compiler::AllocatedOperand>>;
+
+  ParallelGapMove(uint64_t bitfield, const Moves& moves)
+      : Base(bitfield), moves_(moves) {}
+
+  const Moves& moves() const { return moves_; }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+ private:
+  Moves moves_;
 };
 
 class ConstantGapMove : public FixedInputNodeT<0, ConstantGapMove> {

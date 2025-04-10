@@ -597,6 +597,10 @@ DEFINE_BOOL(maglev_cons_string_elision, false,
 DEFINE_BOOL(maglev_pretenure_store_values, false,
             "Recursively pretenure values which are stored into pretenured "
             "allocation sites.")
+DEFINE_BOOL(maglev_regalloc_future, false, "Maglev experimental regalloc.")
+DEFINE_BOOL(trace_maglev_regalloc_future, false,
+            "Trace maglev experimental regalloc.")
+DEFINE_INT(maglev_regalloc_stress, 0, "Maglev regalloc stress.")
 DEFINE_EXPERIMENTAL_FEATURE(maglev_licm, "loop invariant code motion")
 DEFINE_WEAK_IMPLICATION(maglev_future, maglev_speculative_hoist_phi_untagging)
 DEFINE_WEAK_IMPLICATION(maglev_future, maglev_inline_api_calls)

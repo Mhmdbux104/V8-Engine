@@ -31,6 +31,7 @@ class Graph final : public ZoneObject {
   // Shouldn't be used directly; public so that Zone::New can access it.
   Graph(Zone* zone, bool is_osr)
       : blocks_(zone),
+        exit_blocks_(zone),
         root_(zone),
         osr_values_(zone),
         smi_(zone),
@@ -76,6 +77,9 @@ class Graph final : public ZoneObject {
     }
     blocks_.push_back(block);
   }
+
+  void MarkExitBlock(BasicBlock* block) { exit_blocks_.push_back(block); }
+  const ZoneVector<BasicBlock*>& exit_blocks() const { return exit_blocks_; }
 
   void set_blocks(ZoneVector<BasicBlock*> blocks) { blocks_ = blocks; }
 
@@ -266,12 +270,19 @@ class Graph final : public ZoneObject {
 
   BasicBlock::Id max_block_id() const { return max_block_id_; }
 
+  NodeIdT next_node_id() { return max_node_id_++; }
+  NodeIdT max_node_id() const { return max_node_id_; }
+
+  // TODO(olivf): Remove again, once the experimental regalloc supports doubles.
+  bool uses_double_register_ = false;
+
  private:
   uint32_t tagged_stack_slots_ = kMaxUInt32;
   uint32_t untagged_stack_slots_ = kMaxUInt32;
   uint32_t max_call_stack_args_ = kMaxUInt32;
   uint32_t max_deopted_stack_size_ = kMaxUInt32;
   ZoneVector<BasicBlock*> blocks_;
+  ZoneVector<BasicBlock*> exit_blocks_;
   ZoneMap<RootIndex, RootConstant*> root_;
   ZoneVector<InitialValue*> osr_values_;
   ZoneMap<int, SmiConstant*> smi_;
@@ -300,6 +311,7 @@ class Graph final : public ZoneObject {
   bool has_resumable_generator_ = false;
   ZoneUnorderedMap<ValueNode*, compiler::OptionalScopeInfoRef> scope_infos_;
   BasicBlock::Id max_block_id_ = 0;
+  NodeIdT max_node_id_ = kFirstValidNodeId;
 };
 
 }  // namespace maglev

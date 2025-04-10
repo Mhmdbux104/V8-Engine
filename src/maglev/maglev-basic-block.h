@@ -275,6 +275,8 @@ class BasicBlock {
     return id_;
   }
 
+  using Nodes = ZoneVector<Node*>;
+
  private:
   bool HasPhisOrRegisterMerges() const {
     if (!has_state()) {
@@ -318,7 +320,7 @@ class BasicBlock {
 
   Id id_ = kInvalidBlockId;
 
-  ZoneVector<Node*> nodes_;
+  Nodes nodes_;
   ControlNode* control_node_;
   ExceptionHandlerInfo::List exception_handlers_;
 
