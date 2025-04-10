@@ -417,13 +417,26 @@ class V8_EXPORT_PRIVATE PipelineData {
 
   const wasm::WasmModule* wasm_module() const { return wasm_module_; }
 
+  int wasm_func_index() const { return wasm_func_index_; }
+
   bool wasm_shared() const { return wasm_shared_; }
 
-  void SetIsWasmFunction(const wasm::WasmModule* module,
-                         const wasm::FunctionSig* sig, bool shared) {
+  std::vector<wasm::WasmCodeRange>* wasm_coverage_code_ranges() const {
+    return basic_block_ranges_;
+  }
+
+  uint32_t* wasm_coverage_counts() const { return coverage_counts_; }
+
+  void SetIsWasmFunction(const wasm::WasmModule* module, int func_index,
+                         const wasm::FunctionSig* sig, bool shared,
+                         std::vector<wasm::WasmCodeRange>* basic_block_ranges,
+                         uint32_t* coverage_counts) {
     wasm_module_ = module;
+    wasm_func_index_ = func_index;
     wasm_module_sig_ = sig;
     wasm_shared_ = shared;
+    basic_block_ranges_ = basic_block_ranges;
+    coverage_counts_ = coverage_counts;
     DCHECK(pipeline_kind() == TurboshaftPipelineKind::kWasm ||
            pipeline_kind() == TurboshaftPipelineKind::kJSToWasm);
   }
@@ -532,9 +545,12 @@ class V8_EXPORT_PRIVATE PipelineData {
   // TODO(14108): Consider splitting wasm members into its own WasmPipelineData
   // if we need many of them.
   const wasm::FunctionSig* wasm_module_sig_ = nullptr;
+  int wasm_func_index_ = -1;
   const wasm::CanonicalSig* wasm_canonical_sig_ = nullptr;
   const wasm::WasmModule* wasm_module_ = nullptr;
   bool wasm_shared_ = false;
+  std::vector<wasm::WasmCodeRange>* basic_block_ranges_ = nullptr;
+  uint32_t* coverage_counts_ = nullptr;
   WasmShuffleAnalyzer* wasm_shuffle_analyzer_ = nullptr;
 #ifdef V8_ENABLE_WASM_SIMD256_REVEC
 
