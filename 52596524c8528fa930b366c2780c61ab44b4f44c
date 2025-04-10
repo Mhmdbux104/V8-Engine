@@ -16,6 +16,40 @@
       "message": "PTAL!",
       "revId": "52596524c8528fa930b366c2780c61ab44b4f44c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2566889e_8eff8ffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-10T11:55:03Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "52596524c8528fa930b366c2780c61ab44b4f44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad43019d_65612310",
+        "filename": "src/objects/scope-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-10T11:55:03Z",
+      "side": 1,
+      "message": "Could you please move it back to .cc file and make it accept just `Isolate*`? \nI think we should avoid requiring key handles for `HashTable::Lookup` at some point.",
+      "revId": "52596524c8528fa930b366c2780c61ab44b4f44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
