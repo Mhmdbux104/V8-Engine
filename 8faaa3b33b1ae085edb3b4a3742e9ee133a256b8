@@ -16,6 +16,41 @@
       "message": "LGTM",
       "revId": "8faaa3b33b1ae085edb3b4a3742e9ee133a256b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0cf4c2_1fde14b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2025-04-10T08:55:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "f0daaafd_cd59b6c0",
+      "revId": "8faaa3b33b1ae085edb3b4a3742e9ee133a256b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23bb39f5_25aab437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2025-04-10T08:55:59Z",
+      "side": 1,
+      "message": "Hi Nico,\n\nCould you take a quick look at this CL? I\u0027m afraid I need a second review.\n\nCheers,\n\nPierre",
+      "revId": "8faaa3b33b1ae085edb3b4a3742e9ee133a256b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
