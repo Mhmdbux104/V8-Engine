@@ -2462,7 +2462,8 @@ FastJsonStringifier<Char>::SerializeObjectKey(
     } else {
       chars = string->GetChars();
     }
-    const uint32_t length = string->length();
+    const uint32_t length =
+        string->UntrustedLength().CheckLessEqual(String::kMaxLength);
     size_t max_length;
     if constexpr (no_escaping) {
       max_length = length;

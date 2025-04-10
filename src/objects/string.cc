@@ -809,65 +809,75 @@ void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
             },
             [&](Tagged<ConsString> cons_string) {
               Tagged<String> first = cons_string->first();
-              uint32_t boundary = first->length();
-              // Here we explicitly use signed ints as the values can become
-              // negative. The sum of {first_length} and {second_length} is
-              // always {length}, but the values can become negative, in which
-              // case no characters of the respective string are needed.
-              int32_t first_length = boundary - start;
-              int32_t second_length = length - first_length;
-              DCHECK_EQ(static_cast<uint32_t>(first_length + second_length),
-                        length);
-              if (second_length >= first_length) {
-                DCHECK_GT(second_length, 0);
-                // Right hand side is longer.  Recurse over left.
-                if (first_length > 0) {
-                  DCHECK_LT(first_length, length);
-                  DCHECK_LT(second_length, length);
+              Untrusted<uint32_t> first_len = first->UntrustedLength();
 
-                  WriteToFlat(first, sink, start, first_length, access_guard);
-                  if (start == 0 && cons_string->second() == first) {
-                    DCHECK_LE(boundary * 2, length);
-                    CopyChars(sink + boundary, sink, boundary);
-                    return true;
-                  }
-                  sink += first_length;
-                  start = 0;
-                  length -= first_length;
-                } else {
-                  start -= boundary;
-                }
+              // If our start offset is after the first part of the cons_string,
+              // just continue with the second part.
+              if (start >= first_len) {
+                start -= first_len.CheckLessEqual(start);
                 source = cons_string->second();
-              } else {
-                DCHECK_GT(first_length, 0);
-                // Left hand side is longer.  Recurse over right.
-                if (second_length > 0) {
-                  DCHECK_LT(first_length, length);
-                  DCHECK_LT(second_length, length);
-
-                  uint32_t second_start = first_length;
-                  DCHECK_EQ(second_start + second_length, length);
-                  Tagged<String> second = cons_string->second();
-                  // When repeatedly appending to a string, we get a cons string
-                  // that is unbalanced to the left, a list, essentially.  We
-                  // inline the common case of sequential one-byte right child.
-                  if (second_length == 1) {
-                    sink[second_start] =
-                        static_cast<SinkCharT>(second->Get(0, access_guard));
-                  } else if (IsSeqOneByteString(second)) {
-                    CopyChars(sink + second_start,
-                              Cast<SeqOneByteString>(second)->GetChars(
-                                  no_gc, access_guard),
-                              second_length);
-                  } else {
-                    WriteToFlat(second, sink + second_start, 0, second_length,
-                                access_guard);
-                  }
-                  length -= second_length;
-                }
-                source = first;
+                return false;
               }
-              return length == 0;
+
+              Untrusted<uint32_t> untrusted_first_copy_len = first_len - start;
+              // If the whole length to copy is in the first part, just continue
+              // with that.
+              if (length <= untrusted_first_copy_len) {
+                source = cons_string->first();
+                return false;
+              }
+
+              uint32_t first_copy_len =
+                  untrusted_first_copy_len.CheckLessThan(length);
+
+              // Now to the more complicated case in which we have to copy parts
+              // of both.
+              uint32_t second_copy_len = length - first_copy_len;
+              Tagged<String> second = cons_string->second();
+
+              if (second_copy_len >= first_copy_len) {
+                // Right hand side is longer.  Recurse over left.
+
+                WriteToFlat(first, sink, start, first_copy_len, access_guard);
+
+                // Second length is at least as large as the first length. So if
+                // first and second point to the same string and we copied the
+                // whole first part, we can just duplicate it.
+                if (start == 0 && second == first) {
+                  DCHECK_EQ(first_copy_len, second_copy_len);
+                  CopyChars(sink + first_copy_len, sink, second_copy_len);
+                  return true;
+                }
+
+                sink += first_copy_len;
+                start = 0;
+                length = second_copy_len;
+                source = second;
+                return false;
+              }
+
+              // Left hand side is longer.  Recurse over right.
+
+              // When repeatedly appending to a string, we get a cons string
+              // that is unbalanced to the left, a list, essentially.  We
+              // inline the common case of sequential one-byte right child.
+              if (second_copy_len == 1) {
+                sink[first_copy_len] =
+                    static_cast<SinkCharT>(second->Get(0, access_guard));
+              } else if (IsSeqOneByteString(second)) {
+                CopyChars(sink + first_copy_len,
+                          Cast<SeqOneByteString>(second)->GetChars(
+                              no_gc, access_guard),
+                          second_copy_len);
+              } else {
+                WriteToFlat(second, sink + first_copy_len, 0, second_copy_len,
+                            access_guard);
+              }
+
+              length = first_copy_len;
+              source = first;
+
+              return false;
             },
             [&](Tagged<SlicedString> slice) {
               uint32_t offset = slice->offset();
