@@ -116,6 +116,24 @@
       "parentUuid": "fa97d43c_4d4a0f88",
       "revId": "396ca19cb475babbf54a360874b4e0f81a00ac9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471badd0_3caee8c9",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 5845,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-10T18:16:56Z",
+      "side": 1,
+      "message": "Could you please mark irrelevant comments as resolved?",
+      "parentUuid": "1bb26f76_d4f78fe2",
+      "revId": "396ca19cb475babbf54a360874b4e0f81a00ac9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

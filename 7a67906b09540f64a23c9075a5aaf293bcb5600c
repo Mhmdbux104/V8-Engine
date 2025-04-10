@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59058b9b_718494fc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-10T18:16:56Z",
+      "side": 1,
+      "message": "Right, in (3) I meant RO serializer.\n\n1) What we want to achieve is a CPU-independent and predictable state of the snapshot. We achieve that by \"resetting\" the builtins state to default before serialization and restoring the state afterwards. Copying `kIllegal` builtin\u0027s `Code` object serves the following purposes:\n - we don\u0027t need to generate the placeholder\u0027s `InstructionStream` objects at all and we don\u0027t have to deal with unused `InstructionStream` objects hanging around and causing potential issues in HeapSnapshot machinery,\n - we\u0027d still crash if we forget to replace them with generic or ISX version,\n - we always have the \"source\" `Code` object for restoring the default state of the placeholder.\n\n2) I have a feeling that this issue is related to overwriting of `Code`-\u003e`CodeWrapper` references. See my other comment below.\n\n3) Not sure yet, what\u0027s going on here, but probably the same reason as in (2).",
+      "parentUuid": "a0821b1d_2fb401cf",
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2646dc0f_716203f8",
         "filename": "src/snapshot/startup-deserializer.cc",
         "patchSetId": 58

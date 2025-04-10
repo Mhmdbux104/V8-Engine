@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f0679f0_de194b28",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 63
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-10T18:16:56Z",
+      "side": 1,
+      "message": "Let\u0027s just fix the root cause of the failing check (see other comments) and remove this special casing.",
+      "parentUuid": "b1f47d26_bf8f1b21",
+      "revId": "497ba4057081114ada390180a9be2ccb552e9964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ffb6a7_d91728dc",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 63
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-10T18:16:56Z",
+      "side": 1,
+      "message": "Let\u0027s just fix the root cause of the failing check (see other comments) and remove this special casing.",
+      "revId": "497ba4057081114ada390180a9be2ccb552e9964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "619a409f_67296886",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 63
@@ -37,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30d8e2e5_01a013dc",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 63
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-10T18:16:56Z",
+      "side": 1,
+      "message": "Please update the comment with the explanation why we are doing that.\n\nSGTM for now, but I think once we avoid generation of `InstructionStream`s for placeholders and copy `kIllegal` builtin\u0027s `Code` object to placeholder objects this special casing wouldn\u0027t be necessary.",
+      "parentUuid": "619a409f_67296886",
+      "revId": "497ba4057081114ada390180a9be2ccb552e9964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c80b0cb8_d1b3a1f7",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 63
@@ -48,6 +101,24 @@
       "writtenOn": "2025-04-10T09:35:42Z",
       "side": 1,
       "message": "There are some tests, like `out/opt.debug/cctest test-heap-profiler/HeapSnapshotAddressReuse --random-seed\u003d-179611124 --nohard-abort --verify-heap --enable-slow-asserts --testing-d8-test-runner --stress-concurrent-inlining`.\n\nThey will check whether there is some object are not reference by any other objects, but in the current design, if we copy the content of `ISX` variant Code object into the placeholder\u0027s Code object, it seems there is non any reference to a `CodeWrapper` object (it\u0027s a wrapper for the placeholder Code object), so the test will fail.\n\nI didn\u0027t know what\u0027s the role of `CodeWrapper`, but I add a reference to it when it lookup for its child (The `ISX` Code builtin object, it\u0027s actually the placeholder, but it\u0027s set by the `ISX` object\u0027s content).\n\nIt will fix the test failed, but I understand it\u0027s not a elegant solution for that, did you have any insight to fix it?",
+      "revId": "497ba4057081114ada390180a9be2ccb552e9964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7803dee_0d58f356",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 63
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-10T18:16:56Z",
+      "side": 1,
+      "message": "Good point about `CodeWrapper`s - we should NOT overwrite their values when we copy `Code` object contents! \n\nThe `CodeWrapper` objects have 1:1 relationship with `Code` objects. The former live in the main cage while the latter live in trusted cage. We use the former for the cases where we\u0027d like to store both non-Code and Code pointers in some compressed field but can\u0027t do that because in that case we don\u0027t know how to decompress it (which base to add).\n\nI don\u0027t think we\u0027d need any changes here. Let\u0027s see if restoring 1:1 relationship between `Code` and `CodeWrapper` will make this hack unnecessary.",
+      "parentUuid": "c80b0cb8_d1b3a1f7",
       "revId": "497ba4057081114ada390180a9be2ccb552e9964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

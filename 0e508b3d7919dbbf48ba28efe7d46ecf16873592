@@ -16,6 +16,24 @@
       "message": "I didn\u0027t find an elegant solution to not generate the instruction stream for the placeholder builtin but generate the Code object yet, so I also generate an instruction stream here.\n\nI though we could try to find a better solution in later CL when we\u0027re trying to support concurrent builtin compalation for ISX, WDYT?",
       "revId": "0e508b3d7919dbbf48ba28efe7d46ecf16873592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e0440f_d0cac725",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-10T18:16:56Z",
+      "side": 1,
+      "message": "I was thinking about handling these placeholder builtins in the generator. Let\u0027s keep it this way for now.",
+      "parentUuid": "c79df19e_f1dbf897",
+      "revId": "0e508b3d7919dbbf48ba28efe7d46ecf16873592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
