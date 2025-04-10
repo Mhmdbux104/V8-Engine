@@ -50,6 +50,24 @@
       "message": "It would be nice if we could avoid this `isolate`, but that would require changing `NameToIndexHashTable` to not have `Handle\u003cName\u003e` as `Shape::Key`, so I\u0027m ok with punting on this for now.",
       "revId": "327a02b8944d0138fd13912c8f62fa0072627760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a9c368_31226d45",
+        "filename": "src/objects/scope-info-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-10T12:05:04Z",
+      "side": 1,
+      "message": "I agree... I can do this in a follow up.",
+      "parentUuid": "7e58e9c4_809d122b",
+      "revId": "327a02b8944d0138fd13912c8f62fa0072627760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

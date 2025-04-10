@@ -50,6 +50,24 @@
       "message": "Could you please move it back to .cc file and make it accept just `Isolate*`? \nI think we should avoid requiring key handles for `HashTable::Lookup` at some point.",
       "revId": "52596524c8528fa930b366c2780c61ab44b4f44c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0af4a79_e5102e55",
+        "filename": "src/objects/scope-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-10T12:05:04Z",
+      "side": 1,
+      "message": "We need to include LocalIsolate* here. The reason is that the ClassScope constructor (defined in scopes.cc) is parameterized on both isolate types.",
+      "parentUuid": "ad43019d_65612310",
+      "revId": "52596524c8528fa930b366c2780c61ab44b4f44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
