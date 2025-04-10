@@ -5,7 +5,6 @@
 #ifndef V8_EXECUTION_ARGUMENTS_H_
 #define V8_EXECUTION_ARGUMENTS_H_
 
-#include "src/execution/clobber-registers.h"
 #include "src/handles/handles.h"
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/objects/objects.h"
@@ -106,12 +105,6 @@ FullObjectSlot Arguments<T>::slot_from_address_at(int index, int offset) const {
   return FullObjectSlot(location + offset);
 }
 
-#ifdef DEBUG
-#define CLOBBER_DOUBLE_REGISTERS() ClobberDoubleRegisters(1, 2, 3, 4);
-#else
-#define CLOBBER_DOUBLE_REGISTERS()
-#endif
-
 // TODO(cbruni): add global flag to check whether any tracing events have been
 // enabled.
 #ifdef V8_RUNTIME_CALL_STATS
@@ -143,7 +136,6 @@ FullObjectSlot Arguments<T>::slot_from_address_at(int index, int offset) const {
   Type Name(int args_length, Address* args_object, Isolate* isolate) {     \
     DCHECK(isolate->context().is_null() || IsContext(isolate->context())); \
     DCHECK(isolate->IsOnCentralStack());                                   \
-    CLOBBER_DOUBLE_REGISTERS();                                            \
     TEST_AND_CALL_RCS(Name)                                                \
     RuntimeArguments args(args_length, args_object);                       \
     return Convert(__RT_impl_##Name(args, isolate));                       \

@@ -1571,8 +1571,6 @@ filegroup(
         "src/execution/arguments.cc",
         "src/execution/arguments.h",
         "src/execution/arguments-inl.h",
-        "src/execution/clobber-registers.cc",
-        "src/execution/clobber-registers.h",
         "src/execution/embedder-state.cc",
         "src/execution/embedder-state.h",
         "src/execution/encoded-c-signature.cc",
