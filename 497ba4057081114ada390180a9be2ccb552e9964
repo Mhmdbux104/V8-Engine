@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f47d26_bf8f1b21",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 63
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-10T09:35:42Z",
+      "side": 1,
+      "message": "The early exit and below one are workaround for SetNamedReference in `heap-snapshot-generator.cc`, please see details in another comment.",
+      "revId": "497ba4057081114ada390180a9be2ccb552e9964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619a409f_67296886",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 63
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-10T09:35:42Z",
+      "side": 1,
+      "message": "If we didn\u0027t use the palceholder builtin for hash calculation, we could avoid the hash check failed.",
+      "revId": "497ba4057081114ada390180a9be2ccb552e9964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80b0cb8_d1b3a1f7",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 63
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-10T09:35:42Z",
+      "side": 1,
+      "message": "There are some tests, like `out/opt.debug/cctest test-heap-profiler/HeapSnapshotAddressReuse --random-seed\u003d-179611124 --nohard-abort --verify-heap --enable-slow-asserts --testing-d8-test-runner --stress-concurrent-inlining`.\n\nThey will check whether there is some object are not reference by any other objects, but in the current design, if we copy the content of `ISX` variant Code object into the placeholder\u0027s Code object, it seems there is non any reference to a `CodeWrapper` object (it\u0027s a wrapper for the placeholder Code object), so the test will fail.\n\nI didn\u0027t know what\u0027s the role of `CodeWrapper`, but I add a reference to it when it lookup for its child (The `ISX` Code builtin object, it\u0027s actually the placeholder, but it\u0027s set by the `ISX` object\u0027s content).\n\nIt will fix the test failed, but I understand it\u0027s not a elegant solution for that, did you have any insight to fix it?",
+      "revId": "497ba4057081114ada390180a9be2ccb552e9964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

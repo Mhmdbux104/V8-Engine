@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a256bb_50518523",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-10T09:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84c250b0_87d99da8",
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "833faa06_2cb4c21f",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I discussed this with colleagues, this approach should work.\n\nThere\u0027s also another idea which might be easier to implement than the above one:\n\n1) for each multi-version builtin define 3 builtin IDs: `Foo`, `Foo_impl_generic`, `Foo_impl_ISX`:\n - `Foo` will not be generated, they\u0027ll just be a copy of `Illegal`\u0027s builtin\u0027s `Code` object, it\u0027s just a placeholder for the selected version, we\u0027ll use this ID for referencing multi-version builtins,\n - `Foo_impl_generic`, `Foo_impl_ISX` - these are the actual variants compiled in respective CPU modes,\n \n2) RO deserializer will copy contents of all `impl_generic`/`impl_ISX` Code objects to `selected` Code object (this can be done right before the RO space sealing),\n\n3) RO deserializer will clear contents of all `selected` builtins by copying contents of `kIllegal`\u0027s `Code` object.\n\nWith this approach, there\u0027s no \"swapping\" and there\u0027s no need to keep track of whether the builtins were swapped or not - we always copy `Code` object contents in one direction `Foo_impl_generic`/`Foo_impl_ISX` -\u003e `Foo` or `Illegal` -\u003e `Foo`.\nThis approach will also allow us to support more versions than just two if we ever need them.\n\nWDYT?",
       "parentUuid": "80e8438a_713df2c2",
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0821b1d_2fb401cf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-10T09:35:42Z",
+      "side": 1,
+      "message": "Thank you for your insighful suggestion!\n\nI tried to update this CL with the new design, but there is still some problems I would like to discuss with you:\n1. For the `3)` you mentioned, I understand what you mean is `serializer`, but not `deserializer`, right? \nIIUC, it\u0027s not a nesscerry step for copying `kIllegal` to placeholder code object in serialization, because in each deserialization, we will select one variant to the palce holder, so the copying step seems redundant, WDYT?\n2.There are some test failed, which may related to some object was not referenced by another objects, because we erase the content of `placeholder` code object, and the original `placeholder` code object seems to be the only one object which refernce to it, please see details in another comment.\n3. In some test case, the `PostProcessCode` method will not be invoked for builtins, like the current failed test bot, so it will call the the `placeholder` builtin, which will cause crash, I didn\u0027t know why it was not invoked, I\u0027m still investigate on it, did you have any insights about it?\n\nThank you for your time again!",
+      "parentUuid": "dff6f552_f2b2272d",
       "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
