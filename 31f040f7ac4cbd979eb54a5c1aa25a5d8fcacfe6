@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca43cb7_be25e4d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2025-04-10T09:57:37Z",
+      "side": 1,
+      "message": "PTAL! It doesn\u0027t look to me like the reason for clobbering the registers is still relevant, but if you\u0027d prefer to keep it, an alternative is to add the clobbered registers to the inline assembly clobber list to avoid breaking the ABI.",
+      "revId": "31f040f7ac4cbd979eb54a5c1aa25a5d8fcacfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
