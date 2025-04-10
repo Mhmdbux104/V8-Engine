@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "6ef15aa541869e12452092f65a7113f803a609b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56276a9_65a7d5e4",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_try_catch.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2025-04-10T09:04:24Z",
+      "side": 1,
+      "message": "not sure if \u0027unsafe\u0027 is the right word, I think \"permissive\"- or \"dummy object\"-try-catch might be a bit more descriptive but otherwise yeah I like this a bit more? 😊",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "98a0c8fa_3f414d28",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/clusterfuzz/js_fuzzer/test/test_try_catch.js",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "  // Uses permissive try-catch wrapper.\n  it(\u0027wraps with permissive try-catch\u0027, () \u003d\u003e {\n"
+            },
+            {
+              "path": "tools/clusterfuzz/js_fuzzer/test/test_try_catch.js",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "    sandbox.stub(tryCatch, \u0027PERMISSIVE_WRAPPER_PROB\u0027).value(1.0);\n    testTryCatch(loadSource(), \u0027try_catch_permissive_expected.js\u0027);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6ef15aa541869e12452092f65a7113f803a609b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
