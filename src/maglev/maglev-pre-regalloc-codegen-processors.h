@@ -16,6 +16,7 @@ namespace v8::internal::maglev {
 
 class ValueLocationConstraintProcessor {
  public:
+  explicit ValueLocationConstraintProcessor(Graph* graph) : graph_(graph) {}
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) {}
   void PostProcessBasicBlock(BasicBlock* block) {}
@@ -28,10 +29,21 @@ class ValueLocationConstraintProcessor {
   ProcessResult Process(NAME* node, const ProcessingState& state) { \
     node->InitTemporaries();                                        \
     node->SetValueLocationConstraints();                            \
+    if constexpr (IsValueNode(Node::opcode_of<NAME>)) {             \
+      if (V8_UNLIKELY(v8_flags.maglev_regalloc_future)) {           \
+        ValueNode* value_node = node->Cast<ValueNode>();            \
+        if (value_node->use_double_register()) {                    \
+          graph_->uses_double_register_ = true;                     \
+        }                                                           \
+      }                                                             \
+    }                                                               \
     return ProcessResult::kContinue;                                \
   }
   NODE_BASE_LIST(DEF_PROCESS_NODE)
 #undef DEF_PROCESS_NODE
+
+ private:
+  Graph* graph_;
 };
 
 class DecompressedUseMarkingProcessor {
@@ -149,12 +161,17 @@ class LiveRangeAndNextUseProcessor {
   explicit LiveRangeAndNextUseProcessor(MaglevCompilationInfo* compilation_info,
                                         Graph* graph,
                                         RegallocInfo* regalloc_info)
-      : compilation_info_(compilation_info), regalloc_info_(regalloc_info) {}
+      : compilation_info_(compilation_info),
+        graph_(graph),
+        regalloc_info_(regalloc_info) {}
 
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) { DCHECK(loop_used_nodes_.empty()); }
   void PostProcessBasicBlock(BasicBlock* block) {}
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    if (block->successors().size() == 0) {
+      graph_->MarkExitBlock(block);
+    }
     if (!block->has_state()) return BlockProcessResult::kContinue;
     if (block->state()->is_loop()) {
       loop_used_nodes_.push_back(
@@ -166,7 +183,7 @@ class LiveRangeAndNextUseProcessor {
 
   template <typename NodeT>
   ProcessResult Process(NodeT* node, const ProcessingState& state) {
-    node->set_id(next_node_id_++);
+    node->set_id(graph_->next_node_id());
     LoopUsedNodes* loop_used_nodes = GetCurrentLoopUsedNodes();
     if (loop_used_nodes && node->properties().is_call() &&
         loop_used_nodes->header->has_state()) {
@@ -231,7 +248,7 @@ class LiveRangeAndNextUseProcessor {
       // on use positions and calls inside the loop.
       RegallocInfo::RegallocLoopInfo& loop_info =
           regalloc_info_->loop_info_
-              .emplace(loop_used_nodes.header->id(), compilation_info_->zone())
+              .emplace(loop_used_nodes.header, compilation_info_->zone())
               .first->second;
       for (auto p : loop_used_nodes.used_nodes) {
         // If the node is used before the first call and after the last call,
@@ -364,9 +381,9 @@ class LiveRangeAndNextUseProcessor {
   }
 
   MaglevCompilationInfo* compilation_info_;
+  Graph* graph_;
   RegallocInfo* regalloc_info_;
   std::vector<LoopUsedNodes> loop_used_nodes_;
-  uint32_t next_node_id_ = kFirstValidNodeId;
 };
 
 }  // namespace v8::internal::maglev

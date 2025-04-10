@@ -30,7 +30,7 @@ struct RegallocInfo {
     explicit RegallocLoopInfo(Zone* zone)
         : reload_hints_(0, zone), spill_hints_(0, zone) {}
   };
-  absl::flat_hash_map<BasicBlock::Id, RegallocLoopInfo> loop_info_;
+  std::unordered_map<BasicBlock*, RegallocLoopInfo> loop_info_;
 };
 
 // Represents the state of the register frame during register allocation,
@@ -156,6 +156,8 @@ class StraightForwardRegisterAllocator {
   StraightForwardRegisterAllocator(MaglevCompilationInfo* compilation_info,
                                    Graph* graph, RegallocInfo* regalloc_info);
   ~StraightForwardRegisterAllocator();
+
+  void Apply();
 
  private:
   RegisterFrameState<Register> general_registers_;

@@ -4373,6 +4373,7 @@ v8_header_set("v8_internal_headers") {
       "src/maglev/maglev-post-hoc-optimizations-processors.h",
       "src/maglev/maglev-pre-regalloc-codegen-processors.h",
       "src/maglev/maglev-regalloc-data.h",
+      "src/maglev/maglev-regalloc-future.h",
       "src/maglev/maglev-regalloc.h",
       "src/maglev/maglev-register-frame-array.h",
       "src/maglev/maglev.h",
@@ -5835,6 +5836,7 @@ v8_source_set("v8_base_without_compiler") {
       "src/maglev/maglev-ir.cc",
       "src/maglev/maglev-phi-representation-selector.cc",
       "src/maglev/maglev-pipeline-statistics.cc",
+      "src/maglev/maglev-regalloc-future.cc",
       "src/maglev/maglev-regalloc.cc",
       "src/maglev/maglev.cc",
     ]

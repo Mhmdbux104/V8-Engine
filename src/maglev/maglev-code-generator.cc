@@ -949,6 +949,12 @@ class MaglevCodeGeneratingNodeProcessor {
       }
     }
 
+    if (v8_flags.maglev_regalloc_future) {
+      register_moves.EmitMoves(scratch);
+      double_register_moves.EmitMoves(double_scratch);
+      return;
+    }
+
     target->state()->register_state().ForEachGeneralRegister(
         [&](Register reg, RegisterState& state) {
           // Don't clobber registers set by a Phi.

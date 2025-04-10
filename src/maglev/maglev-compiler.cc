@@ -46,6 +46,7 @@
 #include "src/maglev/maglev-post-hoc-optimizations-processors.h"
 #include "src/maglev/maglev-pre-regalloc-codegen-processors.h"
 #include "src/maglev/maglev-regalloc-data.h"
+#include "src/maglev/maglev-regalloc-future.h"
 #include "src/maglev/maglev-regalloc.h"
 #include "src/objects/code-inl.h"
 #include "src/objects/js-function.h"
@@ -228,6 +229,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
                           MaxCallDepthProcessor, LiveRangeAndNextUseProcessor,
                           DecompressedUseMarkingProcessor>
           processor(DeadNodeSweepingProcessor{compilation_info},
+                    ValueLocationConstraintProcessor{graph},
                     LiveRangeAndNextUseProcessor{compilation_info, graph,
                                                  &regalloc_info});
       processor.ProcessGraph(graph);
@@ -239,11 +241,20 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
       PrintGraph(std::cout, compilation_info, graph);
     }
 
+    std::optional<ExperimentalRegisterAllocator> experimental_alloc;
     {
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                    "V8.Maglev.RegisterAllocation");
-      StraightForwardRegisterAllocator allocator(compilation_info, graph,
-                                                 &regalloc_info);
+      RuntimeCallTimerScope scope(local_isolate,
+                                  RuntimeCallCounterId::kMaglevRegalloc);
+      if (v8_flags.maglev_regalloc_future && !graph->uses_double_register_) {
+        experimental_alloc.emplace(compilation_info, graph);
+        experimental_alloc->Apply();
+      } else {
+        StraightForwardRegisterAllocator allocator(compilation_info, graph,
+                                                   &regalloc_info);
+        allocator.Apply();
+      }
     }
 
     if (is_tracing_enabled &&
@@ -251,6 +262,10 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
       UnparkedScopeIfOnBackground unparked_scope(local_isolate->heap());
       std::cout << "After register allocation" << std::endl;
       PrintGraph(std::cout, compilation_info, graph);
+    }
+
+    if (experimental_alloc) {
+      experimental_alloc->Verify();
     }
   }
 
