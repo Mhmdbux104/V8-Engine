@@ -33,7 +33,7 @@
 #include "src/objects/free-space-inl.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/instance-type.h"
+#include "src/objects/instance-type-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-atomics-synchronization-inl.h"
@@ -994,10 +994,16 @@ void DescriptorArray::DescriptorArrayVerify(Isolate* isolate) {
     // Check that properties with private symbols names are non-enumerable, and
     // that fields are in order.
     int expected_field_index = 0;
+    bool is_json_fast_iterable = true;
+    // Skip check if keys don't contain escape characters if the heap is tearing
+    // down. In that case some external strings (with stack allocated resources
+    // for testing) are not accessible anymore.
+    const bool check_fast_iterable_keys = !isolate->heap()->IsTearingDown();
     for (InternalIndex descriptor :
          InternalIndex::Range(number_of_descriptors())) {
       Tagged<Object> key =
           *(GetDescriptorSlot(descriptor.as_int()) + kEntryKeyIndex);
+      if (IsSymbol(key)) is_json_fast_iterable = false;
       // number_of_descriptors() may be out of sync with the actual descriptors
       // written during descriptor array construction.
       if (IsUndefined(key, isolate)) continue;
@@ -1005,7 +1011,15 @@ void DescriptorArray::DescriptorArrayVerify(Isolate* isolate) {
       if (Cast<Name>(key)->IsPrivate()) {
         CHECK_NE(details.attributes() & DONT_ENUM, 0);
       }
+      if (check_fast_iterable_keys && Is<String>(key)) {
+        Tagged<String> string_key = Cast<String>(key);
+        is_json_fast_iterable =
+            is_json_fast_iterable &&
+            InstanceTypeChecker::IsOneByteString(string_key->map()) &&
+            String::DoesNotContainEscapeCharacters(string_key);
+      }
       Tagged<MaybeObject> value = GetValue(descriptor);
+      if (details.IsDontEnum()) is_json_fast_iterable = false;
       if (details.location() == PropertyLocation::kField) {
         CHECK_EQ(details.field_index(), expected_field_index);
         CHECK(value == FieldType::None() || value == FieldType::Any() ||
@@ -1014,8 +1028,11 @@ void DescriptorArray::DescriptorArrayVerify(Isolate* isolate) {
       } else {
         CHECK(!value.IsWeakOrCleared());
         CHECK(!IsMap(Cast<Object>(value)));
+        is_json_fast_iterable = false;
       }
     }
+    CHECK_IMPLIES(fast_iterable() == FastIterableState::kJsonFast,
+                  is_json_fast_iterable);
   }
 }
 
