@@ -67,6 +67,60 @@
       "message": "```suggestion\n      backing_buffer-\u003eGetBackingStore()-\u003ebyte_length();\n```\n\nThe default memory order (relaxed) should be fine, since we explicitly don\u0027t care about GSABs.",
       "revId": "6ddc97faecae204f27b44843c40ea7d2fb3d332b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87cf1428_061cfaf9",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-10T07:21:41Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "447a5018_eed7e04b",
+      "fixSuggestions": [
+        {
+          "fixId": "e580ff85_09c612f3",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "src/objects/js-array-buffer-inl.h",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 80
+              },
+              "replacement": "      backing_buffer-\u003eGetBackingStore()-\u003ebyte_length();"
+            }
+          ]
+        }
+      ],
+      "revId": "6ddc97faecae204f27b44843c40ea7d2fb3d332b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461a4cb0_de0dd917",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-10T07:21:41Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "447a5018_eed7e04b",
+      "revId": "6ddc97faecae204f27b44843c40ea7d2fb3d332b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
