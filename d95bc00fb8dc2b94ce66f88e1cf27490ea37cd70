@@ -33,6 +33,24 @@
       "message": "Hi there are some build failed.",
       "revId": "d95bc00fb8dc2b94ce66f88e1cf27490ea37cd70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da1e1d4_fa72dfc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-04-10T02:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cc05e88_ad2ddfd2",
+      "revId": "d95bc00fb8dc2b94ce66f88e1cf27490ea37cd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
