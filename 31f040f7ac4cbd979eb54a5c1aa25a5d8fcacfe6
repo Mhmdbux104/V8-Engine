@@ -69,6 +69,24 @@
       "parentUuid": "890e61ec_f8508325",
       "revId": "31f040f7ac4cbd979eb54a5c1aa25a5d8fcacfe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac977cf_04cc2189",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2025-04-10T13:16:12Z",
+      "side": 1,
+      "message": "I see - this is trying to make sure that generated code that calls into the runtime functions defined by these macros saves and restores caller-saved FP registers where needed. I misunderstood what it\u0027s trying to do.\n\nAnd telling the compiler we are clobbering the registers would defeat the point - there\u0027s a small chance, of course, that the compiler could still decide to use the caller-saved fp regs around the inline asm but that\u0027s probably a low risk here.\n\nI\u0027ll abandon this change for now but still look into this, as there\u0027s at least an issue with callee-saved registers. I\u0027ll take another look at the failures I see with https://chromium-review.googlesource.com/c/v8/v8/+/6439508, in case I misunderstood/misremembered the exact cause and there\u0027s another issue too.\n\nMeanwhile, I think it\u0027s still worth taking a look at https://chromium-review.googlesource.com/c/v8/v8/+/6439508 if you can, enabling the simulator natively on arm64 has been quite helpful for us.",
+      "parentUuid": "a79ccc13_c3bb7659",
+      "revId": "31f040f7ac4cbd979eb54a5c1aa25a5d8fcacfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
