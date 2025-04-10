@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a739c7e3_b8fc37bf",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-10T22:22:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7cd59b87_976b1671",
+      "range": {
+        "startLine": 1411,
+        "startChar": 0,
+        "endLine": 1413,
+        "endChar": 0
+      },
+      "revId": "29f549cfeb20ba7adbfe0a2bd4122da5a0e0a552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75ce2028_51a91af5",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-04-10T13:15:47Z",
       "side": 1,
       "message": "Coding style nit: `cont_imm` to follow the \"Do not abbreviate by deleting letters within a word\" rule.\nhttps://google.github.io/styleguide/cppguide.html#General_Naming_Rules",
+      "range": {
+        "startLine": 4399,
+        "startChar": 23,
+        "endLine": 4399,
+        "endChar": 25
+      },
+      "revId": "29f549cfeb20ba7adbfe0a2bd4122da5a0e0a552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35b548e_b789090a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4399,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-10T22:22:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "75ce2028_51a91af5",
       "range": {
         "startLine": 4399,
         "startChar": 23,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd47f6f_dfba4195",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4408,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-10T22:22:15Z",
+      "side": 1,
+      "message": "Agree to disagree. I agree with the guidelines. I am not sure that my use of blank lines violates those guidelines. However, I will remove some of them.",
+      "parentUuid": "33e515eb_125d2676",
+      "revId": "29f549cfeb20ba7adbfe0a2bd4122da5a0e0a552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b8c6088_9a19aebb",
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df067ed_302822b5",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4437,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-10T22:22:15Z",
+      "side": 1,
+      "message": "I had to also fix the implementation of operator+.",
+      "parentUuid": "6b8c6088_9a19aebb",
+      "range": {
+        "startLine": 4434,
+        "startChar": 0,
+        "endLine": 4437,
+        "endChar": 0
+      },
+      "revId": "29f549cfeb20ba7adbfe0a2bd4122da5a0e0a552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fa83291_74b04064",
@@ -134,6 +224,30 @@
       "writtenOn": "2025-04-10T13:15:47Z",
       "side": 1,
       "message": "I would suggest uncommenting this and leaving an `UNIMPLEMENTED()` in the Liftoff and Turboshaft interface definitions instead. This would make it self-documenting and would ensure that we have a clean crash if we accidentally run this before it is implemented.\nSame for the other instructions.",
+      "range": {
+        "startLine": 4452,
+        "startChar": 0,
+        "endLine": 4455,
+        "endChar": 0
+      },
+      "revId": "29f549cfeb20ba7adbfe0a2bd4122da5a0e0a552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50725964_97b47f54",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4455,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-10T22:22:15Z",
+      "side": 1,
+      "message": "I have done it for cont.bind. \nI will do it for the other instructions in follow up CL(s).",
+      "parentUuid": "3fa83291_74b04064",
       "range": {
         "startLine": 4452,
         "startChar": 0,
