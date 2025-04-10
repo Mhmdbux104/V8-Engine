@@ -33,6 +33,24 @@
       "message": "Hm with this change it can never return undefined, right? \nIt definitely changes how things behave that we wrap. We can do this, if this is what we want. Alternatively we might want to have to versions of the try-catch wrapper? one that returns a dummy and one that does not?",
       "revId": "6eacfccd1187856b371d663d9c22f7a74ccb7925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc69ac99_1909194a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-10T08:40:51Z",
+      "side": 1,
+      "message": "Done. Left the old undefined with a low prob of 10%. Added a test in https://crrev.com/c/6440171/5..7 which requires re-review.",
+      "parentUuid": "ea657a4e_c0c8563f",
+      "revId": "6eacfccd1187856b371d663d9c22f7a74ccb7925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
