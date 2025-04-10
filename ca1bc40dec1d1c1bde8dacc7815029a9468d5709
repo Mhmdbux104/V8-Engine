@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7c7090_2e069c84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-10T22:16:10Z",
+      "side": 1,
+      "message": "Marja, PTAL. I\u0027m choosing to not add a regression test since I feel like it\u0027ll be slow and we\u0027ll end up needing to skip it in a bunch of places. I\u0027m not sure how much value a regression testing the limit in this particular API is. Let me know if you\u0027d still like a test.",
+      "revId": "ca1bc40dec1d1c1bde8dacc7815029a9468d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
