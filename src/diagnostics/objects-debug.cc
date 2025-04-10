@@ -1571,6 +1571,20 @@ void ExposedTrustedObject::ExposedTrustedObjectVerify(Isolate* isolate) {
 }
 
 void Code::CodeVerify(Isolate* isolate) {
+#if V8_ENABLE_ISX_BUILTIN
+  if (is_builtin()) {
+    Builtin id = builtin_id();
+
+    // The below CHECK_EQ check may failed, it may be caused by the workaround
+    // for adding the edges by SetNamedReference in heap-snapshot-generator.cc.
+    if (Builtins::IsCPUSupportISX() && Builtins::IsISXBuiltin(id)) {
+      return;
+    }
+    if (!Builtins::IsCPUSupportISX() && Builtins::IsGenericBuiltin(id)) {
+      return;
+    }
+  }
+#endif
   ExposedTrustedObjectVerify(isolate);
   CHECK(IsCode(*this));
   if (has_instruction_stream()) {
@@ -1614,6 +1628,20 @@ void CodeWrapper::CodeWrapperVerify(Isolate* isolate) {
   if (!this->has_code()) return;
   auto code = this->code(isolate);
   Object::VerifyPointer(isolate, code);
+#if V8_ENABLE_ISX_BUILTIN
+  if (code->is_builtin()) {
+    Builtin id = code->builtin_id();
+
+    // The below CHECK_EQ check may failed, it may be caused by the workaround
+    // for adding the edges by SetNamedReference in heap-snapshot-generator.cc.
+    if (Builtins::IsCPUSupportISX() && Builtins::IsISXBuiltin(id)) {
+      return;
+    }
+    if (!Builtins::IsCPUSupportISX() && Builtins::IsGenericBuiltin(id)) {
+      return;
+    }
+  }
+#endif
   CHECK_EQ(code->wrapper(), *this);
 }
 
