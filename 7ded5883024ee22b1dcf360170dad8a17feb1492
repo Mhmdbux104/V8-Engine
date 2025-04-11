@@ -427,6 +427,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00192555_e6a07d6a",
+        "filename": "tools/testrunner/outproc/filecheck.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-11T08:38:15Z",
+      "side": 1,
+      "message": "Either way, on the bots this is going to be fine. On developer machines, I can\u0027t foresee if weird things can happen if a dev doesn\u0027t have vpython boostrapped and then via multiprocessing, several vpython processes start running in the same time from different processes. But I\u0027d hope that vpython properly locks that...",
+      "parentUuid": "a5041468_3bf16d3b",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7781ba8_6dade401",
@@ -440,6 +464,24 @@
       "writtenOn": "2025-04-09T15:09:42Z",
       "side": 1,
       "message": "I guess, this is a hack but if I just print an error here, the CI will not display it to the user as the python output doesn\u0027t seem to be piped to the error reporting.\nAny concerns about this? 😊",
+      "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305abff8_28179d20",
+        "filename": "tools/testrunner/outproc/filecheck.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-11T08:38:15Z",
+      "side": 1,
+      "message": "Nope, the hack is quite contained... there we have worse :)",
+      "parentUuid": "d7781ba8_6dade401",
       "revId": "7ded5883024ee22b1dcf360170dad8a17feb1492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
