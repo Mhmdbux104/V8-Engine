@@ -16,6 +16,24 @@
       "message": "LGTM.\n\nInteresting failure mode 😊\nI suppose this could indeed happen to (almost?) any exception we throw. Surprising that fuzzers haven\u0027t stumbled over it before.",
       "revId": "992f8d3a8361e4793befa5ae54d66d19a919a906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179f3384_89480339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-11T17:13:21Z",
+      "side": 1,
+      "message": "It is kind of surprising, but it does require that we reach the heap near-limit right when we allocate the exception. The module from the repro works by allocating a few wasm GC arrays with large sizes and I guess that it had to find the right sizes by pure luck.",
+      "parentUuid": "a79984a2_78a10b4a",
+      "revId": "992f8d3a8361e4793befa5ae54d66d19a919a906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
