@@ -3686,6 +3686,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       TNode<Int32T> instance_type, TNode<IntPtrT> key, Label* next_holder,
       Label* if_bailout)>;
 
+
+  void TryDescriptorCacheLookup(TNode<ExternalReference> cache, TNode<Map> map, TNode<Name> name, /*TVariable<Int32T>* descriptor_ix,*/ Label* cache_hit, Label* cache_nonexistent, Label* cache_miss);
   // Generic property prototype chain lookup generator.
   // For properties it generates lookup using given {lookup_property_in_holder}
   // and for elements it uses {lookup_element_in_holder}.

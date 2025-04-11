@@ -24,12 +24,18 @@ int DescriptorLookupCache::Hash(Tagged<Map> source, Tagged<Name> name) {
 }
 
 int DescriptorLookupCache::Lookup(Tagged<Map> source, Tagged<Name> name) {
+  printf("DescriptorLookupCache::Lookup\n");
+  Print(source);
+  Print(name);
   int index = Hash(source, name);
+  printf("hash is: %d\n", index);
   Key& key = keys_[index];
   // Pointers in the table might be stale, so use SafeEquals.
   if (key.source.SafeEquals(source) && key.name.SafeEquals(name)) {
+    //printf("found\n");
     return results_[index];
   }
+  //printf("not found\n");
   return kAbsent;
 }
 
