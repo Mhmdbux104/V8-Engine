@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11178e2c_5fe05a50",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-11T18:41:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07179fa3_7e05d2de",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 16
+      },
+      "revId": "8708c0284e8731e5db60407ede67dd4ade8a2b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35397afa_3aed0143",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-04-11T15:46:16Z",
       "side": 1,
       "message": "This is a read-only flag in this configuration and we\u0027re checking that it\u0027s true in a `static_assert`. Why is this necessary?",
+      "revId": "8708c0284e8731e5db60407ede67dd4ade8a2b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87c714f_60f38154",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-11T18:41:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35397afa_3aed0143",
       "revId": "8708c0284e8731e5db60407ede67dd4ade8a2b40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

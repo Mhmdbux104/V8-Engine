@@ -16,6 +16,24 @@
       "message": "IIUC, this used to bail out in production.\nIt will not anymore.\nIs this intended?",
       "revId": "38539e04a7020fcf9be8b1747d85dd115623a107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56c29e2_8c963173",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-11T18:41:45Z",
+      "side": 0,
+      "message": "Yes, it\u0027s intended. Afaict this method is only ever used from CSS. Also, I checked separately and removing it doesn\u0027t affect benchmark scores.",
+      "parentUuid": "e18d63aa_52ff1bdb",
+      "revId": "38539e04a7020fcf9be8b1747d85dd115623a107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
