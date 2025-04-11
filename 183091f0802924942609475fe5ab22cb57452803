@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0e53405e_c1ff8b55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-11T07:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad643bed_72d70518",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "183091f0802924942609475fe5ab22cb57452803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6985e396_f88855ca",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7351bd38_d7ca5d9d",
+        "filename": "src/heap/gc-callbacks-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-11T07:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4520ad1a_040ba8e2",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "183091f0802924942609475fe5ab22cb57452803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c51030e_4d7db64d",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-04-11T06:38:23Z",
       "side": 1,
       "message": "Add virtual default dtor",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 8
+      },
+      "revId": "183091f0802924942609475fe5ab22cb57452803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c27d81_b463c389",
+        "filename": "src/heap/gc-callbacks.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-11T07:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c51030e_4d7db64d",
       "range": {
         "startLine": 90,
         "startChar": 7,
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29cf411_6b92cc8e",
+        "filename": "src/heap/gc-callbacks.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-11T07:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22bafcf6_a3a94cc9",
+      "range": {
+        "startLine": 151,
+        "startChar": 26,
+        "endLine": 151,
+        "endChar": 27
+      },
+      "revId": "183091f0802924942609475fe5ab22cb57452803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54b72137_4e5469d4",
@@ -140,6 +236,30 @@
       "writtenOn": "2025-04-08T12:10:19Z",
       "side": 1,
       "message": "Is this test representative for the use case or just simplified down to GC handling?\n\nIf this is the use case: Why is the call site not using a FixedArray itself?",
+      "range": {
+        "startLine": 210,
+        "startChar": 13,
+        "endLine": 210,
+        "endChar": 52
+      },
+      "revId": "183091f0802924942609475fe5ab22cb57452803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21571583_1ea5b28b",
+        "filename": "test/unittests/heap/local-heap-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-11T07:01:29Z",
+      "side": 1,
+      "message": "As discussed offline: This is just GC handling.",
+      "parentUuid": "54b72137_4e5469d4",
       "range": {
         "startLine": 210,
         "startChar": 13,
