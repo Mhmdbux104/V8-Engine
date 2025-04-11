@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abf75f7_5e1b7c66",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-11T17:04:39Z",
+      "side": 1,
+      "message": "No, that\u0027s an oversight, and in fact explains the failing try job. Thanks for catching it!",
+      "parentUuid": "88d01528_f0237ee6",
+      "range": {
+        "startLine": 286,
+        "startChar": 13,
+        "endLine": 286,
+        "endChar": 22
+      },
+      "revId": "43f05b3cd8af55de1a2031b11d6cf20267d5e4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8185d1a0_730023ec",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-04-11T16:47:04Z",
       "side": 1,
       "message": "Nit: This being an integer makes all the other code harder to read.\nI\u0027d rather have a C++ struct for that?\nEspecially the static `refcount()` function is imo confusing on the call sites.\n```\nstruct Field { int refcount: 31; bool isDying: 1; };\nstatic_assert(std::atomic\u003cField\u003e::is_always_lock_free);\n```\nSeems to not be any kind of issue? (You\u0027ll probably need some instance function like `AsDying()` to do the `old_value | kIsDyingMask` but otherwise this should be much more readable and has proper strong typing, wdyt? (Can be a follow-up)",
+      "range": {
+        "startLine": 510,
+        "startChar": 14,
+        "endLine": 510,
+        "endChar": 22
+      },
+      "revId": "43f05b3cd8af55de1a2031b11d6cf20267d5e4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a0c199_068e2ecd",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-11T17:04:39Z",
+      "side": 1,
+      "message": "I gave that a quick shot, but `fetch_add`/`fetch_sub` don\u0027t like it. So I\u0027ll leave any refactorings for later.",
+      "parentUuid": "8185d1a0_730023ec",
       "range": {
         "startLine": 510,
         "startChar": 14,
