@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e60ee7_c6241778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-11T07:04:20Z",
+      "side": 1,
+      "message": "lgtm, look at anything that\u0027s not wasm-specific",
+      "revId": "7603544d544dd0840d159d6ad51991cdf9c6d6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50d5c8a3_694f6fb0",
@@ -65,6 +82,30 @@
       "writtenOn": "2025-04-10T13:18:40Z",
       "side": 1,
       "message": "Not positive this is needed at all.",
+      "range": {
+        "startLine": 4118,
+        "startChar": 5,
+        "endLine": 4118,
+        "endChar": 34
+      },
+      "revId": "7603544d544dd0840d159d6ad51991cdf9c6d6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf49968_334ccc2c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4118,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-11T07:04:20Z",
+      "side": 1,
+      "message": "Any reason why this would be needed? You only should need the `shared_heap` implication in the flags (as you have) to enable the GC-related shared heap infra.",
+      "parentUuid": "50d5c8a3_694f6fb0",
       "range": {
         "startLine": 4118,
         "startChar": 5,
