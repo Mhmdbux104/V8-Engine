@@ -13,6 +13,7 @@
 #include "src/objects/casting.h"
 #include "src/objects/dictionary-inl.h"
 #include "src/objects/fixed-array-inl.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/js-function-inl.h"
 #include "src/objects/js-objects-inl.h"
 #include "src/objects/map-inl.h"
@@ -61,24 +62,24 @@ NEVER_READ_ONLY_SPACE_IMPL(Context)
 
 RELAXED_SMI_ACCESSORS(Context, length, kLengthOffset)
 
+bool Context::ElementAtIsTheHole(int index) const {
+  return IsTheHole(raw_get(index));
+}
+
 Tagged<Object> Context::get(int index) const {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   return get(cage_base, index);
 }
 
 Tagged<Object> Context::get(PtrComprCageBase cage_base, int index) const {
-  DCHECK_LT(static_cast<unsigned int>(index),
-            static_cast<unsigned int>(length(kRelaxedLoad)));
-  return TaggedField<Object>::Relaxed_Load(cage_base, *this,
-                                           OffsetOfElementAt(index));
+  Tagged<Object> value = raw_get(cage_base, index);
+  DCHECK(!IsContextCell(value));
+  return value;
 }
 
 void Context::set(int index, Tagged<Object> value, WriteBarrierMode mode) {
-  DCHECK_LT(static_cast<unsigned int>(index),
-            static_cast<unsigned int>(length(kRelaxedLoad)));
-  const int offset = OffsetOfElementAt(index);
-  RELAXED_WRITE_FIELD(*this, offset, value);
-  CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);
+  DCHECK(!IsContextCell(value));
+  raw_set(index, value, mode);
 }
 
 Tagged<Object> Context::get(int index, AcquireLoadTag tag) const {
@@ -87,24 +88,57 @@ Tagged<Object> Context::get(int index, AcquireLoadTag tag) const {
 }
 
 Tagged<Object> Context::get(PtrComprCageBase cage_base, int index,
-                            AcquireLoadTag) const {
-  DCHECK_LT(static_cast<unsigned int>(index),
-            static_cast<unsigned int>(length(kRelaxedLoad)));
-  return ACQUIRE_READ_FIELD(*this, OffsetOfElementAt(index));
+                            AcquireLoadTag tag) const {
+  Tagged<Object> value = raw_get(cage_base, index, tag);
+  DCHECK(!IsContextCell(value));
+  return value;
 }
 
 void Context::set(int index, Tagged<Object> value, WriteBarrierMode mode,
-                  ReleaseStoreTag) {
-  DCHECK_LT(static_cast<unsigned int>(index),
-            static_cast<unsigned int>(length(kRelaxedLoad)));
-  const int offset = OffsetOfElementAt(index);
-  RELEASE_WRITE_FIELD(*this, offset, value);
-  CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);
+                  ReleaseStoreTag tag) {
+  DCHECK(!IsContextCell(value));
+  raw_set(index, value, mode, tag);
 }
 
 void NativeContext::set(int index, Tagged<Object> value, WriteBarrierMode mode,
                         ReleaseStoreTag tag) {
   Context::set(index, value, mode, tag);
+}
+
+Tagged<Object> Context::raw_get(int index) const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return raw_get(cage_base, index);
+}
+
+Tagged<Object> Context::raw_get(PtrComprCageBase cage_base, int index) const {
+  DCHECK_LT(static_cast<unsigned int>(index),
+            static_cast<unsigned int>(length(kRelaxedLoad)));
+  return TaggedField<Object>::Relaxed_Load(cage_base, *this,
+                                           OffsetOfElementAt(index));
+}
+
+void Context::raw_set(int index, Tagged<Object> value, WriteBarrierMode mode) {
+  DCHECK_LT(static_cast<unsigned int>(index),
+            static_cast<unsigned int>(length(kRelaxedLoad)));
+  const int offset = OffsetOfElementAt(index);
+  RELAXED_WRITE_FIELD(*this, offset, value);
+  CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);
+}
+
+Tagged<Object> Context::raw_get(PtrComprCageBase cage_base, int index,
+                                AcquireLoadTag) const {
+  DCHECK_LT(static_cast<unsigned int>(index),
+            static_cast<unsigned int>(length(kRelaxedLoad)));
+  return ACQUIRE_READ_FIELD(*this, OffsetOfElementAt(index));
+}
+
+void Context::raw_set(int index, Tagged<Object> value, WriteBarrierMode mode,
+                      ReleaseStoreTag) {
+  DCHECK_LT(static_cast<unsigned int>(index),
+            static_cast<unsigned int>(length(kRelaxedLoad)));
+  const int offset = OffsetOfElementAt(index);
+  RELEASE_WRITE_FIELD(*this, offset, value);
+  CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);
 }
 
 ACCESSORS(Context, scope_info, Tagged<ScopeInfo>, kScopeInfoOffset)
@@ -173,6 +207,13 @@ bool Context::IsEvalContext() const {
 
 bool Context::IsScriptContext() const {
   return map()->instance_type() == SCRIPT_CONTEXT_TYPE;
+}
+
+inline bool Context::HasContextCells() const {
+  if (v8_flags.script_context_cells) {
+    return IsScriptContext();
+  }
+  return false;
 }
 
 bool Context::HasSameSecurityTokenAs(Tagged<Context> that) const {

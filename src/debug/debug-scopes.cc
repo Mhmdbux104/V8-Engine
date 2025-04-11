@@ -851,12 +851,8 @@ bool ScopeIterator::VisitContextLocals(const Visitor& visitor,
     Handle<String> name(it->name(), isolate_);
     if (ScopeInfo::VariableIsSynthetic(*name)) continue;
     int context_index = scope_info->ContextHeaderLength() + it->index();
-    Handle<Object> value(context->get(context_index), isolate_);
-    if (v8_flags.script_context_cells && context->IsScriptContext()) {
-      value = indirect_handle(Context::LoadScriptContextElement(
-                                  context, context_index, value, isolate_),
-                              isolate_);
-    }
+    Handle<Object> value =
+        indirect_handle(context->LoadElement(context_index, isolate_));
     if (visitor(name, value, scope_type)) return true;
   }
   return false;
@@ -962,16 +958,10 @@ bool ScopeIterator::VisitLocals(const Visitor& visitor, Mode mode,
       case VariableLocation::CONTEXT:
         if (mode == Mode::STACK) continue;
         DCHECK(var->IsContextSlot());
-
         DCHECK_EQ(context_->scope_info()->ContextSlotIndex(*var->name()),
                   index);
-        value = handle(context_->get(index), isolate_);
-
-        if (v8_flags.script_context_cells && context_->IsScriptContext()) {
-          value = indirect_handle(Context::LoadScriptContextElement(
-                                      context_, index, value, isolate_),
-                                  isolate_);
-        }
+        value =
+            indirect_handle(context_->LoadElement(index, isolate_), isolate_);
         break;
 
       case VariableLocation::MODULE: {
@@ -1131,7 +1121,7 @@ bool ScopeIterator::SetLocalVariableValue(DirectHandle<String> variable_name,
               index) {
             return false;
           }
-          if (v8_flags.script_context_cells && context_->IsScriptContext()) {
+          if (context_->HasContextCells()) {
             Context::StoreScriptContextElement(context_, index, new_value,
                                                isolate_);
           } else {

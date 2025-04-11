@@ -626,8 +626,8 @@ constexpr static bool BuiltinMayDeopt(Builtin id) {
     case Builtin::kBaselineOutOfLinePrologue:
     case Builtin::kIncBlockCounter:
     case Builtin::kToObject:
-    case Builtin::kStoreScriptContextSlotBaseline:
-    case Builtin::kStoreCurrentScriptContextSlotBaseline:
+    case Builtin::kStoreCurrentContextElementCanContainCellBaseline:
+    case Builtin::kStoreContextElementCanContainCellBaseline:
     // This one explicitly skips the construct if the debugger is enabled.
     case Builtin::kFindNonDefaultConstructorOrConstruct:
       return false;
@@ -847,7 +847,7 @@ void BaselineCompiler::VisitStaScriptContextSlot() {
   __ Move(value, kInterpreterAccumulatorRegister);
   LoadRegister(context, 0);
   SaveAccumulatorScope accumulator_scope(this, &basm_);
-  CallBuiltin<Builtin::kStoreScriptContextSlotBaseline>(
+  CallBuiltin<Builtin::kStoreContextElementCanContainCellBaseline>(
       context,           // context
       value,             // value
       IndexAsSmi(1),     // slot
@@ -859,7 +859,7 @@ void BaselineCompiler::VisitStaCurrentScriptContextSlot() {
   DCHECK(!AreAliased(value, kInterpreterAccumulatorRegister));
   SaveAccumulatorScope accumulator_scope(this, &basm_);
   __ Move(value, kInterpreterAccumulatorRegister);
-  CallBuiltin<Builtin::kStoreCurrentScriptContextSlotBaseline>(
+  CallBuiltin<Builtin::kStoreCurrentContextElementCanContainCellBaseline>(
       value,           // value
       IndexAsSmi(0));  // slot
 }

@@ -475,8 +475,8 @@ MaybeDirectHandle<Object> LoadGlobalIC::Load(Handle<Name> name,
     if (script_contexts->Lookup(str_name, &lookup_result)) {
       DirectHandle<Context> script_context(
           script_contexts->get(lookup_result.context_index), isolate());
-      DirectHandle<Object> result(script_context->get(lookup_result.slot_index),
-                                  isolate());
+      DirectHandle<Object> result =
+          script_context->LoadElement(lookup_result.slot_index, isolate());
 
       if (IsTheHole(*result, isolate())) {
         // Do not install stubs and stay pre-monomorphic for
@@ -505,12 +505,6 @@ MaybeDirectHandle<Object> LoadGlobalIC::Load(Handle<Name> name,
         TraceIC("LoadGlobalIC", name);
       } else if (state() == NO_FEEDBACK) {
         TraceIC("LoadGlobalIC", name);
-      }
-      if (v8_flags.script_context_cells) {
-        return direct_handle(
-            *Context::LoadScriptContextElement(
-                script_context, lookup_result.slot_index, result, isolate()),
-            isolate());
       }
       return result;
     }
@@ -1713,10 +1707,7 @@ MaybeDirectHandle<Object> StoreGlobalIC::Store(Handle<Name> name,
       return TypeError(MessageTemplate::kConstAssign, global, name);
     }
 
-    Tagged<Object> previous_value =
-        script_context->get(lookup_result.slot_index);
-
-    if (IsTheHole(previous_value, isolate())) {
+    if (script_context->ElementAtIsTheHole(lookup_result.slot_index)) {
       // Do not install stubs and stay pre-monomorphic for uninitialized
       // accesses.
       AllowGarbageCollection yes_gc;
@@ -3047,10 +3038,7 @@ RUNTIME_FUNCTION(Runtime_StoreGlobalIC_Slow) {
 
     {
       DisallowGarbageCollection no_gc;
-      Tagged<Object> previous_value =
-          script_context->get(lookup_result.slot_index);
-
-      if (IsTheHole(previous_value, isolate)) {
+      if (script_context->ElementAtIsTheHole(lookup_result.slot_index)) {
         AllowGarbageCollection yes_gc;
         THROW_NEW_ERROR_RETURN_FAILURE(
             isolate,

@@ -835,7 +835,7 @@ MaybeDirectHandle<Object> LoadLookupSlot(
     // receiver is the global object; see ECMA-262, 3rd., 10.1.6 and 10.2.3.
     Handle<Object> receiver = isolate->factory()->undefined_value();
     DirectHandle<Object> value =
-        direct_handle(holder_context->get(index), isolate);
+        direct_handle(holder_context->raw_get(index), isolate);
     // Check for uninitialized bindings.
     if (flag == kNeedsInitialization && IsTheHole(*value, isolate)) {
       THROW_NEW_ERROR(isolate,
@@ -843,11 +843,6 @@ MaybeDirectHandle<Object> LoadLookupSlot(
     }
     DCHECK(!IsTheHole(*value, isolate));
     if (receiver_return) *receiver_return = receiver;
-    if (v8_flags.script_context_cells && holder_context->IsScriptContext()) {
-      return direct_handle(*Context::LoadScriptContextElement(
-                               holder_context, index, value, isolate),
-                           isolate);
-    }
     return value;
   }
 
@@ -965,12 +960,12 @@ MaybeDirectHandle<Object> StoreLookupSlot(
   if (index != Context::kNotFound) {
     auto holder_context = Cast<Context>(holder);
     if (flag == kNeedsInitialization &&
-        IsTheHole(holder_context->get(index), isolate)) {
+        IsTheHole(holder_context->raw_get(index), isolate)) {
       THROW_NEW_ERROR(isolate,
                       NewReferenceError(MessageTemplate::kNotDefined, name));
     }
     if ((attributes & READ_ONLY) == 0) {
-      if (v8_flags.script_context_cells && holder_context->IsScriptContext()) {
+      if (holder_context->HasContextCells()) {
         Context::StoreScriptContextElement(holder_context, index, value,
                                            isolate);
       } else {

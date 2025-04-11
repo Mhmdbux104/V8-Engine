@@ -785,7 +785,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadContextSlot(
     }
   } else {
     DCHECK_EQ(kMutableSlot, mutability);
-    if (v8_flags.script_context_cells && variable->scope()->is_script_scope()) {
+    if (variable->scope()->has_context_cells()) {
       if (context.is_current_context() && depth == 0) {
         OutputLdaCurrentScriptContextSlot(slot_index);
       } else {
@@ -806,8 +806,8 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreContextSlot(Register context,
                                                              Variable* variable,
                                                              int depth) {
   int slot_index = variable->index();
-  if (v8_flags.script_context_cells && variable->mode() == VariableMode::kLet &&
-      variable->scope()->is_script_scope()) {
+  if (variable->mode() != VariableMode::kConst &&
+      variable->scope()->has_context_cells()) {
     if (context.is_current_context() && depth == 0) {
       OutputStaCurrentScriptContextSlot(slot_index);
     } else {
@@ -838,13 +838,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupSlot(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupContextSlot(
-    const AstRawString* name, TypeofMode typeof_mode, ContextKind context_kind,
+    const AstRawString* name, TypeofMode typeof_mode, ContextMode context_mode,
     int slot_index, int depth) {
   size_t name_index = GetConstantPoolEntry(name);
   switch (typeof_mode) {
     case TypeofMode::kInside:
-      if (v8_flags.script_context_cells &&
-          context_kind == ContextKind::kScriptContext) {
+      if (context_mode == ContextMode::kHasContextCells) {
         OutputLdaLookupScriptContextSlotInsideTypeof(name_index, slot_index,
                                                      depth);
       } else {
@@ -852,8 +851,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupContextSlot(
       }
       break;
     case TypeofMode::kNotInside:
-      if (v8_flags.script_context_cells &&
-          context_kind == ContextKind::kScriptContext) {
+      if (context_mode == ContextMode::kHasContextCells) {
         OutputLdaLookupScriptContextSlot(name_index, slot_index, depth);
       } else {
         OutputLdaLookupContextSlot(name_index, slot_index, depth);

@@ -479,7 +479,10 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   using TorqueGeneratedContext::set_length;  // Non-atomic.
   DECL_RELAXED_INT_ACCESSORS(length)
 
+  V8_INLINE bool ElementAtIsTheHole(int index) const;
+
   // Setter and getter for elements.
+  // These assume that the value is never a ContextCell.
   // Note the plain accessors use relaxed semantics.
   // TODO(jgruber): Make that explicit through tags.
   V8_INLINE Tagged<Object> get(int index) const;
@@ -492,6 +495,17 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
                                AcquireLoadTag) const;
   V8_INLINE void set(int index, Tagged<Object> value, WriteBarrierMode mode,
                      ReleaseStoreTag);
+
+  // Lower level accessors. The value can be a ContextCell.
+  V8_INLINE Tagged<Object> raw_get(int index) const;
+  V8_INLINE Tagged<Object> raw_get(PtrComprCageBase cage_base, int index) const;
+  V8_INLINE void raw_set(int index, Tagged<Object> value,
+                         WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+  // Accessors with acquire-release semantics.
+  V8_INLINE Tagged<Object> raw_get(PtrComprCageBase cage_base, int index,
+                                   AcquireLoadTag) const;
+  V8_INLINE void raw_set(int index, Tagged<Object> value, WriteBarrierMode mode,
+                         ReleaseStoreTag);
 
   static const int kScopeInfoOffset = kElementsOffset;
   static const int kPreviousOffset = kScopeInfoOffset + kTaggedSize;
@@ -631,6 +645,8 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   inline bool IsEvalContext() const;
   inline bool IsScriptContext() const;
 
+  inline bool HasContextCells() const;
+
   inline bool HasSameSecurityTokenAs(Tagged<Context> that) const;
 
   Handle<Object> ErrorMessageForCodeGenerationFromStrings();
@@ -682,9 +698,7 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
 
   inline Tagged<Map> GetInitialJSArrayMap(ElementsKind kind) const;
 
-  V8_EXPORT_PRIVATE static DirectHandle<Object> LoadScriptContextElement(
-      DirectHandle<Context> script_context, int index,
-      DirectHandle<Object> value, Isolate* isolate);
+  DirectHandle<Object> LoadElement(int index, Isolate* isolate);
 
   V8_EXPORT_PRIVATE static void StoreScriptContextElement(
       DirectHandle<Context> script_context, int index,

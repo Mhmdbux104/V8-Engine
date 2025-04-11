@@ -1002,7 +1002,8 @@ OptionalObjectRef ContextRef::get(JSHeapBroker* broker, int index) const {
   CHECK_LE(0, index);
   // Length is immutable after initialization.
   if (index >= object()->length(kRelaxedLoad)) return {};
-  return TryMakeRef(broker, object()->get(index));
+  // TODO: maybe split these loads?
+  return TryMakeRef(broker, object()->raw_get(index));
 }
 
 void JSHeapBroker::InitializeAndStartSerializing(

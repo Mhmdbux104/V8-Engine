@@ -236,7 +236,7 @@ class BytecodeGraphBuilder {
   };
   void BuildNamedStore(NamedStoreMode store_mode);
   void BuildLdaLookupSlot(TypeofMode typeof_mode);
-  void BuildLdaLookupContextSlot(ContextKind context_kind,
+  void BuildLdaLookupContextSlot(ContextMode context_mode,
                                  TypeofMode typeof_mode);
   void BuildLdaLookupGlobalSlot(TypeofMode typeof_mode);
   void BuildCallVarArgs(ConvertReceiverMode receiver_mode);
@@ -1916,7 +1916,7 @@ BytecodeGraphBuilder::CheckContextExtensionsSlowPath(uint32_t depth) {
   return slow_environment;
 }
 
-void BytecodeGraphBuilder::BuildLdaLookupContextSlot(ContextKind context_kind,
+void BytecodeGraphBuilder::BuildLdaLookupContextSlot(ContextMode context_mode,
                                                      TypeofMode typeof_mode) {
   uint32_t depth = bytecode_iterator().GetUnsignedImmediateOperand(2);
 
@@ -1928,7 +1928,7 @@ void BytecodeGraphBuilder::BuildLdaLookupContextSlot(ContextKind context_kind,
     uint32_t slot_index = bytecode_iterator().GetIndexOperand(1);
 
     const Operator* op =
-        context_kind == ContextKind::kScriptContext
+        context_mode == ContextMode::kHasContextCells
             ? javascript()->LoadScriptContext(depth, slot_index)
             : javascript()->LoadContext(depth, slot_index, false);
     environment()->BindAccumulator(NewNode(op));
@@ -1964,20 +1964,20 @@ void BytecodeGraphBuilder::BuildLdaLookupContextSlot(ContextKind context_kind,
 }
 
 void BytecodeGraphBuilder::VisitLdaLookupContextSlot() {
-  BuildLdaLookupContextSlot(ContextKind::kDefault, TypeofMode::kNotInside);
+  BuildLdaLookupContextSlot(ContextMode::kDefault, TypeofMode::kNotInside);
 }
 
 void BytecodeGraphBuilder::VisitLdaLookupScriptContextSlot() {
-  BuildLdaLookupContextSlot(ContextKind::kScriptContext,
+  BuildLdaLookupContextSlot(ContextMode::kHasContextCells,
                             TypeofMode::kNotInside);
 }
 
 void BytecodeGraphBuilder::VisitLdaLookupContextSlotInsideTypeof() {
-  BuildLdaLookupContextSlot(ContextKind::kDefault, TypeofMode::kInside);
+  BuildLdaLookupContextSlot(ContextMode::kDefault, TypeofMode::kInside);
 }
 
 void BytecodeGraphBuilder::VisitLdaLookupScriptContextSlotInsideTypeof() {
-  BuildLdaLookupContextSlot(ContextKind::kScriptContext, TypeofMode::kInside);
+  BuildLdaLookupContextSlot(ContextMode::kHasContextCells, TypeofMode::kInside);
 }
 
 void BytecodeGraphBuilder::BuildLdaLookupGlobalSlot(TypeofMode typeof_mode) {

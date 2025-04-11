@@ -522,14 +522,13 @@ V8_INLINE void TransitionContextCellToUntagged(Tagged<HeapNumber> number,
 
 }  // namespace
 
-DirectHandle<Object> Context::LoadScriptContextElement(
-    DirectHandle<Context> script_context, int index, DirectHandle<Object> value,
-    Isolate* isolate) {
-  DCHECK(v8_flags.script_context_cells);
-  DCHECK(script_context->IsScriptContext());
+DirectHandle<Object> Context::LoadElement(int index, Isolate* isolate) {
+  DirectHandle<Object> value = direct_handle(raw_get(index), isolate);
   if (!Is<ContextCell>(value)) {
     return value;
   }
+  DCHECK(v8_flags.script_context_cells);
+  DCHECK(HasContextCells());
   DirectHandle<ContextCell> cell = Cast<ContextCell>(value);
   switch (cell->state()) {
     case ContextCell::kConst:
@@ -551,14 +550,13 @@ void Context::StoreScriptContextElement(DirectHandle<Context> script_context,
                                         DirectHandle<Object> new_value,
                                         Isolate* isolate) {
   DCHECK(v8_flags.script_context_cells);
-  DCHECK(script_context->IsScriptContext());
 
-  DirectHandle<Object> old_value(script_context->get(index), isolate);
+  DirectHandle<Object> old_value(script_context->raw_get(index), isolate);
   if (IsTheHole(*old_value, isolate)) {
     // Setting the initial value.
     DirectHandle<ContextCell> cell =
         isolate->factory()->NewContextCell(Cast<JSAny>(new_value));
-    script_context->set(index, *cell);
+    script_context->raw_set(index, *cell);
     return;
   }
 
