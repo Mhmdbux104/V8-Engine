@@ -28,7 +28,9 @@
 #include "src/heap/trusted-range.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/free-space-inl.h"
+#include "src/objects/internal-index.h"
 #include "src/objects/js-array-buffer-inl.h"
+#include "src/objects/js-collection-inl.h"
 #include "src/sandbox/external-pointer-table.h"
 #include "test/unittests/heap/heap-utils.h"
 #include "test/unittests/test-utils.h"
@@ -277,12 +279,12 @@ void ShrinkNewSpace(NewSpace* new_space) {
   tracer->StopObservablePause(GarbageCollector::MARK_COMPACTOR,
                               base::TimeTicks::Now());
   if (heap->cpp_heap()) {
-    using namespace cppgc::internal;
-    StatsCollector* stats_collector =
+    cppgc::internal::StatsCollector* stats_collector =
         CppHeap::From(heap->cpp_heap())->stats_collector();
     stats_collector->NotifyMarkingStarted(
-        CollectionType::kMajor, cppgc::Heap::MarkingType::kAtomic,
-        MarkingConfig::IsForcedGC::kNotForced);
+        cppgc::internal::CollectionType::kMajor,
+        cppgc::Heap::MarkingType::kAtomic,
+        cppgc::internal::MarkingConfig::IsForcedGC::kNotForced);
     stats_collector->NotifyMarkingCompleted(0);
     stats_collector->NotifySweepingCompleted(
         cppgc::Heap::SweepingType::kAtomic);
@@ -709,9 +711,9 @@ TEST_F(HeapTest, ContainsSlow) {
   CHECK(!heap->lo_space()->ContainsSlow(0));
 }
 
-
-TEST_F(HeapTest,
-       PinningScavengerDoesntMoveObjectReachableFromStackNoPromotion) {
+TEST_F(
+    HeapTest,
+    ConservativePinningScavengerDoesntMoveObjectReachableFromStackNoPromotion) {
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
   v8_flags.scavenger_conservative_object_pinning = true;
@@ -745,7 +747,8 @@ TEST_F(HeapTest,
   CHECK_NE(number_address, number->address());
 }
 
-TEST_F(HeapTest, PinningScavengerDoesntMoveObjectReachableFromStack) {
+TEST_F(HeapTest,
+       ConservativePinningScavengerDoesntMoveObjectReachableFromStack) {
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
   v8_flags.scavenger_conservative_object_pinning = true;
@@ -773,7 +776,7 @@ TEST_F(HeapTest, PinningScavengerDoesntMoveObjectReachableFromStack) {
   CHECK_EQ(number_address, number->address());
 }
 
-TEST_F(HeapTest, PinningScavengerObjectWithSelfReference) {
+TEST_F(HeapTest, ConservativePinningScavengerObjectWithSelfReference) {
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
   v8_flags.scavenger_conservative_object_pinning = true;
@@ -880,6 +883,137 @@ TEST_F(HeapTest, PrecisePinningFullGCDoesntMoveOldObjectReachableFromHandles) {
   InvokeMajorGC();
 
   CHECK_EQ(number_address, number->address());
+}
+
+TEST_F(
+    HeapTest,
+    ConservativePinningScopeScavnegeDoesntMoveObjectReachableFromStackNoPromotion) {  // NOLINT(whitespace/line_length)
+  if (v8_flags.single_generation) return;
+  if (v8_flags.minor_ms) return;
+  v8_flags.scavenger_conservative_object_pinning = false;
+  v8_flags.scavenger_precise_object_pinning = false;
+  v8_flags.scavenger_promote_quarantined_pages = false;
+  ManualGCScope manual_gc_scope(isolate());
+
+  ConservativePinningScope conservative_pinning_scope;
+
+  IndirectHandle<HeapObject> number =
+      isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
+
+  // The conservative stack visitor will find this on the stack, so `number`
+  // will not move during GCs with stack.
+  Address number_address = number->address();
+
+  CHECK(HeapLayout::InYoungGeneration(*number));
+
+  for (int i = 0; i < 10; i++) {
+    InvokeMinorGC();
+    CHECK(HeapLayout::InYoungGeneration(*number));
+    CHECK_EQ(number_address, number->address());
+  }
+}
+
+TEST_F(HeapTest,
+       ConservativePinningScopeScavengeDoesntMoveObjectReachableFromStack) {
+  if (v8_flags.single_generation) return;
+  if (v8_flags.minor_ms) return;
+  v8_flags.scavenger_conservative_object_pinning = false;
+  v8_flags.scavenger_precise_object_pinning = false;
+  v8_flags.scavenger_promote_quarantined_pages = true;
+  ManualGCScope manual_gc_scope(isolate());
+
+  ConservativePinningScope conservative_pinning_scope;
+
+  IndirectHandle<HeapObject> number =
+      isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
+
+  // The conservative stack visitor will find this on the stack, so `number`
+  // will not move during a GC with stack.
+  Address number_address = number->address();
+
+  CHECK(HeapLayout::InYoungGeneration(*number));
+
+  InvokeMinorGC();
+  CHECK(HeapLayout::InYoungGeneration(*number));
+  CHECK_EQ(number_address, number->address());
+
+  // `number` is already in the intermediate generation. Another GC should
+  // now promote the page to the old generation, again not moving the object.
+  InvokeMinorGC();
+  CHECK(!HeapLayout::InYoungGeneration(*number));
+  CHECK_EQ(number_address, number->address());
+}
+
+TEST_F(HeapTest,
+       ConservativePinningScopeMarkComapctDoesntMoveObjectReachableFromStack) {
+  v8_flags.manual_evacuation_candidates_selection = true;
+  v8_flags.compact_with_stack = true;
+  ManualGCScope manual_gc_scope(isolate());
+
+  ConservativePinningScope conservative_pinning_scope;
+
+  IndirectHandle<HeapObject> number =
+      isolate()->factory()->NewHeapNumber<AllocationType::kOld>(42);
+
+  // The conservative stack visitor will find this on the stack, so `number`
+  // will not move during a GC with stack.
+  Address number_address = number->address();
+
+  for (int i = 0; i < 10; i++) {
+    i::MemoryChunk::FromHeapObject(*number)->SetFlagNonExecutable(
+        i::MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
+    InvokeMajorGC();
+    CHECK_EQ(number_address, number->address());
+  }
+}
+
+namespace {
+bool EphemeronHashTableContainsKey(Tagged<EphemeronHashTable> table,
+                                   Tagged<HeapObject> key) {
+  for (InternalIndex i : table->IterateEntries()) {
+    if (table->KeyAt(i) == key) return true;
+  }
+  return false;
+}
+}  // namespace
+
+TEST_F(HeapTest,
+       ConservativePinningScopeScavnegeRetainsObjectReachableFromStack) {
+  if (v8_flags.single_generation) return;
+  if (v8_flags.minor_ms) return;
+  v8_flags.scavenger_conservative_object_pinning = false;
+  v8_flags.scavenger_precise_object_pinning = false;
+  v8_flags.scavenger_promote_quarantined_pages = false;
+  ManualGCScope manual_gc_scope(isolate());
+  Factory* factory = isolate()->factory();
+
+  ConservativePinningScope conservative_pinning_scope;
+
+  // The conservative stack visitor will find this on the stack, so `object`
+  // will not move during GCs with stack.
+  Tagged<JSObject> object;
+  // Use a weakmap to check whether `object` is actually retained. There should
+  // be no other references to it.
+  IndirectHandle<JSWeakMap> weakmap = factory->NewJSWeakMap();
+  {
+    v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(isolate()));
+    IndirectHandle<JSObject> key = factory->NewJSObject(
+        factory->NewFunctionForTesting(factory->function_string()));
+    DirectHandle<Smi> smi(Smi::FromInt(1), isolate());
+    int32_t hash = Object::GetOrCreateHash(*key, isolate()).value();
+    JSWeakCollection::Set(weakmap, key, smi, hash);
+    object = *key;
+  }
+
+  CHECK(HeapLayout::InYoungGeneration(object));
+  CHECK_EQ(1, Cast<EphemeronHashTable>(weakmap->table())->NumberOfElements());
+  EphemeronHashTableContainsKey(Cast<EphemeronHashTable>(weakmap->table()),
+                                object);
+  InvokeMinorGC();
+  CHECK(HeapLayout::InYoungGeneration(object));
+  CHECK_EQ(1, Cast<EphemeronHashTable>(weakmap->table())->NumberOfElements());
+  EphemeronHashTableContainsKey(Cast<EphemeronHashTable>(weakmap->table()),
+                                object);
 }
 
 }  // namespace internal
