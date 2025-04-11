@@ -16,6 +16,69 @@
       "message": "PTAL.\n\nThis should get backmerged to M137 as soon as is reasonably possible, so since I\u0027ll be OOO next week, if you don\u0027t like this patch in its current form, I\u0027d ask that you kindly adopt it and get it landed yourself.",
       "revId": "43f05b3cd8af55de1a2031b11d6cf20267d5e4c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7ad8dd_eaf99306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-11T16:47:04Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "43f05b3cd8af55de1a2031b11d6cf20267d5e4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d01528_f0237ee6",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-11T16:47:04Z",
+      "side": 1,
+      "message": "I\u0027m having some trouble digesting this: Is it by design that the `old_count` is not updated on repeated calls of the `while (true)` loop?",
+      "range": {
+        "startLine": 286,
+        "startChar": 13,
+        "endLine": 286,
+        "endChar": 22
+      },
+      "revId": "43f05b3cd8af55de1a2031b11d6cf20267d5e4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8185d1a0_730023ec",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-11T16:47:04Z",
+      "side": 1,
+      "message": "Nit: This being an integer makes all the other code harder to read.\nI\u0027d rather have a C++ struct for that?\nEspecially the static `refcount()` function is imo confusing on the call sites.\n```\nstruct Field { int refcount: 31; bool isDying: 1; };\nstatic_assert(std::atomic\u003cField\u003e::is_always_lock_free);\n```\nSeems to not be any kind of issue? (You\u0027ll probably need some instance function like `AsDying()` to do the `old_value | kIsDyingMask` but otherwise this should be much more readable and has proper strong typing, wdyt? (Can be a follow-up)",
+      "range": {
+        "startLine": 510,
+        "startChar": 14,
+        "endLine": 510,
+        "endChar": 22
+      },
+      "revId": "43f05b3cd8af55de1a2031b11d6cf20267d5e4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
