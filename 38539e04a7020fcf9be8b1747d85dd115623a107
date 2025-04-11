@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e3fc6b_f3b4234b",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-04-11T13:06:05Z",
+      "side": 0,
+      "message": "Drive-by cleanup, these caches don\u0027t actually have various tables. Only regexp does.",
+      "revId": "38539e04a7020fcf9be8b1747d85dd115623a107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
