@@ -23,6 +23,7 @@
 #include "src/base/enum-set.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
+#include "src/base/platform/platform.h"
 #include "src/base/small-vector.h"
 #include "src/builtins/accessors.h"
 #include "src/common/assert-scope.h"
@@ -2764,6 +2765,16 @@ class ClearStaleLeftTrimmedPointerVisitor : public RootVisitor {
 #if V8_COMPRESS_POINTERS
   const PtrComprCageBase cage_base_;
 #endif  // V8_COMPRESS_POINTERS
+};
+
+class V8_EXPORT_PRIVATE ConservativePinningScope {
+ public:
+  explicit ConservativePinningScope(
+      void* stack_address = v8::base::Stack::GetCurrentFrameAddress());
+  ~ConservativePinningScope();
+
+  static bool IsEnabled();
+  static void* GetStackAddress();
 };
 
 }  // namespace internal
