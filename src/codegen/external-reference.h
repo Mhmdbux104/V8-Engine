@@ -80,6 +80,8 @@ enum class IsolateFieldId : uint8_t;
     "Isolate::address_of_regexp_static_result_offsets_vector")                 \
   V(thread_in_wasm_flag_address_address,                                       \
     "Isolate::thread_in_wasm_flag_address_address")                            \
+  V(descriptor_lookup_cache_keys, "descriptor_lookup_cache_keys")                        \
+  V(descriptor_lookup_cache_results, "descriptor_lookup_cache_results")                        \
   EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_SANDBOX(V)
 
 #ifdef V8_ENABLE_SANDBOX

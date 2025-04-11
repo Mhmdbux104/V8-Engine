@@ -32,7 +32,17 @@ class DescriptorLookupCache {
 
   static const int kAbsent = -2;
 
+  struct Key {
+    Tagged<Map> source;
+    Tagged<Name> name;
+  };
+
+  Key* GetKeysPointer() { return keys_; }
+  int* GetResultsPointer() { return results_; }
+
  private:
+  friend class CodeStubAssembler;
+
   DescriptorLookupCache() {
     for (int i = 0; i < kLength; ++i) {
       keys_[i].source = Tagged<Map>();
@@ -44,10 +54,6 @@ class DescriptorLookupCache {
   static inline int Hash(Tagged<Map> source, Tagged<Name> name);
 
   static const int kLength = 64;
-  struct Key {
-    Tagged<Map> source;
-    Tagged<Name> name;
-  };
 
   Key keys_[kLength];
   int results_[kLength];

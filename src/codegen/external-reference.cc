@@ -1907,6 +1907,16 @@ static int EnterContextWrapper(HandleScopeImplementer* hsi,
 
 FUNCTION_REFERENCE(call_enter_context_function, EnterContextWrapper)
 
+ExternalReference ExternalReference::descriptor_lookup_cache_keys(
+    Isolate* isolate) {
+  return ExternalReference(isolate->descriptor_lookup_cache()->GetKeysPointer());
+}
+
+ExternalReference ExternalReference::descriptor_lookup_cache_results(
+    Isolate* isolate) {
+  return ExternalReference(isolate->descriptor_lookup_cache()->GetResultsPointer());
+}
+
 bool operator==(ExternalReference lhs, ExternalReference rhs) {
   return lhs.raw() == rhs.raw();
 }

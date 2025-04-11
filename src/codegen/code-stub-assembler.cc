@@ -12328,6 +12328,34 @@ void CodeStubAssembler::BranchIfMaybeSpecialIndex(TNode<String> name_string,
   Goto(if_maybe_special_index);
 }
 
+/*
+int DescriptorLookupCache::Hash(Tagged<Map> source, Tagged<Name> name) {
+  DCHECK(IsUniqueName(name));
+  // Uses only lower 32 bits if pointers are larger.
+  uint32_t source_hash = static_cast<uint32_t>(source.ptr()) >> kTaggedSizeLog2;
+  uint32_t name_hash = name->hash();
+  return (source_hash ^ name_hash) % kLength;
+}
+
+*/
+
+// FIXME: remember to also update the cache
+
+// FIXME
+void CodeStubAssembler::TryDescriptorCacheLookup(TNode<ExternalReference> cache_keys, TNode<Map> map, TNode<Name> name, /*TVariable<Int32T>* descriptor_ix,*/ Label* cache_hit, Label* cache_nonexistent, Label* cache_miss) {
+  Print("TryDescriptorCacheLookup");
+  TNode<Word32T> source_hash = Word32Shr(TruncateIntPtrToInt32(BitcastTaggedToWord(map)), Int32Constant(kTaggedSizeLog2));
+  TNode<Uint32T> name_hash = LoadNameHash(name, cache_miss);
+
+  // FIXME: bounds and stuff
+  TNode<Int32T> hash = Int32Mod(Signed(Word32Xor(source_hash, name_hash)), Int32Constant(DescriptorLookupCache::kLength));
+
+  Print("the hash is: ", ChangeInt32ToTagged((hash)));
+  USE(hash);
+
+  Goto(cache_miss);
+}
+
 void CodeStubAssembler::TryPrototypeChainLookup(
     TNode<JSAny> receiver, TNode<JSAny> object_arg, TNode<Object> key,
     const LookupPropertyInHolder& lookup_property_in_holder,
@@ -12360,15 +12388,38 @@ void CodeStubAssembler::TryPrototypeChainLookup(
     TVARIABLE(JSAnyNotSmi, var_holder, object);
     TVARIABLE(Map, var_holder_map, map);
     TVARIABLE(Int32T, var_holder_instance_type, instance_type);
+    //TVARIABLE(Int32T, cache_result);
+
+    TNode<ExternalReference> descriptor_cache_keys =
+      ExternalConstant(ExternalReference::descriptor_lookup_cache_keys(isolate()));
 
     Label loop(this, {&var_holder, &var_holder_map, &var_holder_instance_type});
     Goto(&loop);
     BIND(&loop);
     {
+
+
+      //Label cache_hit(this, &cache_result)/*, cache_nonexistent(this)*/, cache_miss(this, {&var_holder, &var_holder_map, &var_holder_instance_type});
+      //TryDescriptorCacheLookup(descriptor_cache-keys, var_holder_map.value(), CAST(key), /*&cache_result,*/ &cache_hit, &cache_nonexistent, &cache_miss);
+      /*
+      BIND(&cache_hit);
+      {
+        Goto(if_bailout); // FIXME
+      }
+
+      BIND(&cache_nonexistent);
+      {
+        Goto(if_bailout); // FIXME
+      }*/
+      Label cache_miss(this, {&var_holder, &var_holder_map, &var_holder_instance_type});
+      TryDescriptorCacheLookup(descriptor_cache_keys, var_holder_map.value(), CAST(key), /*&cache_result,*/ /*&cache_hit, &cache_nonexistent,*/ &cache_miss, &cache_miss, &cache_miss);
+
+      BIND(&cache_miss);
+      Label next_proto(this), check_integer_indexed_exotic(this);
+
       TNode<Map> holder_map = var_holder_map.value();
       TNode<Int32T> holder_instance_type = var_holder_instance_type.value();
 
-      Label next_proto(this), check_integer_indexed_exotic(this);
       lookup_property_in_holder(CAST(receiver), var_holder.value(), holder_map,
                                 holder_instance_type, var_unique.value(),
                                 &check_integer_indexed_exotic, if_bailout);
