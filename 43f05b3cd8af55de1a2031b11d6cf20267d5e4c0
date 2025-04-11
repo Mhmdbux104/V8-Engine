@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff229943_b2e9e4b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-11T16:23:18Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis should get backmerged to M137 as soon as is reasonably possible, so since I\u0027ll be OOO next week, if you don\u0027t like this patch in its current form, I\u0027d ask that you kindly adopt it and get it landed yourself.",
+      "revId": "43f05b3cd8af55de1a2031b11d6cf20267d5e4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
