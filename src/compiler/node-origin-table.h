@@ -98,6 +98,9 @@ class V8_EXPORT_PRIVATE NodeOriginTable final
         origins->current_phase_name_ =
             phase_name == nullptr ? "unnamed" : phase_name;
       }
+      if (v8_flags.turboshaft_trace_emitted) {
+        std::cout << "=== Phase " << phase_name << " ===\n";
+      }
     }
 
     ~PhaseScope() {
