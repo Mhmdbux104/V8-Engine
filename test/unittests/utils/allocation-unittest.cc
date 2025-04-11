@@ -179,5 +179,37 @@ TEST_F(AllocationTest, ReserveMemory) {
   v8::internal::FreePages(page_allocator, mem_addr, kAllocationSize);
 }
 
+TEST_F(AllocationTest, ResizeMemory) {
+  v8::PageAllocator* page_allocator = v8::internal::GetPlatformPageAllocator();
+  constexpr size_t kReservationSize = 10 * PageMetadata::kPageSize;
+  size_t page_size = v8::internal::AllocatePageSize();
+
+  VirtualMemory reservation(page_allocator, kReservationSize, nullptr,
+                            PageMetadata::kPageSize,
+                            PageAllocator::Permission::kReadWrite);
+
+  base::BoundedPageAllocator bpa(
+      page_allocator, reservation.address(), kReservationSize,
+      PageMetadata::kPageSize,
+      base::PageInitializationMode::kAllocatedPagesMustBeZeroInitialized,
+      base::PageFreeingMode::kMakeInaccessible);
+
+  const Address allocate_at = bpa.begin() + 8 * PageMetadata::kPageSize;
+  CHECK(bpa.AllocatePagesAt(allocate_at, PageMetadata::kPageSize,
+                            PageAllocator::Permission::kReadWrite));
+  VirtualMemory allocation(&bpa, allocate_at, PageMetadata::kPageSize);
+
+  // Not enough space to resize the allocation to 3 pages.
+  CHECK(!allocation.Resize(allocate_at, 3 * PageMetadata::kPageSize,
+                           PageAllocator::Permission::kReadWrite));
+  // Just enough space to resize the allocation to 2 pages.
+  CHECK(allocation.Resize(allocate_at, 2 * PageMetadata::kPageSize,
+                          PageAllocator::Permission::kReadWrite));
+  // Shrink down to slightly below 1 page.
+  CHECK(allocation.Release(allocate_at + PageMetadata::kPageSize - page_size));
+  // Resize back to 2 pages.
+  CHECK(allocation.Resize(allocate_at, 2 * PageMetadata::kPageSize,
+                          PageAllocator::Permission::kReadWrite));
+}
 }  // namespace internal
 }  // namespace v8
