@@ -149,6 +149,7 @@ namespace internal {
   V(WasmDummy)                                       \
   V(WasmFloat32ToNumber)                             \
   V(WasmFloat64ToTagged)                             \
+  V(WasmJSStringEqual)                               \
   V(WasmJSToWasmWrapper)                             \
   V(WasmToJSWrapper)                                 \
   V(WasmSuspend)                                     \
@@ -2006,6 +2007,19 @@ class StringEqualDescriptor
                          MachineType::IntPtr())     // kLength
   DECLARE_DEFAULT_DESCRIPTOR(StringEqualDescriptor)
 };
+
+#if V8_ENABLE_WEBASSEMBLY
+class WasmJSStringEqualDescriptor
+    : public StaticCallInterfaceDescriptor<WasmJSStringEqualDescriptor> {
+ public:
+  INTERNAL_DESCRIPTOR()
+  DEFINE_PARAMETERS_NO_CONTEXT(kLeft, kRight, kLength)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kLeft
+                         MachineType::AnyTagged(),  // kRight
+                         MachineType::IntPtr())     // kLength
+  DECLARE_DEFAULT_DESCRIPTOR(WasmJSStringEqualDescriptor)
+};
+#endif
 
 class BinaryOpDescriptor
     : public StaticCallInterfaceDescriptor<BinaryOpDescriptor> {
