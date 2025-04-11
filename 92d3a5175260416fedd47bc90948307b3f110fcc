@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853a05f2_f316e9c7",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-11T14:06:32Z",
+      "side": 1,
+      "message": "What about `kAllocatedPagesMustBeZeroInitialized`? This mode would not be respected here? Also, I think `SetPermissions()` works on a different size than `allocate_page_size_` but rather commit size (which may be smaller).\n\n`DiscardSystemPages()` has caused problems in the past for performance reasons and accounting as well, which is why I wonder if we cannot respect the modes here as well.",
+      "range": {
+        "startLine": 241,
+        "startChar": 42,
+        "endLine": 241,
+        "endChar": 52
+      },
+      "revId": "92d3a5175260416fedd47bc90948307b3f110fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
