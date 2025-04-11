@@ -2045,6 +2045,17 @@ DEFINE_BOOL(wasm_jitless_if_available_for_testing, false, "")
 DEFINE_BOOL(wasm_allow_mixed_eh_for_testing, false,
             "Allow mixed legacy and new exception handling instructions in the "
             "same wasm module")
+
+#if V8_TARGET_ARCH_ARM || V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_X64 || \
+    defined(V8_TARGET_ARCH_IA32)
+DEFINE_BOOL(wasm_code_coverage, false,
+            "enable Wasm code coverage in Turboshaft")
+#else
+DEFINE_BOOL_READONLY(wasm_code_coverage, false,
+                     "enable Wasm code coverage in Turboshaft")
+#endif  // V8_TARGET_ARCH_ARM || V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_X64 ||
+        // V8_TARGET_ARCH_IA32
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 DEFINE_INT(stress_sampling_allocation_profiler, 0,
