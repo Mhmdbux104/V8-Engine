@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79984a2_78a10b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-11T16:42:31Z",
+      "side": 1,
+      "message": "LGTM.\n\nInteresting failure mode 😊\nI suppose this could indeed happen to (almost?) any exception we throw. Surprising that fuzzers haven\u0027t stumbled over it before.",
+      "revId": "992f8d3a8361e4793befa5ae54d66d19a919a906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
