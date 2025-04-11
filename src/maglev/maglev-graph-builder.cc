@@ -4795,7 +4795,7 @@ NodeType MaglevGraphBuilder::GetType(ValueNode* node) {
   }
 #ifdef DEBUG
   NodeType static_type = StaticTypeForNode(broker(), local_isolate(), node);
-  if (!NodeTypeIs(actual_type, static_type)) {
+  if (!NodeTypeIs(actual_type, static_type) && !IsEmptyNodeType(actual_type)) {
     // In case we needed a numerical alternative of a smi value, the type
     // must generalize. In all other cases the node info type should reflect the
     // actual type.
