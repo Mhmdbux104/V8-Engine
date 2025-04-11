@@ -1818,10 +1818,6 @@ uint32_t HashString(Tagged<String> string, size_t start, uint32_t length,
                     const SharedStringAccessGuardIfNeeded& access_guard) {
   DisallowGarbageCollection no_gc;
 
-  if (length > String::kMaxHashCalcLength) {
-    return StringHasher::GetTrivialHash(length);
-  }
-
   std::unique_ptr<Char[]> buffer;
   const Char* chars;
 

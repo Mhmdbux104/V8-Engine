@@ -47,8 +47,6 @@ class V8_EXPORT_PRIVATE StringHasher final {
   // for internal properties.  If the hash calculation yields zero then we
   // use 27 instead.
   static const int kZeroHash = 27;
-
-  static V8_INLINE uint32_t GetTrivialHash(uint32_t length);
 };
 
 // Useful for std containers that require something ()'able.
