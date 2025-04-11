@@ -6,7 +6,6 @@
 #define V8_HEAP_PAGE_POOL_H_
 
 #include "absl/container/flat_hash_map.h"
-#include "include/v8-platform.h"
 #include "src/base/platform/mutex.h"
 
 namespace v8 {
@@ -16,7 +15,10 @@ class Isolate;
 class MutablePageMetadata;
 
 // Pool keeps pages allocated and accessible until explicitly flushed.
-class PagePool {
+class PagePool final {
+  // Logical time used to indicate when memory is supposed to be released.
+  using InternalTime = size_t;
+
  public:
   PagePool() = default;
   ~PagePool();
@@ -45,10 +47,6 @@ class PagePool {
   // Tear down this page pool. Frees all pooled pages immediately.
   void TearDown();
 
-  // Released shared pool pages at least as old as `id`. Returns the number of
-  // freed pages.
-  size_t ReleaseUpTo(size_t id);
-
   // Returns the number of pages in the local pool for the given isolate.
   size_t GetCount(Isolate* isolate) const;
 
@@ -59,12 +57,22 @@ class PagePool {
   size_t GetTotalCount() const;
 
  private:
-  absl::flat_hash_map<Isolate*, std::vector<MutablePageMetadata*>> local_pools;
+  class ReleasePooledChunksTask;
+
+  // Simple wrapper to be able to free the page via destructors.
+  using PageMemory = std::unique_ptr<MutablePageMetadata,
+                                     std::function<void(MutablePageMetadata*)>>;
+
+  // Released shared pool pages at least as old as `release_time`. Returns the
+  // number of freed pages.
+  size_t ReleaseUpTo(InternalTime release_time);
+
+  absl::flat_hash_map<Isolate*, std::vector<PageMemory>> local_pools_;
   // Shared pages are tracked with a logical time. This allows `ReleaseUpTo()`
   // to free all those pages where enough time has passed.
-  std::vector<std::pair<std::vector<MutablePageMetadata*>, size_t>>
-      shared_pool_;
-  size_t next_id_ = 1;
+  std::vector<std::pair<InternalTime, std::vector<PageMemory>>> shared_pool_;
+
+  std::atomic<InternalTime> next_time_{1};
 
   mutable base::Mutex mutex_;
 };
