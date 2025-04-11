@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad643bed_72d70518",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-11T06:38:23Z",
+      "side": 1,
+      "message": "The bug is about realloc for LO? This is about providing a provider for roots. I understand that we need both in the end for the benchmark but they are separate things?",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "183091f0802924942609475fe5ab22cb57452803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6985e396_f88855ca",
@@ -14,6 +37,92 @@
       "writtenOn": "2025-04-08T12:01:36Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "183091f0802924942609475fe5ab22cb57452803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e412eb67_e1fdb97f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-11T06:38:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "183091f0802924942609475fe5ab22cb57452803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4520ad1a_040ba8e2",
+        "filename": "src/heap/gc-callbacks-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-11T06:38:23Z",
+      "side": 1,
+      "message": "Can we make this a CHECK? I guess it\u0027s cheap enough?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "183091f0802924942609475fe5ab22cb57452803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c51030e_4d7db64d",
+        "filename": "src/heap/gc-callbacks.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-11T06:38:23Z",
+      "side": 1,
+      "message": "Add virtual default dtor",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 8
+      },
+      "revId": "183091f0802924942609475fe5ab22cb57452803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22bafcf6_a3a94cc9",
+        "filename": "src/heap/gc-callbacks.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-11T06:38:23Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 151,
+        "startChar": 26,
+        "endLine": 151,
+        "endChar": 27
+      },
       "revId": "183091f0802924942609475fe5ab22cb57452803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
