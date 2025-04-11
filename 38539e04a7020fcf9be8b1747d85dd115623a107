@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18d63aa_52ff1bdb",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-04-11T15:46:16Z",
+      "side": 0,
+      "message": "IIUC, this used to bail out in production.\nIt will not anymore.\nIs this intended?",
+      "revId": "38539e04a7020fcf9be8b1747d85dd115623a107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

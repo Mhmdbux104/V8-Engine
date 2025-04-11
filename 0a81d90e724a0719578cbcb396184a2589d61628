@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "83bd59ce_3eeb279c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-04-11T15:46:16Z",
+      "side": 1,
+      "message": "As the CSS compile-time flag used to imply direct handles, I suggest that we add here something like \"For using CSS in combination with direct handles, the `v8_enable_direct_handle` compile-time flag must be used.\"",
+      "revId": "0a81d90e724a0719578cbcb396184a2589d61628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f7d7bcdc_14f5d806",
