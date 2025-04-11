@@ -22,6 +22,30 @@
       },
       "revId": "9aa18b246646693f1d8259f45f6a304659e8aae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5e37a2_5dc8306d",
+        "filename": "src/objects/compilation-cache-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-04-11T13:34:47Z",
+      "side": 1,
+      "message": "I don\u0027t actually think this can happen, since we keep the code alive once we get a cache hit; and hence the entry can\u0027t die. But I didn\u0027t really want to add a CHECK here either...",
+      "parentUuid": "06f39f06_a6601fe3",
+      "range": {
+        "startLine": 578,
+        "startChar": 12,
+        "endLine": 578,
+        "endChar": 24
+      },
+      "revId": "9aa18b246646693f1d8259f45f6a304659e8aae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
