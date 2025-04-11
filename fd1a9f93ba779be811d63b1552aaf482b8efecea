@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e41c6ae_a132523b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-11T09:48:58Z",
+      "side": 1,
+      "message": "why doesn\u0027t the dependency catch this? we re-validate dependencies in finalization, it should have re-checked the state.",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "fd1a9f93ba779be811d63b1552aaf482b8efecea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "28eab3f5_6bb24ede",
@@ -14,6 +37,29 @@
       "writtenOn": "2025-04-11T09:42:53Z",
       "side": 1,
       "message": "PTAL at the reland. This is the same code + an invalid state.",
+      "revId": "fd1a9f93ba779be811d63b1552aaf482b8efecea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a381954d_bbe927d1",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-11T09:48:58Z",
+      "side": 1,
+      "message": "worth enumerating `ContextCell::kInvalid` explicitly rather than `default`; we\u0027ve had bugs from forgetting to update a default in the past.",
+      "range": {
+        "startLine": 647,
+        "startChar": 4,
+        "endLine": 647,
+        "endChar": 11
+      },
       "revId": "fd1a9f93ba779be811d63b1552aaf482b8efecea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
