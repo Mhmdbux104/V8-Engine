@@ -16,6 +16,24 @@
       "message": "PTAL.\nI\u0027m not super happy with weakening this DCHECK just for the purpose of wasm fuzzing, but OTOH that could also happen with actual embedders in principle.",
       "revId": "e47ada6d161392166166691a33faad6b28485fd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b28cf2c_17080c13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-11T15:36:28Z",
+      "side": 1,
+      "message": "Which is why I put the logic here and not in `ThrowWasmError` btw.",
+      "parentUuid": "2c8f2c49_d1d56107",
+      "revId": "e47ada6d161392166166691a33faad6b28485fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
