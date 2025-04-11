@@ -3814,6 +3814,7 @@ void InstructionSelectorT::VisitNode(OpIndex node) {
       return VisitLoadStackPointer(node);
 
     case Opcode::kSetStackPointer:
+      this->frame_->SetInvalidatesSP();
       return VisitSetStackPointer(node);
 
 #endif  // V8_ENABLE_WEBASSEMBLY
