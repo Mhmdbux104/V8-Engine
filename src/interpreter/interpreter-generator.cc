@@ -262,7 +262,7 @@ IGNITION_HANDLER(LdaContextSlot, InterpreterAssembler) {
   TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(1));
   TNode<Uint32T> depth = BytecodeOperandUImm(2);
   TNode<Context> slot_context = GetContextAtDepth(context, depth);
-  TNode<Object> result = LoadContextElement(slot_context, slot_index);
+  TNode<Object> result = LoadContextElementNoCell(slot_context, slot_index);
   SetAccumulator(result);
   Dispatch();
 }
@@ -276,7 +276,7 @@ IGNITION_HANDLER(LdaScriptContextSlot, InterpreterAssembler) {
   TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(1));
   TNode<Uint32T> depth = BytecodeOperandUImm(2);
   TNode<Context> slot_context = GetContextAtDepth(context, depth);
-  TNode<Object> result = LoadScriptContextElement(slot_context, slot_index);
+  TNode<Object> result = LoadContextElement(slot_context, slot_index);
   SetAccumulator(result);
   Dispatch();
 }
@@ -290,7 +290,7 @@ IGNITION_HANDLER(LdaImmutableContextSlot, InterpreterAssembler) {
   TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(1));
   TNode<Uint32T> depth = BytecodeOperandUImm(2);
   TNode<Context> slot_context = GetContextAtDepth(context, depth);
-  TNode<Object> result = LoadContextElement(slot_context, slot_index);
+  TNode<Object> result = LoadContextElementNoCell(slot_context, slot_index);
   SetAccumulator(result);
   Dispatch();
 }
@@ -301,7 +301,7 @@ IGNITION_HANDLER(LdaImmutableContextSlot, InterpreterAssembler) {
 IGNITION_HANDLER(LdaCurrentContextSlot, InterpreterAssembler) {
   TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(0));
   TNode<Context> slot_context = GetContext();
-  TNode<Object> result = LoadContextElement(slot_context, slot_index);
+  TNode<Object> result = LoadContextElementNoCell(slot_context, slot_index);
   SetAccumulator(result);
   Dispatch();
 }
@@ -312,7 +312,7 @@ IGNITION_HANDLER(LdaCurrentContextSlot, InterpreterAssembler) {
 IGNITION_HANDLER(LdaCurrentScriptContextSlot, InterpreterAssembler) {
   TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(0));
   TNode<Context> slot_context = GetContext();
-  TNode<Object> result = LoadScriptContextElement(slot_context, slot_index);
+  TNode<Object> result = LoadContextElement(slot_context, slot_index);
   SetAccumulator(result);
   Dispatch();
 }
@@ -323,15 +323,41 @@ IGNITION_HANDLER(LdaCurrentScriptContextSlot, InterpreterAssembler) {
 IGNITION_HANDLER(LdaImmutableCurrentContextSlot, InterpreterAssembler) {
   TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(0));
   TNode<Context> slot_context = GetContext();
-  TNode<Object> result = LoadContextElement(slot_context, slot_index);
+  TNode<Object> result = LoadContextElementNoCell(slot_context, slot_index);
   SetAccumulator(result);
+  Dispatch();
+}
+
+// StaContextSlotNoCell <context> <slot_index> <depth>
+//
+// Stores the object in the accumulator into |slot_index| of the context at
+// |depth| in the context chain starting at |context|.
+IGNITION_HANDLER(StaContextSlotNoCell, InterpreterAssembler) {
+  TNode<Object> value = GetAccumulator();
+  TNode<Context> context = CAST(LoadRegisterAtOperandIndex(0));
+  TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(1));
+  TNode<Uint32T> depth = BytecodeOperandUImm(2);
+  TNode<Context> slot_context = GetContextAtDepth(context, depth);
+  StoreContextElementNoCell(slot_context, slot_index, value);
+  Dispatch();
+}
+
+// StaCurrentContextSlotNoCell <slot_index>
+//
+// Stores the object in the accumulator into |slot_index| of the current
+// context.
+IGNITION_HANDLER(StaCurrentContextSlotNoCell, InterpreterAssembler) {
+  TNode<Object> value = GetAccumulator();
+  TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(0));
+  TNode<Context> slot_context = GetContext();
+  StoreContextElementNoCell(slot_context, slot_index, value);
   Dispatch();
 }
 
 // StaContextSlot <context> <slot_index> <depth>
 //
-// Stores the object in the accumulator into |slot_index| of the context at
-// |depth| in the context chain starting at |context|.
+// Stores the object in the accumulator into |slot_index| of the script context
+// at |depth| in the context chain starting at |context|.
 IGNITION_HANDLER(StaContextSlot, InterpreterAssembler) {
   TNode<Object> value = GetAccumulator();
   TNode<Context> context = CAST(LoadRegisterAtOperandIndex(0));
@@ -345,38 +371,12 @@ IGNITION_HANDLER(StaContextSlot, InterpreterAssembler) {
 // StaCurrentContextSlot <slot_index>
 //
 // Stores the object in the accumulator into |slot_index| of the current
-// context.
+// context (which has to be a script context).
 IGNITION_HANDLER(StaCurrentContextSlot, InterpreterAssembler) {
   TNode<Object> value = GetAccumulator();
   TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(0));
   TNode<Context> slot_context = GetContext();
   StoreContextElement(slot_context, slot_index, value);
-  Dispatch();
-}
-
-// StaScriptContextSlot <context> <slot_index> <depth>
-//
-// Stores the object in the accumulator into |slot_index| of the script context
-// at |depth| in the context chain starting at |context|.
-IGNITION_HANDLER(StaScriptContextSlot, InterpreterAssembler) {
-  TNode<Object> value = GetAccumulator();
-  TNode<Context> context = CAST(LoadRegisterAtOperandIndex(0));
-  TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(1));
-  TNode<Uint32T> depth = BytecodeOperandUImm(2);
-  TNode<Context> slot_context = GetContextAtDepth(context, depth);
-  StoreScriptContext(slot_context, slot_index, value);
-  Dispatch();
-}
-
-// StaCurrentScriptContextSlot <slot_index>
-//
-// Stores the object in the accumulator into |slot_index| of the current
-// context (which has to be a script context).
-IGNITION_HANDLER(StaCurrentScriptContextSlot, InterpreterAssembler) {
-  TNode<Object> value = GetAccumulator();
-  TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(0));
-  TNode<Context> slot_context = GetContext();
-  StoreScriptContext(slot_context, slot_index, value);
   Dispatch();
 }
 
@@ -412,7 +412,7 @@ class InterpreterLookupContextSlotAssembler : public InterpreterAssembler {
                                         OperandScale operand_scale)
       : InterpreterAssembler(state, bytecode, operand_scale) {}
 
-  void LookupContextSlot(Runtime::FunctionId function_id, ContextKind kind) {
+  void LookupContextSlot(Runtime::FunctionId function_id, ContextMode kind) {
     TNode<Context> context = GetContext();
     TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(1));
     TNode<Uint32T> depth = BytecodeOperandUImm(2);
@@ -426,9 +426,9 @@ class InterpreterLookupContextSlotAssembler : public InterpreterAssembler {
     // Fast path does a normal load context.
     {
       TNode<Object> result =
-          (kind == ContextKind::kScriptContext)
-              ? LoadScriptContextElement(slot_context, slot_index)
-              : LoadContextElement(slot_context, slot_index);
+          (kind == ContextMode::kHasContextCells)
+              ? LoadContextElement(slot_context, slot_index)
+              : LoadContextElementNoCell(slot_context, slot_index);
       SetAccumulator(result);
       Dispatch();
     }
@@ -449,7 +449,7 @@ class InterpreterLookupContextSlotAssembler : public InterpreterAssembler {
 // Lookup the object with the name in constant pool entry |name_index|
 // dynamically.
 IGNITION_HANDLER(LdaLookupContextSlot, InterpreterLookupContextSlotAssembler) {
-  LookupContextSlot(Runtime::kLoadLookupSlot, ContextKind::kDefault);
+  LookupContextSlot(Runtime::kLoadLookupSlot, ContextMode::kDefault);
 }
 
 // LdaLookupScriptContextSlot <name_index>
@@ -458,7 +458,7 @@ IGNITION_HANDLER(LdaLookupContextSlot, InterpreterLookupContextSlotAssembler) {
 // dynamically.
 IGNITION_HANDLER(LdaLookupScriptContextSlot,
                  InterpreterLookupContextSlotAssembler) {
-  LookupContextSlot(Runtime::kLoadLookupSlot, ContextKind::kScriptContext);
+  LookupContextSlot(Runtime::kLoadLookupSlot, ContextMode::kHasContextCells);
 }
 
 // LdaLookupContextSlotInsideTypeof <name_index>
@@ -468,7 +468,7 @@ IGNITION_HANDLER(LdaLookupScriptContextSlot,
 IGNITION_HANDLER(LdaLookupContextSlotInsideTypeof,
                  InterpreterLookupContextSlotAssembler) {
   LookupContextSlot(Runtime::kLoadLookupSlotInsideTypeof,
-                    ContextKind::kDefault);
+                    ContextMode::kDefault);
 }
 
 // LdaLookupScriptContextSlotInsideTypeof <name_index>
@@ -478,7 +478,7 @@ IGNITION_HANDLER(LdaLookupContextSlotInsideTypeof,
 IGNITION_HANDLER(LdaLookupScriptContextSlotInsideTypeof,
                  InterpreterLookupContextSlotAssembler) {
   LookupContextSlot(Runtime::kLoadLookupSlotInsideTypeof,
-                    ContextKind::kScriptContext);
+                    ContextMode::kHasContextCells);
 }
 
 class InterpreterLookupGlobalAssembler : public InterpreterLoadGlobalAssembler {
@@ -858,7 +858,7 @@ IGNITION_HANDLER(LdaModuleVariable, InterpreterAssembler) {
 
   TNode<Context> module_context = GetContextAtDepth(GetContext(), depth);
   TNode<SourceTextModule> module =
-      CAST(LoadContextElement(module_context, Context::EXTENSION_INDEX));
+      CAST(LoadContextElementNoCell(module_context, Context::EXTENSION_INDEX));
 
   Label if_export(this), if_import(this), end(this);
   Branch(IntPtrGreaterThan(cell_index, IntPtrConstant(0)), &if_export,
@@ -903,7 +903,7 @@ IGNITION_HANDLER(StaModuleVariable, InterpreterAssembler) {
 
   TNode<Context> module_context = GetContextAtDepth(GetContext(), depth);
   TNode<SourceTextModule> module =
-      CAST(LoadContextElement(module_context, Context::EXTENSION_INDEX));
+      CAST(LoadContextElementNoCell(module_context, Context::EXTENSION_INDEX));
 
   Label if_export(this), if_import(this), end(this);
   Branch(IntPtrGreaterThan(cell_index, IntPtrConstant(0)), &if_export,
@@ -1670,7 +1670,7 @@ IGNITION_HANDLER(CallJSRuntime, InterpreterAssembler) {
   TNode<Context> context = GetContext();
   TNode<NativeContext> native_context = LoadNativeContext(context);
   TNode<JSAny> function =
-      CAST(LoadContextElement(native_context, context_index));
+      CAST(LoadContextElementNoCell(native_context, context_index));
 
   // Call the function.
   CallJSAndDispatch(function, context, args,

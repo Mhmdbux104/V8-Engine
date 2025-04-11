@@ -8,6 +8,7 @@
 #include "src/ast/modules.h"
 #include "src/builtins/accessors.h"
 #include "src/common/assert-scope.h"
+#include "src/common/globals.h"
 #include "src/objects/js-generator-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
@@ -1059,8 +1060,8 @@ Maybe<bool> SourceTextModule::ExecuteAsyncModule(
       isolate->factory()->NewBuiltinContext(
           isolate->native_context(),
           ExecuteAsyncModuleContextSlots::kContextLength);
-  execute_async_module_context->set(ExecuteAsyncModuleContextSlots::kModule,
-                                    *module);
+  execute_async_module_context->StoreElementNoCell(
+      ExecuteAsyncModuleContextSlots::kModule, *module, kRelaxedStore);
 
   // 4. Let fulfilledClosure be a new Abstract Closure with no parameters that
   //    captures module and performs the following steps when called:

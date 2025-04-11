@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/codegen/tick-counter.h"
+#include "src/common/globals.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/js-context-specialization.h"
@@ -166,7 +167,7 @@ TEST(ReduceJSLoadContext0) {
   DirectHandle<Object> expected =
       t.CanonicalHandle(*t.factory()->InternalizeUtf8String("gboy!"));
   const int slot = 5;
-  native->set(slot, *expected);
+  native->StoreElementNoCell(slot, *expected, kRelaxedStore);
 
   Node* const_context =
       t.jsgraph()->ConstantNoHole(MakeRef(t.broker(), native), t.broker());
@@ -221,7 +222,7 @@ TEST(ReduceJSLoadContext0) {
   }
 
   // Clean up so that verifiers don't complain.
-  native->set(slot, Smi::zero());
+  native->StoreElementNoCell(slot, Smi::zero(), kRelaxedStore);
 }
 
 TEST(ReduceJSLoadContext1) {
@@ -480,7 +481,7 @@ TEST(ReduceJSStoreContext0) {
   DirectHandle<Object> expected =
       t.CanonicalHandle(*t.factory()->InternalizeUtf8String("gboy!"));
   const int slot = 5;
-  native->set(slot, *expected);
+  native->StoreElementNoCell(slot, *expected, kRelaxedStore);
 
   Node* const_context =
       t.jsgraph()->ConstantNoHole(MakeRef(t.broker(), native), t.broker());
@@ -530,7 +531,7 @@ TEST(ReduceJSStoreContext0) {
   }
 
   // Clean up so that verifiers don't complain.
-  native->set(slot, Smi::zero());
+  native->StoreElementNoCell(slot, Smi::zero(), kRelaxedStore);
 }
 
 TEST(ReduceJSStoreContext1) {

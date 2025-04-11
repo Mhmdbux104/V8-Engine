@@ -294,56 +294,56 @@ void Builtins::Generate_LookupContextTrampoline(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLookupContextTrampoline(TypeofMode::kNotInside,
-                                            ContextKind::kDefault);
+                                            ContextMode::kDefault);
 }
 
 void Builtins::Generate_LookupScriptContextTrampoline(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLookupContextTrampoline(TypeofMode::kNotInside,
-                                            ContextKind::kScriptContext);
+                                            ContextMode::kHasContextCells);
 }
 
 void Builtins::Generate_LookupContextBaseline(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLookupContextBaseline(TypeofMode::kNotInside,
-                                          ContextKind::kDefault);
+                                          ContextMode::kDefault);
 }
 
 void Builtins::Generate_LookupScriptContextBaseline(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLookupContextBaseline(TypeofMode::kNotInside,
-                                          ContextKind::kScriptContext);
+                                          ContextMode::kHasContextCells);
 }
 
 void Builtins::Generate_LookupContextInsideTypeofTrampoline(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLookupContextTrampoline(TypeofMode::kInside,
-                                            ContextKind::kDefault);
+                                            ContextMode::kDefault);
 }
 
 void Builtins::Generate_LookupScriptContextInsideTypeofTrampoline(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLookupContextTrampoline(TypeofMode::kInside,
-                                            ContextKind::kScriptContext);
+                                            ContextMode::kHasContextCells);
 }
 
 void Builtins::Generate_LookupContextInsideTypeofBaseline(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLookupContextBaseline(TypeofMode::kInside,
-                                          ContextKind::kDefault);
+                                          ContextMode::kDefault);
 }
 
 void Builtins::Generate_LookupScriptContextInsideTypeofBaseline(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLookupContextBaseline(TypeofMode::kInside,
-                                          ContextKind::kScriptContext);
+                                          ContextMode::kHasContextCells);
 }
 
 }  // namespace internal

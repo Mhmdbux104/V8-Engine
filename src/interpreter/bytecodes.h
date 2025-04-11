@@ -117,13 +117,13 @@ namespace interpreter {
     OperandType::kIdx, OperandType::kIdx)                                      \
                                                                                \
   /* Context operations */                                                     \
+  V(StaContextSlotNoCell, ImplicitRegisterUse::kReadAccumulator,               \
+    OperandType::kReg, OperandType::kIdx, OperandType::kUImm)                  \
+  V(StaCurrentContextSlotNoCell, ImplicitRegisterUse::kReadAccumulator,        \
+    OperandType::kIdx)                                                         \
   V(StaContextSlot, ImplicitRegisterUse::kReadAccumulator, OperandType::kReg,  \
     OperandType::kIdx, OperandType::kUImm)                                     \
   V(StaCurrentContextSlot, ImplicitRegisterUse::kReadAccumulator,              \
-    OperandType::kIdx)                                                         \
-  V(StaScriptContextSlot, ImplicitRegisterUse::kReadAccumulator,               \
-    OperandType::kReg, OperandType::kIdx, OperandType::kUImm)                  \
-  V(StaCurrentScriptContextSlot, ImplicitRegisterUse::kReadAccumulator,        \
     OperandType::kIdx)                                                         \
                                                                                \
   /* Load-Store lookup slots */                                                \

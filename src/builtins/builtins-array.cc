@@ -234,8 +234,8 @@ V8_WARN_UNUSED_RESULT MaybeDirectHandle<Map> GetReplacedElementsKindsMap(
     DisallowGarbageCollection no_gc;
     Tagged<Context> native_context = map->map()->native_context();
     if (native_context->GetInitialJSArrayMap(origin_kind) == map) {
-      Tagged<Object> maybe_target_map =
-          native_context->get(Context::ArrayMapIndex(target_kind));
+      Tagged<Object> maybe_target_map = native_context->LoadElementNoCell(
+          Context::ArrayMapIndex(target_kind), kRelaxedLoad);
       if (Tagged<Map> target_map; TryCast<Map>(maybe_target_map, &target_map)) {
         map->NotifyLeafMapLayoutChange(isolate);
         return direct_handle(target_map, isolate);
