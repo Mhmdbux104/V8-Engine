@@ -314,6 +314,24 @@
       "message": "It might make sense to not commit the unused part of the large page yet: `[address + new_size, address + aligned_new_size)`.",
       "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26aa2871_8fb74d60",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-11T10:04:25Z",
+      "side": 1,
+      "message": "As discussed offline, we can keep this as the VirtualMemory ctor as this shouldn\u0027t regress RSS.",
+      "parentUuid": "0005adfd_a0cafc16",
+      "revId": "0762620f78f4ac9b849ac47dd8f45f2ceb607965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
