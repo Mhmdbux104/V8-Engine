@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddbea90a_d335c40d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-11T14:58:39Z",
+      "side": 1,
+      "message": "ptal, I pulled off the trivial refactorings of the zone work",
+      "revId": "bf5854b6e453486c0afa5c5df026783a0526457f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da294eb4_ea400beb",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-11T14:58:39Z",
+      "side": 1,
+      "message": "Taking the mutex in here (again) solved some possible lock-order-inversion with the Isolate lock and zone memory. I don\u0027t see why that couldn\u0027t happen with page memory as well.",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "bf5854b6e453486c0afa5c5df026783a0526457f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef268bd_536bbcbe",
+        "filename": "src/heap/page-pool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-11T14:58:39Z",
+      "side": 1,
+      "message": "IMHO this makes it much easier to think about the pool: It owns the data and upon releasing (wherever that is) we free the page.",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "bf5854b6e453486c0afa5c5df026783a0526457f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
