@@ -16,6 +16,23 @@
       "message": "@victorgomes@chromium.org, @yahan@iscas.ac.cn: I\u0027ve updated the patch after integration of https://chromium-review.googlesource.com/c/v8/v8/+/6443151 into upstream, please take a look. Thanks.",
       "revId": "936bcf32821013b770a4867a0786e7fce3b4642e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "009d0e63_a84235e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-11T07:45:35Z",
+      "side": 1,
+      "message": "Still LGTM!!",
+      "revId": "936bcf32821013b770a4867a0786e7fce3b4642e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
