@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "7ee0185cb75c44697b7098b72b4f19f36dc20225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2ed4fc_c3aae415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-11T13:34:54Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7ee0185cb75c44697b7098b72b4f19f36dc20225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0248bcb5_4c838438",
+        "filename": "src/compiler/frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-11T13:34:54Z",
+      "side": 1,
+      "message": "nit: both of these accessors could use `snake_case` to indicate that they are cheap accessors. (But clearly that style isn\u0027t followed consistently in this file.)",
+      "range": {
+        "startLine": 190,
+        "startChar": 7,
+        "endLine": 190,
+        "endChar": 20
+      },
+      "revId": "7ee0185cb75c44697b7098b72b4f19f36dc20225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
