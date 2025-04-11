@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c7a71c0f_ce944417",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-11T10:32:21Z",
+      "side": 1,
+      "message": "Correct. With the detached state, we will be able to invalidate the code during finalization.",
+      "parentUuid": "6a037ed1_014c98de",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "fd1a9f93ba779be811d63b1552aaf482b8efecea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "28eab3f5_6bb24ede",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -95,6 +119,30 @@
       "writtenOn": "2025-04-11T09:52:00Z",
       "side": 1,
       "message": "bail out on `invalid`, this will currently risk racily crashing.",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 20
+      },
+      "revId": "fd1a9f93ba779be811d63b1552aaf482b8efecea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46edd2cb_cac6d76e",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-11T10:32:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a3b20664_adb9145c",
       "range": {
         "startLine": 468,
         "startChar": 0,
@@ -152,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5edff94d_32dce465",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-11T10:32:21Z",
+      "side": 1,
+      "message": "Done. I returned all the switch branches, so that I can put UNREACHABLE afterwards, in case we read an invalid state.",
+      "parentUuid": "a381954d_bbe927d1",
+      "range": {
+        "startLine": 647,
+        "startChar": 4,
+        "endLine": 647,
+        "endChar": 11
+      },
+      "revId": "fd1a9f93ba779be811d63b1552aaf482b8efecea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bb3fbdd_5f5d19ce",
@@ -188,6 +260,30 @@
       "writtenOn": "2025-04-11T10:22:14Z",
       "side": 1,
       "message": "or `kInvalidated`",
+      "parentUuid": "1bb3fbdd_5f5d19ce",
+      "range": {
+        "startLine": 865,
+        "startChar": 4,
+        "endLine": 865,
+        "endChar": 12
+      },
+      "revId": "fd1a9f93ba779be811d63b1552aaf482b8efecea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a6dfd5_7d86941a",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-11T10:32:21Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "1bb3fbdd_5f5d19ce",
       "range": {
         "startLine": 865,
