@@ -392,9 +392,11 @@ static constexpr bool is_direct_handle_v = is_direct_handle<T>::value;
 
 #ifdef V8_ENABLE_DIRECT_HANDLE
 
+#ifndef DEBUG
 // Direct handles should not be used without conservative stack scanning,
 // as this would break the correctness of the GC.
-static_assert(V8_ENABLE_CONSERVATIVE_STACK_SCANNING_BOOL);
+static_assert(v8_flags.conservative_stack_scanning);
+#endif  // DEBUG
 
 // ----------------------------------------------------------------------------
 // Base class for DirectHandle instantiations. Don't use directly.
@@ -454,6 +456,7 @@ class V8_TRIVIAL_ABI DirectHandleBase :
 #endif
 
   V8_INLINE explicit DirectHandleBase(Address object) : obj_(object) {
+    DCHECK(v8_flags.conservative_stack_scanning);
     Register();
   }
 
