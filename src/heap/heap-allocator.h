@@ -67,6 +67,9 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
       AllocationOrigin origin = AllocationOrigin::kRuntime,
       AllocationAlignment alignment = kTaggedAligned);
 
+  bool TryResizeLargeObject(Tagged<HeapObject> object, size_t old_object_size,
+                            size_t new_object_size);
+
   V8_INLINE bool CanAllocateInReadOnlySpace() const;
 
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
