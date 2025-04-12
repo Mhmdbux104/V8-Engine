@@ -186,7 +186,8 @@ transitioning javascript builtin TypedArrayFrom(
       // Fast path.
       if (finalLength != 0) {
         // Call runtime.
-        TypedArrayCopyElements(context, targetObj, finalSource, finalLengthNum);
+        TypedArrayCopyElements_CloneJSArrayIfSlowPath(
+            context, targetObj, finalSource, finalLengthNum);
       }
       return targetObj;
     }

@@ -200,7 +200,8 @@ class ElementsAccessor {
 
   virtual Tagged<Object> CopyElements(DirectHandle<JSAny> source,
                                       DirectHandle<JSObject> destination,
-                                      size_t length, size_t offset) = 0;
+                                      size_t length, size_t offset,
+                                      bool should_clone_array_on_slow_path) = 0;
 
   virtual Handle<FixedArray> CreateListFromArrayLike(
       Isolate* isolate, DirectHandle<JSObject> object, uint32_t length) = 0;
