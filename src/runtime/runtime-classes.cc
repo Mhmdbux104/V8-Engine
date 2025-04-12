@@ -712,6 +712,18 @@ MaybeDirectHandle<Object> LoadFromSuper(Isolate* isolate,
 
 }  // anonymous namespace
 
+static DirectHandle<JSObject> GetHomeObjectForKeyedFromSuper(
+    Isolate* isolate, DirectHandle<JSObject> home_object,
+    DirectHandle<Object> key) {
+  PrototypeIterator iter(isolate, home_object);
+  DirectHandle<Object> proto = PrototypeIterator::GetCurrent(iter);
+  if (IsJSReceiver(*proto) && !IsPrimitive(*key)) {
+    home_object = isolate->factory()->NewJSObjectWithNullProto();
+    JSObject::ForceSetPrototype(isolate, home_object, Cast<JSPrototype>(proto));
+  }
+  return home_object;
+}
+
 RUNTIME_FUNCTION(Runtime_LoadFromSuper) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
@@ -730,10 +742,9 @@ RUNTIME_FUNCTION(Runtime_LoadKeyedFromSuper) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSAny> receiver = args.at<JSAny>(0);
-  DirectHandle<JSObject> home_object = args.at<JSObject>(1);
-  // TODO(ishell): To improve performance, consider performing the to-string
-  // conversion of {key} before calling into the runtime.
   DirectHandle<Object> key = args.at(2);
+  DirectHandle<JSObject> home_object =
+      GetHomeObjectForKeyedFromSuper(isolate, args.at<JSObject>(1), key);
 
   bool success;
   PropertyKey lookup_key(isolate, key, &success);
@@ -782,10 +793,9 @@ RUNTIME_FUNCTION(Runtime_StoreKeyedToSuper) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSAny> receiver = args.at<JSAny>(0);
-  DirectHandle<JSObject> home_object = args.at<JSObject>(1);
-  // TODO(ishell): To improve performance, consider performing the to-string
-  // conversion of {key} before calling into the runtime.
   DirectHandle<Object> key = args.at(2);
+  DirectHandle<JSObject> home_object =
+      GetHomeObjectForKeyedFromSuper(isolate, args.at<JSObject>(1), key);
   DirectHandle<Object> value = args.at(3);
 
   bool success;
