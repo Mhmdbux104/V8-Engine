@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f26f724_d27947aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-04-12T23:25:25Z",
+      "side": 1,
+      "message": "Hi Matthias,\n\nWe don\u0027t use vpyhton on ppc/s390x and don\u0027t pull filecheck like the supported platforms do so the new tests fail with `/usr/bin/python3: No module named filecheck`.I installed it with `pip3 install filecheck` and later got `\u0027filecheck\u0027 is a package and cannot be directly executed` when running the tests.\nI then modified the script to run `filecheck` as an executable on its own and still got a test failing, I think it\u0027s because my installed version is `0.0.24`, much older than the upstream one from V8.\n\nWhat would you suggest we do here? should we just skip the filecheck tests or is the list going to grow down the road?",
+      "revId": "b9c3d3e132014ecb6dbc3e904927faa353fb6861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
