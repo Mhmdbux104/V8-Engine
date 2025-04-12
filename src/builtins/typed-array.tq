@@ -53,6 +53,8 @@ struct TypedArrayElementsInfo {
 }
 extern runtime TypedArrayCopyElements(Context, JSTypedArray, Object, Number):
     void;
+extern runtime TypedArrayCopyElements_CloneJSArrayIfSlowPath(
+    Context, JSTypedArray, Object, Number): void;
 extern macro TypedArrayBuiltinsAssembler::ValidateTypedArray(
     Context, JSAny, constexpr string): JSTypedArray;
 extern macro TypedArrayBuiltinsAssembler::ValidateTypedArrayAndGetLength(
