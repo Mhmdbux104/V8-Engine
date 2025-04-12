@@ -15,6 +15,7 @@
 #include "src/debug/debug.h"
 #include "src/execution/frames-inl.h"
 #include "src/heap/factory.h"
+#include "src/heap/gc-callbacks.h"
 #include "src/numbers/conversions.h"
 #include "src/numbers/hash-seed-inl.h"
 #include "src/objects/elements-kind.h"
@@ -563,6 +564,18 @@ JsonToken GetTokenForCharacter(Char c) {
 }  // namespace
 
 template <typename Char>
+void JsonParser<Char>::Iterate(RootVisitor* visitor) {
+  for (auto& el : element_stack_) {
+    visitor->VisitRootPointer(Root::kStrongRoots, "JsonParser",
+                              FullObjectSlot(&el));
+  }
+  for (auto& prop : property_stack_) {
+    visitor->VisitRootPointer(Root::kStrongRoots, "JsonParser",
+                              FullObjectSlot(&prop.value));
+  }
+}
+
+template <typename Char>
 void JsonParser<Char>::SkipWhitespace() {
   JsonToken local_next = JsonToken::EOS;
 
@@ -811,7 +824,7 @@ class JSDataObjectBuilder {
       uint32_t index;
       DCHECK(!key->AsArrayIndex(&index));
 #endif
-      Handle<Object> value = it.GetValue(false);
+      Handle<Object> value = handle(it.GetValue(false), isolate_);
       AddSlowProperty(key, value);
     }
 
@@ -830,7 +843,7 @@ class JSDataObjectBuilder {
     bool existing_map_found =
         TryFastTransitionToPropertyKey(key_chars, get_key, &key);
     // Unconditionally get the value after getting the transition result.
-    DirectHandle<Object> value = get_value();
+    DirectHandle<Object> value = handle(get_value(), isolate_);
     if (existing_map_found) {
       // We found a map with a field for our value -- now make sure that field
       // is compatible with our value.
@@ -946,7 +959,7 @@ class JSDataObjectBuilder {
     int current_property_offset = raw_object->GetInObjectPropertyOffset(0);
     for (int i = 0; i < current_property_index_; ++i, ++value_it) {
       InternalIndex descriptor_index(i);
-      Tagged<Object> value = **value_it;
+      Tagged<Object> value = *value_it;
 
       // See comment in RegisterFieldNeedsFreshHeapNumber, we need to allocate
       // HeapNumbers for double representation fields when we can't make
@@ -1223,7 +1236,7 @@ class NamedPropertyValueIterator {
     return *this;
   }
 
-  DirectHandle<Object> operator*() { return it_->value; }
+  Tagged<Object> operator*() { return it_->value; }
 
   bool operator!=(const NamedPropertyValueIterator& other) const {
     return it_ != other.it_;
@@ -1268,7 +1281,7 @@ class JsonParser<Char>::NamedPropertyIterator {
   Handle<String> GetKey(Handle<String> expected_key_hint) {
     return parser_.MakeString(it_->string, expected_key_hint);
   }
-  Handle<Object> GetValue(bool will_revisit_value) {
+  Tagged<Object> GetValue(bool will_revisit_value) {
     // Revisiting values is free, so we don't need to cache the value anywhere.
     return it_->value;
   }
@@ -1306,11 +1319,12 @@ Handle<JSObject> JsonParser<Char>::BuildJsonObject(const JsonContinuation& cont,
     if (ShouldConvertToSlowElements(cont.elements, cont.max_index + 1)) {
       Handle<NumberDictionary> elms =
           NumberDictionary::New(isolate_, cont.elements);
+      Handle<Object> value({}, isolate_);
       for (int i = 0; i < length; i++) {
         const JsonProperty& property = property_stack_[start + i];
         if (!property.string.is_index()) continue;
         uint32_t index = property.string.index();
-        DirectHandle<Object> value = property.value;
+        value.PatchValue(property.value);
         NumberDictionary::UncheckedSet(isolate_, elms, index, value);
       }
       elms->SetInitialNumberOfElements(cont.elements);
@@ -1328,8 +1342,7 @@ Handle<JSObject> JsonParser<Char>::BuildJsonObject(const JsonContinuation& cont,
         const JsonProperty& property = property_stack_[start + i];
         if (!property.string.is_index()) continue;
         uint32_t index = property.string.index();
-        DirectHandle<Object> value = property.value;
-        raw_elements->set(static_cast<int>(index), *value, mode);
+        raw_elements->set(static_cast<int>(index), property.value, mode);
       }
       elements = elms;
     }
@@ -1359,7 +1372,7 @@ Handle<Object> JsonParser<Char>::BuildJsonArray(size_t start) {
 
   ElementsKind kind = PACKED_SMI_ELEMENTS;
   for (size_t i = start; i < element_stack_.size(); i++) {
-    Tagged<Object> value = *element_stack_[i];
+    Tagged<Object> value = element_stack_[i];
     if (IsHeapObject(value)) {
       if (IsHeapNumber(Cast<HeapObject>(value))) {
         kind = PACKED_DOUBLE_ELEMENTS;
@@ -1376,7 +1389,7 @@ Handle<Object> JsonParser<Char>::BuildJsonArray(size_t start) {
     Tagged<FixedDoubleArray> elements =
         Cast<FixedDoubleArray>(array->elements());
     for (int i = 0; i < length; i++) {
-      elements->set(i, Object::NumberValue(*element_stack_[start + i]));
+      elements->set(i, Object::NumberValue(element_stack_[start + i]));
     }
   } else {
     DisallowGarbageCollection no_gc;
@@ -1385,7 +1398,7 @@ Handle<Object> JsonParser<Char>::BuildJsonArray(size_t start) {
                                 ? SKIP_WRITE_BARRIER
                                 : elements->GetWriteBarrierMode(no_gc);
     for (int i = 0; i < length; i++) {
-      elements->set(i, *element_stack_[start + i], mode);
+      elements->set(i, element_stack_[start + i], mode);
     }
   }
   return array;
@@ -1490,6 +1503,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonObject(Handle<Map> feedback) {
     return factory()->NewJSObject(object_constructor_);
   }
 
+  HandleScope handle_scope(isolate_);
   JsonContinuation cont(isolate_, JsonContinuation::kObjectProperty,
                         property_stack_.size());
   bool first = true;
@@ -1503,14 +1517,14 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonObject(Handle<Map> feedback) {
                MessageTemplate::kJsonParseExpectedColonAfterPropertyName);
     Handle<Object> value;
     if (V8_UNLIKELY(!ParseJsonValueRecursive().ToHandle(&value))) return {};
-    property_stack_.emplace_back(key, value);
+    property_stack_.emplace_back(key, *value);
     first = false;
   } while (Check(JsonToken::COMMA));
 
   Expect(JsonToken::RBRACE, MessageTemplate::kJsonParseExpectedCommaOrRBrace);
   Handle<Object> result = BuildJsonObject<false>(cont, feedback);
   property_stack_.resize(cont.index);
-  return cont.scope.CloseAndEscape(result);
+  return handle_scope.CloseAndEscape(result);
 }
 
 template <typename Char>
@@ -1595,17 +1609,17 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonArray() {
   // is not a number. Move the smi_elements_ and double_elements_ to
   // element_stack_ and continue parsing the next element.
   for (int element : smi_elements_) {
-    element_stack_.emplace_back(handle(Smi::FromInt(element), isolate_));
+    element_stack_.emplace_back(Smi::FromInt(element));
   }
   smi_elements_.resize(0);
   for (double element : double_elements_) {
-    element_stack_.emplace_back(factory()->NewNumber(element));
+    element_stack_.emplace_back(*factory()->NewNumber(element));
   }
   double_elements_.resize(0);
 
   Handle<Object> value;
   if (V8_UNLIKELY(!ParseJsonValueRecursive().ToHandle(&value))) return {};
-  element_stack_.emplace_back(value);
+  element_stack_.emplace_back(*value);
   while (Check(JsonToken::COMMA)) {
     Handle<Map> feedback;
     if (IsJSObject(*value)) {
@@ -1619,7 +1633,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonArray() {
     if (V8_UNLIKELY(!ParseJsonValueRecursive(feedback).ToHandle(&value))) {
       return {};
     }
-    element_stack_.emplace_back(value);
+    element_stack_.emplace_back(*value);
   }
 
   Expect(JsonToken::RBRACK, MessageTemplate::kJsonParseExpectedCommaOrRBrack);
@@ -1636,6 +1650,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
 
   cont_stack.reserve(16);
 
+  HandleScope handle_scope(isolate_);
   JsonContinuation cont(isolate_, JsonContinuation::kReturn, 0);
 
   Handle<Object> value;
@@ -1821,15 +1836,15 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
           if constexpr (should_track_json_source) {
             DCHECK(!val_node.is_null());
             Tagged<Object> raw_value = *value;
-            parsed_val_node_ = cont.scope.CloseAndEscape(val_node);
-            return cont.scope.CloseAndEscape(handle(raw_value, isolate_));
+            parsed_val_node_ = handle_scope.CloseAndEscape(val_node);
+            return handle_scope.CloseAndEscape(handle(raw_value, isolate_));
           } else {
-            return cont.scope.CloseAndEscape(value);
+            return handle_scope.CloseAndEscape(value);
           }
 
         case JsonContinuation::kObjectProperty: {
           // Store the previous property value into its property info.
-          property_stack_.back().value = value;
+          property_stack_.back().value = *value;
           if constexpr (should_track_json_source) {
             property_val_node_stack.back() = val_node;
           }
@@ -1856,9 +1871,9 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
           if (cont_stack.size() > 0 &&
               cont_stack.back().type() == JsonContinuation::kArrayElement &&
               cont_stack.back().index < element_stack_.size() &&
-              IsJSObject(*element_stack_.back())) {
+              IsJSObject(element_stack_.back())) {
             Tagged<Map> maybe_feedback =
-                Cast<JSObject>(*element_stack_.back())->map();
+                Cast<JSObject>(element_stack_.back())->map();
             // Don't consume feedback from objects with a map that's detached
             // from the transition tree.
             if (!maybe_feedback->IsDetached(isolate_)) {
@@ -1879,7 +1894,8 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
               const JsonProperty& property = property_stack_[start + i];
               DirectHandle<Object> property_val_node =
                   property_val_node_stack[start + i];
-              DirectHandle<Object> property_snapshot = property.value;
+              DirectHandle<Object> property_snapshot =
+                  handle(property.value, isolate_);
               DirectHandle<String> key;
               if (property.string.is_index()) {
                 key = factory()->Uint32ToString(property.string.index());
@@ -1893,10 +1909,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
             property_val_node_stack.resize(cont.index);
             DisallowGarbageCollection no_gc;
             Tagged<ObjectTwoHashTable> raw_table = *table;
-            value = cont.scope.CloseAndEscape(value);
-            val_node = cont.scope.CloseAndEscape(handle(raw_table, isolate_));
-          } else {
-            value = cont.scope.CloseAndEscape(value);
+            val_node = handle(raw_table, isolate_);
           }
           property_stack_.resize(cont.index);
 
@@ -1909,7 +1922,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
 
         case JsonContinuation::kArrayElement: {
           // Store the previous element on the stack.
-          element_stack_.emplace_back(value);
+          element_stack_.emplace_back(*value);
           if constexpr (should_track_json_source) {
             element_val_node_stack.emplace_back(val_node);
           }
@@ -1932,14 +1945,10 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
               raw_val_node_and_snapshot_array->set(
                   i * 2, *element_val_node_stack[start + i]);
               raw_val_node_and_snapshot_array->set(i * 2 + 1,
-                                                   *element_stack_[start + i]);
+                                                   element_stack_[start + i]);
             }
             element_val_node_stack.resize(cont.index);
-            value = cont.scope.CloseAndEscape(value);
-            val_node = cont.scope.CloseAndEscape(
-                handle(raw_val_node_and_snapshot_array, isolate_));
-          } else {
-            value = cont.scope.CloseAndEscape(value);
+            val_node = handle(raw_val_node_and_snapshot_array, isolate_);
           }
           element_stack_.resize(cont.index);
           // Pop the continuation.

@@ -13,6 +13,7 @@
 #include "src/common/high-allocation-throughput-scope.h"
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
+#include "src/heap/gc-callbacks.h"
 #include "src/objects/objects.h"
 #include "src/objects/string.h"
 #include "src/roots/roots.h"
@@ -96,11 +97,11 @@ class JsonString final {
 struct JsonProperty {
   JsonProperty() { UNREACHABLE(); }
   explicit JsonProperty(const JsonString& string) : string(string) {}
-  JsonProperty(const JsonString& string, Handle<Object> value)
+  JsonProperty(const JsonString& string, Tagged<Object> value)
       : string(string), value(value) {}
 
   JsonString string;
-  Handle<Object> value;
+  Tagged<Object> value;
 };
 
 class JsonParseInternalizer {
@@ -152,7 +153,7 @@ enum class JsonToken : uint8_t {
 
 // A simple json parser.
 template <typename Char>
-class JsonParser final {
+class JsonParser final : public GCRootsProvider {
  public:
   using SeqString = typename CharTraits<Char>::String;
   using SeqExternalString = typename CharTraits<Char>::ExternalString;
@@ -170,6 +171,8 @@ class JsonParser final {
     MaybeHandle<Object> val_node;
     {
       JsonParser parser(isolate, source);
+      GCRootsProviderScope roots_provider_scope(
+          isolate->main_thread_local_heap(), &parser);
       ASSIGN_RETURN_ON_EXCEPTION(isolate, result, parser.ParseJson(reviver));
       val_node = parser.parsed_val_node_;
     }
@@ -192,8 +195,7 @@ class JsonParser final {
   struct JsonContinuation {
     enum Type : uint8_t { kReturn, kObjectProperty, kArrayElement };
     JsonContinuation(Isolate* isolate, Type type, size_t index)
-        : scope(isolate),
-          type_(type),
+        : type_(type),
           index(static_cast<uint32_t>(index)),
           max_index(0),
           elements(0) {}
@@ -201,7 +203,6 @@ class JsonParser final {
     Type type() const { return static_cast<Type>(type_); }
     void set_type(Type type) { type_ = static_cast<uint8_t>(type); }
 
-    HandleScope scope;
     // Unfortunately GCC doesn't like packing Type in two bits.
     uint32_t type_ : 2;
     uint32_t index : 30;
@@ -391,6 +392,8 @@ class JsonParser final {
     }
   }
 
+  void Iterate(RootVisitor* visitor) final;
+
  private:
   static const bool kIsOneByte = sizeof(Char) == 1;
 
@@ -413,7 +416,7 @@ class JsonParser final {
   // callable.
   MaybeHandle<Object> parsed_val_node_;
 
-  SmallVector<Handle<Object>> element_stack_;
+  SmallVector<Tagged<Object>> element_stack_;
   SmallVector<JsonProperty> property_stack_;
   SmallVector<double> double_elements_;
   SmallVector<int> smi_elements_;

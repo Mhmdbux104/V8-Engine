@@ -88,7 +88,7 @@ class GCCallbacks final {
 // with a thread (=LocalHeap/LocalIsolate) using GCRootsProviderScope.
 class GCRootsProvider {
  public:
-  virtual ~GCRootsProvider() {}
+  V8_INLINE virtual ~GCRootsProvider() {}
 
   virtual void Iterate(RootVisitor* v) = 0;
 };

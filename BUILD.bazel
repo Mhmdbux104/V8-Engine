@@ -1715,6 +1715,7 @@ filegroup(
         "src/heap/free-list.cc",
         "src/heap/free-list.h",
         "src/heap/free-list-inl.h",
+        "src/heap/gc-callbacks.cc",
         "src/heap/gc-callbacks.h",
         "src/heap/gc-tracer.cc",
         "src/heap/gc-tracer.h",
