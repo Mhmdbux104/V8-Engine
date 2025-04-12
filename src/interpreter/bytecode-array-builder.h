@@ -568,7 +568,15 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
 
   void SetExpressionAsStatementPosition(Expression* expr,
                                         bool is_breakable = true) {
-    SetStatementPosition(expr->position(), is_breakable);
+    if (expr->IsBinaryOperation()) {
+      // this targets the case in which the binary operation's position is set
+      // to its right operand, see:
+      // https://github.com/v8/v8/commit/5bf9e470f8290dde983797e695e5156374d81962
+      SetStatementPosition(expr->AsBinaryOperation()->left()->position(),
+                           is_breakable);
+    } else {
+      SetStatementPosition(expr->position(), is_breakable);
+    }
   }
 
   bool RemainderOfBlockIsDead() const {
