@@ -19,6 +19,7 @@ include_rules = [
   "+src/heap/memory-chunk-constants.h",
   "+src/heap/memory-chunk-metadata.h",
   "+src/heap/code-range.h",
+  "+src/heap/gc-callbacks.h",
   "+src/heap/read-only-spaces.h",
   "+src/heap/trusted-range.h",
   "+src/heap/combined-heap.h",

@@ -88,7 +88,7 @@ class GCCallbacks final {
 // with a thread (=LocalHeap/LocalIsolate) using GCRootsProviderScope.
 class GCRootsProvider {
  public:
-  virtual ~GCRootsProvider() {}
+  V8_INLINE virtual ~GCRootsProvider() {}
 
   virtual void Iterate(RootVisitor* v) = 0;
 };
@@ -150,7 +150,7 @@ class GCCallbacksInSafepoint final {
 //
 // In every GC happening inside this scope, the GC will invoke the registered
 // GCRootsProvider for all threads. See GCRootsProvider for more details.
-class GCRootsProviderScope final {
+class V8_EXPORT_PRIVATE GCRootsProviderScope final {
  public:
   GCRootsProviderScope(LocalIsolate* local_isolate, GCRootsProvider* provider);
   GCRootsProviderScope(LocalHeap* local_heap, GCRootsProvider* provider);

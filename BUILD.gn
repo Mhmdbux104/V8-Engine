@@ -5509,6 +5509,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/heap/factory.cc",
     "src/heap/finalization-registry-cleanup-task.cc",
     "src/heap/free-list.cc",
+    "src/heap/gc-callbacks.cc",
     "src/heap/gc-tracer.cc",
     "src/heap/heap-allocator.cc",
     "src/heap/heap-controller.cc",
