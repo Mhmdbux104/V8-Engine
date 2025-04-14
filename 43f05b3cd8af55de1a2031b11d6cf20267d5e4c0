@@ -127,6 +127,30 @@
       },
       "revId": "43f05b3cd8af55de1a2031b11d6cf20267d5e4c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6fd7e5_deea28d7",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-14T09:14:21Z",
+      "side": 1,
+      "message": "Ah, yeah, that makes sense, this might be the blocker why this just isn\u0027t possible without making these operations more expensive.",
+      "parentUuid": "90a0c199_068e2ecd",
+      "range": {
+        "startLine": 510,
+        "startChar": 14,
+        "endLine": 510,
+        "endChar": 22
+      },
+      "revId": "43f05b3cd8af55de1a2031b11d6cf20267d5e4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
