@@ -247,6 +247,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d0dc556_af290244",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-04-14T17:01:09Z",
+      "side": 1,
+      "message": "Fixed up in the latest changes",
+      "parentUuid": "694c427d_22d71ec1",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5dcb6cf_da2404b0",
         "filename": "src/sandbox/js-dispatch-table-inl.h",
         "patchSetId": 4
@@ -258,6 +276,24 @@
       "writtenOn": "2025-04-08T06:49:35Z",
       "side": 1,
       "message": "There seems to be a typo here, or what is `kObjectPointerOffsetobject`? Please at least check that the CL compiles and passes tests.",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659dcc1a_729a73a1",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-04-14T17:01:09Z",
+      "side": 1,
+      "message": "Thank you that was a typo. I fixed this up and tested the patch on AIX and it builds and tests ok now.",
+      "parentUuid": "b5dcb6cf_da2404b0",
       "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
