@@ -118,6 +118,30 @@
       },
       "revId": "8e2fa68a7207857a5e7dbb82bbcfddb9505ca6e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9b118b_778b0659",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-14T21:05:42Z",
+      "side": 1,
+      "message": "lgtm. Thanks!",
+      "parentUuid": "0365957f_515fe107",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "8e2fa68a7207857a5e7dbb82bbcfddb9505ca6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
