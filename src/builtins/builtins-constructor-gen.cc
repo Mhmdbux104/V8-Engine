@@ -425,15 +425,31 @@ TNode<Context> ConstructorBuiltinsAssembler::FastNewFunctionContext(
                                  context);
 
   // Initialize the varrest of the slots to undefined.
-  TNode<Oddball> undefined = UndefinedConstant();
+  TNode<Object> initial_value;
+  if (scope_type == FUNCTION_SCOPE) {
+    initial_value = UninitializedConstant();
+  } else {
+    initial_value = UndefinedConstant();
+  }
   TNode<IntPtrT> start_offset = IntPtrConstant(Context::kTodoHeaderSize);
   CodeStubAssembler::VariableList vars(0, zone());
   BuildFastLoop<IntPtrT>(
       vars, start_offset, size,
       [=, this](TNode<IntPtrT> offset) {
-        StoreObjectFieldNoWriteBarrier(function_context, offset, undefined);
+        StoreObjectFieldNoWriteBarrier(function_context, offset, initial_value);
       },
       kTaggedSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+  // TODO: Improve this hack!
+  // if (scope_type == FUNCTION_SCOPE) {
+  //   start_offset = IntPtrConstant(Context::kTodoHeaderSize);
+  //   BuildFastLoop<IntPtrT>(
+  //     vars, start_offset, size,
+  //     [=, this](TNode<IntPtrT> offset) {
+  //       auto cell = AllocateContextCell(undefined);
+  //       StoreObjectField(function_context, offset, cell);
+  //     },
+  //     kTaggedSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+  // }
   return function_context;
 }
 

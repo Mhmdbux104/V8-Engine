@@ -4495,6 +4495,10 @@ TNode<BoolT> CodeStubAssembler::IsEmptyDependentCode(TNode<Object> object) {
   return TaggedEqual(object, EmptyWeakArrayListConstant());
 }
 
+TNode<BoolT> CodeStubAssembler::IsUninitializedConstant(TNode<Object> object) {
+  return TaggedEqual(object, UninitializedConstant());
+}
+
 TNode<String> CodeStubAssembler::AllocateSeqTwoByteString(
     uint32_t length, AllocationFlags flags) {
   Comment("AllocateSeqTwoByteString");

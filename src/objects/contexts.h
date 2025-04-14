@@ -486,6 +486,8 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
 
   V8_INLINE bool IsElementTheHole(int index);
 
+  V8_INLINE Tagged<Object> LoadElementUnsafe(int index);
+
   template <typename MemoryTag>
   V8_INLINE Tagged<Object> LoadElementNoCell(int index, MemoryTag tag);
   template <typename MemoryTag>

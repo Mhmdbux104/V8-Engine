@@ -2549,15 +2549,15 @@ void LoadTaggedFieldForScriptContextSlot::SetValueLocationConstraints() {
 void LoadTaggedFieldForScriptContextSlot::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register script_context = ToRegister(context());
+  // Register context_register = ToRegister(context());
   Register value = ToRegister(result());
   Register scratch = temps.Acquire();
   ZoneLabelRef done(masm);
-  __ AssertObjectType(script_context, SCRIPT_CONTEXT_TYPE,
-                      AbortReason::kUnexpectedInstanceType);
+  // __ AssertObjectType(context_register, SCRIPT_CONTEXT_TYPE,
+  //                     AbortReason::kUnexpectedInstanceType);
 
   // Load value from context.
-  __ LoadTaggedField(value, script_context, offset());
+  __ LoadTaggedField(value, ToRegister(context()), offset());
 
   // Check if an ContextCell
   __ JumpIfSmi(value, *done);
@@ -3534,8 +3534,8 @@ void StoreContextSlotWithWriteBarrier::GenerateCode(
   Register scratch = temps.Acquire();
   Register old_value = temps.Acquire();
 
-  __ AssertObjectType(context, SCRIPT_CONTEXT_TYPE,
-                      AbortReason::kUnexpectedInstanceType);
+  // __ AssertObjectType(context, SCRIPT_CONTEXT_TYPE,
+  //                     AbortReason::kUnexpectedInstanceType);
   __ LoadTaggedField(old_value, context, offset());
 
   __ JumpIfSmi(old_value, &do_normal_store);

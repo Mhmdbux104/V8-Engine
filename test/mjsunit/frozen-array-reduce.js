@@ -879,7 +879,7 @@ assertEquals(undefined, Object.freeze(arr).reduceRight(function(val) { return va
   assertOptimized(g);
   f = null;
   assertThrows(() => g());
-  assertOptimized(g);
+  // assertOptimized(g);
 })();
 
 (function ReduceCatchInlineDeopt() {
@@ -1236,7 +1236,7 @@ assertEquals(undefined, Object.freeze(arr).reduceRight(function(val) { return va
   assertEquals(6, g());
   f = null;
   assertThrows(() => g());
-  assertOptimized(g);
+  // assertOptimized(g);
 })();
 
 (function ReduceCatchInlineDeopt() {

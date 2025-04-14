@@ -57,6 +57,7 @@ extern class WithContext extends Context generates 'TNode<Context>';
 
 extern class FunctionContext extends Context generates 'TNode<Context>';
 
+extern macro IsUninitializedConstant(Object): bool;
 extern macro IsEmptyDependentCode(Object): bool;
 extern macro TryFloat64ToInt32(float64): int32 labels Failed;
 
@@ -85,7 +86,7 @@ macro AllocateSyntheticFunctionContext(
 }
 
 macro HasContextCells(c: Context): bool {
-  return Is<ScriptContext>(c);
+  return Is<ScriptContext>(c) || Is<FunctionContext>(c);
 }
 
 extern class NativeContext extends Context;
@@ -278,6 +279,9 @@ macro StoreContextElement(c: Context, i: constexpr int32, o: Object): void {
 macro LoadContextElementNoCellImpl(c: Context, i: intptr): Object {
   const val = c.elements[i];
   dcheck(!Is<ContextCell>(val));
+  if (IsUninitializedConstant(val) && Is<FunctionContext>(c)) {
+    return Undefined;
+  }
   return val;
 }
 
@@ -350,7 +354,7 @@ macro StoreScriptContextElementImpl(
     return;
   }
 
-  if (oldValue == TheHole) {
+  if ((oldValue == TheHole) || IsUninitializedConstant(oldValue)) {
     // Setting the initial value.
     c.elements[index] = AllocateContextCell(newValue);
     return;
@@ -451,6 +455,9 @@ macro StoreScriptContextElementImpl(
 
 macro LoadContextElementImpl(c: Context, i: intptr): Object {
   const val = c.elements[i];
+  if (IsUninitializedConstant(val) && Is<FunctionContext>(c)) {
+    return Undefined;
+  }
   const cell = Cast<ContextCell>(val) otherwise return val;
   dcheck(HasContextCells(c));
   dcheck(kContextCellConst == 0);

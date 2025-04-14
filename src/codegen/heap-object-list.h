@@ -147,6 +147,7 @@
   V(suppressed_string, suppressed_string, SuppressedString)                  \
   V(SeqTwoByteStringMap, seq_two_byte_string_map, SeqTwoByteStringMap)       \
   V(TheHoleValue, the_hole_value, TheHole)                                   \
+  V(UninitializedValue, uninitialized_value, Uninitialized)                  \
   V(PropertyCellHoleValue, property_cell_hole_value, PropertyCellHole)       \
   V(HashTableHoleValue, hash_table_hole_value, HashTableHole)                \
   V(PromiseHoleValue, promise_hole_value, PromiseHole)                       \

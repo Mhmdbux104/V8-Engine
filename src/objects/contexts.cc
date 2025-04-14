@@ -18,6 +18,8 @@
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/dependent-code.h"
 #include "src/objects/heap-number.h"
+#include "src/objects/heap-object.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/property-cell.h"
 #include "src/objects/string-set-inl.h"
@@ -168,6 +170,7 @@ Tagged<JSObject> Context::extension_object() const {
          IsEvalContext() || IsCatchContext());
   Tagged<HeapObject> object = extension();
   if (IsUndefined(object)) return JSObject();
+  if (IsUninitialized(object)) return JSObject();
   DCHECK(IsJSContextExtensionObject(object) ||
          (IsNativeContext(*this) && IsJSGlobalObject(object)));
   return Cast<JSObject>(object);
@@ -525,6 +528,10 @@ V8_INLINE void TransitionContextCellToUntagged(Tagged<HeapNumber> number,
 DirectHandle<Object> Context::LoadElement(int index, Isolate* isolate) {
   DirectHandle<Object> value = handle(get(index, kRelaxedLoad), isolate);
   if (!Is<ContextCell>(value)) {
+    if (IsUninitialized(*value)) {
+      ReadOnlyRoots roots{isolate};
+      return handle(roots.undefined_value(), isolate);
+    }
     return value;
   }
   DCHECK(HasContextCells());
@@ -552,7 +559,7 @@ void Context::StoreElement(int index, DirectHandle<Object> new_value,
     return;
   }
 
-  if (IsTheHole(*old_value, isolate)) {
+  if (IsTheHole(*old_value, isolate) || IsUninitialized(*old_value)) {
     // Setting the initial value.
     DirectHandle<ContextCell> cell =
         isolate->factory()->NewContextCell(Cast<JSAny>(new_value));

@@ -1308,7 +1308,7 @@ void PrintContextWithHeader(std::ostream& os, Tagged<Context> context,
   os << "\n - elements:";
   PrintFixedArrayElements<Context>(
       os, context, context->length(), [](Tagged<Context> xs, int i) {
-        return Cast<Object>(xs->LoadElementNoCell(i, kRelaxedLoad));
+        return Cast<Object>(xs->LoadElementUnsafe(i));
       });
   os << "\n";
 }

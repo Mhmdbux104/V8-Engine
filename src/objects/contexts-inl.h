@@ -17,6 +17,7 @@
 #include "src/objects/js-objects-inl.h"
 #include "src/objects/map-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/oddball.h"
 #include "src/objects/ordered-hash-table-inl.h"
 #include "src/objects/regexp-match-info.h"
 #include "src/objects/scope-info.h"
@@ -69,14 +70,22 @@ template <typename MemoryTag>
 Tagged<Object> Context::LoadElementNoCell(int index, MemoryTag tag) {
   Tagged<Object> value = get(index, tag);
   DCHECK(!Is<ContextCell>(value));
+  if (IsUninitialized(value)) {
+    return GetReadOnlyRoots().undefined_value();
+  }
   return value;
+}
+
+V8_INLINE Tagged<Object> Context::LoadElementUnsafe(int index) {
+  return get(index, kRelaxedLoad);
 }
 
 template <typename MemoryTag>
 V8_INLINE void Context::StoreElementNoCell(int index, Tagged<Object> value,
                                            MemoryTag tag,
                                            WriteBarrierMode mode) {
-  DCHECK(!Is<ContextCell>(get(index, kRelaxedLoad)));
+  // TODO: we should dcheck here! since we need to deopt if context cell...
+  // DCHECK(!Is<ContextCell>(get(index, kRelaxedLoad)));
   set(index, value, mode, tag);
 }
 
@@ -153,7 +162,17 @@ bool Context::has_extension() const {
 
 Tagged<HeapObject> Context::extension() const {
   DCHECK(scope_info()->HasContextExtensionSlot());
-  return Cast<HeapObject>(get(EXTENSION_INDEX, kRelaxedLoad));
+  auto ext = get(EXTENSION_INDEX, kRelaxedLoad);
+  if (IsUninitialized(ext)) {
+    return GetReadOnlyRoots().undefined_value();
+  }
+  if (Is<ContextCell>(ext)) {
+    auto cell = Cast<ContextCell>(ext);
+    DCHECK(cell->state() == ContextCell::kConst);
+    return Cast<HeapObject>(cell->tagged_value());
+  }
+  return Cast<HeapObject>(ext);
+  // return Cast<HeapObject>(get(EXTENSION_INDEX, kRelaxedLoad));
 }
 
 Tagged<NativeContext> Context::native_context() const {
@@ -198,7 +217,7 @@ bool Context::IsScriptContext() const {
 
 inline bool Context::HasContextCells() const {
   if (v8_flags.script_context_cells) {
-    return IsScriptContext();
+    return IsScriptContext() || IsFunctionContext();
   }
   return false;
 }

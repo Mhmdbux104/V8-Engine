@@ -4808,10 +4808,11 @@ class SloppyArgumentsElementsAccessor
       DCHECK(!IsTheHole(probe, isolate));
       Tagged<Context> context = elements->context();
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!IsTheHole(context->LoadElementNoCell(context_entry, kRelaxedLoad),
-                        isolate));
-      return handle(context->LoadElementNoCell(context_entry, kRelaxedLoad),
-                    isolate);
+      DCHECK(!context->IsElementTheHole(context_entry));
+      // DCHECK(!IsTheHole(context->LoadElementNoCell(context_entry,
+      // kRelaxedLoad), isolate));
+      return indirect_handle(context->LoadElement(context_entry, isolate),
+                             isolate);
     } else {
       // Entry is not context mapped, defer to the arguments.
       Handle<Object> result = ArgumentsAccessor::GetImpl(
@@ -4848,8 +4849,10 @@ class SloppyArgumentsElementsAccessor
       DCHECK(!IsTheHole(probe));
       Tagged<Context> context = Cast<Context>(elements->context());
       int context_entry = Smi::ToInt(probe);
-      DCHECK(
-          !IsTheHole(context->LoadElementNoCell(context_entry, kRelaxedLoad)));
+      DCHECK(!context->IsElementTheHole(context_entry));
+      // DCHECK(
+      //     !IsTheHole(context->LoadElementNoCell(context_entry,
+      //     kRelaxedLoad)));
       context->StoreElementNoCell(context_entry, value, kRelaxedStore);
     } else {
       //  Entry is not context mapped defer to arguments.
@@ -5218,9 +5221,11 @@ class SlowSloppyArgumentsElementsAccessor
       DCHECK(!IsTheHole(probe, isolate));
       Tagged<Context> context = elements->context();
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!IsTheHole(context->LoadElementNoCell(context_entry, kRelaxedLoad),
-                        isolate));
-      context->StoreElementNoCell(context_entry, *value, kRelaxedStore);
+      DCHECK(!context->IsElementTheHole(context_entry));
+      // DCHECK(!IsTheHole(context->LoadElementNoCell(context_entry,
+      // kRelaxedLoad),
+      //                   isolate));
+      context->StoreElement(context_entry, value, isolate);
 
       // Redefining attributes of an aliased element destroys fast aliasing.
       elements->set_mapped_entries(entry.as_uint32(),

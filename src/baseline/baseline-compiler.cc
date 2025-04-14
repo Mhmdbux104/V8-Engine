@@ -19,6 +19,7 @@
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/machine-type.h"
 #include "src/codegen/macro-assembler-inl.h"
+#include "src/codegen/x64/register-x64.h"
 #include "src/common/globals.h"
 #include "src/execution/frame-constants.h"
 #include "src/heap/local-factory-inl.h"
@@ -763,7 +764,12 @@ void BaselineCompiler::VisitLdaContextSlotNoCell() {
   LoadRegister(context, 0);
   uint32_t index = Index(1);
   uint32_t depth = Uint(2);
+  Label done;
   __ LdaContextSlotNoCell(context, index, depth);
+  __ JumpIfNotRoot(kInterpreterAccumulatorRegister,
+                   RootIndex::kUninitializedValue, &done);
+  __ LoadRoot(kInterpreterAccumulatorRegister, RootIndex::kUndefinedValue);
+  __ Bind(&done);
 }
 
 void BaselineCompiler::VisitLdaContextSlot() {
@@ -784,6 +790,9 @@ void BaselineCompiler::VisitLdaContextSlot() {
       kInterpreterAccumulatorRegister,  // heap number
       context,                          // context
       Smi::FromInt(index));             // slot
+  __ JumpIfNotRoot(kInterpreterAccumulatorRegister,
+                   RootIndex::kUninitializedValue, &done);
+  __ LoadRoot(kInterpreterAccumulatorRegister, RootIndex::kUndefinedValue);
   __ Bind(&done);
 }
 
@@ -797,6 +806,11 @@ void BaselineCompiler::VisitLdaCurrentContextSlotNoCell() {
   __ LoadContext(context);
   __ LoadTaggedField(kInterpreterAccumulatorRegister, context,
                      Context::OffsetOfElementAt(Index(0)));
+  Label done;
+  __ JumpIfNotRoot(kInterpreterAccumulatorRegister,
+                   RootIndex::kUninitializedValue, &done);
+  __ LoadRoot(kInterpreterAccumulatorRegister, RootIndex::kUndefinedValue);
+  __ Bind(&done);
 }
 
 void BaselineCompiler::VisitLdaCurrentContextSlot() {
@@ -815,6 +829,9 @@ void BaselineCompiler::VisitLdaCurrentContextSlot() {
       kInterpreterAccumulatorRegister,  // heap number
       context,                          // context
       Smi::FromInt(index));             // slot
+  __ JumpIfNotRoot(kInterpreterAccumulatorRegister,
+                   RootIndex::kUninitializedValue, &done);
+  __ LoadRoot(kInterpreterAccumulatorRegister, RootIndex::kUndefinedValue);
   __ Bind(&done);
 }
 
