@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "73db74e5c083d7c4ca3b6670218b5fa5d92ad739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea5ad71_4840a1c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-14T14:43:16Z",
+      "side": 1,
+      "message": "lgtm! nice!",
+      "revId": "73db74e5c083d7c4ca3b6670218b5fa5d92ad739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69477e44_0331f7e9",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-14T14:43:16Z",
+      "side": 1,
+      "message": "Maybe `_MaybeFastIterable`?",
+      "range": {
+        "startLine": 1924,
+        "startChar": 18,
+        "endLine": 1924,
+        "endChar": 31
+      },
+      "revId": "73db74e5c083d7c4ca3b6670218b5fa5d92ad739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
