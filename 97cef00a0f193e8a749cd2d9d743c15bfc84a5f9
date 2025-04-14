@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "762ecca1_efc4cb9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-14T13:58:05Z",
+      "side": 1,
+      "message": "Us talking about git-blame-ignore-revs reminded me to do this.",
+      "revId": "97cef00a0f193e8a749cd2d9d743c15bfc84a5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
