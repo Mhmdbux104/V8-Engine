@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60321586_69fffa85",
+        "filename": "test/mjsunit/maglev/regress-410052362.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-14T18:22:58Z",
+      "side": 0,
+      "message": "I originally misdiagnozed this bug to be about the type system refactoring, so now I\u0027m removing that test, where the \"async\" doesn\u0027t appear; for this bug it\u0027s necessary to have it async.",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "43ddddcacdeeac877242053f9cadfed002e7f4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
