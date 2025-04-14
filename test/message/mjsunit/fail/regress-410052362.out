@@ -1,0 +1,9 @@
+*%(basename)s:9: TypeError: Object.defineProperty called on non-object
+  Object.defineProperty(a8, 98, { value: Uint32Array });
+         ^
+TypeError: Object.defineProperty called on non-object
+    at Object.defineProperty (<anonymous>)
+    at f7 (*%(basename)s:9:10)
+    at *%(basename)s:13:1
+
+1 pending unhandled Promise rejection(s) detected.
