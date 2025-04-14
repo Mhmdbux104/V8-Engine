@@ -6,6 +6,7 @@
 
 #include "src/base/macros.h"
 #include "src/base/platform/yield-processor.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate-inl.h"
 #include "src/objects/js-atomics-synchronization-inl.h"
 #include "src/objects/js-promise-inl.h"
@@ -51,9 +52,11 @@ MaybeDirectHandle<Context> SetAsyncUnlockHandlers(
   DirectHandle<Context> handlers_context =
       isolate->factory()->NewBuiltinContext(
           isolate->native_context(), JSAtomicsMutex::kAsyncContextLength);
-  handlers_context->set(JSAtomicsMutex::kMutexAsyncContextSlot, *mutex);
-  handlers_context->set(JSAtomicsMutex::kUnlockedPromiseAsyncContextSlot,
-                        *unlocked_promise);
+  handlers_context->StoreElementNoCell(JSAtomicsMutex::kMutexAsyncContextSlot,
+                                       *mutex, kRelaxedStore);
+  handlers_context->StoreElementNoCell(
+      JSAtomicsMutex::kUnlockedPromiseAsyncContextSlot, *unlocked_promise,
+      kRelaxedStore);
 
   DirectHandle<SharedFunctionInfo> resolve_info(
       isolate->heap()->atomics_mutex_async_unlock_resolve_handler_sfi(),
@@ -853,8 +856,9 @@ MaybeDirectHandle<JSPromise> JSAtomicsMutex::LockOrEnqueuePromise(
   DirectHandle<Foreign> wrapper =
       requester->factory()->NewForeign<kWaiterQueueForeignTag>(
           reinterpret_cast<Address>(waiter_node));
-  handlers_context->set(JSAtomicsMutex::kAsyncLockedWaiterAsyncContextSlot,
-                        *wrapper);
+  handlers_context->StoreElementNoCell(
+      JSAtomicsMutex::kAsyncLockedWaiterAsyncContextSlot, *wrapper,
+      kRelaxedStore);
   return unlocked_promise;
 }
 
@@ -1293,8 +1297,10 @@ MaybeDirectHandle<JSReceiver> JSAtomicsCondition::WaitAsync(
   DirectHandle<Context> handler_context =
       requester->factory()->NewBuiltinContext(requester->native_context(),
                                               kAsyncContextLength);
-  handler_context->set(kMutexAsyncContextSlot, *mutex);
-  handler_context->set(kConditionVariableAsyncContextSlot, *cv);
+  handler_context->StoreElementNoCell(kMutexAsyncContextSlot, *mutex,
+                                      kRelaxedStore);
+  handler_context->StoreElementNoCell(kConditionVariableAsyncContextSlot, *cv,
+                                      kRelaxedStore);
 
   DirectHandle<SharedFunctionInfo> info(
       requester->heap()->atomics_condition_acquire_lock_sfi(), requester);

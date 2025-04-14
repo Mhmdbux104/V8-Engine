@@ -5,6 +5,7 @@
 #include "src/snapshot/context-serializer.h"
 
 #include "src/api/api-inl.h"
+#include "src/common/globals.h"
 #include "src/execution/microtask-queue.h"
 #include "src/heap/combined-heap.h"
 #include "src/numbers/math-random.h"
@@ -97,8 +98,9 @@ void ContextSerializer::Serialize(Tagged<Context>* o,
   // explicitly when it's loaded.
   // TODO(v8:10416): These mutations should not observably affect the running
   // context.
-  context_->set(Context::NEXT_CONTEXT_LINK,
-                ReadOnlyRoots(isolate()).undefined_value());
+  context_->StoreElementNoCell(Context::NEXT_CONTEXT_LINK,
+                               ReadOnlyRoots(isolate()).undefined_value(),
+                               kRelaxedStore);
   DCHECK(!IsUndefined(context_->global_object()));
   // Reset math random cache to get fresh random numbers.
   MathRandom::ResetContext(context_);
