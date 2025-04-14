@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78819a90_583cde20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-14T09:42:35Z",
+      "side": 1,
+      "message": "Looks like there was a matching fix in chromium\u0027s version: https://chromium-review.googlesource.com/c/chromium/src/+/5836802",
+      "revId": "f68defbd95facfc5ef2db3d0f178405c20c205c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
