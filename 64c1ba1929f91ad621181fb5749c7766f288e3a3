@@ -16,6 +16,29 @@
       "message": "Thanks Igor!\n+Omer PTAL as owner of src/heap",
       "revId": "64c1ba1929f91ad621181fb5749c7766f288e3a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7598df65_8c4a05d9",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-14T14:45:34Z",
+      "side": 1,
+      "message": "Looks like an extra `/`.",
+      "range": {
+        "startLine": 1156,
+        "startChar": 19,
+        "endLine": 1156,
+        "endChar": 20
+      },
+      "revId": "64c1ba1929f91ad621181fb5749c7766f288e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
