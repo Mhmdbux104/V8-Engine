@@ -70,6 +70,24 @@
       "parentUuid": "d5c4d69d_5cb6c6ef",
       "revId": "b9c3d3e132014ecb6dbc3e904927faa353fb6861",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4a14b5_b59883ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-04-14T13:20:02Z",
+      "side": 1,
+      "message": "We use this env variable to bypass vpython:\n```\nVPYTHON_BYPASS\u003d\"manually managed python not supported by chrome operations\"\n``` \nand execute python3 directly:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/depot_tools/vpython3;l\u003d33\n\nWould it matter if it\u0027s initiated with vpython3 or python3? tests seem to be passing.",
+      "parentUuid": "a7a049a5_3790d36e",
+      "revId": "b9c3d3e132014ecb6dbc3e904927faa353fb6861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
