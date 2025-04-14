@@ -122,7 +122,7 @@ class V8_BASE_EXPORT EmulatedVirtualAddressSubspace final
 
   // RegionAllocator to manage the page allocation and divide it into further
   // regions as necessary.
-  RegionAllocator region_allocator_;
+  RegionAllocator<> region_allocator_;
 
   // Random number generator for generating random addresses.
   RandomNumberGenerator rng_;

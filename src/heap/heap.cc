@@ -4855,16 +4855,17 @@ void Heap::IterateConservativeStackRoots(RootVisitor* root_visitor,
                               : isolate();
 
   ConservativeStackVisitor stack_visitor(main_isolate, root_visitor);
-  IterateConservativeStackRoots(&stack_visitor);
+  IterateConservativeStackRoots(main_isolate, &stack_visitor);
 #endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 }
 
 void Heap::IterateConservativeStackRoots(
-    ::heap::base::StackVisitor* stack_visitor) {
+    Isolate* main_isolate, ::heap::base::StackVisitor* stack_visitor) {
   DCHECK(IsGCWithStack());
 
   if (IsGCWithMainThreadStack()) {
-    stack().IteratePointersUntilMarker(stack_visitor);
+    stack().IteratePointersUntilMarker(
+        stack_visitor, main_isolate->CalculateExcludedStackRanges());
   }
   stack().IterateBackgroundStacks(stack_visitor);
 }

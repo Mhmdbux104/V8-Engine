@@ -449,6 +449,25 @@ class V8_EXPORT Isolate {
   };
 
   /**
+   * Stack-allocated class which sets the "stack bottom" for V8, i.e., the
+   * highest stack address that may contain interesting pointers relevant to V8
+   * garbage collection.
+   */
+  class V8_EXPORT V8_NODISCARD InterestingStackForV8Scope {
+   public:
+    explicit InterestingStackForV8Scope(Isolate* isolate);
+    ~InterestingStackForV8Scope();
+
+    // Prevent copying of Scope objects.
+    InterestingStackForV8Scope(const InterestingStackForV8Scope&) = delete;
+    InterestingStackForV8Scope& operator=(const InterestingStackForV8Scope&) =
+        delete;
+
+   private:
+    Isolate* const v8_isolate_;
+  };
+
+  /**
    * Types of garbage collections that can be requested via
    * RequestGarbageCollectionForTesting.
    */
