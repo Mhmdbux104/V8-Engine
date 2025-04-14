@@ -3953,7 +3953,8 @@ void Isolate::ThreadDataTable::RemoveAllThreads() {
 
 class TracingAccountingAllocator : public AccountingAllocator {
  public:
-  explicit TracingAccountingAllocator(Isolate* isolate) : isolate_(isolate) {}
+  explicit TracingAccountingAllocator(Isolate* isolate)
+      : AccountingAllocator(isolate), isolate_(isolate) {}
   ~TracingAccountingAllocator() = default;
 
  protected:
@@ -4536,6 +4537,11 @@ void Isolate::Deinit() {
   // updated anymore.
   DumpAndResetStats();
 
+  // Contains zones that should be released to the page pool before the heap is
+  // torn down.
+  delete ast_string_constants_;
+  ast_string_constants_ = nullptr;
+
   heap_.TearDown();
   isolate_group()->RemoveIsolate(this);
 
@@ -4565,9 +4571,6 @@ void Isolate::Deinit() {
 
   delete interpreter_;
   interpreter_ = nullptr;
-
-  delete ast_string_constants_;
-  ast_string_constants_ = nullptr;
 
   delete logger_;
   logger_ = nullptr;

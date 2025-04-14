@@ -8,6 +8,7 @@
 #include "absl/container/flat_hash_map.h"
 #include "include/v8-platform.h"
 #include "src/base/platform/mutex.h"
+#include "src/utils/allocation.h"
 
 namespace v8 {
 namespace internal {
@@ -17,6 +18,8 @@ class MutablePageMetadata;
 
 // Pool keeps pages allocated and accessible until explicitly flushed.
 class PagePool {
+  using InternalTime = size_t;
+
  public:
   PagePool() = default;
   ~PagePool();
@@ -33,6 +36,9 @@ class PagePool {
   //   (3) Steal from another isolate.
   MutablePageMetadata* Remove(Isolate* isolate);
 
+  void AddZoneReservation(Isolate* isolate, VirtualMemory zone_reservation);
+  std::optional<VirtualMemory> RemoveZoneReservation(Isolate* isolate);
+
   // Used to release the local page pool for this isolate on isolate teardown.
   // If a task can be scheduled on another isolate, freeing of pooled pages will
   // be delayed to give other isolates the chance to make use of its pooled
@@ -45,10 +51,6 @@ class PagePool {
   // Tear down this page pool. Frees all pooled pages immediately.
   void TearDown();
 
-  // Released shared pool pages at least as old as `id`. Returns the number of
-  // freed pages.
-  size_t ReleaseUpTo(size_t id);
-
   // Returns the number of pages in the local pool for the given isolate.
   size_t GetCount(Isolate* isolate) const;
 
@@ -59,14 +61,27 @@ class PagePool {
   size_t GetTotalCount() const;
 
  private:
-  absl::flat_hash_map<Isolate*, std::vector<MutablePageMetadata*>> local_pools;
-  // Shared pages are tracked with a logical time. This allows `ReleaseUpTo()`
-  // to free all those pages where enough time has passed.
-  std::vector<std::pair<std::vector<MutablePageMetadata*>, size_t>>
-      shared_pool_;
-  size_t next_id_ = 1;
+  class ReleasePooledChunksTask;
 
-  mutable base::Mutex mutex_;
+  // Simple wrapper to be able to free the page via destructors.
+  using PageMemory = std::unique_ptr<MutablePageMetadata,
+                                     std::function<void(MutablePageMetadata*)>>;
+
+  // Released shared pool pages at least as old as `id`. Returns the number of
+  // freed pages.
+  size_t ReleaseUpTo(InternalTime id);
+
+  absl::flat_hash_map<Isolate*, std::vector<PageMemory>> local_pools_;
+  absl::flat_hash_map<Isolate*, std::vector<VirtualMemory>> local_zone_pools_;
+  // Shared pages are tracked with a logical time. This allows `ReleaseUpTo()`
+  // to free all those pages where enough time haπs passed.
+  std::vector<std::pair<InternalTime, std::vector<PageMemory>>> shared_pool_;
+  std::vector<std::pair<InternalTime, std::vector<VirtualMemory>>>
+      shared_zone_pool_;
+
+  std::atomic<InternalTime> next_time_{1};
+
+  mutable base::Mutex page_mutex_;
 };
 
 }  // namespace internal
