@@ -162,6 +162,7 @@ namespace internal {
   F(DebugAsyncFunctionSuspended, 3, 1)          \
   F(DebugBreakAtEntry, 1, 1)                    \
   F(DebugCollectCoverage, 0, 1)                 \
+  F(DebugCollectWasmCoverage, 0, 1)             \
   F(DebugGetLoadedScriptIds, 0, 1)              \
   F(DebugOnFunctionCall, 2, 1)                  \
   F(DebugPrepareStepInSuspendedGenerator, 0, 1) \

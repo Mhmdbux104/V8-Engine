@@ -4663,6 +4663,17 @@ bool LiftoffAssembler::emit_f16x8_qfms(LiftoffRegister dst,
 
 bool LiftoffAssembler::supports_f16_mem_access() { return false; }
 
+void LiftoffAssembler::emit_inc_block_counter(Address counters_address,
+                                              uint32_t block_index) {
+  UseScratchRegisterScope temps(this);
+  Register counter_addr = temps.Acquire();
+  Register value = temps.Acquire();
+  mov(counter_addr, Operand(counters_address + block_index * sizeof(uint32_t)));
+  ldr(value, MemOperand(counter_addr.X(), 0));
+  add(value, value, 1);
+  str(value, MemOperand(counter_addr.X(), 0));
+}
+
 void LiftoffAssembler::StackCheck(Label* ool_code) {
   UseScratchRegisterScope temps(this);
   Register limit_address = temps.Acquire();
