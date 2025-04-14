@@ -39,6 +39,23 @@
       "message": "Matthias and Michael, PTAL.",
       "revId": "34ef91b065e04f6bef090964988056aee14a180a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3524f645_0508fd84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-14T13:49:37Z",
+      "side": 1,
+      "message": "LGTM once @mlippautz@chromium.org comment is resolved. 😊",
+      "revId": "34ef91b065e04f6bef090964988056aee14a180a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
