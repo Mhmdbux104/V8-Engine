@@ -9,6 +9,8 @@
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/execution/isolate.h"
+#include "src/heap/page-pool.h"
 #include "src/utils/allocation.h"
 #include "src/zone/zone-compression.h"
 #include "src/zone/zone-segment.h"
@@ -23,74 +25,68 @@ const size_t ZoneCompression::kReservationAlignment;
 
 namespace {
 
-static constexpr size_t kZonePageSize = 256 * KB;
+static constexpr size_t kMinZonePageSize = 128 * KB;
+static constexpr size_t kMinZonePageAlignment = 16 * KB;
 
-VirtualMemory ReserveAddressSpace(v8::PageAllocator* platform_allocator) {
-  DCHECK(IsAligned(ZoneCompression::kReservationSize,
-                   platform_allocator->AllocatePageSize()));
-
-  void* hint = reinterpret_cast<void*>(RoundDown(
-      reinterpret_cast<uintptr_t>(platform_allocator->GetRandomMmapAddr()),
-      ZoneCompression::kReservationAlignment));
-
-  VirtualMemory memory(platform_allocator, ZoneCompression::kReservationSize,
-                       hint, ZoneCompression::kReservationAlignment);
-  if (memory.IsReserved()) {
-    CHECK(IsAligned(memory.address(), ZoneCompression::kReservationAlignment));
-    return memory;
+std::optional<VirtualMemory> GetOrCreateMemoryForSegment(Isolate* isolate,
+                                                         size_t bytes) {
+  DCHECK_EQ(0, bytes % kMinZonePageSize);
+  if (isolate && bytes == kMinZonePageSize) {
+    auto maybe_reservation =
+        IsolateGroup::current()->page_pool()->RemoveZoneReservation(isolate);
+    if (maybe_reservation) {
+      return maybe_reservation;
+    }
   }
 
-  base::FatalOOM(base::OOMType::kProcess,
-                 "Failed to reserve memory for compressed zones");
-  UNREACHABLE();
-}
-
-std::unique_ptr<v8::base::BoundedPageAllocator> CreateBoundedAllocator(
-    v8::PageAllocator* platform_allocator, Address reservation_start) {
-  CHECK(reservation_start);
-  CHECK(IsAligned(reservation_start, ZoneCompression::kReservationAlignment));
-
-  auto allocator = std::make_unique<v8::base::BoundedPageAllocator>(
-      platform_allocator, reservation_start, ZoneCompression::kReservationSize,
-      kZonePageSize,
-      base::PageInitializationMode::kAllocatedPagesCanBeUninitialized,
-      base::PageFreeingMode::kMakeInaccessible);
-
-  // Exclude first page from allocation to ensure that accesses through
-  // decompressed null pointer will seg-fault.
-  allocator->AllocatePagesAt(reservation_start, kZonePageSize,
-                             v8::PageAllocator::kNoAccess);
-  return allocator;
+  v8::PageAllocator* platform_page_allocator = GetPlatformPageAllocator();
+  VirtualMemory memory(platform_page_allocator, bytes, nullptr,
+                       kMinZonePageAlignment, v8::PageAllocator::kReadWrite);
+  if (V8_UNLIKELY(!memory.IsReserved())) {
+    return std::nullopt;
+  }
+  CHECK(IsAligned(memory.address(), kMinZonePageAlignment));
+  return memory;
 }
 
 }  // namespace
 
-AccountingAllocator::AccountingAllocator() {
-  if (COMPRESS_ZONES_BOOL) {
-    v8::PageAllocator* platform_page_allocator = GetPlatformPageAllocator();
-    VirtualMemory memory = ReserveAddressSpace(platform_page_allocator);
-    reserved_area_ = std::make_unique<VirtualMemory>(std::move(memory));
-    bounded_page_allocator_ = CreateBoundedAllocator(platform_page_allocator,
-                                                     reserved_area_->address());
-  }
-}
+AccountingAllocator::AccountingAllocator() = default;
+
+AccountingAllocator::AccountingAllocator(Isolate* isolate)
+    : isolate_(isolate) {}
 
 AccountingAllocator::~AccountingAllocator() = default;
 
 Segment* AccountingAllocator::AllocateSegment(size_t bytes,
                                               bool supports_compression) {
-  void* memory;
-  if (COMPRESS_ZONES_BOOL && supports_compression) {
-    bytes = RoundUp(bytes, kZonePageSize);
-    memory = AllocatePages(bounded_page_allocator_.get(), nullptr, bytes,
-                           kZonePageSize, PageAllocator::kReadWrite);
-
+  void* memory = nullptr;
+  if (isolate_) {
+    // Arbitrary maximum for individual segments to avoid an overflow in
+    // `RoundUp()` below.
+    static constexpr size_t kMaxSize = size_t{2} * GB;
+    if (bytes >= kMaxSize) {
+      return nullptr;
+    }
+    bytes = RoundUp(bytes, kMinZonePageSize);
+    std::optional<VirtualMemory> maybe_reservation =
+        GetOrCreateMemoryForSegment(isolate_, bytes);
+    if (V8_UNLIKELY(!maybe_reservation)) {
+      return nullptr;
+    }
+    VirtualMemory reservation = std::move(maybe_reservation.value());
+    CHECK(reservation.IsReserved());
+    DCHECK_GE(reservation.size(), bytes);
+    memory = reinterpret_cast<void*>(reservation.address());
+    reservation.Reset();
   } else {
     auto result = AllocAtLeastWithRetry(bytes);
     memory = result.ptr;
     bytes = result.count;
+    if (!memory) {
+      return nullptr;
+    }
   }
-  if (memory == nullptr) return nullptr;
 
   size_t current =
       current_memory_usage_.fetch_add(bytes, std::memory_order_relaxed) + bytes;
@@ -100,7 +96,8 @@ Segment* AccountingAllocator::AllocateSegment(size_t bytes,
     // {max} was updated by {compare_exchange_weak}; retry.
   }
   DCHECK_LE(sizeof(Segment), bytes);
-  return new (memory) Segment(bytes);
+  Segment* segment = new (reinterpret_cast<void*>(memory)) Segment(bytes);
+  return segment;
 }
 
 void AccountingAllocator::ReturnSegment(Segment* segment,
@@ -109,8 +106,13 @@ void AccountingAllocator::ReturnSegment(Segment* segment,
   size_t segment_size = segment->total_size();
   current_memory_usage_.fetch_sub(segment_size, std::memory_order_relaxed);
   segment->ZapHeader();
-  if (COMPRESS_ZONES_BOOL && supports_compression) {
-    FreePages(bounded_page_allocator_.get(), segment, segment_size);
+  if (isolate_) {
+    VirtualMemory reservation(GetPlatformPageAllocator(),
+                              reinterpret_cast<Address>(segment), segment_size);
+    if (reservation.size() == kMinZonePageSize) {
+      IsolateGroup::current()->page_pool()->AddZoneReservation(
+          isolate_, std::move(reservation));
+    }
   } else {
     free(segment);
   }

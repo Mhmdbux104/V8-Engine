@@ -14,10 +14,10 @@ namespace internal {
 
 PagePool::~PagePool() {
   DCHECK(shared_pool_.empty());
-  DCHECK(local_pools.empty());
+  DCHECK(local_pools_.empty());
 }
 
-class ReleasePooledChunksTask final : public CancelableTask {
+class PagePool::ReleasePooledChunksTask final : public CancelableTask {
  public:
   ReleasePooledChunksTask(Isolate* isolate, PagePool* pool, size_t id)
       : CancelableTask(isolate), isolate_(isolate), pool_(pool), id_(id) {}
@@ -28,7 +28,7 @@ class ReleasePooledChunksTask final : public CancelableTask {
 
  private:
   void RunInternal() override {
-    size_t count = pool_->ReleaseUpTo(id_);
+    const size_t count = pool_->ReleaseUpTo(id_);
     if (v8_flags.trace_gc_nvp) {
       isolate_->PrintWithTimestamp("Removed %zu pages from the shared pool.\n",
                                    count);
@@ -41,94 +41,75 @@ class ReleasePooledChunksTask final : public CancelableTask {
 };
 
 void PagePool::ReleaseOnTearDown(Isolate* isolate) {
-  base::MutexGuard guard(&mutex_);
-  auto it = local_pools.find(isolate);
+  const InternalTime time = next_time_.fetch_add(1, std::memory_order_relaxed);
+  bool shared_pool_populated = false;
 
-  size_t id = next_id_++;
-
-  if (it != local_pools.end()) {
-    DCHECK(!it->second.empty());
-    shared_pool_.push_back(std::make_pair(std::move(it->second), id));
-    local_pools.erase(it);
+  {
+    base::MutexGuard guard(&mutex_);
+    const auto pool_it = local_pools_.find(isolate);
+    if (pool_it != local_pools_.end()) {
+      DCHECK(!pool_it->second.empty());
+      shared_pool_.push_back(std::make_pair(time, std::move(pool_it->second)));
+      local_pools_.erase(pool_it);
+    }
+    shared_pool_populated = !shared_pool_.empty();
   }
 
   // Always post task when there are pages in the shared pool.
-  if (!shared_pool_.empty()) {
-    auto schedule_task = [this, isolate, id](Isolate* target_isolate) {
+  if (shared_pool_populated) {
+    auto schedule_task = [this, isolate, time](Isolate* target_isolate) {
       DCHECK_NE(isolate, target_isolate);
       USE(isolate);
       static constexpr base::TimeDelta kReleaseTaskDelayInSeconds =
           base::TimeDelta::FromSeconds(8);
       target_isolate->task_runner()->PostDelayedTask(
-          std::make_unique<ReleasePooledChunksTask>(target_isolate, this, id),
+          std::make_unique<ReleasePooledChunksTask>(target_isolate, this, time),
           kReleaseTaskDelayInSeconds.InSecondsF());
     };
 
     if (!isolate->isolate_group()->FindAnotherIsolateLocked(isolate,
                                                             schedule_task)) {
       // No other isolate could be found. Release pooled pages right away.
-      for (const auto& entry : shared_pool_) {
-        for (auto* page : entry.first) {
-          MemoryAllocator::DeleteMemoryChunk(page);
-        }
-      }
+      base::MutexGuard guard(&mutex_);
       shared_pool_.clear();
     }
   }
 }
 
 void PagePool::ReleaseImmediately(Isolate* isolate) {
-  std::vector<MutablePageMetadata*> pages_to_free;
-
+  PoolMemory pool_memory_to_free;
   {
     base::MutexGuard guard(&mutex_);
-    auto it = local_pools.find(isolate);
-
-    if (it != local_pools.end()) {
-      DCHECK(!it->second.empty());
-      pages_to_free = std::move(it->second);
-      local_pools.erase(it);
+    const auto pool_it = local_pools_.find(isolate);
+    if (pool_it != local_pools_.end()) {
+      DCHECK(!pool_it->second.empty());
+      pool_memory_to_free = std::move(pool_it->second);
+      local_pools_.erase(pool_it);
     }
-  }
-
-  for (MutablePageMetadata* page : pages_to_free) {
-    MemoryAllocator::DeleteMemoryChunk(page);
   }
 }
 
 void PagePool::TearDown() {
-  DCHECK(local_pools.empty());
-
-  for (const auto& entry : shared_pool_) {
-    for (auto* page : entry.first) {
-      MemoryAllocator::DeleteMemoryChunk(page);
-    }
-  }
+  DCHECK(local_pools_.empty());
   shared_pool_.clear();
 }
 
-size_t PagePool::ReleaseUpTo(size_t id) {
-  std::vector<std::vector<MutablePageMetadata*>> groups_to_free;
-
+size_t PagePool::ReleaseUpTo(InternalTime time) {
+  std::vector<PoolMemory> pool_memory_to_free;
   {
     base::MutexGuard guard(&mutex_);
-    std::erase_if(shared_pool_, [&groups_to_free, id](auto entry) {
-      if (entry.second <= id) {
-        groups_to_free.push_back(std::move(entry.first));
+    std::erase_if(shared_pool_, [&pool_memory_to_free, time](auto& entry) {
+      if (entry.first <= time) {
+        pool_memory_to_free.push_back(std::move(entry.second));
         return true;
       }
-
       return false;
     });
   }
 
   size_t freed = 0;
-
-  for (const auto& group : groups_to_free) {
-    for (auto* page : group) {
-      MemoryAllocator::DeleteMemoryChunk(page);
-      ++freed;
-    }
+  for (auto& pool_it : pool_memory_to_free) {
+    freed += pool_it.pages.size();
   }
 
   return freed;
@@ -136,9 +117,9 @@ size_t PagePool::ReleaseUpTo(size_t id) {
 
 size_t PagePool::GetCount(Isolate* isolate) const {
   base::MutexGuard guard(&mutex_);
-  auto it = local_pools.find(isolate);
-  if (it != local_pools.end()) {
-    return it->second.size();
+  auto it = local_pools_.find(isolate);
+  if (it != local_pools_.end()) {
+    return it->second.pages.size();
   }
 
   return 0;
@@ -149,7 +130,7 @@ size_t PagePool::GetSharedCount() const {
   size_t count = 0;
 
   for (auto& entry : shared_pool_) {
-    count += entry.first.size();
+    count += entry.second.pages.size();
   }
 
   return count;
@@ -160,17 +141,18 @@ size_t PagePool::GetTotalCount() const {
   size_t count = 0;
 
   for (auto& entry : shared_pool_) {
-    count += entry.first.size();
+    count += entry.second.pages.size();
   }
 
-  for (auto& entry : local_pools) {
-    count += entry.second.size();
+  for (auto& entry : local_pools_) {
+    count += entry.second.pages.size();
   }
 
   return count;
 }
 
 void PagePool::Add(Isolate* isolate, MutablePageMetadata* chunk) {
+  DCHECK_NOT_NULL(isolate);
   // This method is called only on the main thread and only during the
   // atomic pause so a lock is not needed.
   DCHECK_NOT_NULL(chunk);
@@ -180,46 +162,110 @@ void PagePool::Add(Isolate* isolate, MutablePageMetadata* chunk) {
   DCHECK_NE(chunk->Chunk()->executable(), EXECUTABLE);
   chunk->ReleaseAllAllocatedMemory();
   base::MutexGuard guard(&mutex_);
-  local_pools[isolate].push_back(chunk);
+  local_pools_[isolate].pages.emplace_back(
+      chunk, [](MutablePageMetadata* metadata) {
+        MemoryAllocator::DeleteMemoryChunk(metadata);
+      });
 }
 
 MutablePageMetadata* PagePool::Remove(Isolate* isolate) {
+  DCHECK_NOT_NULL(isolate);
   base::MutexGuard guard(&mutex_);
 
-  // Try to get a page from the page pool for the given isolate first.
-  auto it = local_pools.find(isolate);
-
-  if (it == local_pools.end()) {
-    // Pages in this pool will be flushed soon. Take them first.
-    if (!shared_pool_.empty()) {
-      auto& group = shared_pool_.back().first;
-      MutablePageMetadata* page = group.back();
-      group.pop_back();
-      if (group.empty()) {
-        shared_pool_.pop_back();
+  // First, try the local isolate.
+  auto it = local_pools_.find(isolate);
+  if (it != local_pools_.end()) {
+    auto& pages = it->second.pages;
+    if (!pages.empty()) {
+      auto* page = pages.back().release();
+      pages.pop_back();
+      if (it->second.empty()) {
+        local_pools_.erase(it);
       }
       return page;
     }
-
-    // Otherwise steal from some other isolate's local pool.
-    it = local_pools.begin();
   }
 
-  if (it != local_pools.end()) {
-    std::vector<MutablePageMetadata*>& pages = it->second;
-    DCHECK(!pages.empty());
-
-    MutablePageMetadata* result = pages.back();
-    pages.pop_back();
-
-    if (pages.empty()) {
-      local_pools.erase(it);
+  // Try the shared pool as it will be flushed soon.
+  for (auto& entry : shared_pool_) {
+    auto& pages = entry.second.pages;
+    if (!pages.empty()) {
+      auto* page = pages.back().release();
+      pages.pop_back();
+      // No need to remove the entry for the shared pool as it will be flushed
+      // anyways.
+      return page;
     }
+  }
 
-    return result;
+  // Steal from some other Isolate.
+  for (auto& entry : local_pools_) {
+    auto& pages = entry.second.pages;
+    if (!pages.empty()) {
+      auto* page = pages.back().release();
+      pages.pop_back();
+      if (entry.second.empty()) {
+        local_pools_.erase(entry.first);
+      }
+      return page;
+    }
   }
 
   return nullptr;
+}
+
+void PagePool::AddZoneReservation(Isolate* isolate,
+                                  VirtualMemory zone_reservation) {
+  DCHECK_NOT_NULL(isolate);
+  base::MutexGuard guard(&mutex_);
+  local_pools_[isolate].zone_reservations.emplace_back(
+      std::move(zone_reservation));
+}
+
+std::optional<VirtualMemory> PagePool::RemoveZoneReservation(Isolate* isolate) {
+  DCHECK_NOT_NULL(isolate);
+  base::MutexGuard guard(&mutex_);
+
+  // First, try the local isolate.
+  auto it = local_pools_.find(isolate);
+  if (it != local_pools_.end()) {
+    auto& zone_reservations = it->second.zone_reservations;
+    if (!zone_reservations.empty()) {
+      auto zone_reservation = std::move(zone_reservations.back());
+      zone_reservations.pop_back();
+      if (it->second.empty()) {
+        local_pools_.erase(it);
+      }
+      return zone_reservation;
+    }
+  }
+
+  // Try the shared pool as it will be flushed soon.
+  for (auto& entry : shared_pool_) {
+    auto& zone_reservations = entry.second.zone_reservations;
+    if (!zone_reservations.empty()) {
+      auto zone_reservation = std::move(zone_reservations.back());
+      zone_reservations.pop_back();
+      // No need to remove the entry for the shared pool as it will be flushed
+      // anyways.
+      return zone_reservation;
+    }
+  }
+
+  // Steal from some other Isolate.
+  for (auto& entry : local_pools_) {
+    auto& zone_reservations = entry.second.zone_reservations;
+    if (!zone_reservations.empty()) {
+      auto zone_reservation = std::move(zone_reservations.back());
+      zone_reservations.pop_back();
+      if (entry.second.empty()) {
+        local_pools_.erase(entry.first);
+      }
+      return zone_reservation;
+    }
+  }
+
+  return std::nullopt;
 }
 
 }  // namespace internal
