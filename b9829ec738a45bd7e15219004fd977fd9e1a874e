@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5551b636_a1dbb32a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-14T22:28:33Z",
+      "side": 1,
+      "message": "The fix has the right semantics AFAICT, but only handles it in the runtime. With the super IC work I\u0027d like to defer to Marja to take a look.",
+      "revId": "b9829ec738a45bd7e15219004fd977fd9e1a874e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
