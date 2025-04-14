@@ -1361,10 +1361,13 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   // the string representation of the number.  Otherwise return undefined.
   V8_INLINE Handle<Object> NumberToStringCacheGet(Tagged<Number> number,
                                                   uint32_t hash);
+  V8_INLINE Handle<Object> NumberToStringCacheGet(double number, uint32_t hash);
 
   // Update the cache with a new number-string pair.
   V8_INLINE void NumberToStringCacheSet(DirectHandle<Number> number,
                                         uint32_t hash,
+                                        DirectHandle<String> js_string);
+  V8_INLINE void NumberToStringCacheSet(double number, uint32_t hash,
                                         DirectHandle<String> js_string);
 
   // Creates a new JSArray with the given backing storage. Performs no

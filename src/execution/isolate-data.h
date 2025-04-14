@@ -151,6 +151,7 @@ struct JSBuiltinDispatchHandleRoot {
   ISOLATE_DATA_FIELDS_SANDBOX(V)                                               \
   V(ApiCallbackThunkArgument, kSystemPointerSize, api_callback_thunk_argument) \
   V(RegexpExecVectorArgument, kSystemPointerSize, regexp_exec_vector_argument) \
+  V(DoubleArgument, kDoubleSize, double_argument)                              \
   V(ContinuationPreservedEmbedderData, kSystemPointerSize,                     \
     continuation_preserved_embedder_data)                                      \
   /* Full tables (arbitrary size, potentially slower access). */               \
@@ -318,6 +319,7 @@ class IsolateData final {
   Address regexp_exec_vector_argument() const {
     return regexp_exec_vector_argument_;
   }
+  double double_argument() const { return double_argument_; }
   Tagged<Object> continuation_preserved_embedder_data() const {
     return continuation_preserved_embedder_data_;
   }
@@ -515,6 +517,8 @@ class IsolateData final {
   // Runtime::kRegExpExecInternal2, required since runtime functions only
   // accept tagged arguments.
   Address regexp_exec_vector_argument_ = kNullAddress;
+
+  double double_argument_ = 0.0;
 
   // This is data that should be preserved on newly created continuations.
   Tagged<Object> continuation_preserved_embedder_data_ = Smi::zero();

@@ -1377,10 +1377,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                    TNode<IntPtrT> entry_offset,
                                    TNode<Int32T> key_mantissa,
                                    TNode<Int32T> key_exp, TNode<String> value);
-  // void StoreNumberStringCacheEntry(TNode<NumberStringCache>
-  // number_string_cache,
-  //                                  TNode<IntPtrT> entry_offset,
-  //                                  TNode<Float64T> key, TNode<String> value);
 
   // Load the number of descriptors in DescriptorArray.
   TNode<Int32T> LoadNumberOfDescriptors(TNode<DescriptorArray> array);
@@ -3000,6 +2996,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   bool IsFastPackedElementsKind(ElementsKind kind) {
     return v8::internal::IsFastPackedElementsKind(kind);
   }
+  bool IsSmiElementsKind(ElementsKind kind) {
+    return v8::internal::IsSmiElementsKind(kind);
+  }
   TNode<BoolT> IsFastOrNonExtensibleOrSealedElementsKind(
       TNode<Int32T> elements_kind);
 
@@ -3014,6 +3013,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsFastSmiElementsKind(TNode<Int32T> elements_kind);
   TNode<BoolT> IsHoleyFastElementsKind(TNode<Int32T> elements_kind);
   TNode<BoolT> IsHoleyFastElementsKindForRead(TNode<Int32T> elements_kind);
+  bool IsHoleyElementsKind(ElementsKind kind) {
+    return v8::internal::IsHoleyElementsKind(kind);
+  }
   TNode<BoolT> IsElementsKindGreaterThan(TNode<Int32T> target_kind,
                                          ElementsKind reference_kind);
   TNode<BoolT> IsElementsKindGreaterThanOrEqual(TNode<Int32T> target_kind,
@@ -3041,6 +3043,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Convert a Number to a String.
   TNode<String> NumberToString(TNode<Number> input);
   TNode<String> NumberToString(TNode<Number> input, Label* bailout);
+  TNode<String> NumberToString(TNode<Float64T> input);
+  TNode<String> NumberToString(TNode<Float64T> input, Label* bailout);
 
   // Convert a Non-Number object to a Number.
   TNode<Number> NonNumberToNumber(
