@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16021341_c9545326",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-14T21:32:35Z",
+      "side": 1,
+      "message": "The range check is not missing. It\u0027s done later, during allocation of the backing store, which is observable due to argument coercion and is tested by test262. Saying it\u0027s missing makes it sound like we do something unsafe.",
+      "revId": "a768d1aadffd6120a0a69410a6d596be3b85d5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad0a704_346aa62e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-14T21:32:35Z",
+      "side": 1,
+      "message": "lgtm % commit message.",
+      "revId": "a768d1aadffd6120a0a69410a6d596be3b85d5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
