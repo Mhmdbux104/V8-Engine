@@ -10566,7 +10566,7 @@ class ReduceInterruptBudgetForLoop
 
   static constexpr OpProperties kProperties =
       OpProperties::DeferredCall() | OpProperties::CanAllocate() |
-      OpProperties::LazyDeopt() | OpProperties::NotIdempotent();
+      OpProperties::EagerDeopt() | OpProperties::NotIdempotent();
 
   int amount() const { return amount_; }
 

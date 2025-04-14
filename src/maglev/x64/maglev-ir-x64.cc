@@ -797,7 +797,8 @@ void HandleInterruptsAndTiering(MaglevAssembler* masm, ZoneLabelRef done,
       __ Move(kContextRegister, masm->native_context().object());
       __ Push(MemOperand(rbp, StandardFrameConstants::kFunctionOffset));
       __ CallRuntime(Runtime::kBytecodeBudgetInterruptWithStackCheck_Maglev, 1);
-      save_register_state.DefineSafepointWithLazyDeopt(node->lazy_deopt_info());
+      // save_register_state.DefineSafepointWithLazyDeopt(node->lazy_deopt_info());
+      save_register_state.DefineSafepoint();
     }
     __ jmp(*done);  // All done, continue.
 
