@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "fdc8beaa67f45856312bcbfea67216438e94e3ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04677dc8_f928b9ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-14T14:20:26Z",
+      "side": 1,
+      "message": "lgtm, nice! I also have plans for this new field ))",
+      "revId": "fdc8beaa67f45856312bcbfea67216438e94e3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d283c71c_4bf10eb9",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-14T14:20:26Z",
+      "side": 1,
+      "message": "Suggestion: how about using `LINT.IfChange` machinery?",
+      "revId": "fdc8beaa67f45856312bcbfea67216438e94e3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
