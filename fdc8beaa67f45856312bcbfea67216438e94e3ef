@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af22902_19e9e28f",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-14T14:39:37Z",
+      "side": 1,
+      "message": "Thanks for the reminder. Already forgot about this again.",
+      "parentUuid": "d283c71c_4bf10eb9",
+      "revId": "fdc8beaa67f45856312bcbfea67216438e94e3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5056f6b4_0cac57cb",
@@ -65,6 +83,30 @@
       "writtenOn": "2025-04-14T14:26:17Z",
       "side": 1,
       "message": "After looking at the next CL: `kUnknown` might be a better name here.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 18
+      },
+      "revId": "fdc8beaa67f45856312bcbfea67216438e94e3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2854c1ea_3677e51e",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-14T14:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5056f6b4_0cac57cb",
       "range": {
         "startLine": 74,
         "startChar": 4,
