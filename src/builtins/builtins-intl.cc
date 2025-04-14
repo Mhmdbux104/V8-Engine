@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/common/globals.h"
 #ifndef V8_INTL_SUPPORT
 #error Internationalization is expected to be enabled.
 #endif  // V8_INTL_SUPPORT
@@ -218,8 +219,9 @@ DirectHandle<JSFunction> CreateBoundFunction(Isolate* isolate,
       native_context,
       static_cast<int>(Intl::BoundFunctionContextSlot::kLength));
 
-  context->set(static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction),
-               *object);
+  context->StoreElementNoCell(
+      static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction), *object,
+      kRelaxedStore);
 
   DirectHandle<SharedFunctionInfo> info =
       isolate->factory()->NewSharedFunctionInfoForBuiltin(
@@ -520,8 +522,9 @@ BUILTIN(NumberFormatInternalFormatNumber) {
   // 2. Assert: Type(nf) is Object and nf has an
   //    [[InitializedNumberFormat]] internal slot.
   DirectHandle<JSNumberFormat> number_format(
-      Cast<JSNumberFormat>(context->get(
-          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction))),
+      Cast<JSNumberFormat>(context->LoadElementNoCell(
+          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction),
+          kRelaxedLoad)),
       isolate);
 
   // 3. If value is not provided, let value be undefined.
@@ -626,8 +629,9 @@ BUILTIN(DateTimeFormatInternalFormat) {
   // 2. Assert: Type(dtf) is Object and dtf has an [[InitializedDateTimeFormat]]
   // internal slot.
   DirectHandle<JSDateTimeFormat> date_format_holder(
-      Cast<JSDateTimeFormat>(context->get(
-          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction))),
+      Cast<JSDateTimeFormat>(context->LoadElementNoCell(
+          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction),
+          kRelaxedLoad)),
       isolate);
 
   DirectHandle<Object> date = args.atOrUndefined(isolate, 1);
@@ -1187,8 +1191,9 @@ BUILTIN(CollatorInternalCompare) {
   // 2. Assert: Type(collator) is Object and collator has an
   // [[InitializedCollator]] internal slot.
   DirectHandle<JSCollator> collator(
-      Cast<JSCollator>(context->get(
-          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction))),
+      Cast<JSCollator>(context->LoadElementNoCell(
+          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction),
+          kRelaxedLoad)),
       isolate);
 
   // 3. If x is not provided, let x be undefined.
@@ -1333,8 +1338,9 @@ BUILTIN(V8BreakIteratorInternalAdoptText) {
   DirectHandle<Context> context(isolate->context(), isolate);
 
   DirectHandle<JSV8BreakIterator> break_iterator(
-      Cast<JSV8BreakIterator>(context->get(
-          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction))),
+      Cast<JSV8BreakIterator>(context->LoadElementNoCell(
+          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction),
+          kRelaxedLoad)),
       isolate);
 
   Handle<Object> input_text = args.atOrUndefined(isolate, 1);
@@ -1369,8 +1375,9 @@ BUILTIN(V8BreakIteratorInternalFirst) {
   DirectHandle<Context> context(isolate->context(), isolate);
 
   DirectHandle<JSV8BreakIterator> break_iterator(
-      Cast<JSV8BreakIterator>(context->get(
-          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction))),
+      Cast<JSV8BreakIterator>(context->LoadElementNoCell(
+          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction),
+          kRelaxedLoad)),
       isolate);
 
   return *JSV8BreakIterator::First(isolate, break_iterator);
@@ -1399,8 +1406,9 @@ BUILTIN(V8BreakIteratorInternalNext) {
   DirectHandle<Context> context(isolate->context(), isolate);
 
   DirectHandle<JSV8BreakIterator> break_iterator(
-      Cast<JSV8BreakIterator>(context->get(
-          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction))),
+      Cast<JSV8BreakIterator>(context->LoadElementNoCell(
+          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction),
+          kRelaxedLoad)),
       isolate);
   return *JSV8BreakIterator::Next(isolate, break_iterator);
 }
@@ -1428,8 +1436,9 @@ BUILTIN(V8BreakIteratorInternalCurrent) {
   DirectHandle<Context> context(isolate->context(), isolate);
 
   DirectHandle<JSV8BreakIterator> break_iterator(
-      Cast<JSV8BreakIterator>(context->get(
-          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction))),
+      Cast<JSV8BreakIterator>(context->LoadElementNoCell(
+          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction),
+          kRelaxedLoad)),
       isolate);
   return *JSV8BreakIterator::Current(isolate, break_iterator);
 }
@@ -1459,8 +1468,9 @@ BUILTIN(V8BreakIteratorInternalBreakType) {
   DirectHandle<Context> context(isolate->context(), isolate);
 
   DirectHandle<JSV8BreakIterator> break_iterator(
-      Cast<JSV8BreakIterator>(context->get(
-          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction))),
+      Cast<JSV8BreakIterator>(context->LoadElementNoCell(
+          static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction),
+          kRelaxedLoad)),
       isolate);
   return JSV8BreakIterator::BreakType(isolate, break_iterator);
 }

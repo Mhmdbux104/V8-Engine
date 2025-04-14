@@ -8,6 +8,7 @@
 
 #include "src/api/api-inl.h"
 #include "src/codegen/compiler.h"
+#include "src/common/globals.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
@@ -627,7 +628,7 @@ TEST_F(ObjectTest, ConstructorInstanceTypes) {
 
   DisallowGarbageCollection no_gc;
   for (int i = 0; i < Context::NATIVE_CONTEXT_SLOTS; i++) {
-    Tagged<Object> value = context->get(i);
+    Tagged<Object> value = context->LoadElementNoCell(i, kRelaxedLoad);
     if (!IsJSFunction(value)) continue;
     InstanceType instance_type =
         Cast<JSFunction>(value)->map()->instance_type();

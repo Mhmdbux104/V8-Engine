@@ -7,6 +7,7 @@
 #include "src/base/macros.h"
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/builtins/builtins.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/handles/maybe-handles.h"
 #include "src/objects/heap-object.h"
@@ -25,13 +26,16 @@ BUILTIN(AsyncDisposableStackOnFulfilled) {
   HandleScope scope(isolate);
 
   DirectHandle<JSDisposableStackBase> stack(
-      Cast<JSDisposableStackBase>(isolate->context()->get(static_cast<int>(
-          JSDisposableStackBase::AsyncDisposableStackContextSlots::kStack))),
+      Cast<JSDisposableStackBase>(isolate->context()->LoadElementNoCell(
+          static_cast<int>(
+              JSDisposableStackBase::AsyncDisposableStackContextSlots::kStack),
+          kRelaxedLoad)),
       isolate);
   DirectHandle<JSPromise> promise(
-      Cast<JSPromise>(isolate->context()->get(static_cast<int>(
-          JSDisposableStackBase::AsyncDisposableStackContextSlots::
-              kOuterPromise))),
+      Cast<JSPromise>(isolate->context()->LoadElementNoCell(
+          static_cast<int>(JSDisposableStackBase::
+                               AsyncDisposableStackContextSlots::kOuterPromise),
+          kRelaxedLoad)),
       isolate);
 
   MAYBE_RETURN(JSAsyncDisposableStack::NextDisposeAsyncIteration(isolate, stack,
@@ -44,13 +48,16 @@ BUILTIN(AsyncDisposableStackOnRejected) {
   HandleScope scope(isolate);
 
   DirectHandle<JSDisposableStackBase> stack(
-      Cast<JSDisposableStackBase>(isolate->context()->get(static_cast<int>(
-          JSDisposableStackBase::AsyncDisposableStackContextSlots::kStack))),
+      Cast<JSDisposableStackBase>(isolate->context()->LoadElementNoCell(
+          static_cast<int>(
+              JSDisposableStackBase::AsyncDisposableStackContextSlots::kStack),
+          kRelaxedLoad)),
       isolate);
   DirectHandle<JSPromise> promise(
-      Cast<JSPromise>(isolate->context()->get(static_cast<int>(
-          JSDisposableStackBase::AsyncDisposableStackContextSlots::
-              kOuterPromise))),
+      Cast<JSPromise>(isolate->context()->LoadElementNoCell(
+          static_cast<int>(JSDisposableStackBase::
+                               AsyncDisposableStackContextSlots::kOuterPromise),
+          kRelaxedLoad)),
       isolate);
 
   DirectHandle<Object> rejection_error = args.at(1);
@@ -82,9 +89,11 @@ BUILTIN(AsyncDisposeFromSyncDispose) {
 
   //        c. Let result be Completion(Call(method, O)).
   DirectHandle<JSFunction> sync_method(
-      Cast<JSFunction>(isolate->context()->get(static_cast<int>(
-          JSDisposableStackBase::AsyncDisposeFromSyncDisposeContextSlots::
-              kMethod))),
+      Cast<JSFunction>(isolate->context()->LoadElementNoCell(
+          static_cast<int>(
+              JSDisposableStackBase::AsyncDisposeFromSyncDisposeContextSlots::
+                  kMethod),
+          kRelaxedLoad)),
       isolate);
 
   v8::TryCatch try_catch(reinterpret_cast<v8::Isolate*>(isolate));
@@ -375,8 +384,8 @@ BUILTIN(AsyncDisposableStackPrototypeMove) {
   // 5. Set newAsyncDisposableStack.[[AsyncDisposableState]] to pending.
 
   Tagged<JSFunction> constructor_function =
-      Cast<JSFunction>(isolate->native_context()->get(
-          Context::JS_ASYNC_DISPOSABLE_STACK_FUNCTION_INDEX));
+      Cast<JSFunction>(isolate->native_context()->LoadElementNoCell(
+          Context::JS_ASYNC_DISPOSABLE_STACK_FUNCTION_INDEX, kRelaxedLoad));
   DirectHandle<Map> map(constructor_function->initial_map(), isolate);
 
   DirectHandle<JSAsyncDisposableStack> new_async_disposable_stack =
