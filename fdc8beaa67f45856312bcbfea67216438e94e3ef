@@ -50,6 +50,29 @@
       "message": "Suggestion: how about using `LINT.IfChange` machinery?",
       "revId": "fdc8beaa67f45856312bcbfea67216438e94e3ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5056f6b4_0cac57cb",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-14T14:26:17Z",
+      "side": 1,
+      "message": "After looking at the next CL: `kUnknown` might be a better name here.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 18
+      },
+      "revId": "fdc8beaa67f45856312bcbfea67216438e94e3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
