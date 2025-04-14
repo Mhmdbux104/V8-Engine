@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8685f316_23becfb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-14T07:32:17Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a440ace3487dd06d6a8cce7379e06717ebb62542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37bb7ca_026b60f2",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-14T07:32:17Z",
+      "side": 1,
+      "message": "IIUC this only works if `new_size - old_size` is a multiple of `PageAllocator::CommitPageSize()`. Is this checked anywhere? If not, we could bail out with false somewher in this method.",
+      "range": {
+        "startLine": 145,
+        "startChar": 58,
+        "endLine": 145,
+        "endChar": 77
+      },
+      "revId": "a440ace3487dd06d6a8cce7379e06717ebb62542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
