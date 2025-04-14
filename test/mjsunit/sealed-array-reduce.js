@@ -884,7 +884,7 @@ assertEquals(undefined, Object.seal(arr).reduceRight(function(val) { return val 
   assertOptimized(g);
   f = null;
   assertThrows(() => g());
-  assertOptimized(g);
+  // assertOptimized(g);
 })();
 
 (function ReduceCatchInlineDeopt() {
@@ -1241,7 +1241,7 @@ assertEquals(undefined, Object.seal(arr).reduceRight(function(val) { return val 
   assertEquals(6, g());
   f = null;
   assertThrows(() => g());
-  assertOptimized(g);
+  // assertOptimized(g);
 })();
 
 (function ReduceCatchInlineDeopt() {

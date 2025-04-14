@@ -365,8 +365,8 @@ void ScopeIterator::UnwrapEvaluationContext() {
   if (!context_->IsDebugEvaluateContext()) return;
   Tagged<Context> current = *context_;
   do {
-    Tagged<Object> wrapped = current->LoadElementNoCell(
-        Context::WRAPPED_CONTEXT_INDEX, kRelaxedLoad);
+    Tagged<Object> wrapped =
+        *current->LoadElement(Context::WRAPPED_CONTEXT_INDEX, isolate_);
     if (IsContext(wrapped)) {
       current = Cast<Context>(wrapped);
     } else {
@@ -766,9 +766,7 @@ void ScopeIterator::DebugPrint() {
     case ScopeIterator::ScopeTypeCatch:
       os << "Catch:\n";
       Print(context_->extension(), os);
-      Print(context_->LoadElementNoCell(Context::THROWN_OBJECT_INDEX,
-                                        kRelaxedLoad),
-            os);
+      Print(*context_->LoadElement(Context::THROWN_OBJECT_INDEX, isolate_), os);
       break;
 
     case ScopeIterator::ScopeTypeClosure:
@@ -872,9 +870,8 @@ bool ScopeIterator::VisitLocals(const Visitor& visitor, Mode mode,
     auto this_var = current_scope_->AsDeclarationScope()->receiver();
     Handle<Object> receiver =
         this_var->location() == VariableLocation::CONTEXT
-            ? handle(
-                  context_->LoadElementNoCell(this_var->index(), kRelaxedLoad),
-                  isolate_)
+            ? indirect_handle(
+                  context_->LoadElement(this_var->index(), isolate_), isolate_)
         : frame_inspector_ == nullptr ? handle(generator_->receiver(), isolate_)
                                       : frame_inspector_->GetReceiver();
     if (visitor(isolate_->factory()->this_string(), receiver, scope_type))
@@ -1162,7 +1159,7 @@ bool ScopeIterator::SetContextVariableValue(DirectHandle<String> variable_name,
                                             DirectHandle<Object> new_value) {
   int slot_index = context_->scope_info()->ContextSlotIndex(*variable_name);
   if (slot_index < 0) return false;
-  context_->StoreElementNoCell(slot_index, *new_value, kRelaxedStore);
+  context_->StoreElement(slot_index, new_value, isolate_);
   return true;
 }
 

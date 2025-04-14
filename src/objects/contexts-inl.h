@@ -198,7 +198,7 @@ bool Context::IsScriptContext() const {
 
 inline bool Context::HasContextCells() const {
   if (v8_flags.script_context_cells) {
-    return IsScriptContext();
+    return IsScriptContext() || IsFunctionContext();
   }
   return false;
 }
