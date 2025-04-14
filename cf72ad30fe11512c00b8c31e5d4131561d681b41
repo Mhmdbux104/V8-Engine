@@ -16,6 +16,29 @@
       "message": "PTAL, thanks",
       "revId": "cf72ad30fe11512c00b8c31e5d4131561d681b41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3b5f83_8743aaf5",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-14T14:24:40Z",
+      "side": 1,
+      "message": "I am bit confused, are we still going to lower \"node\" ? Even if the inputs are dead? Does it mean node is dead as well? Don\u0027t you need to check if the inputs are effectful? InsertUnreachableIfNecessary suggests that we would still emit an \"impossible node\" (type none) if it is effectul, but afaiu the operation is No_return.",
+      "range": {
+        "startLine": 2438,
+        "startChar": 0,
+        "endLine": 2451,
+        "endChar": 9
+      },
+      "revId": "cf72ad30fe11512c00b8c31e5d4131561d681b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
