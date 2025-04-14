@@ -1490,6 +1490,8 @@ TF_BUILTIN(GetProperty, CodeStubAssembler) {
   auto object = Parameter<JSAny>(Descriptor::kObject);
   auto key = Parameter<Object>(Descriptor::kKey);
   auto context = Parameter<Context>(Descriptor::kContext);
+  Print("GetProperty");
+  Print(key);
   // TODO(duongn): consider tailcalling to GetPropertyWithReceiver(object,
   // object, key, OnNonExistent::kReturnUndefined).
   Label if_notfound(this), if_proxy(this, Label::kDeferred),
