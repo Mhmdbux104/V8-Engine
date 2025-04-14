@@ -1412,6 +1412,9 @@ struct ControlBase : public PcForErrors<ValidationTag::validate> {
     const Value args[], const ContIndexImmediate& new_imm, Value* result)      \
   F(Resume, const ContIndexImmediate& imm, base::Vector<HandlerCase> handlers, \
     const Value args[], const Value returns[])                                 \
+  F(ResumeThrow, const ContIndexImmediate& cont_imm,                           \
+    const TagIndexImmediate& exc_imm, base::Vector<HandlerCase> handlers,      \
+    const Value args[], const Value returns[])                                 \
   F(Suspend, const TagIndexImmediate& imm, const Value args[],                 \
     const Value returns[])                                                     \
   F(Switch, const TagIndexImmediate& tag_imm,                                  \
@@ -4513,6 +4516,85 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     return 1 + imm.length + handle_iterator.length();
   }
 
+  DECODE(ResumeThrow) {
+    CHECK_PROTOTYPE_OPCODE(wasmfx);
+    ContIndexImmediate cont_imm(this, this->pc_ + 1, validate);
+    if (!this->ValidateCont(this->pc_ + 1, cont_imm)) return 0;
+
+    Pop(ValueType::RefNull(cont_imm.heap_type()));
+
+    TagIndexImmediate exc_imm(this, this->pc_ + cont_imm.length + 1, validate);
+    if (!this->Validate(this->pc_ + 1, exc_imm)) return 0;
+    if (exc_imm.tag->sig->return_count() != 0) {
+      this->DecodeError("tag signature %u has non-void return", exc_imm.index);
+      return 0;
+    }
+    PoppedArgVector args = PopArgs(exc_imm.tag->ToFunctionSig());
+
+    EffectHandlerTableImmediate handler_table_imm(
+        this, this->pc_ + cont_imm.length + exc_imm.length + 1, validate);
+
+    if (!this->Validate(this->pc_ + cont_imm.length + exc_imm.length + 1,
+                        handler_table_imm))
+      return 0;
+    EffectHandlerTableIterator<ValidationTag> handle_iterator(
+        this, handler_table_imm);
+    base::Vector<HandlerCase> handlers =
+        this->zone_->template AllocateVector<HandlerCase>(
+            handler_table_imm.table_count);
+    int i = 0;
+    while (handle_iterator.has_next()) {
+      HandlerCase handler = handle_iterator.next();
+
+      if (!this->Validate(this->pc_, handler.tag)) {
+        return 0;
+      }
+      handlers[i] = handler;
+
+      uint32_t stack_size = stack_.size();
+      uint32_t push_count = 0;
+      if (handler.kind == kOnSuspend) {
+        const WasmTagSig* sig = handler.tag.tag->sig;
+        stack_.EnsureMoreCapacity(static_cast<int>(sig->parameter_count()),
+                                  this->zone_);
+        for (ValueType type : sig->parameters()) Push(type);
+        push_count += sig->parameter_count();
+
+        if (!VALIDATE((this->Validate(this->pc_, handler.maybe_depth.br,
+                                      control_depth())))) {
+          return 0;
+        }
+        Control* target = control_at(handler.maybe_depth.br.depth);
+        if (!VALIDATE(push_count == target->br_merge()->arity)) {
+          this->DecodeError(
+              "handler generates %d operand%s, target block returns %d",
+              push_count, push_count != 1 ? "s" : "",
+              target->br_merge()->arity);
+          return 0;
+        }
+        if (!VALIDATE((
+                TypeCheckBranch<PushBranchValues::kYes, RewriteStackTypes::kNo>(
+                    target)))) {
+          return 0;
+        }
+        stack_.shrink_to(stack_size);
+        DCHECK_LT(i, handler_table_imm.table_count);
+      } else if (handler.kind != kSwitch) {
+        this->DecodeError("invalid handler kind %d", handler.kind);
+        return 0;
+      }
+      i++;
+    }
+    // The continuation might return, check the return type.
+    const FunctionSig* contFunSig =
+        this->module_->signature(cont_imm.cont_type->contfun_typeindex());
+
+    Value* returns = PushReturns(contFunSig);
+    CALL_INTERFACE_IF_OK_AND_REACHABLE(ResumeThrow, cont_imm, exc_imm, handlers,
+                                       args.data(), returns);
+    return 1 + cont_imm.length + handle_iterator.length();
+  }
+
   DECODE(Suspend) {
     CHECK_PROTOTYPE_OPCODE(wasmfx);
     TagIndexImmediate imm(this, this->pc_ + 1, validate);
@@ -4719,6 +4801,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     DECODE_IMPL(ContNew);
     DECODE_IMPL(ContBind);
     DECODE_IMPL(Resume);
+    DECODE_IMPL(ResumeThrow);
     DECODE_IMPL(Suspend);
     DECODE_IMPL(Switch);
     DECODE_IMPL(BrOnNull);
