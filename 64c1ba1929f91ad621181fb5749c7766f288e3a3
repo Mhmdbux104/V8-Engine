@@ -87,6 +87,30 @@
       },
       "revId": "64c1ba1929f91ad621181fb5749c7766f288e3a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e412a8_587e9ad2",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-14T14:58:07Z",
+      "side": 1,
+      "message": "Ah thanks. That was a mistake indeed.",
+      "parentUuid": "2d39254a_d2bc7775",
+      "range": {
+        "startLine": 1156,
+        "startChar": 19,
+        "endLine": 1156,
+        "endChar": 20
+      },
+      "revId": "64c1ba1929f91ad621181fb5749c7766f288e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
