@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3738de31_762e94bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-14T13:31:40Z",
+      "side": 1,
+      "message": "Why are they incompatible?\n\nHave\u0027t looked into this for a while but single generation meant only old generation and no young generation. Since shared space is in the old generation this could work.",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "34ef91b065e04f6bef090964988056aee14a180a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "37cc29f9_86444c7e",
