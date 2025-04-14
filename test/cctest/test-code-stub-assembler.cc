@@ -153,10 +153,11 @@ TEST(NumberToString) {
   };
   // clang-format on
 
-  const int kFullCacheSize = isolate->heap()->MaxNumberToStringCacheSize();
+  const uint32_t kFullCacheSize = isolate->heap()->MaxNumberToStringCacheSize();
   const int test_count = arraysize(inputs);
   for (int i = 0; i < test_count; i++) {
-    int cache_length_before_addition = factory->number_string_cache()->length();
+    uint32_t cache_length_before_addition =
+        factory->number_string_cache()->capacity();
     Handle<Object> input = factory->NewNumber(inputs[i]);
     DirectHandle<String> expected = factory->NumberToString(input);
 
@@ -165,7 +166,7 @@ TEST(NumberToString) {
       // Query may fail if cache was resized, in which case the entry is not
       // added to the cache.
       CHECK_LT(cache_length_before_addition, kFullCacheSize);
-      CHECK_EQ(factory->number_string_cache()->length(), kFullCacheSize);
+      CHECK_EQ(factory->number_string_cache()->capacity(), kFullCacheSize);
       expected = factory->NumberToString(input);
       result = ft.Call(input).ToHandleChecked();
     }
