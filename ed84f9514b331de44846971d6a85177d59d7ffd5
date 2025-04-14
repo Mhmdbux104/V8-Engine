@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6502d9_caaf2705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-14T15:25:40Z",
+      "side": 1,
+      "message": "lgtm src/heap",
+      "revId": "ed84f9514b331de44846971d6a85177d59d7ffd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b43cb59_6bdd094e",
+        "filename": "src/objects/descriptor-array-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-14T15:25:40Z",
+      "side": 1,
+      "message": "nit: Is this ever used? I can\u0027t find any usage and I suppose we shouldn\u0027t introduce dead code if it\u0027s not needed.",
+      "revId": "ed84f9514b331de44846971d6a85177d59d7ffd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
