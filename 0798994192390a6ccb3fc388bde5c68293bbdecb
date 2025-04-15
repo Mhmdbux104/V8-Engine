@@ -16,6 +16,23 @@
       "message": "Thanks for that fix. I think we are almost there, there are some warnings to resolve (see the failing checks).",
       "revId": "0798994192390a6ccb3fc388bde5c68293bbdecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41422a14_d7bab1c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-15T15:19:28Z",
+      "side": 1,
+      "message": "Short update from illumos-land, I tried this update and it failed in the same place as stated before (garbage-collection stack from prior comment).",
+      "revId": "0798994192390a6ccb3fc388bde5c68293bbdecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
