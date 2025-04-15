@@ -139,18 +139,18 @@ void String::set_length(uint32_t value, ReleaseStoreTag) {
 static_assert(kTaggedCanConvertToRawObjects);
 
 StringShape::StringShape(const Tagged<String> str)
-    : type_(str->map(kAcquireLoad)->instance_type()) {
+    : type_(str->map(kAcquireLoad)->string_instance_type()) {
   set_valid();
   DCHECK_EQ(type_ & kIsNotStringMask, kStringTag);
 }
 
 StringShape::StringShape(const Tagged<String> str, PtrComprCageBase cage_base)
-    : type_(str->map(kAcquireLoad)->instance_type()) {
+    : type_(str->map(kAcquireLoad)->string_instance_type()) {
   set_valid();
   DCHECK_EQ(type_ & kIsNotStringMask, kStringTag);
 }
 
-StringShape::StringShape(Tagged<Map> map) : type_(map->instance_type()) {
+StringShape::StringShape(Tagged<Map> map) : type_(map->string_instance_type()) {
   set_valid();
   DCHECK_EQ(type_ & kIsNotStringMask, kStringTag);
 }
@@ -372,7 +372,7 @@ bool String::IsTwoByteRepresentation() const {
 // static
 bool String::IsOneByteRepresentationUnderneath(Tagged<String> string) {
   while (true) {
-    uint32_t type = string->map()->instance_type();
+    uint32_t type = string->map()->string_instance_type();
     static_assert(kIsIndirectStringTag != 0);
     static_assert((kIsIndirectStringMask & kStringEncodingMask) == 0);
     DCHECK(string->IsFlat());
@@ -594,7 +594,7 @@ bool String::IsEqualToImpl(
   Tagged<String> string = this;
   const Char* data = str.data();
   while (true) {
-    int32_t type = string->map()->instance_type();
+    int32_t type = string->map()->string_instance_type();
     switch (type & kStringRepresentationAndEncodingMask) {
       case kSeqOneByteStringTag:
         return CompareCharsEqual(
@@ -1307,7 +1307,7 @@ Tagged<HeapObject> ThinString::unchecked_actual() const {
 }
 
 bool ExternalString::is_uncached() const {
-  InstanceType type = map()->instance_type();
+  InstanceType type = map()->string_instance_type();
   return (type & kUncachedExternalStringMask) == kUncachedExternalStringTag;
 }
 
@@ -1683,7 +1683,7 @@ void SeqTwoByteString::clear_padding_destructively(uint32_t length) {
 
 // static
 bool String::IsInPlaceInternalizable(Tagged<String> string) {
-  return IsInPlaceInternalizable(string->map()->instance_type());
+  return IsInPlaceInternalizable(string->map()->string_instance_type());
 }
 
 // static

@@ -2097,6 +2097,61 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kCppHeapExternalMap,
 };
 
+static constexpr InstanceType StaticReadOnlyStringMapInstanceType(
+    Tagged_t map) {
+  switch (map) {
+    case StaticReadOnlyRoot::kSeqOneByteStringMap:
+      return SEQ_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kInternalizedOneByteStringMap:
+      return INTERNALIZED_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kSeqTwoByteStringMap:
+      return SEQ_TWO_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kConsTwoByteStringMap:
+      return CONS_TWO_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kConsOneByteStringMap:
+      return CONS_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kThinTwoByteStringMap:
+      return THIN_TWO_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kThinOneByteStringMap:
+      return THIN_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kSlicedTwoByteStringMap:
+      return SLICED_TWO_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kSlicedOneByteStringMap:
+      return SLICED_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kExternalTwoByteStringMap:
+      return EXTERNAL_TWO_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kExternalOneByteStringMap:
+      return EXTERNAL_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kInternalizedTwoByteStringMap:
+      return INTERNALIZED_TWO_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kExternalInternalizedTwoByteStringMap:
+      return EXTERNAL_INTERNALIZED_TWO_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kExternalInternalizedOneByteStringMap:
+      return EXTERNAL_INTERNALIZED_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kUncachedExternalInternalizedTwoByteStringMap:
+      return UNCACHED_EXTERNAL_INTERNALIZED_TWO_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kUncachedExternalInternalizedOneByteStringMap:
+      return UNCACHED_EXTERNAL_INTERNALIZED_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kUncachedExternalTwoByteStringMap:
+      return UNCACHED_EXTERNAL_TWO_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kUncachedExternalOneByteStringMap:
+      return UNCACHED_EXTERNAL_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kSharedSeqOneByteStringMap:
+      return SHARED_SEQ_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kSharedSeqTwoByteStringMap:
+      return SHARED_SEQ_TWO_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kSharedExternalOneByteStringMap:
+      return SHARED_EXTERNAL_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kSharedExternalTwoByteStringMap:
+      return SHARED_EXTERNAL_TWO_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kSharedUncachedExternalOneByteStringMap:
+      return SHARED_UNCACHED_EXTERNAL_ONE_BYTE_STRING_TYPE;
+    case StaticReadOnlyRoot::kSharedUncachedExternalTwoByteStringMap:
+      return SHARED_UNCACHED_EXTERNAL_TWO_BYTE_STRING_TYPE;
+  };
+  UNREACHABLE();
+}
+
 }  // namespace internal
 }  // namespace v8
 #endif  // V8_STATIC_ROOTS_BOOL

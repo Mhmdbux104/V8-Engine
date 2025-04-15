@@ -899,7 +899,8 @@ void HeapVerifier::VerifySafeMapTransition(Heap* heap,
   }
 
   if (v8_flags.shared_string_table && IsString(object, cage_base) &&
-      InstanceTypeChecker::IsInternalizedString(new_map->instance_type())) {
+      InstanceTypeChecker::IsInternalizedString(
+          new_map->string_instance_type())) {
     // In-place internalization does not change a string's fields.
     //
     // When sharing the string table, the setting and re-setting of maps below

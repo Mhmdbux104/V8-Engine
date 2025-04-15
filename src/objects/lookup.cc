@@ -1607,7 +1607,7 @@ ConcurrentLookupIterator::Result ConcurrentLookupIterator::TryGetOwnChar(
   // strings.
   // TODO(jgruber): Support other string kinds.
   Tagged<Map> string_map = string->map(kAcquireLoad);
-  InstanceType type = string_map->instance_type();
+  InstanceType type = string_map->string_instance_type();
   if (!(InstanceTypeChecker::IsInternalizedString(type) ||
         InstanceTypeChecker::IsThinString(type))) {
     return kGaveUp;

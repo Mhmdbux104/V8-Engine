@@ -1353,7 +1353,7 @@ FactoryBase<Impl>::NewFunctionTemplateRareData() {
 template <typename Impl>
 MaybeDirectHandle<Map> FactoryBase<Impl>::GetInPlaceInternalizedStringMap(
     Tagged<Map> from_string_map) {
-  InstanceType instance_type = from_string_map->instance_type();
+  InstanceType instance_type = from_string_map->string_instance_type();
   MaybeDirectHandle<Map> map;
   switch (instance_type) {
     case SEQ_TWO_BYTE_STRING_TYPE:
@@ -1384,7 +1384,7 @@ AllocationType
 FactoryBase<Impl>::RefineAllocationTypeForInPlaceInternalizableString(
     AllocationType allocation, Tagged<Map> string_map) {
 #ifdef DEBUG
-  InstanceType instance_type = string_map->instance_type();
+  InstanceType instance_type = string_map->string_instance_type();
   DCHECK(InstanceTypeChecker::IsInternalizedString(instance_type) ||
          String::IsInPlaceInternalizable(instance_type));
 #endif

@@ -267,6 +267,7 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
 
   // Instance type.
   DECL_PRIMITIVE_ACCESSORS(instance_type, InstanceType)
+  DECL_PRIMITIVE_GETTER(string_instance_type, InstanceType)
 
   // Returns the size of the used in-object area including object header
   // (only used for JSObject in fast mode, for the other kinds of objects it
