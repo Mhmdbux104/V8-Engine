@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "f06287d7d193d6c9aeee77553527b44955d674c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ac1ff1_46075e65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-15T11:57:28Z",
+      "side": 1,
+      "message": "LGTM 😊",
+      "revId": "f06287d7d193d6c9aeee77553527b44955d674c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef663ac_ce1e70c8",
+        "filename": "test/mjsunit/wasm/shared-everything/post-message.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-15T11:57:28Z",
+      "side": 1,
+      "message": "Nice! Could we also add a second member to the struct of type `ref null 0` and allocate a new struct in the worker with some value and access this new struct in the non-worker environment? Right now we don\u0027t really cover objects allocated on the worker.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "f06287d7d193d6c9aeee77553527b44955d674c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
