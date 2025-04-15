@@ -1022,23 +1022,33 @@ Handle<String> FactoryBase<Impl>::NumberToString(DirectHandle<Object> number,
   if (IsSmi(*number)) return SmiToString(Cast<Smi>(*number), mode);
 
   double double_value = Cast<HeapNumber>(number)->value();
+  return Float64ToString(double_value, mode);
+}
+
+template <typename Impl>
+Handle<String> FactoryBase<Impl>::Float64ToString(double double_value,
+                                                  NumberCacheMode mode) {
   // Try to canonicalize doubles.
   int smi_value;
   if (DoubleToSmiInteger(double_value, &smi_value)) {
     return SmiToString(Smi::FromInt(smi_value), mode);
   }
-  return HeapNumberToString(Cast<HeapNumber>(number), double_value, mode);
+  return HeapNumberToString(double_value, mode);
 }
 
 template <typename Impl>
-Handle<String> FactoryBase<Impl>::HeapNumberToString(
-    DirectHandle<HeapNumber> number, double value, NumberCacheMode mode) {
+Handle<String> FactoryBase<Impl>::HeapNumberToString(double value,
+                                                     NumberCacheMode mode) {
+  int smi_value;
+  DCHECK(!DoubleToSmiInteger(value, &smi_value));
+  USE(smi_value);
+
   uint32_t hash = mode == NumberCacheMode::kIgnore
                       ? 0
                       : impl()->NumberToStringCacheHash(value);
 
   if (mode == NumberCacheMode::kBoth) {
-    Handle<Object> cached = impl()->NumberToStringCacheGet(*number, hash);
+    Handle<Object> cached = impl()->NumberToStringCacheGet(value, hash);
     if (!IsUndefined(*cached, isolate())) return Cast<String>(cached);
   }
 
@@ -1054,7 +1064,7 @@ Handle<String> FactoryBase<Impl>::HeapNumberToString(
     result = StringViewToString(this, string, mode);
   }
   if (mode != NumberCacheMode::kIgnore) {
-    impl()->NumberToStringCacheSet(number, hash, result);
+    impl()->NumberToStringCacheSet(value, hash, result);
   }
   return result;
 }

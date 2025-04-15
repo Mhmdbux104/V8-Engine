@@ -357,9 +357,12 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   V8_WARN_UNUSED_RESULT Handle<String> NumberToString(
       DirectHandle<Object> number,
       NumberCacheMode mode = NumberCacheMode::kBoth);
+  // Convert double that might be an integer in a Smi range.
+  V8_WARN_UNUSED_RESULT Handle<String> Float64ToString(
+      double value, NumberCacheMode mode = NumberCacheMode::kBoth);
+  // Convert double that is guaranteed NOT to be an integer in a Smi range.
   V8_WARN_UNUSED_RESULT Handle<String> HeapNumberToString(
-      DirectHandle<HeapNumber> number, double value,
-      NumberCacheMode mode = NumberCacheMode::kBoth);
+      double value, NumberCacheMode mode = NumberCacheMode::kBoth);
   V8_WARN_UNUSED_RESULT Handle<String> SmiToString(
       Tagged<Smi> number, NumberCacheMode mode = NumberCacheMode::kBoth);
 

@@ -963,8 +963,10 @@ class Internals {
 #endif  // V8_COMPRESS_POINTERS
   static const int kIsolateRegexpExecVectorArgumentOffset =
       kIsolateApiCallbackThunkArgumentOffset + kApiSystemPointerSize;
+  static const int kIsolateDoubleArgumentOffset =
+      kIsolateRegexpExecVectorArgumentOffset + kApiDoubleSize;
   static const int kContinuationPreservedEmbedderDataOffset =
-      kIsolateRegexpExecVectorArgumentOffset + kApiSystemPointerSize;
+      kIsolateDoubleArgumentOffset + kApiSystemPointerSize;
   static const int kIsolateRootsOffset =
       kContinuationPreservedEmbedderDataOffset + kApiSystemPointerSize;
 
