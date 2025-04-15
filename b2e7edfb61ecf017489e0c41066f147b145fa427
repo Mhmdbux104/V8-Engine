@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9cf6084_ba33bfd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-15T11:47:16Z",
+      "side": 1,
+      "message": "Igor, Dominik: PTAL",
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b797c4bd_9229fdd4",
+        "filename": "src/heap/page-pool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-15T11:47:16Z",
+      "side": 1,
+      "message": "Dominik: I experimented with the different approach of a single pool with the struct bucket for both kinds of memory. This does seem to cause some regressions on bomb-workers.\n\nSplitting the internal pools maintains O(1) lookup and allows for fine-grained locking which seems to improve now bomb-workers (and various other JetStream workloads).",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 10
+      },
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f35be47_1634668d",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-15T11:47:16Z",
+      "side": 1,
+      "message": "Igor: I realized that removing zone compression is rather big and I wanted to experiment with performance here. I am not sure whether I will be done with removing before this version here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
