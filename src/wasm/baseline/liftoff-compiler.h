@@ -6,6 +6,7 @@
 #define V8_WASM_BASELINE_LIFTOFF_COMPILER_H_
 
 #include "src/wasm/function-compiler.h"
+#include "src/wasm/wasm-code-coverage.h"
 
 namespace v8 {
 namespace internal {
@@ -76,6 +77,8 @@ struct LiftoffOptions {
   bool detect_nondeterminism = false;
   uint32_t deopt_info_bytecode_offset = std::numeric_limits<uint32_t>::max();
   LocationKindForDeopt deopt_location_kind = LocationKindForDeopt::kNone;
+  base::Vector<const WasmCodeRange> coverage_code_ranges = {};
+  uint32_t* coverage_counts = nullptr;
 
   // Check that all non-optional fields have been initialized.
   bool is_initialized() const { return func_index >= 0; }
@@ -98,6 +101,8 @@ struct LiftoffOptions {
   SETTER(detect_nondeterminism)
   SETTER(deopt_info_bytecode_offset)
   SETTER(deopt_location_kind)
+  SETTER(coverage_code_ranges)
+  SETTER(coverage_counts)
 
 #undef SETTER
 

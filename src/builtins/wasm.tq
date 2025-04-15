@@ -84,6 +84,11 @@ extern runtime WasmLiftoffDeoptFinish(NoContext, WasmTrustedInstanceData):
 
 extern runtime PropagateException(NoContext): JSAny;
 extern runtime AllocateInSharedHeap(Context, Smi, Smi): HeapObject;
+
+extern runtime WasmLiftoffIncBlockCounter(
+    NoContext, WasmTrustedInstanceData, Smi, Smi): Undefined;
+extern runtime WasmTurbofanIncBlockCounter(
+    NoContext, WasmTrustedInstanceData, Smi, Smi): Undefined;
 }
 
 extern operator '.wasm_exported_function_data' macro
