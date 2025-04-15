@@ -867,8 +867,6 @@ void ObjectStatsCollectorImpl::CollectGlobalStatistics() {
   // FixedArray.
   RecordSimpleVirtualObjectStats(HeapObject(), heap_->serialized_objects(),
                                  StatsEnum::SERIALIZED_OBJECTS_TYPE);
-  RecordSimpleVirtualObjectStats(HeapObject(), heap_->number_string_cache(),
-                                 StatsEnum::NUMBER_STRING_CACHE_TYPE);
   RecordSimpleVirtualObjectStats(HeapObject(),
                                  heap_->single_character_string_table(),
                                  StatsEnum::SINGLE_CHARACTER_STRING_TABLE_TYPE);
