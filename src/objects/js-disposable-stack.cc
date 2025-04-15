@@ -235,15 +235,15 @@ Maybe<bool> JSAsyncDisposableStack::NextDisposeAsyncIteration(
                 static_cast<int>(
                     JSDisposableStackBase::AsyncDisposableStackContextSlots::
                         kLength));
-        async_disposable_stack_context->set(
+        async_disposable_stack_context->StoreElementNoCell(
             static_cast<int>(JSDisposableStackBase::
                                  AsyncDisposableStackContextSlots::kStack),
-            *async_disposable_stack);
-        async_disposable_stack_context->set(
+            *async_disposable_stack, kRelaxedStore);
+        async_disposable_stack_context->StoreElementNoCell(
             static_cast<int>(
                 JSDisposableStackBase::AsyncDisposableStackContextSlots::
                     kOuterPromise),
-            *outer_promise);
+            *outer_promise, kRelaxedStore);
 
         DirectHandle<JSFunction> on_fulfilled =
             Factory::JSFunctionBuilder{
