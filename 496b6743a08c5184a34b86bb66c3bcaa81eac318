@@ -33,6 +33,24 @@
       "message": "Thanks! Does it make sense to keep those tests around if they don\u0027t test the default behavior anymore?",
       "revId": "496b6743a08c5184a34b86bb66c3bcaa81eac318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31aea270_243e4636",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-15T16:37:59Z",
+      "side": 1,
+      "message": "Francis signed up for removing the code that installs JSPI dynamically since he added it (thanks!) so I\u0027ll let him do this in a separate change, and remove the corresponding tests.",
+      "parentUuid": "e1c7d42b_b7575714",
+      "revId": "496b6743a08c5184a34b86bb66c3bcaa81eac318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
