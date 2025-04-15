@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1692a73b_ec3f33f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-04-15T07:51:44Z",
+      "side": 1,
+      "message": "Thanks for that fix. I think we are almost there, there are some warnings to resolve (see the failing checks).",
+      "revId": "0798994192390a6ccb3fc388bde5c68293bbdecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

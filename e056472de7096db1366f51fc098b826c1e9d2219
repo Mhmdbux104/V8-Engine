@@ -263,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1f83e7_20e69675",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-04-15T07:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d0dc556_af290244",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5dcb6cf_da2404b0",
@@ -294,6 +312,24 @@
       "side": 1,
       "message": "Thank you that was a typo. I fixed this up and tested the patch on AIX and it builds and tests ok now.",
       "parentUuid": "b5dcb6cf_da2404b0",
+      "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60fe5bc_29de52bd",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-04-15T07:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659dcc1a_729a73a1",
       "revId": "e056472de7096db1366f51fc098b826c1e9d2219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
