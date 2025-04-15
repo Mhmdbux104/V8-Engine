@@ -321,6 +321,8 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
           uint32_t info =
               VariableModeBits::encode(var->mode()) |
               InitFlagBit::encode(var->initialization_flag()) |
+              UsedBySingleFunctionFlagBits::encode(
+                  var->used_by_single_function()) |
               MaybeAssignedFlagBit::encode(var->maybe_assigned()) |
               ParameterNumberBits::encode(ParameterNumberBits::kMax) |
               IsStaticFlagBit::encode(var->is_static_flag());
@@ -351,6 +353,8 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
           uint32_t properties =
               VariableModeBits::encode(var->mode()) |
               InitFlagBit::encode(var->initialization_flag()) |
+              UsedBySingleFunctionFlagBits::encode(
+                  var->used_by_single_function()) |
               MaybeAssignedFlagBit::encode(var->maybe_assigned()) |
               ParameterNumberBits::encode(ParameterNumberBits::kMax) |
               IsStaticFlagBit::encode(var->is_static_flag());
@@ -603,6 +607,8 @@ DirectHandle<ScopeInfo> ScopeInfo::CreateForBootstrapping(
     const uint32_t value =
         VariableModeBits::encode(VariableMode::kConst) |
         InitFlagBit::encode(kCreatedInitialized) |
+        UsedBySingleFunctionFlagBits::encode(
+            UsedBySingleFunctionFlag::kSingle) |
         MaybeAssignedFlagBit::encode(kNotAssigned) |
         ParameterNumberBits::encode(ParameterNumberBits::kMax) |
         IsStaticFlagBit::encode(IsStaticFlag::kNotStatic);
@@ -937,6 +943,12 @@ InitializationFlag ScopeInfo::ContextLocalInitFlag(int var) const {
   return InitFlagBit::decode(value);
 }
 
+UsedBySingleFunctionFlag ScopeInfo::ContextLocalUsedBySingleFunctionFlag(
+    int var) const {
+  int value = context_local_infos(var);
+  return UsedBySingleFunctionFlagBits::decode(value);
+}
+
 bool ScopeInfo::ContextLocalIsParameter(int var) const {
   int value = context_local_infos(var);
   return ParameterNumberBits::decode(value) != ParameterNumberBits::kMax;
@@ -968,9 +980,10 @@ int ScopeInfo::ModuleVariableCount() const {
   return module_variable_count();
 }
 
-int ScopeInfo::ModuleIndex(Tagged<String> name, VariableMode* mode,
-                           InitializationFlag* init_flag,
-                           MaybeAssignedFlag* maybe_assigned_flag) {
+int ScopeInfo::ModuleIndex(
+    Tagged<String> name, VariableMode* mode, InitializationFlag* init_flag,
+    UsedBySingleFunctionFlag* used_by_single_function_flag,
+    MaybeAssignedFlag* maybe_assigned_flag) {
   DisallowGarbageCollection no_gc;
   DCHECK(IsInternalizedString(name));
   DCHECK_EQ(scope_type(), MODULE_SCOPE);
@@ -983,7 +996,8 @@ int ScopeInfo::ModuleIndex(Tagged<String> name, VariableMode* mode,
     Tagged<String> var_name = module_variables_name(i);
     if (name->Equals(var_name)) {
       int index;
-      ModuleVariable(i, nullptr, &index, mode, init_flag, maybe_assigned_flag);
+      ModuleVariable(i, nullptr, &index, mode, init_flag,
+                     used_by_single_function_flag, maybe_assigned_flag);
       return index;
     }
   }
@@ -1019,6 +1033,8 @@ int ScopeInfo::ContextSlotIndex(Tagged<String> name,
     lookup_result->mode = ContextLocalMode(index);
     lookup_result->is_static_flag = ContextLocalIsStaticFlag(index);
     lookup_result->init_flag = ContextLocalInitFlag(index);
+    lookup_result->used_by_single_function_flag =
+        ContextLocalUsedBySingleFunctionFlag(index);
     lookup_result->maybe_assigned_flag = ContextLocalMaybeAssignedFlag(index);
     lookup_result->is_repl_mode = IsReplModeScope();
     int context_slot = ContextHeaderLength() + index;
@@ -1124,26 +1140,31 @@ int ScopeInfo::ModuleVariablesIndex() const {
   return ConvertOffsetToIndex(ModuleVariablesOffset());
 }
 
-void ScopeInfo::ModuleVariable(int i, Tagged<String>* name, int* index,
-                               VariableMode* mode,
-                               InitializationFlag* init_flag,
-                               MaybeAssignedFlag* maybe_assigned_flag) {
+void ScopeInfo::ModuleVariable(
+    int i, Tagged<String>* name, int* index, VariableMode* mode,
+    InitializationFlag* init_flag,
+    UsedBySingleFunctionFlag* used_by_single_function_flag,
+    MaybeAssignedFlag* maybe_assigned_flag) {
   int properties = module_variables_properties(i);
 
-  if (name != nullptr) {
+  if (name) {
     *name = module_variables_name(i);
   }
-  if (index != nullptr) {
+  if (index) {
     *index = module_variables_index(i);
     DCHECK_NE(*index, 0);
   }
-  if (mode != nullptr) {
+  if (mode) {
     *mode = VariableModeBits::decode(properties);
   }
-  if (init_flag != nullptr) {
+  if (init_flag) {
     *init_flag = InitFlagBit::decode(properties);
   }
-  if (maybe_assigned_flag != nullptr) {
+  if (used_by_single_function_flag) {
+    *used_by_single_function_flag =
+        UsedBySingleFunctionFlagBits::decode(properties);
+  }
+  if (maybe_assigned_flag) {
     *maybe_assigned_flag = MaybeAssignedFlagBit::decode(properties);
   }
 }

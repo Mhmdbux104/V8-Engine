@@ -2553,8 +2553,8 @@ void LoadTaggedFieldForScriptContextSlot::GenerateCode(
   Register value = ToRegister(result());
   Register scratch = temps.Acquire();
   ZoneLabelRef done(masm);
-  __ AssertObjectType(script_context, SCRIPT_CONTEXT_TYPE,
-                      AbortReason::kUnexpectedInstanceType);
+  // __ AssertObjectType(script_context, SCRIPT_CONTEXT_TYPE,
+  //                     AbortReason::kUnexpectedInstanceType);
 
   // Load value from context.
   __ LoadTaggedField(value, script_context, offset());
@@ -3534,8 +3534,8 @@ void StoreContextSlotWithWriteBarrier::GenerateCode(
   Register scratch = temps.Acquire();
   Register old_value = temps.Acquire();
 
-  __ AssertObjectType(context, SCRIPT_CONTEXT_TYPE,
-                      AbortReason::kUnexpectedInstanceType);
+  // __ AssertObjectType(context, SCRIPT_CONTEXT_TYPE,
+  //                     AbortReason::kUnexpectedInstanceType);
   __ LoadTaggedField(old_value, context, offset());
 
   __ JumpIfSmi(old_value, &do_normal_store);

@@ -4808,10 +4808,9 @@ class SloppyArgumentsElementsAccessor
       DCHECK(!IsTheHole(probe, isolate));
       Tagged<Context> context = elements->context();
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!IsTheHole(context->LoadElementNoCell(context_entry, kRelaxedLoad),
-                        isolate));
-      return handle(context->LoadElementNoCell(context_entry, kRelaxedLoad),
-                    isolate);
+      DCHECK(!context->IsElementTheHole(context_entry));
+      return indirect_handle(context->LoadElement(context_entry, isolate),
+                             isolate);
     } else {
       // Entry is not context mapped, defer to the arguments.
       Handle<Object> result = ArgumentsAccessor::GetImpl(

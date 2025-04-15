@@ -3356,7 +3356,11 @@ void PrintScopeInfoList(Tagged<ScopeInfo> scope_info, std::ostream& os,
   os << "\n - " << list_name;
   os << " {\n";
   for (auto it : ScopeInfo::IterateLocalNames(scope_info, no_gc)) {
-    os << "    - " << it->index() << ": " << it->name() << "\n";
+    os << "    - " << it->index() << ": " << it->name()
+       << ", UsedBySingleFunctionFlag: "
+       << static_cast<int>(
+              scope_info->ContextLocalUsedBySingleFunctionFlag(it->index()));
+    os << "\n";
   }
   os << "  }";
 }

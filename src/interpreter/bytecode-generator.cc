@@ -4524,7 +4524,10 @@ void BytecodeGenerator::BuildVariableLoad(Variable* variable,
           int depth =
               execution_context()->ContextChainDepth(local_variable->scope());
           ContextMode context_mode =
-              (local_variable->scope()->has_context_cells()
+              (local_variable->scope()->is_script_scope() ||
+                       (local_variable->scope()->is_function_scope() &&
+                        (local_variable->used_by_single_function() ==
+                         UsedBySingleFunctionFlag::kSingle))
                    ? ContextMode::kHasContextCells
                    : ContextMode::kNoContextCells);
           builder()->LoadLookupContextSlot(variable->raw_name(), typeof_mode,
