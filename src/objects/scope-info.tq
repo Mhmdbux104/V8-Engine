@@ -52,6 +52,12 @@ extern enum InitializationFlag extends uint32 {
 
 extern enum IsStaticFlag extends uint32 { kNotStatic, kStatic }
 
+extern enum UsedBySingleFunctionFlag extends uint32 {
+  kUnknown,
+  kSingle,
+  kMultiple
+}
+
 extern enum MaybeAssignedFlag extends uint32 { kNotAssigned, kMaybeAssigned }
 
 // Properties of scopes.
@@ -101,6 +107,7 @@ struct FunctionVariableInfo {
 bitfield struct VariableProperties extends uint31 {
   variable_mode: VariableMode: 4 bit;
   init_flag: InitializationFlag: 1 bit;
+  used_by_single_function_flag: UsedBySingleFunctionFlag: 2 bit;
   maybe_assigned_flag: MaybeAssignedFlag: 1 bit;
   parameter_number: uint32: 16 bit;
   is_static_flag: IsStaticFlag: 1 bit;

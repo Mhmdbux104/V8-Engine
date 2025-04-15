@@ -43,12 +43,12 @@ VariableMap::VariableMap(Zone* zone)
 VariableMap::VariableMap(const VariableMap& other, Zone* zone)
     : ZoneHashMap(other, ZoneAllocationPolicy(zone)) {}
 
-Variable* VariableMap::Declare(Zone* zone, Scope* scope,
-                               const AstRawString* name, VariableMode mode,
-                               VariableKind kind,
-                               InitializationFlag initialization_flag,
-                               MaybeAssignedFlag maybe_assigned_flag,
-                               IsStaticFlag is_static_flag, bool* was_added) {
+Variable* VariableMap::Declare(
+    Zone* zone, Scope* scope, const AstRawString* name, VariableMode mode,
+    VariableKind kind, InitializationFlag initialization_flag,
+    UsedBySingleFunctionFlag used_by_single_function_flag,
+    MaybeAssignedFlag maybe_assigned_flag, IsStaticFlag is_static_flag,
+    bool* was_added) {
   DCHECK_EQ(zone, allocator().zone());
   // AstRawStrings are unambiguous, i.e., the same string is always represented
   // by the same AstRawString*.
@@ -59,9 +59,9 @@ Variable* VariableMap::Declare(Zone* zone, Scope* scope,
   if (*was_added) {
     // The variable has not been declared yet -> insert it.
     DCHECK_EQ(name, p->key);
-    Variable* variable =
-        zone->New<Variable>(scope, name, mode, kind, initialization_flag,
-                            maybe_assigned_flag, is_static_flag);
+    Variable* variable = zone->New<Variable>(
+        scope, name, mode, kind, initialization_flag,
+        used_by_single_function_flag, maybe_assigned_flag, is_static_flag);
     p->value = variable;
   }
   return reinterpret_cast<Variable*>(p->value);
@@ -116,7 +116,8 @@ Variable* Scope::DeclareHomeObjectVariable(AstValueFactory* ast_value_factory) {
   Variable* home_object_variable = Declare(
       zone(), ast_value_factory->dot_home_object_string(), VariableMode::kConst,
       NORMAL_VARIABLE, InitializationFlag::kCreatedInitialized,
-      MaybeAssignedFlag::kNotAssigned, &was_added);
+      UsedBySingleFunctionFlag::kDisabled, MaybeAssignedFlag::kNotAssigned,
+      &was_added);
   DCHECK(was_added);
   home_object_variable->set_is_used();
   home_object_variable->ForceContextAllocation();
@@ -130,6 +131,7 @@ Variable* Scope::DeclareStaticHomeObjectVariable(
       Declare(zone(), ast_value_factory->dot_static_home_object_string(),
               VariableMode::kConst, NORMAL_VARIABLE,
               InitializationFlag::kCreatedInitialized,
+              UsedBySingleFunctionFlag::kDisabled,
               MaybeAssignedFlag::kNotAssigned, &was_added);
   DCHECK(was_added);
   static_home_object_variable->set_is_used();
@@ -263,6 +265,10 @@ Scope::Scope(Zone* zone, ScopeType scope_type,
       is_block_scope_for_object_literal_ = true;
     }
   }
+
+  // DCHECK(scope_info->HasPositionInfo());
+  // set_start_position(scope_info->StartPosition());
+  // set_end_position(scope_info->EndPosition());
 }
 
 DeclarationScope::DeclarationScope(Zone* zone, ScopeType scope_type,
@@ -281,6 +287,10 @@ DeclarationScope::DeclarationScope(Zone* zone, ScopeType scope_type,
     DCHECK(IsClassConstructor(function_kind()));
     class_scope_has_private_brand_ = true;
   }
+
+  // DCHECK(scope_info->HasPositionInfo());
+  // set_start_position(scope_info->StartPosition());
+  // set_end_position(scope_info->EndPosition());
 }
 
 Scope::Scope(Zone* zone, const AstRawString* catch_variable_name,
@@ -293,13 +303,18 @@ Scope::Scope(Zone* zone, const AstRawString* catch_variable_name,
 #ifdef DEBUG
   already_resolved_ = true;
 #endif
+  // DCHECK(scope_info->HasPositionInfo());
+  // set_start_position(scope_info->StartPosition());
+  // set_end_position(scope_info->EndPosition());
+
   // Cache the catch variable, even though it's also available via the
   // scope_info, as the parser expects that a catch scope always has the catch
   // variable as first and only variable.
   bool was_added;
   Variable* variable =
       Declare(zone, catch_variable_name, VariableMode::kVar, NORMAL_VARIABLE,
-              kCreatedInitialized, maybe_assigned, &was_added);
+              kCreatedInitialized, UsedBySingleFunctionFlag::kDisabled,
+              maybe_assigned, &was_added);
   DCHECK(was_added);
   AllocateHeapSlot(variable);
 }
@@ -746,7 +761,7 @@ void DeclarationScope::DeclareThis(AstValueFactory* ast_value_factory) {
       derived_constructor ? VariableMode::kConst : VariableMode::kVar,
       THIS_VARIABLE,
       derived_constructor ? kNeedsInitialization : kCreatedInitialized,
-      kNotAssigned);
+      UsedBySingleFunctionFlag::kUnknown, kNotAssigned);
   // Derived constructors have hole checks when calling super. Mark the 'this'
   // variable as having hole initialization forced so that TDZ elision analysis
   // applies and numbers the variable.
@@ -777,7 +792,8 @@ void DeclarationScope::DeclareArguments(AstValueFactory* ast_value_factory) {
 
   arguments_ =
       Declare(zone(), ast_value_factory->arguments_string(), VariableMode::kVar,
-              NORMAL_VARIABLE, kCreatedInitialized, kNotAssigned, &was_added);
+              NORMAL_VARIABLE, kCreatedInitialized,
+              UsedBySingleFunctionFlag::kUnknown, kNotAssigned, &was_added);
   // According to ES#sec-functiondeclarationinstantiation step 18
   // we should set argumentsObjectNeeded to false if has lexical
   // declared arguments only when hasParameterExpressions is false
@@ -796,16 +812,18 @@ void DeclarationScope::DeclareDefaultFunctionVariables(
 
   DeclareThis(ast_value_factory);
   bool was_added;
-  new_target_ = Declare(zone(), ast_value_factory->new_target_string(),
-                        VariableMode::kConst, NORMAL_VARIABLE,
-                        kCreatedInitialized, kNotAssigned, &was_added);
+  new_target_ =
+      Declare(zone(), ast_value_factory->new_target_string(),
+              VariableMode::kConst, NORMAL_VARIABLE, kCreatedInitialized,
+              UsedBySingleFunctionFlag::kUnknown, kNotAssigned, &was_added);
   DCHECK(was_added);
 
   if (IsConciseMethod(function_kind_) || IsClassConstructor(function_kind_) ||
       IsAccessorFunction(function_kind_)) {
-    EnsureRareData()->this_function = Declare(
-        zone(), ast_value_factory->this_function_string(), VariableMode::kConst,
-        NORMAL_VARIABLE, kCreatedInitialized, kNotAssigned, &was_added);
+    EnsureRareData()->this_function =
+        Declare(zone(), ast_value_factory->this_function_string(),
+                VariableMode::kConst, NORMAL_VARIABLE, kCreatedInitialized,
+                UsedBySingleFunctionFlag::kUnknown, kNotAssigned, &was_added);
     DCHECK(was_added);
   }
 }
@@ -982,6 +1000,7 @@ Variable* Scope::LookupInScopeInfo(const AstRawString* name, Scope* cache) {
     location = VariableLocation::MODULE;
     index = scope_info->ModuleIndex(name_handle, &lookup_result.mode,
                                     &lookup_result.init_flag,
+                                    &lookup_result.used_by_single_function_flag,
                                     &lookup_result.maybe_assigned_flag);
     found = index != 0;
   }
@@ -1002,8 +1021,8 @@ Variable* Scope::LookupInScopeInfo(const AstRawString* name, Scope* cache) {
   bool was_added;
   Variable* var = cache->variables_.Declare(
       zone(), this, name, lookup_result.mode, NORMAL_VARIABLE,
-      lookup_result.init_flag, lookup_result.maybe_assigned_flag,
-      IsStaticFlag::kNotStatic, &was_added);
+      lookup_result.init_flag, lookup_result.used_by_single_function_flag,
+      lookup_result.maybe_assigned_flag, IsStaticFlag::kNotStatic, &was_added);
   DCHECK(was_added);
   var->AllocateTo(location, index);
   return var;
@@ -1039,7 +1058,8 @@ Variable* DeclarationScope::DeclareParameter(const AstRawString* name,
   // function.arguments sees them.
   // TODO(verwaest): Reevaluate whether we always need to do this, since
   // strict-mode function.arguments does not make the arguments available.
-  var->set_is_used();
+  // var->set_is_used();
+  var->set_is_used_dont_update_use_scope();
   return var;
 }
 
@@ -1071,7 +1091,8 @@ Variable* Scope::DeclareLocal(const AstRawString* name, VariableMode mode,
                      mode == VariableMode::kAwaitUsing);
   DCHECK(!GetDeclarationScope()->was_lazily_parsed());
   Variable* var =
-      Declare(zone(), name, mode, kind, init_flag, kNotAssigned, was_added);
+      Declare(zone(), name, mode, kind, init_flag,
+              UsedBySingleFunctionFlag::kUnknown, kNotAssigned, was_added);
 
   // Pessimistically assume that top-level variables will be assigned and used.
   //
@@ -1206,7 +1227,8 @@ Variable* Scope::DeclareVariableName(const AstRawString* name,
     }
     var->SetMaybeAssigned();
   }
-  var->set_is_used();
+  // var->set_is_used();
+  var->set_is_used_dont_update_use_scope();
   return var;
 }
 
@@ -1216,8 +1238,9 @@ Variable* Scope::DeclareCatchVariableName(const AstRawString* name) {
   DCHECK(scope_info_.is_null());
 
   bool was_added;
-  Variable* result = Declare(zone(), name, VariableMode::kVar, NORMAL_VARIABLE,
-                             kCreatedInitialized, kNotAssigned, &was_added);
+  Variable* result = Declare(
+      zone(), name, VariableMode::kVar, NORMAL_VARIABLE, kCreatedInitialized,
+      UsedBySingleFunctionFlag::kDisabled, kNotAssigned, &was_added);
   DCHECK(was_added);
   return result;
 }
@@ -1238,7 +1261,8 @@ Variable* DeclarationScope::DeclareDynamicGlobal(const AstRawString* name,
   bool was_added;
   return cache->variables_.Declare(
       zone(), this, name, VariableMode::kDynamicGlobal, kind,
-      kCreatedInitialized, kNotAssigned, IsStaticFlag::kNotStatic, &was_added);
+      kCreatedInitialized, UsedBySingleFunctionFlag::kDisabled, kNotAssigned,
+      IsStaticFlag::kNotStatic, &was_added);
   // TODO(neis): Mark variable as maybe-assigned?
 }
 
@@ -1601,8 +1625,10 @@ void Scope::AnalyzePartially(DeclarationScope* max_outer_scope,
                              AstNodeFactory* ast_node_factory,
                              UnresolvedList* new_unresolved_list,
                              bool maybe_in_arrowhead) {
-  this->ForEach([max_outer_scope, ast_node_factory, new_unresolved_list,
-                 maybe_in_arrowhead](Scope* scope) {
+  std::unordered_map<const AstRawString*, const DeclarationScope*>
+      unresolved_proxy_use_scopes;
+  UnresolvedList new_unresolved_maybe_single_use_list;
+  this->ForEach([&](Scope* scope) {
     // Skip already lazily parsed scopes. This can only happen to functions
     // inside arrowheads.
     if (WasLazilyParsed(scope)) {
@@ -1623,10 +1649,32 @@ void Scope::AnalyzePartially(DeclarationScope* max_outer_scope,
         if (!max_outer_scope->outer_scope()->is_script_scope() ||
             maybe_in_arrowhead) {
           VariableProxy* copy = ast_node_factory->CopyVariableProxy(proxy);
-          new_unresolved_list->Add(copy);
+          // new_unresolved_list->Add(copy);
+
+          auto iter = unresolved_proxy_use_scopes.find(proxy->raw_name());
+          const DeclarationScope* use_scope = scope->GetClosureScope();
+          DCHECK_NOT_NULL(use_scope);
+          if (iter == unresolved_proxy_use_scopes.end()) {
+            // This is a first usage, record it.
+            unresolved_proxy_use_scopes.insert({proxy->raw_name(), use_scope});
+            // Another proxy with the same name might appear later, put it to
+            // the list for post processing.
+            new_unresolved_maybe_single_use_list.Add(copy);
+
+          } else if (iter->second != use_scope) {
+            // This is a new usage in a different function.
+            proxy->set_used_by_single_function(false);
+            iter->second = nullptr;
+            new_unresolved_list->Add(copy);
+          } else {
+            // This is a usage in an already recored function.
+            // Another proxy with the same name might appear later, put it to
+            // the list for post processing.
+            new_unresolved_maybe_single_use_list.Add(copy);
+          }
         }
       } else {
-        var->set_is_used();
+        var->set_is_used(scope);
         if (proxy->is_assigned()) var->SetMaybeAssigned();
       }
     }
@@ -1635,6 +1683,21 @@ void Scope::AnalyzePartially(DeclarationScope* max_outer_scope,
     scope->unresolved_list_.Clear();
     return Iteration::kDescend;
   });
+
+  // Post process the list of potentially single function use variables.
+  while (!new_unresolved_maybe_single_use_list.is_empty()) {
+    VariableProxy* proxy = new_unresolved_maybe_single_use_list.first();
+    new_unresolved_maybe_single_use_list.DropHead();
+
+    auto iter = unresolved_proxy_use_scopes.find(proxy->raw_name());
+    CHECK_NE(iter, unresolved_proxy_use_scopes.end());
+    if (iter->second) {
+      DCHECK(proxy->used_by_single_function());
+    } else {
+      proxy->set_used_by_single_function(false);
+    }
+    new_unresolved_list->Add(proxy);
+  }
 }
 
 void DeclarationScope::ResetAfterPreparsing(AstValueFactory* ast_value_factory,
@@ -1846,6 +1909,26 @@ void PrintVar(int indent, Variable* var) {
     PrintF("forced context allocation");
     comma = true;
   }
+  if (var->is_used()) {
+    if (comma) PrintF(", ");
+    switch (var->used_by_single_function()) {
+      case UsedBySingleFunctionFlag::kUnknown:
+        PrintF(" (only declared, maybe initialized)");
+        break;
+      case UsedBySingleFunctionFlag::kSingle:
+        PrintF(" (single use)");
+        break;
+      case UsedBySingleFunctionFlag::kMultiple:
+        PrintF(" (multiple use)");
+        break;
+    }
+    const DeclarationScope* use_scope = var->single_function_use_scope();
+    if (use_scope) {
+      PrintF(", single_use_scope: (%p) (%d, %d)", use_scope,
+             use_scope->start_position(), use_scope->end_position());
+    }
+    comma = true;
+  }
   if (var->maybe_assigned() == kNotAssigned) {
     if (comma) PrintF(", ");
     PrintF("never assigned");
@@ -2049,9 +2132,10 @@ Variable* Scope::NonLocal(const AstRawString* name, VariableMode mode) {
   // Declare a new non-local.
   DCHECK(IsDynamicVariableMode(mode));
   bool was_added;
-  Variable* var = variables_.Declare(zone(), this, name, mode, NORMAL_VARIABLE,
-                                     kCreatedInitialized, kNotAssigned,
-                                     IsStaticFlag::kNotStatic, &was_added);
+  Variable* var = variables_.Declare(
+      zone(), this, name, mode, NORMAL_VARIABLE, kCreatedInitialized,
+      UsedBySingleFunctionFlag::kDisabled, kNotAssigned,
+      IsStaticFlag::kNotStatic, &was_added);
   // Allocate it by giving it a dynamic lookup.
   var->AllocateTo(VariableLocation::LOOKUP, -1);
   return var;
@@ -2190,7 +2274,7 @@ Variable* Scope::LookupWith(VariableProxy* proxy, Scope* scope,
   // the 'with' object).
   if (!var->is_dynamic() && var->IsUnallocated()) {
     DCHECK(!scope->already_resolved_);
-    var->set_is_used();
+    var->set_is_used(scope);
     var->ForceContextAllocation();
     if (proxy->is_assigned()) var->SetMaybeAssigned();
   }
@@ -2273,7 +2357,7 @@ void Scope::ResolveVariable(VariableProxy* proxy) {
     var = Lookup<kParsedScope>(proxy, this, nullptr);
   }
   DCHECK_NOT_NULL(var);
-  ResolveTo(proxy, var);
+  ResolveTo(proxy, var, this);
 }
 
 namespace {
@@ -2341,19 +2425,28 @@ void UpdateNeedsHoleCheck(Variable* var, VariableProxy* proxy, Scope* scope) {
 
 }  // anonymous namespace
 
-void Scope::ResolveTo(VariableProxy* proxy, Variable* var) {
+void Scope::ResolveTo(VariableProxy* proxy, Variable* var, Scope* use_scope) {
   DCHECK_NOT_NULL(var);
   UpdateNeedsHoleCheck(var, proxy, this);
-  proxy->BindTo(var);
+  proxy->BindTo(var, use_scope);
 }
 
-void Scope::ResolvePreparsedVariable(VariableProxy* proxy, Scope* scope,
-                                     Scope* end) {
+void Scope::ResolvePreparsedVariable(VariableProxy* proxy, Scope* use_scope,
+                                     Scope* begin, Scope* end) {
   // Resolve the variable in all parsed scopes to force context allocation.
+  Scope* scope = begin;
   for (; scope != end; scope = scope->outer_scope_) {
     Variable* var = scope->LookupLocal(proxy->raw_name());
     if (var != nullptr) {
-      var->set_is_used();
+      if (proxy->used_by_single_function()) {
+        // The exact information about the use scope is not preserved across
+        // preparsing, so we know only that the actual use scope is either
+        // the |use_scope| or one of its subscopes.
+        var->set_is_used(use_scope);
+      } else {
+        var->set_is_used_dont_update_use_scope();
+        var->set_used_by_single_function(UsedBySingleFunctionFlag::kMultiple);
+      }
       if (!var->is_dynamic()) {
         var->ForceContextAllocation();
         if (proxy->is_assigned()) var->SetMaybeAssigned();
@@ -2373,7 +2466,7 @@ bool Scope::ResolveVariablesRecursively(Scope* end) {
     if (!end->is_script_scope()) end = end->outer_scope();
 
     for (VariableProxy* proxy : unresolved_list_) {
-      ResolvePreparsedVariable(proxy, outer_scope(), end);
+      ResolvePreparsedVariable(proxy, this, outer_scope(), end);
     }
   } else {
     // Resolve unresolved variables for this scope.
@@ -2969,7 +3062,8 @@ Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
                                          bool* was_added) {
   Variable* result = EnsureRareData()->private_name_map.Declare(
       zone(), this, name, mode, NORMAL_VARIABLE,
-      InitializationFlag::kNeedsInitialization, MaybeAssignedFlag::kNotAssigned,
+      InitializationFlag::kNeedsInitialization,
+      UsedBySingleFunctionFlag::kDisabled, MaybeAssignedFlag::kNotAssigned,
       is_static_flag, was_added);
   if (*was_added) {
     locals_.Add(result);
@@ -3190,6 +3284,7 @@ Variable* ClassScope::DeclareBrandVariable(AstValueFactory* ast_value_factory,
   Variable* brand = Declare(zone(), ast_value_factory->dot_brand_string(),
                             VariableMode::kConst, NORMAL_VARIABLE,
                             InitializationFlag::kNeedsInitialization,
+                            UsedBySingleFunctionFlag::kDisabled,
                             MaybeAssignedFlag::kNotAssigned, &was_added);
   DCHECK(was_added);
   brand->set_is_static_flag(is_static_flag);
@@ -3210,6 +3305,7 @@ Variable* ClassScope::DeclareClassVariable(AstValueFactory* ast_value_factory,
       Declare(zone(), name->IsEmpty() ? ast_value_factory->dot_string() : name,
               VariableMode::kConst, NORMAL_VARIABLE,
               InitializationFlag::kNeedsInitialization,
+              UsedBySingleFunctionFlag::kDisabled,
               MaybeAssignedFlag::kMaybeAssigned, &was_added);
   DCHECK(was_added);
   class_variable_->set_initializer_position(class_token_pos);

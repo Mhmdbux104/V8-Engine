@@ -406,9 +406,11 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
       if (context->IsModuleContext()) {
         VariableMode mode;
         InitializationFlag flag;
+        UsedBySingleFunctionFlag used_by_single_function_flag;
         MaybeAssignedFlag maybe_assigned_flag;
-        int cell_index =
-            scope_info->ModuleIndex(*name, &mode, &flag, &maybe_assigned_flag);
+        int cell_index = scope_info->ModuleIndex(*name, &mode, &flag,
+                                                 &used_by_single_function_flag,
+                                                 &maybe_assigned_flag);
         if (cell_index != 0) {
           if (v8_flags.trace_contexts) {
             PrintF("=> found in module imports or exports\n");

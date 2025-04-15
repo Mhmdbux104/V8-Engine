@@ -1182,9 +1182,11 @@ bool ScopeIterator::SetModuleVariableValue(DirectHandle<String> variable_name,
   int cell_index;
   VariableMode mode;
   InitializationFlag init_flag;
+  UsedBySingleFunctionFlag used_by_single_function_flag;
   MaybeAssignedFlag maybe_assigned_flag;
   cell_index = context_->scope_info()->ModuleIndex(
-      *variable_name, &mode, &init_flag, &maybe_assigned_flag);
+      *variable_name, &mode, &init_flag, &used_by_single_function_flag,
+      &maybe_assigned_flag);
 
   // Setting imports is currently not supported.
   if (SourceTextModuleDescriptor::GetCellIndexKind(cell_index) !=
