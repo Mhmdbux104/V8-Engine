@@ -39,6 +39,30 @@
       },
       "revId": "cf72ad30fe11512c00b8c31e5d4131561d681b41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de846dfe_6cf2978e",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-15T10:42:53Z",
+      "side": 1,
+      "message": "Discussed offline. LGTM.",
+      "parentUuid": "4c3b5f83_8743aaf5",
+      "range": {
+        "startLine": 2438,
+        "startChar": 0,
+        "endLine": 2451,
+        "endChar": 9
+      },
+      "revId": "cf72ad30fe11512c00b8c31e5d4131561d681b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
