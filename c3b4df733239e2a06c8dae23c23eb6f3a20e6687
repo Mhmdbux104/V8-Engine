@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6acd384_f5bd1f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-15T13:54:43Z",
+      "side": 1,
+      "message": "PTAL.\nThis affects some WPT test expectations (because JSPI is enabled for them due to the OT), so I will first land this Chrome change to temporarily disable the tests:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/6458460",
+      "revId": "c3b4df733239e2a06c8dae23c23eb6f3a20e6687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
