@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ea1d68_4228cd86",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2162,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-04-15T09:20:44Z",
+      "side": 0,
+      "message": "While fixing the sbx issue, I turned this into two loops under the assumption that a separate memcpy will be faster. At least in a local microbenchmark (on x64), the two loops take half the time.",
+      "range": {
+        "startLine": 2162,
+        "startChar": 18,
+        "endLine": 2162,
+        "endChar": 25
+      },
+      "revId": "5272d1041128e93b7565740831ebb435794f2564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
