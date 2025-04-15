@@ -234,6 +234,9 @@ V8_OBJECT class String : public Name {
   inline void set_length(uint32_t hash);
   inline void set_length(uint32_t hash, ReleaseStoreTag);
 
+  inline InstanceType instance_type() const;
+  inline InstanceType instance_type(AcquireLoadTag) const;
+
   // Returns whether this string has only one-byte chars, i.e. all of them can
   // be one-byte encoded.  This might be the case even if the string is
   // two-byte.  Such strings may appear when the embedder prefers

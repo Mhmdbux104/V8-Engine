@@ -1013,7 +1013,7 @@ StringTransitionStrategy Factory::ComputeSharingStrategyForString(
   }
   DCHECK_NOT_NULL(shared_map);
   DisallowGarbageCollection no_gc;
-  InstanceType instance_type = string->map()->instance_type();
+  InstanceType instance_type = string->instance_type();
   if (StringShape(instance_type).IsShared()) {
     return StringTransitionStrategy::kAlreadyTransitioned;
   }
