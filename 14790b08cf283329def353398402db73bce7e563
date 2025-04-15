@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45e5c44_355f3030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-15T15:32:12Z",
+      "side": 1,
+      "message": "Nice! Let\u0027s wait for TSan to become green before hitting CQ+2 :)",
+      "revId": "14790b08cf283329def353398402db73bce7e563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "115fccad_90f0e19f",
@@ -14,6 +31,41 @@
       "writtenOn": "2025-04-15T15:26:55Z",
       "side": 1,
       "message": "I renamed this to (i) make it clearer that this is only for the initial compilation, not tier-up or the like; and (ii) emphasize the analogy to `InitializeCompilationUnits`.",
+      "revId": "14790b08cf283329def353398402db73bce7e563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d694363a_90fc1cd5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-15T15:32:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "115fccad_90f0e19f",
+      "revId": "14790b08cf283329def353398402db73bce7e563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4e9cfd_77505d15",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-15T15:32:12Z",
+      "side": 1,
+      "message": "I still think we should make this a `base::OwnedVector`, but that can be a separate CL. I can do it after this one landed.",
       "revId": "14790b08cf283329def353398402db73bce7e563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
