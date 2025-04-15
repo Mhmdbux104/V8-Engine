@@ -3379,9 +3379,11 @@ void WasmJs::PrepareForSnapshot(Isolate* isolate) {
   DirectHandle<JSGlobalObject> global = isolate->global_object();
   DirectHandle<NativeContext> native_context(global->native_context(), isolate);
 
-  CHECK(IsUndefined(native_context->get(Context::WASM_WEBASSEMBLY_OBJECT_INDEX),
+  CHECK(IsUndefined(native_context->LoadElementNoCell(
+                        Context::WASM_WEBASSEMBLY_OBJECT_INDEX, kRelaxedLoad),
                     isolate));
-  CHECK(IsUndefined(native_context->get(Context::WASM_MODULE_CONSTRUCTOR_INDEX),
+  CHECK(IsUndefined(native_context->LoadElementNoCell(
+                        Context::WASM_MODULE_CONSTRUCTOR_INDEX, kRelaxedLoad),
                     isolate));
 
   Factory* const f = isolate->factory();
