@@ -51,7 +51,10 @@ class V8_EXPORT_PRIVATE LocalFactory : public FactoryBase<LocalFactory> {
   uint32_t NumberToStringCacheHash(double number);
   void NumberToStringCacheSet(DirectHandle<Number> number, uint32_t hash,
                               DirectHandle<String> js_string);
+  void NumberToStringCacheSet(double number, uint32_t hash,
+                              DirectHandle<String> js_string);
   Handle<Object> NumberToStringCacheGet(Tagged<Number> number, uint32_t hash);
+  Handle<Object> NumberToStringCacheGet(double number, uint32_t hash);
 
  private:
   friend class FactoryBase<LocalFactory>;
