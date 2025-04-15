@@ -103,11 +103,6 @@
   /* This flag enables the new exception handling proposal */                  \
   /* V8 side owner: thibaudm */                                                \
   V(exnref, "exnref", false)                                                   \
-                                                                               \
-  /* JavaScript Promise Integration proposal. */                               \
-  /* https://github.com/WebAssembly/js-promise-integration */                  \
-  /* V8 side owner: thibaudm, fgm */                                           \
-  V(jspi, "javascript promise integration", false)
 
 // #############################################################################
 // Shipped features (enabled by default). Remove the feature flag once they hit
@@ -131,7 +126,14 @@
   /* https://github.com/WebAssembly/js-string-builtins */                      \
   /* V8 side owner: jkummerow */                                               \
   /* Shipped in v13.0 */                                                       \
-  V(imported_strings, "imported strings", true)
+  V(imported_strings, "imported strings", true)                                \
+                                                                               \
+  /* JavaScript Promise Integration proposal. */                               \
+  /* https://github.com/WebAssembly/js-promise-integration */                  \
+  /* I2S: */                                                                   \
+  /* https://groups.google.com/a/chromium.org/g/blink-dev/c/w_jCD4gf7Bc */     \
+  /* V8 side owner: thibaudm, fgm */                                           \
+  V(jspi, "javascript promise integration", true)
 
 // Combination of all available wasm feature flags.
 #define FOREACH_WASM_FEATURE_FLAG(V)        \
