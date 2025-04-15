@@ -69,6 +69,7 @@ class MaybeObjectSize final {
   V(Hole)                             \
   V(Map)                              \
   V(NativeContext)                    \
+  V(NumberStringCache)                \
   V(Oddball)                          \
   V(PreparseData)                     \
   V(PropertyArray)                    \

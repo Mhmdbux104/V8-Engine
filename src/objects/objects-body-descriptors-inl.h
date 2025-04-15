@@ -1691,6 +1691,26 @@ class ProtectedWeakFixedArray::BodyDescriptor final
   }
 };
 
+class NumberStringCache::BodyDescriptor final : public BodyDescriptorBase {
+ public:
+  template <typename ObjectVisitor>
+  static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
+                                 int object_size, ObjectVisitor* v) {
+    Tagged<NumberStringCache> host = Cast<NumberStringCache>(obj);
+    for (int offset = OFFSET_OF_DATA_START(NumberStringCache);
+         offset < object_size; offset += sizeof(NumberStringCacheEntry)) {
+      // Visit tagged value of each entry.
+      ObjectSlot slot(host->address() + offset +
+                      offsetof(NumberStringCacheEntry, value_));
+      v->VisitPointer(host, slot);
+    }
+  }
+
+  static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> raw_object) {
+    return UncheckedCast<NumberStringCache>(raw_object)->AllocatedSize();
+  }
+};
+
 #include "torque-generated/objects-body-descriptors-inl.inc"
 
 }  // namespace internal

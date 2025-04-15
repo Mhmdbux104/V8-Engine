@@ -30,6 +30,7 @@
 #include "src/objects/js-objects.h"
 #include "src/objects/js-promise.h"
 #include "src/objects/js-proxy.h"
+#include "src/objects/number-string-cache.h"
 #include "src/objects/objects.h"
 #include "src/objects/oddball.h"
 #include "src/objects/shared-function-info.h"
@@ -1362,6 +1363,21 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       TNode<WeakFixedArray> array);
   // Load the length of a BytecodeArray.
   TNode<Uint32T> LoadAndUntagBytecodeArrayLength(TNode<BytecodeArray> array);
+  //
+  TNode<Uint32T> LoadNumberStringCacheCapacity(TNode<NumberStringCache> object);
+  TNode<IntPtrT> NumberStringCacheEntryToOffset(TNode<NumberStringCache> object,
+                                                TNode<Word32T> entry);
+  void GotoIfNotNumberStringCacheEntryKeyEqual(
+      TNode<NumberStringCache> number_string_cache, TNode<IntPtrT> entry_offset,
+      TNode<Int32T> key_mantissa, TNode<Int32T> key_exp, Label* if_not_equal);
+  TNode<String> LoadNumberStringCacheEntryValue(
+      TNode<NumberStringCache> number_string_cache,
+      TNode<IntPtrT> entry_offset);
+  void StoreNumberStringCacheEntry(TNode<NumberStringCache> number_string_cache,
+                                   TNode<IntPtrT> entry_offset,
+                                   TNode<Int32T> key_mantissa,
+                                   TNode<Int32T> key_exp, TNode<String> value);
+
   // Load the number of descriptors in DescriptorArray.
   TNode<Int32T> LoadNumberOfDescriptors(TNode<DescriptorArray> array);
   // Load the number of own descriptors of a map.
