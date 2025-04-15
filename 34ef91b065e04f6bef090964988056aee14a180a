@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3ee7f5d8_df881b22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-15T08:11:35Z",
+      "side": 1,
+      "message": "Thanks for the clarification!",
+      "parentUuid": "3738de31_762e94bf",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "34ef91b065e04f6bef090964988056aee14a180a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "37cc29f9_86444c7e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
