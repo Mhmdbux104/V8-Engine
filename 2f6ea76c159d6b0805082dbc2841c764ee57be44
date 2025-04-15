@@ -16,6 +16,24 @@
       "message": "I don\u0027t think that this is correct. Although legal codes may be restricted to bytes, type codes in general may be any integer value (esp. user-defined types).",
       "revId": "2f6ea76c159d6b0805082dbc2841c764ee57be44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f443a1e5_b0dae72d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2025-04-15T23:25:49Z",
+      "side": 1,
+      "message": "I made this change as the compiler warned of a mismatch when I added (locally) a PRINTF_FORMAT(3,4) to DecodeError(); in this instance, local variable `code` type is ValueTypeCode defined in src/wasm/wasm-constants.h as `enum ValueTypeCode : uint8_t {k...}`. btw I made a similar change in https://chromium-review.googlesource.com/c/v8/v8/+/6218281/2/src/wasm/function-body-decoder-impl.h#232 - however the arg there is a constant.",
+      "parentUuid": "4395192f_b3655beb",
+      "revId": "2f6ea76c159d6b0805082dbc2841c764ee57be44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
