@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "496b6743a08c5184a34b86bb66c3bcaa81eac318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c7d42b_b7575714",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-04-15T16:24:59Z",
+      "side": 1,
+      "message": "Thanks! Does it make sense to keep those tests around if they don\u0027t test the default behavior anymore?",
+      "revId": "496b6743a08c5184a34b86bb66c3bcaa81eac318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
