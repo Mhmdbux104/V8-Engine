@@ -27,6 +27,7 @@
 #include "src/objects/templates-inl.h"
 #include "src/objects/transitions-inl.h"
 #include "src/objects/transitions.h"
+#include "src/roots/static-roots.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-objects-inl.h"
@@ -371,6 +372,12 @@ DirectHandle<Map> Map::AddMissingTransitionsForTesting(
 }
 
 InstanceType Map::instance_type() const {
+#ifdef V8_STATIC_ROOTS
+  Tagged_t tagged = V8HeapCompressionScheme::CompressObject(ptr());
+  if (tagged <= StaticReadOnlyRoot::kLastAllocatedRoot) {
+    return StaticReadOnlyMapInstanceType(tagged);
+  }
+#endif
   // TODO(solanes, v8:7790, v8:11353, v8:11945): Make this and the setter
   // non-atomic when TSAN sees the map's store synchronization.
   return static_cast<InstanceType>(

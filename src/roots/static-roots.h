@@ -2097,6 +2097,612 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kCppHeapExternalMap,
 };
 
+static constexpr InstanceType StaticReadOnlyMapInstanceType(Tagged_t map) {
+  if (map == StaticReadOnlyRoot::kFreeSpaceMap) {
+    return FREE_SPACE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kOnePointerFillerMap) {
+    return FILLER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTwoPointerFillerMap) {
+    return FILLER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kMetaMap) {
+    return MAP_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kByteArrayMap) {
+    return BYTE_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kFixedArrayMap) {
+    return FIXED_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kFixedCOWArrayMap) {
+    return FIXED_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kFixedDoubleArrayMap) {
+    return FIXED_DOUBLE_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kHashTableMap) {
+    return HASH_TABLE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSymbolMap) {
+    return SYMBOL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSeqOneByteStringMap) {
+    return SEQ_ONE_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kInternalizedOneByteStringMap) {
+    return INTERNALIZED_ONE_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kScopeInfoMap) {
+    return SCOPE_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSharedFunctionInfoMap) {
+    return SHARED_FUNCTION_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kInstructionStreamMap) {
+    return INSTRUCTION_STREAM_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kCellMap) {
+    return CELL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kGlobalPropertyCellMap) {
+    return PROPERTY_CELL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kForeignMap) {
+    return FOREIGN_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kHeapNumberMap) {
+    return HEAP_NUMBER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTransitionArrayMap) {
+    return TRANSITION_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kFeedbackVectorMap) {
+    return FEEDBACK_VECTOR_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kScriptContextTableMap) {
+    return SCRIPT_CONTEXT_TABLE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kClosureFeedbackCellArrayMap) {
+    return CLOSURE_FEEDBACK_CELL_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kFeedbackMetadataArrayMap) {
+    return FEEDBACK_METADATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kArrayListMap) {
+    return ARRAY_LIST_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kBigIntMap) {
+    return BIG_INT_BASE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kObjectBoilerplateDescriptionMap) {
+    return OBJECT_BOILERPLATE_DESCRIPTION_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kBytecodeArrayMap) {
+    return BYTECODE_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kCodeMap) {
+    return CODE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kCoverageInfoMap) {
+    return COVERAGE_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kDictionaryTemplateInfoMap) {
+    return DICTIONARY_TEMPLATE_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kGlobalDictionaryMap) {
+    return GLOBAL_DICTIONARY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kContextCellMap) {
+    return CONTEXT_CELL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kManyClosuresCellMap) {
+    return FEEDBACK_CELL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kMegaDomHandlerMap) {
+    return MEGA_DOM_HANDLER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kModuleInfoMap) {
+    return FIXED_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kNameDictionaryMap) {
+    return NAME_DICTIONARY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kNoClosuresCellMap) {
+    return FEEDBACK_CELL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kNumberDictionaryMap) {
+    return NUMBER_DICTIONARY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kOneClosureCellMap) {
+    return FEEDBACK_CELL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kOrderedHashMapMap) {
+    return ORDERED_HASH_MAP_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kOrderedHashSetMap) {
+    return ORDERED_HASH_SET_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kNameToIndexHashTableMap) {
+    return NAME_TO_INDEX_HASH_TABLE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kRegisteredSymbolTableMap) {
+    return REGISTERED_SYMBOL_TABLE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kOrderedNameDictionaryMap) {
+    return ORDERED_NAME_DICTIONARY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kPreparseDataMap) {
+    return PREPARSE_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kPropertyArrayMap) {
+    return PROPERTY_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAccessorInfoMap) {
+    return ACCESSOR_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kInterceptorInfoMap) {
+    return INTERCEPTOR_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kRegExpMatchInfoMap) {
+    return REG_EXP_MATCH_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kRegExpDataMap) {
+    return REG_EXP_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAtomRegExpDataMap) {
+    return ATOM_REG_EXP_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kIrRegExpDataMap) {
+    return IR_REG_EXP_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSimpleNumberDictionaryMap) {
+    return SIMPLE_NUMBER_DICTIONARY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSmallOrderedHashMapMap) {
+    return SMALL_ORDERED_HASH_MAP_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSmallOrderedHashSetMap) {
+    return SMALL_ORDERED_HASH_SET_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSmallOrderedNameDictionaryMap) {
+    return SMALL_ORDERED_NAME_DICTIONARY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSourceTextModuleMap) {
+    return SOURCE_TEXT_MODULE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSwissNameDictionaryMap) {
+    return SWISS_NAME_DICTIONARY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSyntheticModuleMap) {
+    return SYNTHETIC_MODULE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmImportDataMap) {
+    return WASM_IMPORT_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmCapiFunctionDataMap) {
+    return WASM_CAPI_FUNCTION_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmDispatchTableMap) {
+    return WASM_DISPATCH_TABLE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmExportedFunctionDataMap) {
+    return WASM_EXPORTED_FUNCTION_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmInternalFunctionMap) {
+    return WASM_INTERNAL_FUNCTION_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmFuncRefMap) {
+    return WASM_FUNC_REF_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmJSFunctionDataMap) {
+    return WASM_JS_FUNCTION_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmNullMap) {
+    return WASM_NULL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmResumeDataMap) {
+    return WASM_RESUME_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmSuspenderObjectMap) {
+    return WASM_SUSPENDER_OBJECT_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmTrustedInstanceDataMap) {
+    return WASM_TRUSTED_INSTANCE_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmTypeInfoMap) {
+    return WASM_TYPE_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWeakFixedArrayMap) {
+    return WEAK_FIXED_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWeakArrayListMap) {
+    return WEAK_ARRAY_LIST_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kEphemeronHashTableMap) {
+    return EPHEMERON_HASH_TABLE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kEmbedderDataArrayMap) {
+    return EMBEDDER_DATA_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWeakCellMap) {
+    return WEAK_CELL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTrustedFixedArrayMap) {
+    return TRUSTED_FIXED_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTrustedWeakFixedArrayMap) {
+    return TRUSTED_WEAK_FIXED_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTrustedByteArrayMap) {
+    return TRUSTED_BYTE_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kProtectedFixedArrayMap) {
+    return PROTECTED_FIXED_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kProtectedWeakFixedArrayMap) {
+    return PROTECTED_WEAK_FIXED_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kInterpreterDataMap) {
+    return INTERPRETER_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSharedFunctionInfoWrapperMap) {
+    return SHARED_FUNCTION_INFO_WRAPPER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTrustedForeignMap) {
+    return TRUSTED_FOREIGN_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSeqTwoByteStringMap) {
+    return SEQ_TWO_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kConsTwoByteStringMap) {
+    return CONS_TWO_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kConsOneByteStringMap) {
+    return CONS_ONE_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kThinTwoByteStringMap) {
+    return THIN_TWO_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kThinOneByteStringMap) {
+    return THIN_ONE_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSlicedTwoByteStringMap) {
+    return SLICED_TWO_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSlicedOneByteStringMap) {
+    return SLICED_ONE_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kExternalTwoByteStringMap) {
+    return EXTERNAL_TWO_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kExternalOneByteStringMap) {
+    return EXTERNAL_ONE_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kInternalizedTwoByteStringMap) {
+    return INTERNALIZED_TWO_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kExternalInternalizedTwoByteStringMap) {
+    return EXTERNAL_INTERNALIZED_TWO_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kExternalInternalizedOneByteStringMap) {
+    return EXTERNAL_INTERNALIZED_ONE_BYTE_STRING_TYPE;
+  }
+  if (map ==
+      StaticReadOnlyRoot::kUncachedExternalInternalizedTwoByteStringMap) {
+    return UNCACHED_EXTERNAL_INTERNALIZED_TWO_BYTE_STRING_TYPE;
+  }
+  if (map ==
+      StaticReadOnlyRoot::kUncachedExternalInternalizedOneByteStringMap) {
+    return UNCACHED_EXTERNAL_INTERNALIZED_ONE_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kUncachedExternalTwoByteStringMap) {
+    return UNCACHED_EXTERNAL_TWO_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kUncachedExternalOneByteStringMap) {
+    return UNCACHED_EXTERNAL_ONE_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSharedSeqOneByteStringMap) {
+    return SHARED_SEQ_ONE_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSharedSeqTwoByteStringMap) {
+    return SHARED_SEQ_TWO_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSharedExternalOneByteStringMap) {
+    return SHARED_EXTERNAL_ONE_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSharedExternalTwoByteStringMap) {
+    return SHARED_EXTERNAL_TWO_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSharedUncachedExternalOneByteStringMap) {
+    return SHARED_UNCACHED_EXTERNAL_ONE_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSharedUncachedExternalTwoByteStringMap) {
+    return SHARED_UNCACHED_EXTERNAL_TWO_BYTE_STRING_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kUndefinedMap) {
+    return ODDBALL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kNullMap) {
+    return ODDBALL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kBooleanMap) {
+    return ODDBALL_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kHoleMap) {
+    return HOLE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kJSSharedArrayMap) {
+    return JS_SHARED_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kJSAtomicsMutexMap) {
+    return JS_ATOMICS_MUTEX_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kJSAtomicsConditionMap) {
+    return JS_ATOMICS_CONDITION_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kPromiseFulfillReactionJobTaskMap) {
+    return PROMISE_FULFILL_REACTION_JOB_TASK_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kPromiseRejectReactionJobTaskMap) {
+    return PROMISE_REJECT_REACTION_JOB_TASK_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kCallableTaskMap) {
+    return CALLABLE_TASK_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kCallbackTaskMap) {
+    return CALLBACK_TASK_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kPromiseResolveThenableJobTaskMap) {
+    return PROMISE_RESOLVE_THENABLE_JOB_TASK_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAccessCheckInfoMap) {
+    return ACCESS_CHECK_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAccessorPairMap) {
+    return ACCESSOR_PAIR_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAliasedArgumentsEntryMap) {
+    return ALIASED_ARGUMENTS_ENTRY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAllocationMementoMap) {
+    return ALLOCATION_MEMENTO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kArrayBoilerplateDescriptionMap) {
+    return ARRAY_BOILERPLATE_DESCRIPTION_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAsmWasmDataMap) {
+    return ASM_WASM_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAsyncGeneratorRequestMap) {
+    return ASYNC_GENERATOR_REQUEST_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kBreakPointMap) {
+    return BREAK_POINT_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kBreakPointInfoMap) {
+    return BREAK_POINT_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kBytecodeWrapperMap) {
+    return BYTECODE_WRAPPER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kCallSiteInfoMap) {
+    return CALL_SITE_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kClassBoilerplateMap) {
+    return CLASS_BOILERPLATE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kClassPositionsMap) {
+    return CLASS_POSITIONS_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kCodeWrapperMap) {
+    return CODE_WRAPPER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kDebugInfoMap) {
+    return DEBUG_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kEnumCacheMap) {
+    return ENUM_CACHE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kErrorStackDataMap) {
+    return ERROR_STACK_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kFunctionTemplateRareDataMap) {
+    return FUNCTION_TEMPLATE_RARE_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kModuleRequestMap) {
+    return MODULE_REQUEST_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kPromiseCapabilityMap) {
+    return PROMISE_CAPABILITY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kPromiseReactionMap) {
+    return PROMISE_REACTION_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kPropertyDescriptorObjectMap) {
+    return PROPERTY_DESCRIPTOR_OBJECT_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kPrototypeInfoMap) {
+    return PROTOTYPE_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kRegExpBoilerplateDescriptionMap) {
+    return REG_EXP_BOILERPLATE_DESCRIPTION_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kRegExpDataWrapperMap) {
+    return REG_EXP_DATA_WRAPPER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kScriptMap) {
+    return SCRIPT_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kScriptOrModuleMap) {
+    return SCRIPT_OR_MODULE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSourceTextModuleInfoEntryMap) {
+    return SOURCE_TEXT_MODULE_INFO_ENTRY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kStackFrameInfoMap) {
+    return STACK_FRAME_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kStackTraceInfoMap) {
+    return STACK_TRACE_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTemplateObjectDescriptionMap) {
+    return TEMPLATE_OBJECT_DESCRIPTION_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTuple2Map) {
+    return TUPLE2_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmExceptionTagMap) {
+    return WASM_EXCEPTION_TAG_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kFunctionTemplateInfoMap) {
+    return FUNCTION_TEMPLATE_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSloppyArgumentsElementsMap) {
+    return SLOPPY_ARGUMENTS_ELEMENTS_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kDescriptorArrayMap) {
+    return DESCRIPTOR_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kStrongDescriptorArrayMap) {
+    return STRONG_DESCRIPTOR_ARRAY_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kUncompiledDataWithoutPreparseDataMap) {
+    return UNCOMPILED_DATA_WITHOUT_PREPARSE_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kUncompiledDataWithPreparseDataMap) {
+    return UNCOMPILED_DATA_WITH_PREPARSE_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kUncompiledDataWithoutPreparseDataWithJobMap) {
+    return UNCOMPILED_DATA_WITHOUT_PREPARSE_DATA_WITH_JOB_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kUncompiledDataWithPreparseDataAndJobMap) {
+    return UNCOMPILED_DATA_WITH_PREPARSE_DATA_AND_JOB_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kOnHeapBasicBlockProfilerDataMap) {
+    return ON_HEAP_BASIC_BLOCK_PROFILER_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kObjectTemplateInfoMap) {
+    return OBJECT_TEMPLATE_INFO_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurbofanBitsetTypeMap) {
+    return TURBOFAN_BITSET_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurbofanUnionTypeMap) {
+    return TURBOFAN_UNION_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurbofanRangeTypeMap) {
+    return TURBOFAN_RANGE_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurbofanHeapConstantTypeMap) {
+    return TURBOFAN_HEAP_CONSTANT_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurbofanOtherNumberConstantTypeMap) {
+    return TURBOFAN_OTHER_NUMBER_CONSTANT_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurboshaftWord32TypeMap) {
+    return TURBOSHAFT_WORD32_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurboshaftWord32RangeTypeMap) {
+    return TURBOSHAFT_WORD32_RANGE_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurboshaftWord32SetTypeMap) {
+    return TURBOSHAFT_WORD32_SET_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurboshaftWord64TypeMap) {
+    return TURBOSHAFT_WORD64_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurboshaftWord64RangeTypeMap) {
+    return TURBOSHAFT_WORD64_RANGE_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurboshaftWord64SetTypeMap) {
+    return TURBOSHAFT_WORD64_SET_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurboshaftFloat64TypeMap) {
+    return TURBOSHAFT_FLOAT64_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurboshaftFloat64RangeTypeMap) {
+    return TURBOSHAFT_FLOAT64_RANGE_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kTurboshaftFloat64SetTypeMap) {
+    return TURBOSHAFT_FLOAT64_SET_TYPE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kInternalClassMap) {
+    return INTERNAL_CLASS_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSmiPairMap) {
+    return SMI_PAIR_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSmiBoxMap) {
+    return SMI_BOX_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kExportedSubClassBaseMap) {
+    return EXPORTED_SUB_CLASS_BASE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kExportedSubClassMap) {
+    return EXPORTED_SUB_CLASS_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAbstractInternalClassSubclass1Map) {
+    return ABSTRACT_INTERNAL_CLASS_SUBCLASS1_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAbstractInternalClassSubclass2Map) {
+    return ABSTRACT_INTERNAL_CLASS_SUBCLASS2_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kInternalClassWithStructElementsMap) {
+    return INTERNAL_CLASS_WITH_STRUCT_ELEMENTS_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kExportedSubClass2Map) {
+    return EXPORTED_SUB_CLASS2_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kSortStateMap) {
+    return SORT_STATE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmFastApiCallDataMap) {
+    return WASM_FAST_API_CALL_DATA_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kWasmStringViewIterMap) {
+    return WASM_STRING_VIEW_ITER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAllocationSiteWithWeakNextMap) {
+    return ALLOCATION_SITE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kAllocationSiteWithoutWeakNextMap) {
+    return ALLOCATION_SITE_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kLoadHandler1Map) {
+    return LOAD_HANDLER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kLoadHandler2Map) {
+    return LOAD_HANDLER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kLoadHandler3Map) {
+    return LOAD_HANDLER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kStoreHandler0Map) {
+    return STORE_HANDLER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kStoreHandler1Map) {
+    return STORE_HANDLER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kStoreHandler2Map) {
+    return STORE_HANDLER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kStoreHandler3Map) {
+    return STORE_HANDLER_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kExternalMap) {
+    return JS_EXTERNAL_OBJECT_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kJSMessageObjectMap) {
+    return JS_MESSAGE_OBJECT_TYPE;
+  }
+  if (map == StaticReadOnlyRoot::kCppHeapExternalMap) {
+    return CPP_HEAP_EXTERNAL_OBJECT_TYPE;
+  }
+  UNREACHABLE();
+}
+
 }  // namespace internal
 }  // namespace v8
 #endif  // V8_STATIC_ROOTS_BOOL
