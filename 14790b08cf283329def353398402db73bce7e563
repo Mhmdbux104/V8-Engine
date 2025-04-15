@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115fccad_90f0e19f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-04-15T15:26:55Z",
+      "side": 1,
+      "message": "I renamed this to (i) make it clearer that this is only for the initial compilation, not tier-up or the like; and (ii) emphasize the analogy to `InitializeCompilationUnits`.",
+      "revId": "14790b08cf283329def353398402db73bce7e563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
