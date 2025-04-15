@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41601dbd_063470f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-15T08:51:00Z",
+      "side": 1,
+      "message": "Ah, very nice! I remember that we discussed such a solution a long time ago already. Great that we finally did it!",
+      "revId": "9b8ca54d5a6b6c615eb7ad6d9e2bdca7f8cb1a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
