@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "8b07ee359fe42c64e59a9be966e14c477de9145c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee98e2b_64cd4288",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-15T15:26:31Z",
+      "side": 1,
+      "message": "So I ran into an issue and realized that arrays aren\u0027t allocated in shared space with this CL, still all tests pass, so I\u0027ll try to fix that and make the tests fail if the objects aren\u0027t in shared space.",
+      "revId": "8b07ee359fe42c64e59a9be966e14c477de9145c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
