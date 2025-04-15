@@ -571,6 +571,24 @@
   'wasm/reference-tables': [SKIP],
   'wasm/test-wasm-module-builder': [SKIP],
 
+
+  # --experimental-wasm-rab-integration
+  'wasm/grow-huge-memory-resizable-buffer*': [SKIP],
+  'wasm/grow-memory-detaching-resizable-buffer': [SKIP],
+  'wasm/grow-memory-in-branch-resizable-buffer': [SKIP],
+  'wasm/grow-memory-in-call-resizable-buffer': [SKIP],
+  'wasm/grow-memory-in-loop-resizable-buffer': [SKIP],
+  'wasm/grow-memory-resizable-buffer': [SKIP],
+  'wasm/grow-shared-memory-resizable-buffer': [SKIP],
+  'wasm/memory-resizable-buffer*': [SKIP],
+  'wasm/memory-toresizable-tofixedlength': [SKIP],
+  'wasm/shared-memory-resizable-buffer-array*': [SKIP],
+  'wasm/shared-memory-resizable-buffer-errors': [SKIP],
+
+  # --experimental-wasm-custom-descriptors
+  'wasm/custom-descriptors*': [SKIP],
+  'wasm/exact-types': [SKIP],
+
   # --experimental-wasm-type-reflection
   'regress/wasm/regress-crbug-1002388': [SKIP],
   'regress/wasm/regress-crbug-1006631': [SKIP],
@@ -606,6 +624,7 @@
   'wasm/gc-casts-exnref': [SKIP],
   'wasm/gc-casts-invalid': [SKIP],
   'wasm/js-wrapper-typechecks': [SKIP],
+  'wasm/mixed-eh-invalid': [SKIP],
   'wasm/wasm-inlining-catch-unreachable': [SKIP],
 
   #--experimental-wasm-ref-cast-nop
@@ -729,29 +748,14 @@
   'regress/wasm/regress-365376497': [SKIP],
   'regress/wasm/regress-381917890': [SKIP],
   'regress/wasm/regress-392928805': [SKIP],
+  'regress/wasm/regress-406043349': [SKIP],
+  'regress/wasm/regress-407298298': [SKIP],
 
   # --experimental-wasm-fp16
   'wasm/simd-fp16': [SKIP],
 
   # --experimental-wasm-simd-opt
   'wasm/redundant-shuffle-lanes': [SKIP],
-
-  # --experimental-wasm-rab-integration
-  'wasm/grow-huge-memory-resizable-buffer*': [SKIP],
-  'wasm/grow-memory-detaching-resizable-buffer': [SKIP],
-  'wasm/grow-memory-in-branch-resizable-buffer': [SKIP],
-  'wasm/grow-memory-in-call-resizable-buffer': [SKIP],
-  'wasm/grow-memory-in-loop-resizable-buffer': [SKIP],
-  'wasm/grow-memory-resizable-buffer': [SKIP],
-  'wasm/grow-shared-memory-resizable-buffer': [SKIP],
-  'wasm/memory-resizable-buffer*': [SKIP],
-  'wasm/memory-toresizable-tofixedlength': [SKIP],
-  'wasm/shared-memory-resizable-buffer-array*': [SKIP],
-  'wasm/shared-memory-resizable-buffer-errors': [SKIP],
-
-  # --experimental-wasm-custom-descriptors
-  'wasm/custom-descriptors*': [SKIP],
-  'wasm/exact-types': [SKIP],
 
   # --wasm-deopt
   'regress/wasm/regress-363826217': [SKIP],
@@ -771,6 +775,7 @@
 
   # Other tests that require compilation.
   'compiler/fast-api-calls-wasm': [SKIP],
+  'regress/wasm/regress-403308742': [SKIP],
   'wasm/async-compile': [SKIP],
   'wasm/log-code-after-post-message': [SKIP],
   'wasm/multiple-code-spaces': [SKIP],
