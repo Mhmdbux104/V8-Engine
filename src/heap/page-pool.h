@@ -7,6 +7,7 @@
 
 #include "absl/container/flat_hash_map.h"
 #include "src/base/platform/mutex.h"
+#include "src/utils/allocation.h"
 
 namespace v8 {
 namespace internal {
@@ -34,6 +35,9 @@ class PagePool final {
   //   (2) Shared pool.
   //   (3) Steal from another isolate.
   MutablePageMetadata* Remove(Isolate* isolate);
+
+  void AddZoneReservation(Isolate* isolate, VirtualMemory zone_reservation);
+  std::optional<VirtualMemory> RemoveZoneReservation(Isolate* isolate);
 
   // Used to release the local page pool for this isolate on isolate teardown.
   // If a task can be scheduled on another isolate, freeing of pooled pages will
@@ -68,13 +72,18 @@ class PagePool final {
   size_t ReleaseUpTo(InternalTime release_time);
 
   absl::flat_hash_map<Isolate*, std::vector<PageMemory>> local_pools_;
+  absl::flat_hash_map<Isolate*, std::vector<VirtualMemory>> local_zone_pools_;
+
   // Shared pages are tracked with a logical time. This allows `ReleaseUpTo()`
   // to free all those pages where enough time has passed.
   std::vector<std::pair<InternalTime, std::vector<PageMemory>>> shared_pool_;
+  std::vector<std::pair<InternalTime, std::vector<VirtualMemory>>>
+      shared_zone_pool_;
 
   std::atomic<InternalTime> next_time_{1};
 
   mutable base::Mutex mutex_;
+  mutable base::Mutex zone_mutex_;
 };
 
 }  // namespace internal
