@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ef1c9e_59a815ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-15T13:14:12Z",
+      "side": 1,
+      "message": "I think this change makes a lot of sense, thanks for working on this.\n\nLengthy answer on initializing the vector of atomics below, and a comment about the used memory ordering.",
+      "revId": "7b4eacb965bd64de95218d0b490f54cae3b6df39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba3125e_58de4ac3",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3609,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-15T13:14:12Z",
+      "side": 1,
+      "message": "Since we do not use this field for any synchronization, I wonder if we should generally use relaxed atomic accesses. Or at least acquire-release. Did you think about this?",
+      "revId": "7b4eacb965bd64de95218d0b490f54cae3b6df39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120048ed_f5e1dfc9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3861,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-15T13:14:12Z",
+      "side": 1,
+      "message": "nit: it would be nicer to also replace this by `if (v8_flags.wasm_jitless) return;`.",
+      "revId": "7b4eacb965bd64de95218d0b490f54cae3b6df39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c538a612_c42dd759",
@@ -14,6 +65,24 @@
       "writtenOn": "2025-04-15T09:42:59Z",
       "side": 1,
       "message": "Any smarter idea how to initialize a `std::vector\u003cstd::atomic\u003cT\u003e\u003e`? `assign` requires T to be move constructable or copyable, which it is not; `reserve` + `emplace_back` also doesn\u0027t work.",
+      "revId": "7b4eacb965bd64de95218d0b490f54cae3b6df39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbaabd84_5d8d4bea",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3896,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-15T13:14:12Z",
+      "side": 1,
+      "message": "It\u0027s tricky. `std::atomic` not being copyable or movable hints at a suboptimal choice of data structures here. We don\u0027t really need the flexibility of `std::vector`, we just need an array of atomics, potentially bounds-checked.\nI checked what `base::OwnedVector` provides, but it also does not help. Even with plain C++ arrays I think there is no way to allocate and call the constructor of each element with a specified argument. So no, no clever idea.\n\nI think the best we can do is introducing a `base::OwnedVector::New` static method which takes the size and a templatized `init` value, and does `NewForOverwrite` followed by `std::fill_n(vec.begin(), size, init)`. But it\u0027s still not as efficient as initializing the `std::atomic`s during construction (which has no atomicity guarantees and can thus be more efficient).\n\nSlightly more efficient (because of using relaxed semantics), but more code, would be replacing the loop below by `for (auto\u0026 slot: compilation_progress_) { slot.store(kProgressAfterTurbofanDeserialization, std::memory_order_relaxed); }`.",
+      "parentUuid": "c538a612_c42dd759",
       "revId": "7b4eacb965bd64de95218d0b490f54cae3b6df39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
