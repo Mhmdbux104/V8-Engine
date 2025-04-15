@@ -131,6 +131,27 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
 #undef ENTRY
     out << "};\n";
   }
+
+  out << "\nstatic constexpr InstanceType "
+         "StaticReadOnlyStringMapInstanceType(Tagged_t "
+         "map) {\n";
+  {
+    out << "  switch (map) {\n";
+#define ENTRY(_1, _2, CamelName)                                              \
+  if (Is<Map>(isolate->root(RootIndex::k##CamelName)) &&                      \
+      IsStringMap(Cast<Map>(isolate->root(RootIndex::k##CamelName)))) {       \
+    out << "    case  ";                                                      \
+    if (std::string(#CamelName).length() > 80 - 33) out << "\n     ";         \
+    out << " StaticReadOnlyRoot::k" << #CamelName << ":\n";                   \
+    out << "      return "                                                    \
+        << Cast<Map>(isolate->root(RootIndex::k##CamelName))->instance_type() \
+        << ";\n";                                                             \
+  }
+    READ_ONLY_ROOT_LIST(ENTRY)
+#undef ENTRY
+    out << "  };\n  UNREACHABLE();\n}\n";
+  }
+
   out << "\n"
       << "}  // namespace internal\n"
       << "}  // namespace v8\n"

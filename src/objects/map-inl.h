@@ -27,6 +27,7 @@
 #include "src/objects/templates-inl.h"
 #include "src/objects/transitions-inl.h"
 #include "src/objects/transitions.h"
+#include "src/roots/static-roots.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-objects-inl.h"
@@ -368,6 +369,16 @@ DirectHandle<Map> Map::AddMissingTransitionsForTesting(
     Isolate* isolate, DirectHandle<Map> split_map,
     DirectHandle<DescriptorArray> descriptors) {
   return AddMissingTransitions(isolate, split_map, descriptors);
+}
+
+InstanceType Map::string_instance_type() const {
+  DCHECK(InstanceTypeChecker::IsString(*this));
+#ifdef V8_STATIC_ROOTS
+  Tagged_t tagged = V8HeapCompressionScheme::CompressObject(ptr());
+  return StaticReadOnlyStringMapInstanceType(tagged);
+#else
+  return instance_type();
+#endif
 }
 
 InstanceType Map::instance_type() const {

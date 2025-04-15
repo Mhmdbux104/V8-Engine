@@ -123,8 +123,9 @@ void MigrateExternalString(Isolate* isolate, Tagged<String> string,
 void ExternalString::InitExternalPointerFieldsDuringExternalization(
     Tagged<Map> new_map, Isolate* isolate) {
   resource_.Init(address(), isolate, kNullAddress);
-  bool is_uncached = (new_map->instance_type() & kUncachedExternalStringMask) ==
-                     kUncachedExternalStringTag;
+  bool is_uncached =
+      (new_map->string_instance_type() & kUncachedExternalStringMask) ==
+      kUncachedExternalStringTag;
   if (!is_uncached) {
     resource_data_.Init(address(), isolate, kNullAddress);
   }
@@ -2114,7 +2115,7 @@ Tagged<String> ConsStringIterator::Search(int* offset_out) {
     if (consumed < offset + length) {
       // Target offset is in the left branch.
       // Keep going if we're still in a ConString.
-      type = string->map()->instance_type();
+      type = string->map()->string_instance_type();
       if ((type & kStringRepresentationMask) == kConsStringTag) {
         cons_string = Cast<ConsString>(string);
         PushLeft(cons_string);
@@ -2128,7 +2129,7 @@ Tagged<String> ConsStringIterator::Search(int* offset_out) {
       offset += length;
       // Keep going if we're still in a ConString.
       string = cons_string->second();
-      type = string->map()->instance_type();
+      type = string->map()->string_instance_type();
       if ((type & kStringRepresentationMask) == kConsStringTag) {
         cons_string = Cast<ConsString>(string);
         PushRight(cons_string);
@@ -2172,7 +2173,7 @@ Tagged<String> ConsStringIterator::NextLeaf(bool* blew_stack) {
     // Go right.
     Tagged<ConsString> cons_string = frames_[OffsetForDepth(depth_ - 1)];
     Tagged<String> string = cons_string->second();
-    int32_t type = string->map()->instance_type();
+    int32_t type = string->map()->string_instance_type();
     if ((type & kStringRepresentationMask) != kConsStringTag) {
       // Pop stack so next iteration is in correct place.
       Pop();
@@ -2188,7 +2189,7 @@ Tagged<String> ConsStringIterator::NextLeaf(bool* blew_stack) {
     while (true) {
       // Continue left.
       string = cons_string->first();
-      type = string->map()->instance_type();
+      type = string->map()->string_instance_type();
       if ((type & kStringRepresentationMask) != kConsStringTag) {
         AdjustMaximumDepth();
         uint32_t length = string->length();
