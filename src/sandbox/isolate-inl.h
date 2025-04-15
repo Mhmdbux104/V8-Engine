@@ -87,12 +87,10 @@ V8_INLINE IsolateForSandbox GetIsolateForSandbox(Tagged<HeapObject> object) {
     allow_isolate_sharing = true;
   }
   if (allow_isolate_sharing) {
-    // TODO(396607238): Make this a `SBXCHECK`.
-    DCHECK(IsolateForSandbox{isolate}.SharesPointerTablesWith(
+    SBXCHECK(IsolateForSandbox{isolate}.SharesPointerTablesWith(
         Isolate::TryGetCurrent()));
   } else {
-    // TODO(396607238): Make this a `SBXCHECK`.
-    DCHECK_EQ(isolate, Isolate::TryGetCurrent());
+    SBXCHECK_EQ(isolate, Isolate::TryGetCurrent());
   }
   return isolate;
 }
