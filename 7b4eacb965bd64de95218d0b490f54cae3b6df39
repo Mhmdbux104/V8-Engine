@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c538a612_c42dd759",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3896,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-04-15T09:42:59Z",
+      "side": 1,
+      "message": "Any smarter idea how to initialize a `std::vector\u003cstd::atomic\u003cT\u003e\u003e`? `assign` requires T to be move constructable or copyable, which it is not; `reserve` + `emplace_back` also doesn\u0027t work.",
+      "revId": "7b4eacb965bd64de95218d0b490f54cae3b6df39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
