@@ -62,7 +62,14 @@ uint32_t LocalFactory::NumberToStringCacheHash(double) { return 0; }
 void LocalFactory::NumberToStringCacheSet(DirectHandle<Number>, uint32_t,
                                           DirectHandle<String>) {}
 
+void LocalFactory::NumberToStringCacheSet(double, uint32_t,
+                                          DirectHandle<String>) {}
+
 Handle<Object> LocalFactory::NumberToStringCacheGet(Tagged<Number>, uint32_t) {
+  return undefined_value();
+}
+
+Handle<Object> LocalFactory::NumberToStringCacheGet(double, uint32_t) {
   return undefined_value();
 }
 

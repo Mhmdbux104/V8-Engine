@@ -75,6 +75,15 @@ RUNTIME_FUNCTION(Runtime_NumberToStringSlow) {
                                              NumberCacheMode::kSetOnly);
 }
 
+RUNTIME_FUNCTION(Runtime_Float64ToStringSlow) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  // PrintF("=== Runtime_Float64ToStringSlow: %f\n",
+  //        isolate->isolate_data()->double_argument());
+  return *isolate->factory()->DoubleToString(
+      isolate->isolate_data()->double_argument(), NumberCacheMode::kSetOnly);
+}
+
 RUNTIME_FUNCTION(Runtime_MaxSmi) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());

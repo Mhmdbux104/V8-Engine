@@ -191,8 +191,44 @@ void Factory::NumberToStringCacheSet(DirectHandle<Number> number, uint32_t hash,
   number_string_cache()->Set(entry, *number, *js_string);
 }
 
+void Factory::NumberToStringCacheSet(double number, uint32_t hash,
+                                     DirectHandle<String> js_string) {
+  ReadOnlyRoots roots(isolate());
+
+  bool is_entry_occupied = false;
+  InternalIndex entry =
+      number_string_cache()->GetEntryIndex(roots, hash, &is_entry_occupied);
+  DCHECK(entry.is_found());
+
+  if (is_entry_occupied && !isolate()->MemorySaverModeEnabled()) {
+    uint32_t full_size = isolate()->heap()->MaxNumberToStringCacheSize();
+    if (number_string_cache()->capacity() != full_size) {
+      DirectHandle<NumberStringCache> new_cache =
+          NumberStringCache::New(isolate(), full_size, AllocationType::kOld);
+      isolate()->heap()->set_number_string_cache(*new_cache);
+
+      DisallowGarbageCollection no_gc;
+      // Cant's use entry value here because new cache has a different size.
+      new_cache->Set(number, *js_string, hash);
+      return;
+    }
+  }
+  DisallowGarbageCollection no_gc;
+  number_string_cache()->Set(entry, number, *js_string);
+}
+
 Handle<Object> Factory::NumberToStringCacheGet(Tagged<Number> number,
                                                uint32_t hash) {
+  DisallowGarbageCollection no_gc;
+  ReadOnlyRoots roots(isolate());
+  InternalIndex entry = number_string_cache()->FindEntry(roots, number, hash);
+  if (entry.is_found()) {
+    return handle(number_string_cache()->GetValue(entry), isolate());
+  }
+  return undefined_value();
+}
+
+Handle<Object> Factory::NumberToStringCacheGet(double number, uint32_t hash) {
   DisallowGarbageCollection no_gc;
   ReadOnlyRoots roots(isolate());
   InternalIndex entry = number_string_cache()->FindEntry(roots, number, hash);

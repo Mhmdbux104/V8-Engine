@@ -9239,6 +9239,111 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
   return result.value();
 }
 
+TNode<String> CodeStubAssembler::NumberToString(TNode<Float64T> input,
+                                                Label* bailout) {
+  TVARIABLE(String, result);
+  TVARIABLE(Smi, smi_input);
+  Label if_smi(this), not_smi(this), done(this, &result);
+
+  // Load the number string cache.
+  TNode<NumberStringCache> number_string_cache = NumberStringCacheConstant();
+
+  // Make the hash mask from the length of the number string cache.
+  TNode<Uint32T> number_string_cache_capacity =
+      LoadNumberStringCacheCapacity(number_string_cache);
+  TNode<Word32T> mask =
+      Int32Sub(number_string_cache_capacity, Int32Constant(1));
+
+  {
+    Comment("NumberToString - Float64T");
+    smi_input = TryFloat64ToSmi(input, &not_smi);
+    Goto(&if_smi);
+  }
+  BIND(&if_smi);
+  {
+    Comment("NumberToString - Smi");
+    // Load the smi key, make sure it matches the smi we're looking for.
+    TNode<Int32T> int32_input = SmiToInt32(smi_input.value());
+    TNode<Word32T> hash = int32_input;
+    TNode<Word32T> entry = Word32And(hash, mask);
+    TNode<IntPtrT> entry_offset =
+        NumberStringCacheEntryToOffset(number_string_cache, entry);
+
+    Label if_smi_cache_missed(this);
+    TNode<String> maybe_value =
+        LoadNumberStringCacheEntryValue(number_string_cache, entry_offset);
+
+    // Check that the entry is not empty.
+    GotoIf(IsEmptyString(maybe_value), &if_smi_cache_missed);
+
+    // The exponent part of the key contains the NaN upper 32-bit pattern.
+    TNode<Int32T> int32_exp = Int32Constant(kHoleNanUpper32);
+    GotoIfNotNumberStringCacheEntryKeyEqual(number_string_cache, entry_offset,
+                                            int32_input, int32_exp,
+                                            &if_smi_cache_missed);
+
+    // Smi match, return value from cache entry.
+    result = maybe_value;
+    Goto(&done);
+
+    BIND(&if_smi_cache_missed);
+    {
+      Label store_to_cache(this);
+
+      // Bailout when the cache is not full-size.
+      const int kFullCacheSize =
+          isolate()->heap()->MaxNumberToStringCacheSize();
+      Branch(Uint32LessThan(number_string_cache_capacity,
+                            Uint32Constant(kFullCacheSize)),
+             bailout, &store_to_cache);
+
+      BIND(&store_to_cache);
+      {
+        // Generate string and update string hash field.
+        result = IntToDecimalString(int32_input);
+
+        // Store string into cache.
+        StoreNumberStringCacheEntry(number_string_cache, entry_offset,
+                                    int32_input, int32_exp, result.value());
+        Goto(&done);
+      }
+    }
+  }
+
+  BIND(&not_smi);
+  {
+    // Make a hash from the two 32-bit values of the double.
+    TNode<Int32T> hn_exp = Signed(Float64ExtractHighWord32(input));
+    TNode<Int32T> hn_mantissa = Signed(Float64ExtractLowWord32(input));
+
+    TNode<Word32T> hash = Word32Xor(hn_mantissa, hn_exp);
+    TNode<Word32T> entry = Word32And(hash, mask);
+    TNode<IntPtrT> entry_offset =
+        NumberStringCacheEntryToOffset(number_string_cache, entry);
+
+    Label if_heap_number_cache_missed(this);
+    TNode<String> maybe_value =
+        LoadNumberStringCacheEntryValue(number_string_cache, entry_offset);
+
+    // Check that the entry is not empty.
+    GotoIf(IsEmptyString(maybe_value), &if_heap_number_cache_missed);
+
+    // Cache entry's key must match the heap number value we're looking for.
+    GotoIfNotNumberStringCacheEntryKeyEqual(number_string_cache, entry_offset,
+                                            hn_mantissa, hn_exp,
+                                            &if_heap_number_cache_missed);
+
+    // Heap number match, return value from cache entry.
+    result = maybe_value;
+    Goto(&done);
+
+    BIND(&if_heap_number_cache_missed);
+    Goto(bailout);
+  }
+  BIND(&done);
+  return result.value();
+}
+
 TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
   TVARIABLE(String, result);
   Label runtime(this, Label::kDeferred), done(this, &result);
@@ -9253,6 +9358,33 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
     // No cache entry, go to the runtime.
     result = CAST(
         CallRuntime(Runtime::kNumberToStringSlow, NoContextConstant(), input));
+    Goto(&done);
+  }
+  BIND(&done);
+  return result.value();
+}
+
+TNode<String> CodeStubAssembler::NumberToString(TNode<Float64T> input) {
+  TVARIABLE(String, result);
+  Label runtime(this, Label::kDeferred), done(this, &result);
+
+  GotoIfForceSlowPath(&runtime);
+
+  result = NumberToString(input, &runtime);
+  Goto(&done);
+
+  BIND(&runtime);
+  {
+    // No cache entry, go to the runtime.
+    TNode<ExternalReference> isolate_root =
+        ExternalConstant(ExternalReference::isolate_root(isolate()));
+    // Print("=== NumberToString: ", input);
+    StoreNoWriteBarrier(MachineRepresentationOf<Float64T>::value, isolate_root,
+                        IntPtrConstant(IsolateData::double_argument_offset()),
+                        input);
+
+    result =
+        CAST(CallRuntime(Runtime::kFloat64ToStringSlow, NoContextConstant()));
     Goto(&done);
   }
   BIND(&done);

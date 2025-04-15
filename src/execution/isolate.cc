@@ -4324,6 +4324,9 @@ void Isolate::CheckIsolateLayout() {
                     Isolate, isolate_data_.api_callback_thunk_argument_)) ==
                 Internals::kIsolateApiCallbackThunkArgumentOffset);
   static_assert(
+      static_cast<int>(OFFSET_OF(Isolate, isolate_data_.double_argument_)) ==
+      Internals::kIsolateDoubleArgumentOffset);
+  static_assert(
       static_cast<int>(OFFSET_OF(
           Isolate, isolate_data_.continuation_preserved_embedder_data_)) ==
       Internals::kContinuationPreservedEmbedderDataOffset);

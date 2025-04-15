@@ -357,9 +357,10 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   V8_WARN_UNUSED_RESULT Handle<String> NumberToString(
       DirectHandle<Object> number,
       NumberCacheMode mode = NumberCacheMode::kBoth);
+  V8_WARN_UNUSED_RESULT Handle<String> DoubleToString(
+      double value, NumberCacheMode mode = NumberCacheMode::kBoth);
   V8_WARN_UNUSED_RESULT Handle<String> HeapNumberToString(
-      DirectHandle<HeapNumber> number, double value,
-      NumberCacheMode mode = NumberCacheMode::kBoth);
+      double value, NumberCacheMode mode = NumberCacheMode::kBoth);
   V8_WARN_UNUSED_RESULT Handle<String> SmiToString(
       Tagged<Smi> number, NumberCacheMode mode = NumberCacheMode::kBoth);
 
