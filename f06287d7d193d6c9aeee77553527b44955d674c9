@@ -56,6 +56,30 @@
       },
       "revId": "f06287d7d193d6c9aeee77553527b44955d674c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34e918e_10d02c09",
+        "filename": "test/mjsunit/wasm/shared-everything/post-message.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-15T14:27:45Z",
+      "side": 1,
+      "message": "I added a test where we allocate in the worker.",
+      "parentUuid": "2ef663ac_ce1e70c8",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "f06287d7d193d6c9aeee77553527b44955d674c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
