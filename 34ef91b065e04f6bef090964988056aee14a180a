@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "557a9adc_859dd522",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-15T08:28:22Z",
+      "side": 1,
+      "message": "See commit description:\nSince single generation predates the shared heap, it\nimplies no write barriers, which in turn means no write barriers for the\nshared heap.",
+      "parentUuid": "9752b8aa_a45fdd8c",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "34ef91b065e04f6bef090964988056aee14a180a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "37cc29f9_86444c7e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
