@@ -37,6 +37,7 @@ struct VariableLookupResult {
   IsStaticFlag is_static_flag;
   VariableMode mode;
   InitializationFlag init_flag;
+  UsedBySingleFunctionFlag used_by_single_function_flag;
   MaybeAssignedFlag maybe_assigned_flag;
 };
 
@@ -178,10 +179,13 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   // Return the initialization flag of the given context local.
   InitializationFlag ContextLocalInitFlag(int var) const;
 
+  // Return the UsedBySingleFunction flag of the given context local.
+  UsedBySingleFunctionFlag ContextLocalUsedBySingleFunctionFlag(int var) const;
+
   bool ContextLocalIsParameter(int var) const;
   uint32_t ContextLocalParameterNumber(int var) const;
 
-  // Return the initialization flag of the given context local.
+  // Return the MaybeAssigned flag of the given context local.
   MaybeAssignedFlag ContextLocalMaybeAssignedFlag(int var) const;
 
   // Return true if this local was introduced by the compiler, and should not be
@@ -202,6 +206,7 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   // is never 0).
   int ModuleIndex(Tagged<String> name, VariableMode* mode,
                   InitializationFlag* init_flag,
+                  UsedBySingleFunctionFlag* used_by_single_function_flag,
                   MaybeAssignedFlag* maybe_assigned_flag);
 
   int ModuleVariableCount() const;
@@ -359,10 +364,11 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   // Get metadata of i-th MODULE-allocated variable, where 0 <= i <
   // ModuleVariableCount.  The metadata is returned via out-arguments, which may
   // be nullptr if the corresponding information is not requested
-  void ModuleVariable(int i, Tagged<String>* name, int* index,
-                      VariableMode* mode = nullptr,
-                      InitializationFlag* init_flag = nullptr,
-                      MaybeAssignedFlag* maybe_assigned_flag = nullptr);
+  void ModuleVariable(
+      int i, Tagged<String>* name, int* index, VariableMode* mode = nullptr,
+      InitializationFlag* init_flag = nullptr,
+      UsedBySingleFunctionFlag* used_by_single_function_flag = nullptr,
+      MaybeAssignedFlag* maybe_assigned_flag = nullptr);
 
   static const int kFunctionNameEntries =
       TorqueGeneratedFunctionVariableInfoOffsets::kSize / kTaggedSize;

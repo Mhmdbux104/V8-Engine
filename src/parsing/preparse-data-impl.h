@@ -143,6 +143,25 @@ class BaseConsumedPreparseData : public ConsumedPreparseData {
       return result;
     }
 
+    uint8_t ReadHalf() {
+      DCHECK(has_data_);
+      if (stored_quarters_ == 0) {
+        DCHECK(HasRemainingBytes(kUint8Size));
+        // Check that there indeed are halves following.
+        DCHECK_EQ(data_->get(index_++), kHalfMarker);
+        stored_byte_ = data_->get(index_++);
+        stored_quarters_ = 4;
+      }
+      // Read the first 4 bits from stored_byte_.
+      uint8_t result = (stored_byte_ >> 4) & 15;
+      DCHECK_LE(result, 15);
+      // Crossing byte boundary is not supported. Implement if necessary.
+      CHECK_LE(2, stored_quarters_);
+      stored_quarters_ -= 2;
+      stored_byte_ <<= 4;
+      return result;
+    }
+
    private:
     Data data_ = {};
     int index_ = 0;

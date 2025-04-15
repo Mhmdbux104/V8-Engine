@@ -33,6 +33,8 @@ using ShouldSaveClassVariableIndexField =
 
 using VariableMaybeAssignedField = base::BitField8<bool, 0, 1>;
 using VariableContextAllocatedField = VariableMaybeAssignedField::Next<bool, 1>;
+using VariableUsedBySingleFunctionField =
+    VariableContextAllocatedField::Next<UsedBySingleFunctionFlag, 2>;
 
 using HasDataField = base::BitField<bool, 0, 1>;
 using LengthEqualsParametersField = HasDataField::Next<bool, 1>;
@@ -228,6 +230,27 @@ void PreparseDataBuilder::ByteData::WriteQuarter(uint8_t data) {
   (*byte_data_)[index_ - 1] |= (data << shift_amount);
 }
 
+void PreparseDataBuilder::ByteData::WriteHalf(uint8_t data) {
+  DCHECK(!is_finalized_);
+  DCHECK_LE(data, 15);
+  if (free_quarters_in_last_byte_ == 0) {
+#ifdef DEBUG
+    // Save a marker in debug mode.
+    Add(kHalfMarker);
+#endif
+    Add(0);
+    free_quarters_in_last_byte_ = 2;
+  } else {
+    // Crossing byte boundary is not supported. Implement if necessary.
+    CHECK_LE(2, free_quarters_in_last_byte_);
+    free_quarters_in_last_byte_ -= 2;
+  }
+
+  uint8_t shift_amount = free_quarters_in_last_byte_ * 2;
+  DCHECK_EQ(byte_data_->at(index_ - 1) & (15 << shift_amount), 0);
+  (*byte_data_)[index_ - 1] |= (data << shift_amount);
+}
+
 void PreparseDataBuilder::DataGatheringScope::SetSkippableFunction(
     DeclarationScope* function_scope, int function_length,
     int num_inner_functions) {
@@ -402,12 +425,15 @@ void PreparseDataBuilder::SaveDataForVariable(Variable* var) {
   }
 #endif
 
-  uint8_t variable_data = VariableMaybeAssignedField::encode(
-                              var->maybe_assigned() == kMaybeAssigned) |
-                          VariableContextAllocatedField::encode(
-                              var->has_forced_context_allocation());
+  uint8_t variable_data =
+      VariableMaybeAssignedField::encode(var->maybe_assigned() ==
+                                         kMaybeAssigned) |
+      VariableContextAllocatedField::encode(
+          var->has_forced_context_allocation()) |
+      VariableUsedBySingleFunctionField::encode(var->used_by_single_function());
   byte_data_.Reserve(kUint8Size);
-  byte_data_.WriteQuarter(variable_data);
+  // byte_data_.WriteQuarter(variable_data);
+  byte_data_.WriteHalf(variable_data);
 }
 
 void PreparseDataBuilder::SaveDataForInnerScopes(Scope* scope) {
@@ -730,12 +756,15 @@ void BaseConsumedPreparseData<Data>::RestoreDataForVariable(Variable* var) {
     }
   }
 #endif
-  uint8_t variable_data = scope_data_->ReadQuarter();
+  // uint8_t variable_data = scope_data_->ReadQuarter();
+  uint8_t variable_data = scope_data_->ReadHalf();
   if (VariableMaybeAssignedField::decode(variable_data)) {
     var->SetMaybeAssigned();
   }
   if (VariableContextAllocatedField::decode(variable_data)) {
-    var->set_is_used();
+    var->set_is_used_dont_update_use_scope();
+    var->set_used_by_single_function(
+        VariableUsedBySingleFunctionField::decode(variable_data));
     var->ForceContextAllocation();
   }
 }

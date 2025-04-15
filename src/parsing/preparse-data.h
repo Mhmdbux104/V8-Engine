@@ -78,6 +78,7 @@ struct PreparseByteDataConstants {
   static constexpr size_t kVarint32EndMarker = 0xF1;
   static constexpr size_t kUint8Size = 2;
   static constexpr size_t kQuarterMarker = 0xF2;
+  static constexpr size_t kHalfMarker = 0xF3;
   static constexpr size_t kPlaceholderSize = kUint32Size;
 #else
   static constexpr size_t kUint32Size = 4;
@@ -152,6 +153,7 @@ class V8_EXPORT_PRIVATE PreparseDataBuilder : public ZoneObject,
     void WriteVarint32(uint32_t data);
     void WriteUint8(uint8_t data);
     void WriteQuarter(uint8_t data);
+    void WriteHalf(uint8_t data);
 
 #ifdef DEBUG
     void WriteUint32(uint32_t data);
