@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3393f97_89deb36a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-16T17:11:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2f6ea76c159d6b0805082dbc2841c764ee57be44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4395192f_b3655beb",
@@ -50,6 +67,24 @@
       "side": 1,
       "message": "Yes, in this context `code` is a fixed `uint8_t` type code, the change lgtm.\nUser-defined type indices are handled outside of this function.",
       "parentUuid": "f443a1e5_b0dae72d",
+      "revId": "2f6ea76c159d6b0805082dbc2841c764ee57be44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dbcb27d_30457cc6",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-16T17:11:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0f048f11_e61da8f8",
       "revId": "2f6ea76c159d6b0805082dbc2841c764ee57be44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
