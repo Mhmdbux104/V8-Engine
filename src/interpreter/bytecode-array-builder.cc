@@ -785,7 +785,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadContextSlot(
     }
   } else {
     DCHECK_EQ(kMutableSlot, mutability);
-    if (variable->scope()->has_context_cells()) {
+    // if (variable->scope()->has_context_cells()) {
+    if (variable->scope()->is_script_scope() ||
+        (variable->scope()->ContextLocalCount() < 5 &&
+         variable->scope()->is_function_scope() &&
+         (variable->used_by_single_function() ==
+          UsedBySingleFunctionFlag::kSingle))) {
       if (context.is_current_context() && depth == 0) {
         OutputLdaCurrentContextSlot(slot_index);
       } else {
@@ -806,8 +811,15 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreContextSlot(Register context,
                                                              Variable* variable,
                                                              int depth) {
   int slot_index = variable->index();
-  if (variable->mode() != VariableMode::kConst &&
-      variable->scope()->has_context_cells()) {
+  // if (variable->mode() != VariableMode::kConst &&
+  //     variable->scope()->has_context_cells()) {
+  if (  // variable->mode() != VariableMode::kConst &&
+      variable->maybe_assigned() != kNotAssigned &&
+      (variable->scope()->is_script_scope() ||
+       (variable->scope()->ContextLocalCount() < 5 &&
+        variable->scope()->is_function_scope() &&
+        (variable->used_by_single_function() ==
+         UsedBySingleFunctionFlag::kSingle)))) {
     if (context.is_current_context() && depth == 0) {
       OutputStaCurrentContextSlot(slot_index);
     } else {

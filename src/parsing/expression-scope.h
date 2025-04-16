@@ -85,7 +85,10 @@ class ExpressionScope {
         }
       }
       DCHECK_NOT_NULL(var);
-      result->BindTo(var);
+      Scope* use_scope = IsVarDeclaration() || CanBeParameterDeclaration()
+                             ? nullptr
+                             : parser()->scope();
+      result->BindTo(var, use_scope);
     }
     return result;
   }

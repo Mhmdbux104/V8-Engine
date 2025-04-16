@@ -85,7 +85,8 @@ macro AllocateSyntheticFunctionContext(
 }
 
 macro HasContextCells(c: Context): bool {
-  return IsScriptContextCellsFlag() && Is<ScriptContext>(c);
+  return IsScriptContextCellsFlag() &&
+      (Is<ScriptContext>(c) || Is<FunctionContext>(c));
 }
 
 extern class NativeContext extends Context;
