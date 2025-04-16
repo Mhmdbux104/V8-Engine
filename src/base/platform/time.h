@@ -56,6 +56,10 @@ class TimeConstants {
   static constexpr int64_t kNanosecondsPerMicrosecond = 1000;
   static constexpr int64_t kNanosecondsPerSecond =
       kNanosecondsPerMicrosecond * kMicrosecondsPerSecond;
+
+  // Support defaulted comparison of subclasses.
+  bool operator==(const TimeConstants&) const = default;
+  auto operator<=>(const TimeConstants&) const = default;
 };
 
 // -----------------------------------------------------------------------------
@@ -190,21 +194,8 @@ class V8_BASE_EXPORT TimeDelta final {
   }
 
   // Comparison operators.
-  constexpr bool operator==(const TimeDelta& other) const {
-    return delta_ == other.delta_;
-  }
-  constexpr bool operator<(const TimeDelta& other) const {
-    return delta_ < other.delta_;
-  }
-  constexpr bool operator<=(const TimeDelta& other) const {
-    return delta_ <= other.delta_;
-  }
-  constexpr bool operator>(const TimeDelta& other) const {
-    return delta_ > other.delta_;
-  }
-  constexpr bool operator>=(const TimeDelta& other) const {
-    return delta_ >= other.delta_;
-  }
+  bool operator==(const TimeDelta&) const = default;
+  constexpr auto operator<=>(const TimeDelta&) const = default;
 
   friend void swap(TimeDelta a, TimeDelta b) { std::swap(a.delta_, b.delta_); }
 
@@ -319,22 +310,9 @@ class TimeBase : public TimeConstants {
     return static_cast<TimeClass&>(*this = (*this - delta));
   }
 
-  // Comparison operators
-  bool operator==(const TimeBase<TimeClass>& other) const {
-    return us_ == other.us_;
-  }
-  bool operator<(const TimeBase<TimeClass>& other) const {
-    return us_ < other.us_;
-  }
-  bool operator<=(const TimeBase<TimeClass>& other) const {
-    return us_ <= other.us_;
-  }
-  bool operator>(const TimeBase<TimeClass>& other) const {
-    return us_ > other.us_;
-  }
-  bool operator>=(const TimeBase<TimeClass>& other) const {
-    return us_ >= other.us_;
-  }
+  // Comparison operators.
+  bool operator==(const TimeBase<TimeClass>&) const = default;
+  auto operator<=>(const TimeBase<TimeClass>&) const = default;
 
   // Converts an integer value representing TimeClass to a class. This is used
   // when deserializing a |TimeClass| structure, using a value known to be
