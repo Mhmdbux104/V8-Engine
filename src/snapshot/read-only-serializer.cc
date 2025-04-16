@@ -77,6 +77,32 @@ class ObjectPreProcessor final {
             kFunctionTemplateInfoCallbackTag),
         o->callback(isolate_));  // Pass the non-redirected value.
   }
+#if V8_ENABLE_ISX_BUILTIN
+  V8_INLINE void ResetISXbuiltin(Tagged<Code> code) {
+    // We just store the preceding builtin id, because if we enable Gearbox, the
+    // next builtin of an ISX variant is the placeholder for this builtin. The
+    // reason we didn't store two static Tagged<Code> is that this code obj in
+    // argument is the destination of serialization, it may cross different
+    // pages, so it may crash if the previous Code object in another page.
+    static Builtin preceding_builtin_id = Builtins::kFirst;
+
+    // #if DEBUG
+    // Check for whether the two code object which were adjacent have adjacent
+    // builtin id.
+    // #endif
+    if (Builtins::IsISXBuiltin(preceding_builtin_id)) {
+      Builtin cur_builtin_id = Builtins::GetNextBuiltin(preceding_builtin_id);
+      // printf("ResetISXbuiltin preceding_builtin_id: %s\n",
+      // Builtins::name(preceding_builtin_id)); printf("ResetISXbuiltin
+      // cur_builtin_id: %s\n", Builtins::name(cur_builtin_id));
+      Tagged<Code> src = isolate_->builtins()->code(Builtin::kIllegal);
+      Code::CopyFeildsWithGearbox(code, src, isolate_, false);
+      // We should use the placeholder id instead of kIllegal.
+      code->set_builtin_id(cur_builtin_id);
+    }
+    preceding_builtin_id = code->builtin_id();
+  }
+#endif
   void PreProcessCode(Tagged<Code> o) {
     o->ClearInstructionStartForSerialization(isolate_);
     CHECK(!o->has_source_position_table_or_bytecode_offset_table());
@@ -84,10 +110,17 @@ class ObjectPreProcessor final {
 #ifdef V8_ENABLE_LEAPTIERING
     CHECK_EQ(o->js_dispatch_handle(), kNullJSDispatchHandle);
 #endif
+#if V8_ENABLE_ISX_BUILTIN
+    // we couldn't call it when we're running mksnapshot, because we didn't a
+    // valid instruction_start for builtin code object yet.
+    ResetISXbuiltin(o);
+#endif
   }
 
   Isolate* const isolate_;
   ExternalReferenceEncoder extref_encoder_;
+
+  friend struct ReadOnlySegmentForSerialization;
 };
 
 struct ReadOnlySegmentForSerialization {
@@ -121,10 +154,18 @@ struct ReadOnlySegmentForSerialization {
     DCHECK_GE(segment_start, page->area_start());
     const Address segment_end = segment_start + segment_size;
     ReadOnlyPageObjectIterator it(page, segment_start);
+    // for (Builtin i = Builtins::kFirst; i <= Builtins::kLast; ++i) {
+    //   printf("before PreProcess builtins: %s\n",
+    //   Builtins::name(pre_processor->isolate_->builtins()->code(i)->builtin_id()));
+    //   printf("its code address: %lu\n",
+    //   pre_processor->isolate_->builtins()->code(i)->address());
+    // }
     for (Tagged<HeapObject> o = it.Next(); !o.is_null(); o = it.Next()) {
       if (o.address() >= segment_end) break;
       size_t o_offset = o.ptr() - segment_start;
       Address o_dst = reinterpret_cast<Address>(contents.get()) + o_offset;
+      // printf("o.address(): %lu\n", o.address());
+      // printf("o_dst: %lu\n", o_dst);
       pre_processor->PreProcessIfNeeded(
           Cast<HeapObject>(Tagged<Object>(o_dst)));
     }

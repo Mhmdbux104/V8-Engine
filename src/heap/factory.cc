@@ -119,6 +119,9 @@ DirectHandle<TrustedByteArray> Factory::CodeBuilder::NewTrustedByteArray(
 }
 
 Handle<Code> Factory::CodeBuilder::NewCode(const NewCodeOptions& options) {
+  // Builtin id = options.builtin;
+  // if(Builtins::IsBuiltinId(id)) printf("NewCode for builtin: %s\n",
+  // Builtins::name(id));
   return local_isolate_->factory()->NewCode(options);
 }
 

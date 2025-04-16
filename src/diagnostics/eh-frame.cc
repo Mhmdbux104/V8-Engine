@@ -594,7 +594,7 @@ void EhFrameDisassembler::DumpDwarfDirectives(std::ostream& stream,
 void EhFrameDisassembler::DisassembleToStream(std::ostream& stream) {
   // The encoded CIE size does not include the size field itself.
   const int cie_size =
-      base::ReadUnalignedValue<uint32_t>(reinterpret_cast<Address>(start_)) +
+      base::ReadUnalignedValue<int>(reinterpret_cast<Address>(start_)) +
       kInt32Size;
   const int fde_offset = cie_size;
 

@@ -140,7 +140,7 @@ FullObjectSlot Builtins::builtin_tier0_slot(Builtin builtin) {
 }
 
 void Builtins::set_code(Builtin builtin, Tagged<Code> code) {
-  DCHECK_EQ(builtin, code->builtin_id());
+  // DCHECK_EQ(builtin, code->builtin_id());
   DCHECK(Internals::HasHeapObjectTag(code.ptr()));
   // The given builtin may be uninitialized thus we cannot check its type here.
   isolate_->builtin_table()[Builtins::ToInt(builtin)] = code.ptr();
@@ -384,8 +384,14 @@ void Builtins::InitializeIsolateDataTables(Isolate* isolate) {
   for (Builtin i = Builtins::kFirst; i <= Builtins::kLast; ++i) {
     DCHECK(Builtins::IsBuiltinId(isolate->builtins()->code(i)->builtin_id()));
     DCHECK(!isolate->builtins()->code(i)->has_instruction_stream());
+    // printf("initialize builtin table: %s\n",
+    // Builtins::name(isolate->builtins()->code(i)->builtin_id()));
     isolate_data->builtin_entry_table()[ToInt(i)] =
-        embedded_data.InstructionStartOf(i);
+        embedded_data.InstructionStartOf(
+            isolate->builtins()->code(i)->builtin_id());
+    // printf("init isolate builtins: %s\n",
+    // Builtins::name(isolate->builtins()->code(i)->builtin_id())); printf("its
+    // code address: %lu\n", isolate->builtins()->code(i)->address());
   }
 
   // T0 tables.

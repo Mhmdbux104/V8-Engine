@@ -315,6 +315,12 @@ class Code : public ExposedTrustedObject {
   static inline bool IsWeakObjectInDeoptimizationLiteralArray(
       Tagged<Object> object);
 
+#if V8_ENABLE_ISX_BUILTIN
+  // Only set_id when we deserialize snapshot, when we serialize
+  static void CopyFeildsWithGearbox(Tagged<Code> dst, Tagged<Code> src,
+                                    Isolate* isolate, bool is_serialization);
+#endif  // V8_ENABLE_ISX_BUILTIN
+
   // This function should be called only from GC.
   void ClearEmbeddedObjects(Heap* heap);
 

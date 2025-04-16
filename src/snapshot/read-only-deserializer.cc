@@ -286,6 +286,33 @@ class ObjectPostProcessor final {
                kFunctionTemplateInfoCallbackTag));
     if (USE_SIMULATOR_BOOL) o->init_callback_redirection(isolate_);
   }
+
+#if V8_ENABLE_ISX_BUILTIN
+  V8_INLINE void UpdateISXbuiltin(Tagged<Code> code) {
+    // We have to store preceding and second preceding Code object here, because
+    // we couldn't find them through isolate yet.
+    static Tagged<Code> preceding_code;
+    static Tagged<Code> second_preceding_code;
+    Builtin cur_builtin_id = code->builtin_id();
+    // printf("cur_builtin_id: %s\n", Builtins::name(cur_builtin_id));
+    if (Builtins::HasVariants(cur_builtin_id)) {
+      Tagged<Code> src = code;
+      if (Builtins::IsCPUSupportISX()) {
+        // printf("preceding_code->builtin_id(): %s\n",
+        // Builtins::name(preceding_code->builtin_id()));
+        DCHECK(Builtins::IsISXBuiltin(preceding_code->builtin_id()));
+        src = preceding_code;
+      } else {
+        DCHECK(Builtins::IsGenericBuiltin(second_preceding_code->builtin_id()));
+        src = second_preceding_code;
+      }
+      Code::CopyFeildsWithGearbox(code, src, isolate_, true);
+    }
+    second_preceding_code = preceding_code;
+    preceding_code = code;
+  }
+#endif
+
   void PostProcessCode(Tagged<Code> o) {
     o->init_self_indirect_pointer(isolate_);
     o->wrapper()->set_code(o);
@@ -296,6 +323,10 @@ class ObjectPostProcessor final {
     o->SetInstructionStartForOffHeapBuiltin(
         isolate_,
         EmbeddedData::FromBlob(isolate_).InstructionStartOf(o->builtin_id()));
+
+#if V8_ENABLE_ISX_BUILTIN
+    UpdateISXbuiltin(o);
+#endif
   }
   void PostProcessSharedFunctionInfo(Tagged<SharedFunctionInfo> o) {
     // Reset the id to avoid collisions - it must be unique in this isolate.

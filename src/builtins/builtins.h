@@ -8,6 +8,7 @@
 #include "src/base/flags.h"
 #include "src/base/vector.h"
 #include "src/builtins/builtins-definitions.h"
+#include "src/codegen/cpu-features.h"
 #include "src/common/globals.h"
 #include "src/objects/type-hints.h"
 #include "src/sandbox/code-entrypoint-tag.h"
@@ -124,6 +125,85 @@ class Builtins {
   static constexpr bool kBytecodeHandlersAreSortedLast =
       kLastBytecodeHandlerPlusOne == kBuiltinCount;
   static_assert(kBytecodeHandlersAreSortedLast);
+
+#if V8_ENABLE_ISX_BUILTIN
+  static inline constexpr bool HasGenericSuffix(std::string_view s) {
+    return s.ends_with("_generic");
+  }
+
+  static inline constexpr bool HasISXSuffix(std::string_view s) {
+    return s.ends_with("_ISX");
+  }
+
+  static inline constexpr bool IsISXBuiltin(Builtin builtin) {
+    switch (builtin) {
+#define CASE(Name, ...)  \
+  case Builtin::k##Name: \
+    return HasISXSuffix(#Name);
+
+      BUILTIN_LIST(CASE, CASE, CASE, CASE, CASE, CASE, CASE, CASE, CASE)
+#undef CASE
+      default:
+        return false;
+    }
+  }
+
+  static inline constexpr bool IsGenericBuiltin(Builtin builtin) {
+    switch (builtin) {
+#define CASE(Name, ...)  \
+  case Builtin::k##Name: \
+    return HasGenericSuffix(#Name);
+
+      BUILTIN_LIST(CASE, CASE, CASE, CASE, CASE, CASE, CASE, CASE, CASE)
+#undef CASE
+      default:
+        return false;
+    }
+  }
+
+  static inline constexpr Builtin GetPreviousBuiltin(Builtin builtin) {
+    if (builtin == Builtin::kNoBuiltinId) return Builtin::kNoBuiltinId;
+    int builtin_id = Builtins::ToInt(builtin);
+    int previous_id = builtin_id - 1;
+    if (previous_id < 0) return Builtins::kLast;
+    return Builtins::FromInt(previous_id);
+  }
+
+  static inline constexpr Builtin GetNextBuiltin(Builtin builtin) {
+    if (builtin == Builtin::kNoBuiltinId) return Builtin::kNoBuiltinId;
+    int builtin_id = Builtins::ToInt(builtin);
+    int next_id = builtin_id + 1;
+    if (next_id >= kBuiltinCount - 1) return Builtins::kFirst;
+    return Builtins::FromInt(next_id);
+  }
+
+  static inline constexpr bool HasVariants(Builtin builtin) {
+    return IsISXBuiltin(GetPreviousBuiltin(builtin));
+  }
+
+  static inline constexpr std::optional<Builtin> GetISXVariant(
+      Builtin builtin) {
+    if (HasVariants(builtin)) {
+      return GetPreviousBuiltin(builtin);
+    } else {
+      return {};
+    }
+  }
+
+  static inline constexpr std::optional<Builtin> GetGenericVariant(
+      Builtin builtin) {
+    if (HasVariants(builtin)) {
+      return GetPreviousBuiltin(GetPreviousBuiltin(builtin));
+    } else {
+      return {};
+    }
+  }
+
+  // Now we just use only SSE4_1 as the condition for enable ISX.
+  static inline bool IsCPUSupportISX() {
+    return CpuFeatures::IsSupported(SSE4_1);
+  }
+#endif  // V8_ENABLE_ISX_BUILTIN
 
   static constexpr bool IsBuiltinId(Builtin builtin) {
     return builtin != Builtin::kNoBuiltinId;

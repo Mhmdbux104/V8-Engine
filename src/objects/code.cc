@@ -329,5 +329,35 @@ void Code::TraceMarkForDeoptimization(Isolate* isolate,
   Deoptimizer::TraceMarkForDeoptimization(isolate, *this, reason);
 }
 
+#if V8_ENABLE_ISX_BUILTIN
+void Code::CopyFeildsWithGearbox(Tagged<Code> dst, Tagged<Code> src,
+                                 Isolate* isolate, bool is_deserialization) {
+  // printf("builtin_id, dst: %s, src: %s\n", Builtins::name(dst->builtin_id()),
+  // Builtins::name(src->builtin_id())); printf("instruction_size, dst: %d, src:
+  // %d\n", dst->instruction_size(), src->instruction_size());
+  // printf("metadata_size, dst: %d, src: %d\n", dst->metadata_size(),
+  // src->metadata_size());
+
+  dst->set_builtin_id(src->builtin_id());
+  dst->set_instruction_size(src->instruction_size());
+  dst->set_metadata_size(src->metadata_size());
+  dst->set_handler_table_offset(src->handler_table_offset());
+  dst->set_builtin_jump_table_info_offset(
+      src->builtin_jump_table_info_offset());
+  dst->set_unwinding_info_offset(src->unwinding_info_offset());
+  dst->set_parameter_count(src->parameter_count());
+  dst->set_code_comments_offset(src->code_comments_offset());
+  dst->set_constant_pool_offset(src->constant_pool_offset());
+  if (is_deserialization)
+    dst->SetInstructionStartForOffHeapBuiltin(isolate,
+                                              src->instruction_start());
+
+  // void* des_code_ptr = reinterpret_cast<void*>(dst->address());
+  // void* src_code_ptr = reinterpret_cast<void*>(src->address());
+  // const int code_size = dst->Size();
+  // memcpy(des_code_ptr, src_code_ptr, code_size);
+}
+#endif  // V8_ENABLE_ISX_BUILTIN
+
 }  // namespace internal
 }  // namespace v8

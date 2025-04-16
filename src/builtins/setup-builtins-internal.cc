@@ -44,6 +44,37 @@ BUILTIN_LIST_C(FORWARD_DECLARE)
 
 namespace {
 
+#if V8_ENABLE_ISX_BUILTIN
+class InstructionSetExtensionScope {
+ public:
+  InstructionSetExtensionScope() {
+#if DEBUG
+    old_features = CpuFeatures::SupportedFeatures();
+#else
+    unsigned old_features = CpuFeatures::SupportedFeatures();
+#endif
+    CpuFeatures::SetSupported(SSE4_1);
+    unsigned new_features = CpuFeatures::SupportedFeatures();
+    if (new_features != old_features) is_set = true;
+  }
+
+  ~InstructionSetExtensionScope() {
+    if (is_set) {
+      CpuFeatures::SetUnsupported(SSE4_1);
+      is_set = false;
+    }
+    DCHECK_EQ(CpuFeatures::SupportedFeatures(), old_features);
+  }
+
+ private:
+  bool is_set = false;
+#if DEBUG
+  unsigned old_features = 0;
+#endif
+};
+
+#endif  // V8_ENABLE_ISX_BUILTIN
+
 using BuiltinCompilationScheduler =
     compiler::CodeAssembler::BuiltinCompilationScheduler;
 
@@ -269,6 +300,12 @@ void CompileCSLinkageCodeStubBuiltin(Isolate* isolate, Builtin builtin,
                                      BuiltinCompilationScheduler& scheduler) {
   // TODO(nicohartmann): Remove this once `BuildWithTurboshaftAssemblerCS` has
   // an actual use.
+#if V8_ENABLE_ISX_BUILTIN
+  std::optional<InstructionSetExtensionScope> isx_scope;
+  if (Builtins::IsISXBuiltin(builtin)) {
+    isx_scope.emplace();
+  }
+#endif  // V8_ENABLE_ISX_BUILTIN
   USE(&BuildWithTurboshaftAssemblerCS);
   std::unique_ptr<TurbofanCompilationJob> job(
       compiler::Pipeline::NewCSLinkageCodeStubBuiltinCompilationJob(
@@ -497,6 +534,18 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   }
 
   ReplacePlaceholders(isolate);
+
+#if V8_ENABLE_ISX_BUILTIN
+  // for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
+  //      ++builtin) {
+  //   if(Builtins::HasVariants(builtin)) {
+  //     Tagged<Code> dst = builtins->code(builtin);
+  //     Tagged<Code> src = builtins->code(Builtin::kIllegal);
+  //     Code::CopyFeildsWithGearbox(dst, src, isolate);
+  //     dst->set_builtin_id(builtin);
+  //   }
+  // }
+#endif
 
   builtins->MarkInitialized();
 }

@@ -2713,6 +2713,25 @@ void V8HeapExplorer::SetHiddenReference(Tagged<HeapObject> parent_obj,
     parent_entry->SetIndexedReference(HeapGraphEdge::kHidden, index,
                                       child_entry, generator_);
   }
+#if V8_ENABLE_ISX_BUILTIN
+  // if (IsCode(child_obj)) {
+  //   Tagged<Code> c = Cast<Code>(child_obj);
+  //   if (c->is_builtin()) {
+  //     Builtin id = c->builtin_id();
+
+  //     if (Builtins::IsCPUSupportISX() && Builtins::IsISXBuiltin(id)) {
+  //       child_entry->SetNamedReference(
+  //           HeapGraphEdge::kInternal, "a hack workaround for ISX builtin",
+  //           parent_entry, generator_, HeapEntry::kEphemeron);
+  //     }
+  //     if (!Builtins::IsCPUSupportISX() && Builtins::IsGenericBuiltin(id)) {
+  //       child_entry->SetNamedReference(
+  //           HeapGraphEdge::kInternal, "a hack workaround for Generic
+  //           builtin", parent_entry, generator_, HeapEntry::kEphemeron);
+  //     }
+  //   }
+  // }
+#endif
 }
 
 void V8HeapExplorer::SetWeakReference(
