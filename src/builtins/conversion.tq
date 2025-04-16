@@ -34,6 +34,9 @@ transitioning builtin ToNumeric(implicit context: Context)(
     case (n: Number): {
       return n;
     }
+    case (o: Oddball): {
+      return o.to_number;
+    }
     case (h: JSAnyNotNumber): {
       return conversion::NonNumberToNumeric(h);
     }
