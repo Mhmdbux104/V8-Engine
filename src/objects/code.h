@@ -315,6 +315,11 @@ class Code : public ExposedTrustedObject {
   static inline bool IsWeakObjectInDeoptimizationLiteralArray(
       Tagged<Object> object);
 
+#if V8_ENABLE_GEARBOX
+  static void CopyFieldsWithGearbox(Tagged<Code> dst, Tagged<Code> src,
+                                    Isolate* isolate, bool is_deserialization);
+#endif  // V8_ENABLE_GEARBOX
+
   // This function should be called only from GC.
   void ClearEmbeddedObjects(Heap* heap);
 
