@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1b8afb_acf57d83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-16T19:12:46Z",
+      "side": 1,
+      "message": "LGTM with a nit",
+      "revId": "46c9a8deb2080df1397a17ab1a16f741f7cc0287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b73a86_a487d428",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5946,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-16T19:12:46Z",
+      "side": 1,
+      "message": "Did you mean to keep this version of the test? It\u0027s the same as the one above with the extra block.",
+      "range": {
+        "startLine": 5937,
+        "startChar": 0,
+        "endLine": 5946,
+        "endChar": 0
+      },
+      "revId": "46c9a8deb2080df1397a17ab1a16f741f7cc0287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
