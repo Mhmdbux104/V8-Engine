@@ -62,12 +62,17 @@ void Assembler::CheckBuffer() {
 // WritableRelocInfo.
 
 void WritableRelocInfo::apply(intptr_t delta) {
-  if (IsInternalReference(rmode_) || IsInternalReferenceEncoded(rmode_)) {
+  if (IsInternalReference(rmode_)) {
     // Absolute code pointer inside code object moves with the code object.
-    Assembler::RelocateInternalReference(rmode_, pc_, delta);
+    intptr_t internal_ref = ReadUnalignedValue<intptr_t>(pc_);
+    DEBUG_PRINTF("\tRelocInfo::apply: internal reference  %lx + %ld, %lx\n",
+                 pc_, delta, internal_ref);
+    internal_ref += delta;  // Relocate entry.
+    DEBUG_PRINTF("\tRelocInfo::apply: internal reference  %lx\n", internal_ref);
+    jit_allocation_.WriteUnalignedValue<intptr_t>(pc_, internal_ref);
   } else {
     DCHECK(IsRelativeCodeTarget(rmode_) || IsNearBuiltinEntry(rmode_));
-    Assembler::RelocateRelativeReference(rmode_, pc_, delta);
+    Assembler::RelocateRelativeReference(rmode_, pc_, delta, &jit_allocation_);
   }
 }
 
