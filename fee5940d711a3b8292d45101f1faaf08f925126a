@@ -127,6 +127,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "892fb5df_94e371d5",
+        "filename": "src/base/platform/time.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-16T10:14:32Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what https://crrev.com/c/6461067 does.\nI still kept the `operator\u003d\u003d` though, because *generally* it can be faster than using `operator\u003c\u003d\u003e`, but in this case we can probably also drop it because the class is just a wrapper around an integer value.",
+      "parentUuid": "d58451b5_c2c91c6c",
+      "revId": "fee5940d711a3b8292d45101f1faaf08f925126a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5396735_346e1d6d",
@@ -140,6 +158,24 @@
       "writtenOn": "2025-04-16T10:03:45Z",
       "side": 1,
       "message": "Same here (see AI-suggested fix above).",
+      "revId": "fee5940d711a3b8292d45101f1faaf08f925126a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4baf011f_db05fe0d",
+        "filename": "src/base/platform/time.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-16T10:14:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f5396735_346e1d6d",
       "revId": "fee5940d711a3b8292d45101f1faaf08f925126a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
