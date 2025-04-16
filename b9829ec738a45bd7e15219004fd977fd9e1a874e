@@ -16,6 +16,23 @@
       "message": "The fix has the right semantics AFAICT, but only handles it in the runtime. With the super IC work I\u0027d like to defer to Marja to take a look.",
       "revId": "b9829ec738a45bd7e15219004fd977fd9e1a874e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b383cdd9_81f7f708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-16T05:33:48Z",
+      "side": 1,
+      "message": "Thanks for sending this!\n\nUnfortunately I haven\u0027t yet had the time to check what super IC does with this and whether Maglev \u0026 Turbofan get this right. At least it would be have a separate test for Maglev \u0026 Turbofan (And interpreter-with-super-ic as a separate one.)",
+      "revId": "b9829ec738a45bd7e15219004fd977fd9e1a874e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
