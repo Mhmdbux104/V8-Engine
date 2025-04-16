@@ -33,6 +33,23 @@
       "message": "Short update from illumos-land, I tried this update and it failed in the same place as stated before (garbage-collection stack from prior comment).",
       "revId": "0798994192390a6ccb3fc388bde5c68293bbdecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8039c20_76d9469c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-16T18:32:33Z",
+      "side": 1,
+      "message": "Another update from illumos-land:  I\u0027ve rebased my Node build with THIS fix, and some illumos-specific augmentations, still under test/debug.\n\nThe big picture is that in illumos, a 64-bit process has a VA hole, but on either side of it mappings or other allocations can occur. The VA hole covers 0x800000000000 - 0xffff7fffffffffff; basically low 47-bits and high 47-bits are mappable. This means, AIUI, in illumos the `kObjectPointerOffset` needs to be variable... non-zero for above-the-hole, and 0 for below it.",
+      "revId": "0798994192390a6ccb3fc388bde5c68293bbdecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
