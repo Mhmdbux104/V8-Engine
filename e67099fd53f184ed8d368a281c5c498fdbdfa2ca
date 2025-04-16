@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ec5788_8b79d3d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-16T14:31:03Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL. 😊",
+      "revId": "e67099fd53f184ed8d368a281c5c498fdbdfa2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4bff64_bda7f46c",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-16T14:31:03Z",
+      "side": 1,
+      "message": "Given that checking for sharedness for the chosen semantics (see also https://github.com/WebAssembly/shared-everything-threads/issues/97), we wouldn\u0027t really need a non-builtin implementation for checking whether the object is in the shared or read-only space, however given that I already implemented it because I thought we\u0027d need something for unshared `externref`, we should probably just keep it for performance reasons?",
+      "range": {
+        "startLine": 952,
+        "startChar": 25,
+        "endLine": 952,
+        "endChar": 49
+      },
+      "revId": "e67099fd53f184ed8d368a281c5c498fdbdfa2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
