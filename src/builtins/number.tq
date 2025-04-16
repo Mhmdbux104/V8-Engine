@@ -388,6 +388,9 @@ transitioning macro ToNumericOrPrimitive(
     case (v: JSReceiver): {
       return NonPrimitiveToPrimitive_Default(context, v);
     }
+    case (Undefined): {
+      return kNaN;
+    }
     case (v: JSPrimitive): {
       return NonNumberToNumeric(v);
     }
