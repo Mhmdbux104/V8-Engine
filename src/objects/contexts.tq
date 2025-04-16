@@ -85,7 +85,8 @@ macro AllocateSyntheticFunctionContext(
 }
 
 macro HasContextCells(c: Context): bool {
-  return IsScriptContextCellsFlag() && Is<ScriptContext>(c);
+  return IsScriptContextCellsFlag() &&
+      (Is<ScriptContext>(c) || Is<FunctionContext>(c));
 }
 
 extern class NativeContext extends Context;
@@ -296,6 +297,12 @@ builtin StoreCurrentContextElementBaseline(o: Object, i: Smi): JSAny {
   const context = internal::LoadContextFromBaseline();
   const index = SmiUntag(i);
   StoreScriptContextElementImpl(context, index, o);
+  return Undefined;
+}
+
+builtin StoreContextElementTrampoline(c: Object, i: Smi, o: Object): JSAny {
+  const context = UnsafeCast<Context>(c);
+  StoreScriptContextElementImpl(context, SmiUntag(i), o);
   return Undefined;
 }
 

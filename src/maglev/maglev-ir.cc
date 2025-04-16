@@ -2553,8 +2553,8 @@ void LoadTaggedFieldForScriptContextSlot::GenerateCode(
   Register value = ToRegister(result());
   Register scratch = temps.Acquire();
   ZoneLabelRef done(masm);
-  __ AssertObjectType(script_context, SCRIPT_CONTEXT_TYPE,
-                      AbortReason::kUnexpectedInstanceType);
+  // __ AssertObjectType(script_context, SCRIPT_CONTEXT_TYPE,
+  //                     AbortReason::kUnexpectedInstanceType);
 
   // Load value from context.
   __ LoadTaggedField(value, script_context, offset());
@@ -3534,80 +3534,47 @@ void StoreContextSlotWithWriteBarrier::GenerateCode(
   Register scratch = temps.Acquire();
   Register old_value = temps.Acquire();
 
-  __ AssertObjectType(context, SCRIPT_CONTEXT_TYPE,
-                      AbortReason::kUnexpectedInstanceType);
+  // __ AssertObjectType(context, SCRIPT_CONTEXT_TYPE,
+  //                     AbortReason::kUnexpectedInstanceType);
   __ LoadTaggedField(old_value, context, offset());
 
   __ JumpIfSmi(old_value, &do_normal_store);
   __ CompareMapWithRoot(old_value, RootIndex::kContextCellMap, scratch);
   __ JumpToDeferredIf(
       kEqual,
-      [](MaglevAssembler* masm, Register slot, Register new_value,
+      [](MaglevAssembler* masm, Register context, Register new_value,
          Register scratch, StoreContextSlotWithWriteBarrier* node,
          ZoneLabelRef done) {
-        MaglevAssembler::TemporaryRegisterScope temps(masm);
-        DoubleRegister double_scratch = temps.AcquireDouble();
-        Label try_int32, try_smi, try_const;
-        __ LoadContextCellState(scratch, slot);
+        // MaglevAssembler::TemporaryRegisterScope temps(masm);
+        // DoubleRegister double_scratch = temps.AcquireDouble();
+        // Label try_int32, try_smi, try_const;
 
-        __ CompareInt32AndJumpIf(scratch, ContextCell::kFloat64, kNotEqual,
-                                 &try_int32);
+        RegisterSnapshot snapshot = node->register_snapshot();
         {
-          Label new_value_is_not_smi;
-          __ JumpIfNotSmi(new_value, &new_value_is_not_smi);
-          __ SmiUntag(scratch, new_value);
-          __ Int32ToDouble(double_scratch, scratch);
-          __ StoreContextCellFloat64Value(slot, double_scratch);
-          __ Jump(*done);
-
-          __ bind(&new_value_is_not_smi);
-          __ CompareMapWithRoot(new_value, RootIndex::kHeapNumberMap, scratch);
-          __ EmitEagerDeoptIf(kNotEqual, DeoptimizeReason::kStoreToConstant,
-                              node);
-          __ LoadHeapNumberValue(double_scratch, new_value);
-          __ StoreContextCellFloat64Value(slot, double_scratch);
-          __ Jump(*done);
+          SaveRegisterStateForCall save_register_state(masm, snapshot);
+          using D = CallInterfaceDescriptorFor<
+              Builtin::kStoreContextElementTrampoline>::type;
+          if (D::GetRegisterParameter(D::kC) == new_value) {
+            if (D::GetRegisterParameter(D::kO) == context) {
+              __ Move(scratch, new_value);
+              __ Move(D::GetRegisterParameter(D::kC), context);
+              __ Move(D::GetRegisterParameter(D::kO), new_value);
+            } else {
+              __ Move(D::GetRegisterParameter(D::kO), new_value);
+              __ Move(D::GetRegisterParameter(D::kC), context);
+            }
+          } else {
+            __ Move(D::GetRegisterParameter(D::kC), context);
+            __ Move(D::GetRegisterParameter(D::kO), new_value);
+          }
+          __ CallBuiltin<Builtin::kStoreContextElementTrampoline>(
+              D::GetRegisterParameter(D::kC), Smi::FromInt(node->index()),
+              D::GetRegisterParameter(D::kO));
+          save_register_state.DefineSafepoint();
         }
-
-        __ bind(&try_int32);
-        {
-          __ CompareInt32AndJumpIf(scratch, ContextCell::kInt32, kNotEqual,
-                                   &try_smi);
-          Label new_value_is_not_smi;
-          __ JumpIfNotSmi(new_value, &new_value_is_not_smi);
-          __ SmiUntag(scratch, new_value);
-          __ StoreContextCellInt32Value(slot, scratch);
-          __ Jump(*done);
-
-          __ bind(&new_value_is_not_smi);
-          __ CompareMapWithRoot(new_value, RootIndex::kHeapNumberMap, scratch);
-          __ EmitEagerDeoptIf(kNotEqual, DeoptimizeReason::kStoreToConstant,
-                              node);
-
-          __ LoadHeapNumberValue(double_scratch, new_value);
-          __ TryTruncateDoubleToInt32(
-              scratch, double_scratch,
-              __ GetDeoptLabel(node, DeoptimizeReason::kStoreToConstant));
-          __ StoreContextCellInt32Value(slot, scratch);
-          __ Jump(*done);
-
-          __ bind(&try_smi);
-        }
-        __ CompareInt32AndJumpIf(scratch, ContextCell::kSmi, kNotEqual,
-                                 &try_const);
-        __ EmitEagerDeoptIfNotSmi(node, new_value,
-                                  DeoptimizeReason::kStoreToConstant);
-        __ StoreContextCellSmiValue(slot, new_value);
-        __ Jump(*done);
-
-        __ bind(&try_const);
-        __ LoadContextCellTaggedValue(scratch, slot);
-        __ CompareTaggedAndJumpIf(
-            scratch, new_value, kNotEqual,
-            __ GetDeoptLabel(node, DeoptimizeReason::kStoreToConstant));
         __ Jump(*done);
       },
-      old_value, new_value, scratch, this, done);
+      context, new_value, scratch, this, done);
 
   __ bind(&do_normal_store);
   __ StoreTaggedFieldWithWriteBarrier(

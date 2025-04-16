@@ -158,7 +158,8 @@ VariableProxy::VariableProxy(Variable* var, int start_position)
   DCHECK(!var->is_this());
   bit_field_ |= IsAssignedField::encode(false) |
                 IsResolvedField::encode(false) |
-                HoleCheckModeField::encode(HoleCheckMode::kElided);
+                HoleCheckModeField::encode(HoleCheckMode::kElided) |
+                UsedBySingleFunctionField::encode(true);
   BindTo(var);
 }
 
@@ -170,11 +171,15 @@ VariableProxy::VariableProxy(const VariableProxy* copy_from)
   raw_name_ = copy_from->raw_name_;
 }
 
-void VariableProxy::BindTo(Variable* var) {
+void VariableProxy::BindTo(Variable* var, Scope* use_scope) {
   DCHECK_EQ(raw_name(), var->raw_name());
   set_var(var);
   set_is_resolved();
-  var->set_is_used();
+  if (use_scope) {
+    var->set_is_used(use_scope);
+  } else {
+    var->set_is_used_dont_update_use_scope();
+  }
   if (is_assigned()) var->SetMaybeAssigned();
 }
 

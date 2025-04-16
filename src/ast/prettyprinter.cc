@@ -833,11 +833,15 @@ void AstPrinter::PrintLiteralWithModeIndented(const char* info, Variable* var,
     PrintLiteralIndented(info, value, true);
   } else {
     base::EmbeddedVector<char, 256> buf;
-    int pos =
-        SNPrintF(buf, "%s (%p) (mode = %s, assigned = %s", info,
-                 reinterpret_cast<void*>(var), VariableMode2String(var->mode()),
-                 var->maybe_assigned() == kMaybeAssigned ? "true" : "false");
-    SNPrintF(buf + pos, ")");
+    int pos = SNPrintF(buf, "%s (%p) (mode = %s, used = %d", info,
+                       reinterpret_cast<void*>(var),
+                       VariableMode2String(var->mode()), var->is_used());
+    if (var->is_used() &&
+        var->used_by_single_function() == UsedBySingleFunctionFlag::kSingle) {
+      pos = SNPrintF(buf + pos, "(by single function)");
+    }
+    pos = SNPrintF(buf + pos, ", assigned = %d)",
+                   var->maybe_assigned() == kMaybeAssigned);
     PrintLiteralIndented(buf.begin(), value, true);
   }
 }

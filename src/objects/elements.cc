@@ -12,6 +12,7 @@
 #include "src/execution/frames.h"
 #include "src/execution/isolate-inl.h"
 #include "src/execution/protectors-inl.h"
+#include "src/handles/handles.h"
 #include "src/heap/factory.h"
 #include "src/heap/heap-inl.h"  // For MaxNumberToStringCacheSize.
 #include "src/heap/heap-write-barrier-inl.h"
@@ -4801,17 +4802,19 @@ class SloppyArgumentsElementsAccessor
         Cast<SloppyArgumentsElements>(parameters), isolate);
     uint32_t length = elements->length();
     if (entry.as_uint32() < length) {
+      Handle<Object> probe;
       // Read context mapped entry.
-      DisallowGarbageCollection no_gc;
-      Tagged<Object> probe =
-          elements->mapped_entries(entry.as_uint32(), kRelaxedLoad);
-      DCHECK(!IsTheHole(probe, isolate));
+      {
+        DisallowGarbageCollection no_gc;
+        probe = handle(
+            elements->mapped_entries(entry.as_uint32(), kRelaxedLoad), isolate);
+      }
+      DCHECK(!IsTheHole(*probe, isolate));
       Tagged<Context> context = elements->context();
-      int context_entry = Smi::ToInt(probe);
-      DCHECK(!IsTheHole(context->LoadElementNoCell(context_entry, kRelaxedLoad),
-                        isolate));
-      return handle(context->LoadElementNoCell(context_entry, kRelaxedLoad),
-                    isolate);
+      int context_entry = Smi::ToInt(*probe);
+      DCHECK(!context->IsElementTheHole(context_entry));
+      return indirect_handle(context->LoadElement(context_entry, isolate),
+                             isolate);
     } else {
       // Entry is not context mapped, defer to the arguments.
       Handle<Object> result = ArgumentsAccessor::GetImpl(
@@ -4832,11 +4835,11 @@ class SloppyArgumentsElementsAccessor
 
   static inline void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
                              Tagged<Object> value) {
-    SetImpl(holder->elements(), entry, value);
+    SetImpl(holder->elements(), entry, value, holder->GetIsolate());
   }
 
   static inline void SetImpl(Tagged<FixedArrayBase> store, InternalIndex entry,
-                             Tagged<Object> value) {
+                             Tagged<Object> value, Isolate* isolate) {
     Tagged<SloppyArgumentsElements> elements =
         Cast<SloppyArgumentsElements>(store);
     uint32_t length = elements->length();
@@ -4848,9 +4851,8 @@ class SloppyArgumentsElementsAccessor
       DCHECK(!IsTheHole(probe));
       Tagged<Context> context = Cast<Context>(elements->context());
       int context_entry = Smi::ToInt(probe);
-      DCHECK(
-          !IsTheHole(context->LoadElementNoCell(context_entry, kRelaxedLoad)));
-      context->StoreElementNoCell(context_entry, value, kRelaxedStore);
+      DCHECK(!context->IsElementTheHole(context_entry));
+      context->StoreElement(context_entry, handle(value, isolate), isolate);
     } else {
       //  Entry is not context mapped defer to arguments.
       Tagged<FixedArray> arguments = elements->arguments();
@@ -4861,9 +4863,8 @@ class SloppyArgumentsElementsAccessor
             Cast<AliasedArgumentsEntry>(current);
         Tagged<Context> context = Cast<Context>(elements->context());
         int context_entry = alias->aliased_context_slot();
-        DCHECK(!IsTheHole(
-            context->LoadElementNoCell(context_entry, kRelaxedLoad)));
-        context->StoreElementNoCell(context_entry, value, kRelaxedStore);
+        DCHECK(!context->IsElementTheHole(context_entry));
+        context->StoreElement(context_entry, handle(value, isolate), isolate);
       } else {
         ArgumentsAccessor::SetImpl(arguments, entry.adjust_down(length), value);
       }
@@ -5162,10 +5163,9 @@ class SlowSloppyArgumentsElementsAccessor
           Cast<AliasedArgumentsEntry>(*result);
       Tagged<Context> context = elements->context();
       int context_entry = alias->aliased_context_slot();
-      DCHECK(!IsTheHole(context->LoadElementNoCell(context_entry, kRelaxedLoad),
-                        isolate));
-      return handle(context->LoadElementNoCell(context_entry, kRelaxedLoad),
-                    isolate);
+      DCHECK(!context->IsElementTheHole(context_entry));
+      return indirect_handle(context->LoadElement(context_entry, isolate),
+                             isolate);
     }
     return result;
   }
@@ -5218,9 +5218,8 @@ class SlowSloppyArgumentsElementsAccessor
       DCHECK(!IsTheHole(probe, isolate));
       Tagged<Context> context = elements->context();
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!IsTheHole(context->LoadElementNoCell(context_entry, kRelaxedLoad),
-                        isolate));
-      context->StoreElementNoCell(context_entry, *value, kRelaxedStore);
+      DCHECK(!context->IsElementTheHole(context_entry));
+      context->StoreElement(context_entry, value, isolate);
 
       // Redefining attributes of an aliased element destroys fast aliasing.
       elements->set_mapped_entries(entry.as_uint32(),

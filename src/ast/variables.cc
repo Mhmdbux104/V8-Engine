@@ -47,6 +47,61 @@ void Variable::RewriteLocationForRepl() {
   }
 }
 
+void Variable::set_is_used(Scope* use_scope) {
+  if (is_used()) {
+    // Check if |used_by_single_function| requires updating.
+    switch (used_by_single_function()) {
+      case UsedBySingleFunctionFlag::kUnknown: {
+        const DeclarationScope* closure_scope =
+            use_scope ? use_scope->GetClosureScope()
+                      : scope()->GetClosureScope();
+
+        single_function_use_scope_ = closure_scope;
+        bit_field_ = UsedBySingleFunctionFlagField::update(
+            bit_field_, UsedBySingleFunctionFlag::kSingle);
+        break;
+      }
+      case UsedBySingleFunctionFlag::kSingle: {
+        const DeclarationScope* closure_scope =
+            use_scope ? use_scope->GetClosureScope()
+                      : scope()->GetClosureScope();
+        if (!single_function_use_scope_) {
+          // This variable must have been just deserialized and in this case
+          // the value of the scope is lost since it's not serialized. So,
+          // "recover" it here.
+          single_function_use_scope_ = closure_scope;
+
+        } else if (single_function_use_scope_ != closure_scope) {
+          bit_field_ = UsedBySingleFunctionFlagField::update(
+              bit_field_, UsedBySingleFunctionFlag::kMultiple);
+          single_function_use_scope_ = nullptr;
+        }
+        break;
+      }
+      case UsedBySingleFunctionFlag::kMultiple:
+        break;
+    }
+  } else {
+    bit_field_ = IsUsedField::update(bit_field_, true);
+
+    if (used_by_single_function() == UsedBySingleFunctionFlag::kUnknown) {
+      DCHECK_EQ(used_by_single_function(), UsedBySingleFunctionFlag::kUnknown);
+      const DeclarationScope* closure_scope =
+          use_scope ? use_scope->GetClosureScope() : scope()->GetClosureScope();
+
+      single_function_use_scope_ = closure_scope;
+      bit_field_ = UsedBySingleFunctionFlagField::update(
+          bit_field_, UsedBySingleFunctionFlag::kSingle);
+
+    } else if (used_by_single_function() == UsedBySingleFunctionFlag::kSingle) {
+      const DeclarationScope* closure_scope =
+          use_scope ? use_scope->GetClosureScope() : scope()->GetClosureScope();
+
+      single_function_use_scope_ = closure_scope;
+    }
+  }
+}
+
 void Variable::AssignHoleCheckBitmapIndex(ZoneVector<Variable*>& list,
                                           uint8_t next_index) {
   DCHECK_EQ(next_index, list.size() + 1);

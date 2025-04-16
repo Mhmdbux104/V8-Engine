@@ -52,6 +52,12 @@ extern enum InitializationFlag extends uint32 {
 
 extern enum IsStaticFlag extends uint32 { kNotStatic, kStatic }
 
+extern enum UsedBySingleFunctionFlag extends uint32 {
+  kUnknown,
+  kSingle,
+  kMultiple
+}
+
 extern enum MaybeAssignedFlag extends uint32 { kNotAssigned, kMaybeAssigned }
 
 // Properties of scopes.
@@ -101,6 +107,7 @@ struct FunctionVariableInfo {
 bitfield struct VariableProperties extends uint31 {
   variable_mode: VariableMode: 4 bit;
   init_flag: InitializationFlag: 1 bit;
+  used_by_single_function_flag: UsedBySingleFunctionFlag: 2 bit;
   maybe_assigned_flag: MaybeAssignedFlag: 1 bit;
   parameter_number: uint32: 16 bit;
   is_static_flag: IsStaticFlag: 1 bit;
@@ -209,4 +216,32 @@ macro IndexOfLocalName(
     return NameToIndexHashTableLookup(
         scopeInfo.context_local_names_hashtable, name) otherwise goto NotFound;
   }
+}
+
+@export
+macro ShouldAddContextCells(scopeInfo: ScopeInfo): bool {
+  return Convert<intptr>(scopeInfo.context_local_count) >= 5;
+}
+
+@export
+macro LoadScopeInfoIsUsedBySingleFunction(
+    scopeInfo: ScopeInfo, index2: intptr): UsedBySingleFunctionFlag {
+  let index = index2;
+  // Print(scopeInfo);
+  // Print("before massaging index", Convert<Smi>(index));
+  if (scopeInfo.flags.has_context_extension_slot) {
+    if (index == 0) return UsedBySingleFunctionFlag::kUnknown;
+    index = index - 1;
+  }
+  // Print("index", Convert<Smi>(index));
+  // Print("context_local_count", Convert<Smi>(scopeInfo.context_local_count));
+  // dcheck (index < Convert<intptr>(scopeInfo.context_local_count));
+  if (index >= Convert<intptr>(scopeInfo.context_local_count)) {
+    return UsedBySingleFunctionFlag::kUnknown;
+  }
+  const value = scopeInfo.context_local_infos[index];
+  if (value.maybe_assigned_flag == MaybeAssignedFlag::kNotAssigned) {
+    return UsedBySingleFunctionFlag::kUnknown;
+  }
+  return value.used_by_single_function_flag;
 }
