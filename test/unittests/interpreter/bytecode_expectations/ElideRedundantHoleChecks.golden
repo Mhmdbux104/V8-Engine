@@ -351,7 +351,7 @@ bytecodes: [
                 B(GetNamedProperty), R(7), U8(4), U8(13),
                 B(Star7),
                 B(LdaFalse),
-                B(Star2),
+  /*   29 S> */ B(Star2),
                 B(LdaCurrentContextSlot), U8(2),
                 B(ThrowReferenceErrorIfHole), U8(5),
                 B(Ldar), R(7),
