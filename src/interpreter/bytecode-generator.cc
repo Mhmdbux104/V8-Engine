@@ -3138,7 +3138,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
           // Call the iterator's .next() method. Break from the loop if the
           // `done` property is truthy, otherwise load the value from the
           // iterator result and append the argument.
-          builder()->SetExpressionAsStatementPosition(stmt->each());
+          builder()->SetExpressionAsStatementPosition(stmt->each(), false);
           BuildIteratorNext(iterator, next_result);
           builder()->LoadNamedProperty(
               next_result, ast_string_constants()->done_string(),
@@ -3157,6 +3157,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
               .LoadFalse()
               .StoreAccumulatorInRegister(done);
 
+          builder()->SetExpressionAsStatementPosition(stmt->each());
           // Assign to the 'each' target.
           AssignmentLhsData lhs_data = PrepareAssignmentLhs(stmt->each());
           builder()->LoadAccumulatorWithRegister(next_result);
