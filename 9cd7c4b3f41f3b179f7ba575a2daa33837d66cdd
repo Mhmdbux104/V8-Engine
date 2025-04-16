@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c164996_b89c1cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3989532
+      },
+      "writtenOn": "2025-04-16T00:28:40Z",
+      "side": 1,
+      "message": "closing in favor of https://chromium-review.googlesource.com/c/v8/v8/+/6385655",
+      "revId": "9cd7c4b3f41f3b179f7ba575a2daa33837d66cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
