@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f00720_2ea63249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-16T13:07:05Z",
+      "side": 1,
+      "message": "As discussed, I removed the unnecessary `operator\u003d\u003d` definitions now.",
+      "revId": "39e576c76b8e8f474b1d0a94ffeb14959d779651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
