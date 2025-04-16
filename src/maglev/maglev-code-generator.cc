@@ -709,6 +709,9 @@ class MaglevCodeGeneratingNodeProcessor {
   MaglevCodeGeneratingNodeProcessor(MaglevAssembler* masm, Zone* zone)
       : masm_(masm), zone_(zone) {}
 
+  std::optional<std::pair<MemOperand, Register>> spill_buffer_;
+  std::optional<std::pair<MemOperand, DoubleRegister>> double_spill_buffer_;
+
   void PreProcessGraph(Graph* graph) {
     // TODO(victorgomes): I wonder if we want to create a struct that shares
     // these fields between graph and code_gen_state.
@@ -776,10 +779,15 @@ class MaglevCodeGeneratingNodeProcessor {
   }
 
   void PostProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
+  void PostProcessBasicBlock(BasicBlock* block) {
+    DCHECK(!spill_buffer_);
+    DCHECK(!double_spill_buffer_);
+  }
   void PostPhiProcessing() {}
 
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    DCHECK(!spill_buffer_);
+    DCHECK(!double_spill_buffer_);
     if (block->is_loop()) {
       __ LoopHeaderAlign();
     }
@@ -794,6 +802,17 @@ class MaglevCodeGeneratingNodeProcessor {
 
   template <typename NodeT>
   ProcessResult Process(NodeT* node, const ProcessingState& state) {
+    bool needs_spilling = !std::is_same_v<NodeT, Phi>;
+    if (needs_spilling && spill_buffer_) {
+      __ Move(spill_buffer_->first, spill_buffer_->second);
+      spill_buffer_.reset();
+    }
+    if (needs_spilling && double_spill_buffer_) {
+      __ StoreFloat64(double_spill_buffer_->first,
+                      double_spill_buffer_->second);
+      double_spill_buffer_.reset();
+    }
+
     if (v8_flags.code_comments) {
       std::stringstream ss;
       ss << "--   " << graph_labeller()->NodeId(node) << ": "
@@ -860,11 +879,68 @@ class MaglevCodeGeneratingNodeProcessor {
         if (!source.IsAnyStackSlot()) {
           if (v8_flags.code_comments) __ RecordComment("--   Spill:");
           if (source.IsRegister()) {
-            __ Move(masm()->GetStackSlot(value_node->spill_slot()),
+            if (spill_buffer_) {
+              if (spill_buffer_->first.offset() % 16 == 0 &&
+                  spill_buffer_->first.offset() + 8 ==
+                      masm()->GetStackSlot(value_node->spill_slot()).offset()) {
+                __ Stp(spill_buffer_->second, ToRegister(source),
+                       spill_buffer_->first);
+                spill_buffer_.reset();
+              } else if (masm()->GetStackSlot(value_node->spill_slot())
+                                     .offset() %
+                                 16 ==
+                             0 &&
+                         spill_buffer_->first.offset() - 8 ==
+                             masm()
+                                 ->GetStackSlot(value_node->spill_slot())
+                                 .offset()) {
+                __ Stp(ToRegister(source), spill_buffer_->second,
+                       masm()->GetStackSlot(value_node->spill_slot()));
+                spill_buffer_.reset();
+              } else {
+                __ Move(spill_buffer_->first, spill_buffer_->second);
+                spill_buffer_.reset();
+                spill_buffer_.emplace(
+                    masm()->GetStackSlot(value_node->spill_slot()),
                     ToRegister(source));
+              }
+            } else {
+              spill_buffer_.emplace(
+                  masm()->GetStackSlot(value_node->spill_slot()),
+                  ToRegister(source));
+            }
           } else {
-            __ StoreFloat64(masm()->GetStackSlot(value_node->spill_slot()),
-                            ToDoubleRegister(source));
+            if (double_spill_buffer_) {
+              if (double_spill_buffer_->first.offset() % 16 == 0 &&
+                  double_spill_buffer_->first.offset() + 8 ==
+                      masm()->GetStackSlot(value_node->spill_slot()).offset()) {
+                __ Stp(double_spill_buffer_->second, ToDoubleRegister(source),
+                       double_spill_buffer_->first);
+                double_spill_buffer_.reset();
+              } else if (masm()->GetStackSlot(value_node->spill_slot())
+                                     .offset() %
+                                 16 ==
+                             0 &&
+                         double_spill_buffer_->first.offset() - 8 ==
+                             masm()
+                                 ->GetStackSlot(value_node->spill_slot())
+                                 .offset()) {
+                __ Stp(ToDoubleRegister(source), double_spill_buffer_->second,
+                       masm()->GetStackSlot(value_node->spill_slot()));
+                double_spill_buffer_.reset();
+              } else {
+                __ StoreFloat64(double_spill_buffer_->first,
+                                double_spill_buffer_->second);
+                double_spill_buffer_.reset();
+                double_spill_buffer_.emplace(
+                    masm()->GetStackSlot(value_node->spill_slot()),
+                    ToDoubleRegister(source));
+              }
+            } else {
+              double_spill_buffer_.emplace(
+                  masm()->GetStackSlot(value_node->spill_slot()),
+                  ToDoubleRegister(source));
+            }
           }
         } else {
           // Otherwise, the result source stack slot should be equal to the
@@ -873,6 +949,7 @@ class MaglevCodeGeneratingNodeProcessor {
         }
       }
     }
+
     return ProcessResult::kContinue;
   }
 
