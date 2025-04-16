@@ -88,6 +88,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9730670a_9eaa44e8",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1190706
+      },
+      "writtenOn": "2025-04-16T03:52:15Z",
+      "side": 1,
+      "message": "Oh, it also happens to match what JavaScriptCore uses: https://searchfox.org/wubkat/rev/07dade918043f99fb9ff8d13cbba3414b85a054d/Source/WTF/wtf/CurrentTime.cpp#305\n\nI think the JSC developers may be using an internal tool to consume jitdump information on macOS, so at least samply uses the same timestamp format as the internal tool.",
+      "parentUuid": "6e8f1e82_7426bdfb",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d49fba41_aee416f0",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 2
