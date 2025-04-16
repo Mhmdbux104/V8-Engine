@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "179e714b_ddde2d2d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4537,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-16T18:43:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b15ad913_84d80037",
+      "range": {
+        "startLine": 4537,
+        "startChar": 36,
+        "endLine": 4537,
+        "endChar": 37
+      },
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430b7c19_c2b51e3a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-16T10:03:06Z",
       "side": 1,
       "message": "This should be 2, right?\nI wonder why this validates anyway, maybe the second handler happens to be a valid code sequence.",
+      "range": {
+        "startLine": 5888,
+        "startChar": 77,
+        "endLine": 5888,
+        "endChar": 78
+      },
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57ff21e_157b9125",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5888,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-16T18:43:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "430b7c19_c2b51e3a",
       "range": {
         "startLine": 5888,
         "startChar": 77,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "247572b8_1cee1cc6",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5912,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-16T18:43:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "84b2ca79_f95788e4",
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd61005f_1facf255",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-04-16T10:03:06Z",
       "side": 1,
       "message": "This test is confusing, is the tag index immediate of `resume_throw` supposed to be invalid? `ex_tag` seems valid to me.\nI feel like this test passes for the wrong reason: it declares one handler but doesn\u0027t define one, so `WASM_DROP` will be interpreted as the handler and this must somehow result in an invalid tag index error.",
+      "range": {
+        "startLine": 5918,
+        "startChar": 0,
+        "endLine": 5920,
+        "endChar": 0
+      },
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5999ebb9_12462828",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5920,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-16T18:43:12Z",
+      "side": 1,
+      "message": "Agreed. I had intended to make the exception tag invalid; I have change it to 10.",
+      "parentUuid": "dd61005f_1facf255",
       "range": {
         "startLine": 5918,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b82038f_f573db38",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5931,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-16T18:43:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0fbe7828_e84ad38e",
+      "range": {
+        "startLine": 5931,
+        "startChar": 17,
+        "endLine": 5931,
+        "endChar": 27
+      },
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3d0008e_fc7e95ab",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-04-16T10:03:06Z",
       "side": 1,
       "message": "This looks like a copy of the test case at l.5930.",
+      "range": {
+        "startLine": 5946,
+        "startChar": 0,
+        "endLine": 5955,
+        "endChar": 0
+      },
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35dc8aed_cc2b6173",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5955,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-16T18:43:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a3d0008e_fc7e95ab",
       "range": {
         "startLine": 5946,
         "startChar": 0,
