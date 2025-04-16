@@ -136,7 +136,7 @@ bytecodes: [
                 B(GetNamedProperty), R(11), U8(7), U8(11),
                 B(Star11),
                 B(LdaFalse),
-                B(Star6),
+  /*   25 S> */ B(Star6),
                 B(Mov), R(11), R(1),
   /*   25 S> */ B(Mov), R(1), R(3),
   /*   36 S> */ B(LdaFalse),
