@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8dd1d84a_18a1bcc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-16T10:12:49Z",
+      "side": 1,
+      "message": "Oops, I meant \"rewrite\", fixed.",
+      "parentUuid": "f549a9d4_7cfba249",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "fee5940d711a3b8292d45101f1faaf08f925126a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3e3fbfdd_3ad4c657",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
