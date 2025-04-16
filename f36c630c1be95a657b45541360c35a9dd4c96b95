@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a086a0_a717bff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1190706
+      },
+      "writtenOn": "2025-04-16T03:45:45Z",
+      "side": 1,
+      "message": "Thank you for doing the work to upstream this!",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a0fdba6_797a1ed4",
@@ -48,6 +65,23 @@
       "writtenOn": "2025-04-16T00:26:53Z",
       "side": 1,
       "message": "This appears to come from a patch I originally authored, and incidentally also just proposed in CL6452235. FYI I reworded the comment in my latest patch. But I will close my CL since the changes have been incorporated here.",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8f1e82_7426bdfb",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1190706
+      },
+      "writtenOn": "2025-04-16T03:45:45Z",
+      "side": 1,
+      "message": "This also needs to be changed: On macOS, samply requires the jitdump timestamp to be \"nanoseconds relative to the mach_absolute_time origin\".\n\nSo this function can just become `return uint64_t(base::TimeTicks::Now().ToInternalValue()) * 1000;`\n\nI picked this time origin because it\u0027s the easiest value to get from the timestamp classes used in the three major browser engines.\n\nUsing a timestamp relative to a different origin can cause samply to ignore the information in the jitdump file because it\u0027ll think that the stacks were captured \"before\" the JIT function was added.\n\nI\u0027m sorry I don\u0027t have a documentation page to link to, I can only point you at the samply code that gets the timestamp on macOS: https://github.com/mstange/samply/blob/110cc81514fd6c1edfd903526996902f29731435/samply/src/mac/time.rs#L18-L20",
       "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
