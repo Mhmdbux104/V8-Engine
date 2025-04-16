@@ -132,6 +132,7 @@ class ExceptionHandlerInfo;
   V(Float64Ieee754Unary)
 
 #define SMI_OPERATIONS_NODE_LIST(V) \
+  V(SmiCompare)                     \
   V(CheckedSmiIncrement)            \
   V(CheckedSmiDecrement)
 
@@ -400,6 +401,7 @@ class ExceptionHandlerInfo;
   V(BranchIfFloat64ToBooleanTrue)   \
   V(BranchIfFloat64IsHole)          \
   V(BranchIfReferenceEqual)         \
+  V(BranchIfSmiCompare)             \
   V(BranchIfInt32Compare)           \
   V(BranchIfUint32Compare)          \
   V(BranchIfFloat64Compare)         \
@@ -3109,6 +3111,35 @@ class Int32ShiftRightLogical
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class SmiCompare : public FixedInputValueNodeT<2, SmiCompare> {
+  using Base = FixedInputValueNodeT<2, SmiCompare>;
+
+ public:
+  explicit SmiCompare(uint64_t bitfield, Operation operation)
+      : Base(OperationBitField::update(bitfield, operation)) {}
+
+  static constexpr Base::InputTypes kInputTypes{ValueRepresentation::kTagged,
+                                                ValueRepresentation::kTagged};
+
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
+  Input& left_input() { return Node::input(kLeftIndex); }
+  Input& right_input() { return Node::input(kRightIndex); }
+
+  constexpr Operation operation() const {
+    return OperationBitField::decode(bitfield());
+  }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  auto options() const { return std::tuple{operation()}; }
+
+ private:
+  using OperationBitField = NextBitField<Operation, 5>;
 };
 
 class Int32Compare : public FixedInputValueNodeT<2, Int32Compare> {
@@ -11331,6 +11362,33 @@ class BranchIfFloat64IsHole
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class BranchIfSmiCompare : public BranchControlNodeT<2, BranchIfSmiCompare> {
+  using Base = BranchControlNodeT<2, BranchIfSmiCompare>;
+
+ public:
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
+  Input& left_input() { return NodeBase::input(kLeftIndex); }
+  Input& right_input() { return NodeBase::input(kRightIndex); }
+
+  explicit BranchIfSmiCompare(uint64_t bitfield, Operation operation,
+                              BasicBlockRef* if_true_refs,
+                              BasicBlockRef* if_false_refs)
+      : Base(bitfield, if_true_refs, if_false_refs), operation_(operation) {}
+
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kTagged};
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  Operation operation() const { return operation_; }
+
+ private:
+  Operation operation_;
 };
 
 class BranchIfInt32Compare

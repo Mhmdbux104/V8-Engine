@@ -2337,6 +2337,35 @@ void GetIterator::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void SmiCompare::SetValueLocationConstraints() {
+  UseRegister(left_input());
+  if (right_input().node()->Is<Int32Constant>()) {
+    UseAny(right_input());
+  } else {
+    UseRegister(right_input());
+  }
+  DefineAsRegister(this);
+}
+
+void SmiCompare::GenerateCode(MaglevAssembler* masm,
+                              const ProcessingState& state) {
+  Register result = ToRegister(this->result());
+  Label is_true, end;
+  // TODO(olivf): Support constants.
+  __ CompareInt32AndJumpIf(ToRegister(left_input()), ToRegister(right_input()),
+                           ConditionFor(operation()), &is_true,
+                           Label::Distance::kNear);
+  // TODO(leszeks): Investigate loading existing materialisations of roots here,
+  // if available.
+  __ LoadRoot(result, RootIndex::kFalseValue);
+  __ jmp(&end);
+  {
+    __ bind(&is_true);
+    __ LoadRoot(result, RootIndex::kTrueValue);
+  }
+  __ bind(&end);
+}
+
 void Int32Compare::SetValueLocationConstraints() {
   UseRegister(left_input());
   if (right_input().node()->Is<Int32Constant>()) {
@@ -7281,6 +7310,18 @@ void BranchIfReferenceEqual::GenerateCode(MaglevAssembler* masm,
   __ Branch(kEqual, if_true(), if_false(), state.next_block());
 }
 
+void BranchIfSmiCompare::SetValueLocationConstraints() {
+  UseRegister(left_input());
+  UseRegister(right_input());
+}
+void BranchIfSmiCompare::GenerateCode(MaglevAssembler* masm,
+                                      const ProcessingState& state) {
+  Register left = ToRegister(left_input());
+  Register right = ToRegister(right_input());
+  __ CompareInt32AndBranch(left, right, ConditionFor(operation_), if_true(),
+                           if_false(), state.next_block());
+}
+
 void BranchIfInt32Compare::SetValueLocationConstraints() {
   UseRegister(left_input());
   UseRegister(right_input());
@@ -7891,6 +7932,11 @@ void Float64ToBoolean::PrintParams(std::ostream& os,
   }
 }
 
+void SmiCompare::PrintParams(std::ostream& os,
+                             MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << operation() << ")";
+}
+
 void Int32Compare::PrintParams(std::ostream& os,
                                MaglevGraphLabeller* graph_labeller) const {
   os << "(" << operation() << ")";
@@ -8027,6 +8073,11 @@ void BranchIfRootConstant::PrintParams(
 }
 
 void BranchIfFloat64Compare::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << operation_ << ")";
+}
+
+void BranchIfSmiCompare::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(" << operation_ << ")";
 }

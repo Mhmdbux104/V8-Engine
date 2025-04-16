@@ -3172,10 +3172,19 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
     case CompareOperationHint::kSignedSmall: {
       // TODO(victorgomes): Add a smart equality operator, that compares for
       // constants in different representations.
-      ValueNode* left = GetInt32(LoadRegister(0));
-      ValueNode* right = GetInt32(GetAccumulator());
+      ValueNode* raw_left = LoadRegister(0);
+      ValueNode* raw_right = GetAccumulator();
+      ValueNode* left = GetInt32(raw_left);
+      ValueNode* right = GetInt32(raw_right);
       if (TryConstantFoldEqual(left, right)) return ReduceResult::Done();
       if (TryConstantFoldInt32(left, right)) return ReduceResult::Done();
+      if (!is_turbolev() && NodeTypeIs(GetType(raw_left), NodeType::kSmi) &&
+          NodeTypeIs(GetType(raw_right), NodeType::kSmi)) {
+        SortCommute(raw_left, raw_right);
+        SetAccumulator(
+            AddNewNode<SmiCompare>({raw_left, raw_right}, kOperation));
+        return ReduceResult::Done();
+      }
       SortCommute(left, right);
       SetAccumulator(AddNewNode<Int32Compare>({left, right}, kOperation));
       return ReduceResult::Done();
@@ -4482,6 +4491,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kFastCreateClosure:
     case Opcode::kCreateClosure:
       return NodeType::kCallable;
+    case Opcode::kSmiCompare:
     case Opcode::kInt32Compare:
     case Opcode::kFloat64Compare:
     case Opcode::kGenericEqual:
@@ -14381,6 +14391,11 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
       return BuildBranchIfReferenceEqual(
           builder, node->Cast<TaggedNotEqual>()->lhs().node(),
           node->Cast<TaggedNotEqual>()->rhs().node());
+    case Opcode::kSmiCompare:
+      return builder.Build<BranchIfSmiCompare>(
+          {node->Cast<SmiCompare>()->left_input().node(),
+           node->Cast<SmiCompare>()->right_input().node()},
+          node->Cast<SmiCompare>()->operation());
     case Opcode::kInt32Compare:
       return builder.Build<BranchIfInt32Compare>(
           {node->Cast<Int32Compare>()->left_input().node(),
