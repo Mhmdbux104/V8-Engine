@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7362c3_5a2f1b47",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4138,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-16T13:27:28Z",
+      "side": 0,
+      "message": "Imho it makes sense to do the same as in the other last resort GC path.\n\nTbh, I think we should even try to remove this special GCs for kCritical and just use a version of the last resort GCs with less iterations.",
+      "range": {
+        "startLine": 4138,
+        "startChar": 42,
+        "endLine": 4138,
+        "endChar": 43
+      },
+      "revId": "99c34cd40078c71ea72bd0fb8425b355713686b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
