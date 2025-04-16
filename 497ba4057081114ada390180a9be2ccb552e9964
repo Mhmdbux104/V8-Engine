@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9544532_494671a1",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 63
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-16T12:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0679f0_de194b28",
+      "revId": "497ba4057081114ada390180a9be2ccb552e9964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1ffb6a7_d91728dc",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-04-10T18:16:56Z",
       "side": 1,
       "message": "Let\u0027s just fix the root cause of the failing check (see other comments) and remove this special casing.",
+      "revId": "497ba4057081114ada390180a9be2ccb552e9964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c86d9b8_5df7251c",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 63
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-16T12:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ffb6a7_d91728dc",
       "revId": "497ba4057081114ada390180a9be2ccb552e9964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -90,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "926d24fc_bf5f618d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 63
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-16T12:13:28Z",
+      "side": 1,
+      "message": "I guess even after we use the contents in `kIllegal` builtin\u0027s `Code object`, we still need to do it, because we will use the `kIllegal`\u0027s contents to calculate the hash and store it inside snapshot when running `mksnapshot`, but when we launch v8, we will modify the content in the `placeholder` builtin (it\u0027s not `kIllegal` anymore), if we use it for hash calculation, the hash check will fail.",
+      "parentUuid": "30d8e2e5_01a013dc",
+      "revId": "497ba4057081114ada390180a9be2ccb552e9964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c80b0cb8_d1b3a1f7",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 63
@@ -119,6 +173,24 @@
       "side": 1,
       "message": "Good point about `CodeWrapper`s - we should NOT overwrite their values when we copy `Code` object contents! \n\nThe `CodeWrapper` objects have 1:1 relationship with `Code` objects. The former live in the main cage while the latter live in trusted cage. We use the former for the cases where we\u0027d like to store both non-Code and Code pointers in some compressed field but can\u0027t do that because in that case we don\u0027t know how to decompress it (which base to add).\n\nI don\u0027t think we\u0027d need any changes here. Let\u0027s see if restoring 1:1 relationship between `Code` and `CodeWrapper` will make this hack unnecessary.",
       "parentUuid": "c80b0cb8_d1b3a1f7",
+      "revId": "497ba4057081114ada390180a9be2ccb552e9964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793d2ba4_0aa893ce",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 63
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-16T12:13:28Z",
+      "side": 1,
+      "message": "I tried to just copy some fields inside the code object but not using `memcpy` for whole object, so the reference issue was fixed.",
+      "parentUuid": "d7803dee_0d58f356",
       "revId": "497ba4057081114ada390180a9be2ccb552e9964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

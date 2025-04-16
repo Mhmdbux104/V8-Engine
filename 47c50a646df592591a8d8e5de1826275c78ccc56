@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f91c17_0cc52604",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-16T12:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e99c972c_a9edf348",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58d5053c_143f1bec",
@@ -156,6 +174,42 @@
       "side": 1,
       "message": "Thank you for your suggestion! I place the swap at a earlier method, please see details in another comment.",
       "parentUuid": "2b80aa1c_a8cb37ee",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6973e230_bacf8b2b",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-16T12:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85951c9c_a8a003d4",
+      "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7918b691_9384c1a7",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-16T12:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85951c9c_a8a003d4",
       "revId": "47c50a646df592591a8d8e5de1826275c78ccc56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

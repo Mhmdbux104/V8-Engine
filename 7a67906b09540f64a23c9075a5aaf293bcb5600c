@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "635396e7_b066020a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-16T12:13:28Z",
+      "side": 1,
+      "message": "Good point, thank you for your time! I tried to just copy some fields inside `Code` object but not `memcpy` for the whole object, the `CodeWrapper` reference issue was fixed.\n\nWRT 3), I found the issue still exist, I guess there may be some specific mechinism for the test bot, which didn\u0027t call `PostProcessCode` for builtin object, so it will call the placeholder builtin and crash, I\u0027m still investigate on it, any suggestion is appreciated!",
+      "parentUuid": "59058b9b_718494fc",
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2646dc0f_716203f8",
         "filename": "src/snapshot/startup-deserializer.cc",
         "patchSetId": 58
@@ -173,6 +191,30 @@
       "writtenOn": "2025-04-01T14:34:45Z",
       "side": 1,
       "message": "Typo: `builtin`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfab759_d2ae22b3",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-16T12:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2646dc0f_716203f8",
       "range": {
         "startLine": 40,
         "startChar": 19,
