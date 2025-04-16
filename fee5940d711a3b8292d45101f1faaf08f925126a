@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3fbfdd_3ad4c657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-16T09:51:38Z",
+      "side": 1,
+      "message": "Another little cleanup / modernization I saw when working on https://crrev.com/c/6461065.\nPTAL.",
+      "revId": "fee5940d711a3b8292d45101f1faaf08f925126a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
