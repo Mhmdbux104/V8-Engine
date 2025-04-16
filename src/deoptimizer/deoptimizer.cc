@@ -1734,39 +1734,40 @@ bool Deoptimizer::DeoptExitIsInsideOsrLoop(Isolate* isolate,
                                            Tagged<JSFunction> function,
                                            BytecodeOffset deopt_exit_offset,
                                            BytecodeOffset osr_offset) {
-  DisallowGarbageCollection no_gc;
-  HandleScope scope(isolate);
-  DCHECK(!deopt_exit_offset.IsNone());
-  DCHECK(!osr_offset.IsNone());
+  return false;
+  // DisallowGarbageCollection no_gc;
+  // HandleScope scope(isolate);
+  // DCHECK(!deopt_exit_offset.IsNone());
+  // DCHECK(!osr_offset.IsNone());
 
-  Handle<BytecodeArray> bytecode_array(
-      function->shared()->GetBytecodeArray(isolate), isolate);
-  DCHECK(interpreter::BytecodeArrayIterator::IsValidOffset(
-      bytecode_array, deopt_exit_offset.ToInt()));
+  // Handle<BytecodeArray> bytecode_array(
+  //     function->shared()->GetBytecodeArray(isolate), isolate);
+  // DCHECK(interpreter::BytecodeArrayIterator::IsValidOffset(
+  //     bytecode_array, deopt_exit_offset.ToInt()));
 
-  interpreter::BytecodeArrayIterator it(bytecode_array, osr_offset.ToInt());
-  CHECK(it.CurrentBytecodeIsValidOSREntry());
+  // interpreter::BytecodeArrayIterator it(bytecode_array, osr_offset.ToInt());
+  // CHECK(it.CurrentBytecodeIsValidOSREntry());
 
-  for (; !it.done(); it.Advance()) {
-    const int current_offset = it.current_offset();
-    // If we've reached the deopt exit, it's contained in the current loop
-    // (this is covered by IsInRange below, but this check lets us avoid
-    // useless iteration).
-    if (current_offset == deopt_exit_offset.ToInt()) return true;
-    // We're only interested in loop ranges.
-    if (it.current_bytecode() != interpreter::Bytecode::kJumpLoop) continue;
-    // Is the deopt exit contained in the current loop?
-    if (base::IsInRange(deopt_exit_offset.ToInt(), it.GetJumpTargetOffset(),
-                        current_offset)) {
-      return true;
-    }
-    // We've reached nesting level 0, i.e. the current JumpLoop concludes a
-    // top-level loop.
-    const int loop_nesting_level = it.GetImmediateOperand(1);
-    if (loop_nesting_level == 0) return false;
-  }
+  // for (; !it.done(); it.Advance()) {
+  //   const int current_offset = it.current_offset();
+  //   // If we've reached the deopt exit, it's contained in the current loop
+  //   // (this is covered by IsInRange below, but this check lets us avoid
+  //   // useless iteration).
+  //   if (current_offset == deopt_exit_offset.ToInt()) return true;
+  //   // We're only interested in loop ranges.
+  //   if (it.current_bytecode() != interpreter::Bytecode::kJumpLoop) continue;
+  //   // Is the deopt exit contained in the current loop?
+  //   if (base::IsInRange(deopt_exit_offset.ToInt(), it.GetJumpTargetOffset(),
+  //                       current_offset)) {
+  //     return true;
+  //   }
+  //   // We've reached nesting level 0, i.e. the current JumpLoop concludes a
+  //   // top-level loop.
+  //   const int loop_nesting_level = it.GetImmediateOperand(1);
+  //   if (loop_nesting_level == 0) return false;
+  // }
 
-  UNREACHABLE();
+  // UNREACHABLE();
 }
 namespace {
 
