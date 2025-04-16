@@ -24,6 +24,11 @@ namespace debug_helper_internal {
 class ReadStringVisitor;
 }  // namespace  debug_helper_internal
 
+namespace compiler::turboshaft {
+template <typename Next>
+class TurboshaftAssemblerOpInterface;
+}
+
 class Heap;
 class MemoryChunkMetadata;
 class ReadOnlyPageMetadata;
@@ -167,8 +172,9 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
 
   static constexpr Address BaseAddress(Address a) {
     // If this changes, we also need to update
-    // CodeStubAssembler::MemoryChunkFromAddress and
+    // CodeStubAssembler::MemoryChunkFromAddress
     // MacroAssembler::MemoryChunkHeaderFromObject
+    // TurboshaftAssemblerOpInterface::MemoryChunkFromAddress
     return a & ~kAlignmentMask;
   }
 
@@ -413,6 +419,8 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   // MetadataOffset().
   friend class CodeStubAssembler;
   friend class MacroAssembler;
+  template <typename Next>
+  friend class compiler::turboshaft::TurboshaftAssemblerOpInterface;
 };
 
 DEFINE_OPERATORS_FOR_FLAGS(MemoryChunk::MainThreadFlags)
