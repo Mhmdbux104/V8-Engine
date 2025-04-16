@@ -97,12 +97,45 @@ class ObjectPreProcessor final {
             kFunctionTemplateInfoCallbackTag),
         o->callback(isolate_));  // Pass the non-redirected value.
   }
+#if V8_ENABLE_GEARBOX
+  V8_INLINE void ResetPlaceholderBuiltin(Tagged<Code> code) {
+    // We just store the preceding builtin id, because if we enable Gearbox, the
+    // next builtin of an ISX variant is the placeholder for this builtin. The
+    // reason why we didn't store static Tagged<Code> here is that the code obj
+    // from argument is the destination of serialization, it may span different
+    // pages, so it may crash if the previous Code object in another page.
+    static Builtin preceding_builtin_id = Builtins::kFirst;
+
+#if DEBUG
+    // Check for whether the two code object which were adjacently processed by
+    // this method have adjacent builtin id.
+    static Builtin second_preceding_builtin_id = Builtins::kFirst;
+    DCHECK_IMPLIES(second_preceding_builtin_id != preceding_builtin_id,
+                   second_preceding_builtin_id ==
+                       Builtins::GetPreviousBuiltin(preceding_builtin_id));
+#endif
+    if (Builtins::IsISXBuiltin(preceding_builtin_id)) {
+      Builtin cur_builtin_id = Builtins::GetNextBuiltin(preceding_builtin_id);
+      Tagged<Code> src = isolate_->builtins()->code(Builtin::kIllegal);
+      Code::CopyFieldsWithGearbox(code, src, isolate_, false);
+      // We should use the placeholder id instead of kIllegal.
+      code->set_builtin_id(cur_builtin_id);
+    }
+#if DEBUG
+    second_preceding_builtin_id = preceding_builtin_id;
+#endif
+    preceding_builtin_id = code->builtin_id();
+  }
+#endif
   void PreProcessCode(Tagged<Code> o) {
     o->ClearInstructionStartForSerialization(isolate_);
     CHECK(!o->has_source_position_table_or_bytecode_offset_table());
     CHECK(!o->has_deoptimization_data_or_interpreter_data());
 #ifdef V8_ENABLE_LEAPTIERING
     CHECK_EQ(o->js_dispatch_handle(), kNullJSDispatchHandle);
+#endif
+#if V8_ENABLE_GEARBOX
+    ResetPlaceholderBuiltin(o);
 #endif
   }
 
