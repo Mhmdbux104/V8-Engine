@@ -138,7 +138,6 @@ var expected = [
   'H4',
   'h11',
   'H4',
-  'h11',
   // For-of: [Symbol.iterator](), next(), body, next(), body, ...
   'i12',
   'i7',
@@ -147,7 +146,6 @@ var expected = [
   'I4',
   'i7',
   'I4',
-  'i7',
   // For-of-let: [Symbol.iterator](), next(), body, next(), ...
   'j18',
   'j11',
@@ -156,7 +154,6 @@ var expected = [
   'J4',
   'j11',
   'J4',
-  'j11',
   // For-var: init, condition, body, next, condition, body, ...
   'k15',
   'k20',
