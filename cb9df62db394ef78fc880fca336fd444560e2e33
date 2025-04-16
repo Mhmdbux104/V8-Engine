@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15ad913_84d80037",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4537,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-16T10:03:06Z",
+      "side": 1,
+      "message": "`+ cont_imm.length`",
+      "range": {
+        "startLine": 4537,
+        "startChar": 36,
+        "endLine": 4537,
+        "endChar": 37
+      },
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430b7c19_c2b51e3a",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5888,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-16T10:03:06Z",
+      "side": 1,
+      "message": "This should be 2, right?\nI wonder why this validates anyway, maybe the second handler happens to be a valid code sequence.",
+      "range": {
+        "startLine": 5888,
+        "startChar": 77,
+        "endLine": 5888,
+        "endChar": 78
+      },
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b2ca79_f95788e4",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5912,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-16T10:03:06Z",
+      "side": 1,
+      "message": "Please remove.",
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd61005f_1facf255",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5920,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-16T10:03:06Z",
+      "side": 1,
+      "message": "This test is confusing, is the tag index immediate of `resume_throw` supposed to be invalid? `ex_tag` seems valid to me.\nI feel like this test passes for the wrong reason: it declares one handler but doesn\u0027t define one, so `WASM_DROP` will be interpreted as the handler and this must somehow result in an invalid tag index error.",
+      "range": {
+        "startLine": 5918,
+        "startChar": 0,
+        "endLine": 5920,
+        "endChar": 0
+      },
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fbe7828_e84ad38e",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5931,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-16T10:03:06Z",
+      "side": 1,
+      "message": "You don\u0027t even need the block AFAICT, the branch would target the function scope which also does not expect any returns.",
+      "range": {
+        "startLine": 5931,
+        "startChar": 17,
+        "endLine": 5931,
+        "endChar": 27
+      },
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d0008e_fc7e95ab",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5955,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-16T10:03:06Z",
+      "side": 1,
+      "message": "This looks like a copy of the test case at l.5930.",
+      "range": {
+        "startLine": 5946,
+        "startChar": 0,
+        "endLine": 5955,
+        "endChar": 0
+      },
+      "revId": "cb9df62db394ef78fc880fca336fd444560e2e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
