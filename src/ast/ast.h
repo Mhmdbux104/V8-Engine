@@ -1917,6 +1917,8 @@ class BinaryOperation final : public Expression {
   Expression* left() const { return left_; }
   Expression* right() const { return right_; }
 
+  void UpdateRight(Expression* expr) { right_ = expr; }
+
   // Returns true if one side is a Smi literal, returning the other side's
   // sub-expression in |subexpr| and the literal Smi in |literal|.
   bool IsSmiLiteralOperation(Expression** subexpr, Tagged<Smi>* literal);
@@ -1952,6 +1954,13 @@ class NaryOperation final : public Expression {
 
   void AddSubsequent(Expression* expr, int pos) {
     subsequent_.emplace_back(expr, pos);
+  }
+
+  Expression* last() const {
+    return subsequent_[subsequent_.size() - 1].expression;
+  }
+  void UpdateLast(Expression* expr) {
+    subsequent_[subsequent_.size() - 1].expression = expr;
   }
 
  private:
