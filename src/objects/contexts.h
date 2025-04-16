@@ -700,6 +700,8 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
 #endif
 
  protected:
+  void PrintContextWithHeader(std::ostream& os, const char* type);
+
   // Setter and getter for elements.
   template <typename MemoryTag>
   Tagged<Object> get(int index, MemoryTag tag) const;

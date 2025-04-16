@@ -434,6 +434,27 @@ TNode<Context> ConstructorBuiltinsAssembler::FastNewFunctionContext(
         StoreObjectFieldNoWriteBarrier(function_context, offset, undefined);
       },
       kTaggedSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+
+  if (scope_type == FUNCTION_SCOPE) {
+    TNode<IntPtrT> index_offset = IntPtrConstant(0);
+    BuildFastLoop<IntPtrT>(
+        vars, index_offset, slots_intptr,
+        [=, this](TNode<IntPtrT> index) {
+          Label skip(this);
+          TNode<IntPtrT> offset = ElementOffsetFromIndex(
+              index, PACKED_ELEMENTS, Context::kTodoHeaderSize);
+          TNode<Uint32T> flag =
+              LoadScopeInfoIsUsedBySingleFunction(scope_info, index);
+          GotoIfNot(Word32Equal(flag, Int32Constant(static_cast<int>(
+                                          UsedBySingleFunctionFlag::kSingle))),
+                    &skip);
+          TNode<ContextCell> cell = AllocateContextCell(undefined);
+          StoreObjectField(function_context, offset, cell);
+          Goto(&skip);
+          BIND(&skip);
+        },
+        1, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+  }
   return function_context;
 }
 
