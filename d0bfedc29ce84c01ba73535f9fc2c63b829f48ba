@@ -16,6 +16,40 @@
       "message": "PTAL!",
       "revId": "d0bfedc29ce84c01ba73535f9fc2c63b829f48ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613d7651_bbd32819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-17T15:37:33Z",
+      "side": 1,
+      "message": "looks good with suggestion",
+      "revId": "d0bfedc29ce84c01ba73535f9fc2c63b829f48ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6333e54d_033f0a32",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-17T15:37:33Z",
+      "side": 1,
+      "message": "If you created the whole builtin in Torque then none of the `DetachContextCellDescriptor` stuff would be needed and your CL will be much simpler. Torque would create a TFS builtin (with default set of registers).\n\nHow about just \n```\nbuiltin DetachContextCell(c: Context, i: intptr, val: JSAny): JSAny {\n  ...\n  return Undefined;\n}\n```\n\nTFC are supposed to be used for cases when we really care about on which registers do we pass arguments. This is relevant, for example, when one builtin would like to jump to another one with a similar set of arguments (`LoadICTrampoline` -\u003e `LoadIC`).",
+      "revId": "d0bfedc29ce84c01ba73535f9fc2c63b829f48ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
