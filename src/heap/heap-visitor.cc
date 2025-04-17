@@ -90,7 +90,8 @@ static void ClearWeakList(Heap* heap, Tagged<Object> list) {
 template <>
 struct WeakListVisitor<Context> {
   static void SetWeakNext(Tagged<Context> context, Tagged<HeapObject> next) {
-    context->set(Context::NEXT_CONTEXT_LINK, next, UPDATE_WRITE_BARRIER);
+    context->StoreElementNoCell(Context::NEXT_CONTEXT_LINK, next, kRelaxedStore,
+                                UPDATE_WRITE_BARRIER);
   }
 
   static Tagged<Object> WeakNext(Tagged<Context> context) {
@@ -122,11 +123,12 @@ struct WeakListVisitor<Context> {
   static void DoWeakList(Heap* heap, Tagged<Context> context,
                          WeakObjectRetainer* retainer, int index) {
     // Visit the weak list, removing dead intermediate elements.
-    Tagged<Object> list_head =
-        VisitWeakList<T>(heap, context->get(index), retainer);
+    Tagged<Object> list_head = VisitWeakList<T>(
+        heap, context->LoadElementNoCell(index, kRelaxedLoad), retainer);
 
     // Update the list head.
-    context->set(index, list_head, UPDATE_WRITE_BARRIER);
+    context->StoreElementNoCell(index, list_head, kRelaxedStore,
+                                UPDATE_WRITE_BARRIER);
 
     if (MustRecordSlots(heap)) {
       // Record the updated slot if necessary.
