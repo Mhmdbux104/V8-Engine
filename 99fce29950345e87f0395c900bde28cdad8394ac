@@ -34,6 +34,24 @@
       "parentUuid": "6a93bcc9_95fc64dd",
       "revId": "99fce29950345e87f0395c900bde28cdad8394ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e8e33b_6fe9b29a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-17T12:58:27Z",
+      "side": 1,
+      "message": "The reason I mention it is that it might not be necessary to add the logic in bytecode generation to track uses for property keys.",
+      "parentUuid": "97103f6f_f0972b5f",
+      "revId": "99fce29950345e87f0395c900bde28cdad8394ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
