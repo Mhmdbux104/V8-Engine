@@ -63,6 +63,30 @@
       },
       "revId": "00b9586c322b38a237b37ca85557a2748674d93f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee77b3cc_47cd3a4c",
+        "filename": "test/mjsunit/regress-410109077.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-17T09:15:45Z",
+      "side": 1,
+      "message": "Nope, the hole happens because,",
+      "parentUuid": "5a2f04d8_f92e8ee7",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "00b9586c322b38a237b37ca85557a2748674d93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
