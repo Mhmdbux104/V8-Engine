@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 type TieringState extends uint16 constexpr 'TieringState';
+type SmiElementsToNonSmiElementsState extends uint16
+    constexpr 'SmiElementsToNonSmiElementsState';
 
 bitfield struct FeedbackVectorFlags extends uint16 {
   @if(V8_ENABLE_LEAPTIERING) tiering_in_progress: bool: 1 bit;
@@ -17,10 +19,15 @@ bitfield struct FeedbackVectorFlags extends uint16 {
   @ifnot(V8_ENABLE_LEAPTIERING) maybe_has_turbofan_code: bool: 1 bit;
   osr_tiering_in_progress: bool: 1 bit;
   interrupt_budget_reset_by_ic_change: bool: 1 bit;
+  profiling: bool: 1 bit;
+  deserialized: bool: 1 bit;
+  delay_deserialize: bool: 1 bit;
+  smi_elements_to_non_smi_elements_state: SmiElementsToNonSmiElementsState:
+      2 bit;
   @if(V8_ENABLE_LEAPTIERING) all_your_bits_are_belong_to_jgruber:
-      uint32: 13 bit;
-  @ifnot(V8_ENABLE_LEAPTIERING) all_your_bits_are_belong_to_jgruber:
       uint32: 8 bit;
+  @ifnot(V8_ENABLE_LEAPTIERING) all_your_bits_are_belong_to_jgruber:
+      uint32: 3 bit;
 }
 
 bitfield struct OsrState extends uint8 {
