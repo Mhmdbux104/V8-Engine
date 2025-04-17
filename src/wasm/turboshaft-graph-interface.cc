@@ -4003,7 +4003,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   void ContNew(FullDecoder* decoder, const ContIndexImmediate& imm,
                const Value& func_ref, Value* result) {
-    UNIMPLEMENTED();
+    result->op =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmContNew>(
+            decoder, {__ Word32Constant(imm.index), func_ref.op});
+    instance_cache_.ReloadCachedMemory();
   }
 
   void ContBind(FullDecoder* decoder, const ContIndexImmediate& orig_imm,

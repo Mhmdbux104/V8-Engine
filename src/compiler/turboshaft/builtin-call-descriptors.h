@@ -1247,6 +1247,18 @@ struct BuiltinCallDescriptor {
     static constexpr OpEffects kEffects = base_effects.CanReadMemory();
   };
 
+  struct WasmContNew : public Descriptor<WasmContNew> {
+    static constexpr auto kFunction = Builtin::kWasmContNew;
+    using arguments_t = std::tuple<V<ScopeInfo>, V<Word32>>;
+    using results_t = std::tuple<V<Context>>;
+
+    static constexpr bool kNeedsFrameState = true;
+    static constexpr bool kNeedsContext = true;
+    static constexpr Operator::Properties kProperties = Operator::kEliminatable;
+    static constexpr OpEffects kEffects =
+        base_effects.CanReadMemory().CanAllocate();
+  };
+
   struct ThrowDataViewDetachedError
       : public Descriptor<ThrowDataViewDetachedError> {
     static constexpr auto kFunction = Builtin::kThrowDataViewDetachedError;
