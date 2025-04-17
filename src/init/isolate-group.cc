@@ -19,6 +19,7 @@
 #include "src/heap/trusted-range.h"
 #include "src/sandbox/code-pointer-table-inl.h"
 #include "src/sandbox/sandbox.h"
+#include "src/utils/allocation.h"
 #include "src/utils/memcopy.h"
 #include "src/utils/utils.h"
 
@@ -106,9 +107,11 @@ IsolateGroup::~IsolateGroup() {
   code_pointer_table_.TearDown();
 #endif  // V8_ENABLE_SANDBOX
 
+#if !(V8_EXTERNAL_CODE_SPACE && V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES)
   // Reset before `reservation_` for pointer compression but disabled external
   // code space.
   code_range_.reset();
+#endif
 
 #ifdef V8_COMPRESS_POINTERS
   DCHECK(reservation_.IsReserved());
@@ -227,6 +230,20 @@ void IsolateGroup::Release() {
 }
 
 namespace {
+#if defined(V8_EXTERNAL_CODE_SPACE) && \
+    defined(V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES)
+CodeRange* process_wide_code_range_ = nullptr;
+V8_DECLARE_ONCE(init_process_wide_code_range_once);
+void InitProcessWideCodeRange(size_t requested_size) {
+  CodeRange* code_range = new CodeRange();
+  if (!code_range->InitReservation(GetPlatformPageAllocator(), requested_size,
+                                   /* immutable */ true)) {
+    V8::FatalProcessOutOfMemory(
+        nullptr, "Failed to reserve virtual memory for CodeRange");
+  }
+  process_wide_code_range_ = code_range;
+}
+#else
 void InitCodeRangeOnce(std::unique_ptr<CodeRange>* code_range_member,
                        v8::PageAllocator* page_allocator, size_t requested_size,
                        bool immutable) {
@@ -244,12 +261,34 @@ void InitCodeRangeOnce(std::unique_ptr<CodeRange>* code_range_member,
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 #endif  // V8_EXTERNAL_CODE_SPACE
 }
+#endif  // V8_EXTERNAL_CODE_SPACE && V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 }  // namespace
 
 CodeRange* IsolateGroup::EnsureCodeRange(size_t requested_size) {
+#if defined(V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES) && \
+    defined(V8_EXTERNAL_CODE_SPACE)
+  base::CallOnce(&init_process_wide_code_range_once, InitProcessWideCodeRange,
+                 requested_size);
+  return process_wide_code_range_;
+#else
+  v8::PageAllocator* page_allocator = V8_EXTERNAL_CODE_SPACE_BOOL
+                                          ? GetPlatformPageAllocator()
+                                          : page_allocator_;
   base::CallOnce(&init_code_range_, InitCodeRangeOnce, &code_range_,
-                 page_allocator_, requested_size, process_wide_);
+                 page_allocator, requested_size, process_wide_);
   return code_range_.get();
+#endif
+}
+
+CodeRange* IsolateGroup::GetCodeRange() const {
+#if defined(V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES) && \
+    defined(V8_EXTERNAL_CODE_SPACE)
+  DCHECK(process_wide_code_range_);
+  return process_wide_code_range_;
+#else
+  DCHECK(code_range_);
+  return code_range_.get();
+#endif
 }
 
 ReadOnlyArtifacts* IsolateGroup::InitializeReadOnlyArtifacts() {
@@ -360,6 +399,13 @@ IsolateGroup* IsolateGroup::New() {
 
 // static
 void IsolateGroup::ReleaseDefault() {
+#if defined(V8_EXTERNAL_CODE_SPACE) && \
+    defined(V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES)
+  if (process_wide_code_range_) {
+    // We need this only for testing.
+    delete process_wide_code_range_;
+  }
+#endif
   IsolateGroup* group = GetDefault();
   CHECK_EQ(group->reference_count_.load(), 1);
   CHECK(!group->has_shared_space_isolate());
