@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73972f92_37f161c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-17T07:45:41Z",
+      "side": 1,
+      "message": "Thanks! Unfortunately I won\u0027t be able to look into this any deeper before Easter.",
+      "revId": "71ca28e5deb2dffff11d9551b8ba81a6c6cf95db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c99765_64b97176",
+        "filename": "test/mjsunit/maglev/prop-expr-getsuperbase-before-topropertykey-getvalue.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-17T07:45:41Z",
+      "side": 1,
+      "message": "Here and in other tests: I don\u0027t think it makes sense to optimize without gathering feedback first. But there we need to think, do we want to gather feedback with the prototype-changing behavior or without it? I don\u0027t know. Needs to be investigated which way we want and which way would trigger wrong behavior (if there was a bug).\n\nWhich map do we want to be in the feedback? Maybe the old home object prototype? Maybe both the old home object prototype and the new home object prototype? And then we\u0027d want to test that when we do the prototype-changing key conversion, that we probe the IC with the correct prototype\u0027s map.\n\nOh, and in this test, both proto and proto2 have the same map, we maybe don\u0027t want that when we test the ICs / Maglev / Turbofan? (Or do we?)",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "71ca28e5deb2dffff11d9551b8ba81a6c6cf95db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
