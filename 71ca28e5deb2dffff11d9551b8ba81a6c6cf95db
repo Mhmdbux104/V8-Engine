@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d636b1_018ea3ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-17T07:57:08Z",
+      "side": 1,
+      "message": "No worries at all — it seems more complex than I expected. I\u0027ll read through the document in the meantime. I\u0027m not too familiar with ICs and the type-feedback system, so your material and advice will be super helpful. Thanks again :)",
+      "parentUuid": "73972f92_37f161c6",
+      "revId": "71ca28e5deb2dffff11d9551b8ba81a6c6cf95db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4c99765_64b97176",
