@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a93bcc9_95fc64dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-17T12:47:52Z",
+      "side": 1,
+      "message": "We were discussing today that this cache might be generally useful on string literal additions even outside property keys, e.g. there was a pattern of `eval(expr + \"()\")` which would have benefitted from early internalisation (to avoid re-hashing over and over for the eval cache)",
+      "revId": "99fce29950345e87f0395c900bde28cdad8394ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
