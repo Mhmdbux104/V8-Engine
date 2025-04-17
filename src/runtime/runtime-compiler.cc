@@ -507,6 +507,57 @@ void DeoptAllOsrLoopsContainingDeoptExit(Isolate* isolate,
   }
 }
 
+Tagged<Object> CompileOptimizedOSR(Isolate* isolate,
+                                   DirectHandle<JSFunction> function,
+                                   CodeKind min_opt_level,
+                                   BytecodeOffset osr_offset) {
+  ConcurrencyMode mode =
+      V8_LIKELY(isolate->concurrent_recompilation_enabled() &&
+                v8_flags.concurrent_osr)
+          ? ConcurrencyMode::kConcurrent
+          : ConcurrencyMode::kSynchronous;
+
+  if (V8_UNLIKELY(isolate->EfficiencyModeEnabledForTiering() &&
+                  min_opt_level == CodeKind::MAGLEV)) {
+    mode = ConcurrencyMode::kSynchronous;
+  }
+
+  DirectHandle<Code> result;
+  if (!Compiler::CompileOptimizedOSR(
+           isolate, function, osr_offset, mode,
+           (maglev::IsMaglevOsrEnabled() && min_opt_level == CodeKind::MAGLEV)
+               ? CodeKind::MAGLEV
+               : CodeKind::TURBOFAN_JS)
+           .ToHandle(&result) ||
+      result->marked_for_deoptimization()) {
+    // An empty result can mean one of two things:
+    // 1) we've started a concurrent compilation job - everything is fine.
+    // 2) synchronous compilation failed for some reason.
+
+#ifndef V8_ENABLE_LEAPTIERING
+    if (!function->HasAttachedOptimizedCode(isolate)) {
+      function->UpdateCode(function->shared()->GetCode(isolate));
+    }
+#endif  // V8_ENABLE_LEAPTIERING
+
+    return Smi::zero();
+  }
+
+  DCHECK(!result.is_null());
+  DCHECK(result->is_turbofanned() || result->is_maglevved());
+  DCHECK(CodeKindIsOptimizedJSFunction(result->kind()));
+
+#ifdef DEBUG
+  Tagged<DeoptimizationData> data =
+      Cast<DeoptimizationData>(result->deoptimization_data());
+  DCHECK_EQ(BytecodeOffset(data->OsrBytecodeOffset().value()), osr_offset);
+  DCHECK_GE(data->OsrPcOffset().value(), 0);
+#endif  // DEBUG
+
+  // First execution logging happens in LogOrTraceOptimizedOSREntry
+  return *result;
+}
+
 }  // namespace
 
 RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
@@ -568,23 +619,23 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   // inside the outermost loop containing a loop that can trigger OSR
   // compilation, we remove the OSR code, it will avoid hit the out of date OSR
   // code and soon later deoptimization.
-  //
-  // For OSR'd code, we keep the optimized code around if deoptimization occurs
-  // outside the outermost loop containing the loop that triggered OSR
-  // compilation. The reasoning is that OSR is intended to speed up the
-  // long-running loop; so if the deoptimization occurs outside this loop it is
-  // still worth jumping to the OSR'd code on the next run. The reduced cost of
-  // the loop should pay for the deoptimization costs.
   const BytecodeOffset osr_offset = optimized_code->osr_offset();
   if (osr_offset.IsNone()) {
     Deoptimizer::DeoptimizeFunction(
         *function, LazyDeoptimizeReason::kEagerDeopt, *optimized_code);
-    DeoptAllOsrLoopsContainingDeoptExit(isolate, *function, deopt_exit_offset);
-  } else if (deopt_reason != DeoptimizeReason::kOSREarlyExit &&
-             Deoptimizer::DeoptExitIsInsideOsrLoop(
-                 isolate, *function, deopt_exit_offset, osr_offset)) {
-    Deoptimizer::DeoptimizeFunction(
-        *function, LazyDeoptimizeReason::kEagerDeopt, *optimized_code);
+  } else {
+    // For OSR'd code, we keep the optimized code around if deoptimization
+    // occurs outside the outermost loop containing the loop that triggered OSR
+    // compilation. The reasoning is that OSR is intended to speed up the
+    // long-running loop; so if the deoptimization occurs outside this loop it
+    // is still worth jumping to the OSR'd code on the next run. The reduced
+    // cost of the loop should pay for the deoptimization costs.
+    DCHECK_NE(deopt_reason, DeoptimizeReason::kOSREarlyExit);
+    if (Deoptimizer::DeoptExitIsInsideOsrLoop(isolate, *function,
+                                              deopt_exit_offset, osr_offset)) {
+      DeoptAllOsrLoopsContainingDeoptExit(isolate, *function,
+                                          deopt_exit_offset);
+    }
   }
 
   return ReadOnlyRoots(isolate).undefined_value();
@@ -635,57 +686,6 @@ void GetOsrOffsetAndFunctionForOSR(Isolate* isolate, BytecodeOffset* osr_offset,
 
   DCHECK(!osr_offset->IsNone());
   DCHECK((*function)->shared()->HasBytecodeArray());
-}
-
-Tagged<Object> CompileOptimizedOSR(Isolate* isolate,
-                                   DirectHandle<JSFunction> function,
-                                   CodeKind min_opt_level,
-                                   BytecodeOffset osr_offset) {
-  ConcurrencyMode mode =
-      V8_LIKELY(isolate->concurrent_recompilation_enabled() &&
-                v8_flags.concurrent_osr)
-          ? ConcurrencyMode::kConcurrent
-          : ConcurrencyMode::kSynchronous;
-
-  if (V8_UNLIKELY(isolate->EfficiencyModeEnabledForTiering() &&
-                  min_opt_level == CodeKind::MAGLEV)) {
-    mode = ConcurrencyMode::kSynchronous;
-  }
-
-  DirectHandle<Code> result;
-  if (!Compiler::CompileOptimizedOSR(
-           isolate, function, osr_offset, mode,
-           (maglev::IsMaglevOsrEnabled() && min_opt_level == CodeKind::MAGLEV)
-               ? CodeKind::MAGLEV
-               : CodeKind::TURBOFAN_JS)
-           .ToHandle(&result) ||
-      result->marked_for_deoptimization()) {
-    // An empty result can mean one of two things:
-    // 1) we've started a concurrent compilation job - everything is fine.
-    // 2) synchronous compilation failed for some reason.
-
-#ifndef V8_ENABLE_LEAPTIERING
-    if (!function->HasAttachedOptimizedCode(isolate)) {
-      function->UpdateCode(function->shared()->GetCode(isolate));
-    }
-#endif  // V8_ENABLE_LEAPTIERING
-
-    return Smi::zero();
-  }
-
-  DCHECK(!result.is_null());
-  DCHECK(result->is_turbofanned() || result->is_maglevved());
-  DCHECK(CodeKindIsOptimizedJSFunction(result->kind()));
-
-#ifdef DEBUG
-  Tagged<DeoptimizationData> data =
-      Cast<DeoptimizationData>(result->deoptimization_data());
-  DCHECK_EQ(BytecodeOffset(data->OsrBytecodeOffset().value()), osr_offset);
-  DCHECK_GE(data->OsrPcOffset().value(), 0);
-#endif  // DEBUG
-
-  // First execution logging happens in LogOrTraceOptimizedOSREntry
-  return *result;
 }
 
 }  // namespace
