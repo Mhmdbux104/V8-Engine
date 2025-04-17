@@ -882,7 +882,7 @@ class V8_NODISCARD IsCompiledScope {
   inline bool is_compiled() const { return is_compiled_; }
 
  private:
-  MaybeHandle<HeapObject> retain_code_;
+  MaybeDirectHandle<HeapObject> retain_code_;
   bool is_compiled_;
 };
 
