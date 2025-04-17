@@ -22,6 +22,30 @@
       },
       "revId": "5272d1041128e93b7565740831ebb435794f2564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d173992f_3bb2e35c",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2162,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-04-17T14:30:23Z",
+      "side": 0,
+      "message": "Cool if that works. If so we should copy this pattern to the scanner.cc where relevant.",
+      "parentUuid": "e4ea1d68_4228cd86",
+      "range": {
+        "startLine": 2162,
+        "startChar": 18,
+        "endLine": 2162,
+        "endChar": 25
+      },
+      "revId": "5272d1041128e93b7565740831ebb435794f2564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
