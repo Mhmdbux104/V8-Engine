@@ -17,6 +17,10 @@
 //
 // For more information, see https://goo.gl/yMeyUY.
 
+#include <ptrauth.h>
+
+#include <iostream>
+
 #include "src/trap-handler/trap-handler-internal.h"
 
 namespace v8 {
@@ -46,6 +50,30 @@ std::atomic_flag SandboxRecordsLock::spinlock_ = ATOMIC_FLAG_INIT;
 std::atomic_flag MetadataLock::spinlock_;
 std::atomic_flag SandboxRecordsLock::spinlock_;
 #endif
+
+int* GetThreadInWasmThreadLocalAddress() {
+  std::cout << "Value " << g_thread_in_wasm_code << "\n";
+  int* ptr = &g_thread_in_wasm_code;
+  std::cout << "Ptr " << ptr << "\n";
+  return ptrauth_strip(&g_thread_in_wasm_code,
+                       ptrauth_key_process_dependent_code);
+}
+
+bool IsThreadInWasm() { return g_thread_in_wasm_code; }
+
+void SetThreadInWasm() {
+  if (IsTrapHandlerEnabled()) {
+    TH_DCHECK(!IsThreadInWasm());
+    g_thread_in_wasm_code = true;
+  }
+}
+
+void ClearThreadInWasm() {
+  if (IsTrapHandlerEnabled()) {
+    TH_DCHECK(IsThreadInWasm());
+    g_thread_in_wasm_code = false;
+  }
+}
 
 MetadataLock::MetadataLock() {
   if (g_thread_in_wasm_code) {

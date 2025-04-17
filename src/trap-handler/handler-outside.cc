@@ -19,12 +19,14 @@
 //
 // For the code that runs in the trap handler itself, see handler-inside.cc.
 
+#include <ptrauth.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include <atomic>
+#include <iostream>
 #include <limits>
 
 #include "src/trap-handler/trap-handler-internal.h"
@@ -277,7 +279,14 @@ void UnregisterV8Sandbox(uintptr_t base, size_t size) {
   free(current);
 }
 
-int* GetThreadInWasmThreadLocalAddress() { return &g_thread_in_wasm_code; }
+#if 0
+int* GetThreadInWasmThreadLocalAddress() {
+  std::cout << "Value " << g_thread_in_wasm_code  << "\n";
+  int* ptr = &g_thread_in_wasm_code;
+  std::cout << "Ptr " << ptr << "\n";
+  return ptrauth_strip(&g_thread_in_wasm_code, ptrauth_key_process_dependent_code);
+}
+#endif
 
 size_t GetRecoveredTrapCount() {
   return gRecoveredTrapCount.load(std::memory_order_relaxed);

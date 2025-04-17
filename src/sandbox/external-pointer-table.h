@@ -106,6 +106,84 @@ struct ExternalPointerTableEntry {
  private:
   friend class ExternalPointerTable;
 
+  // For ARM64e, the addresses are the full width so we must store the meta
+  // data along side another word.
+#if defined(__arm64e__)
+  // TODO(saelo): generalize this payload struct and reuse it for all other
+  // pointer table that use type tags. For that, we probably will have to make
+  // this more flexible, allowing shifts and masks to be applied to both the
+  // tag- and payload bits since the tables store the tag bits differently.
+  struct Payload {
+    Payload(Address pointer, ExternalPointerTag tag)
+        : encoded_word_(Tag(pointer, tag)) {}
+
+    static Address Tag(Address pointer, ExternalPointerTag tag) {
+      DCHECK_LE(tag, kLastExternalPointerTag);
+      return pointer | (static_cast<Address>(tag) << kExternalPointerTagShift);
+    }
+
+    static bool CheckTag(Address content, ExternalPointerTagRange tag_range) {
+      // TODO(saelo): use well-known null entries per type tag instead of a
+      // generic null entry. Then this check can be removed.
+      if (ExternalPointerCanBeEmpty(tag_range) && !content) {
+        return true;
+      }
+
+      ExternalPointerTag tag = static_cast<ExternalPointerTag>(
+          (content & kExternalPointerTagMask) >> kExternalPointerTagShift);
+      return tag_range.Contains(tag);
+    }
+
+    bool IsTaggedWithTagIn(ExternalPointerTagRange tag_range) const {
+      return CheckTag(encoded_word_, tag_range);
+    }
+
+    bool IsTaggedWith(ExternalPointerTag tag) const {
+      return IsTaggedWithTagIn(ExternalPointerTagRange(tag));
+    }
+
+    void SetMarkBit() { encoded_word_ |= kExternalPointerMarkBit; }
+
+    void ClearMarkBit() { encoded_word_ &= ~kExternalPointerMarkBit; }
+
+    bool HasMarkBitSet() const {
+      return encoded_word_ & kExternalPointerMarkBit;
+    }
+
+    uint32_t ExtractFreelistLink() const {
+      return static_cast<uint32_t>(encoded_word_);
+    }
+
+    ExternalPointerTag ExtractTag() const {
+      return static_cast<ExternalPointerTag>(
+          (encoded_word_ & kExternalPointerTagMask) >>
+          kExternalPointerTagShift);
+    }
+
+    bool ContainsFreelistLink() const {
+      return IsTaggedWith(kExternalPointerFreeEntryTag);
+    }
+
+    bool ContainsEvacuationEntry() const {
+      return IsTaggedWith(kExternalPointerEvacuationEntryTag);
+    }
+
+    bool ContainsPointer() const {
+      return !ContainsFreelistLink() && !ContainsEvacuationEntry();
+    }
+
+    bool operator==(Payload other) const {
+      return encoded_word_ == other.encoded_word_;
+    }
+
+    bool operator!=(Payload other) const {
+      return encoded_word_ != other.encoded_word_;
+    }
+
+   private:
+    Address encoded_word_;
+  };
+#else
   // TODO(saelo): generalize this payload struct and reuse it for all other
   // pointer table that use type tags. For that, we probably will have to make
   // this more flexible, allowing shifts and masks to be applied to both the
@@ -194,6 +272,7 @@ struct ExternalPointerTableEntry {
    private:
     Address encoded_word_;
   };
+#endif
 
   inline Payload GetRawPayload() {
     return payload_.load(std::memory_order_relaxed);
@@ -203,7 +282,7 @@ struct ExternalPointerTableEntry {
   }
 
   inline void MaybeUpdateRawPointerForLSan(Address value) {
-#if defined(LEAK_SANITIZER)
+#if defined(LEAK_SANITIZER) || defined(__arm64e__)
     raw_pointer_for_lsan_ = value;
 #endif  // LEAK_SANITIZER
   }
@@ -213,7 +292,7 @@ struct ExternalPointerTableEntry {
   // external pointer).
   std::atomic<Payload> payload_;
 
-#if defined(LEAK_SANITIZER)
+#if defined(LEAK_SANITIZER) || defined(__arm64e__)
   //  When LSan is active, it must be able to detect live references to heap
   //  allocations from an external pointer table. It will, however, not be able
   //  to recognize the encoded pointers as they will have their top bits set. So
@@ -231,7 +310,7 @@ struct ExternalPointerTableEntry {
 #endif  // LEAK_SANITIZER
 };
 
-#if defined(LEAK_SANITIZER)
+#if defined(LEAK_SANITIZER) || defined(__arm64e__)
 //  When LSan is active, we need "fat" entries, see above.
 static_assert(sizeof(ExternalPointerTableEntry) == 16);
 #else
@@ -312,7 +391,7 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
       CompactibleExternalEntityTable<ExternalPointerTableEntry,
                                      kExternalPointerTableReservationSize>;
 
-#if defined(LEAK_SANITIZER)
+#if defined(LEAK_SANITIZER) || defined(__arm64e__)
   //  When LSan is active, we use "fat" entries, see above.
   static_assert(kMaxExternalPointers == kMaxCapacity * 2);
 #else

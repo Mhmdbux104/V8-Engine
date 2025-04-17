@@ -477,10 +477,18 @@ void SignalHandler::FillRegisterState(void* context, RegisterState* state) {
 #elif V8_OS_IOS
 
 #if V8_TARGET_ARCH_ARM64
+#if __DARWIN_OPAQUE_ARM_THREAD_STATE64
+  // Building for the iOS device.
+  // state->pc = reinterpret_cast<void*>(mcontext->__ss.__pc);
+  // state->sp = reinterpret_cast<void*>(mcontext->__ss.__sp);
+  // state->fp = reinterpret_cast<void*>(mcontext->__ss.__fp);
+  (void)mcontext;
+#else
   // Building for the iOS device.
   state->pc = reinterpret_cast<void*>(mcontext->__ss.__pc);
   state->sp = reinterpret_cast<void*>(mcontext->__ss.__sp);
   state->fp = reinterpret_cast<void*>(mcontext->__ss.__fp);
+#endif
 #elif V8_TARGET_ARCH_X64
   // Building for the iOS simulator.
   state->pc = reinterpret_cast<void*>(mcontext->__ss.__rip);

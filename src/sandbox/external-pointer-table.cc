@@ -173,8 +173,12 @@ uint32_t ExternalPointerTable::EvacuateAndSweepAndCompact(Space* space,
 
         // An evacuation entry contains the address of the external pointer
         // field that owns the entry that is to be evacuated.
+#if defined(__arm64e__)
+        Address handle_location = at(i).raw_pointer_for_lsan_;
+#else
         Address handle_location =
             payload.ExtractEvacuationEntryHandleLocation();
+#endif
         DCHECK_NE(handle_location, kNullAddress);
 
         // The external pointer field may have been invalidated in the meantime
