@@ -33,6 +33,24 @@
       "message": "Doesn\u0027t this feel like it\u0027s getting out of hand here and make code rather unreadable?",
       "revId": "66c70c4851059a0e7207759b8519aa03a15a7e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2b558a_0ba1e1cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-17T10:38:44Z",
+      "side": 1,
+      "message": "It does. I suppose we could look into treating all scopes as background scopes, but 1) main thread scopes use a faster path so we\u0027ll need to evaluate it (hopefully it won\u0027t be noticeable on benchmarks), and 2) there\u0027s some statistics we\u0027re only collecting for main thread scopes (e.g. long task stats for incremental steps) so we might need to give those up (I personally don\u0027t recall ever using them).\nIs that something you think is worth doing as a followup?",
+      "parentUuid": "79f2ca5e_ed945431",
+      "revId": "66c70c4851059a0e7207759b8519aa03a15a7e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
