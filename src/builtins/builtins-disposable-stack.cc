@@ -241,8 +241,8 @@ BUILTIN(DisposableStackPrototypeMove) {
   // 5. Set newDisposableStack.[[DisposableState]] to pending.
 
   Tagged<JSFunction> constructor_function =
-      Cast<JSFunction>(isolate->native_context()->get(
-          Context::JS_DISPOSABLE_STACK_FUNCTION_INDEX));
+      Cast<JSFunction>(isolate->native_context()->LoadElementNoCell(
+          Context::JS_DISPOSABLE_STACK_FUNCTION_INDEX, kRelaxedLoad));
   DirectHandle<Map> map(constructor_function->initial_map(), isolate);
 
   DirectHandle<JSSyncDisposableStack> new_disposable_stack =

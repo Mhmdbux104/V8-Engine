@@ -26,11 +26,16 @@ DirectHandle<JSPromise> UnlockAsyncLockedMutexFromPromiseHandler(
     Isolate* isolate) {
   DirectHandle<Context> context(isolate->context(), isolate);
   DirectHandle<Object> mutex(
-      context->get(JSAtomicsMutex::kMutexAsyncContextSlot), isolate);
+      context->LoadElementNoCell(JSAtomicsMutex::kMutexAsyncContextSlot,
+                                 kRelaxedLoad),
+      isolate);
   DirectHandle<Object> unlock_promise(
-      context->get(JSAtomicsMutex::kUnlockedPromiseAsyncContextSlot), isolate);
+      context->LoadElementNoCell(
+          JSAtomicsMutex::kUnlockedPromiseAsyncContextSlot, kRelaxedLoad),
+      isolate);
   DirectHandle<Object> waiter_wrapper_obj(
-      context->get(JSAtomicsMutex::kAsyncLockedWaiterAsyncContextSlot),
+      context->LoadElementNoCell(
+          JSAtomicsMutex::kAsyncLockedWaiterAsyncContextSlot, kRelaxedLoad),
       isolate);
 
   auto js_mutex = Cast<JSAtomicsMutex>(mutex);
@@ -390,7 +395,9 @@ BUILTIN(AtomicsConditionAcquireLock) {
 
   DirectHandle<Context> context(isolate->context(), isolate);
   DirectHandle<Object> js_mutex_obj(
-      context->get(JSAtomicsCondition::kMutexAsyncContextSlot), isolate);
+      context->LoadElementNoCell(JSAtomicsCondition::kMutexAsyncContextSlot,
+                                 kRelaxedLoad),
+      isolate);
   DirectHandle<JSAtomicsMutex> js_mutex = Cast<JSAtomicsMutex>(js_mutex_obj);
   DirectHandle<JSPromise> lock_promise =
       JSAtomicsMutex::LockAsyncWrapperForWait(isolate, js_mutex);
