@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "66c70c4851059a0e7207759b8519aa03a15a7e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f2ca5e_ed945431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-17T10:05:34Z",
+      "side": 1,
+      "message": "Doesn\u0027t this feel like it\u0027s getting out of hand here and make code rather unreadable?",
+      "revId": "66c70c4851059a0e7207759b8519aa03a15a7e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
