@@ -2015,6 +2015,7 @@ filegroup(
         "src/objects/dependent-code-inl.h",
         "src/objects/descriptor-array.h",
         "src/objects/descriptor-array-inl.h",
+        "src/objects/dictionary.cc",
         "src/objects/dictionary.h",
         "src/objects/dictionary-inl.h",
         "src/objects/elements.cc",

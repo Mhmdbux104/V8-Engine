@@ -5607,6 +5607,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/objects/debug-objects.cc",
     "src/objects/deoptimization-data.cc",
     "src/objects/dependent-code.cc",
+    "src/objects/dictionary.cc",
     "src/objects/elements-kind.cc",
     "src/objects/elements.cc",
     "src/objects/embedder-data-array.cc",
