@@ -310,6 +310,14 @@ TF_BUILTIN(ResumeGeneratorBaseline, GeneratorBuiltinsAssembler) {
   Return(LoadJSGeneratorObjectInputOrDebugPos(generator));
 }
 
+TF_BUILTIN(DetachContextCell, CodeStubAssembler) {
+  auto context = Parameter<Context>(Descriptor::kTheContext);
+  auto new_value = Parameter<JSAny>(Descriptor::kNewValue);
+  auto index = UncheckedParameter<IntPtrT>(Descriptor::kIndex);
+  DetachContextCell(context, index, new_value);
+  Return(UndefinedConstant());
+}
+
 #include "src/codegen/undef-code-stub-assembler-macros.inc"
 
 }  // namespace internal

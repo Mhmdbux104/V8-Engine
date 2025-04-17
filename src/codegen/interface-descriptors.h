@@ -83,6 +83,7 @@ namespace internal {
   V(DefineKeyedOwn)                                  \
   V(DefineKeyedOwnBaseline)                          \
   V(DefineKeyedOwnWithVector)                        \
+  V(DetachContextCell)                               \
   V(FastNewObject)                                   \
   V(FindNonDefaultConstructorOrConstruct)            \
   V(ForInPrepare)                                    \
@@ -2723,6 +2724,19 @@ class DebugPrintFloat64Descriptor
   DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::TaggedPointer(),
                                     MachineType::Float64())
   DECLARE_DEFAULT_DESCRIPTOR(DebugPrintFloat64Descriptor)
+};
+
+class DetachContextCellDescriptor final
+    : public StaticCallInterfaceDescriptor<DetachContextCellDescriptor> {
+ public:
+  INTERNAL_DESCRIPTOR()
+  DEFINE_PARAMETERS_NO_CONTEXT(kTheContext, kNewValue, kIndex)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kContext
+                         MachineType::AnyTagged(),  // kNewValue
+                         MachineType::IntPtr(),     // kIndex
+  )
+  DECLARE_DESCRIPTOR(DetachContextCellDescriptor)
+  static constexpr inline auto registers();
 };
 
 #define DEFINE_TFS_BUILTIN_DESCRIPTOR(Name, DoesNeedContext, ...)            \

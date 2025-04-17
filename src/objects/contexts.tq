@@ -314,6 +314,16 @@ builtin StoreContextElementBaseline(
   return Undefined;
 }
 
+@export
+macro DetachContextCell(c: Context, i: intptr, val: JSAny): void {
+  // We should only call this builtin if the slot contains a context cell.
+  const cell = Cast<ContextCell>(c.elements[i]) otherwise unreachable;
+  NotifyContextCellStateWillChange(cell);
+  cell.tagged_value = kZero;
+  c.elements[i] = val;
+  cell.state = kContextCellDetached;
+}
+
 namespace runtime {
 extern runtime NotifyContextCellStateWillChange(NoContext, ContextCell): JSAny;
 }  // namespace runtime
