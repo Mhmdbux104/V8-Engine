@@ -8693,6 +8693,31 @@ TNode<BoolT> CodeStubAssembler::FixedArraySizeDoesntFitInNewSpace(
       element_count, IntPtrOrSmiConstant<TIndex>(max_newspace_elements));
 }
 
+TNode<Uint16T> CodeStubAssembler::DirectStringCharCodeAt(
+    TNode<RawPtrT> string_data, TNode<UintPtrT> offset,
+    TNode<BoolT> is_one_byte) {
+  TVARIABLE(Uint16T, var_result);
+
+  Label return_result(this), if_stringistwobyte(this), if_stringisonebyte(this);
+  // Check if the {string} is a TwoByteSeqString or a OneByteSeqString.
+  Branch(is_one_byte, &if_stringisonebyte, &if_stringistwobyte);
+
+  BIND(&if_stringisonebyte);
+  {
+    var_result = Load<Uint8T>(string_data, offset);
+    Goto(&return_result);
+  }
+
+  BIND(&if_stringistwobyte);
+  {
+    var_result = Load<Uint16T>(string_data, WordShl(offset, IntPtrConstant(1)));
+    Goto(&return_result);
+  }
+
+  BIND(&return_result);
+  return var_result.value();
+}
+
 TNode<Uint16T> CodeStubAssembler::StringCharCodeAt(TNode<String> string,
                                                    TNode<UintPtrT> index) {
   CSA_DCHECK(this, UintPtrLessThan(index, LoadStringLengthAsWord(string)));
@@ -8737,16 +8762,9 @@ TNode<Uint16T> CodeStubAssembler::StringCharCodeAt(TNode<String> string,
   return var_result.value();
 }
 
-TNode<String> CodeStubAssembler::StringFromSingleCharCode(TNode<Int32T> code) {
+TNode<String> CodeStubAssembler::StringFromSingleCharCode(TNode<Uint8T> code) {
   TVARIABLE(String, var_result);
 
-  // Check if the {code} is a one-byte char code.
-  Label if_codeisonebyte(this), if_codeistwobyte(this, Label::kDeferred),
-      if_done(this);
-  Branch(Int32LessThanOrEqual(code, Int32Constant(String::kMaxOneByteCharCode)),
-         &if_codeisonebyte, &if_codeistwobyte);
-  BIND(&if_codeisonebyte);
-  {
     // Load the isolate wide single character string cache.
     TNode<FixedArray> cache = SingleCharacterStringTableConstant();
     TNode<IntPtrT> code_index = Signed(ChangeUint32ToWord(code));
@@ -8755,7 +8773,26 @@ TNode<String> CodeStubAssembler::StringFromSingleCharCode(TNode<Int32T> code) {
     CSA_DCHECK(this, Word32BinaryNot(IsUndefined(entry)));
 
     // Return the entry from the {cache}.
-    var_result = CAST(entry);
+    return CAST(entry);
+}
+
+TNode<String> CodeStubAssembler::StringFromSingleCharCode(
+    TNode<Int32T> code, std::optional<TNode<BoolT>> is_one_byte) {
+  TVARIABLE(String, var_result);
+
+  // Check if the {code} is a one-byte char code.
+  Label if_codeisonebyte(this), if_codeistwobyte(this, Label::kDeferred),
+      if_done(this);
+  if (is_one_byte) {
+    Branch(*is_one_byte, &if_codeisonebyte, &if_codeistwobyte);
+  } else {
+    Branch(
+        Int32LessThanOrEqual(code, Int32Constant(String::kMaxOneByteCharCode)),
+        &if_codeisonebyte, &if_codeistwobyte);
+  }
+  BIND(&if_codeisonebyte);
+  {
+    var_result = StringFromSingleCharCode(TNode<Uint8T>::UncheckedCast(code));
     Goto(&if_done);
   }
 

@@ -2015,15 +2015,15 @@ TNode<String> StringBuiltinsAssembler::SubString(TNode<String> string,
   Label empty(this);
   GotoIf(IntPtrEqual(substr_length, IntPtrConstant(0)), &empty);
 
-  Label single_char(this);
-  GotoIf(IntPtrEqual(substr_length, IntPtrConstant(1)), &single_char);
-
   // Deal with different string types: update the index if necessary
   // and extract the underlying string.
 
   TNode<String> direct_string = to_direct.TryToDirect(&runtime);
   TNode<IntPtrT> offset = IntPtrAdd(from, to_direct.offset());
   const TNode<BoolT> is_one_byte = to_direct.IsOneByte();
+
+  Label single_char(this);
+  GotoIf(IntPtrEqual(substr_length, IntPtrConstant(1)), &single_char);
 
   // The subject string can only be external or sequential string of either
   // encoding at this point.
@@ -2090,8 +2090,10 @@ TNode<String> StringBuiltinsAssembler::SubString(TNode<String> string,
   // Substrings of length 1 are generated through CharCodeAt and FromCharCode.
   BIND(&single_char);
   {
-    TNode<Int32T> char_code = StringCharCodeAt(string, Unsigned(from));
-    var_result = StringFromSingleCharCode(char_code);
+    const TNode<RawPtrT> string_data = to_direct.PointerToData(&runtime);
+    TNode<Int32T> char_code =
+        DirectStringCharCodeAt(string_data, Unsigned(offset), is_one_byte);
+    var_result = StringFromSingleCharCode(char_code, is_one_byte);
     Goto(&end);
   }
 
