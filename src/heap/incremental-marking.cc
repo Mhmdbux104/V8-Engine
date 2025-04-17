@@ -593,54 +593,10 @@ bool IncrementalMarking::ShouldWaitForTask() {
 
 bool IncrementalMarking::TryInitializeTaskTimeout() {
   DCHECK_NOT_NULL(incremental_marking_job());
-  // Allowed overshoot percentage of incremental marking walltime.
-  constexpr double kAllowedOvershootPercentBasedOnWalltime = 0.1;
-  // Minimum overshoot in ms. This is used to allow moving away from stack
-  // when marking was fast.
-  constexpr auto kMinAllowedOvershoot =
-      v8::base::TimeDelta::FromMilliseconds(50);
+  constexpr auto kAllowedOvershoot = v8::base::TimeDelta::FromMilliseconds(250);
   const auto now = v8::base::TimeTicks::Now();
-  const auto allowed_overshoot = std::max(
-      kMinAllowedOvershoot, v8::base::TimeDelta::FromMillisecondsD(
-                                (now - start_time_).InMillisecondsF() *
-                                kAllowedOvershootPercentBasedOnWalltime));
-  const auto optional_avg_time_to_marking_task =
-      incremental_marking_job()->AverageTimeToTask();
-  // Only allowed to delay if the recorded average exists and is below the
-  // threshold.
-  bool delaying =
-      optional_avg_time_to_marking_task.has_value() &&
-      optional_avg_time_to_marking_task.value() <= allowed_overshoot;
-  const auto optional_time_to_current_task =
-      incremental_marking_job()->CurrentTimeToTask();
-  // Don't bother delaying if the currently scheduled task is already waiting
-  // too long.
-  delaying =
-      delaying && (!optional_time_to_current_task.has_value() ||
-                   optional_time_to_current_task.value() <= allowed_overshoot);
-  if (delaying) {
-    const auto delta =
-        !optional_time_to_current_task.has_value()
-            ? allowed_overshoot
-            : allowed_overshoot - optional_time_to_current_task.value();
-    completion_task_timeout_ = now + delta;
-  }
-  DCHECK_IMPLIES(!delaying, completion_task_timeout_ <= now);
-  if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
-    isolate()->PrintWithTimestamp(
-        "[IncrementalMarking] Completion: %s GC via stack guard, "
-        "avg time to task: %.1fms, current time to task: %.1fms allowed "
-        "overshoot: %.1fms\n",
-        delaying ? "Delaying" : "Not delaying",
-        optional_avg_time_to_marking_task.has_value()
-            ? optional_avg_time_to_marking_task->InMillisecondsF()
-            : NAN,
-        optional_time_to_current_task.has_value()
-            ? optional_time_to_current_task->InMillisecondsF()
-            : NAN,
-        allowed_overshoot.InMillisecondsF());
-  }
-  return delaying;
+  completion_task_timeout_ = now + kAllowedOvershoot;
+  return true;
 }
 
 size_t IncrementalMarking::GetScheduledBytes(StepOrigin step_origin) {
