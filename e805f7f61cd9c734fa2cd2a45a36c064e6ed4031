@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c11ff8a_5d88658e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-17T12:43:39Z",
+      "side": 1,
+      "message": "FYI: https://github.com/tc39/test262/blob/main/test/language/statements/generators/generator-created-after-decl-inst.js",
+      "revId": "e805f7f61cd9c734fa2cd2a45a36c064e6ed4031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
