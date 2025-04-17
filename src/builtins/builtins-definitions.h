@@ -416,6 +416,7 @@ namespace internal {
                                                                                \
   /* Built-in functions for Javascript */                                      \
   /* Special internal builtins */                                              \
+  TFC(DetachContextCell, DetachContextCell)                                    \
   CPP(EmptyFunction, kDontAdaptArgumentsSentinel)                              \
   CPP(EmptyFunction1, JSParameterCount(1))                                     \
   CPP(Illegal, kDontAdaptArgumentsSentinel)                                    \

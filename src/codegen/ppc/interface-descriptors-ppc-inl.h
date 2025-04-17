@@ -376,6 +376,13 @@ constexpr auto WasmJSToWasmWrapperDescriptor::registers() {
   // Arbitrarily picked register.
   return RegisterArray(r14);
 }
+
+// static
+constexpr auto DetachContextCellDescriptor::registers() {
+  DCHECK_EQ(WriteBarrierDescriptor::ObjectRegister(), r4);
+  return RegisterArray(r4, r8, r7);
+}
+
 }  // namespace internal
 }  // namespace v8
 
