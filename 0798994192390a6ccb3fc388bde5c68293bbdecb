@@ -67,6 +67,42 @@
       "message": "Success!\n\nWith patchset 5, plus some illumos additions (we use both sides of VA48/4-level in our amd64 virtual addresses, hence the VA hole) we got the Node pull-in of V8 13.6 working on illumos/amd64.  I will inform the Node folks, and unless THIS change gets more work done to it, I will probably take this (full credit to @abdirahim.musse@ibm.com of course) along with my illumos additions (for which I\u0027d be happy to get some reviews here) back to Node 24\u0027s import of V8 13.6.\n\nThank you for your time and patience, and please make sure you consider that some runtimes use the whole 48 bits of available amd64 VA space (0xffff.... and 0x0000...) for 4-level paging.  \n\nTwo more things:\n\n1.) illumos doesn\u0027t have 57-bit VA aka 5-level paging support yet, but I think Linux does, so I\u0027m a bit surprised this hasn\u0027t bitten there yet unless...\n\n2.) Oracle Solaris has a link-time optional mapfile called \"map.va47\" which caps the linked-process\u0027s space at the low 47 bits.  It\u0027s possible Linux does this, either as an option, or by default.  illumos may ALSO opt to build something like this in the future, but we cannot guarantee it at this moment.",
       "revId": "0798994192390a6ccb3fc388bde5c68293bbdecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce58f359_d30c79ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-04-17T04:52:37Z",
+      "side": 1,
+      "message": "Awesome!!",
+      "parentUuid": "5afd577e_3560ab83",
+      "revId": "0798994192390a6ccb3fc388bde5c68293bbdecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ef6445_2d28453a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-04-17T04:52:37Z",
+      "side": 1,
+      "message": "I see that we are getting the following warning:\n\n```\n../..\\src/sandbox/js-dispatch-table-inl.h(32,16): error: shift count \u003e\u003d width of type [-Werror,-Wshift-count-overflow]\n32 |             1L \u003c\u003c ((sizeof(encoded_word_) * 8) - kObjectPointerShift));\n|                ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n```\n\nI\u0027m not quite sure how to resolve it. Should use 1ULL instead of 1L?",
+      "parentUuid": "1692a73b_ec3f33f7",
+      "revId": "0798994192390a6ccb3fc388bde5c68293bbdecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
