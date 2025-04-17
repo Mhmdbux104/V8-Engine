@@ -126,10 +126,10 @@ void JSHeapBroker::CollectArrayAndObjectPrototypes() {
   Tagged<Object> maybe_context = isolate()->heap()->native_contexts_list();
   while (!IsUndefined(maybe_context, isolate())) {
     Tagged<Context> context = Cast<Context>(maybe_context);
-    Tagged<Object> array_prot =
-        context->get(Context::INITIAL_ARRAY_PROTOTYPE_INDEX);
-    Tagged<Object> object_prot =
-        context->get(Context::INITIAL_OBJECT_PROTOTYPE_INDEX);
+    Tagged<Object> array_prot = context->LoadElementNoCell(
+        Context::INITIAL_ARRAY_PROTOTYPE_INDEX, kRelaxedLoad);
+    Tagged<Object> object_prot = context->LoadElementNoCell(
+        Context::INITIAL_OBJECT_PROTOTYPE_INDEX, kRelaxedLoad);
     array_and_object_prototypes_.emplace(
         CanonicalPersistentHandle(Cast<JSObject>(array_prot)));
     array_and_object_prototypes_.emplace(
