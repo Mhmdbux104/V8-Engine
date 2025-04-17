@@ -103,6 +103,24 @@
       "parentUuid": "1692a73b_ec3f33f7",
       "revId": "0798994192390a6ccb3fc388bde5c68293bbdecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4f965f_3b935bc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-17T13:50:19Z",
+      "side": 1,
+      "message": "Yes you should use 1UL or 1ULL. Numeric constants are signed unless cast.",
+      "parentUuid": "98ef6445_2d28453a",
+      "revId": "0798994192390a6ccb3fc388bde5c68293bbdecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
