@@ -51,6 +51,24 @@
       "parentUuid": "79f2ca5e_ed945431",
       "revId": "66c70c4851059a0e7207759b8519aa03a15a7e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e78d57d_500b0712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-17T10:39:22Z",
+      "side": 1,
+      "message": "Resolving to land the fix in the meantime. We can continue the discussion offline.",
+      "parentUuid": "ce2b558a_0ba1e1cd",
+      "revId": "66c70c4851059a0e7207759b8519aa03a15a7e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
