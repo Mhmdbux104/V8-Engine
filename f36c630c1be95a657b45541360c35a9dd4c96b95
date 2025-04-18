@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b793c25d_363df1b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1190706
+      },
+      "writtenOn": "2025-04-18T18:25:37Z",
+      "side": 1,
+      "message": "Found two more small issues. With those resolved, this looks good to me.",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a0fdba6_797a1ed4",
@@ -124,6 +141,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "928b2fdb_7107b65e",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1190706
+      },
+      "writtenOn": "2025-04-18T18:25:37Z",
+      "side": 1,
+      "message": "There\u0027s a typo here, it should be \"samply\" instead of \"simply\". Also, if you want to keep the bugzilla link, the URL should be changed to go to the real bugzilla instance, i.e. https://bugzilla.mozilla.org/show_bug.cgi?id\u003d1827214 \n\nAlso the comment talks about mmap whereas there\u0027s no immediately visible mmap below.\n\nI suggest changing the comment to:\n\n\n```\n  // On Linux, call OpenMarkerFile so that perf knows about the file path via\n  // an MMAP record.\n  // On macOS, don\u0027t call OpenMarkerFile because samply has already detected the\n  // file path during the call to `open` above (it interposes `open` with a\n  // preloaded library), and because the mmap call can be slow.\n```\n\nI\u0027m actually not sure if the Bugzilla link provides much value, so I left it out.",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e8f1e82_7426bdfb",
         "filename": "src/diagnostics/perf-jit.cc",
         "patchSetId": 2
@@ -171,6 +205,24 @@
       "side": 1,
       "message": "Thanks for the very detailed comments.\nIt looks like that the content of this function can be simply replaced by\n`return uint64_t(base::TimeTicks::Now().ToInternalValue()) * 1000;`, while the difference among multiple platforms has been handled in class `TimeTicks`.\nIf there are no other issues, I will make the modifications as mentioned above.",
       "parentUuid": "9730670a_9eaa44e8",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0acc6c_cc95ba5e",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1190706
+      },
+      "writtenOn": "2025-04-18T18:25:37Z",
+      "side": 1,
+      "message": "Exactly, TimeTicks does the right thing here.\n\nActually looking at my suggestion again, the cast to uint64_t should probably be a static_cast, given the other uses of static_cast in this file. (I\u0027m not very familiar with chromium C++ guidelines.)\n\nSuggested implementation:\n\n```\nint64_t usec \u003d base::TimeTicks::Now().ToInternalValue();\nreturn static_cast\u003cuint64_t\u003e(usec) * 1000;\n```",
+      "parentUuid": "5e0ecdce_742e1610",
       "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
