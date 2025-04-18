@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11abe07d_0f4c397a",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2025-04-18T16:09:35Z",
+      "side": 1,
+      "message": "Thank you for the original patch! This patch has been of great help to my colleagues\u0027 work.\nIn order to avoid extra work, how about we do this: we incorporate your new comments here and then continue to push forward with this CL?",
+      "parentUuid": "5a0fdba6_797a1ed4",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e8f1e82_7426bdfb",
         "filename": "src/diagnostics/perf-jit.cc",
         "patchSetId": 2
@@ -106,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e0ecdce_742e1610",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2025-04-18T16:09:35Z",
+      "side": 1,
+      "message": "Thanks for the very detailed comments.\nIt looks like that the content of this function can be simply replaced by\n`return uint64_t(base::TimeTicks::Now().ToInternalValue()) * 1000;`, while the difference among multiple platforms has been handled in class `TimeTicks`.\nIf there are no other issues, I will make the modifications as mentioned above.",
+      "parentUuid": "9730670a_9eaa44e8",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d49fba41_aee416f0",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 2
@@ -117,6 +153,24 @@
       "writtenOn": "2025-04-15T13:21:56Z",
       "side": 1,
       "message": "I would recommend to rephrase this as `Enable basic support for perf profiler.`.",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67de437_7759bbeb",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3272,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2025-04-18T16:09:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d49fba41_aee416f0",
       "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -134,6 +188,24 @@
       "writtenOn": "2025-04-15T13:21:56Z",
       "side": 1,
       "message": "And here `Enable experimental annotate support for perf profiler.`.",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4978f30d_43338878",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3282,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2025-04-18T16:09:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "58e4af13_2510bbe8",
       "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
