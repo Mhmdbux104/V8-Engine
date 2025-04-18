@@ -198,6 +198,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1706079e_686c3e50",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-04-18T08:31:30Z",
+      "side": 1,
+      "message": "I found it\u0027s related to `v8_enable_pointer_compression \u003d false`, so I guess when the pointer compression is disabled, there may be some trick mechanism to do deserialization.\n\nTherefore I disable the `Gearbox` feature when we disable pointer compression, I guess we could support it in a follow CL, WDYT?\n\nBTW, we intriduced two variants `generic` and `ISX`, I thought in many place if we still call this feature as `ISX` may be ambiguity, so I renamed many macro/functuion to make it clear, does that make sense to you?",
+      "parentUuid": "b9fcb9ff_784cd96a",
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2646dc0f_716203f8",
         "filename": "src/snapshot/startup-deserializer.cc",
         "patchSetId": 58
