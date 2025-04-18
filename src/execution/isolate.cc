@@ -5455,6 +5455,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   base::ElapsedTimer timer;
   if (create_heap_objects && v8_flags.profile_deserialization) timer.Start();
 
+  if (!v8_flags.can_block) allow_atomics_wait_ = false;
+
   time_millis_at_init_ = heap_.MonotonicallyIncreasingTimeInMs();
 
   task_runner_ = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
