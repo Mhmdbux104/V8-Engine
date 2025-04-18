@@ -69,11 +69,9 @@ size_t CodeRange::GetWritableReservedAreaSize() {
 
 bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
                                 size_t requested, bool immutable) {
+  DCHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL,
+                 page_allocator == GetPlatformPageAllocator());
   DCHECK_NE(requested, 0);
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    page_allocator = GetPlatformPageAllocator();
-  }
-
   if (requested <= kMinimumCodeRangeSize) {
     requested = kMinimumCodeRangeSize;
   }

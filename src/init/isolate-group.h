@@ -165,7 +165,7 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
 #endif  // V8_COMPRESS_POINTERS
 
   CodeRange* EnsureCodeRange(size_t requested_size);
-  CodeRange* GetCodeRange() const { return code_range_.get(); }
+  CodeRange* GetCodeRange() const;
 
 #ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 #ifdef USING_V8_SHARED_PRIVATE
@@ -318,8 +318,14 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
 
   std::unique_ptr<PagePool> page_pool_;
 
+  // CodeRange is shared process wide when external code space and
+  // multiple cages,
+  // otherwise it is unique for each isolate group.
+#if !(V8_EXTERNAL_CODE_SPACE && V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES)
   base::OnceType init_code_range_ = V8_ONCE_INIT;
   std::unique_ptr<CodeRange> code_range_;
+#endif
+
   Address external_ref_table_[ExternalReferenceTable::kSizeIsolateIndependent] =
       {0};
 

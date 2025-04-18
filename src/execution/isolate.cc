@@ -5167,7 +5167,7 @@ void Isolate::InitializeIsShortBuiltinCallsEnabled() {
     is_short_builtin_calls_enabled_ = (heap_.MaxOldGenerationSize() >=
                                        kShortBuiltinCallsOldSpaceSizeThreshold);
 #endif  // defined(V8_OS_ANDROID)
-    // Additionally, enable if there is already a process-wide CodeRange that
+    // Additionally, enable if there is already a CodeRange that
     // has re-embedded builtins.
     if (COMPRESS_POINTERS_BOOL) {
       CodeRange* code_range = isolate_group()->GetCodeRange();
