@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b42d2a8_7fb06e57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-18T12:55:18Z",
+      "side": 1,
+      "message": "Shu, could you please stamp this merge? Due to public holidays in Germany everyone here is out until Tuesday, which is already the stable cut day for M136.",
+      "revId": "2c677e314f7463dd023f77e104ae48629ee3149a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
