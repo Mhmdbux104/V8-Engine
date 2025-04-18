@@ -256,6 +256,8 @@ DEFINE_BOOL(allow_overwriting_for_next_flag, false,
 // Flags for language modes and experimental language features.
 DEFINE_BOOL(use_strict, false, "enforce strict mode")
 
+DEFINE_BOOL(can_block, true, "set internal slot [[CanBlock]]")
+
 DEFINE_BOOL(trace_temporal, false, "trace temporal code")
 
 DEFINE_BOOL(harmony, false, "enable all completed harmony features")
