@@ -591,12 +591,16 @@ const CreateArrayParameters& CreateArrayParametersOf(const Operator* op);
 // This is used as parameter by JSCreateArrayIterator operators.
 class CreateArrayIteratorParameters final {
  public:
-  explicit CreateArrayIteratorParameters(IterationKind kind) : kind_(kind) {}
+  explicit CreateArrayIteratorParameters(IterationKind kind, bool done)
+      : kind_(kind), done_(done) {}
 
   IterationKind kind() const { return kind_; }
 
+  bool done() const { return done_; }
+
  private:
   IterationKind const kind_;
+  bool const done_;
 };
 
 bool operator==(CreateArrayIteratorParameters const&,
@@ -948,7 +952,7 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* Create();
   const Operator* CreateArguments(CreateArgumentsType type);
   const Operator* CreateArray(size_t arity, OptionalAllocationSiteRef site);
-  const Operator* CreateArrayIterator(IterationKind);
+  const Operator* CreateArrayIterator(IterationKind, bool);
   const Operator* CreateAsyncFunctionObject(int register_count);
   const Operator* CreateCollectionIterator(CollectionKind, IterationKind);
   const Operator* CreateBoundFunction(size_t arity, MapRef map);

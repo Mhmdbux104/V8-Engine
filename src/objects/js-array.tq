@@ -33,6 +33,8 @@ extern class JSArrayIterator extends JSObject {
   next_index: Number;
 
   kind: SmiTagged<IterationKind>;
+
+  done: Boolean;
 }
 
 // Perform CreateArrayIterator (ES #sec-createarrayiterator).
@@ -46,7 +48,8 @@ macro CreateArrayIterator(
     elements: kEmptyFixedArray,
     iterated_object: array,
     next_index: nextIndex,
-    kind: SmiTag<IterationKind>(kind)
+    kind: SmiTag<IterationKind>(kind),
+    done: False
   };
 }
 

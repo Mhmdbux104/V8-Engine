@@ -1318,8 +1318,9 @@ const Operator* JSOperatorBuilder::CreateArray(size_t arity,
       parameters);                                        // parameter
 }
 
-const Operator* JSOperatorBuilder::CreateArrayIterator(IterationKind kind) {
-  CreateArrayIteratorParameters parameters(kind);
+const Operator* JSOperatorBuilder::CreateArrayIterator(IterationKind kind,
+                                                       bool done) {
+  CreateArrayIteratorParameters parameters(kind, done);
   return zone()->New<Operator1<CreateArrayIteratorParameters>>(   // --
       IrOpcode::kJSCreateArrayIterator, Operator::kEliminatable,  // opcode
       "JSCreateArrayIterator",                                    // name

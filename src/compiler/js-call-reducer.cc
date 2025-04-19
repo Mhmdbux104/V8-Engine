@@ -6499,6 +6499,8 @@ Reduction JSCallReducer::ReduceArrayIterator(Node* node,
     }
   }
 
+  bool done = CreateArrayIteratorParametersOf(receiver->op()).done();
+
   // JSCreateArrayIterator doesn't have control output, so we bypass the old
   // JSCall node on the control chain.
   ReplaceWithValue(node, node, node, control);
@@ -6509,8 +6511,8 @@ Reduction JSCallReducer::ReduceArrayIterator(Node* node,
   node->ReplaceInput(2, effect);
   node->ReplaceInput(3, control);
   node->TrimInputCount(4);
-  NodeProperties::ChangeOp(node,
-                           javascript()->CreateArrayIterator(iteration_kind));
+  NodeProperties::ChangeOp(
+      node, javascript()->CreateArrayIterator(iteration_kind, done));
   return Changed(node);
 }
 
