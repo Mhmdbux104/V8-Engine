@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6dd26b3_cd75d7e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-19T06:31:04Z",
+      "side": 1,
+      "message": "FYI: https://github.com/tc39/test262/blob/main/test/built-ins/Atomics/wait/bigint/cannot-suspend-throws.js",
+      "revId": "cb614531a4f3e67bdbb5e5d40b5ee994f5b4f395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
