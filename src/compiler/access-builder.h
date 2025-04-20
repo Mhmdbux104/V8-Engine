@@ -309,6 +309,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSArrayIterator::kind() field.
   static FieldAccess ForJSArrayIteratorKind();
 
+  // Provides access to JSArrayIterator::kind() field.
+  static FieldAccess ForJSArrayIteratorFlags();
+
   // Provides access to JSStringIterator::string() field.
   static FieldAccess ForJSStringIteratorString();
 

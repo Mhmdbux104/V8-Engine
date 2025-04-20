@@ -6574,6 +6574,20 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
   // was reliable.
   inference.InsertMapChecks(jsgraph(), &effect, control, p.feedback());
 
+  //   Node* already_done = effect = graph()->NewNode(
+  //     simplified()->LoadField(AccessBuilder::ForJSArrayIteratorDone()),
+  //     iterator, effect, control);
+
+  // Node* done_branch = graph()->NewNode(common()->Branch(BranchHint::kFalse),
+  //                                      already_done, control);
+
+  // Node* control_done = graph()->NewNode(common()->IfTrue(), done_branch);
+
+  // Node* done_effect = effect;
+
+  // Node* control_not_done = graph()->NewNode(common()->IfFalse(),
+  // done_branch);
+
   if (IsTypedArrayElementsKind(elements_kind)) {
     // See if we can skip the detaching check.
     if (!dependencies()->DependOnArrayBufferDetachingProtector()) {
