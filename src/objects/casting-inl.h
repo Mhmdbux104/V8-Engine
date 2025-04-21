@@ -32,7 +32,8 @@ bool GCAwareObjectTypeCheck(Tagged<Object> object, const Heap* heap) {
       PtrComprCageBase(heap->isolate()->cage_base()), kRelaxedLoad);
   if ((heap->gc_state() == Heap::SCAVENGE) &&
       HeapLayout::InYoungGeneration(heap_object) &&
-      (Heap::ShouldUseConservativeStackScanningForMinorGC() ||
+      ((Heap::ConservativeStackScanningModeForMinorGC() !=
+        Heap::CSSMode::kNone) ||
        Heap::ShouldUsePrecisePinningForMinorGC()) &&
       map_word.IsForwardingAddress() &&
       HeapLayout::IsSelfForwarded(heap_object)) {

@@ -4851,7 +4851,9 @@ void Heap::IterateStackRoots(RootVisitor* v) { isolate_->Iterate(v); }
 
 void Heap::IterateConservativeStackRoots(RootVisitor* root_visitor,
                                          IterateRootsMode roots_mode) {
-  if (!v8_flags.conservative_stack_scanning || !IsGCWithStack()) return;
+  const CSSMode css_mode = ConservativeStackScanningModeForMajorGC();
+  DCHECK_IMPLIES(css_mode == Heap::CSSMode::kSelective, IsGCWithStack());
+  if ((css_mode == CSSMode::kNone) || !IsGCWithStack()) return;
 
   // In case of a shared GC, we're interested in the main isolate for CSS.
   Isolate* main_isolate = roots_mode == IterateRootsMode::kClientIsolate
@@ -4859,7 +4861,14 @@ void Heap::IterateConservativeStackRoots(RootVisitor* root_visitor,
                               : isolate();
 
   ConservativeStackVisitor stack_visitor(main_isolate, root_visitor);
-  IterateConservativeStackRoots(&stack_visitor);
+
+  if (css_mode == CSSMode::kFull) {
+    IterateConservativeStackRoots(&stack_visitor);
+  } else {
+    DCHECK_EQ(css_mode, CSSMode::kSelective);
+    stack().IteratePointersFromAddressUntilMarker(
+        &stack_visitor, ConservativePinningScope::GetStackAddress());
+  }
 }
 
 void Heap::IterateConservativeStackRoots(

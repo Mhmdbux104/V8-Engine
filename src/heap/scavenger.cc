@@ -383,7 +383,8 @@ class YoungGenerationConservativeStackVisitor
   YoungGenerationConservativeStackVisitor(Isolate* isolate,
                                           RootVisitor* root_visitor)
       : ConservativeStackVisitorBase(isolate, root_visitor), isolate_(isolate) {
-    DCHECK(Heap::ShouldUseConservativeStackScanningForMinorGC());
+    DCHECK_NE(Heap::ConservativeStackScanningModeForMinorGC(),
+              Heap::CSSMode::kNone);
     DCHECK(!v8_flags.minor_ms);
     DCHECK(!v8_flags.sticky_mark_bits);
     DCHECK(std::all_of(
@@ -869,10 +870,11 @@ void ScavengerCollector::CollectGarbage() {
           }
         });
 
-    DCHECK_IMPLIES(ConservativePinningScope::IsEnabled(),
+    const Heap::CSSMode css_mode =
+        Heap::ConservativeStackScanningModeForMinorGC();
+    DCHECK_IMPLIES(css_mode == Heap::CSSMode::kSelective,
                    heap_->IsGCWithStack());
-    if (Heap::ShouldUseConservativeStackScanningForMinorGC() &&
-        heap_->IsGCWithStack()) {
+    if ((css_mode != Heap::CSSMode::kNone) && heap_->IsGCWithStack()) {
       // Pinning objects must be the first step and must happen before
       // scavenging any objects. Specifically we must all pin all objects
       // before visiting other pinned objects. If we scavenge some object X
@@ -889,7 +891,7 @@ void ScavengerCollector::CollectGarbage() {
       YoungGenerationConservativeStackVisitor stack_visitor(
           isolate_, &conservative_pinning_visitor);
       // Marker was already set by Heap::CollectGarbage.
-      if (v8_flags.scavenger_conservative_object_pinning) {
+      if (css_mode == Heap::CSSMode::kFull) {
         heap_->IterateConservativeStackRoots(&stack_visitor);
         if (V8_UNLIKELY(
                 v8_flags.stress_scavenger_conservative_object_pinning)) {
@@ -897,6 +899,7 @@ void ScavengerCollector::CollectGarbage() {
           heap_->IterateRootsForPrecisePinning(&handles_visitor);
         }
       } else {
+        DCHECK_EQ(css_mode, Heap::CSSMode::kSelective);
         DCHECK(ConservativePinningScope::IsEnabled());
         heap_->stack().IteratePointersFromAddressUntilMarker(
             &stack_visitor, ConservativePinningScope::GetStackAddress());

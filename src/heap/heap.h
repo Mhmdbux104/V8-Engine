@@ -372,14 +372,26 @@ class Heap final {
   // by pointer size.
   static inline void CopyBlock(Address dst, Address src, int byte_size);
 
-  static bool ShouldUseConservativeStackScanningForMinorGC() {
-    return v8_flags.scavenger_conservative_object_pinning ||
-           ConservativePinningScope::IsEnabled();
+  enum class CSSMode { kNone, kFull, kSelective };
+  static CSSMode ConservativeStackScanningModeForMinorGC() {
+    if (v8_flags.scavenger_conservative_object_pinning) {
+      return CSSMode::kFull;
+    }
+    if (ConservativePinningScope::IsEnabled()) {
+      return CSSMode::kSelective;
+    }
+    return CSSMode::kNone;
   }
-  static bool ShouldUseConservativeStackScanningForMajorGC() {
-    return v8_flags.conservative_stack_scanning ||
-           ConservativePinningScope::IsEnabled();
+  static CSSMode ConservativeStackScanningModeForMajorGC() {
+    if (v8_flags.conservative_stack_scanning) {
+      return CSSMode::kFull;
+    }
+    if (ConservativePinningScope::IsEnabled()) {
+      return CSSMode::kSelective;
+    }
+    return CSSMode::kNone;
   }
+
   static bool ShouldUsePrecisePinningForMinorGC() {
     return v8_flags.scavenger_precise_object_pinning;
   }
