@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee21b91c_ff0deb90",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-21T17:36:55Z",
+      "side": 1,
+      "message": "Isn\u0027t this always true?",
+      "revId": "4570065ba88f37d33eb29555d69c722e5b30f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1555e36_b08c74b1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1925,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-21T17:36:55Z",
+      "side": 1,
+      "message": "Isn\u0027t this always true?",
+      "revId": "4570065ba88f37d33eb29555d69c722e5b30f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
