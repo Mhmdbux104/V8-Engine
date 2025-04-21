@@ -156,6 +156,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d058b619_b119806c",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2025-04-21T14:44:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "928b2fdb_7107b65e",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e8f1e82_7426bdfb",
@@ -223,6 +241,24 @@
       "side": 1,
       "message": "Exactly, TimeTicks does the right thing here.\n\nActually looking at my suggestion again, the cast to uint64_t should probably be a static_cast, given the other uses of static_cast in this file. (I\u0027m not very familiar with chromium C++ guidelines.)\n\nSuggested implementation:\n\n```\nint64_t usec \u003d base::TimeTicks::Now().ToInternalValue();\nreturn static_cast\u003cuint64_t\u003e(usec) * 1000;\n```",
       "parentUuid": "5e0ecdce_742e1610",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866d93f0_0c819c86",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2025-04-21T14:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c0acc6c_cc95ba5e",
       "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
