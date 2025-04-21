@@ -16,6 +16,24 @@
       "message": "I wouldn\u0027t add a flag for this, because it\u0027s supposed to be a per-Isolate setting. If anything I\u0027d add a testing runtime function (in runtime-test.cc) for this.",
       "revId": "4a26844dc620b8e58d72f5f92f104e116fd85539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28af62da_4ea08dd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-21T23:25:54Z",
+      "side": 1,
+      "message": "How about adding a flag d8 only? I changed with d8 FlagMatchers way PTAL :]\n\nOr at least, I think we need to mark intended failures in the test262 status file. If d8 way is not good, I\u0027m gonna change this CL to describe them.",
+      "parentUuid": "d7f78254_86044d8d",
+      "revId": "4a26844dc620b8e58d72f5f92f104e116fd85539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
