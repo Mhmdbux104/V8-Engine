@@ -16,6 +16,24 @@
       "message": "Because Node *really* doesn\u0027t wish to modify their downstream/import of V8, it\u0027s going to be important to have something to address full VA48 ranges in illumos up here.\n\nWhat I have currently, which is an addition to the work here, is here:\n\nhttps://github.com/danmcd/node/commit/ca01a9cd368d7d4f05f1f39148bbfdedb46b1c4c\n\nI can clean this up and clone V8 directly too if that would be easier.",
       "revId": "0a31db4f1bea03e8d060f3738656d65c74b48129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14535f79_5ce71233",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-04-21T20:54:30Z",
+      "side": 1,
+      "message": "OK, do we want include this patch in this CL or would a follow up CL work better?",
+      "parentUuid": "7809fe42_615ba718",
+      "revId": "0a31db4f1bea03e8d060f3738656d65c74b48129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
