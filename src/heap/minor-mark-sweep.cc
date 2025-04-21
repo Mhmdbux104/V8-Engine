@@ -696,7 +696,7 @@ void MinorMarkSweepCollector::MarkRootsFromConservativeStack(
 
   MinorMSConservativeStackVisitor stack_visitor(heap_->isolate(), root_visitor);
 
-  heap_->IterateConservativeStackRoots(&stack_visitor);
+  heap_->IterateConservativeStackRoots(&stack_visitor, Heap::CSSMode::kFull);
 }
 
 void MinorMarkSweepCollector::MarkLiveObjects() {
