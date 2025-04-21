@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16416680_93f4bc86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-21T19:07:30Z",
+      "side": 1,
+      "message": "ptal.\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6476185/1 is the original CL.\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6476185/1..2 is the fix for the revert (originally crrev.com/c/6470408).\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6476185/2..3 adds support in full GCs as well, which was missing in the original CL and intended as a followup (originally crrev.com/c/6470015).",
+      "revId": "3f563c94fd406d09c7db985bf06bb95c800f2796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
