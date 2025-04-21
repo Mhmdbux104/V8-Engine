@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446db39b_6be3e443",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10976,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-21T22:50:00Z",
+      "side": 1,
+      "message": "Leszek, I couldn\u0027t find precedent for what the best practice is here. As written here, the caller will get a `Nothing` with no exception on the isolate. \n\nAlternatives:\n1. Throw an actual JS error. This feels weird because it\u0027s not a user error.\n2. Do an ApiCheck. This feels weird because `GetDefaultLocale` right above returns an empty string instead of doing an `ApiCheck`.\n3. Another distinguished value, like `Just(string())`. Bad ergonomics?",
+      "revId": "89d4808e383b0ee0c7ce6737eee4b8cea726bd84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
