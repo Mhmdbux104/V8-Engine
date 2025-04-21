@@ -7524,6 +7524,30 @@ CodePageMemoryModificationScopeForDebugging::
 
 #endif
 
+namespace {
+thread_local const void* conservative_pinning_scope_stack_address_ = nullptr;
+}  // namespace
+
+ConservativePinningScope::ConservativePinningScope(const void* stack_address) {
+  DCHECK_NULL(conservative_pinning_scope_stack_address_);
+  // The stack segment covered by this scope should include the scope itself.
+  DCHECK_LE(this, stack_address);
+  conservative_pinning_scope_stack_address_ = stack_address;
+}
+ConservativePinningScope::~ConservativePinningScope() {
+  DCHECK_NOT_NULL(conservative_pinning_scope_stack_address_);
+  conservative_pinning_scope_stack_address_ = nullptr;
+}
+
+// static
+bool ConservativePinningScope::IsEnabled() {
+  return conservative_pinning_scope_stack_address_ != nullptr;
+}
+// static
+const void* ConservativePinningScope::GetStackAddress() {
+  return conservative_pinning_scope_stack_address_;
+}
+
 #include "src/objects/object-macros-undef.h"
 
 }  // namespace internal
