@@ -701,6 +701,42 @@ void Float64Abs::GenerateCode(MaglevAssembler* masm,
   __ Abspd(out, out, kScratchRegister);
 }
 
+void Int32MathClz32::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineAsRegister(this);
+}
+void Int32MathClz32::GenerateCode(MaglevAssembler* masm,
+                                  const ProcessingState& state) {
+  Register in = ToRegister(input());
+  Register out = ToRegister(result());
+  __ Lzcntl(out, in);
+}
+
+void TaggedMathClz32::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineAsRegister(this);
+}
+void TaggedMathClz32::GenerateCode(MaglevAssembler* masm,
+                                   const ProcessingState& state) {
+  Register in = ToRegister(input());
+  Register out = ToRegister(result());
+  __ SmiUntag(out, in);
+  __ Lzcntl(out, out);
+}
+
+void Float64MathClz32::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineAsRegister(this);
+}
+
+void Float64MathClz32::GenerateCode(MaglevAssembler* masm,
+                                    const ProcessingState& state) {
+  DoubleRegister in = ToDoubleRegister(input());
+  Register out = ToRegister(result());
+  __ TruncateDoubleToInt32(out, in);
+  __ Lzcntl(out, out);
+}
+
 void Float64Round::GenerateCode(MaglevAssembler* masm,
                                 const ProcessingState& state) {
   DoubleRegister in = ToDoubleRegister(input());
