@@ -151,6 +151,7 @@ void CodeStubAssembler::Check(const BranchGenerator& branch,
   branch(&ok, &not_ok);
 
   BIND(&not_ok);
+  DebugBreak();
   std::vector<FileAndLine> file_and_line;
   if (loc.FileName()) {
     file_and_line.push_back({loc.FileName(), static_cast<size_t>(loc.Line())});
@@ -8693,22 +8694,12 @@ TNode<BoolT> CodeStubAssembler::FixedArraySizeDoesntFitInNewSpace(
       element_count, IntPtrOrSmiConstant<TIndex>(max_newspace_elements));
 }
 
-TNode<Uint16T> CodeStubAssembler::StringCharCodeAt(TNode<String> string,
-                                                   TNode<UintPtrT> index) {
-  CSA_DCHECK(this, UintPtrLessThan(index, LoadStringLengthAsWord(string)));
-
+TNode<Uint16T> CodeStubAssembler::SequentialStringCharCodeAt(
+    TNode<RawPtrT> string_data, TNode<UintPtrT> offset,
+    TNode<BoolT> is_one_byte) {
   TVARIABLE(Uint16T, var_result);
 
-  Label return_result(this), if_runtime(this, Label::kDeferred),
-      if_stringistwobyte(this), if_stringisonebyte(this);
-
-  ToDirectStringAssembler to_direct(state(), string);
-  to_direct.TryToDirect(&if_runtime);
-  const TNode<UintPtrT> offset =
-      UintPtrAdd(index, Unsigned(to_direct.offset()));
-  const TNode<BoolT> is_one_byte = to_direct.IsOneByte();
-  const TNode<RawPtrT> string_data = to_direct.PointerToData(&if_runtime);
-
+  Label return_result(this), if_stringistwobyte(this), if_stringisonebyte(this);
   // Check if the {string} is a TwoByteSeqString or a OneByteSeqString.
   Branch(is_one_byte, &if_stringisonebyte, &if_stringistwobyte);
 
@@ -8724,6 +8715,28 @@ TNode<Uint16T> CodeStubAssembler::StringCharCodeAt(TNode<String> string,
     Goto(&return_result);
   }
 
+  BIND(&return_result);
+  return var_result.value();
+}
+
+TNode<Uint16T> CodeStubAssembler::StringCharCodeAt(TNode<String> string,
+                                                   TNode<UintPtrT> index) {
+  CSA_DCHECK(this, UintPtrLessThan(index, LoadStringLengthAsWord(string)));
+
+  TVARIABLE(Uint16T, var_result);
+
+  Label return_result(this), if_runtime(this, Label::kDeferred);
+
+  ToDirectStringAssembler to_direct(state(), string);
+  to_direct.TryToDirect(&if_runtime);
+  const TNode<UintPtrT> offset =
+      UintPtrAdd(index, Unsigned(to_direct.offset()));
+  const TNode<RawPtrT> string_data = to_direct.PointerToData(&if_runtime);
+
+  var_result =
+      SequentialStringCharCodeAt(string_data, offset, to_direct.IsOneByte());
+  Goto(&return_result);
+
   BIND(&if_runtime);
   {
     TNode<Object> result =
@@ -8737,16 +8750,9 @@ TNode<Uint16T> CodeStubAssembler::StringCharCodeAt(TNode<String> string,
   return var_result.value();
 }
 
-TNode<String> CodeStubAssembler::StringFromSingleCharCode(TNode<Int32T> code) {
+TNode<String> CodeStubAssembler::StringFromSingleCharCode(TNode<Uint8T> code) {
   TVARIABLE(String, var_result);
 
-  // Check if the {code} is a one-byte char code.
-  Label if_codeisonebyte(this), if_codeistwobyte(this, Label::kDeferred),
-      if_done(this);
-  Branch(Int32LessThanOrEqual(code, Int32Constant(String::kMaxOneByteCharCode)),
-         &if_codeisonebyte, &if_codeistwobyte);
-  BIND(&if_codeisonebyte);
-  {
     // Load the isolate wide single character string cache.
     TNode<FixedArray> cache = SingleCharacterStringTableConstant();
     TNode<IntPtrT> code_index = Signed(ChangeUint32ToWord(code));
@@ -8755,12 +8761,38 @@ TNode<String> CodeStubAssembler::StringFromSingleCharCode(TNode<Int32T> code) {
     CSA_DCHECK(this, Word32BinaryNot(IsUndefined(entry)));
 
     // Return the entry from the {cache}.
-    var_result = CAST(entry);
+    return CAST(entry);
+}
+
+TNode<String> CodeStubAssembler::StringFromSingleCharCode(
+    TNode<Int32T> code, std::optional<TNode<BoolT>> string_is_one_byte) {
+  TVARIABLE(String, var_result);
+
+  // Check if the {code} is a one-byte char code.
+  Label if_codeisonebyte(this), if_codeistwobyte(this, Label::kDeferred),
+      if_done(this);
+
+  if (string_is_one_byte) {
+    Label next(this);
+    Branch(*string_is_one_byte, &if_codeisonebyte, &next);
+    BIND(&next);
+  }
+  TNode<Word32T> char_is_one_byte =
+      Int32LessThanOrEqual(code, Int32Constant(String::kMaxOneByteCharCode));
+  Branch(char_is_one_byte, &if_codeisonebyte, &if_codeistwobyte);
+
+  BIND(&if_codeisonebyte);
+  {
+    CSA_DCHECK(this, Int32LessThanOrEqual(
+                         code, Int32Constant(String::kMaxOneByteCharCode)));
+    var_result = StringFromSingleCharCode(TNode<Uint8T>::UncheckedCast(code));
     Goto(&if_done);
   }
 
   BIND(&if_codeistwobyte);
   {
+    CSA_DCHECK(this, Int32GreaterThan(
+                         code, Int32Constant(String::kMaxOneByteCharCode)));
     // Allocate a new SeqTwoByteString for {code}.
     TNode<String> result = AllocateSeqTwoByteString(1);
     StoreNoWriteBarrier(
