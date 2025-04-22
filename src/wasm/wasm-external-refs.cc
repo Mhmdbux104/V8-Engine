@@ -996,12 +996,9 @@ intptr_t switch_to_the_central_stack(Isolate* isolate, uintptr_t current_sp) {
   ThreadLocalTop* thread_local_top = isolate->thread_local_top();
   StackGuard* stack_guard = isolate->stack_guard();
 
-  auto secondary_stack_limit = stack_guard->real_jslimit();
-
   stack_guard->SetStackLimitForStackSwitching(
       thread_local_top->central_stack_limit_);
 
-  thread_local_top->secondary_stack_limit_ = secondary_stack_limit;
   thread_local_top->secondary_stack_sp_ = current_sp;
   thread_local_top->is_on_central_stack_flag_ = true;
 
@@ -1014,15 +1011,13 @@ intptr_t switch_to_the_central_stack(Isolate* isolate, uintptr_t current_sp) {
 void switch_from_the_central_stack(Isolate* isolate) {
   ThreadLocalTop* thread_local_top = isolate->thread_local_top();
   CHECK_NE(thread_local_top->secondary_stack_sp_, 0);
-  CHECK_NE(thread_local_top->secondary_stack_limit_, 0);
 
-  auto secondary_stack_limit = thread_local_top->secondary_stack_limit_;
-  thread_local_top->secondary_stack_limit_ = 0;
   thread_local_top->secondary_stack_sp_ = 0;
   thread_local_top->is_on_central_stack_flag_ = false;
 
   StackGuard* stack_guard = isolate->stack_guard();
-  stack_guard->SetStackLimitForStackSwitching(secondary_stack_limit);
+  stack_guard->SetStackLimitForStackSwitching(reinterpret_cast<Address>(
+      isolate->isolate_data()->active_stack()->jslimit()));
 }
 
 intptr_t switch_to_the_central_stack_for_js(Isolate* isolate, Address fp) {

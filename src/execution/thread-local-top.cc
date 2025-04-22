@@ -43,7 +43,6 @@ void ThreadLocalTop::Clear() {
   central_stack_limit_ = kNullAddress;
   central_stack_sp_ = kNullAddress;
   secondary_stack_sp_ = kNullAddress;
-  secondary_stack_limit_ = kNullAddress;
 }
 
 void ThreadLocalTop::Initialize(Isolate* isolate) {

@@ -2307,7 +2307,6 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
       uintptr_t limit =
           reinterpret_cast<uintptr_t>(iter.wasm_stack()->jslimit());
       stack_guard()->SetStackLimitForStackSwitching(limit);
-      thread_local_top()->secondary_stack_limit_ = 0;
       thread_local_top()->secondary_stack_sp_ = 0;
       iter.wasm_stack()->clear_stack_switch_info();
     }
@@ -7308,7 +7307,8 @@ bool StackLimitCheck::JsHasOverflowed(uintptr_t gap) const {
 bool StackLimitCheck::WasmHasOverflowed(uintptr_t gap) const {
   StackGuard* stack_guard = isolate_->stack_guard();
   auto sp = isolate_->thread_local_top()->secondary_stack_sp_;
-  auto limit = isolate_->thread_local_top()->secondary_stack_limit_;
+  auto limit = reinterpret_cast<Address>(
+      isolate_->isolate_data()->active_stack()->jslimit());
   if (sp == 0) {
 #ifdef USE_SIMULATOR
     // The simulator uses a separate JS stack.

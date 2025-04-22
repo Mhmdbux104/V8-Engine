@@ -30,7 +30,7 @@ class ThreadLocalTop {
   // TODO(all): This is not particularly beautiful. We should probably
   // refactor this to really consist of just Addresses and 32-bit
   // integer fields.
-  static constexpr uint32_t kSizeInBytes = 30 * kSystemPointerSize;
+  static constexpr uint32_t kSizeInBytes = 29 * kSystemPointerSize;
 
   // Does early low-level initialization that does not depend on the
   // isolate being present.
@@ -203,12 +203,11 @@ class ThreadLocalTop {
   // to use for switching from secondary stacks.
   Address central_stack_sp_;
   Address central_stack_limit_;
-  // On switching to the central stack these fields are set
-  // to the secondary stack's SP and stack limit accordingly.
+  // On switching to the central stack, this field is set
+  // to the secondary stack top.
   // It is used if we need to check for the stack overflow condition
   // on the secondary stack, during execution on the central stack.
   Address secondary_stack_sp_;
-  Address secondary_stack_limit_;
 };
 
 static_assert(ThreadLocalTop::kSizeInBytes == sizeof(ThreadLocalTop));
