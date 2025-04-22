@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e52d37_ad118774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-22T08:35:39Z",
+      "side": 1,
+      "message": "looks good modulo naming and unexpected allocation issue",
+      "revId": "f0d950ebb9580e04f13432003460ffdfffa2fb10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8521730d_1c9929c4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4332,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-22T08:35:39Z",
+      "side": 1,
+      "message": "I guess, you\u0027ll rename these too in a follow-up CL.",
+      "range": {
+        "startLine": 4332,
+        "startChar": 41,
+        "endLine": 4332,
+        "endChar": 60
+      },
+      "revId": "f0d950ebb9580e04f13432003460ffdfffa2fb10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb3b93a_7888dfee",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-22T08:35:39Z",
+      "side": 1,
+      "message": "Previous line might allocate and then \"this-\u003eptr_\" value is not guaranteed to be valid. That\u0027s why this method was static before. This also breaks the invariant that instance methods do not allocate.",
+      "revId": "f0d950ebb9580e04f13432003460ffdfffa2fb10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee03e140_98586e86",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-22T08:35:39Z",
+      "side": 1,
+      "message": "Something to discuss: \n\n1) These names look a bit too verbose for me at use places. How about `GetNoCell`/`Get` and `SetNoCell`/`Set` instead of `Load/StoreElementXXX`? Camel case usually indicates that the accessor does something non-trivial (unlike `get`/`set`) and `Get/Set` names carry the same semantics as `LoadElement/StoreElement`.\n\n2) Given that there are no accessors with \"default\" tag and there are only two versions relaxed and acquire/release, I find it also too verbose to use kRelaxedXX everywhere.",
+      "range": {
+        "startLine": 489,
+        "startChar": 27,
+        "endLine": 489,
+        "endChar": 44
+      },
+      "revId": "f0d950ebb9580e04f13432003460ffdfffa2fb10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
