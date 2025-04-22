@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "843f6c63_a305c906",
+        "filename": "src/heap/page-pool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-22T15:00:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b797c4bd_9229fdd4",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 10
+      },
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f35be47_1634668d",
@@ -60,6 +84,23 @@
         "endLine": 30,
         "endChar": 21
       },
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa31e816_29368664",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-22T15:00:14Z",
+      "side": 1,
+      "message": "IIUC we have now a minimal zone page size of 128K here but in zone.h/cc we still have a minimum of 8K and maximum of 32K for segments that we compute. We could simplify the Zone class to reflect this change and/or just add a comment there. Otherwise it may be confusing to readers.",
       "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
