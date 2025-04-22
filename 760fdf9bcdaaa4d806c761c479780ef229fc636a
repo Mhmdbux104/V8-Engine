@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28aa74eb_2d5d164f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8909,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-22T06:34:26Z",
+      "side": 0,
+      "message": "To avoid future confusion, it\u0027d be nice to replace this check with a comment, roughly:\n```\n// We don\u0027t check for {IsWasmCodegenAllowed} here, because this function is\n// used for ESM integration, which in terms of security is equivalent to\n// \u003cscript\u003e tags rather than to {eval}.\n```",
+      "range": {
+        "startLine": 8909,
+        "startChar": 16,
+        "endLine": 8909,
+        "endChar": 36
+      },
+      "revId": "760fdf9bcdaaa4d806c761c479780ef229fc636a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
