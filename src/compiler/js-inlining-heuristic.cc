@@ -163,6 +163,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   DCHECK_EQ(mode(), kJSOnly);
   if (!IrOpcode::IsInlineeOpcode(node->opcode())) return NoChange();
 
+  // FIXME: how to get the info piped here somehow...?
   if (total_inlined_bytecode_size_ >= max_inlined_bytecode_size_absolute_) {
     return NoChange();
   }
@@ -268,7 +269,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   if (candidate_is_small) {
     TRACE("Inlining small function(s) at call site #"
           << node->id() << ":" << node->op()->mnemonic());
-    return InlineCandidate(candidate, true);
+    return InlineCandidate(candidate, true, false);
   }
 
   // In the general case we remember the candidate for later.
@@ -297,15 +298,35 @@ void JSInliningHeuristic::Finalize() {
     // exposed by this function would be given a chance to inline.
     double size_of_candidate =
         candidate.total_size * v8_flags.reserve_inline_budget_scale_factor;
+
+    // If the candidate requires boxing heap numbers, inline it more
+    // aggressively.
+    int input_count = candidate.node->InputCount();
+    bool has_heapnumber_params = false;
+    for (int j = 2; j < input_count; ++j) {
+      Node* input = candidate.node->InputAt(j);
+      if (input->opcode() == IrOpcode::kNumberConstant) {
+        double value = OpParameter<double>(input->op());
+        if (value != static_cast<int>(value) ||
+            !Smi::IsValid(static_cast<int>(value))) {
+          has_heapnumber_params = true;
+          break;
+        }
+      }
+    }
+
     int total_size =
         total_inlined_bytecode_size_ + static_cast<int>(size_of_candidate);
-    if (total_size > max_inlined_bytecode_size_cumulative_) {
+
+    if (!has_heapnumber_params &&
+        total_size > max_inlined_bytecode_size_cumulative_) {
       info_->set_could_not_inline_all_candidates();
       // Try if any smaller functions are available to inline.
       continue;
     }
 
-    Reduction const reduction = InlineCandidate(candidate, false);
+    Reduction const reduction =
+        InlineCandidate(candidate, false, has_heapnumber_params);
     if (reduction.Changed()) return;
   }
 }
@@ -702,7 +723,8 @@ void JSInliningHeuristic::CreateOrReuseDispatch(
 }
 
 Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
-                                               bool small_function) {
+                                               bool small_function,
+                                               bool aggressive) {
   int num_calls = candidate.num_functions;
   Node* const node = candidate.node;
 #if V8_ENABLE_WEBASSEMBLY
@@ -711,7 +733,9 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
   if (num_calls == 1) {
     Reduction const reduction = inliner_.ReduceJSCall(node);
     if (reduction.Changed()) {
-      total_inlined_bytecode_size_ += candidate.bytecode[0].value().length();
+      if (!aggressive) {
+        total_inlined_bytecode_size_ += candidate.bytecode[0].value().length();
+      }
     }
     return reduction;
   }
@@ -778,7 +802,9 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
       Node* call = calls[i];
       Reduction const reduction = inliner_.ReduceJSCall(call);
       if (reduction.Changed()) {
-        total_inlined_bytecode_size_ += candidate.bytecode[i]->length();
+        if (!aggressive) {
+          total_inlined_bytecode_size_ += candidate.bytecode[i]->length();
+        }
         // Killing the call node is not strictly necessary, but it is safer to
         // make sure we do not resurrect the node.
         call->Kill();
