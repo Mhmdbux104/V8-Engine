@@ -87,6 +87,24 @@
       "message": "Thanks for the fix. Lgtm\n\n+saelo",
       "revId": "0a31db4f1bea03e8d060f3738656d65c74b48129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b7c445_4edaac8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-22T13:52:07Z",
+      "side": 1,
+      "message": "The intent is to extend the high-bit of the compressed pointer on decompression. illumos offers the entirety of VA48 to a process. I\u0027ll read up on how to properly contribute, and will gladly accept any process-oriented assistance.",
+      "parentUuid": "59450ca8_c151e038",
+      "revId": "0a31db4f1bea03e8d060f3738656d65c74b48129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
