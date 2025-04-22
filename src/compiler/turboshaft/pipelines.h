@@ -40,7 +40,7 @@ namespace v8::internal::compiler::turboshaft {
 inline constexpr char kTempZoneName[] = "temp-zone";
 
 #define RUN_MAYBE_ABORT(phase, ...) \
-  if (V8_UNLIKELY(!Run<phase>(__VA_ARGS__))) return {};
+  if (V8_UNLIKELY(!Run<phase>(__VA_ARGS__))) return false;
 
 struct SimplificationAndNormalizationPhase {
   DECL_TURBOSHAFT_PHASE_CONSTANTS(SimplificationAndNormalization)
@@ -445,7 +445,7 @@ class V8_EXPORT_PRIVATE Pipeline {
     if (data_->broker() && retire_broker) {
       data_->broker()->Retire();
     }
-    RUN_MAYBE_ABORT(FinalizeCodePhase);
+    if (V8_UNLIKELY(!Run<FinalizeCodePhase>())) return {};
 
     MaybeIndirectHandle<Code> maybe_code = data_->code();
     IndirectHandle<Code> code;

@@ -14,7 +14,7 @@
 namespace v8::internal::compiler::turboshaft {
 
 #define RUN_MAYBE_ABORT(phase, ...) \
-  if (V8_UNLIKELY(!Run<phase>(__VA_ARGS__))) return {};
+  if (V8_UNLIKELY(!Run<phase>(__VA_ARGS__))) return false;
 
 void SimplificationAndNormalizationPhase::Run(PipelineData* data,
                                               Zone* temp_zone) {

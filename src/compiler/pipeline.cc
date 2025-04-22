@@ -150,10 +150,10 @@ static constexpr char kPipelineCompilationJobZoneName[] =
     "pipeline-compilation-job-zone";
 
 #define RUN_MAYBE_ABORT(phase, ...) \
-  if (V8_UNLIKELY(!Run<phase>(__VA_ARGS__))) return {};
+  if (V8_UNLIKELY(!Run<phase>(__VA_ARGS__))) return false;
 
 #define PIPELINE_RUN_MAYBE_ABORT(pipeline, phase, ...) \
-  if (V8_UNLIKELY(!(pipeline).Run<phase>(__VA_ARGS__))) return {};
+  if (V8_UNLIKELY(!(pipeline).Run<phase>(__VA_ARGS__))) return false;
 
 class PipelineImpl final {
  public:
