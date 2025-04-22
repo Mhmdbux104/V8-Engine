@@ -33,6 +33,24 @@
       "message": "I\u0027m worried about what happens if we accidentally leak a context cell via a NoCell accessor, can we add a bottleneck CHECK somewhere similar to ones we have for leaked Holes?",
       "revId": "69d1d4551c6f6486ca8c03f83d3291ad08f3687f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4874e6_36da8d74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-22T14:15:44Z",
+      "side": 1,
+      "message": "I took a look and it looks like the code that is robust against holes is also generally robust against internal objects so all good.",
+      "parentUuid": "078cdb29_7c9578e1",
+      "revId": "69d1d4551c6f6486ca8c03f83d3291ad08f3687f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
