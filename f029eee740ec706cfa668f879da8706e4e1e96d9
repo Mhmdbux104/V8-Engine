@@ -90,6 +90,67 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b188c94e_f25f4f36",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3978,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T13:12:26Z",
+      "side": 1,
+      "message": "This looks wrong. Shouldn\u0027t be\n`__ Word32CountLeadingZeros(__ JSTruncateFloat64ToWord32(...))` ?",
+      "range": {
+        "startLine": 3978,
+        "startChar": 0,
+        "endLine": 3978,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eddb9d84_102e83d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+              "range": {
+                "startLine": 3978,
+                "startChar": 0,
+                "endLine": 3979,
+                "endChar": 0
+              },
+              "replacement": "    SetMap(node,\n           __ Word32CountLeadingZeros(__ JSTruncateFloat64ToWord32(\n               Map(node-\u003einput()))));\n"
+            },
+            {
+              "path": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+              "range": {
+                "startLine": 4196,
+                "startChar": 0,
+                "endLine": 4196,
+                "endChar": 0
+              },
+              "replacement": "\n  maglev::ProcessResult Process(maglev::StringFromCodePoint* node,\n                                const maglev::ProcessingState\u0026 state) {\n    ThrowingScope throwing_scope(this, node);\n    GET_FRAME_STATE_MAYBE_ABORT(frame_state, node-\u003elazy_deopt_info());\n    SetMap(node, __ StringFromCodePoint(Map(node-\u003evalue_input()), frame_state,\n                                        native_context(),\n                                        ShouldLazyDeoptOnThrow(node)));\n    return maglev::ProcessResult::kContinue;\n  }\n"
+            },
+            {
+              "path": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+              "range": {
+                "startLine": 4854,
+                "startChar": 0,
+                "endLine": 4854,
+                "endChar": 0
+              },
+              "replacement": "  maglev::ProcessResult Process(maglev::StringCharCodeAt*,\n                                const maglev::ProcessingState\u0026) {\n    UNREACHABLE();\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69a63d7f_882fff8f",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 2
@@ -199,6 +260,23 @@
         "endLine": 4950,
         "endChar": 6
       },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7239a80_299d468c",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T13:12:26Z",
+      "side": 1,
+      "message": "Maybe add an `AssertSmi(in)`!",
       "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
