@@ -452,7 +452,7 @@ std::pair<ValueType, uint32_t> read_value_type(Decoder* decoder,
   }
   // Anything that doesn't match an enumeration value is an invalid type code.
   if constexpr (!ValidationTag::validate) UNREACHABLE();
-  DecodeError<ValidationTag>(decoder, pc, "invalid value type 0x%x", code);
+  DecodeError<ValidationTag>(decoder, pc, "invalid value type 0x%hhx", code);
   return {kWasmBottom, 0};
 }
 
@@ -1411,6 +1411,9 @@ struct ControlBase : public PcForErrors<ValidationTag::validate> {
   F(ContBind, const ContIndexImmediate& orig_imm, Value input_cont,            \
     const Value args[], const ContIndexImmediate& new_imm, Value* result)      \
   F(Resume, const ContIndexImmediate& imm, base::Vector<HandlerCase> handlers, \
+    const Value args[], const Value returns[])                                 \
+  F(ResumeThrow, const ContIndexImmediate& cont_imm,                           \
+    const TagIndexImmediate& exc_imm, base::Vector<HandlerCase> handlers,      \
     const Value args[], const Value returns[])                                 \
   F(Suspend, const TagIndexImmediate& imm, const Value args[],                 \
     const Value returns[])                                                     \
@@ -4408,7 +4411,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     if (!VALIDATE(
             IsSubtypeVec(orig_cont_sig->returns(), new_cont_sig->returns()))) {
       this->DecodeError("expecting returns of %d to match returns of %d",
-                        orig_cont_imm.index, new_cont_imm.index);
+                        orig_cont_imm.index.index, new_cont_imm.index.index);
       return 0;
     }
 
@@ -4417,7 +4420,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     if (!VALIDATE(delta >= 0)) {
       this->DecodeError(
           "source cont type %d has fewer parameters than target %d",
-          orig_cont_imm.index, new_cont_imm.index);
+          orig_cont_imm.index.index, new_cont_imm.index.index);
       return 0;
     }
 
@@ -4431,7 +4434,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       this->DecodeError(
           "parameters of new continuation %d should be subtypes of parameters "
           "of input continuation %d",
-          new_cont_imm.index, orig_cont_imm.index);
+          new_cont_imm.index.index, orig_cont_imm.index.index);
     }
 
     Value orig_cont = Pop(ValueType::RefNull(orig_cont_imm.heap_type()));
@@ -4442,29 +4445,17 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     return 1 + orig_cont_imm.length + new_cont_imm.length;
   }
 
-  DECODE(Resume) {
-    CHECK_PROTOTYPE_OPCODE(wasmfx);
-    ContIndexImmediate imm(this, this->pc_ + 1, validate);
-    if (!this->ValidateCont(this->pc_ + 1, imm)) return 0;
-
-    Pop(ValueType::RefNull(imm.heap_type()));
-
-    EffectHandlerTableImmediate handler_table_imm(
-        this, this->pc_ + 1 + imm.length, validate);
-
-    if (!this->Validate(this->pc_ + imm.length + 1, handler_table_imm))
-      return 0;
+  V8_INLINE int DecodeEffectHandlerTable(
+      EffectHandlerTableImmediate& handler_table_imm,
+      base::Vector<HandlerCase>& handlers) {
     EffectHandlerTableIterator<ValidationTag> handle_iterator(
         this, handler_table_imm);
-    base::Vector<HandlerCase> handlers =
-        this->zone_->template AllocateVector<HandlerCase>(
-            handler_table_imm.table_count);
     int i = 0;
     while (handle_iterator.has_next()) {
       HandlerCase handler = handle_iterator.next();
 
       if (!this->Validate(this->pc_, handler.tag)) {
-        return 0;
+        return -1;
       }
       handlers[i] = handler;
 
@@ -4479,7 +4470,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 
         if (!VALIDATE((this->Validate(this->pc_, handler.maybe_depth.br,
                                       control_depth())))) {
-          return 0;
+          return -1;
         }
         Control* target = control_at(handler.maybe_depth.br.depth);
         if (!VALIDATE(push_count == target->br_merge()->arity)) {
@@ -4487,30 +4478,90 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
               "handler generates %d operand%s, target block returns %d",
               push_count, push_count != 1 ? "s" : "",
               target->br_merge()->arity);
-          return 0;
+          return -1;
         }
         if (!VALIDATE((
                 TypeCheckBranch<PushBranchValues::kYes, RewriteStackTypes::kNo>(
                     target)))) {
-          return 0;
+          return -1;
         }
         stack_.shrink_to(stack_size);
         DCHECK_LT(i, handler_table_imm.table_count);
       } else if (handler.kind != kSwitch) {
         this->DecodeError("invalid handler kind %d", handler.kind);
-        return 0;
+        return -1;
       }
       i++;
     }
-    // The continuation might return, treat Resume like a function call.
+    return handle_iterator.length();
+  }
+
+  DECODE(Resume) {
+    CHECK_PROTOTYPE_OPCODE(wasmfx);
+    ContIndexImmediate imm(this, this->pc_ + 1, validate);
+    if (!this->ValidateCont(this->pc_ + 1, imm)) return 0;
+
+    Pop(ValueType::RefNull(imm.heap_type()));
+
+    EffectHandlerTableImmediate handler_table_imm(
+        this, this->pc_ + 1 + imm.length, validate);
+    if (!this->Validate(this->pc_ + imm.length + 1, handler_table_imm))
+      return 0;
+
+    base::Vector<HandlerCase> handlers =
+        this->zone_->template AllocateVector<HandlerCase>(
+            handler_table_imm.table_count);
+
+    int table_length = DecodeEffectHandlerTable(handler_table_imm, handlers);
+    if (table_length < 0) return 0;
+
+    // Continuations are function-like values; check the args and returns.
     const FunctionSig* contFunSig =
         this->module_->signature(imm.cont_type->contfun_typeindex());
-
     PoppedArgVector args = PopArgs(contFunSig);
     Value* returns = PushReturns(contFunSig);
+
     CALL_INTERFACE_IF_OK_AND_REACHABLE(Resume, imm, handlers, args.data(),
                                        returns);
-    return 1 + imm.length + handle_iterator.length();
+    return 1 + imm.length + table_length;
+  }
+
+  DECODE(ResumeThrow) {
+    CHECK_PROTOTYPE_OPCODE(wasmfx);
+    ContIndexImmediate cont_imm(this, this->pc_ + 1, validate);
+    if (!this->ValidateCont(this->pc_ + 1, cont_imm)) return 0;
+
+    Pop(ValueType::RefNull(cont_imm.heap_type()));
+
+    TagIndexImmediate exc_imm(this, this->pc_ + cont_imm.length + 1, validate);
+    if (!this->Validate(this->pc_ + cont_imm.length + 1, exc_imm)) return 0;
+    if (exc_imm.tag->sig->return_count() != 0) {
+      this->DecodeError("tag signature %u has non-void return", exc_imm.index);
+      return 0;
+    }
+    PoppedArgVector args = PopArgs(exc_imm.tag->ToFunctionSig());
+
+    EffectHandlerTableImmediate handler_table_imm(
+        this, this->pc_ + cont_imm.length + exc_imm.length + 1, validate);
+    if (!this->Validate(this->pc_ + cont_imm.length + exc_imm.length + 1,
+                        handler_table_imm))
+      return 0;
+
+    base::Vector<HandlerCase> handlers =
+        this->zone_->template AllocateVector<HandlerCase>(
+            handler_table_imm.table_count);
+
+    int table_length = DecodeEffectHandlerTable(handler_table_imm, handlers);
+    if (table_length < 0) return 0;
+
+    // The continuation might return, check the return type.
+    const FunctionSig* contFunSig =
+        this->module_->signature(cont_imm.cont_type->contfun_typeindex());
+    Value* returns = PushReturns(contFunSig);
+
+    CALL_INTERFACE_IF_OK_AND_REACHABLE(ResumeThrow, cont_imm, exc_imm, handlers,
+                                       args.data(), returns);
+    return 1 + exc_imm.length + cont_imm.length + table_length;
   }
 
   DECODE(Suspend) {
@@ -4543,7 +4594,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 
     if (!VALIDATE(IsSubtypeVec(cont_sig->returns(), tag_sig->returns()))) {
       this->DecodeError("return(s) from continuation %d do not match tag %d",
-                        contimm.index, tagimm.index);
+                        contimm.index.index, tagimm.index);
       return 0;
     }
 
@@ -4553,7 +4604,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
                   IsSubtypeOf(cont_args.last(), kWasmContRef, this->module_))) {
       this->DecodeError(
           "expecting a (ref null? cont) as last parameter of type %d",
-          contimm.index);
+          contimm.index.index);
       return 0;
     }
 
@@ -4563,7 +4614,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
                   this->module_->has_cont_type(return_type.ref_index()))) {
       this->DecodeError(
           "expecting a defined cont type as last parameter of type %d",
-          contimm.index);
+          contimm.index.index);
       return 0;
     }
     const ContType* return_cont =
@@ -4575,7 +4626,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       this->DecodeError(
           "tag %d's return types should be a subtype of return continuation "
           "%d's return types",
-          tagimm.index, cont_args.last().ref_index());
+          tagimm.index, cont_args.last().ref_index().index);
       return 0;
     }
 
@@ -4719,6 +4770,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     DECODE_IMPL(ContNew);
     DECODE_IMPL(ContBind);
     DECODE_IMPL(Resume);
+    DECODE_IMPL(ResumeThrow);
     DECODE_IMPL(Suspend);
     DECODE_IMPL(Switch);
     DECODE_IMPL(BrOnNull);
@@ -5417,7 +5469,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
               "%s: Immediate field %d of type %d has non-packed type %s. Use "
               "struct.get instead.",
               WasmOpcodes::OpcodeName(opcode), field.field_imm.index,
-              field.struct_imm.index, field_type.name().c_str());
+              field.struct_imm.index.index, field_type.name().c_str());
           return 0;
         }
         Value struct_obj =
@@ -5483,7 +5535,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
           this->DecodeError(
               "array.new_data can only be used with numeric-type arrays, found "
               "array type #%d instead",
-              array_imm.index);
+              array_imm.index.index);
           return 0;
         }
         const uint8_t* data_index_pc =
@@ -5511,7 +5563,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
           this->DecodeError(
               "array.new_elem can only be used with reference-type arrays, "
               "found array type #%d instead",
-              array_imm.index);
+              array_imm.index.index);
           return 0;
         }
         const uint8_t* elem_index_pc =
@@ -5550,7 +5602,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
           this->DecodeError(
               "array.init_data can only be used with mutable arrays, found "
               "array type #%d instead",
-              array_imm.index);
+              array_imm.index.index);
           return 0;
         }
         ValueType element_type = array_imm.array_type->element_type();
@@ -5558,7 +5610,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
           this->DecodeError(
               "array.init_data can only be used with numeric-type arrays, "
               "found array type #%d instead",
-              array_imm.index);
+              array_imm.index.index);
           return 0;
         }
         const uint8_t* data_index_pc =
@@ -5585,7 +5637,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
           this->DecodeError(
               "array.init_elem can only be used with mutable arrays, found "
               "array type #%d instead",
-              array_imm.index);
+              array_imm.index.index);
           return 0;
         }
         ValueType element_type = array_imm.array_type->element_type();
@@ -5593,7 +5645,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
           this->DecodeError(
               "array.init_elem can only be used with reference-type arrays, "
               "found array type #%d instead",
-              array_imm.index);
+              array_imm.index.index);
           return 0;
         }
         const uint8_t* elem_index_pc =
@@ -5630,7 +5682,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
           this->DecodeError(
               "%s: Immediate array type %d has non-packed type %s. Use "
               "array.get instead.",
-              WasmOpcodes::OpcodeName(opcode), imm.index,
+              WasmOpcodes::OpcodeName(opcode), imm.index.index,
               imm.array_type->element_type().name().c_str());
           return 0;
         }
@@ -5649,7 +5701,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
           this->DecodeError(
               "array.get: Immediate array type %d has packed type %s. Use "
               "array.get_s or array.get_u instead.",
-              imm.index, imm.array_type->element_type().name().c_str());
+              imm.index.index, imm.array_type->element_type().name().c_str());
           return 0;
         }
         auto [array_obj, index] =
@@ -5703,7 +5755,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
           this->DecodeError(
               "array.copy: source array's #%d element type is not a subtype of "
               "destination array's #%d element type",
-              src_imm.index, dst_imm.index);
+              src_imm.index.index, dst_imm.index.index);
           return 0;
         }
         auto [dst, dst_index, src, src_index, length] =

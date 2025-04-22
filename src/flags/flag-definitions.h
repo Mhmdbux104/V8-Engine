@@ -746,6 +746,11 @@ DEFINE_BOOL(empty_context_extension_dep, true,
 DEFINE_BOOL(json_stringify_fast_path, false, "Enable JSON.stringify fast-path")
 DEFINE_WEAK_IMPLICATION(future, json_stringify_fast_path)
 
+DEFINE_BOOL(cache_property_key_string_adds, false,
+            "Enable caching property keys created by concatenating strings")
+// TODO(jgruber): Enable.
+// DEFINE_WEAK_IMPLICATION(future, cache_property_key_string_adds)
+
 #ifdef V8_ENABLE_EXTENSIBLE_RO_SNAPSHOT
 DEFINE_BOOL(extensible_ro_snapshot, true,
             "Whether custom embedder snapshots may extend ReadOnlySpace")
@@ -971,7 +976,7 @@ DEFINE_BOOL(osr_from_maglev, false,
 DEFINE_FLOAT(
     osr_from_maglev_interrupt_scale_factor, 0.8,
     "Scale interrupt budget reduction for OSR from Maglev vs. OSR to Maglev")
-DEFINE_BOOL(always_osr_from_maglev, false,
+DEFINE_BOOL(always_osr_from_maglev, true,
             "whether we try to OSR to Turbofan from any Maglev")
 DEFINE_WEAK_IMPLICATION(always_osr_from_maglev, osr_from_maglev)
 
@@ -1569,7 +1574,6 @@ DEFINE_BOOL(
 DEFINE_WEAK_IMPLICATION(future, typed_array_length_loading)
 
 #if V8_ENABLE_WEBASSEMBLY
-DEFINE_NEG_IMPLICATION(experimental_wasm_shared, liftoff)
 DEFINE_IMPLICATION(experimental_wasm_shared, shared_heap)
 #endif
 
@@ -2310,6 +2314,9 @@ DEFINE_BOOL(
     "reclaim otherwise unreachable unmodified wrapper objects when possible")
 DEFINE_BOOL(parallel_reclaim_unmodified_wrappers, true,
             "reclaim wrapper objects in parallel")
+DEFINE_BOOL(discard_memory_pool_before_memory_pressure_gcs, false,
+            "discard the memory pool before invoking the GC on memory pressure "
+            "or last resort GCs")
 
 // These flags will be removed after experiments. Do not rely on them.
 DEFINE_BOOL(gc_experiment_less_compaction, false,
