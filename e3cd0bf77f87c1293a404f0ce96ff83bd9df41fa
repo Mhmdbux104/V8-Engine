@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc36923_636502d7",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3552,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T15:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e734a0c1_d73ea628",
+      "range": {
+        "startLine": 3552,
+        "startChar": 30,
+        "endLine": 3552,
+        "endChar": 37
+      },
+      "revId": "e3cd0bf77f87c1293a404f0ce96ff83bd9df41fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d92b9c30_8f2c3136",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-22T13:39:56Z",
       "side": 1,
       "message": "Maybe just `c: Context`?",
+      "range": {
+        "startLine": 318,
+        "startChar": 4,
+        "endLine": 318,
+        "endChar": 22
+      },
+      "revId": "e3cd0bf77f87c1293a404f0ce96ff83bd9df41fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b337c390_7b7c2e74",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T15:02:23Z",
+      "side": 1,
+      "message": "Torque doesn\u0027t seem to work with `:Context`. The name context also does not work, I guess because it has special meaning, the context been passed tot the builtin.",
+      "parentUuid": "d92b9c30_8f2c3136",
       "range": {
         "startLine": 318,
         "startChar": 4,
