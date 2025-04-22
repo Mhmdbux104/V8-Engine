@@ -39,6 +39,30 @@
       },
       "revId": "bfe81c8e40498aaf7c35c99078c091cd3ba4537e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63f0d9a_f3f84888",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8748,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-22T13:24:20Z",
+      "side": 1,
+      "message": "I was a bit afraid of a potential case of crossing RO page boundary. I\u0027ll add this idea as a TODO. Thanks!",
+      "parentUuid": "27d9062e_3822de80",
+      "range": {
+        "startLine": 8748,
+        "startChar": 19,
+        "endLine": 8748,
+        "endChar": 35
+      },
+      "revId": "bfe81c8e40498aaf7c35c99078c091cd3ba4537e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
