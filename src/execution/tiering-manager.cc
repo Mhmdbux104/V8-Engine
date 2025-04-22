@@ -191,6 +191,11 @@ int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
     return v8_flags.invocation_count_for_osr * bytecode_length;
   }
   if (maglev::IsMaglevOsrEnabled() && existing_request == CodeKind::MAGLEV) {
+    // If we already have some osr code, then use the turbofan osr budget. This
+    // is not very precise as we might tier up two separate loops to maglev.
+    if (function->feedback_vector()->maybe_has_optimized_osr_code()) {
+      return v8_flags.invocation_count_for_osr * bytecode_length;
+    }
     return v8_flags.invocation_count_for_maglev_osr * bytecode_length;
   }
 
