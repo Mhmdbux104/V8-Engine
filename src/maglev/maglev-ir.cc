@@ -7037,7 +7037,9 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
     __ LoadByte(scratch1,
                 FieldMemOperand(scratch0, FeedbackVector::kOsrStateOffset));
     __ DecodeField<FeedbackVector::OsrUrgencyBits>(scratch1);
-    __ JumpIfByte(kUnsignedLessThanEqual, scratch1, loop_depth,
+    // Doubling the required loop depth ensures that potential maglev osr loops
+    // get preference.
+    __ JumpIfByte(kUnsignedLessThanEqual, scratch1, 2 * loop_depth,
                   *no_code_for_osr);
 
     // If tiering is already in progress wait.
