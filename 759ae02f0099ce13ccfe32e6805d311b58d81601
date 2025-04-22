@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c86dc29_b14c4822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-04-22T15:22:32Z",
+      "side": 1,
+      "message": "PTAL, thanks! This helps unblock the v8 13.6 upgrade for Node.js 24 https://github.com/nodejs/node/pull/57753. I have a branch for Node.js in https://github.com/joyeecheung/node/tree/isolate-free that contains the follow-up patch that makes a flake race condition go away https://github.com/nodejs/node/pull/57753#issuecomment-2818999420",
+      "revId": "759ae02f0099ce13ccfe32e6805d311b58d81601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
