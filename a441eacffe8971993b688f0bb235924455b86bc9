@@ -62,6 +62,23 @@
       },
       "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928b6bff_5dcee820",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-22T14:16:32Z",
+      "side": 1,
+      "message": "I still think this should be a flag on the Heap instead as this otherwise doesn\u0027t work with shared GCs. We just need to trigger a shared GC with a client being in json-stringify for this to trigger the CHECK. It should also be trivial to fix.",
+      "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
