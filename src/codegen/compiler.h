@@ -164,7 +164,7 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
 
   // Create a (bound) function for a String source within a context for eval.
   V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSFunction>
-  GetFunctionFromEval(DirectHandle<String> source,
+  GetFunctionFromEval(Isolate* isolate, DirectHandle<String> source,
                       DirectHandle<SharedFunctionInfo> outer_info,
                       DirectHandle<Context> context, LanguageMode language_mode,
                       ParseRestriction restriction, int parameters_end_pos,
@@ -182,7 +182,7 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
 
   // Create a (bound) function for a String source within a context for eval.
   V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSFunction>
-  GetFunctionFromString(DirectHandle<NativeContext> context,
+  GetFunctionFromString(Isolate* isolate, DirectHandle<NativeContext> context,
                         Handle<i::Object> source, int parameters_end_pos,
                         bool is_code_like);
 
@@ -194,7 +194,8 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
                                    Handle<i::Object> source_object,
                                    bool is_code_like = false);
   V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSFunction>
-  GetFunctionFromValidatedString(DirectHandle<NativeContext> context,
+  GetFunctionFromValidatedString(Isolate* isolate,
+                                 DirectHandle<NativeContext> context,
                                  MaybeDirectHandle<String> source,
                                  ParseRestriction restriction,
                                  int parameters_end_pos);
