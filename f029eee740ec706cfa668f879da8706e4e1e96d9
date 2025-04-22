@@ -69,6 +69,184 @@
       "parentUuid": "9db00993_3cde3598",
       "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ac89e0_c124df4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T13:09:23Z",
+      "side": 1,
+      "message": "Nice! Looks good to me... just a few nits.",
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a63d7f_882fff8f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4676,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T13:09:23Z",
+      "side": 1,
+      "message": "I guess we could remove the \"Math\" in the middle. And maybe expand Clz. This matches the current names, for instance `kFloat64Exponentiate`\nSo `kInt32/Float64CountLeadingZeros`\n\nAnd instead of Tagged, we are actually only targetting Smis, so maybe `kSmiCountLeadingZeros`.",
+      "range": {
+        "startLine": 4674,
+        "startChar": 0,
+        "endLine": 4676,
+        "endChar": 35
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4293b3cf_5762c52f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10520,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T13:09:23Z",
+      "side": 1,
+      "message": "Why? Is this protecting against ARM and RISCV32?\nWhy can we not emit `__ TruncateDoubleToInt32(out, in);` in these platforms?",
+      "range": {
+        "startLine": 10519,
+        "startChar": 0,
+        "endLine": 10520,
+        "endChar": 35
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b59967_ea7339f8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10529,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T13:09:23Z",
+      "side": 1,
+      "message": "Same here `TaggedMatchClz32` only does a SmiUntag, why can we not emit for all architectures supporting `CpuOperation::kMathClz32`?",
+      "range": {
+        "startLine": 10528,
+        "startChar": 0,
+        "endLine": 10529,
+        "endChar": 35
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971ae9d0_58e5c45a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10533,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T13:09:23Z",
+      "side": 1,
+      "message": "// TODO(handle):....",
+      "range": {
+        "startLine": 10533,
+        "startChar": 5,
+        "endLine": 10533,
+        "endChar": 10
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0cf5e45_e0abdc5b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4950,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T13:09:23Z",
+      "side": 1,
+      "message": "Put these in their respective maglev-ir-ARCH.cc files.",
+      "range": {
+        "startLine": 4930,
+        "startChar": 0,
+        "endLine": 4950,
+        "endChar": 6
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f4bd46_ef941a5f",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T13:09:23Z",
+      "side": 1,
+      "message": "This looks pretty generic. Can we put this in maglev-ir.cc instead?\nInstead of `__ Lzcnlt(out, in)` we can add a `CountLeadingZeros` to MaglevAssembler and define it for every architecture.",
+      "range": {
+        "startLine": 704,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 0
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29479860_05f98cbd",
+        "filename": "test/mjsunit/maglev/math-clz32.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T13:09:23Z",
+      "side": 1,
+      "message": "Maybe add a test for HoleyFloats? Like:\n```\nlet a \u003d [4.2, , 42];\nassertEquals(26, Math.clz32(a[0]);\nassertEquals(32, Math.clz32(a[1]);\nassertEquals(29, Math.clz32(a[2]);\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
