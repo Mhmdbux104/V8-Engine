@@ -648,6 +648,17 @@ void Float64Abs::GenerateCode(MaglevAssembler* masm,
   __ vabs(out, in);
 }
 
+void Int32CountLeadingZeros::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineAsRegister(this);
+}
+void Int32CountLeadingZeros::GenerateCode(MaglevAssembler* masm,
+                                          const ProcessingState& state) {
+  Register in = ToRegister(input());
+  Register out = ToRegister(result());
+  __ clz(out, in);
+}
+
 void Float64Round::GenerateCode(MaglevAssembler* masm,
                                 const ProcessingState& state) {
   DoubleRegister in = ToDoubleRegister(input());

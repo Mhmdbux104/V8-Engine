@@ -698,6 +698,56 @@ void Float64Abs::GenerateCode(MaglevAssembler* masm,
   __ fabs_d(out, in);
 }
 
+void Int32CountLeadingZeros::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineAsRegister(this);
+}
+void Int32CountLeadingZeros::GenerateCode(MaglevAssembler* masm,
+                                          const ProcessingState& state) {
+  Register in = ToRegister(input());
+  Register out = ToRegister(result());
+  __ Clz32(out, in);
+}
+
+void SmiCountLeadingZeros::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineAsRegister(this);
+}
+
+void SmiCountLeadingZeros::GenerateCode(MaglevAssembler* masm,
+                                        const ProcessingState& state) {
+  Register in = ToRegister(input());
+  Register out = ToRegister(result());
+  __ SmiUntag(out, in);
+  __ Clz32(out, out);
+}
+
+void Float64CountLeadingZeros::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineAsRegister(this);
+}
+void Float64CountLeadingZeros::GenerateCode(MaglevAssembler* masm,
+                                            const ProcessingState& state) {
+  DoubleRegister in = ToDoubleRegister(input());
+  Register out = ToRegister(result());
+
+  constexpr int32_t fastPathMask =
+      (kNegativeInfinity | kPositiveInfinity | kNegativeZero | kPositiveZero |
+       kSignalingNaN | kQuietNaN);
+  Label slowpath, done;
+  __ fclass_d(out, in);
+  __ And(out, out, Operand(fastPathMask));
+  __ MacroAssembler::Branch(&slowpath, equal, out, Operand(zero_reg),
+                            Label::kNear);
+  __ Li(out, 32);
+  __ MacroAssembler::Branch(&done, Label::kNear);
+
+  __ bind(&slowpath);
+  __ Trunc_w_d(out, in);
+  __ Clz32(out, out);
+  __ bind(&done);
+}
+
 void Float64Round::GenerateCode(MaglevAssembler* masm,
                                 const ProcessingState& state) {
   DoubleRegister in = ToDoubleRegister(input());
