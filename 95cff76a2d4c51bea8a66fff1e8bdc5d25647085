@@ -16,6 +16,24 @@
       "message": "If we have pointer compression and no sandbox would this limit us to 4Gbytes of code per process?",
       "revId": "95cff76a2d4c51bea8a66fff1e8bdc5d25647085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e597e4c_66ed35ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-04-22T10:09:52Z",
+      "side": 1,
+      "message": "It depends on whether V8_EXTERNAL_CODE_SPACE enabled or not, \nif PC(pointer compression) \u003d\u003d true \u0026\u0026 V8_EXTERNAL_CODE_SPACE \u003d\u003d true then we can have as much as we want per process and CodeRange is shared\n\nif PC \u003d\u003d true \u0026\u0026 V8_EXTERNAL_CODE_SPACE \u003d\u003d false then each isolate group allocate their own code range and each of them are limited by the pointer cage. Normally for this case size(code_range) \u003d\u003d 128Mb",
+      "parentUuid": "22fe340c_1a0d7841",
+      "revId": "95cff76a2d4c51bea8a66fff1e8bdc5d25647085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
