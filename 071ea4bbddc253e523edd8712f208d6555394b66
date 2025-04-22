@@ -16,6 +16,23 @@
       "message": "Manos: thanks for the review!\nMichael: friendly ping.",
       "revId": "071ea4bbddc253e523edd8712f208d6555394b66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77632be_637ea69c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-22T06:48:35Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "071ea4bbddc253e523edd8712f208d6555394b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
