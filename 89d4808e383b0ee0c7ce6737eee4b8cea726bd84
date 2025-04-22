@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbe4e1b1_122f6fa4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10973,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-22T08:32:54Z",
+      "side": 1,
+      "message": "maybe add a comment that `has_exception` isn\u0027t used because we forward the ValidateAndCanonicalizeUnicodeLocaleId whether exceptional or not.",
+      "range": {
+        "startLine": 10973,
+        "startChar": 2,
+        "endLine": 10973,
+        "endChar": 21
+      },
+      "revId": "89d4808e383b0ee0c7ce6737eee4b8cea726bd84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "446db39b_6be3e443",
         "filename": "src/api/api.cc",
         "patchSetId": 2
@@ -14,6 +37,24 @@
       "writtenOn": "2025-04-21T22:50:00Z",
       "side": 1,
       "message": "Leszek, I couldn\u0027t find precedent for what the best practice is here. As written here, the caller will get a `Nothing` with no exception on the isolate. \n\nAlternatives:\n1. Throw an actual JS error. This feels weird because it\u0027s not a user error.\n2. Do an ApiCheck. This feels weird because `GetDefaultLocale` right above returns an empty string instead of doing an `ApiCheck`.\n3. Another distinguished value, like `Just(string())`. Bad ergonomics?",
+      "revId": "89d4808e383b0ee0c7ce6737eee4b8cea726bd84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bde378_9fa94abb",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10976,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-22T08:32:54Z",
+      "side": 1,
+      "message": "We should keep `Nothing` as the exceptional value, the whole exception mechanism is confusing enough even when consistent.\n\nI think throwing a JS exception feels right here -- even though it\u0027s not user error as such, it\u0027s no different to trying to call any other function that should be there but isn\u0027t provided by the embedder. `ValidateAndCanonicalizeUnicodeLocaleId` checks whether the locale is valid, and without intl, no tag is valid. Maybe we should special case the empty string (as returned by GetDefaultLocale) to return succesfully.",
+      "parentUuid": "446db39b_6be3e443",
       "revId": "89d4808e383b0ee0c7ce6737eee4b8cea726bd84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
