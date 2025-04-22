@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fe340c_1a0d7841",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-04-22T06:54:51Z",
+      "side": 1,
+      "message": "If we have pointer compression and no sandbox would this limit us to 4Gbytes of code per process?",
+      "revId": "95cff76a2d4c51bea8a66fff1e8bdc5d25647085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
