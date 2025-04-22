@@ -802,7 +802,8 @@ AddressingMode X64OperandGeneratorT::GetEffectiveAddressMemoryOperand(
     }
     return mode;
   }
-  if (m->base.valid() && this->Get(m->base).Is<LoadRootRegisterOp>()) {
+  if (m->base.valid() && this->Get(m->base).Is<LoadRootRegisterOp>() &&
+      !m->index.valid()) {
     DCHECK(!m->index.valid());
     DCHECK_EQ(m->scale, 0);
     DCHECK(ValueFitsIntoImmediate(m->displacement));
