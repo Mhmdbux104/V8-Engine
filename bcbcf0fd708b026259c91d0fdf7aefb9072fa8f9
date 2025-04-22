@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "bcbcf0fd708b026259c91d0fdf7aefb9072fa8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7e12e4_0654e595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-22T15:49:09Z",
+      "side": 1,
+      "message": "lgtm with nits modulo redness",
+      "revId": "bcbcf0fd708b026259c91d0fdf7aefb9072fa8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c733d7d2_01507a3d",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5061,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-22T15:49:09Z",
+      "side": 1,
+      "message": "Nit: just `isolate`?",
+      "range": {
+        "startLine": 5061,
+        "startChar": 16,
+        "endLine": 5061,
+        "endChar": 31
+      },
+      "revId": "bcbcf0fd708b026259c91d0fdf7aefb9072fa8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9331e5_016625c5",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2735,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-22T15:49:09Z",
+      "side": 1,
+      "message": "Nit here and below: just `isolate`?",
+      "range": {
+        "startLine": 2735,
+        "startChar": 42,
+        "endLine": 2735,
+        "endChar": 55
+      },
+      "revId": "bcbcf0fd708b026259c91d0fdf7aefb9072fa8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
