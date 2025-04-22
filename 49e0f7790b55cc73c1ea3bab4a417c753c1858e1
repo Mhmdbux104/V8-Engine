@@ -16,6 +16,40 @@
       "message": "PTAL, thanks",
       "revId": "49e0f7790b55cc73c1ea3bab4a417c753c1858e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbcfb43_6ba8b6f9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4483,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-04-22T09:30:16Z",
+      "side": 1,
+      "message": "If this is never expected to be \u003c0 under normal circumstances (I assume it isn\u0027t), you could also instead do a \n```\nint const array_length \u003d boilerplate_array.GetBoilerplateLength(broker()).AsSmi();\nSBXCHECK_GE(array_length, 0);\n```\nBoth are fine though, but maybe add a quick comment for why the `std::max` is necessary if you decide to go that way.",
+      "revId": "49e0f7790b55cc73c1ea3bab4a417c753c1858e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b90954_8c8dd10d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4528,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-04-22T09:30:16Z",
+      "side": 1,
+      "message": "Why is this now `new_argument_count`, shouldn\u0027t it still be `array_length`?",
+      "revId": "49e0f7790b55cc73c1ea3bab4a417c753c1858e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
