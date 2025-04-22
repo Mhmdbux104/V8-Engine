@@ -16,6 +16,29 @@
       "message": "Nico, PTAL @ compiler\nLeszek, PTAL @ all",
       "revId": "bfe81c8e40498aaf7c35c99078c091cd3ba4537e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d9062e_3822de80",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8748,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-22T11:25:49Z",
+      "side": 1,
+      "message": "we can do even better than this when static roots are enabled, by getting the root value of \u0027\\0\u0027 and adding one character string size as the offset. Might depend on whether we need decompression or not.",
+      "range": {
+        "startLine": 8748,
+        "startChar": 19,
+        "endLine": 8748,
+        "endChar": 35
+      },
+      "revId": "bfe81c8e40498aaf7c35c99078c091cd3ba4537e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
