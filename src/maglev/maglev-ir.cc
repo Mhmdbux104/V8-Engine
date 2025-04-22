@@ -4927,6 +4927,33 @@ void Float64Abs::SetValueLocationConstraints() {
   DefineSameAsFirst(this);
 }
 
+#if defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_PPC64) || \
+    defined(V8_TARGET_ARCH_LOONG64) || defined(V8_TARGET_ARCH_MIPS64)
+void Int32CountLeadingZeros::SetValueLocationConstraints() { UNIMPLEMENTED(); }
+void Int32CountLeadingZeros::GenerateCode(MaglevAssembler*,
+                                          const ProcessingState&) {
+  UNIMPLEMENTED();
+}
+#endif
+
+#if defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_PPC64) ||     \
+    defined(V8_TARGET_ARCH_LOONG64) || defined(V8_TARGET_ARCH_MIPS64) || \
+    defined(V8_TARGET_ARCH_ARM) || defined(V8_TARGET_ARCH_S390X)
+void SmiCountLeadingZeros::SetValueLocationConstraints() { UNIMPLEMENTED(); }
+void SmiCountLeadingZeros::GenerateCode(MaglevAssembler*,
+                                        const ProcessingState&) {
+  UNIMPLEMENTED();
+}
+
+void Float64CountLeadingZeros::SetValueLocationConstraints() {
+  UNIMPLEMENTED();
+}
+void Float64CountLeadingZeros::GenerateCode(MaglevAssembler*,
+                                            const ProcessingState&) {
+  UNIMPLEMENTED();
+}
+#endif
+
 void CheckedSmiTagFloat64::SetValueLocationConstraints() {
   UseRegister(input());
   DefineAsRegister(this);
