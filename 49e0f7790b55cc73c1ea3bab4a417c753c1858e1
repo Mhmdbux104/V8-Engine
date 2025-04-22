@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f97715a9_439a33c4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4483,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-04-22T10:20:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cbcfb43_6ba8b6f9",
+      "revId": "49e0f7790b55cc73c1ea3bab4a417c753c1858e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8b90954_8c8dd10d",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-22T09:30:16Z",
       "side": 1,
       "message": "Why is this now `new_argument_count`, shouldn\u0027t it still be `array_length`?",
+      "revId": "49e0f7790b55cc73c1ea3bab4a417c753c1858e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227f4259_d521e094",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4528,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-04-22T10:20:36Z",
+      "side": 1,
+      "message": "I changed this to now just use the `array_length` where we have guaranteed that we crash before if this is negative.",
+      "parentUuid": "c8b90954_8c8dd10d",
       "revId": "49e0f7790b55cc73c1ea3bab4a417c753c1858e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
