@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1648ce68_b8b620e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-22T09:28:19Z",
+      "side": 1,
+      "message": "Seems reasonable, is this motivated by some concrete use-case?",
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
