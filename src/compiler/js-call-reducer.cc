@@ -4465,7 +4465,6 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
   }
 
   DCHECK_EQ(arguments_list->opcode(), IrOpcode::kJSCreateLiteralArray);
-  int new_argument_count;
 
   // Find array length and elements' kind from the feedback's allocation
   // site's boilerplate JSArray.
@@ -4481,15 +4480,12 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
 
   JSArrayRef boilerplate_array = site.boilerplate(broker())->AsJSArray();
   int const array_length =
-      boilerplate_array.GetBoilerplateLength(broker()).AsSmi();
-
-  // We'll replace the arguments_list input with {array_length} element loads.
-  new_argument_count = argument_count - 1 + array_length;
+      std::max(0, boilerplate_array.GetBoilerplateLength(broker()).AsSmi());
 
   // Do not optimize calls with a large number of arguments.
   // Arbitrarily sets the limit to 32 arguments.
   const int kMaxArityForOptimizedFunctionApply = 32;
-  if (new_argument_count > kMaxArityForOptimizedFunctionApply) {
+  if (argument_count - 1 + array_length > kMaxArityForOptimizedFunctionApply) {
     return NoChange();
   }
 
@@ -4521,12 +4517,15 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
   effect = CheckArrayLength(arguments_list, elements_kind, array_length,
                             feedback_source, effect, control);
 
+  // We'll replace the arguments_list input with {array_length} element loads.
+  int new_argument_count = argument_count - 1;
+
   // Generate N element loads to replace the {arguments_list} node with a set
   // of arguments loaded from it.
   Node* elements = effect = graph()->NewNode(
       simplified()->LoadField(AccessBuilder::ForJSObjectElements()),
       arguments_list, effect, control);
-  for (int i = 0; i < array_length; i++) {
+  for (int i = 0; i < array_length; i++, new_argument_count++) {
     // Load the i-th element from the array.
     Node* index = jsgraph()->ConstantNoHole(i);
     Node* load = effect = graph()->NewNode(
