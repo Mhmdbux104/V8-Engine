@@ -68,6 +68,24 @@
       "parentUuid": "6333e54d_033f0a32",
       "revId": "d0bfedc29ce84c01ba73535f9fc2c63b829f48ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd198726_b923b238",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-22T08:46:46Z",
+      "side": 1,
+      "message": "Given that the call to this builtin is a one-shot slow/deferred path anyway, I\u0027d vote for simplicity (no custom descriptors).",
+      "parentUuid": "2cb2c91e_7dd3c164",
+      "revId": "d0bfedc29ce84c01ba73535f9fc2c63b829f48ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
