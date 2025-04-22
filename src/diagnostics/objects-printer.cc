@@ -1322,7 +1322,10 @@ void PrintContextWithHeader(std::ostream& os, Tagged<Context> context,
   }
   os << "\n - length: " << context->length();
   os << "\n - elements:";
-  PrintFixedArrayElements(os, context);
+  PrintFixedArrayElements<Context>(
+      os, context, context->length(), [](Tagged<Context> xs, int i) {
+        return Cast<Object>(xs->GetNoCell(i, kRelaxedLoad));
+      });
   os << "\n";
 }
 }  // namespace

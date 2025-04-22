@@ -291,9 +291,9 @@ MaybeHandle<JSReceiver> Object::ToObjectImpl(Isolate* isolate,
       THROW_NEW_ERROR(isolate,
                       NewTypeError(MessageTemplate::kUndefinedOrNullToObject));
     }
-    constructor = direct_handle(
-        Cast<JSFunction>(native_context->get(constructor_function_index)),
-        isolate);
+    constructor = direct_handle(Cast<JSFunction>(native_context->GetNoCell(
+                                    constructor_function_index, kRelaxedLoad)),
+                                isolate);
   }
   Handle<JSObject> result = isolate->factory()->NewJSObject(constructor);
   Cast<JSPrimitiveWrapper>(result)->set_value(Cast<JSAny>(*object));
