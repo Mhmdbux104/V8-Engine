@@ -16,6 +16,46 @@
       "message": "PTAL, thanks! This helps unblock the v8 13.6 upgrade for Node.js 24 https://github.com/nodejs/node/pull/57753. I have a branch for Node.js in https://github.com/joyeecheung/node/tree/isolate-free that contains the follow-up patch that makes a flake race condition go away https://github.com/nodejs/node/pull/57753#issuecomment-2818999420",
       "revId": "759ae02f0099ce13ccfe32e6805d311b58d81601",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b605af96_d34f6fa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-22T15:52:11Z",
+      "side": 1,
+      "message": "Michael, cc since you did a bunch of rewiring for isolate initialisation.",
+      "revId": "759ae02f0099ce13ccfe32e6805d311b58d81601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3e083c_06074cca",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-22T15:52:11Z",
+      "side": 1,
+      "message": "Maybe for full symmetry, we should split this into `Deinitialize` and `Free`, and keep `Delete` as a helper that calls one after the other; I\u0027m not keen on the optional dispose flags as an API weirdness and we just got rid of similar weirdness on allocate/new.",
+      "range": {
+        "startLine": 665,
+        "startChar": 14,
+        "endLine": 665,
+        "endChar": 20
+      },
+      "revId": "759ae02f0099ce13ccfe32e6805d311b58d81601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
