@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214fda12_5f69e6c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-22T13:29:13Z",
+      "side": 1,
+      "message": "Thanks Igor!\nLeszek, PTAL at directories that Igor and I are not owners.",
+      "revId": "69d1d4551c6f6486ca8c03f83d3291ad08f3687f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
