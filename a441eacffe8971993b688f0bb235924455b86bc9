@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e811f50_20c4bedc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-22T21:18:32Z",
+      "side": 1,
+      "message": "I think full GC support would have been part of the original CL, but the CSS build flag was blocking it. Now that the build flag is gone, I thought it made sense to land everything together.\nIf you prefer, I can split the full GC support to a followup CL.",
+      "parentUuid": "767b0298_a84f2f88",
+      "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a3cd9e1_e914ab20",
@@ -66,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e08c897_1aeee10a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-22T21:18:32Z",
+      "side": 1,
+      "message": "I don\u0027t think it should be. Making precise pinning another value of CSSMode implies that precise pinning and CSS are mutually exclusive. Right now they\u0027re not and we could use both CSS and precise pinning at the same time (keep in mind that precise pinning covers roots not covered by CSS). I don\u0027t think we need or should make the modes mutually exclusive.\nFor CSS, on the other hands, there is a clear order between modes (none \u003c selective \u003c full) so the enum is a good fit.\nAlso, syntactically, precise pinning is neither CSS nor a stack scan.",
+      "parentUuid": "eeff74d4_1955d204",
+      "range": {
+        "startLine": 395,
+        "startChar": 14,
+        "endLine": 395,
+        "endChar": 47
+      },
+      "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "928b6bff_5dcee820",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
@@ -77,6 +119,24 @@
       "writtenOn": "2025-04-22T14:16:32Z",
       "side": 1,
       "message": "I still think this should be a flag on the Heap instead as this otherwise doesn\u0027t work with shared GCs. We just need to trigger a shared GC with a client being in json-stringify for this to trigger the CHECK. It should also be trivial to fix.",
+      "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c132d2a2_b6f29614",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-22T21:18:32Z",
+      "side": 1,
+      "message": "Afaik we don\u0027t currently have that case anywhere in production, which is why shared GC support is not yet implemented. In the long run, I agree it\u0027s needed. I\u0027ll prepare a followup CL to address this.",
+      "parentUuid": "928b6bff_5dcee820",
       "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
