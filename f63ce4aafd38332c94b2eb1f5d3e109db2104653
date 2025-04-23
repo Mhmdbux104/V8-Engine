@@ -16,6 +16,29 @@
       "message": "PTAL! 100% on 3d-raytrace, +0.8% overall",
       "revId": "f63ce4aafd38332c94b2eb1f5d3e109db2104653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d2e275_361f4ba0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14652,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-23T15:39:23Z",
+      "side": 1,
+      "message": "add some TODOs to collect for the other side as well",
+      "range": {
+        "startLine": 14652,
+        "startChar": 17,
+        "endLine": 14652,
+        "endChar": 25
+      },
+      "revId": "f63ce4aafd38332c94b2eb1f5d3e109db2104653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
