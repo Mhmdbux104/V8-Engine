@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1e5e0b_6a8a69cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-23T14:13:47Z",
+      "side": 1,
+      "message": "Is there another place beyond  CodeStubAssembler::LoadCodeObjectFromJSDispatchTable() that needs to be fixed?",
+      "revId": "34b397ae9435e400b426d2da14f856fe06e99936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e85c770_03354c57",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-04-23T10:12:42Z",
       "side": 1,
       "message": "Do you also need to modify this code which implements the same logic but for CSA code: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/code-stub-assembler.cc;l\u003d1977;drc\u003db6620a02fa498df5297e53241b54a31f488ca440 ?",
+      "revId": "34b397ae9435e400b426d2da14f856fe06e99936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c6da93_fd1856a8",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-23T14:13:47Z",
+      "side": 1,
+      "message": "Do you mean  CodeStubAssembler::LoadCodeObjectFromJSDispatchTable ?  That\u0027s in this Gerrit already.",
+      "parentUuid": "5e85c770_03354c57",
       "revId": "34b397ae9435e400b426d2da14f856fe06e99936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
