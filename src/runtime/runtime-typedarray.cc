@@ -48,7 +48,9 @@ RUNTIME_FUNCTION(Runtime_ArrayBufferSetDetachKey) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_TypedArrayCopyElements) {
+static Tagged<Object> TypedArrayCopyElementsImpl(
+    Isolate* isolate, RuntimeArguments& args,
+    bool should_clone_array_on_slow_path) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSTypedArray> target = args.at<JSTypedArray>(0);
@@ -56,7 +58,16 @@ RUNTIME_FUNCTION(Runtime_TypedArrayCopyElements) {
   size_t length;
   CHECK(TryNumberToSize(args[2], &length));
   ElementsAccessor* accessor = target->GetElementsAccessor();
-  return accessor->CopyElements(isolate, source, target, length, 0);
+  return accessor->CopyElements(isolate, source, target, length, 0,
+                                should_clone_array_on_slow_path);
+}
+
+RUNTIME_FUNCTION(Runtime_TypedArrayCopyElements) {
+  return TypedArrayCopyElementsImpl(isolate, args, false);
+}
+
+RUNTIME_FUNCTION(Runtime_TypedArrayCopyElements_CloneJSArrayIfSlowPath) {
+  return TypedArrayCopyElementsImpl(isolate, args, true);
 }
 
 RUNTIME_FUNCTION(Runtime_TypedArrayGetBuffer) {
@@ -217,7 +228,7 @@ RUNTIME_FUNCTION(Runtime_TypedArraySet) {
   size_t offset;
   CHECK(TryNumberToSize(args[3], &offset));
   ElementsAccessor* accessor = target->GetElementsAccessor();
-  return accessor->CopyElements(isolate, source, target, length, offset);
+  return accessor->CopyElements(isolate, source, target, length, offset, false);
 }
 
 RUNTIME_FUNCTION(Runtime_ArrayBufferMaxByteLength) {

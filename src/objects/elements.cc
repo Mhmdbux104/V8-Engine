@@ -1165,14 +1165,17 @@ class ElementsAccessorBase : public InternalElementsAccessor {
 
   Tagged<Object> CopyElements(Isolate* isolate, DirectHandle<JSAny> source,
                               DirectHandle<JSObject> destination, size_t length,
-                              size_t offset) final {
+                              size_t offset,
+                              bool should_clone_js_array_on_slow_path) final {
     return Subclass::CopyElementsHandleImpl(isolate, source, destination,
-                                            length, offset);
+                                            length, offset,
+                                            should_clone_js_array_on_slow_path);
   }
 
   static Tagged<Object> CopyElementsHandleImpl(
       Isolate* isolate, DirectHandle<Object> source,
-      DirectHandle<JSObject> destination, size_t length, size_t offset) {
+      DirectHandle<JSObject> destination, size_t length, size_t offset,
+      bool should_clone_js_array_on_slow_path) {
     UNREACHABLE();
   }
 
@@ -4223,7 +4226,8 @@ class TypedElementsAccessor
   // that is required.
   static Tagged<Object> CopyElementsHandleImpl(
       Isolate* isolate, DirectHandle<JSAny> source,
-      DirectHandle<JSObject> destination, size_t length, size_t offset) {
+      DirectHandle<JSObject> destination, size_t length, size_t offset,
+      bool should_clone_js_array_on_slow_path) {
     if (length == 0) return *isolate->factory()->undefined_value();
 
     DirectHandle<JSTypedArray> destination_ta = Cast<JSTypedArray>(destination);
@@ -4268,6 +4272,9 @@ class TypedElementsAccessor
     // Final generic case that handles prototype chain lookups, getters, proxies
     // and observable side effects via valueOf, etc. In this case, it's possible
     // that the length getter detached / resized the underlying buffer.
+    if (IsJSArray(*source) && should_clone_js_array_on_slow_path) {
+      source = isolate->factory()->CopyJSObject(Cast<JSArray>(source));
+    }
     return CopyElementsHandleSlow(source, destination_ta, length, offset);
   }
 };
