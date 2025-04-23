@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afadf40_e2f235af",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-23T09:50:56Z",
+      "side": 1,
+      "message": "The `ToInternalValue()` method shouldn\u0027t be used like this.\n\nCan we replace this by `base::TimeTicks::Now().since_origin().InNanoSeconds()`?",
+      "revId": "d0f73710b62abd6328c3217f9f8beb6ca32176af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
