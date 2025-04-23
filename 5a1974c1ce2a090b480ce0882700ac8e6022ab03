@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095643ae_96d2efe4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-23T17:19:56Z",
+      "side": 1,
+      "message": "Something is wrong with the commit message.\nAlso, this change is *huge*. Can you please break it down into reviewable pieces? A first CL could e.g. add the BasicBlockCalculator and some unit tests for just that component. Then you could do one compiler at a time (start with the simplest), and finally implement the output of the lcov data.\nYou can create a chain of CLs by breaking this existing CL into smaller pieces. Create a new branch, cherry-pick the parts you want (e.g. via `git checkout -p my_large_cl`), then rebase the large CL on that new branch.",
+      "revId": "5a1974c1ce2a090b480ce0882700ac8e6022ab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
