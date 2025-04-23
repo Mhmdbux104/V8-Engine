@@ -149,6 +149,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ebeea7_072c711f",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3978,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-04-23T21:07:54Z",
+      "side": 1,
+      "message": "Sure, fixed. Thanks for the catch!",
+      "parentUuid": "b188c94e_f25f4f36",
+      "range": {
+        "startLine": 3978,
+        "startChar": 0,
+        "endLine": 3978,
+        "endChar": 4
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69a63d7f_882fff8f",
