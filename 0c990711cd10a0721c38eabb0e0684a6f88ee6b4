@@ -16,6 +16,23 @@
       "message": "Add a continuation object for wasmfx.\nNot to be confused with the old WasmContinuationObject that was removed because it was redundant.",
       "revId": "0c990711cd10a0721c38eabb0e0684a6f88ee6b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7256ba32_bd89097e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-23T22:34:43Z",
+      "side": 1,
+      "message": "Adding a new gc field to StackMemory affects a lot :(",
+      "revId": "0c990711cd10a0721c38eabb0e0684a6f88ee6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
