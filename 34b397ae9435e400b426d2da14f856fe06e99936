@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8b033f_d4b4758f",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-04-23T14:26:58Z",
+      "side": 1,
+      "message": "Ah right sorry, I confused myself. I think that should be everything, at least I couldn\u0027t find any other xrefs to kObjectPointerShift.",
+      "parentUuid": "13c6da93_fd1856a8",
+      "revId": "34b397ae9435e400b426d2da14f856fe06e99936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a28cc245_1546cffc",
