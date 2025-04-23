@@ -563,9 +563,167 @@
   V_(_, latin1_fe_string, "\xfe")                                  \
   V_(_, latin1_ff_string, "\xff")
 
+// Generated with the following Python script:
+// ```
+// for i in range(0,60):
+//   name = f'number_{i:02}'
+//   print(f"V_(_, {name}_string, \"{i:02}\") \\")
+// ```
+#define TWO_DIGIT_NUMBER_INTERNALIZED_STRING_LIST_GENERATOR(V_, _) \
+  V_(_, number_00_string, "00")                                    \
+  V_(_, number_01_string, "01")                                    \
+  V_(_, number_02_string, "02")                                    \
+  V_(_, number_03_string, "03")                                    \
+  V_(_, number_04_string, "04")                                    \
+  V_(_, number_05_string, "05")                                    \
+  V_(_, number_06_string, "06")                                    \
+  V_(_, number_07_string, "07")                                    \
+  V_(_, number_08_string, "08")                                    \
+  V_(_, number_09_string, "09")                                    \
+  V_(_, number_10_string, "10")                                    \
+  V_(_, number_11_string, "11")                                    \
+  V_(_, number_12_string, "12")                                    \
+  V_(_, number_13_string, "13")                                    \
+  V_(_, number_14_string, "14")                                    \
+  V_(_, number_15_string, "15")                                    \
+  V_(_, number_16_string, "16")                                    \
+  V_(_, number_17_string, "17")                                    \
+  V_(_, number_18_string, "18")                                    \
+  V_(_, number_19_string, "19")                                    \
+  V_(_, number_20_string, "20")                                    \
+  V_(_, number_21_string, "21")                                    \
+  V_(_, number_22_string, "22")                                    \
+  V_(_, number_23_string, "23")                                    \
+  V_(_, number_24_string, "24")                                    \
+  V_(_, number_25_string, "25")                                    \
+  V_(_, number_26_string, "26")                                    \
+  V_(_, number_27_string, "27")                                    \
+  V_(_, number_28_string, "28")                                    \
+  V_(_, number_29_string, "29")                                    \
+  V_(_, number_30_string, "30")                                    \
+  V_(_, number_31_string, "31")                                    \
+  V_(_, number_32_string, "32")                                    \
+  V_(_, number_33_string, "33")                                    \
+  V_(_, number_34_string, "34")                                    \
+  V_(_, number_35_string, "35")                                    \
+  V_(_, number_36_string, "36")                                    \
+  V_(_, number_37_string, "37")                                    \
+  V_(_, number_38_string, "38")                                    \
+  V_(_, number_39_string, "39")                                    \
+  V_(_, number_40_string, "40")                                    \
+  V_(_, number_41_string, "41")                                    \
+  V_(_, number_42_string, "42")                                    \
+  V_(_, number_43_string, "43")                                    \
+  V_(_, number_44_string, "44")                                    \
+  V_(_, number_45_string, "45")                                    \
+  V_(_, number_46_string, "46")                                    \
+  V_(_, number_47_string, "47")                                    \
+  V_(_, number_48_string, "48")                                    \
+  V_(_, number_49_string, "49")                                    \
+  V_(_, number_50_string, "50")                                    \
+  V_(_, number_51_string, "51")                                    \
+  V_(_, number_52_string, "52")                                    \
+  V_(_, number_53_string, "53")                                    \
+  V_(_, number_54_string, "54")                                    \
+  V_(_, number_55_string, "55")                                    \
+  V_(_, number_56_string, "56")                                    \
+  V_(_, number_57_string, "57")                                    \
+  V_(_, number_58_string, "58")                                    \
+  V_(_, number_59_string, "59")
+
+// Generated with the following Python script:
+// ```
+// for i in range(1970,2050):
+//   name = f'number_{i}'
+//   print(f"V_(_, {name}_string, \"{i}\") \\")
+// ```
+#define YEAR_NUMBER_INTERNALIZED_STRING_LIST_GENERATOR(V_, _) \
+  V_(_, number_1970_string, "1970")                           \
+  V_(_, number_1971_string, "1971")                           \
+  V_(_, number_1972_string, "1972")                           \
+  V_(_, number_1973_string, "1973")                           \
+  V_(_, number_1974_string, "1974")                           \
+  V_(_, number_1975_string, "1975")                           \
+  V_(_, number_1976_string, "1976")                           \
+  V_(_, number_1977_string, "1977")                           \
+  V_(_, number_1978_string, "1978")                           \
+  V_(_, number_1979_string, "1979")                           \
+  V_(_, number_1980_string, "1980")                           \
+  V_(_, number_1981_string, "1981")                           \
+  V_(_, number_1982_string, "1982")                           \
+  V_(_, number_1983_string, "1983")                           \
+  V_(_, number_1984_string, "1984")                           \
+  V_(_, number_1985_string, "1985")                           \
+  V_(_, number_1986_string, "1986")                           \
+  V_(_, number_1987_string, "1987")                           \
+  V_(_, number_1988_string, "1988")                           \
+  V_(_, number_1989_string, "1989")                           \
+  V_(_, number_1990_string, "1990")                           \
+  V_(_, number_1991_string, "1991")                           \
+  V_(_, number_1992_string, "1992")                           \
+  V_(_, number_1993_string, "1993")                           \
+  V_(_, number_1994_string, "1994")                           \
+  V_(_, number_1995_string, "1995")                           \
+  V_(_, number_1996_string, "1996")                           \
+  V_(_, number_1997_string, "1997")                           \
+  V_(_, number_1998_string, "1998")                           \
+  V_(_, number_1999_string, "1999")                           \
+  V_(_, number_2000_string, "2000")                           \
+  V_(_, number_2001_string, "2001")                           \
+  V_(_, number_2002_string, "2002")                           \
+  V_(_, number_2003_string, "2003")                           \
+  V_(_, number_2004_string, "2004")                           \
+  V_(_, number_2005_string, "2005")                           \
+  V_(_, number_2006_string, "2006")                           \
+  V_(_, number_2007_string, "2007")                           \
+  V_(_, number_2008_string, "2008")                           \
+  V_(_, number_2009_string, "2009")                           \
+  V_(_, number_2010_string, "2010")                           \
+  V_(_, number_2011_string, "2011")                           \
+  V_(_, number_2012_string, "2012")                           \
+  V_(_, number_2013_string, "2013")                           \
+  V_(_, number_2014_string, "2014")                           \
+  V_(_, number_2015_string, "2015")                           \
+  V_(_, number_2016_string, "2016")                           \
+  V_(_, number_2017_string, "2017")                           \
+  V_(_, number_2018_string, "2018")                           \
+  V_(_, number_2019_string, "2019")                           \
+  V_(_, number_2020_string, "2020")                           \
+  V_(_, number_2021_string, "2021")                           \
+  V_(_, number_2022_string, "2022")                           \
+  V_(_, number_2023_string, "2023")                           \
+  V_(_, number_2024_string, "2024")                           \
+  V_(_, number_2025_string, "2025")                           \
+  V_(_, number_2026_string, "2026")                           \
+  V_(_, number_2027_string, "2027")                           \
+  V_(_, number_2028_string, "2028")                           \
+  V_(_, number_2029_string, "2029")                           \
+  V_(_, number_2030_string, "2030")                           \
+  V_(_, number_2031_string, "2031")                           \
+  V_(_, number_2032_string, "2032")                           \
+  V_(_, number_2033_string, "2033")                           \
+  V_(_, number_2034_string, "2034")                           \
+  V_(_, number_2035_string, "2035")                           \
+  V_(_, number_2036_string, "2036")                           \
+  V_(_, number_2037_string, "2037")                           \
+  V_(_, number_2038_string, "2038")                           \
+  V_(_, number_2039_string, "2039")                           \
+  V_(_, number_2040_string, "2040")                           \
+  V_(_, number_2041_string, "2041")                           \
+  V_(_, number_2042_string, "2042")                           \
+  V_(_, number_2043_string, "2043")                           \
+  V_(_, number_2044_string, "2044")                           \
+  V_(_, number_2045_string, "2045")                           \
+  V_(_, number_2046_string, "2046")                           \
+  V_(_, number_2047_string, "2047")                           \
+  V_(_, number_2048_string, "2048")                           \
+  V_(_, number_2049_string, "2049")
+
 #define NOT_IMPORTANT_INTERNALIZED_STRING_LIST_GENERATOR(V, _)                \
   INTERNALIZED_STRING_LIST_GENERATOR_INTL(V, _)                               \
   SINGLE_CHARACTER_INTERNALIZED_STRING_LIST_GENERATOR(V, _)                   \
+  TWO_DIGIT_NUMBER_INTERNALIZED_STRING_LIST_GENERATOR(V, _)                   \
+  YEAR_NUMBER_INTERNALIZED_STRING_LIST_GENERATOR(V, _)                        \
   V(_, add_string, "add")                                                     \
   V(_, AggregateError_string, "AggregateError")                               \
   V(_, alphabet_string, "alphabet")                                           \

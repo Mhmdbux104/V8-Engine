@@ -6,6 +6,7 @@
 
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
+#include "src/base/bounds.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/execution/local-isolate.h"
@@ -1058,6 +1059,44 @@ Handle<String> FactoryBase<Impl>::HeapNumberToString(
   return result;
 }
 
+namespace {
+V8_INLINE RootIndex Add(RootIndex root_index, unsigned value) {
+  return static_cast<RootIndex>(static_cast<unsigned>(root_index) + value);
+}
+
+V8_INLINE bool TryMatchKnownNumberString(RootsTable& roots_table, int value,
+                                         Handle<String>* out_result) {
+  if (value < 0) return false;
+  if (value < 10) {
+    RootIndex index = Add(RootIndex::kzero_string, value);
+    *out_result = Cast<String>(roots_table.handle_at(index));
+    return true;
+  }
+  const int two_digit_strings_count =
+      static_cast<int>(RootIndex::kTwoDigitNumberStringRootsCount);
+  if (value < two_digit_strings_count) {
+    RootIndex index = Add(RootIndex::knumber_00_string, value);
+    *out_result = Cast<String>(roots_table.handle_at(index));
+    return true;
+  }
+
+  static_assert(RootIndex::kFirstYearNumberString ==
+                RootIndex::knumber_1970_string);
+  const int first_year_value = 1970;
+  const int year_strings_count =
+      static_cast<int>(RootIndex::kYearNumberStringRootsCount);
+  if (value >= first_year_value &&
+      value < first_year_value + year_strings_count) {
+    RootIndex index =
+        Add(RootIndex::kFirstYearNumberString, value - first_year_value);
+    *out_result = Cast<String>(roots_table.handle_at(index));
+    return true;
+  }
+  return false;
+}
+
+}  // namespace
+
 template <typename Impl>
 inline Handle<String> FactoryBase<Impl>::SmiToString(Tagged<Smi> number,
                                                      NumberCacheMode mode) {
@@ -1071,8 +1110,14 @@ inline Handle<String> FactoryBase<Impl>::SmiToString(Tagged<Smi> number,
   }
 
   Handle<String> result;
-  if (number == Smi::zero()) {
-    result = zero_string();
+  if (TryMatchKnownNumberString(isolate()->roots_table(), number.value(),
+                                &result)) {
+    if (mode != NumberCacheMode::kIgnore) {
+      impl()->NumberToStringCacheSet(direct_handle(number, isolate()), hash,
+                                     result);
+    }
+    return result;
+
   } else {
     char arr[kNumberToStringBufferSize];
     base::Vector<char> buffer(arr, arraysize(arr));
