@@ -45,6 +45,30 @@
       },
       "revId": "abc2108585a99d6b8cbb8995ab3442bcd3d327a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc24e84_1493415a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-04-23T17:59:17Z",
+      "side": 1,
+      "message": "Opened https://issues.chromium.org/u/1/issues/412943769",
+      "parentUuid": "09cf6837_1470f921",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 4
+      },
+      "revId": "abc2108585a99d6b8cbb8995ab3442bcd3d327a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
