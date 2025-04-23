@@ -219,6 +219,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ce2ae1_9e142084",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10520,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-04-23T16:29:59Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "4293b3cf_5762c52f",
+      "range": {
+        "startLine": 10519,
+        "startChar": 0,
+        "endLine": 10520,
+        "endChar": 35
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49b59967_ea7339f8",
@@ -232,6 +256,30 @@
       "writtenOn": "2025-04-22T13:09:23Z",
       "side": 1,
       "message": "Same here `TaggedMatchClz32` only does a SmiUntag, why can we not emit for all architectures supporting `CpuOperation::kMathClz32`?",
+      "range": {
+        "startLine": 10528,
+        "startChar": 0,
+        "endLine": 10529,
+        "endChar": 35
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c4f605_6282dfb2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10529,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-04-23T16:29:59Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "49b59967_ea7339f8",
       "range": {
         "startLine": 10528,
         "startChar": 0,
@@ -312,6 +360,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66500bf_1a5b3ae8",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4950,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-04-23T16:29:59Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "a0cf5e45_e0abdc5b",
+      "range": {
+        "startLine": 4930,
+        "startChar": 0,
+        "endLine": 4950,
+        "endChar": 6
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7239a80_299d468c",
@@ -329,6 +401,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c908d4c8_ca0d5846",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-04-23T16:29:59Z",
+      "side": 1,
+      "message": "Added by `SmiToInt32` call.",
+      "parentUuid": "a7239a80_299d468c",
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9f4bd46_ef941a5f",
@@ -342,6 +432,30 @@
       "writtenOn": "2025-04-22T13:09:23Z",
       "side": 1,
       "message": "This looks pretty generic. Can we put this in maglev-ir.cc instead?\nInstead of `__ Lzcnlt(out, in)` we can add a `CountLeadingZeros` to MaglevAssembler and define it for every architecture.",
+      "range": {
+        "startLine": 704,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 0
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a68bdc_071beea0",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-04-23T16:29:59Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "d9f4bd46_ef941a5f",
       "range": {
         "startLine": 704,
         "startChar": 0,
