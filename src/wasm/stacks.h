@@ -12,6 +12,7 @@
 #include <optional>
 
 #include "src/common/globals.h"
+#include "src/objects/visitors.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -21,6 +22,7 @@ class Isolate;
 namespace v8::internal::wasm {
 
 class StackMemory;
+class WasmContinuationObject;
 
 struct JumpBuffer {
   Address sp;
@@ -78,6 +80,9 @@ class StackMemory {
 #endif
     return memory_limit - kStackBaseSafetyOffset;
   }
+  bool isValidContinuation(WasmContinuationObject* cont) {
+    return current_cont_ == cont;
+  }
   JumpBuffer* jmpbuf() { return &jmpbuf_; }
   bool Contains(Address addr) {
     if (!owned_) {
@@ -113,6 +118,8 @@ class StackMemory {
       segment = segment->next_segment_;
     }
   }
+  void Iterate(v8::internal::RootVisitor* v, Isolate* isolate);
+
   Address old_fp() { return active_segment_->old_fp; }
   bool Grow(Address current_fp);
   Address Shrink();
@@ -197,6 +204,7 @@ class StackMemory {
   StackSwitchInfo stack_switch_info_;
   StackSegment* first_segment_ = nullptr;
   StackSegment* active_segment_ = nullptr;
+  WasmContinuationObject* current_cont_ = nullptr;
 };
 
 constexpr int kStackSpOffset =
