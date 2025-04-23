@@ -67,6 +67,24 @@
       "message": "It\u0027s unfortunate that each WasmCode object is now 8 bytes larger, but I guess this will have to be fixed in a larger refactoring (https://crbug.com/369748456 is tracking this).\n\nLGTM for src/wasm.",
       "revId": "4b88cc2f6711b28231a62f0d2bd8ffcfa63ddb94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9d9dae_22f9cbed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2025-04-23T10:22:56Z",
+      "side": 1,
+      "message": "Thanks for taking a look! I didn\u0027t know the metadata was so large (2x) for wasm, I suppose the `code_comments_offset_` and `jump_table_info_offset_` fields could be behind #ifdefs as they\u0027re not a production thing, but that\u0027s probably not good enough long term",
+      "parentUuid": "95825d00_9789d741",
+      "revId": "4b88cc2f6711b28231a62f0d2bd8ffcfa63ddb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
