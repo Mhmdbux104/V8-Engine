@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b22ca97_29baef69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-04-23T13:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421cc471_80c0c8e9",
+      "revId": "b1993e6793b3d0ad6a64e2be303116ae8c8c7308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b4be2cf_34d87124",
@@ -148,6 +166,30 @@
       "side": 1,
       "message": "What I meant was something like this... but also fine given that we\u0027re going to deprecate the old callback:\n\n```\n  if (host_import_module_with_phase_dynamically_callback_ \u003d\u003d nullptr) {\n\t  switch (phase) {\n\t    case ModuleImportPhase::kEvaluation:\n\t      if (host_import_module_dynamically_callback_ \u003d\u003d nullptr) {\n\t        DirectHandle\u003cObject\u003e exception \u003d factory()-\u003eNewError(\n\t            error_function(), MessageTemplate::kUnsupported);\n\t        return NewRejectedPromise(this, api_context, exception);\n\t      }\n\t      break;\n\t    case ModuleImportPhase::kSource:\n\t      DirectHandle\u003cObject\u003e exception \u003d factory()-\u003eNewError(\n\t            error_function(), MessageTemplate::kUnsupported);\n\t      return NewRejectedPromise(this, api_context, exception);\n\t  }\n  }\n```",
       "parentUuid": "e3819c8d_7095ca7f",
+      "range": {
+        "startLine": 6472,
+        "startChar": 0,
+        "endLine": 6472,
+        "endChar": 75
+      },
+      "revId": "b1993e6793b3d0ad6a64e2be303116ae8c8c7308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32764316_aa7c9805",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6472,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-04-23T13:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8019001_d7335e89",
       "range": {
         "startLine": 6472,
         "startChar": 0,
