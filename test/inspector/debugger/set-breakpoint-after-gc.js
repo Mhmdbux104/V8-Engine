@@ -2,20 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax
-
 let {session, contextGroup, Protocol} = InspectorTest.start(
     'Checks if we keep alive breakpoint information for top-level functions.');
 
 session.setupScriptMap();
 var executionContextId;
-
-const callGarbageCollector = `
-  %CollectGarbage("");
-  %CollectGarbage("");
-  %CollectGarbage("");
-  %CollectGarbage("");
-`;
 
 const topLevelFunction = `console.log('This is a top level function')`;
 const moduleFunction =
@@ -44,7 +35,7 @@ async function testSetBreakpoint(executionContextId, func, url) {
   });
   const scriptId = obj.result.scriptId;
   await Protocol.Runtime.runScript({scriptId});
-  await Protocol.Runtime.evaluate({expression: `${callGarbageCollector}`});
+  await Protocol.HeapProfiler.collectGarbage();
   const {result: {locations}} =
       await Protocol.Debugger.setBreakpointByUrl({lineNumber: 0, url});
   InspectorTest.log(`Result of setting breakpoint in ${url}`);
