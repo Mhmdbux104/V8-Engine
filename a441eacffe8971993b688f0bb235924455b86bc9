@@ -139,6 +139,24 @@
       "parentUuid": "928b6bff_5dcee820",
       "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb371db_ba9b2fdb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-23T05:27:19Z",
+      "side": 1,
+      "message": "It is not in production but constantly tested on fuzzers/bots. All it takes is --shared-string-table with a json stringify on a worker. IIRC the --shared-string-table flag is VRP-eligible as well.",
+      "parentUuid": "c132d2a2_b6f29614",
+      "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
