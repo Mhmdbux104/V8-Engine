@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8b2ef9_fb4d37e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-23T23:04:18Z",
+      "side": 1,
+      "message": "This Cl is ready for review. PTAL, thanks!",
+      "revId": "8c97b4103765ceafce00f27798ac70764242c97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f10f8a_6a294947",
+        "filename": "test/mjsunit/harmony/uint8-array-set-from-hex-on-shared-array-buffer.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-23T23:04:18Z",
+      "side": 1,
+      "message": "First, I wrote this test like the other two data races tests but it was incorrect. I changed it to this version and it seems to be working now. I got data races before fix and no data race after the fix. Please let me know if you have any suggestions here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "8c97b4103765ceafce00f27798ac70764242c97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
