@@ -8669,8 +8669,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   void disable_deopts() { deopts_enabled_ = false; }
   bool deopts_enabled() {
     if (!deopts_enabled_.has_value()) {
-      deopts_enabled_ = v8_flags.wasm_deopt;
-      if (v8_flags.wasm_deopt) {
+      // Explicitly check for the liftoff flag as well as some fuzzers do not
+      // carefully handle flag implications.
+      deopts_enabled_ = v8_flags.wasm_deopt && v8_flags.liftoff;
+      if (deopts_enabled_) {
         const wasm::TypeFeedbackStorage& feedback = env_->module->type_feedback;
         base::MutexGuard mutex_guard(&feedback.mutex);
         auto iter = feedback.deopt_count_for_function.find(func_index_);
