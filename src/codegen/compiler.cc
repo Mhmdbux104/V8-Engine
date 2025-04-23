@@ -3041,7 +3041,8 @@ bool Compiler::Compile(Isolate* isolate, DirectHandle<JSFunction> function,
   // which means we are compiling after a bytecode flush.
   // TODO(verwaest/mythria): Investigate if allocating feedback vector
   // immediately after a flush would be better.
-  JSFunction::InitializeFeedbackCell(function, is_compiled_scope, true);
+  JSFunction::InitializeFeedbackCell(isolate, function, is_compiled_scope,
+                                     true);
   function->ResetTieringRequests();
 
   function->UpdateCode(*code);
@@ -3366,7 +3367,8 @@ MaybeDirectHandle<JSFunction> Compiler::GetFunctionFromEval(
                    .Build();
       // TODO(mythria): I don't think we need this here. PostInstantiation
       // already initializes feedback cell.
-      JSFunction::InitializeFeedbackCell(result, &is_compiled_scope, true);
+      JSFunction::InitializeFeedbackCell(isolate, result, &is_compiled_scope,
+                                         true);
       if (allow_eval_cache) {
         // Make sure to cache this result.
         DirectHandle<FeedbackCell> new_feedback_cell(
@@ -3382,7 +3384,8 @@ MaybeDirectHandle<JSFunction> Compiler::GetFunctionFromEval(
                  .Build();
     // TODO(mythria): I don't think we need this here. PostInstantiation
     // already initializes feedback cell.
-    JSFunction::InitializeFeedbackCell(result, &is_compiled_scope, true);
+    JSFunction::InitializeFeedbackCell(isolate, result, &is_compiled_scope,
+                                       true);
     if (allow_eval_cache) {
       // Add the SharedFunctionInfo and the LiteralsArray to the eval cache if
       // we didn't retrieve from there.
@@ -4566,7 +4569,8 @@ void Compiler::PostInstantiation(Isolate* isolate,
   if (is_compiled_scope->is_compiled() && shared->HasBytecodeArray()) {
     // Don't reset budget if there is a closure feedback cell array already. We
     // are just creating a new closure that shares the same feedback cell.
-    JSFunction::InitializeFeedbackCell(function, is_compiled_scope, false);
+    JSFunction::InitializeFeedbackCell(isolate, function, is_compiled_scope,
+                                       false);
 
 #ifndef V8_ENABLE_LEAPTIERING
     if (function->has_feedback_vector()) {
