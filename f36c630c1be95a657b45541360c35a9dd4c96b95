@@ -103,6 +103,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b372e0c_c0875abd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-23T10:05:53Z",
+      "side": 1,
+      "message": "Sorry, this must have been auto-saved from some previous session. Please ignore.",
+      "parentUuid": "2167840c_7b54bc09",
+      "revId": "f36c630c1be95a657b45541360c35a9dd4c96b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a0fdba6_797a1ed4",
