@@ -22,6 +22,30 @@
       },
       "revId": "3d30a4a01b815735904b57201893ae87cee9df0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee4f434_828f133a",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-23T23:49:55Z",
+      "side": 1,
+      "message": "I was confused by this `const_cast` business and found this comment in simdutf:\n\n```\n  // std::atomic_ref\u003cT\u003e must not have a const T, see\n  // https://cplusplus.github.io/LWG/issue3508\n  // we instead provide a mutable input, which is ok since we are only reading\n  // from it.\n```\n\nWould be good to reproduce that here.",
+      "parentUuid": "dc5a3912_fa7e7b8d",
+      "range": {
+        "startLine": 483,
+        "startChar": 2,
+        "endLine": 486,
+        "endChar": 80
+      },
+      "revId": "3d30a4a01b815735904b57201893ae87cee9df0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
