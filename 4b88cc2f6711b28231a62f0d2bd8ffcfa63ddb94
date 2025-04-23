@@ -50,6 +50,23 @@
       "message": "Hi Clemens,\n\nCould you take a look at the src/wasm changes?\n\n\nThanks,\nPierre",
       "revId": "4b88cc2f6711b28231a62f0d2bd8ffcfa63ddb94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95825d00_9789d741",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-23T10:04:28Z",
+      "side": 1,
+      "message": "It\u0027s unfortunate that each WasmCode object is now 8 bytes larger, but I guess this will have to be fixed in a larger refactoring (https://crbug.com/369748456 is tracking this).\n\nLGTM for src/wasm.",
+      "revId": "4b88cc2f6711b28231a62f0d2bd8ffcfa63ddb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
