@@ -2488,6 +2488,11 @@ void WasmDispatchTable::WasmDispatchTableVerify(Isolate* isolate) {
     Object::VerifyPointer(isolate, arg);
     CHECK(IsWasmTrustedInstanceData(arg) || IsWasmImportData(arg) ||
           arg == Smi::zero());
+    if (IsWasmImportData(arg) && Cast<WasmImportData>(arg)->has_call_origin()) {
+      // Check consistency of the `call_origin`.
+      CHECK_EQ(*this, Cast<WasmImportData>(arg)->call_origin());
+      CHECK_EQ(i, Cast<WasmImportData>(arg)->table_slot());
+    }
     if (!v8_flags.wasm_jitless) {
       // call_target always null with the interpreter.
       CHECK_EQ(arg == Smi::zero(), target(i) == wasm::kInvalidWasmCodePointer);

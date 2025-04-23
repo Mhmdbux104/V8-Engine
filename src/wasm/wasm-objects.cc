@@ -651,6 +651,7 @@ void WasmTableObject::UpdateDispatchTable(
                             ->GetEntrypointWithoutSignatureCheck(code_pointer);
   uint64_t signature_hash;
   if (wasm_code) {
+    DCHECK(!import_data->has_call_origin());
     DCHECK_EQ(wasm_code->instruction_start(), call_target);
     signature_hash = wasm_code->signature_hash();
   } else {
@@ -672,22 +673,23 @@ void WasmTableObject::UpdateDispatchTable(
                            ->shared()
                            ->internal_formal_parameter_count_without_receiver();
     }
+    // Allocate a new import_data so we can store the proper call_origin for
+    // later wrapper tier-up (or clear the call_origin if we already have a
+    // find a compiled wrapper below).
     wasm::Suspend suspend = function_data->GetSuspend();
+    constexpr bool kNotShared = false;
+    import_data = isolate->factory()->NewWasmImportData(
+        callable, suspend, MaybeDirectHandle<WasmTrustedInstanceData>{}, sig,
+        kNotShared);
     wasm_code = cache->MaybeGet(kind, sig_id, expected_arity, suspend);
     if (wasm_code) {
       call_target = wasm_code->instruction_start();
       DCHECK_EQ(sig->signature_hash(), wasm_code->signature_hash());
     } else {
-      // We still don't have a compiled wrapper. Allocate a new import_data
-      // so we can store the proper call_origin for later wrapper tier-up.
       DCHECK(call_target ==
                  Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate) ||
              call_target == Builtins::EntryOf(
                                 Builtin::kWasmToJsWrapperInvalidSig, isolate));
-      constexpr bool kShared = false;
-      import_data = isolate->factory()->NewWasmImportData(
-          callable, suspend, MaybeDirectHandle<WasmTrustedInstanceData>{}, sig,
-          kShared);
       import_data->SetIndexInTableAsCallOrigin(*dispatch_table, entry_index);
     }
   }
@@ -2749,8 +2751,17 @@ DirectHandle<WasmDispatchTable> WasmDispatchTable::Grow(
       // After installing a compiled wrapper, we don't set or update
       // call origins any more.
       if (import_data->has_call_origin()) {
-        if (import_data->call_origin() == *old_table) {
+        Tagged<Object> call_origin = import_data->call_origin();
+        DCHECK(Is<WasmDispatchTable>(call_origin) ||
+               Is<WasmInternalFunction>(call_origin));
+        DCHECK_IMPLIES(Is<WasmDispatchTable>(call_origin),
+                       call_origin == *old_table);
+        if (call_origin == *old_table) {
           import_data->set_call_origin(*new_table);
+          // Clear the old slot to avoid verification failure when verifying the
+          // entries in the old table.
+          old_table->Clear(import_data->table_slot(),
+                           WasmDispatchTable::kExistingEntry);
         } else {
 #if DEBUG
           wasm::WasmCodeRefScope code_ref_scope;
