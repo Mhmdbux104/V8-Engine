@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec832fd_926e6763",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-23T10:08:47Z",
+      "side": 1,
+      "message": "Could you please mention what was fixed here?",
+      "revId": "2f919390d6ea7adb6def53881d692fd3b4028cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e2c29f77_4d87ceff",
@@ -31,6 +48,40 @@
       "writtenOn": "2025-04-23T09:19:59Z",
       "side": 1,
       "message": "Btw, I already ran the css-dbg bot and it is now green.",
+      "revId": "2f919390d6ea7adb6def53881d692fd3b4028cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03228fc_1ff48e13",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4063,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-23T10:08:47Z",
+      "side": 1,
+      "message": "Could you please double check how\u0027s the cell printed in release mode? We might need to extend the short-print of the cell to see the actual value here.",
+      "revId": "2f919390d6ea7adb6def53881d692fd3b4028cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df28e02_1158e9f9",
+        "filename": "test/inspector/debugger/set-breakpoint-after-gc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-23T10:08:47Z",
+      "side": 1,
+      "message": "This change doesn\u0027t seem to be necessary.",
       "revId": "2f919390d6ea7adb6def53881d692fd3b4028cb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
