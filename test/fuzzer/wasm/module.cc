@@ -33,11 +33,6 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   // Disable lazy compilation to find compiler bugs easier.
   v8_flags.wasm_lazy_compilation = false;
 
-  // Choose one of Liftoff or TurboFan, depending on the size of the input (we
-  // can't use a dedicated byte from the input, because we want to be able to
-  // pass Wasm modules unmodified to this fuzzer).
-  v8_flags.liftoff = size & 1;
-
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
 
   v8::Isolate::Scope isolate_scope(isolate);
@@ -54,6 +49,14 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   // increase fuzzer coverage. For libfuzzer fuzzers it is not possible that the
   // fuzzer enables the flag by itself.
   EnableExperimentalWasmFeatures(isolate);
+
+  // Note: Perform all "input-based" flag mutations after the call to
+  // EnableExperimentalWasmFeatures() to ensure implications are based on the
+  // default values.
+  // Choose one of Liftoff or TurboFan, depending on the size of the input (we
+  // can't use a dedicated byte from the input, because we want to be able to
+  // pass Wasm modules unmodified to this fuzzer).
+  v8_flags.liftoff = size & 1;
 
   v8::TryCatch try_catch(isolate);
   testing::SetupIsolateForWasmModule(i_isolate);
