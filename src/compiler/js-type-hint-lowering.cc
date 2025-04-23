@@ -291,7 +291,9 @@ class JSSpeculativeBinopBuilder final {
 
   Node* TryBuildNumberCompare() {
     NumberOperationHint hint;
-    if (GetCompareNumberOperationHint(&hint)) {
+    if (GetCompareNumberOperationHint(&hint) &&
+        !(hint == NumberOperationHint::kNumberOrOddball &&
+          op_->opcode() == IrOpcode::kJSEqual)) {
       const Operator* op = SpeculativeNumberCompareOp(hint);
       Node* node = BuildSpeculativeOperation(op);
       return node;
