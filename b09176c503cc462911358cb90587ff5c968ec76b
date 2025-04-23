@@ -16,6 +16,29 @@
       "message": "@mlippautz@chromium.org: Please component-review `src/heap/memory-chunk.h`.",
       "revId": "b09176c503cc462911358cb90587ff5c968ec76b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68e8ab7_ef1f1abe",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-23T08:21:13Z",
+      "side": 1,
+      "message": "Can we convert this comment into the linter for ifchange, thenchange?\n\nExample: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/code-stub-assembler.cc;l\u003d1384?q\u003dThenChange%20filepath:v8\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 175,
+        "startChar": 7,
+        "endLine": 175,
+        "endChar": 24
+      },
+      "revId": "b09176c503cc462911358cb90587ff5c968ec76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
