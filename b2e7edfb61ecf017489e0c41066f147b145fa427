@@ -35,6 +35,86 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abec0508_ebdb9204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-23T09:59:30Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bba868_eca477d8",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-23T09:59:30Z",
+      "side": 1,
+      "message": "Maybe also `shared_entries` to be uniform?",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06956ef8_a110c5c5",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-23T09:59:30Z",
+      "side": 1,
+      "message": "Ditto: `entries`?",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 20
+      },
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf1fec3_4351e2a5",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-23T09:59:30Z",
+      "side": 1,
+      "message": "This accounting could be done during filtering and then this whole cycle wouldn\u0027t be necessary.",
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b797c4bd_9229fdd4",
@@ -101,6 +181,64 @@
         "endLine": 30,
         "endChar": 21
       },
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3910d7ef_2f2640d3",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-23T09:59:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0f35be47_1634668d",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9cedb8_55fd9560",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-23T09:59:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a `DCHECK_EQ`? How can the requested size be different from the allocated size?",
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57552dd0_dce5717d",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-23T09:59:30Z",
+      "side": 1,
+      "message": "Having a comment like\n```\n// Don\u0027t let the reservation be freed by destructor. From now on the reservation\n// will be managed via a pair {memory, bytes}.\n```\nwould be nice.",
       "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
