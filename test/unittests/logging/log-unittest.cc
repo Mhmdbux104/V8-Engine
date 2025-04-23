@@ -278,7 +278,7 @@ class TestCodeEventHandler : public v8::CodeEventHandler {
       functionName->WriteUtf8V2(isolate_, &buffer[0], buffer_size,
                                 String::WriteFlags::kNullTerminate);
       // Sanitize name, removing unwanted \0 resulted from WriteUtf8
-      name = std::string(buffer.c_str());
+      name = std::string(buffer);
     }
 
     return name;
