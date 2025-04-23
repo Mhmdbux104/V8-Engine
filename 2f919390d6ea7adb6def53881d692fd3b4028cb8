@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2883d60c_ea36294b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-23T12:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec832fd_926e6763",
+      "revId": "2f919390d6ea7adb6def53881d692fd3b4028cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e2c29f77_4d87ceff",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02832f05_5ad3ec03",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4063,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-23T12:02:32Z",
+      "side": 1,
+      "message": "We were printing only const values, I extended to all values.",
+      "parentUuid": "a03228fc_1ff48e13",
+      "revId": "2f919390d6ea7adb6def53881d692fd3b4028cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3df28e02_1158e9f9",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-04-23T10:08:47Z",
       "side": 1,
       "message": "This change doesn\u0027t seem to be necessary.",
+      "revId": "2f919390d6ea7adb6def53881d692fd3b4028cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36655477_15742a12",
+        "filename": "test/inspector/debugger/set-breakpoint-after-gc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-23T12:02:32Z",
+      "side": 1,
+      "message": "Using Nikos patch instead. Not relevant anymore.",
+      "parentUuid": "3df28e02_1158e9f9",
       "revId": "2f919390d6ea7adb6def53881d692fd3b4028cb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
