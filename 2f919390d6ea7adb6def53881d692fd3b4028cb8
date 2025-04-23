@@ -16,6 +16,23 @@
       "message": "PTAL again! Only fixed the CSS test by calling the GC a second time.",
       "revId": "2f919390d6ea7adb6def53881d692fd3b4028cb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc337b74_b7e73eaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-23T09:19:59Z",
+      "side": 1,
+      "message": "Btw, I already ran the css-dbg bot and it is now green.",
+      "revId": "2f919390d6ea7adb6def53881d692fd3b4028cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
