@@ -30,9 +30,9 @@ function testStrict(a, b, expectedEquals, expectedFeedback) {
   testOneWay(b, a, '===', expectedEquals, expectedFeedback);
 }
 
-function test(a, b, expectedEquals, expectedFeedback) {
+function test(a, b, expectedEquals, expectedFeedback, expectedFeedbackStrict = expectedFeedback) {
   testLoose(a, b, expectedEquals, expectedFeedback);
-  testStrict(a, b, expectedEquals, expectedFeedback);
+  testStrict(a, b, expectedEquals, expectedFeedbackStrict);
 }
 
 // lhs and rhs can be, independently of each other:
@@ -98,10 +98,9 @@ testLoose(21, false, false, 'NumberOrBoolean');
 testStrict(20, true, false, 'Any');
 testStrict(21, false, false, 'Any');
 
-// These should actually be NumberOrOddball, but detecting it is not
-// implemented (unclear if implementing it will improve performance).
-test(22, null, false, 'Any');
-test(23, undefined, false, 'Any');
+// These are NumberOrOddball for loose equality, but Any for strict one.
+test(22, null, false, 'NumberOrOddball', 'Any');
+test(23, undefined, false, 'NumberOrOddball', 'Any');
 
 // SMI, internalized string
 testLoose(24, '24', true, 'Any');
@@ -145,10 +144,9 @@ testLoose(3.21, false, false, 'NumberOrBoolean');
 testStrict(3.20, true, false, 'Any');
 testStrict(3.21, false, false, 'Any');
 
-// These should actually be NumberOrOddball, but detecting it is not
-// implemented (unclear if implementing it will improve performance).
-test(3.22, null, false, 'Any');
-test(3.23, undefined, false, 'Any');
+// These are NumberOrOddball for loose equality, but Any for strict one.
+test(3.22, null, false, 'NumberOrOddball', 'Any');
+test(3.23, undefined, false, 'NumberOrOddball', 'Any');
 
 // HeapNumber, internalized string
 testLoose(3.24, '3.24', true, 'Any');
@@ -261,11 +259,11 @@ testOneWay(false, undefined, '===', false, 'Any');
 testOneWay(undefined, false, '===', false, 'ReceiverOrNullOrUndefined');
 
 // TODO(397375000): These should be NumberOrOddball.
-testOneWay(true, null, '==', false, 'Any');
+testOneWay(true, null, '==', false, 'NumberOrOddball');
 testOneWay(null, true, '===', false, 'ReceiverOrNullOrUndefined');
-testLoose(true, undefined, false, 'Any');
-testLoose(false, null, false, 'Any');
-testLoose(false, undefined, false, 'Any');
+testLoose(true, undefined, false, 'NumberOrOddball');
+testLoose(false, null, false, 'NumberOrOddball');
+testLoose(false, undefined, false, 'NumberOrOddball');
 
 test(undefined, undefined, true, 'ReceiverOrNullOrUndefined');
 testLoose(undefined, null, true, 'ReceiverOrNullOrUndefined');
