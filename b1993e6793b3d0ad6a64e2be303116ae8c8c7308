@@ -73,6 +73,30 @@
       },
       "revId": "b1993e6793b3d0ad6a64e2be303116ae8c8c7308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3819c8d_7095ca7f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6472,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-04-23T10:24:02Z",
+      "side": 1,
+      "message": "this check can\u0027t be hoisted out, it\u0027s different from the other case.",
+      "parentUuid": "0b4be2cf_34d87124",
+      "range": {
+        "startLine": 6472,
+        "startChar": 0,
+        "endLine": 6472,
+        "endChar": 75
+      },
+      "revId": "b1993e6793b3d0ad6a64e2be303116ae8c8c7308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
