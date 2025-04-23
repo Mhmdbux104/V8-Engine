@@ -5,6 +5,7 @@
 #include "src/wasm/stacks.h"
 
 #include "src/base/platform/platform.h"
+#include "src/execution/frames.h"
 #include "src/execution/simulator.h"
 #include "src/wasm/wasm-engine.h"
 
@@ -80,6 +81,15 @@ StackMemory::StackSegment::~StackSegment() {
   if (!allocator->DecommitPages(limit_, size_)) {
     V8::FatalProcessOutOfMemory(nullptr, "Decommit stack memory");
   }
+}
+
+void StackMemory::Iterate(v8::internal::RootVisitor* v, Isolate* isolate) {
+  for (StackFrameIterator it(isolate, this); !it.done(); it.Advance()) {
+    it.frame()->Iterate(v);
+  }
+  v->VisitRootPointer(
+      Root::kStackRoots, nullptr,
+      FullObjectSlot(reinterpret_cast<Address>(&this->current_cont_)));
 }
 
 bool StackMemory::Grow(Address current_fp) {
