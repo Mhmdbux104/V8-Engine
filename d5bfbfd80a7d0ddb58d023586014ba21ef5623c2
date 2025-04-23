@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476d8808_b2b0b6f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-23T13:34:16Z",
+      "side": 1,
+      "message": "Chiming in here after offline ping, lgtm",
+      "revId": "d5bfbfd80a7d0ddb58d023586014ba21ef5623c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
