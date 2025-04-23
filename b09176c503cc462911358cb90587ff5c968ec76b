@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7796480_d42d32ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-23T08:16:01Z",
+      "side": 1,
+      "message": "@mlippautz@chromium.org: Please component-review `src/heap/memory-chunk.h`.",
+      "revId": "b09176c503cc462911358cb90587ff5c968ec76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
