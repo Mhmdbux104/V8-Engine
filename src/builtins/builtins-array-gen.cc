@@ -1394,12 +1394,23 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
       if_generic(this, Label::kDeferred);
   Label set_done(this, Label::kDeferred);
 
+  Label if_already_not_done(this);
+
   // If O does not have all of the internal slots of an Array Iterator Instance
   // (22.1.5.3), throw a TypeError exception
   ThrowIfNotInstanceType(context, maybe_iterator, JS_ARRAY_ITERATOR_TYPE,
                          method_name);
 
   TNode<JSArrayIterator> iterator = CAST(maybe_iterator);
+
+  auto flags = PositiveSmiToUint32(
+      LoadObjectField<Smi>(iterator, JSArrayIterator::kFlagsOffset));
+  GotoIf(IsSetWord32<JSArrayIterator::DoneBit>(flags),
+         &allocate_iterator_result);
+
+  Goto(&if_already_not_done);
+
+  BIND(&if_already_not_done);
 
   // Let a be O.[[IteratedObject]].
   TNode<JSReceiver> array = LoadJSArrayIteratorIteratedObject(iterator);
@@ -1565,6 +1576,11 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
   {
     TNode<JSObject> result =
         AllocateJSIteratorResult(context, var_value.value(), var_done.value());
+    TNode<Uint32T> flags = SelectConstant<Uint32T>(
+        IsTrue(var_done.value()), Uint32Constant(JSArrayIterator::Flag::kDone),
+        Uint32Constant(JSArrayIterator::Flag::kNone));
+    StoreObjectField(iterator, JSArrayIterator::kFlagsOffset,
+                     SmiFromUint32(flags));
     Return(result);
   }
 }

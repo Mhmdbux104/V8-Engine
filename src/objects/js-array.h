@@ -8,6 +8,7 @@
 #include "src/objects/allocation-site.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/js-objects.h"
+#include "torque-generated/bit-fields.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -156,6 +157,7 @@ class JSArray : public TorqueGeneratedJSArray<JSArray, JSObject> {
 class JSArrayIterator
     : public TorqueGeneratedJSArrayIterator<JSArrayIterator, JSObject> {
  public:
+  DEFINE_TORQUE_GENERATED_JS_ARRAY_ITERATOR_FLAGS()
   DECL_PRINTER(JSArrayIterator)
   DECL_VERIFIER(JSArrayIterator)
 
