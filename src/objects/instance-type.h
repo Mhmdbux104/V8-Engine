@@ -318,16 +318,18 @@ V8_EXPORT_PRIVATE std::string ToString(InstanceType instance_type);
 #define UNIQUE_INSTANCE_TYPE_MAP_LIST_GENERATOR(V, _)                 \
   UNIQUE_LEAF_INSTANCE_TYPE_MAP_LIST_GENERATOR(V, _)                  \
   V(_, ByteArrayMap, byte_array_map, ByteArray)                       \
+  V(_, BigIntMap, bigint_map, BigIntBase)                             \
   V(_, ContextCellMap, context_cell_map, ContextCell)                 \
-  V(_, NameDictionaryMap, name_dictionary_map, NameDictionary)        \
-  V(_, OrderedNameDictionaryMap, ordered_name_dictionary_map,         \
-    OrderedNameDictionary)                                            \
   V(_, GlobalDictionaryMap, global_dictionary_map, GlobalDictionary)  \
   V(_, GlobalPropertyCellMap, global_property_cell_map, PropertyCell) \
   V(_, HeapNumberMap, heap_number_map, HeapNumber)                    \
-  V(_, WeakFixedArrayMap, weak_fixed_array_map, WeakFixedArray)       \
+  V(_, HoleMap, hole_map, Hole)                                       \
+  V(_, NameDictionaryMap, name_dictionary_map, NameDictionary)        \
+  V(_, OrderedNameDictionaryMap, ordered_name_dictionary_map,         \
+    OrderedNameDictionary)                                            \
   V(_, ScopeInfoMap, scope_info_map, ScopeInfo)                       \
   V(_, WeakArrayListMap, weak_array_list_map, WeakArrayList)          \
+  V(_, WeakFixedArrayMap, weak_fixed_array_map, WeakFixedArray)       \
   TORQUE_DEFINED_MAP_CSA_LIST_GENERATOR(V, _)
 
 #ifdef V8_ENABLE_SWISS_NAME_DICTIONARY
