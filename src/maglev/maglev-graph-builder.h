@@ -2775,6 +2775,8 @@ class MaglevGraphBuilder {
   ReduceResult BuildTruncatingInt32BinarySmiOperationNodeForToNumber(
       NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type);
+  template <Operation kOperation>
+  ReduceResult BuildBitwiseSmiOperation();
 
   template <Operation kOperation>
   MaybeReduceResult TryFoldFloat64UnaryOperationForToNumber(

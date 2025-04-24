@@ -133,7 +133,9 @@ class ExceptionHandlerInfo;
 
 #define SMI_OPERATIONS_NODE_LIST(V) \
   V(CheckedSmiIncrement)            \
-  V(CheckedSmiDecrement)
+  V(CheckedSmiDecrement)            \
+  V(SmiBitwiseAnd)                  \
+  V(SmiBitwiseOr)
 
 #define CONSTANT_VALUE_NODE_LIST(V) \
   V(Constant)                       \
@@ -509,6 +511,8 @@ constexpr bool IsCommutativeNode(Opcode opcode) {
     case Opcode::kStringEqual:
     case Opcode::kTaggedEqual:
     case Opcode::kTaggedNotEqual:
+    case Opcode::kSmiBitwiseAnd:
+    case Opcode::kSmiBitwiseOr:
       return true;
     default:
       return false;
@@ -3222,6 +3226,75 @@ class CheckedSmiDecrement
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
+template <class Derived, Operation kOperation>
+class SmiBinaryNode : public FixedInputValueNodeT<2, Derived> {
+  using Base = FixedInputValueNodeT<2, Derived>;
+
+ public:
+  static constexpr OpProperties kProperties = OpProperties::TaggedValue();
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kTagged};
+
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
+  Input& left_input() { return Node::input(kLeftIndex); }
+  Input& right_input() { return Node::input(kRightIndex); }
+
+ protected:
+  explicit SmiBinaryNode(uint64_t bitfield) : Base(bitfield) {}
+};
+
+#define DEF_SMI_BINARY_NODE(Name) \
+  DEF_OPERATION_NODE(Smi##Name, SmiBinaryNode, Name)
+DEF_SMI_BINARY_NODE(BitwiseAnd)
+DEF_SMI_BINARY_NODE(BitwiseOr)
+#undef DEF_SMI_BINARY_NODE
+
+/*
+class SmiBitwiseAnd
+    : public FixedInputValueNodeT<2, SmiBitwiseAnd> {
+  using Base = FixedInputValueNodeT<2, SmiBitwiseAnd>;
+
+ public:
+  explicit SmiBitwiseAnd(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::TaggedValue();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged,
+ValueRepresentation::kTagged};
+
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 0;
+  Input& left_input() { return Node::input(kLeftIndex); }
+  Input& right_input() { return Node::input(kRightndex); }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class SmiBitwiseOr
+    : public FixedInputValueNodeT<2, SmiBitwiseOr> {
+  using Base = FixedInputValueNodeT<2, SmiBitwiseOr>;
+
+ public:
+  explicit SmiBitwiseOr(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::TaggedValue();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged,
+ValueRepresentation::kTagged};
+
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 0;
+  Input& left_input() { return Node::input(kLeftIndex); }
+  Input& right_input() { return Node::input(kRightndex); }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+*/
 template <class Derived, Operation kOperation>
 class Float64BinaryNode : public FixedInputValueNodeT<2, Derived> {
   using Base = FixedInputValueNodeT<2, Derived>;
