@@ -33,6 +33,24 @@
       "message": "Nit: formatting.",
       "revId": "eb95479bc6118bd415b1694dd2bef0666b650c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0ff32d_47312da2",
+        "filename": "test/mjsunit/harmony/uint8-array-set-from-hex-on-shared-array-buffer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-24T22:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62dd3a36_808c086b",
+      "revId": "eb95479bc6118bd415b1694dd2bef0666b650c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
