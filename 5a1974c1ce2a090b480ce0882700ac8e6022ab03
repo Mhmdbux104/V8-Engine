@@ -16,6 +16,24 @@
       "message": "Something is wrong with the commit message.\nAlso, this change is *huge*. Can you please break it down into reviewable pieces? A first CL could e.g. add the BasicBlockCalculator and some unit tests for just that component. Then you could do one compiler at a time (start with the simplest), and finally implement the output of the lcov data.\nYou can create a chain of CLs by breaking this existing CL into smaller pieces. Create a new branch, cherry-pick the parts you want (e.g. via `git checkout -p my_large_cl`), then rebase the large CL on that new branch.",
       "revId": "5a1974c1ce2a090b480ce0882700ac8e6022ab03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e52a8de_10604748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-04-24T10:02:46Z",
+      "side": 1,
+      "message": "Sorry for the wrong commit message, probably I inadvertently pasted some text. Fixed now.\n\nI agree that this CL is very large, but on the other hand it was necessary to give the whole picture to motivate the introduction of classes like `BasicBlockCalculator`. \n\nI will split the CL in pieces as suggested. I will be on vacation until the end of May, so this will take some time... :)",
+      "parentUuid": "095643ae_96d2efe4",
+      "revId": "5a1974c1ce2a090b480ce0882700ac8e6022ab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
