@@ -2136,6 +2136,10 @@ constexpr bool BinaryOperationIsBitwiseInt32() {
   V(Modulus, Float64Modulus)             \
   V(Exponentiate, Float64Exponentiate)
 
+#define MAP_OPERATION_TO_SMI_NODE(V) \
+V(BitwiseAnd, SmiBitwiseAnd) \
+V(BitwiseOr, SmiBitwiseOr)
+
 template <Operation kOperation>
 static constexpr std::optional<int> Int32Identity() {
   switch (kOperation) {
@@ -2159,6 +2163,19 @@ struct Int32NodeForHelper;
   };
 MAP_UNARY_OPERATION_TO_INT32_NODE(SPECIALIZATION)
 MAP_BINARY_OPERATION_TO_INT32_NODE(SPECIALIZATION)
+#undef SPECIALIZATION
+
+template <Operation kOperation>
+using Int32NodeFor = typename Int32NodeForHelper<kOperation>::type;
+
+template <Operation kOperation>
+struct SmiNodeForHelper;
+#define SPECIALIZATION(op, OpNode, ...)         \
+  template <>                                   \
+  struct SmiNodeForHelper<Operation::k##op> { \
+    using type = OpNode;                        \
+  };
+MAP_BINARY_OPERATION_TO_SMI_NODE(SPECIALIZATION)
 #undef SPECIALIZATION
 
 template <Operation kOperation>
@@ -2411,6 +2428,25 @@ MaglevGraphBuilder::BuildTruncatingInt32BinarySmiOperationNodeForToNumber(
       TryFoldInt32BinaryOperation<kOperation>(left, constant), SetAccumulator);
   ValueNode* right = GetInt32Constant(constant);
   SetAccumulator(AddNewNode<Int32NodeFor<kOperation>>({left, right}));
+  return ReduceResult::Done();
+}
+
+template <Operation kOperation>
+ReduceResult MaglevGraphBuilder::BuildBitwiseSmiOperation() {
+  ValueNode* left = LoadRegister(0);
+  ValueNode* right = GetAccumulator();
+  static_assert(kOperation == Operation::kBitwiseAnd || kOperation == Operation::kBitwiseOr);
+  RETURN_IF_ABORT(BuildCheckSmi(left));
+  RETURN_IF_ABORT(BuildCheckSmi(right));
+  // FIXME: constants
+  // FIXME: identity
+  // FIXME: need to check they're Smis!
+  //PROCESS_AND_RETURN_IF_DONE(
+  //    TryFoldInt32BinaryOperation<kOperation>(left, right), SetAccumulator);
+  // We can just do the operation as Int32 and the result will be a correctly tagged Smi.
+  using OpNodeT = SmiNodeFor<kOperation>;
+  SetAccumulator(AddNewNode<OpNodeT>({left, right}));
+  // FIXME: do we need to set the type...?
   return ReduceResult::Done();
 }
 
@@ -2859,6 +2895,10 @@ ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
       return EmitUnconditionalDeopt(
           DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation);
     case BinaryOperationHint::kSignedSmall:
+    if constexpr (kOperation == Operation::kBitwiseAnd || kOperation == Operation::kBitwiseOr) {
+      return BuildBitwiseSmiOperation<kOperation>();
+    }
+    [[fallthrough]];
     case BinaryOperationHint::kSignedSmallInputs:
     case BinaryOperationHint::kAdditiveSafeInteger:
     case BinaryOperationHint::kNumber:

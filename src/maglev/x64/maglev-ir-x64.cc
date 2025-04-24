@@ -498,6 +498,33 @@ DEF_BITWISE_BINOP(Int32BitwiseOr, orl)
 DEF_BITWISE_BINOP(Int32BitwiseXor, xorl)
 #undef DEF_BITWISE_BINOP
 
+#define DEF_BITWISE_SMI_BINOP(Instruction, opcode)                   \
+  void Instruction::SetValueLocationConstraints() {              \
+    UseRegister(left_input());                                   \
+    //if (TryGetInt32ConstantInput(kRightIndex)) {                 \
+    //  UseAny(right_input());                                     \
+    //} else {                                                     \
+      UseRegister(right_input());                                \
+    //}                                                            \
+    DefineSameAsFirst(this);                                     \
+  }                                                              \
+                                                                 \
+  void Instruction::GenerateCode(MaglevAssembler* masm,          \
+                                 const ProcessingState& state) { \
+    Register left = ToRegister(left_input());                    \
+    //if (!right_input().operand().IsRegister()) {                 \
+    //  auto right_const = TryGetInt32ConstantInput(kRightIndex);  \
+    //  DCHECK(right_const);                                       \
+    //  __ opcode(left, Immediate(*right_const));                  \
+    //} else {                                                     \
+      Register right = ToRegister(right_input());                \
+      __ opcode(left, right);                                    \
+    //}                                                            \
+  }
+DEF_BITWISE_SMI_BINOP(SmiBitwiseAnd, andl)
+DEF_BITWISE_SMI_BINOP(SmiBitwiseOr, orl)
+#undef DEF_BITWISE_BINOP
+
 #define DEF_SHIFT_BINOP(Instruction, opcode)                        \
   void Instruction::SetValueLocationConstraints() {                 \
     UseRegister(left_input());                                      \
