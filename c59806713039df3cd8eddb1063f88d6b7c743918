@@ -51,6 +51,24 @@
       "parentUuid": "87eab5e9_c892270e",
       "revId": "c59806713039df3cd8eddb1063f88d6b7c743918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beaaf230_e15728e5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4487,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-04-24T08:21:08Z",
+      "side": 1,
+      "message": "I was just looking at the code\n```\n  if (new_argument_count \u003e kMaxArityForOptimizedFunctionApply) {\n    return NoChange();\n  }\n```\n5 lines below. There we do a signed integer comparison, so any negative value would pass, and here I believe `new_argument_count` can become negative due to signed integer overflow if `array_length` is very large. If `new_argument_count` was an `unsigned`, the comparison would also be an unsigned comparison and so we would correctly bail out here if we see a very large number. Again I don\u0027t know if anything bad will happen if we don\u0027t bail out (probably not?), but I think it\u0027d be nice to have one of:\n* A comment explaining that it\u0027s fine to not bail out if `array_length` is very large, leading to `new_argument_count` becoming negative\n* A `SBXCHECK` that ensures that `array_length` is in the range [0, kMaxArrayLength] (so an overflow cannot happen). If we use an `unsigned` for `array_length`, then this would also be a simple `SBXCHECK_LE(array_length, kMaxArrayLength)`\n* An `unsigned` for `new_argument_count` which ensures that the comparison is an unsigned integer comparison and so will work correctly for large (otherwise negative) values\n\nHowever if you\u0027re fairly confident that not bailing out here is fine, then feel free to land as is.",
+      "parentUuid": "136e2b0e_053b269d",
+      "revId": "c59806713039df3cd8eddb1063f88d6b7c743918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
