@@ -110,6 +110,30 @@
       },
       "revId": "5c21497a15ea26beda192c762618f1946110ce5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427366b6_1b4cc1c2",
+        "filename": "include/cppgc/tagged-member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-24T21:57:38Z",
+      "side": 1,
+      "message": "Drive-by: If you wanted to avoid the plugin ignore annotation here you could use a `UncompressedUntracedMember` (a new alias that would need to be added in `member.h`) and have an explicit call to the write barrier in `SetAs` above.",
+      "parentUuid": "23153376_d57f74fb",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 18
+      },
+      "revId": "5c21497a15ea26beda192c762618f1946110ce5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
