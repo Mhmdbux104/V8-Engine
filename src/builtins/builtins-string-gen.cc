@@ -1847,11 +1847,56 @@ void StringBuiltinsAssembler::CopyStringCharacters(
       ElementOffsetFromIndex(from_index, from_kind, header_size);
   TNode<IntPtrT> to_offset =
       ElementOffsetFromIndex(to_index, to_kind, header_size);
+
+  Label if_one_char(this), done(this);
+  GotoIf(IntPtrEqual(character_count, UintPtrConstant(0)), &done);
+  GotoIf(IntPtrEqual(character_count, UintPtrConstant(1)), &if_one_char);
+
   TNode<IntPtrT> byte_count =
       ElementOffsetFromIndex(character_count, from_kind);
+
+  TVARIABLE(IntPtrT, current_to_offset, to_offset);
+  VariableList vars({&current_to_offset}, zone());
+
+  int to_index_constant = 0, from_index_constant = 0;
+  bool index_same = (from_encoding == to_encoding) &&
+                    (from_index == to_index ||
+                     (TryToInt32Constant(from_index, &from_index_constant) &&
+                      TryToInt32Constant(to_index, &to_index_constant) &&
+                      from_index_constant == to_index_constant));
+
   TNode<IntPtrT> limit_offset = IntPtrAdd(from_offset, byte_count);
 
-  // Prepare the fast loop.
+  if (from_encoding == to_encoding) {
+    TNode<IntPtrT> rounded_byte_count = UncheckedCast<IntPtrT>(
+        WordShl(WordShr(byte_count, UintPtrConstant(kSystemPointerSizeLog2)),
+                UintPtrConstant(kSystemPointerSizeLog2)));
+    TNode<IntPtrT> chunked_limit_offset =
+        IntPtrAdd(from_offset, rounded_byte_count);
+
+    BuildFastLoop<IntPtrT>(
+        vars, from_offset, chunked_limit_offset,
+        [&](TNode<IntPtrT> offset) {
+          compiler::Node* value =
+              Load(MachineType::UintPtr(), from_string, offset);
+          static_assert(kSystemPointerSize == 4 || kSystemPointerSize == 8);
+          StoreNoWriteBarrier(
+              kSystemPointerSize == 4 ? MachineRepresentation::kWord32
+                                      : MachineRepresentation::kWord64,
+              to_string, index_same ? offset : current_to_offset.value(),
+              value);
+          if (!index_same) {
+            Increment(&current_to_offset, kSystemPointerSize);
+          }
+        },
+        kSystemPointerSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+
+    if (!index_same)
+      CSA_DCHECK(this, IntPtrEqual(current_to_offset.value(),
+                                   IntPtrAdd(to_offset, rounded_byte_count)));
+    from_offset = chunked_limit_offset;
+  }
+
   MachineType type =
       from_one_byte ? MachineType::Uint8() : MachineType::Uint16();
   MachineRepresentation rep = to_one_byte ? MachineRepresentation::kWord8
@@ -1859,18 +1904,8 @@ void StringBuiltinsAssembler::CopyStringCharacters(
   int from_increment = 1 << ElementsKindToShiftSize(from_kind);
   int to_increment = 1 << ElementsKindToShiftSize(to_kind);
 
-  TVARIABLE(IntPtrT, current_to_offset, to_offset);
-  VariableList vars({&current_to_offset}, zone());
-  int to_index_constant = 0, from_index_constant = 0;
-  bool index_same = (from_encoding == to_encoding) &&
-                    (from_index == to_index ||
-                     (TryToInt32Constant(from_index, &from_index_constant) &&
-                      TryToInt32Constant(to_index, &to_index_constant) &&
-                      from_index_constant == to_index_constant));
-  BuildFastLoop<IntPtrT>(
-      vars, from_offset, limit_offset,
-      [&](TNode<IntPtrT> offset) {
-        compiler::Node* value = Load(type, from_string, offset);
+  auto CheckOneTwo =
+      [&](compiler::Node* value) {
 #if DEBUG
         // Copying two-byte characters to one-byte is okay if callers have
         // checked that this loses no information.
@@ -1879,14 +1914,32 @@ void StringBuiltinsAssembler::CopyStringCharacters(
                                                  Uint32Constant(0xFF)));
         }
 #endif
+      };
+
+  BuildFastLoop<IntPtrT>(
+      vars, from_offset, limit_offset,
+      [&](TNode<IntPtrT> offset) {
+        compiler::Node* value = Load(type, from_string, offset);
         StoreNoWriteBarrier(rep, to_string,
                             index_same ? offset : current_to_offset.value(),
                             value);
+        CheckOneTwo(value);
         if (!index_same) {
           Increment(&current_to_offset, to_increment);
         }
       },
       from_increment, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+  Goto(&done);
+
+  BIND(&if_one_char);
+  {
+    compiler::Node* value = Load(type, from_string, from_offset);
+    CheckOneTwo(value);
+    StoreNoWriteBarrier(rep, to_string, to_offset, value);
+    Goto(&done);
+  }
+
+  BIND(&done);
 }
 
 // A wrapper around CopyStringCharacters which determines the correct string
