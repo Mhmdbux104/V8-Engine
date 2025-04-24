@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d9d03d_8d8482b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-04-24T11:53:45Z",
+      "side": 1,
+      "message": "PTAL!\nThe Drive-Bys came from an earlier version of this CL where I was actually changing some of these uses. But since those are anyway going away with Turbolev, we decided it was easier to just mark the field as deprecated. Let me know if you don\u0027t like the Drive-By changes or want them in a separate CL. Happy to do that.",
+      "revId": "d43d3067b6e82f30b70a6361f4b52ca7d8a16193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
