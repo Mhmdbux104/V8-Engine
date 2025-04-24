@@ -570,7 +570,8 @@ void DoPrintElements(std::ostream& os, Tagged<Object> object, int length) {
       os << "undefined";
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     } else {
-      os << GetScalarElement(array, i - 1);
+      os << GetScalarElement(array, i - 1) << " (0x" << std::hex
+         << previous_representation << std::dec << ")";
     }
     previous_index = i;
     previous_representation = representation;

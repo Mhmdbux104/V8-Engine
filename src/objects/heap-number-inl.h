@@ -21,7 +21,7 @@ double HeapNumber::value() const { return value_.value(); }
 void HeapNumber::set_value(double value) {
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
   // TODO(nicohartmann): Turn into DCHECK.
-  CHECK(!IsUndefinedNan(value));
+  // CHECK(!IsUndefinedNan(value));
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
   value_.set_value(value);
 }

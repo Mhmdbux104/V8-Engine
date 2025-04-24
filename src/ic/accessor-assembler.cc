@@ -982,6 +982,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     Label if_not_undefined(this);
     GotoIfNot(IsDoubleUndefined(var_double_value->value()), &if_not_undefined);
+    GotoIfNot(IsSetWord32<LoadHandler::AllowHandlingHole>(handler_word), miss);
     exit_point->Return(UndefinedConstant());
 
     BIND(&if_not_undefined);
@@ -1755,6 +1756,10 @@ void AccessorAssembler::OverwriteExistingFastDataProperty(
           StoreObjectField(object, field_offset, heap_number);
         } else {
           GotoIf(IsPropertyDetailsConst(details), slow);
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+          CSA_DCHECK(this, Word32Equal(Int32Constant(0),
+                                       IsDoubleUndefined(double_value)));
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
           TNode<HeapNumber> heap_number =
               CAST(LoadObjectField(object, field_offset));
           StoreHeapNumberValue(heap_number, double_value);
@@ -1819,6 +1824,10 @@ void AccessorAssembler::OverwriteExistingFastDataProperty(
           TNode<HeapNumber> heap_number =
               CAST(LoadPropertyArrayElement(properties, backing_store_index));
           TNode<Float64T> double_value = ChangeNumberToFloat64(CAST(value));
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+          CSA_DCHECK(this, Word32Equal(Int32Constant(0),
+                                       IsDoubleUndefined(double_value)));
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
           StoreHeapNumberValue(heap_number, double_value);
           Goto(&done);
         }
@@ -2499,8 +2508,8 @@ void AccessorAssembler::EmitElementLoad(
       if (access_mode == LoadAccessMode::kHas) {
         exit_point->Return(TrueConstant());
       } else {
-        *var_double_value =
-            LoadFixedDoubleArrayElement(CAST(elements), intptr_index);
+        *var_double_value = LoadFixedDoubleArrayElement(
+            CAST(elements), intptr_index, nullptr, nullptr);
         Goto(rebox_double);
       }
     }
@@ -2509,24 +2518,19 @@ void AccessorAssembler::EmitElementLoad(
     {
       Comment("holey double elements");
       if (access_mode == LoadAccessMode::kHas) {
-        LoadFixedDoubleArrayElement(CAST(elements), intptr_index, if_hole,
-                                    MachineType::None());
+        LoadFixedDoubleArrayElement(CAST(elements), intptr_index, nullptr,
+                                    if_hole, MachineType::None());
         exit_point->Return(TrueConstant());
       } else {
-#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
-        Label if_undefined(this);
-        TNode<Float64T> value = LoadFixedDoubleArrayElementWithUndefinedCheck(
-            CAST(elements), intptr_index, &if_undefined, if_hole);
-        *var_double_value = value;
+        // Label if_undefined(this);
+        *var_double_value = LoadFixedDoubleArrayElement(
+            CAST(elements), intptr_index, if_hole /*&if_undefined*/, if_hole);
         Goto(rebox_double);
 
-        BIND(&if_undefined);
-        exit_point->Return(UndefinedConstant());
-#else
-        *var_double_value =
-            LoadFixedDoubleArrayElement(CAST(elements), intptr_index, if_hole);
-        Goto(rebox_double);
-#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+        // BIND(&if_undefined);
+        // {
+        //   exit_point->Return(UndefinedConstant());
+        // }
       }
     }
   }
@@ -2787,9 +2791,6 @@ void AccessorAssembler::GenericElementLoad(
                   &direct_exit);
 
   BIND(&rebox_double);
-#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
-  GotoIf(IsDoubleUndefined(var_double_value.value()), &return_undefined);
-#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
   Return(AllocateHeapNumberWithValue(var_double_value.value()));
 
   BIND(&if_oob);
