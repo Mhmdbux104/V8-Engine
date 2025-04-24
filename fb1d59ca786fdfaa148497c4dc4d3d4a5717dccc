@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06eb0129_629575d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-24T09:11:00Z",
+      "side": 1,
+      "message": "in what cases do these mismatch? CSA should only run in compilation anyway.",
+      "revId": "fb1d59ca786fdfaa148497c4dc4d3d4a5717dccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
