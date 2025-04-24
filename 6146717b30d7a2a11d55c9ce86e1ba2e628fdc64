@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ff8c1d_a7804a53",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-24T09:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c15f1f51_f0b7eae0",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 52
+      },
+      "revId": "6146717b30d7a2a11d55c9ce86e1ba2e628fdc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87baca57_5fb68313",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-24T08:33:51Z",
       "side": 1,
       "message": "why pass this in? you already have the `candidate`",
+      "range": {
+        "startLine": 326,
+        "startChar": 52,
+        "endLine": 326,
+        "endChar": 73
+      },
+      "revId": "6146717b30d7a2a11d55c9ce86e1ba2e628fdc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b48120_2d6f1292",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-24T09:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87baca57_5fb68313",
       "range": {
         "startLine": 326,
         "startChar": 52,
