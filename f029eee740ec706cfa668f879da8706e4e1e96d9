@@ -535,6 +535,30 @@
       },
       "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba7c8b1_cb912c7a",
+        "filename": "test/mjsunit/maglev/math-clz32.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-04-24T09:32:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "77405e2f_14d0ff32",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "f029eee740ec706cfa668f879da8706e4e1e96d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
