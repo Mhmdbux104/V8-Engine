@@ -360,6 +360,7 @@ template <typename LookupKey>
 typename TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Entry*
 TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Probe(
     const LookupKey& key, uint32_t hash) const {
+  hash &= 0x7FFFFFFF;
   DCHECK(base::bits::IsPowerOfTwo(capacity()));
   size_t i = hash & (capacity() - 1);
   DCHECK(i < capacity());
@@ -404,7 +405,8 @@ void TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Initialize(
     return;
   }
   impl_.capacity_ = capacity;
-  Clear();
+  impl_.occupancy_ = 0;
+  memset(impl_.map_, 0, capacity * sizeof(Entry));
 }
 
 template <typename Key, typename Value, typename MatchFun,
