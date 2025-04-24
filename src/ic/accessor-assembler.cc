@@ -4443,6 +4443,50 @@ void AccessorAssembler::GenerateLoadICBaseline() {
   TailCallBuiltin(Builtin::kLoadIC, context, receiver, name, slot, vector);
 }
 
+void AccessorAssembler::GenerateLoadICInObjectNonDoubleFieldBaseline() {
+  using Descriptor = LoadBaselineDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+
+  ExitPoint direct_exit(this);
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this), miss(this, Label::kDeferred);
+
+  GotoIf(TaggedIsSmi(receiver), &miss);
+  TNode<Map> map = LoadMap(UncheckedCast<HeapObject>(receiver));
+  TNode<HeapObjectReference> weak_map = MakeWeak(map);
+
+  TryMonomorphicCase(slot, vector, weak_map, &if_handler, &var_handler, &miss);
+
+  BIND(&if_handler);
+  {
+    CSA_DCHECK(this, TaggedIsSmi(var_handler.value()));
+    TNode<Smi> smi_handler = CAST(var_handler.value());
+    TNode<Int32T> handler_word = SmiToInt32(smi_handler);
+    GotoIfNot(Word32Equal(DecodeWord32<LoadHandler::KindBits>(handler_word),
+                          LOAD_KIND(kField)),
+              &miss);
+    GotoIfNot(IsSetWord32<LoadHandler::IsInobjectBits>(handler_word), &miss);
+    GotoIfNot(IsNotSetWord32<LoadHandler::IsDoubleBits>(handler_word), &miss);
+    TNode<IntPtrT> index =
+        Signed(DecodeWordFromWord32<LoadHandler::FieldIndexBits>(handler_word));
+    TNode<IntPtrT> offset = IntPtrMul(index, IntPtrConstant(kTaggedSize));
+    TNode<HeapObject> holder = CAST(receiver);
+    TNode<Object> value = LoadObjectField(holder, offset);
+    direct_exit.Return(value);
+  }
+
+  BIND(&miss);
+  {
+    TNode<Context> context = LoadContextFromBaseline();
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, context, receiver,
+                                  name, slot, vector);
+  }
+}
+
 void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {
   using Descriptor = LoadDescriptor;
 

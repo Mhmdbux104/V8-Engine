@@ -64,6 +64,10 @@ class IC {
 
   static inline bool IsHandler(Tagged<MaybeObject> object);
 
+  InlineCacheHint GetInlineCacheHintMonomorphic(Tagged<MaybeObject> handler);
+  InlineCacheHint GetInlineCacheHintPolymorphic();
+  InlineCacheHint GetInlineCacheHintMegamorphic();
+
   // Notify the IC system that a feedback has changed.
   static void OnFeedbackChanged(Isolate* isolate, Tagged<FeedbackVector> vector,
                                 FeedbackSlot slot, const char* reason);
@@ -110,6 +114,12 @@ class IC {
                            const MaybeObjectDirectHandle& handler);
   void UpdateMegamorphicCache(DirectHandle<Map> map, DirectHandle<Name> name,
                               const MaybeObjectDirectHandle& handler);
+
+  // Return Builtin::kIllegal if we do not need to patch the code.
+  Builtin GetMaybePatchCodeTargetBuiltin(InlineCacheHint hint,
+                                         Address current_builtin);
+
+  void MaybePatchCode(InlineCacheHint hint);
 
   StubCache* stub_cache();
 
