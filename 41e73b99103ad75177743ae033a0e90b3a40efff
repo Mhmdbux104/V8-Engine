@@ -34,6 +34,24 @@
       "parentUuid": "0c6de1c5_4115ea78",
       "revId": "41e73b99103ad75177743ae033a0e90b3a40efff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdadeee7_7d5e835c",
+        "filename": "src/builtins/typed-array-from.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-24T22:09:17Z",
+      "side": 1,
+      "message": "Now that I see this implemented, I think it\u0027s too hard to understand, because the requirements for using it are fairly subtle. The call to `CopyObject` also feels wrong, because the \"copy on slow path\" thing narrowly applies to JS Arrays with no custom iterator behavior on the array itself, but may contain objects with hooks, while `CopyObject` has generic support for other kinds of JS objects.\n\nI\u0027m now thinking it\u0027d be better to write a predicate that captures the conditions when `TryCopyElementsFastNumber` would apply.\n\nSorry for the bad initial suggestion.\n\nContinued in other comment...",
+      "parentUuid": "300b0a45_444ed499",
+      "revId": "41e73b99103ad75177743ae033a0e90b3a40efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
