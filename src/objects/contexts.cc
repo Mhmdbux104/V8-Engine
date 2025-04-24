@@ -8,6 +8,7 @@
 #include <limits>
 #include <optional>
 
+#include "include/v8-internal.h"
 #include "src/ast/modules.h"
 #include "src/common/globals.h"
 #include "src/debug/debug.h"
@@ -22,7 +23,6 @@
 #include "src/objects/property-cell.h"
 #include "src/objects/string-set-inl.h"
 #include "src/utils/boxed-float.h"
-#include "v8-internal.h"
 
 namespace v8::internal {
 
@@ -406,9 +406,11 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
       if (context->IsModuleContext()) {
         VariableMode mode;
         InitializationFlag flag;
+        UsedBySingleFunctionFlag used_by_single_function_flag;
         MaybeAssignedFlag maybe_assigned_flag;
-        int cell_index =
-            scope_info->ModuleIndex(*name, &mode, &flag, &maybe_assigned_flag);
+        int cell_index = scope_info->ModuleIndex(*name, &mode, &flag,
+                                                 &used_by_single_function_flag,
+                                                 &maybe_assigned_flag);
         if (cell_index != 0) {
           if (v8_flags.trace_contexts) {
             PrintF("=> found in module imports or exports\n");
