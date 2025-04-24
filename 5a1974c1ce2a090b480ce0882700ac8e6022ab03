@@ -34,6 +34,24 @@
       "parentUuid": "095643ae_96d2efe4",
       "revId": "5a1974c1ce2a090b480ce0882700ac8e6022ab03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585c0bb2_5aad6802",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-04-24T10:07:29Z",
+      "side": 1,
+      "message": "Thanks for splitting up the CL! :) I will take a look then. I agree with Clemens that we should aim for smaller CLs (there are of course exceptions, e.g., renaming a widely used class, or a big, cross-cutting refactoring.) For feature work, I think it\u0027s totally fine to have multiple CLs, even if they require some cross-referencing. The big picture can also be given via design docs.",
+      "parentUuid": "0e52a8de_10604748",
+      "revId": "5a1974c1ce2a090b480ce0882700ac8e6022ab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
