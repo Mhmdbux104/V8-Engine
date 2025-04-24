@@ -1549,10 +1549,19 @@ class VariableProxy final : public Expression {
         HoleCheckModeField::update(bit_field_, HoleCheckMode::kRequired);
   }
 
+  bool used_by_single_function() const {
+    return UsedBySingleFunctionField::decode(bit_field_);
+  }
+  void set_used_by_single_function(bool flag) {
+    DCHECK(used_by_single_function());
+    DCHECK(!flag);
+    bit_field_ = UsedBySingleFunctionField::update(bit_field_, flag);
+  }
+
   bool IsPrivateName() const { return raw_name()->IsPrivateName(); }
 
   // Bind this proxy to the variable var.
-  void BindTo(Variable* var);
+  void BindTo(Variable* var, Scope* use_scope = nullptr);
 
   V8_INLINE VariableProxy* next_unresolved() { return next_unresolved_; }
   V8_INLINE bool is_removed_from_unresolved() const {
@@ -1601,7 +1610,8 @@ class VariableProxy final : public Expression {
                   IsResolvedField::encode(false) |
                   IsRemovedFromUnresolvedField::encode(false) |
                   IsHomeObjectField::encode(false) |
-                  HoleCheckModeField::encode(HoleCheckMode::kElided);
+                  HoleCheckModeField::encode(HoleCheckMode::kElided) |
+                  UsedBySingleFunctionField::encode(true);
   }
 
   explicit VariableProxy(const VariableProxy* copy_from);
@@ -1612,6 +1622,7 @@ class VariableProxy final : public Expression {
   using IsNewTargetField = IsRemovedFromUnresolvedField::Next<bool, 1>;
   using IsHomeObjectField = IsNewTargetField::Next<bool, 1>;
   using HoleCheckModeField = IsHomeObjectField::Next<HoleCheckMode, 1>;
+  using UsedBySingleFunctionField = HoleCheckModeField::Next<bool, 1>;
 
   union {
     const AstRawString* raw_name_;  // if !is_resolved_

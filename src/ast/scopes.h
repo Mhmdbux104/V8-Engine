@@ -64,6 +64,7 @@ class VariableMap : public ZoneHashMap {
   Variable* Declare(Zone* zone, Scope* scope, const AstRawString* name,
                     VariableMode mode, VariableKind kind,
                     InitializationFlag initialization_flag,
+                    UsedBySingleFunctionFlag used_by_single_function_flag,
                     MaybeAssignedFlag maybe_assigned_flag,
                     IsStaticFlag is_static_flag, bool* was_added);
 
@@ -663,11 +664,13 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
  private:
   Variable* Declare(Zone* zone, const AstRawString* name, VariableMode mode,
                     VariableKind kind, InitializationFlag initialization_flag,
+                    UsedBySingleFunctionFlag used_by_single_function_flag,
                     MaybeAssignedFlag maybe_assigned_flag, bool* was_added) {
     // Static variables can only be declared using ClassScope methods.
-    Variable* result = variables_.Declare(
-        zone, this, name, mode, kind, initialization_flag, maybe_assigned_flag,
-        IsStaticFlag::kNotStatic, was_added);
+    Variable* result =
+        variables_.Declare(zone, this, name, mode, kind, initialization_flag,
+                           used_by_single_function_flag, maybe_assigned_flag,
+                           IsStaticFlag::kNotStatic, was_added);
     if (mode == VariableMode::kUsing) has_using_declaration_ = true;
     if (mode == VariableMode::kAwaitUsing) has_await_using_declaration_ = true;
     if (*was_added) locals_.Add(result);
@@ -711,9 +714,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   static Variable* LookupSloppyEval(VariableProxy* proxy, Scope* scope,
                                     Scope* outer_scope_end, Scope* cache_scope,
                                     bool force_context_allocation);
-  static void ResolvePreparsedVariable(VariableProxy* proxy, Scope* scope,
-                                       Scope* end);
-  void ResolveTo(VariableProxy* proxy, Variable* var);
+  static void ResolvePreparsedVariable(VariableProxy* proxy, Scope* use_scope,
+                                       Scope* begin, Scope* end);
+  void ResolveTo(VariableProxy* proxy, Variable* var, Scope* use_scope);
   void ResolveVariable(VariableProxy* proxy);
   V8_WARN_UNUSED_RESULT bool ResolveVariablesRecursively(Scope* end);
 

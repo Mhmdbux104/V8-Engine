@@ -22,6 +22,8 @@ class Variable final : public ZoneObject {
  public:
   Variable(Scope* scope, const AstRawString* name, VariableMode mode,
            VariableKind kind, InitializationFlag initialization_flag,
+           UsedBySingleFunctionFlag used_by_single_function_flag =
+               UsedBySingleFunctionFlag::kSingle,
            MaybeAssignedFlag maybe_assigned_flag = kNotAssigned,
            IsStaticFlag is_static_flag = IsStaticFlag::kNotStatic)
       : scope_(scope),
@@ -32,6 +34,8 @@ class Variable final : public ZoneObject {
         initializer_position_(kNoSourcePosition),
         bit_field_(MaybeAssignedFlagField::encode(maybe_assigned_flag) |
                    InitializationFlagField::encode(initialization_flag) |
+                   UsedBySingleFunctionFlagField::encode(
+                       used_by_single_function_flag) |
                    VariableModeField::encode(mode) |
                    IsUsedField::encode(false) |
                    ForceContextAllocationBit::encode(false) |
@@ -84,7 +88,24 @@ class Variable final : public ZoneObject {
     bit_field_ = ForceContextAllocationBit::update(bit_field_, true);
   }
   bool is_used() { return IsUsedField::decode(bit_field_); }
-  void set_is_used() { bit_field_ = IsUsedField::update(bit_field_, true); }
+  // Set |is_used| but don't update "use scope" tracking information.
+  void set_is_used_dont_update_use_scope() {
+    bit_field_ = IsUsedField::update(bit_field_, true);
+  }
+  // Set |is_used| and update "use scope" tracking information.
+  void set_is_used(Scope* use_scope = nullptr);
+
+  UsedBySingleFunctionFlag used_by_single_function() const {
+    return UsedBySingleFunctionFlagField::decode(bit_field_);
+  }
+  void set_used_by_single_function(UsedBySingleFunctionFlag flag) {
+    bit_field_ = UsedBySingleFunctionFlagField::update(bit_field_, flag);
+    single_function_use_scope_ = nullptr;
+  }
+  const DeclarationScope* single_function_use_scope() const {
+    return single_function_use_scope_;
+  }
+
   MaybeAssignedFlag maybe_assigned() const {
     return MaybeAssignedFlagField::decode(bit_field_);
   }
@@ -331,8 +352,13 @@ class Variable final : public ZoneObject {
   Variable* next_;
   int index_;
   int initializer_position_;
-  uint16_t bit_field_;
+  uint32_t bit_field_;
+  // TODO(ishell): merge hole_check_analysis_bit_field_ into bit_field_.
   uint16_t hole_check_analysis_bit_field_;
+  // This field is used for figuring out whether the variable is used only
+  // by one function. Stores closure scope of the function where the variable
+  // is used.
+  const DeclarationScope* single_function_use_scope_ = nullptr;
 
   void set_maybe_assigned() {
     bit_field_ = MaybeAssignedFlagField::update(bit_field_, kMaybeAssigned);
@@ -345,12 +371,15 @@ class Variable final : public ZoneObject {
   void AssignHoleCheckBitmapIndex(ZoneVector<Variable*>& list,
                                   uint8_t next_index);
 
-  using VariableModeField = base::BitField16<VariableMode, 0, 4>;
+  using VariableModeField = base::BitField<VariableMode, 0, 4>;
   using VariableKindField = VariableModeField::Next<VariableKind, 3>;
   using LocationField = VariableKindField::Next<VariableLocation, 3>;
   using ForceContextAllocationBit = LocationField::Next<bool, 1>;
   using IsUsedField = ForceContextAllocationBit::Next<bool, 1>;
-  using InitializationFlagField = IsUsedField::Next<InitializationFlag, 1>;
+  using UsedBySingleFunctionFlagField =
+      IsUsedField::Next<UsedBySingleFunctionFlag, 2>;
+  using InitializationFlagField =
+      UsedBySingleFunctionFlagField::Next<InitializationFlag, 1>;
   using MaybeAssignedFlagField =
       InitializationFlagField::Next<MaybeAssignedFlag, 1>;
   using IsStaticFlagField = MaybeAssignedFlagField::Next<IsStaticFlag, 1>;
