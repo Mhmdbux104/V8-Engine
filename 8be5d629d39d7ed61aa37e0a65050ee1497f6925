@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "8be5d629d39d7ed61aa37e0a65050ee1497f6925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d35f101_fc4e33db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-24T10:43:55Z",
+      "side": 1,
+      "message": "LGTM. The duplication saddens me, but I know the alternatives aren\u0027t great either.",
+      "revId": "8be5d629d39d7ed61aa37e0a65050ee1497f6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
