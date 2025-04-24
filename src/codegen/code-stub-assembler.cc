@@ -1794,9 +1794,9 @@ void CodeStubAssembler::StoreSandboxedPointerToObject(TNode<HeapObject> object,
 
   // Ensure pointer points into the sandbox.
   TNode<ExternalReference> sandbox_base_address =
-      ExternalConstant(ExternalReference::sandbox_base_address());
+      ExternalConstant(ExternalReference::sandbox_base_address(isolate()));
   TNode<ExternalReference> sandbox_end_address =
-      ExternalConstant(ExternalReference::sandbox_end_address());
+      ExternalConstant(ExternalReference::sandbox_end_address(isolate()));
   TNode<UintPtrT> sandbox_base = Load<UintPtrT>(sandbox_base_address);
   TNode<UintPtrT> sandbox_end = Load<UintPtrT>(sandbox_end_address);
   CSA_CHECK(this, UintPtrGreaterThanOrEqual(sbx_ptr, sandbox_base));
@@ -1812,8 +1812,8 @@ TNode<RawPtrT> CodeStubAssembler::EmptyBackingStoreBufferConstant() {
 #ifdef V8_ENABLE_SANDBOX
   // TODO(chromium:1218005) consider creating a LoadSandboxedPointerConstant()
   // if more of these constants are required later on.
-  TNode<ExternalReference> empty_backing_store_buffer =
-      ExternalConstant(ExternalReference::empty_backing_store_buffer());
+  TNode<ExternalReference> empty_backing_store_buffer = ExternalConstant(
+      ExternalReference::empty_backing_store_buffer(isolate()));
   return Load<RawPtrT>(empty_backing_store_buffer);
 #else
   return ReinterpretCast<RawPtrT>(IntPtrConstant(0));

@@ -84,6 +84,9 @@ enum class IsolateFieldId : uint8_t;
 
 #ifdef V8_ENABLE_SANDBOX
 #define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_SANDBOX(V)         \
+  V(sandbox_base_address, "Sandbox::base()")                    \
+  V(sandbox_end_address, "Sandbox::end()")                      \
+  V(empty_backing_store_buffer, "EmptyBackingStoreBuffer()")    \
   V(external_pointer_table_address,                             \
     "Isolate::external_pointer_table_address()")                \
   V(shared_external_pointer_table_address_address,              \
@@ -494,9 +497,6 @@ enum class IsolateFieldId : uint8_t;
 #ifdef V8_ENABLE_SANDBOX
 #ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 #define EXTERNAL_REFERENCE_LIST_SANDBOX(V)                   \
-  V(sandbox_base_address, "Sandbox::base()")                 \
-  V(sandbox_end_address, "Sandbox::end()")                   \
-  V(empty_backing_store_buffer, "EmptyBackingStoreBuffer()") \
   V(memory_chunk_metadata_table_address, "MemoryChunkMetadata::Table()")
 #else
 #define EXTERNAL_REFERENCE_LIST_SANDBOX(V)                               \
