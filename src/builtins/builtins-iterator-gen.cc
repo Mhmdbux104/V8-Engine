@@ -50,7 +50,7 @@ IteratorRecord IteratorBuiltinsAssembler::GetIterator(TNode<Context> context,
 
     Label get_next(this), if_notobject(this, Label::kDeferred);
     GotoIf(TaggedIsSmi(iterator), &if_notobject);
-    Branch(JSAnyIsNotPrimitive(CAST(iterator)), &get_next, &if_notobject);
+    Branch(JSAnyIsJSReceiver(CAST(iterator)), &get_next, &if_notobject);
 
     BIND(&if_notobject);
     CallRuntime(Runtime::kThrowSymbolIteratorInvalid, context);
@@ -75,7 +75,7 @@ TNode<JSReceiver> IteratorBuiltinsAssembler::IteratorStep(
   GotoIf(TaggedIsSmi(result), &if_notobject);
   TNode<JSAnyNotSmi> heap_object_result = CAST(result);
   TNode<Map> result_map = LoadMap(heap_object_result);
-  GotoIfNot(JSAnyIsNotPrimitiveMap(result_map), &if_notobject);
+  GotoIfNot(JSAnyIsJSReceiverMap(result_map), &if_notobject);
 
   // IteratorComplete
   // 2. Return ToBoolean(? Get(iterResult, "done")).

@@ -1374,6 +1374,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Uint32T> LoadMapBitField3(TNode<Map> map);
   // Load the instance type of a map.
   TNode<Uint16T> LoadMapInstanceType(TNode<Map> map);
+  std::optional<TNode<Uint16T>> LoadMapInstanceTypeUnlessStaticRoots(
+      TNode<Map> map) {
+    if (!V8_STATIC_ROOTS_BOOL) return LoadMapInstanceType(map);
+    return {};
+  }
   // Load the ElementsKind of a map.
   TNode<Int32T> LoadMapElementsKind(TNode<Map> map);
   TNode<Int32T> LoadElementsKind(TNode<HeapObject> object);
@@ -2746,6 +2751,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       TNode<Int32T> instance_type);
   TNode<BoolT> IsArrayIteratorProtectorCellInvalid();
   TNode<BoolT> IsBigIntInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsBigIntMap(TNode<Map> object,
+                           std::optional<TNode<Int32T>> instance_type);
+  TNode<BoolT> IsBigIntMap(TNode<Map> object);
   TNode<BoolT> IsBigInt(TNode<HeapObject> object);
   TNode<BoolT> IsBoolean(TNode<HeapObject> object);
   TNode<BoolT> IsCallableMap(TNode<Map> map);
@@ -2773,11 +2781,17 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsHashTable(TNode<HeapObject> object);
   TNode<BoolT> IsEphemeronHashTable(TNode<HeapObject> object);
   TNode<BoolT> IsHeapNumberInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsHeapNumberMap(TNode<Map> map,
+                               std::optional<TNode<Int32T>> instance_type);
   // We only want to check for any hole in a negated way. For regular hole
   // checks, we should check for a specific hole kind instead.
   TNode<BoolT> IsNotAnyHole(TNode<Object> object);
+  TNode<BoolT> IsNotHoleMap(TNode<Map> map);
   TNode<BoolT> IsHoleInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsOddball(TNode<HeapObject> object);
+  TNode<BoolT> IsOddballMap(TNode<Map> map);
+  TNode<BoolT> IsOddballMap(TNode<Map> map,
+                            std::optional<TNode<Int32T>> instance_type);
   TNode<BoolT> IsOddballInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsIndirectStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsJSArrayBuffer(TNode<HeapObject> object);
@@ -2812,12 +2826,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsJSShadowRealm(TNode<HeapObject> object);
   TNode<BoolT> IsJSRegExpStringIterator(TNode<HeapObject> object);
   TNode<BoolT> IsJSReceiverInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> JSAnyIsJSReceiverMap(TNode<Map> map,
+                                    std::optional<TNode<Int32T>> instance_type);
   TNode<BoolT> IsJSReceiverMap(TNode<Map> map);
   TNode<BoolT> IsJSReceiver(TNode<HeapObject> object);
   // The following two methods assume that we deal either with a primitive
   // object or a JS receiver.
-  TNode<BoolT> JSAnyIsNotPrimitiveMap(TNode<Map> map);
-  TNode<BoolT> JSAnyIsNotPrimitive(TNode<HeapObject> object);
+  TNode<BoolT> JSAnyIsJSReceiverMap(TNode<Map> map);
+  TNode<BoolT> JSAnyIsJSReceiver(TNode<HeapObject> object);
   TNode<BoolT> IsJSRegExp(TNode<HeapObject> object);
   TNode<BoolT> IsJSTypedArrayInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsJSTypedArrayMap(TNode<Map> map);
@@ -2837,6 +2853,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsJSWrappedFunction(TNode<HeapObject> object);
   TNode<BoolT> IsMap(TNode<HeapObject> object);
   TNode<BoolT> IsName(TNode<HeapObject> object);
+  TNode<BoolT> IsNameMap(TNode<Map> map);
   TNode<BoolT> IsNameInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsNullOrJSReceiver(TNode<HeapObject> object);
   TNode<BoolT> IsNullOrUndefined(TNode<Object> object);
@@ -2868,6 +2885,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       TNode<Int32T> instance_type);
   TNode<BoolT> IsSpecialReceiverMap(TNode<Map> map);
   TNode<BoolT> IsStringInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsStringMap(TNode<Map> object);
+  TNode<BoolT> IsStringMap(TNode<Map> map,
+                           std::optional<TNode<Int32T>> instance_type);
   TNode<BoolT> IsString(TNode<HeapObject> object);
   TNode<Word32T> IsStringWrapper(TNode<HeapObject> object);
   TNode<BoolT> IsSeqOneByteString(TNode<HeapObject> object);
@@ -2878,8 +2898,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsExternalStringMap(TNode<Map> map);
   TNode<BoolT> IsUncachedExternalStringMap(TNode<Map> map);
   TNode<BoolT> IsOneByteStringMap(TNode<Map> map);
+  TNode<BoolT> IsInternalizedStringMap(TNode<Map> map);
+  TNode<BoolT> IsThinStringMap(TNode<Map> map);
+  TNode<BoolT> IsConsStringMap(TNode<Map> map);
 
   TNode<BoolT> IsSymbolInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsSymbolMap(TNode<Map> map);
+  TNode<BoolT> IsSymbolMap(TNode<Map> map,
+                           std::optional<TNode<Int32T>> instance_type);
+  TNode<BoolT> IsInternalizedStringMap(
+      TNode<Map> map, std::optional<TNode<Int32T>> instance_type);
   TNode<BoolT> IsInternalizedStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsSharedStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsTemporalInstantInstanceType(TNode<Int32T> instance_type);
@@ -4702,7 +4730,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Uint32T> GetSortedKeyIndex(TNode<Array> descriptors,
                                    TNode<Uint32T> entry_index);
 
-  TNode<Smi> CollectFeedbackForString(TNode<Int32T> instance_type);
+  TNode<Smi> CollectFeedbackForString(
+      TNode<Map> map, std::optional<TNode<Int32T>> instance_type);
   void GenerateEqual_Same(TNode<Object> value, Label* if_equal,
                           Label* if_notequal,
                           TVariable<Smi>* var_type_feedback = nullptr);

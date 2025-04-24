@@ -439,10 +439,10 @@ TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
   // Added string can be a cons string.
   Comment("Allocating ConsString");
   TVARIABLE(String, first, left);
-  TNode<Int32T> left_instance_type = LoadInstanceType(left);
+  TNode<Map> left_map = LoadMap(left);
   Label handle_right(this);
   static_assert(base::bits::CountPopulation(kThinStringTagBit) == 1);
-  GotoIfNot(IsSetWord32(left_instance_type, kThinStringTagBit), &handle_right);
+  GotoIfNot(IsThinStringMap(left_map), &handle_right);
   {
     first = LoadObjectField<String>(left, offsetof(ThinString, actual_));
     Goto(&handle_right);
@@ -450,9 +450,9 @@ TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
 
   BIND(&handle_right);
   TVARIABLE(String, second, right);
-  TNode<Int32T> right_instance_type = LoadInstanceType(right);
+  TNode<Map> right_map = LoadMap(right);
   Label allocate(this);
-  GotoIfNot(IsSetWord32(right_instance_type, kThinStringTagBit), &allocate);
+  GotoIfNot(IsThinStringMap(right_map), &allocate);
   {
     second = LoadObjectField<String>(right, offsetof(ThinString, actual_));
     Goto(&allocate);
@@ -463,11 +463,10 @@ TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
   // any of {left} or {right} has two byte encoding.
   static_assert(kOneByteStringTag != 0);
   static_assert(kTwoByteStringTag == 0);
-  TNode<Int32T> combined_instance_type =
-      Word32And(left_instance_type, right_instance_type);
+  TNode<BoolT> is_one_byte =
+      Word32And(IsOneByteStringMap(left_map), IsOneByteStringMap(right_map));
   TNode<Map> result_map = CAST(Select<Object>(
-      IsSetWord32(combined_instance_type, kStringEncodingMask),
-      [=, this] { return ConsOneByteStringMapConstant(); },
+      is_one_byte, [=, this] { return ConsOneByteStringMapConstant(); },
       [=, this] { return ConsTwoByteStringMapConstant(); }));
   TNode<HeapObject> result = AllocateInNewSpace(sizeof(ConsString));
   StoreMapNoWriteBarrier(result, result_map);
@@ -1262,9 +1261,7 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
     GotoIfNot(IsString(CAST(replace)), &next);
 
     TNode<String> replace_string = CAST(replace);
-    const TNode<Uint16T> subject_instance_type =
-        LoadInstanceType(subject_string);
-    GotoIfNot(IsConsStringInstanceType(subject_instance_type), &next);
+    GotoIfNot(IsConsStringMap(LoadMap(subject_string)), &next);
 
     GotoIf(TaggedIsPositiveSmi(IndexOfDollarChar(context, replace_string)),
            &next);
@@ -1480,8 +1477,7 @@ TNode<JSArray> StringBuiltinsAssembler::StringToArray(
       fill_thehole_and_call_runtime(this, Label::kDeferred);
   TVARIABLE(JSArray, result_array);
 
-  TNode<Uint16T> instance_type = LoadInstanceType(subject_string);
-  GotoIfNot(IsOneByteStringInstanceType(instance_type), &call_runtime);
+  GotoIfNot(IsOneByteStringMap(LoadMap(subject_string)), &call_runtime);
 
   // Try to use cached one byte characters.
   {

@@ -7251,11 +7251,13 @@ TNode<String> CodeStubAssembler::ToThisString(TNode<Context> context,
   BIND(&if_valueisnotsmi);
   {
     // Load the instance type of the {value}.
-    TNode<Uint16T> value_instance_type = LoadInstanceType(CAST(value));
+    TNode<Map> map = LoadMap(CAST(value));
+    std::optional<TNode<Uint16T>> value_instance_type =
+        LoadMapInstanceTypeUnlessStaticRoots(map);
 
     // Check if the {value} is already String.
     Label if_valueisnotstring(this, Label::kDeferred);
-    Branch(IsStringInstanceType(value_instance_type), &if_valueisstring,
+    Branch(IsStringMap(map, value_instance_type), &if_valueisstring,
            &if_valueisnotstring);
     BIND(&if_valueisnotstring);
     {
@@ -7486,7 +7488,7 @@ void CodeStubAssembler::ThrowIfNotJSReceiver(TNode<Context> context,
 
   GotoIf(TaggedIsSmi(value), &throw_exception);
 
-  Branch(JSAnyIsNotPrimitive(CAST(value)), &done, &throw_exception);
+  Branch(JSAnyIsJSReceiver(CAST(value)), &done, &throw_exception);
 
   // The {value} is not a compatible receiver for this method.
   BIND(&throw_exception);
@@ -7906,6 +7908,13 @@ TNode<BoolT> CodeStubAssembler::IsJSReceiverInstanceType(
                                  Int32Constant(FIRST_JS_RECEIVER_TYPE));
 }
 
+TNode<BoolT> CodeStubAssembler::JSAnyIsJSReceiverMap(
+    TNode<Map> map, std::optional<TNode<Int32T>> instance_type) {
+  DCHECK_EQ(!instance_type.has_value(), V8_STATIC_ROOTS_BOOL);
+  if (V8_STATIC_ROOTS_BOOL) return JSAnyIsJSReceiverMap(map);
+  return IsJSReceiverInstanceType(*instance_type);
+}
+
 TNode<BoolT> CodeStubAssembler::IsSeqOneByteStringMap(TNode<Map> map) {
 #if V8_STATIC_ROOTS_BOOL
   return Word32Equal(TruncateIntPtrToInt32(BitcastTaggedToWord(map)),
@@ -7954,6 +7963,27 @@ TNode<BoolT> CodeStubAssembler::IsUncachedExternalStringMap(TNode<Map> map) {
 #endif
 }
 
+TNode<BoolT> CodeStubAssembler::IsInternalizedStringMap(TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  return IsInRange(
+      TruncateIntPtrToInt32(BitcastTaggedToWord(map)),
+      InstanceTypeChecker::kUniqueMapRangeOfStringType::kInternalizedString
+          .first,
+      InstanceTypeChecker::kUniqueMapRangeOfStringType::kInternalizedString
+          .second);
+#else
+  // Use instance type variant.
+  UNREACHABLE();
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::IsInternalizedStringMap(
+    TNode<Map> map, std::optional<TNode<Int32T>> instance_type) {
+  DCHECK_EQ(!instance_type.has_value(), V8_STATIC_ROOTS_BOOL);
+  if (V8_STATIC_ROOTS_BOOL) return IsInternalizedStringMap(map);
+  return IsInternalizedStringInstanceType(*instance_type);
+}
+
 TNode<BoolT> CodeStubAssembler::IsOneByteStringMap(TNode<Map> map) {
 #if V8_STATIC_ROOTS_BOOL
   CSA_DCHECK(this, IsStringInstanceType(LoadMapInstanceType(map)));
@@ -7983,15 +8013,37 @@ TNode<BoolT> CodeStubAssembler::IsOneByteStringMap(TNode<Map> map) {
 #endif
 }
 
+TNode<BoolT> CodeStubAssembler::IsThinStringMap(TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  return IsInRange(
+      TruncateIntPtrToInt32(BitcastTaggedToWord(map)),
+      InstanceTypeChecker::kUniqueMapRangeOfStringType::kThinString.first,
+      InstanceTypeChecker::kUniqueMapRangeOfStringType::kThinString.second);
+#else
+  return IsThinStringInstanceType(LoadMapInstanceType(map));
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::IsConsStringMap(TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  return IsInRange(
+      TruncateIntPtrToInt32(BitcastTaggedToWord(map)),
+      InstanceTypeChecker::kUniqueMapRangeOfStringType::kConsString.first,
+      InstanceTypeChecker::kUniqueMapRangeOfStringType::kConsString.second);
+#else
+  return IsConsStringInstanceType(LoadMapInstanceType(map));
+#endif
+}
+
 TNode<BoolT> CodeStubAssembler::IsJSReceiverMap(TNode<Map> map) {
   return IsJSReceiverInstanceType(LoadMapInstanceType(map));
 }
 
-TNode<BoolT> CodeStubAssembler::JSAnyIsNotPrimitiveMap(TNode<Map> map) {
-#if V8_STATIC_ROOTS_BOOL
+TNode<BoolT> CodeStubAssembler::JSAnyIsJSReceiverMap(TNode<Map> map) {
   // Assuming this is only called with primitive objects or js receivers.
   CSA_DCHECK(this, Word32Or(IsPrimitiveInstanceType(LoadMapInstanceType(map)),
                             IsJSReceiverMap(map)));
+#if V8_STATIC_ROOTS_BOOL
   // All primitive object's maps are allocated at the start of the read only
   // heap. Thus JS_RECEIVER's must have maps with larger (compressed) addresses.
   return Uint32GreaterThanOrEqual(
@@ -8006,9 +8058,9 @@ TNode<BoolT> CodeStubAssembler::IsJSReceiver(TNode<HeapObject> object) {
   return IsJSReceiverMap(LoadMap(object));
 }
 
-TNode<BoolT> CodeStubAssembler::JSAnyIsNotPrimitive(TNode<HeapObject> object) {
+TNode<BoolT> CodeStubAssembler::JSAnyIsJSReceiver(TNode<HeapObject> object) {
 #if V8_STATIC_ROOTS_BOOL
-  return JSAnyIsNotPrimitiveMap(LoadMap(object));
+  return JSAnyIsJSReceiverMap(LoadMap(object));
 #else
   return IsJSReceiver(object);
 #endif
@@ -8279,22 +8331,64 @@ TNode<BoolT> CodeStubAssembler::IsHeapNumberInstanceType(
   return InstanceTypeEqual(instance_type, HEAP_NUMBER_TYPE);
 }
 
+TNode<BoolT> CodeStubAssembler::IsHeapNumberMap(
+    TNode<Map> map, std::optional<TNode<Int32T>> instance_type) {
+  DCHECK_EQ(!instance_type.has_value(), V8_STATIC_ROOTS_BOOL);
+  if (V8_STATIC_ROOTS_BOOL) return IsHeapNumberMap(map);
+  return IsHeapNumberInstanceType(*instance_type);
+}
+
 TNode<BoolT> CodeStubAssembler::IsNotAnyHole(TNode<Object> object) {
   return Select<BoolT>(
       TaggedIsSmi(object), [=, this] { return Int32TrueConstant(); },
       [=, this] {
+#if V8_STATIC_ROOTS_BOOL
+        return IsNotHoleMap(LoadMap(UncheckedCast<HeapObject>(object)));
+#else
         return Word32BinaryNot(IsHoleInstanceType(
             LoadInstanceType(UncheckedCast<HeapObject>(object))));
+#endif
       });
 }
 
-TNode<BoolT> CodeStubAssembler::IsHoleInstanceType(
-    TNode<Int32T> instance_type) {
-  return InstanceTypeEqual(instance_type, HOLE_TYPE);
+TNode<BoolT> CodeStubAssembler::IsNotHoleMap(TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  constexpr auto expected =
+      *InstanceTypeChecker::UniqueMapOfInstanceType(HOLE_TYPE);
+  return Word32NotEqual(
+      TruncateIntPtrToInt32(BitcastTaggedToWord(map)),
+      Uint32Constant(
+          StaticReadOnlyRootsPointerTable[static_cast<int>(expected)]));
+#else
+  // Use instance type variant.
+  UNREACHABLE();
+#endif
 }
 
 TNode<BoolT> CodeStubAssembler::IsOddball(TNode<HeapObject> object) {
-  return IsOddballInstanceType(LoadInstanceType(object));
+  TNode<Map> map = LoadMap(object);
+  auto instance_type = LoadMapInstanceTypeUnlessStaticRoots(map);
+  return IsOddballMap(map, instance_type);
+}
+
+TNode<BoolT> CodeStubAssembler::IsOddballMap(TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  constexpr auto range =
+      *InstanceTypeChecker::UniqueMapRangeOfInstanceTypeRange(ODDBALL_TYPE,
+                                                              ODDBALL_TYPE);
+  return IsInRange(TruncateIntPtrToInt32(BitcastTaggedToWord(map)), range.first,
+                   range.second);
+#else
+  // Use instance type variant.
+  UNREACHABLE();
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::IsOddballMap(
+    TNode<Map> map, std::optional<TNode<Int32T>> instance_type) {
+  DCHECK_EQ(!instance_type.has_value(), V8_STATIC_ROOTS_BOOL);
+  if (V8_STATIC_ROOTS_BOOL) return IsOddballMap(map);
+  return IsOddballInstanceType(*instance_type);
 }
 
 TNode<BoolT> CodeStubAssembler::IsOddballInstanceType(
@@ -8320,16 +8414,31 @@ TNode<BoolT> CodeStubAssembler::IsNameInstanceType(
   return Int32LessThanOrEqual(instance_type, Int32Constant(LAST_NAME_TYPE));
 }
 
-TNode<BoolT> CodeStubAssembler::IsString(TNode<HeapObject> object) {
+TNode<BoolT> CodeStubAssembler::IsStringMap(
+    TNode<Map> map, std::optional<TNode<Int32T>> instance_type) {
+  if (V8_STATIC_ROOTS_BOOL) {
+    DCHECK(!instance_type.has_value());
+    return IsStringMap(map);
+  }
+  return IsStringInstanceType(*instance_type);
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringMap(TNode<Map> map) {
 #if V8_STATIC_ROOTS_BOOL
-  TNode<Map> map = LoadMap(object);
   TNode<Word32T> map_as_word32 =
       TruncateIntPtrToInt32(BitcastTaggedToWord(map));
   return Uint32LessThanOrEqual(
       map_as_word32, Int32Constant(InstanceTypeChecker::kStringMapUpperBound));
 #else
-  return IsStringInstanceType(LoadInstanceType(object));
+  // Use instance type variant.
+  UNREACHABLE();
 #endif
+}
+
+TNode<BoolT> CodeStubAssembler::IsString(TNode<HeapObject> object) {
+  TNode<Map> map = LoadMap(object);
+  auto instance_type = LoadMapInstanceTypeUnlessStaticRoots(map);
+  return IsStringMap(map, instance_type);
 }
 
 TNode<Word32T> CodeStubAssembler::IsStringWrapper(TNode<HeapObject> object) {
@@ -8342,6 +8451,27 @@ TNode<BoolT> CodeStubAssembler::IsSeqOneByteString(TNode<HeapObject> object) {
 
 TNode<BoolT> CodeStubAssembler::IsSequentialString(TNode<HeapObject> object) {
   return IsSequentialStringMap(LoadMap(object));
+}
+
+TNode<BoolT> CodeStubAssembler::IsSymbolMap(
+    TNode<Map> map, std::optional<TNode<Int32T>> instance_type) {
+  DCHECK_EQ(!instance_type.has_value(), V8_STATIC_ROOTS_BOOL);
+  if (V8_STATIC_ROOTS_BOOL) return IsSymbolMap(map);
+  return IsSymbolInstanceType(*instance_type);
+}
+
+TNode<BoolT> CodeStubAssembler::IsSymbolMap(TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  constexpr auto expected =
+      *InstanceTypeChecker::UniqueMapOfInstanceType(SYMBOL_TYPE);
+  return Word32Equal(
+      TruncateIntPtrToInt32(BitcastTaggedToWord(map)),
+      Uint32Constant(
+          StaticReadOnlyRootsPointerTable[static_cast<int>(expected)]));
+#else
+  // Use instance type variant.
+  UNREACHABLE();
+#endif
 }
 
 TNode<BoolT> CodeStubAssembler::IsSymbolInstanceType(
@@ -8416,6 +8546,27 @@ TNode<BoolT> CodeStubAssembler::IsUniqueNameNoCachedIndex(
                            Name::kDoesNotContainCachedArrayIndexMask);
       },
       [=, this] { return IsSymbolInstanceType(instance_type); });
+}
+
+TNode<BoolT> CodeStubAssembler::IsBigIntMap(TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  constexpr auto expected =
+      *InstanceTypeChecker::UniqueMapOfInstanceType(BIG_INT_BASE_TYPE);
+  return Word32Equal(
+      TruncateIntPtrToInt32(BitcastTaggedToWord(map)),
+      Uint32Constant(
+          StaticReadOnlyRootsPointerTable[static_cast<int>(expected)]));
+#else
+  // Use instance type variant.
+  UNREACHABLE();
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::IsBigIntMap(
+    TNode<Map> map, std::optional<TNode<Int32T>> instance_type) {
+  DCHECK_EQ(!instance_type.has_value(), V8_STATIC_ROOTS_BOOL);
+  if (V8_STATIC_ROOTS_BOOL) return IsBigIntMap(map);
+  return IsBigIntInstanceType(*instance_type);
 }
 
 TNode<BoolT> CodeStubAssembler::IsBigIntInstanceType(
@@ -9308,11 +9459,13 @@ void CodeStubAssembler::TryPlainPrimitiveNonNumberToNumber(
   CSA_DCHECK(this, Word32BinaryNot(IsHeapNumber(input)));
   Label done(this);
 
-  // Dispatch on the {input} instance type.
-  TNode<Uint16T> input_instance_type = LoadInstanceType(input);
   Label if_inputisstring(this);
-  GotoIf(IsStringInstanceType(input_instance_type), &if_inputisstring);
-  GotoIfNot(InstanceTypeEqual(input_instance_type, ODDBALL_TYPE), if_bailout);
+
+  TNode<Map> map = LoadMap(input);
+  std::optional<TNode<Uint16T>> input_instance_type =
+      LoadMapInstanceTypeUnlessStaticRoots(map);
+  GotoIf(IsStringMap(map, input_instance_type), &if_inputisstring);
+  GotoIfNot(IsOddballMap(map, input_instance_type), if_bailout);
 
   // The {input} is an Oddball, we just need to load the Number value of it.
   *var_result = LoadObjectField<Number>(input, offsetof(Oddball, to_number_));
@@ -14993,12 +15146,10 @@ TNode<Boolean> CodeStubAssembler::RelationalComparison(
 }
 
 TNode<Smi> CodeStubAssembler::CollectFeedbackForString(
-    TNode<Int32T> instance_type) {
+    TNode<Map> map, std::optional<TNode<Int32T>> instance_type) {
+  TNode<BoolT> is_internalized = IsInternalizedStringMap(map, instance_type);
   TNode<Smi> feedback = SelectSmiConstant(
-      Word32Equal(
-          Word32And(instance_type, Int32Constant(kIsNotInternalizedMask)),
-          Int32Constant(kInternalizedTag)),
-      CompareOperationFeedback::kInternalizedString,
+      is_internalized, CompareOperationFeedback::kInternalizedString,
       CompareOperationFeedback::kString);
   return feedback;
 }
@@ -15019,20 +15170,21 @@ void CodeStubAssembler::GenerateEqual_Same(TNode<Object> value, Label* if_equal,
 
   // For non-HeapNumbers, all we do is collect type feedback.
   if (var_type_feedback != nullptr) {
-    TNode<Uint16T> instance_type = LoadMapInstanceType(value_map);
+    std::optional<TNode<Uint16T>> instance_type =
+        LoadMapInstanceTypeUnlessStaticRoots(value_map);
 
     Label if_string(this), if_receiver(this), if_oddball(this), if_symbol(this),
         if_bigint(this);
-    GotoIf(IsStringInstanceType(instance_type), &if_string);
-    GotoIf(IsJSReceiverInstanceType(instance_type), &if_receiver);
-    GotoIf(IsOddballInstanceType(instance_type), &if_oddball);
-    Branch(IsBigIntInstanceType(instance_type), &if_bigint, &if_symbol);
+    GotoIf(IsStringMap(value_map, instance_type), &if_string);
+    GotoIf(JSAnyIsJSReceiverMap(value_map, instance_type), &if_receiver);
+    GotoIf(IsOddballMap(value_map, instance_type), &if_oddball);
+    Branch(IsBigIntMap(value_map, instance_type), &if_bigint, &if_symbol);
 
     BIND(&if_string);
     {
       CSA_DCHECK(this, IsString(value_heapobject));
       CombineFeedback(var_type_feedback,
-                      CollectFeedbackForString(instance_type));
+                      CollectFeedbackForString(value_map, instance_type));
       Goto(if_equal);
     }
 
@@ -15174,11 +15326,12 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
         GotoIf(IsHeapNumberMap(right_map), &if_right_heapnumber);
 
         // {left} is Smi and {right} is not HeapNumber or Smi.
-        TNode<Uint16T> right_type = LoadMapInstanceType(right_map);
-        GotoIf(IsStringInstanceType(right_type), &do_right_stringtonumber);
-        GotoIf(IsOddballInstanceType(right_type), &if_right_oddball);
-        GotoIf(IsBigIntInstanceType(right_type), &if_right_bigint);
-        GotoIf(IsJSReceiverInstanceType(right_type), &if_right_receiver);
+        std::optional<TNode<Uint16T>> right_type =
+            LoadMapInstanceTypeUnlessStaticRoots(right_map);
+        GotoIf(IsStringMap(right_map, right_type), &do_right_stringtonumber);
+        GotoIf(IsOddballMap(right_map, right_type), &if_right_oddball);
+        GotoIf(IsBigIntMap(right_map, right_type), &if_right_bigint);
+        GotoIf(JSAnyIsJSReceiverMap(right_map, right_type), &if_right_receiver);
         CombineFeedback(var_type_feedback, CompareOperationFeedback::kAny);
         Goto(&if_notequal);
 
@@ -15238,27 +15391,30 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
 
       TNode<Map> left_map = LoadMap(CAST(left));
       TNode<Map> right_map = LoadMap(CAST(right));
-      TNode<Uint16T> left_type = LoadMapInstanceType(left_map);
-      TNode<Uint16T> right_type = LoadMapInstanceType(right_map);
+      std::optional<TNode<Uint16T>> left_type =
+          LoadMapInstanceTypeUnlessStaticRoots(left_map);
+      std::optional<TNode<Uint16T>> right_type =
+          LoadMapInstanceTypeUnlessStaticRoots(right_map);
 
-      GotoIf(IsStringInstanceType(left_type), &if_left_string);
-      GotoIf(IsSymbolInstanceType(left_type), &if_left_symbol);
-      GotoIf(IsHeapNumberInstanceType(left_type), &if_left_number);
-      GotoIf(IsOddballInstanceType(left_type), &if_left_oddball);
-      Branch(IsBigIntInstanceType(left_type), &if_left_bigint,
+      GotoIf(IsStringMap(left_map, left_type), &if_left_string);
+      GotoIf(IsSymbolMap(left_map, left_type), &if_left_symbol);
+      GotoIf(IsHeapNumberMap(left_map, left_type), &if_left_number);
+      GotoIf(IsOddballMap(left_map, left_type), &if_left_oddball);
+      Branch(IsBigIntMap(left_map, left_type), &if_left_bigint,
              &if_left_receiver);
 
       BIND(&if_left_string);
       {
-        GotoIfNot(IsStringInstanceType(right_type), &use_symmetry);
+        GotoIfNot(IsStringMap(right_map, right_type), &use_symmetry);
         Label combine_feedback(this);
         BranchIfStringEqual(CAST(left), CAST(right), &combine_feedback,
                             &combine_feedback, &result);
         BIND(&combine_feedback);
         {
-          CombineFeedback(var_type_feedback,
-                          SmiOr(CollectFeedbackForString(left_type),
-                                CollectFeedbackForString(right_type)));
+          CombineFeedback(
+              var_type_feedback,
+              SmiOr(CollectFeedbackForString(left_map, left_type),
+                    CollectFeedbackForString(right_map, right_type)));
           Goto(&end);
         }
       }
@@ -15268,7 +15424,7 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
         Label if_right_not_number(this);
 
         CombineFeedback(var_type_feedback, CompareOperationFeedback::kNumber);
-        GotoIf(Word32NotEqual(left_type, right_type), &if_right_not_number);
+        GotoIfNot(IsHeapNumberMap(right_map, right_type), &if_right_not_number);
 
         var_left_float = LoadHeapNumberValue(CAST(left));
         var_right_float = LoadHeapNumberValue(CAST(right));
@@ -15278,10 +15434,10 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
         {
           Label if_right_oddball(this);
 
-          GotoIf(IsStringInstanceType(right_type), &do_right_stringtonumber);
-          GotoIf(IsOddballInstanceType(right_type), &if_right_oddball);
-          GotoIf(IsBigIntInstanceType(right_type), &use_symmetry);
-          GotoIf(IsJSReceiverInstanceType(right_type), &use_symmetry);
+          GotoIf(IsStringMap(right_map, right_type), &do_right_stringtonumber);
+          GotoIf(IsOddballMap(right_map, right_type), &if_right_oddball);
+          GotoIf(IsBigIntMap(right_map, right_type), &use_symmetry);
+          GotoIf(JSAnyIsJSReceiverMap(right_map, right_type), &use_symmetry);
           CombineFeedback(var_type_feedback, CompareOperationFeedback::kAny);
           Goto(&if_notequal);
 
@@ -15311,11 +15467,11 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
             if_right_string(this), if_right_boolean(this);
         CombineFeedback(var_type_feedback, CompareOperationFeedback::kBigInt);
 
-        GotoIf(IsHeapNumberMap(right_map), &if_right_heapnumber);
-        GotoIf(IsBigIntInstanceType(right_type), &if_right_bigint);
-        GotoIf(IsStringInstanceType(right_type), &if_right_string);
+        GotoIf(IsHeapNumberMap(right_map, right_type), &if_right_heapnumber);
+        GotoIf(IsBigIntMap(right_map, right_type), &if_right_bigint);
+        GotoIf(IsStringMap(right_map, right_type), &if_right_string);
         GotoIf(IsBooleanMap(right_map), &if_right_boolean);
-        Branch(IsJSReceiverInstanceType(right_type), &use_symmetry,
+        Branch(JSAnyIsJSReceiverMap(right_map, right_type), &use_symmetry,
                &if_notequal);
 
         BIND(&if_right_heapnumber);
@@ -15383,8 +15539,8 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
               if_right_oddball(this),
               if_right_not_number_or_oddball_or_undetectable(this);
           GotoIf(IsUndetectableMap(right_map), &if_right_undetectable);
-          GotoIf(IsHeapNumberInstanceType(right_type), &if_right_number);
-          GotoIf(IsOddballInstanceType(right_type), &if_right_oddball);
+          GotoIf(IsHeapNumberMap(right_map, right_type), &if_right_number);
+          GotoIf(IsOddballMap(right_map, right_type), &if_right_oddball);
           Goto(&if_right_not_number_or_oddball_or_undetectable);
 
           BIND(&if_right_undetectable);
@@ -15418,7 +15574,7 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
               CombineFeedback(
                   var_type_feedback,
                   CompareOperationFeedback::kReceiverOrNullOrUndefined);
-              GotoIf(IsJSReceiverInstanceType(right_type), &if_notequal);
+              GotoIf(JSAnyIsJSReceiverMap(right_map, right_type), &if_notequal);
               CombineFeedback(var_type_feedback,
                               CompareOperationFeedback::kAny);
             }
@@ -15443,12 +15599,12 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
       BIND(&if_left_symbol);
       {
         Label if_right_receiver(this);
-        GotoIf(IsJSReceiverInstanceType(right_type), &if_right_receiver);
+        GotoIf(JSAnyIsJSReceiverMap(right_map, right_type), &if_right_receiver);
         // {right} is not a JSReceiver and also not the same Symbol as {left},
         // so the result is "not equal".
         if (var_type_feedback != nullptr) {
           Label if_right_symbol(this);
-          GotoIf(IsSymbolInstanceType(right_type), &if_right_symbol);
+          GotoIf(IsSymbolMap(right_map, right_type), &if_right_symbol);
           *var_type_feedback = SmiConstant(CompareOperationFeedback::kAny);
           Goto(&if_notequal);
 
@@ -15475,9 +15631,9 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
 
       BIND(&if_left_receiver);
       {
-        CSA_DCHECK(this, IsJSReceiverInstanceType(left_type));
+        CSA_DCHECK(this, IsJSReceiverMap(left_map));
         Label if_right_receiver(this), if_right_not_receiver(this);
-        Branch(IsJSReceiverInstanceType(right_type), &if_right_receiver,
+        Branch(JSAnyIsJSReceiverMap(right_map, right_type), &if_right_receiver,
                &if_right_not_receiver);
 
         BIND(&if_right_receiver);
@@ -15525,9 +15681,10 @@ TNode<Boolean> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
     {
       if (var_type_feedback != nullptr) {
         TNode<Map> right_map = LoadMap(CAST(right));
-        TNode<Uint16T> right_type = LoadMapInstanceType(right_map);
+        std::optional<TNode<Uint16T>> right_type =
+            LoadMapInstanceTypeUnlessStaticRoots(right_map);
         CombineFeedback(var_type_feedback,
-                        CollectFeedbackForString(right_type));
+                        CollectFeedbackForString(right_map, right_type));
       }
       var_right = CallBuiltin(Builtin::kStringToNumber, context(), right);
       Goto(&loop);
@@ -15707,31 +15864,34 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
         BIND(&if_rhsisnotsmi);
         {
           // Load the instance type of {lhs}.
-          TNode<Uint16T> lhs_instance_type = LoadMapInstanceType(lhs_map);
+          std::optional<TNode<Uint16T>> lhs_instance_type =
+              LoadMapInstanceTypeUnlessStaticRoots(lhs_map);
 
           // Check if {lhs} is a String.
           Label if_lhsisstring(this, Label::kDeferred), if_lhsisnotstring(this);
-          Branch(IsStringInstanceType(lhs_instance_type), &if_lhsisstring,
+          Branch(IsStringMap(lhs_map, lhs_instance_type), &if_lhsisstring,
                  &if_lhsisnotstring);
 
           BIND(&if_lhsisstring);
           {
             // Load the instance type of {rhs}.
-            TNode<Uint16T> rhs_instance_type = LoadInstanceType(CAST(rhs));
+            TNode<Map> rhs_map = LoadMap(CAST(rhs));
+            std::optional<TNode<Uint16T>> rhs_instance_type =
+                LoadMapInstanceTypeUnlessStaticRoots(rhs_map);
 
             // Check if {rhs} is also a String.
             Label if_rhsisstring(this, Label::kDeferred),
                 if_rhsisnotstring(this);
-            Branch(IsStringInstanceType(rhs_instance_type), &if_rhsisstring,
+            Branch(IsStringMap(rhs_map, rhs_instance_type), &if_rhsisstring,
                    &if_rhsisnotstring);
 
             BIND(&if_rhsisstring);
             {
               if (var_type_feedback != nullptr) {
                 TNode<Smi> lhs_feedback =
-                    CollectFeedbackForString(lhs_instance_type);
+                    CollectFeedbackForString(lhs_map, lhs_instance_type);
                 TNode<Smi> rhs_feedback =
-                    CollectFeedbackForString(rhs_instance_type);
+                    CollectFeedbackForString(rhs_map, rhs_instance_type);
                 *var_type_feedback = SmiOr(lhs_feedback, rhs_feedback);
               }
               BranchIfStringEqual(CAST(lhs), CAST(rhs), &end, &end, &result);
@@ -15745,18 +15905,20 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
           {
             // Check if {lhs} is a BigInt.
             Label if_lhsisbigint(this), if_lhsisnotbigint(this);
-            Branch(IsBigIntInstanceType(lhs_instance_type), &if_lhsisbigint,
+            Branch(IsBigIntMap(lhs_map, lhs_instance_type), &if_lhsisbigint,
                    &if_lhsisnotbigint);
 
             BIND(&if_lhsisbigint);
             {
               // Load the instance type of {rhs}.
-              TNode<Uint16T> rhs_instance_type = LoadInstanceType(CAST(rhs));
+              TNode<Map> rhs_map = LoadMap(CAST(rhs));
+              std::optional<TNode<Uint16T>> rhs_instance_type =
+                  LoadMapInstanceTypeUnlessStaticRoots(rhs_map);
 
               // Check if {rhs} is also a BigInt.
               Label if_rhsisbigint(this, Label::kDeferred),
                   if_rhsisnotbigint(this);
-              Branch(IsBigIntInstanceType(rhs_instance_type), &if_rhsisbigint,
+              Branch(IsBigIntMap(rhs_map, rhs_instance_type), &if_rhsisbigint,
                      &if_rhsisnotbigint);
 
               BIND(&if_rhsisbigint);
@@ -15788,16 +15950,17 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
             if (var_type_feedback != nullptr) {
               // Load the instance type of {rhs}.
               TNode<Map> rhs_map = LoadMap(CAST(rhs));
-              TNode<Uint16T> rhs_instance_type = LoadMapInstanceType(rhs_map);
+              std::optional<TNode<Uint16T>> rhs_instance_type =
+                  LoadMapInstanceTypeUnlessStaticRoots(rhs_map);
 
               Label if_lhsissymbol(this), if_lhsisreceiver(this),
                   if_lhsisoddball(this);
-              GotoIf(IsJSReceiverInstanceType(lhs_instance_type),
-                     &if_lhsisreceiver);
               GotoIf(IsBooleanMap(lhs_map), &if_not_equivalent_types);
-              GotoIf(IsOddballInstanceType(lhs_instance_type),
+              GotoIf(IsOddballMap(lhs_map, lhs_instance_type),
                      &if_lhsisoddball);
-              Branch(IsSymbolInstanceType(lhs_instance_type), &if_lhsissymbol,
+              GotoIf(JSAnyIsJSReceiverMap(lhs_map, lhs_instance_type),
+                     &if_lhsisreceiver);
+              Branch(IsSymbolMap(lhs_map, lhs_instance_type), &if_lhsissymbol,
                      &if_not_equivalent_types);
 
               BIND(&if_lhsisreceiver);
@@ -15805,35 +15968,34 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
                 GotoIf(IsBooleanMap(rhs_map), &if_not_equivalent_types);
                 OverwriteFeedback(var_type_feedback,
                                   CompareOperationFeedback::kReceiver);
-                GotoIf(IsJSReceiverInstanceType(rhs_instance_type),
+                GotoIf(JSAnyIsJSReceiverMap(rhs_map, rhs_instance_type),
                        &if_notequal);
                 OverwriteFeedback(
                     var_type_feedback,
                     CompareOperationFeedback::kReceiverOrNullOrUndefined);
-                GotoIf(IsOddballInstanceType(rhs_instance_type), &if_notequal);
+                GotoIf(IsOddballMap(rhs_map, rhs_instance_type), &if_notequal);
                 Goto(&if_not_equivalent_types);
               }
 
               BIND(&if_lhsisoddball);
               {
-                  static_assert(LAST_PRIMITIVE_HEAP_OBJECT_TYPE ==
-                                ODDBALL_TYPE);
-                  GotoIf(Int32LessThan(rhs_instance_type,
-                                       Int32Constant(ODDBALL_TYPE)),
-                         &if_not_equivalent_types);
+                GotoIfNot(
+                    Word32Or(JSAnyIsJSReceiverMap(rhs_map, rhs_instance_type),
+                             IsOddballMap(rhs_map, rhs_instance_type)),
+                    &if_not_equivalent_types);
 
-                  // TODO(marja): This is wrong, since null == true will be
-                  // detected as ReceiverOrNullOrUndefined, but true is not
-                  // receiver or null or undefined.
-                  OverwriteFeedback(
-                      var_type_feedback,
-                      CompareOperationFeedback::kReceiverOrNullOrUndefined);
-                  Goto(&if_notequal);
+                // TODO(marja): This is wrong, since null == true will be
+                // detected as ReceiverOrNullOrUndefined, but true is not
+                // receiver or null or undefined.
+                OverwriteFeedback(
+                    var_type_feedback,
+                    CompareOperationFeedback::kReceiverOrNullOrUndefined);
+                Goto(&if_notequal);
               }
 
               BIND(&if_lhsissymbol);
               {
-                GotoIfNot(IsSymbolInstanceType(rhs_instance_type),
+                GotoIfNot(IsSymbolMap(rhs_map, rhs_instance_type),
                           &if_not_equivalent_types);
                 OverwriteFeedback(var_type_feedback,
                                   CompareOperationFeedback::kSymbol);
@@ -15991,10 +16153,10 @@ void CodeStubAssembler::BranchIfSameValue(TNode<Object> lhs, TNode<Object> rhs,
           const TNode<Map> lhs_map = LoadMap(CAST(lhs));
           GotoIf(IsHeapNumberMap(lhs_map), &if_lhsisheapnumber);
           if (mode != SameValueMode::kNumbersOnly) {
-            const TNode<Uint16T> lhs_instance_type =
-                LoadMapInstanceType(lhs_map);
-            GotoIf(IsStringInstanceType(lhs_instance_type), &if_lhsisstring);
-            GotoIf(IsBigIntInstanceType(lhs_instance_type), &if_lhsisbigint);
+            const std::optional<TNode<Uint16T>> lhs_instance_type =
+                LoadMapInstanceTypeUnlessStaticRoots(lhs_map);
+            GotoIf(IsStringMap(lhs_map, lhs_instance_type), &if_lhsisstring);
+            GotoIf(IsBigIntMap(lhs_map, lhs_instance_type), &if_lhsisbigint);
           }
           Goto(if_false);
 

@@ -77,7 +77,7 @@ transitioning builtin PromiseResolve(
 }
 
 extern macro IsJSReceiverMap(Map): bool;
-extern macro JSAnyIsNotPrimitiveMap(Map): bool;
+extern macro JSAnyIsJSReceiverMap(Map): bool;
 
 extern macro IsPromiseThenProtectorCellInvalid(): bool;
 
@@ -112,7 +112,7 @@ transitioning builtin ResolvePromise(
 
     const heapResolution = UnsafeCast<HeapObject>(resolution);
     const resolutionMap = heapResolution.map;
-    if (!JSAnyIsNotPrimitiveMap(resolutionMap)) {
+    if (!JSAnyIsJSReceiverMap(resolutionMap)) {
       return FulfillPromise(promise, resolution);
     }
 
