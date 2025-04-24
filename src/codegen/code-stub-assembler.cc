@@ -8742,16 +8742,14 @@ TNode<String> CodeStubAssembler::StringFromSingleOneByteCharCode(
   CSA_DCHECK(this, Uint32LessThanOrEqual(
                        code, Int32Constant(String::kMaxOneByteCharCode)));
 
-  // Load the string for the {code} directly from the roots table.
-  TNode<UintPtrT> code_index = ChangeUint32ToWord(code);
-  TNode<IntPtrT> single_char_string_table_offset = IntPtrConstant(
-      IsolateData::root_slot_offset(RootIndex::kFirstSingleCharacterString));
+  const int single_char_string_table_size =
+      static_cast<int>(RootIndex::kSingleCharacterStringRootsCount);
 
-  // TODO(ishell): consider completely avoiding the load:
-  // entry = roots.single_character_string('\0') +
-  //     SeqOneByteString::SizeFor(1) * code + kHeapObjectTag;
-  TNode<Object> entry = LoadTaggedFromRootRegister(Signed(IntPtrAdd(
-      single_char_string_table_offset, TimesSystemPointerSize(code_index))));
+  // Load the string for the {code} directly from the roots table.
+  TNode<Object> entry = TryMatchRootRange(
+      UncheckedCast<Int32T>(code), 0, RootIndex::kFirstSingleCharacterString,
+      single_char_string_table_size, nullptr);
+
   return CAST(entry);
 }
 
@@ -9059,6 +9057,37 @@ TNode<Number> CodeStubAssembler::StringToNumber(TNode<String> input) {
   return var_result.value();
 }
 
+TNode<Object> CodeStubAssembler::TryMatchRootRange(TNode<Int32T> value,
+                                                   unsigned range_start,
+                                                   RootIndex table_start,
+                                                   unsigned table_size,
+                                                   Label* out_of_range) {
+  DCHECK_GT(table_size, 0);
+  DCHECK_LT(static_cast<unsigned>(table_start) + table_size,
+            static_cast<unsigned>(RootIndex::kRootListLength));
+
+  CSA_DCHECK(this, Int32GreaterThanOrEqual(value, Int32Constant(0)));
+  if (range_start) {
+    value = Int32Sub(value, Int32Constant(range_start));
+  }
+
+  if (out_of_range) {
+    GotoIf(Uint32GreaterThanOrEqual(value, Int32Constant(table_size)),
+           out_of_range);
+  } else {
+    CSA_DCHECK(this, Uint32LessThan(value, Int32Constant(table_size)));
+  }
+  // Load respective value from the roots table.
+  TNode<UintPtrT> index = ChangeUint32ToWord(value);
+
+  // TODO(ishell): consider completely avoiding the load:
+  // entry = ReadOnlyRoots[table_start] + SeqOneByteString::SizeFor(1) * index;
+  TNode<Object> entry = LoadTaggedFromRootRegister(Signed(
+      IntPtrAdd(IntPtrConstant(IsolateData::root_slot_offset(table_start)),
+                TimesSystemPointerSize(index))));
+  return entry;
+}
+
 TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
                                                 Label* bailout) {
   TVARIABLE(String, result);
@@ -9091,8 +9120,10 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
   BIND(&if_smi);
   {
     Comment("NumberToString - Smi");
+    TNode<Int32T> int32_value = SmiToInt32(smi_input.value());
+
     // Load the smi key, make sure it matches the smi we're looking for.
-    TNode<Word32T> hash = Word32And(SmiToInt32(smi_input.value()), mask);
+    TNode<Word32T> hash = Word32And(int32_value, mask);
     TNode<IntPtrT> entry_index =
         Signed(ChangeUint32ToWord(Int32Add(hash, hash)));
     TNode<Object> smi_key =
@@ -9107,20 +9138,77 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
 
     BIND(&if_smi_cache_missed);
     {
-      Label store_to_cache(this);
+      Label convert_and_store_to_cache(this), store_to_cache(this);
 
       // Bailout when the cache is not full-size.
       const int kFullCacheSize =
           isolate()->heap()->MaxNumberToStringCacheSize();
       Branch(Uint32LessThan(number_string_cache_length,
                             Uint32Constant(kFullCacheSize)),
-             bailout, &store_to_cache);
+             bailout, &convert_and_store_to_cache);
+
+      BIND(&convert_and_store_to_cache);
+      {
+        // LINT.IfChange(CheckWellKnownNumberStrings)
+        // Check well known cases first (days/hours/minutes and years).
+        Label try_two_digit_number(this), try_year(this),
+            generic_conversion(this);
+
+        static_assert(RootIndex::kFirstYearNumberString ==
+                      RootIndex::knumber_1970_string);
+        constexpr int first_year_value = 1970;
+        constexpr int year_strings_count =
+            static_cast<int>(RootIndex::kYearNumberStringRootsCount);
+        constexpr int end_year_value = first_year_value + year_strings_count;
+
+        // There are pre-created strings only in [0, end_year_value) range.
+        GotoIf(Uint32GreaterThanOrEqual(int32_value,
+                                        Int32Constant(end_year_value)),
+               &generic_conversion);
+
+        // Try one-digit case.
+        {
+          constexpr int first_digit_value = 0;
+          constexpr int digits_count = 10;
+          result = CAST(TryMatchRootRange(int32_value, first_digit_value,
+                                          RootIndex::kzero_string, digits_count,
+                                          &try_two_digit_number));
+          Goto(&store_to_cache);
+        }
+
+        BIND(&try_two_digit_number);
+        {
+          static_assert(RootIndex::kFirstTwoDigitNumberString ==
+                        RootIndex::knumber_00_string);
+          constexpr int first_two_digit_value = 0;
+          constexpr int two_digit_strings_count =
+              static_cast<int>(RootIndex::kTwoDigitNumberStringRootsCount);
+
+          result = CAST(TryMatchRootRange(int32_value, first_two_digit_value,
+                                          RootIndex::kFirstTwoDigitNumberString,
+                                          two_digit_strings_count, &try_year));
+          Goto(&store_to_cache);
+        }
+
+        BIND(&try_year);
+        {
+          result = CAST(TryMatchRootRange(
+              int32_value, first_year_value, RootIndex::kFirstYearNumberString,
+              year_strings_count, &generic_conversion));
+          Goto(&store_to_cache);
+        }
+        // LINT.ThenChange(/src/heap/factory-base.cc:CheckWellKnownNumberStrings)
+
+        BIND(&generic_conversion);
+        {
+          // Generate string and update string hash field.
+          result = IntToDecimalString(int32_value);
+          Goto(&store_to_cache);
+        }
+      }
 
       BIND(&store_to_cache);
       {
-        // Generate string and update string hash field.
-        result = IntToDecimalString(SmiToInt32(smi_input.value()));
-
         // Store string into cache.
         StoreFixedArrayElement(number_string_cache, entry_index,
                                smi_input.value());
