@@ -82,6 +82,7 @@ class JSInliningHeuristic final : public AdvancedReducer {
     Node* node = nullptr;     // The call site at which to inline.
     CallFrequency frequency;  // Relative frequency of this call site.
     int total_size = 0;
+    bool has_heapnumber_params = false;
   };
 
   // Comparator for candidates.
@@ -94,7 +95,8 @@ class JSInliningHeuristic final : public AdvancedReducer {
 
   // Dumps candidates to console.
   void PrintCandidates();
-  Reduction InlineCandidate(Candidate const& candidate, bool small_function);
+  Reduction InlineCandidate(Candidate const& candidate, bool small_function,
+                            bool ignore_size = false);
   void CreateOrReuseDispatch(Node* node, Node* callee,
                              Candidate const& candidate, Node** if_successes,
                              Node** calls, Node** inputs, int input_count,
