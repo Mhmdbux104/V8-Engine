@@ -33,6 +33,24 @@
       "message": "Could this be an `unsigned`? I guess even with the SBXCHECK above, this could still overflow from positive to negative int now, and then it would pass the check 5 lines below, in line 4492. I\u0027m not sure if anything bad would happen, but maybe it\u0027d be easier to reason about the correctness if this was unsigned?\n\nAlternatively, I guess we could also make `array_length` an unsigned integer and then just SBXCHECK that it is less than `kMaxArrayLength`. That should be even stricter.\n\nWDYT?",
       "revId": "c59806713039df3cd8eddb1063f88d6b7c743918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136e2b0e_053b269d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4487,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-04-24T07:59:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure that will work. If this is corrupted to a negative value and we convert it into an unsigned value than this will still be in `kMaxArrayLength`, which is `2^32-1`, so this could only be avoided when going to 64 bit integers then, but I don\u0027t think I want to mix too many different integer sizes and signedness because this can cause surprises with C++\u0027s integer conversion/promotion.",
+      "parentUuid": "87eab5e9_c892270e",
+      "revId": "c59806713039df3cd8eddb1063f88d6b7c743918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
