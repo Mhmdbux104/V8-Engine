@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96a0cd7_46f0cf8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-24T14:10:01Z",
+      "side": 1,
+      "message": "lgtm with final suggestion",
+      "revId": "3c413ee6865f6eefdc3bb2173a820f0f600cfb53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d4280b_dc26d3c6",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-24T14:10:01Z",
+      "side": 1,
+      "message": "Maybe add a comment `// Entries will be freed automatically here.` to be uniform with other places.",
+      "revId": "3c413ee6865f6eefdc3bb2173a820f0f600cfb53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
