@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b9f67c_33f08985",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-04-24T15:29:37Z",
+      "side": 1,
+      "message": "Instead of having a bool first you could just have a MessageTemplate message thing that you overwrite similar to the bool being set to false. (Not your code, I know).",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98c2b5d_127e395a",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-04-24T15:29:37Z",
+      "side": 1,
+      "message": "Why do you nuke the \"fast iterable\" on the known-fast-map simply because you find a mismatching key? The map (that\u0027s unrelated to this object) is still fast-iterable itself? We just found another object.\n\nE.g `[{a}{b}]` -\u003e we shouldn\u0027t make `{a}`\u0027s map non-fast because we see a `{b}` afterwards?",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae259a6_8d04da13",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-04-24T15:29:37Z",
+      "side": 1,
+      "message": "I think this is the only real reason to go slow?",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24df0e86_6fd04e01",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-04-24T15:29:37Z",
+      "side": 1,
+      "message": "I guess this means we\u0027ll never mark the map as fast-iterable unless we ever reach the end of the descriptor array? I wonder if we should scan the entire descriptor array at some point to make sure we can learn.",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
