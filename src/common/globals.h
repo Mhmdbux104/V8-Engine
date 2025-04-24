@@ -2232,6 +2232,24 @@ enum InitializationFlag : uint8_t { kNeedsInitialization, kCreatedInitialized };
 // class scope as receivers.
 enum class IsStaticFlag : uint8_t { kNotStatic, kStatic };
 
+// Indicates that a variable is used by exactly one function (no subfunctions
+// and no evals). However, it might still be initialized at variable definition
+// place.
+enum class UsedBySingleFunctionFlag : uint8_t {
+  // When a variable is declared it's not clear yet how it's going to be used.
+  kUnknown = 0,
+  // The variable is used by a single function (although it might still be
+  // initialized by a different function owning the variable's declaration
+  // scope).
+  kSingle,
+  // The variable is used by multiple functions.
+  kMultiple,
+
+  // This mode is used for documenting that the single function use tracking
+  // is disabled for given variable from the start.
+  kDisabled = kMultiple,
+};
+
 enum MaybeAssignedFlag : uint8_t { kNotAssigned, kMaybeAssigned };
 
 enum class InterpreterPushArgsMode : unsigned {
