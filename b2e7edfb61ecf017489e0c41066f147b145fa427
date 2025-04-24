@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5e4a1a_7a9890ac",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-24T11:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7bba868_eca477d8",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06956ef8_a110c5c5",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc60f5d_e387a9c0",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-24T11:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06956ef8_a110c5c5",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 20
+      },
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cf1fec3_4351e2a5",
@@ -111,6 +159,24 @@
       "writtenOn": "2025-04-23T09:59:30Z",
       "side": 1,
       "message": "This accounting could be done during filtering and then this whole cycle wouldn\u0027t be necessary.",
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edada5b3_26cf9520",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-24T11:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cf1fec3_4351e2a5",
       "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -226,6 +292,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70e9f4f_4ab12c88",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-24T11:36:50Z",
+      "side": 1,
+      "message": "Yeah, indeed this should be `EQ` at this point.",
+      "parentUuid": "9a9cedb8_55fd9560",
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57552dd0_dce5717d",
@@ -243,6 +327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3a0069_abf359ce",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-24T11:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57552dd0_dce5717d",
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa31e816_29368664",
@@ -256,6 +358,24 @@
       "writtenOn": "2025-04-22T15:00:14Z",
       "side": 1,
       "message": "IIUC we have now a minimal zone page size of 128K here but in zone.h/cc we still have a minimum of 8K and maximum of 32K for segments that we compute. We could simplify the Zone class to reflect this change and/or just add a comment there. Otherwise it may be confusing to readers.",
+      "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c33141_1807a06a",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-24T11:36:50Z",
+      "side": 1,
+      "message": "Left a TODO in zones.cc for now.",
+      "parentUuid": "aa31e816_29368664",
       "revId": "b2e7edfb61ecf017489e0c41066f147b145fa427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
