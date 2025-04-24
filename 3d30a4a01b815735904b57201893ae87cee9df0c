@@ -46,6 +46,30 @@
       },
       "revId": "3d30a4a01b815735904b57201893ae87cee9df0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d59bc8_6c78a226",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-24T21:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cee4f434_828f133a",
+      "range": {
+        "startLine": 483,
+        "startChar": 2,
+        "endLine": 486,
+        "endChar": 80
+      },
+      "revId": "3d30a4a01b815735904b57201893ae87cee9df0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
