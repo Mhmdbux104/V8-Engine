@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "6146717b30d7a2a11d55c9ce86e1ba2e628fdc64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15f1f51_f0b7eae0",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-24T08:33:51Z",
+      "side": 1,
+      "message": "There\u0027s a helper for this, `IsSmiDouble` in `src/numbers/conversions-inl.h`",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 52
+      },
+      "revId": "6146717b30d7a2a11d55c9ce86e1ba2e628fdc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87baca57_5fb68313",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-24T08:33:51Z",
+      "side": 1,
+      "message": "why pass this in? you already have the `candidate`",
+      "range": {
+        "startLine": 326,
+        "startChar": 52,
+        "endLine": 326,
+        "endChar": 73
+      },
+      "revId": "6146717b30d7a2a11d55c9ce86e1ba2e628fdc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
