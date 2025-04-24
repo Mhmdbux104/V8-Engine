@@ -16,6 +16,24 @@
       "message": "PTAL",
       "revId": "7089ad69092ccfb79396c75a66d1e85815ee61f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ef90f0_a1c7139d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-24T08:39:33Z",
+      "side": 1,
+      "message": "Note: the red bots are because of the no-wasm builds, which I\u0027ve fixed in the parent commit already.",
+      "parentUuid": "2c9e1d45_4b0d85a2",
+      "revId": "7089ad69092ccfb79396c75a66d1e85815ee61f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
