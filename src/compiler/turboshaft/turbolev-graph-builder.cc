@@ -3989,6 +3989,17 @@ class GraphBuildingNodeProcessor {
   PROCESS_INT32_BITWISE_BINOP(Xor)
 #undef PROCESS_INT32_BITWISE_BINOP
 
+#define PROCESS_SMI_BITWISE_BINOP(Name)                                 \
+  maglev::ProcessResult Process(maglev::SmiBitwise##Name* node,         \
+                                const maglev::ProcessingState& state) { \
+    SetMap(node, __ Word32Bitwise##Name(Map(node->left_input()),        \
+                                        Map(node->right_input())));     \
+    return maglev::ProcessResult::kContinue;                            \
+  }
+  PROCESS_SMI_BITWISE_BINOP(And)
+  PROCESS_SMI_BITWISE_BINOP(Or)
+#undef PROCESS_SMI_BITWISE_BINOP
+
 #define PROCESS_INT32_SHIFT(MaglevName, TurboshaftName)                        \
   maglev::ProcessResult Process(maglev::Int32##MaglevName* node,               \
                                 const maglev::ProcessingState& state) {        \
