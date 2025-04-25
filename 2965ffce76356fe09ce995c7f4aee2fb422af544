@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae98a06_07096566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T12:10:07Z",
+      "side": 1,
+      "message": "PTAL. As discussed, this is the split change that already introduces the new cache but doesn\u0027t yet use the extra bit it supports. There\u0027s some reviewer guidance in comments.\n\nI\u0027ll add component owners after the first round of review.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ce4e2b_a00e4989",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T12:10:07Z",
+      "side": 1,
+      "message": "This will have a non-constant value in a follow-up CL soon.",
+      "range": {
+        "startLine": 567,
+        "startChar": 33,
+        "endLine": 567,
+        "endChar": 38
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afefb44c_2eb189bc",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T12:10:07Z",
+      "side": 1,
+      "message": "self-review: `CodeWrapper`.",
+      "range": {
+        "startLine": 39,
+        "startChar": 70,
+        "endLine": 39,
+        "endChar": 74
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f2c53f_132d449f",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T12:10:07Z",
+      "side": 1,
+      "message": "See `EntryToIndex`, `FirstProbe`, and `NextProbe` in `src/objects/hash-table.h` for reference. I think it\u0027s so little duplication (and so much existing template-based code complexity) that unification probably isn\u0027t worth it.",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01193de1_490b6dbc",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2145,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T12:10:07Z",
+      "side": 1,
+      "message": "Factored out because this will get a second caller in the next CL. It\u0027s mostly the same code as before, modulo the new cache\u0027s slightly different interface.",
+      "range": {
+        "startLine": 2145,
+        "startChar": 41,
+        "endLine": 2145,
+        "endChar": 51
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51fbfc30_e2105819",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T12:10:07Z",
+      "side": 1,
+      "message": "Do you have a better idea? It didn\u0027t feel right to make these constants public just for the benefit of a test. And this lambda can\u0027t easily be made a friend either...",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 25
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
