@@ -856,6 +856,24 @@ void Assembler::immediate_arithmetic_op(uint8_t subcode, Register dst,
   }
 }
 
+void Assembler::immediate_arithmetic_op(uint8_t subcode, Register dst,
+                                        Immediate64 src, int size) {
+  EnsureSpace ensure_space(this);
+  emit_rex(dst, size);
+  if (is_int8(src.value_) && RelocInfo::IsNoInfo(src.rmode_)) {
+    emit(0x83);
+    emit_modrm(subcode, dst);
+    emit(src.value_);
+  } else if (dst == rax) {
+    emit(0x05 | (subcode << 3));
+    emit(src);
+  } else {
+    emit(0x81);
+    emit_modrm(subcode, dst);
+    emit(src);
+  }
+}
+
 void Assembler::immediate_arithmetic_op(uint8_t subcode, Operand dst,
                                         Immediate src, int size) {
   EnsureSpace ensure_space(this);

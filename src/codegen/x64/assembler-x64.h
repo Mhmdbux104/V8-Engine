@@ -2744,6 +2744,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
                                int size);
   void immediate_arithmetic_op(uint8_t subcode, Operand dst, Immediate src,
                                int size);
+  void immediate_arithmetic_op(uint8_t subcode, Register dst, Immediate64 src,
+                               int size);
 
   // Emit machine code for a shift operation.
   void shift(Operand dst, Immediate shift_amount, int subcode, int size);
@@ -2795,6 +2797,10 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   }
 
   void emit_and(Register dst, Immediate src, int size) {
+    immediate_arithmetic_op(0x4, dst, src, size);
+  }
+
+  void emit_and(Register dst, Immediate64 src, int size) {
     immediate_arithmetic_op(0x4, dst, src, size);
   }
 
@@ -2930,6 +2936,10 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   }
 
   void emit_or(Operand dst, Immediate src, int size) {
+    immediate_arithmetic_op(0x1, dst, src, size);
+  }
+
+  void emit_or(Register dst, Immediate64 src, int size) {
     immediate_arithmetic_op(0x1, dst, src, size);
   }
 

@@ -1661,6 +1661,19 @@ void CheckedSmiDecrement::GenerateCode(MaglevAssembler* masm,
   __ SmiSubConstant(ToRegister(value_input()), 1, deopt_label);
 }
 
+/*
+void SmiBitwiseAnd::SetValueLocationConstraints() {
+  UseRegister(left_input());
+  UseRegister(right_input());
+  DefineSameAsFirst(this);
+}
+
+void SmiBitwiseAnd::GenerateCode(MaglevAssembler* masm,
+                                const ProcessingState& state) {
+  __ SmiAddConstant(ToRegister(value_input()), 1, deopt_label); // FIXME
+}
+*/
+
 namespace {
 
 void JumpToFailIfNotHeapNumberOrOddball(

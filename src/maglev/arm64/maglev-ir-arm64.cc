@@ -543,6 +543,40 @@ DEF_BITWISE_BINOP(Int32BitwiseOr, orr)
 DEF_BITWISE_BINOP(Int32BitwiseXor, eor)
 #undef DEF_BITWISE_BINOP
 
+#define DEF_BITWISE_SMI_BINOP(Instruction, opcode)                        \
+  void Instruction::SetValueLocationConstraints() {                       \
+    UseRegister(left_input());                                            \
+    if (TryGetLogicalImmediateInt32ConstantInput(this, kRightIndex)) {    \
+      UseAny(right_input());                                              \
+    } else {                                                              \
+      UseRegister(right_input());                                         \
+    }                                                                     \
+    DefineAsRegister(this);                                               \
+  }                                                                       \
+                                                                          \
+  void Instruction::GenerateCode(MaglevAssembler* masm,                   \
+                                 const ProcessingState& state) {          \
+    Register left = ToRegister(left_input()).W();                         \
+    Register out = ToRegister(result()).W();                              \
+    if (!right_input().operand().IsRegister()) {                          \
+      /* Using TryGetInt32ConstantInput is fine: we can't have an int32   \
+       * constant which doesn't fit a Smi, since this operation is only   \
+       * generated when we have Smi feedback.*/                           \
+      auto maybe_right_const = TryGetInt32ConstantInput(kRightIndex);     \
+      DCHECK(maybe_right_const);                                          \
+      int64_t right_const = *maybe_right_const;                           \
+      DCHECK_GE(right_const, Smi::kMinValue);                             \
+      DCHECK_LE(right_const, Smi::kMaxValue);                             \
+      __ opcode(out, left, right_const << (kSmiShiftSize + kSmiTagSize)); \
+    } else {                                                              \
+      Register right = ToRegister(right_input()).W();                     \
+      __ opcode(out, left, right);                                        \
+    }                                                                     \
+  }
+DEF_BITWISE_SMI_BINOP(SmiBitwiseAnd, and_)
+DEF_BITWISE_SMI_BINOP(SmiBitwiseOr, orr)
+#undef DEF_BITWISE_SMI_BINOP
+
 #define DEF_SHIFT_BINOP(Instruction, opcode)                        \
   void Instruction::SetValueLocationConstraints() {                 \
     UseRegister(left_input());                                      \
