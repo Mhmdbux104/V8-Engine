@@ -210,6 +210,24 @@
       "parentUuid": "ed14eab7_4985f02e",
       "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5403cb8_2123a629",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-25T09:31:15Z",
+      "side": 1,
+      "message": "Ack. Will look into it in a follow-up.",
+      "parentUuid": "7a1bd168_69f5bc0c",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
