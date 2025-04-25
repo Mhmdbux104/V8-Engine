@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14d24c2_284a7e3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T12:27:18Z",
+      "side": 1,
+      "message": "PTAL. \nOf course there will be actual callers (and tests!) of this functionality soon 😊",
+      "revId": "47d4e8b8eeda656921bfeeacfd6c6f5da1d496ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
