@@ -69,6 +69,24 @@
       "parentUuid": "136e2b0e_053b269d",
       "revId": "c59806713039df3cd8eddb1063f88d6b7c743918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d340a3_75a848f5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4487,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-04-25T09:00:34Z",
+      "side": 1,
+      "message": "I changed `new_argument_count` to use unsigned integers and unsigned comparison. Thanks for the suggestions.",
+      "parentUuid": "beaaf230_e15728e5",
+      "revId": "c59806713039df3cd8eddb1063f88d6b7c743918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
