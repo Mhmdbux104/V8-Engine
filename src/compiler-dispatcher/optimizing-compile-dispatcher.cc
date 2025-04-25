@@ -97,14 +97,7 @@ OptimizingCompileTaskExecutor::OptimizingCompileTaskExecutor()
 
 OptimizingCompileTaskExecutor::~OptimizingCompileTaskExecutor() {
   DCHECK_EQ(input_queue_.Length(), 0);
-
-  if (job_handle_) {
-    DCHECK(job_handle_->IsValid());
-
-    // Wait for the job handle to complete, so that we know the queue
-    // pointers are safe.
-    job_handle_->Cancel();
-  }
+  DCHECK(!job_handle_);
 }
 
 void OptimizingCompileTaskExecutor::EnsureInitialized() {
@@ -126,6 +119,18 @@ void OptimizingCompileTaskExecutor::EnsureInitialized() {
     job_handle_ = V8::GetCurrentPlatform()->PostJob(
         kTaskPriority, std::make_unique<CompileTask>(this));
   }
+}
+
+void OptimizingCompileTaskExecutor::Finalize() {
+  if (job_handle_) {
+    DCHECK(job_handle_->IsValid());
+
+    // Cancel all running tasks.
+    job_handle_->Cancel();
+    job_handle_.release();
+  }
+
+  is_initialized_ = false;
 }
 
 TurbofanCompilationJob* OptimizingCompileTaskExecutor::NextInput(

@@ -103,6 +103,7 @@ TEST_F(OptimizingCompileDispatcherTest, NonBlockingFlush) {
   job->Signal();
   dispatcher.StartTearDown();
   dispatcher.FinishTearDown();
+  task_executor.Finalize();
   i_isolate()->SetOptimizingCompileDispatcherForTesting(original);
 }
 
