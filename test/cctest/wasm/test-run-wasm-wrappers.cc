@@ -379,16 +379,31 @@ TEST(JSToWasmWrapperGarbageCollection) {
   Isolate* isolate = CcTest::InitIsolateOnce();
   auto NumCompiledJSToWasmWrappers = [isolate]() {
     int num_wrappers = 0;
+    // Keep these in sync with WasmExportWrapperCache's private constants.
+    static constexpr int kReservedSlots = 1;
+    static constexpr int kSlotsPerEntry = 2;
+    static constexpr int kUnused = -1;
     Tagged<WeakFixedArray> wrappers = isolate->heap()->js_to_wasm_wrappers();
-    for (int i = 0, e = wrappers->length(); i < e; ++i) {
-      // Entries are either weak code wrappers, cleared entries, or undefined.
-      Tagged<MaybeObject> maybe_wrapper = wrappers->get(i);
-      if (maybe_wrapper.IsCleared()) continue;
-      CHECK(maybe_wrapper.IsWeak());
-      CHECK(IsCodeWrapper(maybe_wrapper.GetHeapObjectAssumeWeak()));
+    for (int i = kReservedSlots, e = wrappers->length(); i < e;
+         i += kSlotsPerEntry) {
+      // Each entry consists of two array slots, for key and value:
+      // If the key is Smi(kUnused), then the value is also Smi(kUnused).
+      // Otherwise the key is Smi(hash) for a non-negative "hash" (sig index
+      // plus receiver-is-first-param bit), and the value is either a weak
+      // code wrapper or cleared.
+      Tagged<MaybeObject> key = wrappers->get(i);
+      CHECK(key.IsSmi());
+      Tagged<MaybeObject> value = wrappers->get(i + 1);
+      if (value.IsSmi()) {
+        CHECK_EQ(key.ToSmi().value(), kUnused);
+        CHECK_EQ(value.ToSmi().value(), kUnused);
+        continue;
+      }
+      if (value.IsCleared()) continue;
+      CHECK(value.IsWeak());
+      CHECK(IsCodeWrapper(value.GetHeapObjectAssumeWeak()));
       Tagged<Code> code =
-          Cast<CodeWrapper>(maybe_wrapper.GetHeapObjectAssumeWeak())
-              ->code(isolate);
+          Cast<CodeWrapper>(value.GetHeapObjectAssumeWeak())->code(isolate);
       CHECK_EQ(CodeKind::JS_TO_WASM_FUNCTION, code->kind());
       ++num_wrappers;
     }
