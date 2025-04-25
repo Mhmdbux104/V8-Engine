@@ -505,6 +505,8 @@ void Int32ModulusWithOverflow::GenerateCode(MaglevAssembler* masm,
 DEF_BITWISE_BINOP(Int32BitwiseAnd, and_)
 DEF_BITWISE_BINOP(Int32BitwiseOr, orr)
 DEF_BITWISE_BINOP(Int32BitwiseXor, eor)
+DEF_BITWISE_BINOP(SmiBitwiseAnd, and_)
+DEF_BITWISE_BINOP(SmiBitwiseOr, orr)
 #undef DEF_BITWISE_BINOP
 
 #define DEF_SHIFT_BINOP(Instruction, opcode)                                   \
