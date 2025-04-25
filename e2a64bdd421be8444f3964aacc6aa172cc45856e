@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e69ffb3_0d605690",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Thanks for the review! Comments addressed.\n\n+Michael for `src/heap/`\n+Leszek for `src/snapshot/`",
+      "revId": "e2a64bdd421be8444f3964aacc6aa172cc45856e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

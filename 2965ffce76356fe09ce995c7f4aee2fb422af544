@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b03ccd4e_0b7c847a",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Good question, let\u0027s give it a shot 😊",
+      "parentUuid": "b1cd5510_9932f3eb",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "64ce4e2b_a00e4989",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 1
@@ -92,6 +110,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b208e8e_58c36ec0",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ecc76e3_508049ff",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f0a186a_a86098dd",
@@ -105,6 +141,24 @@
       "writtenOn": "2025-04-25T14:19:35Z",
       "side": 1,
       "message": "`Length is sufficient`.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85eb5f8b_4f5532ee",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f0a186a_a86098dd",
       "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +180,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f511652e_fdc49dac",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d54986b1_77595dd1",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52fab0e8_ddeabd8d",
@@ -139,6 +211,24 @@
       "writtenOn": "2025-04-25T14:19:35Z",
       "side": 1,
       "message": "All these methods are missing `// static` annotations.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9c0c48_c3f2a2d8",
+        "filename": "src/wasm/wasm-export-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52fab0e8_ddeabd8d",
       "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +250,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b0737a_1f601ff1",
+        "filename": "src/wasm/wasm-export-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done. (Ever so slightly less efficient because line 91 repeats the work, but one could argue that it\u0027s cleaner.)",
+      "parentUuid": "7a0fa828_4d1bc3a9",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "829b76c4_f9ebb349",
@@ -177,6 +285,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd87a41_9bed186c",
+        "filename": "src/wasm/wasm-export-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done. (The motivation was that passing both is slightly more efficient if the compiler decides to inline `PutInternal` into `EnsureCapacity`, but the difference is likely too small to matter.)",
+      "parentUuid": "829b76c4_f9ebb349",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e32bd22_262d823f",
@@ -190,6 +316,24 @@
       "writtenOn": "2025-04-25T14:19:35Z",
       "side": 1,
       "message": "I think the code get a bit simpler if you just invert this condition. I unused: set key, update length. Else check for collision etc. Finally potentially set the value.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bded835c_7f83462f",
+        "filename": "src/wasm/wasm-export-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e32bd22_262d823f",
       "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -228,6 +372,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82153155_37dc2d60",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94dc39d6_d901d9d4",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1ed9e6_ad5c74b4",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "I\u0027m not sure. We\u0027re not changing anything about the in-memory layout of the object, and we\u0027re not introducing a distinguishable type, so there\u0027s no strong reason to use inheritance. And we\u0027d have to #include this header more widely. I prefer the all-static class.",
+      "parentUuid": "c2c6c4c0_55c9d783",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2c3262_3ac7afd8",
@@ -241,6 +421,24 @@
       "writtenOn": "2025-04-25T14:19:35Z",
       "side": 1,
       "message": "What does this do if en entry already exists? (Add this as a comment.)",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc98a49_7f7dbff4",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf2c3262_3ac7afd8",
       "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -262,6 +460,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4020d2_9c23484c",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "`Tagged` has an `is_null()` attribute for this use case. I think it\u0027s fine.\n\nI agree that we don\u0027t use empty Taggeds a lot; I think that\u0027s because the more common case is that some operation returns an empty result iff an exception has been thrown, and in those cases we use `MaybeHandle`/`Maybe` quite consistently. But for something as benign as a cache miss, there\u0027s no reason to stick to that machinery (and, in fact, it could cause confusion).",
+      "parentUuid": "90b49bfb_5190ce8d",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afefb44c_2eb189bc",
@@ -275,6 +491,30 @@
       "writtenOn": "2025-04-25T12:10:07Z",
       "side": 1,
       "message": "self-review: `CodeWrapper`.",
+      "range": {
+        "startLine": 39,
+        "startChar": 70,
+        "endLine": 39,
+        "endChar": 74
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e94df302_c8b0559d",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afefb44c_2eb189bc",
       "range": {
         "startLine": 39,
         "startChar": 70,
@@ -332,6 +572,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e8be5d_eea02133",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Well, it\u0027s what other dictionaries in V8 use, and we introduced it to reduce type confusion bugs (which we did have before). I\u0027d prefer to keep it. The risk is low as long as the amount of code is small, but in a hypothetical sequence:\n```\n  int entry \u003d FirstProbe(...);\n  int index \u003d EntryToIndex(entry);\n  raw_key \u003d array-\u003eget(index);\n```\nit\u0027d be much easier to forget the middle line and do `array-\u003eget(entry)` instead.",
+      "parentUuid": "c73e3f24_32bab769",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5352199e_e3078961",
@@ -349,6 +613,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee288f50_e7daecb4",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done (added it to `New()` for efficiency).",
+      "parentUuid": "5352199e_e3078961",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9f8ec4a_5cb83f13",
@@ -362,6 +644,24 @@
       "writtenOn": "2025-04-25T14:19:35Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4372ead0_be92c064",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f8ec4a_5cb83f13",
       "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -413,6 +713,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cd0c87_78385a92",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2145,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about it, but it\u0027s specific to `WasmExportedFunction`, so I think that\u0027s as good a place to put it as any. If it was free-floating, it\u0027d have to be called `GetWasmExportedFunctionWrapper` or something to clarify what kind of wrapper it\u0027s about, and I don\u0027t think that\u0027s better than a nested name?",
+      "parentUuid": "618c99d2_4fad158b",
+      "range": {
+        "startLine": 2145,
+        "startChar": 41,
+        "endLine": 2145,
+        "endChar": 51
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4abdf7c5_0ebb47b3",
@@ -426,6 +750,24 @@
       "writtenOn": "2025-04-25T14:19:35Z",
       "side": 1,
       "message": "Does drumbrake ever compile wrappers? In the old code we first checked the cache and used a compiled wrapper if we found one. In the new code we always return the generic drumbrake wrapper.\nIn any case, it seems like the drumbrake code should either move up or down a few lines.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b263ca57_cfa694b7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2151,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done. (I suppose \"no jit\" means no wrappers. I had meant to put this up front to get it out of the way early, not entangled with the other logic like the old code had it; not sure why it slipped behind the cache lookup.)",
+      "parentUuid": "4abdf7c5_0ebb47b3",
       "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -467,6 +809,30 @@
       "side": 1,
       "message": "We could make the lambda a method on the cache instead. `NumCompiledWrappersForTesting` or so.",
       "parentUuid": "51fbfc30_e2105819",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 25
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd90a5de_2eb50db3",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:22:18Z",
+      "side": 1,
+      "message": "Done. By defining that method in this file we avoid bloating shipping binaries with it.",
+      "parentUuid": "9c7f8b09_c110d32d",
       "range": {
         "startLine": 382,
         "startChar": 4,
