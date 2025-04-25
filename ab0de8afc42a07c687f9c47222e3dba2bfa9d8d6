@@ -16,6 +16,24 @@
       "message": "PTAL, I added tests for this on the CDP level in a follow-up CL.\n\nq: Should this also be exposed on the \"v8-script.h\" API object already? Or should we wait until someone explicitly requests it. I can add it in a separate follow-up to the API.",
       "revId": "ab0de8afc42a07c687f9c47222e3dba2bfa9d8d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f11002_036a2eea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-25T09:15:36Z",
+      "side": 1,
+      "message": "Let\u0027s wait until it\u0027s needed, it\u0027s usually best to be conservative with API changes.",
+      "parentUuid": "153045b3_7f3dfba3",
+      "revId": "ab0de8afc42a07c687f9c47222e3dba2bfa9d8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
