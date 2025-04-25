@@ -17,6 +17,16 @@ const kSetPrototypeValues: constexpr BuiltinsName
 extern builtin IterableToList(implicit context: Context)(JSAny,
                               JSAny): JSArray;
 
+macro CanCopyElementsFastNumber(source: JSArray): bool {
+  const map: Map = source.map;
+  const elementsKind: ElementsKind = LoadMapElementsKind(map);
+
+  return elementsKind == ElementsKind::PACKED_SMI_ELEMENTS ||
+      elementsKind == ElementsKind::HOLEY_SMI_ELEMENTS ||
+      elementsKind == ElementsKind::PACKED_DOUBLE_ELEMENTS ||
+      elementsKind == ElementsKind::HOLEY_DOUBLE_ELEMENTS;
+}
+
 // %TypedArray%.from ( source [ , mapfn [ , thisArg ] ] )
 // https://tc39.github.io/ecma262/#sec-%typedarray%.from
 transitioning javascript builtin TypedArrayFrom(
@@ -103,8 +113,14 @@ transitioning javascript builtin TypedArrayFrom(
             // source object directly, taking advantage of the special-case code
             // in TypedArrayCopyElements
             finalLength = Convert<uintptr>(sourceArray.length);
-            finalSource = source;
+            if (CanCopyElementsFastNumber(sourceArray)) {
+              finalSource = sourceArray;
+            } else {
+              finalSource = iterator::FastIterableToList(sourceArray) otherwise
+              UseUserProvidedIterator;
+            }
           }
+
           case (sourceTypedArray: JSTypedArray): {
             finalLength =
                 LoadJSTypedArrayLengthAndCheckDetached(sourceTypedArray)
