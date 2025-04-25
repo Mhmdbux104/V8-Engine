@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff99b88d_64afc39b",
+        "filename": "test/mjsunit/wasm/gc-js-interop-objects.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T11:07:02Z",
+      "side": 0,
+      "message": "I think this behavior was an accidental side effect of our previous implementation being extremely strict. There isn\u0027t really a reason why adding properties to a JS object (like `obj`) that has a Wasm object on its prototype chain should be disallowed. (What matters is that Wasm objects are not extensible.)",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 66
+      },
+      "revId": "db27e9ca687b69aebefe960bfd4fb9b3783fb590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
