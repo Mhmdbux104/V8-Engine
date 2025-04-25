@@ -94,6 +94,30 @@
       },
       "revId": "3ff90847332058712f9de88ac2b24f4d20f74cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2e6b9a_8b8b81ef",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-25T09:20:22Z",
+      "side": 1,
+      "message": "I\u0027m also ok with mutable here, it\u0027s exactly for these sorts of transparent caches.",
+      "parentUuid": "fc0eb6ba_cc48f5f0",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 9
+      },
+      "revId": "3ff90847332058712f9de88ac2b24f4d20f74cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
