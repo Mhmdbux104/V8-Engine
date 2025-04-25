@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af97e7df_1398a76f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-25T08:02:35Z",
+      "side": 1,
+      "message": "LGTM % 2 little comments.",
+      "revId": "7b4d1f404aae61ae7e5953e80b57bda54fb24b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fed138_682c6df4",
+        "filename": "src/builtins/builtins-conversion-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-25T08:02:35Z",
+      "side": 1,
+      "message": "Where do we call this builtin/continuation?\nIf it is not used, then it is better to be removed.",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 32
+      },
+      "revId": "7b4d1f404aae61ae7e5953e80b57bda54fb24b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8f2512_980127cc",
+        "filename": "test/mjsunit/maglev/math-clz32.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-25T08:02:35Z",
+      "side": 1,
+      "message": "This is unfortunately not testing HoleyFloats. The load needs to be in the optimized function, otherwise we are just reading a HeapNumber argument. Maybe do something like that:\n\n```\nlet arr \u003d [-4.2, , 4.2, 42];\nfunction testh(a, i) {\n  return Math.clz32(a[i]);\n}\n...\n  assertEquals(29, testh(arr, 2));\n  assertEquals(32, testh(arr, 1));\n...\n\n```\nThat should work!",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "7b4d1f404aae61ae7e5953e80b57bda54fb24b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
