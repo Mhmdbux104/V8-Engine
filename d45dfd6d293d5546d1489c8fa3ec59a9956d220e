@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5fab46_f8f715e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-04-25T09:12:37Z",
+      "side": 1,
+      "message": "PTAL, or was there another reason why we had the subclass?",
+      "revId": "d45dfd6d293d5546d1489c8fa3ec59a9956d220e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
