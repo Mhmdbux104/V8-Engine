@@ -46,6 +46,30 @@
       },
       "revId": "3ff90847332058712f9de88ac2b24f4d20f74cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5459cd42_74fbff46",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-04-25T09:18:54Z",
+      "side": 1,
+      "message": "I\u0027ll see if i can make it non-const in a follow-up (after getting rid of the subclass).\n\nIt makes sense in some way as it is a lazily computed thing similar to `m_hash`.",
+      "parentUuid": "5defce8c_41f43cda",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 9
+      },
+      "revId": "3ff90847332058712f9de88ac2b24f4d20f74cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
