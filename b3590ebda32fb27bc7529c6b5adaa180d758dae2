@@ -16,6 +16,24 @@
       "message": "So I\u0027m imagining here, you\u0027d have something like the following, after implementing `CanCopyElementsFastNumber`. \n\n```\nif (CanCopyElementsFastNumber(source)) {\n  finalSource \u003d source;\n} else {\n  finalSource \u003d iterator::FastIterableToList(source) otherwise ...\n}\n```",
       "revId": "b3590ebda32fb27bc7529c6b5adaa180d758dae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8ad024_c1801ddc",
+        "filename": "src/builtins/typed-array-from.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-25T11:46:41Z",
+      "side": 1,
+      "message": "Awesome!",
+      "parentUuid": "c3a02c22_a2b3a324",
+      "revId": "b3590ebda32fb27bc7529c6b5adaa180d758dae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

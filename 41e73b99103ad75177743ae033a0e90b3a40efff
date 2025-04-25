@@ -52,6 +52,24 @@
       "parentUuid": "300b0a45_444ed499",
       "revId": "41e73b99103ad75177743ae033a0e90b3a40efff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82152103_ce53eb55",
+        "filename": "src/builtins/typed-array-from.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-25T11:46:41Z",
+      "side": 1,
+      "message": "No problem, I\u0027m glad to hear the simple solution that your suggestion! :)",
+      "parentUuid": "fdadeee7_7d5e835c",
+      "revId": "41e73b99103ad75177743ae033a0e90b3a40efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
