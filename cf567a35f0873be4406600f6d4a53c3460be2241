@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e77117_ebe6de67",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-25T07:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51b9f67c_33f08985",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f98c2b5d_127e395a",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-24T15:29:37Z",
       "side": 1,
       "message": "Why do you nuke the \"fast iterable\" on the known-fast-map simply because you find a mismatching key? The map (that\u0027s unrelated to this object) is still fast-iterable itself? We just found another object.\n\nE.g `[{a}{b}]` -\u003e we shouldn\u0027t make `{a}`\u0027s map non-fast because we see a `{b}` afterwards?",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8d49cc_1c47a924",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-25T07:53:10Z",
+      "side": 1,
+      "message": "This isn\u0027t a known fast map, but `Unknown`. It\u0027s nuked here because we saw a two-byte key. Only one-byte keys are fast-iterable. Added a comment to clarify.",
+      "parentUuid": "f98c2b5d_127e395a",
       "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f5ce124_1ca72a76",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-25T07:53:10Z",
+      "side": 1,
+      "message": "As mentioned above: this plus seeing a two-byte key.",
+      "parentUuid": "1ae259a6_8d04da13",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24df0e86_6fd04e01",
         "filename": "src/json/json-parser.cc",
         "patchSetId": 2
@@ -82,6 +136,24 @@
       "writtenOn": "2025-04-24T15:29:37Z",
       "side": 1,
       "message": "I guess this means we\u0027ll never mark the map as fast-iterable unless we ever reach the end of the descriptor array? I wonder if we should scan the entire descriptor array at some point to make sure we can learn.",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed14eab7_4985f02e",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-25T07:53:10Z",
+      "side": 1,
+      "message": "Right, we need to scan all keys before we can make that decision.\nWe could iterate all the remaining keys when all keys iterated so far would make the descriptor fast iterable. I will try and deal with that in a follow-up, as I will also have to change the stringifier.",
+      "parentUuid": "24df0e86_6fd04e01",
       "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
