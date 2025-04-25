@@ -4,7 +4,10 @@
 
 #include "include/cppgc/internal/pointer-policies.h"
 
+#include "include/cppgc/garbage-collected.h"
 #include "include/cppgc/internal/persistent-node.h"
+#include "include/cppgc/tagged-member.h"
+#include "include/cppgc/visitor.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
@@ -26,6 +29,10 @@ bool IsOnStack(const void* address) {
          address < v8::base::Stack::GetStackStart();
 }
 #endif  // defined(DEBUG)
+
+struct DumbGCed : GarbageCollected<DumbGCed> {
+  void Trace(Visitor*) {}
+};
 
 }  // namespace
 
@@ -74,8 +81,13 @@ void SameThreadEnabledCheckingPolicyBase::CheckPointerImpl(
     // Mixin case. Access the ObjectStartBitmap atomically since sweeping can be
     // in progress.
     header = &base_page->ObjectHeaderFromInnerAddress<AccessMode::kAtomic>(ptr);
-    DCHECK_LE(header->ObjectStart(), ptr);
-    DCHECK_GT(header->ObjectEnd<AccessMode::kAtomic>(), ptr);
+    const void* untagged = reinterpret_cast<const void*>(
+        reinterpret_cast<uintptr_t>(ptr) &
+        ~subtle::TaggedUncompressedMember<DumbGCed, struct Tag1,
+                                          struct Tag2>::kTagBit);
+    USE(untagged);
+    DCHECK_LE(header->ObjectStart(), untagged);
+    DCHECK_GT(header->ObjectEnd<AccessMode::kAtomic>(), untagged);
   }
   if (header) {
     DCHECK(!header->IsFree());
