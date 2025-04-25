@@ -16,6 +16,29 @@
       "message": "PTAL! Maglev version of the compare with oddballs CL.",
       "revId": "d2c0fd932d380aec82fc53c8d0f7afc07ae6690f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c847dbc2_e57d9899",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-25T14:19:06Z",
+      "side": 1,
+      "message": "sloppy equality does, no?\n\n```\n$ v8 -e \"print(0 \u003d\u003d false)\"\ntrue\n```",
+      "range": {
+        "startLine": 3209,
+        "startChar": 0,
+        "endLine": 3210,
+        "endChar": 18
+      },
+      "revId": "d2c0fd932d380aec82fc53c8d0f7afc07ae6690f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
