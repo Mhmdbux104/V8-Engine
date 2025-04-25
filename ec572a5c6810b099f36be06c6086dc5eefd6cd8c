@@ -68,6 +68,24 @@
       "parentUuid": "c1b8fe8f_f1512f1b",
       "revId": "ec572a5c6810b099f36be06c6086dc5eefd6cd8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db8a73a_ed77a502",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-25T14:08:09Z",
+      "side": 1,
+      "message": "Done (though I might experiment with changing it back for longer lived StringShape).",
+      "parentUuid": "1460a499_059f0342",
+      "revId": "ec572a5c6810b099f36be06c6086dc5eefd6cd8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

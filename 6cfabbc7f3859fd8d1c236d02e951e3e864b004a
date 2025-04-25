@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8111b8d4_4611d3c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-25T14:08:09Z",
+      "side": 1,
+      "message": "PTAL again, I\u0027ve changed the dispatch logic to do manual compares based on experiments in https://godbolt.org/z/r8bP9Kq4r",
+      "revId": "6cfabbc7f3859fd8d1c236d02e951e3e864b004a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
