@@ -16,6 +16,46 @@
       "message": "We should have done this a loooong time ago. PTAL.",
       "revId": "f235857c818c340a70766c63605c7a4305bca666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b95b8cf_a92ea0bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:30:26Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "f235857c818c340a70766c63605c7a4305bca666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197eecb3_a2c6e594",
+        "filename": "src/wasm/module-instantiate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-25T18:30:26Z",
+      "side": 1,
+      "message": "Please drop this 😊",
+      "range": {
+        "startLine": 41,
+        "startChar": 40,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "f235857c818c340a70766c63605c7a4305bca666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
