@@ -2136,6 +2136,10 @@ constexpr bool BinaryOperationIsBitwiseInt32() {
   V(Modulus, Float64Modulus)             \
   V(Exponentiate, Float64Exponentiate)
 
+#define MAP_BINARY_OPERATION_TO_SMI_NODE(V) \
+  V(BitwiseAnd, SmiBitwiseAnd)              \
+  V(BitwiseOr, SmiBitwiseOr)
+
 template <Operation kOperation>
 static constexpr std::optional<int> Int32Identity() {
   switch (kOperation) {
@@ -2163,6 +2167,19 @@ MAP_BINARY_OPERATION_TO_INT32_NODE(SPECIALIZATION)
 
 template <Operation kOperation>
 using Int32NodeFor = typename Int32NodeForHelper<kOperation>::type;
+
+template <Operation kOperation>
+struct SmiNodeForHelper;
+#define SPECIALIZATION(op, OpNode, ...)       \
+  template <>                                 \
+  struct SmiNodeForHelper<Operation::k##op> { \
+    using type = OpNode;                      \
+  };
+MAP_BINARY_OPERATION_TO_SMI_NODE(SPECIALIZATION)
+#undef SPECIALIZATION
+
+template <Operation kOperation>
+using SmiNodeFor = typename SmiNodeForHelper<kOperation>::type;
 
 template <Operation kOperation>
 struct Float64NodeForHelper;
@@ -2411,6 +2428,49 @@ MaglevGraphBuilder::BuildTruncatingInt32BinarySmiOperationNodeForToNumber(
       TryFoldInt32BinaryOperation<kOperation>(left, constant), SetAccumulator);
   ValueNode* right = GetInt32Constant(constant);
   SetAccumulator(AddNewNode<Int32NodeFor<kOperation>>({left, right}));
+  return ReduceResult::Done();
+}
+
+template <Operation kOperation>
+ReduceResult MaglevGraphBuilder::BuildSmiBitwiseOperationNode() {
+  static_assert(kOperation == Operation::kBitwiseAnd ||
+                kOperation == Operation::kBitwiseOr);
+  ValueNode* left = LoadRegister(0);
+  ValueNode* right = GetAccumulator();
+  RETURN_IF_ABORT(BuildCheckSmi(left));
+  RETURN_IF_ABORT(BuildCheckSmi(right));
+  // FIXME: folding
+  // PROCESS_AND_RETURN_IF_DONE(
+  //    TryFoldInt32BinaryOperation<kOperation>(left, right), SetAccumulator);
+  // We can just do the operation as Int32 and the result will be a correctly
+  // tagged Smi.
+  using OpNodeT = SmiNodeFor<kOperation>;
+  SetAccumulator(AddNewNode<OpNodeT>({left, right}));
+  return ReduceResult::Done();
+}
+
+template <Operation kOperation>
+ReduceResult MaglevGraphBuilder::BuildSmiBitwiseSmiOperationNode() {
+  static_assert(kOperation == Operation::kBitwiseAnd ||
+                kOperation == Operation::kBitwiseOr);
+  ValueNode* left = GetAccumulator();
+  RETURN_IF_ABORT(BuildCheckSmi(left));
+  // FIXME: remember turbolev tests
+  int32_t constant = iterator_.GetImmediateOperand(0);
+  if (std::optional<int>(constant) == Int32Identity<kOperation>()) {
+    // If the constant is the unit of the operation, it already has the right
+    // value, so use the truncated value (if not just a conversion) and return.
+    if (!left->properties().is_conversion()) {
+      current_interpreter_frame_.set_accumulator(left);
+    }
+    return ReduceResult::Done();
+  }
+  // FIXME: folding
+  // PROCESS_AND_RETURN_IF_DONE(
+  //    TryFoldInt32BinaryOperation<kOperation>(left, constant),
+  //    SetAccumulator);
+  ValueNode* right = GetSmiConstant(constant);
+  SetAccumulator(AddNewNode<SmiNodeFor<kOperation>>({left, right}));
   return ReduceResult::Done();
 }
 
@@ -2866,6 +2926,11 @@ ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
       return EmitUnconditionalDeopt(
           DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation);
     case BinaryOperationHint::kSignedSmall:
+      if constexpr (kOperation == Operation::kBitwiseAnd ||
+                    kOperation == Operation::kBitwiseOr) {
+        return BuildSmiBitwiseOperationNode<kOperation>();
+      }
+      [[fallthrough]];
     case BinaryOperationHint::kSignedSmallInputs:
     case BinaryOperationHint::kAdditiveSafeInteger:
     case BinaryOperationHint::kNumber:
@@ -2929,6 +2994,11 @@ ReduceResult MaglevGraphBuilder::VisitBinarySmiOperation() {
       return EmitUnconditionalDeopt(
           DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation);
     case BinaryOperationHint::kSignedSmall:
+      if constexpr (kOperation == Operation::kBitwiseAnd ||
+                    kOperation == Operation::kBitwiseOr) {
+        return BuildSmiBitwiseSmiOperationNode<kOperation>();
+      }
+      [[fallthrough]];
     case BinaryOperationHint::kSignedSmallInputs:
     case BinaryOperationHint::kAdditiveSafeInteger:
     case BinaryOperationHint::kNumber:
@@ -4418,6 +4488,8 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kUnsafeSmiTagUint32:
     case Opcode::kUnsafeSmiTagIntPtr:
     case Opcode::kSmiConstant:
+    case Opcode::kSmiBitwiseAnd:
+    case Opcode::kSmiBitwiseOr:
       return NodeType::kSmi;
     case Opcode::kInt32ToNumber:
     case Opcode::kUint32ToNumber:
