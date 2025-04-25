@@ -2302,8 +2302,7 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
       }
 
       case LookupIterator::WASM_OBJECT:
-        RETURN_FAILURE(it->isolate(), kThrowOnError,
-                       NewTypeError(MessageTemplate::kWasmObjectsAreOpaque));
+        continue;  // Continue to the prototype, if present.
 
       case LookupIterator::INTERCEPTOR: {
         if (it->HolderIsReceiverOrHiddenPrototype()) {
@@ -2420,6 +2419,11 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
         }
         [[fallthrough]];
       case LookupIterator::NOT_FOUND:
+        if (IsWasmObject(*it->GetReceiver())) {
+          RETURN_FAILURE(it->isolate(), kThrowOnError,
+                         NewTypeError(MessageTemplate::kWasmObjectsAreOpaque));
+        }
+        [[fallthrough]];
       case LookupIterator::TRANSITION:
         *found = false;
         return Nothing<bool>();
@@ -2693,6 +2697,11 @@ Maybe<bool> Object::AddDataProperty(LookupIterator* it,
       !it->GetName()->IsPrivateName()) {
     RETURN_FAILURE(it->isolate(), GetShouldThrow(it->isolate(), should_throw),
                    NewTypeError(MessageTemplate::kProxyPrivate));
+  }
+
+  if (IsWasmObject(*it->GetReceiver())) {
+    RETURN_FAILURE(it->isolate(), kThrowOnError,
+                   NewTypeError(MessageTemplate::kWasmObjectsAreOpaque));
   }
 
   DCHECK_NE(LookupIterator::TYPED_ARRAY_INDEX_NOT_FOUND, it->state());
