@@ -309,17 +309,23 @@ bool RootToBoolean(RootIndex index) {
 // BooleanValue on that root.
 bool CheckToBooleanOnAllRoots(LocalIsolate* local_isolate) {
   ReadOnlyRoots roots(local_isolate);
-  // Use the READ_ONLY_ROOT_LIST macro list rather than a for loop to get nicer
-  // error messages if there is a failure.
-#define DO_CHECK(type, name, CamelName)                                   \
-  /* Ignore 'undefined' roots that are not the undefined value itself. */ \
-  if (roots.name() != roots.undefined_value() ||                          \
-      RootIndex::k##CamelName == RootIndex::kUndefinedValue) {            \
-    DCHECK_EQ(Object::BooleanValue(roots.name(), local_isolate),          \
-              RootToBoolean(RootIndex::k##CamelName));                    \
+
+  // Don't use the READ_ONLY_ROOT_LIST macro because it makes compilation
+  // time unacceptable.
+  for (RootIndex root_index = RootIndex::kFirstReadOnlyRoot;
+       root_index <= RootIndex::kLastReadOnlyRoot; ++root_index) {
+    // Ignore 'undefined' roots that are not the undefined value itself.
+    Tagged<Object> root_value = roots.object_at(root_index);
+    if (root_value != roots.undefined_value() ||
+        root_index == RootIndex::kUndefinedValue) {
+      if (Object::BooleanValue(root_value, local_isolate) !=
+          RootToBoolean(root_index)) {
+        FATAL("CheckToBooleanOnAllRoots failed for ReadOnlyRoots::%s",
+              RootsTable::name(root_index));
+      }
+    }
   }
-  READ_ONLY_ROOT_LIST(DO_CHECK)
-#undef DO_CHECK
+
   return true;
 }
 #endif

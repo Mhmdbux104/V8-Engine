@@ -46,26 +46,30 @@ class MockArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
 
 static void DumpKnownMap(FILE* out, i::Heap* heap, const char* space_name,
                          i::Tagged<i::HeapObject> object) {
-#define RO_ROOT_LIST_CASE(type, name, CamelName) \
-  if (root_name == nullptr && object == roots.name()) root_name = #CamelName;
-#define MUTABLE_ROOT_LIST_CASE(type, name, CamelName) \
-  if (root_name == nullptr && object == heap->name()) root_name = #CamelName;
-
   i::ReadOnlyRoots roots(heap);
   const char* root_name = nullptr;
   i::Tagged<i::Map> map = i::Cast<i::Map>(object);
   intptr_t root_ptr =
       static_cast<intptr_t>(map.ptr()) & (i::PageMetadata::kPageSize - 1);
 
+#if 0
   READ_ONLY_ROOT_LIST(RO_ROOT_LIST_CASE)
   MUTABLE_ROOT_LIST(MUTABLE_ROOT_LIST_CASE)
+#endif
+
+  // Don't use the READ_ONLY_ROOT_LIST/MUTABLE_ROOT_LIST macros because they
+  // make compilation time unacceptable.
+  for (i::RootIndex root_index = i::RootIndex::kFirstRoot;
+       root_index <= i::RootIndex::kLastRoot; ++root_index) {
+    if (object == roots.object_at(root_index)) {
+      root_name = i::RootsTable::name(root_index);
+      break;
+    }
+  }
 
   if (root_name == nullptr) return;
   i::PrintF(out, "    (\"%s\", 0x%05" V8PRIxPTR "): (%d, \"%s\"),\n",
             space_name, root_ptr, map->instance_type(), root_name);
-
-#undef MUTABLE_ROOT_LIST_CASE
-#undef RO_ROOT_LIST_CASE
 }
 
 static void DumpKnownObject(FILE* out, i::Heap* heap, const char* space_name,
