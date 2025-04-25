@@ -43,19 +43,17 @@ struct WasmModule;
 // TODO(jkummerow): Merge kJSFunctionArity{Match,Mismatch}, we don't really
 // need the distinction any more.
 enum class ImportCallKind : uint8_t {
-  kLinkError,                // static Wasm->Wasm type error
-  kRuntimeTypeError,         // runtime Wasm->JS type error
-  kWasmToCapi,               // fast Wasm->C-API call
-  kWasmToJSFastApi,          // fast Wasm->JS Fast API C call
-  kWasmToWasm,               // fast Wasm->Wasm call
-  kJSFunctionArityMatch,     // fast Wasm->JS call
-  kJSFunctionArityMismatch,  // Wasm->JS, needs adapter frame
+  kLinkError,         // static Wasm->Wasm type error
+  kRuntimeTypeError,  // runtime Wasm->JS type error
+  kWasmToCapi,        // fast Wasm->C-API call
+  kWasmToJSFastApi,   // fast Wasm->JS Fast API C call
+  kWasmToWasm,        // fast Wasm->Wasm call
+  kJSFunction,        // fast Wasm->JS call
   // For everything else, there's the call builtin.
   kUseCallBuiltin
 };
 
-constexpr ImportCallKind kDefaultImportCallKind =
-    ImportCallKind::kJSFunctionArityMatch;
+constexpr ImportCallKind kDefaultImportCallKind = ImportCallKind::kJSFunction;
 
 // Resolves which import call wrapper is required for the given JS callable.
 // Provides the kind of wrapper needed, the ultimate target callable, and the
