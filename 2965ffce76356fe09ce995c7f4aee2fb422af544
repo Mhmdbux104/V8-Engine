@@ -20,6 +20,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cb942f96_8e9479d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "Thanks for splitting, this was already quite a bit to review. I left a number of comments, but the design generally looks good.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1cd5510_9932f3eb",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "Unrelated to this CL, but I wonder why this is not above all the includes. This would reduce compile time in case heap verification is off.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "64ce4e2b_a00e4989",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 1
@@ -37,6 +71,193 @@
         "endLine": 567,
         "endChar": 38
       },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ecc76e3_508049ff",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "This method is not handling wrappers any more now.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0a186a_a86098dd",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "`Length is sufficient`.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54986b1_77595dd1",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "Again: only RTTs now.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52fab0e8_ddeabd8d",
+        "filename": "src/wasm/wasm-export-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "All these methods are missing `// static` annotations.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0fa828_4d1bc3a9",
+        "filename": "src/wasm/wasm-export-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be part of `New`?",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "829b76c4_f9ebb349",
+        "filename": "src/wasm/wasm-export-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "Why do we pass both?",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e32bd22_262d823f",
+        "filename": "src/wasm/wasm-export-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "I think the code get a bit simpler if you just invert this condition. I unused: set key, update length. Else check for collision etc. Finally potentially set the value.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c6c4c0_55c9d783",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "As an alternative to this all-static class, you could inherit from `WeakFixedArray` (like the existing `NormalizedMapCache` and `TransitionArray`) and directly type the heap field as `WasmExportWrapperCache` instead of `WeakFixedArray`. Wouldn\u0027t that be nicer?",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94dc39d6_d901d9d4",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "Please add a little comment about the use and capabilities of this class.\nAlso, we should maybe add a little comment about this cache living on the JS heap, hence being completely untrusted. It should be clear from the interface, but doesn\u0027t hurt to start being a bit more explicit about this.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf2c3262_3ac7afd8",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "What does this do if en entry already exists? (Add this as a comment.)",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b49bfb_5190ce8d",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "Hm, this is a bit uncommon, no? We don\u0027t have a `MaybeTagged` unfortunately, and `std::optional\u003cTagged\u003cCodeWrapper\u003e\u003e` is also not super nice to work with. So in the absence of any more elegant solution I guess it\u0027s fine for now...",
       "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +308,64 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73e3f24_32bab769",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "I wonder if the use of `InternalIndex` is actually helpful here. I have not seen it before, so for me it\u0027s another little wrapper I have to understand first. Can\u0027t we just use plain integers instead?",
+      "parentUuid": "30f2c53f_132d449f",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5352199e_e3078961",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "`DCHECK(base::bits::IsPowerOfTwo(capacity));`?",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f8ec4a_5cb83f13",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "01193de1_490b6dbc",
@@ -110,6 +389,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "618c99d2_4fad158b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2145,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "Does this really belong inside the `WasmExportedFunction`? Or should it be a free-floating function somewhere in `wasm-compiler.{h,cc}`?\nI am not really sure about this, but worth thinking about it for a few seconds. Maybe there\u0027s an even better place I can\u0027t think of right now.",
+      "parentUuid": "01193de1_490b6dbc",
+      "range": {
+        "startLine": 2145,
+        "startChar": 41,
+        "endLine": 2145,
+        "endChar": 51
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4abdf7c5_0ebb47b3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2151,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "Does drumbrake ever compile wrappers? In the old code we first checked the cache and used a compiled wrapper if we found one. In the new code we always return the generic drumbrake wrapper.\nIn any case, it seems like the drumbrake code should either move up or down a few lines.",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "51fbfc30_e2105819",
@@ -123,6 +443,30 @@
       "writtenOn": "2025-04-25T12:10:07Z",
       "side": 1,
       "message": "Do you have a better idea? It didn\u0027t feel right to make these constants public just for the benefit of a test. And this lambda can\u0027t easily be made a friend either...",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 25
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7f8b09_c110d32d",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-25T14:19:35Z",
+      "side": 1,
+      "message": "We could make the lambda a method on the cache instead. `NumCompiledWrappersForTesting` or so.",
+      "parentUuid": "51fbfc30_e2105819",
       "range": {
         "startLine": 382,
         "startChar": 4,
