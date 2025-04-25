@@ -376,6 +376,8 @@ class RootVisitor;
   BUILTINS_WITH_SFI_ROOTS_LIST(V)                                              \
   TRUSTED_ROOT_LIST(V)
 
+//  TWO_DIGIT_NUMBER_STRING_LIST(V)
+
 // These root references can be updated by the mutator.
 #define STRONG_MUTABLE_MOVABLE_ROOT_LIST(V)                                 \
   /* Caches */                                                              \
@@ -516,8 +518,17 @@ enum class RootIndex : uint16_t {
   // Heap::CreateLateReadOnlyJSReceiverMaps.
   kFirstJSReceiverMapRoot = kJSSharedArrayMap,
 
+  kSingleCharacterStringRootsCount =
+      SINGLE_CHARACTER_INTERNALIZED_STRING_LIST_GENERATOR(COUNT_ROOT, n/a),
   kFirstSingleCharacterString = kascii_nul_string,
-  kLastSingleCharacterString = kFirstSingleCharacterString + 0xff,
+  kLastSingleCharacterString =
+      kFirstSingleCharacterString + kSingleCharacterStringRootsCount - 1,
+
+  kKnownNumberStringRootsCount =
+      KNOWN_NUMBER_INTERNALIZED_STRING_LIST_GENERATOR(COUNT_ROOT, n/a),
+  kFirstKnownNumberString = knumber_0_string,
+  kLastKnownNumberString =
+      kFirstKnownNumberString + kKnownNumberStringRootsCount - 1,
 
   // Use for fast protector update checks
   kFirstNameForProtector = kconstructor_string,
@@ -554,6 +565,11 @@ static_assert(RootIndex::kFirstSingleCharacterString ==
               RootIndex::kascii_nul_string);
 static_assert(RootIndex::kLastSingleCharacterString ==
               RootIndex::klatin1_ff_string);
+
+static_assert(RootIndex::kFirstKnownNumberString ==
+              RootIndex::knumber_0_string);
+// static_assert(RootIndex::kLastKnownNumberString ==
+//               RootIndex::knumber_2499_string);
 
 static_assert(RootIndex::kFirstNameForProtector <=
               RootIndex::kLastNameForProtector);
@@ -635,9 +651,8 @@ class RootsTable {
 
   static constexpr RootIndex SingleCharacterStringIndex(int c) {
     DCHECK_GE(c, 0);
-    DCHECK_LE(
-        c, static_cast<unsigned>(RootIndex::kLastSingleCharacterString) -
-               static_cast<unsigned>(RootIndex::kFirstSingleCharacterString));
+    DCHECK_LT(
+        c, static_cast<unsigned>(RootIndex::kSingleCharacterStringRootsCount));
     static_assert(static_cast<int>(RootIndex::kFirstReadOnlyRoot) == 0);
     return static_cast<RootIndex>(
         static_cast<unsigned>(RootIndex::kFirstSingleCharacterString) + c);
