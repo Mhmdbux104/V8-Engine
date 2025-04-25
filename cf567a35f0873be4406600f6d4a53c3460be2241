@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57dfaa38_0e0d3447",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-04-25T09:24:33Z",
+      "side": 1,
+      "message": "Ah oops yes, I misread.",
+      "parentUuid": "bb8d49cc_1c47a924",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ae259a6_8d04da13",
@@ -123,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d799541c_57343c51",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-04-25T09:24:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4f5ce124_1ca72a76",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24df0e86_6fd04e01",
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "Right, we need to scan all keys before we can make that decision.\nWe could iterate all the remaining keys when all keys iterated so far would make the descriptor fast iterable. I will try and deal with that in a follow-up, as I will also have to change the stringifier.",
       "parentUuid": "24df0e86_6fd04e01",
+      "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1bd168_69f5bc0c",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-04-25T09:24:33Z",
+      "side": 1,
+      "message": "Looking at it a bit more I think you should split raw_gc_state into 2 uint16 values and use one half to encode 15 bits (enough for max descriptor array length and more) to encode how many properties are known to be fast already, and 1 bit to encode whether the remaining properties are unknown or known to be slow.\n\nFine to do that in a followup.",
+      "parentUuid": "ed14eab7_4985f02e",
       "revId": "cf567a35f0873be4406600f6d4a53c3460be2241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
