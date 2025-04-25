@@ -22,6 +22,30 @@
       },
       "revId": "3ff90847332058712f9de88ac2b24f4d20f74cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5defce8c_41f43cda",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2025-04-25T09:14:07Z",
+      "side": 1,
+      "message": "I assume making `buildId()` non-const isn\u0027t an option?",
+      "parentUuid": "7871510d_524c25c1",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 9
+      },
+      "revId": "3ff90847332058712f9de88ac2b24f4d20f74cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
