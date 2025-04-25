@@ -16,6 +16,74 @@
       "message": "PTAL.",
       "revId": "a98c79f21b1206591c63ee774ddcac43d2f75e40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6e0cb9_df5e1454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-25T12:00:40Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "a98c79f21b1206591c63ee774ddcac43d2f75e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c39c6dc_781d7d5c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-25T12:00:40Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this already be handled by `ExtendingNonExtensible` check above?",
+      "revId": "a98c79f21b1206591c63ee774ddcac43d2f75e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13bd6189_191fd465",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2425,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-25T12:00:40Z",
+      "side": 1,
+      "message": "AFAICT, this is already handled by following call to AddDataProperty or OWN lookup logic in SetSuperProperty. We might want to avoid this type-check overhead.",
+      "revId": "a98c79f21b1206591c63ee774ddcac43d2f75e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb62ed1_6fbbbe68",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-25T12:00:40Z",
+      "side": 1,
+      "message": "How about moving this inside `if (it-\u003eExtendingNonExtensible(receiver))` below?",
+      "revId": "a98c79f21b1206591c63ee774ddcac43d2f75e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
