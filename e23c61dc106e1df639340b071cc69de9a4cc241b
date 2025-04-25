@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5b2bc9_affabf6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-04-25T10:35:00Z",
+      "side": 1,
+      "message": "I ran some benchmarks and it looks like this doesn\u0027t really have performance impact, but let me know if you have concerns",
+      "revId": "e23c61dc106e1df639340b071cc69de9a4cc241b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
