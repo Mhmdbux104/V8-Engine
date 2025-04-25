@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df598932_8dac007e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-25T14:13:37Z",
+      "side": 1,
+      "message": "PTAL! Maglev version of the compare with oddballs CL.",
+      "revId": "d2c0fd932d380aec82fc53c8d0f7afc07ae6690f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
