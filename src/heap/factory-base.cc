@@ -1058,9 +1058,39 @@ Handle<String> FactoryBase<Impl>::HeapNumberToString(
   return result;
 }
 
+namespace {
+V8_INLINE RootIndex Add(RootIndex root_index, unsigned value) {
+  return static_cast<RootIndex>(static_cast<unsigned>(root_index) + value);
+}
+
+// LINT.IfChange(CheckWellKnownNumberStrings)
+V8_INLINE bool TryMatchKnownNumberString(RootsTable& roots_table, int value,
+                                         Handle<String>* out_result) {
+  // Ensure known number strings start with number 0.
+  static_assert(RootIndex::kFirstKnownNumberString ==
+                RootIndex::knumber_0_string);
+  constexpr int known_number_strings_count =
+      static_cast<int>(RootIndex::kKnownNumberStringRootsCount);
+
+  if (static_cast<unsigned>(value) < known_number_strings_count) {
+    RootIndex index = Add(RootIndex::kFirstKnownNumberString, value);
+    *out_result = Cast<String>(roots_table.handle_at(index));
+    return true;
+  }
+  return false;
+}
+// LINT.ThenChange(/src/codegen/code-stub-assembler.cc:CheckWellKnownNumberStrings)
+
+}  // namespace
+
 template <typename Impl>
 inline Handle<String> FactoryBase<Impl>::SmiToString(Tagged<Smi> number,
                                                      NumberCacheMode mode) {
+  Handle<String> result;
+  if (TryMatchKnownNumberString(isolate()->roots_table(), number.value(),
+                                &result)) {
+    return result;
+  }
   int hash = mode == NumberCacheMode::kIgnore
                  ? 0
                  : impl()->NumberToStringCacheHash(number);
@@ -1070,10 +1100,17 @@ inline Handle<String> FactoryBase<Impl>::SmiToString(Tagged<Smi> number,
     if (!IsUndefined(*cached, isolate())) return Cast<String>(cached);
   }
 
-  Handle<String> result;
-  if (number == Smi::zero()) {
-    result = zero_string();
-  } else {
+  // Handle<String> result;
+  // if (TryMatchKnownNumberString(isolate()->roots_table(), number.value(),
+  //                               &result)) {
+  //   if (mode != NumberCacheMode::kIgnore) {
+  //     impl()->NumberToStringCacheSet(direct_handle(number, isolate()), hash,
+  //                                    result);
+  //   }
+  //   return result;
+  // }
+
+  {
     char arr[kNumberToStringBufferSize];
     base::Vector<char> buffer(arr, arraysize(arr));
     std::string_view string = IntToStringView(number.value(), buffer);

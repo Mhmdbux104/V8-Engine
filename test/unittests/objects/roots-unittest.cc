@@ -26,19 +26,23 @@ AllocationSpace GetSpaceFromObject(Tagged<Object> object) {
 }
 }  // namespace
 
-#define CHECK_IN_RO_SPACE(type, name, CamelName) \
-  Tagged<HeapObject> name = roots.name();        \
-  CHECK_EQ(RO_SPACE, GetSpaceFromObject(name));
-
 // The following tests check that all the roots accessible via ReadOnlyRoots are
 // in RO_SPACE.
 TEST_F(RootsTest, TestReadOnlyRoots) {
   ReadOnlyRoots roots(i_isolate());
 
-  READ_ONLY_ROOT_LIST(CHECK_IN_RO_SPACE)
+  // Don't use the READ_ONLY_ROOT_LIST macro because it makes compilation
+  // time unacceptable.
+  for (i::RootIndex root_index = i::RootIndex::kFirstReadOnlyRoot;
+       root_index <= i::RootIndex::kLastReadOnlyRoot; ++root_index) {
+    Tagged<HeapObject> root_value =
+        Cast<HeapObject>(roots.object_at(root_index));
+    if (RO_SPACE != GetSpaceFromObject(root_value)) {
+      FATAL("ReadOnlyRoots::%s was found in non-read-only space",
+            RootsTable::name(root_index));
+    }
+  }
 }
-
-#undef CHECK_IN_RO_SPACE
 
 namespace {
 // Applies to objects in mutable root slots; specific slots may point into RO
