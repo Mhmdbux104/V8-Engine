@@ -57,6 +57,30 @@
       },
       "revId": "71ca28e5deb2dffff11d9551b8ba81a6c6cf95db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c209ef_54ab9daa",
+        "filename": "test/mjsunit/maglev/prop-expr-getsuperbase-before-topropertykey-getvalue.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-27T07:30:16Z",
+      "side": 1,
+      "message": "Yeah, this change does not optimize the function becuase it does not collect the feedback that like you said. And I guess current change that I made also seems wrong due to because blocks update ICs if this would support ICs. However,\n\nContinue to other comment...",
+      "parentUuid": "f4c99765_64b97176",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "71ca28e5deb2dffff11d9551b8ba81a6c6cf95db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

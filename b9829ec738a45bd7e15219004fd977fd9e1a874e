@@ -69,6 +69,24 @@
       "parentUuid": "bff0403b_8ac5cd7b",
       "revId": "b9829ec738a45bd7e15219004fd977fd9e1a874e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "228014b8_7151cc92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-27T07:30:16Z",
+      "side": 1,
+      "message": "IIUC, this change only affects Load/StoreKeyedFromSuper which is \"super[key]\".\n\nAs long as bytecode geneator for set [1] and load [2], the keyed super only seems  to call runtime. So probably this change is may not need to write test for IC case. (And this does not this seem to affect Maglev \u0026 Turbofan?)\n\nThis change fixes  the corner case for mutating prototype while key resolving. I think this is only possible with KeyedSuper. So guess we can skip the include test cases that I added (The changes are already tested on test262).\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/bytecode-generator.cc;l\u003d5582;drc\u003dcd4911e5a4064495524adbe33dc51f690e68f24c\n\n[2]  https://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/bytecode-generator.cc;l\u003d6453;drc\u003dcd4911e5a4064495524adbe33dc51f690e68f24c",
+      "parentUuid": "1e66541e_c9367ab6",
+      "revId": "b9829ec738a45bd7e15219004fd977fd9e1a874e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
