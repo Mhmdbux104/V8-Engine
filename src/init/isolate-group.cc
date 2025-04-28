@@ -306,6 +306,8 @@ void IsolateGroup::RemoveIsolate(Isolate* isolate) {
   if (--isolate_count_ == 0) {
     read_only_artifacts_.reset();
 
+    optimizing_compile_task_executor_->DisposeJob();
+
     // We are removing the last isolate from the group. If this group has a
     // shared heap, the last isolate has to be the shared space isolate.
     DCHECK_EQ(has_shared_space_isolate(), isolate->is_shared_space_isolate());
