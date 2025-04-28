@@ -94,6 +94,7 @@ class ArrayType;
 class StructType;
 class ContType;
 struct WasmElemSegment;
+class WasmWrapperCodePointer;
 class WasmValue;
 enum class OnResume : int;
 enum Suspend : int;
@@ -745,7 +746,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       wasm::CanonicalValueType type, wasm::CanonicalValueType element_type,
       DirectHandle<Map> opt_parent, bool shared);
   DirectHandle<WasmInternalFunction> NewWasmInternalFunction(
-      DirectHandle<TrustedObject> ref, int function_index, bool shared);
+      DirectHandle<TrustedObject> ref, int function_index, bool shared,
+      WasmCodePointer call_target);
   DirectHandle<WasmFuncRef> NewWasmFuncRef(
       DirectHandle<WasmInternalFunction> internal_function,
       DirectHandle<Map> rtt, bool shared);
@@ -775,7 +777,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   DirectHandle<WasmJSFunctionData> NewWasmJSFunctionData(
       wasm::CanonicalTypeIndex sig_index, DirectHandle<JSReceiver> callable,
       DirectHandle<Code> wrapper_code, DirectHandle<Map> rtt,
-      wasm::Suspend suspend, wasm::Promise promise);
+      wasm::Suspend suspend, wasm::Promise promise,
+      std::shared_ptr<wasm::WasmWrapperCodePointer> code_pointer);
   DirectHandle<WasmResumeData> NewWasmResumeData(
       DirectHandle<WasmSuspenderObject> suspender, wasm::OnResume on_resume);
   DirectHandle<WasmSuspenderObject> NewWasmSuspenderObject();
