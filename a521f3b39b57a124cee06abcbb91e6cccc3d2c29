@@ -39,6 +39,30 @@
       },
       "revId": "a521f3b39b57a124cee06abcbb91e6cccc3d2c29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dbc871f_9f690001",
+        "filename": "test/mjsunit/turboshaft/prop-expr-getsuperbase-before-topropertykey-getvalue.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-04-28T12:20:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e669c92_faf83b5d",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "a521f3b39b57a124cee06abcbb91e6cccc3d2c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
