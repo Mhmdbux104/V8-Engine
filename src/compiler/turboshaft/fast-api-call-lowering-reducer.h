@@ -203,6 +203,11 @@ class FastApiCallLoweringReducer : public Next {
                   __ TaggedEqual(__ LoadMapField(argument),
                                  __ HeapConstant(factory_->external_map())),
                   handle_error);
+              GOTO_IF_NOT(
+                  __ TaggedEqual(
+                      __ LoadMapField(argument),
+                      __ HeapConstant(factory_->external_read_only_map())),
+                  handle_error);
 
               GOTO(done, __ template LoadField<WordPtr>(
                              V<HeapObject>::Cast(argument),

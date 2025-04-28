@@ -3614,7 +3614,7 @@ UNINITIALIZED_TEST(SnapshotCreatorExternalReferences) {
       v8::Local<v8::Context> context = v8::Context::New(isolate);
       v8::Context::Scope context_scope(context);
       v8::Local<v8::External> external =
-          v8::External::New(isolate, &serialized_static_field);
+          v8::External::New(isolate, &serialized_static_field, true);
       v8::Local<v8::FunctionTemplate> callback =
           v8::FunctionTemplate::New(isolate, SerializedCallback, external);
       callback->SealAndPrepareForPromotionToReadOnly();
@@ -3720,7 +3720,7 @@ UNINITIALIZED_TEST(SnapshotCreatorShortExternalReferences) {
       v8::Local<v8::Context> context = v8::Context::New(isolate);
       v8::Context::Scope context_scope(context);
       v8::Local<v8::External> external =
-          v8::External::New(isolate, &serialized_static_field);
+          v8::External::New(isolate, &serialized_static_field, true);
       v8::Local<v8::FunctionTemplate> callback =
           v8::FunctionTemplate::New(isolate, SerializedCallback, external);
       callback->SealAndPrepareForPromotionToReadOnly();
@@ -6706,6 +6706,98 @@ UNINITIALIZED_TEST(StaticRootsPredictableSnapshot) {
 }
 #endif  // defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE) &&
         // defined(V8_SHARED_RO_HEAP)
+
+void CallbackWithExternal(const v8::FunctionCallbackInfo<Value>& info) {
+  void* data = info.Data().As<v8::External>()->Value();
+  v8::Local<v8::BigInt> value =
+      v8::BigInt::New(info.GetIsolate(), reinterpret_cast<int64_t>(data));
+  info.GetReturnValue().Set(value);
+}
+UNINITIALIZED_TEST(SnapshotDeserializeWithExternals) {
+  v8::StartupData startup_data;
+
+  {
+    static intptr_t external_references[] = {
+        reinterpret_cast<intptr_t>(CallbackWithExternal),
+        1,
+        NULL,
+    };
+
+    v8::Isolate::CreateParams create_params;
+    create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+    create_params.external_references = external_references;
+    v8::SnapshotCreator creator(create_params);
+    v8::Isolate* isolate = creator.GetIsolate();
+
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::Context> context = v8::Context::New(isolate);
+    creator.SetDefaultContext(context);
+    v8::Context::Scope context_scope(context);
+
+    v8::Local<v8::External> data =
+        v8::External::New(isolate, reinterpret_cast<void*>(1));
+    v8::Local<v8::FunctionTemplate> ft =
+        v8::FunctionTemplate::New(isolate, CallbackWithExternal, data);
+    v8::Local<v8::Function> f = ft->GetFunction(context).ToLocalChecked();
+
+    v8::Local<v8::String> key = v8::String::NewFromUtf8Literal(isolate, "f");
+    context->Global()->Set(context, key, f).ToChecked();
+
+    startup_data =
+        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kKeep);
+  }
+
+  {
+    static intptr_t external_references_a[] = {
+        reinterpret_cast<intptr_t>(CallbackWithExternal),
+        2,
+        NULL,
+    };
+
+    v8::Isolate::CreateParams create_params_a;
+    create_params_a.array_buffer_allocator = CcTest::array_buffer_allocator();
+    create_params_a.external_references = external_references_a;
+    create_params_a.snapshot_blob = &startup_data;
+    v8::Isolate* isolate_a = v8::Isolate::New(create_params_a);
+    {
+      v8::Isolate::Scope isolate_scope(isolate_a);
+    }
+
+    static intptr_t external_references_b[] = {
+        reinterpret_cast<intptr_t>(CallbackWithExternal),
+        3,
+        NULL,
+    };
+
+    v8::Isolate::CreateParams create_params_b;
+    create_params_b.array_buffer_allocator = CcTest::array_buffer_allocator();
+    create_params_b.external_references = external_references_b;
+    create_params_b.snapshot_blob = &startup_data;
+    v8::Isolate* isolate_b = v8::Isolate::New(create_params_b);
+    isolate_b->Enter();
+
+    {
+      v8::HandleScope scope(isolate_b);
+      v8::Local<v8::Context> context = v8::Context::New(isolate_b);
+      v8::Context::Scope context_scope(context);
+
+      v8::Local<v8::String> key =
+          v8::String::NewFromUtf8Literal(isolate_b, "f");
+      v8::Local<v8::Function> f = context->Global()
+                                      ->Get(context, key)
+                                      .ToLocalChecked()
+                                      .As<v8::Function>();
+
+      v8::Local<v8::Value> result =
+          f->Call(context, v8::Null(isolate_b), 0, nullptr).ToLocalChecked();
+      CHECK_EQ(result.As<v8::BigInt>()->Int64Value(), 3);
+    }
+
+    isolate_b->Exit();
+    isolate_b->Dispose();
+    isolate_a->Dispose();
+  }
+}
 
 }  // namespace internal
 }  // namespace v8

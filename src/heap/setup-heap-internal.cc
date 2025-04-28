@@ -839,6 +839,11 @@ bool Heap::CreateLateReadOnlyJSReceiverMaps() {
     roots.external_map()->SetEnumLength(0);
     roots.external_map()->set_is_extensible(false);
 
+    ALLOCATE_MAP(JS_EXTERNAL_READ_ONLY_OBJECT_TYPE,
+                 JSExternalObject::kHeaderSize, external_read_only)
+    roots.external_read_only_map()->SetEnumLength(0);
+    roots.external_read_only_map()->set_is_extensible(false);
+
     ALLOCATE_MAP(CPP_HEAP_EXTERNAL_OBJECT_TYPE,
                  CppHeapExternalObject::kHeaderSize, cpp_heap_external)
   }
