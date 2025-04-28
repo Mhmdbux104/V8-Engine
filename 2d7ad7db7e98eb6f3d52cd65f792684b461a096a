@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "2d7ad7db7e98eb6f3d52cd65f792684b461a096a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eee4cff_4d32e27f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-04-28T08:43:23Z",
+      "side": 1,
+      "message": "How does this change the handling of boolean constants?",
+      "revId": "2d7ad7db7e98eb6f3d52cd65f792684b461a096a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
