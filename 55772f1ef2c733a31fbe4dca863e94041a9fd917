@@ -34,6 +34,24 @@
       "parentUuid": "08f3e18d_b2955951",
       "revId": "55772f1ef2c733a31fbe4dca863e94041a9fd917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b01070c_e811997c",
+        "filename": "test/mjsunit/maglev/math-clz32.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-28T07:36:30Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. To properly test both TF and Maglev (via maglev-stress variant), the recommended solution is to remove the --maglev flag and use %OptimizeFunctionOnNextCall instead. We can confirm the optimization status by using `assertTrue(isOptimized(testf))`.",
+      "parentUuid": "08f3e18d_b2955951",
+      "revId": "55772f1ef2c733a31fbe4dca863e94041a9fd917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
