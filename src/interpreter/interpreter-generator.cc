@@ -594,7 +594,7 @@ IGNITION_HANDLER(StaLookupSlot, InterpreterAssembler) {
   }
 }
 
-// GetNamedProperty <object> <name_index> <slot>
+// GetNamedProperty <object> <name_index> <slot> <hint>
 //
 // Calls the LoadIC at FeedBackVector slot <slot> for <object> and the name at
 // constant pool entry <name_index>.
