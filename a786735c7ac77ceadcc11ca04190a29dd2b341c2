@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f19a415_1b8d1594",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-28T14:25:03Z",
+      "side": 1,
+      "message": "PTAL.\nRelated prior art: crrev.com/c/6239614",
+      "revId": "a786735c7ac77ceadcc11ca04190a29dd2b341c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
