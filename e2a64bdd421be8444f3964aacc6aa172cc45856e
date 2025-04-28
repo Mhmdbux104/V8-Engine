@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7ab322_33782c89",
+        "filename": "src/wasm/wasm-export-wrapper-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-28T11:36:44Z",
+      "side": 1,
+      "message": "Because it \"can\u0027t happen\", so we may as well skip it for most builds. But I can turn it into a regular `DCHECK`.",
+      "parentUuid": "593dba57_95d16521",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "e2a64bdd421be8444f3964aacc6aa172cc45856e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4dd776e_e6ceb196",
@@ -115,6 +139,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf965a8_77d93d6d",
+        "filename": "src/wasm/wasm-export-wrapper-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-28T11:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4dd776e_e6ceb196",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 30
+      },
+      "revId": "e2a64bdd421be8444f3964aacc6aa172cc45856e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48adbe8f_d2c90463",
@@ -128,6 +176,30 @@
       "writtenOn": "2025-04-28T07:01:23Z",
       "side": 1,
       "message": "also here",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 15
+      },
+      "revId": "e2a64bdd421be8444f3964aacc6aa172cc45856e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23f3e6a_3202fcfe",
+        "filename": "src/wasm/wasm-export-wrapper-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-28T11:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48adbe8f_d2c90463",
       "range": {
         "startLine": 113,
         "startChar": 4,
