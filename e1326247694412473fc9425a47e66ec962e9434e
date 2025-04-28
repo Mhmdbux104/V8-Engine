@@ -34,6 +34,24 @@
       "parentUuid": "9409a4f1_e651199e",
       "revId": "e1326247694412473fc9425a47e66ec962e9434e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe44c40_1560d713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-04-28T08:21:40Z",
+      "side": 1,
+      "message": "sorry I missed this message.\nMost likely you mixed up / override accidentally a used register (our hand written asm is a bit annoying that way). My advice is to get a local repro working and use gdb to print the input value of the failing test and backtrack where it might have come from.",
+      "parentUuid": "ddd21a7b_e927c183",
+      "revId": "e1326247694412473fc9425a47e66ec962e9434e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
