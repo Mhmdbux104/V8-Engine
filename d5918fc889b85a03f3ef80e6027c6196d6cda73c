@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de532308_aaf2b59a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982635
+      },
+      "writtenOn": "2025-04-28T17:33:27Z",
+      "side": 1,
+      "message": "Thank you @abdirahim.musse@ibm.com for this work. You helped me also find the illumos/amd64 equivalent of this just by showing me where most of the pain-points were.\n\nSPEAKING of which, how best would it be for me to introduce this (tested in a Node environment):\n\nhttps://github.com/danmcd/node/commit/c298e4dff2590d8285a4847cf5a7fe5e5d599074\n\nas a followup Gerrit CR?",
+      "revId": "d5918fc889b85a03f3ef80e6027c6196d6cda73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
