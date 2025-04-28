@@ -16,6 +16,24 @@
       "message": "Thank you for looking at this issue, but we\u0027d like to take a different approach.\nThis CL should fix the issue, once landed: https://crrev.com/c/6416966.\nThe decision whether to promote v8::External would be based on the \"outer\" template object, which would require an explicit call to SealAndPrepareForPromotionToReadOnly.",
       "revId": "e13b57fd126afb09902919a41951a43897311375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d085c70_59642392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-04-28T10:38:07Z",
+      "side": 1,
+      "message": "Glad to see there\u0027s a solution in the works. Do you know when you will be able to land it? I see that CL hasn\u0027t been updated in a while, and we\u0027re currently blocked on updating V8 due to this.",
+      "parentUuid": "731d1bd9_680c4a60",
+      "revId": "e13b57fd126afb09902919a41951a43897311375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
