@@ -81,6 +81,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "113a4864_a01c554b",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-28T19:57:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b112d2c7_286f0674",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 8
+      },
+      "revId": "0c990711cd10a0721c38eabb0e0684a6f88ee6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da1a386c_6d699fc4",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-28T19:57:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3386db13_9da70df4",
+      "range": {
+        "startLine": 83,
+        "startChar": 27,
+        "endLine": 83,
+        "endChar": 50
+      },
+      "revId": "0c990711cd10a0721c38eabb0e0684a6f88ee6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f2c435e_fd1515ce",
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0551af6_4d1f71b6",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-28T19:57:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4f2c435e_fd1515ce",
+      "revId": "0c990711cd10a0721c38eabb0e0684a6f88ee6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a0964c5_dfa8a6be",
@@ -111,6 +177,24 @@
       "writtenOn": "2025-04-24T13:24:40Z",
       "side": 1,
       "message": "I don\u0027t think this one is needed since the object only contains the external pointer.",
+      "revId": "0c990711cd10a0721c38eabb0e0684a6f88ee6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ca27f3_c4b31f19",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-28T19:57:38Z",
+      "side": 1,
+      "message": "How is GC scanning done for these objects then?",
+      "parentUuid": "9a0964c5_dfa8a6be",
       "revId": "0c990711cd10a0721c38eabb0e0684a6f88ee6b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

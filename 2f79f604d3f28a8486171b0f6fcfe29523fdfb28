@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f00d170_b86cc36e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-28T19:57:38Z",
+      "side": 1,
+      "message": "Added in Thibaud\u0027s fixes.\nOutstanding question in comment.",
+      "revId": "2f79f604d3f28a8486171b0f6fcfe29523fdfb28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
