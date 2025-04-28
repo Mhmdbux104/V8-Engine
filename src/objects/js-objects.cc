@@ -2557,6 +2557,8 @@ int JSObject::GetHeaderSize(InstanceType type,
       return JSMessageObject::kHeaderSize;
     case JS_EXTERNAL_OBJECT_TYPE:
       return JSExternalObject::kHeaderSize;
+    case JS_EXTERNAL_READ_ONLY_OBJECT_TYPE:
+      return JSExternalReadOnlyObject::kHeaderSize;
     case JS_SHADOW_REALM_TYPE:
       return JSShadowRealm::kHeaderSize;
     case JS_STRING_ITERATOR_TYPE:
@@ -2928,6 +2930,9 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
       break;
     case JS_EXTERNAL_OBJECT_TYPE:
       accumulator->Add("<JSExternalObject>");
+      break;
+    case JS_EXTERNAL_READ_ONLY_OBJECT_TYPE:
+      accumulator->Add("<JSExternalReadOnlyObject>");
       break;
     case CPP_HEAP_EXTERNAL_OBJECT_TYPE:
       accumulator->Add("<CppHeapExternalObject>");

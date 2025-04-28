@@ -18,7 +18,9 @@ class Isolate;
  */
 class V8_EXPORT External : public Value {
  public:
-  static Local<External> New(Isolate* isolate, void* value);
+  static Local<External> New(Isolate* isolate, void* value,
+                             bool for_ro_heap = false);
+
   V8_INLINE static External* Cast(Value* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);

@@ -2911,9 +2911,11 @@ DirectHandle<JSObject> Factory::NewFunctionPrototype(
 }
 
 Handle<JSObject> Factory::NewExternal(void* value,
-                                      AllocationType allocation_type) {
-  auto external = Cast<JSExternalObject>(
-      NewJSObjectFromMap(external_map(), allocation_type));
+                                      AllocationType allocation_type,
+                                      bool for_ro_heap) {
+  auto external = Cast<JSExternalObject>(NewJSObjectFromMap(
+      for_ro_heap ? external_read_only_map() : external_map(),
+      allocation_type));
   external->init_value(isolate(), value);
   return external;
 }

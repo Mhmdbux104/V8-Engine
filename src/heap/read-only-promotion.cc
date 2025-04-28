@@ -157,7 +157,7 @@ class Committee final {
   V(AccessorInfo)                    \
   V(Code)                            \
   V(CodeWrapper)                     \
-  V(JSExternalObject)                \
+  V(JSExternalReadOnlyObject)        \
   V(FunctionTemplateInfo)            \
   V(InterceptorInfo)                 \
   V(ScopeInfo)                       \
@@ -192,9 +192,9 @@ class Committee final {
   DEF_PROMO_CANDIDATE(AccessCheckInfo)
   DEF_PROMO_CANDIDATE(AccessorInfo)
 
-  static bool IsPromoCandidateJSExternalObject(Committee* committee,
-                                               Isolate* isolate,
-                                               Tagged<JSExternalObject> o) {
+  static bool IsPromoCandidateJSExternalReadOnlyObject(
+      Committee* committee, Isolate* isolate,
+      Tagged<JSExternalReadOnlyObject> o) {
     // Check if the external pointer value is serializable.
     DCHECK(IsNull(o->map()->map()->native_context_or_null()));
     Address address = reinterpret_cast<Address>(o->value());

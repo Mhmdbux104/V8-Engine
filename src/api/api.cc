@@ -7498,7 +7498,8 @@ void FunctionTemplate::SealAndPrepareForPromotionToReadOnly() {
                                                                 self);
 }
 
-Local<External> v8::External::New(Isolate* v8_isolate, void* value) {
+Local<External> v8::External::New(Isolate* v8_isolate, void* value,
+                                  bool for_ro_heap) {
   static_assert(sizeof(value) == sizeof(i::Address));
   // Nullptr is not allowed here because serialization/deserialization of
   // nullptr external api references is not possible as nullptr is used as an
@@ -7508,8 +7509,8 @@ Local<External> v8::External::New(Isolate* v8_isolate, void* value) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   API_RCS_SCOPE(i_isolate, External, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
-  i::DirectHandle<i::JSObject> external =
-      i_isolate->factory()->NewExternal(value);
+  i::DirectHandle<i::JSObject> external = i_isolate->factory()->NewExternal(
+      value, i::AllocationType::kYoung, for_ro_heap);
   return Utils::ExternalToLocal(external);
 }
 
