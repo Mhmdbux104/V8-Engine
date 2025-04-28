@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c5cc79_ab7dc9bf",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5120,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-28T11:31:20Z",
+      "side": 1,
+      "message": "nit: use `known_info-\u003etype()`, similar to the below `if (!NodeTypeIs(known_info-\u003etype(), merger.node_type()))`.",
+      "range": {
+        "startLine": 5120,
+        "startChar": 54,
+        "endLine": 5120,
+        "endChar": 69
+      },
+      "revId": "051bb4fafb5c46edd6ceaf57dda066e612b27b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
