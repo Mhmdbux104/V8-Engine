@@ -16,6 +16,46 @@
       "message": "Hi Darius and Matthias, PTAL,Thanks!\nUnfortunately this cctest cannot trigger the original DCHECK without the fix due to the wasm simd code is identified in the inline block and will not execute the related DCHECK. The test should cover the issue reported anyway. Not sure if any better way to reproduce the bug.",
       "revId": "bf6cc1c3f0b0e8f967d2c427bb8252db05ef00f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf04491_20437fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-28T08:54:54Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "bf6cc1c3f0b0e8f967d2c427bb8252db05ef00f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba97f26_0e3d55da",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6583,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-28T08:54:54Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n    WriteLittleEndianValue\u003cfloat\u003e(reinterpret_cast\u003cfloat*\u003e(c) + i, 0.1f);\n```",
+      "range": {
+        "startLine": 6583,
+        "startChar": 59,
+        "endLine": 6583,
+        "endChar": 64
+      },
+      "revId": "bf6cc1c3f0b0e8f967d2c427bb8252db05ef00f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
