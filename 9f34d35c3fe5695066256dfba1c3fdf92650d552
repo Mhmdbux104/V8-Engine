@@ -1,0 +1,295 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001f95f0_7c36c758",
+        "filename": "test/mjsunit/maglev/math-clz32.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-28T08:28:55Z",
+      "side": 1,
+      "message": "Not needed!",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "9f34d35c3fe5695066256dfba1c3fdf92650d552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32648ad_e0800f57",
+        "filename": "test/mjsunit/maglev/math-clz32.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-28T08:28:55Z",
+      "side": 1,
+      "message": "Not needed!",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "17895f33_3322f43d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/mjsunit/maglev/math-clz32.js",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/mjsunit/maglev/math-clz32.js",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9f34d35c3fe5695066256dfba1c3fdf92650d552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f2dc37_8ee77d36",
+        "filename": "test/mjsunit/maglev/math-clz32.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-28T08:28:55Z",
+      "side": 1,
+      "message": "`OptimizeFunctionOnNextCall`",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a242eb56_c605ca30",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/mjsunit/maglev/math-clz32.js",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  %OptimizeFunctionOnNextCall(testi);\n"
+            },
+            {
+              "path": "test/mjsunit/maglev/math-clz32.js",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "  %OptimizeFunctionOnNextCall(testh);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f34d35c3fe5695066256dfba1c3fdf92650d552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3afa47d4_3f538f78",
+        "filename": "test/mjsunit/maglev/math-clz32.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-28T08:28:55Z",
+      "side": 1,
+      "message": "`assertTrue(isOptimized(testi));`",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e38a1398_a51be7af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/mjsunit/maglev/math-clz32.js",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  assertTrue(isOptimized(testi));\n"
+            },
+            {
+              "path": "test/mjsunit/maglev/math-clz32.js",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "  assertTrue(isOptimized(testh));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f34d35c3fe5695066256dfba1c3fdf92650d552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015c8111_a6121ce1",
+        "filename": "test/mjsunit/maglev/math-clz32.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-28T08:28:55Z",
+      "side": 1,
+      "message": "Not needed!",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 36
+      },
+      "revId": "9f34d35c3fe5695066256dfba1c3fdf92650d552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e8835b_6ff128f1",
+        "filename": "test/mjsunit/maglev/math-clz32.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-28T08:28:55Z",
+      "side": 1,
+      "message": "`%OptimizeFunctionOnNextCall`",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a410ca90_03f79291",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/mjsunit/maglev/math-clz32.js",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "  %OptimizeFunctionOnNextCall(testh);\n"
+            },
+            {
+              "path": "test/mjsunit/maglev/math-clz32.js",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "  assertTrue(isOptimized(testh));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f34d35c3fe5695066256dfba1c3fdf92650d552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d3c58b_2b722485",
+        "filename": "test/mjsunit/maglev/math-clz32.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-28T08:28:55Z",
+      "side": 1,
+      "message": "`assertTrue(isOptimized(testh));`",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cde96954_59da9aac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/mjsunit/maglev/math-clz32.js",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "  assertTrue(isOptimized(testh));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f34d35c3fe5695066256dfba1c3fdf92650d552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
