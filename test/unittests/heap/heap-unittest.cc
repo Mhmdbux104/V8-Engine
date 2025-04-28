@@ -895,7 +895,7 @@ TEST_F(
   v8_flags.scavenger_promote_quarantined_pages = false;
   ManualGCScope manual_gc_scope(isolate());
 
-  ConservativePinningScope conservative_pinning_scope;
+  ConservativePinningScope conservative_pinning_scope(isolate()->heap());
 
   IndirectHandle<HeapObject> number =
       isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
@@ -922,7 +922,7 @@ TEST_F(HeapTest,
   v8_flags.scavenger_promote_quarantined_pages = true;
   ManualGCScope manual_gc_scope(isolate());
 
-  ConservativePinningScope conservative_pinning_scope;
+  ConservativePinningScope conservative_pinning_scope(isolate()->heap());
 
   IndirectHandle<HeapObject> number =
       isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
@@ -950,7 +950,7 @@ TEST_F(HeapTest,
   v8_flags.compact_with_stack = true;
   ManualGCScope manual_gc_scope(isolate());
 
-  ConservativePinningScope conservative_pinning_scope;
+  ConservativePinningScope conservative_pinning_scope(isolate()->heap());
 
   IndirectHandle<HeapObject> number =
       isolate()->factory()->NewHeapNumber<AllocationType::kOld>(42);
@@ -1002,7 +1002,7 @@ void ConservativePinningScopeScavnegeRetainsObjectReachableFromStack(
   Factory* factory = test->isolate()->factory();
   v8::Isolate* iso = reinterpret_cast<v8::Isolate*>(test->isolate());
 
-  ConservativePinningScope conservative_pinning_scope;
+  ConservativePinningScope conservative_pinning_scope(test->isolate()->heap());
 
   // The conservative stack visitor will find this on the stack, so `object`
   // will not move during GCs with stack.

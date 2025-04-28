@@ -383,7 +383,7 @@ class YoungGenerationConservativeStackVisitor
   YoungGenerationConservativeStackVisitor(Isolate* isolate,
                                           RootVisitor* root_visitor)
       : ConservativeStackVisitorBase(isolate, root_visitor), isolate_(isolate) {
-    DCHECK_NE(Heap::ConservativeStackScanningModeForMinorGC(),
+    DCHECK_NE(isolate->heap()->ConservativeStackScanningModeForMinorGC(),
               Heap::CSSMode::kNone);
     DCHECK(!v8_flags.minor_ms);
     DCHECK(!v8_flags.sticky_mark_bits);
@@ -871,7 +871,7 @@ void ScavengerCollector::CollectGarbage() {
         });
 
     const Heap::CSSMode css_mode =
-        Heap::ConservativeStackScanningModeForMinorGC();
+        heap_->ConservativeStackScanningModeForMinorGC();
     DCHECK_IMPLIES(css_mode == Heap::CSSMode::kSelective,
                    heap_->IsGCWithStack());
     if ((css_mode != Heap::CSSMode::kNone) && heap_->IsGCWithStack()) {
@@ -898,7 +898,7 @@ void ScavengerCollector::CollectGarbage() {
       }
     }
     const bool is_using_precise_pinning =
-        Heap::ShouldUsePrecisePinningForMinorGC();
+        heap_->ShouldUsePrecisePinningForMinorGC();
     if (is_using_precise_pinning) {
       PreciseObjectPinningVisitor precise_pinning_visitor(
           heap_, main_thread_scavenger, pinned_objects);
