@@ -19,10 +19,29 @@
 
 namespace v8::internal::wasm {
 
-WasmCode* WasmImportWrapperCache::ModificationScope::operator[](
-    const CacheKey& key) {
-  return cache_->entry_map_[key];
+WasmWrapperCodePointer::WasmWrapperCodePointer(Address addr,
+                                               uint64_t signature_hash)
+    : code_pointer_(
+          GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
+              addr, signature_hash)) {}
+
+WasmWrapperCodePointer::~WasmWrapperCodePointer() {
+  if (code_) {
+    WasmCode* wasm_code = code_.load();
+    WasmCode::DecrementRefCount({&wasm_code, 1});
+  }
+  GetProcessWideWasmCodePointerTable()->FreeEntry(code_pointer_);
 }
+
+void WasmWrapperCodePointer::set_code(WasmCode* code) {
+  code->DcheckRefCountIsOne();
+  code_.store(code);
+}
+
+// WasmCode* WasmImportWrapperCache::ModificationScope::operator[](
+//     const CacheKey& key) {
+//   return cache_->entry_map_[key];
+// }
 
 // The wrapper cache is shared per-process; but it is initialized on demand, and
 // this action is triggered by some isolate; so we use this isolate for error
@@ -121,69 +140,13 @@ WasmCode* WasmImportWrapperCache::ModificationScope::AddWrapper(
                                 wasm::kNotForDebugging,
                                 signature_hash,
                                 frame_has_feedback_slot};
-  // The refcount of a WasmCode is initialized to 1. For wrappers, we track
-  // all refcounts explicitly, i.e. there will be a call to {IncRef()} that
-  // doesn't distinguish between newly compiled and older cached wrappers.
-  // So at this point, we lower the refcount to zero (reflecting the fact that
-  // there are no references yet), while using a WasmCodeRefScope to make sure
-  // that this doesn't cause the WasmCode to be freed immediately.
-  WasmCodeRefScope::AddRef(code);
-  code->DecRefOnLiveCode();
 
   code->Validate();
-  cache_->entry_map_[key] = code;
   // As an optimization, we assume that wrappers are allocated in increasing
   // memory locations.
   std::map<Address, WasmCode*>& codes = cache_->codes_;
   codes.emplace_hint(codes.end(), code->instruction_start(), code);
   return code;
-}
-
-WasmCode* WasmImportWrapperCache::FindWrapper(WasmCodePointer call_target) {
-  if (call_target == kInvalidWasmCodePointer) return nullptr;
-  base::MutexGuard lock(&mutex_);
-  auto iter = codes_.find(
-      GetProcessWideWasmCodePointerTable()->GetEntrypointWithoutSignatureCheck(
-          call_target));
-  if (iter == codes_.end()) return nullptr;
-  return WasmCodeRefScope::AddRefIfNotDying(iter->second);
-}
-
-WasmCode* WasmImportWrapperCache::CompileWasmImportCallWrapper(
-    Isolate* isolate, ImportCallKind kind, const CanonicalSig* sig,
-    CanonicalTypeIndex sig_index, bool source_positions, int expected_arity,
-    Suspend suspend) {
-  WasmCompilationResult result = compiler::CompileWasmImportCallWrapper(
-      kind, sig, source_positions, expected_arity, suspend);
-  WasmCode* wasm_code;
-  {
-    ModificationScope cache_scope(this);
-    CacheKey key(kind, sig_index, expected_arity, suspend);
-    // Now that we have the lock (in the form of the cache_scope), check
-    // again whether another thread has just created the wrapper.
-    wasm_code = cache_scope[key];
-    if (wasm_code) {
-      wasm_code = WasmCodeRefScope::AddRefIfNotDying(wasm_code);
-      if (wasm_code) return wasm_code;
-    }
-
-    wasm_code = cache_scope.AddWrapper(key, std::move(result),
-                                       WasmCode::Kind::kWasmToJsWrapper,
-                                       sig->signature_hash());
-  }
-
-  // To avoid lock order inversion, code printing must happen after the
-  // end of the {cache_scope}.
-  wasm_code->MaybePrint();
-  isolate->counters()->wasm_generated_code_size()->Increment(
-      wasm_code->instructions().length());
-  isolate->counters()->wasm_reloc_size()->Increment(
-      wasm_code->reloc_info().length());
-  if (GetWasmEngine()->LogWrapperCode(wasm_code)) {
-    // Log the code immediately in the current isolate.
-    GetWasmEngine()->LogOutstandingCodesForIsolate(isolate);
-  }
-  return wasm_code;
 }
 
 void WasmImportWrapperCache::LogForIsolate(Isolate* isolate) {
@@ -204,12 +167,12 @@ void WasmImportWrapperCache::Free(std::vector<WasmCode*>& wrappers) {
   // don't allocate the set, use linear scan instead.
   std::unordered_set<WasmCode*> fastset;
   for (WasmCode* wrapper : wrappers) {
-    fastset.insert(wrapper);
     codes_.erase(wrapper->instruction_start());
   }
-  for (auto it = entry_map_.begin(); it != entry_map_.end();) {
-    if (fastset.contains(it->second)) {
-      it = entry_map_.erase(it);
+  // TODO(sroettger): avoid this loop on every free
+  for (auto it = code_pointer_map_.begin(); it != code_pointer_map_.end();) {
+    if (it->second.expired()) {
+      it = code_pointer_map_.erase(it);
     } else {
       it++;
     }
@@ -225,15 +188,202 @@ void WasmImportWrapperCache::Free(std::vector<WasmCode*>& wrappers) {
   wrappers.clear();
 }
 
-WasmCode* WasmImportWrapperCache::MaybeGet(ImportCallKind kind,
-                                           CanonicalTypeIndex type_index,
-                                           int expected_arity,
-                                           Suspend suspend) const {
-  base::MutexGuard lock(&mutex_);
+// TODO(sroettger): should this always return an optional WasmCode too? And
+// should it get a CodeRefScope as a parameter?
+std::shared_ptr<WasmWrapperCodePointer> WasmImportWrapperCache::Get(
+    Isolate* isolate, ImportCallKind kind, CanonicalTypeIndex type_index,
+    int expected_arity, Suspend suspend, const wasm::CanonicalSig* sig) {
+  CacheKeyWithIsolate cache_key_with_isolate(isolate, kind, type_index,
+                                             expected_arity, suspend);
+  // TODO(sroettger): it still needs the right signature_hash.
+  // if (kind == ImportCallKind::kRuntimeTypeError) {
+  //   // Use a dummy cache key since these are never compiled.
+  //   // TODO(sroettger): check this assumption.
+  //   cache_key_with_isolate = CacheKeyWithIsolate{isolate, kind,
+  //   CanonicalTypeIndex::Invalid(), 0, Suspend::kNoSuspend};
+  // }
 
-  auto it = entry_map_.find({kind, type_index, expected_arity, suspend});
-  if (it == entry_map_.end()) return nullptr;
-  return WasmCodeRefScope::AddRefIfNotDying(it->second);
+  {
+    base::MutexGuard lock(&mutex_);
+
+    auto it = code_pointer_map_.find(cache_key_with_isolate);
+    if (it != code_pointer_map_.end() && !it->second.expired()) {
+      return it->second.lock();
+    }
+
+    // TODO(sroettger) check UseGenericWrapper()
+    if (kind == ImportCallKind::kJSFunctionArityMatch ||
+        kind == ImportCallKind::kJSFunctionArityMismatch) {
+      Builtin builtin = IsJSCompatibleSignature(sig)
+                            ? Builtin::kWasmToJsWrapperAsm
+                            : Builtin::kWasmToJsWrapperInvalidSig;
+      std::shared_ptr<WasmWrapperCodePointer> code_pointer =
+          std::make_shared<WasmWrapperCodePointer>(
+              Builtins::EntryOf(builtin, isolate), sig->signature_hash());
+      code_pointer_map_[cache_key_with_isolate] = code_pointer;
+      return code_pointer;
+    }
+  }
+
+  // TODO(sroettger): source_positions
+  return GetCompiled(isolate, kind, type_index, expected_arity, suspend, sig,
+                     false);
+
+  // // For most cases, we keep the lock and allocate and initialize a new entry
+  // // here.
+  // Builtin builtin;
+  // switch (kind) {
+  //   case ImportCallKind::kJSFunctionArityMatch:
+  //   case ImportCallKind::kJSFunctionArityMismatch:
+  //   case ImportCallKind::kRuntimeTypeError:
+  //     builtin = IsJSCompatibleSignature(sig)
+  //                   ? Builtin::kWasmToJsWrapperAsm
+  //                   : Builtin::kWasmToJsWrapperInvalidSig;
+  //     break;
+  //   case ImportCallKind::kLinkError:
+  //   case ImportCallKind::kWasmToJSFastApi:
+  //   case ImportCallKind::kWasmToWasm:
+  //     UNREACHABLE();
+  //   case ImportCallKind::kWasmToCapi:
+  //     // Use GetCompiled()
+  //     UNREACHABLE();
+  // }
+
+  // std::shared_ptr<WasmWrapperCodePointer> code_pointer =
+  //     std::make_shared<WasmWrapperCodePointer>(
+  //         Builtins::EntryOf(builtin, isolate), sig->signature_hash());
+  // code_pointer_map_[cache_key_with_isolate] = code_pointer;
+  // return code_pointer;
+}
+
+std::shared_ptr<WasmWrapperCodePointer> WasmImportWrapperCache::GetCompiled(
+    Isolate* isolate, ImportCallKind kind, CanonicalTypeIndex type_index,
+    int expected_arity, Suspend suspend, const CanonicalSig* sig,
+    bool source_positions) {
+  CHECK_NE(kind, ImportCallKind::kWasmToJSFastApi);
+
+  CacheKeyWithIsolate cache_key_with_isolate{isolate, kind, type_index,
+                                             expected_arity, suspend};
+  CacheKey cache_key{kind, type_index, expected_arity, suspend};
+
+  std::shared_ptr<wasm::WasmWrapperCodePointer> code_pointer;
+
+  {
+    base::MutexGuard lock(&mutex_);
+
+    auto it = code_pointer_map_.find(cache_key_with_isolate);
+    if (it != code_pointer_map_.end() && !it->second.expired()) {
+      code_pointer = it->second.lock();
+      if (code_pointer->has_code()) {
+        return code_pointer;
+      }
+    }
+  }
+
+  wasm::WasmCompilationResult result;
+  wasm::WasmCode::Kind code_kind;
+  switch (kind) {
+    case ImportCallKind::kLinkError:
+    case ImportCallKind::kWasmToWasm:
+    case ImportCallKind::kWasmToJSFastApi:
+      UNREACHABLE();
+    case ImportCallKind::kJSFunctionArityMatch:
+    case ImportCallKind::kJSFunctionArityMismatch:
+    case ImportCallKind::kUseCallBuiltin:
+    case ImportCallKind::kRuntimeTypeError:
+      result = compiler::CompileWasmImportCallWrapper(
+          kind, sig, source_positions, expected_arity, suspend);
+      code_kind = WasmCode::Kind::kWasmToJsWrapper;
+      break;
+    case ImportCallKind::kWasmToCapi:
+      result = compiler::CompileWasmCapiCallWrapper(sig);
+      code_kind = wasm::WasmCode::Kind::kWasmToCapiWrapper;
+      break;
+  }
+
+  WasmCode* wasm_code;
+  {
+    wasm::WasmImportWrapperCache::ModificationScope cache_scope(this);
+    wasm::WasmImportWrapperCache::CacheKey key(kind, type_index, expected_arity,
+                                               suspend);
+
+    if (code_pointer && code_pointer->has_code()) {
+      // There was a race and we have code now.
+      return code_pointer;
+    }
+
+    wasm_code = cache_scope.AddWrapper(key, std::move(result), code_kind,
+                                       sig->signature_hash());
+    if (!code_pointer) {
+      auto it = code_pointer_map_.find(cache_key_with_isolate);
+      if (it != code_pointer_map_.end() && !it->second.expired()) {
+        code_pointer = it->second.lock();
+      }
+    }
+
+    if (code_pointer) {
+      GetProcessWideWasmCodePointerTable()->UpdateEntrypoint(
+          code_pointer->code_pointer(), wasm_code->instruction_start(),
+          sig->signature_hash());
+      code_pointer->set_code(wasm_code);
+      return code_pointer;
+    }
+
+    // Create a new entry.
+    code_pointer = std::make_shared<WasmWrapperCodePointer>(
+        wasm_code->instruction_start(), sig->signature_hash());
+    code_pointer_map_[cache_key_with_isolate] = code_pointer;
+    code_pointer->set_code(wasm_code);
+  }
+
+  // To avoid lock order inversion, code printing must happen after the
+  // end of the {cache_scope}.
+  wasm_code->MaybePrint();
+  if (isolate) {
+    isolate->counters()->wasm_generated_code_size()->Increment(
+        wasm_code->instructions().length());
+    isolate->counters()->wasm_reloc_size()->Increment(
+        wasm_code->reloc_info().length());
+  }
+
+  return code_pointer;
+}
+
+std::shared_ptr<WasmWrapperCodePointer>
+WasmImportWrapperCache::CompileWasmJsFastCallWrapper(
+    DirectHandle<JSReceiver> js_receiver, const wasm::CanonicalSig* sig) {
+  // Note: the wrapper we're about to compile is specific to this
+  // instantiation, so it cannot be shared. However, its lifetime must
+  // be managed by the WasmImportWrapperCache, so that it can be used
+  // in WasmDispatchTables whose lifetime might exceed that of this
+  // instance's NativeModule.
+  // So the {CacheKey} is a dummy, and we don't look for an existing
+  // wrapper. Key collisions are not a concern because lifetimes are
+  // determined by refcounting.
+  WasmCompilationResult result =
+      compiler::CompileWasmJSFastCallWrapper(sig, js_receiver);
+
+  std::shared_ptr<WasmWrapperCodePointer> code_pointer;
+  WasmCode* wasm_code;
+  {
+    ModificationScope cache_scope(this);
+    CacheKey dummy_key(ImportCallKind::kWasmToJSFastApi, CanonicalTypeIndex{0},
+                       0, kNoSuspend);
+    wasm_code = cache_scope.AddWrapper(dummy_key, std::move(result),
+                                       WasmCode::Kind::kWasmToJsWrapper,
+                                       sig->signature_hash());
+
+    // Create a new entry.
+    code_pointer = std::make_shared<WasmWrapperCodePointer>(
+        wasm_code->instruction_start(), sig->signature_hash());
+    code_pointer->set_code(wasm_code);
+    non_shared_code_pointers_.push_back(code_pointer);
+  }
+  // To avoid lock order inversion, code printing must happen after the
+  // end of the {cache_scope}.
+  wasm_code->MaybePrint();
+
+  return code_pointer;
 }
 
 WasmCode* WasmImportWrapperCache::Lookup(Address pc) const {
@@ -254,10 +404,10 @@ WasmCode* WasmImportWrapperCache::Lookup(Address pc) const {
 }
 
 size_t WasmImportWrapperCache::EstimateCurrentMemoryConsumption() const {
-  UPDATE_WHEN_CLASS_CHANGES(WasmImportWrapperCache, 88);
+  UPDATE_WHEN_CLASS_CHANGES(WasmImportWrapperCache, 112);
   base::MutexGuard lock(&mutex_);
-  return sizeof(WasmImportWrapperCache) + ContentSize(entry_map_) +
-         ContentSize(codes_);
+  return sizeof(WasmImportWrapperCache) + ContentSize(code_pointer_map_) +
+         ContentSize(non_shared_code_pointers_) + ContentSize(codes_);
 }
 
 }  // namespace v8::internal::wasm

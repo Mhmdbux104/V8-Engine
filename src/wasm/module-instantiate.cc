@@ -1904,8 +1904,9 @@ bool InstanceBuilder::ProcessImportedFunction(
   ImportedFunctionEntry imported_entry(trusted_instance_data, func_index);
   switch (kind) {
     case ImportCallKind::kRuntimeTypeError:
-      imported_entry.SetGenericWasmToJs(
-          isolate_, js_receiver, resolved.suspend(), expected_sig, sig_index);
+      imported_entry.SetGenericWasmToJs(isolate_, js_receiver, kind,
+                                        resolved.suspend(), expected_sig,
+                                        sig_index);
       break;
     case ImportCallKind::kLinkError:
       thrower_->LinkError(
@@ -1935,62 +1936,28 @@ bool InstanceBuilder::ProcessImportedFunction(
       int expected_arity = static_cast<int>(expected_sig->parameter_count());
       WasmImportWrapperCache* cache = GetWasmImportWrapperCache();
       WasmCodeRefScope code_ref_scope;
-      WasmCode* wasm_code =
-          cache->MaybeGet(kind, sig_index, expected_arity, kNoSuspend);
-      if (wasm_code == nullptr) {
-        {
-          WasmImportWrapperCache::ModificationScope cache_scope(cache);
-          WasmCompilationResult result =
-              compiler::CompileWasmCapiCallWrapper(expected_sig);
-          WasmImportWrapperCache::CacheKey key(kind, sig_index, expected_arity,
-                                               kNoSuspend);
-          wasm_code = cache_scope.AddWrapper(key, std::move(result),
-                                             WasmCode::Kind::kWasmToCapiWrapper,
-                                             expected_sig->signature_hash());
-        }
-        // To avoid lock order inversion, code printing must happen after the
-        // end of the {cache_scope}.
-        wasm_code->MaybePrint();
-        isolate_->counters()->wasm_generated_code_size()->Increment(
-            wasm_code->instructions().length());
-        isolate_->counters()->wasm_reloc_size()->Increment(
-            wasm_code->reloc_info().length());
-      }
+      std::shared_ptr<wasm::WasmWrapperCodePointer> code_pointer =
+          cache->GetCompiled(isolate_, kind, sig_index, expected_arity,
+                             kNoSuspend, expected_sig, false);
 
       // We reuse the SetCompiledWasmToJs infrastructure because it passes the
       // callable to the wrapper, which we need to get the function data.
-      imported_entry.SetCompiledWasmToJs(isolate_, js_receiver, wasm_code,
-                                         kNoSuspend, expected_sig, sig_index);
+      imported_entry.SetCompiledWasmToJs(isolate_, js_receiver,
+                                         std::move(code_pointer), kNoSuspend,
+                                         expected_sig, sig_index);
       break;
     }
     case ImportCallKind::kWasmToJSFastApi: {
       DCHECK(IsJSFunction(*js_receiver) || IsJSBoundFunction(*js_receiver));
       WasmCodeRefScope code_ref_scope;
-      // Note: the wrapper we're about to compile is specific to this
-      // instantiation, so it cannot be shared. However, its lifetime must
-      // be managed by the WasmImportWrapperCache, so that it can be used
-      // in WasmDispatchTables whose lifetime might exceed that of this
-      // instance's NativeModule.
-      // So the {CacheKey} is a dummy, and we don't look for an existing
-      // wrapper. Key collisions are not a concern because lifetimes are
-      // determined by refcounting.
-      WasmCompilationResult result =
-          compiler::CompileWasmJSFastCallWrapper(expected_sig, js_receiver);
-      WasmCode* wasm_code;
-      {
-        WasmImportWrapperCache::ModificationScope cache_scope(
-            GetWasmImportWrapperCache());
-        WasmImportWrapperCache::CacheKey dummy_key(kind, CanonicalTypeIndex{0},
-                                                   0, kNoSuspend);
-        wasm_code = cache_scope.AddWrapper(dummy_key, std::move(result),
-                                           WasmCode::Kind::kWasmToJsWrapper,
-                                           expected_sig->signature_hash());
-      }
-      // To avoid lock order inversion, code printing must happen after the
-      // end of the {cache_scope}.
-      wasm_code->MaybePrint();
-      imported_entry.SetCompiledWasmToJs(isolate_, js_receiver, wasm_code,
-                                         kNoSuspend, expected_sig, sig_index);
+
+      std::shared_ptr<wasm::WasmWrapperCodePointer> code_pointer =
+          GetWasmImportWrapperCache()->CompileWasmJsFastCallWrapper(
+              js_receiver, expected_sig);
+
+      imported_entry.SetCompiledWasmToJs(isolate_, js_receiver,
+                                         std::move(code_pointer), kNoSuspend,
+                                         expected_sig, sig_index);
       break;
     }
     default: {
@@ -1998,17 +1965,18 @@ bool InstanceBuilder::ProcessImportedFunction(
       if (UseGenericWasmToJSWrapper(kind, expected_sig, resolved.suspend())) {
         DCHECK(kind == ImportCallKind::kJSFunctionArityMatch ||
                kind == ImportCallKind::kJSFunctionArityMismatch);
-        imported_entry.SetGenericWasmToJs(
-            isolate_, js_receiver, resolved.suspend(), expected_sig, sig_index);
+        imported_entry.SetGenericWasmToJs(isolate_, js_receiver, kind,
+                                          resolved.suspend(), expected_sig,
+                                          sig_index);
         break;
       }
-      if (v8_flags.wasm_jitless) {
-        WasmCode* no_code = nullptr;
-        imported_entry.SetCompiledWasmToJs(isolate_, js_receiver, no_code,
-                                           resolved.suspend(), expected_sig,
-                                           sig_index);
-        break;
-      }
+      // if (v8_flags.wasm_jitless) {
+      //   WasmCode* no_code = nullptr;
+      //   imported_entry.SetCompiledWasmToJs(isolate_, js_receiver, no_code,
+      //                                      resolved.suspend(), expected_sig,
+      //                                      sig_index);
+      //   break;
+      // }
       int expected_arity = static_cast<int>(expected_sig->parameter_count());
       if (kind == ImportCallKind::kJSFunctionArityMismatch) {
         auto function = Cast<JSFunction>(js_receiver);
@@ -2019,24 +1987,19 @@ bool InstanceBuilder::ProcessImportedFunction(
 
       WasmImportWrapperCache* cache = GetWasmImportWrapperCache();
       WasmCodeRefScope code_ref_scope;
-      WasmCode* wasm_code =
-          cache->MaybeGet(kind, sig_index, expected_arity, resolved.suspend());
-      if (!wasm_code) {
-        // This should be a very rare fallback case. We expect that the
-        // generic wrapper will be used (see above).
-        bool source_positions =
-            is_asmjs_module(trusted_instance_data->module());
-        wasm_code = cache->CompileWasmImportCallWrapper(
-            isolate_, kind, expected_sig, sig_index, source_positions,
-            expected_arity, resolved.suspend());
-      }
-
-      DCHECK_NOT_NULL(wasm_code);
-      CHECK_EQ(wasm_code->kind(), WasmCode::kWasmToJsWrapper);
+      bool source_positions = is_asmjs_module(trusted_instance_data->module());
+      // This should be a very rare fallback case. We expect that the
+      // generic wrapper will be used (see above).
+      std::shared_ptr<wasm::WasmWrapperCodePointer> code_pointer =
+          cache->GetCompiled(isolate_, kind, sig_index, expected_arity,
+                             resolved.suspend(), expected_sig,
+                             source_positions);
+      DCHECK(code_pointer->has_code());
+      CHECK_EQ(code_pointer->code().kind(), WasmCode::kWasmToJsWrapper);
       // Wasm to JS wrappers are treated specially in the import table.
-      imported_entry.SetCompiledWasmToJs(isolate_, js_receiver, wasm_code,
-                                         resolved.suspend(), expected_sig,
-                                         sig_index);
+      imported_entry.SetCompiledWasmToJs(
+          isolate_, js_receiver, std::move(code_pointer), resolved.suspend(),
+          expected_sig, sig_index);
       break;
     }
   }
