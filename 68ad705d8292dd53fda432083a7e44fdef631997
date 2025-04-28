@@ -34,6 +34,24 @@
       "parentUuid": "e7bd4d20_107b69d9",
       "revId": "68ad705d8292dd53fda432083a7e44fdef631997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac9c40a_c559e77f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-28T08:57:46Z",
+      "side": 1,
+      "message": "As most flags are bools, comparing machine words would also be somewhat unstable, e.g. when having a `bool liftoff; int other;`, we\u0027d end up writing `other` when the liftoff flag changes because they share the same machine word.\n\nI don\u0027t know if there is an easy fix here, I\u0027ll spawn a new issue to look into this and report the different options and what didn\u0027t work, there.",
+      "parentUuid": "b76afe6e_96ba6ddb",
+      "revId": "68ad705d8292dd53fda432083a7e44fdef631997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
