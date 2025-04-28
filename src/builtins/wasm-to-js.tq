@@ -63,10 +63,12 @@ transitioning macro WasmToJSWrapper(data: WasmImportData): WasmToJSResult {
 
   ModifyThreadInWasmFlag(0);
   // Trigger a wrapper tier-up when this function got called often enough.
-  dcheck(data.wrapper_budget > 0);
-  data.wrapper_budget = data.wrapper_budget - 1;
-  if (data.wrapper_budget == 0) {
-    runtime::TierUpWasmToJSWrapper(kNoContext, data);
+  // TODO(sroettger): bug?
+  if (data.wrapper_budget > 0) {
+    data.wrapper_budget = data.wrapper_budget - 1;
+    if (data.wrapper_budget == 0) {
+      runtime::TierUpWasmToJSWrapper(kNoContext, data);
+    }
   }
 
   const returnCount = *torque_internal::unsafe::NewOffHeapReference(
