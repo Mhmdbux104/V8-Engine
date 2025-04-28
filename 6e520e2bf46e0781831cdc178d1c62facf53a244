@@ -68,6 +68,24 @@
       "parentUuid": "c79321f8_1a59cf86",
       "revId": "6e520e2bf46e0781831cdc178d1c62facf53a244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea79468e_f6a138e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-28T10:24:26Z",
+      "side": 1,
+      "message": "Agreed on all fronts",
+      "parentUuid": "da3168a2_58657055",
+      "revId": "6e520e2bf46e0781831cdc178d1c62facf53a244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
