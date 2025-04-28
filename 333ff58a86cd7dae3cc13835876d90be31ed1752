@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4a6f65_bcd294db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-04-28T19:33:39Z",
+      "side": 1,
+      "message": "The patch has been updated to work in jitless mode.",
+      "revId": "333ff58a86cd7dae3cc13835876d90be31ed1752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
