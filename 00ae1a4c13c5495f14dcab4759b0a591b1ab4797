@@ -16,6 +16,46 @@
       "message": "Hi Igor, mind taking a look at this too? Thanks.",
       "revId": "00ae1a4c13c5495f14dcab4759b0a591b1ab4797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16487f64_d5ff8a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-28T16:00:31Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "00ae1a4c13c5495f14dcab4759b0a591b1ab4797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de40f7ac_bcf3cd80",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-28T16:00:31Z",
+      "side": 1,
+      "message": "Nit here and below: how about defining parameter as rvalue to avoid accidental misuse and copying the set?",
+      "range": {
+        "startLine": 23,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "revId": "00ae1a4c13c5495f14dcab4759b0a591b1ab4797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
