@@ -1036,6 +1036,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97abb490_0ad095b8",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-04-28T07:38:07Z",
+      "side": 1,
+      "message": "So this converts a tagged value to an untagged, where if the input is the tagged undefined value, the result is the float64 undefined NaN. If the input is a number, then the float64 value is loaded from that number and NaNs are silenced (only in the number case).",
+      "parentUuid": "f4501527_610f941c",
+      "range": {
+        "startLine": 1231,
+        "startChar": 10,
+        "endLine": 1231,
+        "endChar": 44
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9e2a432_fa9b238f",
         "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
         "patchSetId": 32
