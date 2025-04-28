@@ -1044,6 +1044,13 @@ class JSExternalObject
   TQ_OBJECT_CONSTRUCTORS(JSExternalObject)
 };
 
+class JSExternalReadOnlyObject
+    : public TorqueGeneratedJSExternalReadOnlyObject<JSExternalReadOnlyObject,
+                                                     JSExternalObject> {
+ private:
+  TQ_OBJECT_CONSTRUCTORS(JSExternalReadOnlyObject)
+};
+
 // An abstract superclass for JSObjects that may contain EmbedderDataSlots.
 class JSObjectWithEmbedderSlots
     : public TorqueGeneratedJSObjectWithEmbedderSlots<JSObjectWithEmbedderSlots,

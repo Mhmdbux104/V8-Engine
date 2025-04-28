@@ -4200,6 +4200,17 @@ THREADED_TEST(External) {
   char_ptr = reinterpret_cast<char*>(v8::External::Cast(*three)->Value());
   CHECK_EQ('3', *char_ptr);
   i::DeleteArray(data);
+
+  {
+    v8::Local<v8::External> ext_ro =
+        v8::External::New(CcTest::isolate(), &x, true);
+
+    i::ReadOnlyRoots roots(CcTest::i_isolate());
+    i::DirectHandle<i::Object> obj = v8::Utils::OpenDirectHandle(*ext_ro);
+    CHECK(i::IsJSExternalObject(*obj));
+    CHECK_EQ(i::Cast<i::HeapObject>(*obj)->map(),
+             roots.external_read_only_map());
+  }
 }
 
 

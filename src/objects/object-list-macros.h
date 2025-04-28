@@ -156,6 +156,7 @@ namespace internal {
   V(JSSyncDisposableStack)                      \
   V(JSAsyncDisposableStack)                     \
   V(JSExternalObject)                           \
+  V(JSExternalReadOnlyObject)                   \
   V(JSFinalizationRegistry)                     \
   V(JSFunction)                                 \
   V(JSFunctionOrBoundFunctionOrWrappedFunction) \
