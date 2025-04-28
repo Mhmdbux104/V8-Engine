@@ -408,6 +408,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91837b3e_0cdfda5a",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-28T08:54:05Z",
+      "side": 1,
+      "message": "I think I\u0027ll play around with this locally to understand the implications of using inheritance better.\nI think the other examples also don\u0027t change anything about the in-memory layout. Similar to `WasmJSFunction` which is just a `JSFunction`.\nIf it turns out to be nice, I can upload it as a follow-up CL.",
+      "parentUuid": "af1ed9e6_ad5c74b4",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2c3262_3ac7afd8",
@@ -586,6 +604,30 @@
       "side": 1,
       "message": "Well, it\u0027s what other dictionaries in V8 use, and we introduced it to reduce type confusion bugs (which we did have before). I\u0027d prefer to keep it. The risk is low as long as the amount of code is small, but in a hypothetical sequence:\n```\n  int entry \u003d FirstProbe(...);\n  int index \u003d EntryToIndex(entry);\n  raw_key \u003d array-\u003eget(index);\n```\nit\u0027d be much easier to forget the middle line and do `array-\u003eget(entry)` instead.",
       "parentUuid": "c73e3f24_32bab769",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e93a961_accd065a",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-28T08:54:05Z",
+      "side": 1,
+      "message": "Ack, makes sense.",
+      "parentUuid": "a2e8be5d_eea02133",
       "range": {
         "startLine": 55,
         "startChar": 13,
