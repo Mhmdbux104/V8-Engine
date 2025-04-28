@@ -37,8 +37,11 @@
 #include "src/compiler/turboshaft/reducer-traits.h"
 #include "src/compiler/turboshaft/representations.h"
 #include "src/handles/handles.h"
+#include "src/numbers/conversions-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/numbers/ieee754.h"
+#include "src/objects/heap-object-inl.h"
+#include "src/objects/objects-inl.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/simd-shuffle.h"
