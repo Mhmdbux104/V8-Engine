@@ -16,6 +16,23 @@
       "message": "Looks like this needs another stamp. PTAL, thanks!",
       "revId": "8d82e79e256983e4d742de197ce59d8f25bb9012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b6210f_3dd5d2a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-28T17:16:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8d82e79e256983e4d742de197ce59d8f25bb9012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
