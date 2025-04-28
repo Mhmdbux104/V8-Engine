@@ -16,6 +16,24 @@
       "message": "PTAL, simpler fix now as writing over the flags caused a race condition as the fuzzer doesn\u0027t run single-threaded, so overwriting flags during test execution can lead to races (though given the current flag implications, this should only affect flags whose values don\u0027t actually change in these writes.",
       "revId": "68ad705d8292dd53fda432083a7e44fdef631997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b76afe6e_96ba6ddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-28T08:45:34Z",
+      "side": 1,
+      "message": "This change LGTM, but I also liked the more general fix in the other CL.\nCan we fix it by replacing the memcpy with a loop which compared whole machine words and updates those that don\u0027t match?",
+      "parentUuid": "e7bd4d20_107b69d9",
+      "revId": "68ad705d8292dd53fda432083a7e44fdef631997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
