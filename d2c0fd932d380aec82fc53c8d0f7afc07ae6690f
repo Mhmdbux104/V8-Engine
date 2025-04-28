@@ -63,6 +63,54 @@
       },
       "revId": "d2c0fd932d380aec82fc53c8d0f7afc07ae6690f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecec2ef_321fd09e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-28T09:36:45Z",
+      "side": 1,
+      "message": "Marking as resolved",
+      "parentUuid": "0263e4e3_bc509d35",
+      "range": {
+        "startLine": 3209,
+        "startChar": 0,
+        "endLine": 3210,
+        "endChar": 18
+      },
+      "revId": "d2c0fd932d380aec82fc53c8d0f7afc07ae6690f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "327b0d41_c4ff5050",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-04-28T09:36:45Z",
+      "side": 1,
+      "message": "Marking resolved, since LGTM.",
+      "parentUuid": "0263e4e3_bc509d35",
+      "range": {
+        "startLine": 3209,
+        "startChar": 0,
+        "endLine": 3210,
+        "endChar": 18
+      },
+      "revId": "d2c0fd932d380aec82fc53c8d0f7afc07ae6690f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
