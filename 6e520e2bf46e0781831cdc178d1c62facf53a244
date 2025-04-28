@@ -33,6 +33,41 @@
       "message": "Nice, thanks. I wonder if we should have a presubmit for this somehow...",
       "revId": "6e520e2bf46e0781831cdc178d1c62facf53a244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3254ad4a_f2d3e513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-28T10:21:11Z",
+      "side": 1,
+      "message": "Thanks for the review! Landing.",
+      "revId": "6e520e2bf46e0781831cdc178d1c62facf53a244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3168a2_58657055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-28T10:21:11Z",
+      "side": 1,
+      "message": "We can consider that, but I don\u0027t think it\u0027s urgent:\n- clang-tidy warns about it already (that\u0027s why I did this cleanup)\n- I think getting the codebase into consistent state might be enough to avoid most regressions just by setting the right precedent\n- the severity of a couple of regressions is extremely low\n- the workload of manually fixing a handful of regressions is very low too\n\nMedium-term, I think we should move to properly deploying `clang-tidy`, replacing `cpplint.py` and perhaps a few more handcrafted presubmits. If anyone has cycles, I\u0027d rather spend them on working towards that goal than on additional handcrafted regexp-based presubmit checks.",
+      "parentUuid": "c79321f8_1a59cf86",
+      "revId": "6e520e2bf46e0781831cdc178d1c62facf53a244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
