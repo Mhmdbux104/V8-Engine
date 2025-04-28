@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71e5b01_d379009e",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-28T18:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a6cf1e2_276ec4e5",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e9c0f8c_3ba7fc68",
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29130b33_3a0c12d1",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-28T18:09:57Z",
+      "side": 1,
+      "message": "1) Exactly.\n2) I don\u0027t expect any issues here. We don\u0027t want to promote other ArrayLists than `property_list` or `property_accessors` because they might be expected to be writable (see Isolate::AddMessageListener/RemoveMessageListener). So, `kMatchHost` works well here.",
+      "parentUuid": "4e9c0f8c_3ba7fc68",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc93940d_b3cfafb8",
         "filename": "src/heap/read-only-promotion.cc",
         "patchSetId": 5
@@ -82,6 +118,24 @@
       "writtenOn": "2025-04-02T06:21:47Z",
       "side": 1,
       "message": "What if there is no \u0027later\u0027 and we never encounter this object again? In particular, it won\u0027t be inserted into `promo_rejected` and we won\u0027t call `LogRejectedPromotionForFailedPredicate`.\n\nPlease add logging output for this case.",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b52c36_a3675982",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-28T18:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc93940d_b3cfafb8",
       "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb5879c3_959b8baf",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-28T18:09:57Z",
+      "side": 1,
+      "message": "I don\u0027t think so. This is exactly the case when we encounter `o` during linear page iteration and we don\u0027t visit it now (see next line). We\u0027ll either visit it again via some other object or we we\u0027ll not visit it at all.",
+      "parentUuid": "2f294950_a3014cac",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "129bca37_8db49aa0",
         "filename": "src/heap/read-only-promotion.cc",
         "patchSetId": 5
@@ -116,6 +188,24 @@
       "writtenOn": "2025-04-02T06:21:47Z",
       "side": 1,
       "message": "Since \"context\" is such an overloaded term in V8, please elaborate :)\n\nAnd maybe_host_ appears to be unused.",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8141d290_30a05ab9",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-28T18:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "129bca37_8db49aa0",
       "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
