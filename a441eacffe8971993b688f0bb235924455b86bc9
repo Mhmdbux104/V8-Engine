@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f184784_5411c048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-28T10:37:40Z",
+      "side": 1,
+      "message": "ping",
+      "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a3cd9e1_e914ab20",
@@ -155,6 +172,24 @@
       "side": 1,
       "message": "It is not in production but constantly tested on fuzzers/bots. All it takes is --shared-string-table with a json stringify on a worker. IIRC the --shared-string-table flag is VRP-eligible as well.",
       "parentUuid": "c132d2a2_b6f29614",
+      "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e07ca00_9b05c82a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-28T10:37:40Z",
+      "side": 1,
+      "message": "I uploaded this as a followup CL in crrev.com/c/6494607.",
+      "parentUuid": "ceb371db_ba9b2fdb",
       "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
