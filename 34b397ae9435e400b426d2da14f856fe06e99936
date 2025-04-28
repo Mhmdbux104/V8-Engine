@@ -121,6 +121,24 @@
       "parentUuid": "a28cc245_1546cffc",
       "revId": "34b397ae9435e400b426d2da14f856fe06e99936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e62c43_7ed58ab2",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-04-28T16:14:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a251d95d_b1d7f08e",
+      "revId": "34b397ae9435e400b426d2da14f856fe06e99936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
