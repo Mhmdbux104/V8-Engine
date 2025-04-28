@@ -1118,6 +1118,7 @@ class MessageLocation;
 class ModuleScope;
 class Name;
 class NameDictionary;
+// class NameToIndexHashTable;
 class NativeContext;
 class NewSpace;
 class NewLargeObjectSpace;
