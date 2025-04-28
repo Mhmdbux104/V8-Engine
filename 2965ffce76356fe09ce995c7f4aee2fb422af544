@@ -426,6 +426,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "779e657b_cc574255",
+        "filename": "src/wasm/wasm-export-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-04-28T09:03:29Z",
+      "side": 1,
+      "message": "I\u0027ll drive-by add here that there is even more relevant precedent for the C++ inheritance to be more detailed than the instance types, since the strong `HashTable` is just a `FixedArray`. Your code \u003d\u003d\u003d your call of course, and I\u0027m anyway not 100% sure whether that precedent is a good one to follow.",
+      "parentUuid": "91837b3e_0cdfda5a",
+      "revId": "2965ffce76356fe09ce995c7f4aee2fb422af544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2c3262_3ac7afd8",
