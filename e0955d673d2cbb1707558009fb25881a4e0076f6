@@ -16,6 +16,23 @@
       "message": "Could you please review this patch?",
       "revId": "e0955d673d2cbb1707558009fb25881a4e0076f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c4ec94_7a887ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-28T10:10:42Z",
+      "side": 1,
+      "message": "Can you please add a regression test?",
+      "revId": "e0955d673d2cbb1707558009fb25881a4e0076f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
