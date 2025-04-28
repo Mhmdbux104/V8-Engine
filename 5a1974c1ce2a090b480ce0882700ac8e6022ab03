@@ -70,6 +70,24 @@
       "parentUuid": "585c0bb2_5aad6802",
       "revId": "5a1974c1ce2a090b480ce0882700ac8e6022ab03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866cfb2b_c6726ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-28T11:40:59Z",
+      "side": 1,
+      "message": "Thanks for splitting!\nA delay is no problem at all from our side. Enjoy your vacation!",
+      "parentUuid": "d8000559_239255a2",
+      "revId": "5a1974c1ce2a090b480ce0882700ac8e6022ab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
