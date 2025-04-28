@@ -78,7 +78,11 @@ class V8_EXPORT OptimizingCompileTaskExecutor {
   ~OptimizingCompileTaskExecutor();
 
   // Creates Job with PostJob.
-  void EnsureInitialized();
+  void EnsureJobHandleInitialized();
+
+  // Destroys the Job. Invoked after the last isolate in the IsolateGroup tears
+  // down.
+  void DeinitializeJobHandle();
 
   // Invokes and runs Turbofan for this particular job.
   void RunCompilationJob(OptimizingCompileTaskState& task_state,
