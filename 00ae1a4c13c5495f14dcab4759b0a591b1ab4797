@@ -56,6 +56,30 @@
       },
       "revId": "00ae1a4c13c5495f14dcab4759b0a591b1ab4797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5c9907_f2ab0e08",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-28T17:02:28Z",
+      "side": 1,
+      "message": "SGTM. FWIW I had considered this, but IIUC the style guide frowns down on this: https://google.github.io/styleguide/cppguide.html#Rvalue_references. But I think it makes sense here.",
+      "parentUuid": "de40f7ac_bcf3cd80",
+      "range": {
+        "startLine": 23,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "revId": "00ae1a4c13c5495f14dcab4759b0a591b1ab4797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde8242c_ea682c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-04-28T17:02:28Z",
+      "side": 1,
+      "message": "Looks like this needs another stamp. PTAL, thanks!",
+      "revId": "8d82e79e256983e4d742de197ce59d8f25bb9012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
