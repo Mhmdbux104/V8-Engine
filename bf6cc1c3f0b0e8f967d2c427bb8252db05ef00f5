@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f737cad6_96eabb19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-04-28T07:02:07Z",
+      "side": 1,
+      "message": "Hi Darius and Matthias, PTAL,Thanks!\nUnfortunately this cctest cannot trigger the original DCHECK without the fix due to the wasm simd code is identified in the inline block and will not execute the related DCHECK. The test should cover the issue reported anyway. Not sure if any better way to reproduce the bug.",
+      "revId": "bf6cc1c3f0b0e8f967d2c427bb8252db05ef00f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
