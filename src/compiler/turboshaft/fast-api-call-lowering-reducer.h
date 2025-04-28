@@ -200,8 +200,12 @@ class FastApiCallLoweringReducer : public Next {
 
               // Check that the value is a JSExternalObject.
               GOTO_IF_NOT(
-                  __ TaggedEqual(__ LoadMapField(argument),
-                                 __ HeapConstant(factory_->external_map())),
+                  __ Word32BitwiseOr(
+                      __ TaggedEqual(__ LoadMapField(argument),
+                                     __ HeapConstant(factory_->external_map())),
+                      __ TaggedEqual(
+                          __ LoadMapField(argument),
+                          __ HeapConstant(factory_->external_read_only_map()))),
                   handle_error);
 
               GOTO(done, __ template LoadField<WordPtr>(

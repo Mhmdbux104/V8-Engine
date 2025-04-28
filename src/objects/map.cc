@@ -202,6 +202,7 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
       return kVisitJSDataViewOrRabGsabDataView;
 
     case JS_EXTERNAL_OBJECT_TYPE:
+    case JS_EXTERNAL_READ_ONLY_OBJECT_TYPE:
       return kVisitJSExternalObject;
 
     case JS_FUNCTION_TYPE:

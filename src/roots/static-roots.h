@@ -1054,17 +1054,18 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kWasmNull = 0xfffd;
   static constexpr Tagged_t kJSMessageObjectMap = 0x20001;
   static constexpr Tagged_t kExternalMap = 0x20029;
-  static constexpr Tagged_t kCppHeapExternalMap = 0x20051;
-  static constexpr Tagged_t kJSSharedArrayMap = 0x20079;
-  static constexpr Tagged_t kJSAtomicsMutexMap = 0x200c1;
-  static constexpr Tagged_t kJSAtomicsConditionMap = 0x200e9;
-  static constexpr Tagged_t kNoOpInterceptorInfo = 0x20111;
+  static constexpr Tagged_t kExternalReadOnlyMap = 0x20051;
+  static constexpr Tagged_t kCppHeapExternalMap = 0x20079;
+  static constexpr Tagged_t kJSSharedArrayMap = 0x200a1;
+  static constexpr Tagged_t kJSAtomicsMutexMap = 0x200e9;
+  static constexpr Tagged_t kJSAtomicsConditionMap = 0x20111;
+  static constexpr Tagged_t kNoOpInterceptorInfo = 0x20139;
 
   static constexpr Tagged_t kFirstAllocatedRoot = 0x11;
-  static constexpr Tagged_t kLastAllocatedRoot = 0x20111;
+  static constexpr Tagged_t kLastAllocatedRoot = 0x20139;
 };
 
-static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
+static constexpr std::array<Tagged_t, 1031> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kFreeSpaceMap,
     StaticReadOnlyRoot::kOnePointerFillerMap,
     StaticReadOnlyRoot::kTwoPointerFillerMap,
@@ -2093,6 +2094,7 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kStoreHandler2Map,
     StaticReadOnlyRoot::kStoreHandler3Map,
     StaticReadOnlyRoot::kExternalMap,
+    StaticReadOnlyRoot::kExternalReadOnlyMap,
     StaticReadOnlyRoot::kJSMessageObjectMap,
     StaticReadOnlyRoot::kCppHeapExternalMap,
 };
