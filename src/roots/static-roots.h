@@ -1050,21 +1050,22 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kNativeScopeInfo = 0x5f95;
   static constexpr Tagged_t kShadowRealmScopeInfo = 0x5fad;
   static constexpr Tagged_t kManyClosuresCell = 0x5fc5;
-  static constexpr Tagged_t kWasmNullPadding = 0x5fd5;
-  static constexpr Tagged_t kWasmNull = 0xfffd;
-  static constexpr Tagged_t kJSMessageObjectMap = 0x20001;
-  static constexpr Tagged_t kExternalMap = 0x20029;
-  static constexpr Tagged_t kCppHeapExternalMap = 0x20051;
-  static constexpr Tagged_t kJSSharedArrayMap = 0x20079;
-  static constexpr Tagged_t kJSAtomicsMutexMap = 0x200c1;
-  static constexpr Tagged_t kJSAtomicsConditionMap = 0x200e9;
-  static constexpr Tagged_t kNoOpInterceptorInfo = 0x20111;
+  static constexpr Tagged_t kPreallocatedNumberStringTable = 0x5fd5;
+  static constexpr Tagged_t kWasmNullPadding = 0x1228d;
+  static constexpr Tagged_t kWasmNull = 0x1fffd;
+  static constexpr Tagged_t kJSMessageObjectMap = 0x30001;
+  static constexpr Tagged_t kExternalMap = 0x30029;
+  static constexpr Tagged_t kCppHeapExternalMap = 0x30051;
+  static constexpr Tagged_t kJSSharedArrayMap = 0x30079;
+  static constexpr Tagged_t kJSAtomicsMutexMap = 0x300c1;
+  static constexpr Tagged_t kJSAtomicsConditionMap = 0x300e9;
+  static constexpr Tagged_t kNoOpInterceptorInfo = 0x30111;
 
   static constexpr Tagged_t kFirstAllocatedRoot = 0x11;
-  static constexpr Tagged_t kLastAllocatedRoot = 0x20111;
+  static constexpr Tagged_t kLastAllocatedRoot = 0x30111;
 };
 
-static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
+static constexpr std::array<Tagged_t, 1031> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kFreeSpaceMap,
     StaticReadOnlyRoot::kOnePointerFillerMap,
     StaticReadOnlyRoot::kTwoPointerFillerMap,
@@ -1234,6 +1235,7 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kShadowRealmScopeInfo,
     StaticReadOnlyRoot::kEmptySymbolTable,
     StaticReadOnlyRoot::kHashSeed,
+    StaticReadOnlyRoot::kPreallocatedNumberStringTable,
     StaticReadOnlyRoot::kWasmNullPadding,
     StaticReadOnlyRoot::kWasmNull,
     StaticReadOnlyRoot::kprototype_string,
