@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef868dd1_dbaa2bb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-28T13:05:42Z",
+      "side": 1,
+      "message": "Clemens, PTAL. We discussed with Emanuel that we should have a feature use counter for multi-value, so this reintroduces the detection logic in V8 before we add the counter in Chrome.",
+      "revId": "5a62362481b0344f8eed3a6d441c4fac2819cd1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
