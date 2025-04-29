@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0911fdad_1571c113",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-29T14:24:06Z",
+      "side": 1,
+      "message": "@pthier: Can you please take a look whether the entry points cover your use case?\n@mlippautz: PTAL as well",
+      "revId": "7d77fc4cb0d19572f3bf0d96ccf92a4dc18e80ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

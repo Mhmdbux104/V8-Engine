@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4461e666_a572ffad",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-29T14:24:06Z",
+      "side": 1,
+      "message": "Entry point from json stringifier.",
+      "revId": "605a6f6520311d9fb065c1339c68873b29cf5914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c18bfe_a2a67fd5",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-29T14:24:06Z",
+      "side": 1,
+      "message": "Entry point from json stringifier.",
+      "revId": "605a6f6520311d9fb065c1339c68873b29cf5914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
