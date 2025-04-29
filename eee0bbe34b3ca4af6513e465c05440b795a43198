@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbcd7265_c5406223",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-29T15:03:49Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "eee0bbe34b3ca4af6513e465c05440b795a43198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63814803_89e66c4c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-29T15:03:49Z",
+      "side": 1,
+      "message": "Nit: I think in the comment it would be nice to avoid the abbreviation.",
+      "revId": "eee0bbe34b3ca4af6513e465c05440b795a43198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54814406_a5dac553",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2456,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-29T15:03:49Z",
+      "side": 1,
+      "message": "Nit: Maybe selective_stack_scan_start_address instead to be uniform with the enum?",
+      "revId": "eee0bbe34b3ca4af6513e465c05440b795a43198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
