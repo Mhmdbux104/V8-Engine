@@ -759,6 +759,9 @@ inline Tagged<Map> WasmStruct::get_described_rtt() const {
 
 void WasmStruct::set_described_rtt(Tagged<Map> rtt) {
   TaggedField<Object, kHeaderSize>::store(*this, rtt);
+  // We allocate descriptors in old space, so there's no reason to make
+  // this write barrier conditional.
+  WRITE_BARRIER(*this, kHeaderSize, rtt);
 }
 
 wasm::CanonicalTypeIndex WasmArray::type_index(Tagged<Map> map) {
