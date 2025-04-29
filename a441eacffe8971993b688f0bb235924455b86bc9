@@ -224,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a4d8c1_f0f698af",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-29T11:47:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8e08c897_1aeee10a",
+      "range": {
+        "startLine": 395,
+        "startChar": 14,
+        "endLine": 395,
+        "endChar": 47
+      },
+      "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "928b6bff_5dcee820",
