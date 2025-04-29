@@ -16,6 +16,40 @@
       "message": "PTAL. Sorry for the large-ish CL; considering the amount of similarity in the class\u0027s various methods I figured splitting it up would increase the overall reviewing effort.\n\nThe format for the custom section is currently specified at https://docs.google.com/document/d/1wA6pxV-JK8ryyCF751Sv58T1rtoBS56qOZ149wGFo8I/edit?pli\u003d1\u0026tab\u003dt.0 ; Thomas will update the proposal\u0027s GitHub repository accordingly once things have settled a bit.\n\nUploading the followup CL that shows how the `DescriptorsSectionIterator` will be used is currently blocked on a few other prerequisites that need to land first.",
       "revId": "f30b7f8a95ba9af6d93c6a591dd46e73654cf1c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7e9989_846020c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-29T11:01:36Z",
+      "side": 1,
+      "message": "Thanks! LGTM with one nit.",
+      "revId": "f30b7f8a95ba9af6d93c6a591dd46e73654cf1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ff4c31_249b2a4c",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2992,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-29T11:01:36Z",
+      "side": 1,
+      "message": "nit: `static_method`",
+      "revId": "f30b7f8a95ba9af6d93c6a591dd46e73654cf1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
