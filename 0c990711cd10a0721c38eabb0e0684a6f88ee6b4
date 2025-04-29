@@ -197,6 +197,24 @@
       "parentUuid": "9a0964c5_dfa8a6be",
       "revId": "0c990711cd10a0721c38eabb0e0684a6f88ee6b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d22f489_b30ec4bd",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-04-29T14:00:20Z",
+      "side": 1,
+      "message": "The GC will scan the EPT entry thanks to the `WithExternalPointer` mixin.\nI meant that the `FixedBodyDescriptorFor` base specifically didn\u0027t seem to add anything. It visits a fixed range of pointers within the object, but the range is empty in this case.\nHowever looking at objects-body-descriptors.h I can\u0027t find a better base class. There\u0027s `DataOnlyBodyDescriptor` but it\u0027s missing the `SizeOf` function.\nSo feel free to ignore this comment. The alternative would be to define a custom descriptor that does not rely on the helper classes and only visits the external pointer, but the current solution also seems fine.",
+      "parentUuid": "e9ca27f3_c4b31f19",
+      "revId": "0c990711cd10a0721c38eabb0e0684a6f88ee6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
