@@ -2414,6 +2414,17 @@ function wasmS128Const(f) {
   return result;
 }
 
+let wasmEncodeHeapType = function(type) {
+  let result = wasmSignedLeb(type.heap_type, kMaxVarInt32Size);
+  if (type.is_shared) {
+    result = [kWasmSharedTypeForm].concat(result);
+  }
+  if (type.is_exact) {
+    result = [kWasmExact].concat(result);
+  }
+  return result;
+};
+
 let [wasmBrOnCast, wasmBrOnCastFail, wasmBrOnCastDesc, wasmBrOnCastDescFail] =
 (function() {
   return [
@@ -2426,21 +2437,14 @@ let [wasmBrOnCast, wasmBrOnCastFail, wasmBrOnCastDesc, wasmBrOnCastDescFail] =
     (labelIdx, sourceType, targetType) =>
       wasmBrOnCastImpl(labelIdx, sourceType, targetType, kExprBrOnCastDescFail),
   ];
-  function EncodeHeapType(type) {
-    let result = wasmSignedLeb(type.heap_type, kMaxVarInt32Size);
-    if (type.is_exact) {
-      result = [kWasmExact].concat(result);
-    }
-    return result;
-  }
   function wasmBrOnCastImpl(labelIdx, sourceType, targetType, opcode) {
     labelIdx = wasmUnsignedLeb(labelIdx, kMaxVarInt32Size);
     let srcIsNullable = sourceType.opcode == kWasmRefNull;
     let tgtIsNullable = targetType.opcode == kWasmRefNull;
     flags = (tgtIsNullable << 1) + srcIsNullable;
     return [
-      kGCPrefix, opcode, flags, ...labelIdx, ...EncodeHeapType(sourceType),
-      ...EncodeHeapType(targetType)
+      kGCPrefix, opcode, flags, ...labelIdx, ...wasmEncodeHeapType(sourceType),
+      ...wasmEncodeHeapType(targetType)
     ];
   }
 })();
