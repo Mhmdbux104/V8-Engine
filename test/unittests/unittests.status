@@ -78,6 +78,12 @@
   'RuntimeCallStatsTest.FunctionLengthGetter': [SKIP],
 }],  # system == macos and arch == arm64 and not simulator_run
 
+# Native Linux with arm64
+['system == linux and arch == arm64 and not simulator_run', {
+  # https://crbug.com/414572300
+  'unittests/HeapTest.ConservativePinningScopeMarkComapctDoesntMoveObjectReachableFromStack': [SKIP],
+}],  # 'system == linux and arch == arm64 and not simulator_run'
+
 # TODO(v8:12824): Enable this test once this is resolved.
 ['arch == arm64 and msan', {
   'WeakContainerTest.ConservativeGCTracesWeakContainer': [SKIP],
