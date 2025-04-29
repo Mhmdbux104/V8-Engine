@@ -709,7 +709,15 @@ Type OperationTyper::SpeculativeAdditiveSafeIntegerAdd(Type lhs, Type rhs) {
   Type result = SpeculativeNumberAdd(lhs, rhs);
   if (lhs.Is(cache_->kAdditiveSafeInteger) ||
       rhs.Is(cache_->kAdditiveSafeInteger)) {
-    return Type::Intersect(result, cache_->kAdditiveSafeInteger, zone());
+    Type speculative_result =
+        Type::Intersect(result, cache_->kAdditiveSafeInteger, zone());
+    // An empty speculative result signals a conflict: dynamic feedback suggests
+    // the result is a safe integer, while static analysis (potentially from
+    // inlining) knows it will be outside the additive safe integer range.
+    // Returning None would wrongly imply this node is dead, but it could
+    // actually be reachable. Simplified lowering will fallback to a default
+    // float64 add, the type should be the static one: result.
+    if (!speculative_result.IsNone()) return Type::Number();
   }
   return result;
 }
@@ -719,7 +727,15 @@ Type OperationTyper::SpeculativeAdditiveSafeIntegerSubtract(Type lhs,
   Type result = SpeculativeNumberSubtract(lhs, rhs);
   if (lhs.Is(cache_->kAdditiveSafeInteger) ||
       rhs.Is(cache_->kAdditiveSafeInteger)) {
-    return Type::Intersect(result, cache_->kAdditiveSafeInteger, zone());
+    Type speculative_result =
+        Type::Intersect(result, cache_->kAdditiveSafeInteger, zone());
+    // An empty speculative result signals a conflict: dynamic feedback suggests
+    // the result is a safe integer, while static analysis (potentially from
+    // inlining) knows it will be outside the additive safe integer range.
+    // Returning None would wrongly imply this node is dead, but it could
+    // actually be reachable. Simplified lowering will fallback to a default
+    // float64 add, the type should be the static one: result.
+    if (!speculative_result.IsNone()) return Type::Number();
   }
   return result;
 }
