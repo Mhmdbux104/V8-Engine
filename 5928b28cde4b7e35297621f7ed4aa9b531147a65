@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b16dc63_59960471",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-04-29T11:54:20Z",
+      "side": 1,
+      "message": "ptal. let\u0027s forget the previous version ever existed, no idea what i was thinking...",
+      "revId": "5928b28cde4b7e35297621f7ed4aa9b531147a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
