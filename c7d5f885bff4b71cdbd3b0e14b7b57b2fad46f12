@@ -16,6 +16,23 @@
       "message": "Hi Nico and Olivier, is there anything left to do before this can be merged?",
       "revId": "c7d5f885bff4b71cdbd3b0e14b7b57b2fad46f12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2374f395_88e4ec14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-04-29T09:12:10Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "c7d5f885bff4b71cdbd3b0e14b7b57b2fad46f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
