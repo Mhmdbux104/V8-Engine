@@ -31,6 +31,13 @@ size_t BoundedPageAllocator::size() const { return region_allocator_.size(); }
 void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
                                           size_t alignment,
                                           PageAllocator::Permission access) {
+  return AllocatePagesWithHint(hint, size, alignment, access,
+                               v8::PageAllocator::AllocationHint());
+}
+
+void* BoundedPageAllocator::AllocatePagesWithHint(
+    void* hint, size_t size, size_t alignment, PageAllocator::Permission access,
+    PageAllocator::AllocationHint allocation_hint) {
   MutexGuard guard(&mutex_);
   DCHECK(IsAligned(alignment, region_allocator_.page_size()));
   DCHECK(IsAligned(alignment, allocate_page_size_));
@@ -47,8 +54,12 @@ void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
 
   if (address == RegionAllocator::kAllocationFailure) {
     if (alignment <= allocate_page_size_) {
-      // TODO(ishell): Consider using randomized version here.
-      address = region_allocator_.AllocateRegion(size);
+      if (allocation_hint.may_grow()) {
+        address = region_allocator_.AllocateRegionMayGrow(size);
+      } else {
+        // TODO(ishell): Consider using randomized version here.
+        address = region_allocator_.AllocateRegion(size);
+      }
     } else {
       address = region_allocator_.AllocateAlignedRegion(size, alignment);
     }
