@@ -26,6 +26,7 @@
 #include "src/objects/api-callbacks.h"
 #include "src/objects/cell.h"
 #include "src/objects/descriptor-array.h"
+#include "src/objects/fixed-array.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/instance-type-checker.h"
@@ -2343,6 +2344,83 @@ TNode<Uint32T> CodeStubAssembler::LoadAndUntagFixedArrayBaseLengthAsUint32(
       LoadAndUntagToWord32ObjectField(array, FixedArrayBase::kLengthOffset);
   CSA_DCHECK(this, Int32GreaterThanOrEqual(value, Int32Constant(0)));
   return Unsigned(value);
+}
+
+TNode<Uint32T> CodeStubAssembler::LoadNumberStringCacheCapacity(
+    TNode<NumberStringCache> object) {
+  TNode<Int32T> value =
+      LoadObjectField<Int32T>(object, offsetof(NumberStringCache, capacity_));
+  CSA_DCHECK(this, Int32GreaterThanOrEqual(value, Int32Constant(0)));
+  return Unsigned(value);
+}
+
+TNode<IntPtrT> CodeStubAssembler::NumberStringCacheEntryToOffset(
+    TNode<NumberStringCache> object, TNode<Word32T> entry) {
+  TNode<IntPtrT> entry_index;
+  if (sizeof(NumberStringCacheEntry) == 3 * kTaggedSize) {
+    entry = Int32Add(Int32Add(entry, entry), entry);
+
+  } else {
+    CHECK_EQ(sizeof(NumberStringCacheEntry), 2 * kTaggedSize);
+    entry = Int32Add(entry, entry);
+  }
+  return Signed(TimesTaggedSize(ChangeUint32ToWord(entry)));
+}
+
+void CodeStubAssembler::GotoIfNotNumberStringCacheEntryKeyEqual(
+    TNode<NumberStringCache> number_string_cache, TNode<IntPtrT> entry_offset,
+    TNode<Int32T> key_mantissa, TNode<Int32T> key_exp, Label* if_not_equal) {
+  const int offset_key = OFFSET_OF_DATA_START(NumberStringCache) +
+                         offsetof(NumberStringCacheEntry, key_);
+
+  TNode<Int32T> entry_mantissa = LoadObjectField<Int32T>(
+      number_string_cache,
+      IntPtrAdd(entry_offset,
+                IntPtrConstant(offset_key + kIeeeDoubleMantissaWordOffset)));
+
+  GotoIfNot(Word32Equal(entry_mantissa, key_mantissa), if_not_equal);
+
+  TNode<Int32T> entry_exp = LoadObjectField<Int32T>(
+      number_string_cache,
+      IntPtrAdd(entry_offset,
+                IntPtrConstant(offset_key + kIeeeDoubleExponentWordOffset)));
+
+  GotoIfNot(Word32Equal(entry_exp, key_exp), if_not_equal);
+}
+
+TNode<String> CodeStubAssembler::LoadNumberStringCacheEntryValue(
+    TNode<NumberStringCache> number_string_cache, TNode<IntPtrT> entry_offset) {
+  TNode<IntPtrT> entry_value_offset = IntPtrAdd(
+      entry_offset, IntPtrConstant(OFFSET_OF_DATA_START(NumberStringCache) +
+                                   offsetof(NumberStringCacheEntry, value_)));
+  TNode<String> value =
+      CAST(LoadObjectField(number_string_cache, entry_value_offset));
+  return value;
+}
+
+void CodeStubAssembler::StoreNumberStringCacheEntry(
+    TNode<NumberStringCache> number_string_cache, TNode<IntPtrT> entry_offset,
+    TNode<Int32T> key_mantissa, TNode<Int32T> key_exp, TNode<String> value) {
+  const int offset_key = OFFSET_OF_DATA_START(NumberStringCache) +
+                         offsetof(NumberStringCacheEntry, key_);
+  const int offset_value = OFFSET_OF_DATA_START(NumberStringCache) +
+                           offsetof(NumberStringCacheEntry, value_);
+
+  StoreObjectFieldNoWriteBarrier<Int32T>(
+      number_string_cache,
+      IntPtrAdd(entry_offset,
+                IntPtrConstant(offset_key + kIeeeDoubleMantissaWordOffset)),
+      key_mantissa);
+
+  StoreObjectFieldNoWriteBarrier<Int32T>(
+      number_string_cache,
+      IntPtrAdd(entry_offset,
+                IntPtrConstant(offset_key + kIeeeDoubleExponentWordOffset)),
+      key_exp);
+
+  StoreObjectField(number_string_cache,
+                   IntPtrAdd(entry_offset, IntPtrConstant(offset_value)),
+                   value);
 }
 
 TNode<IntPtrT> CodeStubAssembler::LoadFeedbackVectorLength(
@@ -9137,28 +9215,35 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
     BIND(&query_cache);
 
     // Load the number string cache.
-    TNode<FixedArray> number_string_cache = NumberStringCacheConstant();
+    TNode<NumberStringCache> number_string_cache = NumberStringCacheConstant();
 
-    // Make the hash mask from the length of the number string cache. It
-    // contains two elements (number and string) for each cache entry.
-    TNode<Uint32T> number_string_cache_length =
-        LoadAndUntagFixedArrayBaseLengthAsUint32(number_string_cache);
-    TNode<Int32T> one = Int32Constant(1);
+    // Make the hash mask from the length of the number string cache.
+    TNode<Uint32T> number_string_cache_capacity =
+        LoadNumberStringCacheCapacity(number_string_cache);
     TNode<Word32T> mask =
-        Int32Sub(Word32Shr(number_string_cache_length, one), one);
+        Int32Sub(number_string_cache_capacity, Int32Constant(1));
 
     // Load the smi key, make sure it matches the smi we're looking for.
-    TNode<Word32T> hash = Word32And(int32_value, mask);
-    TNode<IntPtrT> entry_index =
-        Signed(ChangeUint32ToWord(Int32Add(hash, hash)));
-    TNode<Object> smi_key =
-        UnsafeLoadFixedArrayElement(number_string_cache, entry_index);
+    TNode<Word32T> hash = int32_value;
+    TNode<Word32T> entry = Word32And(hash, mask);
+    TNode<IntPtrT> entry_offset =
+        NumberStringCacheEntryToOffset(number_string_cache, entry);
+
     Label if_smi_cache_missed(this);
-    GotoIf(TaggedNotEqual(smi_key, smi_input.value()), &if_smi_cache_missed);
+    TNode<String> maybe_value =
+        LoadNumberStringCacheEntryValue(number_string_cache, entry_offset);
+
+    // Check that the entry is not empty.
+    GotoIf(IsEmptyString(maybe_value), &if_smi_cache_missed);
+
+    // The exponent part of the key contains the NaN upper 32-bit pattern.
+    TNode<Int32T> int32_exp = Int32Constant(kHoleNanUpper32);
+    GotoIfNotNumberStringCacheEntryKeyEqual(number_string_cache, entry_offset,
+                                            int32_value, int32_exp,
+                                            &if_smi_cache_missed);
 
     // Smi match, return value from cache entry.
-    result = CAST(UnsafeLoadFixedArrayElement(number_string_cache, entry_index,
-                                              kTaggedSize));
+    result = maybe_value;
     Goto(&done);
 
     BIND(&if_smi_cache_missed);
@@ -9168,7 +9253,7 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
       // Bailout when the cache is not full-size.
       const int kFullCacheSize =
           isolate()->heap()->MaxNumberToStringCacheSize();
-      Branch(Uint32LessThan(number_string_cache_length,
+      Branch(Uint32LessThan(number_string_cache_capacity,
                             Uint32Constant(kFullCacheSize)),
              bailout, &store_to_cache);
 
@@ -9178,11 +9263,8 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
         result = IntToDecimalString(int32_value);
 
         // Store string into cache.
-        StoreFixedArrayElement(number_string_cache, entry_index,
-                               smi_input.value());
-        StoreFixedArrayElement(number_string_cache,
-                               IntPtrAdd(entry_index, IntPtrConstant(1)),
-                               result.value());
+        StoreNumberStringCacheEntry(number_string_cache, entry_offset,
+                                    int32_value, int32_exp, result.value());
         Goto(&done);
       }
     }
@@ -9191,44 +9273,44 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
   BIND(&not_smi);
   {
     // Load the number string cache.
-    TNode<FixedArray> number_string_cache = NumberStringCacheConstant();
+    TNode<NumberStringCache> number_string_cache = NumberStringCacheConstant();
 
-    // Make the hash mask from the length of the number string cache. It
-    // contains two elements (number and string) for each cache entry.
-    TNode<Uint32T> number_string_cache_length =
-        LoadAndUntagFixedArrayBaseLengthAsUint32(number_string_cache);
-    TNode<Int32T> one = Int32Constant(1);
+    // Make the hash mask from the length of the number string cache.
+    TNode<Uint32T> number_string_cache_capacity =
+        LoadNumberStringCacheCapacity(number_string_cache);
     TNode<Word32T> mask =
-        Int32Sub(Word32Shr(number_string_cache_length, one), one);
+        Int32Sub(number_string_cache_capacity, Int32Constant(1));
 
     // Make a hash from the two 32-bit values of the double.
-    TNode<Int32T> low = LoadObjectField<Int32T>(heap_number_input,
-                                                offsetof(HeapNumber, value_));
-    TNode<Int32T> high = LoadObjectField<Int32T>(
-        heap_number_input, offsetof(HeapNumber, value_) + kIntSize);
-    TNode<Word32T> hash = Word32And(Word32Xor(low, high), mask);
-    TNode<IntPtrT> entry_index =
-        Signed(ChangeUint32ToWord(Int32Add(hash, hash)));
+    TNode<Int32T> hn_mantissa = LoadObjectField<Int32T>(
+        heap_number_input,
+        offsetof(HeapNumber, value_) + kIeeeDoubleMantissaWordOffset);
+    TNode<Int32T> hn_exp = LoadObjectField<Int32T>(
+        heap_number_input,
+        offsetof(HeapNumber, value_) + kIeeeDoubleExponentWordOffset);
+    TNode<Word32T> hash = Word32Xor(hn_mantissa, hn_exp);
+    TNode<Word32T> entry = Word32And(hash, mask);
+    TNode<IntPtrT> entry_offset =
+        NumberStringCacheEntryToOffset(number_string_cache, entry);
 
-    // Cache entry's key must be a heap number
-    TNode<Object> number_key =
-        UnsafeLoadFixedArrayElement(number_string_cache, entry_index);
-    GotoIf(TaggedIsSmi(number_key), bailout);
-    TNode<HeapObject> number_key_heap_object = CAST(number_key);
-    GotoIfNot(IsHeapNumber(number_key_heap_object), bailout);
+    Label if_heap_number_cache_missed(this);
+    TNode<String> maybe_value =
+        LoadNumberStringCacheEntryValue(number_string_cache, entry_offset);
+
+    // Check that the entry is not empty.
+    GotoIf(IsEmptyString(maybe_value), &if_heap_number_cache_missed);
 
     // Cache entry's key must match the heap number value we're looking for.
-    TNode<Int32T> low_compare = LoadObjectField<Int32T>(
-        number_key_heap_object, offsetof(HeapNumber, value_));
-    TNode<Int32T> high_compare = LoadObjectField<Int32T>(
-        number_key_heap_object, offsetof(HeapNumber, value_) + kIntSize);
-    GotoIfNot(Word32Equal(low, low_compare), bailout);
-    GotoIfNot(Word32Equal(high, high_compare), bailout);
+    GotoIfNotNumberStringCacheEntryKeyEqual(number_string_cache, entry_offset,
+                                            hn_mantissa, hn_exp,
+                                            &if_heap_number_cache_missed);
 
     // Heap number match, return value from cache entry.
-    result = CAST(UnsafeLoadFixedArrayElement(number_string_cache, entry_index,
-                                              kTaggedSize));
+    result = maybe_value;
     Goto(&done);
+
+    BIND(&if_heap_number_cache_missed);
+    Goto(bailout);
   }
   BIND(&done);
   return result.value();

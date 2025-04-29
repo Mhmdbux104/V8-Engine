@@ -305,6 +305,9 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
     case CODE_WRAPPER_TYPE:
       Cast<CodeWrapper>(*this)->CodeWrapperVerify(isolate);
       break;
+    case NUMBER_STRING_CACHE_TYPE:
+      Cast<NumberStringCache>(*this)->NumberStringCacheVerify(isolate);
+      break;
 
 #define MAKE_TORQUE_CASE(Name, TYPE)          \
   case TYPE:                                  \
@@ -976,6 +979,12 @@ void ContextCell::ContextCellVerify(Isolate* isolate) {
   CHECK(IsDependentCode(dep_code));
   Object::VerifyPointer(isolate, dep_code);
   Object::VerifyPointer(isolate, tagged);
+}
+
+void NumberStringCache::NumberStringCacheVerify(Isolate* isolate) {
+  for (auto& e : *this) {
+    Object::VerifyPointer(isolate, e.value_.load());
+  }
 }
 
 void FeedbackMetadata::FeedbackMetadataVerify(Isolate* isolate) {

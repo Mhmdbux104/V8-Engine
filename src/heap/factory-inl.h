@@ -20,6 +20,7 @@
 #include "src/objects/foreign.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/heap-object.h"
+#include "src/objects/number-string-cache-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/oddball.h"
 #include "src/objects/string-inl.h"
@@ -156,33 +157,47 @@ Factory::CodeBuilder& Factory::CodeBuilder::set_interpreter_data(
   return *this;
 }
 
-void Factory::NumberToStringCacheSet(DirectHandle<Object> number, int hash,
+uint32_t Factory::NumberToStringCacheHash(Tagged<Smi> number) {
+  return NumberStringCache::GetHash(number);
+}
+
+uint32_t Factory::NumberToStringCacheHash(double number) {
+  return NumberStringCache::GetHash(number);
+}
+
+void Factory::NumberToStringCacheSet(DirectHandle<Number> number, uint32_t hash,
                                      DirectHandle<String> js_string) {
-  if (!IsUndefined(number_string_cache()->get(hash * 2), isolate()) &&
-      !isolate()->MemorySaverModeEnabled()) {
-    int full_size = isolate()->heap()->MaxNumberToStringCacheSize();
-    if (number_string_cache()->length() != full_size) {
-      DirectHandle<FixedArray> new_cache =
-          NewFixedArray(full_size, AllocationType::kOld);
+  ReadOnlyRoots roots(isolate());
+
+  bool is_entry_occupied = false;
+  InternalIndex entry =
+      number_string_cache()->GetEntryIndex(roots, hash, &is_entry_occupied);
+  DCHECK(entry.is_found());
+
+  if (is_entry_occupied && !isolate()->MemorySaverModeEnabled()) {
+    uint32_t full_size = isolate()->heap()->MaxNumberToStringCacheSize();
+    if (number_string_cache()->capacity() != full_size) {
+      DirectHandle<NumberStringCache> new_cache =
+          NumberStringCache::New(isolate(), full_size, AllocationType::kOld);
       isolate()->heap()->set_number_string_cache(*new_cache);
+
+      DisallowGarbageCollection no_gc;
+      // Cant's use entry value here because new cache has a different size.
+      new_cache->Set(*number, *js_string, hash);
       return;
     }
   }
   DisallowGarbageCollection no_gc;
-  Tagged<FixedArray> cache = *number_string_cache();
-  cache->set(hash * 2, *number);
-  cache->set(hash * 2 + 1, *js_string);
+  number_string_cache()->Set(entry, *number, *js_string);
 }
 
-Handle<Object> Factory::NumberToStringCacheGet(Tagged<Object> number,
-                                               int hash) {
+Handle<Object> Factory::NumberToStringCacheGet(Tagged<Number> number,
+                                               uint32_t hash) {
   DisallowGarbageCollection no_gc;
-  Tagged<FixedArray> cache = *number_string_cache();
-  Tagged<Object> key = cache->get(hash * 2);
-  if (key == number ||
-      (IsHeapNumber(key) && IsHeapNumber(number) &&
-       Cast<HeapNumber>(key)->value() == Cast<HeapNumber>(number)->value())) {
-    return Handle<String>(Cast<String>(cache->get(hash * 2 + 1)), isolate());
+  ReadOnlyRoots roots(isolate());
+  InternalIndex entry = number_string_cache()->FindEntry(roots, number, hash);
+  if (entry.is_found()) {
+    return handle(number_string_cache()->GetValue(entry), isolate());
   }
   return undefined_value();
 }

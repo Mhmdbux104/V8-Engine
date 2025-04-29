@@ -50,6 +50,20 @@ namespace v8::internal {
 
 namespace {
 constexpr char kUnavailableString[] = "unavailable";
+
+void PrintDouble(std::ostream& os, double val) {
+  if (i::IsMinusZero(val)) {
+    os << "-0.0";
+  } else if (val == DoubleToInteger(val) && val >= kMinSafeInteger &&
+             val <= kMaxSafeInteger) {
+    // Print integer HeapNumbers in safe integer range with max precision: as
+    // 9007199254740991.0 instead of 9.0072e+15
+    int64_t i = static_cast<int64_t>(val);
+    os << i << ".0";
+  } else {
+    os << val;
+  }
+}
 }  // namespace
 
 #ifdef OBJECT_PRINT
@@ -255,6 +269,9 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {
       break;
     case HASH_TABLE_TYPE:
       Cast<ObjectHashTable>(*this)->ObjectHashTablePrint(os);
+      break;
+    case NUMBER_STRING_CACHE_TYPE:
+      Cast<NumberStringCache>(*this)->NumberStringCachePrint(os);
       break;
     case NAME_TO_INDEX_HASH_TABLE_TYPE:
       Cast<NameToIndexHashTable>(*this)->NameToIndexHashTablePrint(os);
@@ -1681,6 +1698,25 @@ void FeedbackCell::FeedbackCellPrint(std::ostream& os) {
   }
 
 #endif  // V8_ENABLE_LEAPTIERING
+  os << "\n";
+}
+
+void NumberStringCache::NumberStringCachePrint(std::ostream& os) {
+  PrintHeader(os, "NumberStringCache");
+  ReadOnlyRoots roots = GetReadOnlyRoots();
+  for (InternalIndex entry : InternalIndex::Range(capacity())) {
+    Tagged<String> value = GetRawValue(entry);
+    if (value == roots.empty_string()) continue;
+
+    auto key = GetKey(entry);
+    os << "\n - ";
+    if (key.kind == kSmi) {
+      os << key.smi_value;
+    } else {
+      PrintDouble(os, key.double_value);
+    }
+    os << " - " << Brief(value);
+  }
   os << "\n";
 }
 
@@ -3891,18 +3927,7 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {
 }
 
 void HeapNumber::HeapNumberShortPrint(std::ostream& os) {
-  double val = value();
-  if (i::IsMinusZero(val)) {
-    os << "-0.0";
-  } else if (val == DoubleToInteger(val) && val >= kMinSafeInteger &&
-             val <= kMaxSafeInteger) {
-    // Print integer HeapNumbers in safe integer range with max precision: as
-    // 9007199254740991.0 instead of 9.0072e+15
-    int64_t i = static_cast<int64_t>(val);
-    os << i << ".0";
-  } else {
-    os << val;
-  }
+  PrintDouble(os, value());
 }
 
 // TODO(cbruni): remove once the new maptracer is in place.

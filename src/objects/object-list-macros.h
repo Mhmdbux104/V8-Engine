@@ -75,6 +75,7 @@ namespace internal {
   V(FixedDoubleArray)                         \
   V(FreeSpace)                                \
   V(InstructionStream)                        \
+  V(NumberStringCache)                        \
   V(ObjectBoilerplateDescription)             \
   V(PreparseData)                             \
   V(PropertyArray)                            \
@@ -219,6 +220,7 @@ namespace internal {
   V(NativeContext)                              \
   V(NormalizedMapCache)                         \
   V(NumberDictionary)                           \
+  V(NumberStringCache)                          \
   V(ObjectHashSet)                              \
   V(ObjectHashTable)                            \
   V(ObjectTemplateInfo)                         \

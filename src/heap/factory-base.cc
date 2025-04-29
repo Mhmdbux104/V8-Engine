@@ -1032,9 +1032,9 @@ Handle<String> FactoryBase<Impl>::NumberToString(DirectHandle<Object> number,
 template <typename Impl>
 Handle<String> FactoryBase<Impl>::HeapNumberToString(
     DirectHandle<HeapNumber> number, double value, NumberCacheMode mode) {
-  int hash = mode == NumberCacheMode::kIgnore
-                 ? 0
-                 : impl()->NumberToStringCacheHash(value);
+  uint32_t hash = mode == NumberCacheMode::kIgnore
+                      ? 0
+                      : impl()->NumberToStringCacheHash(value);
 
   if (mode == NumberCacheMode::kBoth) {
     Handle<Object> cached = impl()->NumberToStringCacheGet(*number, hash);

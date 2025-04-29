@@ -55,14 +55,14 @@ Tagged<HeapObject> LocalFactory::AllocateRaw(int size,
       size, allocation, AllocationOrigin::kRuntime, alignment));
 }
 
-int LocalFactory::NumberToStringCacheHash(Tagged<Smi>) { return 0; }
+uint32_t LocalFactory::NumberToStringCacheHash(Tagged<Smi>) { return 0; }
 
-int LocalFactory::NumberToStringCacheHash(double) { return 0; }
+uint32_t LocalFactory::NumberToStringCacheHash(double) { return 0; }
 
-void LocalFactory::NumberToStringCacheSet(DirectHandle<Object>, int,
+void LocalFactory::NumberToStringCacheSet(DirectHandle<Number>, uint32_t,
                                           DirectHandle<String>) {}
 
-Handle<Object> LocalFactory::NumberToStringCacheGet(Tagged<Object>, int) {
+Handle<Object> LocalFactory::NumberToStringCacheGet(Tagged<Number>, uint32_t) {
   return undefined_value();
 }
 

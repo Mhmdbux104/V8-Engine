@@ -1875,6 +1875,8 @@ if (v8_postmortem_support) {
       "src/objects/megadom-handler-inl.h",
       "src/objects/name.h",
       "src/objects/name-inl.h",
+      "src/objects/number-string-cache.h",
+      "src/objects/number-string-cache-inl.h",
       "src/objects/objects.h",
       "src/objects/objects-inl.h",
       "src/objects/oddball.h",

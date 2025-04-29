@@ -1628,7 +1628,7 @@ class Heap final {
   }
 
   // Calculates the nof entries for the full sized number to string cache.
-  inline int MaxNumberToStringCacheSize() const;
+  inline uint32_t MaxNumberToStringCacheSize() const;
 
   // Ensure that we have swept all spaces in such a way that we can iterate
   // over all objects.

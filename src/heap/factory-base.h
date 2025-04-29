@@ -460,6 +460,7 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   friend class TaggedArrayBase;
   template <class Derived, class Shape, class Super>
   friend class PrimitiveArrayBase;
+  friend class NumberStringCache;
 };
 
 extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
