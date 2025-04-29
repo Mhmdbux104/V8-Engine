@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d9c83f_5bcd8480",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-29T11:23:28Z",
+      "side": 1,
+      "message": "I renamed the enum, but leaving the values as is.\nRenaming the values is part of the other open comment imo.",
+      "parentUuid": "4611b805_73279b57",
+      "range": {
+        "startLine": 375,
+        "startChar": 13,
+        "endLine": 375,
+        "endChar": 20
+      },
+      "revId": "a441eacffe8971993b688f0bb235924455b86bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeff74d4_1955d204",
