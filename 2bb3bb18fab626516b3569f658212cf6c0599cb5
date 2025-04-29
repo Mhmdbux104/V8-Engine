@@ -16,6 +16,23 @@
       "message": "PTAL, note that I only touched the decoders here and didn\u0027t do anything larger for now. 😊",
       "revId": "2bb3bb18fab626516b3569f658212cf6c0599cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9fa0d1_24b335a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-29T10:28:04Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "2bb3bb18fab626516b3569f658212cf6c0599cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
