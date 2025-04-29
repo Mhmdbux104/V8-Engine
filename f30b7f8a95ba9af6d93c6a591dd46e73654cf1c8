@@ -50,6 +50,24 @@
       "message": "nit: `static_method`",
       "revId": "f30b7f8a95ba9af6d93c6a591dd46e73654cf1c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f337dc_f0fba861",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2992,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-29T12:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ff4c31_249b2a4c",
+      "revId": "f30b7f8a95ba9af6d93c6a591dd46e73654cf1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
