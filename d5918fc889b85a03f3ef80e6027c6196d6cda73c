@@ -68,6 +68,24 @@
       ],
       "revId": "d5918fc889b85a03f3ef80e6027c6196d6cda73c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624de8ec_5678aeda",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-04-29T16:15:03Z",
+      "side": 1,
+      "message": "I agree, cleaned it up in the latest patchset",
+      "parentUuid": "70018458_1ca9589f",
+      "revId": "d5918fc889b85a03f3ef80e6027c6196d6cda73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
