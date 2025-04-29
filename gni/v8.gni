@@ -254,9 +254,10 @@ assert(v8_enable_turbofan || !v8_enable_webassembly,
 if (v8_target_is_simulator == "") {
   # We compare target cpu with v8 target cpu to not affect simulator builds for
   # making cross-compile snapshots.
-  v8_target_is_simulator =
-      (target_cpu != v8_target_cpu && !v8_multi_arch_build) ||
-      (current_cpu != v8_current_cpu && v8_multi_arch_build)
+  #v8_target_is_simulator =
+      #(target_cpu != v8_target_cpu && !v8_multi_arch_build) ||
+      #(current_cpu != v8_current_cpu && v8_multi_arch_build)
+  v8_target_is_simulator = false
 }
 
 # Points to // in v8 stand-alone or to //v8/ in chromium. We need absolute

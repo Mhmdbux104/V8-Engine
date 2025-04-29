@@ -4715,7 +4715,7 @@ v8_header_set("v8_internal_headers") {
     if (v8_enable_webassembly) {
       # Trap handling is enabled on arm64 Mac and Linux and in simulators on
       # x64 on Linux and Mac.
-      if ((current_cpu == "arm64" &&
+      if (((current_cpu == "arm64" || current_cpu == "arm64e") &&
            (is_linux || is_chromeos || is_mac || is_ios)) ||
           (current_cpu == "x64" && (is_linux || is_chromeos || is_mac))) {
         sources += [ "src/trap-handler/handler-inside-posix.h" ]
@@ -6064,7 +6064,8 @@ v8_source_set("v8_base_without_compiler") {
     ]
     if (v8_enable_webassembly) {
       # Trap handling is enabled on arm64 and x64, on Linux, Mac and Windows.
-      if ((current_cpu == "arm64" && (is_linux || is_chromeos || is_apple)) ||
+      if (((current_cpu == "arm64" || current_cpu == "arm64e") &&
+           (is_linux || is_chromeos || is_apple)) ||
           (current_cpu == "x64" && (is_linux || is_chromeos || is_mac))) {
         sources += [
           "src/trap-handler/handler-inside-posix.cc",
@@ -6966,7 +6967,7 @@ v8_source_set("v8_heap_base") {
     sources += [ "src/heap/base/asm/ia32/push_registers_asm.cc" ]
   } else if (current_cpu == "arm") {
     sources += [ "src/heap/base/asm/arm/push_registers_asm.cc" ]
-  } else if (current_cpu == "arm64") {
+  } else if (current_cpu == "arm64" || current_cpu == "arm64e") {
     sources += [ "src/heap/base/asm/arm64/push_registers_asm.cc" ]
   } else if (current_cpu == "ppc64") {
     sources += [ "src/heap/base/asm/ppc/push_registers_asm.cc" ]

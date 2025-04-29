@@ -4,6 +4,8 @@
 
 #include "src/snapshot/read-only-deserializer.h"
 
+#include <ptrauth.h>
+
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/read-only-heap.h"
@@ -242,6 +244,14 @@ class ObjectPostProcessor final {
           refs == nullptr
               ? reinterpret_cast<Address>(NoExternalReferencesCallback)
               : static_cast<Address>(refs[index]);
+#if 0
+      Address address;
+      if (refs) {
+        address = reinterpret_cast<Address>(ptrauth_strip(reinterpret_cast<void*>(refs[index]), ptrauth_key_function_pointer));
+      } else {
+        address = reinterpret_cast<Address>(ptrauth_strip(&NoExternalReferencesCallback, ptrauth_key_function_pointer));
+      }
+#endif
       DCHECK_NE(address, kNullAddress);
       return address;
     }

@@ -176,7 +176,7 @@ inline bool IsTrapHandlerEnabled() {
 // https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100641
 extern __thread int g_thread_in_wasm_code;
 #else
-extern thread_local int g_thread_in_wasm_code;
+// extern thread_local int g_thread_in_wasm_code;
 #endif
 
 // Return the address of the thread-local {g_thread_in_wasm_code} variable. This
@@ -187,21 +187,10 @@ V8_NOINLINE TH_EXPORT_PRIVATE int* GetThreadInWasmThreadLocalAddress();
 // On Windows, asan installs its own exception handler which maps shadow
 // memory. Since our exception handler may be executed before the asan exception
 // handler, we have to make sure that asan shadow memory is not accessed here.
-TH_DISABLE_ASAN inline bool IsThreadInWasm() { return g_thread_in_wasm_code; }
+TH_DISABLE_ASAN bool IsThreadInWasm();
 
-inline void SetThreadInWasm() {
-  if (IsTrapHandlerEnabled()) {
-    TH_DCHECK(!IsThreadInWasm());
-    g_thread_in_wasm_code = true;
-  }
-}
-
-inline void ClearThreadInWasm() {
-  if (IsTrapHandlerEnabled()) {
-    TH_DCHECK(IsThreadInWasm());
-    g_thread_in_wasm_code = false;
-  }
-}
+void SetThreadInWasm();
+void ClearThreadInWasm();
 
 bool RegisterDefaultTrapHandler();
 TH_EXPORT_PRIVATE void RemoveTrapHandler();
@@ -218,7 +207,7 @@ TH_EXPORT_PRIVATE size_t GetRecoveredTrapCount();
 TH_EXPORT_PRIVATE void AssertThreadNotInWasm();
 #else
 inline void AssertThreadNotInWasm() {
-  TH_DCHECK(!g_is_trap_handler_enabled || !g_thread_in_wasm_code);
+  // TH_DCHECK(!g_is_trap_handler_enabled || !g_thread_in_wasm_code);
 }
 #endif
 

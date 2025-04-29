@@ -120,13 +120,13 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
   // the first check in the trap handler to guarantee that the
   // g_thread_in_wasm_code flag is only set in wasm code. Otherwise a later
   // signal handler is executed with the flag set.
-  if (!g_thread_in_wasm_code) return false;
+  if (!IsThreadInWasm()) return false;
 
   // Clear g_thread_in_wasm_code, primarily to protect against nested faults.
   // The only path that resets the flag to true is if we find a landing pad (in
   // which case this function returns true). Otherwise we leave the flag unset
   // since we do not return to wasm code.
-  g_thread_in_wasm_code = false;
+  ClearThreadInWasm();
 
   // Bail out early in case we got called for the wrong kind of signal.
   if (signum != kOobSignal) return false;
@@ -154,7 +154,8 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
 #if V8_HOST_ARCH_X64
     auto* context_ip = CONTEXT_REG(rip, RIP);
 #elif V8_HOST_ARCH_ARM64
-    auto* context_ip = CONTEXT_PC();
+    // auto* context_ip = CONTEXT_PC();
+    uintptr_t* context_ip = nullptr;
 #elif V8_HOST_ARCH_LOONG64
     auto* context_ip = CONTEXT_PC();
 #elif V8_HOST_ARCH_RISCV64
@@ -217,7 +218,7 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
   // This should only be done once the signal is blocked again (outside the
   // {UnmaskOobSignalScope}) to ensure that we do not catch a signal we raise
   // inside of the handler.
-  g_thread_in_wasm_code = true;
+  SetThreadInWasm();
   return true;
 }
 

@@ -131,14 +131,14 @@ struct ExternalPointerTableEntry {
       return tag_range.Contains(tag);
     }
 
-    Address Untag(ExternalPointerTagRange tag_range) const {
+    Address Untag2(ExternalPointerTagRange tag_range) const {
       Address content = encoded_word_;
       SBXCHECK(CheckTag(content, tag_range));
       return content & kExternalPointerPayloadMask;
     }
 
-    Address Untag(ExternalPointerTag tag) const {
-      return Untag(ExternalPointerTagRange(tag, tag));
+    Address Untag2(ExternalPointerTag tag) const {
+      return Untag2(ExternalPointerTagRange(tag, tag));
     }
 
     bool IsTaggedWithTagIn(ExternalPointerTagRange tag_range) const {
@@ -176,7 +176,7 @@ struct ExternalPointerTableEntry {
     }
 
     Address ExtractEvacuationEntryHandleLocation() const {
-      return Untag(kExternalPointerEvacuationEntryTag);
+      return Untag2(kExternalPointerEvacuationEntryTag);
     }
 
     bool ContainsPointer() const {
@@ -203,7 +203,7 @@ struct ExternalPointerTableEntry {
   }
 
   inline void MaybeUpdateRawPointerForLSan(Address value) {
-#if defined(LEAK_SANITIZER)
+#if defined(LEAK_SANITIZER) || defined(__arm64e__)
     raw_pointer_for_lsan_ = value;
 #endif  // LEAK_SANITIZER
   }
@@ -213,7 +213,7 @@ struct ExternalPointerTableEntry {
   // external pointer).
   std::atomic<Payload> payload_;
 
-#if defined(LEAK_SANITIZER)
+#if defined(LEAK_SANITIZER) || defined(__arm64e__)
   //  When LSan is active, it must be able to detect live references to heap
   //  allocations from an external pointer table. It will, however, not be able
   //  to recognize the encoded pointers as they will have their top bits set. So
@@ -231,7 +231,7 @@ struct ExternalPointerTableEntry {
 #endif  // LEAK_SANITIZER
 };
 
-#if defined(LEAK_SANITIZER)
+#if defined(LEAK_SANITIZER) || defined(__arm64e__)
 //  When LSan is active, we need "fat" entries, see above.
 static_assert(sizeof(ExternalPointerTableEntry) == 16);
 #else
@@ -312,7 +312,7 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
       CompactibleExternalEntityTable<ExternalPointerTableEntry,
                                      kExternalPointerTableReservationSize>;
 
-#if defined(LEAK_SANITIZER)
+#if defined(LEAK_SANITIZER) || defined(__arm64e__)
   //  When LSan is active, we use "fat" entries, see above.
   static_assert(kMaxExternalPointers == kMaxCapacity * 2);
 #else
