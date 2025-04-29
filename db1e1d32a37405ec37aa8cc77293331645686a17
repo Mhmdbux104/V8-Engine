@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "791c96b8_ba180d57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-04-29T11:54:18Z",
+      "side": 1,
+      "message": "PTAL! This is technically a API-breaking change. However, I couldn\u0027t find a single user that actually uses the WriteOptions for this API, so maybe we can just do this change. If there are any users, it will now at least be a compile-time error that should then be fairly easy to fix...\nThe alternative would probably be to introduce an entire new Utf8ValueV2 since we cannot introduce a new constructor (it would be ambiguous). That would be quite an effort though, there seem to be hundreds of users of Utf8Value in chromium/v8",
+      "revId": "db1e1d32a37405ec37aa8cc77293331645686a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
