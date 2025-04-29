@@ -595,10 +595,12 @@ class ParserBase {
         : bound_names(1, parser->zone()),
           mode(ForEachStatement::ENUMERATE),
           position(kNoSourcePosition),
+          of_in_position(kNoSourcePosition),
           parsing_result() {}
     ZonePtrList<const AstRawString> bound_names;
     ForEachStatement::VisitMode mode;
     int position;
+    int of_in_position;
     DeclarationParsingResult parsing_result;
   };
 
@@ -1045,12 +1047,14 @@ class ParserBase {
     }
   }
 
-  bool CheckInOrOf(ForEachStatement::VisitMode* visit_mode) {
+  bool CheckInOrOf(ForInfo& info) {
     if (Check(Token::kIn)) {
-      *visit_mode = ForEachStatement::ENUMERATE;
+      info.mode = ForEachStatement::ENUMERATE;
+      info.of_in_position = position();
       return true;
     } else if (CheckContextualKeyword(Token::kOf)) {
-      *visit_mode = ForEachStatement::ITERATE;
+      info.mode = ForEachStatement::ITERATE;
+      info.of_in_position = position();
       return true;
     }
     return false;
@@ -6581,7 +6585,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     DCHECK(IsLexicalVariableMode(for_info.parsing_result.descriptor.mode));
     for_info.position = position();
 
-    if (CheckInOrOf(&for_info.mode)) {
+    if (CheckInOrOf(for_info)) {
       scope()->set_is_hidden();
       if (starts_with_using_or_await_using_keyword &&
           for_info.mode == ForEachStatement::ENUMERATE) {
@@ -6619,7 +6623,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     DCHECK_EQ(for_info.parsing_result.descriptor.mode, VariableMode::kVar);
     for_info.position = position();
 
-    if (CheckInOrOf(&for_info.mode)) {
+    if (CheckInOrOf(for_info)) {
       return ParseForEachStatementWithDeclarations(stmt_pos, &for_info, labels,
                                                    own_labels, scope());
     }
@@ -6643,7 +6647,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
                                  !scanner()->literal_contains_escapes();
       // Initializer is reference followed by in/of.
       lhs_end_pos = end_position();
-      is_for_each = CheckInOrOf(&for_info.mode);
+      is_for_each = CheckInOrOf(for_info);
       if (is_for_each) {
         if ((starts_with_let || expression_is_async) &&
             for_info.mode == ForEachStatement::ITERATE) {
@@ -6715,7 +6719,7 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
   Target target(this, loop, labels, own_labels, Target::TARGET_FOR_ANONYMOUS);
 
   Scope* enumerable_block_scope = NewScope(BLOCK_SCOPE);
-  enumerable_block_scope->set_start_position(position());
+  enumerable_block_scope->set_start_position(peek_position());
   enumerable_block_scope->set_is_hidden();
   ExpressionT enumerable = impl()->NullExpression();
   {
@@ -6750,6 +6754,7 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
     body_block->statements()->Add(body, zone());
 
     if (IsLexicalVariableMode(for_info->parsing_result.descriptor.mode)) {
+      scope()->set_start_position(for_info->of_in_position);
       scope()->set_end_position(end_position());
       body_block->set_scope(scope()->FinalizeBlockScope());
     }

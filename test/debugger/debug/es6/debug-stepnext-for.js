@@ -196,6 +196,9 @@ var expected = [
   // For-of, empty: [Symbol.iterator](), next() once
   'n16',
   'n11',
+  'n11',
+  'n11',
+  'n11',
   // Spread: expression statement
   'o2',
   // Exit.

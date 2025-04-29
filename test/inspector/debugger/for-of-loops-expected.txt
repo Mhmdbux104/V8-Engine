@@ -251,12 +251,6 @@ testFunction (test.js:25:11)
             return { value: this.i++, done: false };#
           }
 
-testFunction (test.js:25:11)
-(anonymous) (expr.js:0:0)
-  };
-  for (var #k of iterable) { all.push(k); }
-  iterable.i = 0;
-
 testFunction (test.js:25:32)
 (anonymous) (expr.js:0:0)
   };
@@ -342,12 +336,6 @@ testFunction (test.js:27:11)
           if (this.i < 1) {
             return { value: this.i++, done: false };#
           }
-
-testFunction (test.js:27:11)
-(anonymous) (expr.js:0:0)
-  iterable.i = 0;
-  for (let #k of iterable) { all.push(k); }
-}
 
 testFunction (test.js:27:32)
 (anonymous) (expr.js:0:0)

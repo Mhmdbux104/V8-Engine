@@ -57,7 +57,7 @@ Running test: testEachPause
             type : object
         }
         startLocation : {
-            columnNumber : 9
+            columnNumber : 8
             lineNumber : 2
             scriptId : <scriptId>
         }
@@ -84,6 +84,25 @@ Running test: testEachPause
         type : local
     }
     [2] : {
+        endLocation : {
+            columnNumber : 0
+            lineNumber : 0
+            scriptId : <scriptId>
+        }
+        object : {
+            className : Object
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+        startLocation : {
+            columnNumber : 0
+            lineNumber : 0
+            scriptId : <scriptId>
+        }
+        type : block
+    }
+    [3] : {
         object : {
             className : global
             description : global
