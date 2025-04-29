@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "87c91f4b7cf2097e2fd64bdfbd8854432793517d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09024681_3f71c6a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-29T13:44:58Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "87c91f4b7cf2097e2fd64bdfbd8854432793517d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736a12fd_fbfce599",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-29T13:44:58Z",
+      "side": 1,
+      "message": "I assume we still have some configuration that exercises the arm64 simulator?",
+      "range": {
+        "startLine": 332,
+        "startChar": 3,
+        "endLine": 332,
+        "endChar": 23
+      },
+      "revId": "87c91f4b7cf2097e2fd64bdfbd8854432793517d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
