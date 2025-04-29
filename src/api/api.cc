@@ -827,7 +827,8 @@ bool Data::IsCppHeapExternal() const {
 void Context::Enter() {
   i::DisallowGarbageCollection no_gc;
   i::Tagged<i::NativeContext> env = *Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = env->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(env));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScopeImplementer* impl = i_isolate->handle_scope_implementer();
   impl->EnterContext(env);
@@ -837,7 +838,8 @@ void Context::Enter() {
 
 void Context::Exit() {
   auto env = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = env->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*env));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScopeImplementer* impl = i_isolate->handle_scope_implementer();
   if (!Utils::ApiCheck(impl->LastEnteredContextWas(*env), "v8::Context::Exit()",
@@ -854,7 +856,8 @@ Context::BackupIncumbentScope::BackupIncumbentScope(
   DCHECK(!backup_incumbent_context_.IsEmpty());
 
   auto env = Utils::OpenDirectHandle(*backup_incumbent_context_);
-  i::Isolate* i_isolate = env->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*env));
 
   js_stack_comparable_address_ =
       i::SimulatorStack::RegisterJSStackComparableAddress(i_isolate);
@@ -868,7 +871,8 @@ Context::BackupIncumbentScope::BackupIncumbentScope(
 
 Context::BackupIncumbentScope::~BackupIncumbentScope() {
   auto env = Utils::OpenDirectHandle(*backup_incumbent_context_);
-  i::Isolate* i_isolate = env->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*env));
 
   i::SimulatorStack::UnregisterJSStackComparableAddress(i_isolate);
 
@@ -882,7 +886,8 @@ static_assert(i::Internals::kEmbedderDataSlotExternalPointerOffset ==
 static i::DirectHandle<i::EmbedderDataArray> EmbedderDataFor(
     Context* context, int index, bool can_grow, const char* location) {
   auto env = Utils::OpenDirectHandle(context);
-  i::Isolate* i_isolate = env->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*env));
   DCHECK_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   bool ok = Utils::ApiCheck(i::IsNativeContext(*env), location,
                             "Not a native context") &&
@@ -917,7 +922,8 @@ v8::Local<v8::Value> Context::SlowGetEmbedderData(int index) {
   i::DirectHandle<i::EmbedderDataArray> data =
       EmbedderDataFor(this, index, false, location);
   if (data.is_null()) return Local<Value>();
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(this)));
   return Utils::ToLocal(i::direct_handle(
       i::EmbedderDataSlot(*data, index).load_tagged(), i_isolate));
 }
@@ -935,7 +941,8 @@ void Context::SetEmbedderData(int index, v8::Local<Value> value) {
 
 void* Context::SlowGetAlignedPointerFromEmbedderData(int index) {
   const char* location = "v8::Context::GetAlignedPointerFromEmbedderData()";
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(this)));
   i::HandleScope handle_scope(i_isolate);
   i::DirectHandle<i::EmbedderDataArray> data =
       EmbedderDataFor(this, index, false, location);
@@ -949,7 +956,8 @@ void* Context::SlowGetAlignedPointerFromEmbedderData(int index) {
 
 void Context::SetAlignedPointerInEmbedderData(int index, void* value) {
   const char* location = "v8::Context::SetAlignedPointerInEmbedderData()";
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(this)));
   i::DirectHandle<i::EmbedderDataArray> data =
       EmbedderDataFor(this, index, true, location);
   bool ok = i::EmbedderDataSlot(*data, index)
@@ -1544,7 +1552,8 @@ void ObjectTemplateSetNamedPropertyHandler(
     ObjectTemplate* templ, Getter getter, Setter setter, Query query,
     Descriptor descriptor, Deleter remover, Enumerator enumerator,
     Definer definer, Local<Value> data, PropertyHandlerFlags flags) {
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(templ)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(templ)));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScope scope(i_isolate);
   auto cons = EnsureConstructor(i_isolate, templ);
@@ -1565,7 +1574,8 @@ void ObjectTemplate::SetHandler(
 }
 
 void ObjectTemplate::MarkAsUndetectable() {
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(this)));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScope scope(i_isolate);
   auto cons = EnsureConstructor(i_isolate, this);
@@ -1575,7 +1585,8 @@ void ObjectTemplate::MarkAsUndetectable() {
 
 void ObjectTemplate::SetAccessCheckCallback(AccessCheckCallback callback,
                                             Local<Value> data) {
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(this)));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScope scope(i_isolate);
   auto cons = EnsureConstructor(i_isolate, this);
@@ -1604,7 +1615,8 @@ void ObjectTemplate::SetAccessCheckCallbackAndHandler(
     const NamedPropertyHandlerConfiguration& named_handler,
     const IndexedPropertyHandlerConfiguration& indexed_handler,
     Local<Value> data) {
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(this)));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScope scope(i_isolate);
   auto cons = EnsureConstructor(i_isolate, this);
@@ -1641,7 +1653,8 @@ void ObjectTemplate::SetAccessCheckCallbackAndHandler(
 
 void ObjectTemplate::SetHandler(
     const IndexedPropertyHandlerConfiguration& config) {
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(this)));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScope scope(i_isolate);
   auto cons = EnsureConstructor(i_isolate, this);
@@ -1655,7 +1668,8 @@ void ObjectTemplate::SetHandler(
 
 void ObjectTemplate::SetCallAsFunctionHandler(FunctionCallback callback,
                                               Local<Value> data) {
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(this)));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScope scope(i_isolate);
   auto cons = EnsureConstructor(i_isolate, this);
@@ -1678,7 +1692,8 @@ int ObjectTemplate::InternalFieldCount() const {
 }
 
 void ObjectTemplate::SetInternalFieldCount(int value) {
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(this)));
   if (!Utils::ApiCheck(i::Smi::IsValid(value),
                        "v8::ObjectTemplate::SetInternalFieldCount()",
                        "Invalid embedder field count")) {
@@ -1700,7 +1715,8 @@ bool ObjectTemplate::IsImmutableProto() const {
 
 void ObjectTemplate::SetImmutableProto() {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   self->set_immutable_proto(true);
 }
@@ -1711,7 +1727,8 @@ bool ObjectTemplate::IsCodeLike() const {
 
 void ObjectTemplate::SetCodeLike() {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   self->set_code_like(true);
 }
@@ -1980,7 +1997,8 @@ Local<Value> Script::GetResourceName() {
   auto func = Utils::OpenDirectHandle(this);
   i::Tagged<i::SharedFunctionInfo> sfi = func->shared();
   CHECK(IsScript(sfi->script()));
-  i::Isolate* i_isolate = func->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*func));
   return ToApiHandle<Value>(
       i::direct_handle(i::Cast<i::Script>(sfi->script())->name(), i_isolate));
 }
@@ -1988,7 +2006,8 @@ Local<Value> Script::GetResourceName() {
 std::vector<int> Script::GetProducedCompileHints() const {
   i::DisallowGarbageCollection no_gc;
   auto func = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = func->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*func));
   i::Tagged<i::SharedFunctionInfo> sfi = func->shared();
   CHECK(IsScript(sfi->script()));
   i::Tagged<i::Script> script = i::Cast<i::Script>(sfi->script());
@@ -2011,7 +2030,8 @@ std::vector<int> Script::GetProducedCompileHints() const {
 Local<CompileHintsCollector> Script::GetCompileHintsCollector() const {
   i::DisallowGarbageCollection no_gc;
   auto func = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = func->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*func));
   i::Tagged<i::SharedFunctionInfo> sfi = func->shared();
   CHECK(IsScript(sfi->script()));
   i::DirectHandle<i::Script> script(i::Cast<i::Script>(sfi->script()),
@@ -2099,7 +2119,8 @@ Local<Data> FixedArray::Get(Local<Context> context, int i) const {
 
 Local<String> ModuleRequest::GetSpecifier() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   return ToApiHandle<String>(i::direct_handle(self->specifier(), i_isolate));
 }
 
@@ -2114,7 +2135,8 @@ int ModuleRequest::GetSourceOffset() const {
 
 Local<FixedArray> ModuleRequest::GetImportAttributes() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   return ToApiHandle<FixedArray>(
       i::direct_handle(self->import_attributes(), i_isolate));
 }
@@ -2145,14 +2167,16 @@ Local<Value> Module::GetException() const {
   Utils::ApiCheck(GetStatus() == kErrored, "v8::Module::GetException",
                   "Module status must be kErrored");
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   return ToApiHandle<Value>(i::direct_handle(self->GetException(), i_isolate));
 }
 
 Local<FixedArray> Module::GetModuleRequests() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   DCHECK_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   if (i::IsSyntheticModule(*self)) {
     // Synthetic modules are leaf nodes in the module graph. They have no
@@ -2167,7 +2191,8 @@ Local<FixedArray> Module::GetModuleRequests() const {
 
 Location Module::SourceOffsetToLocation(int offset) const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScope scope(i_isolate);
   Utils::ApiCheck(
@@ -2185,7 +2210,8 @@ Local<Value> Module::GetModuleNamespace() {
       GetStatus() >= kInstantiated, "v8::Module::GetModuleNamespace",
       "v8::Module::GetModuleNamespace must be used on an instantiated module");
   auto self = Utils::OpenHandle(this);
-  auto i_isolate = self->GetIsolate();
+  auto i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   DCHECK_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::DirectHandle<i::JSModuleNamespace> module_namespace =
       i::Module::GetModuleNamespace(i_isolate, self);
@@ -2197,7 +2223,8 @@ Local<UnboundModuleScript> Module::GetUnboundModuleScript() {
   Utils::ApiCheck(
       i::IsSourceTextModule(*self), "v8::Module::GetUnboundModuleScript",
       "v8::Module::GetUnboundModuleScript must be used on an SourceTextModule");
-  auto i_isolate = self->GetIsolate();
+  auto i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   DCHECK_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   return ToApiHandle<UnboundModuleScript>(i::direct_handle(
       i::Cast<i::SourceTextModule>(self)->GetSharedFunctionInfo(), i_isolate));
@@ -2222,7 +2249,8 @@ bool Module::IsGraphAsync() const {
       GetStatus() >= kInstantiated, "v8::Module::IsGraphAsync",
       "v8::Module::IsGraphAsync must be used on an instantiated module");
   i::Tagged<i::Module> self = *Utils::OpenDirectHandle(this);
-  auto i_isolate = self->GetIsolate();
+  auto i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(self));
   DCHECK_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   return self->IsGraphAsync(i_isolate);
 }
@@ -2874,7 +2902,8 @@ void v8::TryCatch::SetCaptureMessage(bool value) { capture_message_ = value; }
 
 Local<String> Message::Get() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   InternalEscapableScope scope(i_isolate);
   Local<String> result =
@@ -2883,13 +2912,15 @@ Local<String> Message::Get() const {
 }
 
 v8::Isolate* Message::GetIsolate() const {
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(this)));
   return reinterpret_cast<Isolate*>(i_isolate);
 }
 
 ScriptOrigin Message::GetScriptOrigin() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::DirectHandle<i::Script> script(self->script(), i_isolate);
   return GetScriptOriginForScript(i_isolate, script);
@@ -2916,7 +2947,8 @@ v8::Local<Value> Message::GetScriptResourceName() const {
 
 v8::Local<v8::StackTrace> Message::GetStackTrace() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   InternalEscapableScope scope(i_isolate);
   i::DirectHandle<i::Object> stack_trace(self->stack_trace(), i_isolate);
@@ -2927,7 +2959,8 @@ v8::Local<v8::StackTrace> Message::GetStackTrace() const {
 
 Maybe<int> Message::GetLineNumber(Local<Context> context) const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   HandleScope handle_scope(reinterpret_cast<Isolate*>(i_isolate));
   i::JSMessageObject::EnsureSourcePositionsAvailable(i_isolate, self);
@@ -2936,7 +2969,8 @@ Maybe<int> Message::GetLineNumber(Local<Context> context) const {
 
 int Message::GetStartPosition() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   HandleScope handle_scope(reinterpret_cast<Isolate*>(i_isolate));
   i::JSMessageObject::EnsureSourcePositionsAvailable(i_isolate, self);
@@ -2945,7 +2979,8 @@ int Message::GetStartPosition() const {
 
 int Message::GetEndPosition() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   HandleScope handle_scope(reinterpret_cast<Isolate*>(i_isolate));
   i::JSMessageObject::EnsureSourcePositionsAvailable(i_isolate, self);
@@ -2960,7 +2995,8 @@ int Message::ErrorLevel() const {
 
 int Message::GetStartColumn() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   HandleScope handle_scope(reinterpret_cast<Isolate*>(i_isolate));
   i::JSMessageObject::EnsureSourcePositionsAvailable(i_isolate, self);
@@ -2970,7 +3006,8 @@ int Message::GetStartColumn() const {
 int Message::GetWasmFunctionIndex() const {
 #if V8_ENABLE_WEBASSEMBLY
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   HandleScope handle_scope(reinterpret_cast<Isolate*>(i_isolate));
   i::JSMessageObject::EnsureSourcePositionsAvailable(i_isolate, self);
@@ -2997,7 +3034,8 @@ Maybe<int> Message::GetStartColumn(Local<Context> context) const {
 
 int Message::GetEndColumn() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   HandleScope handle_scope(reinterpret_cast<Isolate*>(i_isolate));
   i::JSMessageObject::EnsureSourcePositionsAvailable(i_isolate, self);
@@ -3014,21 +3052,24 @@ Maybe<int> Message::GetEndColumn(Local<Context> context) const {
 
 bool Message::IsSharedCrossOrigin() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   return self->script()->origin_options().IsSharedCrossOrigin();
 }
 
 bool Message::IsOpaque() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   return self->script()->origin_options().IsOpaque();
 }
 
 MaybeLocal<String> Message::GetSource(Local<Context> context) const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   InternalEscapableScope handle_scope(i_isolate);
   RETURN_ESCAPED(
@@ -3037,7 +3078,8 @@ MaybeLocal<String> Message::GetSource(Local<Context> context) const {
 
 MaybeLocal<String> Message::GetSourceLine(Local<Context> context) const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   InternalEscapableScope handle_scope(i_isolate);
   i::JSMessageObject::EnsureSourcePositionsAvailable(i_isolate, self);
@@ -3094,7 +3136,8 @@ Local<String> StackTrace::CurrentScriptNameOrSourceURL(Isolate* v8_isolate) {
 
 Location StackFrame::GetLocation() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   i::DirectHandle<i::Script> script(self->script(), i_isolate);
   i::Script::PositionInfo info;
   CHECK(i::Script::GetPositionInfo(
@@ -3120,7 +3163,8 @@ int StackFrame::GetScriptId() const {
 
 Local<String> StackFrame::GetScriptName() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   i::DirectHandle<i::Object> name(self->script()->name(), i_isolate);
   if (!IsString(*name)) return {};
   return Utils::ToLocal(i::Cast<i::String>(name));
@@ -3128,7 +3172,8 @@ Local<String> StackFrame::GetScriptName() const {
 
 Local<String> StackFrame::GetScriptNameOrSourceURL() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   i::DirectHandle<i::Object> name_or_source_url(
       self->script()->GetNameOrSourceURL(), i_isolate);
   if (!IsString(*name_or_source_url)) return {};
@@ -3137,7 +3182,8 @@ Local<String> StackFrame::GetScriptNameOrSourceURL() const {
 
 Local<String> StackFrame::GetScriptSource() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   if (!self->script()->HasValidSource()) return {};
   i::DirectHandle<i::PrimitiveHeapObject> source(self->script()->source(),
                                                  i_isolate);
@@ -3147,7 +3193,8 @@ Local<String> StackFrame::GetScriptSource() const {
 
 Local<String> StackFrame::GetScriptSourceMappingURL() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   i::DirectHandle<i::Object> source_mapping_url(
       self->script()->source_mapping_url(), i_isolate);
   if (!IsString(*source_mapping_url)) return {};
@@ -3156,7 +3203,8 @@ Local<String> StackFrame::GetScriptSourceMappingURL() const {
 
 Local<String> StackFrame::GetFunctionName() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   i::DirectHandle<i::String> name(self->function_name(), i_isolate);
   if (name->length() == 0) return {};
   return Utils::ToLocal(name);
@@ -4246,7 +4294,8 @@ MaybeLocal<Uint32> Value::ToArrayIndex(Local<Context> context) const {
 }
 
 Maybe<bool> Value::Equals(Local<Context> context, Local<Value> that) const {
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(*context)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(*context)));
   ENTER_V8(i_isolate, context, Value, Equals, i::HandleScope);
   auto self = Utils::OpenDirectHandle(this);
   auto other = Utils::OpenDirectHandle(*that);
@@ -4673,14 +4722,16 @@ MaybeLocal<Value> v8::Object::GetOwnPropertyDescriptor(Local<Context> context,
 
 Local<Value> v8::Object::GetPrototype() {
   auto self = Utils::OpenDirectHandle(this);
-  auto i_isolate = self->GetIsolate();
+  auto i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   i::PrototypeIterator iter(i_isolate, self);
   return Utils::ToLocal(i::PrototypeIterator::GetCurrent(iter));
 }
 
 Local<Value> v8::Object::GetPrototypeV2() {
   auto self = Utils::OpenDirectHandle(this);
-  auto i_isolate = self->GetIsolate();
+  auto i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   i::PrototypeIterator iter(i_isolate, self);
   if (i::IsJSGlobalProxy(*self)) {
     // Skip hidden prototype (i.e. JSGlobalObject).
@@ -4744,7 +4795,8 @@ Maybe<bool> v8::Object::SetPrototypeV2(Local<Context> context,
 Local<Object> v8::Object::FindInstanceInPrototypeChain(
     v8::Local<FunctionTemplate> tmpl) {
   auto self = Utils::OpenDirectHandle(this);
-  auto i_isolate = self->GetIsolate();
+  auto i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   i::PrototypeIterator iter(i_isolate, *self, i::kStartAtReceiver);
   i::Tagged<i::FunctionTemplateInfo> tmpl_info =
       *Utils::OpenDirectHandle(*tmpl);
@@ -4820,7 +4872,8 @@ Local<String> v8::Object::GetConstructorName() {
   if (i::HeapLayout::InWritableSharedSpace(*self)) {
     i_isolate = i::Isolate::Current();
   } else {
-    i_isolate = self->GetIsolate();
+    i_isolate = i::Isolate::Current();
+    DCHECK(i_isolate->heap()->Contains(*self));
   }
   i::DirectHandle<i::String> name =
       i::JSReceiver::GetConstructorName(i_isolate, self);
@@ -4962,7 +5015,8 @@ void Object::SetAccessorProperty(Local<Name> name, Local<Function> getter,
                                  Local<Function> setter,
                                  PropertyAttribute attributes) {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScope scope(i_isolate);
   if (!IsJSObject(*self)) return;
@@ -5288,7 +5342,8 @@ void* v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext(
 int v8::Object::GetIdentityHash() {
   i::DisallowGarbageCollection no_gc;
   auto self = Utils::OpenDirectHandle(this);
-  auto i_isolate = self->GetIsolate();
+  auto i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   DCHECK_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   return self->GetOrCreateIdentityHash(i_isolate).value();
 }
@@ -5365,7 +5420,8 @@ MaybeLocal<Function> Function::New(Local<Context> context,
                                    FunctionCallback callback, Local<Value> data,
                                    int length, ConstructorBehavior behavior,
                                    SideEffectType side_effect_type) {
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(*context)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(*context)));
   API_RCS_SCOPE(i_isolate, Function, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   auto templ =
@@ -5451,7 +5507,8 @@ void Function::SetName(v8::Local<v8::String> name) {
 
 Local<Value> Function::GetName() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   if (i::IsJSBoundFunction(*self)) {
     auto func = i::Cast<i::JSBoundFunction>(self);
     i::DirectHandle<i::Object> name;
@@ -5474,14 +5531,16 @@ Local<Value> Function::GetInferredName() const {
         self->GetIsolate()->factory()->undefined_value());
   }
   auto func = i::Cast<i::JSFunction>(self);
-  i::Isolate* isolate = func->GetIsolate();
+  i::Isolate* isolate = i::Isolate::Current();
+  DCHECK(isolate->heap()->Contains(*func));
   return Utils::ToLocal(
       i::direct_handle(func->shared()->inferred_name(), isolate));
 }
 
 Local<Value> Function::GetDebugName() const {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   if (!IsJSFunction(*self)) {
     return ToApiHandle<Primitive>(i_isolate->factory()->undefined_value());
   }
@@ -5589,7 +5648,8 @@ bool Function::Experimental_IsNopFunction() const {
   auto self = Utils::OpenDirectHandle(this);
   if (!IsJSFunction(*self)) return false;
   auto sfi = i::Cast<i::JSFunction>(*self)->shared();
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   i::IsCompiledScope is_compiled_scope(sfi->is_compiled_scope(i_isolate));
   if (!is_compiled_scope.is_compiled() &&
       !i::Compiler::Compile(i_isolate, i::handle(sfi, i_isolate),
@@ -6308,7 +6368,8 @@ Local<Data> v8::Object::SlowGetInternalField(int index) {
   auto obj = Utils::OpenDirectHandle(this);
   const char* location = "v8::Object::GetInternalField()";
   if (!InternalFieldOK(obj, index, location)) return Local<Value>();
-  i::Isolate* isolate = obj->GetIsolate();
+  i::Isolate* isolate = i::Isolate::Current();
+  DCHECK(isolate->heap()->Contains(*obj));
   return ToApiHandle<Data>(i::direct_handle(
       i::Cast<i::JSObject>(*obj)->GetEmbedderField(index), isolate));
 }
@@ -6872,7 +6933,8 @@ void v8::Context::UseDefaultSecurityToken() {
 
 Local<Value> v8::Context::GetSecurityToken() {
   auto env = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = env->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*env));
   i::Tagged<i::Object> security_token = env->security_token();
   return Utils::ToLocal(i::direct_handle(security_token, i_isolate));
 }
@@ -7176,7 +7238,8 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
 
 Maybe<void> Context::DeepFreeze(DeepFreezeDelegate* delegate) {
   auto env = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = env->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*env));
 
   // TODO(behamilton): Incorporate compatibility improvements similar to NodeJS:
   // https://github.com/nodejs/node/blob/main/lib/internal/freeze_intrinsics.js
@@ -7205,7 +7268,8 @@ v8::MicrotaskQueue* Context::GetMicrotaskQueue() {
 
 void Context::SetMicrotaskQueue(v8::MicrotaskQueue* queue) {
   auto context = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = context->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*context));
   Utils::ApiCheck(i::IsNativeContext(*context),
                   "v8::Context::SetMicrotaskQueue",
                   "Must be called on a native context");
@@ -7225,7 +7289,8 @@ void Context::SetMicrotaskQueue(v8::MicrotaskQueue* queue) {
 
 v8::Local<v8::Object> Context::Global() {
   auto context = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = context->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*context));
   i::DirectHandle<i::JSGlobalProxy> global(context->global_proxy(), i_isolate);
   // TODO(chromium:324812): This should always return the global proxy
   // but can't presently as calls to GetPrototype will return the wrong result.
@@ -7238,21 +7303,24 @@ v8::Local<v8::Object> Context::Global() {
 
 void Context::DetachGlobal() {
   auto context = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = context->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*context));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i_isolate->DetachGlobal(context);
 }
 
 Local<v8::Object> Context::GetExtrasBindingObject() {
   auto context = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = context->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*context));
   return Utils::ToLocal(
       i::direct_handle(context->extras_binding_object(), i_isolate));
 }
 
 void Context::AllowCodeGenerationFromStrings(bool allow) {
   auto context = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = context->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*context));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   context->set_allow_code_gen_from_strings(
       i::ReadOnlyRoots(i_isolate).boolean_value(allow));
@@ -7279,7 +7347,8 @@ void Context::SetErrorMessageForWasmCodeGeneration(Local<String> error) {
 void Context::SetAbortScriptExecution(
     Context::AbortScriptExecutionCallback callback) {
   auto context = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = context->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*context));
   if (callback == nullptr) {
     context->set_script_execution_callback(
         i::ReadOnlyRoots(i_isolate).undefined_value());
@@ -7295,7 +7364,8 @@ void v8::Context::SetPromiseHooks(Local<Function> init_hook,
                                   Local<Function> resolve_hook) {
 #ifdef V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS
   auto context = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = context->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*context));
 
   auto undefined = i_isolate->factory()->undefined_value();
   i::DirectHandle<i::Object> init = undefined;
@@ -7352,7 +7422,8 @@ MaybeLocal<Context> metrics::Recorder::GetContext(
 metrics::Recorder::ContextId metrics::Recorder::GetContextId(
     Local<Context> context) {
   auto i_context = Utils::OpenDirectHandle(*context);
-  i::Isolate* i_isolate = i_context->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*i_context));
   return i_isolate->GetOrRegisterRecorderContextId(
       direct_handle(i_context->native_context(), i_isolate));
 }
@@ -7386,7 +7457,8 @@ i::ValueHelper::InternalRepresentationType GetSerializedDataFromFixedArray(
 i::ValueHelper::InternalRepresentationType Context::GetDataFromSnapshotOnce(
     size_t index) {
   auto context = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = context->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*context));
   auto list = i::Cast<i::FixedArray>(context->serialized_objects());
   return GetSerializedDataFromFixedArray(i_isolate, list, index);
 }
@@ -7787,7 +7859,8 @@ bool v8::String::StringEquals(Local<String> that) const {
 }
 
 Isolate* v8::Object::GetIsolate() {
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(this)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(this)));
   return reinterpret_cast<Isolate*>(i_isolate);
 }
 
@@ -7937,7 +8010,8 @@ Local<v8::Value> v8::BigIntObject::New(Isolate* v8_isolate, int64_t value) {
 Local<v8::BigInt> v8::BigIntObject::ValueOf() const {
   auto obj = Utils::OpenDirectHandle(this);
   auto js_primitive_wrapper = i::Cast<i::JSPrimitiveWrapper>(obj);
-  i::Isolate* i_isolate = js_primitive_wrapper->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*js_primitive_wrapper));
   API_RCS_SCOPE(i_isolate, BigIntObject, BigIntValue);
   return Utils::ToLocal(i::direct_handle(
       i::Cast<i::BigInt>(js_primitive_wrapper->value()), i_isolate));
@@ -7957,7 +8031,8 @@ bool v8::BooleanObject::ValueOf() const {
   i::Tagged<i::Object> obj = *Utils::OpenDirectHandle(this);
   i::Tagged<i::JSPrimitiveWrapper> js_primitive_wrapper =
       i::Cast<i::JSPrimitiveWrapper>(obj);
-  i::Isolate* i_isolate = js_primitive_wrapper->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*js_primitive_wrapper));
   API_RCS_SCOPE(i_isolate, BooleanObject, BooleanValue);
   return i::IsTrue(js_primitive_wrapper->value(), i_isolate);
 }
@@ -7976,7 +8051,8 @@ Local<v8::Value> v8::StringObject::New(Isolate* v8_isolate,
 Local<v8::String> v8::StringObject::ValueOf() const {
   auto obj = Utils::OpenDirectHandle(this);
   auto js_primitive_wrapper = i::Cast<i::JSPrimitiveWrapper>(obj);
-  i::Isolate* i_isolate = js_primitive_wrapper->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*js_primitive_wrapper));
   API_RCS_SCOPE(i_isolate, StringObject, StringValue);
   return Utils::ToLocal(i::direct_handle(
       i::Cast<i::String>(js_primitive_wrapper->value()), i_isolate));
@@ -7996,7 +8072,8 @@ Local<v8::Value> v8::SymbolObject::New(Isolate* v8_isolate,
 Local<v8::Symbol> v8::SymbolObject::ValueOf() const {
   auto obj = Utils::OpenDirectHandle(this);
   auto js_primitive_wrapper = i::Cast<i::JSPrimitiveWrapper>(obj);
-  i::Isolate* i_isolate = js_primitive_wrapper->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*js_primitive_wrapper));
   API_RCS_SCOPE(i_isolate, SymbolObject, SymbolValue);
   return Utils::ToLocal(i::direct_handle(
       i::Cast<i::Symbol>(js_primitive_wrapper->value()), i_isolate));
@@ -8041,7 +8118,8 @@ double v8::Date::ValueOf() const {
 v8::Local<v8::String> v8::Date::ToISOString() const {
   auto obj = Utils::OpenDirectHandle(this);
   auto jsdate = i::Cast<i::JSDate>(obj);
-  i::Isolate* i_isolate = jsdate->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*jsdate));
   i::DateBuffer buffer =
       i::ToDateString(jsdate->value(), i_isolate->date_cache(),
                       i::ToDateStringMode::kISODateAndTime);
@@ -8055,7 +8133,8 @@ v8::Local<v8::String> v8::Date::ToISOString() const {
 v8::Local<v8::String> v8::Date::ToUTCString() const {
   auto obj = Utils::OpenDirectHandle(this);
   auto jsdate = i::Cast<i::JSDate>(obj);
-  i::Isolate* i_isolate = jsdate->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*jsdate));
   i::DateBuffer buffer =
       i::ToDateString(jsdate->value(), i_isolate->date_cache(),
                       i::ToDateStringMode::kUTCDateAndTime);
@@ -8109,7 +8188,8 @@ MaybeLocal<v8::RegExp> v8::RegExp::NewWithBacktrackLimit(
 
 Local<v8::String> v8::RegExp::GetSource() const {
   auto obj = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = obj->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*obj));
   return Utils::ToLocal(i::direct_handle(obj->EscapedPattern(), i_isolate));
 }
 
@@ -8381,7 +8461,8 @@ Maybe<void> v8::Array::Iterate(Local<Context> context,
                                v8::Array::IterationCallback callback,
                                void* callback_data) {
   auto array = Utils::OpenDirectHandle(this);
-  i::Isolate* isolate = array->GetIsolate();
+  i::Isolate* isolate = i::Isolate::Current();
+  DCHECK(isolate->heap()->Contains(*array));
   i::FastIterateResult fast_result =
       i::FastIterateArray(array, isolate, callback, callback_data);
   if (fast_result == i::FastIterateResult::kException) return Nothing<void>();
@@ -8456,7 +8537,8 @@ size_t v8::Map::Size() const {
 
 void Map::Clear() {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   API_RCS_SCOPE(i_isolate, Map, Clear);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::JSMap::Clear(i_isolate, self);
@@ -8566,7 +8648,8 @@ i::DirectHandle<i::JSArray> MapAsArray(i::Isolate* i_isolate,
 
 Local<Array> Map::AsArray() const {
   auto obj = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = obj->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*obj));
   API_RCS_SCOPE(i_isolate, Map, AsArray);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   return Utils::ToLocal(
@@ -8588,7 +8671,8 @@ size_t v8::Set::Size() const {
 
 void Set::Clear() {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   API_RCS_SCOPE(i_isolate, Set, Clear);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::JSSet::Clear(i_isolate, self);
@@ -8668,7 +8752,8 @@ i::DirectHandle<i::JSArray> SetAsArray(i::Isolate* i_isolate,
 
 Local<Array> Set::AsArray() const {
   auto obj = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = obj->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*obj));
   API_RCS_SCOPE(i_isolate, Set, AsArray);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   return Utils::ToLocal(
@@ -8777,7 +8862,8 @@ MaybeLocal<Promise> Promise::Then(Local<Context> context,
 
 bool Promise::HasHandler() const {
   i::Tagged<i::JSReceiver> promise = *Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = promise->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(promise));
   API_RCS_SCOPE(i_isolate, Promise, HasRejectHandler);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   if (!IsJSPromise(promise)) return false;
@@ -8786,7 +8872,8 @@ bool Promise::HasHandler() const {
 
 Local<Value> Promise::Result() {
   auto promise = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = promise->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*promise));
   API_RCS_SCOPE(i_isolate, Promise, Result);
   auto js_promise = i::Cast<i::JSPromise>(promise);
   Utils::ApiCheck(js_promise->status() != kPending, "v8_Promise_Result",
@@ -8811,13 +8898,15 @@ void Promise::MarkAsSilent() {
 
 Local<Value> Proxy::GetTarget() {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   return Utils::ToLocal(i::direct_handle(self->target(), i_isolate));
 }
 
 Local<Value> Proxy::GetHandler() {
   auto self = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = self->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*self));
   return Utils::ToLocal(i::direct_handle(self->handler(), i_isolate));
 }
 
@@ -8876,7 +8965,8 @@ MemorySpan<const uint8_t> CompiledWasmModule::GetWireBytesRef() {
 Local<ArrayBuffer> v8::WasmMemoryObject::Buffer() {
 #if V8_ENABLE_WEBASSEMBLY
   auto obj = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = obj->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*obj));
   return Utils::ToLocal(i::direct_handle(obj->array_buffer(), i_isolate));
 #else
   UNREACHABLE();
@@ -8996,7 +9086,8 @@ std::shared_ptr<i::BackingStore> ToInternal(
 
 Maybe<bool> v8::ArrayBuffer::Detach(v8::Local<v8::Value> key) {
   auto obj = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = obj->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*obj));
   Utils::ApiCheck(obj->is_detachable(), "v8::ArrayBuffer::Detach",
                   "Only detachable ArrayBuffers can be detached");
   Local<Context> context =
@@ -9198,7 +9289,8 @@ std::unique_ptr<BackingStore> v8::ArrayBuffer::NewResizableBackingStore(
 
 Local<ArrayBuffer> v8::ArrayBufferView::Buffer() {
   auto obj = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = obj->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*obj));
   if (i::IsJSDataView(*obj)) {
     i::DirectHandle<i::JSDataView> data_view(i::Cast<i::JSDataView>(*obj),
                                              i_isolate);
@@ -9357,7 +9449,8 @@ Local<Float16Array> Float16Array::New(Local<ArrayBuffer> array_buffer,
                                       size_t byte_offset, size_t length) {
   Utils::ApiCheck(i::v8_flags.js_float16array, "v8::Float16Array::New",
                   "Float16Array is not supported");
-  i::Isolate* i_isolate = Utils::OpenDirectHandle(*array_buffer)->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*Utils::OpenDirectHandle(*array_buffer)));
   API_RCS_SCOPE(i_isolate, Float16Array, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   if (!Utils::ApiCheck(
@@ -9396,7 +9489,8 @@ Local<Float16Array> Float16Array::New(
 Local<DataView> DataView::New(Local<ArrayBuffer> array_buffer,
                               size_t byte_offset, size_t byte_length) {
   auto buffer = Utils::OpenDirectHandle(*array_buffer);
-  i::Isolate* i_isolate = buffer->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*buffer));
   API_RCS_SCOPE(i_isolate, DataView, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   auto obj = i::Cast<i::JSDataView>(
@@ -9408,7 +9502,8 @@ Local<DataView> DataView::New(Local<ArrayBuffer> array_buffer,
 Local<DataView> DataView::New(Local<SharedArrayBuffer> shared_array_buffer,
                               size_t byte_offset, size_t byte_length) {
   auto buffer = Utils::OpenDirectHandle(*shared_array_buffer);
-  i::Isolate* i_isolate = buffer->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*buffer));
   API_RCS_SCOPE(i_isolate, DataView, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   auto obj = i::Cast<i::JSDataView>(
@@ -10085,7 +10180,8 @@ void Isolate::Initialize(Isolate* v8_isolate,
     i_isolate->set_stack_size(base::Stack::GetStackStart() - limit);
   }
 
-  // TODO(v8:2487): Once we got rid of Isolate::Current(), we can remove this.
+  // TODO(v8:2487): Once we got rid of i::Isolate::Current(), we can remove
+  // this.
   Isolate::Scope isolate_scope(v8_isolate);
   if (i_isolate->snapshot_blob() == nullptr) {
     FATAL(
@@ -11221,7 +11317,8 @@ Local<StackTrace> Exception::GetStackTrace(Local<Value> exception) {
   auto obj = Utils::OpenDirectHandle(*exception);
   if (!IsJSObject(*obj)) return {};
   auto js_obj = i::Cast<i::JSObject>(obj);
-  i::Isolate* i_isolate = js_obj->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*js_obj));
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   auto stack_trace = i_isolate->GetDetailedStackTrace(js_obj);
   return Utils::StackTraceToLocal(stack_trace);
@@ -11249,7 +11346,8 @@ Maybe<bool> Exception::CaptureStackTrace(Local<Context> context,
 
 v8::MaybeLocal<v8::Array> v8::Object::PreviewEntries(bool* is_key_value) {
   auto object = Utils::OpenDirectHandle(this);
-  i::Isolate* i_isolate = object->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(*object));
   if (i_isolate->is_execution_terminating()) return {};
   if (IsMap()) {
     *is_key_value = true;
@@ -12260,7 +12358,8 @@ void InvokeFunctionCallbackOptimized(
 void InvokeFinalizationRegistryCleanupFromTask(
     DirectHandle<NativeContext> native_context,
     DirectHandle<JSFinalizationRegistry> finalization_registry) {
-  i::Isolate* i_isolate = finalization_registry->native_context()->GetIsolate();
+  i::Isolate* i_isolate = i::Isolate::Current();
+  DCHECK(i_isolate->heap()->Contains(finalization_registry->native_context()));
   RCS_SCOPE(i_isolate,
             RuntimeCallCounterId::kFinalizationRegistryCleanupFromTask);
   // Do not use ENTER_V8 because this is always called from a running
@@ -12333,7 +12432,7 @@ bool ValidateFunctionCallbackInfo(const FunctionCallbackInfo<T>& info) {
     CHECK(info[info.Length() - 1]->IsValue());
   }
   auto* i_isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
-  CHECK_EQ(i_isolate, Isolate::Current());
+  CHECK_EQ(i_isolate, i::Isolate::Current());
   CHECK(!i_isolate->GetIncumbentContext().is_null());
   CHECK(info.This()->IsObject());
   CHECK(!info.Data().IsEmpty());
@@ -12344,7 +12443,7 @@ bool ValidateFunctionCallbackInfo(const FunctionCallbackInfo<T>& info) {
 template <typename T>
 bool ValidatePropertyCallbackInfo(const PropertyCallbackInfo<T>& info) {
   auto* i_isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
-  CHECK_EQ(i_isolate, Isolate::Current());
+  CHECK_EQ(i_isolate, i::Isolate::Current());
   CHECK(info.This()->IsValue());
   CHECK(info.HolderV2()->IsObject());
   CHECK(!i::IsJSGlobalObject(*Utils::OpenDirectHandle(*info.HolderV2())));
