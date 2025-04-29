@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e3d3941_04f10a37",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-29T15:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63814803_89e66c4c",
+      "revId": "eee0bbe34b3ca4af6513e465c05440b795a43198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54814406_a5dac553",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-29T15:03:49Z",
       "side": 1,
       "message": "Nit: Maybe selective_stack_scan_start_address instead to be uniform with the enum?",
+      "revId": "eee0bbe34b3ca4af6513e465c05440b795a43198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f400203_d381e05e",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2456,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-29T15:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54814406_a5dac553",
       "revId": "eee0bbe34b3ca4af6513e465c05440b795a43198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
