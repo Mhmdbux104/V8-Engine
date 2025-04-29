@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a9006a_9be0c8e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-29T12:11:25Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "2f74ffd97d1588b53e9ac0426857a8219052f0a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ee637b_66516ef6",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2701,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-29T12:11:25Z",
+      "side": 1,
+      "message": "I put this test here and not with the other tests because afaict there\u0027s no way atm to do the same thing in a unittest. Specifically, the uninitialized test (which I believe we need here) is only supported in cctest.",
+      "range": {
+        "startLine": 2701,
+        "startChar": 0,
+        "endLine": 2701,
+        "endChar": 2
+      },
+      "revId": "2f74ffd97d1588b53e9ac0426857a8219052f0a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
