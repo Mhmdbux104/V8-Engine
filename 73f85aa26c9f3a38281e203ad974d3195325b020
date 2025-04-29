@@ -16,6 +16,24 @@
       "message": "This is unused, did you mean to remove the other instance from `StackMemory`?\nNote that it does not really make any practical difference, the jump buffer is a plain struct within the `StackMemory`, so it\u0027s really just a matter of convention whether we consider something to be part of the jump buffer or of the `StackMemory`.",
       "revId": "73f85aa26c9f3a38281e203ad974d3195325b020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ebabc8_c52f203d",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-04-29T21:31:09Z",
+      "side": 1,
+      "message": "It was a mistake putting it into the jump buffer.",
+      "parentUuid": "25bae786_7fa59b53",
+      "revId": "73f85aa26c9f3a38281e203ad974d3195325b020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
