@@ -11097,7 +11097,7 @@ bool MicrotasksScope::IsRunningMicrotasks(Isolate* v8_isolate) {
 }
 
 String::Utf8Value::Utf8Value(v8::Isolate* v8_isolate, v8::Local<v8::Value> obj,
-                             WriteOptions options)
+                             int flags)
     : str_(nullptr), length_(0) {
   if (obj.IsEmpty()) return;
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
@@ -11108,10 +11108,9 @@ String::Utf8Value::Utf8Value(v8::Isolate* v8_isolate, v8::Local<v8::Value> obj,
   Local<String> str;
   if (!obj->ToString(context).ToLocal(&str)) return;
   length_ = str->Utf8LengthV2(v8_isolate);
-  str_ = i::NewArray<char>(length_ + 1);
-  int flags = String::WriteFlags::kNullTerminate;
-  if (options & REPLACE_INVALID_UTF8)
-    flags |= String::WriteFlags::kReplaceInvalidUtf8;
+  size_t buffer_size = length_;
+  if (flags & WriteFlags::kNullTerminate) buffer_size += 1;
+  str_ = i::NewArray<char>(buffer_size);
   str->WriteUtf8V2(v8_isolate, str_, length_ + 1, flags);
 }
 
