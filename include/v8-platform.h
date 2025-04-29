@@ -499,11 +499,38 @@ class PageAllocator {
     kNoAccessWillJitLater
   };
 
+  class PageAllocationHint {
+   public:
+    PageAllocationHint() = default;
+
+    static constexpr PageAllocationHint MayGrow() {
+      return PageAllocationHint(true);
+    }
+
+    bool may_grow() const { return may_grow_; }
+
+   private:
+    constexpr explicit PageAllocationHint(bool may_grow)
+        : may_grow_(may_grow) {}
+
+    const bool may_grow_ = false;
+  };
+
   /**
    * Allocates memory in range with the given alignment and permission.
    */
   virtual void* AllocatePages(void* address, size_t length, size_t alignment,
                               Permission permissions) = 0;
+
+  /**
+   * Allocates memory in range with the given alignment and permission. In
+   * addition to AllocatePages it allows to pass in allocation hints.
+   */
+  virtual void* AllocatePagesWithHint(void* address, size_t length,
+                                      size_t alignment, Permission permissions,
+                                      PageAllocationHint hint) {
+    return AllocatePages(address, length, alignment, permissions);
+  }
 
   /**
    * Resizes the previously allocated memory at the given address. Returns true
