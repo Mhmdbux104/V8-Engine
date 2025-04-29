@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa1d0455_f57e7883",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-29T14:44:18Z",
+      "side": 1,
+      "message": "LGTM with a couple of comments.",
+      "revId": "de6567f1f9e8662c8425e7bbb934aa09b558d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8be06f_a114dee4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-29T14:44:18Z",
+      "side": 1,
+      "message": "We should also disallow shared continuations.",
+      "range": {
+        "startLine": 295,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 24
+      },
+      "revId": "de6567f1f9e8662c8425e7bbb934aa09b558d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd37e098_01f52acf",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-29T14:44:18Z",
+      "side": 1,
+      "message": "Not sure if we allow shorthands in these cases. Shouldn\u0027t it be `(ref shared none)`?",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 44
+      },
+      "revId": "de6567f1f9e8662c8425e7bbb934aa09b558d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

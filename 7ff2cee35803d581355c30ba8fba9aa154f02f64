@@ -16,6 +16,24 @@
       "message": "Note that this file is a copy-paste from `gc-casts-subtypes.js` and then modifying all the types to being shared (which also required quite some modifications as in many cases this leads to being unable to use `kAnyRefCode` and alike variants as the shared variants require multiple bytes.",
       "revId": "7ff2cee35803d581355c30ba8fba9aa154f02f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f643524_8ff1636f",
+        "filename": "test/mjsunit/wasm/shared-everything/gc-casts-subtypes-shared.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-29T14:44:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ece13b10_51b34559",
+      "revId": "7ff2cee35803d581355c30ba8fba9aa154f02f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
