@@ -384,7 +384,7 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
   embedded_blob_code_copy =
       reinterpret_cast<uint8_t*>(page_allocator()->AllocatePages(
           hint, allocate_code_size, kAllocatePageSize,
-          PageAllocator::kNoAccessWillJitLater));
+          PageAllocator::kNoAccessWillJitLater, 0));
 
   if (!embedded_blob_code_copy) {
     V8::FatalProcessOutOfMemory(
@@ -405,7 +405,7 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
 
       void* result = page_allocator()->AllocatePages(
           reinterpret_cast<void*>(unreachable_start), unreachable_size,
-          kAllocatePageSize, PageAllocator::kNoAccess);
+          kAllocatePageSize, PageAllocator::kNoAccess, 0);
       CHECK_EQ(reinterpret_cast<Address>(result), unreachable_start);
     }
   }

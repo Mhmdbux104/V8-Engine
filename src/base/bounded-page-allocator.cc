@@ -4,6 +4,8 @@
 
 #include "src/base/bounded-page-allocator.h"
 
+#include "v8-platform.h"
+
 namespace v8 {
 namespace base {
 
@@ -30,7 +32,8 @@ size_t BoundedPageAllocator::size() const { return region_allocator_.size(); }
 
 void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
                                           size_t alignment,
-                                          PageAllocator::Permission access) {
+                                          PageAllocator::Permission access,
+                                          int flags) {
   MutexGuard guard(&mutex_);
   DCHECK(IsAligned(alignment, region_allocator_.page_size()));
   DCHECK(IsAligned(alignment, allocate_page_size_));
@@ -46,7 +49,10 @@ void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
   }
 
   if (address == RegionAllocator::kAllocationFailure) {
-    if (alignment <= allocate_page_size_) {
+    if (alignment <= allocate_page_size_ &&
+        (flags & v8::PageAllocator::kMayGrow) != 0) {
+      address = region_allocator_.AllocateRegionGrowing(size, 2 * 1024 * 1024);
+    } else if (alignment <= allocate_page_size_) {
       // TODO(ishell): Consider using randomized version here.
       address = region_allocator_.AllocateRegion(size);
     } else {

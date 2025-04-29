@@ -23,7 +23,7 @@ class V8_EXPORT_PRIVATE VirtualMemory {
   // aligned per |alignment| rounded up to the |page_allocator|'s allocate page
   // size. The |size| is aligned with |page_allocator|'s commit page size.
   VirtualMemory(PageAllocator*, size_t size, size_t alignment,
-                void* hint = nullptr);
+                void* hint = nullptr, bool is_large = false);
 
   // Releases the reserved memory, if any, controlled by this VirtualMemory
   // object.

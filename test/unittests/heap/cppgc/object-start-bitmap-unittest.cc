@@ -24,7 +24,7 @@ class PageWithBitmap final {
   PageWithBitmap()
       : base_(allocator_.AllocatePages(
             nullptr, kPageSize, kPageSize,
-            v8::base::PageAllocator::Permission::kReadWrite)),
+            v8::base::PageAllocator::Permission::kReadWrite, 0)),
         bitmap_(new(base_) ObjectStartBitmap) {}
 
   PageWithBitmap(const PageWithBitmap&) = delete;

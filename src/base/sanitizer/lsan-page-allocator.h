@@ -38,7 +38,7 @@ class V8_BASE_EXPORT LsanPageAllocator : public v8::PageAllocator {
   }
 
   void* AllocatePages(void* address, size_t size, size_t alignment,
-                      PageAllocator::Permission access) override;
+                      PageAllocator::Permission access, int flags) override;
 
   std::unique_ptr<SharedMemory> AllocateSharedPages(
       size_t size, const void* original_address) override;

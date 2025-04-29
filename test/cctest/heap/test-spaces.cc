@@ -323,7 +323,8 @@ TEST(SemiSpaceNewSpace) {
   size_t successful_allocations = 0;
   while (new_space->Available() >= kMaxRegularHeapObjectSize) {
     AllocationResult allocation = allocator.AllocateRaw(
-        kMaxRegularHeapObjectSize, kTaggedAligned, AllocationOrigin::kRuntime);
+        kMaxRegularHeapObjectSize, kTaggedAligned, AllocationOrigin::kRuntime,
+        AllocationHint::kNoHint);
     if (allocation.IsFailure()) break;
     successful_allocations++;
     Tagged<Object> obj = allocation.ToObjectChecked();
@@ -356,7 +357,8 @@ TEST(PagedNewSpace) {
   size_t successful_allocations = 0;
   while (true) {
     AllocationResult allocation = allocator.AllocateRaw(
-        kMaxRegularHeapObjectSize, kTaggedAligned, AllocationOrigin::kRuntime);
+        kMaxRegularHeapObjectSize, kTaggedAligned, AllocationOrigin::kRuntime,
+        AllocationHint::kNoHint);
     if (allocation.IsFailure()) break;
     successful_allocations++;
     Tagged<Object> obj = allocation.ToObjectChecked();
@@ -392,7 +394,8 @@ TEST(OldSpace) {
 
   while (true) {
     AllocationResult allocation = allocator.AllocateRaw(
-        obj_size, kTaggedAligned, AllocationOrigin::kRuntime);
+        obj_size, kTaggedAligned, AllocationOrigin::kRuntime,
+        AllocationHint::kNoHint);
     if (allocation.IsFailure()) break;
     successful_allocations++;
     Tagged<Object> obj = allocation.ToObjectChecked();
@@ -422,8 +425,8 @@ TEST(OldLargeObjectSpace) {
   size_t successful_allocations = 0;
 
   while (true) {
-    AllocationResult allocation =
-        lo->AllocateRaw(heap->main_thread_local_heap(), lo_size);
+    AllocationResult allocation = lo->AllocateRaw(
+        heap->main_thread_local_heap(), lo_size, AllocationHint::kNoHint);
     if (allocation.IsFailure()) break;
     successful_allocations++;
     Tagged<Object> obj = allocation.ToObjectChecked();
@@ -441,7 +444,9 @@ TEST(OldLargeObjectSpace) {
   CHECK_LT(0, successful_allocations);
 
   CHECK(!lo->IsEmpty());
-  CHECK(lo->AllocateRaw(heap->main_thread_local_heap(), lo_size).IsFailure());
+  CHECK(lo->AllocateRaw(heap->main_thread_local_heap(), lo_size,
+                        AllocationHint::kNoHint)
+            .IsFailure());
 }
 
 #ifndef DEBUG
@@ -535,7 +540,8 @@ HEAP_TEST(Regress777177) {
     AlwaysAllocateScopeForTesting always_allocate(heap);
     heap::SimulateFullSpace(old_space);
     AllocationResult result = old_space_allocator->AllocateRaw(
-        filler_size, kTaggedAligned, AllocationOrigin::kRuntime);
+        filler_size, kTaggedAligned, AllocationOrigin::kRuntime,
+        AllocationHint::kNoHint);
     Tagged<HeapObject> obj = result.ToObjectChecked();
     heap->CreateFillerObjectAt(obj.address(), filler_size);
   }
@@ -544,7 +550,8 @@ HEAP_TEST(Regress777177) {
     // Allocate all bytes of the linear allocation area. This moves top_ and
     // top_on_previous_step_ to the next page.
     AllocationResult result = old_space_allocator->AllocateRaw(
-        max_object_size, kTaggedAligned, AllocationOrigin::kRuntime);
+        max_object_size, kTaggedAligned, AllocationOrigin::kRuntime,
+        AllocationHint::kNoHint);
     Tagged<HeapObject> obj = result.ToObjectChecked();
     // Simulate allocation folding moving the top pointer back.
     old_space_allocator->ResetLab(
@@ -555,7 +562,8 @@ HEAP_TEST(Regress777177) {
   {
     // This triggers assert in crbug.com/777177.
     AllocationResult result = old_space_allocator->AllocateRaw(
-        filler_size, kTaggedAligned, AllocationOrigin::kRuntime);
+        filler_size, kTaggedAligned, AllocationOrigin::kRuntime,
+        AllocationHint::kNoHint);
     Tagged<HeapObject> obj = result.ToObjectChecked();
     heap->CreateFillerObjectAt(obj.address(), filler_size);
   }
@@ -587,7 +595,8 @@ HEAP_TEST(Regress791582) {
 
   {
     AllocationResult result = new_space_allocator->AllocateRaw(
-        until_page_end, kTaggedAligned, AllocationOrigin::kRuntime);
+        until_page_end, kTaggedAligned, AllocationOrigin::kRuntime,
+        AllocationHint::kNoHint);
     Tagged<HeapObject> obj = result.ToObjectChecked();
     heap->CreateFillerObjectAt(obj.address(), until_page_end);
     // Simulate allocation folding moving the top pointer back.
@@ -597,7 +606,8 @@ HEAP_TEST(Regress791582) {
   {
     // This triggers assert in crbug.com/791582
     AllocationResult result = new_space_allocator->AllocateRaw(
-        256, kTaggedAligned, AllocationOrigin::kRuntime);
+        256, kTaggedAligned, AllocationOrigin::kRuntime,
+        AllocationHint::kNoHint);
     Tagged<HeapObject> obj = result.ToObjectChecked();
     heap->CreateFillerObjectAt(obj.address(), 256);
   }
@@ -613,7 +623,7 @@ class FailingPageAllocator : public v8::PageAllocator {
   void SetRandomMmapSeed(int64_t seed) override {}
   void* GetRandomMmapAddr() override { return nullptr; }
   void* AllocatePages(void* address, size_t length, size_t alignment,
-                      Permission permissions) override {
+                      Permission permissions, int flags) override {
     return nullptr;
   }
   bool FreePages(void* address, size_t length) override { return false; }

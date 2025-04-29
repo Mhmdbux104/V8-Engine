@@ -68,7 +68,7 @@ StackMemory::StackSegment::StackSegment(size_t pages) {
   size_ = pages * allocator->AllocatePageSize();
   limit_ = static_cast<uint8_t*>(
       allocator->AllocatePages(nullptr, size_, allocator->AllocatePageSize(),
-                               PageAllocator::kReadWrite));
+                               PageAllocator::kReadWrite, 0));
   if (limit_ == nullptr) {
     V8::FatalProcessOutOfMemory(nullptr,
                                 "StackMemory::StackSegment::StackSegment");

@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_PAGE_POOL_H_
 #define V8_HEAP_PAGE_POOL_H_
 
+#include "absl/container/btree_map.h"
 #include "absl/container/flat_hash_map.h"
 #include "src/base/platform/mutex.h"
 #include "src/utils/allocation.h"
@@ -13,6 +14,7 @@ namespace v8 {
 namespace internal {
 
 class Isolate;
+class LargePageMetadata;
 class MutablePageMetadata;
 
 // Pool keeps pages allocated and accessible until explicitly flushed.
@@ -29,12 +31,14 @@ class PagePool final {
 
   // Adds page to the pool.
   void Add(Isolate* isolate, MutablePageMetadata* chunk);
+  void AddLarge(Isolate* isolate, LargePageMetadata* chunk);
 
   // Tries to get page from the pool. Order of priority for pools:
   //   (1) Local pool for the isolate.
   //   (2) Shared pool.
   //   (3) Steal from another isolate.
   MutablePageMetadata* Remove(Isolate* isolate);
+  LargePageMetadata* RemoveLarge(Isolate* isolate, size_t size);
 
   // Adds a zone reservation to the pool.
   void AddZoneReservation(Isolate* isolate, VirtualMemory zone_reservation);
@@ -103,6 +107,8 @@ class PagePool final {
 
   PoolImpl<PageMemory> page_pool_;
   PoolImpl<VirtualMemory> zone_pool_;
+
+  absl::btree_multimap<size_t, LargePageMetadata*> large_pool_;
 
   // Released shared pool pages at least as old as `release_time`. Returns the
   // number of freed pages.

@@ -281,6 +281,30 @@ MutablePageMetadata* PagePool::Remove(Isolate* isolate) {
   return nullptr;
 }
 
+void PagePool::AddLarge(Isolate* isolate, LargePageMetadata* chunk) {
+  DCHECK_NOT_NULL(isolate);
+  // This method is called only on the main thread and only during the
+  // atomic pause so a lock is not needed.
+  DCHECK_NOT_NULL(chunk);
+  DCHECK_EQ(chunk->size(), PageMetadata::kPageSize);
+  DCHECK(!chunk->Chunk()->IsLargePage());
+  DCHECK(!chunk->Chunk()->IsTrusted());
+  DCHECK_NE(chunk->Chunk()->executable(), EXECUTABLE);
+  chunk->ReleaseAllAllocatedMemory();
+  large_pool_.insert(std::make_pair(chunk->size(), chunk));
+}
+
+LargePageMetadata* PagePool::RemoveLarge(Isolate* isolate, size_t size) {
+  DCHECK_NOT_NULL(isolate);
+  auto it = large_pool_.lower_bound(size);
+  if (it != large_pool_.end()) {
+    LargePageMetadata* result = it->second;
+    large_pool_.erase(it);
+    return result;
+  }
+  return nullptr;
+}
+
 void PagePool::AddZoneReservation(Isolate* isolate,
                                   VirtualMemory zone_reservation) {
   DCHECK_NOT_NULL(isolate);

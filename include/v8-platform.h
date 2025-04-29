@@ -499,11 +499,16 @@ class PageAllocator {
     kNoAccessWillJitLater
   };
 
+  enum AllocationHint {
+    kNoHint = 0,
+    kMayGrow = 1,
+  };
+
   /**
    * Allocates memory in range with the given alignment and permission.
    */
   virtual void* AllocatePages(void* address, size_t length, size_t alignment,
-                              Permission permissions) = 0;
+                              Permission permissions, int flags) = 0;
 
   /**
    * Resizes the previously allocated memory at the given address. Returns true

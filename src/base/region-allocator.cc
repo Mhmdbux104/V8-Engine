@@ -149,6 +149,44 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(size_t size) {
   return region->begin();
 }
 
+RegionAllocator::Address RegionAllocator::AllocateRegionGrowing(
+    size_t size, size_t alignment_hint) {
+  DCHECK_NE(size, 0);
+  DCHECK(IsAligned(size, page_size_));
+  DCHECK(IsAligned(alignment_hint, page_size_));
+
+  Region* region = nullptr;
+
+  for (Region* free_region : free_regions_) {
+    if (free_region->size() < size) continue;
+    if (!region || free_region->size() > region->size()) {
+      region = free_region;
+    }
+  }
+
+  if (region == nullptr) return kAllocationFailure;
+
+  if (!IsAligned(region->begin(), alignment_hint)) {
+    size_t start = RoundUp(region->begin(), alignment_hint);
+    if (start + size <= region->end()) {
+      region = Split(region, start - region->begin());
+      DCHECK_EQ(region->begin(), start);
+      DCHECK(IsAligned(region->begin(), alignment_hint));
+    }
+  }
+
+  if (region->size() != size) {
+    Split(region, size);
+  }
+  DCHECK(IsAligned(region->begin(), page_size_));
+  DCHECK_EQ(region->size(), size);
+
+  // Mark region as used.
+  FreeListRemoveRegion(region);
+  region->set_state(RegionState::kAllocated);
+  return region->begin();
+}
+
 RegionAllocator::Address RegionAllocator::AllocateRegion(
     RandomNumberGenerator* rng, size_t size) {
   if (free_size() >= max_load_for_randomization_) {

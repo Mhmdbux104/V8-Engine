@@ -1421,6 +1421,11 @@ inline std::ostream& operator<<(std::ostream& os, AllocationType type) {
   return os << ToString(type);
 }
 
+enum class AllocationHint : uint8_t {
+  kNoHint = 0,
+  kMayGrow = 1,
+};
+
 // Reason for a garbage collection.
 //
 // These values are persisted to logs. Entries should not be renumbered and

@@ -43,7 +43,7 @@ std::optional<MemoryRegion> ReserveMemoryRegion(PageAllocator& allocator,
                                                 size_t allocation_size) {
   void* region_memory =
       allocator.AllocatePages(nullptr, allocation_size, kPageSize,
-                              PageAllocator::Permission::kNoAccess);
+                              PageAllocator::Permission::kNoAccess, 0);
   if (!region_memory) {
     return std::nullopt;
   }

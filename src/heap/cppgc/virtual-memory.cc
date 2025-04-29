@@ -6,20 +6,23 @@
 
 #include "include/cppgc/platform.h"
 #include "src/base/macros.h"
+#include "v8-platform.h"
 
 namespace cppgc {
 namespace internal {
 
 VirtualMemory::VirtualMemory(PageAllocator* page_allocator, size_t size,
-                             size_t alignment, void* hint)
+                             size_t alignment, void* hint, bool is_large)
     : page_allocator_(page_allocator) {
   DCHECK_NOT_NULL(page_allocator);
   DCHECK(IsAligned(size, page_allocator->CommitPageSize()));
 
   const size_t page_size = page_allocator_->AllocatePageSize();
+  const int flags =
+      is_large ? v8::PageAllocator::kMayGrow : v8::PageAllocator::kNoHint;
   start_ = page_allocator->AllocatePages(hint, RoundUp(size, page_size),
                                          RoundUp(alignment, page_size),
-                                         PageAllocator::kNoAccess);
+                                         PageAllocator::kNoAccess, flags);
   if (start_) {
     size_ = RoundUp(size, page_size);
   }
