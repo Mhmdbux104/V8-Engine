@@ -589,8 +589,8 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   static const int FIRST_RAB_GSAB_TYPED_ARRAY_MAP_INDEX =
       RAB_GSAB_UINT8_ARRAY_MAP_INDEX;
 
+  // Smi::zero()
   static const int kNoContext = 0;
-  static const int kInvalidContext = 1;
 
   // Direct slot access.
   DECL_ACCESSORS(scope_info, Tagged<ScopeInfo>)
