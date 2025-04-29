@@ -945,7 +945,7 @@ TEST_F(HeapTest,
 }
 
 TEST_F(HeapTest,
-       ConservativePinningScopeMarkComapctDoesntMoveObjectReachableFromStack) {
+       ConservativePinningScopeMarkCompactDoesntMoveObjectReachableFromStack) {
   v8_flags.manual_evacuation_candidates_selection = true;
   v8_flags.compact_with_stack = true;
   ManualGCScope manual_gc_scope(isolate());

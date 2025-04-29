@@ -81,7 +81,7 @@
 # Native Linux with arm64
 ['system == linux and arch == arm64 and not simulator_run', {
   # https://crbug.com/414572300
-  'HeapTest.ConservativePinningScopeMarkComapctDoesntMoveObjectReachableFromStack': [SKIP],
+  'HeapTest.ConservativePinningScopeMarkCompactDoesntMoveObjectReachableFromStack': [SKIP],
 }],  # 'system == linux and arch == arm64 and not simulator_run'
 
 # TODO(v8:12824): Enable this test once this is resolved.
