@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a29b53_1c7e22e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-04-29T05:05:07Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! Patch is updated.",
+      "revId": "bf6cc1c3f0b0e8f967d2c427bb8252db05ef00f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dba97f26_0e3d55da",
@@ -48,6 +65,30 @@
       "writtenOn": "2025-04-28T08:54:54Z",
       "side": 1,
       "message": "Nit:\n```suggestion\n    WriteLittleEndianValue\u003cfloat\u003e(reinterpret_cast\u003cfloat*\u003e(c) + i, 0.1f);\n```",
+      "range": {
+        "startLine": 6583,
+        "startChar": 59,
+        "endLine": 6583,
+        "endChar": 64
+      },
+      "revId": "bf6cc1c3f0b0e8f967d2c427bb8252db05ef00f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfdddd7_db2037d0",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6583,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-04-29T05:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba97f26_0e3d55da",
       "range": {
         "startLine": 6583,
         "startChar": 59,
