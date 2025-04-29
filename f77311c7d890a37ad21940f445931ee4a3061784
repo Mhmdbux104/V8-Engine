@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7038f4d2_cae20455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-04-29T12:37:18Z",
+      "side": 1,
+      "message": "Currently you have made this switch routine to not use c-ext at all, but can it be made c-ext friendly in an attempt to increase the usage of c-ext in codegen",
+      "revId": "f77311c7d890a37ad21940f445931ee4a3061784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e059524b_2f31a4e9",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-04-29T12:37:18Z",
+      "side": 1,
+      "message": "CalcScaledAddress(scratch2, scratch, index, kSystemPointerSizeLog2)\n  LoadWord(scratch2, MemOperand(scratch2, 4*kInstrSize));\n  and then there are no need for ifdef here, the code will be universal for both rv64 and rv32. not sure about compression of LoadWord, need to check",
+      "revId": "f77311c7d890a37ad21940f445931ee4a3061784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
