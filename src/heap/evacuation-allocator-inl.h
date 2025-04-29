@@ -22,19 +22,24 @@ AllocationResult EvacuationAllocator::Allocate(AllocationSpace space,
   switch (space) {
     case NEW_SPACE:
       return new_space_allocator()->AllocateRaw(object_size, alignment,
-                                                AllocationOrigin::kGC);
+                                                AllocationOrigin::kGC,
+                                                AllocationHint::kNoHint);
     case OLD_SPACE:
       return old_space_allocator()->AllocateRaw(object_size, alignment,
-                                                AllocationOrigin::kGC);
+                                                AllocationOrigin::kGC,
+                                                AllocationHint::kNoHint);
     case CODE_SPACE:
       return code_space_allocator()->AllocateRaw(object_size, alignment,
-                                                 AllocationOrigin::kGC);
+                                                 AllocationOrigin::kGC,
+                                                 AllocationHint::kNoHint);
     case SHARED_SPACE:
       return shared_space_allocator()->AllocateRaw(object_size, alignment,
-                                                   AllocationOrigin::kGC);
+                                                   AllocationOrigin::kGC,
+                                                   AllocationHint::kNoHint);
     case TRUSTED_SPACE:
       return trusted_space_allocator()->AllocateRaw(object_size, alignment,
-                                                    AllocationOrigin::kGC);
+                                                    AllocationOrigin::kGC,
+                                                    AllocationHint::kNoHint);
     default:
       UNREACHABLE();
   }

@@ -28,25 +28,35 @@ BoundedPageAllocator::Address BoundedPageAllocator::begin() const {
 
 size_t BoundedPageAllocator::size() const { return region_allocator_.size(); }
 
-void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
+void* BoundedPageAllocator::AllocatePages(void* hint_address, size_t size,
                                           size_t alignment,
                                           PageAllocator::Permission access) {
+  return AllocatePagesWithHint(hint_address, size, alignment, access,
+                               v8::PageAllocator::kNoHint);
+}
+
+void* BoundedPageAllocator::AllocatePagesWithHint(
+    void* hint_address, size_t size, size_t alignment,
+    PageAllocator::Permission access, PageAllocator::Hint hint) {
   MutexGuard guard(&mutex_);
   DCHECK(IsAligned(alignment, region_allocator_.page_size()));
   DCHECK(IsAligned(alignment, allocate_page_size_));
 
   Address address = RegionAllocator::kAllocationFailure;
 
-  Address hint_address = reinterpret_cast<Address>(hint);
-  if (hint_address && IsAligned(hint_address, alignment) &&
-      region_allocator_.contains(hint_address, size)) {
-    if (region_allocator_.AllocateRegionAt(hint_address, size)) {
-      address = hint_address;
+  Address hint_as_address = reinterpret_cast<Address>(hint_address);
+  if (hint_as_address && IsAligned(hint_as_address, alignment) &&
+      region_allocator_.contains(hint_as_address, size)) {
+    if (region_allocator_.AllocateRegionAt(hint_as_address, size)) {
+      address = hint_as_address;
     }
   }
 
   if (address == RegionAllocator::kAllocationFailure) {
-    if (alignment <= allocate_page_size_) {
+    if (alignment <= allocate_page_size_ &&
+        (hint & v8::PageAllocator::kMayGrow) != 0) {
+      address = region_allocator_.AllocateRegionMayGrow(size);
+    } else if (alignment <= allocate_page_size_) {
       // TODO(ishell): Consider using randomized version here.
       address = region_allocator_.AllocateRegion(size);
     } else {

@@ -6,6 +6,7 @@
 
 #include "include/cppgc/platform.h"
 #include "src/base/macros.h"
+#include "v8-platform.h"
 
 namespace cppgc {
 namespace internal {
