@@ -163,7 +163,8 @@ void* GetRandomMmapAddr() {
 }
 
 void* AllocatePages(v8::PageAllocator* page_allocator, void* hint, size_t size,
-                    size_t alignment, PageAllocator::Permission access) {
+                    size_t alignment, PageAllocator::Permission access,
+                    AllocationHint allocation_hint) {
   DCHECK_NOT_NULL(page_allocator);
   DCHECK(IsAligned(reinterpret_cast<Address>(hint), alignment));
   DCHECK(IsAligned(size, page_allocator->AllocatePageSize()));
@@ -171,8 +172,13 @@ void* AllocatePages(v8::PageAllocator* page_allocator, void* hint, size_t size,
     hint = AlignedAddress(page_allocator->GetRandomMmapAddr(), alignment);
   }
   void* result = nullptr;
+  const v8::PageAllocator::PageAllocationHint page_allocation_hint =
+      allocation_hint.may_grow()
+          ? v8::PageAllocator::PageAllocationHint::MayGrow()
+          : v8::PageAllocator::PageAllocationHint();
   for (int i = 0; i < kAllocationTries; ++i) {
-    result = page_allocator->AllocatePages(hint, size, alignment, access);
+    result = page_allocator->AllocatePagesWithHint(
+        hint, size, alignment, access, page_allocation_hint);
     if (V8_LIKELY(result != nullptr)) break;
     OnCriticalMemoryPressure();
   }
@@ -210,14 +216,16 @@ VirtualMemory::VirtualMemory() = default;
 
 VirtualMemory::VirtualMemory(v8::PageAllocator* page_allocator, size_t size,
                              void* hint, size_t alignment,
-                             PageAllocator::Permission permissions)
+                             PageAllocator::Permission permissions,
+                             AllocationHint allocation_hint)
     : page_allocator_(page_allocator) {
   DCHECK_NOT_NULL(page_allocator);
   DCHECK(IsAligned(size, page_allocator_->CommitPageSize()));
-  size_t page_size = page_allocator_->AllocatePageSize();
+  const size_t page_size = page_allocator_->AllocatePageSize();
   alignment = RoundUp(alignment, page_size);
-  Address address = reinterpret_cast<Address>(AllocatePages(
-      page_allocator_, hint, RoundUp(size, page_size), alignment, permissions));
+  Address address = reinterpret_cast<Address>(
+      AllocatePages(page_allocator_, hint, RoundUp(size, page_size), alignment,
+                    permissions, allocation_hint));
   if (address != kNullAddress) {
     DCHECK(IsAligned(address, alignment));
     region_ = base::AddressRegion(address, size);
