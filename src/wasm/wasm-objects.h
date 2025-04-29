@@ -1459,6 +1459,10 @@ class WasmStruct : public TorqueGeneratedWasmStruct<WasmStruct, WasmObject> {
   inline Tagged<Map> get_described_rtt() const;
   inline void set_described_rtt(Tagged<Map> rtt);
 
+  // The RTT on descriptor structs can have a prototype when exposed to JS.
+  static DirectHandle<JSObject> AllocatePrototype(
+      Isolate* isolate, DirectHandle<JSPrototype> parent);
+
   V8_EXPORT_PRIVATE wasm::WasmValue GetFieldValue(uint32_t field_index);
 
   DECL_PRINTER(WasmStruct)
