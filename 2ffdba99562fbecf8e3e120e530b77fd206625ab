@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b79a114_5538d389",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-29T12:56:59Z",
+      "side": 1,
+      "message": "PTAL. Here you can see what that `DescriptorsSectionIterator` is good for 😊\n\nThe \"direct\" variant of the proposal will follow as the next CL.",
+      "revId": "2ffdba99562fbecf8e3e120e530b77fd206625ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ccdc2ac_6b8ae846",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-29T12:56:59Z",
+      "side": 1,
+      "message": "Pulled out from the old code line 2796.",
+      "range": {
+        "startLine": 2120,
+        "startChar": 22,
+        "endLine": 2120,
+        "endChar": 43
+      },
+      "revId": "2ffdba99562fbecf8e3e120e530b77fd206625ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
