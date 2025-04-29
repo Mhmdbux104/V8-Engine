@@ -1847,11 +1847,204 @@ void StringBuiltinsAssembler::CopyStringCharacters(
       ElementOffsetFromIndex(from_index, from_kind, header_size);
   TNode<IntPtrT> to_offset =
       ElementOffsetFromIndex(to_index, to_kind, header_size);
+  TVARIABLE(IntPtrT, current_to_offset, to_offset);
+  VariableList vars({&current_to_offset}, zone());
+
+  int to_index_constant = 0, from_index_constant = 0;
+  bool index_same = (from_encoding == to_encoding) &&
+                    (from_index == to_index ||
+                     (TryToInt32Constant(from_index, &from_index_constant) &&
+                      TryToInt32Constant(to_index, &to_index_constant) &&
+                      from_index_constant == to_index_constant));
+
   TNode<IntPtrT> byte_count =
       ElementOffsetFromIndex(character_count, from_kind);
-  TNode<IntPtrT> limit_offset = IntPtrAdd(from_offset, byte_count);
 
-  // Prepare the fast loop.
+  if (from_encoding == to_encoding) {
+    Label after_loop(this), done(this), unreachable(this), if_1(this),
+        if_2(this), if_3(this), if_4(this), if_5(this), if_6(this), if_7(this),
+        if_8(this);
+
+    TVARIABLE(IntPtrT, current_tail_offset, from_offset);
+    TVARIABLE(IntPtrT, tail_byte_count, byte_count);
+    GotoIf(IntPtrLessThanOrEqual(byte_count, IntPtrConstant(8)), &after_loop);
+
+    {
+      uintptr_t kChunkMask = (1UL << kSystemPointerSizeLog2) - 1;
+      TNode<IntPtrT> chunked_limit_offset = IntPtrAdd(
+          from_offset, UncheckedCast<IntPtrT>(
+                           WordAnd(byte_count, UintPtrConstant(~kChunkMask))));
+
+      BuildFastLoop<IntPtrT>(
+          vars, from_offset, chunked_limit_offset,
+          [&](TNode<IntPtrT> offset) {
+            compiler::Node* value =
+                Load(MachineType::UintPtr(), from_string, offset);
+            static_assert(kSystemPointerSize == 4 || kSystemPointerSize == 8);
+            StoreNoWriteBarrier(
+                kSystemPointerSize == 4 ? MachineRepresentation::kWord32
+                                        : MachineRepresentation::kWord64,
+                to_string, index_same ? offset : current_to_offset.value(),
+                value);
+            if (!index_same) {
+              Increment(&current_to_offset, kSystemPointerSize);
+            }
+          },
+          kSystemPointerSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+
+      current_tail_offset = chunked_limit_offset;
+      tail_byte_count = UncheckedCast<IntPtrT>(
+          WordAnd(byte_count, UintPtrConstant(kChunkMask)));
+      Goto(&after_loop);
+
+      BIND(&after_loop);
+      if (from_one_byte) {
+        int32_t case_values[] = {0, 1, 2, 3, 4, 5, 6, 7, 8};
+        Label* case_labels[] = {&done, &if_1, &if_2, &if_3, &if_4,
+                                &if_5, &if_6, &if_7, &if_8};
+        Switch(tail_byte_count.value(), &unreachable, case_values, case_labels,
+               arraysize(case_labels));
+      } else {
+        int32_t case_values[] = {0, 2, 4, 6, 8};
+        Label* case_labels[] = {&done, &if_2, &if_4, &if_6, &if_8};
+        Switch(tail_byte_count.value(), &unreachable, case_values, case_labels,
+               arraysize(case_labels));
+      }
+    }
+
+    BIND(&unreachable);
+    Unreachable();
+
+    if (from_one_byte) {
+      BIND(&if_1);
+      {
+        compiler::Node* value = Load(MachineType::Uint8(), from_string,
+                                     current_tail_offset.value());
+        StoreNoWriteBarrier(MachineRepresentation::kWord8, to_string,
+                            index_same ? current_tail_offset.value()
+                                       : current_to_offset.value(),
+                            value);
+        Goto(&done);
+      }
+      BIND(&if_3);
+      {
+        compiler::Node* value = Load(MachineType::Uint16(), from_string,
+                                     current_tail_offset.value());
+        StoreNoWriteBarrier(MachineRepresentation::kWord16, to_string,
+                            index_same ? current_tail_offset.value()
+                                       : current_to_offset.value(),
+                            value);
+        compiler::Node* value2 =
+            Load(MachineType::Uint8(), from_string,
+                 IntPtrAdd(current_tail_offset.value(), IntPtrConstant(2)));
+        StoreNoWriteBarrier(MachineRepresentation::kWord8, to_string,
+                            IntPtrAdd(index_same ? current_tail_offset.value()
+                                                 : current_to_offset.value(),
+                                      IntPtrConstant(2)),
+                            value2);
+        Goto(&done);
+      }
+      BIND(&if_5);
+      {
+        compiler::Node* value = Load(MachineType::Uint32(), from_string,
+                                     current_tail_offset.value());
+        StoreNoWriteBarrier(MachineRepresentation::kWord32, to_string,
+                            index_same ? current_tail_offset.value()
+                                       : current_to_offset.value(),
+                            value);
+        compiler::Node* value2 =
+            Load(MachineType::Uint8(), from_string,
+                 IntPtrAdd(current_tail_offset.value(), IntPtrConstant(4)));
+        StoreNoWriteBarrier(MachineRepresentation::kWord8, to_string,
+                            IntPtrAdd(index_same ? current_tail_offset.value()
+                                                 : current_to_offset.value(),
+                                      IntPtrConstant(4)),
+                            value2);
+        Goto(&done);
+      }
+      BIND(&if_7);
+      {
+        compiler::Node* value = Load(MachineType::Uint32(), from_string,
+                                     current_tail_offset.value());
+        StoreNoWriteBarrier(MachineRepresentation::kWord32, to_string,
+                            index_same ? current_tail_offset.value()
+                                       : current_to_offset.value(),
+                            value);
+        compiler::Node* value2 =
+            Load(MachineType::Uint16(), from_string,
+                 IntPtrAdd(current_tail_offset.value(), IntPtrConstant(4)));
+        StoreNoWriteBarrier(MachineRepresentation::kWord16, to_string,
+                            IntPtrAdd(index_same ? current_tail_offset.value()
+                                                 : current_to_offset.value(),
+                                      IntPtrConstant(4)),
+                            value2);
+        compiler::Node* value3 =
+            Load(MachineType::Uint8(), from_string,
+                 IntPtrAdd(current_tail_offset.value(), IntPtrConstant(6)));
+        StoreNoWriteBarrier(MachineRepresentation::kWord8, to_string,
+                            IntPtrAdd(index_same ? current_tail_offset.value()
+                                                 : current_to_offset.value(),
+                                      IntPtrConstant(6)),
+                            value3);
+        Goto(&done);
+      }
+    }
+
+    BIND(&if_2);
+    {
+      compiler::Node* value =
+          Load(MachineType::Uint16(), from_string, current_tail_offset.value());
+      StoreNoWriteBarrier(
+          MachineRepresentation::kWord16, to_string,
+          index_same ? current_tail_offset.value() : current_to_offset.value(),
+          value);
+      Goto(&done);
+    }
+    BIND(&if_4);
+    {
+      compiler::Node* value =
+          Load(MachineType::Uint32(), from_string, current_tail_offset.value());
+      StoreNoWriteBarrier(
+          MachineRepresentation::kWord32, to_string,
+          index_same ? current_tail_offset.value() : current_to_offset.value(),
+          value);
+      Goto(&done);
+    }
+    BIND(&if_6);
+    {
+      compiler::Node* value =
+          Load(MachineType::Uint32(), from_string, current_tail_offset.value());
+      StoreNoWriteBarrier(
+          MachineRepresentation::kWord32, to_string,
+          index_same ? current_tail_offset.value() : current_to_offset.value(),
+          value);
+      compiler::Node* value2 =
+          Load(MachineType::Uint16(), from_string,
+               IntPtrAdd(current_tail_offset.value(), IntPtrConstant(4)));
+      StoreNoWriteBarrier(MachineRepresentation::kWord16, to_string,
+                          IntPtrAdd(index_same ? current_tail_offset.value()
+                                               : current_to_offset.value(),
+                                    IntPtrConstant(4)),
+                          value2);
+      Goto(&done);
+    }
+
+    BIND(&if_8);
+    {
+      compiler::Node* value =
+          Load(MachineType::Uint64(), from_string, current_tail_offset.value());
+      StoreNoWriteBarrier(
+          MachineRepresentation::kWord64, to_string,
+          index_same ? current_tail_offset.value() : current_to_offset.value(),
+          value);
+      Goto(&done);
+    }
+
+    BIND(&done);
+    return;
+  }
+
+  TNode<IntPtrT> limit_offset = IntPtrAdd(from_offset, byte_count);
   MachineType type =
       from_one_byte ? MachineType::Uint8() : MachineType::Uint16();
   MachineRepresentation rep = to_one_byte ? MachineRepresentation::kWord8
@@ -1859,18 +2052,8 @@ void StringBuiltinsAssembler::CopyStringCharacters(
   int from_increment = 1 << ElementsKindToShiftSize(from_kind);
   int to_increment = 1 << ElementsKindToShiftSize(to_kind);
 
-  TVARIABLE(IntPtrT, current_to_offset, to_offset);
-  VariableList vars({&current_to_offset}, zone());
-  int to_index_constant = 0, from_index_constant = 0;
-  bool index_same = (from_encoding == to_encoding) &&
-                    (from_index == to_index ||
-                     (TryToInt32Constant(from_index, &from_index_constant) &&
-                      TryToInt32Constant(to_index, &to_index_constant) &&
-                      from_index_constant == to_index_constant));
-  BuildFastLoop<IntPtrT>(
-      vars, from_offset, limit_offset,
-      [&](TNode<IntPtrT> offset) {
-        compiler::Node* value = Load(type, from_string, offset);
+  auto CheckOneTwo =
+      [&](compiler::Node* value) {
 #if DEBUG
         // Copying two-byte characters to one-byte is okay if callers have
         // checked that this loses no information.
@@ -1879,9 +2062,16 @@ void StringBuiltinsAssembler::CopyStringCharacters(
                                                  Uint32Constant(0xFF)));
         }
 #endif
+      };
+
+  BuildFastLoop<IntPtrT>(
+      vars, from_offset, limit_offset,
+      [&](TNode<IntPtrT> offset) {
+        compiler::Node* value = Load(type, from_string, offset);
         StoreNoWriteBarrier(rep, to_string,
                             index_same ? offset : current_to_offset.value(),
                             value);
+        CheckOneTwo(value);
         if (!index_same) {
           Increment(&current_to_offset, to_increment);
         }
