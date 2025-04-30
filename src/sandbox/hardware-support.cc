@@ -17,6 +17,12 @@ int SandboxHardwareSupport::pkey_ =
     base::MemoryProtectionKey::kNoMemoryProtectionKey;
 
 // static
+void SandboxHardwareSupport::InitializeBeforeThreadCreation() {
+  DCHECK_EQ(pkey_, base::MemoryProtectionKey::kNoMemoryProtectionKey);
+  pkey_ = base::MemoryProtectionKey::AllocateKey();
+}
+
+// static
 bool SandboxHardwareSupport::TryEnable(Address addr, size_t size) {
   if (pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey) {
     return base::MemoryProtectionKey::SetPermissionsAndKey(
@@ -26,9 +32,8 @@ bool SandboxHardwareSupport::TryEnable(Address addr, size_t size) {
 }
 
 // static
-void SandboxHardwareSupport::InitializeBeforeThreadCreation() {
-  DCHECK_EQ(pkey_, base::MemoryProtectionKey::kNoMemoryProtectionKey);
-  pkey_ = base::MemoryProtectionKey::AllocateKey();
+bool SandboxHardwareSupport::IsEnabled() {
+  return pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey;
 }
 
 // static

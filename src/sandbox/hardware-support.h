@@ -23,6 +23,9 @@ class V8_EXPORT_PRIVATE SandboxHardwareSupport {
   // from accessing the memory.
   static bool TryEnable(Address addr, size_t size);
 
+  // Returns true if hardware sandboxing is enabled.
+  static bool IsEnabled();
+
   class V8_NODISCARD V8_ALLOW_UNUSED BlockAccessScope {
    public:
 #if V8_ENABLE_SANDBOX_HARDWARE_SUPPORT

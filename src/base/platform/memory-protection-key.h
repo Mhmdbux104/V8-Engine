@@ -51,8 +51,7 @@ class V8_BASE_EXPORT MemoryProtectionKey {
   static_assert(kDisableWrite == PKEY_DISABLE_WRITE);
 #endif
 
-  // Call exactly once per process to determine if PKU is supported on this
-  // platform and initialize global data structures.
+  // Determine if PKU is supported on this platform.
   static bool HasMemoryProtectionKeySupport();
 
   // Allocates a new key. Returns -1 on error.
