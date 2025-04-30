@@ -408,8 +408,10 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
           Address root_register_value, Address new_target, Address target,
           Address receiver, intptr_t argc, Address** argv)>;
       // clang-format on
-      JSEntryFunction stub_entry =
-          JSEntryFunction::FromAddress(isolate, code->instruction_start());
+      JSEntryFunction stub_entry = JSEntryFunction::FromAddress(
+          isolate, reinterpret_cast<Address>(ptrauth_sign_unauthenticated(
+                       reinterpret_cast<void*>(code->instruction_start()),
+                       ptrauth_key_function_pointer, 0)));
 
       Address orig_func = (*params.new_target).ptr();
       Address func = (*params.target).ptr();

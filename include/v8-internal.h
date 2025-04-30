@@ -1299,7 +1299,8 @@ class Internals {
     ExternalPointerTag actual_tag = static_cast<ExternalPointerTag>(
         (entry & kExternalPointerTagMask) >> kExternalPointerTagShift);
     if (V8_LIKELY(tag_range.Contains(actual_tag))) {
-      return entry & kExternalPointerPayloadMask;
+      // return entry & kExternalPointerPayloadMask;
+      return table[index + 1];
     } else {
       return 0;
     }

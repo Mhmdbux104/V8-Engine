@@ -8,6 +8,8 @@
 #include "src/sandbox/external-pointer-table.h"
 // Include the non-inl header before the rest of the headers.
 
+#include <ptrauth.h>
+
 #include "src/sandbox/compactible-external-entity-table-inl.h"
 #include "src/sandbox/external-pointer.h"
 
@@ -19,6 +21,10 @@ namespace internal {
 void ExternalPointerTableEntry::MakeExternalPointerEntry(Address value,
                                                          ExternalPointerTag tag,
                                                          bool mark_as_alive) {
+  Address true_value = value;
+  if ((value & kExternalPointerTagAndMarkbitMask) != 0) {
+    value &= ~kExternalPointerTagAndMarkbitMask;
+  }
   // The 2nd most significant byte must be empty as we store the tag in int.
   DCHECK_EQ(0, value & kExternalPointerTagAndMarkbitMask);
   DCHECK_NE(tag, kExternalPointerFreeEntryTag);
@@ -29,18 +35,28 @@ void ExternalPointerTableEntry::MakeExternalPointerEntry(Address value,
     new_payload.SetMarkBit();
   }
   payload_.store(new_payload, std::memory_order_relaxed);
-  MaybeUpdateRawPointerForLSan(value);
+  MaybeUpdateRawPointerForLSan(true_value);
 }
 
 Address ExternalPointerTableEntry::GetExternalPointer(
     ExternalPointerTagRange tag_range) const {
   auto payload = payload_.load(std::memory_order_relaxed);
   DCHECK(payload.ContainsPointer());
-  return payload.Untag(tag_range);
+#if defined(__arm64e__)
+  SBXCHECK(payload.IsTaggedWithTagIn(tag_range));
+  return raw_pointer_for_lsan_;
+#else
+  return payload.Untag2(tag_range);
+#endif
 }
 
 void ExternalPointerTableEntry::SetExternalPointer(Address value,
                                                    ExternalPointerTag tag) {
+  Address true_value = value;
+  if ((value & kExternalPointerTagAndMarkbitMask) != 0) {
+    value &= ~kExternalPointerTagAndMarkbitMask;
+  }
+
   // The 2nd most significant byte must be empty as we store the tag in int.
   DCHECK_EQ(0, value & kExternalPointerTagAndMarkbitMask);
   DCHECK(payload_.load(std::memory_order_relaxed).ContainsPointer());
@@ -50,7 +66,7 @@ void ExternalPointerTableEntry::SetExternalPointer(Address value,
   // want to drop this and instead use write barriers where necessary.
   new_payload.SetMarkBit();
   payload_.store(new_payload, std::memory_order_relaxed);
-  MaybeUpdateRawPointerForLSan(value);
+  MaybeUpdateRawPointerForLSan(true_value);
 }
 
 bool ExternalPointerTableEntry::HasExternalPointer(
@@ -62,6 +78,13 @@ bool ExternalPointerTableEntry::HasExternalPointer(
 
 Address ExternalPointerTableEntry::ExchangeExternalPointer(
     Address value, ExternalPointerTag tag) {
+#if defined(__arm64e__)
+  Address true_value = value;
+  if ((value & kExternalPointerTagAndMarkbitMask) != 0) {
+    value &= ~kExternalPointerTagAndMarkbitMask;
+  }
+#endif
+
   // The 2nd most significant byte must be empty as we store the tag in int.
   DCHECK_EQ(0, value & kExternalPointerTagAndMarkbitMask);
 
@@ -72,8 +95,15 @@ Address ExternalPointerTableEntry::ExchangeExternalPointer(
   Payload old_payload =
       payload_.exchange(new_payload, std::memory_order_relaxed);
   DCHECK(old_payload.ContainsPointer());
+#if defined(__arm64e__)
+  (void)old_payload;
+  Address old_value = raw_pointer_for_lsan_;
+  MaybeUpdateRawPointerForLSan(true_value);
+  return old_value;
+#else
   MaybeUpdateRawPointerForLSan(value);
-  return old_payload.Untag(tag);
+  return old_payload.Untag2(tag);
+#endif
 }
 
 ExternalPointerTag ExternalPointerTableEntry::GetExternalPointerTag() const {
@@ -86,7 +116,11 @@ Address ExternalPointerTableEntry::ExtractManagedResourceOrNull() const {
   auto payload = payload_.load(std::memory_order_relaxed);
   ExternalPointerTag tag = payload.ExtractTag();
   if (IsManagedExternalPointerType(tag)) {
-    return payload.Untag(tag);
+#if defined(__arm64e__)
+    return raw_pointer_for_lsan_;
+#else
+    return payload.Untag2(tag);
+#endif
   }
   return kNullAddress;
 }
@@ -154,7 +188,7 @@ void ExternalPointerTableEntry::Evacuate(ExternalPointerTableEntry& dest,
   }
 
   dest.payload_.store(payload, std::memory_order_relaxed);
-#if defined(LEAK_SANITIZER)
+#if defined(LEAK_SANITIZER) || defined(__arm64e__)
   dest.raw_pointer_for_lsan_ = raw_pointer_for_lsan_;
 #endif  // LEAK_SANITIZER
 
@@ -295,7 +329,7 @@ bool ExternalPointerTable::IsValidHandle(ExternalPointerHandle handle) {
 uint32_t ExternalPointerTable::HandleToIndex(ExternalPointerHandle handle) {
   DCHECK(IsValidHandle(handle));
   uint32_t index = handle >> kExternalPointerIndexShift;
-#if defined(LEAK_SANITIZER)
+#if defined(LEAK_SANITIZER) || defined(__arm64e__)
   // When LSan is active, we use "fat" entries that also store the raw pointer
   // to that LSan can find live references. However, we do this transparently:
   // we simply multiply the handle by two so that `(handle >> index_shift) * 8`
@@ -315,7 +349,7 @@ uint32_t ExternalPointerTable::HandleToIndex(ExternalPointerHandle handle) {
 ExternalPointerHandle ExternalPointerTable::IndexToHandle(uint32_t index) {
   DCHECK_LE(index, kMaxExternalPointers);
   ExternalPointerHandle handle = index << kExternalPointerIndexShift;
-#if defined(LEAK_SANITIZER)
+#if defined(LEAK_SANITIZER) || defined(__arm64e__)
   handle *= 2;
 #endif  // LEAK_SANITIZER
   DCHECK_NE(handle, kNullExternalPointerHandle);

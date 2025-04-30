@@ -217,7 +217,12 @@ class GeneratedCode {
  private:
   friend class GeneratedCode<Return(Args...)>;
   Isolate* isolate_;
+
+#if __has_feature(ptrauth_intrinsics)
+  Signature* __ptrauth_function_pointer(0) fn_ptr_;
+#else
   Signature* fn_ptr_;
+#endif
   GeneratedCode(Isolate* isolate, Signature* fn_ptr)
       : isolate_(isolate), fn_ptr_(fn_ptr) {}
 };
