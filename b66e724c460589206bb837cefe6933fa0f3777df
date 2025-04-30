@@ -16,6 +16,46 @@
       "message": "PTAL; this should add another pretty good layer of security before replacing call to `obj-\u003eGetIsolate()` by `Isolate::Current()`.",
       "revId": "b66e724c460589206bb837cefe6933fa0f3777df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc26697_201c2bd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-30T18:26:17Z",
+      "side": 1,
+      "message": "Dominik, can we make use of this somewhere else?",
+      "revId": "b66e724c460589206bb837cefe6933fa0f3777df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "169763d0_6423b5ef",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-30T18:26:17Z",
+      "side": 1,
+      "message": "This seems pretty expensive? I wondered if this should be a slow DCHECK.",
+      "range": {
+        "startLine": 291,
+        "startChar": 28,
+        "endLine": 291,
+        "endChar": 50
+      },
+      "revId": "b66e724c460589206bb837cefe6933fa0f3777df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
