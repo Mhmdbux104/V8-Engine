@@ -16,6 +16,23 @@
       "message": "This CL is ready for review. I have skipped the tests for now and already had a PR for updating tests upstream https://github.com/tc39/test262/pull/4464",
       "revId": "53cc9434c4d5110888b1e1950810dfd2c64566d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f83c464c_319dc918",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6392,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-30T17:13:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right to me, since it\u0027s only peeking immediately after a `case:` or `default:`, so only initial declarations are going to be caught, while all `using` declarations should be illegal. That is, this should also throw:\n\n```\nswitch (cond) {\n  case 1:\n    let x;\n    using y \u003d ...;\n    await using z \u003d ...;\n}\n```",
+      "revId": "53cc9434c4d5110888b1e1950810dfd2c64566d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
