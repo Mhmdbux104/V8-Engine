@@ -8,6 +8,7 @@
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/node-matchers.h"
+#include "src/compiler/opcodes.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/numbers/conversions-inl.h"
 
@@ -103,12 +104,19 @@ JSInliningHeuristic::Candidate JSInliningHeuristic::CollectFunctions(
       int input_count = node->InputCount();
       for (int j = 2; j < input_count; ++j) {
         Node* input = node->InputAt(j);
-        if (input->opcode() == IrOpcode::kNumberConstant) {
+        auto op = input->opcode();
+        if (op == IrOpcode::kNumberConstant) {
           double value = OpParameter<double>(input->op());
           if (!IsSmiDouble(value)) {
-            out.has_heapnumber_params = true;
+            out.has_heapnumber_params = 2;
             break;
           }
+        } else if (
+#define CONDITION(Name) op == IrOpcode::k##Name ||
+            SIMPLIFIED_SPECULATIVE_NUMBER_BINOP_LIST(CONDITION)
+#undef CONDITION
+                false) {
+          out.has_heapnumber_params = 1;
         }
       }
       return out;
@@ -314,7 +322,7 @@ void JSInliningHeuristic::Finalize() {
 
     // If the candidate requires boxing heap numbers, inline it more
     // aggressively.
-    if (!candidate.has_heapnumber_params &&
+    if (candidate.has_heapnumber_params == 0 &&
         total_size > max_inlined_bytecode_size_cumulative_) {
       info_->set_could_not_inline_all_candidates();
       // Try if any smaller functions are available to inline.
@@ -724,7 +732,7 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
 
   // If the candidate has heapnumber parameters, don't count its size in
   // total_inlined_bytecode_size_.
-  const bool ignore_size = candidate.has_heapnumber_params;
+  const bool ignore_size = candidate.has_heapnumber_params != 0;
 
 #if V8_ENABLE_WEBASSEMBLY
   DCHECK_NE(node->opcode(), IrOpcode::kJSWasmCall);
@@ -817,9 +825,9 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
 bool JSInliningHeuristic::CandidateCompare::operator()(
     const Candidate& left, const Candidate& right) const {
   constexpr bool kInlineLeftFirst = true, kInlineRightFirst = false;
-  if (left.has_heapnumber_params && !right.has_heapnumber_params) {
+  if (left.has_heapnumber_params > right.has_heapnumber_params) {
     return kInlineLeftFirst;
-  } else if (right.has_heapnumber_params) {
+  } else if (right.has_heapnumber_params > left.has_heapnumber_params) {
     return kInlineRightFirst;
   }
 

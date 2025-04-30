@@ -82,13 +82,15 @@ class JSInliningHeuristic final : public AdvancedReducer {
     Node* node = nullptr;     // The call site at which to inline.
     CallFrequency frequency;  // Relative frequency of this call site.
     int total_size = 0;
-    bool has_heapnumber_params = false;
+    int has_heapnumber_params = 0;
   };
 
   // Comparator for candidates.
   struct CandidateCompare {
     bool operator()(const Candidate& left, const Candidate& right) const;
   };
+
+  void PrintCandidate(Candidate);
 
   // Candidates are kept in a sorted set of unique candidates.
   using Candidates = ZoneSet<Candidate, CandidateCompare>;
