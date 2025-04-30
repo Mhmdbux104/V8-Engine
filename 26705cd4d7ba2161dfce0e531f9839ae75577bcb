@@ -16,6 +16,23 @@
       "message": "the votes got lost since there were changes. still lgtm.",
       "revId": "26705cd4d7ba2161dfce0e531f9839ae75577bcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d450e7b_281bc9fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-04-30T17:37:04Z",
+      "side": 1,
+      "message": "Also still LGTM. I\u0027ll try to submit now",
+      "revId": "26705cd4d7ba2161dfce0e531f9839ae75577bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
