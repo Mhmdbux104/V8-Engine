@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "933d4874_bc1d12cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-30T15:47:05Z",
+      "side": 1,
+      "message": "PTAL; this should add another pretty good layer of security before replacing call to `obj-\u003eGetIsolate()` by `Isolate::Current()`.",
+      "revId": "b66e724c460589206bb837cefe6933fa0f3777df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
