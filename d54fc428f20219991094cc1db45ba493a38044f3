@@ -16,6 +16,23 @@
       "message": "Disabling temporarily.",
       "revId": "d54fc428f20219991094cc1db45ba493a38044f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3567a1ee_8ca32ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-04-30T14:03:22Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d54fc428f20219991094cc1db45ba493a38044f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
