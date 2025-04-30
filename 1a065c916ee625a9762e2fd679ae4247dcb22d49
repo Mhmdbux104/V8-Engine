@@ -50,6 +50,23 @@
       "message": "LGTM",
       "revId": "1a065c916ee625a9762e2fd679ae4247dcb22d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8f7fac_18c637ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-04-30T16:33:41Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "1a065c916ee625a9762e2fd679ae4247dcb22d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
