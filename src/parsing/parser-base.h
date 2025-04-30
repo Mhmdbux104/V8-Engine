@@ -5736,6 +5736,12 @@ ParserBase<Impl>::ParseStatementListItem() {
     case Token::kUsing:
       if (!v8_flags.js_explicit_resource_management) break;
       if (!is_using_allowed()) break;
+      // in 'bare' switch case statements, `using` is disallowed.
+      if (scope()->is_nonlinear()) {
+        impl()->ReportMessageAt(scanner()->peek_location(),
+                                MessageTemplate::kInvalidUsingInSwitchCase);
+        return impl()->NullStatement();
+      }
       if (!(scanner()->HasLineTerminatorAfterNext()) &&
           Token::IsAnyIdentifier(PeekAhead())) {
         return ParseVariableStatement(kStatementListItem, nullptr);
@@ -5745,6 +5751,12 @@ ParserBase<Impl>::ParseStatementListItem() {
       if (!v8_flags.js_explicit_resource_management) break;
       if (!is_await_allowed()) break;
       if (!is_using_allowed()) break;
+      // in 'bare' switch case statements, `await using` is disallowed.
+      if (scope()->is_nonlinear()) {
+        impl()->ReportMessageAt(scanner()->peek_location(),
+                                MessageTemplate::kInvalidUsingInSwitchCase);
+        return impl()->NullStatement();
+      }
       if (!(scanner()->HasLineTerminatorAfterNext()) &&
           PeekAhead() == Token::kUsing &&
           !(scanner()->HasLineTerminatorAfterNextNext()) &&
