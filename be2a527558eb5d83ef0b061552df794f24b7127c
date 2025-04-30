@@ -39,6 +39,30 @@
       },
       "revId": "be2a527558eb5d83ef0b061552df794f24b7127c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6679d95_6ab6076b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-04-30T13:56:03Z",
+      "side": 1,
+      "message": "I\u0027ve updated the CL now to incorporate the changes we discussed offline. PTALA. I\u0027ve let this class as-is for now but if you prefer we can turn this into an enum class instead. If not I will update the method names to make this class more uniform with v8::PageAllocator::AllocationHint.",
+      "parentUuid": "e69c843a_623ca48f",
+      "range": {
+        "startLine": 1424,
+        "startChar": 6,
+        "endLine": 1424,
+        "endChar": 20
+      },
+      "revId": "be2a527558eb5d83ef0b061552df794f24b7127c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
