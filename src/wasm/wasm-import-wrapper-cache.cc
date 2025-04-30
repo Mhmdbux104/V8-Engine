@@ -151,10 +151,28 @@ WasmCode* WasmImportWrapperCache::FindWrapper(WasmCodePointer call_target) {
   return WasmCodeRefScope::AddRefIfNotDying(iter->second);
 }
 
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+class IsolateGroupAccessScope final {
+ public:
+  explicit IsolateGroupAccessScope(IsolateGroup* group)
+      : previous_(IsolateGroup::current()) {
+    IsolateGroup::set_current(group);
+  }
+
+  ~IsolateGroupAccessScope() { IsolateGroup::set_current(previous_); }
+
+ private:
+  IsolateGroup* previous_;
+};
+#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+
 WasmCode* WasmImportWrapperCache::CompileWasmImportCallWrapper(
     Isolate* isolate, ImportCallKind kind, const CanonicalSig* sig,
     CanonicalTypeIndex sig_index, bool source_positions, int expected_arity,
     Suspend suspend) {
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+  IsolateGroupAccessScope group_access_scope(nullptr);
+#endif
   WasmCompilationResult result = compiler::CompileWasmImportCallWrapper(
       kind, sig, source_positions, expected_arity, suspend);
   WasmCode* wasm_code;

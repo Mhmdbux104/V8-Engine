@@ -193,12 +193,19 @@ struct JSBuiltinDispatchHandleRoot {
 #define ISOLATE_DATA_FIELDS_LEAPTIERING(V)                                \
   V(BuiltinDispatchTable,                                                 \
     (JSBuiltinDispatchHandleRoot::kTableSize) * sizeof(JSDispatchHandle), \
-    builtin_dispatch_table)
+    builtin_dispatch_table)                                               \
+  V(JSDispatchTable, kSystemPointerSize, js_dispatch_table_base)
+
+#elif V8_ENABLE_LEAPTIERING_BOOL
+
+#define ISOLATE_DATA_FIELDS_LEAPTIERING(V) \
+  V(JSDispatchTable, kSystemPointerSize, js_dispatch_table_base)
+
 #else
 
 #define ISOLATE_DATA_FIELDS_LEAPTIERING(V)
 
-#endif  // V8_ENABLE_LEAPTIERING_BOOL && !V8_STATIC_DISPATCH_HANDLES_BOOL
+#endif  // V8_ENABLE_LEAPTIERING_BOOL
 
 #define EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS(V)       \
   V(isolate_address, "isolate address", IsolateAddress) \
@@ -211,12 +218,12 @@ constexpr uint8_t kNumIsolateFieldIds = 0
 
 enum class IsolateFieldId : uint8_t {
   kUnknown = 0,
-#define FIELD(name, comment, camel) k##camel,
-  EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS(FIELD)
-#undef FIELD
-#define FIELD(camel, ...) k##camel,
-      ISOLATE_DATA_FIELDS(FIELD)
-#undef FIELD
+#define ENUM(name, comment, CamelName) k##CamelName,
+  EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS(ENUM)
+#undef ENUM
+#define ENUM(CamelName, ...) k##CamelName,
+      ISOLATE_DATA_FIELDS(ENUM)
+#undef ENUM
 };
 
 // This class contains a collection of data accessible from both C++ runtime
@@ -236,6 +243,10 @@ class IsolateData final {
         trusted_cage_base_(group->GetTrustedPtrComprCageBase()),
         code_pointer_table_base_address_(
             group->code_pointer_table()->base_address())
+#endif
+#if V8_ENABLE_LEAPTIERING_BOOL
+        ,
+        js_dispatch_table_base_(group->js_dispatch_table()->base_address())
 #endif
   {
   }
@@ -287,8 +298,10 @@ class IsolateData final {
     return stack_guard_offset() + StackGuard::real_jslimit_offset();
   }
 
-#define V(Offset, Size, Name) \
-  Address Name##_address() const { return reinterpret_cast<Address>(&Name##_); }
+#define V(CamelName, Size, hacker_name)                \
+  Address hacker_name##_address() const {              \
+    return reinterpret_cast<Address>(&hacker_name##_); \
+  }
   ISOLATE_DATA_FIELDS(V)
 #undef V
 
@@ -376,8 +389,8 @@ class IsolateData final {
         return -kIsolateRootBias;
       case IsolateFieldId::kJsLimitAddress:
         return IsolateData::jslimit_offset();
-#define CASE(camel, size, name)  \
-  case IsolateFieldId::k##camel: \
+#define CASE(CamelName, size, name)  \
+  case IsolateFieldId::k##CamelName: \
     return IsolateData::name##_offset();
         ISOLATE_DATA_FIELDS(CASE)
 #undef CASE
@@ -533,12 +546,15 @@ class IsolateData final {
 
   wasm::StackMemory* active_stack_ = nullptr;
 
-#if V8_ENABLE_LEAPTIERING_BOOL && !V8_STATIC_DISPATCH_HANDLES_BOOL
+#if V8_ENABLE_LEAPTIERING_BOOL
+#if !V8_STATIC_DISPATCH_HANDLES_BOOL
   // The entries in this array are dispatch handles for builtins with SFI's.
   JSDispatchHandle* builtin_dispatch_table() { return builtin_dispatch_table_; }
   JSDispatchHandle
       builtin_dispatch_table_[JSBuiltinDispatchHandleRoot::kTableSize] = {};
-#endif  // V8_ENABLE_LEAPTIERING_BOOL && !V8_STATIC_DISPATCH_HANDLES_BOOL
+#endif  // !V8_STATIC_DISPATCH_HANDLES_BOOL
+  Address js_dispatch_table_base_;
+#endif  // V8_ENABLE_LEAPTIERING_BOOL
 
   // Ensure the size is 8-byte aligned in order to make alignment of the field
   // following the IsolateData field predictable. This solves the issue with
@@ -568,9 +584,10 @@ void IsolateData::AssertPredictableLayout() {
   static_assert(std::is_standard_layout_v<ExternalReferenceTable>);
   static_assert(std::is_standard_layout_v<IsolateData>);
   static_assert(std::is_standard_layout_v<LinearAllocationArea>);
-#define V(PureName, Size, Name)                                             \
-  static_assert(std::is_standard_layout_v<decltype(IsolateData::Name##_)>); \
-  static_assert(offsetof(IsolateData, Name##_) == k##PureName##Offset);
+#define V(CamelName, Size, hacker_name)                                  \
+  static_assert(                                                         \
+      std::is_standard_layout_v<decltype(IsolateData::hacker_name##_)>); \
+  static_assert(offsetof(IsolateData, hacker_name##_) == k##CamelName##Offset);
   ISOLATE_DATA_FIELDS(V)
 #undef V
   static_assert(sizeof(IsolateData) == IsolateData::kSizeOffset);
