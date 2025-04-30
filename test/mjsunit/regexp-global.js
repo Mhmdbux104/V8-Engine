@@ -252,3 +252,16 @@ var replacement = "\x80";
 var result = subject.replace(/~/g, replacement);
 for (var i = 0; i < 5; i++) result += result;
 new RegExp(result);
+
+// Global Atom RegExp with a singla char pattern.
+let text = 'a'.repeat(255*17+5);
+assertEquals(4340, text.match(/a/g).length);
+
+// Two-byte.
+const smiley = '\u{D83D}\u{DE0A}';
+text = smiley.repeat(255*17+5)
+assertEquals(4340, text.match(new RegExp(smiley,'g')).length);
+
+// Two-byte subject with one-byte pattern.
+text = smiley + 'a'.repeat(255*17+5);
+assertEquals(4340, text.match(/a/g).length);
