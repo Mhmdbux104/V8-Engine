@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c50b11_ed269aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-30T13:58:58Z",
+      "side": 1,
+      "message": "Thanks Jakob!",
+      "revId": "d47ebace523313f9928d0545db726ab4b537896f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2a4baa_474f4e32",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-30T13:58:58Z",
+      "side": 1,
+      "message": "Drive-by change based on one of your comments.",
+      "range": {
+        "startLine": 822,
+        "startChar": 42,
+        "endLine": 822,
+        "endChar": 52
+      },
+      "revId": "d47ebace523313f9928d0545db726ab4b537896f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
