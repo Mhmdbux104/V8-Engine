@@ -1980,14 +1980,28 @@ void MacroAssembler::GenerateSwitchTable(Register index, size_t case_count,
   Align(8);
   // Load the address from the jump table at index and jump to it
   auipc(scratch, 0);  // Load the current PC into scratch
-  SllWord(scratch2, index,
-          kSystemPointerSizeLog2);  // scratch2 = offset of indexth entry
-  AddWord(scratch2, scratch2,
-          scratch);  // scratch2 = (saved PC) + (offset of indexth entry)
-  LoadWord(scratch2,
-           MemOperand(scratch2,
-                      6 * kInstrSize));  // Add the size of these 6 instructions
-                                         // to the offset, then load
+
+  if (CpuFeatures::IsSupported(ZBA)) {
+#if V8_TARGET_ARCH_RISCV64
+    sh3add(scratch2, index, scratch);
+    ld(scratch2, scratch2, 6 * kInstrSize);
+#else
+    sh2add(scratch2, index, scratch);
+    lw(scratch2, scratch2, 6 * kInstrSize);
+#endif
+    nop();  // For 16-byte alignment
+  } else {
+    slli(scratch2, index,
+         kSystemPointerSizeLog2);  // scratch2 = offset of indexth entry
+    add(scratch2, scratch2,
+        scratch);  // scratch2 = (saved PC) + (offset of indexth entry)
+    // Add the size of these 6 instructions to the offset, then load
+#if V8_TARGET_ARCH_RISCV64
+    ld(scratch2, scratch2, 6 * kInstrSize);
+#else
+    lw(scratch2, scratch2, 6 * kInstrSize);
+#endif
+  }
   jr(scratch2);  // Jump to the address loaded from the table
   nop();         // For 16-byte alignment
   for (size_t index = 0; index < case_count; ++index) {
