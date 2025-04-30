@@ -16,6 +16,57 @@
       "message": "Now it is better. PTAL.",
       "revId": "23f2c427fdf211ca1430fa9401c833afed976413",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f91b1c27_6b3bbb1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-30T22:38:21Z",
+      "side": 1,
+      "message": "lgtm % test suggestion",
+      "revId": "23f2c427fdf211ca1430fa9401c833afed976413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bea69ea_ccb2f3af",
+        "filename": "test/unittests/parser/decls-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-30T22:38:21Z",
+      "side": 1,
+      "message": "Given the initial bug, it\u0027d be good to have a `using` statement in non-initial position in a bare case.",
+      "revId": "23f2c427fdf211ca1430fa9401c833afed976413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0405a8de_f91253b7",
+        "filename": "test/unittests/parser/decls-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-30T22:38:21Z",
+      "side": 1,
+      "message": "Same here for non-initial position.",
+      "revId": "23f2c427fdf211ca1430fa9401c833afed976413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
