@@ -37,106 +37,106 @@ namespace internal {
 // inline), use the F macro below. To declare the runtime version and the inline
 // version simultaneously, use the I macro below.
 
-#define FOR_EACH_INTRINSIC_ARRAY(F, I) \
-  F(ArrayIncludes_Slow, 3, 1)          \
-  F(ArrayIndexOf, 3, 1)                \
-  F(ArrayIsArray, 1, 1)                \
-  F(ArraySpeciesConstructor, 1, 1)     \
-  F(GrowArrayElements, 2, 1)           \
-  F(IsArray, 1, 1)                     \
-  F(NewArray, -1 /* >= 3 */, 1)        \
-  F(NormalizeElements, 1, 1)           \
-  F(TransitionElementsKind, 2, 1)      \
-  F(TransitionElementsKindWithKind, 2, 1)
+#define FOR_EACH_INTRINSIC_ARRAY(F, I)   \
+  F(ArrayIncludes_Slow, 3, 1, true)      \
+  F(ArrayIndexOf, 3, 1, true)            \
+  F(ArrayIsArray, 1, 1, true)            \
+  F(ArraySpeciesConstructor, 1, 1, true) \
+  F(GrowArrayElements, 2, 1, true)       \
+  F(IsArray, 1, 1, true)                 \
+  F(NewArray, -1 /* >= 3 */, 1, true)    \
+  F(NormalizeElements, 1, 1, true)       \
+  F(TransitionElementsKind, 2, 1, true)  \
+  F(TransitionElementsKindWithKind, 2, 1, true)
 
-#define FOR_EACH_INTRINSIC_ATOMICS(F, I)                       \
-  F(AtomicsLoad64, 2, 1)                                       \
-  F(AtomicsStore64, 3, 1)                                      \
-  F(AtomicsAdd, 3, 1)                                          \
-  F(AtomicsAnd, 3, 1)                                          \
-  F(AtomicsCompareExchange, 4, 1)                              \
-  F(AtomicsExchange, 3, 1)                                     \
-  F(AtomicsNumWaitersForTesting, 2, 1)                         \
-  F(AtomicsNumUnresolvedAsyncPromisesForTesting, 2, 1)         \
-  F(AtomicsOr, 3, 1)                                           \
-  F(AtomicsSub, 3, 1)                                          \
-  F(AtomicsXor, 3, 1)                                          \
-  F(SetAllowAtomicsWait, 1, 1)                                 \
-  F(AtomicsLoadSharedStructOrArray, 2, 1)                      \
-  F(AtomicsStoreSharedStructOrArray, 3, 1)                     \
-  F(AtomicsExchangeSharedStructOrArray, 3, 1)                  \
-  F(AtomicsCompareExchangeSharedStructOrArray, 4, 1)           \
-  F(AtomicsSynchronizationPrimitiveNumWaitersForTesting, 1, 1) \
-  F(AtomicsSychronizationNumAsyncWaitersInIsolateForTesting, 0, 1)
+#define FOR_EACH_INTRINSIC_ATOMICS(F, I)                             \
+  F(AtomicsLoad64, 2, 1, true)                                       \
+  F(AtomicsStore64, 3, 1, true)                                      \
+  F(AtomicsAdd, 3, 1, true)                                          \
+  F(AtomicsAnd, 3, 1, true)                                          \
+  F(AtomicsCompareExchange, 4, 1, true)                              \
+  F(AtomicsExchange, 3, 1, true)                                     \
+  F(AtomicsNumWaitersForTesting, 2, 1, true)                         \
+  F(AtomicsNumUnresolvedAsyncPromisesForTesting, 2, 1, true)         \
+  F(AtomicsOr, 3, 1, true)                                           \
+  F(AtomicsSub, 3, 1, true)                                          \
+  F(AtomicsXor, 3, 1, true)                                          \
+  F(SetAllowAtomicsWait, 1, 1, true)                                 \
+  F(AtomicsLoadSharedStructOrArray, 2, 1, true)                      \
+  F(AtomicsStoreSharedStructOrArray, 3, 1, true)                     \
+  F(AtomicsExchangeSharedStructOrArray, 3, 1, true)                  \
+  F(AtomicsCompareExchangeSharedStructOrArray, 4, 1, true)           \
+  F(AtomicsSynchronizationPrimitiveNumWaitersForTesting, 1, 1, true) \
+  F(AtomicsSychronizationNumAsyncWaitersInIsolateForTesting, 0, 1, true)
 
 #define FOR_EACH_INTRINSIC_BIGINT(F, I) \
-  F(BigIntCompareToNumber, 3, 1)        \
-  F(BigIntCompareToString, 3, 1)        \
-  F(BigIntEqualToBigInt, 2, 1)          \
-  F(BigIntEqualToNumber, 2, 1)          \
-  F(BigIntEqualToString, 2, 1)          \
-  F(BigIntExponentiate, 2, 1)           \
-  F(BigIntMaxLengthBits, 0, 1)          \
-  F(BigIntToNumber, 1, 1)               \
-  F(BigIntUnaryOp, 2, 1)                \
-  F(ToBigInt, 1, 1)                     \
-  F(ToBigIntConvertNumber, 1, 1)
+  F(BigIntCompareToNumber, 3, 1, true)  \
+  F(BigIntCompareToString, 3, 1, true)  \
+  F(BigIntEqualToBigInt, 2, 1, false)   \
+  F(BigIntEqualToNumber, 2, 1, true)    \
+  F(BigIntEqualToString, 2, 1, true)    \
+  F(BigIntExponentiate, 2, 1, true)     \
+  F(BigIntMaxLengthBits, 0, 1, true)    \
+  F(BigIntToNumber, 1, 1, true)         \
+  F(BigIntUnaryOp, 2, 1, true)          \
+  F(ToBigInt, 1, 1, true)               \
+  F(ToBigIntConvertNumber, 1, 1, true)
 
 #define FOR_EACH_THROWING_INTRINSIC_CLASSES(F, I) \
-  F(ThrowConstructorNonCallableError, 1, 1)       \
-  F(ThrowNotSuperConstructor, 2, 1)               \
-  F(ThrowStaticPrototypeError, 0, 1)              \
-  F(ThrowSuperAlreadyCalledError, 0, 1)           \
-  F(ThrowSuperNotCalled, 0, 1)                    \
-  F(ThrowUnsupportedSuperError, 0, 1)
+  F(ThrowConstructorNonCallableError, 1, 1, true) \
+  F(ThrowNotSuperConstructor, 2, 1, true)         \
+  F(ThrowStaticPrototypeError, 0, 1, true)        \
+  F(ThrowSuperAlreadyCalledError, 0, 1, true)     \
+  F(ThrowSuperNotCalled, 0, 1, true)              \
+  F(ThrowUnsupportedSuperError, 0, 1, true)
 
 #define FOR_EACH_INTRINSIC_CLASSES(F, I)    \
   FOR_EACH_THROWING_INTRINSIC_CLASSES(F, I) \
-  F(DefineClass, -1 /* >= 3 */, 1)          \
-  F(LoadFromSuper, 3, 1)                    \
-  F(LoadKeyedFromSuper, 3, 1)               \
-  F(StoreKeyedToSuper, 4, 1)                \
-  F(StoreToSuper, 4, 1)
+  F(DefineClass, -1 /* >= 3 */, 1, true)    \
+  F(LoadFromSuper, 3, 1, true)              \
+  F(LoadKeyedFromSuper, 3, 1, true)         \
+  F(StoreKeyedToSuper, 4, 1, true)          \
+  F(StoreToSuper, 4, 1, true)
 
 #define FOR_EACH_INTRINSIC_COLLECTIONS(F, I) \
-  F(MapGrow, 1, 1)                           \
-  F(MapShrink, 1, 1)                         \
-  F(OrderedHashSetGrow, 2, 1)                \
-  F(SetGrow, 1, 1)                           \
-  F(SetShrink, 1, 1)                         \
-  F(OrderedHashSetShrink, 1, 1)              \
-  F(TheHole, 0, 1)                           \
-  F(WeakCollectionDelete, 3, 1)              \
-  F(WeakCollectionSet, 4, 1)                 \
-  F(OrderedHashMapGrow, 2, 1)
+  F(MapGrow, 1, 1, true)                     \
+  F(MapShrink, 1, 1, true)                   \
+  F(OrderedHashSetGrow, 2, 1, true)          \
+  F(SetGrow, 1, 1, true)                     \
+  F(SetShrink, 1, 1, true)                   \
+  F(OrderedHashSetShrink, 1, 1, true)        \
+  F(TheHole, 0, 1, true)                     \
+  F(WeakCollectionDelete, 3, 1, true)        \
+  F(WeakCollectionSet, 4, 1, true)           \
+  F(OrderedHashMapGrow, 2, 1, true)
 
-#define FOR_EACH_INTRINSIC_COMPILER_GENERIC(F, I) \
-  F(CompileOptimizedOSR, 0, 1)                    \
-  F(CompileOptimizedOSRFromMaglev, 1, 1)          \
-  F(CompileOptimizedOSRFromMaglevInlined, 2, 1)   \
-  F(LogOrTraceOptimizedOSREntry, 0, 1)            \
-  F(CompileLazy, 1, 1)                            \
-  F(CompileBaseline, 1, 1)                        \
-  F(InstallBaselineCode, 1, 1)                    \
-  F(InstallSFICode, 1, 1)                         \
-  F(InstantiateAsmJs, 4, 1)                       \
-  F(NotifyDeoptimized, 0, 1)                      \
-  F(ObserveNode, 1, 1)                            \
-  F(ResolvePossiblyDirectEval, 6, 1)              \
-  F(VerifyType, 1, 1)                             \
-  F(CheckTurboshaftTypeOf, 2, 1)
+#define FOR_EACH_INTRINSIC_COMPILER_GENERIC(F, I)     \
+  F(CompileOptimizedOSR, 0, 1, true)                  \
+  F(CompileOptimizedOSRFromMaglev, 1, 1, true)        \
+  F(CompileOptimizedOSRFromMaglevInlined, 2, 1, true) \
+  F(LogOrTraceOptimizedOSREntry, 0, 1, true)          \
+  F(CompileLazy, 1, 1, true)                          \
+  F(CompileBaseline, 1, 1, true)                      \
+  F(InstallBaselineCode, 1, 1, true)                  \
+  F(InstallSFICode, 1, 1, true)                       \
+  F(InstantiateAsmJs, 4, 1, true)                     \
+  F(NotifyDeoptimized, 0, 1, true)                    \
+  F(ObserveNode, 1, 1, true)                          \
+  F(ResolvePossiblyDirectEval, 6, 1, true)            \
+  F(VerifyType, 1, 1, true)                           \
+  F(CheckTurboshaftTypeOf, 2, 1, true)
 
 #ifdef V8_ENABLE_LEAPTIERING
 
 // TODO(olivf): Unify the Maglev/TF variants into one runtime function and pass
 // the optimization tier as an argument.
-#define FOR_EACH_INTRINSIC_TIERING(F, I) \
-  F(FunctionLogNextExecution, 1, 1)      \
-  F(OptimizeMaglevEager, 1, 1)           \
-  F(StartMaglevOptimizeJob, 1, 1)        \
-  F(OptimizeTurbofanEager, 1, 1)         \
-  F(StartTurbofanOptimizeJob, 1, 1)      \
-  F(MarkLazyDeoptimized, 2, 1)
+#define FOR_EACH_INTRINSIC_TIERING(F, I)  \
+  F(FunctionLogNextExecution, 1, 1, true) \
+  F(OptimizeMaglevEager, 1, 1, true)      \
+  F(StartMaglevOptimizeJob, 1, 1, true)   \
+  F(OptimizeTurbofanEager, 1, 1, true)    \
+  F(StartTurbofanOptimizeJob, 1, 1, true) \
+  F(MarkLazyDeoptimized, 2, 1, true)
 
 #define FOR_EACH_INTRINSIC_COMPILER(F, I)   \
   FOR_EACH_INTRINSIC_COMPILER_GENERIC(F, I) \
@@ -147,54 +147,55 @@ namespace internal {
 #define FOR_EACH_INTRINSIC_TIERING(F, I)
 
 #define FOR_EACH_INTRINSIC_COMPILER(F, I) \
-  F(FunctionLogNextExecution, 1, 1)       \
-  F(HealOptimizedCodeSlot, 1, 1)          \
-  F(CompileOptimized, 1, 1)               \
+  F(FunctionLogNextExecution, 1, 1, true) \
+  F(HealOptimizedCodeSlot, 1, 1, true)    \
+  F(CompileOptimized, 1, 1, true)         \
   FOR_EACH_INTRINSIC_COMPILER_GENERIC(F, I)
 
 #endif  // V8_ENABLE_LEAPTIERING
 
-#define FOR_EACH_INTRINSIC_DATE(F, I) F(DateCurrentTime, 0, 1)
+#define FOR_EACH_INTRINSIC_DATE(F, I) F(DateCurrentTime, 0, 1, true)
 
-#define FOR_EACH_INTRINSIC_DEBUG(F, I)          \
-  F(ClearStepping, 0, 1)                        \
-  F(CollectGarbage, 1, 1)                       \
-  F(DebugAsyncFunctionSuspended, 3, 1)          \
-  F(DebugBreakAtEntry, 1, 1)                    \
-  F(DebugCollectCoverage, 0, 1)                 \
-  F(DebugGetLoadedScriptIds, 0, 1)              \
-  F(DebugOnFunctionCall, 2, 1)                  \
-  F(DebugPrepareStepInSuspendedGenerator, 0, 1) \
-  F(DebugPromiseThen, 1, 1)                     \
-  F(DebugToggleBlockCoverage, 1, 1)             \
-  F(DebugTogglePreciseCoverage, 1, 1)           \
-  F(FunctionGetInferredName, 1, 1)              \
-  F(GetBreakLocations, 1, 1)                    \
-  F(GetGeneratorScopeCount, 1, 1)               \
-  F(GetGeneratorScopeDetails, 2, 1)             \
-  F(HandleDebuggerStatement, 0, 1)              \
-  F(IsBreakOnException, 1, 1)                   \
-  F(LiveEditPatchScript, 2, 1)                  \
-  F(ProfileCreateSnapshotDataBlob, 0, 1)        \
-  F(ScheduleBreak, 0, 1)                        \
-  F(ScriptLocationFromLine2, 4, 1)              \
-  F(SetGeneratorScopeVariableValue, 4, 1)       \
-  I(IncBlockCounter, 2, 1)
+#define FOR_EACH_INTRINSIC_DEBUG(F, I)                \
+  F(ClearStepping, 0, 1, true)                        \
+  F(CollectGarbage, 1, 1, true)                       \
+  F(DebugAsyncFunctionSuspended, 3, 1, true)          \
+  F(DebugBreakAtEntry, 1, 1, true)                    \
+  F(DebugCollectCoverage, 0, 1, true)                 \
+  F(DebugGetLoadedScriptIds, 0, 1, true)              \
+  F(DebugOnFunctionCall, 2, 1, true)                  \
+  F(DebugPrepareStepInSuspendedGenerator, 0, 1, true) \
+  F(DebugPromiseThen, 1, 1, true)                     \
+  F(DebugToggleBlockCoverage, 1, 1, true)             \
+  F(DebugTogglePreciseCoverage, 1, 1, true)           \
+  F(FunctionGetInferredName, 1, 1, true)              \
+  F(GetBreakLocations, 1, 1, true)                    \
+  F(GetGeneratorScopeCount, 1, 1, true)               \
+  F(GetGeneratorScopeDetails, 2, 1, true)             \
+  F(HandleDebuggerStatement, 0, 1, true)              \
+  F(IsBreakOnException, 1, 1, true)                   \
+  F(LiveEditPatchScript, 2, 1, true)                  \
+  F(ProfileCreateSnapshotDataBlob, 0, 1, true)        \
+  F(ScheduleBreak, 0, 1, true)                        \
+  F(ScriptLocationFromLine2, 4, 1, true)              \
+  F(SetGeneratorScopeVariableValue, 4, 1, true)       \
+  I(IncBlockCounter, 2, 1, true)
 
 #define FOR_EACH_INTRINSIC_FORIN(F, I) \
-  F(ForInEnumerate, 1, 1)              \
-  F(ForInHasProperty, 2, 1)
+  F(ForInEnumerate, 1, 1, true)        \
+  F(ForInHasProperty, 2, 1, true)
 
 #ifdef V8_TRACE_UNOPTIMIZED
 #define FOR_EACH_INTRINSIC_TRACE_UNOPTIMIZED(F, I) \
-  F(TraceUnoptimizedBytecodeEntry, 3, 1)           \
-  F(TraceUnoptimizedBytecodeExit, 3, 1)
+  F(TraceUnoptimizedBytecodeEntry, 3, 1, true)     \
+  F(TraceUnoptimizedBytecodeExit, 3, 1, true)
 #else
 #define FOR_EACH_INTRINSIC_TRACE_UNOPTIMIZED(F, I)
 #endif
 
 #ifdef V8_TRACE_FEEDBACK_UPDATES
-#define FOR_EACH_INTRINSIC_TRACE_FEEDBACK(F, I) F(TraceUpdateFeedback, 3, 1)
+#define FOR_EACH_INTRINSIC_TRACE_FEEDBACK(F, I) \
+  F(TraceUpdateFeedback, 3, 1, true)
 #else
 #define FOR_EACH_INTRINSIC_TRACE_FEEDBACK(F, I)
 #endif
@@ -203,633 +204,634 @@ namespace internal {
   FOR_EACH_INTRINSIC_TRACE_UNOPTIMIZED(F, I) \
   FOR_EACH_INTRINSIC_TRACE_FEEDBACK(F, I)
 
-#define FOR_EACH_INTRINSIC_FUNCTION(F, I)  \
-  F(Call, -1 /* >= 2 */, 1)                \
-  F(FunctionGetScriptSource, 1, 1)         \
-  F(FunctionGetScriptId, 1, 1)             \
-  F(FunctionGetScriptSourcePosition, 1, 1) \
-  F(FunctionGetSourceCode, 1, 1)           \
-  F(FunctionIsAPIFunction, 1, 1)
+#define FOR_EACH_INTRINSIC_FUNCTION(F, I)        \
+  F(Call, -1 /* >= 2 */, 1, true)                \
+  F(FunctionGetScriptSource, 1, 1, true)         \
+  F(FunctionGetScriptId, 1, 1, true)             \
+  F(FunctionGetScriptSourcePosition, 1, 1, true) \
+  F(FunctionGetSourceCode, 1, 1, true)           \
+  F(FunctionIsAPIFunction, 1, 1, true)
 
-#define FOR_EACH_INTRINSIC_GENERATOR(F, I) \
-  I(AsyncFunctionAwait, 2, 1)              \
-  I(AsyncFunctionEnter, 2, 1)              \
-  I(AsyncFunctionReject, 2, 1)             \
-  I(AsyncFunctionResolve, 2, 1)            \
-  I(AsyncGeneratorAwait, 2, 1)             \
-  I(AsyncGeneratorReject, 2, 1)            \
-  I(AsyncGeneratorResolve, 3, 1)           \
-  I(AsyncGeneratorYieldWithAwait, 2, 1)    \
-  I(CreateJSGeneratorObject, 2, 1)         \
-  I(GeneratorClose, 1, 1)                  \
-  F(GeneratorGetFunction, 1, 1)            \
-  I(GeneratorGetResumeMode, 1, 1)
+#define FOR_EACH_INTRINSIC_GENERATOR(F, I)    \
+  I(AsyncFunctionAwait, 2, 1, true)           \
+  I(AsyncFunctionEnter, 2, 1, true)           \
+  I(AsyncFunctionReject, 2, 1, true)          \
+  I(AsyncFunctionResolve, 2, 1, true)         \
+  I(AsyncGeneratorAwait, 2, 1, true)          \
+  I(AsyncGeneratorReject, 2, 1, true)         \
+  I(AsyncGeneratorResolve, 3, 1, true)        \
+  I(AsyncGeneratorYieldWithAwait, 2, 1, true) \
+  I(CreateJSGeneratorObject, 2, 1, true)      \
+  I(GeneratorClose, 1, 1, true)               \
+  F(GeneratorGetFunction, 1, 1, true)         \
+  I(GeneratorGetResumeMode, 1, 1, true)
 
 #ifdef V8_INTL_SUPPORT
-#define FOR_EACH_INTRINSIC_INTL(F, I) \
-  F(FormatList, 2, 1)                 \
-  F(FormatListToParts, 2, 1)          \
-  F(StringToLowerCaseIntl, 1, 1)      \
-  F(StringToLocaleLowerCase, 2, 1)    \
-  F(StringToUpperCaseIntl, 1, 1)  // End of macro.
+#define FOR_EACH_INTRINSIC_INTL(F, I)    \
+  F(FormatList, 2, 1, true)              \
+  F(FormatListToParts, 2, 1, true)       \
+  F(StringToLowerCaseIntl, 1, 1, true)   \
+  F(StringToLocaleLowerCase, 2, 1, true) \
+  F(StringToUpperCaseIntl, 1, 1, true)  // End of macro.
 #else
 #define FOR_EACH_INTRINSIC_INTL(F, I)
 #endif  // V8_INTL_SUPPORT
 
-#define FOR_EACH_THROWING_INTRINSIC_INTERNAL(F, I) \
-  F(Throw, 1, 1)                                   \
-  F(ThrowApplyNonFunction, 1, 1)                   \
-  F(ThrowCalledNonCallable, 1, 1)                  \
-  F(ThrowConstructedNonConstructable, 1, 1)        \
-  F(ThrowConstructorReturnedNonObject, 0, 1)       \
-  F(ThrowInvalidStringLength, 0, 1)                \
-  F(ThrowInvalidTypedArrayAlignment, 2, 1)         \
-  F(ThrowIteratorError, 1, 1)                      \
-  F(ThrowSpreadArgError, 2, 1)                     \
-  F(ThrowIteratorResultNotAnObject, 1, 1)          \
-  F(ThrowNoAccess, 0, 1)                           \
-  F(ThrowNotConstructor, 1, 1)                     \
-  F(ThrowPatternAssignmentNonCoercible, 1, 1)      \
-  F(ThrowRangeError, -1 /* >= 1 */, 1)             \
-  F(ThrowReferenceError, 1, 1)                     \
-  F(ThrowAccessedUninitializedVariable, 1, 1)      \
-  F(ThrowStackOverflow, 0, 1)                      \
-  F(ThrowSymbolAsyncIteratorInvalid, 0, 1)         \
-  F(ThrowSymbolIteratorInvalid, 0, 1)              \
-  F(ThrowThrowMethodMissing, 0, 1)                 \
-  F(ThrowTypeError, -1 /* >= 1 */, 1)              \
-  F(ThrowTypeErrorIfStrict, -1 /* >= 1 */, 1)      \
-  F(ReThrow, 1, 1)                                 \
-  F(ReThrowWithMessage, 2, 1)
+#define FOR_EACH_THROWING_INTRINSIC_INTERNAL(F, I)  \
+  F(Throw, 1, 1, true)                              \
+  F(ThrowApplyNonFunction, 1, 1, true)              \
+  F(ThrowCalledNonCallable, 1, 1, true)             \
+  F(ThrowConstructedNonConstructable, 1, 1, true)   \
+  F(ThrowConstructorReturnedNonObject, 0, 1, true)  \
+  F(ThrowInvalidStringLength, 0, 1, true)           \
+  F(ThrowInvalidTypedArrayAlignment, 2, 1, true)    \
+  F(ThrowIteratorError, 1, 1, true)                 \
+  F(ThrowSpreadArgError, 2, 1, true)                \
+  F(ThrowIteratorResultNotAnObject, 1, 1, true)     \
+  F(ThrowNoAccess, 0, 1, true)                      \
+  F(ThrowNotConstructor, 1, 1, true)                \
+  F(ThrowPatternAssignmentNonCoercible, 1, 1, true) \
+  F(ThrowRangeError, -1 /* >= 1 */, 1, true)        \
+  F(ThrowReferenceError, 1, 1, true)                \
+  F(ThrowAccessedUninitializedVariable, 1, 1, true) \
+  F(ThrowStackOverflow, 0, 1, true)                 \
+  F(ThrowSymbolAsyncIteratorInvalid, 0, 1, true)    \
+  F(ThrowSymbolIteratorInvalid, 0, 1, true)         \
+  F(ThrowThrowMethodMissing, 0, 1, true)            \
+  F(ThrowTypeError, -1 /* >= 1 */, 1, true)         \
+  F(ThrowTypeErrorIfStrict, -1 /* >= 1 */, 1, true) \
+  F(ReThrow, 1, 1, true)                            \
+  F(ReThrowWithMessage, 2, 1, true)
 
-#define FOR_EACH_INTRINSIC_INTERNAL(F, I)                  \
-  FOR_EACH_THROWING_INTRINSIC_INTERNAL(F, I)               \
-  F(AccessCheck, 1, 1)                                     \
-  F(AllocateByteArray, 1, 1)                               \
-  F(AllocateInYoungGeneration, 2, 1)                       \
-  F(AllocateInOldGeneration, 2, 1)                         \
-  F(AllocateInSharedHeap, 2, 1)                            \
-  F(AllowDynamicFunction, 1, 1)                            \
-  I(CreateAsyncFromSyncIterator, 1, 1)                     \
-  F(CreateListFromArrayLike, 1, 1)                         \
-  F(DoubleToStringWithRadix, 2, 1)                         \
-  F(FatalProcessOutOfMemoryInAllocateRaw, 0, 1)            \
-  F(FatalProcessOutOfMemoryInvalidArrayLength, 0, 1)       \
-  F(FatalInvalidSize, 0, 1)                                \
-  F(GetAndResetRuntimeCallStats, -1 /* <= 2 */, 1)         \
-  F(GetAndResetTurboProfilingData, 0, 1)                   \
-  F(GetTemplateObject, 3, 1)                               \
-  F(IncrementUseCounter, 1, 1)                             \
-  F(InvalidateProtector, 1, 1)                             \
-  F(BytecodeBudgetInterrupt_Ignition, 1, 1)                \
-  F(BytecodeBudgetInterruptWithStackCheck_Ignition, 1, 1)  \
-  F(BytecodeBudgetInterrupt_Sparkplug, 1, 1)               \
-  F(BytecodeBudgetInterruptWithStackCheck_Sparkplug, 1, 1) \
-  F(BytecodeBudgetInterrupt_Maglev, 1, 1)                  \
-  F(BytecodeBudgetInterruptWithStackCheck_Maglev, 1, 1)    \
-  F(NotifyContextCellStateWillChange, 1, 1)                \
-  F(NewError, 2, 1)                                        \
-  F(NewReferenceError, 2, 1)                               \
-  F(NewTypeError, -1 /* [1, 4] */, 1)                      \
-  F(OrdinaryHasInstance, 2, 1)                             \
-  F(PropagateException, 0, 1)                              \
-  F(ReportMessageFromMicrotask, 1, 1)                      \
-  F(RunMicrotaskCallback, 2, 1)                            \
-  F(PerformMicrotaskCheckpoint, 0, 1)                      \
-  F(SharedValueBarrierSlow, 1, 1)                          \
-  F(StackGuard, 0, 1)                                      \
-  F(HandleNoHeapWritesInterrupts, 0, 1)                    \
-  F(StackGuardWithGap, 1, 1)                               \
-  F(TerminateExecution, 0, 1)                              \
-  F(Typeof, 1, 1)                                          \
-  F(UnwindAndFindExceptionHandler, 0, 1)                   \
-  I(AddLhsIsStringConstantInternalize, 4, 1)
+#define FOR_EACH_INTRINSIC_INTERNAL(F, I)                        \
+  FOR_EACH_THROWING_INTRINSIC_INTERNAL(F, I)                     \
+  F(AccessCheck, 1, 1, true)                                     \
+  F(AllocateByteArray, 1, 1, true)                               \
+  F(AllocateInYoungGeneration, 2, 1, true)                       \
+  F(AllocateInOldGeneration, 2, 1, true)                         \
+  F(AllocateInSharedHeap, 2, 1, true)                            \
+  F(AllowDynamicFunction, 1, 1, true)                            \
+  I(CreateAsyncFromSyncIterator, 1, 1, true)                     \
+  F(CreateListFromArrayLike, 1, 1, true)                         \
+  F(DoubleToStringWithRadix, 2, 1, true)                         \
+  F(FatalProcessOutOfMemoryInAllocateRaw, 0, 1, true)            \
+  F(FatalProcessOutOfMemoryInvalidArrayLength, 0, 1, true)       \
+  F(FatalInvalidSize, 0, 1, true)                                \
+  F(GetAndResetRuntimeCallStats, -1 /* <= 2 */, 1, true)         \
+  F(GetAndResetTurboProfilingData, 0, 1, true)                   \
+  F(GetTemplateObject, 3, 1, true)                               \
+  F(IncrementUseCounter, 1, 1, true)                             \
+  F(InvalidateProtector, 1, 1, true)                             \
+  F(BytecodeBudgetInterrupt_Ignition, 1, 1, true)                \
+  F(BytecodeBudgetInterruptWithStackCheck_Ignition, 1, 1, true)  \
+  F(BytecodeBudgetInterrupt_Sparkplug, 1, 1, true)               \
+  F(BytecodeBudgetInterruptWithStackCheck_Sparkplug, 1, 1, true) \
+  F(BytecodeBudgetInterrupt_Maglev, 1, 1, true)                  \
+  F(BytecodeBudgetInterruptWithStackCheck_Maglev, 1, 1, true)    \
+  F(NotifyContextCellStateWillChange, 1, 1, true)                \
+  F(NewError, 2, 1, true)                                        \
+  F(NewReferenceError, 2, 1, true)                               \
+  F(NewTypeError, -1 /* [1, 4] */, 1, true)                      \
+  F(OrdinaryHasInstance, 2, 1, true)                             \
+  F(PropagateException, 0, 1, true)                              \
+  F(ReportMessageFromMicrotask, 1, 1, true)                      \
+  F(RunMicrotaskCallback, 2, 1, true)                            \
+  F(PerformMicrotaskCheckpoint, 0, 1, true)                      \
+  F(SharedValueBarrierSlow, 1, 1, true)                          \
+  F(StackGuard, 0, 1, true)                                      \
+  F(HandleNoHeapWritesInterrupts, 0, 1, true)                    \
+  F(StackGuardWithGap, 1, 1, true)                               \
+  F(TerminateExecution, 0, 1, true)                              \
+  F(Typeof, 1, 1, false)                                         \
+  F(UnwindAndFindExceptionHandler, 0, 1, true)                   \
+  I(AddLhsIsStringConstantInternalize, 4, 1, true)
 
 #define FOR_EACH_INTRINSIC_LITERALS(F, I) \
-  F(CreateArrayLiteral, 4, 1)             \
-  F(CreateObjectLiteral, 4, 1)            \
-  F(CreateRegExpLiteral, 4, 1)
+  F(CreateArrayLiteral, 4, 1, true)       \
+  F(CreateObjectLiteral, 4, 1, true)      \
+  F(CreateRegExpLiteral, 4, 1, true)
 
-#define FOR_EACH_INTRINSIC_MODULE(F, I)    \
-  F(DynamicImportCall, -1 /* [3, 4] */, 1) \
-  I(GetImportMetaObject, 0, 1)             \
-  F(GetModuleNamespace, 1, 1)              \
-  F(GetModuleNamespaceExport, 2, 1)
+#define FOR_EACH_INTRINSIC_MODULE(F, I)          \
+  F(DynamicImportCall, -1 /* [3, 4] */, 1, true) \
+  I(GetImportMetaObject, 0, 1, true)             \
+  F(GetModuleNamespace, 1, 1, true)              \
+  F(GetModuleNamespaceExport, 2, 1, true)
 
-#define FOR_EACH_INTRINSIC_NUMBERS(F, I) \
-  F(ArrayBufferMaxByteLength, 0, 1)      \
-  F(GetHoleNaNLower, 0, 1)               \
-  F(GetHoleNaNUpper, 0, 1)               \
-  F(IsSmi, 1, 1)                         \
-  F(MaxSmi, 0, 1)                        \
-  F(NumberToStringSlow, 1, 1)            \
-  F(StringParseFloat, 1, 1)              \
-  F(StringParseInt, 2, 1)                \
-  F(StringToNumber, 1, 1)
+#define FOR_EACH_INTRINSIC_NUMBERS(F, I)  \
+  F(ArrayBufferMaxByteLength, 0, 1, true) \
+  F(GetHoleNaNLower, 0, 1, true)          \
+  F(GetHoleNaNUpper, 0, 1, true)          \
+  F(IsSmi, 1, 1, true)                    \
+  F(MaxSmi, 0, 1, true)                   \
+  F(NumberToStringSlow, 1, 1, true)       \
+  F(StringParseFloat, 1, 1, true)         \
+  F(StringParseInt, 2, 1, true)           \
+  F(StringToNumber, 1, 1, true)
 
-#define FOR_EACH_INTRINSIC_OBJECT(F, I)                                \
-  F(AddAsyncDisposableValue, 2, 1)                                     \
-  F(AddDictionaryProperty, 3, 1)                                       \
-  F(AddDisposableValue, 2, 1)                                          \
-  F(AddPrivateBrand, 4, 1)                                             \
-  F(AllocateHeapNumber, 0, 1)                                          \
-  F(CompleteInobjectSlackTrackingForMap, 1, 1)                         \
-  I(CopyDataProperties, 2, 1)                                          \
-  I(CopyDataPropertiesWithExcludedPropertiesOnStack, -1 /* >= 1 */, 1) \
-  I(CreateDataProperty, 3, 1)                                          \
-  I(CreateIterResultObject, 2, 1)                                      \
-  F(CreatePrivateAccessors, 2, 1)                                      \
-  F(DefineAccessorPropertyUnchecked, 5, 1)                             \
-  F(DefineKeyedOwnPropertyInLiteral, 6, 1)                             \
-  F(DefineGetterPropertyUnchecked, 4, 1)                               \
-  F(DefineSetterPropertyUnchecked, 4, 1)                               \
-  F(DeleteProperty, 3, 1)                                              \
-  F(DisposeDisposableStack, 5, 1)                                      \
-  F(GetDerivedMap, 2, 1)                                               \
-  F(GetFunctionName, 1, 1)                                             \
-  F(GetOwnPropertyDescriptorObject, 2, 1)                              \
-  F(GetOwnPropertyKeys, 2, 1)                                          \
-  F(GetPrivateMember, 2, 1)                                            \
-  F(GetProperty, -1 /* [2, 3] */, 1)                                   \
-  F(HandleExceptionsInDisposeDisposableStack, 3, 1)                    \
-  F(HasFastPackedElements, 1, 1)                                       \
-  F(HasInPrototypeChain, 2, 1)                                         \
-  F(HasProperty, 2, 1)                                                 \
-  F(InitializeDisposableStack, 0, 1)                                   \
-  F(InternalSetPrototype, 2, 1)                                        \
-  F(IsJSReceiver, 1, 1)                                                \
-  F(JSReceiverPreventExtensionsDontThrow, 1, 1)                        \
-  F(JSReceiverPreventExtensionsThrow, 1, 1)                            \
-  F(JSReceiverGetPrototypeOf, 1, 1)                                    \
-  F(JSReceiverSetPrototypeOfDontThrow, 2, 1)                           \
-  F(JSReceiverSetPrototypeOfThrow, 2, 1)                               \
-  F(LoadPrivateGetter, 1, 1)                                           \
-  F(LoadPrivateSetter, 1, 1)                                           \
-  F(NewObject, 2, 1)                                                   \
-  F(ObjectCreate, 2, 1)                                                \
-  F(ObjectEntries, 1, 1)                                               \
-  F(ObjectEntriesSkipFastPath, 1, 1)                                   \
-  F(ObjectGetOwnPropertyNames, 1, 1)                                   \
-  F(ObjectGetOwnPropertyNamesTryFast, 1, 1)                            \
-  F(ObjectHasOwnProperty, 2, 1)                                        \
-  F(HasOwnConstDataProperty, 2, 1)                                     \
-  F(ObjectIsExtensible, 1, 1)                                          \
-  F(ObjectKeys, 1, 1)                                                  \
-  F(ObjectValues, 1, 1)                                                \
-  F(ObjectValuesSkipFastPath, 1, 1)                                    \
-  F(OptimizeObjectForAddingMultipleProperties, 2, 1)                   \
-  F(SetDataProperties, 2, 1)                                           \
-  F(SetFunctionName, 2, 1)                                             \
-  F(SetKeyedProperty, 3, 1)                                            \
-  F(DefineObjectOwnProperty, 3, 1)                                     \
-  F(SetNamedProperty, 3, 1)                                            \
-  F(SetOwnPropertyIgnoreAttributes, 4, 1)                              \
-  F(ShrinkNameDictionary, 1, 1)                                        \
-  F(ShrinkSwissNameDictionary, 1, 1)                                   \
-  F(ToFastProperties, 1, 1)                                            \
-  F(ToLength, 1, 1)                                                    \
-  F(ToName, 1, 1)                                                      \
-  F(ToNumber, 1, 1)                                                    \
-  F(ToNumeric, 1, 1)                                                   \
-  F(ToObject, 1, 1)                                                    \
-  F(ToString, 1, 1)                                                    \
-  F(TryMigrateInstance, 1, 1)                                          \
-  F(TryMigrateInstanceAndMarkMapAsMigrationTarget, 1, 1)               \
-  F(SetPrivateMember, 3, 1)                                            \
-  F(SwissTableAdd, 4, 1)                                               \
-  F(SwissTableAllocate, 1, 1)                                          \
-  F(SwissTableDelete, 2, 1)                                            \
-  F(SwissTableDetailsAt, 2, 1)                                         \
-  F(SwissTableElementsCount, 1, 1)                                     \
-  F(SwissTableEquals, 2, 1)                                            \
-  F(SwissTableFindEntry, 2, 1)                                         \
-  F(SwissTableUpdate, 4, 1)                                            \
-  F(SwissTableValueAt, 2, 1)                                           \
-  F(SwissTableKeyAt, 2, 1)
+#define FOR_EACH_INTRINSIC_OBJECT(F, I)                                      \
+  F(AddAsyncDisposableValue, 2, 1, true)                                     \
+  F(AddDictionaryProperty, 3, 1, true)                                       \
+  F(AddDisposableValue, 2, 1, true)                                          \
+  F(AddPrivateBrand, 4, 1, true)                                             \
+  F(AllocateHeapNumber, 0, 1, true)                                          \
+  F(CompleteInobjectSlackTrackingForMap, 1, 1, true)                         \
+  I(CopyDataProperties, 2, 1, true)                                          \
+  I(CopyDataPropertiesWithExcludedPropertiesOnStack, -1 /* >= 1 */, 1, true) \
+  I(CreateDataProperty, 3, 1, true)                                          \
+  I(CreateIterResultObject, 2, 1, true)                                      \
+  F(CreatePrivateAccessors, 2, 1, true)                                      \
+  F(DefineAccessorPropertyUnchecked, 5, 1, true)                             \
+  F(DefineKeyedOwnPropertyInLiteral, 6, 1, true)                             \
+  F(DefineGetterPropertyUnchecked, 4, 1, true)                               \
+  F(DefineSetterPropertyUnchecked, 4, 1, true)                               \
+  F(DeleteProperty, 3, 1, true)                                              \
+  F(DisposeDisposableStack, 5, 1, true)                                      \
+  F(GetDerivedMap, 2, 1, true)                                               \
+  F(GetFunctionName, 1, 1, true)                                             \
+  F(GetOwnPropertyDescriptorObject, 2, 1, true)                              \
+  F(GetOwnPropertyKeys, 2, 1, true)                                          \
+  F(GetPrivateMember, 2, 1, true)                                            \
+  F(GetProperty, -1 /* [2, 3] */, 1, true)                                   \
+  F(HandleExceptionsInDisposeDisposableStack, 3, 1, true)                    \
+  F(HasFastPackedElements, 1, 1, true)                                       \
+  F(HasInPrototypeChain, 2, 1, true)                                         \
+  F(HasProperty, 2, 1, true)                                                 \
+  F(InitializeDisposableStack, 0, 1, true)                                   \
+  F(InternalSetPrototype, 2, 1, true)                                        \
+  F(IsJSReceiver, 1, 1, true)                                                \
+  F(JSReceiverPreventExtensionsDontThrow, 1, 1, true)                        \
+  F(JSReceiverPreventExtensionsThrow, 1, 1, true)                            \
+  F(JSReceiverGetPrototypeOf, 1, 1, true)                                    \
+  F(JSReceiverSetPrototypeOfDontThrow, 2, 1, true)                           \
+  F(JSReceiverSetPrototypeOfThrow, 2, 1, true)                               \
+  F(LoadPrivateGetter, 1, 1, true)                                           \
+  F(LoadPrivateSetter, 1, 1, true)                                           \
+  F(NewObject, 2, 1, true)                                                   \
+  F(ObjectCreate, 2, 1, true)                                                \
+  F(ObjectEntries, 1, 1, true)                                               \
+  F(ObjectEntriesSkipFastPath, 1, 1, true)                                   \
+  F(ObjectGetOwnPropertyNames, 1, 1, true)                                   \
+  F(ObjectGetOwnPropertyNamesTryFast, 1, 1, true)                            \
+  F(ObjectHasOwnProperty, 2, 1, true)                                        \
+  F(HasOwnConstDataProperty, 2, 1, true)                                     \
+  F(ObjectIsExtensible, 1, 1, true)                                          \
+  F(ObjectKeys, 1, 1, true)                                                  \
+  F(ObjectValues, 1, 1, true)                                                \
+  F(ObjectValuesSkipFastPath, 1, 1, true)                                    \
+  F(OptimizeObjectForAddingMultipleProperties, 2, 1, true)                   \
+  F(SetDataProperties, 2, 1, true)                                           \
+  F(SetFunctionName, 2, 1, true)                                             \
+  F(SetKeyedProperty, 3, 1, true)                                            \
+  F(DefineObjectOwnProperty, 3, 1, true)                                     \
+  F(SetNamedProperty, 3, 1, true)                                            \
+  F(SetOwnPropertyIgnoreAttributes, 4, 1, true)                              \
+  F(ShrinkNameDictionary, 1, 1, true)                                        \
+  F(ShrinkSwissNameDictionary, 1, 1, true)                                   \
+  F(ToFastProperties, 1, 1, true)                                            \
+  F(ToLength, 1, 1, true)                                                    \
+  F(ToName, 1, 1, true)                                                      \
+  F(ToNumber, 1, 1, true)                                                    \
+  F(ToNumeric, 1, 1, true)                                                   \
+  F(ToObject, 1, 1, true)                                                    \
+  F(ToString, 1, 1, true)                                                    \
+  F(TryMigrateInstance, 1, 1, true)                                          \
+  F(TryMigrateInstanceAndMarkMapAsMigrationTarget, 1, 1, true)               \
+  F(SetPrivateMember, 3, 1, true)                                            \
+  F(SwissTableAdd, 4, 1, true)                                               \
+  F(SwissTableAllocate, 1, 1, true)                                          \
+  F(SwissTableDelete, 2, 1, true)                                            \
+  F(SwissTableDetailsAt, 2, 1, true)                                         \
+  F(SwissTableElementsCount, 1, 1, true)                                     \
+  F(SwissTableEquals, 2, 1, true)                                            \
+  F(SwissTableFindEntry, 2, 1, true)                                         \
+  F(SwissTableUpdate, 4, 1, true)                                            \
+  F(SwissTableValueAt, 2, 1, true)                                           \
+  F(SwissTableKeyAt, 2, 1, true)
 
 #define FOR_EACH_INTRINSIC_OPERATORS(F, I) \
-  F(Add, 2, 1)                             \
-  F(Equal, 2, 1)                           \
-  F(GreaterThan, 2, 1)                     \
-  F(GreaterThanOrEqual, 2, 1)              \
-  F(LessThan, 2, 1)                        \
-  F(LessThanOrEqual, 2, 1)                 \
-  F(NotEqual, 2, 1)                        \
-  F(StrictEqual, 2, 1)                     \
-  F(StrictNotEqual, 2, 1)                  \
-  F(ReferenceEqual, 2, 1)
+  F(Add, 2, 1, true)                       \
+  F(Equal, 2, 1, true)                     \
+  F(GreaterThan, 2, 1, true)               \
+  F(GreaterThanOrEqual, 2, 1, true)        \
+  F(LessThan, 2, 1, true)                  \
+  F(LessThanOrEqual, 2, 1, true)           \
+  F(NotEqual, 2, 1, true)                  \
+  F(StrictEqual, 2, 1, true)               \
+  F(StrictNotEqual, 2, 1, true)            \
+  F(ReferenceEqual, 2, 1, true)
 
-#define FOR_EACH_INTRINSIC_PROMISE(F, I) \
-  F(EnqueueMicrotask, 1, 1)              \
-  F(PromiseHookAfter, 1, 1)              \
-  F(PromiseHookBefore, 1, 1)             \
-  F(PromiseHookInit, 2, 1)               \
-  F(PromiseRejectEventFromStack, 2, 1)   \
-  F(PromiseRevokeReject, 1, 1)           \
-  F(RejectPromise, 3, 1)                 \
-  F(ResolvePromise, 2, 1)                \
-  F(PromiseRejectAfterResolved, 2, 1)    \
-  F(PromiseResolveAfterResolved, 2, 1)   \
-  F(ConstructSuppressedError, 3, 1)      \
-  F(ConstructAggregateErrorHelper, 4, 1) \
-  F(ConstructInternalAggregateErrorHelper, -1 /* <= 5*/, 1)
+#define FOR_EACH_INTRINSIC_PROMISE(F, I)       \
+  F(EnqueueMicrotask, 1, 1, true)              \
+  F(PromiseHookAfter, 1, 1, true)              \
+  F(PromiseHookBefore, 1, 1, true)             \
+  F(PromiseHookInit, 2, 1, true)               \
+  F(PromiseRejectEventFromStack, 2, 1, true)   \
+  F(PromiseRevokeReject, 1, 1, true)           \
+  F(RejectPromise, 3, 1, true)                 \
+  F(ResolvePromise, 2, 1, true)                \
+  F(PromiseRejectAfterResolved, 2, 1, true)    \
+  F(PromiseResolveAfterResolved, 2, 1, true)   \
+  F(ConstructSuppressedError, 3, 1, true)      \
+  F(ConstructAggregateErrorHelper, 4, 1, true) \
+  F(ConstructInternalAggregateErrorHelper, -1 /* <= 5*/, 1, true)
 
-#define FOR_EACH_INTRINSIC_PROXY(F, I) \
-  F(CheckProxyGetSetTrapResult, 2, 1)  \
-  F(CheckProxyHasTrapResult, 2, 1)     \
-  F(CheckProxyDeleteTrapResult, 2, 1)  \
-  F(GetPropertyWithReceiver, 3, 1)     \
-  F(IsJSProxy, 1, 1)                   \
-  F(JSProxyGetHandler, 1, 1)           \
-  F(JSProxyGetTarget, 1, 1)            \
-  F(SetPropertyWithReceiver, 4, 1)
+#define FOR_EACH_INTRINSIC_PROXY(F, I)      \
+  F(CheckProxyGetSetTrapResult, 2, 1, true) \
+  F(CheckProxyHasTrapResult, 2, 1, true)    \
+  F(CheckProxyDeleteTrapResult, 2, 1, true) \
+  F(GetPropertyWithReceiver, 3, 1, true)    \
+  F(IsJSProxy, 1, 1, true)                  \
+  F(JSProxyGetHandler, 1, 1, true)          \
+  F(JSProxyGetTarget, 1, 1, true)           \
+  F(SetPropertyWithReceiver, 4, 1, true)
 
-#define FOR_EACH_INTRINSIC_REGEXP(F, I)             \
-  F(RegExpBuildIndices, 3, 1)                       \
-  F(RegExpGrowRegExpMatchInfo, 2, 1)                \
-  F(RegExpExecMultiple, 3, 1)                       \
-  F(RegExpInitializeAndCompile, 3, 1)               \
-  F(RegExpMatchGlobalAtom, 3, 1)                    \
-  F(RegExpReplaceRT, 3, 1)                          \
-  F(RegExpSplit, 3, 1)                              \
-  F(RegExpStringFromFlags, 1, 1)                    \
-  F(StringReplaceNonGlobalRegExpWithFunction, 3, 1) \
-  F(StringSplit, 3, 1)                              \
-  F(RegExpExec, 4, 1)                               \
-  F(RegExpExperimentalOneshotExec, 4, 1)
+#define FOR_EACH_INTRINSIC_REGEXP(F, I)                   \
+  F(RegExpBuildIndices, 3, 1, true)                       \
+  F(RegExpGrowRegExpMatchInfo, 2, 1, true)                \
+  F(RegExpExecMultiple, 3, 1, true)                       \
+  F(RegExpInitializeAndCompile, 3, 1, true)               \
+  F(RegExpMatchGlobalAtom, 3, 1, true)                    \
+  F(RegExpReplaceRT, 3, 1, true)                          \
+  F(RegExpSplit, 3, 1, true)                              \
+  F(RegExpStringFromFlags, 1, 1, true)                    \
+  F(StringReplaceNonGlobalRegExpWithFunction, 3, 1, true) \
+  F(StringSplit, 3, 1, true)                              \
+  F(RegExpExec, 4, 1, true)                               \
+  F(RegExpExperimentalOneshotExec, 4, 1, true)
 
 #define FOR_EACH_THROWING_INTRINSIC_SCOPES(F, I) \
-  F(ThrowConstAssignError, 0, 1)                 \
-  F(ThrowUsingAssignError, 0, 1)
+  F(ThrowConstAssignError, 0, 1, true)           \
+  F(ThrowUsingAssignError, 0, 1, true)
 
-#define FOR_EACH_INTRINSIC_SCOPES(F, I)            \
-  FOR_EACH_THROWING_INTRINSIC_SCOPES(F, I)         \
-  F(DeclareEvalFunction, 2, 1)                     \
-  F(DeclareEvalVar, 1, 1)                          \
-  F(DeclareGlobals, 2, 1)                          \
-  F(DeclareModuleExports, 2, 1)                    \
-  F(DeleteLookupSlot, 1, 1)                        \
-  F(LoadLookupSlot, 1, 1)                          \
-  F(LoadLookupSlotInsideTypeof, 1, 1)              \
-  F(LoadLookupSlotForCall_Baseline, 2, 1)          \
-                                                   \
-  F(NewClosure, 2, 1)                              \
-  F(NewClosure_Tenured, 2, 1)                      \
-  F(NewFunctionContext, 1, 1)                      \
-  F(NewRestParameter, 1, 1)                        \
-  F(NewSloppyArguments, 1, 1)                      \
-  F(NewStrictArguments, 1, 1)                      \
-  F(PushBlockContext, 1, 1)                        \
-  F(PushCatchContext, 2, 1)                        \
-  F(PushWithContext, 2, 1)                         \
-  F(StoreGlobalNoHoleCheckForReplLetOrConst, 2, 1) \
-  F(StoreLookupSlot_Sloppy, 2, 1)                  \
-  F(StoreLookupSlot_SloppyHoisting, 2, 1)          \
-  F(StoreLookupSlot_Strict, 2, 1)
+#define FOR_EACH_INTRINSIC_SCOPES(F, I)                  \
+  FOR_EACH_THROWING_INTRINSIC_SCOPES(F, I)               \
+  F(DeclareEvalFunction, 2, 1, true)                     \
+  F(DeclareEvalVar, 1, 1, true)                          \
+  F(DeclareGlobals, 2, 1, true)                          \
+  F(DeclareModuleExports, 2, 1, true)                    \
+  F(DeleteLookupSlot, 1, 1, true)                        \
+  F(LoadLookupSlot, 1, 1, true)                          \
+  F(LoadLookupSlotInsideTypeof, 1, 1, true)              \
+  F(LoadLookupSlotForCall_Baseline, 2, 1, true)          \
+                                                         \
+  F(NewClosure, 2, 1, true)                              \
+  F(NewClosure_Tenured, 2, 1, true)                      \
+  F(NewFunctionContext, 1, 1, true)                      \
+  F(NewRestParameter, 1, 1, true)                        \
+  F(NewSloppyArguments, 1, 1, true)                      \
+  F(NewStrictArguments, 1, 1, true)                      \
+  F(PushBlockContext, 1, 1, true)                        \
+  F(PushCatchContext, 2, 1, true)                        \
+  F(PushWithContext, 2, 1, true)                         \
+  F(StoreGlobalNoHoleCheckForReplLetOrConst, 2, 1, true) \
+  F(StoreLookupSlot_Sloppy, 2, 1, true)                  \
+  F(StoreLookupSlot_SloppyHoisting, 2, 1, true)          \
+  F(StoreLookupSlot_Strict, 2, 1, true)
 
-#define FOR_EACH_INTRINSIC_SHADOW_REALM(F, I) \
-  F(ShadowRealmWrappedFunctionCreate, 2, 1)   \
-  F(ShadowRealmImportValue, 1, 1)             \
-  F(ShadowRealmThrow, 2, 1)
+#define FOR_EACH_INTRINSIC_SHADOW_REALM(F, I)     \
+  F(ShadowRealmWrappedFunctionCreate, 2, 1, true) \
+  F(ShadowRealmImportValue, 1, 1, true)           \
+  F(ShadowRealmThrow, 2, 1, true)
 
-#define FOR_EACH_INTRINSIC_STRINGS(F, I)             \
-  F(FlattenString, 1, 1)                             \
-  F(GetSubstitution, 5, 1)                           \
-  F(InternalizeString, 1, 1)                         \
-  F(StringAdd, 2, 1)                                 \
-  F(StringAdd_LhsIsStringConstant_Internalize, 4, 1) \
-  F(StringBuilderConcat, 3, 1)                       \
-  F(StringCharCodeAt, 2, 1)                          \
-  F(StringCodePointAt, 2, 1)                         \
-  F(StringCompare, 2, 1)                             \
-  F(StringEqual, 2, 1)                               \
-  F(StringEscapeQuotes, 1, 1)                        \
-  F(StringGreaterThan, 2, 1)                         \
-  F(StringGreaterThanOrEqual, 2, 1)                  \
-  F(StringIsWellFormed, 1, 1)                        \
-  F(StringLastIndexOf, 2, 1)                         \
-  F(StringLessThan, 2, 1)                            \
-  F(StringLessThanOrEqual, 2, 1)                     \
-  F(StringMaxLength, 0, 1)                           \
-  F(StringReplaceOneCharWithString, 3, 1)            \
-  F(StringSubstring, 3, 1)                           \
-  F(StringToArray, 2, 1)                             \
-  F(StringToWellFormed, 1, 1)
+#define FOR_EACH_INTRINSIC_STRINGS(F, I)                   \
+  F(FlattenString, 1, 1, true)                             \
+  F(GetSubstitution, 5, 1, true)                           \
+  F(InternalizeString, 1, 1, true)                         \
+  F(StringAdd, 2, 1, true)                                 \
+  F(StringAdd_LhsIsStringConstant_Internalize, 4, 1, true) \
+  F(StringBuilderConcat, 3, 1, true)                       \
+  F(StringCharCodeAt, 2, 1, true)                          \
+  F(StringCodePointAt, 2, 1, true)                         \
+  F(StringCompare, 2, 1, true)                             \
+  F(StringEqual, 2, 1, true)                               \
+  F(StringEscapeQuotes, 1, 1, true)                        \
+  F(StringGreaterThan, 2, 1, true)                         \
+  F(StringGreaterThanOrEqual, 2, 1, true)                  \
+  F(StringIsWellFormed, 1, 1, true)                        \
+  F(StringLastIndexOf, 2, 1, true)                         \
+  F(StringLessThan, 2, 1, true)                            \
+  F(StringLessThanOrEqual, 2, 1, true)                     \
+  F(StringMaxLength, 0, 1, true)                           \
+  F(StringReplaceOneCharWithString, 3, 1, true)            \
+  F(StringSubstring, 3, 1, true)                           \
+  F(StringToArray, 2, 1, true)                             \
+  F(StringToWellFormed, 1, 1, true)
 
-#define FOR_EACH_INTRINSIC_SYMBOL(F, I)    \
-  F(CreatePrivateNameSymbol, 1, 1)         \
-  F(CreatePrivateBrandSymbol, 1, 1)        \
-  F(CreatePrivateSymbol, -1 /* <= 1 */, 1) \
-  F(SymbolDescriptiveString, 1, 1)         \
-  F(SymbolIsPrivate, 1, 1)
+#define FOR_EACH_INTRINSIC_SYMBOL(F, I)          \
+  F(CreatePrivateNameSymbol, 1, 1, true)         \
+  F(CreatePrivateBrandSymbol, 1, 1, true)        \
+  F(CreatePrivateSymbol, -1 /* <= 1 */, 1, true) \
+  F(SymbolDescriptiveString, 1, 1, true)         \
+  F(SymbolIsPrivate, 1, 1, true)
 
 #define FOR_EACH_INTRINSIC_TEMPORAL(F, I) \
-  F(IsInvalidTemporalCalendarField, 2, 1)
+  F(IsInvalidTemporalCalendarField, 2, 1, true)
 
-#define FOR_EACH_INTRINSIC_TEST(F, I)         \
-  F(Abort, 1, 1)                              \
-  F(AbortCSADcheck, 1, 1)                     \
-  F(AbortJS, 1, 1)                            \
-  F(ActiveTierIsIgnition, 1, 1)               \
-  F(ActiveTierIsSparkplug, 1, 1)              \
-  F(ActiveTierIsMaglev, 1, 1)                 \
-  F(ActiveTierIsTurbofan, 1, 1)               \
-  F(ArrayBufferDetachForceWasm, 1, 1)         \
-  F(ArrayIteratorProtector, 0, 1)             \
-  F(ArraySpeciesProtector, 0, 1)              \
-  F(BaselineOsr, -1, 1)                       \
-  F(BenchMaglev, 2, 1)                        \
-  F(BenchTurbofan, 2, 1)                      \
-  F(CheckNoWriteBarrierNeeded, 2, 1)          \
-  F(ClearFunctionFeedback, 1, 1)              \
-  F(ClearMegamorphicStubCache, 0, 1)          \
-  F(CompleteInobjectSlackTracking, 1, 1)      \
-  F(ConstructConsString, 2, 1)                \
-  F(ConstructDouble, 2, 1)                    \
-  F(ConstructInternalizedString, 1, 1)        \
-  F(ConstructSlicedString, 2, 1)              \
-  F(ConstructThinString, 1, 1)                \
-  F(CurrentFrameIsTurbofan, 0, 1)             \
-  F(DebugPrint, -1, 1)                        \
-  F(DebugPrintFloat, 5, 1)                    \
-  F(DebugPrintPtr, 1, 1)                      \
-  F(DebugPrintWord, 5, 1)                     \
-  F(DebugTrace, 0, 1)                         \
-  F(DeoptimizeFunction, 1, 1)                 \
-  F(DisableOptimizationFinalization, 0, 1)    \
-  F(DisallowCodegenFromStrings, 1, 1)         \
-  F(DisassembleFunction, 1, 1)                \
-  F(EnableCodeLoggingForTesting, 0, 1)        \
-  F(EnsureFeedbackVectorForFunction, 1, 1)    \
-  F(FinalizeOptimization, 0, 1)               \
-  F(ForceFlush, 1, 1)                         \
-  F(GetAbstractModuleSource, 0, 1)            \
-  F(GetCallable, 1, 1)                        \
-  F(GetFeedback, 1, 1)                        \
-  F(GetFunctionForCurrentFrame, 0, 1)         \
-  F(GetInitializerFunction, 1, 1)             \
-  F(GetOptimizationStatus, 1, 1)              \
-  F(GetUndetectable, 0, 1)                    \
-  F(GetWeakCollectionSize, 1, 1)              \
-  F(GlobalPrint, -1, 1)                       \
-  F(HasCowElements, 1, 1)                     \
-  F(HasDictionaryElements, 1, 1)              \
-  F(HasDoubleElements, 1, 1)                  \
-  F(HasElementsInALargeObjectSpace, 1, 1)     \
-  F(HasFastElements, 1, 1)                    \
-  F(HasFastProperties, 1, 1)                  \
-  F(HasFixedBigInt64Elements, 1, 1)           \
-  F(HasFixedBigUint64Elements, 1, 1)          \
-  F(HasFixedFloat16Elements, 1, 1)            \
-  F(HasFixedFloat32Elements, 1, 1)            \
-  F(HasFixedFloat64Elements, 1, 1)            \
-  F(HasFixedInt16Elements, 1, 1)              \
-  F(HasFixedInt32Elements, 1, 1)              \
-  F(HasFixedInt8Elements, 1, 1)               \
-  F(HasFixedUint16Elements, 1, 1)             \
-  F(HasFixedUint32Elements, 1, 1)             \
-  F(HasFixedUint8ClampedElements, 1, 1)       \
-  F(HasFixedUint8Elements, 1, 1)              \
-  F(HasHoleyElements, 1, 1)                   \
-  F(HasObjectElements, 1, 1)                  \
-  F(HasPackedElements, 1, 1)                  \
-  F(HasSloppyArgumentsElements, 1, 1)         \
-  F(HasSmiElements, 1, 1)                     \
-  F(HasSmiOrObjectElements, 1, 1)             \
-  F(HaveSameMap, 2, 1)                        \
-  F(HeapObjectVerify, 1, 1)                   \
-  F(ICsAreEnabled, 0, 1)                      \
-  F(InLargeObjectSpace, 1, 1)                 \
-  F(InYoungGeneration, 1, 1)                  \
-  F(Is64Bit, 0, 1)                            \
-  F(IsAtomicsWaitAllowed, 0, 1)               \
-  F(IsBeingInterpreted, 0, 1)                 \
-  F(IsConcatSpreadableProtector, 0, 1)        \
-  F(IsConcurrentRecompilationSupported, 0, 1) \
-  F(IsDictPropertyConstTrackingEnabled, 0, 1) \
-  F(IsEfficiencyModeEnabled, 0, 1)            \
-  F(IsInPlaceInternalizableString, 1, 1)      \
-  F(IsInternalizedString, 1, 1)               \
-  F(StringToCString, 1, 1)                    \
-  F(StringUtf8Value, 1, 1)                    \
-  F(IsMaglevEnabled, 0, 1)                    \
-  F(IsSameHeapObject, 2, 1)                   \
-  F(IsSharedString, 1, 1)                     \
-  F(IsInWritableSharedSpace, 1, 1)            \
-  F(IsSparkplugEnabled, 0, 1)                 \
-  F(IsTurbofanEnabled, 0, 1)                  \
-  F(IsWasmTieringPredictable, 0, 1)           \
-  F(MapIteratorProtector, 0, 1)               \
-  F(NeverOptimizeFunction, 1, 1)              \
-  F(NewRegExpWithBacktrackLimit, 3, 1)        \
-  F(NoElementsProtector, 0, 1)                \
-  F(NotifyContextDisposed, 0, 1)              \
-  F(SetPriorityBestEffort, 0, 1)              \
-  F(SetPriorityUserVisible, 0, 1)             \
-  F(SetPriorityUserBlocking, 0, 1)            \
-  F(OptimizeMaglevOnNextCall, 1, 1)           \
-  F(OptimizeFunctionOnNextCall, -1, 1)        \
-  F(OptimizeOsr, -1, 1)                       \
-  F(PrepareFunctionForOptimization, -1, 1)    \
-  F(PretenureAllocationSite, 1, 1)            \
-  F(PrintWithNameForAssert, 2, 1)             \
-  F(PromiseSpeciesProtector, 0, 1)            \
-  F(RegExpSpeciesProtector, 0, 1)             \
-  F(RegexpHasBytecode, 2, 1)                  \
-  F(RegexpHasNativeCode, 2, 1)                \
-  F(RegexpIsUnmodified, 1, 1)                 \
-  F(RegexpTypeTag, 1, 1)                      \
-  F(RunningInSimulator, 0, 1)                 \
-  F(RuntimeEvaluateREPL, 1, 1)                \
-  F(ScheduleGCInStackCheck, 0, 1)             \
-  F(SerializeDeserializeNow, 0, 1)            \
-  F(SetAllocationTimeout, -1 /* 2 || 3 */, 1) \
-  F(SetBatterySaverMode, 1, 1)                \
-  F(SetForceSlowPath, 1, 1)                   \
-  F(SetIteratorProtector, 0, 1)               \
-  F(SharedGC, 0, 1)                           \
-  F(ShareObject, 1, 1)                        \
-  F(SimulateNewspaceFull, 0, 1)               \
-  F(StringIsFlat, 1, 1)                       \
-  F(StringIteratorProtector, 0, 1)            \
-  F(StringWrapperToPrimitiveProtector, 0, 1)  \
-  F(SystemBreak, 0, 1)                        \
-  F(TakeHeapSnapshot, -1, 1)                  \
-  F(TraceEnter, 0, 1)                         \
-  F(TraceExit, 1, 1)                          \
-  F(TurbofanStaticAssert, 1, 1)               \
-  F(TypedArrayLengthProtector, 0, 1)          \
-  F(TypedArraySpeciesProtector, 0, 1)         \
-  F(WaitForBackgroundOptimization, 0, 1)      \
-  I(DeoptimizeNow, 0, 1)                      \
-  F(LeakHole, 0, 1)
+#define FOR_EACH_INTRINSIC_TEST(F, I)               \
+  F(Abort, 1, 1, false)                             \
+  F(AbortCSADcheck, 1, 1, true)                     \
+  F(AbortJS, 1, 1, true)                            \
+  F(ActiveTierIsIgnition, 1, 1, true)               \
+  F(ActiveTierIsSparkplug, 1, 1, true)              \
+  F(ActiveTierIsMaglev, 1, 1, true)                 \
+  F(ActiveTierIsTurbofan, 1, 1, true)               \
+  F(ArrayBufferDetachForceWasm, 1, 1, true)         \
+  F(ArrayIteratorProtector, 0, 1, true)             \
+  F(ArraySpeciesProtector, 0, 1, true)              \
+  F(BaselineOsr, -1, 1, true)                       \
+  F(BenchMaglev, 2, 1, true)                        \
+  F(BenchTurbofan, 2, 1, true)                      \
+  F(CheckNoWriteBarrierNeeded, 2, 1, true)          \
+  F(ClearFunctionFeedback, 1, 1, true)              \
+  F(ClearMegamorphicStubCache, 0, 1, true)          \
+  F(CompleteInobjectSlackTracking, 1, 1, true)      \
+  F(ConstructConsString, 2, 1, true)                \
+  F(ConstructDouble, 2, 1, true)                    \
+  F(ConstructInternalizedString, 1, 1, true)        \
+  F(ConstructSlicedString, 2, 1, true)              \
+  F(ConstructThinString, 1, 1, true)                \
+  F(CurrentFrameIsTurbofan, 0, 1, true)             \
+  F(DebugPrint, -1, 1, false)                       \
+  F(DebugPrintFloat, 5, 1, true)                    \
+  F(DebugPrintPtr, 1, 1, true)                      \
+  F(DebugPrintWord, 5, 1, true)                     \
+  F(DebugTrace, 0, 1, true)                         \
+  F(DeoptimizeFunction, 1, 1, true)                 \
+  F(DisableOptimizationFinalization, 0, 1, true)    \
+  F(DisallowCodegenFromStrings, 1, 1, true)         \
+  F(DisassembleFunction, 1, 1, true)                \
+  F(EnableCodeLoggingForTesting, 0, 1, true)        \
+  F(EnsureFeedbackVectorForFunction, 1, 1, true)    \
+  F(FinalizeOptimization, 0, 1, true)               \
+  F(ForceFlush, 1, 1, true)                         \
+  F(GetAbstractModuleSource, 0, 1, true)            \
+  F(GetCallable, 1, 1, true)                        \
+  F(GetFeedback, 1, 1, true)                        \
+  F(GetFunctionForCurrentFrame, 0, 1, true)         \
+  F(GetInitializerFunction, 1, 1, true)             \
+  F(GetOptimizationStatus, 1, 1, true)              \
+  F(GetUndetectable, 0, 1, true)                    \
+  F(GetWeakCollectionSize, 1, 1, true)              \
+  F(GlobalPrint, -1, 1, false)                      \
+  F(HasCowElements, 1, 1, true)                     \
+  F(HasDictionaryElements, 1, 1, true)              \
+  F(HasDoubleElements, 1, 1, true)                  \
+  F(HasElementsInALargeObjectSpace, 1, 1, true)     \
+  F(HasFastElements, 1, 1, true)                    \
+  F(HasFastProperties, 1, 1, true)                  \
+  F(HasFixedBigInt64Elements, 1, 1, true)           \
+  F(HasFixedBigUint64Elements, 1, 1, true)          \
+  F(HasFixedFloat16Elements, 1, 1, true)            \
+  F(HasFixedFloat32Elements, 1, 1, true)            \
+  F(HasFixedFloat64Elements, 1, 1, true)            \
+  F(HasFixedInt16Elements, 1, 1, true)              \
+  F(HasFixedInt32Elements, 1, 1, true)              \
+  F(HasFixedInt8Elements, 1, 1, true)               \
+  F(HasFixedUint16Elements, 1, 1, true)             \
+  F(HasFixedUint32Elements, 1, 1, true)             \
+  F(HasFixedUint8ClampedElements, 1, 1, true)       \
+  F(HasFixedUint8Elements, 1, 1, true)              \
+  F(HasHoleyElements, 1, 1, true)                   \
+  F(HasObjectElements, 1, 1, true)                  \
+  F(HasPackedElements, 1, 1, true)                  \
+  F(HasSloppyArgumentsElements, 1, 1, true)         \
+  F(HasSmiElements, 1, 1, true)                     \
+  F(HasSmiOrObjectElements, 1, 1, true)             \
+  F(HaveSameMap, 2, 1, true)                        \
+  F(HeapObjectVerify, 1, 1, true)                   \
+  F(ICsAreEnabled, 0, 1, true)                      \
+  F(InLargeObjectSpace, 1, 1, true)                 \
+  F(InYoungGeneration, 1, 1, true)                  \
+  F(Is64Bit, 0, 1, true)                            \
+  F(IsAtomicsWaitAllowed, 0, 1, true)               \
+  F(IsBeingInterpreted, 0, 1, true)                 \
+  F(IsConcatSpreadableProtector, 0, 1, true)        \
+  F(IsConcurrentRecompilationSupported, 0, 1, true) \
+  F(IsDictPropertyConstTrackingEnabled, 0, 1, true) \
+  F(IsEfficiencyModeEnabled, 0, 1, true)            \
+  F(IsInPlaceInternalizableString, 1, 1, true)      \
+  F(IsInternalizedString, 1, 1, true)               \
+  F(StringToCString, 1, 1, true)                    \
+  F(StringUtf8Value, 1, 1, true)                    \
+  F(IsMaglevEnabled, 0, 1, true)                    \
+  F(IsSameHeapObject, 2, 1, true)                   \
+  F(IsSharedString, 1, 1, true)                     \
+  F(IsInWritableSharedSpace, 1, 1, true)            \
+  F(IsSparkplugEnabled, 0, 1, true)                 \
+  F(IsTurbofanEnabled, 0, 1, true)                  \
+  F(IsWasmTieringPredictable, 0, 1, true)           \
+  F(MapIteratorProtector, 0, 1, true)               \
+  F(NeverOptimizeFunction, 1, 1, true)              \
+  F(NewRegExpWithBacktrackLimit, 3, 1, true)        \
+  F(NoElementsProtector, 0, 1, true)                \
+  F(NotifyContextDisposed, 0, 1, true)              \
+  F(SetPriorityBestEffort, 0, 1, true)              \
+  F(SetPriorityUserVisible, 0, 1, true)             \
+  F(SetPriorityUserBlocking, 0, 1, true)            \
+  F(OptimizeMaglevOnNextCall, 1, 1, true)           \
+  F(OptimizeFunctionOnNextCall, -1, 1, true)        \
+  F(OptimizeOsr, -1, 1, true)                       \
+  F(PrepareFunctionForOptimization, -1, 1, true)    \
+  F(PretenureAllocationSite, 1, 1, true)            \
+  F(PrintWithNameForAssert, 2, 1, false)            \
+  F(PromiseSpeciesProtector, 0, 1, true)            \
+  F(RegExpSpeciesProtector, 0, 1, true)             \
+  F(RegexpHasBytecode, 2, 1, true)                  \
+  F(RegexpHasNativeCode, 2, 1, true)                \
+  F(RegexpIsUnmodified, 1, 1, true)                 \
+  F(RegexpTypeTag, 1, 1, true)                      \
+  F(RunningInSimulator, 0, 1, true)                 \
+  F(RuntimeEvaluateREPL, 1, 1, true)                \
+  F(ScheduleGCInStackCheck, 0, 1, true)             \
+  F(SerializeDeserializeNow, 0, 1, true)            \
+  F(SetAllocationTimeout, -1 /* 2 || 3 */, 1, true) \
+  F(SetBatterySaverMode, 1, 1, true)                \
+  F(SetForceSlowPath, 1, 1, true)                   \
+  F(SetIteratorProtector, 0, 1, true)               \
+  F(SharedGC, 0, 1, true)                           \
+  F(ShareObject, 1, 1, true)                        \
+  F(SimulateNewspaceFull, 0, 1, true)               \
+  F(StringIsFlat, 1, 1, true)                       \
+  F(StringIteratorProtector, 0, 1, true)            \
+  F(StringWrapperToPrimitiveProtector, 0, 1, true)  \
+  F(SystemBreak, 0, 1, true)                        \
+  F(TakeHeapSnapshot, -1, 1, true)                  \
+  F(TraceEnter, 0, 1, true)                         \
+  F(TraceExit, 1, 1, true)                          \
+  F(TurbofanStaticAssert, 1, 1, true)               \
+  F(TypedArrayLengthProtector, 0, 1, true)          \
+  F(TypedArraySpeciesProtector, 0, 1, true)         \
+  F(WaitForBackgroundOptimization, 0, 1, true)      \
+  I(DeoptimizeNow, 0, 1, true)                      \
+  F(LeakHole, 0, 1, true)
 
-#define FOR_EACH_INTRINSIC_TYPEDARRAY(F, I)    \
-  F(ArrayBufferDetach, -1, 1)                  \
-  F(ArrayBufferSetDetachKey, 2, 1)             \
-  F(GrowableSharedArrayBufferByteLength, 1, 1) \
-  F(TypedArrayCopyElements, 3, 1)              \
-  F(TypedArrayGetBuffer, 1, 1)                 \
-  F(TypedArraySet, 2, 1)                       \
-  F(TypedArraySortFast, 1, 1)
+#define FOR_EACH_INTRINSIC_TYPEDARRAY(F, I)          \
+  F(ArrayBufferDetach, -1, 1, true)                  \
+  F(ArrayBufferSetDetachKey, 2, 1, true)             \
+  F(GrowableSharedArrayBufferByteLength, 1, 1, true) \
+  F(TypedArrayCopyElements, 3, 1, true)              \
+  F(TypedArrayGetBuffer, 1, 1, true)                 \
+  F(TypedArraySet, 2, 1, true)                       \
+  F(TypedArraySortFast, 1, 1, true)
 
 #if V8_ENABLE_DRUMBRAKE
-#define FOR_EACH_INTRINSIC_WASM_DRUMBRAKE(F, I) F(WasmRunInterpreter, 3, 1)
+#define FOR_EACH_INTRINSIC_WASM_DRUMBRAKE(F, I) \
+  F(WasmRunInterpreter, 3, 1, true)
 #else
 #define FOR_EACH_INTRINSIC_WASM_DRUMBRAKE(F, I)
 #endif  // V8_ENABLE_DRUMBRAKE
 
-#define FOR_EACH_INTRINSIC_WASM(F, I)         \
-  FOR_EACH_INTRINSIC_WASM_DRUMBRAKE(F, I)     \
-  F(ThrowWasmSuspendError, 1, 1)              \
-  F(ThrowWasmError, 1, 1)                     \
-  F(TrapHandlerThrowWasmError, 0, 1)          \
-  F(ThrowWasmStackOverflow, 0, 1)             \
-  F(WasmI32AtomicWait, 4, 1)                  \
-  F(WasmI64AtomicWait, 5, 1)                  \
-  F(WasmMemoryGrow, 2, 1)                     \
-  F(WasmStackGuard, 1, 1)                     \
-  F(WasmThrow, 2, 1)                          \
-  F(WasmReThrow, 1, 1)                        \
-  F(WasmThrowJSTypeError, 0, 1)               \
-  F(WasmThrowTypeError, 2, 1)                 \
-  F(WasmThrowRangeError, 1, 1)                \
-  F(WasmThrowDataViewTypeError, 2, 1)         \
-  F(WasmThrowDataViewDetachedError, 1, 1)     \
-  F(WasmRefFunc, 1, 1)                        \
-  F(WasmInternalFunctionCreateExternal, 1, 1) \
-  F(WasmFunctionTableGet, 3, 1)               \
-  F(WasmFunctionTableSet, 4, 1)               \
-  F(WasmTableInit, 6, 1)                      \
-  F(WasmTableCopy, 6, 1)                      \
-  F(WasmTableGrow, 3, 1)                      \
-  F(WasmTableFill, 5, 1)                      \
-  F(WasmJSToWasmObject, 2, 1)                 \
-  F(WasmGenericJSToWasmObject, 2, 1)          \
-  F(WasmGenericWasmToJSObject, 1, 1)          \
-  F(WasmCompileLazy, 2, 1)                    \
-  F(WasmAllocateFeedbackVector, 3, 1)         \
-  F(WasmLiftoffDeoptFinish, 1, 1)             \
-  F(TierUpJSToWasmWrapper, 1, 1)              \
-  F(IsWasmExternalFunction, 1, 1)             \
-  F(TierUpWasmToJSWrapper, 1, 1)              \
-  F(WasmTriggerTierUp, 1, 1)                  \
-  F(WasmDebugBreak, 0, 1)                     \
-  F(WasmAllocateDescriptorStruct, 4, 1)       \
-  F(WasmArrayCopy, 5, 1)                      \
-  F(WasmArrayNewSegment, 5, 1)                \
-  F(WasmArrayInitSegment, 6, 1)               \
-  F(WasmAllocateSuspender, 0, 1)              \
-  F(WasmCastToSpecialPrimitiveArray, 2, 1)    \
-  F(WasmStringNewSegmentWtf8, 5, 1)           \
-  F(WasmStringNewWtf8, 5, 1)                  \
-  F(WasmStringNewWtf8Array, 4, 1)             \
-  F(WasmStringNewWtf16, 4, 1)                 \
-  F(WasmStringNewWtf16Array, 3, 1)            \
-  F(WasmStringConst, 2, 1)                    \
-  F(WasmStringMeasureUtf8, 1, 1)              \
-  F(WasmStringMeasureWtf8, 1, 1)              \
-  F(WasmStringEncodeWtf8, 5, 1)               \
-  F(WasmStringEncodeWtf16, 6, 1)              \
-  F(WasmStringEncodeWtf8Array, 4, 1)          \
-  F(WasmStringToUtf8Array, 1, 1)              \
-  F(WasmStringAsWtf8, 1, 1)                   \
-  F(WasmStringViewWtf8Encode, 7, 1)           \
-  F(WasmStringViewWtf8Slice, 3, 1)            \
-  F(WasmStringFromCodePoint, 1, 1)            \
-  F(WasmStringHash, 1, 1)                     \
-  F(WasmSubstring, 3, 1)
+#define FOR_EACH_INTRINSIC_WASM(F, I)               \
+  FOR_EACH_INTRINSIC_WASM_DRUMBRAKE(F, I)           \
+  F(ThrowWasmSuspendError, 1, 1, true)              \
+  F(ThrowWasmError, 1, 1, true)                     \
+  F(TrapHandlerThrowWasmError, 0, 1, true)          \
+  F(ThrowWasmStackOverflow, 0, 1, true)             \
+  F(WasmI32AtomicWait, 4, 1, true)                  \
+  F(WasmI64AtomicWait, 5, 1, true)                  \
+  F(WasmMemoryGrow, 2, 1, true)                     \
+  F(WasmStackGuard, 1, 1, true)                     \
+  F(WasmThrow, 2, 1, true)                          \
+  F(WasmReThrow, 1, 1, true)                        \
+  F(WasmThrowJSTypeError, 0, 1, true)               \
+  F(WasmThrowTypeError, 2, 1, true)                 \
+  F(WasmThrowRangeError, 1, 1, true)                \
+  F(WasmThrowDataViewTypeError, 2, 1, true)         \
+  F(WasmThrowDataViewDetachedError, 1, 1, true)     \
+  F(WasmRefFunc, 1, 1, true)                        \
+  F(WasmInternalFunctionCreateExternal, 1, 1, true) \
+  F(WasmFunctionTableGet, 3, 1, true)               \
+  F(WasmFunctionTableSet, 4, 1, true)               \
+  F(WasmTableInit, 6, 1, true)                      \
+  F(WasmTableCopy, 6, 1, true)                      \
+  F(WasmTableGrow, 3, 1, true)                      \
+  F(WasmTableFill, 5, 1, true)                      \
+  F(WasmJSToWasmObject, 2, 1, true)                 \
+  F(WasmGenericJSToWasmObject, 2, 1, true)          \
+  F(WasmGenericWasmToJSObject, 1, 1, true)          \
+  F(WasmCompileLazy, 2, 1, true)                    \
+  F(WasmAllocateFeedbackVector, 3, 1, true)         \
+  F(WasmLiftoffDeoptFinish, 1, 1, true)             \
+  F(TierUpJSToWasmWrapper, 1, 1, true)              \
+  F(IsWasmExternalFunction, 1, 1, true)             \
+  F(TierUpWasmToJSWrapper, 1, 1, true)              \
+  F(WasmTriggerTierUp, 1, 1, true)                  \
+  F(WasmDebugBreak, 0, 1, true)                     \
+  F(WasmAllocateDescriptorStruct, 3, 1, true)       \
+  F(WasmArrayCopy, 5, 1, true)                      \
+  F(WasmArrayNewSegment, 5, 1, true)                \
+  F(WasmArrayInitSegment, 6, 1, true)               \
+  F(WasmAllocateSuspender, 0, 1, true)              \
+  F(WasmCastToSpecialPrimitiveArray, 2, 1, true)    \
+  F(WasmStringNewSegmentWtf8, 5, 1, true)           \
+  F(WasmStringNewWtf8, 5, 1, true)                  \
+  F(WasmStringNewWtf8Array, 4, 1, true)             \
+  F(WasmStringNewWtf16, 4, 1, true)                 \
+  F(WasmStringNewWtf16Array, 3, 1, true)            \
+  F(WasmStringConst, 2, 1, true)                    \
+  F(WasmStringMeasureUtf8, 1, 1, true)              \
+  F(WasmStringMeasureWtf8, 1, 1, true)              \
+  F(WasmStringEncodeWtf8, 5, 1, true)               \
+  F(WasmStringEncodeWtf16, 6, 1, true)              \
+  F(WasmStringEncodeWtf8Array, 4, 1, true)          \
+  F(WasmStringToUtf8Array, 1, 1, true)              \
+  F(WasmStringAsWtf8, 1, 1, true)                   \
+  F(WasmStringViewWtf8Encode, 7, 1, true)           \
+  F(WasmStringViewWtf8Slice, 3, 1, true)            \
+  F(WasmStringFromCodePoint, 1, 1, true)            \
+  F(WasmStringHash, 1, 1, true)                     \
+  F(WasmSubstring, 3, 1, true)
 
-#define FOR_EACH_INTRINSIC_WASM_TEST(F, I)                      \
-  F(BuildRefTypeBitfield, 2, 1)                                 \
-  F(CheckIsOnCentralStack, 0, 1)                                \
-  F(CountUnoptimizedWasmToJSWrapper, 1, 1)                      \
-  F(DeserializeWasmModule, 2, 1)                                \
-  F(DisallowWasmCodegen, 1, 1)                                  \
-  F(FlushLiftoffCode, 0, 1)                                     \
-  F(WasmTriggerCodeGC, 0, 1)                                    \
-  F(EstimateCurrentMemoryConsumption, 0, 1)                     \
-  F(FreezeWasmLazyCompilation, 1, 1)                            \
-  F(GetWasmExceptionTagId, 2, 1)                                \
-  F(GetWasmExceptionValues, 1, 1)                               \
-  F(GetWasmRecoveredTrapCount, 0, 1)                            \
-  F(HasUnoptimizedJSToJSWrapper, 1, 1)                          \
-  F(HasUnoptimizedWasmToJSWrapper, 1, 1)                        \
-  F(IsAsmWasmCode, 1, 1)                                        \
-  F(IsLiftoffFunction, 1, 1)                                    \
-  F(IsThreadInWasm, 0, 1)                                       \
-  F(IsTurboFanFunction, 1, 1)                                   \
-  F(IsUncompiledWasmFunction, 1, 1)                             \
-  F(IsWasmCode, 1, 1)                                           \
-  F(IsWasmDebugFunction, 1, 1)                                  \
-  F(IsWasmPartialOOBWriteNoop, 0, 1)                            \
-  F(IsWasmTrapHandlerEnabled, 0, 1)                             \
-  F(SerializeWasmModule, 1, 1)                                  \
-  F(SetWasmCompileControls, 2, 1)                               \
-  F(SetWasmImportedStringsEnabled, 1, 1)                        \
-  F(SetWasmInstantiateControls, 0, 1)                           \
-  F(WasmArray, 0, 1)                                            \
-  F(WasmCompiledExportWrappersCount, 0, 1)                      \
-  F(WasmDeoptsExecutedCount, 0, 1)                              \
-  F(WasmDeoptsExecutedForFunction, 1, 1)                        \
-  F(WasmEnterDebugging, 0, 1)                                   \
-  IF_V8_WASM_RANDOM_FUZZERS(F, WasmGenerateRandomModule, -1, 1) \
-  F(WasmGetNumberOfInstances, 1, 1)                             \
-  F(WasmLeaveDebugging, 0, 1)                                   \
-  F(WasmNull, 0, 1)                                             \
-  F(WasmNumCodeSpaces, 1, 1)                                    \
-  F(WasmStruct, 0, 1)                                           \
-  F(WasmSwitchToTheCentralStackCount, 0, 1)                     \
-  F(WasmTierUpFunction, 1, 1)                                   \
-  F(WasmTraceEnter, 0, 1)                                       \
-  F(WasmTraceExit, 1, 1)                                        \
-  F(WasmTraceMemory, 1, 1)                                      \
-  F(WasmTriggerTierUpForTesting, 1, 1)
+#define FOR_EACH_INTRINSIC_WASM_TEST(F, I)                            \
+  F(BuildRefTypeBitfield, 2, 1, true)                                 \
+  F(CheckIsOnCentralStack, 0, 1, true)                                \
+  F(CountUnoptimizedWasmToJSWrapper, 1, 1, true)                      \
+  F(DeserializeWasmModule, 2, 1, true)                                \
+  F(DisallowWasmCodegen, 1, 1, true)                                  \
+  F(FlushLiftoffCode, 0, 1, true)                                     \
+  F(WasmTriggerCodeGC, 0, 1, true)                                    \
+  F(EstimateCurrentMemoryConsumption, 0, 1, true)                     \
+  F(FreezeWasmLazyCompilation, 1, 1, true)                            \
+  F(GetWasmExceptionTagId, 2, 1, true)                                \
+  F(GetWasmExceptionValues, 1, 1, true)                               \
+  F(GetWasmRecoveredTrapCount, 0, 1, true)                            \
+  F(HasUnoptimizedJSToJSWrapper, 1, 1, true)                          \
+  F(HasUnoptimizedWasmToJSWrapper, 1, 1, true)                        \
+  F(IsAsmWasmCode, 1, 1, true)                                        \
+  F(IsLiftoffFunction, 1, 1, true)                                    \
+  F(IsThreadInWasm, 0, 1, true)                                       \
+  F(IsTurboFanFunction, 1, 1, true)                                   \
+  F(IsUncompiledWasmFunction, 1, 1, true)                             \
+  F(IsWasmCode, 1, 1, true)                                           \
+  F(IsWasmDebugFunction, 1, 1, true)                                  \
+  F(IsWasmPartialOOBWriteNoop, 0, 1, true)                            \
+  F(IsWasmTrapHandlerEnabled, 0, 1, true)                             \
+  F(SerializeWasmModule, 1, 1, true)                                  \
+  F(SetWasmCompileControls, 2, 1, true)                               \
+  F(SetWasmImportedStringsEnabled, 1, 1, true)                        \
+  F(SetWasmInstantiateControls, 0, 1, true)                           \
+  F(WasmArray, 0, 1, true)                                            \
+  F(WasmCompiledExportWrappersCount, 0, 1, true)                      \
+  F(WasmDeoptsExecutedCount, 0, 1, true)                              \
+  F(WasmDeoptsExecutedForFunction, 1, 1, true)                        \
+  F(WasmEnterDebugging, 0, 1, true)                                   \
+  IF_V8_WASM_RANDOM_FUZZERS(F, WasmGenerateRandomModule, -1, 1, true) \
+  F(WasmGetNumberOfInstances, 1, 1, true)                             \
+  F(WasmLeaveDebugging, 0, 1, true)                                   \
+  F(WasmNull, 0, 1, true)                                             \
+  F(WasmNumCodeSpaces, 1, 1, true)                                    \
+  F(WasmStruct, 0, 1, true)                                           \
+  F(WasmSwitchToTheCentralStackCount, 0, 1, true)                     \
+  F(WasmTierUpFunction, 1, 1, true)                                   \
+  F(WasmTraceEnter, 0, 1, true)                                       \
+  F(WasmTraceExit, 1, 1, true)                                        \
+  F(WasmTraceMemory, 1, 1, true)                                      \
+  F(WasmTriggerTierUpForTesting, 1, 1, true)
 
 #define FOR_EACH_INTRINSIC_WASM_DRUMBRAKE_TEST(F, I) \
-  F(WasmTraceBeginExecution, 0, 1)                   \
-  F(WasmTraceEndExecution, 0, 1)
+  F(WasmTraceBeginExecution, 0, 1, true)             \
+  F(WasmTraceEndExecution, 0, 1, true)
 
-#define FOR_EACH_INTRINSIC_WEAKREF(F, I)                             \
-  F(JSFinalizationRegistryRegisterWeakCellWithUnregisterToken, 4, 1) \
-  F(JSWeakRefAddToKeptObjects, 1, 1)                                 \
+#define FOR_EACH_INTRINSIC_WEAKREF(F, I)                                   \
+  F(JSFinalizationRegistryRegisterWeakCellWithUnregisterToken, 4, 1, true) \
+  F(JSWeakRefAddToKeptObjects, 1, 1, true)
 
 #define FOR_EACH_INTRINSIC_RETURN_PAIR_IMPL(F, I) \
-  F(DebugBreakOnBytecode, 1, 2)                   \
-  F(LoadLookupSlotForCall, 1, 2)
+  F(DebugBreakOnBytecode, 1, 2, true)             \
+  F(LoadLookupSlotForCall, 1, 2, true)
 
 // Most intrinsics are implemented in the runtime/ directory, but ICs are
 // implemented in ic.cc for now.
-#define FOR_EACH_INTRINSIC_IC(F, I)          \
-  F(ElementsTransitionAndStoreIC_Miss, 6, 1) \
-  F(KeyedLoadIC_Miss, 4, 1)                  \
-  F(KeyedStoreIC_Miss, 5, 1)                 \
-  F(DefineKeyedOwnIC_Miss, 5, 1)             \
-  F(StoreInArrayLiteralIC_Miss, 5, 1)        \
-  F(DefineNamedOwnIC_Slow, 3, 1)             \
-  F(KeyedStoreIC_Slow, 3, 1)                 \
-  F(DefineKeyedOwnIC_Slow, 3, 1)             \
-  F(LoadElementWithInterceptor, 2, 1)        \
-  F(LoadGlobalIC_Miss, 4, 1)                 \
-  F(LoadGlobalIC_Slow, 3, 1)                 \
-  F(LoadIC_Miss, 4, 1)                       \
-  F(LoadNoFeedbackIC_Miss, 4, 1)             \
-  F(LoadWithReceiverIC_Miss, 5, 1)           \
-  F(LoadWithReceiverNoFeedbackIC_Miss, 3, 1) \
-  F(LoadPropertyWithInterceptor, 5, 1)       \
-  F(StoreCallbackProperty, 5, 1)             \
-  F(StoreGlobalIC_Miss, 4, 1)                \
-  F(StoreGlobalICNoFeedback_Miss, 2, 1)      \
-  F(StoreGlobalIC_Slow, 5, 1)                \
-  F(StoreIC_Miss, 5, 1)                      \
-  F(DefineNamedOwnIC_Miss, 5, 1)             \
-  F(StoreInArrayLiteralIC_Slow, 5, 1)        \
-  F(StorePropertyWithInterceptor, 5, 1)      \
-  F(CloneObjectIC_Slow, 2, 1)                \
-  F(CloneObjectIC_Miss, 4, 1)                \
-  F(KeyedHasIC_Miss, 4, 1)                   \
-  F(HasElementWithInterceptor, 2, 1)         \
-  F(ObjectAssignTryFastcase, 2, 1)
+#define FOR_EACH_INTRINSIC_IC(F, I)                \
+  F(ElementsTransitionAndStoreIC_Miss, 6, 1, true) \
+  F(KeyedLoadIC_Miss, 4, 1, true)                  \
+  F(KeyedStoreIC_Miss, 5, 1, true)                 \
+  F(DefineKeyedOwnIC_Miss, 5, 1, true)             \
+  F(StoreInArrayLiteralIC_Miss, 5, 1, true)        \
+  F(DefineNamedOwnIC_Slow, 3, 1, true)             \
+  F(KeyedStoreIC_Slow, 3, 1, true)                 \
+  F(DefineKeyedOwnIC_Slow, 3, 1, true)             \
+  F(LoadElementWithInterceptor, 2, 1, true)        \
+  F(LoadGlobalIC_Miss, 4, 1, true)                 \
+  F(LoadGlobalIC_Slow, 3, 1, true)                 \
+  F(LoadIC_Miss, 4, 1, true)                       \
+  F(LoadNoFeedbackIC_Miss, 4, 1, true)             \
+  F(LoadWithReceiverIC_Miss, 5, 1, true)           \
+  F(LoadWithReceiverNoFeedbackIC_Miss, 3, 1, true) \
+  F(LoadPropertyWithInterceptor, 5, 1, true)       \
+  F(StoreCallbackProperty, 5, 1, true)             \
+  F(StoreGlobalIC_Miss, 4, 1, true)                \
+  F(StoreGlobalICNoFeedback_Miss, 2, 1, true)      \
+  F(StoreGlobalIC_Slow, 5, 1, true)                \
+  F(StoreIC_Miss, 5, 1, true)                      \
+  F(DefineNamedOwnIC_Miss, 5, 1, true)             \
+  F(StoreInArrayLiteralIC_Slow, 5, 1, true)        \
+  F(StorePropertyWithInterceptor, 5, 1, true)      \
+  F(CloneObjectIC_Slow, 2, 1, true)                \
+  F(CloneObjectIC_Miss, 4, 1, true)                \
+  F(KeyedHasIC_Miss, 4, 1, true)                   \
+  F(HasElementWithInterceptor, 2, 1, true)         \
+  F(ObjectAssignTryFastcase, 2, 1, true)
 
 #define FOR_EACH_INTRINSIC_RETURN_OBJECT_IMPL(F, I)               \
   FOR_EACH_INTRINSIC_ARRAY(F, I)                                  \
@@ -891,7 +893,7 @@ namespace internal {
 // The list of all inline intrinsics only.
 #define FOR_EACH_INLINE_INTRINSIC(I) FOR_EACH_INTRINSIC_IMPL(NOTHING, I)
 
-#define F(name, nargs, ressize)                                 \
+#define F(name, nargs, ressize, can_trigger_gc)                 \
   Address Runtime_##name(int args_length, Address* args_object, \
                          Isolate* isolate);
 FOR_EACH_INTRINSIC_RETURN_OBJECT(F)
@@ -903,8 +905,8 @@ FOR_EACH_INTRINSIC_RETURN_OBJECT(F)
 class Runtime : public AllStatic {
  public:
   enum FunctionId : int32_t {
-#define F(name, nargs, ressize) k##name,
-#define I(name, nargs, ressize) kInline##name,
+#define F(name, nargs, ressize, can_trigger_gc) k##name,
+#define I(name, nargs, ressize, can_trigger_gc) kInline##name,
     FOR_EACH_INTRINSIC(F) FOR_EACH_INLINE_INTRINSIC(I)
 #undef I
 #undef F
@@ -1031,6 +1033,13 @@ class Runtime : public AllStatic {
 
   V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> ThrowIteratorError(
       Isolate* isolate, DirectHandle<Object> object);
+
+  // We don't put `can_trigger_gc` in Function, because we need to have static
+  // access to this information in the RUNTIME_FUNCTION macro.
+  static constexpr bool kCanTriggerGC[] = {
+#define F(name, nargs, ressize, can_trigger_gc) can_trigger_gc,
+      FOR_EACH_INTRINSIC(F) FOR_EACH_INLINE_INTRINSIC(F)};
+#undef F
 };
 
 class RuntimeState {

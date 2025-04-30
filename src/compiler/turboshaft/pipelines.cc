@@ -5,6 +5,7 @@
 #include "src/compiler/turboshaft/pipelines.h"
 
 #include "src/compiler/pipeline-data-inl.h"
+#include "src/compiler/turboshaft/csa-effects-computation.h"
 #include "src/compiler/turboshaft/csa-optimize-phase.h"
 #include "src/compiler/turboshaft/debug-feature-lowering-phase.h"
 #include "src/compiler/turboshaft/instruction-selection-normalization-reducer.h"
@@ -153,6 +154,13 @@ void BuiltinPipeline::OptimizeBuiltin() {
   CHECK(Run<CsaLoadEliminationPhase>());
   CHECK(Run<CsaLateEscapeAnalysisPhase>());
   CHECK(Run<CsaBranchEliminationPhase>());
+
+  if (data()->isolate()->builtins()->has_effects_state()) {
+    // Effect computations has to run before CsaOptimize, so that Allocate
+    // aren't lowered to builtin calls.
+    CHECK(Run<CsaEffectsComputationPhase>());
+  }
+
   CHECK(Run<CsaOptimizePhase>());
 
   if (v8_flags.turboshaft_enable_debug_features) {
