@@ -68,6 +68,24 @@
       "message": "The nop still might be needed in both branches, check out the comment in https://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/codegen/riscv/macro-assembler-riscv.cc#5485",
       "revId": "f77311c7d890a37ad21940f445931ee4a3061784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05b854b_9b1907d1",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-04-30T04:46:49Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "f1ae9dd7_c9e8fabb",
+      "revId": "f77311c7d890a37ad21940f445931ee4a3061784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
