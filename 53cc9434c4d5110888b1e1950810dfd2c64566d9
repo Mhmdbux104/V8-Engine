@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96f53a3_a5122da2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-30T16:37:42Z",
+      "side": 1,
+      "message": "This CL is ready for review. I have skipped the tests for now and already had a PR for updating tests upstream https://github.com/tc39/test262/pull/4464",
+      "revId": "53cc9434c4d5110888b1e1950810dfd2c64566d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
