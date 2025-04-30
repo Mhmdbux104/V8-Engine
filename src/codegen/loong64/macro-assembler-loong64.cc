@@ -419,7 +419,8 @@ void MacroAssembler::LoadEntrypointFromJSDispatchTable(Register destination,
   ASM_CODE_COMMENT(this);
 
   Register index = destination;
-  li(scratch, ExternalReference::js_dispatch_table_address());
+  Ld_d(scratch,
+       ExternalReferenceAsOperand(IsolateFieldIs::kJsDispatchTable, scratch));
   srli_d(index, dispatch_handle, kJSDispatchHandleShift);
   slli_d(destination, index, kJSDispatchTableEntrySizeLog2);
   Add_d(scratch, scratch, destination);
@@ -431,7 +432,8 @@ void MacroAssembler::LoadEntrypointFromJSDispatchTable(
   DCHECK(!AreAliased(destination, scratch));
   ASM_CODE_COMMENT(this);
 
-  li(scratch, ExternalReference::js_dispatch_table_address());
+  Ld_d(scratch,
+       ExternalReferenceAsOperand(IsolateFieldIs::kJsDispatchTable, scratch));
   // WARNING: This offset calculation is only safe if we have already stored a
   // RelocInfo for the dispatch handle, e.g. in CallJSDispatchEntry, (thus
   // keeping the dispatch entry alive) _and_ because the entrypoints are not
@@ -450,7 +452,8 @@ void MacroAssembler::LoadParameterCountFromJSDispatchTable(
   ASM_CODE_COMMENT(this);
 
   Register index = destination;
-  li(scratch, ExternalReference::js_dispatch_table_address());
+  Ld_d(scratch,
+       ExternalReferenceAsOperand(IsolateFieldIs::kJsDispatchTable, scratch));
   srli_d(index, dispatch_handle, kJSDispatchHandleShift);
   slli_d(destination, index, kJSDispatchTableEntrySizeLog2);
   Add_d(scratch, scratch, destination);
@@ -465,7 +468,8 @@ void MacroAssembler::LoadEntrypointAndParameterCountFromJSDispatchTable(
   ASM_CODE_COMMENT(this);
 
   Register index = parameter_count;
-  li(scratch, ExternalReference::js_dispatch_table_address());
+  Ld_d(scratch,
+       ExternalReferenceAsOperand(IsolateFieldIs::kJsDispatchTable, scratch));
   srli_d(index, dispatch_handle, kJSDispatchHandleShift);
   slli_d(parameter_count, index, kJSDispatchTableEntrySizeLog2);
   Add_d(scratch, scratch, parameter_count);

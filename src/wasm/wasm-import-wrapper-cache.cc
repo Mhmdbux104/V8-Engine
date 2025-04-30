@@ -151,10 +151,24 @@ WasmCode* WasmImportWrapperCache::FindWrapper(WasmCodePointer call_target) {
   return WasmCodeRefScope::AddRefIfNotDying(iter->second);
 }
 
+class IsolateGroupAccessScope final {
+ public:
+  explicit IsolateGroupAccessScope(IsolateGroup* group)
+      : previous_(IsolateGroup::current()) {
+    IsolateGroup::set_current(group);
+  }
+
+  ~IsolateGroupAccessScope() { IsolateGroup::set_current(previous_); }
+
+ private:
+  IsolateGroup* previous_;
+};
+
 WasmCode* WasmImportWrapperCache::CompileWasmImportCallWrapper(
     Isolate* isolate, ImportCallKind kind, const CanonicalSig* sig,
     CanonicalTypeIndex sig_index, bool source_positions, int expected_arity,
     Suspend suspend) {
+  IsolateGroupAccessScope group_access_scope(nullptr);
   WasmCompilationResult result = compiler::CompileWasmImportCallWrapper(
       kind, sig, source_positions, expected_arity, suspend);
   WasmCode* wasm_code;
