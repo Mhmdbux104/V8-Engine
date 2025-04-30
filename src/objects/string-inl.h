@@ -621,54 +621,41 @@ bool String::IsEqualToImpl(
   Tagged<String> string = this;
   const Char* data = str.data();
   while (true) {
-    int32_t type = string->map()->instance_type();
-    switch (type & kStringRepresentationAndEncodingMask) {
-      case kSeqOneByteStringTag:
-        return CompareCharsEqual(
-            Cast<SeqOneByteString>(string)->GetChars(no_gc, access_guard) +
-                slice_offset,
-            data, len);
-      case kSeqTwoByteStringTag:
-        return CompareCharsEqual(
-            Cast<SeqTwoByteString>(string)->GetChars(no_gc, access_guard) +
-                slice_offset,
-            data, len);
-      case kExternalOneByteStringTag:
-        return CompareCharsEqual(
-            Cast<ExternalOneByteString>(string)->GetChars() + slice_offset,
-            data, len);
-      case kExternalTwoByteStringTag:
-        return CompareCharsEqual(
-            Cast<ExternalTwoByteString>(string)->GetChars() + slice_offset,
-            data, len);
-
-      case kSlicedStringTag | kOneByteStringTag:
-      case kSlicedStringTag | kTwoByteStringTag: {
-        Tagged<SlicedString> slicedString = Cast<SlicedString>(string);
-        slice_offset += slicedString->offset();
-        string = slicedString->parent();
-        continue;
-      }
-
-      case kConsStringTag | kOneByteStringTag:
-      case kConsStringTag | kTwoByteStringTag: {
-        // The ConsString path is more complex and rare, so call out to an
-        // out-of-line handler.
-        // Slices cannot refer to ConsStrings, so there cannot be a non-zero
-        // slice offset here.
-        DCHECK_EQ(slice_offset, 0);
-        return IsConsStringEqualToImpl<Char>(Cast<ConsString>(string), str,
-                                             access_guard);
-      }
-
-      case kThinStringTag | kOneByteStringTag:
-      case kThinStringTag | kTwoByteStringTag:
-        string = Cast<ThinString>(string)->actual();
-        continue;
-
-      default:
-        UNREACHABLE();
-    }
+    auto ret = string->DispatchToSpecificType(base::overloaded{
+        [&](Tagged<SeqOneByteString> s) {
+          return std::make_optional(CompareCharsEqual(
+              s->GetChars(no_gc, access_guard) + slice_offset, data, len));
+        },
+        [&](Tagged<SeqTwoByteString> s) {
+          return std::make_optional(CompareCharsEqual(
+              s->GetChars(no_gc, access_guard) + slice_offset, data, len));
+        },
+        [&](Tagged<ExternalOneByteString> s) {
+          return std::make_optional(
+              CompareCharsEqual(s->GetChars() + slice_offset, data, len));
+        },
+        [&](Tagged<ExternalTwoByteString> s) {
+          return std::make_optional(
+              CompareCharsEqual(s->GetChars() + slice_offset, data, len));
+        },
+        [&](Tagged<SlicedString> s) {
+          slice_offset += s->offset();
+          string = s->parent();
+          return std::nullopt;
+        },
+        [&](Tagged<ConsString> s) {
+          // The ConsString path is more complex and rare, so call out to an
+          // out-of-line handler.
+          // Slices cannot refer to ConsStrings, so there cannot be a non-zero
+          // slice offset here.
+          DCHECK_EQ(slice_offset, 0);
+          return IsConsStringEqualToImpl<Char>(s, str, access_guard);
+        },
+        [&](Tagged<ThinString> s) {
+          string = s->actual();
+          return std::nullopt;
+        }});
+    if (ret) return *ret;
   }
 }
 
