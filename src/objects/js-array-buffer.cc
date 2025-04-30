@@ -123,7 +123,8 @@ void JSArrayBuffer::Setup(SharedFlag shared, ResizableFlag resizable,
 Maybe<bool> JSArrayBuffer::Detach(DirectHandle<JSArrayBuffer> buffer,
                                   bool force_for_wasm_memory,
                                   DirectHandle<Object> maybe_key) {
-  Isolate* const isolate = buffer->GetIsolate();
+  Isolate* const isolate = Isolate::Current();
+  DCHECK(isolate->heap()->Contains(*buffer));
 
   DirectHandle<Object> detach_key(buffer->detach_key(), isolate);
 
