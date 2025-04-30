@@ -184,7 +184,7 @@ TEST(MutablePageMetadata) {
     // With CodeRange.
     bool jitless = isolate->jitless();
     VirtualMemory code_range_reservation(
-        page_allocator, code_range_size, nullptr,
+        page_allocator, code_range_size, PageAllocator::AllocationHint(),
         MemoryChunk::GetAlignmentForAllocation(),
         jitless ? PageAllocator::Permission::kNoAccess
                 : PageAllocator::Permission::kNoAccessWillJitLater);
