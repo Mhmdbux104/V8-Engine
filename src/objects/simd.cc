@@ -4,6 +4,7 @@
 
 #include "src/objects/simd.h"
 
+#include "hwy/highway.h"
 #include "src/base/cpu.h"
 #include "src/codegen/cpu-features.h"
 #include "src/objects/compressed-slots.h"
@@ -348,11 +349,42 @@ uintptr_t fast_search_avx(T* array, uintptr_t array_len, uintptr_t index,
 template <typename T>
 inline uintptr_t search(T* array, uintptr_t array_len, uintptr_t index,
                         T search_element) {
+  /*
   if (get_vectorization_kind() == SimdKinds::kAVX2) {
     return fast_search_avx(array, array_len, index, search_element);
   } else {
     return fast_search_noavx(array, array_len, index, search_element);
   }
+  */
+  DCHECK_LT(index, array_len);
+  namespace hw = hwy::HWY_NAMESPACE;
+  hw::ScalableTag<T> tag;
+  static constexpr size_t stride = hw::Lanes(tag);
+  const auto mask = hw::Set(tag, search_element);
+  const T* block = array + index;
+  const T* end = block + array_len;
+  const int target_align = stride * sizeof(T);
+  // Scalar loop to reach desired alignment
+  for (; !IsAligned(reinterpret_cast<uintptr_t>(block), target_align);
+       ++block) {
+    if (*block == search_element) {
+      return block - array;
+    }
+  }
+  DCHECK(IsAligned(reinterpret_cast<uintptr_t>(block), target_align));
+  for (; block + stride <= end; block += stride) {
+    const auto input = hw::Load(tag, block);
+    const auto match = input == mask;
+    if (!hw::AllFalse(tag, match)) {
+      return block + hw::FindKnownFirstTrue(tag, match) - array;
+    }
+  }
+  for (; block < end; ++block) {
+    if (*block == search_element) {
+      return block - array;
+    }
+  }
+  return -1;
 }
 
 enum class ArrayIndexOfIncludesKind { DOUBLE, OBJECTORSMI };
@@ -395,6 +427,7 @@ Address ArrayIndexOfIncludes(Address array_start, uintptr_t array_len,
 
     DCHECK(!std::isnan(search_num));
 
+#if 0
     if (reinterpret_cast<uintptr_t>(array) % sizeof(double) != 0) {
       // Slow scalar search for unaligned double array.
       for (; from_index < array_len; from_index++) {
@@ -410,6 +443,7 @@ Address ArrayIndexOfIncludes(Address array_start, uintptr_t array_len,
       }
       return Smi::FromInt(-1).ptr();
     }
+#endif
 
     return search<double>(array, array_len, from_index, search_num);
   }
