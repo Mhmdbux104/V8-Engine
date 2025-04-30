@@ -12,6 +12,7 @@
 #include "src/base/logging.h"
 #include "src/builtins/accessors.h"
 #include "src/common/assert-scope.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/execution.h"
@@ -179,7 +180,8 @@ void IC::TraceIC(const char* type, DirectHandle<Object> name, State old_state,
 }
 
 IC::IC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
-       FeedbackSlotKind kind)
+       FeedbackSlotKind kind,
+       MaybeHandle<JSFunction> function_from_patchable_baseline)
     : isolate_(isolate),
       vector_set_(false),
       kind_(kind),
@@ -190,6 +192,7 @@ IC::IC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
   DCHECK_IMPLIES(!vector.is_null(), kind_ == nexus_.kind());
   state_ = (vector.is_null()) ? NO_FEEDBACK : nexus_.ic_state();
   old_state_ = state_;
+  function_from_patchable_baseline_ = function_from_patchable_baseline;
 }
 
 static void LookupForRead(LookupIterator* it, bool is_has_property) {
@@ -703,6 +706,123 @@ bool IC::UpdatePolymorphicIC(DirectHandle<Name> name,
   return true;
 }
 
+Builtin IC::GetMaybePatchCodeTargetBuiltin(InlineCacheHint hint,
+                                           Address current_builtin) {
+  if (hint == InlineCacheHint::kLoadICInObjectNonDoubleField) {
+    if (current_builtin ==
+        Builtins::EntryOf(Builtin::kLoadICBaseline, isolate_)) {
+      return Builtin::kLoadICInObjectNonDoubleFieldBaseline;
+    }
+  } else if (hint == InlineCacheHint::kLoadICOthersMonomorphic ||
+             hint == InlineCacheHint::kLoadICPolymorphic ||
+             hint == InlineCacheHint::kLoadICMegamorphic) {
+    if (current_builtin ==
+        Builtins::EntryOf(Builtin::kLoadICInObjectNonDoubleFieldBaseline,
+                          isolate_)) {
+      return Builtin::kLoadICBaseline;
+    }
+  } else {
+    UNREACHABLE();
+  }
+  return Builtin::kIllegal;
+}
+
+void IC::MaybePatchCode(InlineCacheHint hint) {
+  if (!isolate()->is_short_builtin_calls_enabled()) return;
+  if (hint == InlineCacheHint::kNone) return;
+  MaybeHandle<JSFunction> maybe_function = function_from_patchable_baseline();
+  Handle<JSFunction> function;
+  if (!maybe_function.ToHandle(&function)) return;
+
+  DisallowGarbageCollection no_gc;
+  const Address entry = Isolate::c_entry_fp(isolate_->thread_local_top());
+  Address* pc_address =
+      reinterpret_cast<Address*>(entry + ExitFrameConstants::kCallerPCOffset);
+  Address pc =
+      StackFrame::ReadPC(pc_address) - Assembler::kCallTargetAddressOffset;
+
+  // printf("pc: %lx\n", pc);
+  Address current = Assembler::target_address_at(pc, kNullAddress);
+  Builtin target_builtin = GetMaybePatchCodeTargetBuiltin(hint, current);
+
+  // JavaScriptStackFrameIterator it(isolate());
+  // JavaScriptFrame* frame = it.frame();
+  // USE(frame);
+
+  if (target_builtin != Builtin::kIllegal) {
+    Address target = Builtins::EntryOf(target_builtin, isolate_);
+    Tagged<SharedFunctionInfo> shared = function->shared();
+    DCHECK(shared->HasBaselineCode());
+    Tagged<Code> code = shared->baseline_code(kAcquireLoad);
+    Tagged<InstructionStream> istream = code->instruction_stream();
+    WritableJitAllocation jit_allocation =
+        WritableJitAllocation::ForInstructionStream(istream);
+    // Assembler::set_target_address_at(pc, kNullAddress, target,
+    // &jit_allocation,
+    //                                  FLUSH_ICACHE_IF_NEEDED);
+    Assembler::set_target_address_at(pc, kNullAddress, current, &jit_allocation,
+                                     FLUSH_ICACHE_IF_NEEDED);
+    USE(target);
+    // if (v8_flags.print_code) {
+    //   Print(*code);
+    // }
+  }
+
+  // JavaScriptStackFrameIterator it(isolate());
+  // JavaScriptFrame* frame = it.frame();
+  // if (frame->is_baseline()) {
+  //   DisallowGarbageCollection no_gc;
+
+  //   Address pc = frame->pc() - Assembler::kCallTargetAddressOffset;
+  //   Address current = Assembler::target_address_at(pc, kNullAddress);
+
+  //   Builtin target_builtin = GetMaybePatchCodeTargetBuiltin(hint, current);
+
+  //   if (target_builtin != Builtin::kIllegal) {
+  //     Address target = Builtins::EntryOf(target_builtin, isolate_);
+  //     USE(target);
+  //     Tagged<Code> code = frame->LookupCode();
+  //     Tagged<InstructionStream> istream = code->instruction_stream();
+  //     WritableJitAllocation jit_allocation =
+  //         WritableJitAllocation::ForInstructionStream(istream);
+  //     Assembler::set_target_address_at(pc, kNullAddress, target,
+  //                                      &jit_allocation,
+  //                                      FLUSH_ICACHE_IF_NEEDED);
+  //   }
+  // Tagged<SharedFunctionInfo> shared = frame->function()->shared();
+  // DCHECK(shared->HasBaselineCode());
+  // Tagged<Code> code = shared->baseline_code(kAcquireLoad);
+  // USE(code);
+  // UnoptimizedJSFrame* baseline_frame = UnoptimizedJSFrame::cast(frame);
+  // Tagged<BytecodeArray> bytecode_array = baseline_frame->GetBytecodeArray();
+  // int bytecode_offset = code->GetBytecodeOffsetForBaselinePC(
+  //     baseline_frame->pc(), bytecode_array);
+
+  // interpreter::Bytecode bytecode =
+  //     interpreter::Bytecodes::FromByte(bytecode_array->get(bytecode_offset));
+  // interpreter::OperandScale scale = interpreter::OperandScale::kSingle;
+
+  // // Make sure we read the actual bytecode, not a prefix scaling bytecode.
+  // if (interpreter::Bytecodes::IsPrefixScalingBytecode(bytecode)) {
+  //   scale = interpreter::Bytecodes::PrefixBytecodeToOperandScale(bytecode);
+  //   bytecode_offset += 1;
+  //   bytecode = interpreter::Bytecodes::FromByte(
+  //       bytecode_array->get(bytecode_offset));
+  // }
+  // if (bytecode == interpreter::Bytecode::kGetNamedProperty) {
+  //   int hint_offset =
+  //       bytecode_offset + interpreter::Bytecodes::Size(bytecode, scale) -
+  //       1;
+  //   uint8_t current_hint = bytecode_array->get(hint_offset);
+  //   if (static_cast<uint8_t>(hint) > current_hint) {
+  //     bytecode_array->set(hint_offset, static_cast<uint8_t>(hint));
+  //   }
+  // }
+  // StdoutStream os;
+  // bytecode_array->Disassemble(os);
+  // }
+}
+
 void IC::UpdateMonomorphicIC(const MaybeObjectDirectHandle& handler,
                              DirectHandle<Name> name) {
   DCHECK(IsHandler(*handler));
@@ -734,6 +854,39 @@ bool IC::IsTransitionOfMonomorphicTarget(Tagged<Map> source_map,
   return transitioned_map == target_map;
 }
 
+InlineCacheHint IC::GetInlineCacheHintMonomorphic(Tagged<MaybeObject> handler) {
+  if (IsLoadIC()) {
+    if (IsSmi(handler)) {
+      int handler_value = handler.ToSmi().value();
+      LoadHandler::Kind handler_kind =
+          LoadHandler::KindBits::decode(handler_value);
+      if (handler_kind == LoadHandler::Kind::kField) {
+        bool is_inobject = LoadHandler::IsInobjectBits::decode(handler_value);
+        bool is_double = LoadHandler::IsDoubleBits::decode(handler_value);
+        if (is_inobject && !is_double) {
+          return InlineCacheHint::kLoadICInObjectNonDoubleField;
+        }
+      }
+    }
+    return InlineCacheHint::kLoadICOthersMonomorphic;
+  }
+  return InlineCacheHint::kNone;
+}
+
+InlineCacheHint IC::GetInlineCacheHintPolymorphic() {
+  if (IsLoadIC()) {
+    return InlineCacheHint::kLoadICPolymorphic;
+  }
+  return InlineCacheHint::kNone;
+}
+
+InlineCacheHint IC::GetInlineCacheHintMegamorphic() {
+  if (IsLoadIC()) {
+    return InlineCacheHint::kLoadICMegamorphic;
+  }
+  return InlineCacheHint::kNone;
+}
+
 void IC::SetCache(DirectHandle<Name> name, Handle<Object> handler) {
   SetCache(name, MaybeObjectHandle(handler));
 }
@@ -745,9 +898,11 @@ void IC::SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler) {
   switch (state()) {
     case NO_FEEDBACK:
       UNREACHABLE();
-    case UNINITIALIZED:
+    case UNINITIALIZED: {
       UpdateMonomorphicIC(handler, name);
+      MaybePatchCode(GetInlineCacheHintMonomorphic(*handler));
       break;
+    }
     case RECOMPUTE_HANDLER:
     case MONOMORPHIC:
       if (IsGlobalIC()) {
@@ -756,7 +911,10 @@ void IC::SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler) {
       }
       [[fallthrough]];
     case POLYMORPHIC:
-      if (UpdatePolymorphicIC(name, handler)) break;
+      if (UpdatePolymorphicIC(name, handler)) {
+        MaybePatchCode(GetInlineCacheHintPolymorphic());
+        break;
+      }
       if (UpdateMegaDOMIC(handler, name)) break;
       if (!is_keyed() || state() == RECOMPUTE_HANDLER) {
         CopyICToMegamorphicCache(name);
@@ -767,6 +925,7 @@ void IC::SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler) {
       [[fallthrough]];
     case MEGAMORPHIC:
       UpdateMegamorphicCache(lookup_start_object_map(), name, handler);
+      MaybePatchCode(GetInlineCacheHintMegamorphic());
       // Indicate that we've handled this case.
       vector_set_ = true;
       break;
@@ -2750,20 +2909,25 @@ MaybeDirectHandle<Object> StoreInArrayLiteralIC::Store(
 //
 RUNTIME_FUNCTION(Runtime_LoadIC_Miss) {
   HandleScope scope(isolate);
-  DCHECK_EQ(4, args.length());
+  DCHECK_EQ(5, args.length());
   // Runtime functions don't follow the IC's calling convention.
   Handle<JSAny> receiver = args.at<JSAny>(0);
   Handle<Name> key = args.at<Name>(1);
   int slot = args.tagged_index_value_at(2);
   Handle<FeedbackVector> vector = args.at<FeedbackVector>(3);
   FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot);
+  Handle<HeapObject> function_from_patchable_baseline = args.at<HeapObject>(4);
+  MaybeHandle<JSFunction> maybe_function;
+  if (!IsUndefined(*function_from_patchable_baseline, isolate)) {
+    maybe_function = Cast<JSFunction>(function_from_patchable_baseline);
+  }
 
   // A monomorphic or polymorphic KeyedLoadIC with a string key can call the
   // LoadIC miss handler if the handler misses. Since the vector Nexus is
   // set up outside the IC, handle that here.
   FeedbackSlotKind kind = vector->GetKind(vector_slot);
   if (IsLoadICKind(kind)) {
-    LoadIC ic(isolate, vector, vector_slot, kind);
+    LoadIC ic(isolate, vector, vector_slot, kind, maybe_function);
     ic.UpdateState(receiver, key);
     RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
 
