@@ -2847,6 +2847,24 @@ void AccessorAssembler::GenericPropertyLoad(
 
   TNode<Name> name = CAST(p->name());
 
+  if (use_stub_cache == kUseStubCache) {
+    DCHECK_EQ(lookup_start_object, p->receiver_and_lookup_start_object());
+    Comment("stub cache probe for fast property load");
+    TVARIABLE(MaybeObject, var_handler);
+    Label found_handler(this, &var_handler), stub_cache_miss(this);
+    TryProbeStubCache(isolate()->load_stub_cache(), lookup_start_object,
+                      lookup_start_object_map, name, &found_handler,
+                      &var_handler, &stub_cache_miss);
+    BIND(&found_handler);
+    {
+      LazyLoadICParameters lazy_p(p);
+      HandleLoadICHandlerCase(&lazy_p, var_handler.value(), &stub_cache_miss,
+                              &direct_exit);
+    }
+
+    BIND(&stub_cache_miss);
+  }
+
   // Receivers requiring non-standard accesses (interceptors, access
   // checks, strings and string wrappers) are handled in the runtime.
   GotoIf(IsSpecialReceiverInstanceType(lookup_start_object_instance_type),
@@ -3380,7 +3398,7 @@ void AccessorAssembler::LoadIC_NoFeedback(const LoadICParameters* p,
   }
 
   GenericPropertyLoad(CAST(lookup_start_object), lookup_start_object_map,
-                      instance_type, p, &miss, kDontUseStubCache);
+                      instance_type, p, &miss);
 
   BIND(&miss);
   {
@@ -3767,10 +3785,9 @@ void AccessorAssembler::KeyedLoadICGeneric(const LoadICParameters* p) {
           LoadICParameters pp(p, var_unique.value());
           TNode<Map> lookup_start_object_map =
               LoadMap(CAST(lookup_start_object));
-          GenericPropertyLoad(CAST(lookup_start_object),
-                              lookup_start_object_map,
-                              LoadMapInstanceType(lookup_start_object_map), &pp,
-                              &if_runtime, kDontUseStubCache);
+          GenericPropertyLoad(
+              CAST(lookup_start_object), lookup_start_object_map,
+              LoadMapInstanceType(lookup_start_object_map), &pp, &if_runtime);
         }
       } else {
         Goto(&if_runtime);
