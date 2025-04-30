@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab263aa6_d5a27292",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-04-30T10:10:08Z",
+      "side": 1,
+      "message": "ClacscalledAddress wont use SllWord when zbb is present and shift is 1/2/3, in our case its pretty well protected against both conditions",
+      "parentUuid": "15034203_81a251c3",
+      "revId": "f77311c7d890a37ad21940f445931ee4a3061784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1ae9dd7_c9e8fabb",
         "filename": "src/codegen/riscv/macro-assembler-riscv.h",
         "patchSetId": 1
