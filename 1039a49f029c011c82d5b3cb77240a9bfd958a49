@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66fabc3_ac446c31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-30T07:33:29Z",
+      "side": 1,
+      "message": "```suggestion\nFixed: 411770057\n```\n\nWe don\u0027t need prefixes for bugs anymore, after everything moved to buganizer.",
+      "revId": "1039a49f029c011c82d5b3cb77240a9bfd958a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1612421_6bf17d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-30T07:33:29Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "1039a49f029c011c82d5b3cb77240a9bfd958a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
