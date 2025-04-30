@@ -18,6 +18,7 @@ int pkey_mprotect(void* addr, size_t len, int prot, int pkey) V8_WEAK;
 int pkey_get(int key) V8_WEAK;
 int pkey_set(int, unsigned) V8_WEAK;
 int pkey_alloc(unsigned int, unsigned int) V8_WEAK;
+int pkey_free(int) V8_WEAK;
 
 namespace v8 {
 namespace base {
@@ -43,12 +44,18 @@ int GetProtectionFromMemoryPermission(PageAllocator::Permission permission) {
 
 }  // namespace
 
-bool MemoryProtectionKey::HasMemoryProtectionKeySupport() {
+bool MemoryProtectionKey::SystemSupportsMemoryProtectionKeys() {
   if (!pkey_mprotect) return false;
   // If {pkey_mprotect} is available, the others must also be available.
-  CHECK(pkey_get && pkey_set && pkey_alloc);
+  CHECK(pkey_get && pkey_set && pkey_alloc && pkey_free);
 
-  return true;
+  // The APIs are available but we also need to make sure that the CPU supports
+  // PKEYs and that the kernel will give them to us. Probably the simples way
+  // to test that is to try and allocate a PKEY. The downside is that this
+  // involves two syscalls and may fail if there are no free PKEYs left.
+  static bool can_allocate_keys = TestKeyAllocation();
+
+  return can_allocate_keys;
 }
 
 // static
@@ -58,6 +65,12 @@ int MemoryProtectionKey::AllocateKey() {
   }
 
   return pkey_alloc(0, 0);
+}
+
+// static
+void MemoryProtectionKey::FreeKey(int key) {
+  DCHECK_NE(key, kNoMemoryProtectionKey);
+  CHECK_EQ(pkey_free(key), 0);
 }
 
 // static
@@ -97,6 +110,16 @@ MemoryProtectionKey::Permission MemoryProtectionKey::GetKeyPermission(int key) {
   CHECK(permission == kNoRestrictions || permission == kDisableAccess ||
         permission == kDisableWrite);
   return static_cast<Permission>(permission);
+}
+
+// static
+bool MemoryProtectionKey::TestKeyAllocation() {
+  int key = AllocateKey();
+  if (key == kNoMemoryProtectionKey) {
+    return false;
+  }
+  FreeKey(key);
+  return true;
 }
 
 }  // namespace base

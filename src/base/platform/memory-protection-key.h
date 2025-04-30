@@ -51,12 +51,14 @@ class V8_BASE_EXPORT MemoryProtectionKey {
   static_assert(kDisableWrite == PKEY_DISABLE_WRITE);
 #endif
 
-  // Call exactly once per process to determine if PKU is supported on this
-  // platform and initialize global data structures.
-  static bool HasMemoryProtectionKeySupport();
+  // Determine if the system supports the use of memory protection keys.
+  static bool SystemSupportsMemoryProtectionKeys();
 
   // Allocates a new key. Returns kNoMemoryProtectionKey on error.
   static int AllocateKey();
+
+  // Frees the given key which must have been obtained through AllocateKey.
+  static void FreeKey(int key);
 
   // Associates a memory protection {key} with the given {region}.
   // If {key} is {kNoMemoryProtectionKey} this behaves like "plain"
@@ -79,6 +81,10 @@ class V8_BASE_EXPORT MemoryProtectionKey {
 
   // Get the permissions of the protection key {key} for the current thread.
   static Permission GetKeyPermission(int key);
+
+ private:
+  // Helper function to test whether we can successfully allocate keys.
+  static bool TestKeyAllocation();
 };
 
 }  // namespace base
