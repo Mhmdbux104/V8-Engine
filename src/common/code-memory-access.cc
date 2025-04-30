@@ -664,6 +664,13 @@ WritableJitAllocation WritableJitAllocation::ForInstructionStream(
       JitAllocationSource::kLookup);
 }
 
+// static
+WritableJitAllocation WritableJitAllocation::ForPC(Address pc, size_t size) {
+  return WritableJitAllocation(
+      pc, size, ThreadIsolation::JitAllocationType::kInstructionStream,
+      JitAllocationSource::kLookup);
+}
+
 #ifdef V8_ENABLE_WEBASSEMBLY
 
 // static

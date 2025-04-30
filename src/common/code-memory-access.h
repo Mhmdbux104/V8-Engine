@@ -398,6 +398,8 @@ class WritableJitAllocation {
   static WritableJitAllocation ForInstructionStream(
       Tagged<InstructionStream> istream);
 
+  static WritableJitAllocation ForPC(Address pc, size_t size);
+
   // WritableJitAllocations are used during reloc iteration. But in some
   // cases, we relocate code off-heap, e.g. when growing AssemblerBuffers.
   // This function creates a WritableJitAllocation that doesn't unlock the
