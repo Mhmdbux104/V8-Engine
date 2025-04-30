@@ -33,6 +33,23 @@
       "message": "giovax@: The bug was approved for M132. PTAL.",
       "revId": "df28d8bafb6e6108f1da22a5779f61c297605570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c34391_2133ddeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-04-30T06:53:49Z",
+      "side": 1,
+      "message": "Add victorgomes@ for one more +1.",
+      "revId": "df28d8bafb6e6108f1da22a5779f61c297605570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
