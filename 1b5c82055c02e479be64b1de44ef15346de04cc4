@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b55639_f8df74a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:02:15Z",
+      "side": 1,
+      "message": "Awesome, thanks for looking into this!",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9035c464_3c7d315c",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 8114,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:02:15Z",
+      "side": 1,
+      "message": "Please note that you\u0027ll also need a change in the chromium repository to expose the new fuzzer, see e.g. https://chromium-review.googlesource.com/c/chromium/src/+/5690177 as a reference.",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66d9720_a6f6cf8b",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:02:15Z",
+      "side": 1,
+      "message": "Nit: Can we split this fix and the test case for it into a separate change, please? 😊",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6aabf41_cf5996f2",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5040,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:02:15Z",
+      "side": 1,
+      "message": "Is there any reason to make them void?",
+      "range": {
+        "startLine": 5040,
+        "startChar": 32,
+        "endLine": 5040,
+        "endChar": 43
+      },
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ab3d68_ea7b007e",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5080,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:02:15Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n  // Revec uses two contiguous S128Store nodes as seeds, the two nodes share the same\n  // memory_index/alignment/index, the values to be stored are generated from\n  // the same DataRange. The second offset is 16 bytes larger than the first\n  // offset.\n```",
+      "range": {
+        "startLine": 5078,
+        "startChar": 0,
+        "endLine": 5080,
+        "endChar": 74
+      },
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fca2ebf_b7aa5707",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5097,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:02:15Z",
+      "side": 1,
+      "message": "Here is my concern with this solution: The main function really just does the \"regular\" stuff while the special code for this fuzzer only applies to the other functions, so they will only be executed when the main function decides to emit a call to them.\n\nIs there any reason why we don\u0027t do the double S128 stores for the main function as well?",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0df129_898981ec",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5129,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:02:15Z",
+      "side": 1,
+      "message": "So, this will always generate the exact same sequence. This will probably nice coverage for the cases where revectorization applies fully but maybe not for the cases where it doesn\u0027t quite fit.\n\nCould we do something like that:\n```suggestion\n      bool mutate_data \u003d function_range.get\u003cbool\u003e();\n      uint8_t mutate_pos \u003d mutate_data ? function_range.get\u003cuint8_t\u003e() : 0;\n      DataRange copy \u003d function_range.clone();\n      if (mutate_data) {\n        copy.flipBitAt(mutate_pos % copy.size());\n      }\n```\nSo with a 50% change we\u0027d do a random bit flip in the copied range. That could either just slightly change what happens, it might not affect it at all or it might result to the generated code looking vastly different if the bit is used to decide which instruction to generate next.",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb88160_fcaf5f8c",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5143,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:02:15Z",
+      "side": 1,
+      "message": "So here is an issue with this:\nThis will always generate the pattern:\n1) generate first S128\n2) store first S128\n3) generate second S128\n4) store second S128\n\nWhile it could be very interesting to fuzz the \"interleaved\" calculations as well as the revectorization reducer does a non-trivial amount of reordering, so having more diversity in the generated patterns might cover more cases.\n\nSo should we maybe extend this to do either the current pattern with a 50% chance or the following pattern?\n1) Generate 4 \"interleaved S128 values:\n```\ngen_body.Generate\u003ckS128\u003e(\u0026function_range);\ngen_body.Generate\u003ckS128\u003e(\u0026copy);\ngen_body.Generate\u003ckS128\u003e(\u0026function_range);\ngen_body.Generate\u003ckS128\u003e(\u0026copy);\n```\n2) Emit two operations that each merge 2 S128 values and which are revectorizable (xor maybe?), the first one would consume the last two S128 values on the value stack and the second the first two.\n3) Emit the two stores directly after each other consuming the two S128 values from the \"merge\" operation created in (2).\n\nWDYT?\nIt\u0027s also an option to do this in a follow-up change to keep this change reasonably simple.",
+      "range": {
+        "startLine": 5143,
+        "startChar": 6,
+        "endLine": 5143,
+        "endChar": 38
+      },
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a4c298_00c24f8b",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5151,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:02:15Z",
+      "side": 1,
+      "message": "Would this work?\n```suggestion\n        f-\u003eEmitU64V(offset - 16);\n```\nThis way the stores would be in \"reverse\" order which might be an interesting scenario as well and we might still end up with revectorizable stores?",
+      "range": {
+        "startLine": 5151,
+        "startChar": 20,
+        "endLine": 5151,
+        "endChar": 26
+      },
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccef3845_9a540b0c",
+        "filename": "test/fuzzer/wasm/compile-revec.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:02:15Z",
+      "side": 1,
+      "message": "```suggestion\n// Fuzzer that generates SIMD expressions which may be revectorized.\n```",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08099a01_d8c3b062",
+        "filename": "test/fuzzer/wasm/compile-revec.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:02:15Z",
+      "side": 1,
+      "message": "We should make sure to enable the revectorization flag.\n\nThere are two options:\n1) Explicitly set it here in the fuzzer via `v8_flags.experimental_wasm_revectorize \u003d true`, probably wrapped in a static initializer, so we only do it once (as otherwise we might get TSAN reports if we are unlucky for unsynchronized read/write accesses). https://llvm.org/docs/LibFuzzer.html#startup-initialization\n2) Set this flag in `EnableExperimentalWasmFeatures`. This would set this flag for all fuzzers (we also need to make sure that we wrap the flag write in a `#ifdef V8_ENABLE_WASM_SIMD256_REVEC`) which might be a good idea once we think it\u0027s stable but as a first step it might be preferable to only set it for this fuzzer right now.",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
