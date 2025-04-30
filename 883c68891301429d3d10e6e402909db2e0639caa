@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fa08c9b_de7adb52",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7334,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-30T13:53:57Z",
+      "side": 1,
+      "message": "This is essentially unused; I would suggest dropping it. If you don\u0027t like a `{}` argument on `GetUnusedRegister` we could define a `kNoPinnedRegister` constant somewhere globally.",
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19c4f37d_6ba57007",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 3
@@ -54,6 +71,30 @@
       "writtenOn": "2025-04-30T13:25:40Z",
       "side": 1,
       "message": "I don\u0027t understand what the `offset` means.",
+      "range": {
+        "startLine": 7341,
+        "startChar": 54,
+        "endLine": 7341,
+        "endChar": 55
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d713da10_eefd37b4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7341,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-30T13:53:57Z",
+      "side": 1,
+      "message": "That\u0027s a stack offset and is unused here (because we pass a register, we never spill or load this `VarState`).\nThis is an artifact because `VarState` are designed to represent values on the value stack, and we just reuse them for defining where arguments live for calls.",
+      "parentUuid": "19c4f37d_6ba57007",
       "range": {
         "startLine": 7341,
         "startChar": 54,
@@ -87,6 +128,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "385cda74_f9de011a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7357,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-30T13:53:57Z",
+      "side": 1,
+      "message": "No objection against `[[fallthrough]]`.",
+      "parentUuid": "8b47fbac_6a61e818",
+      "range": {
+        "startLine": 7357,
+        "startChar": 8,
+        "endLine": 7357,
+        "endChar": 24
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593eb41f_eb27be2a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7449,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-30T13:53:57Z",
+      "side": 1,
+      "message": "Same here of course.",
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c45273ef_892519f6",
@@ -100,6 +182,30 @@
       "writtenOn": "2025-04-30T13:25:40Z",
       "side": 1,
       "message": "This is copied from the other `BrOn*` implementations. As it does things like spilling etc., I\u0027m not sure how much sense it makes to do this prior to the `CallBuiltin` that will also mess around with the registers and stack and restore them after the call.\nHowever, all other `BrOn*` instructions do it before evaluating the condition, so I\u0027ll just assume this is the right thing to do?",
+      "range": {
+        "startLine": 7622,
+        "startChar": 4,
+        "endLine": 7625,
+        "endChar": 5
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee332db_0ce537a2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7625,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-30T13:53:57Z",
+      "side": 1,
+      "message": "Yeah, I think this is better than not doing it.\nThis will protect against cases where we have `N` values on the stack and do `M` branches, and every branch spills all `N` (or `N - small_constant`) values, making the overall code size `O(N*M)`.\nIf we would want to optimize this, we could specify a number of top-of-stack arguments to ignore here (to avoid spilling and then immediately reloading). But that\u0027s orthogonal to this CL.",
+      "parentUuid": "c45273ef_892519f6",
       "range": {
         "startLine": 7622,
         "startChar": 4,
