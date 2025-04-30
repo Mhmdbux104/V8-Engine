@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2456761_03b93c2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-30T14:41:07Z",
+      "side": 1,
+      "message": "Thanks! LGTM with one nit.",
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fee3aa7a_977f4601",
@@ -54,6 +71,29 @@
       "writtenOn": "2025-04-30T13:53:57Z",
       "side": 1,
       "message": "This is essentially unused; I would suggest dropping it. If you don\u0027t like a `{}` argument on `GetUnusedRegister` we could define a `kNoPinnedRegister` constant somewhere globally.",
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4841ca_2545172e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7337,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-04-30T14:41:07Z",
+      "side": 1,
+      "message": "nit: an explicit cast would be cleaner here.",
+      "range": {
+        "startLine": 7337,
+        "startChar": 49,
+        "endLine": 7337,
+        "endChar": 62
+      },
       "revId": "883c68891301429d3d10e6e402909db2e0639caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
