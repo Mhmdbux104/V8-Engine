@@ -411,7 +411,9 @@ std::optional<bool> IsSubtypeOf_Abstract(ValueTypeBase subtype,
   DCHECK(!subtype.is_numeric() && !supertype.is_numeric());
 
   if (subtype.is_shared() != supertype.is_shared()) return false;
-  if (supertype.is_exact()) {
+  bool subtype_is_none =
+      subtype.is_generic() && IsNullKind(subtype.generic_kind());
+  if (supertype.is_exact() && !subtype_is_none) {
     if (!subtype.is_exact()) return false;
     if (subtype.is_bottom()) return true;
     if (supertype.has_index()) {
