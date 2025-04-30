@@ -1,0 +1,53 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/sandbox/hardware-support.h"
+#include "src/sandbox/sandbox.h"
+#include "test/unittests/test-utils.h"
+
+#ifdef V8_ENABLE_SANDBOX
+
+namespace v8 {
+namespace internal {
+
+TEST(SandboxHardwareSupportTest, BlockAccessScope) {
+  SandboxHardwareSupport::InitializeBeforeThreadCreation();
+
+  base::VirtualAddressSpace global_vas;
+
+  Sandbox sandbox;
+  sandbox.Initialize(&global_vas);
+
+  VirtualAddressSpace* sandbox_vas = sandbox.address_space();
+  size_t size = sandbox_vas->allocation_granularity();
+  size_t alignment = sandbox_vas->allocation_granularity();
+  Address ptr =
+      sandbox_vas->AllocatePages(VirtualAddressSpace::kNoHint, size, alignment,
+                                 PagePermissions::kReadWrite);
+  EXPECT_NE(ptr, kNullAddress);
+  EXPECT_TRUE(sandbox.Contains(ptr));
+
+  int* in_sandbox_ptr = reinterpret_cast<int*>(ptr);
+  EXPECT_EQ(*in_sandbox_ptr, 0);
+
+  if (SandboxHardwareSupport::IsEnabled()) {
+    SandboxHardwareSupport::BlockAccessScope no_sandbox_access =
+        SandboxHardwareSupport::MaybeBlockAccess();
+    // Any (read) access to the sandbox address space should now crash.
+    // This is useful to ensure that a given piece of code cannot be influenced
+    // by attacker-controlled data inside the sandbox.
+    int value = 0;
+    ASSERT_DEATH_IF_SUPPORTED(value = *in_sandbox_ptr, "");
+    EXPECT_EQ(value, 0);
+  } else {
+    EXPECT_FALSE(V8_ENABLE_SANDBOX_HARDWARE_SUPPORT);
+  }
+
+  sandbox.TearDown();
+}
+
+}  // namespace internal
+}  // namespace v8
+
+#endif  // V8_ENABLE_SANDBOX
