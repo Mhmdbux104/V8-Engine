@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7bb5687_d8818682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-30T06:20:49Z",
+      "side": 1,
+      "message": "PTAL. The CL that introduced the unstable test got reverted in the mean time, so I removed the test skip again, but that requires re-review.\n\nI also removed the test skip and ran the trybot twice when the change was still in and it didn\u0027t fail anymore, so maybe it was somewhat flaky or was fixed by Omer\u0027s follow-up somehow.",
+      "revId": "21522ed93bbd9b5f31cfe39070ffbc700df48a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
