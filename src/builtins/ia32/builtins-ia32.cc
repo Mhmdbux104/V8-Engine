@@ -371,6 +371,12 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   ExternalReference context_address = ExternalReference::Create(
       IsolateAddressId::kContextAddress, masm->isolate());
   __ mov(edi, __ ExternalReferenceAsOperand(context_address, edi));
+#ifdef DEBUG
+  __ push(edi);
+  __ mov(__ ExternalReferenceAsOperand(context_address, edi),
+         Immediate(Context::kNoContext));
+  __ pop(edi);
+#endif  // DEBUG
   static constexpr int kOffsetToContextSlot = -2 * kSystemPointerSize;
   __ mov(Operand(ebp, kOffsetToContextSlot), edi);
 
