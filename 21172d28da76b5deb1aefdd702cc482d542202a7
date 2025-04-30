@@ -39,6 +39,30 @@
       },
       "revId": "21172d28da76b5deb1aefdd702cc482d542202a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57687397_a8a0e8eb",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-04-30T10:38:52Z",
+      "side": 1,
+      "message": "I removed the comment.",
+      "parentUuid": "ee440532_7eaa5911",
+      "range": {
+        "startLine": 592,
+        "startChar": 5,
+        "endLine": 592,
+        "endChar": 16
+      },
+      "revId": "21172d28da76b5deb1aefdd702cc482d542202a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
