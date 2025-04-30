@@ -16,6 +16,24 @@
       "message": "I tried to reset the placeholder at here, is it OK?",
       "revId": "34a38a9b66be710f46f1b7988fd013c42c97969e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3223ae_1735d55d",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 68
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T12:19:10Z",
+      "side": 1,
+      "message": "I think it\u0027s fine.",
+      "parentUuid": "0bf1f909_44d262ed",
+      "revId": "34a38a9b66be710f46f1b7988fd013c42c97969e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

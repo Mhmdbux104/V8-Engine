@@ -234,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b3a65bf_bfab0f42",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 58
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T12:19:10Z",
+      "side": 1,
+      "message": "Ah, right. For non-pointer compressed builds we use a regular serialization machinery. Supporting Gearbox for that config in a follow-up CL SGTM.",
+      "parentUuid": "1cb7e52b_73967268",
+      "revId": "7a67906b09540f64a23c9075a5aaf293bcb5600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2646dc0f_716203f8",
         "filename": "src/snapshot/startup-deserializer.cc",
         "patchSetId": 58

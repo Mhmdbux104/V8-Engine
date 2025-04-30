@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92aee603_d11bdd01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 69
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T12:19:10Z",
+      "side": 1,
+      "message": "I\u0027m sorry for delays.",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a81e6f_91385cb2",
+        "filename": "BUILD.gn",
+        "patchSetId": 69
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T12:19:10Z",
+      "side": 1,
+      "message": "Please mention architectures for which this mode is relevant.",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2ba074_bfffa5d8",
+        "filename": "BUILD.gn",
+        "patchSetId": 69
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T12:19:10Z",
+      "side": 1,
+      "message": "Please land the CL with disabled Gearbox. And enable it in a follow-up CL only for relevant architectures. And please make it an error if someone enabled it for irrelevant architectures.",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203616e0_4041e456",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T12:19:10Z",
+      "side": 1,
+      "message": "IIUC we\u0027d like to skip only placeholder entries here. We\u0027d need a different predicate for this.",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a675b6f_600954b5",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T12:19:10Z",
+      "side": 1,
+      "message": "Please move intermediate state to instance fields of the preprocessor object. And you could already give them proper names (code_isx, code_generic or something like that).\n\nIt might be simpler to first find all three Code object variants \u003cgeneric, ISX, placeholder (should be in kIllegal)\u003e first and then replace the placeholder one.\n\nPlease add static_assert about the expected order of variants IDs.",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f037d81f_af41b56a",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T12:19:10Z",
+      "side": 1,
+      "message": "IIUC the current builtin id for the placeholder will be `kIllegal`.",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a308b0_271f2048",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T12:19:10Z",
+      "side": 1,
+      "message": "Could you please consider checking if it\u0027s the placeholder entry by introducing\n```\nconstexpr std::optional\u003cBuiltin\u003e Builtins:: GetMultiversionPlaceholderIdFor(Builtin);\n```\nand using it like\n```\n  maybe_placeholder_id \u003d Builtins::GetMultiversionPlaceholderIdFor(code-\u003ebuiltin_id());\n  if (maybe_placeholder_id.has_value() \u0026\u0026\n      isolate_-\u003ebuiltins()-\u003ecode(maybe_placeholder_id.value()) \u003d\u003d code) {\n```",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
