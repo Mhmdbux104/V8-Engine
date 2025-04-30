@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb3159f_a9fecd9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T13:25:40Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.\n@clemensb@chromium.org: Could you take a look at the Liftoff part? I\u0027m always a bit unsure if it makes sense what I\u0027m doing when performing non-trivial changes in Liftoff, so another pair of eyes might be nice here. 😊",
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee3aa7a_977f4601",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T13:25:40Z",
+      "side": 1,
+      "message": "Note that we add this here in the CSA and then just call a built-in from liftoff because we\u0027d otherwise need to implement this in Liftoff. While it\u0027s really just a bit of arithmetics and an extra load (so it wouldn\u0027t be too bad for binary size), it would still require more code and the main issue is that the current `TypeCheck` stuff in liftoff was optimized for code reuse. That results in the actual implementation of the `TypeCheck` being in a `FREEZE_CACHE_STATE` zone, so we can\u0027t even get a new register and only have one temp register available.\n\nInstead of spending a large amount of time trying to work around that, I decided to simply call built-ins for these cases, also as that\u0027s anyways more aligned with the concept of Liftoff where complex operations (a cast from any to eqref is reasonably complicated looking at the built-in implementation) should be moved to built-ins.",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 60
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c4f37d_6ba57007",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7341,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T13:25:40Z",
+      "side": 1,
+      "message": "I don\u0027t understand what the `offset` means.",
+      "range": {
+        "startLine": 7341,
+        "startChar": 54,
+        "endLine": 7341,
+        "endChar": 55
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b47fbac_6a61e818",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7357,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T13:25:40Z",
+      "side": 1,
+      "message": "If you oppose the `fallthrough`, we can also just move it one line below as teh condition above will never return true for the `case HeapType::kEqShared` as one can\u0027t cast from `any` to `shared eq`. (Same is true for all the other cases below.)",
+      "range": {
+        "startLine": 7357,
+        "startChar": 8,
+        "endLine": 7357,
+        "endChar": 24
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45273ef_892519f6",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7625,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T13:25:40Z",
+      "side": 1,
+      "message": "This is copied from the other `BrOn*` implementations. As it does things like spilling etc., I\u0027m not sure how much sense it makes to do this prior to the `CallBuiltin` that will also mess around with the registers and stack and restore them after the call.\nHowever, all other `BrOn*` instructions do it before evaluating the condition, so I\u0027ll just assume this is the right thing to do?",
+      "range": {
+        "startLine": 7622,
+        "startChar": 4,
+        "endLine": 7625,
+        "endChar": 5
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3262f3e_8fd15db3",
+        "filename": "test/mjsunit/wasm/shared-everything/gc-casts-shared-to-unshared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T13:25:40Z",
+      "side": 1,
+      "message": "I wanted to keep this test case simpler but then I ended up having to \"re-implement\" the full casts from any to [eq, struct, array] in a builtin for Liftoff, so I had to also test all the other cases besides the shared structs and arrays.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 41
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
