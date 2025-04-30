@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f733db_242c0e1b",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 4877,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-30T12:39:26Z",
+      "side": 1,
+      "message": "Cross compilation. The (compiling) builder runs on an x86 arch. We tell it what to compile via GN args. The testing runs on native arm as specified in a src-side CL in builder.pyl (coming in a sec).",
+      "parentUuid": "e9fe38ee_5f7101b9",
+      "range": {
+        "startLine": 4877,
+        "startChar": 19,
+        "endLine": 4877,
+        "endChar": 30
+      },
+      "revId": "e94e4f12400e50891ed98c3ed72aea8d699267a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36af72ca_c3e8e004",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-04-30T12:37:08Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 26627,
+        "startChar": 19,
+        "endLine": 26627,
+        "endChar": 29
+      },
+      "revId": "e94e4f12400e50891ed98c3ed72aea8d699267a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88650446_7335d532",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 26627,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-04-30T12:39:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "36af72ca_c3e8e004",
       "range": {
         "startLine": 26627,
         "startChar": 19,
