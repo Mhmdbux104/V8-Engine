@@ -3381,6 +3381,19 @@ bool FastJsonStringifier<Char>::AppendStringSIMD(
   const auto mask_0x22 = hw::Set(tag, 0x22);
   const auto mask_0x5c = hw::Set(tag, 0x5c);
 
+  const int target_align = stride * sizeof(SrcChar);
+  // Scalar loop to reach desired alignment
+  for (; !IsAligned(reinterpret_cast<uintptr_t>(block), target_align);
+       ++block) {
+    SrcChar c = *block;
+    if (V8_LIKELY(DoNotEscape(c))) continue;
+    needs_escaping = true;
+    size_t char_index = block - chars;
+    buffer_.Append(chars + uncopied_src_index, char_index - uncopied_src_index);
+    AppendCStringUnchecked(&JsonEscapeTable[c * kJsonEscapeTableEntrySize]);
+    uncopied_src_index = char_index + 1;
+  }
+
   for (; block + (stride - 1) < end; block += stride) {
     const auto input = hw::LoadU(tag, block);
     const auto has_lower_than_0x20 = input < mask_0x20;
@@ -3393,7 +3406,7 @@ bool FastJsonStringifier<Char>::AppendStringSIMD(
 
     needs_escaping = true;
     size_t index = hw::FindKnownFirstTrue(tag, result);
-    Char found_char = block[index];
+    SrcChar found_char = block[index];
     const size_t char_index = block - chars + index;
     const size_t copy_length = char_index - uncopied_src_index;
     buffer_.Append(chars + uncopied_src_index, copy_length);
