@@ -376,7 +376,7 @@ void MacroAssembler::LoadEntrypointFromJSDispatchTable(Register destination,
   DCHECK(!AreAliased(destination, dispatch_handle, scratch));
   ASM_CODE_COMMENT(this);
 
-  Move(scratch, ExternalReference::js_dispatch_table_address());
+  LoadIsolateField(scratch, IsolateFieldId::kJSDispatchTable);
   static_assert(kJSDispatchHandleShift == 0);
   add(scratch, scratch,
       Operand(dispatch_handle, LSL, kJSDispatchTableEntrySizeLog2));
