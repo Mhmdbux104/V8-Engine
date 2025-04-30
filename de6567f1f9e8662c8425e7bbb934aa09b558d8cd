@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e242276d_33163e8f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:33:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c8be06f_a114dee4",
+      "range": {
+        "startLine": 295,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 24
+      },
+      "revId": "de6567f1f9e8662c8425e7bbb934aa09b558d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd37e098_01f52acf",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-29T14:44:18Z",
       "side": 1,
       "message": "Not sure if we allow shorthands in these cases. Shouldn\u0027t it be `(ref shared none)`?",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 44
+      },
+      "revId": "de6567f1f9e8662c8425e7bbb934aa09b558d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7bcbd3_fcea5f21",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T09:33:54Z",
+      "side": 1,
+      "message": "No, because it\u0027s nullable (see line 140). We already print these shorthands in all other cases (e.g. `shared anyref`), if these are invalid, then the whole rest of the printing doesn\u0027t make much sense either?\n\nAt least the proposal uses such shorthands, e.g. the `(shared exnref)` here: https://github.com/WebAssembly/shared-everything-threads/blob/main/proposals/shared-everything-threads/Overview.md#exception-tags",
+      "parentUuid": "bd37e098_01f52acf",
       "range": {
         "startLine": 145,
         "startChar": 30,
