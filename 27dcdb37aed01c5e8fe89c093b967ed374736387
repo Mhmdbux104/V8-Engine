@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8b9b59_a28e1262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-04-30T15:02:12Z",
+      "side": 1,
+      "message": "Two comments:\n1) There are places where it would actually be nicer to pass the isolate as a parameter; those can be cleaned up later.\n2) I am not super happy with all the DCHECKs. I wanted to add some protection against using the wrong isolate though. I now uploaded another CL that adds such protection to handle allocation: https://crrev.com/c/6498539. Maybe that\u0027s enough to just drop all the added DCHECKs?",
+      "revId": "27dcdb37aed01c5e8fe89c093b967ed374736387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
