@@ -33,6 +33,24 @@
       "message": "This doesn\u0027t seem right to me, since it\u0027s only peeking immediately after a `case:` or `default:`, so only initial declarations are going to be caught, while all `using` declarations should be illegal. That is, this should also throw:\n\n```\nswitch (cond) {\n  case 1:\n    let x;\n    using y \u003d ...;\n    await using z \u003d ...;\n}\n```",
       "revId": "53cc9434c4d5110888b1e1950810dfd2c64566d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfff398_10cb60bd",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6392,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-04-30T21:28:04Z",
+      "side": 1,
+      "message": "shoot. I totally missed that. Based on our offline discussion, I think this is fixed now.",
+      "parentUuid": "f83c464c_319dc918",
+      "revId": "53cc9434c4d5110888b1e1950810dfd2c64566d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
