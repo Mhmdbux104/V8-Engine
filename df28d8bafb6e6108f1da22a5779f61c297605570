@@ -50,6 +50,23 @@
       "message": "Add victorgomes@ for one more +1.",
       "revId": "df28d8bafb6e6108f1da22a5779f61c297605570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd16f40f_829f4b4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390894
+      },
+      "writtenOn": "2025-04-30T08:29:22Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "df28d8bafb6e6108f1da22a5779f61c297605570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
