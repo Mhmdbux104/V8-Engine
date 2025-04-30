@@ -16,6 +16,23 @@
       "message": "lgtm % please don\u0027t merge before approval.",
       "revId": "df28d8bafb6e6108f1da22a5779f61c297605570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "341d03c0_05b40c73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-04-30T00:38:32Z",
+      "side": 1,
+      "message": "giovax@: The bug was approved for M132. PTAL.",
+      "revId": "df28d8bafb6e6108f1da22a5779f61c297605570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
