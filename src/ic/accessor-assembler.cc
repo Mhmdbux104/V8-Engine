@@ -3207,11 +3207,11 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
 
     exit_point->ReturnCallRuntime(Runtime::kLoadIC_Miss, p->context(),
                                   p->receiver(), p->name(), p->slot(),
-                                  p->vector());
+                                  p->vector(), UndefinedConstant());
   }
 }
 
-void AccessorAssembler::LoadIC(const LoadICParameters* p) {
+void AccessorAssembler::LoadIC(const LoadICParameters* p, bool from_baseline) {
   // Must be kept in sync with LoadIC_BytecodeHandler.
 
   ExitPoint direct_exit(this);
@@ -3224,7 +3224,9 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
   TNode<Map> lookup_start_object_map =
       LoadReceiverMap(p->receiver_and_lookup_start_object());
 
-  GotoIf(IsUndefined(p->vector()), &no_feedback);
+  if (!from_baseline) {
+    GotoIf(IsUndefined(p->vector()), &no_feedback);
+  }
 
   // Check monomorphic case.
   TNode<HeapObjectReference> weak_lookup_start_object_map =
@@ -3254,19 +3256,30 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
                       &if_handler, &miss, &direct_exit);
   }
 
-  BIND(&no_feedback);
-  {
-    Comment("LoadIC_nofeedback");
-    // Call into the stub that implements the non-inlined parts of LoadIC.
-    direct_exit.ReturnCallBuiltin(Builtin::kLoadIC_NoFeedback, p->context(),
-                                  p->receiver(), p->name(),
-                                  SmiConstant(FeedbackSlotKind::kLoadProperty));
+  if (!from_baseline) {
+    BIND(&no_feedback);
+    {
+      Comment("LoadIC_nofeedback");
+      // Call into the stub that implements the non-inlined parts of LoadIC.
+      direct_exit.ReturnCallBuiltin(
+          Builtin::kLoadIC_NoFeedback, p->context(), p->receiver(), p->name(),
+          SmiConstant(FeedbackSlotKind::kLoadProperty));
+    }
   }
 
   BIND(&miss);
-  direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, p->context(),
-                                p->receiver_and_lookup_start_object(),
-                                p->name(), p->slot(), p->vector());
+  if (from_baseline) {
+    TNode<JSFunction> function =
+        CAST(LoadFromParentFrame(StandardFrameConstants::kFunctionOffset));
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, p->context(),
+                                  p->receiver_and_lookup_start_object(),
+                                  p->name(), p->slot(), p->vector(), function);
+  } else {
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, p->context(),
+                                  p->receiver_and_lookup_start_object(),
+                                  p->name(), p->slot(), p->vector(),
+                                  UndefinedConstant());
+  }
 }
 
 void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
@@ -4370,7 +4383,7 @@ void AccessorAssembler::GenerateLoadIC_Megamorphic() {
 
   BIND(&miss);
   direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, context, receiver, name,
-                                slot, vector);
+                                slot, vector, UndefinedConstant());
 }
 
 void AccessorAssembler::GenerateLoadIC_Noninlined() {
@@ -4402,7 +4415,7 @@ void AccessorAssembler::GenerateLoadIC_Noninlined() {
 
   BIND(&miss);
   direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, context, receiver, name,
-                                slot, vector);
+                                slot, vector, UndefinedConstant());
 }
 
 void AccessorAssembler::GenerateLoadIC_NoFeedback() {
@@ -4440,7 +4453,54 @@ void AccessorAssembler::GenerateLoadICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kLoadIC, context, receiver, name, slot, vector);
+  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadIC(&p, true);
+}
+
+void AccessorAssembler::GenerateLoadICInObjectNonDoubleFieldBaseline() {
+  using Descriptor = LoadBaselineDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+
+  ExitPoint direct_exit(this);
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this), miss(this, Label::kDeferred);
+
+  GotoIf(TaggedIsSmi(receiver), &miss);
+  TNode<Map> map = LoadMap(UncheckedCast<HeapObject>(receiver));
+  TNode<HeapObjectReference> weak_map = MakeWeak(map);
+
+  TryMonomorphicCase(slot, vector, weak_map, &if_handler, &var_handler, &miss);
+
+  BIND(&if_handler);
+  {
+    CSA_DCHECK(this, TaggedIsSmi(var_handler.value()));
+    TNode<Smi> smi_handler = CAST(var_handler.value());
+    TNode<Int32T> handler_word = SmiToInt32(smi_handler);
+    GotoIfNot(Word32Equal(DecodeWord32<LoadHandler::KindBits>(handler_word),
+                          LOAD_KIND(kField)),
+              &miss);
+    GotoIfNot(IsSetWord32<LoadHandler::IsInobjectBits>(handler_word), &miss);
+    GotoIfNot(IsNotSetWord32<LoadHandler::IsDoubleBits>(handler_word), &miss);
+    TNode<IntPtrT> index =
+        Signed(DecodeWordFromWord32<LoadHandler::FieldIndexBits>(handler_word));
+    TNode<IntPtrT> offset = IntPtrMul(index, IntPtrConstant(kTaggedSize));
+    TNode<HeapObject> holder = CAST(receiver);
+    TNode<Object> value = LoadObjectField(holder, offset);
+    direct_exit.Return(value);
+  }
+
+  BIND(&miss);
+  {
+    TNode<Context> context = LoadContextFromBaseline();
+    TNode<JSFunction> function =
+        CAST(LoadFromParentFrame(StandardFrameConstants::kFunctionOffset));
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, context, receiver,
+                                  name, slot, vector, function);
+  }
 }
 
 void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {

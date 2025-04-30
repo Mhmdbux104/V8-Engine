@@ -32,7 +32,9 @@ class IC {
   // Construct the IC structure with the given number of extra
   // JavaScript frames on the stack.
   IC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
-     FeedbackSlotKind kind);
+     FeedbackSlotKind kind,
+     MaybeHandle<JSFunction> function_from_patchable_baseline =
+         MaybeHandle<JSFunction>());
   virtual ~IC() = default;
 
   State state() const { return state_; }
@@ -63,6 +65,10 @@ class IC {
   }
 
   static inline bool IsHandler(Tagged<MaybeObject> object);
+
+  InlineCacheHint GetInlineCacheHintMonomorphic(Tagged<MaybeObject> handler);
+  InlineCacheHint GetInlineCacheHintPolymorphic();
+  InlineCacheHint GetInlineCacheHintMegamorphic();
 
   // Notify the IC system that a feedback has changed.
   static void OnFeedbackChanged(Isolate* isolate, Tagged<FeedbackVector> vector,
@@ -111,6 +117,12 @@ class IC {
   void UpdateMegamorphicCache(DirectHandle<Map> map, DirectHandle<Name> name,
                               const MaybeObjectDirectHandle& handler);
 
+  // Return Builtin::kIllegal if we do not need to patch the code.
+  Builtin GetMaybePatchCodeTargetBuiltin(InlineCacheHint hint,
+                                         Address current_builtin);
+
+  void MaybePatchCode(InlineCacheHint hint);
+
   StubCache* stub_cache();
 
   void CopyICToMegamorphicCache(DirectHandle<Name> name);
@@ -156,6 +168,10 @@ class IC {
   const FeedbackNexus* nexus() const { return &nexus_; }
   FeedbackNexus* nexus() { return &nexus_; }
 
+  MaybeHandle<JSFunction> function_from_patchable_baseline() const {
+    return function_from_patchable_baseline_;
+  }
+
  private:
   void FindTargetMaps() {
     if (target_maps_set_) return;
@@ -173,6 +189,7 @@ class IC {
   MaybeHandle<Object> accessor_;
   MapHandles target_maps_;
   bool target_maps_set_;
+  MaybeHandle<JSFunction> function_from_patchable_baseline_;
 
   const char* slow_stub_reason_;
 
@@ -184,8 +201,10 @@ class IC {
 class LoadIC : public IC {
  public:
   LoadIC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
-         FeedbackSlotKind kind)
-      : IC(isolate, vector, slot, kind) {
+         FeedbackSlotKind kind,
+         MaybeHandle<JSFunction> function_from_patchable_baseline =
+             MaybeHandle<JSFunction>())
+      : IC(isolate, vector, slot, kind, function_from_patchable_baseline) {
     DCHECK(IsAnyLoad() || IsAnyHas());
   }
 
