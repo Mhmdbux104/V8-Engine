@@ -6384,6 +6384,12 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
           default_seen = true;
         }
         Expect(Token::kColon);
+        if (peek() == Token::kUsing ||
+            (peek() == Token::kAwait && PeekAhead() == Token::kUsing)) {
+          ReportMessageAt(scanner()->location(),
+                          MessageTemplate::kInvalidUsingInSwitchCase);
+          return impl()->NullStatement();
+        }
         while (peek() != Token::kCase && peek() != Token::kDefault &&
                peek() != Token::kRightBrace) {
           StatementT stat = ParseStatementListItem();
