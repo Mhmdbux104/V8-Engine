@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15034203_81a251c3",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-04-30T03:16:45Z",
+      "side": 1,
+      "message": "CalcScaledAddress will use SllWord and might generate compressed instruction, LoadWord is the same. However，we are not clear whether it is actually generating compressed instruction and don\u0027t know the size of these instruction. But the offset (6 * kInstrSize or other) is fixed, and we will get crash if offset isn\u0027t equal to the size of these instruction.\nAlthough we can use SizeOfCodeGeneratedSince to get its really size, but it will also increase the complexity.",
+      "parentUuid": "e059524b_2f31a4e9",
+      "revId": "f77311c7d890a37ad21940f445931ee4a3061784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1ae9dd7_c9e8fabb",
         "filename": "src/codegen/riscv/macro-assembler-riscv.h",
         "patchSetId": 1
