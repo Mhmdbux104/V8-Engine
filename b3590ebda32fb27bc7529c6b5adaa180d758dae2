@@ -34,6 +34,24 @@
       "parentUuid": "c3a02c22_a2b3a324",
       "revId": "b3590ebda32fb27bc7529c6b5adaa180d758dae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3a0646_4ab9a0a8",
+        "filename": "src/builtins/typed-array-from.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-04-30T20:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee8ad024_c1801ddc",
+      "revId": "b3590ebda32fb27bc7529c6b5adaa180d758dae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
