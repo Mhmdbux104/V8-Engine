@@ -16,6 +16,29 @@
       "message": "Entry points LGTM",
       "revId": "be2a527558eb5d83ef0b061552df794f24b7127c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69c843a_623ca48f",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-30T11:08:02Z",
+      "side": 1,
+      "message": "Why no enum class?\n\nCan we ever have multiple hints at the same time?",
+      "range": {
+        "startLine": 1424,
+        "startChar": 6,
+        "endLine": 1424,
+        "endChar": 20
+      },
+      "revId": "be2a527558eb5d83ef0b061552df794f24b7127c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
