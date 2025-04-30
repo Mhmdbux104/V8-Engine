@@ -16,6 +16,184 @@
       "message": "PTAL",
       "revId": "9b057de9fd9e6f5bb03d851726ac38b6784075ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8650bf_3d6522c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-30T13:31:21Z",
+      "side": 1,
+      "message": "A nice-looking algorithm indeed. LGTM with nits.",
+      "revId": "9b057de9fd9e6f5bb03d851726ac38b6784075ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a86bbc4_4e9324b8",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-30T13:31:21Z",
+      "side": 1,
+      "message": "nit: `its`",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "9b057de9fd9e6f5bb03d851726ac38b6784075ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173bd966_e2eb1752",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-30T13:31:21Z",
+      "side": 1,
+      "message": "Idea: for formatting niceness, you could consider picking some other character here, such as `\u0027 \u0027` or `\u0027?\u0027` or `\u0027_\u0027`. AFAICS it\u0027s unused by the algorithm anyway.",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 7
+      },
+      "revId": "9b057de9fd9e6f5bb03d851726ac38b6784075ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278de0ed_f9dc4621",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-30T13:31:21Z",
+      "side": 1,
+      "message": "nit: here and several times below: the style guide prefers to spell out \"count\" [1]. (If you have a strong preference for the abbreviation, I won\u0027t insist.)\n\n[1] https://google.github.io/styleguide/cppguide.html#General_Naming_Rules \"Do not abbreviate by deleting letters within a word.\"",
+      "range": {
+        "startLine": 98,
+        "startChar": 22,
+        "endLine": 98,
+        "endChar": 25
+      },
+      "revId": "9b057de9fd9e6f5bb03d851726ac38b6784075ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73026a46_6ce666a4",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-30T13:31:21Z",
+      "side": 1,
+      "message": "`0xFFFF\u0027FFFFu` or `~0u` or `kMaxUInt32`",
+      "range": {
+        "startLine": 105,
+        "startChar": 42,
+        "endLine": 105,
+        "endChar": 53
+      },
+      "revId": "9b057de9fd9e6f5bb03d851726ac38b6784075ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54a2362_55e9a9d5",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-30T13:31:21Z",
+      "side": 1,
+      "message": "Did you mean `1\u0027000\u0027000`? Groups of four digits are unusual for decimal numbers.\n\n(FWIW, you could let Clang do the work by writing:\n```\n  uint64_t prod \u003d n * ((uint64_t{1} \u003c\u003c 48) / 1\u0027000\u0027000 + 2);\n```\nbut I\u0027m not sure I like that better, so I\u0027ll leave it up to you.)",
+      "range": {
+        "startLine": 106,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 37
+      },
+      "revId": "9b057de9fd9e6f5bb03d851726ac38b6784075ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9584edea_ed075340",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-30T13:31:21Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 121,
+        "startChar": 42,
+        "endLine": 121,
+        "endChar": 53
+      },
+      "revId": "9b057de9fd9e6f5bb03d851726ac38b6784075ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee9d8fc_9f9dec9d",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-04-30T13:31:21Z",
+      "side": 1,
+      "message": "FWIW, Clang generates almost identical code for this as it does for `static_cast\u003cuint32_t\u003e(n % 100\u0027000\u0027000)`, IOW it\u0027s smart enough to fold a pair of `/`+`%` with the same constant divisor into a `mul,shr,imul,sub` sequence. So you can use whichever version you find more readable.",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 61
+      },
+      "revId": "9b057de9fd9e6f5bb03d851726ac38b6784075ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
