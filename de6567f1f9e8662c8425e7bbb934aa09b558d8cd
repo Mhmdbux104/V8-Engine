@@ -134,6 +134,30 @@
       },
       "revId": "de6567f1f9e8662c8425e7bbb934aa09b558d8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "207695a8_bb508f57",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-04-30T13:00:39Z",
+      "side": 1,
+      "message": "Ah, right, good catch, done.",
+      "parentUuid": "7701874c_3247112d",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 44
+      },
+      "revId": "de6567f1f9e8662c8425e7bbb934aa09b558d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
