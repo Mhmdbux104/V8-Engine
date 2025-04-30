@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e603ee8_ead2662d",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2169,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-30T14:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9f1d4f9_96666ce9",
+      "revId": "6846c9fe344adf797e803308f1b3919a9cc88e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af3e054a_1d3c377a",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-30T14:17:48Z",
       "side": 1,
       "message": "Should this be `subject.data() + subject.length()`?",
+      "revId": "6846c9fe344adf797e803308f1b3919a9cc88e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "232d9cbf_67ad14aa",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2188,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-30T14:38:15Z",
+      "side": 1,
+      "message": "Oops yes, nice catch!",
+      "parentUuid": "af3e054a_1d3c377a",
       "revId": "6846c9fe344adf797e803308f1b3919a9cc88e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c44cbec3_5a7e0c87",
+        "filename": "test/mjsunit/regexp-global.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-30T14:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a9d0794_6cf25d2c",
+      "revId": "6846c9fe344adf797e803308f1b3919a9cc88e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c4f8bc_67837b4f",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-04-30T14:17:48Z",
       "side": 1,
       "message": "If there\u0027s some reason for the 255*17+5 please let us know in a comment :)",
+      "revId": "6846c9fe344adf797e803308f1b3919a9cc88e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2eef0a_0a450015",
+        "filename": "test/mjsunit/regexp-global.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-04-30T14:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c4f8bc_67837b4f",
       "revId": "6846c9fe344adf797e803308f1b3919a9cc88e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
