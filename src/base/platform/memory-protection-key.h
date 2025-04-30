@@ -7,7 +7,7 @@
 
 #include "src/base/build_config.h"
 
-#if V8_HAS_PKU_JIT_WRITE_PROTECT
+#if V8_HAS_PKU_SUPPORT
 
 #include "include/v8-platform.h"
 #include "src/base/address-region.h"
@@ -51,9 +51,8 @@ class V8_BASE_EXPORT MemoryProtectionKey {
   static_assert(kDisableWrite == PKEY_DISABLE_WRITE);
 #endif
 
-  // Call exactly once per process to determine if PKU is supported on this
-  // platform and initialize global data structures.
-  static bool HasMemoryProtectionKeySupport();
+  // Determine if PKU support is available at runtime.
+  static bool SystemSupportsMemoryProtectionKeys();
 
   // Allocates a new key. Returns -1 on error.
   static int AllocateKey();
@@ -84,6 +83,6 @@ class V8_BASE_EXPORT MemoryProtectionKey {
 }  // namespace base
 }  // namespace v8
 
-#endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
+#endif  // V8_HAS_PKU_SUPPORT
 
 #endif  // V8_BASE_PLATFORM_MEMORY_PROTECTION_KEY_H_
