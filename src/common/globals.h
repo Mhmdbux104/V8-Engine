@@ -1421,6 +1421,20 @@ inline std::ostream& operator<<(std::ostream& os, AllocationType type) {
   return os << ToString(type);
 }
 
+class AllocationHint {
+ public:
+  AllocationHint() = default;
+
+  static constexpr AllocationHint MayGrow() { return AllocationHint(true); }
+
+  bool may_grow() const { return may_grow_; }
+
+ private:
+  constexpr explicit AllocationHint(bool may_grow) : may_grow_(may_grow) {}
+
+  const bool may_grow_ = false;
+};
+
 // Reason for a garbage collection.
 //
 // These values are persisted to logs. Entries should not be renumbered and
