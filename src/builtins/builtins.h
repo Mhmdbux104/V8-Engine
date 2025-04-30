@@ -5,6 +5,8 @@
 #ifndef V8_BUILTINS_BUILTINS_H_
 #define V8_BUILTINS_BUILTINS_H_
 
+#include <unordered_set>
+
 #include "src/base/flags.h"
 #include "src/base/vector.h"
 #include "src/builtins/builtins-definitions.h"
@@ -40,6 +42,14 @@ template <typename T>
 static constexpr T FirstFromVarArgs(T x, ...) noexcept {
   return x;
 }
+
+enum class BuiltinAllocateEffect {
+  kUninitialized,
+  kNo,
+  kYes,
+  kMaybeWithBuiltinCall
+};
+class BuiltinsEffectsState;
 
 // Convenience macro to avoid generating named accessors for all builtins.
 #define BUILTIN_CODE(isolate, name) \
@@ -355,6 +365,13 @@ class Builtins {
   // Public for ia32-specific helper.
   enum class ForwardWhichFrame { kCurrentFrame, kParentFrame };
 
+  void InitializeEffectsState();
+  bool has_effects_state();
+  void RegisterInitialEffects(Builtin builtin, BuiltinAllocateEffect effects,
+                              std::unordered_set<Builtin> callees);
+  void FinalizeEffects();
+  void WriteEffects(const char* file);
+
  private:
   static void Generate_CallFunction(MacroAssembler* masm,
                                     ConvertReceiverMode mode);
@@ -431,6 +448,9 @@ class Builtins {
   // Do the same for the JSPI prompt, which catches uncaught exceptions and
   // rejects the corresponding promise.
   int jspi_prompt_handler_offset_ = 0;
+
+  // Used during builtins compilation to compute which builtins can allocate.
+  BuiltinsEffectsState* effects_analyzer_ = nullptr;
 
   friend class SetupIsolateDelegate;
 };

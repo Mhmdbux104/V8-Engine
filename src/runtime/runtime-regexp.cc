@@ -836,7 +836,7 @@ StringReplaceGlobalRegExpWithEmptyString(
   return *answer;
 }
 
-RUNTIME_FUNCTION(Runtime_StringSplit) {
+RUNTIME_FUNCTION(StringSplit) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<String> subject = args.at<String>(0);
@@ -952,7 +952,7 @@ std::optional<int> ExperimentalOneshotExec(
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_RegExpExec) {
+RUNTIME_FUNCTION(RegExpExec) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSRegExp> regexp = args.at<JSRegExp>(0);
@@ -975,7 +975,7 @@ RUNTIME_FUNCTION(Runtime_RegExpExec) {
   return Smi::FromInt(result.value());
 }
 
-RUNTIME_FUNCTION(Runtime_RegExpGrowRegExpMatchInfo) {
+RUNTIME_FUNCTION(RegExpGrowRegExpMatchInfo) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<RegExpMatchInfo> match_info = args.at<RegExpMatchInfo>(0);
@@ -994,7 +994,7 @@ RUNTIME_FUNCTION(Runtime_RegExpGrowRegExpMatchInfo) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_RegExpExperimentalOneshotExec) {
+RUNTIME_FUNCTION(RegExpExperimentalOneshotExec) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSRegExp> regexp = args.at<JSRegExp>(0);
@@ -1017,7 +1017,7 @@ RUNTIME_FUNCTION(Runtime_RegExpExperimentalOneshotExec) {
   return Smi::FromInt(result.value());
 }
 
-RUNTIME_FUNCTION(Runtime_RegExpBuildIndices) {
+RUNTIME_FUNCTION(RegExpBuildIndices) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<RegExpMatchInfo> match_info = args.at<RegExpMatchInfo>(1);
@@ -1551,7 +1551,7 @@ V8_WARN_UNUSED_RESULT MaybeDirectHandle<String> RegExpReplace(
 }  // namespace
 
 // This is only called for StringReplaceGlobalRegExpWithFunction.
-RUNTIME_FUNCTION(Runtime_RegExpExecMultiple) {
+RUNTIME_FUNCTION(RegExpExecMultiple) {
   HandleScope handles(isolate);
   DCHECK_EQ(3, args.length());
 
@@ -1577,7 +1577,7 @@ RUNTIME_FUNCTION(Runtime_RegExpExecMultiple) {
   return result;
 }
 
-RUNTIME_FUNCTION(Runtime_StringReplaceNonGlobalRegExpWithFunction) {
+RUNTIME_FUNCTION(StringReplaceNonGlobalRegExpWithFunction) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<String> subject = args.at<String>(0);
@@ -1729,7 +1729,7 @@ DirectHandle<JSArray> NewJSArrayWithElements(Isolate* isolate,
 // Slow path for:
 // ES#sec-regexp.prototype-@@replace
 // RegExp.prototype [ @@split ] ( string, limit )
-RUNTIME_FUNCTION(Runtime_RegExpSplit) {
+RUNTIME_FUNCTION(RegExpSplit) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
@@ -1905,7 +1905,7 @@ inline bool IsContainFlag(Isolate* isolate, String::FlatContent& flags,
 // Slow path for:
 // ES#sec-regexp.prototype-@@replace
 // RegExp.prototype [ @@replace ] ( string, replaceValue )
-RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
+RUNTIME_FUNCTION(RegExpReplaceRT) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
@@ -2132,7 +2132,7 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
   RETURN_RESULT_OR_FAILURE(isolate, builder.Finish());
 }
 
-RUNTIME_FUNCTION(Runtime_RegExpInitializeAndCompile) {
+RUNTIME_FUNCTION(RegExpInitializeAndCompile) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   // TODO(pwong): To follow the spec more closely and simplify calling code,
@@ -2148,7 +2148,7 @@ RUNTIME_FUNCTION(Runtime_RegExpInitializeAndCompile) {
   return *regexp;
 }
 
-RUNTIME_FUNCTION(Runtime_RegExpStringFromFlags) {
+RUNTIME_FUNCTION(RegExpStringFromFlags) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   auto regexp = Cast<JSRegExp>(args[0]);
@@ -2274,7 +2274,7 @@ inline void RegExpMatchGlobalAtom_Dispatch(
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_RegExpMatchGlobalAtom) {
+RUNTIME_FUNCTION(RegExpMatchGlobalAtom) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
