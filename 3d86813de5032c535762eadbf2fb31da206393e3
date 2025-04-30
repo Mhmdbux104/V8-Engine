@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e190cc46_4060c131",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-04-30T07:53:26Z",
+      "side": 1,
+      "message": "Sg. To prevent confusion if we ever add other ArrayList candidates in the future, could we add DCHECKs for the host object type here?",
+      "parentUuid": "29130b33_3a0c12d1",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc93940d_b3cfafb8",
         "filename": "src/heap/read-only-promotion.cc",
         "patchSetId": 5
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "I don\u0027t think so. This is exactly the case when we encounter `o` during linear page iteration and we don\u0027t visit it now (see next line). We\u0027ll either visit it again via some other object or we we\u0027ll not visit it at all.",
       "parentUuid": "2f294950_a3014cac",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47597f63_de368bee",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-04-30T07:53:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cb5879c3_959b8baf",
       "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
