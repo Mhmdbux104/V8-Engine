@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "869d35da_ee70e4dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T08:38:14Z",
+      "side": 1,
+      "message": "Ack! Let\u0027s keep this in mind until we figure out all obstacles for RO templates project.",
+      "parentUuid": "aa5100ec_63f2c25a",
+      "revId": "3d86813de5032c535762eadbf2fb31da206393e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a6cf1e2_276ec4e5",
