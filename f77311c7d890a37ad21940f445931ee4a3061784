@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "013e5e19_e864d093",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-04-30T10:31:29Z",
+      "side": 1,
+      "message": "Sorry, I misunderstood your meaning. I thought your meaning is don\u0027t check zba condition in this function. We will make change later.\nAdditionally, LoadWord might generate compressed instruction, so do we still need to use ifdef to distinguish between rv32 and rv64?",
+      "parentUuid": "ab263aa6_d5a27292",
+      "revId": "f77311c7d890a37ad21940f445931ee4a3061784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1ae9dd7_c9e8fabb",
         "filename": "src/codegen/riscv/macro-assembler-riscv.h",
         "patchSetId": 1
