@@ -33,6 +33,69 @@
       "message": "Gentle ping syg@, ishell@",
       "revId": "dd4c47672c2f29e1bedd3177ea0f1f0f69b3e4d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ef593a_460ee626",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T10:26:48Z",
+      "side": 1,
+      "message": "lgtm with a nit, thanks!",
+      "revId": "dd4c47672c2f29e1bedd3177ea0f1f0f69b3e4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00b81ce_d4878e8b",
+        "filename": "src/builtins/typed-array-from.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T10:26:48Z",
+      "side": 1,
+      "message": "`IsFastSmiElementsKind(elementsKind)`.",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 54
+      },
+      "revId": "dd4c47672c2f29e1bedd3177ea0f1f0f69b3e4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12fd38dd_476dc0fa",
+        "filename": "src/builtins/typed-array-from.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-04-30T10:26:48Z",
+      "side": 1,
+      "message": "`IsDoubleElementsKind(elementsKind)`.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "dd4c47672c2f29e1bedd3177ea0f1f0f69b3e4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
