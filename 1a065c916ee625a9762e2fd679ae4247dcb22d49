@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "1a065c916ee625a9762e2fd679ae4247dcb22d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94fff372_3023b11e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-04-30T07:20:26Z",
+      "side": 1,
+      "message": "lgtm from my side\n\n+etiennep, thiabaud: Coincidentaly we talked about this yesterday.",
+      "revId": "1a065c916ee625a9762e2fd679ae4247dcb22d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
