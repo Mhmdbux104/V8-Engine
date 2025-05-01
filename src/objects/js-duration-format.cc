@@ -862,9 +862,13 @@ void DurationRecordToListOfFormattedNumber(
       "hour", record.time_duration.hours, df->hours_display(),
       df->hours_style(), fmt, icu::MeasureUnit::getHour(), false, false,
       display_negative_sign, negative_duration, separator, parts, strings);
+  bool hoursDisplayed =
+      ((record.time_duration.hours != 0) ||
+       (df->hours_display()) != JSDurationFormat::Display::kAuto);
   bool minuteCouldAddToLast =
-      df->hours_style() == JSDurationFormat::FieldStyle::kNumeric ||
-      df->hours_style() == JSDurationFormat::FieldStyle::k2Digit;
+      hoursDisplayed &&
+      (df->hours_style() == JSDurationFormat::FieldStyle::kNumeric ||
+       df->hours_style() == JSDurationFormat::FieldStyle::k2Digit);
   display_negative_sign = OutputLongShortNarrowNumericOr2Digit(
       "minute", record.time_duration.minutes, df->minutes_display(),
       df->minutes_style(), fmt, icu::MeasureUnit::getMinute(),
