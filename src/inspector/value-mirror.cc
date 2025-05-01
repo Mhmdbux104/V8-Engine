@@ -249,6 +249,12 @@ String16 descriptionForRegExp(v8::Isolate* isolate,
   return description.toString();
 }
 
+v8::Local<v8::Function> deepBoundFunction(v8::Local<v8::Function> function) {
+  while (function->GetBoundFunction()->IsFunction())
+    function = function->GetBoundFunction().As<v8::Function>();
+  return function;
+}
+
 // Build a description from an exception using the following pattern:
 //   * The first line is "<name || constructor name>: <message property>". We
 //     use the constructor name if the "name" property is "Error". Most custom
@@ -260,41 +266,70 @@ String16 descriptionForError(v8::Local<v8::Context> context,
   v8::Isolate* isolate = context->GetIsolate();
   v8::TryCatch tryCatch(isolate);
 
+  v8::Local<v8::String> nameKey = toV8String(isolate, "name");
+  v8::Local<v8::String> stackKey = toV8String(isolate, "stack");
+  v8::Local<v8::String> messageKey = toV8String(isolate, "message");
+
   String16 name = toProtocolString(isolate, object->GetConstructorName());
-  {
-    v8::Local<v8::Value> nameValue;
-    if (object->Get(context, toV8String(isolate, "name")).ToLocal(&nameValue) &&
-        nameValue->IsString()) {
-      v8::Local<v8::String> nameString = nameValue.As<v8::String>();
-      if (nameString->Length() > 0 &&
-          !nameString->StringEquals(toV8String(isolate, "Error"))) {
-        name = toProtocolString(isolate, nameString);
+  std::optional<String16> stack;
+  std::optional<String16> message;
+
+  auto iterator = v8::debug::PropertyIterator::Create(context, object, true);
+  if (!iterator) return String16();
+
+  while (!iterator->Done()) {
+    v8::Local<v8::Name> propertyName = iterator->name();
+    if (!propertyName->IsString()) continue;
+    v8::Local<v8::String> nameString = propertyName.As<v8::String>();
+
+    bool isName = nameKey->StringEquals(nameString);
+    bool isStack = stackKey->StringEquals(nameString);
+    bool isMessage = messageKey->StringEquals(nameString);
+
+    if (!isName && !isStack && !isMessage) {
+      if (!iterator->Advance().FromMaybe(false)) break;
+      continue;
+    }
+
+    bool hasSideEffects = false;
+    if (!iterator->is_native_accessor()) {
+      v8::debug::PropertyDescriptor descriptor;
+      if (!iterator->descriptor().To(&descriptor)) continue;
+      if (!descriptor.get.IsEmpty() && descriptor.get->IsFunction()) {
+        v8::Local<v8::Function> getterFunction =
+            descriptor.get.As<v8::Function>();
+        if (deepBoundFunction(getterFunction)->ScriptId() !=
+            v8::UnboundScript::kNoScriptId) {
+          hasSideEffects = true;
+        }
       }
     }
-  }
 
-  std::optional<String16> stack;
-  {
-    v8::Local<v8::Value> stackValue;
-    if (object->Get(context, toV8String(isolate, "stack"))
-            .ToLocal(&stackValue) &&
-        stackValue->IsString()) {
-      String16 stackString =
-          toProtocolString(isolate, stackValue.As<v8::String>());
+    if (!iterator->Advance().FromMaybe(false)) break;
+
+    if (hasSideEffects) continue;
+
+    v8::Local<v8::Value> value;
+    if (!object->Get(context, nameString).ToLocal(&value)) continue;
+
+    if (isName && value->IsString()) {
+      v8::Local<v8::String> nameValue = value.As<v8::String>();
+      if (nameValue->Length() > 0 &&
+          !nameValue->StringEquals(toV8String(isolate, "Error"))) {
+        name = toProtocolString(isolate, nameValue);
+      }
+    }
+
+    if (isStack && value->IsString()) {
+      String16 stackString = toProtocolString(isolate, value.As<v8::String>());
       size_t pos = stackString.find("\n    at ");
       if (pos != String16::kNotFound) {
         stack = stackString.substring(pos);
       }
     }
-  }
 
-  std::optional<String16> message;
-  {
-    v8::Local<v8::Value> messageValue;
-    if (object->Get(context, toV8String(isolate, "message"))
-            .ToLocal(&messageValue) &&
-        messageValue->IsString()) {
-      String16 msg = toProtocolStringWithTypeCheck(isolate, messageValue);
+    if (isMessage && value->IsString()) {
+      String16 msg = toProtocolString(isolate, value.As<v8::String>());
       if (!msg.isEmpty()) message = msg;
     }
   }
@@ -1587,7 +1622,8 @@ bool ValueMirror::getProperties(v8::Local<v8::Context> context,
           }
           isAccessorProperty = getterMirror || setterMirror;
           if (name != "__proto__" && !getterFunction.IsEmpty() &&
-              getterFunction->ScriptId() == v8::UnboundScript::kNoScriptId &&
+              deepBoundFunction(getterFunction)->ScriptId() ==
+                  v8::UnboundScript::kNoScriptId &&
               !doesAttributeHaveObservableSideEffectOnGet(context, object,
                                                           v8Name)) {
             v8::TryCatch tryCatchFunction(isolate);
