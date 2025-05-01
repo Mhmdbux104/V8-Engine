@@ -1082,6 +1082,14 @@ TEST_F(DeclsTest, TestUsing) {
                   EXPECT_ERROR);
     context.Check("{var using; \n using = 42;}", EXPECT_RESULT,
                   Number::New(isolate(), 42));
+    context.Check(
+        "let label = \"1\"; \n switch (label) { \n case 1: \n let y = 2; \n"
+        "using x = 1; }",
+        EXPECT_ERROR);
+    context.Check(
+        "let label = \"1\"; \n switch (label) { \n case 1: {\n let y = 2; \n"
+        "using x = 1;} }",
+        EXPECT_RESULT, Undefined(isolate()));
   }
 }
 
@@ -1144,6 +1152,14 @@ TEST_F(DeclsTest, TestAwaitUsing) {
         " } } \n "
         " f(); ",
         EXPECT_ERROR);
+    context.Check(
+        "let label = \"1\"; \n switch (label) { \n case 1: \n let y = 2; \n"
+        "await using x = 1; }",
+        EXPECT_ERROR);
+    context.Check(
+        "let label = \"1\"; \n switch (label) { \n case 1: {\n let y = 2; \n"
+        "await using x = 1;} }",
+        EXPECT_RESULT, Undefined(isolate()));
   }
 }
 
