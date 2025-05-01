@@ -172,6 +172,7 @@ void* OS::AllocateShared(void* hint, size_t size, MemoryPermission access,
 
   if (kr != KERN_SUCCESS) {
     // Retry without hint.
+    addr = 0;
     kr = mach_vm_map_wrapper(&addr, size, VM_FLAGS_ANYWHERE, shared_mem_port,
                              offset, prot);
   }

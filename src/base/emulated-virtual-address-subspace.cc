@@ -123,7 +123,8 @@ Address EmulatedVirtualAddressSubspace::AllocateSharedPages(
     if (UnmappedRegionContains(region, size)) {
       return region;
     } else if (region) {
-      parent_space_->FreeSharedPages(region, size);
+      // parent_space_->FreeSharedPages(region, size);
+      return region;
     }
 
     hint = RandomPageAddress();
