@@ -82,6 +82,8 @@ class StackMemory {
   }
   bool IsValidContinuation(Tagged<WasmContinuationObject> cont);
   JumpBuffer* jmpbuf() { return &jmpbuf_; }
+  Tagged<WasmContinuationObject> SetCurrentContinuation(
+      Tagged<WasmContinuationObject> cont);
   bool Contains(Address addr) {
     if (!owned_) {
       return reinterpret_cast<Address>(jslimit()) <= addr && addr < base();
