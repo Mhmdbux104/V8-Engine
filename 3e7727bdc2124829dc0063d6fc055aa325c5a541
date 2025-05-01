@@ -16,6 +16,41 @@
       "message": "Filed bugs:\nhttps://issues.chromium.org/u/1/issues/415086849\nhttps://issues.chromium.org/u/1/issues/415094793",
       "revId": "3e7727bdc2124829dc0063d6fc055aa325c5a541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71737ec8_7a3eca19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-01T23:18:45Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "3e7727bdc2124829dc0063d6fc055aa325c5a541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2fc740_015611b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-01T23:18:45Z",
+      "side": 1,
+      "message": "Thanks for filing these. I think it\u0027s fine to not file new issues for Temporal.",
+      "parentUuid": "19089fb2_806bbf4c",
+      "revId": "3e7727bdc2124829dc0063d6fc055aa325c5a541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
