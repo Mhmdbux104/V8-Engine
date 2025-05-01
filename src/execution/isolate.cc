@@ -4332,6 +4332,12 @@ void Isolate::CheckIsolateLayout() {
           Isolate, isolate_data_.continuation_preserved_embedder_data_)) ==
       Internals::kContinuationPreservedEmbedderDataOffset);
 
+#ifdef V8_ENABLE_LEAPTIERING
+  static_assert(static_cast<int>(OFFSET_OF(
+                    Isolate, isolate_data_.js_dispatch_table_base_)) ==
+                Internals::kJSDispatchTableOffset);
+#endif
+
   static_assert(
       static_cast<int>(OFFSET_OF(Isolate, isolate_data_.roots_table_)) ==
       Internals::kIsolateRootsOffset);
