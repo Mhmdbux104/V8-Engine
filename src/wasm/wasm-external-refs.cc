@@ -1115,6 +1115,10 @@ Address load_old_fp(Isolate* isolate) {
   return active_stack->old_fp();
 }
 
+Address cont_new(Isolate* isolate, uint32_t cont_index, Address funcref) {
+  V8_UNIMPLEMENTED();
+}
+
 }  // namespace v8::internal::wasm
 
 #undef V8_WITH_SANITIZER
