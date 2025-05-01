@@ -4002,7 +4002,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   void ContNew(FullDecoder* decoder, const ContIndexImmediate& imm,
                const Value& func_ref, Value* result) {
-    UNIMPLEMENTED();
+    auto sig = FixedSizeSignature<MachineType>::Returns(MachineType::Pointer())
+                   .Params(MachineType::Int32(), MachineType::Pointer());
+    result->op = CallC(&sig, ExternalReference::wasm_cont_new(),
+                       {__ Word32Constant(imm.index.index), func_ref.op});
   }
 
   void ContBind(FullDecoder* decoder, const ContIndexImmediate& orig_imm,
