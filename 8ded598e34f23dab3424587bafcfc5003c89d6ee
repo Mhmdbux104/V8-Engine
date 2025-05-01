@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7ea5e2_9d499af6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-05-01T19:02:35Z",
+      "side": 1,
+      "message": "oh man, the disposable object is incorrect. Let me fix the tests.",
+      "revId": "8ded598e34f23dab3424587bafcfc5003c89d6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
