@@ -16,6 +16,23 @@
       "message": "As discussed offline recently. PTAL.",
       "revId": "4e1e22c68665824fc8c79584c5adb5fc7f8e742a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c75ae7_9713edbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-02T10:05:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4e1e22c68665824fc8c79584c5adb5fc7f8e742a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
