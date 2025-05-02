@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "009abe60_38f271b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-05-02T20:27:28Z",
+      "side": 1,
+      "message": "Looks good % comment",
+      "revId": "30523593af9e106318446a150257e4e1cca79217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d9761d_d9737e65",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-05-02T20:27:28Z",
+      "side": 1,
+      "message": "Looks like this will compute `(ref (exact $super)) ⊓ (ref $sub) \u003d (ref (exact $sub))`, but it should be `(ref none)` (or kWasmBottom, since that is uninhabitable).\n\nIf you didn\u0027t eagerly make uninhabitable intersections `kWasmBottom`, then you could test for the following properties to help catch bugs like this:\n\na ⊔ (a ⊓ b) \u003d a\na ⊓ (a ⊔ b) \u003d a\na \u003c: b \u003c\u003d\u003e a ⊔ b \u003d b\na \u003c: b \u003c\u003d\u003e a ⊓ b \u003d a\na \u003c/: b ∧ b \u003c/: a \u003c\u003d\u003e a ⊔ b \u003d ⊤\na \u003c/: b ∧ b \u003c/: a \u003c\u003d\u003e a ⊓ b \u003d ⊥",
+      "range": {
+        "startLine": 653,
+        "startChar": 4,
+        "endLine": 654,
+        "endChar": 76
+      },
+      "revId": "30523593af9e106318446a150257e4e1cca79217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3b8adfae_c3a5524e",
         "filename": "test/unittests/wasm/subtyping-unittest.cc",
         "patchSetId": 1
