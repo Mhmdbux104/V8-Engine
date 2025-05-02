@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5a4eb3_6497e7be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-02T07:04:21Z",
+      "side": 1,
+      "message": "Is this only useful for the test? Since allocating the key once doesn\u0027t guarantee that it will work in the future.\nIf so, I think this would be better if the test would call the \"TestKeyAllocation\" directly so that we don\u0027t have the two additional syscalls on every startup.",
+      "revId": "97257637651742677a790aec89d8e4feab4a82cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
