@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c148f0_07155d10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-02T14:36:30Z",
+      "side": 1,
+      "message": "Still LGTM.\n\n+Matthias for second +1.\n\nFWIW, I\u0027m already working on that follow-up.",
+      "revId": "108df53719d61220146ccf7ee454fd69ff0a12e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
