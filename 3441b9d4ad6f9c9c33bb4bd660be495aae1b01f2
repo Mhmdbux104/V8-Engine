@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d937f4ad_a3d1aed5",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-02T19:53:31Z",
+      "side": 0,
+      "message": "This was no longer necessary, and dropping it saves a lot of incremental compile time.",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "3441b9d4ad6f9c9c33bb4bd660be495aae1b01f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
