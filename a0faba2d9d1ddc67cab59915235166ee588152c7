@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ade14c8_dbdda8d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adfa0857_1a9adf87",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8ef879b_09bd23ec",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-02T19:30:04Z",
       "side": 1,
       "message": "Please add `Bug: 42201538`",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03c4b59_31f272ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8ef879b_09bd23ec",
       "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "707b825c_e204193d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "Yes: the type has a custom deleter\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_0/bindings/cpp/temporal_rs/Instant.hpp;l\u003d144-146?q\u003dInstant.hpp\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "23e6eef2_4182f80b",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d04781cf_8c75ae8b",
         "filename": "src/common/message-template.h",
         "patchSetId": 4
@@ -65,6 +119,24 @@
       "writtenOn": "2025-05-02T19:30:04Z",
       "side": 1,
       "message": "Seems unnecessary, please use `IcuError`. The template name isn\u0027t web-exposed, so there\u0027s no reason to have multiple templates with the same message.",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa8e86bc_070533b5",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "Oh, I meant to edit this to say Temporal error. Should I still use IcuError?",
+      "parentUuid": "d04781cf_8c75ae8b",
       "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5249f5ac_44d45a8a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "It\u0027s not really experimental anymore, multiple projects use it. We just haven\u0027t really gotten around to writing a better landing page.\n\nChromium is also depending on it.\n\nNote that diplomat is a code generator; projects like V8 and Chromium don\u0027t depend on diplomat, they depend on projects that contain diplomat-generated code.",
+      "parentUuid": "cd7be8e2_e7289919",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1450d23_7ce92d10",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 4
@@ -116,6 +206,24 @@
       "writtenOn": "2025-05-02T19:30:04Z",
       "side": 1,
       "message": "If they shouldn\u0027t happen, then `UNREACHABLE` seems more appropriate than surfacing an internal error to the user.",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee56ceb1_5e302101",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "I\u0027m worried about crashing clients, it\u0027s in theory possible that the Temporal spec decides to tweak its error behavior, temporal_rs updates to it, and we pull in that update.\n\nUnless that\u0027s not actually a problem in deployed v8 and UNREACHABLE doesn\u0027t trigger crashes.",
+      "parentUuid": "d1450d23_7ce92d10",
       "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +247,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f97dbcf_efcb3d79",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "somewhat, the main change is that it used to use Unit (which had a kNotPresent), and now it uses TemporalUnit (which doesn\u0027t), so it was tweaked to use std::optional.\n\nI jumped between different ways of doing this; I considered keeping Unit around (felt unnecessary), and also doing `Maybe\u003coptional\u003cTemporalUnit\u003e\u003e` to *really* keep the original behavior, but that felt like overkill.",
+      "parentUuid": "37c99f60_53bedec4",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb302b90_65a661e7",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 4
@@ -150,6 +276,24 @@
       "writtenOn": "2025-05-02T19:30:04Z",
       "side": 1,
       "message": "This is the implementation of `Temporal.Duration.prototype.round`. Any value in having it half-unimplemented in this CL instead of entirely unimplemented (as before)?",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f6bade_203ff417",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "oops, this was a leftover change from some experiments. removing.",
+      "parentUuid": "fb302b90_65a661e7",
       "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +323,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73a9b66e_b6eab471",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "Yes: https://en.cppreference.com/w/cpp/language/aggregate_initialization\n\n(I don\u0027t know if C++20 is too new, but it does appear to work fine)",
+      "parentUuid": "eea18870_08e34de1",
+      "range": {
+        "startLine": 1870,
+        "startChar": 40,
+        "endLine": 1870,
+        "endChar": 71
+      },
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a608848_b5dd1ee1",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 4
@@ -190,6 +358,24 @@
       "writtenOn": "2025-05-02T19:30:04Z",
       "side": 1,
       "message": "It looks like this creation of the default `round_to` object is unobservable, and I imagine the spec does it out of convenience. While I don\u0027t expect this particular method to be performance critical, it\u0027s nevertheless the ethos of V8 code to be fast and efficient. So here we\u0027d avoid creating a default `round_to` object and adding a property to it, and compute the `rounding_increment`, `rounding_mode`, and `smallest_unit` directly.\n\ne.g.,\n\n```\nuint32_t rounding_increment;\nTemporalRoundingMode rounding_mode;\nstd::optional\u003cTemporalUnit\u003e smallest_unit;\nif (IsString(round_to_obj)) {\n  rounding_increment \u003d whatever the default is;\n  rounding_mode \u003d whatever the default is;\n  smallest_unit \u003d convert directly from param_string;\n} else {\n  // Options bag path\n}\n```",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1516f54_b8186581",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "Yeah, I copied this code from before and was surprised it worked this way, but I figured there might be something observable (couldn\u0027t think of anything, though). I was meaning to ask about it.\n\nI\u0027m happy to know it\u0027s unnecessary, will clean up.",
+      "parentUuid": "6a608848_b5dd1ee1",
       "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -228,6 +414,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fea5ec_6a0a03c6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6657c2_558a0524",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69a838ba_4c14bf50",
@@ -251,6 +455,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b391c3f6_08d212cb",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a838ba_4c14bf50",
+      "range": {
+        "startLine": 2041,
+        "startChar": 5,
+        "endLine": 2041,
+        "endChar": 9
+      },
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92fedf50_b54d8440",
@@ -264,6 +492,24 @@
       "writtenOn": "2025-05-02T19:30:04Z",
       "side": 1,
       "message": "If this is incorrect anyway, why not something simpler like returning the empty string?",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f4c7845_c6064f8e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:44:02Z",
+      "side": 1,
+      "message": "It\u0027s useful for local testing, mostly. But I could change it if you think that\u0027s unnecessary.\n\nOn the next temporal_rs release this will be replaced with an actual tostring impl, anyway.",
+      "parentUuid": "92fedf50_b54d8440",
       "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
