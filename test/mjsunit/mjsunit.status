@@ -2466,7 +2466,7 @@
 
 ##############################################################################
 # TODO(mliedtke): Support deopts on all platforms.
-['arch != x64 and arch != arm64 and arch != ia32 and arch != arm and arch != loong64 and arch != mips64el', {
+['arch not in [x64, arm64, ia32, arm, loong64, mips64el, riscv64, riscv32]', {
   # --wasm-deopt implementation experimental and not ported to most
   # architectures, yet.
   'wasm/deopt/*': [SKIP],
