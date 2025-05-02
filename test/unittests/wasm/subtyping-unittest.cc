@@ -581,6 +581,11 @@ TEST_F(WasmSubtypingTest, Subtyping) {
     INTERSECTION(refF(11), refF(11).AsExact(), refF(11).AsExact());
     UNION(refNullS(0), refNullS(0).AsExact(), refNullS(0));
     INTERSECTION(refNullS(0), refNullS(0).AsExact(), refNullS(0).AsExact());
+    UNION(kWasmNullFuncRef, refF(11).AsExact(), refNullF(11).AsExact());
+    INTERSECTION(kWasmNullFuncRef, refF(11).AsExact(), kWasmBottom);
+    UNION(refF(11).AsExact(), refNullF(11).AsExact(), refNullF(11).AsExact());
+    INTERSECTION(refF(11).AsExact(), refNullF(11).AsExact(),
+                 refF(11).AsExact());
 
     // Abstract types vs abstract types.
     UNION(kWasmEqRef, kWasmStructRef, kWasmEqRef);
