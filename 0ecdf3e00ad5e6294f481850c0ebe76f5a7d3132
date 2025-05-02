@@ -22,6 +22,30 @@
       },
       "revId": "0ecdf3e00ad5e6294f481850c0ebe76f5a7d3132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb7ab63_f21a9d16",
+        "filename": "src/sandbox/hardware-support.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-05-02T07:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b774e6db_8dac1716",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "0ecdf3e00ad5e6294f481850c0ebe76f5a7d3132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
