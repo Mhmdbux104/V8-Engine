@@ -1,0 +1,271 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfa0857_1a9adf87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "```suggestion\n[temporal] Add some APIs to Temporal Instant\n```",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ef879b_09bd23ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "Please add `Bug: 42201538`",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e6eef2_4182f80b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "I didn\u0027t see the destructor logic that we talked about on chat. Is that handled in diplomat?",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04781cf_8c75ae8b",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "Seems unnecessary, please use `IcuError`. The template name isn\u0027t web-exposed, so there\u0027s no reason to have multiple templates with the same message.",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5878c910_a20c0f66",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "Dang what a path.",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7be8e2_e7289919",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "I see `diplomat` is described as \"experimental\" on its GH page. Can you say more about the stability expectations of using it? Is chromium also depending on it?",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1450d23_7ce92d10",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "If they shouldn\u0027t happen, then `UNREACHABLE` seems more appropriate than surfacing an internal error to the user.",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c99f60_53bedec4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "This method is basically restored from before with no change, right?",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb302b90_65a661e7",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "This is the implementation of `Temporal.Duration.prototype.round`. Any value in having it half-unimplemented in this CL instead of entirely unimplemented (as before)?",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea18870_08e34de1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "Huh. I thought the `.field \u003d ...` was only valid C. Is it also valid standard C++?",
+      "range": {
+        "startLine": 1870,
+        "startChar": 40,
+        "endLine": 1870,
+        "endChar": 71
+      },
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a608848_b5dd1ee1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "It looks like this creation of the default `round_to` object is unobservable, and I imagine the spec does it out of convenience. While I don\u0027t expect this particular method to be performance critical, it\u0027s nevertheless the ethos of V8 code to be fast and efficient. So here we\u0027d avoid creating a default `round_to` object and adding a property to it, and compute the `rounding_increment`, `rounding_mode`, and `smallest_unit` directly.\n\ne.g.,\n\n```\nuint32_t rounding_increment;\nTemporalRoundingMode rounding_mode;\nstd::optional\u003cTemporalUnit\u003e smallest_unit;\nif (IsString(round_to_obj)) {\n  rounding_increment \u003d whatever the default is;\n  rounding_mode \u003d whatever the default is;\n  smallest_unit \u003d convert directly from param_string;\n} else {\n  // Options bag path\n}\n```",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a080c9c0_5d98a8b4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "The spec returns a Number value, not a BigInt: https://tc39.es/proposal-temporal/#sec-get-temporal.instant.prototype.epochmilliseconds",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c6657c2_558a0524",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "I\u0027d prefer the explicit type here.",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a838ba_4c14bf50",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "```suggestion\n  // TODO(42201538) this is an incorrect impl, exists solely so that the interpreter\n```",
+      "range": {
+        "startLine": 2041,
+        "startChar": 5,
+        "endLine": 2041,
+        "endChar": 9
+      },
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92fedf50_b54d8440",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T19:30:04Z",
+      "side": 1,
+      "message": "If this is incorrect anyway, why not something simpler like returning the empty string?",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
