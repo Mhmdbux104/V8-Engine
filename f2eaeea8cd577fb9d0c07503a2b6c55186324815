@@ -16,6 +16,23 @@
       "message": "PTAL! The feature used to be enabled by default on compatible hardware, but now that we\u0027re expanding it (see linked bug), we introduced a custom build flag in https://crrev.com/c/6508510 so we should probably enable this on these bots (or alternatively introduce new bots, but I don\u0027t think that would make sense).",
       "revId": "f2eaeea8cd577fb9d0c07503a2b6c55186324815",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87fa2c24_eb745341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-02T13:53:41Z",
+      "side": 1,
+      "message": "Note that the CI bots currently re-use the build product from the main linux builders. To set a different compile-time flag, we\u0027ll need also new (compiling) builders. Can you file me a bug?",
+      "revId": "f2eaeea8cd577fb9d0c07503a2b6c55186324815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
