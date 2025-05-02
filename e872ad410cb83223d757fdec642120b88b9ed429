@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3d1320_90d77e04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-05-02T10:46:27Z",
+      "side": 1,
+      "message": "Hello everyone! This is my first patch!",
+      "revId": "e872ad410cb83223d757fdec642120b88b9ed429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
