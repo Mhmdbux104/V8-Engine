@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2f62cb_7c77403c",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-02T10:35:47Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "fee3aa7a_977f4601",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 60
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa08c9b_de7adb52",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ab4a10_3b987f2e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7334,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-02T10:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa08c9b_de7adb52",
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc4841ca_2545172e",
@@ -88,6 +130,30 @@
       "writtenOn": "2025-04-30T14:41:07Z",
       "side": 1,
       "message": "nit: an explicit cast would be cleaner here.",
+      "range": {
+        "startLine": 7337,
+        "startChar": 49,
+        "endLine": 7337,
+        "endChar": 62
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b0afde_ac759726",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7337,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-02T10:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc4841ca_2545172e",
       "range": {
         "startLine": 7337,
         "startChar": 49,
@@ -135,6 +201,30 @@
       "side": 1,
       "message": "That\u0027s a stack offset and is unused here (because we pass a register, we never spill or load this `VarState`).\nThis is an artifact because `VarState` are designed to represent values on the value stack, and we just reuse them for defining where arguments live for calls.",
       "parentUuid": "19c4f37d_6ba57007",
+      "range": {
+        "startLine": 7341,
+        "startChar": 54,
+        "endLine": 7341,
+        "endChar": 55
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8d983a_08f40c0d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7341,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-02T10:35:47Z",
+      "side": 1,
+      "message": "Thanks, makes sense then. 😊",
+      "parentUuid": "d713da10_eefd37b4",
       "range": {
         "startLine": 7341,
         "startChar": 54,
@@ -209,6 +299,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6054453c_4b78d9d2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7449,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-02T10:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "593eb41f_eb27be2a",
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c45273ef_892519f6",
@@ -256,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d9feb50_3bff216e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7625,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-02T10:35:47Z",
+      "side": 1,
+      "message": "Thanks, let\u0027s leave it as is for now, then.",
+      "parentUuid": "cee332db_0ce537a2",
+      "range": {
+        "startLine": 7622,
+        "startChar": 4,
+        "endLine": 7625,
+        "endChar": 5
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3262f3e_8fd15db3",
@@ -269,6 +401,30 @@
       "writtenOn": "2025-04-30T13:25:40Z",
       "side": 1,
       "message": "I wanted to keep this test case simpler but then I ended up having to \"re-implement\" the full casts from any to [eq, struct, array] in a builtin for Liftoff, so I had to also test all the other cases besides the shared structs and arrays.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 41
+      },
+      "revId": "883c68891301429d3d10e6e402909db2e0639caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b599b2b_664a5d53",
+        "filename": "test/mjsunit/wasm/shared-everything/gc-casts-shared-to-unshared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-02T10:35:47Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "a3262f3e_8fd15db3",
       "range": {
         "startLine": 130,
         "startChar": 0,
