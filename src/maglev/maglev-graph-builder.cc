@@ -13148,7 +13148,7 @@ ReduceResult MaglevGraphBuilder::CreateJSArray(compiler::MapRef map,
 VirtualObject* MaglevGraphBuilder::CreateJSArrayIterator(
     compiler::MapRef map, ValueNode* iterated_object, IterationKind kind) {
   int slot_count = map.instance_size() / kTaggedSize;
-  SBXCHECK_EQ(slot_count, 6);
+  SBXCHECK_EQ(slot_count, 7);
   VirtualObject* object = CreateVirtualObject(map, slot_count);
   object->set(JSArrayIterator::kPropertiesOrHashOffset,
               GetRootConstant(RootIndex::kEmptyFixedArray));
@@ -13158,6 +13158,7 @@ VirtualObject* MaglevGraphBuilder::CreateJSArrayIterator(
   object->set(JSArrayIterator::kNextIndexOffset, GetInt32Constant(0));
   object->set(JSArrayIterator::kKindOffset,
               GetInt32Constant(static_cast<int>(kind)));
+  object->set(JSArrayIterator::kFlagsOffset, GetUint32Constant(0));
   return object;
 }
 
