@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc268f2_6b2b7311",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-02T10:03:27Z",
+      "side": 1,
+      "message": "worth documenting an example",
+      "range": {
+        "startLine": 434,
+        "startChar": 5,
+        "endLine": 434,
+        "endChar": 18
+      },
+      "revId": "3effd7919a61febc889f4ac06ad713d39f4ba801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
