@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "048802ee_c384f922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T22:57:35Z",
+      "side": 1,
+      "message": "Oh, right, failures are because the other submodule CLs have not yet synced to V8",
+      "revId": "39966d3d960bb31fc3e3ec00c3fc6fa1511dd9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
