@@ -16,6 +16,24 @@
       "message": "Not sure if this is the best name for the constant. Happy to go with something else. I mainly wanted to decouple PKEY support (which we\u0027ll be using more for the sandbox) from JIT_WRITE_PROTECT support (which is for CFI)",
       "revId": "2dc1166a77cd26879217d24472d9fc7b76503b5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39cd840f_fe37de8b",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-02T08:16:06Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "e75b5474_8fce8b07",
+      "revId": "2dc1166a77cd26879217d24472d9fc7b76503b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
