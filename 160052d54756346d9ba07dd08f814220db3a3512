@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0beb3ff4_d3fbcf8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T16:51:12Z",
+      "side": 1,
+      "message": "I think this is ready to be reviewed as a first attempt at adding an API.\n\nNote that this build as-is but will have some runtime until I pull in https://github.com/boa-dev/temporal/pull/270.\n\n\nThis also needs a DEPS sync for https://chromium-review.googlesource.com/c/chromium/src/+/6503605 and https://chromium-review.googlesource.com/c/chromium/src/+/6502276 . I figure I can just wait for those to filter in.\n\nThis is dependent on a CL which blanks out most of Temporal: Since its implementation in 2022, the API surface of Temporal has changed greatly, and in particular JSTemporalCalendar was removed. Surgical attempts to remove it weren\u0027t successful, so I basically went and removed most of the code instead, with an aim to add it back whilst potentially copying code out of the git history.",
+      "revId": "160052d54756346d9ba07dd08f814220db3a3512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
