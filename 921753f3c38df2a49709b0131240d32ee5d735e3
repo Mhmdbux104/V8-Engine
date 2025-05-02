@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e024fbf_c0da9ba8",
+        "filename": "src/execution/arguments.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-02T14:40:12Z",
+      "side": 1,
+      "message": "It\u0027s so that I can do `Runtime::kCanTriggerGC[static_cast\u003cint\u003e(Runtime::k##Name)]` below. If `Name` includes `Runtime`, then this function here doesn\u0027t know the actual name of the runtime function. \n\nI could get around it, but it\u0027s less clean. But I didn\u0027t realize that losing the ability to grep for Runtime_Foo would be annoying; I see it now. And it might be worth making the CanTriggerGC logic a bit more convoluted.",
+      "parentUuid": "b45f4f2e_0e8897a0",
+      "range": {
+        "startLine": 140,
+        "startChar": 48,
+        "endLine": 140,
+        "endChar": 56
+      },
+      "revId": "921753f3c38df2a49709b0131240d32ee5d735e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b72f55a9_85c00ffc",
         "filename": "src/execution/arguments.h",
         "patchSetId": 27
@@ -77,6 +101,30 @@
       "writtenOn": "2025-05-02T12:33:02Z",
       "side": 1,
       "message": "why not put the `DisallowGarbageCollection` directly in here?",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "921753f3c38df2a49709b0131240d32ee5d735e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cefe8e9c_734a358e",
+        "filename": "src/execution/arguments.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-02T14:40:12Z",
+      "side": 1,
+      "message": "Yea that works, not sure what I was smoking; done.",
+      "parentUuid": "b72f55a9_85c00ffc",
       "range": {
         "startLine": 155,
         "startChar": 6,
@@ -100,6 +148,30 @@
       "writtenOn": "2025-05-02T12:33:02Z",
       "side": 1,
       "message": "how about making this an enum, maybe even a FlagSet (for possible future flags, e.g. \"transitioning\")?",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "921753f3c38df2a49709b0131240d32ee5d735e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c33c044_83dc3ddb",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-02T14:40:12Z",
+      "side": 1,
+      "message": "I\u0027ve made this an enum and used variadic macros to not have to repeat \"CanAllocate\" or \"NoProperties\" everywhere. This should make it easy to add additional properties.",
+      "parentUuid": "ebe8d8cd_c8bd34dd",
       "range": {
         "startLine": 41,
         "startChar": 30,
