@@ -16,6 +16,23 @@
       "message": "Hi Marja, Jakob\n\nWhile looking at generating table switches for builtins on arm64 (CL https://chromium-review.googlesource.com/c/v8/v8/+/6505641), I was reviewing the generated code and noticed many identical switches that could be turned into table lookups. \n\nIt turned out to be all because of this single instance, and it could be easily re-written to be a table lookup. As a result, I measure ~1% reduction in the embedded blob size!\n\nWDYT? I see it will clash with this CL, https://chromium-review.googlesource.com/c/v8/v8/+/6449886, but it should be easy to rebase.\n\nThanks,\nPierre",
       "revId": "c9cc6b4ebd8718d53ce441ee2ddabffb06ed054b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76655137_99c08a52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-02T06:28:39Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "c9cc6b4ebd8718d53ce441ee2ddabffb06ed054b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
