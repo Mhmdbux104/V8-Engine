@@ -16,6 +16,24 @@
       "message": "Is this only useful for the test? Since allocating the key once doesn\u0027t guarantee that it will work in the future.\nIf so, I think this would be better if the test would call the \"TestKeyAllocation\" directly so that we don\u0027t have the two additional syscalls on every startup.",
       "revId": "97257637651742677a790aec89d8e4feab4a82cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e158448_a19b6657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-05-02T07:42:39Z",
+      "side": 1,
+      "message": "How about this? I now renamed the method to HasMemoryProtectionKeyAPIs to make it more clear that it just checks if the APIs are available. Then we have the TestKeyAllocation and the test relies on that.",
+      "parentUuid": "cc5a4eb3_6497e7be",
+      "revId": "97257637651742677a790aec89d8e4feab4a82cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
