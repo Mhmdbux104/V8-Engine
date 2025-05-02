@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a45e43_7ef5e230",
+        "filename": "src/objects/js-temporal-objects.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T20:52:08Z",
+      "side": 1,
+      "message": "Is this supposed to be `temporal_rs`?",
+      "range": {
+        "startLine": 48,
+        "startChar": 32,
+        "endLine": 48,
+        "endChar": 45
+      },
+      "revId": "5dd2c424651caf043e037256df1341d43e149702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

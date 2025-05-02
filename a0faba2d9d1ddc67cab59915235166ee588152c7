@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a012b73_b0056e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T20:52:08Z",
+      "side": 1,
+      "message": "Perfect, thanks for checking. The way Managed does the destruction looks to be a cast to `shared_ptr\u003cCppType\u003e` then doing a `delete`, so that should be fine. `shared_ptr\u003ctemporal_rs::Instant\u003e` has enough info to call the `operator delete`.",
+      "parentUuid": "2f77ba76_5d3292a3",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d04781cf_8c75ae8b",
