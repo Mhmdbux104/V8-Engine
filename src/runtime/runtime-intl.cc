@@ -23,7 +23,7 @@ namespace v8 {
 namespace internal {
 
 // ecma402 #sec-formatlist
-RUNTIME_FUNCTION(Runtime_FormatList) {
+RUNTIME_FUNCTION(FormatList) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSListFormat> list_format = args.at<JSListFormat>(0);
@@ -33,7 +33,7 @@ RUNTIME_FUNCTION(Runtime_FormatList) {
 }
 
 // ecma402 #sec-formatlisttoparts
-RUNTIME_FUNCTION(Runtime_FormatListToParts) {
+RUNTIME_FUNCTION(FormatListToParts) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSListFormat> list_format = args.at<JSListFormat>(0);
@@ -42,7 +42,7 @@ RUNTIME_FUNCTION(Runtime_FormatListToParts) {
       isolate, JSListFormat::FormatListToParts(isolate, list_format, list));
 }
 
-RUNTIME_FUNCTION(Runtime_StringToLowerCaseIntl) {
+RUNTIME_FUNCTION(StringToLowerCaseIntl) {
   // When this is called from Wasm code, clear the "thread in wasm" flag,
   // which is important in case any GC needs to happen.
   // TODO(40192807): Find a better fix, likely by replacing the global flag.
@@ -55,7 +55,7 @@ RUNTIME_FUNCTION(Runtime_StringToLowerCaseIntl) {
   RETURN_RESULT_OR_FAILURE(isolate, Intl::ConvertToLower(isolate, s));
 }
 
-RUNTIME_FUNCTION(Runtime_StringToUpperCaseIntl) {
+RUNTIME_FUNCTION(StringToUpperCaseIntl) {
   // When this is called from Wasm code, clear the "thread in wasm" flag,
   // which is important in case any GC needs to happen.
   // TODO(40192807): Find a better fix, likely by replacing the global flag.
@@ -68,7 +68,7 @@ RUNTIME_FUNCTION(Runtime_StringToUpperCaseIntl) {
   RETURN_RESULT_OR_FAILURE(isolate, Intl::ConvertToUpper(isolate, s));
 }
 
-RUNTIME_FUNCTION(Runtime_StringToLocaleLowerCase) {
+RUNTIME_FUNCTION(StringToLocaleLowerCase) {
   // When this is called from Wasm code, clear the "thread in wasm" flag,
   // which is important in case any GC needs to happen.
   // TODO(40192807): Find a better fix, likely by replacing the global flag.

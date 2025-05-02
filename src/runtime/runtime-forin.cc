@@ -112,16 +112,14 @@ MaybeDirectHandle<Object> HasEnumerableProperty(
 
 }  // namespace
 
-
-RUNTIME_FUNCTION(Runtime_ForInEnumerate) {
+RUNTIME_FUNCTION(ForInEnumerate) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSReceiver> receiver = args.at<JSReceiver>(0);
   RETURN_RESULT_OR_FAILURE(isolate, Enumerate(isolate, receiver));
 }
 
-
-RUNTIME_FUNCTION(Runtime_ForInHasProperty) {
+RUNTIME_FUNCTION(ForInHasProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSReceiver> receiver = args.at<JSReceiver>(0);

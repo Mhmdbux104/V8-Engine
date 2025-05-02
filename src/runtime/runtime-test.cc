@@ -124,7 +124,7 @@ bool IsAsmWasmFunction(Isolate* isolate, Tagged<JSFunction> function) {
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_ClearMegamorphicStubCache) {
+RUNTIME_FUNCTION(ClearMegamorphicStubCache) {
   HandleScope scope(isolate);
   isolate->load_stub_cache()->Clear();
   isolate->store_stub_cache()->Clear();
@@ -132,7 +132,7 @@ RUNTIME_FUNCTION(Runtime_ClearMegamorphicStubCache) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_ConstructDouble) {
+RUNTIME_FUNCTION(ConstructDouble) {
   HandleScope scope(isolate);
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(args.length(), 2);
@@ -142,14 +142,14 @@ RUNTIME_FUNCTION(Runtime_ConstructDouble) {
   return *isolate->factory()->NewNumber(base::uint64_to_double(result));
 }
 
-RUNTIME_FUNCTION(Runtime_StringIsFlat) {
+RUNTIME_FUNCTION(StringIsFlat) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
   DirectHandle<String> s = args.at<String>(0);
   return isolate->heap()->ToBoolean(s->IsFlat());
 }
 
-RUNTIME_FUNCTION(Runtime_ConstructConsString) {
+RUNTIME_FUNCTION(ConstructConsString) {
   HandleScope scope(isolate);
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(args.length(), 2);
@@ -162,7 +162,7 @@ RUNTIME_FUNCTION(Runtime_ConstructConsString) {
   return *isolate->factory()->NewConsString(left, right, length, is_one_byte);
 }
 
-RUNTIME_FUNCTION(Runtime_ConstructSlicedString) {
+RUNTIME_FUNCTION(ConstructSlicedString) {
   HandleScope scope(isolate);
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(args.length(), 2);
@@ -177,7 +177,7 @@ RUNTIME_FUNCTION(Runtime_ConstructSlicedString) {
   return *sliced_string;
 }
 
-RUNTIME_FUNCTION(Runtime_ConstructInternalizedString) {
+RUNTIME_FUNCTION(ConstructInternalizedString) {
   HandleScope scope(isolate);
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(args.length(), 1);
@@ -189,7 +189,7 @@ RUNTIME_FUNCTION(Runtime_ConstructInternalizedString) {
   return *internalized;
 }
 
-RUNTIME_FUNCTION(Runtime_ConstructThinString) {
+RUNTIME_FUNCTION(ConstructThinString) {
   HandleScope scope(isolate);
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(args.length(), 1);
@@ -209,7 +209,7 @@ RUNTIME_FUNCTION(Runtime_ConstructThinString) {
   return *string;
 }
 
-RUNTIME_FUNCTION(Runtime_DeoptimizeFunction) {
+RUNTIME_FUNCTION(DeoptimizeFunction) {
   HandleScope scope(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -235,7 +235,7 @@ RUNTIME_FUNCTION(Runtime_DeoptimizeFunction) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_DeoptimizeNow) {
+RUNTIME_FUNCTION(DeoptimizeNow) {
   HandleScope scope(isolate);
 
   DirectHandle<JSFunction> function;
@@ -252,7 +252,7 @@ RUNTIME_FUNCTION(Runtime_DeoptimizeNow) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_LeakHole) {
+RUNTIME_FUNCTION(LeakHole) {
   HandleScope scope(isolate);
 
   // TODO(chromium:1445008): once we have multiple different hole values, we
@@ -261,7 +261,7 @@ RUNTIME_FUNCTION(Runtime_LeakHole) {
   return ReadOnlyRoots(isolate).the_hole_value();
 }
 
-RUNTIME_FUNCTION(Runtime_RunningInSimulator) {
+RUNTIME_FUNCTION(RunningInSimulator) {
   SealHandleScope shs(isolate);
 #if defined(USE_SIMULATOR)
   return ReadOnlyRoots(isolate).true_value();
@@ -270,7 +270,7 @@ RUNTIME_FUNCTION(Runtime_RunningInSimulator) {
 #endif
 }
 
-RUNTIME_FUNCTION(Runtime_RuntimeEvaluateREPL) {
+RUNTIME_FUNCTION(RuntimeEvaluateREPL) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsString(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -286,18 +286,18 @@ RUNTIME_FUNCTION(Runtime_RuntimeEvaluateREPL) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_ICsAreEnabled) {
+RUNTIME_FUNCTION(ICsAreEnabled) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(v8_flags.use_ic);
 }
 
-RUNTIME_FUNCTION(Runtime_IsConcurrentRecompilationSupported) {
+RUNTIME_FUNCTION(IsConcurrentRecompilationSupported) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       isolate->concurrent_recompilation_enabled());
 }
 
-RUNTIME_FUNCTION(Runtime_IsAtomicsWaitAllowed) {
+RUNTIME_FUNCTION(IsAtomicsWaitAllowed) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(isolate->allow_atomics_wait());
 }
@@ -430,7 +430,7 @@ bool EnsureCompiledAndFeedbackVector(Isolate* isolate,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_CompileBaseline) {
+RUNTIME_FUNCTION(CompileBaseline) {
   HandleScope scope(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -465,7 +465,7 @@ RUNTIME_FUNCTION(Runtime_CompileBaseline) {
 // maglev compile times. For normal tierup, OptimizeMaglevOnNextCall should be
 // used instead.
 #ifdef V8_ENABLE_MAGLEV
-RUNTIME_FUNCTION(Runtime_BenchMaglev) {
+RUNTIME_FUNCTION(BenchMaglev) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 2);
   Handle<JSFunction> function = args.at<JSFunction>(0);
@@ -488,13 +488,13 @@ RUNTIME_FUNCTION(Runtime_BenchMaglev) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 #else
-RUNTIME_FUNCTION(Runtime_BenchMaglev) {
+RUNTIME_FUNCTION(BenchMaglev) {
   PrintF("Maglev is not enabled.\n");
   return ReadOnlyRoots(isolate).undefined_value();
 }
 #endif  // V8_ENABLE_MAGLEV
 
-RUNTIME_FUNCTION(Runtime_BenchTurbofan) {
+RUNTIME_FUNCTION(BenchTurbofan) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 2);
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -514,7 +514,7 @@ RUNTIME_FUNCTION(Runtime_BenchTurbofan) {
   return *isolate->factory()->NewNumber(compile_time);
 }
 
-RUNTIME_FUNCTION(Runtime_ActiveTierIsIgnition) {
+RUNTIME_FUNCTION(ActiveTierIsIgnition) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsJSFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -523,7 +523,7 @@ RUNTIME_FUNCTION(Runtime_ActiveTierIsIgnition) {
   return isolate->heap()->ToBoolean(function->ActiveTierIsIgnition(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_ActiveTierIsSparkplug) {
+RUNTIME_FUNCTION(ActiveTierIsSparkplug) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsJSFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -532,7 +532,7 @@ RUNTIME_FUNCTION(Runtime_ActiveTierIsSparkplug) {
   return isolate->heap()->ToBoolean(function->ActiveTierIsBaseline(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_ActiveTierIsMaglev) {
+RUNTIME_FUNCTION(ActiveTierIsMaglev) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsJSFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -541,7 +541,7 @@ RUNTIME_FUNCTION(Runtime_ActiveTierIsMaglev) {
   return isolate->heap()->ToBoolean(function->ActiveTierIsMaglev(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_ActiveTierIsTurbofan) {
+RUNTIME_FUNCTION(ActiveTierIsTurbofan) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsJSFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -550,26 +550,26 @@ RUNTIME_FUNCTION(Runtime_ActiveTierIsTurbofan) {
   return isolate->heap()->ToBoolean(function->ActiveTierIsTurbofan(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_IsSparkplugEnabled) {
+RUNTIME_FUNCTION(IsSparkplugEnabled) {
   return isolate->heap()->ToBoolean(v8_flags.sparkplug);
 }
 
-RUNTIME_FUNCTION(Runtime_IsMaglevEnabled) {
+RUNTIME_FUNCTION(IsMaglevEnabled) {
   return isolate->heap()->ToBoolean(maglev::IsMaglevEnabled());
 }
 
-RUNTIME_FUNCTION(Runtime_IsTurbofanEnabled) {
+RUNTIME_FUNCTION(IsTurbofanEnabled) {
   return isolate->heap()->ToBoolean(v8_flags.turbofan);
 }
 
-RUNTIME_FUNCTION(Runtime_CurrentFrameIsTurbofan) {
+RUNTIME_FUNCTION(CurrentFrameIsTurbofan) {
   HandleScope scope(isolate);
   JavaScriptStackFrameIterator it(isolate);
   return isolate->heap()->ToBoolean(it.frame()->is_turbofan());
 }
 
 #ifdef V8_ENABLE_MAGLEV
-RUNTIME_FUNCTION(Runtime_OptimizeMaglevOnNextCall) {
+RUNTIME_FUNCTION(OptimizeMaglevOnNextCall) {
   HandleScope scope(isolate);
   return OptimizeFunctionOnNextCall(
       args, isolate,
@@ -577,14 +577,14 @@ RUNTIME_FUNCTION(Runtime_OptimizeMaglevOnNextCall) {
                                                      : CodeKind::MAGLEV);
 }
 #else
-RUNTIME_FUNCTION(Runtime_OptimizeMaglevOnNextCall) {
+RUNTIME_FUNCTION(OptimizeMaglevOnNextCall) {
   if (!v8_flags.fuzzing) PrintF("Maglev is not enabled.\n");
   return ReadOnlyRoots(isolate).undefined_value();
 }
 #endif  // V8_ENABLE_MAGLEV
 
 // TODO(jgruber): Rename to OptimizeTurbofanOnNextCall.
-RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
+RUNTIME_FUNCTION(OptimizeFunctionOnNextCall) {
   HandleScope scope(isolate);
   return OptimizeFunctionOnNextCall(
       args, isolate,
@@ -593,7 +593,7 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
           : CodeKind::TURBOFAN_JS);
 }
 
-RUNTIME_FUNCTION(Runtime_EnsureFeedbackVectorForFunction) {
+RUNTIME_FUNCTION(EnsureFeedbackVectorForFunction) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsJSFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -608,7 +608,7 @@ RUNTIME_FUNCTION(Runtime_EnsureFeedbackVectorForFunction) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_PrepareFunctionForOptimization) {
+RUNTIME_FUNCTION(PrepareFunctionForOptimization) {
   HandleScope scope(isolate);
   if ((args.length() != 1 && args.length() != 2) || !IsJSFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -687,7 +687,7 @@ BytecodeOffset OffsetOfNextJumpLoop(Isolate* isolate,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_OptimizeOsr) {
+RUNTIME_FUNCTION(OptimizeOsr) {
   HandleScope handle_scope(isolate);
 
   DirectHandle<JSFunction> function;
@@ -836,7 +836,7 @@ RUNTIME_FUNCTION(Runtime_OptimizeOsr) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_BaselineOsr) {
+RUNTIME_FUNCTION(BaselineOsr) {
   HandleScope scope(isolate);
 
   // Find the JavaScript function on the top of the stack.
@@ -858,7 +858,7 @@ RUNTIME_FUNCTION(Runtime_BaselineOsr) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_NeverOptimizeFunction) {
+RUNTIME_FUNCTION(NeverOptimizeFunction) {
   HandleScope scope(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -897,7 +897,7 @@ RUNTIME_FUNCTION(Runtime_NeverOptimizeFunction) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_GetOptimizationStatus) {
+RUNTIME_FUNCTION(GetOptimizationStatus) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
 
@@ -1008,7 +1008,7 @@ RUNTIME_FUNCTION(Runtime_GetOptimizationStatus) {
   return Smi::FromInt(status);
 }
 
-RUNTIME_FUNCTION(Runtime_GetFunctionForCurrentFrame) {
+RUNTIME_FUNCTION(GetFunctionForCurrentFrame) {
   HandleScope scope(isolate);
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(args.length(), 0);
@@ -1018,7 +1018,7 @@ RUNTIME_FUNCTION(Runtime_GetFunctionForCurrentFrame) {
   return it.frame()->function();
 }
 
-RUNTIME_FUNCTION(Runtime_DisableOptimizationFinalization) {
+RUNTIME_FUNCTION(DisableOptimizationFinalization) {
   if (isolate->concurrent_recompilation_enabled()) {
     isolate->optimizing_compile_dispatcher()->WaitUntilCompilationJobsDone();
     isolate->optimizing_compile_dispatcher()->InstallOptimizedFunctions();
@@ -1028,7 +1028,7 @@ RUNTIME_FUNCTION(Runtime_DisableOptimizationFinalization) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_WaitForBackgroundOptimization) {
+RUNTIME_FUNCTION(WaitForBackgroundOptimization) {
   if (isolate->concurrent_recompilation_enabled()) {
     isolate->optimizing_compile_dispatcher()->WaitUntilCompilationJobsDone();
 #if V8_ENABLE_MAGLEV
@@ -1040,14 +1040,14 @@ RUNTIME_FUNCTION(Runtime_WaitForBackgroundOptimization) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_FinalizeOptimization) {
+RUNTIME_FUNCTION(FinalizeOptimization) {
   if (isolate->concurrent_recompilation_enabled()) {
     FinalizeOptimization(isolate);
   }
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_ForceFlush) {
+RUNTIME_FUNCTION(ForceFlush) {
   HandleScope scope(isolate);
   if (args.length() != 1) return CrashUnlessFuzzing(isolate);
 
@@ -1081,7 +1081,7 @@ static void ReturnNull(const v8::FunctionCallbackInfo<v8::Value>& info) {
   info.GetReturnValue().SetNull();
 }
 
-RUNTIME_FUNCTION(Runtime_GetUndetectable) {
+RUNTIME_FUNCTION(GetUndetectable) {
   HandleScope scope(isolate);
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   Local<v8::ObjectTemplate> desc = v8::ObjectTemplate::New(v8_isolate);
@@ -1125,7 +1125,7 @@ void call_as_function(const v8::FunctionCallbackInfo<v8::Value>& info) {
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_GetAbstractModuleSource) {
+RUNTIME_FUNCTION(GetAbstractModuleSource) {
   // This isn't exposed to fuzzers. Crash if the native context is been
   // modified.
   HandleScope scope(isolate);
@@ -1138,7 +1138,7 @@ RUNTIME_FUNCTION(Runtime_GetAbstractModuleSource) {
 
 // Returns a callable object which redirects [[Call]] requests to
 // globalThis[target_function_name] function.
-RUNTIME_FUNCTION(Runtime_GetCallable) {
+RUNTIME_FUNCTION(GetCallable) {
   HandleScope scope(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -1158,7 +1158,7 @@ RUNTIME_FUNCTION(Runtime_GetCallable) {
   return *Utils::OpenDirectHandle(*instance);
 }
 
-RUNTIME_FUNCTION(Runtime_ClearFunctionFeedback) {
+RUNTIME_FUNCTION(ClearFunctionFeedback) {
   HandleScope scope(isolate);
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(args.length(), 1);
@@ -1170,13 +1170,13 @@ RUNTIME_FUNCTION(Runtime_ClearFunctionFeedback) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_NotifyContextDisposed) {
+RUNTIME_FUNCTION(NotifyContextDisposed) {
   HandleScope scope(isolate);
   isolate->heap()->NotifyContextDisposed(true);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_SetAllocationTimeout) {
+RUNTIME_FUNCTION(SetAllocationTimeout) {
   SealHandleScope shs(isolate);
   if (args.length() != 2 && args.length() != 3) {
     return CrashUnlessFuzzing(isolate);
@@ -1231,7 +1231,7 @@ void FillUpOneNewSpacePage(Isolate* isolate, Heap* heap,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_SimulateNewspaceFull) {
+RUNTIME_FUNCTION(SimulateNewspaceFull) {
   HandleScope scope(isolate);
   Heap* heap = isolate->heap();
   heap->FreeMainThreadLinearAllocationAreas();
@@ -1252,7 +1252,7 @@ RUNTIME_FUNCTION(Runtime_SimulateNewspaceFull) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_ScheduleGCInStackCheck) {
+RUNTIME_FUNCTION(ScheduleGCInStackCheck) {
   SealHandleScope shs(isolate);
   isolate->RequestInterrupt(
       [](v8::Isolate* isolate, void*) {
@@ -1263,7 +1263,7 @@ RUNTIME_FUNCTION(Runtime_ScheduleGCInStackCheck) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_TakeHeapSnapshot) {
+RUNTIME_FUNCTION(TakeHeapSnapshot) {
   if (v8_flags.fuzzing) {
     // We don't want to create snapshots in fuzzers.
     return ReadOnlyRoots(isolate).undefined_value();
@@ -1311,7 +1311,7 @@ static void DebugPrintImpl(Tagged<MaybeObject> maybe_object, std::ostream& os) {
   os << std::endl;
 }
 
-RUNTIME_FUNCTION(Runtime_DebugPrint) {
+RUNTIME_FUNCTION(DebugPrint) {
   SealHandleScope shs(isolate);
 
   if (args.length() == 0) {
@@ -1337,7 +1337,7 @@ RUNTIME_FUNCTION(Runtime_DebugPrint) {
   return args[0];
 }
 
-RUNTIME_FUNCTION(Runtime_DebugPrintPtr) {
+RUNTIME_FUNCTION(DebugPrintPtr) {
   SealHandleScope shs(isolate);
   StdoutStream os;
   if (args.length() != 1) {
@@ -1357,7 +1357,7 @@ RUNTIME_FUNCTION(Runtime_DebugPrintPtr) {
   return args[0];
 }
 
-RUNTIME_FUNCTION(Runtime_DebugPrintWord) {
+RUNTIME_FUNCTION(DebugPrintWord) {
   static constexpr int kNum16BitChunks = 4;
   SealHandleScope shs(isolate);
 
@@ -1386,7 +1386,7 @@ RUNTIME_FUNCTION(Runtime_DebugPrintWord) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_DebugPrintFloat) {
+RUNTIME_FUNCTION(DebugPrintFloat) {
   static constexpr int kNum16BitChunks = 4;
   SealHandleScope shs(isolate);
 
@@ -1419,7 +1419,7 @@ RUNTIME_FUNCTION(Runtime_DebugPrintFloat) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_PrintWithNameForAssert) {
+RUNTIME_FUNCTION(PrintWithNameForAssert) {
   SealHandleScope shs(isolate);
   if (args.length() != 2) {
     return CrashUnlessFuzzing(isolate);
@@ -1441,7 +1441,7 @@ RUNTIME_FUNCTION(Runtime_PrintWithNameForAssert) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_DebugTrace) {
+RUNTIME_FUNCTION(DebugTrace) {
   SealHandleScope shs(isolate);
   isolate->PrintStack(stdout);
   return ReadOnlyRoots(isolate).undefined_value();
@@ -1449,7 +1449,7 @@ RUNTIME_FUNCTION(Runtime_DebugTrace) {
 
 // This will not allocate (flatten the string), but it may run
 // very slowly for very deeply nested ConsStrings.  For debugging use only.
-RUNTIME_FUNCTION(Runtime_GlobalPrint) {
+RUNTIME_FUNCTION(GlobalPrint) {
   SealHandleScope shs(isolate);
 
   // This is exposed to tests / fuzzers; handle variable arguments gracefully.
@@ -1478,7 +1478,7 @@ RUNTIME_FUNCTION(Runtime_GlobalPrint) {
   return string;
 }
 
-RUNTIME_FUNCTION(Runtime_SystemBreak) {
+RUNTIME_FUNCTION(SystemBreak) {
   // The code below doesn't create handles, but when breaking here in GDB
   // having a handle scope might be useful.
   HandleScope scope(isolate);
@@ -1486,7 +1486,7 @@ RUNTIME_FUNCTION(Runtime_SystemBreak) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_SetForceSlowPath) {
+RUNTIME_FUNCTION(SetForceSlowPath) {
   SealHandleScope shs(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -1504,7 +1504,7 @@ RUNTIME_FUNCTION(Runtime_SetForceSlowPath) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_Abort) {
+RUNTIME_FUNCTION(Abort) {
   SealHandleScope shs(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -1517,7 +1517,7 @@ RUNTIME_FUNCTION(Runtime_Abort) {
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_AbortJS) {
+RUNTIME_FUNCTION(AbortJS) {
   HandleScope scope(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -1533,7 +1533,7 @@ RUNTIME_FUNCTION(Runtime_AbortJS) {
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_AbortCSADcheck) {
+RUNTIME_FUNCTION(AbortCSADcheck) {
   HandleScope scope(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -1556,7 +1556,7 @@ RUNTIME_FUNCTION(Runtime_AbortCSADcheck) {
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_DisassembleFunction) {
+RUNTIME_FUNCTION(DisassembleFunction) {
   HandleScope scope(isolate);
 #ifdef DEBUG
   if (args.length() != 1) {
@@ -1600,7 +1600,7 @@ void PrintIndentation(int stack_size) {
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_TraceEnter) {
+RUNTIME_FUNCTION(TraceEnter) {
   SealHandleScope shs(isolate);
   PrintIndentation(StackSize(isolate));
   JavaScriptFrame::PrintTop(isolate, stdout, true, false);
@@ -1608,7 +1608,7 @@ RUNTIME_FUNCTION(Runtime_TraceEnter) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_TraceExit) {
+RUNTIME_FUNCTION(TraceExit) {
   SealHandleScope shs(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -1621,7 +1621,7 @@ RUNTIME_FUNCTION(Runtime_TraceExit) {
   return obj;  // return TOS
 }
 
-RUNTIME_FUNCTION(Runtime_HaveSameMap) {
+RUNTIME_FUNCTION(HaveSameMap) {
   SealHandleScope shs(isolate);
   if (args.length() != 2) {
     return CrashUnlessFuzzing(isolate);
@@ -1634,7 +1634,7 @@ RUNTIME_FUNCTION(Runtime_HaveSameMap) {
   return isolate->heap()->ToBoolean(obj1->map() == obj2->map());
 }
 
-RUNTIME_FUNCTION(Runtime_InLargeObjectSpace) {
+RUNTIME_FUNCTION(InLargeObjectSpace) {
   SealHandleScope shs(isolate);
   if (args.length() != 1 || !IsHeapObject(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -1646,7 +1646,7 @@ RUNTIME_FUNCTION(Runtime_InLargeObjectSpace) {
       isolate->heap()->lo_space()->Contains(obj));
 }
 
-RUNTIME_FUNCTION(Runtime_HasElementsInALargeObjectSpace) {
+RUNTIME_FUNCTION(HasElementsInALargeObjectSpace) {
   SealHandleScope shs(isolate);
   if (args.length() != 1 || !IsJSArray(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -1658,7 +1658,7 @@ RUNTIME_FUNCTION(Runtime_HasElementsInALargeObjectSpace) {
       isolate->heap()->lo_space()->Contains(elements));
 }
 
-RUNTIME_FUNCTION(Runtime_HasCowElements) {
+RUNTIME_FUNCTION(HasCowElements) {
   SealHandleScope shs(isolate);
   if (args.length() != 1 || !IsJSArray(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -1668,7 +1668,7 @@ RUNTIME_FUNCTION(Runtime_HasCowElements) {
   return isolate->heap()->ToBoolean(elements->IsCowArray());
 }
 
-RUNTIME_FUNCTION(Runtime_InYoungGeneration) {
+RUNTIME_FUNCTION(InYoungGeneration) {
   SealHandleScope shs(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -1678,7 +1678,7 @@ RUNTIME_FUNCTION(Runtime_InYoungGeneration) {
 }
 
 // Force pretenuring for the allocation site the passed object belongs to.
-RUNTIME_FUNCTION(Runtime_PretenureAllocationSite) {
+RUNTIME_FUNCTION(PretenureAllocationSite) {
   DisallowGarbageCollection no_gc;
 
   if (args.length() != 1) return CrashUnlessFuzzing(isolate);
@@ -1712,7 +1712,7 @@ v8::ModifyCodeGenerationFromStringsResult DisallowCodegenFromStringsCallback(
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_DisallowCodegenFromStrings) {
+RUNTIME_FUNCTION(DisallowCodegenFromStrings) {
   SealHandleScope shs(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -1724,7 +1724,7 @@ RUNTIME_FUNCTION(Runtime_DisallowCodegenFromStrings) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_RegexpHasBytecode) {
+RUNTIME_FUNCTION(RegexpHasBytecode) {
   SealHandleScope shs(isolate);
   if (args.length() != 2 || !IsJSRegExp(args[0]) || !IsBoolean(args[1])) {
     return CrashUnlessFuzzing(isolate);
@@ -1741,7 +1741,7 @@ RUNTIME_FUNCTION(Runtime_RegexpHasBytecode) {
   return isolate->heap()->ToBoolean(result);
 }
 
-RUNTIME_FUNCTION(Runtime_RegexpHasNativeCode) {
+RUNTIME_FUNCTION(RegexpHasNativeCode) {
   SealHandleScope shs(isolate);
   if (args.length() != 2 || !IsJSRegExp(args[0]) || !IsBoolean(args[1])) {
     return CrashUnlessFuzzing(isolate);
@@ -1758,7 +1758,7 @@ RUNTIME_FUNCTION(Runtime_RegexpHasNativeCode) {
   return isolate->heap()->ToBoolean(result);
 }
 
-RUNTIME_FUNCTION(Runtime_RegexpTypeTag) {
+RUNTIME_FUNCTION(RegexpTypeTag) {
   HandleScope shs(isolate);
   if (args.length() != 1 || !IsJSRegExp(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -1785,7 +1785,7 @@ RUNTIME_FUNCTION(Runtime_RegexpTypeTag) {
   return *isolate->factory()->NewStringFromAsciiChecked(type_str);
 }
 
-RUNTIME_FUNCTION(Runtime_RegexpIsUnmodified) {
+RUNTIME_FUNCTION(RegexpIsUnmodified) {
   HandleScope shs(isolate);
   if (args.length() != 1 || !IsJSRegExp(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -1796,7 +1796,7 @@ RUNTIME_FUNCTION(Runtime_RegexpIsUnmodified) {
 }
 
 #define ELEMENTS_KIND_CHECK_RUNTIME_FUNCTION(Name)    \
-  RUNTIME_FUNCTION(Runtime_##Name) {                  \
+  RUNTIME_FUNCTION(Name) {                            \
     if (args.length() != 1 || !IsJSObject(args[0])) { \
       return CrashUnlessFuzzing(isolate);             \
     }                                                 \
@@ -1819,7 +1819,7 @@ ELEMENTS_KIND_CHECK_RUNTIME_FUNCTION(HasFastProperties)
 #undef ELEMENTS_KIND_CHECK_RUNTIME_FUNCTION
 
 #define FIXED_TYPED_ARRAYS_CHECK_RUNTIME_FUNCTION(Type, type, TYPE, ctype) \
-  RUNTIME_FUNCTION(Runtime_HasFixed##Type##Elements) {                     \
+  RUNTIME_FUNCTION(HasFixed##Type##Elements) {                             \
     if (args.length() != 1 || !IsJSObject(args[0])) {                      \
       return CrashUnlessFuzzing(isolate);                                  \
     }                                                                      \
@@ -1831,72 +1831,72 @@ TYPED_ARRAYS(FIXED_TYPED_ARRAYS_CHECK_RUNTIME_FUNCTION)
 
 #undef FIXED_TYPED_ARRAYS_CHECK_RUNTIME_FUNCTION
 
-RUNTIME_FUNCTION(Runtime_IsConcatSpreadableProtector) {
+RUNTIME_FUNCTION(IsConcatSpreadableProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       Protectors::IsIsConcatSpreadableLookupChainIntact(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_TypedArrayLengthProtector) {
+RUNTIME_FUNCTION(TypedArrayLengthProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       Protectors::IsTypedArrayLengthLookupChainIntact(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_TypedArraySpeciesProtector) {
+RUNTIME_FUNCTION(TypedArraySpeciesProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       Protectors::IsTypedArraySpeciesLookupChainIntact(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_RegExpSpeciesProtector) {
+RUNTIME_FUNCTION(RegExpSpeciesProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       Protectors::IsRegExpSpeciesLookupChainIntact(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_PromiseSpeciesProtector) {
+RUNTIME_FUNCTION(PromiseSpeciesProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       Protectors::IsPromiseSpeciesLookupChainIntact(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_ArraySpeciesProtector) {
+RUNTIME_FUNCTION(ArraySpeciesProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       Protectors::IsArraySpeciesLookupChainIntact(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_MapIteratorProtector) {
+RUNTIME_FUNCTION(MapIteratorProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       Protectors::IsMapIteratorLookupChainIntact(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_SetIteratorProtector) {
+RUNTIME_FUNCTION(SetIteratorProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       Protectors::IsSetIteratorLookupChainIntact(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_StringIteratorProtector) {
+RUNTIME_FUNCTION(StringIteratorProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       Protectors::IsStringIteratorLookupChainIntact(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_ArrayIteratorProtector) {
+RUNTIME_FUNCTION(ArrayIteratorProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       Protectors::IsArrayIteratorLookupChainIntact(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_NoElementsProtector) {
+RUNTIME_FUNCTION(NoElementsProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(Protectors::IsNoElementsIntact(isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_StringWrapperToPrimitiveProtector) {
+RUNTIME_FUNCTION(StringWrapperToPrimitiveProtector) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(
       Protectors::IsStringWrapperToPrimitiveIntact(isolate));
@@ -1910,7 +1910,7 @@ RUNTIME_FUNCTION(Runtime_StringWrapperToPrimitiveProtector) {
 //
 // The current isolate should not be modified by this call and can keep running
 // once it completes.
-RUNTIME_FUNCTION(Runtime_SerializeDeserializeNow) {
+RUNTIME_FUNCTION(SerializeDeserializeNow) {
   // TODO(353971258): This function is not currently exposed to fuzzers.
   // Investigate if it should be.
   HandleScope scope(isolate);
@@ -1919,7 +1919,7 @@ RUNTIME_FUNCTION(Runtime_SerializeDeserializeNow) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_HeapObjectVerify) {
+RUNTIME_FUNCTION(HeapObjectVerify) {
   HandleScope shs(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -1938,7 +1938,7 @@ RUNTIME_FUNCTION(Runtime_HeapObjectVerify) {
   return isolate->heap()->ToBoolean(true);
 }
 
-RUNTIME_FUNCTION(Runtime_CompleteInobjectSlackTracking) {
+RUNTIME_FUNCTION(CompleteInobjectSlackTracking) {
   // TODO(353928347): This function is not currently exposed to fuzzers.
   // Investigate if it should be.
   HandleScope scope(isolate);
@@ -1952,20 +1952,20 @@ RUNTIME_FUNCTION(Runtime_CompleteInobjectSlackTracking) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_TurbofanStaticAssert) {
+RUNTIME_FUNCTION(TurbofanStaticAssert) {
   SealHandleScope shs(isolate);
   // Always lowered to StaticAssert node in Turbofan, so we never get here in
   // compiled code.
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_IsBeingInterpreted) {
+RUNTIME_FUNCTION(IsBeingInterpreted) {
   SealHandleScope shs(isolate);
   // Always lowered to false in Turbofan, so we never get here in compiled code.
   return ReadOnlyRoots(isolate).true_value();
 }
 
-RUNTIME_FUNCTION(Runtime_EnableCodeLoggingForTesting) {
+RUNTIME_FUNCTION(EnableCodeLoggingForTesting) {
   // The {NoopListener} currently does nothing on any callback, but reports
   // {true} on {is_listening_to_code_events()}. Feel free to add assertions to
   // any method to further test the code logging callbacks.
@@ -2021,7 +2021,7 @@ RUNTIME_FUNCTION(Runtime_EnableCodeLoggingForTesting) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_NewRegExpWithBacktrackLimit) {
+RUNTIME_FUNCTION(NewRegExpWithBacktrackLimit) {
   HandleScope scope(isolate);
   if (args.length() != 3 || !IsString(args[0]) || !IsString(args[1]) ||
       !IsSmi(args[2])) {
@@ -2045,17 +2045,17 @@ RUNTIME_FUNCTION(Runtime_NewRegExpWithBacktrackLimit) {
       isolate, JSRegExp::New(isolate, pattern, flags, backtrack_limit));
 }
 
-RUNTIME_FUNCTION(Runtime_Is64Bit) {
+RUNTIME_FUNCTION(Is64Bit) {
   SealHandleScope shs(isolate);
   return isolate->heap()->ToBoolean(kSystemPointerSize == 8);
 }
 
-RUNTIME_FUNCTION(Runtime_BigIntMaxLengthBits) {
+RUNTIME_FUNCTION(BigIntMaxLengthBits) {
   HandleScope scope(isolate);
   return *isolate->factory()->NewNumber(BigInt::kMaxLengthBits);
 }
 
-RUNTIME_FUNCTION(Runtime_IsSameHeapObject) {
+RUNTIME_FUNCTION(IsSameHeapObject) {
   HandleScope scope(isolate);
   if (args.length() != 2 || !IsHeapObject(args[0]) || !IsHeapObject(args[1])) {
     return CrashUnlessFuzzing(isolate);
@@ -2065,7 +2065,7 @@ RUNTIME_FUNCTION(Runtime_IsSameHeapObject) {
   return isolate->heap()->ToBoolean(obj1->address() == obj2->address());
 }
 
-RUNTIME_FUNCTION(Runtime_IsSharedString) {
+RUNTIME_FUNCTION(IsSharedString) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsHeapObject(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -2075,7 +2075,7 @@ RUNTIME_FUNCTION(Runtime_IsSharedString) {
                                     Cast<String>(obj)->IsShared());
 }
 
-RUNTIME_FUNCTION(Runtime_IsInWritableSharedSpace) {
+RUNTIME_FUNCTION(IsInWritableSharedSpace) {
   HandleScope scope(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -2085,7 +2085,7 @@ RUNTIME_FUNCTION(Runtime_IsInWritableSharedSpace) {
   return isolate->heap()->ToBoolean(HeapLayout::InWritableSharedSpace(*obj));
 }
 
-RUNTIME_FUNCTION(Runtime_ShareObject) {
+RUNTIME_FUNCTION(ShareObject) {
   // TODO(354005312): This function is not currently exposed to fuzzers.
   // Investigate if it should be.
   HandleScope scope(isolate);
@@ -2103,7 +2103,7 @@ RUNTIME_FUNCTION(Runtime_ShareObject) {
   return *shared;
 }
 
-RUNTIME_FUNCTION(Runtime_IsInPlaceInternalizableString) {
+RUNTIME_FUNCTION(IsInPlaceInternalizableString) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsHeapObject(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -2113,7 +2113,7 @@ RUNTIME_FUNCTION(Runtime_IsInPlaceInternalizableString) {
       IsString(*obj) && String::IsInPlaceInternalizable(Cast<String>(*obj)));
 }
 
-RUNTIME_FUNCTION(Runtime_IsInternalizedString) {
+RUNTIME_FUNCTION(IsInternalizedString) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsHeapObject(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -2122,7 +2122,7 @@ RUNTIME_FUNCTION(Runtime_IsInternalizedString) {
   return isolate->heap()->ToBoolean(IsInternalizedString(*obj));
 }
 
-RUNTIME_FUNCTION(Runtime_StringToCString) {
+RUNTIME_FUNCTION(StringToCString) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsString(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -2141,7 +2141,7 @@ RUNTIME_FUNCTION(Runtime_StringToCString) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_StringUtf8Value) {
+RUNTIME_FUNCTION(StringUtf8Value) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsString(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -2160,7 +2160,7 @@ RUNTIME_FUNCTION(Runtime_StringUtf8Value) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_SharedGC) {
+RUNTIME_FUNCTION(SharedGC) {
   SealHandleScope scope(isolate);
   if (!isolate->has_shared_space()) {
     return CrashUnlessFuzzing(isolate);
@@ -2170,7 +2170,7 @@ RUNTIME_FUNCTION(Runtime_SharedGC) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_AtomicsSynchronizationPrimitiveNumWaitersForTesting) {
+RUNTIME_FUNCTION(AtomicsSynchronizationPrimitiveNumWaitersForTesting) {
   HandleScope scope(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -2180,13 +2180,12 @@ RUNTIME_FUNCTION(Runtime_AtomicsSynchronizationPrimitiveNumWaitersForTesting) {
   return primitive->NumWaitersForTesting(isolate);
 }
 
-RUNTIME_FUNCTION(
-    Runtime_AtomicsSychronizationNumAsyncWaitersInIsolateForTesting) {
+RUNTIME_FUNCTION(AtomicsSychronizationNumAsyncWaitersInIsolateForTesting) {
   return Smi::FromInt(
       static_cast<uint32_t>(isolate->async_waiter_queue_nodes().size()));
 }
 
-RUNTIME_FUNCTION(Runtime_GetWeakCollectionSize) {
+RUNTIME_FUNCTION(GetWeakCollectionSize) {
   HandleScope scope(isolate);
   if (args.length() != 1 || !IsJSWeakCollection(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -2197,29 +2196,29 @@ RUNTIME_FUNCTION(Runtime_GetWeakCollectionSize) {
       Cast<EphemeronHashTable>(collection->table())->NumberOfElements());
 }
 
-RUNTIME_FUNCTION(Runtime_SetPriorityBestEffort) {
+RUNTIME_FUNCTION(SetPriorityBestEffort) {
   isolate->SetPriority(v8::Isolate::Priority::kBestEffort);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_SetPriorityUserVisible) {
+RUNTIME_FUNCTION(SetPriorityUserVisible) {
   isolate->SetPriority(v8::Isolate::Priority::kUserVisible);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_SetPriorityUserBlocking) {
+RUNTIME_FUNCTION(SetPriorityUserBlocking) {
   isolate->SetPriority(v8::Isolate::Priority::kUserBlocking);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_IsEfficiencyModeEnabled) {
+RUNTIME_FUNCTION(IsEfficiencyModeEnabled) {
   if (isolate->EfficiencyModeEnabled()) {
     return ReadOnlyRoots(isolate).true_value();
   }
   return ReadOnlyRoots(isolate).false_value();
 }
 
-RUNTIME_FUNCTION(Runtime_SetBatterySaverMode) {
+RUNTIME_FUNCTION(SetBatterySaverMode) {
   HandleScope scope(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -2238,14 +2237,14 @@ RUNTIME_FUNCTION(Runtime_SetBatterySaverMode) {
 
 // Returns true if the tiering state (liftoff, turbofan) of wasm functions can
 // be asserted in a predictable way.
-RUNTIME_FUNCTION(Runtime_IsWasmTieringPredictable) {
+RUNTIME_FUNCTION(IsWasmTieringPredictable) {
   DCHECK_EQ(args.length(), 0);
   const bool single_isolate = g_num_isolates_for_testing == 1;
   const bool stress_deopt = v8_flags.deopt_every_n_times > 0;
   return ReadOnlyRoots(isolate).boolean_value(single_isolate && !stress_deopt);
 }
 
-RUNTIME_FUNCTION(Runtime_GetFeedback) {
+RUNTIME_FUNCTION(GetFeedback) {
   HandleScope scope(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -2306,7 +2305,7 @@ RUNTIME_FUNCTION(Runtime_GetFeedback) {
 #endif  // not V8_JITLESS
 }
 
-RUNTIME_FUNCTION(Runtime_CheckNoWriteBarrierNeeded) {
+RUNTIME_FUNCTION(CheckNoWriteBarrierNeeded) {
 #if defined(V8_ENABLE_DEBUG_CODE) && !V8_DISABLE_WRITE_BARRIERS_BOOL
   DisallowGarbageCollection no_gc;
   if (args.length() != 2) {
@@ -2325,7 +2324,7 @@ RUNTIME_FUNCTION(Runtime_CheckNoWriteBarrierNeeded) {
 #endif
 }
 
-RUNTIME_FUNCTION(Runtime_ArrayBufferDetachForceWasm) {
+RUNTIME_FUNCTION(ArrayBufferDetachForceWasm) {
   HandleScope scope(isolate);
   DisallowGarbageCollection no_gc;
   if (args.length() > 2 || !IsJSArrayBuffer(*args.at(0))) {
