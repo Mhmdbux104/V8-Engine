@@ -16,6 +16,24 @@
       "message": "v8::Object::GetOwnPropertyDescriptor should be as safe as PropertyIterator - they both call i::JSReceiver::GetOwnPropertyDescriptor to get descriptor.\n\nPropertyIterator is about getting hundreds of properties much faster comparing with going through the public v8::Object API - not about avoiding side effects.",
       "revId": "1a7e7fcba8f5dcc6c0f9b1df686d225f227112ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81877ba7_45126c5d",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2025-05-02T19:17:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aafed1d_d5e7a135",
+      "revId": "1a7e7fcba8f5dcc6c0f9b1df686d225f227112ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
