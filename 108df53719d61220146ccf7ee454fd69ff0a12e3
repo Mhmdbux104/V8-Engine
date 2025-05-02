@@ -50,6 +50,24 @@
       "message": "Can we also add:\n```\n    UNION(kWsamNullFuncRef, refF(11).AsExact(), refNullF(11).AsExact());\n    INTERSECTION(kWasmNullFuncRef, refF(11).AsExact(), kWasmBottom);\n    UNION(kWasmNullFuncRef.AsExact(), refNullF(11), refNullF(11));\n    INTERSECTION(kWasmNullFuncRef.AsExact(), refNullF(11), kWasmNullFuncRef.AsExact());   \n    UNION(kWasmNullFuncRef.AsExact(), refNullF(11).AsExact(), refNullF(11).AsExact());\n    INTERSECTION(kWasmNullFuncRef.AsExact(), refNullF(11).AsExact(), kWasmBottom);\n    UNION(refF(11).AsExact(), refNullF(11).AsExact(), refNullF(11).AsExact());\n    INTERSECTION(refF(11).AsExact(), refNullF(11).AsExact(), refF(11).AsExact());\n```\nPlease double-check if the expected values make sense. 😊",
       "revId": "108df53719d61220146ccf7ee454fd69ff0a12e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53f57fa_cdfa023c",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-02T14:51:57Z",
+      "side": 1,
+      "message": "Ah I think `INTERSECTION(kWasmNullFuncRef.AsExact(), refNullF(11).AsExact(), kWasmBottom);` should be `INTERSECTION(kWasmNullFuncRef.AsExact(), refNullF(11).AsExact(), kWasmNullFuncRef.AsExact());`, right?",
+      "parentUuid": "7a1cfeef_45cbbe0b",
+      "revId": "108df53719d61220146ccf7ee454fd69ff0a12e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
