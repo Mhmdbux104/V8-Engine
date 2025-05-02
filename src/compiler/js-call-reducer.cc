@@ -575,8 +575,8 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
         outer_context, effect(), control()));
   }
 
-  void StoreContextNoCellSlot(TNode<Context> context, size_t slot_index,
-                              TNode<Object> value) {
+  void StoreContextSlot(TNode<Context> context, size_t slot_index,
+                        TNode<Object> value) {
     StoreField(AccessBuilder::ForContextSlot(slot_index), context, value);
   }
 
@@ -2441,12 +2441,11 @@ TNode<Object> PromiseBuiltinReducerAssembler::ReducePromiseConstructor(
   // Allocate a promise context for the closures below.
   TNode<Context> promise_context = CreateFunctionContext(
       native_context, context, PromiseBuiltins::kPromiseContextLength);
-  StoreContextNoCellSlot(promise_context, PromiseBuiltins::kPromiseSlot,
-                         promise);
-  StoreContextNoCellSlot(promise_context, PromiseBuiltins::kAlreadyResolvedSlot,
-                         FalseConstant());
-  StoreContextNoCellSlot(promise_context, PromiseBuiltins::kDebugEventSlot,
-                         TrueConstant());
+  StoreContextSlot(promise_context, PromiseBuiltins::kPromiseSlot, promise);
+  StoreContextSlot(promise_context, PromiseBuiltins::kAlreadyResolvedSlot,
+                   FalseConstant());
+  StoreContextSlot(promise_context, PromiseBuiltins::kDebugEventSlot,
+                   TrueConstant());
 
   // Allocate closures for the resolve and reject cases.
   SharedFunctionInfoRef resolve_sfi =
@@ -4467,6 +4466,7 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
   }
 
   DCHECK_EQ(arguments_list->opcode(), IrOpcode::kJSCreateLiteralArray);
+  int new_argument_count;
 
   // Find array length and elements' kind from the feedback's allocation
   // site's boilerplate JSArray.
@@ -4483,15 +4483,13 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
   JSArrayRef boilerplate_array = site.boilerplate(broker())->AsJSArray();
   int const array_length =
       boilerplate_array.GetBoilerplateLength(broker()).AsSmi();
-  SBXCHECK_GE(array_length, 0);
 
   // We'll replace the arguments_list input with {array_length} element loads.
-  uint32_t new_argument_count =
-      static_cast<uint32_t>(array_length) + argument_count - 1;
+  new_argument_count = argument_count - 1 + array_length;
 
   // Do not optimize calls with a large number of arguments.
   // Arbitrarily sets the limit to 32 arguments.
-  const uint32_t kMaxArityForOptimizedFunctionApply = 32;
+  const int kMaxArityForOptimizedFunctionApply = 32;
   if (new_argument_count > kMaxArityForOptimizedFunctionApply) {
     return NoChange();
   }
@@ -4547,10 +4545,10 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
   }
 
   NodeProperties::ChangeOp(
-      node, javascript()->Call(
-                JSCallNode::ArityForArgc(static_cast<int>(new_argument_count)),
-                frequency, feedback_source, ConvertReceiverMode::kAny,
-                speculation_mode, CallFeedbackRelation::kUnrelated));
+      node,
+      javascript()->Call(JSCallNode::ArityForArgc(new_argument_count),
+                         frequency, feedback_source, ConvertReceiverMode::kAny,
+                         speculation_mode, CallFeedbackRelation::kUnrelated));
   NodeProperties::ReplaceEffectInput(node, effect);
   return Changed(node).FollowedBy(ReduceJSCall(node));
 }
@@ -6571,16 +6569,35 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
   // was reliable.
   inference.InsertMapChecks(jsgraph(), &effect, control, p.feedback());
 
+  Node* js_iterator_flags = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForJSArrayIteratorFlags()),
+      iterator, effect, control);
+
+  Node* check_iterator_done = graph()->NewNode(
+      simplified()->NumberEqual(),
+      graph()->NewNode(
+          simplified()->NumberBitwiseAnd(), js_iterator_flags,
+          jsgraph()->ConstantNoHole(JSArrayIterator::DoneBit::kMask)),
+      jsgraph()->ZeroConstant());
+
+  Node* is_interator_done = graph()->NewNode(
+      common()->Branch(BranchHint::kFalse), check_iterator_done, control);
+
+  Node* done_effect = effect;
+
+  Node* is_not_iteartor_done =
+      graph()->NewNode(common()->IfTrue(), is_interator_done);
+
   if (IsTypedArrayElementsKind(elements_kind)) {
     // See if we can skip the detaching check.
     if (!dependencies()->DependOnArrayBufferDetachingProtector()) {
       // Bail out if the {iterated_object}s JSArrayBuffer was detached.
       Node* buffer = effect = graph()->NewNode(
           simplified()->LoadField(AccessBuilder::ForJSArrayBufferViewBuffer()),
-          iterated_object, effect, control);
+          iterated_object, effect, is_not_iteartor_done);
       Node* buffer_bit_field = effect = graph()->NewNode(
           simplified()->LoadField(AccessBuilder::ForJSArrayBufferBitField()),
-          buffer, effect, control);
+          buffer, effect, is_not_iteartor_done);
       Node* check = graph()->NewNode(
           simplified()->NumberEqual(),
           graph()->NewNode(
@@ -6590,7 +6607,7 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
       effect = graph()->NewNode(
           simplified()->CheckIf(DeoptimizeReason::kArrayBufferWasDetached,
                                 p.feedback()),
-          check, effect, control);
+          check, effect, is_not_iteartor_done);
     }
   }
 
@@ -6604,8 +6621,9 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
   } else {
     index_access.type = TypeCache::Get()->kJSArrayLengthType;
   }
-  Node* index = effect = graph()->NewNode(simplified()->LoadField(index_access),
-                                          iterator, effect, control);
+  Node* index = effect =
+      graph()->NewNode(simplified()->LoadField(index_access), iterator, effect,
+                       is_not_iteartor_done);
 
   // Load the elements of the {iterated_object}. While it feels
   // counter-intuitive to place the elements pointer load before
@@ -6615,7 +6633,7 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
   // reloads of the elements pointer.
   Node* elements = effect = graph()->NewNode(
       simplified()->LoadField(AccessBuilder::ForJSObjectElements()),
-      iterated_object, effect, control);
+      iterated_object, effect, is_not_iteartor_done);
 
   // Load the length of the {iterated_object}. Due to the map checks we
   // already know something about the length here, which we can leverage
@@ -6624,13 +6642,14 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
       IsTypedArrayElementsKind(elements_kind)
           ? AccessBuilder::ForJSTypedArrayLength()
           : AccessBuilder::ForJSArrayLength(elements_kind);
-  Node* length = effect = graph()->NewNode(
-      simplified()->LoadField(length_access), iterated_object, effect, control);
+  Node* length = effect =
+      graph()->NewNode(simplified()->LoadField(length_access), iterated_object,
+                       effect, is_not_iteartor_done);
 
   // Check whether {index} is within the valid range for the {iterated_object}.
   Node* check = graph()->NewNode(simplified()->NumberLessThan(), index, length);
-  Node* branch =
-      graph()->NewNode(common()->Branch(BranchHint::kNone), check, control);
+  Node* branch = graph()->NewNode(common()->Branch(BranchHint::kNone), check,
+                                  is_not_iteartor_done);
 
   Node* done_true;
   Node* value_true;
@@ -6738,16 +6757,24 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
       efalse = graph()->NewNode(simplified()->StoreField(index_access),
                                 iterator, end_index, efalse, if_false);
     }
+
+    efalse = graph()->NewNode(
+        simplified()->StoreField(AccessBuilder::ForJSArrayIteratorFlags()),
+        iterator, jsgraph()->ConstantNoHole(JSArrayIterator::Flag::kDone),
+        efalse, if_false);
   }
 
-  control = graph()->NewNode(common()->Merge(2), if_true, if_false);
-  effect = graph()->NewNode(common()->EffectPhi(2), etrue, efalse, control);
+  Node* if_done = graph()->NewNode(common()->IfFalse(), is_interator_done);
+
+  control = graph()->NewNode(common()->Merge(3), if_true, if_false, if_done);
+  effect = graph()->NewNode(common()->EffectPhi(3), etrue, efalse, done_effect,
+                            control);
   Node* value =
-      graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
-                       value_true, value_false, control);
+      graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 3),
+                       value_true, value_false, value_false, control);
   Node* done =
-      graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
-                       done_true, done_false, control);
+      graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 3),
+                       done_true, done_false, done_false, control);
 
   // Create IteratorResult object.
   value = effect = graph()->NewNode(javascript()->CreateIterResultObject(),

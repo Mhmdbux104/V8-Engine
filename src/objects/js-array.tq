@@ -4,6 +4,10 @@
 
 extern enum IterationKind extends uint31 { kKeys, kValues, kEntries }
 
+bitfield struct JSArrayIteratorFlags extends uint32 {
+  done: bool: 1 bit;
+}
+
 extern class JSArrayIterator extends JSObject {
   iterated_object: JSReceiver;
 
@@ -33,6 +37,8 @@ extern class JSArrayIterator extends JSObject {
   next_index: Number;
 
   kind: SmiTagged<IterationKind>;
+
+  flags: JSArrayIteratorFlags;
 }
 
 // Perform CreateArrayIterator (ES #sec-createarrayiterator).
@@ -46,7 +52,10 @@ macro CreateArrayIterator(
     elements: kEmptyFixedArray,
     iterated_object: array,
     next_index: nextIndex,
-    kind: SmiTag<IterationKind>(kind)
+    kind: SmiTag<IterationKind>(kind),
+    flags: JSArrayIteratorFlags {
+      done: false
+    }
   };
 }
 
