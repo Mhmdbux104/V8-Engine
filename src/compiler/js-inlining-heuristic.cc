@@ -734,6 +734,8 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
     if (reduction.Changed()) {
       if (!ignore_size) {
         total_inlined_bytecode_size_ += candidate.bytecode[0].value().length();
+      } else {
+        total_ignored_bytecode_size_ += candidate.bytecode[0].value().length();
       }
     }
     return reduction;
@@ -803,6 +805,9 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
       if (reduction.Changed()) {
         if (!ignore_size) {
           total_inlined_bytecode_size_ += candidate.bytecode[i]->length();
+        } else {
+          total_ignored_bytecode_size_ +=
+              candidate.bytecode[0].value().length();
         }
         // Killing the call node is not strictly necessary, but it is safer to
         // make sure we do not resurrect the node.
@@ -856,7 +861,10 @@ bool JSInliningHeuristic::CandidateCompare::operator()(
 
 void JSInliningHeuristic::PrintCandidates() {
   StdoutStream os;
-  os << candidates_.size() << " candidate(s) for inlining:" << std::endl;
+  os << candidates_.size() << " candidate(s) for inlining (inlined size "
+     << total_inlined_bytecode_size_ << ", ignored size "
+     << total_ignored_bytecode_size_ << ", limit "
+     << max_inlined_bytecode_size_cumulative_ << "):" << std::endl;
   for (const Candidate& candidate : candidates_) {
     os << "- candidate: " << candidate.node->op()->mnemonic() << " node #"
        << candidate.node->id() << " with frequency " << candidate.frequency
