@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0aa1341_1218187b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:25:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb699263_0a9c2962",
+      "revId": "068f4f53a7a0fe8acab7a8a3e53f0952dbf6c2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd6beb00_a9b0f668",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-02T17:48:08Z",
       "side": 1,
       "message": "Please add a `Bug: 42201538` field",
+      "revId": "068f4f53a7a0fe8acab7a8a3e53f0952dbf6c2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "add07cee_34689633",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:25:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6beb00_a9b0f668",
       "revId": "068f4f53a7a0fe8acab7a8a3e53f0952dbf6c2ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
