@@ -9,30 +9,6 @@
 
 namespace v8::internal::compiler::turboshaft {
 
-struct CsaEarlyMachineOptimizationPhase {
-  DECL_TURBOSHAFT_PHASE_CONSTANTS(CsaEarlyMachineOptimization)
-
-  void Run(PipelineData* data, Zone* temp_zone);
-};
-
-struct CsaLoadEliminationPhase {
-  DECL_TURBOSHAFT_PHASE_CONSTANTS(CsaLoadElimination)
-
-  void Run(PipelineData* data, Zone* temp_zone);
-};
-
-struct CsaLateEscapeAnalysisPhase {
-  DECL_TURBOSHAFT_PHASE_CONSTANTS(CsaLateEscapeAnalysis)
-
-  void Run(PipelineData* data, Zone* temp_zone);
-};
-
-struct CsaBranchEliminationPhase {
-  DECL_TURBOSHAFT_PHASE_CONSTANTS(CsaBranchElimination)
-
-  void Run(PipelineData* data, Zone* temp_zone);
-};
-
 struct CsaOptimizePhase {
   DECL_TURBOSHAFT_PHASE_CONSTANTS(CsaOptimize)
 

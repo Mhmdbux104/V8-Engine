@@ -5,11 +5,14 @@
 #include "src/compiler/turboshaft/pipelines.h"
 
 #include "src/compiler/pipeline-data-inl.h"
+#include "src/compiler/turboshaft/csa-branch-elimination-phase.h"
+#include "src/compiler/turboshaft/csa-early-machine-optimization-phase.h"
+#include "src/compiler/turboshaft/csa-late-escape-analysis-phase.h"
+#include "src/compiler/turboshaft/csa-load-elimination-phase.h"
 #include "src/compiler/turboshaft/csa-optimize-phase.h"
 #include "src/compiler/turboshaft/debug-feature-lowering-phase.h"
 #include "src/compiler/turboshaft/instruction-selection-normalization-reducer.h"
 #include "src/compiler/turboshaft/load-store-simplification-reducer.h"
-#include "src/compiler/turboshaft/stack-check-lowering-reducer.h"
 
 namespace v8::internal::compiler::turboshaft {
 
