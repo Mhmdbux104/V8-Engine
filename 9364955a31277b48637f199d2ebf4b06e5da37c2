@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db1ed0a_248542ee",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2025-05-02T20:06:22Z",
+      "side": 1,
+      "message": "tryCatch.Reset before Get call will clear the pending exception that (in theory) could happen during the GetOwnPropertyDescriptor call",
+      "revId": "9364955a31277b48637f199d2ebf4b06e5da37c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
