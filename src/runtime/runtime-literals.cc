@@ -573,7 +573,7 @@ MaybeDirectHandle<JSObject> CreateLiteral(Isolate* isolate,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
+RUNTIME_FUNCTION(CreateObjectLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   Handle<HeapObject> maybe_vector = args.at<HeapObject>(0);
@@ -586,7 +586,7 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
                    isolate, maybe_vector, literals_index, description, flags));
 }
 
-RUNTIME_FUNCTION(Runtime_CreateArrayLiteral) {
+RUNTIME_FUNCTION(CreateArrayLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   Handle<HeapObject> maybe_vector = args.at<HeapObject>(0);
@@ -599,7 +599,7 @@ RUNTIME_FUNCTION(Runtime_CreateArrayLiteral) {
                    isolate, maybe_vector, literals_index, elements, flags));
 }
 
-RUNTIME_FUNCTION(Runtime_CreateRegExpLiteral) {
+RUNTIME_FUNCTION(CreateRegExpLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   Handle<HeapObject> maybe_vector = args.at<HeapObject>(0);
