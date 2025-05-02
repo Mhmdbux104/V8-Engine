@@ -34,6 +34,8 @@ class V8_EXPORT_PRIVATE SandboxHardwareSupport {
 
   class V8_NODISCARD V8_ALLOW_UNUSED BlockAccessScope {
    public:
+    // TODO(saelo): consider enabling this only in DEBUG mode to avoid two PKEY
+    // mode switches in every SBXCHECK (and wherever else we use this feature).
 #ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
     explicit BlockAccessScope(int pkey);
     ~BlockAccessScope();
