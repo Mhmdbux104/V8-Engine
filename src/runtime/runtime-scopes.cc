@@ -28,13 +28,13 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_ThrowConstAssignError) {
+RUNTIME_FUNCTION(ThrowConstAssignError) {
   HandleScope scope(isolate);
   THROW_NEW_ERROR_RETURN_FAILURE(isolate,
                                  NewTypeError(MessageTemplate::kConstAssign));
 }
 
-RUNTIME_FUNCTION(Runtime_ThrowUsingAssignError) {
+RUNTIME_FUNCTION(ThrowUsingAssignError) {
   HandleScope scope(isolate);
   THROW_NEW_ERROR_RETURN_FAILURE(isolate,
                                  NewTypeError(MessageTemplate::kUsingAssign));
@@ -132,7 +132,7 @@ Tagged<Object> DeclareGlobal(Isolate* isolate,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_DeclareModuleExports) {
+RUNTIME_FUNCTION(DeclareModuleExports) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
 
@@ -176,7 +176,7 @@ RUNTIME_FUNCTION(Runtime_DeclareModuleExports) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_DeclareGlobals) {
+RUNTIME_FUNCTION(DeclareGlobals) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
 
@@ -233,7 +233,7 @@ RUNTIME_FUNCTION(Runtime_DeclareGlobals) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_InitializeDisposableStack) {
+RUNTIME_FUNCTION(InitializeDisposableStack) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
 
@@ -264,7 +264,7 @@ Maybe<bool> AddToDisposableStack(Isolate* isolate,
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
+RUNTIME_FUNCTION(AddDisposableValue) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
 
@@ -282,7 +282,7 @@ RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
   return *value;
 }
 
-RUNTIME_FUNCTION(Runtime_AddAsyncDisposableValue) {
+RUNTIME_FUNCTION(AddAsyncDisposableValue) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
 
@@ -304,7 +304,7 @@ RUNTIME_FUNCTION(Runtime_AddAsyncDisposableValue) {
   return *value;
 }
 
-RUNTIME_FUNCTION(Runtime_DisposeDisposableStack) {
+RUNTIME_FUNCTION(DisposeDisposableStack) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
 
@@ -343,7 +343,7 @@ RUNTIME_FUNCTION(Runtime_DisposeDisposableStack) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_HandleExceptionsInDisposeDisposableStack) {
+RUNTIME_FUNCTION(HandleExceptionsInDisposeDisposableStack) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
@@ -470,7 +470,7 @@ Tagged<Object> DeclareEvalHelper(Isolate* isolate, Handle<String> name,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_DeclareEvalFunction) {
+RUNTIME_FUNCTION(DeclareEvalFunction) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Handle<String> name = args.at<String>(0);
@@ -478,7 +478,7 @@ RUNTIME_FUNCTION(Runtime_DeclareEvalFunction) {
   return DeclareEvalHelper(isolate, name, value);
 }
 
-RUNTIME_FUNCTION(Runtime_DeclareEvalVar) {
+RUNTIME_FUNCTION(DeclareEvalVar) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<String> name = args.at<String>(0);
@@ -643,7 +643,7 @@ class ParameterArguments {
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_NewSloppyArguments) {
+RUNTIME_FUNCTION(NewSloppyArguments) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> callee = args.at<JSFunction>(0);
@@ -655,7 +655,7 @@ RUNTIME_FUNCTION(Runtime_NewSloppyArguments) {
                              static_cast<int>(arguments.size()));
 }
 
-RUNTIME_FUNCTION(Runtime_NewStrictArguments) {
+RUNTIME_FUNCTION(NewStrictArguments) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> callee = args.at<JSFunction>(0);
@@ -678,7 +678,7 @@ RUNTIME_FUNCTION(Runtime_NewStrictArguments) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_NewRestParameter) {
+RUNTIME_FUNCTION(NewRestParameter) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> callee = args.at<JSFunction>(0);
@@ -704,7 +704,7 @@ RUNTIME_FUNCTION(Runtime_NewRestParameter) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_NewClosure) {
+RUNTIME_FUNCTION(NewClosure) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<SharedFunctionInfo> shared = args.at<SharedFunctionInfo>(0);
@@ -716,7 +716,7 @@ RUNTIME_FUNCTION(Runtime_NewClosure) {
               .Build();
 }
 
-RUNTIME_FUNCTION(Runtime_NewClosure_Tenured) {
+RUNTIME_FUNCTION(NewClosure_Tenured) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<SharedFunctionInfo> shared = args.at<SharedFunctionInfo>(0);
@@ -730,7 +730,7 @@ RUNTIME_FUNCTION(Runtime_NewClosure_Tenured) {
               .Build();
 }
 
-RUNTIME_FUNCTION(Runtime_NewFunctionContext) {
+RUNTIME_FUNCTION(NewFunctionContext) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -741,7 +741,7 @@ RUNTIME_FUNCTION(Runtime_NewFunctionContext) {
 }
 
 // TODO(jgruber): Rename these functions to 'New...Context'.
-RUNTIME_FUNCTION(Runtime_PushWithContext) {
+RUNTIME_FUNCTION(PushWithContext) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSReceiver> extension_object = args.at<JSReceiver>(0);
@@ -752,7 +752,7 @@ RUNTIME_FUNCTION(Runtime_PushWithContext) {
 }
 
 // TODO(jgruber): Rename these functions to 'New...Context'.
-RUNTIME_FUNCTION(Runtime_PushCatchContext) {
+RUNTIME_FUNCTION(PushCatchContext) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> thrown_object = args.at(0);
@@ -763,7 +763,7 @@ RUNTIME_FUNCTION(Runtime_PushCatchContext) {
 }
 
 // TODO(jgruber): Rename these functions to 'New...Context'.
-RUNTIME_FUNCTION(Runtime_PushBlockContext) {
+RUNTIME_FUNCTION(PushBlockContext) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<ScopeInfo> scope_info = args.at<ScopeInfo>(0);
@@ -771,8 +771,7 @@ RUNTIME_FUNCTION(Runtime_PushBlockContext) {
   return *isolate->factory()->NewBlockContext(current, scope_info);
 }
 
-
-RUNTIME_FUNCTION(Runtime_DeleteLookupSlot) {
+RUNTIME_FUNCTION(DeleteLookupSlot) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<String> name = args.at<String>(0);
@@ -806,7 +805,6 @@ RUNTIME_FUNCTION(Runtime_DeleteLookupSlot) {
   MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
   return isolate->heap()->ToBoolean(result.FromJust());
 }
-
 
 namespace {
 
@@ -878,8 +876,7 @@ MaybeDirectHandle<Object> LoadLookupSlot(
 
 }  // namespace
 
-
-RUNTIME_FUNCTION(Runtime_LoadLookupSlot) {
+RUNTIME_FUNCTION(LoadLookupSlot) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<String> name = args.at<String>(0);
@@ -887,16 +884,14 @@ RUNTIME_FUNCTION(Runtime_LoadLookupSlot) {
                            LoadLookupSlot(isolate, name, kThrowOnError));
 }
 
-
-RUNTIME_FUNCTION(Runtime_LoadLookupSlotInsideTypeof) {
+RUNTIME_FUNCTION(LoadLookupSlotInsideTypeof) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<String> name = args.at<String>(0);
   RETURN_RESULT_OR_FAILURE(isolate, LoadLookupSlot(isolate, name, kDontThrow));
 }
 
-
-RUNTIME_FUNCTION_RETURN_PAIR(Runtime_LoadLookupSlotForCall) {
+RUNTIME_FUNCTION_RETURN_PAIR(LoadLookupSlotForCall) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<String> name = args.at<String>(0);
@@ -908,7 +903,7 @@ RUNTIME_FUNCTION_RETURN_PAIR(Runtime_LoadLookupSlotForCall) {
   return MakePair(*value, *receiver);
 }
 
-RUNTIME_FUNCTION(Runtime_LoadLookupSlotForCall_Baseline) {
+RUNTIME_FUNCTION(LoadLookupSlotForCall_Baseline) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Handle<String> name = args.at<String>(0);
@@ -996,8 +991,7 @@ MaybeDirectHandle<Object> StoreLookupSlot(
 
 }  // namespace
 
-
-RUNTIME_FUNCTION(Runtime_StoreLookupSlot_Sloppy) {
+RUNTIME_FUNCTION(StoreLookupSlot_Sloppy) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Handle<String> name = args.at<String>(0);
@@ -1008,7 +1002,7 @@ RUNTIME_FUNCTION(Runtime_StoreLookupSlot_Sloppy) {
       StoreLookupSlot(isolate, context, name, value, LanguageMode::kSloppy));
 }
 
-RUNTIME_FUNCTION(Runtime_StoreLookupSlot_Strict) {
+RUNTIME_FUNCTION(StoreLookupSlot_Strict) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Handle<String> name = args.at<String>(0);
@@ -1021,7 +1015,7 @@ RUNTIME_FUNCTION(Runtime_StoreLookupSlot_Strict) {
 
 // Store into a dynamic declaration context for sloppy-mode block-scoped
 // function hoisting which leaks out of an eval.
-RUNTIME_FUNCTION(Runtime_StoreLookupSlot_SloppyHoisting) {
+RUNTIME_FUNCTION(StoreLookupSlot_SloppyHoisting) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Handle<String> name = args.at<String>(0);
@@ -1035,7 +1029,7 @@ RUNTIME_FUNCTION(Runtime_StoreLookupSlot_SloppyHoisting) {
                                LanguageMode::kSloppy, lookup_flags));
 }
 
-RUNTIME_FUNCTION(Runtime_StoreGlobalNoHoleCheckForReplLetOrConst) {
+RUNTIME_FUNCTION(StoreGlobalNoHoleCheckForReplLetOrConst) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<String> name = args.at<String>(0);

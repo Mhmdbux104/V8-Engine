@@ -16,7 +16,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_GetSubstitution) {
+RUNTIME_FUNCTION(GetSubstitution) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   DirectHandle<String> matched = args.at<String>(0);
@@ -107,7 +107,7 @@ MaybeDirectHandle<String> StringReplaceOneCharWithString(
   }
 }
 
-RUNTIME_FUNCTION(Runtime_StringReplaceOneCharWithString) {
+RUNTIME_FUNCTION(StringReplaceOneCharWithString) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<String> subject = args.at<String>(0);
@@ -135,13 +135,13 @@ RUNTIME_FUNCTION(Runtime_StringReplaceOneCharWithString) {
   return isolate->StackOverflow();
 }
 
-RUNTIME_FUNCTION(Runtime_StringLastIndexOf) {
+RUNTIME_FUNCTION(StringLastIndexOf) {
   HandleScope handle_scope(isolate);
   return String::LastIndexOf(isolate, args.at(0), args.at(1),
                              isolate->factory()->undefined_value());
 }
 
-RUNTIME_FUNCTION(Runtime_StringSubstring) {
+RUNTIME_FUNCTION(StringSubstring) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<String> string = args.at<String>(0);
@@ -153,7 +153,7 @@ RUNTIME_FUNCTION(Runtime_StringSubstring) {
   return *isolate->factory()->NewSubString(string, start, end);
 }
 
-RUNTIME_FUNCTION(Runtime_StringAdd) {
+RUNTIME_FUNCTION(StringAdd) {
   // This is used by Wasm.
   SaveAndClearThreadInWasmFlag non_wasm_scope(isolate);
   HandleScope scope(isolate);
@@ -164,7 +164,7 @@ RUNTIME_FUNCTION(Runtime_StringAdd) {
                            isolate->factory()->NewConsString(str1, str2));
 }
 
-RUNTIME_FUNCTION(Runtime_StringAdd_LhsIsStringConstant_Internalize) {
+RUNTIME_FUNCTION(StringAdd_LhsIsStringConstant_Internalize) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<String> lhs = args.at<String>(0);
@@ -233,14 +233,14 @@ RUNTIME_FUNCTION(Runtime_StringAdd_LhsIsStringConstant_Internalize) {
   return *internalized;
 }
 
-RUNTIME_FUNCTION(Runtime_InternalizeString) {
+RUNTIME_FUNCTION(InternalizeString) {
   HandleScope handles(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<String> string = args.at<String>(0);
   return *isolate->factory()->InternalizeString(string);
 }
 
-RUNTIME_FUNCTION(Runtime_StringCharCodeAt) {
+RUNTIME_FUNCTION(StringCharCodeAt) {
   SaveAndClearThreadInWasmFlag non_wasm_scope(isolate);
   HandleScope handle_scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -260,7 +260,7 @@ RUNTIME_FUNCTION(Runtime_StringCharCodeAt) {
   return Smi::FromInt(subject->Get(i));
 }
 
-RUNTIME_FUNCTION(Runtime_StringCodePointAt) {
+RUNTIME_FUNCTION(StringCodePointAt) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(2, args.length());
 
@@ -295,7 +295,7 @@ RUNTIME_FUNCTION(Runtime_StringCodePointAt) {
                       (second_code_point + surrogate_offset));
 }
 
-RUNTIME_FUNCTION(Runtime_StringBuilderConcat) {
+RUNTIME_FUNCTION(StringBuilderConcat) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<FixedArray> array = args.at<FixedArray>(0);
@@ -354,7 +354,7 @@ RUNTIME_FUNCTION(Runtime_StringBuilderConcat) {
 
 // Converts a String to JSArray.
 // For example, "foo" => ["f", "o", "o"].
-RUNTIME_FUNCTION(Runtime_StringToArray) {
+RUNTIME_FUNCTION(StringToArray) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<String> s = args.at<String>(0);
@@ -405,7 +405,7 @@ RUNTIME_FUNCTION(Runtime_StringToArray) {
   return *isolate->factory()->NewJSArrayWithElements(elements);
 }
 
-RUNTIME_FUNCTION(Runtime_StringLessThan) {
+RUNTIME_FUNCTION(StringLessThan) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<String> x = args.at<String>(0);
@@ -416,7 +416,7 @@ RUNTIME_FUNCTION(Runtime_StringLessThan) {
       ComparisonResultToBool(Operation::kLessThan, result));
 }
 
-RUNTIME_FUNCTION(Runtime_StringLessThanOrEqual) {
+RUNTIME_FUNCTION(StringLessThanOrEqual) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<String> x = args.at<String>(0);
@@ -427,7 +427,7 @@ RUNTIME_FUNCTION(Runtime_StringLessThanOrEqual) {
       ComparisonResultToBool(Operation::kLessThanOrEqual, result));
 }
 
-RUNTIME_FUNCTION(Runtime_StringGreaterThan) {
+RUNTIME_FUNCTION(StringGreaterThan) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<String> x = args.at<String>(0);
@@ -438,7 +438,7 @@ RUNTIME_FUNCTION(Runtime_StringGreaterThan) {
       ComparisonResultToBool(Operation::kGreaterThan, result));
 }
 
-RUNTIME_FUNCTION(Runtime_StringGreaterThanOrEqual) {
+RUNTIME_FUNCTION(StringGreaterThanOrEqual) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<String> x = args.at<String>(0);
@@ -449,7 +449,7 @@ RUNTIME_FUNCTION(Runtime_StringGreaterThanOrEqual) {
       ComparisonResultToBool(Operation::kGreaterThanOrEqual, result));
 }
 
-RUNTIME_FUNCTION(Runtime_StringEqual) {
+RUNTIME_FUNCTION(StringEqual) {
   SaveAndClearThreadInWasmFlag non_wasm_scope(isolate);
   HandleScope handle_scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -473,7 +473,7 @@ RUNTIME_FUNCTION(Runtime_StringEqual) {
   return isolate->heap()->ToBoolean(String::Equals(isolate, x, y));
 }
 
-RUNTIME_FUNCTION(Runtime_StringCompare) {
+RUNTIME_FUNCTION(StringCompare) {
   SaveAndClearThreadInWasmFlag non_wasm_scope(isolate);
   DCHECK_EQ(2, args.length());
   HandleScope scope(isolate);
@@ -484,19 +484,19 @@ RUNTIME_FUNCTION(Runtime_StringCompare) {
   return Smi::FromInt(static_cast<int>(result));
 }
 
-RUNTIME_FUNCTION(Runtime_FlattenString) {
+RUNTIME_FUNCTION(FlattenString) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<String> str = args.at<String>(0);
   return *String::Flatten(isolate, str);
 }
 
-RUNTIME_FUNCTION(Runtime_StringMaxLength) {
+RUNTIME_FUNCTION(StringMaxLength) {
   SealHandleScope shs(isolate);
   return Smi::FromInt(String::kMaxLength);
 }
 
-RUNTIME_FUNCTION(Runtime_StringEscapeQuotes) {
+RUNTIME_FUNCTION(StringEscapeQuotes) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<String> string = args.at<String>(0);
@@ -548,7 +548,7 @@ RUNTIME_FUNCTION(Runtime_StringEscapeQuotes) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_StringIsWellFormed) {
+RUNTIME_FUNCTION(StringIsWellFormed) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<String> string = args.at<String>(0);
@@ -556,7 +556,7 @@ RUNTIME_FUNCTION(Runtime_StringIsWellFormed) {
       String::IsWellFormedUnicode(isolate, string));
 }
 
-RUNTIME_FUNCTION(Runtime_StringToWellFormed) {
+RUNTIME_FUNCTION(StringToWellFormed) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<String> source = args.at<String>(0);

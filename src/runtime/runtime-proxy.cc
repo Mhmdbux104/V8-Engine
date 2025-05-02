@@ -11,28 +11,28 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_IsJSProxy) {
+RUNTIME_FUNCTION(IsJSProxy) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   Tagged<Object> obj = args[0];
   return isolate->heap()->ToBoolean(IsJSProxy(obj));
 }
 
-RUNTIME_FUNCTION(Runtime_JSProxyGetHandler) {
+RUNTIME_FUNCTION(JSProxyGetHandler) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   auto proxy = Cast<JSProxy>(args[0]);
   return proxy->handler();
 }
 
-RUNTIME_FUNCTION(Runtime_JSProxyGetTarget) {
+RUNTIME_FUNCTION(JSProxyGetTarget) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   auto proxy = Cast<JSProxy>(args[0]);
   return proxy->target();
 }
 
-RUNTIME_FUNCTION(Runtime_GetPropertyWithReceiver) {
+RUNTIME_FUNCTION(GetPropertyWithReceiver) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(4, args.length());
@@ -59,7 +59,7 @@ RUNTIME_FUNCTION(Runtime_GetPropertyWithReceiver) {
   RETURN_RESULT_OR_FAILURE(isolate, Object::GetProperty(&it));
 }
 
-RUNTIME_FUNCTION(Runtime_SetPropertyWithReceiver) {
+RUNTIME_FUNCTION(SetPropertyWithReceiver) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(4, args.length());
@@ -81,7 +81,7 @@ RUNTIME_FUNCTION(Runtime_SetPropertyWithReceiver) {
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_CheckProxyGetSetTrapResult) {
+RUNTIME_FUNCTION(CheckProxyGetSetTrapResult) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(4, args.length());
@@ -95,7 +95,7 @@ RUNTIME_FUNCTION(Runtime_CheckProxyGetSetTrapResult) {
                                         JSProxy::AccessKind(access_kind)));
 }
 
-RUNTIME_FUNCTION(Runtime_CheckProxyHasTrapResult) {
+RUNTIME_FUNCTION(CheckProxyHasTrapResult) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(2, args.length());
@@ -107,7 +107,7 @@ RUNTIME_FUNCTION(Runtime_CheckProxyHasTrapResult) {
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_CheckProxyDeleteTrapResult) {
+RUNTIME_FUNCTION(CheckProxyDeleteTrapResult) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(2, args.length());
