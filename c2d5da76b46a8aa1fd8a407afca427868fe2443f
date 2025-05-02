@@ -26,6 +26,72 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "df1e9ea1_be4cd4f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-02T08:41:26Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e30cbcbc_99eef604",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd654f65_5725ab1f",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "/COMMIT_MSG",
+              "range": {
+                "startLine": 7,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 61
+              },
+              "replacement": "[turboshaft] Remove unused includes from csa-optimize-phase.cc"
+            }
+          ]
+        }
+      ],
+      "revId": "c2d5da76b46a8aa1fd8a407afca427868fe2443f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41391ed3_816a99bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-02T08:41:26Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e30cbcbc_99eef604",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "c2d5da76b46a8aa1fd8a407afca427868fe2443f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3860d947_f662a274",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
