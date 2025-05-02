@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "781e4bbf_9a51c5da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-02T11:16:56Z",
+      "side": 1,
+      "message": "Nico, PTAL src/compiler\n\nLeszek, PTAL everything (or feel free to suggest another review instead 😄)",
+      "revId": "921753f3c38df2a49709b0131240d32ee5d735e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
