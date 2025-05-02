@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "629a67b1_3280a918",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-02T11:41:19Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: PTAL.\n@nicohartmann@chromium.org: FYI as we discussed this a few days ago. 😊",
+      "revId": "f1b9f7c00a83d78e4d1ac1c24e88f379fd7da57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
