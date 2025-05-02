@@ -104,6 +104,24 @@
       "parentUuid": "a4bead5f_dad20aab",
       "revId": "108df53719d61220146ccf7ee454fd69ff0a12e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c382c119_30b33630",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-05-02T16:07:26Z",
+      "side": 1,
+      "message": "Will leave this to Jakob 👍",
+      "parentUuid": "a4bead5f_dad20aab",
+      "revId": "108df53719d61220146ccf7ee454fd69ff0a12e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
