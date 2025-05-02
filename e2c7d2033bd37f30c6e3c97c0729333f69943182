@@ -63,6 +63,30 @@
       },
       "revId": "e2c7d2033bd37f30c6e3c97c0729333f69943182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fa9989_f9b9b325",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3046,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-02T12:32:10Z",
+      "side": 1,
+      "message": "I am confused, shouldn\u0027t the entire if condition just be\n`FromConstantToBool(masm, is_little_endian_input().node())) \u003d\u003d V8_TARGET_BIG_ENDIAN_BOOL` ?",
+      "parentUuid": "68d35bf8_ffd0434b",
+      "range": {
+        "startLine": 3043,
+        "startChar": 10,
+        "endLine": 3046,
+        "endChar": 69
+      },
+      "revId": "e2c7d2033bd37f30c6e3c97c0729333f69943182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
