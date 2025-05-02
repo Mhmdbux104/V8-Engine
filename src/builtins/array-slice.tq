@@ -62,8 +62,9 @@ macro HandleFastAliasedSloppyArgumentsSlice(
   for (let current: Smi = start; current < to; ++current) {
     const e: Object = sloppyElements.mapped_entries[current];
     const newElement = UnsafeCast<(JSAny | TheHole)>(
-        e != TheHole ? argumentsContext.elements[UnsafeCast<Smi>(e)] :
-                       unmappedElements.objects[current]);
+        e != TheHole ?
+            LoadContextElement(argumentsContext, UnsafeCast<Smi>(e)) :
+            unmappedElements.objects[current]);
     // It is safe to skip the write barrier here because resultElements was
     // allocated together with result in a folded allocation.
     // TODO(turbofan): The verification of this fails at the moment due to
