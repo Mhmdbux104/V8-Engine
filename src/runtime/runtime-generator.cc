@@ -9,31 +9,31 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_AsyncFunctionAwait) {
+RUNTIME_FUNCTION(AsyncFunctionAwait) {
   // Runtime call is implemented in InterpreterIntrinsics and lowered in
   // JSIntrinsicLowering
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_AsyncFunctionEnter) {
+RUNTIME_FUNCTION(AsyncFunctionEnter) {
   // Runtime call is implemented in InterpreterIntrinsics and lowered in
   // JSIntrinsicLowering
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_AsyncFunctionReject) {
+RUNTIME_FUNCTION(AsyncFunctionReject) {
   // Runtime call is implemented in InterpreterIntrinsics and lowered in
   // JSIntrinsicLowering
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_AsyncFunctionResolve) {
+RUNTIME_FUNCTION(AsyncFunctionResolve) {
   // Runtime call is implemented in InterpreterIntrinsics and lowered in
   // JSIntrinsicLowering
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_CreateJSGeneratorObject) {
+RUNTIME_FUNCTION(CreateJSGeneratorObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -73,13 +73,13 @@ RUNTIME_FUNCTION(Runtime_CreateJSGeneratorObject) {
   return raw_generator;
 }
 
-RUNTIME_FUNCTION(Runtime_GeneratorClose) {
+RUNTIME_FUNCTION(GeneratorClose) {
   // Runtime call is implemented in InterpreterIntrinsics and lowered in
   // JSIntrinsicLowering
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_GeneratorGetFunction) {
+RUNTIME_FUNCTION(GeneratorGetFunction) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSGeneratorObject> generator = args.at<JSGeneratorObject>(0);
@@ -87,31 +87,31 @@ RUNTIME_FUNCTION(Runtime_GeneratorGetFunction) {
   return generator->function();
 }
 
-RUNTIME_FUNCTION(Runtime_AsyncGeneratorAwait) {
+RUNTIME_FUNCTION(AsyncGeneratorAwait) {
   // Runtime call is implemented in InterpreterIntrinsics and lowered in
   // JSIntrinsicLowering
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_AsyncGeneratorResolve) {
+RUNTIME_FUNCTION(AsyncGeneratorResolve) {
   // Runtime call is implemented in InterpreterIntrinsics and lowered in
   // JSIntrinsicLowering
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_AsyncGeneratorReject) {
+RUNTIME_FUNCTION(AsyncGeneratorReject) {
   // Runtime call is implemented in InterpreterIntrinsics and lowered in
   // JSIntrinsicLowering
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_AsyncGeneratorYieldWithAwait) {
+RUNTIME_FUNCTION(AsyncGeneratorYieldWithAwait) {
   // Runtime call is implemented in InterpreterIntrinsics and lowered in
   // JSIntrinsicLowering
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_GeneratorGetResumeMode) {
+RUNTIME_FUNCTION(GeneratorGetResumeMode) {
   // Runtime call is implemented in InterpreterIntrinsics and lowered in
   // JSIntrinsicLowering
   UNREACHABLE();
