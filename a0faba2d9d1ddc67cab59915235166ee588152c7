@@ -159,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "780c3034_70122002",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T20:09:21Z",
+      "side": 1,
+      "message": "No, if it\u0027s Temporal error a new template is warranted.",
+      "parentUuid": "fa8e86bc_070533b5",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5878c910_a20c0f66",
@@ -211,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7886f602_be9005c9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T20:09:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5249f5ac_44d45a8a",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1450d23_7ce92d10",
@@ -248,6 +284,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6f86452_e2216f78",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T20:09:21Z",
+      "side": 1,
+      "message": "That\u0027s a fair point about temporal_rs changing it. Throwing a catchable error here does mirror what Intl does with ICU errors, so I\u0027m fine with it. Out of curiosity, what have you seen user code do with ICU internal errors?",
+      "parentUuid": "ee56ceb1_5e302101",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37c99f60_53bedec4",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 4
@@ -277,6 +331,24 @@
       "side": 1,
       "message": "somewhat, the main change is that it used to use Unit (which had a kNotPresent), and now it uses TemporalUnit (which doesn\u0027t), so it was tweaked to use std::optional.\n\nI jumped between different ways of doing this; I considered keeping Unit around (felt unnecessary), and also doing `Maybe\u003coptional\u003cTemporalUnit\u003e\u003e` to *really* keep the original behavior, but that felt like overkill.",
       "parentUuid": "37c99f60_53bedec4",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d92a5d_61a9fa4e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T20:09:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1f97dbcf_efcb3d79",
       "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -353,6 +425,30 @@
       "side": 1,
       "message": "Yes: https://en.cppreference.com/w/cpp/language/aggregate_initialization\n\n(I don\u0027t know if C++20 is too new, but it does appear to work fine)",
       "parentUuid": "eea18870_08e34de1",
+      "range": {
+        "startLine": 1870,
+        "startChar": 40,
+        "endLine": 1870,
+        "endChar": 71
+      },
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec050023_fae6d34c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-02T20:09:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "73a9b66e_b6eab471",
       "range": {
         "startLine": 1870,
         "startChar": 40,
