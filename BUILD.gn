@@ -2457,6 +2457,10 @@ template("run_mksnapshot") {
 
     outputs = []
 
+    if (v8_enable_debugging_features) {
+      outputs += [ "$target_gen_dir/src/builtins/builtins-effects.cc" ]
+    }
+
     data = []
 
     if (current_os != "zos") {
@@ -2507,6 +2511,14 @@ template("run_mksnapshot") {
       # mksnapshot.cc). We set it here as well for clarity.
       "--no-use-ic",
     ]
+
+    if (v8_enable_debugging_features) {
+      args += [
+        "--builtins-effects-src",
+        rebase_path("$target_gen_dir/src/builtins/builtins-effects.cc",
+                    root_build_dir),
+      ]
+    }
 
     if (v8_verify_deterministic_mksnapshot) {
       # Flags that help debugging snapshot determinism.
@@ -2922,6 +2934,9 @@ v8_source_set("v8_snapshot") {
     } else {
       sources += [ "$target_gen_dir/embedded.s" ]
     }
+  }
+  if (v8_enable_debugging_features) {
+    sources += [ "$target_gen_dir/src/builtins/builtins-effects.cc" ]
   }
 
   configs = [ ":internal_config" ]
@@ -3355,6 +3370,7 @@ v8_header_set("v8_internal_headers") {
     "src/builtins/builtins-constructor.h",
     "src/builtins/builtins-definitions.h",
     "src/builtins/builtins-descriptors.h",
+    "src/builtins/builtins-effects.h",
     "src/builtins/builtins-inl.h",
     "src/builtins/builtins-promise.h",
     "src/builtins/builtins-utils-inl.h",
@@ -3564,6 +3580,7 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/turboshaft/builtin-call-descriptors.h",
     "src/compiler/turboshaft/code-elimination-and-simplification-phase.h",
     "src/compiler/turboshaft/copying-phase.h",
+    "src/compiler/turboshaft/csa-effects-computation-phase.h",
     "src/compiler/turboshaft/csa-optimize-phase.h",
     "src/compiler/turboshaft/dataview-lowering-reducer.h",
     "src/compiler/turboshaft/dead-code-elimination-reducer.h",
@@ -5078,6 +5095,7 @@ v8_compiler_sources = [
   "src/compiler/turboshaft/build-graph-phase.cc",
   "src/compiler/turboshaft/code-elimination-and-simplification-phase.cc",
   "src/compiler/turboshaft/copying-phase.cc",
+  "src/compiler/turboshaft/csa-effects-computation.cc",
   "src/compiler/turboshaft/csa-optimize-phase.cc",
   "src/compiler/turboshaft/debug-feature-lowering-phase.cc",
   "src/compiler/turboshaft/decompression-optimization-phase.cc",
@@ -7318,6 +7336,7 @@ if (current_toolchain == v8_generator_toolchain) {
 if (current_toolchain == v8_snapshot_toolchain) {
   v8_executable("mksnapshot") {
     sources = [
+      "src/snapshot/builtins-effects-dummy.cc",
       "src/snapshot/embedded/embedded-empty.cc",
       "src/snapshot/embedded/embedded-file-writer.cc",
       "src/snapshot/embedded/embedded-file-writer.h",

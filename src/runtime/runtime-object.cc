@@ -85,7 +85,7 @@ Maybe<bool> Runtime::DeleteObjectProperty(Isolate* isolate,
 }
 
 // ES #sec-object.keys
-RUNTIME_FUNCTION(Runtime_ObjectKeys) {
+RUNTIME_FUNCTION(ObjectKeys) {
   HandleScope scope(isolate);
   DirectHandle<Object> object = args.at(0);
 
@@ -105,7 +105,7 @@ RUNTIME_FUNCTION(Runtime_ObjectKeys) {
 }
 
 // ES #sec-object.getOwnPropertyNames
-RUNTIME_FUNCTION(Runtime_ObjectGetOwnPropertyNames) {
+RUNTIME_FUNCTION(ObjectGetOwnPropertyNames) {
   HandleScope scope(isolate);
   DirectHandle<Object> object = args.at(0);
 
@@ -126,7 +126,7 @@ RUNTIME_FUNCTION(Runtime_ObjectGetOwnPropertyNames) {
   return *keys;
 }
 
-RUNTIME_FUNCTION(Runtime_ObjectGetOwnPropertyNamesTryFast) {
+RUNTIME_FUNCTION(ObjectGetOwnPropertyNamesTryFast) {
   HandleScope scope(isolate);
   DirectHandle<Object> object = args.at(0);
 
@@ -157,7 +157,7 @@ RUNTIME_FUNCTION(Runtime_ObjectGetOwnPropertyNamesTryFast) {
 }
 
 // ES6 19.1.3.2
-RUNTIME_FUNCTION(Runtime_ObjectHasOwnProperty) {
+RUNTIME_FUNCTION(ObjectHasOwnProperty) {
   HandleScope scope(isolate);
   DirectHandle<Object> property = args.at(1);
 
@@ -228,7 +228,7 @@ RUNTIME_FUNCTION(Runtime_ObjectHasOwnProperty) {
   return ReadOnlyRoots(isolate).false_value();
 }
 
-RUNTIME_FUNCTION(Runtime_HasOwnConstDataProperty) {
+RUNTIME_FUNCTION(HasOwnConstDataProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> object = args.at(0);
@@ -256,11 +256,11 @@ RUNTIME_FUNCTION(Runtime_HasOwnConstDataProperty) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_IsDictPropertyConstTrackingEnabled) {
+RUNTIME_FUNCTION(IsDictPropertyConstTrackingEnabled) {
   return isolate->heap()->ToBoolean(V8_DICT_PROPERTY_CONST_TRACKING_BOOL);
 }
 
-RUNTIME_FUNCTION(Runtime_AddDictionaryProperty) {
+RUNTIME_FUNCTION(AddDictionaryProperty) {
   HandleScope scope(isolate);
   DirectHandle<JSObject> receiver = args.at<JSObject>(0);
   DirectHandle<Name> name = args.at<Name>(1);
@@ -293,7 +293,7 @@ RUNTIME_FUNCTION(Runtime_AddDictionaryProperty) {
   return *value;
 }
 
-RUNTIME_FUNCTION(Runtime_AddPrivateBrand) {
+RUNTIME_FUNCTION(AddPrivateBrand) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 4);
   DirectHandle<JSReceiver> receiver = args.at<JSReceiver>(0);
@@ -338,7 +338,7 @@ RUNTIME_FUNCTION(Runtime_AddPrivateBrand) {
 // ES6 section 19.1.2.2 Object.create ( O [ , Properties ] )
 // TODO(verwaest): Support the common cases with precached map directly in
 // an Object.create stub.
-RUNTIME_FUNCTION(Runtime_ObjectCreate) {
+RUNTIME_FUNCTION(ObjectCreate) {
   HandleScope scope(isolate);
   DirectHandle<Object> maybe_prototype = args.at(0);
   DirectHandle<Object> properties = args.at(1);
@@ -462,7 +462,7 @@ MaybeDirectHandle<Object> Runtime::DefineObjectOwnProperty(
   return value;
 }
 
-RUNTIME_FUNCTION(Runtime_InternalSetPrototype) {
+RUNTIME_FUNCTION(InternalSetPrototype) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSReceiver> obj = args.at<JSReceiver>(0);
@@ -473,7 +473,7 @@ RUNTIME_FUNCTION(Runtime_InternalSetPrototype) {
   return *obj;
 }
 
-RUNTIME_FUNCTION(Runtime_OptimizeObjectForAddingMultipleProperties) {
+RUNTIME_FUNCTION(OptimizeObjectForAddingMultipleProperties) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSObject> object = args.at<JSObject>(0);
@@ -487,7 +487,7 @@ RUNTIME_FUNCTION(Runtime_OptimizeObjectForAddingMultipleProperties) {
   return *object;
 }
 
-RUNTIME_FUNCTION(Runtime_ObjectValues) {
+RUNTIME_FUNCTION(ObjectValues) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -501,7 +501,7 @@ RUNTIME_FUNCTION(Runtime_ObjectValues) {
   return *isolate->factory()->NewJSArrayWithElements(values);
 }
 
-RUNTIME_FUNCTION(Runtime_ObjectValuesSkipFastPath) {
+RUNTIME_FUNCTION(ObjectValuesSkipFastPath) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -515,7 +515,7 @@ RUNTIME_FUNCTION(Runtime_ObjectValuesSkipFastPath) {
   return *isolate->factory()->NewJSArrayWithElements(value);
 }
 
-RUNTIME_FUNCTION(Runtime_ObjectEntries) {
+RUNTIME_FUNCTION(ObjectEntries) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -529,7 +529,7 @@ RUNTIME_FUNCTION(Runtime_ObjectEntries) {
   return *isolate->factory()->NewJSArrayWithElements(entries);
 }
 
-RUNTIME_FUNCTION(Runtime_ObjectEntriesSkipFastPath) {
+RUNTIME_FUNCTION(ObjectEntriesSkipFastPath) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -543,7 +543,7 @@ RUNTIME_FUNCTION(Runtime_ObjectEntriesSkipFastPath) {
   return *isolate->factory()->NewJSArrayWithElements(entries);
 }
 
-RUNTIME_FUNCTION(Runtime_ObjectIsExtensible) {
+RUNTIME_FUNCTION(ObjectIsExtensible) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> object = args.at(0);
@@ -556,7 +556,7 @@ RUNTIME_FUNCTION(Runtime_ObjectIsExtensible) {
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_JSReceiverPreventExtensionsThrow) {
+RUNTIME_FUNCTION(JSReceiverPreventExtensionsThrow) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSReceiver> object = args.at<JSReceiver>(0);
@@ -567,7 +567,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverPreventExtensionsThrow) {
   return *object;
 }
 
-RUNTIME_FUNCTION(Runtime_JSReceiverPreventExtensionsDontThrow) {
+RUNTIME_FUNCTION(JSReceiverPreventExtensionsDontThrow) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSReceiver> object = args.at<JSReceiver>(0);
@@ -578,7 +578,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverPreventExtensionsDontThrow) {
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_JSReceiverGetPrototypeOf) {
+RUNTIME_FUNCTION(JSReceiverGetPrototypeOf) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSReceiver> receiver = args.at<JSReceiver>(0);
@@ -587,7 +587,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverGetPrototypeOf) {
                            JSReceiver::GetPrototype(isolate, receiver));
 }
 
-RUNTIME_FUNCTION(Runtime_JSReceiverSetPrototypeOfThrow) {
+RUNTIME_FUNCTION(JSReceiverSetPrototypeOfThrow) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(2, args.length());
@@ -601,7 +601,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverSetPrototypeOfThrow) {
   return *object;
 }
 
-RUNTIME_FUNCTION(Runtime_JSReceiverSetPrototypeOfDontThrow) {
+RUNTIME_FUNCTION(JSReceiverSetPrototypeOfDontThrow) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(2, args.length());
@@ -614,7 +614,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverSetPrototypeOfDontThrow) {
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_GetProperty) {
+RUNTIME_FUNCTION(GetProperty) {
   HandleScope scope(isolate);
   DCHECK(args.length() == 3 || args.length() == 2);
   DirectHandle<JSAny> lookup_start_obj = args.at<JSAny>(0);
@@ -722,7 +722,7 @@ RUNTIME_FUNCTION(Runtime_GetProperty) {
                                           receiver_obj));
 }
 
-RUNTIME_FUNCTION(Runtime_SetKeyedProperty) {
+RUNTIME_FUNCTION(SetKeyedProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
@@ -735,7 +735,7 @@ RUNTIME_FUNCTION(Runtime_SetKeyedProperty) {
                                           StoreOrigin::kMaybeKeyed));
 }
 
-RUNTIME_FUNCTION(Runtime_DefineObjectOwnProperty) {
+RUNTIME_FUNCTION(DefineObjectOwnProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
@@ -748,7 +748,7 @@ RUNTIME_FUNCTION(Runtime_DefineObjectOwnProperty) {
                                                 StoreOrigin::kMaybeKeyed));
 }
 
-RUNTIME_FUNCTION(Runtime_SetNamedProperty) {
+RUNTIME_FUNCTION(SetNamedProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
@@ -778,7 +778,7 @@ Tagged<Object> DeleteProperty(Isolate* isolate, DirectHandle<Object> object,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_DeleteProperty) {
+RUNTIME_FUNCTION(DeleteProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<Object> object = args.at(0);
@@ -788,7 +788,7 @@ RUNTIME_FUNCTION(Runtime_DeleteProperty) {
                         static_cast<LanguageMode>(language_mode));
 }
 
-RUNTIME_FUNCTION(Runtime_ShrinkNameDictionary) {
+RUNTIME_FUNCTION(ShrinkNameDictionary) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<NameDictionary> dictionary = args.at<NameDictionary>(0);
@@ -796,7 +796,7 @@ RUNTIME_FUNCTION(Runtime_ShrinkNameDictionary) {
   return *NameDictionary::Shrink(isolate, dictionary);
 }
 
-RUNTIME_FUNCTION(Runtime_ShrinkSwissNameDictionary) {
+RUNTIME_FUNCTION(ShrinkSwissNameDictionary) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<SwissNameDictionary> dictionary =
@@ -806,7 +806,7 @@ RUNTIME_FUNCTION(Runtime_ShrinkSwissNameDictionary) {
 }
 
 // ES6 section 12.9.3, operator in.
-RUNTIME_FUNCTION(Runtime_HasProperty) {
+RUNTIME_FUNCTION(HasProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> object = args.at(0);
@@ -831,7 +831,7 @@ RUNTIME_FUNCTION(Runtime_HasProperty) {
   return isolate->heap()->ToBoolean(maybe.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_GetOwnPropertyKeys) {
+RUNTIME_FUNCTION(GetOwnPropertyKeys) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSReceiver> object = args.at<JSReceiver>(0);
@@ -847,7 +847,7 @@ RUNTIME_FUNCTION(Runtime_GetOwnPropertyKeys) {
   return *isolate->factory()->NewJSArrayWithElements(keys);
 }
 
-RUNTIME_FUNCTION(Runtime_ToFastProperties) {
+RUNTIME_FUNCTION(ToFastProperties) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> object = args.at(0);
@@ -858,13 +858,13 @@ RUNTIME_FUNCTION(Runtime_ToFastProperties) {
   return *object;
 }
 
-RUNTIME_FUNCTION(Runtime_AllocateHeapNumber) {
+RUNTIME_FUNCTION(AllocateHeapNumber) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   return *isolate->factory()->NewHeapNumber(0);
 }
 
-RUNTIME_FUNCTION(Runtime_NewObject) {
+RUNTIME_FUNCTION(NewObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSFunction> target = args.at<JSFunction>(0);
@@ -874,7 +874,7 @@ RUNTIME_FUNCTION(Runtime_NewObject) {
       JSObject::New(target, new_target, Handle<AllocationSite>::null()));
 }
 
-RUNTIME_FUNCTION(Runtime_GetDerivedMap) {
+RUNTIME_FUNCTION(GetDerivedMap) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSFunction> target = args.at<JSFunction>(0);
@@ -890,7 +890,7 @@ RUNTIME_FUNCTION(Runtime_GetDerivedMap) {
   }
 }
 
-RUNTIME_FUNCTION(Runtime_CompleteInobjectSlackTrackingForMap) {
+RUNTIME_FUNCTION(CompleteInobjectSlackTrackingForMap) {
   DisallowGarbageCollection no_gc;
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -901,7 +901,7 @@ RUNTIME_FUNCTION(Runtime_CompleteInobjectSlackTrackingForMap) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_TryMigrateInstance) {
+RUNTIME_FUNCTION(TryMigrateInstance) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSObject> js_object = args.at<JSObject>(0);
@@ -915,7 +915,7 @@ RUNTIME_FUNCTION(Runtime_TryMigrateInstance) {
   return *js_object;
 }
 
-RUNTIME_FUNCTION(Runtime_TryMigrateInstanceAndMarkMapAsMigrationTarget) {
+RUNTIME_FUNCTION(TryMigrateInstanceAndMarkMapAsMigrationTarget) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSObject> js_object = args.at<JSObject>(0);
@@ -948,7 +948,7 @@ static bool IsValidAccessor(Isolate* isolate, DirectHandle<Object> obj) {
 // Steps 9c & 12 - replace an existing data property with an accessor property.
 // Step 12 - update an existing accessor property with an accessor or generic
 //           descriptor.
-RUNTIME_FUNCTION(Runtime_DefineAccessorPropertyUnchecked) {
+RUNTIME_FUNCTION(DefineAccessorPropertyUnchecked) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   DirectHandle<JSObject> obj = args.at<JSObject>(0);
@@ -966,7 +966,7 @@ RUNTIME_FUNCTION(Runtime_DefineAccessorPropertyUnchecked) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_SetFunctionName) {
+RUNTIME_FUNCTION(SetFunctionName) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> value = args.at(0);
@@ -985,7 +985,7 @@ RUNTIME_FUNCTION(Runtime_SetFunctionName) {
   return *value;
 }
 
-RUNTIME_FUNCTION(Runtime_DefineKeyedOwnPropertyInLiteral) {
+RUNTIME_FUNCTION(DefineKeyedOwnPropertyInLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(6, args.length());
   DirectHandle<JSReceiver> object = args.at<JSReceiver>(0);
@@ -1049,7 +1049,7 @@ RUNTIME_FUNCTION(Runtime_DefineKeyedOwnPropertyInLiteral) {
   return *value;
 }
 
-RUNTIME_FUNCTION(Runtime_HasFastPackedElements) {
+RUNTIME_FUNCTION(HasFastPackedElements) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   auto obj = Cast<HeapObject>(args[0]);
@@ -1057,21 +1057,21 @@ RUNTIME_FUNCTION(Runtime_HasFastPackedElements) {
       IsFastPackedElementsKind(obj->map()->elements_kind()));
 }
 
-RUNTIME_FUNCTION(Runtime_IsJSReceiver) {
+RUNTIME_FUNCTION(IsJSReceiver) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   Tagged<Object> obj = args[0];
   return isolate->heap()->ToBoolean(IsJSReceiver(obj));
 }
 
-RUNTIME_FUNCTION(Runtime_GetFunctionName) {
+RUNTIME_FUNCTION(GetFunctionName) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
   return *JSFunction::GetName(isolate, function);
 }
 
-RUNTIME_FUNCTION(Runtime_DefineGetterPropertyUnchecked) {
+RUNTIME_FUNCTION(DefineGetterPropertyUnchecked) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSObject> object = args.at<JSObject>(0);
@@ -1095,7 +1095,7 @@ RUNTIME_FUNCTION(Runtime_DefineGetterPropertyUnchecked) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_SetDataProperties) {
+RUNTIME_FUNCTION(SetDataProperties) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSReceiver> target = args.at<JSReceiver>(0);
@@ -1113,7 +1113,7 @@ RUNTIME_FUNCTION(Runtime_SetDataProperties) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_CopyDataProperties) {
+RUNTIME_FUNCTION(CopyDataProperties) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSObject> target = args.at<JSObject>(0);
@@ -1168,7 +1168,7 @@ void CheckExcludedPropertiesAreOnCallerStack(Isolate* isolate, Address base,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_CopyDataPropertiesWithExcludedPropertiesOnStack) {
+RUNTIME_FUNCTION(CopyDataPropertiesWithExcludedPropertiesOnStack) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<Object> source = args.at(0);
@@ -1218,7 +1218,7 @@ RUNTIME_FUNCTION(Runtime_CopyDataPropertiesWithExcludedPropertiesOnStack) {
   return *target;
 }
 
-RUNTIME_FUNCTION(Runtime_DefineSetterPropertyUnchecked) {
+RUNTIME_FUNCTION(DefineSetterPropertyUnchecked) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSObject> object = args.at<JSObject>(0);
@@ -1242,48 +1242,48 @@ RUNTIME_FUNCTION(Runtime_DefineSetterPropertyUnchecked) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_ToObject) {
+RUNTIME_FUNCTION(ToObject) {
   // Runtime call is implemented in InterpreterIntrinsics and lowered in
   // JSIntrinsicLowering.
   UNREACHABLE();
 }
 
-RUNTIME_FUNCTION(Runtime_ToNumber) {
+RUNTIME_FUNCTION(ToNumber) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> input = args.at(0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToNumber(isolate, input));
 }
 
-RUNTIME_FUNCTION(Runtime_ToNumeric) {
+RUNTIME_FUNCTION(ToNumeric) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<Object> input = args.at(0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToNumeric(isolate, input));
 }
 
-RUNTIME_FUNCTION(Runtime_ToLength) {
+RUNTIME_FUNCTION(ToLength) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> input = args.at(0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToLength(isolate, input));
 }
 
-RUNTIME_FUNCTION(Runtime_ToString) {
+RUNTIME_FUNCTION(ToString) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> input = args.at(0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToString(isolate, input));
 }
 
-RUNTIME_FUNCTION(Runtime_ToName) {
+RUNTIME_FUNCTION(ToName) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> input = args.at(0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToName(isolate, input));
 }
 
-RUNTIME_FUNCTION(Runtime_HasInPrototypeChain) {
+RUNTIME_FUNCTION(HasInPrototypeChain) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> object = args.at(0);
@@ -1296,7 +1296,7 @@ RUNTIME_FUNCTION(Runtime_HasInPrototypeChain) {
 }
 
 // ES6 section 7.4.7 CreateIterResultObject ( value, done )
-RUNTIME_FUNCTION(Runtime_CreateIterResultObject) {
+RUNTIME_FUNCTION(CreateIterResultObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> value = args.at(0);
@@ -1305,7 +1305,7 @@ RUNTIME_FUNCTION(Runtime_CreateIterResultObject) {
       value, Object::BooleanValue(*done, isolate));
 }
 
-RUNTIME_FUNCTION(Runtime_CreateDataProperty) {
+RUNTIME_FUNCTION(CreateDataProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSReceiver> o = args.at<JSReceiver>(0);
@@ -1320,7 +1320,7 @@ RUNTIME_FUNCTION(Runtime_CreateDataProperty) {
   return *value;
 }
 
-RUNTIME_FUNCTION(Runtime_SetOwnPropertyIgnoreAttributes) {
+RUNTIME_FUNCTION(SetOwnPropertyIgnoreAttributes) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSObject> o = args.at<JSObject>(0);
@@ -1334,7 +1334,7 @@ RUNTIME_FUNCTION(Runtime_SetOwnPropertyIgnoreAttributes) {
 }
 
 // Returns a PropertyDescriptorObject (property-descriptor-object.h)
-RUNTIME_FUNCTION(Runtime_GetOwnPropertyDescriptorObject) {
+RUNTIME_FUNCTION(GetOwnPropertyDescriptorObject) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(2, args.length());
@@ -1538,7 +1538,7 @@ MaybeDirectHandle<Object> Runtime::SetPrivateMember(
   }
 }
 
-RUNTIME_FUNCTION(Runtime_GetPrivateMember) {
+RUNTIME_FUNCTION(GetPrivateMember) {
   HandleScope scope(isolate);
   // TODO(chromium:1381806) support specifying scopes, or selecting the right
   // one from the conflicting names.
@@ -1555,7 +1555,7 @@ RUNTIME_FUNCTION(Runtime_GetPrivateMember) {
                             receiver));
 }
 
-RUNTIME_FUNCTION(Runtime_SetPrivateMember) {
+RUNTIME_FUNCTION(SetPrivateMember) {
   HandleScope scope(isolate);
   // TODO(chromium:1381806) support specifying scopes, or selecting the right
   // one from the conflicting names.
@@ -1573,7 +1573,7 @@ RUNTIME_FUNCTION(Runtime_SetPrivateMember) {
                             receiver));
 }
 
-RUNTIME_FUNCTION(Runtime_LoadPrivateSetter) {
+RUNTIME_FUNCTION(LoadPrivateSetter) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
   DirectHandle<AccessorPair> pair = args.at<AccessorPair>(0);
@@ -1581,7 +1581,7 @@ RUNTIME_FUNCTION(Runtime_LoadPrivateSetter) {
   return pair->setter();
 }
 
-RUNTIME_FUNCTION(Runtime_LoadPrivateGetter) {
+RUNTIME_FUNCTION(LoadPrivateGetter) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
   DirectHandle<AccessorPair> pair = args.at<AccessorPair>(0);
@@ -1589,7 +1589,7 @@ RUNTIME_FUNCTION(Runtime_LoadPrivateGetter) {
   return pair->getter();
 }
 
-RUNTIME_FUNCTION(Runtime_CreatePrivateAccessors) {
+RUNTIME_FUNCTION(CreatePrivateAccessors) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 2);
   DCHECK(IsNull(args[0]) || IsJSFunction(args[0]));
@@ -1601,7 +1601,7 @@ RUNTIME_FUNCTION(Runtime_CreatePrivateAccessors) {
 
 // TODO(v8:11330) This is only here while the CSA/Torque implementation of
 // SwissNameDictionary is work in progress.
-RUNTIME_FUNCTION(Runtime_SwissTableAllocate) {
+RUNTIME_FUNCTION(SwissTableAllocate) {
   HandleScope scope(isolate);
   int at_least_space_for = args.smi_value_at(0);
 
@@ -1611,7 +1611,7 @@ RUNTIME_FUNCTION(Runtime_SwissTableAllocate) {
 
 // TODO(v8:11330) This is only here while the CSA/Torque implementation of
 // SwissNameDictionary is work in progress.
-RUNTIME_FUNCTION(Runtime_SwissTableAdd) {
+RUNTIME_FUNCTION(SwissTableAdd) {
   HandleScope scope(isolate);
   DirectHandle<SwissNameDictionary> table = args.at<SwissNameDictionary>(0);
   DirectHandle<Name> key = args.at<Name>(1);
@@ -1625,7 +1625,7 @@ RUNTIME_FUNCTION(Runtime_SwissTableAdd) {
 
 // TODO(v8:11330) This is only here while the CSA/Torque implementation of
 // SwissNameDictionary is work in progress.
-RUNTIME_FUNCTION(Runtime_SwissTableFindEntry) {
+RUNTIME_FUNCTION(SwissTableFindEntry) {
   HandleScope scope(isolate);
   DisallowGarbageCollection no_gc;
   auto table = Cast<SwissNameDictionary>(args[0]);
@@ -1638,7 +1638,7 @@ RUNTIME_FUNCTION(Runtime_SwissTableFindEntry) {
 
 // TODO(v8:11330) This is only here while the CSA/Torque implementation of
 // SwissNameDictionary is work in progress.
-RUNTIME_FUNCTION(Runtime_SwissTableUpdate) {
+RUNTIME_FUNCTION(SwissTableUpdate) {
   HandleScope scope(isolate);
   DisallowGarbageCollection no_gc;
   auto table = Cast<SwissNameDictionary>(args[0]);
@@ -1654,7 +1654,7 @@ RUNTIME_FUNCTION(Runtime_SwissTableUpdate) {
 
 // TODO(v8:11330) This is only here while the CSA/Torque implementation of
 // SwissNameDictionary is work in progress.
-RUNTIME_FUNCTION(Runtime_SwissTableDelete) {
+RUNTIME_FUNCTION(SwissTableDelete) {
   HandleScope scope(isolate);
   DirectHandle<SwissNameDictionary> table = args.at<SwissNameDictionary>(0);
   InternalIndex index(args.smi_value_at(1));
@@ -1664,7 +1664,7 @@ RUNTIME_FUNCTION(Runtime_SwissTableDelete) {
 
 // TODO(v8:11330) This is only here while the CSA/Torque implementation of
 // SwissNameDictionary is work in progress.
-RUNTIME_FUNCTION(Runtime_SwissTableEquals) {
+RUNTIME_FUNCTION(SwissTableEquals) {
   HandleScope scope(isolate);
   DisallowGarbageCollection no_gc;
   auto table = Cast<SwissNameDictionary>(args[0]);
@@ -1674,7 +1674,7 @@ RUNTIME_FUNCTION(Runtime_SwissTableEquals) {
 
 // TODO(v8:11330) This is only here while the CSA/Torque implementation of
 // SwissNameDictionary is work in progress.
-RUNTIME_FUNCTION(Runtime_SwissTableElementsCount) {
+RUNTIME_FUNCTION(SwissTableElementsCount) {
   HandleScope scope(isolate);
   DisallowGarbageCollection no_gc;
   auto table = Cast<SwissNameDictionary>(args[0]);
@@ -1683,7 +1683,7 @@ RUNTIME_FUNCTION(Runtime_SwissTableElementsCount) {
 
 // TODO(v8:11330) This is only here while the CSA/Torque implementation of
 // SwissNameDictionary is work in progress.
-RUNTIME_FUNCTION(Runtime_SwissTableKeyAt) {
+RUNTIME_FUNCTION(SwissTableKeyAt) {
   HandleScope scope(isolate);
   DisallowGarbageCollection no_gc;
   auto table = Cast<SwissNameDictionary>(args[0]);
@@ -1693,7 +1693,7 @@ RUNTIME_FUNCTION(Runtime_SwissTableKeyAt) {
 
 // TODO(v8:11330) This is only here while the CSA/Torque implementation of
 // SwissNameDictionary is work in progress.
-RUNTIME_FUNCTION(Runtime_SwissTableValueAt) {
+RUNTIME_FUNCTION(SwissTableValueAt) {
   HandleScope scope(isolate);
   DisallowGarbageCollection no_gc;
   auto table = Cast<SwissNameDictionary>(args[0]);
@@ -1703,7 +1703,7 @@ RUNTIME_FUNCTION(Runtime_SwissTableValueAt) {
 
 // TODO(v8:11330) This is only here while the CSA/Torque implementation of
 // SwissNameDictionary is work in progress.
-RUNTIME_FUNCTION(Runtime_SwissTableDetailsAt) {
+RUNTIME_FUNCTION(SwissTableDetailsAt) {
   HandleScope scope(isolate);
   DisallowGarbageCollection no_gc;
   auto table = Cast<SwissNameDictionary>(args[0]);

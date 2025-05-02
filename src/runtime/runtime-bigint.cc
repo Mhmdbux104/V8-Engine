@@ -9,7 +9,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_BigIntCompareToNumber) {
+RUNTIME_FUNCTION(BigIntCompareToNumber) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(3, args.length());
   int mode = args.smi_value_at(0);
@@ -20,7 +20,7 @@ RUNTIME_FUNCTION(Runtime_BigIntCompareToNumber) {
   return *isolate->factory()->ToBoolean(result);
 }
 
-RUNTIME_FUNCTION(Runtime_BigIntCompareToString) {
+RUNTIME_FUNCTION(BigIntCompareToString) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   int mode = args.smi_value_at(0);
@@ -34,7 +34,7 @@ RUNTIME_FUNCTION(Runtime_BigIntCompareToString) {
   return *isolate->factory()->ToBoolean(result);
 }
 
-RUNTIME_FUNCTION(Runtime_BigIntEqualToBigInt) {
+RUNTIME_FUNCTION(BigIntEqualToBigInt) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<BigInt> lhs = args.at<BigInt>(0);
@@ -43,7 +43,7 @@ RUNTIME_FUNCTION(Runtime_BigIntEqualToBigInt) {
   return *isolate->factory()->ToBoolean(result);
 }
 
-RUNTIME_FUNCTION(Runtime_BigIntEqualToNumber) {
+RUNTIME_FUNCTION(BigIntEqualToNumber) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<BigInt> lhs = args.at<BigInt>(0);
@@ -52,7 +52,7 @@ RUNTIME_FUNCTION(Runtime_BigIntEqualToNumber) {
   return *isolate->factory()->ToBoolean(result);
 }
 
-RUNTIME_FUNCTION(Runtime_BigIntEqualToString) {
+RUNTIME_FUNCTION(BigIntEqualToString) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<BigInt> lhs = args.at<BigInt>(0);
@@ -62,21 +62,21 @@ RUNTIME_FUNCTION(Runtime_BigIntEqualToString) {
   return *isolate->factory()->ToBoolean(maybe_result.FromJust());
 }
 
-RUNTIME_FUNCTION(Runtime_BigIntToNumber) {
+RUNTIME_FUNCTION(BigIntToNumber) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<BigInt> x = args.at<BigInt>(0);
   return *BigInt::ToNumber(isolate, x);
 }
 
-RUNTIME_FUNCTION(Runtime_ToBigInt) {
+RUNTIME_FUNCTION(ToBigInt) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> x = args.at(0);
   RETURN_RESULT_OR_FAILURE(isolate, BigInt::FromObject(isolate, x));
 }
 
-RUNTIME_FUNCTION(Runtime_ToBigIntConvertNumber) {
+RUNTIME_FUNCTION(ToBigIntConvertNumber) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Object> x = args.at(0);
@@ -95,7 +95,7 @@ RUNTIME_FUNCTION(Runtime_ToBigIntConvertNumber) {
   }
 }
 
-RUNTIME_FUNCTION(Runtime_BigIntExponentiate) {
+RUNTIME_FUNCTION(BigIntExponentiate) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> left_obj = args.at(0);
@@ -110,7 +110,7 @@ RUNTIME_FUNCTION(Runtime_BigIntExponentiate) {
   RETURN_RESULT_OR_FAILURE(isolate, BigInt::Exponentiate(isolate, left, right));
 }
 
-RUNTIME_FUNCTION(Runtime_BigIntUnaryOp) {
+RUNTIME_FUNCTION(BigIntUnaryOp) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<BigInt> x = args.at<BigInt>(0);

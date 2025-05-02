@@ -2731,7 +2731,7 @@ MaybeDirectHandle<Object> StoreInArrayLiteralIC::Store(
 // Static IC stub generators.
 //
 //
-RUNTIME_FUNCTION(Runtime_LoadIC_Miss) {
+RUNTIME_FUNCTION(LoadIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -2765,7 +2765,7 @@ RUNTIME_FUNCTION(Runtime_LoadIC_Miss) {
   }
 }
 
-RUNTIME_FUNCTION(Runtime_LoadNoFeedbackIC_Miss) {
+RUNTIME_FUNCTION(LoadNoFeedbackIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -2783,7 +2783,7 @@ RUNTIME_FUNCTION(Runtime_LoadNoFeedbackIC_Miss) {
   RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
 }
 
-RUNTIME_FUNCTION(Runtime_LoadWithReceiverNoFeedbackIC_Miss) {
+RUNTIME_FUNCTION(LoadWithReceiverNoFeedbackIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -2798,7 +2798,7 @@ RUNTIME_FUNCTION(Runtime_LoadWithReceiverNoFeedbackIC_Miss) {
   RETURN_RESULT_OR_FAILURE(isolate, ic.Load(object, key, true, receiver));
 }
 
-RUNTIME_FUNCTION(Runtime_LoadGlobalIC_Miss) {
+RUNTIME_FUNCTION(LoadGlobalIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -2827,7 +2827,7 @@ RUNTIME_FUNCTION(Runtime_LoadGlobalIC_Miss) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_LoadGlobalIC_Slow) {
+RUNTIME_FUNCTION(LoadGlobalIC_Slow) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   Handle<String> name = args.at<String>(0);
@@ -2843,7 +2843,7 @@ RUNTIME_FUNCTION(Runtime_LoadGlobalIC_Slow) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_LoadWithReceiverIC_Miss) {
+RUNTIME_FUNCTION(LoadWithReceiverIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -2860,7 +2860,7 @@ RUNTIME_FUNCTION(Runtime_LoadWithReceiverIC_Miss) {
   RETURN_RESULT_OR_FAILURE(isolate, ic.Load(object, key, true, receiver));
 }
 
-RUNTIME_FUNCTION(Runtime_KeyedLoadIC_Miss) {
+RUNTIME_FUNCTION(KeyedLoadIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -2880,7 +2880,7 @@ RUNTIME_FUNCTION(Runtime_KeyedLoadIC_Miss) {
   RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
 }
 
-RUNTIME_FUNCTION(Runtime_StoreIC_Miss) {
+RUNTIME_FUNCTION(StoreIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -2911,7 +2911,7 @@ RUNTIME_FUNCTION(Runtime_StoreIC_Miss) {
   RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
 }
 
-RUNTIME_FUNCTION(Runtime_DefineNamedOwnIC_Miss) {
+RUNTIME_FUNCTION(DefineNamedOwnIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -2943,7 +2943,7 @@ RUNTIME_FUNCTION(Runtime_DefineNamedOwnIC_Miss) {
   RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
 }
 
-RUNTIME_FUNCTION(Runtime_DefineNamedOwnIC_Slow) {
+RUNTIME_FUNCTION(DefineNamedOwnIC_Slow) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
@@ -2963,7 +2963,7 @@ RUNTIME_FUNCTION(Runtime_DefineNamedOwnIC_Slow) {
   return *value;
 }
 
-RUNTIME_FUNCTION(Runtime_StoreGlobalIC_Miss) {
+RUNTIME_FUNCTION(StoreGlobalIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -2980,7 +2980,7 @@ RUNTIME_FUNCTION(Runtime_StoreGlobalIC_Miss) {
   RETURN_RESULT_OR_FAILURE(isolate, ic.Store(key, value));
 }
 
-RUNTIME_FUNCTION(Runtime_StoreGlobalICNoFeedback_Miss) {
+RUNTIME_FUNCTION(StoreGlobalICNoFeedback_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -2995,7 +2995,7 @@ RUNTIME_FUNCTION(Runtime_StoreGlobalICNoFeedback_Miss) {
 
 // TODO(mythria): Remove Feedback vector and slot. Since they are not used apart
 // from the DCHECK.
-RUNTIME_FUNCTION(Runtime_StoreGlobalIC_Slow) {
+RUNTIME_FUNCTION(StoreGlobalIC_Slow) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -3047,7 +3047,7 @@ RUNTIME_FUNCTION(Runtime_StoreGlobalIC_Slow) {
                                           StoreOrigin::kMaybeKeyed));
 }
 
-RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Miss) {
+RUNTIME_FUNCTION(KeyedStoreIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -3092,7 +3092,7 @@ RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Miss) {
   }
 }
 
-RUNTIME_FUNCTION(Runtime_DefineKeyedOwnIC_Miss) {
+RUNTIME_FUNCTION(DefineKeyedOwnIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -3119,7 +3119,7 @@ RUNTIME_FUNCTION(Runtime_DefineKeyedOwnIC_Miss) {
   RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
 }
 
-RUNTIME_FUNCTION(Runtime_StoreInArrayLiteralIC_Miss) {
+RUNTIME_FUNCTION(StoreInArrayLiteralIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -3141,7 +3141,7 @@ RUNTIME_FUNCTION(Runtime_StoreInArrayLiteralIC_Miss) {
                            ic.Store(Cast<JSArray>(receiver), key, value));
 }
 
-RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Slow) {
+RUNTIME_FUNCTION(KeyedStoreIC_Slow) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -3153,7 +3153,7 @@ RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Slow) {
                                           StoreOrigin::kMaybeKeyed));
 }
 
-RUNTIME_FUNCTION(Runtime_DefineKeyedOwnIC_Slow) {
+RUNTIME_FUNCTION(DefineKeyedOwnIC_Slow) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -3165,7 +3165,7 @@ RUNTIME_FUNCTION(Runtime_DefineKeyedOwnIC_Slow) {
                                                 StoreOrigin::kNamed));
 }
 
-RUNTIME_FUNCTION(Runtime_StoreInArrayLiteralIC_Slow) {
+RUNTIME_FUNCTION(StoreInArrayLiteralIC_Slow) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -3176,7 +3176,7 @@ RUNTIME_FUNCTION(Runtime_StoreInArrayLiteralIC_Slow) {
   return *value;
 }
 
-RUNTIME_FUNCTION(Runtime_ElementsTransitionAndStoreIC_Miss) {
+RUNTIME_FUNCTION(ElementsTransitionAndStoreIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(6, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -3502,7 +3502,7 @@ static MaybeDirectHandle<JSObject> CloneObjectSlowPath(
   return new_object;
 }
 
-RUNTIME_FUNCTION(Runtime_CloneObjectIC_Slow) {
+RUNTIME_FUNCTION(CloneObjectIC_Slow) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<Object> source = args.at(0);
@@ -3653,7 +3653,7 @@ void SetCloneTargetMapUnsupported(Isolate* isolate,
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
+RUNTIME_FUNCTION(CloneObjectIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<Object> source = args.at(0);
@@ -3765,7 +3765,7 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
                            CloneObjectSlowPath(isolate, source, flags));
 }
 
-RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
+RUNTIME_FUNCTION(StoreCallbackProperty) {
   DirectHandle<JSObject> receiver = args.at<JSObject>(0);
   DirectHandle<JSObject> holder = args.at<JSObject>(1);
   DirectHandle<AccessorInfo> info = args.at<AccessorInfo>(2);
@@ -3840,7 +3840,7 @@ bool MaybeCanCloneObjectForObjectAssign(DirectHandle<JSReceiver> source,
 // * A map to be used with FastCloneJSObject
 // * Undefined if fast cloning is not possible
 // * True if assignment must be skipped (i.e., the runtime already did it)
-RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
+RUNTIME_FUNCTION(ObjectAssignTryFastcase) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   auto source = Cast<JSReceiver>(args.at(0));
@@ -3922,7 +3922,7 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
  * Loads a property with an interceptor performing post interceptor
  * lookup if interceptor failed.
  */
-RUNTIME_FUNCTION(Runtime_LoadPropertyWithInterceptor) {
+RUNTIME_FUNCTION(LoadPropertyWithInterceptor) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   DirectHandle<Name> name = args.at<Name>(0);
@@ -3982,7 +3982,7 @@ RUNTIME_FUNCTION(Runtime_LoadPropertyWithInterceptor) {
       isolate, NewReferenceError(MessageTemplate::kNotDefined, it.name()));
 }
 
-RUNTIME_FUNCTION(Runtime_StorePropertyWithInterceptor) {
+RUNTIME_FUNCTION(StorePropertyWithInterceptor) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -4048,7 +4048,7 @@ RUNTIME_FUNCTION(Runtime_StorePropertyWithInterceptor) {
   return *value;
 }
 
-RUNTIME_FUNCTION(Runtime_LoadElementWithInterceptor) {
+RUNTIME_FUNCTION(LoadElementWithInterceptor) {
   // TODO(verwaest): This should probably get the holder and receiver as input.
   HandleScope scope(isolate);
   DirectHandle<JSObject> receiver = args.at<JSObject>(0);
@@ -4074,7 +4074,7 @@ RUNTIME_FUNCTION(Runtime_LoadElementWithInterceptor) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_KeyedHasIC_Miss) {
+RUNTIME_FUNCTION(KeyedHasIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   // Runtime functions don't follow the IC's calling convention.
@@ -4094,7 +4094,7 @@ RUNTIME_FUNCTION(Runtime_KeyedHasIC_Miss) {
   RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
 }
 
-RUNTIME_FUNCTION(Runtime_HasElementWithInterceptor) {
+RUNTIME_FUNCTION(HasElementWithInterceptor) {
   HandleScope scope(isolate);
   DirectHandle<JSObject> receiver = args.at<JSObject>(0);
   DCHECK_GE(args.smi_value_at(1), 0);
