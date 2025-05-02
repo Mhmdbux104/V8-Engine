@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b5d48c_1ccee23d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T16:58:26Z",
+      "side": 1,
+      "message": "I figured this function will be useful for the rest of the types as well. It\u0027s a fair amount of boilerplate.",
+      "revId": "b6fec270354badde2ab20ad21041707586f8b633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d747d18_c3640d4f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T16:58:26Z",
+      "side": 1,
+      "message": "This code probably can become its own function but I\u0027ll do that later when I need it",
+      "revId": "b6fec270354badde2ab20ad21041707586f8b633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd36df79_5f5a064b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T16:58:26Z",
+      "side": 1,
+      "message": "This code is largely copied from the old code, but I tweaked it to use temporal_rs::TemporalUnit\n\nA big difference is that the old Unit type had its own kNotPresent variant, whereas TemporalUnit does not, but this code does conditionally allow for the unit to be absent.\n\nstd::optional is used because that\u0027s what temporal_rs wants.",
+      "revId": "b6fec270354badde2ab20ad21041707586f8b633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecf9172_3f24654e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T16:58:26Z",
+      "side": 1,
+      "message": "temporal_rs uses a Rust i128, but its CAPI uses this type because C++ does not have a standard fully-available int128_t type. Oh well.",
+      "revId": "b6fec270354badde2ab20ad21041707586f8b633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d08dcdb_5e1d6ea4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T16:58:26Z",
+      "side": 1,
+      "message": "Furthermore, the optional None case does not necessarily mean error.",
+      "revId": "b6fec270354badde2ab20ad21041707586f8b633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cded73fa_d13af33f",
+        "filename": "src/objects/js-temporal-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T16:58:26Z",
+      "side": 1,
+      "message": "I renamed this function since the spec has an assertion, and callers call it immediately after checking validity, but the Rust code handles the validity check so you don\u0027t need to invoke it twice.",
+      "revId": "b6fec270354badde2ab20ad21041707586f8b633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

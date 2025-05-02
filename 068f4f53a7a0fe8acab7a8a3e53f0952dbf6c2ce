@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1269415f_38dd1b70",
+        "filename": "src/objects/js-temporal-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T16:58:26Z",
+      "side": 0,
+      "message": "These APIs no longer exist upstream.",
+      "revId": "068f4f53a7a0fe8acab7a8a3e53f0952dbf6c2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
