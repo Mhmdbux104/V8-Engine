@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2feb247e_b5733720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-02T09:35:24Z",
+      "side": 1,
+      "message": "Thanks! LGTM with a comment.",
+      "revId": "3ed79840f7c8607b63f6aff627763804693ef45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f054e3_f6b140f6",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-02T09:35:24Z",
+      "side": 1,
+      "message": "Please add `// TODO(jkummerow): Refactor {IsNullSentinel} and use that here.`",
+      "range": {
+        "startLine": 414,
+        "startChar": 2,
+        "endLine": 414,
+        "endChar": 22
+      },
+      "revId": "3ed79840f7c8607b63f6aff627763804693ef45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
