@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7adf6d9_211a2e37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-02T16:59:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "8650d4f792d836431f0b60f610c93d606bdd8f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3721a5f_a002ed7b",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-02T16:59:59Z",
+      "side": 1,
+      "message": "I appreciate the effort, next time I\u0027d probably still just test this with an mjsunit test, that might be significantly more convenient. 😊",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 6
+      },
+      "revId": "8650d4f792d836431f0b60f610c93d606bdd8f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
