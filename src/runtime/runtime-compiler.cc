@@ -89,7 +89,8 @@ RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
   DCHECK_EQ(1, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
   DirectHandle<SharedFunctionInfo> sfi(function->shared(), isolate);
-  DCHECK(sfi->HasBaselineCode());
+  CHECK(sfi->HasBaselineCode());
+  DirectHandle<Code> baseline_code(sfi->baseline_code(kAcquireLoad), isolate);
   {
     if (!V8_ENABLE_LEAPTIERING_BOOL || !function->has_feedback_vector()) {
       IsCompiledScope is_compiled_scope(*sfi, isolate);
@@ -99,18 +100,16 @@ RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
                                                 &is_compiled_scope);
     }
     DisallowGarbageCollection no_gc;
-    Tagged<Code> baseline_code = sfi->baseline_code(kAcquireLoad);
-    function->UpdateCodeKeepTieringRequests(isolate, baseline_code);
+    function->UpdateCodeKeepTieringRequests(isolate, *baseline_code);
 #ifdef V8_ENABLE_LEAPTIERING
-    return baseline_code;
+    return *baseline_code;
   }
 #else
-    if V8_LIKELY (!v8_flags.log_function_events) return baseline_code;
+    if V8_LIKELY (!v8_flags.log_function_events) return *baseline_code;
   }
   DCHECK(v8_flags.log_function_events);
   LogExecution(isolate, function);
-  // LogExecution might allocate, reload the baseline code
-  return sfi->baseline_code(kAcquireLoad);
+  return *baseline_code;
 #endif  // V8_ENABLE_LEAPTIERING
 }
 
