@@ -16,6 +16,98 @@
       "message": "Nico, PTAL src/compiler\n\nLeszek, PTAL everything (or feel free to suggest another review instead 😄)",
       "revId": "921753f3c38df2a49709b0131240d32ee5d735e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6662ab76_5ebe5e93",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-02T12:33:02Z",
+      "side": 1,
+      "message": "probably worth extracting this to a separate file, which is not included in the shipped binary.",
+      "range": {
+        "startLine": 672,
+        "startChar": 27,
+        "endLine": 672,
+        "endChar": 32
+      },
+      "revId": "921753f3c38df2a49709b0131240d32ee5d735e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45f4f2e_0e8897a0",
+        "filename": "src/execution/arguments.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-02T12:33:02Z",
+      "side": 1,
+      "message": "it was nice being able to grep for `Runtime_Foo` -- any reason to not keep that?",
+      "range": {
+        "startLine": 140,
+        "startChar": 48,
+        "endLine": 140,
+        "endChar": 56
+      },
+      "revId": "921753f3c38df2a49709b0131240d32ee5d735e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72f55a9_85c00ffc",
+        "filename": "src/execution/arguments.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-02T12:33:02Z",
+      "side": 1,
+      "message": "why not put the `DisallowGarbageCollection` directly in here?",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "921753f3c38df2a49709b0131240d32ee5d735e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe8d8cd_c8bd34dd",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-02T12:33:02Z",
+      "side": 1,
+      "message": "how about making this an enum, maybe even a FlagSet (for possible future flags, e.g. \"transitioning\")?",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "921753f3c38df2a49709b0131240d32ee5d735e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
