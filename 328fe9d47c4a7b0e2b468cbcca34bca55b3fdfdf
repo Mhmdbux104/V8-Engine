@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4071e1e_9d548d1c",
+        "filename": "src/debug/debug-scopes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-02T09:50:02Z",
+      "side": 1,
+      "message": "wouldn\u0027t this be the other way around? Does it matter? Do you ever HasContext without NeedsContext?",
+      "range": {
+        "startLine": 109,
+        "startChar": 56,
+        "endLine": 109,
+        "endChar": 58
+      },
+      "revId": "328fe9d47c4a7b0e2b468cbcca34bca55b3fdfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
