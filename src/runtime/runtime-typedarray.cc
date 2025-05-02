@@ -16,7 +16,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_ArrayBufferDetach) {
+RUNTIME_FUNCTION(ArrayBufferDetach) {
   HandleScope scope(isolate);
   // This runtime function is exposed in ClusterFuzz and as such has to
   // support arbitrary arguments.
@@ -32,7 +32,7 @@ RUNTIME_FUNCTION(Runtime_ArrayBufferDetach) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_ArrayBufferSetDetachKey) {
+RUNTIME_FUNCTION(ArrayBufferSetDetachKey) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   Handle<Object> argument = args.at(0);
@@ -48,7 +48,7 @@ RUNTIME_FUNCTION(Runtime_ArrayBufferSetDetachKey) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_TypedArrayCopyElements) {
+RUNTIME_FUNCTION(TypedArrayCopyElements) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   DirectHandle<JSTypedArray> target = args.at<JSTypedArray>(0);
@@ -59,14 +59,14 @@ RUNTIME_FUNCTION(Runtime_TypedArrayCopyElements) {
   return accessor->CopyElements(isolate, source, target, length, 0);
 }
 
-RUNTIME_FUNCTION(Runtime_TypedArrayGetBuffer) {
+RUNTIME_FUNCTION(TypedArrayGetBuffer) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSTypedArray> holder = args.at<JSTypedArray>(0);
   return *holder->GetBuffer();
 }
 
-RUNTIME_FUNCTION(Runtime_GrowableSharedArrayBufferByteLength) {
+RUNTIME_FUNCTION(GrowableSharedArrayBufferByteLength) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<JSArrayBuffer> array_buffer = args.at<JSArrayBuffer>(0);
@@ -112,7 +112,7 @@ bool LessThanFloat16RawBits(uint16_t x, uint16_t y) {
 
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_TypedArraySortFast) {
+RUNTIME_FUNCTION(TypedArraySortFast) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
@@ -207,7 +207,7 @@ RUNTIME_FUNCTION(Runtime_TypedArraySortFast) {
   return *array;
 }
 
-RUNTIME_FUNCTION(Runtime_TypedArraySet) {
+RUNTIME_FUNCTION(TypedArraySet) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   DirectHandle<JSTypedArray> target = args.at<JSTypedArray>(0);
@@ -220,7 +220,7 @@ RUNTIME_FUNCTION(Runtime_TypedArraySet) {
   return accessor->CopyElements(isolate, source, target, length, offset);
 }
 
-RUNTIME_FUNCTION(Runtime_ArrayBufferMaxByteLength) {
+RUNTIME_FUNCTION(ArrayBufferMaxByteLength) {
   HandleScope shs(isolate);
   size_t heap_max = isolate->array_buffer_allocator()->MaxAllocationSize();
   return *isolate->factory()->NewNumber(heap_max);

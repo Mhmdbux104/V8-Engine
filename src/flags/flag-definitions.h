@@ -1334,6 +1334,13 @@ DEFINE_BOOL(trace_verify_csa, false, "trace code stubs verification")
 DEFINE_STRING(csa_trap_on_node, nullptr,
               "trigger break point when a node with given id is created in "
               "given stub. The format is: StubName,NodeId")
+DEFINE_STRING(
+    builtins_effects_src, nullptr,
+    "path where to generate builtins-effects.h (used for mksnapshot only)")
+DEFINE_BOOL(fail_mksnapshot_if_outdated_builtins_effects, false,
+            "if true, then mksnapshot will fail if builtins effects are "
+            "outdated, requiring you to manually run "
+            "tools/dev/update-builtins-effects.py (used for mksnapshot only)")
 DEFINE_BOOL_READONLY(fixed_array_bounds_checks, true,
                      "enable FixedArray bounds checks")
 DEFINE_BOOL(turbo_stats, false, "print TurboFan statistics")

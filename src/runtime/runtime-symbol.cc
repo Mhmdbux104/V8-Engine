@@ -11,7 +11,7 @@
 namespace v8 {
 namespace internal {
 
-RUNTIME_FUNCTION(Runtime_CreatePrivateSymbol) {
+RUNTIME_FUNCTION(CreatePrivateSymbol) {
   HandleScope scope(isolate);
   DCHECK_GE(1, args.length());
   DirectHandle<Symbol> symbol = isolate->factory()->NewPrivateSymbol();
@@ -24,7 +24,7 @@ RUNTIME_FUNCTION(Runtime_CreatePrivateSymbol) {
   return *symbol;
 }
 
-RUNTIME_FUNCTION(Runtime_CreatePrivateBrandSymbol) {
+RUNTIME_FUNCTION(CreatePrivateBrandSymbol) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<String> name = args.at<String>(0);
@@ -33,7 +33,7 @@ RUNTIME_FUNCTION(Runtime_CreatePrivateBrandSymbol) {
   return *symbol;
 }
 
-RUNTIME_FUNCTION(Runtime_CreatePrivateNameSymbol) {
+RUNTIME_FUNCTION(CreatePrivateNameSymbol) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<String> name = args.at<String>(0);
@@ -41,7 +41,7 @@ RUNTIME_FUNCTION(Runtime_CreatePrivateNameSymbol) {
   return *symbol;
 }
 
-RUNTIME_FUNCTION(Runtime_SymbolDescriptiveString) {
+RUNTIME_FUNCTION(SymbolDescriptiveString) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   DirectHandle<Symbol> symbol = args.at<Symbol>(0);
@@ -55,8 +55,7 @@ RUNTIME_FUNCTION(Runtime_SymbolDescriptiveString) {
   RETURN_RESULT_OR_FAILURE(isolate, builder.Finish());
 }
 
-
-RUNTIME_FUNCTION(Runtime_SymbolIsPrivate) {
+RUNTIME_FUNCTION(SymbolIsPrivate) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   auto symbol = Cast<Symbol>(args[0]);
