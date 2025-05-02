@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f77ba76_5d3292a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T19:45:10Z",
+      "side": 1,
+      "message": "I confirmed with other C++ people that when you construct a shared_ptr from a unique_ptr it produces *two* allocations, adopting the original unique_ptr allocation, and making a new one for the refcount.\n\nSo the deleter works as usual.",
+      "parentUuid": "707b825c_e204193d",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d04781cf_8c75ae8b",
         "filename": "src/common/message-template.h",
         "patchSetId": 4
