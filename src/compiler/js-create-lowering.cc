@@ -773,6 +773,8 @@ Reduction JSCreateLowering::ReduceJSCreateArrayIterator(Node* node) {
           jsgraph()->ZeroConstant());
   a.Store(AccessBuilder::ForJSArrayIteratorKind(),
           jsgraph()->ConstantNoHole(static_cast<int>(p.kind())));
+  a.Store(AccessBuilder::ForJSArrayIteratorFlags(),
+          jsgraph()->ConstantNoHole(static_cast<unsigned int>(0)));
   RelaxControls(node);
   a.FinishAndChange(node);
   return Changed(node);
