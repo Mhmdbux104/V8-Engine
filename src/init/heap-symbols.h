@@ -600,6 +600,7 @@
   V(_, byte_offset_string, "byteOffset")                                      \
   V(_, CompileError_string, "CompileError")                                   \
   V(_, calendar_string, "calendar")                                           \
+  V(_, calendarId_string, "calendarId")                                       \
   V(_, callee_string, "callee")                                               \
   V(_, caller_string, "caller")                                               \
   V(_, cause_string, "cause")                                                 \
@@ -614,9 +615,6 @@
   V(_, current_string, "current")                                             \
   V(_, Date_string, "Date")                                                   \
   V(_, date_to_string, "[object Date]")                                       \
-  V(_, dateAdd_string, "dateAdd")                                             \
-  V(_, dateFromFields_string, "dateFromFields")                               \
-  V(_, dateUntil_string, "dateUntil")                                         \
   V(_, day_string, "day")                                                     \
   V(_, dayOfWeek_string, "dayOfWeek")                                         \
   V(_, dayOfYear_string, "dayOfYear")                                         \
@@ -659,7 +657,6 @@
   V(_, exception_string, "exception")                                         \
   V(_, exec_string, "exec")                                                   \
   V(_, false_string, "false")                                                 \
-  V(_, fields_string, "fields")                                               \
   V(_, FinalizationRegistry_string, "FinalizationRegistry")                   \
   V(_, flags_string, "flags")                                                 \
   V(_, Float16Array_string, "Float16Array")                                   \
@@ -674,9 +671,7 @@
   V(_, Generator_string, "Generator")                                         \
   V(_, get_space_string, "get ")                                              \
   V(_, get_string, "get")                                                     \
-  V(_, getOffsetNanosecondsFor_string, "getOffsetNanosecondsFor")             \
   V(_, getOwnPropertyDescriptor_string, "getOwnPropertyDescriptor")           \
-  V(_, getPossibleInstantsFor_string, "getPossibleInstantsFor")               \
   V(_, getPrototypeOf_string, "getPrototypeOf")                               \
   V(_, global_string, "global")                                               \
   V(_, globalThis_string, "globalThis")                                       \
@@ -703,15 +698,6 @@
   V(_, Int8Array_string, "Int8Array")                                         \
   V(_, isExtensible_string, "isExtensible")                                   \
   V(_, iso8601_string, "iso8601")                                             \
-  V(_, isoDay_string, "isoDay")                                               \
-  V(_, isoHour_string, "isoHour")                                             \
-  V(_, isoMicrosecond_string, "isoMicrosecond")                               \
-  V(_, isoMillisecond_string, "isoMillisecond")                               \
-  V(_, isoMinute_string, "isoMinute")                                         \
-  V(_, isoMonth_string, "isoMonth")                                           \
-  V(_, isoNanosecond_string, "isoNanosecond")                                 \
-  V(_, isoSecond_string, "isoSecond")                                         \
-  V(_, isoYear_string, "isoYear")                                             \
   V(_, Iterator_string, "Iterator")                                           \
   V(_, jsMemoryEstimate_string, "jsMemoryEstimate")                           \
   V(_, jsMemoryRange_string, "jsMemoryRange")                                 \
@@ -728,7 +714,6 @@
   V(_, MapIterator_string, "Map Iterator")                                    \
   V(_, max_byte_length_string, "maxByteLength")                               \
   V(_, medium_string, "medium")                                               \
-  V(_, mergeFields_string, "mergeFields")                                     \
   V(_, message_string, "message")                                             \
   V(_, meta_string, "meta")                                                   \
   V(_, minus_Infinity_string, "-Infinity")                                    \
@@ -740,7 +725,6 @@
   V(_, minutes_string, "minutes")                                             \
   V(_, Module_string, "Module")                                               \
   V(_, month_string, "month")                                                 \
-  V(_, monthDayFromFields_string, "monthDayFromFields")                       \
   V(_, months_string, "months")                                               \
   V(_, monthsInYear_string, "monthsInYear")                                   \
   V(_, monthCode_string, "monthCode")                                         \
@@ -847,6 +831,7 @@
   V(_, throw_string, "throw")                                                 \
   V(_, timed_out_string, "timed-out")                                         \
   V(_, timeZone_string, "timeZone")                                           \
+  V(_, timeZoneId_string, "timeZoneId")                                       \
   V(_, toJSON_string, "toJSON")                                               \
   V(_, toString_string, "toString")                                           \
   V(_, true_string, "true")                                                   \
@@ -873,7 +858,6 @@
   V(_, with_string, "with")                                                   \
   V(_, word_string, "word")                                                   \
   V(_, written_string, "written")                                             \
-  V(_, yearMonthFromFields_string, "yearMonthFromFields")                     \
   V(_, year_string, "year")                                                   \
   V(_, years_string, "years")
 

@@ -697,360 +697,344 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kbyte_offset_string = 0x40d5;
   static constexpr Tagged_t kCompileError_string = 0x40ed;
   static constexpr Tagged_t kcalendar_string = 0x4105;
-  static constexpr Tagged_t kcallee_string = 0x4119;
-  static constexpr Tagged_t kcaller_string = 0x412d;
-  static constexpr Tagged_t kcause_string = 0x4141;
-  static constexpr Tagged_t kcharacter_string = 0x4155;
-  static constexpr Tagged_t kcode_string = 0x416d;
-  static constexpr Tagged_t kcolumn_string = 0x417d;
-  static constexpr Tagged_t kcomputed_string = 0x4191;
-  static constexpr Tagged_t kconjunction_string = 0x41a9;
-  static constexpr Tagged_t kconsole_string = 0x41c1;
-  static constexpr Tagged_t kconstrain_string = 0x41d5;
-  static constexpr Tagged_t kconstruct_string = 0x41ed;
-  static constexpr Tagged_t kcurrent_string = 0x4205;
-  static constexpr Tagged_t kDate_string = 0x4219;
-  static constexpr Tagged_t kdate_to_string = 0x4229;
-  static constexpr Tagged_t kdateAdd_string = 0x4245;
-  static constexpr Tagged_t kdateFromFields_string = 0x4259;
-  static constexpr Tagged_t kdateUntil_string = 0x4275;
-  static constexpr Tagged_t kday_string = 0x428d;
-  static constexpr Tagged_t kdayOfWeek_string = 0x429d;
-  static constexpr Tagged_t kdayOfYear_string = 0x42b5;
-  static constexpr Tagged_t kdays_string = 0x42cd;
-  static constexpr Tagged_t kdaysInMonth_string = 0x42dd;
-  static constexpr Tagged_t kdaysInWeek_string = 0x42f5;
-  static constexpr Tagged_t kdaysInYear_string = 0x430d;
-  static constexpr Tagged_t kdefault_string = 0x4325;
-  static constexpr Tagged_t kdefineProperty_string = 0x4339;
-  static constexpr Tagged_t kdeleteProperty_string = 0x4355;
-  static constexpr Tagged_t kdetached_string = 0x4371;
-  static constexpr Tagged_t kdisjunction_string = 0x4385;
-  static constexpr Tagged_t kdisposed_string = 0x439d;
-  static constexpr Tagged_t kdone_string = 0x43b1;
-  static constexpr Tagged_t kdot_brand_string = 0x43c1;
-  static constexpr Tagged_t kdot_catch_string = 0x43d5;
-  static constexpr Tagged_t kdot_default_string = 0x43e9;
-  static constexpr Tagged_t kdot_for_string = 0x43fd;
-  static constexpr Tagged_t kdot_generator_object_string = 0x440d;
-  static constexpr Tagged_t kdot_home_object_string = 0x442d;
-  static constexpr Tagged_t kdot_new_target_string = 0x4445;
-  static constexpr Tagged_t knew_target_string = 0x4445;
-  static constexpr Tagged_t kdot_result_string = 0x445d;
-  static constexpr Tagged_t kdot_repl_result_string = 0x4471;
-  static constexpr Tagged_t kdot_static_home_object_string = 0x4489;
-  static constexpr Tagged_t kdot_switch_tag_string = 0x44a9;
-  static constexpr Tagged_t kdotAll_string = 0x44c1;
-  static constexpr Tagged_t kError_string = 0x44d5;
-  static constexpr Tagged_t kEvalError_string = 0x44e9;
-  static constexpr Tagged_t kelement_string = 0x4501;
-  static constexpr Tagged_t kepochMicroseconds_string = 0x4515;
-  static constexpr Tagged_t kepochMilliseconds_string = 0x4535;
-  static constexpr Tagged_t kepochNanoseconds_string = 0x4555;
-  static constexpr Tagged_t kepochSeconds_string = 0x4571;
-  static constexpr Tagged_t kera_string = 0x4589;
-  static constexpr Tagged_t keraYear_string = 0x4599;
-  static constexpr Tagged_t kerror_string = 0x45ad;
-  static constexpr Tagged_t kerrors_string = 0x45c1;
-  static constexpr Tagged_t kerror_to_string = 0x45d5;
-  static constexpr Tagged_t keval_string = 0x45f1;
-  static constexpr Tagged_t kexception_string = 0x4601;
-  static constexpr Tagged_t kexec_string = 0x4619;
-  static constexpr Tagged_t kfalse_string = 0x4629;
-  static constexpr Tagged_t kfields_string = 0x463d;
-  static constexpr Tagged_t kFinalizationRegistry_string = 0x4651;
-  static constexpr Tagged_t kflags_string = 0x4671;
-  static constexpr Tagged_t kFloat16Array_string = 0x4685;
-  static constexpr Tagged_t kFloat32Array_string = 0x469d;
-  static constexpr Tagged_t kFloat64Array_string = 0x46b5;
-  static constexpr Tagged_t kfractionalSecondDigits_string = 0x46cd;
-  static constexpr Tagged_t kfrom_string = 0x46f1;
-  static constexpr Tagged_t kFunction_string = 0x4701;
-  static constexpr Tagged_t kfunction_native_code_string = 0x4715;
-  static constexpr Tagged_t kfunction_string = 0x4741;
-  static constexpr Tagged_t kfunction_to_string = 0x4755;
-  static constexpr Tagged_t kGenerator_string = 0x4775;
-  static constexpr Tagged_t kget_space_string = 0x478d;
-  static constexpr Tagged_t kget_string = 0x479d;
-  static constexpr Tagged_t kgetOffsetNanosecondsFor_string = 0x47ad;
-  static constexpr Tagged_t kgetOwnPropertyDescriptor_string = 0x47d1;
-  static constexpr Tagged_t kgetPossibleInstantsFor_string = 0x47f5;
-  static constexpr Tagged_t kgetPrototypeOf_string = 0x4819;
-  static constexpr Tagged_t kglobal_string = 0x4835;
-  static constexpr Tagged_t kglobalThis_string = 0x4849;
-  static constexpr Tagged_t kgroups_string = 0x4861;
-  static constexpr Tagged_t kgrowable_string = 0x4875;
-  static constexpr Tagged_t khas_string = 0x4889;
-  static constexpr Tagged_t khasIndices_string = 0x4899;
-  static constexpr Tagged_t khour_string = 0x48b1;
-  static constexpr Tagged_t khours_string = 0x48c1;
-  static constexpr Tagged_t khoursInDay_string = 0x48d5;
-  static constexpr Tagged_t kignoreCase_string = 0x48ed;
-  static constexpr Tagged_t kid_string = 0x4905;
-  static constexpr Tagged_t killegal_access_string = 0x4915;
-  static constexpr Tagged_t killegal_argument_string = 0x4931;
-  static constexpr Tagged_t kinLeapYear_string = 0x494d;
-  static constexpr Tagged_t kindex_string = 0x4965;
-  static constexpr Tagged_t kindices_string = 0x4979;
-  static constexpr Tagged_t kInfinity_string = 0x498d;
-  static constexpr Tagged_t kinfinity_string = 0x49a1;
-  static constexpr Tagged_t kinput_string = 0x49b5;
-  static constexpr Tagged_t kinstance_members_initializer_string = 0x49c9;
-  static constexpr Tagged_t kInt16Array_string = 0x49f5;
-  static constexpr Tagged_t kInt32Array_string = 0x4a0d;
-  static constexpr Tagged_t kInt8Array_string = 0x4a25;
-  static constexpr Tagged_t kisExtensible_string = 0x4a3d;
-  static constexpr Tagged_t kiso8601_string = 0x4a55;
-  static constexpr Tagged_t kisoDay_string = 0x4a69;
-  static constexpr Tagged_t kisoHour_string = 0x4a7d;
-  static constexpr Tagged_t kisoMicrosecond_string = 0x4a91;
-  static constexpr Tagged_t kisoMillisecond_string = 0x4aad;
-  static constexpr Tagged_t kisoMinute_string = 0x4ac9;
-  static constexpr Tagged_t kisoMonth_string = 0x4ae1;
-  static constexpr Tagged_t kisoNanosecond_string = 0x4af5;
-  static constexpr Tagged_t kisoSecond_string = 0x4b11;
-  static constexpr Tagged_t kisoYear_string = 0x4b29;
-  static constexpr Tagged_t kIterator_string = 0x4b3d;
-  static constexpr Tagged_t kjsMemoryEstimate_string = 0x4b51;
-  static constexpr Tagged_t kjsMemoryRange_string = 0x4b6d;
-  static constexpr Tagged_t kkeys_string = 0x4b89;
-  static constexpr Tagged_t klargestUnit_string = 0x4b99;
-  static constexpr Tagged_t klast_chunk_handling_string = 0x4bb1;
-  static constexpr Tagged_t klastIndex_string = 0x4bd1;
-  static constexpr Tagged_t klet_string = 0x4be9;
-  static constexpr Tagged_t kline_string = 0x4bf9;
-  static constexpr Tagged_t klinear_string = 0x4c09;
-  static constexpr Tagged_t kLinkError_string = 0x4c1d;
-  static constexpr Tagged_t klong_string = 0x4c35;
-  static constexpr Tagged_t kMap_string = 0x4c45;
-  static constexpr Tagged_t kMapIterator_string = 0x4c55;
-  static constexpr Tagged_t kmax_byte_length_string = 0x4c6d;
-  static constexpr Tagged_t kmedium_string = 0x4c89;
-  static constexpr Tagged_t kmergeFields_string = 0x4c9d;
-  static constexpr Tagged_t kmessage_string = 0x4cb5;
-  static constexpr Tagged_t kmeta_string = 0x4cc9;
-  static constexpr Tagged_t kminus_Infinity_string = 0x4cd9;
-  static constexpr Tagged_t kmicrosecond_string = 0x4cf1;
-  static constexpr Tagged_t kmicroseconds_string = 0x4d09;
-  static constexpr Tagged_t kmillisecond_string = 0x4d21;
-  static constexpr Tagged_t kmilliseconds_string = 0x4d39;
-  static constexpr Tagged_t kminute_string = 0x4d51;
-  static constexpr Tagged_t kminutes_string = 0x4d65;
-  static constexpr Tagged_t kModule_string = 0x4d79;
-  static constexpr Tagged_t kmonth_string = 0x4d8d;
-  static constexpr Tagged_t kmonthDayFromFields_string = 0x4da1;
-  static constexpr Tagged_t kmonths_string = 0x4dc1;
-  static constexpr Tagged_t kmonthsInYear_string = 0x4dd5;
-  static constexpr Tagged_t kmonthCode_string = 0x4ded;
-  static constexpr Tagged_t kmultiline_string = 0x4e05;
-  static constexpr Tagged_t kNaN_string = 0x4e1d;
-  static constexpr Tagged_t knanosecond_string = 0x4e2d;
-  static constexpr Tagged_t knanoseconds_string = 0x4e45;
-  static constexpr Tagged_t knarrow_string = 0x4e5d;
-  static constexpr Tagged_t knative_string = 0x4e71;
-  static constexpr Tagged_t kNFC_string = 0x4e85;
-  static constexpr Tagged_t kNFD_string = 0x4e95;
-  static constexpr Tagged_t kNFKC_string = 0x4ea5;
-  static constexpr Tagged_t kNFKD_string = 0x4eb5;
-  static constexpr Tagged_t knot_equal_string = 0x4ec5;
-  static constexpr Tagged_t knull_string = 0x4edd;
-  static constexpr Tagged_t knull_to_string = 0x4eed;
-  static constexpr Tagged_t kNumber_string = 0x4f09;
-  static constexpr Tagged_t knumber_string = 0x4f1d;
-  static constexpr Tagged_t knumber_to_string = 0x4f31;
-  static constexpr Tagged_t kObject_string = 0x4f4d;
-  static constexpr Tagged_t kobject_string = 0x4f61;
-  static constexpr Tagged_t kobject_to_string = 0x4f75;
-  static constexpr Tagged_t kObject_prototype_string = 0x4f91;
-  static constexpr Tagged_t koffset_string = 0x4fad;
-  static constexpr Tagged_t koffsetNanoseconds_string = 0x4fc1;
-  static constexpr Tagged_t kok_string = 0x4fe1;
-  static constexpr Tagged_t kother_string = 0x4ff1;
-  static constexpr Tagged_t koverflow_string = 0x5005;
-  static constexpr Tagged_t kownKeys_string = 0x5019;
-  static constexpr Tagged_t kpercent_string = 0x502d;
-  static constexpr Tagged_t kplainDate_string = 0x5041;
-  static constexpr Tagged_t kplainTime_string = 0x5059;
-  static constexpr Tagged_t kposition_string = 0x5071;
-  static constexpr Tagged_t kpreventExtensions_string = 0x5085;
-  static constexpr Tagged_t kprivate_constructor_string = 0x50a5;
-  static constexpr Tagged_t kPromise_string = 0x50bd;
-  static constexpr Tagged_t kpromise_string = 0x50d1;
-  static constexpr Tagged_t kproto_string = 0x50e5;
-  static constexpr Tagged_t kproxy_string = 0x50fd;
-  static constexpr Tagged_t kProxy_string = 0x5111;
-  static constexpr Tagged_t kquery_colon_string = 0x5125;
-  static constexpr Tagged_t kRangeError_string = 0x5135;
-  static constexpr Tagged_t kraw_json_string = 0x514d;
-  static constexpr Tagged_t kraw_string = 0x5161;
-  static constexpr Tagged_t kread_string = 0x5171;
-  static constexpr Tagged_t kReferenceError_string = 0x5181;
-  static constexpr Tagged_t kReflectGet_string = 0x519d;
-  static constexpr Tagged_t kReflectHas_string = 0x51b5;
-  static constexpr Tagged_t kRegExp_string = 0x51cd;
-  static constexpr Tagged_t kregexp_to_string = 0x51e1;
-  static constexpr Tagged_t kreject_string = 0x51fd;
-  static constexpr Tagged_t krelativeTo_string = 0x5211;
-  static constexpr Tagged_t kresizable_string = 0x5229;
-  static constexpr Tagged_t kResizableArrayBuffer_string = 0x5241;
-  static constexpr Tagged_t kreturn_string = 0x5261;
-  static constexpr Tagged_t krevoke_string = 0x5275;
-  static constexpr Tagged_t kroundingIncrement_string = 0x5289;
-  static constexpr Tagged_t kRuntimeError_string = 0x52a9;
-  static constexpr Tagged_t kWebAssemblyException_string = 0x52c1;
-  static constexpr Tagged_t kWebAssemblyModule_string = 0x52e5;
-  static constexpr Tagged_t kScript_string = 0x5305;
-  static constexpr Tagged_t kscript_string = 0x5319;
-  static constexpr Tagged_t ksecond_string = 0x532d;
-  static constexpr Tagged_t kseconds_string = 0x5341;
-  static constexpr Tagged_t kshort_string = 0x5355;
-  static constexpr Tagged_t kSet_string = 0x5369;
-  static constexpr Tagged_t ksentence_string = 0x5379;
-  static constexpr Tagged_t kset_space_string = 0x538d;
-  static constexpr Tagged_t kset_string = 0x539d;
-  static constexpr Tagged_t kSetIterator_string = 0x53ad;
-  static constexpr Tagged_t ksetPrototypeOf_string = 0x53c5;
-  static constexpr Tagged_t kShadowRealm_string = 0x53e1;
-  static constexpr Tagged_t kSharedArray_string = 0x53f9;
-  static constexpr Tagged_t kSharedArrayBuffer_string = 0x5411;
-  static constexpr Tagged_t kSharedStruct_string = 0x5431;
-  static constexpr Tagged_t ksign_string = 0x5449;
-  static constexpr Tagged_t ksize_string = 0x5459;
-  static constexpr Tagged_t ksmallestUnit_string = 0x5469;
-  static constexpr Tagged_t ksource_string = 0x5481;
-  static constexpr Tagged_t ksourceText_string = 0x5495;
-  static constexpr Tagged_t kstack_string = 0x54ad;
-  static constexpr Tagged_t kstackTraceLimit_string = 0x54c1;
-  static constexpr Tagged_t kstatic_initializer_string = 0x54dd;
-  static constexpr Tagged_t ksticky_string = 0x54fd;
-  static constexpr Tagged_t kString_string = 0x5511;
-  static constexpr Tagged_t kstring_string = 0x5525;
-  static constexpr Tagged_t kstring_to_string = 0x5539;
-  static constexpr Tagged_t ksuppressed_string = 0x5555;
-  static constexpr Tagged_t kSuppressedError_string = 0x556d;
-  static constexpr Tagged_t kSuspendError_string = 0x5589;
-  static constexpr Tagged_t kSymbol_iterator_string = 0x55a1;
-  static constexpr Tagged_t kSymbol_match_all_string = 0x55bd;
-  static constexpr Tagged_t kSymbol_replace_string = 0x55d9;
-  static constexpr Tagged_t ksymbol_species_string = 0x55f5;
-  static constexpr Tagged_t kSymbol_species_string = 0x5611;
-  static constexpr Tagged_t kSymbol_split_string = 0x562d;
-  static constexpr Tagged_t kSymbol_string = 0x5645;
-  static constexpr Tagged_t ksymbol_string = 0x5659;
-  static constexpr Tagged_t kSyntaxError_string = 0x566d;
-  static constexpr Tagged_t ktarget_string = 0x5685;
-  static constexpr Tagged_t kthis_function_string = 0x5699;
-  static constexpr Tagged_t kthis_string = 0x56b5;
-  static constexpr Tagged_t kthrow_string = 0x56c5;
-  static constexpr Tagged_t ktimed_out_string = 0x56d9;
-  static constexpr Tagged_t ktimeZone_string = 0x56f1;
-  static constexpr Tagged_t ktoJSON_string = 0x5705;
-  static constexpr Tagged_t ktoString_string = 0x5719;
-  static constexpr Tagged_t ktrue_string = 0x572d;
-  static constexpr Tagged_t ktotal_string = 0x573d;
-  static constexpr Tagged_t kTypedArrayLength_string = 0x5751;
-  static constexpr Tagged_t kTypeError_string = 0x577d;
-  static constexpr Tagged_t kUint16Array_string = 0x5795;
-  static constexpr Tagged_t kUint32Array_string = 0x57ad;
-  static constexpr Tagged_t kUint8Array_string = 0x57c5;
-  static constexpr Tagged_t kUint8ClampedArray_string = 0x57dd;
-  static constexpr Tagged_t kundefined_string = 0x57fd;
-  static constexpr Tagged_t kundefined_to_string = 0x5815;
-  static constexpr Tagged_t kunicode_string = 0x5835;
-  static constexpr Tagged_t kunicodeSets_string = 0x5849;
-  static constexpr Tagged_t kunit_string = 0x5861;
-  static constexpr Tagged_t kURIError_string = 0x5871;
-  static constexpr Tagged_t kUTC_string = 0x5885;
-  static constexpr Tagged_t kWeakMap_string = 0x5895;
-  static constexpr Tagged_t kWeakRef_string = 0x58a9;
-  static constexpr Tagged_t kWeakSet_string = 0x58bd;
-  static constexpr Tagged_t kweek_string = 0x58d1;
-  static constexpr Tagged_t kweeks_string = 0x58e1;
-  static constexpr Tagged_t kweekOfYear_string = 0x58f5;
-  static constexpr Tagged_t kwith_string = 0x590d;
-  static constexpr Tagged_t kword_string = 0x591d;
-  static constexpr Tagged_t kwritten_string = 0x592d;
-  static constexpr Tagged_t kyearMonthFromFields_string = 0x5941;
-  static constexpr Tagged_t kyear_string = 0x5961;
-  static constexpr Tagged_t kyears_string = 0x5971;
-  static constexpr Tagged_t kPropertyCellHoleValue = 0x5985;
-  static constexpr Tagged_t kHashTableHoleValue = 0x5991;
-  static constexpr Tagged_t kPromiseHoleValue = 0x599d;
-  static constexpr Tagged_t kUninitializedValue = 0x59a9;
-  static constexpr Tagged_t kArgumentsMarker = 0x59b5;
-  static constexpr Tagged_t kTerminationException = 0x59c1;
-  static constexpr Tagged_t kException = 0x59cd;
-  static constexpr Tagged_t kOptimizedOut = 0x59d9;
-  static constexpr Tagged_t kStaleRegister = 0x59e5;
-  static constexpr Tagged_t kSelfReferenceMarker = 0x59f1;
-  static constexpr Tagged_t kBasicBlockCountersMarker = 0x59fd;
-  static constexpr Tagged_t karray_buffer_wasm_memory_symbol = 0x5a09;
-  static constexpr Tagged_t kcall_site_info_symbol = 0x5a19;
-  static constexpr Tagged_t kclass_fields_symbol = 0x5a29;
-  static constexpr Tagged_t kclass_positions_symbol = 0x5a39;
-  static constexpr Tagged_t kerror_end_pos_symbol = 0x5a49;
-  static constexpr Tagged_t kerror_message_symbol = 0x5a59;
-  static constexpr Tagged_t kerror_script_symbol = 0x5a69;
-  static constexpr Tagged_t kerror_stack_symbol = 0x5a79;
-  static constexpr Tagged_t kerror_start_pos_symbol = 0x5a89;
-  static constexpr Tagged_t kfrozen_symbol = 0x5a99;
-  static constexpr Tagged_t kinterpreter_trampoline_symbol = 0x5aa9;
-  static constexpr Tagged_t knative_context_index_symbol = 0x5ab9;
-  static constexpr Tagged_t knonextensible_symbol = 0x5ac9;
-  static constexpr Tagged_t kpromise_debug_message_symbol = 0x5ad9;
-  static constexpr Tagged_t kpromise_forwarding_handler_symbol = 0x5ae9;
-  static constexpr Tagged_t kpromise_handled_by_symbol = 0x5af9;
-  static constexpr Tagged_t kpromise_awaited_by_symbol = 0x5b09;
-  static constexpr Tagged_t kregexp_result_names_symbol = 0x5b19;
-  static constexpr Tagged_t kregexp_result_regexp_input_symbol = 0x5b29;
-  static constexpr Tagged_t kregexp_result_regexp_last_index_symbol = 0x5b39;
-  static constexpr Tagged_t ksealed_symbol = 0x5b49;
+  static constexpr Tagged_t kcalendarId_string = 0x4119;
+  static constexpr Tagged_t kcallee_string = 0x4131;
+  static constexpr Tagged_t kcaller_string = 0x4145;
+  static constexpr Tagged_t kcause_string = 0x4159;
+  static constexpr Tagged_t kcharacter_string = 0x416d;
+  static constexpr Tagged_t kcode_string = 0x4185;
+  static constexpr Tagged_t kcolumn_string = 0x4195;
+  static constexpr Tagged_t kcomputed_string = 0x41a9;
+  static constexpr Tagged_t kconjunction_string = 0x41c1;
+  static constexpr Tagged_t kconsole_string = 0x41d9;
+  static constexpr Tagged_t kconstrain_string = 0x41ed;
+  static constexpr Tagged_t kconstruct_string = 0x4205;
+  static constexpr Tagged_t kcurrent_string = 0x421d;
+  static constexpr Tagged_t kDate_string = 0x4231;
+  static constexpr Tagged_t kdate_to_string = 0x4241;
+  static constexpr Tagged_t kday_string = 0x425d;
+  static constexpr Tagged_t kdayOfWeek_string = 0x426d;
+  static constexpr Tagged_t kdayOfYear_string = 0x4285;
+  static constexpr Tagged_t kdays_string = 0x429d;
+  static constexpr Tagged_t kdaysInMonth_string = 0x42ad;
+  static constexpr Tagged_t kdaysInWeek_string = 0x42c5;
+  static constexpr Tagged_t kdaysInYear_string = 0x42dd;
+  static constexpr Tagged_t kdefault_string = 0x42f5;
+  static constexpr Tagged_t kdefineProperty_string = 0x4309;
+  static constexpr Tagged_t kdeleteProperty_string = 0x4325;
+  static constexpr Tagged_t kdetached_string = 0x4341;
+  static constexpr Tagged_t kdisjunction_string = 0x4355;
+  static constexpr Tagged_t kdisposed_string = 0x436d;
+  static constexpr Tagged_t kdone_string = 0x4381;
+  static constexpr Tagged_t kdot_brand_string = 0x4391;
+  static constexpr Tagged_t kdot_catch_string = 0x43a5;
+  static constexpr Tagged_t kdot_default_string = 0x43b9;
+  static constexpr Tagged_t kdot_for_string = 0x43cd;
+  static constexpr Tagged_t kdot_generator_object_string = 0x43dd;
+  static constexpr Tagged_t kdot_home_object_string = 0x43fd;
+  static constexpr Tagged_t kdot_new_target_string = 0x4415;
+  static constexpr Tagged_t knew_target_string = 0x4415;
+  static constexpr Tagged_t kdot_result_string = 0x442d;
+  static constexpr Tagged_t kdot_repl_result_string = 0x4441;
+  static constexpr Tagged_t kdot_static_home_object_string = 0x4459;
+  static constexpr Tagged_t kdot_switch_tag_string = 0x4479;
+  static constexpr Tagged_t kdotAll_string = 0x4491;
+  static constexpr Tagged_t kError_string = 0x44a5;
+  static constexpr Tagged_t kEvalError_string = 0x44b9;
+  static constexpr Tagged_t kelement_string = 0x44d1;
+  static constexpr Tagged_t kepochMicroseconds_string = 0x44e5;
+  static constexpr Tagged_t kepochMilliseconds_string = 0x4505;
+  static constexpr Tagged_t kepochNanoseconds_string = 0x4525;
+  static constexpr Tagged_t kepochSeconds_string = 0x4541;
+  static constexpr Tagged_t kera_string = 0x4559;
+  static constexpr Tagged_t keraYear_string = 0x4569;
+  static constexpr Tagged_t kerror_string = 0x457d;
+  static constexpr Tagged_t kerrors_string = 0x4591;
+  static constexpr Tagged_t kerror_to_string = 0x45a5;
+  static constexpr Tagged_t keval_string = 0x45c1;
+  static constexpr Tagged_t kexception_string = 0x45d1;
+  static constexpr Tagged_t kexec_string = 0x45e9;
+  static constexpr Tagged_t kfalse_string = 0x45f9;
+  static constexpr Tagged_t kFinalizationRegistry_string = 0x460d;
+  static constexpr Tagged_t kflags_string = 0x462d;
+  static constexpr Tagged_t kFloat16Array_string = 0x4641;
+  static constexpr Tagged_t kFloat32Array_string = 0x4659;
+  static constexpr Tagged_t kFloat64Array_string = 0x4671;
+  static constexpr Tagged_t kfractionalSecondDigits_string = 0x4689;
+  static constexpr Tagged_t kfrom_string = 0x46ad;
+  static constexpr Tagged_t kFunction_string = 0x46bd;
+  static constexpr Tagged_t kfunction_native_code_string = 0x46d1;
+  static constexpr Tagged_t kfunction_string = 0x46fd;
+  static constexpr Tagged_t kfunction_to_string = 0x4711;
+  static constexpr Tagged_t kGenerator_string = 0x4731;
+  static constexpr Tagged_t kget_space_string = 0x4749;
+  static constexpr Tagged_t kget_string = 0x4759;
+  static constexpr Tagged_t kgetOwnPropertyDescriptor_string = 0x4769;
+  static constexpr Tagged_t kgetPrototypeOf_string = 0x478d;
+  static constexpr Tagged_t kglobal_string = 0x47a9;
+  static constexpr Tagged_t kglobalThis_string = 0x47bd;
+  static constexpr Tagged_t kgroups_string = 0x47d5;
+  static constexpr Tagged_t kgrowable_string = 0x47e9;
+  static constexpr Tagged_t khas_string = 0x47fd;
+  static constexpr Tagged_t khasIndices_string = 0x480d;
+  static constexpr Tagged_t khour_string = 0x4825;
+  static constexpr Tagged_t khours_string = 0x4835;
+  static constexpr Tagged_t khoursInDay_string = 0x4849;
+  static constexpr Tagged_t kignoreCase_string = 0x4861;
+  static constexpr Tagged_t kid_string = 0x4879;
+  static constexpr Tagged_t killegal_access_string = 0x4889;
+  static constexpr Tagged_t killegal_argument_string = 0x48a5;
+  static constexpr Tagged_t kinLeapYear_string = 0x48c1;
+  static constexpr Tagged_t kindex_string = 0x48d9;
+  static constexpr Tagged_t kindices_string = 0x48ed;
+  static constexpr Tagged_t kInfinity_string = 0x4901;
+  static constexpr Tagged_t kinfinity_string = 0x4915;
+  static constexpr Tagged_t kinput_string = 0x4929;
+  static constexpr Tagged_t kinstance_members_initializer_string = 0x493d;
+  static constexpr Tagged_t kInt16Array_string = 0x4969;
+  static constexpr Tagged_t kInt32Array_string = 0x4981;
+  static constexpr Tagged_t kInt8Array_string = 0x4999;
+  static constexpr Tagged_t kisExtensible_string = 0x49b1;
+  static constexpr Tagged_t kiso8601_string = 0x49c9;
+  static constexpr Tagged_t kIterator_string = 0x49dd;
+  static constexpr Tagged_t kjsMemoryEstimate_string = 0x49f1;
+  static constexpr Tagged_t kjsMemoryRange_string = 0x4a0d;
+  static constexpr Tagged_t kkeys_string = 0x4a29;
+  static constexpr Tagged_t klargestUnit_string = 0x4a39;
+  static constexpr Tagged_t klast_chunk_handling_string = 0x4a51;
+  static constexpr Tagged_t klastIndex_string = 0x4a71;
+  static constexpr Tagged_t klet_string = 0x4a89;
+  static constexpr Tagged_t kline_string = 0x4a99;
+  static constexpr Tagged_t klinear_string = 0x4aa9;
+  static constexpr Tagged_t kLinkError_string = 0x4abd;
+  static constexpr Tagged_t klong_string = 0x4ad5;
+  static constexpr Tagged_t kMap_string = 0x4ae5;
+  static constexpr Tagged_t kMapIterator_string = 0x4af5;
+  static constexpr Tagged_t kmax_byte_length_string = 0x4b0d;
+  static constexpr Tagged_t kmedium_string = 0x4b29;
+  static constexpr Tagged_t kmessage_string = 0x4b3d;
+  static constexpr Tagged_t kmeta_string = 0x4b51;
+  static constexpr Tagged_t kminus_Infinity_string = 0x4b61;
+  static constexpr Tagged_t kmicrosecond_string = 0x4b79;
+  static constexpr Tagged_t kmicroseconds_string = 0x4b91;
+  static constexpr Tagged_t kmillisecond_string = 0x4ba9;
+  static constexpr Tagged_t kmilliseconds_string = 0x4bc1;
+  static constexpr Tagged_t kminute_string = 0x4bd9;
+  static constexpr Tagged_t kminutes_string = 0x4bed;
+  static constexpr Tagged_t kModule_string = 0x4c01;
+  static constexpr Tagged_t kmonth_string = 0x4c15;
+  static constexpr Tagged_t kmonths_string = 0x4c29;
+  static constexpr Tagged_t kmonthsInYear_string = 0x4c3d;
+  static constexpr Tagged_t kmonthCode_string = 0x4c55;
+  static constexpr Tagged_t kmultiline_string = 0x4c6d;
+  static constexpr Tagged_t kNaN_string = 0x4c85;
+  static constexpr Tagged_t knanosecond_string = 0x4c95;
+  static constexpr Tagged_t knanoseconds_string = 0x4cad;
+  static constexpr Tagged_t knarrow_string = 0x4cc5;
+  static constexpr Tagged_t knative_string = 0x4cd9;
+  static constexpr Tagged_t kNFC_string = 0x4ced;
+  static constexpr Tagged_t kNFD_string = 0x4cfd;
+  static constexpr Tagged_t kNFKC_string = 0x4d0d;
+  static constexpr Tagged_t kNFKD_string = 0x4d1d;
+  static constexpr Tagged_t knot_equal_string = 0x4d2d;
+  static constexpr Tagged_t knull_string = 0x4d45;
+  static constexpr Tagged_t knull_to_string = 0x4d55;
+  static constexpr Tagged_t kNumber_string = 0x4d71;
+  static constexpr Tagged_t knumber_string = 0x4d85;
+  static constexpr Tagged_t knumber_to_string = 0x4d99;
+  static constexpr Tagged_t kObject_string = 0x4db5;
+  static constexpr Tagged_t kobject_string = 0x4dc9;
+  static constexpr Tagged_t kobject_to_string = 0x4ddd;
+  static constexpr Tagged_t kObject_prototype_string = 0x4df9;
+  static constexpr Tagged_t koffset_string = 0x4e15;
+  static constexpr Tagged_t koffsetNanoseconds_string = 0x4e29;
+  static constexpr Tagged_t kok_string = 0x4e49;
+  static constexpr Tagged_t kother_string = 0x4e59;
+  static constexpr Tagged_t koverflow_string = 0x4e6d;
+  static constexpr Tagged_t kownKeys_string = 0x4e81;
+  static constexpr Tagged_t kpercent_string = 0x4e95;
+  static constexpr Tagged_t kplainDate_string = 0x4ea9;
+  static constexpr Tagged_t kplainTime_string = 0x4ec1;
+  static constexpr Tagged_t kposition_string = 0x4ed9;
+  static constexpr Tagged_t kpreventExtensions_string = 0x4eed;
+  static constexpr Tagged_t kprivate_constructor_string = 0x4f0d;
+  static constexpr Tagged_t kPromise_string = 0x4f25;
+  static constexpr Tagged_t kpromise_string = 0x4f39;
+  static constexpr Tagged_t kproto_string = 0x4f4d;
+  static constexpr Tagged_t kproxy_string = 0x4f65;
+  static constexpr Tagged_t kProxy_string = 0x4f79;
+  static constexpr Tagged_t kquery_colon_string = 0x4f8d;
+  static constexpr Tagged_t kRangeError_string = 0x4f9d;
+  static constexpr Tagged_t kraw_json_string = 0x4fb5;
+  static constexpr Tagged_t kraw_string = 0x4fc9;
+  static constexpr Tagged_t kread_string = 0x4fd9;
+  static constexpr Tagged_t kReferenceError_string = 0x4fe9;
+  static constexpr Tagged_t kReflectGet_string = 0x5005;
+  static constexpr Tagged_t kReflectHas_string = 0x501d;
+  static constexpr Tagged_t kRegExp_string = 0x5035;
+  static constexpr Tagged_t kregexp_to_string = 0x5049;
+  static constexpr Tagged_t kreject_string = 0x5065;
+  static constexpr Tagged_t krelativeTo_string = 0x5079;
+  static constexpr Tagged_t kresizable_string = 0x5091;
+  static constexpr Tagged_t kResizableArrayBuffer_string = 0x50a9;
+  static constexpr Tagged_t kreturn_string = 0x50c9;
+  static constexpr Tagged_t krevoke_string = 0x50dd;
+  static constexpr Tagged_t kroundingIncrement_string = 0x50f1;
+  static constexpr Tagged_t kRuntimeError_string = 0x5111;
+  static constexpr Tagged_t kWebAssemblyException_string = 0x5129;
+  static constexpr Tagged_t kWebAssemblyModule_string = 0x514d;
+  static constexpr Tagged_t kScript_string = 0x516d;
+  static constexpr Tagged_t kscript_string = 0x5181;
+  static constexpr Tagged_t ksecond_string = 0x5195;
+  static constexpr Tagged_t kseconds_string = 0x51a9;
+  static constexpr Tagged_t kshort_string = 0x51bd;
+  static constexpr Tagged_t kSet_string = 0x51d1;
+  static constexpr Tagged_t ksentence_string = 0x51e1;
+  static constexpr Tagged_t kset_space_string = 0x51f5;
+  static constexpr Tagged_t kset_string = 0x5205;
+  static constexpr Tagged_t kSetIterator_string = 0x5215;
+  static constexpr Tagged_t ksetPrototypeOf_string = 0x522d;
+  static constexpr Tagged_t kShadowRealm_string = 0x5249;
+  static constexpr Tagged_t kSharedArray_string = 0x5261;
+  static constexpr Tagged_t kSharedArrayBuffer_string = 0x5279;
+  static constexpr Tagged_t kSharedStruct_string = 0x5299;
+  static constexpr Tagged_t ksign_string = 0x52b1;
+  static constexpr Tagged_t ksize_string = 0x52c1;
+  static constexpr Tagged_t ksmallestUnit_string = 0x52d1;
+  static constexpr Tagged_t ksource_string = 0x52e9;
+  static constexpr Tagged_t ksourceText_string = 0x52fd;
+  static constexpr Tagged_t kstack_string = 0x5315;
+  static constexpr Tagged_t kstackTraceLimit_string = 0x5329;
+  static constexpr Tagged_t kstatic_initializer_string = 0x5345;
+  static constexpr Tagged_t ksticky_string = 0x5365;
+  static constexpr Tagged_t kString_string = 0x5379;
+  static constexpr Tagged_t kstring_string = 0x538d;
+  static constexpr Tagged_t kstring_to_string = 0x53a1;
+  static constexpr Tagged_t ksuppressed_string = 0x53bd;
+  static constexpr Tagged_t kSuppressedError_string = 0x53d5;
+  static constexpr Tagged_t kSuspendError_string = 0x53f1;
+  static constexpr Tagged_t kSymbol_iterator_string = 0x5409;
+  static constexpr Tagged_t kSymbol_match_all_string = 0x5425;
+  static constexpr Tagged_t kSymbol_replace_string = 0x5441;
+  static constexpr Tagged_t ksymbol_species_string = 0x545d;
+  static constexpr Tagged_t kSymbol_species_string = 0x5479;
+  static constexpr Tagged_t kSymbol_split_string = 0x5495;
+  static constexpr Tagged_t kSymbol_string = 0x54ad;
+  static constexpr Tagged_t ksymbol_string = 0x54c1;
+  static constexpr Tagged_t kSyntaxError_string = 0x54d5;
+  static constexpr Tagged_t ktarget_string = 0x54ed;
+  static constexpr Tagged_t kthis_function_string = 0x5501;
+  static constexpr Tagged_t kthis_string = 0x551d;
+  static constexpr Tagged_t kthrow_string = 0x552d;
+  static constexpr Tagged_t ktimed_out_string = 0x5541;
+  static constexpr Tagged_t ktimeZone_string = 0x5559;
+  static constexpr Tagged_t ktimeZoneId_string = 0x556d;
+  static constexpr Tagged_t ktoJSON_string = 0x5585;
+  static constexpr Tagged_t ktoString_string = 0x5599;
+  static constexpr Tagged_t ktrue_string = 0x55ad;
+  static constexpr Tagged_t ktotal_string = 0x55bd;
+  static constexpr Tagged_t kTypedArrayLength_string = 0x55d1;
+  static constexpr Tagged_t kTypeError_string = 0x55fd;
+  static constexpr Tagged_t kUint16Array_string = 0x5615;
+  static constexpr Tagged_t kUint32Array_string = 0x562d;
+  static constexpr Tagged_t kUint8Array_string = 0x5645;
+  static constexpr Tagged_t kUint8ClampedArray_string = 0x565d;
+  static constexpr Tagged_t kundefined_string = 0x567d;
+  static constexpr Tagged_t kundefined_to_string = 0x5695;
+  static constexpr Tagged_t kunicode_string = 0x56b5;
+  static constexpr Tagged_t kunicodeSets_string = 0x56c9;
+  static constexpr Tagged_t kunit_string = 0x56e1;
+  static constexpr Tagged_t kURIError_string = 0x56f1;
+  static constexpr Tagged_t kUTC_string = 0x5705;
+  static constexpr Tagged_t kWeakMap_string = 0x5715;
+  static constexpr Tagged_t kWeakRef_string = 0x5729;
+  static constexpr Tagged_t kWeakSet_string = 0x573d;
+  static constexpr Tagged_t kweek_string = 0x5751;
+  static constexpr Tagged_t kweeks_string = 0x5761;
+  static constexpr Tagged_t kweekOfYear_string = 0x5775;
+  static constexpr Tagged_t kwith_string = 0x578d;
+  static constexpr Tagged_t kword_string = 0x579d;
+  static constexpr Tagged_t kwritten_string = 0x57ad;
+  static constexpr Tagged_t kyear_string = 0x57c1;
+  static constexpr Tagged_t kyears_string = 0x57d1;
+  static constexpr Tagged_t kPropertyCellHoleValue = 0x57e5;
+  static constexpr Tagged_t kHashTableHoleValue = 0x57f1;
+  static constexpr Tagged_t kPromiseHoleValue = 0x57fd;
+  static constexpr Tagged_t kUninitializedValue = 0x5809;
+  static constexpr Tagged_t kArgumentsMarker = 0x5815;
+  static constexpr Tagged_t kTerminationException = 0x5821;
+  static constexpr Tagged_t kException = 0x582d;
+  static constexpr Tagged_t kOptimizedOut = 0x5839;
+  static constexpr Tagged_t kStaleRegister = 0x5845;
+  static constexpr Tagged_t kSelfReferenceMarker = 0x5851;
+  static constexpr Tagged_t kBasicBlockCountersMarker = 0x585d;
+  static constexpr Tagged_t karray_buffer_wasm_memory_symbol = 0x5869;
+  static constexpr Tagged_t kcall_site_info_symbol = 0x5879;
+  static constexpr Tagged_t kclass_fields_symbol = 0x5889;
+  static constexpr Tagged_t kclass_positions_symbol = 0x5899;
+  static constexpr Tagged_t kerror_end_pos_symbol = 0x58a9;
+  static constexpr Tagged_t kerror_message_symbol = 0x58b9;
+  static constexpr Tagged_t kerror_script_symbol = 0x58c9;
+  static constexpr Tagged_t kerror_stack_symbol = 0x58d9;
+  static constexpr Tagged_t kerror_start_pos_symbol = 0x58e9;
+  static constexpr Tagged_t kfrozen_symbol = 0x58f9;
+  static constexpr Tagged_t kinterpreter_trampoline_symbol = 0x5909;
+  static constexpr Tagged_t knative_context_index_symbol = 0x5919;
+  static constexpr Tagged_t knonextensible_symbol = 0x5929;
+  static constexpr Tagged_t kpromise_debug_message_symbol = 0x5939;
+  static constexpr Tagged_t kpromise_forwarding_handler_symbol = 0x5949;
+  static constexpr Tagged_t kpromise_handled_by_symbol = 0x5959;
+  static constexpr Tagged_t kpromise_awaited_by_symbol = 0x5969;
+  static constexpr Tagged_t kregexp_result_names_symbol = 0x5979;
+  static constexpr Tagged_t kregexp_result_regexp_input_symbol = 0x5989;
+  static constexpr Tagged_t kregexp_result_regexp_last_index_symbol = 0x5999;
+  static constexpr Tagged_t ksealed_symbol = 0x59a9;
   static constexpr Tagged_t kshared_struct_map_elements_template_symbol =
-      0x5b59;
-  static constexpr Tagged_t kshared_struct_map_registry_key_symbol = 0x5b69;
-  static constexpr Tagged_t kstrict_function_transition_symbol = 0x5b79;
+      0x59b9;
+  static constexpr Tagged_t kshared_struct_map_registry_key_symbol = 0x59c9;
+  static constexpr Tagged_t kstrict_function_transition_symbol = 0x59d9;
   static constexpr Tagged_t ktemplate_literal_function_literal_id_symbol =
-      0x5b89;
-  static constexpr Tagged_t ktemplate_literal_slot_id_symbol = 0x5b99;
-  static constexpr Tagged_t kwasm_cross_instance_call_symbol = 0x5ba9;
-  static constexpr Tagged_t kwasm_exception_tag_symbol = 0x5bb9;
-  static constexpr Tagged_t kwasm_exception_values_symbol = 0x5bc9;
-  static constexpr Tagged_t kwasm_uncatchable_symbol = 0x5bd9;
-  static constexpr Tagged_t kwasm_debug_proxy_cache_symbol = 0x5be9;
-  static constexpr Tagged_t kwasm_debug_proxy_names_symbol = 0x5bf9;
-  static constexpr Tagged_t kasync_iterator_symbol = 0x5c09;
-  static constexpr Tagged_t kintl_fallback_symbol = 0x5c39;
-  static constexpr Tagged_t kmatch_symbol = 0x5c71;
-  static constexpr Tagged_t ksearch_symbol = 0x5c99;
-  static constexpr Tagged_t kunscopables_symbol = 0x5cc5;
-  static constexpr Tagged_t kdispose_symbol = 0x5cf5;
-  static constexpr Tagged_t kasync_dispose_symbol = 0x5d21;
-  static constexpr Tagged_t khas_instance_symbol = 0x5d51;
-  static constexpr Tagged_t kto_string_tag_symbol = 0x5d81;
-  static constexpr Tagged_t kconstructor_string = 0x5df9;
-  static constexpr Tagged_t klength_string = 0x5e11;
-  static constexpr Tagged_t knext_string = 0x5e25;
-  static constexpr Tagged_t kresolve_string = 0x5e35;
-  static constexpr Tagged_t kthen_string = 0x5e49;
-  static constexpr Tagged_t kvalueOf_string = 0x5e59;
-  static constexpr Tagged_t kiterator_symbol = 0x5e6d;
-  static constexpr Tagged_t kmatch_all_symbol = 0x5e7d;
-  static constexpr Tagged_t kreplace_symbol = 0x5e8d;
-  static constexpr Tagged_t kspecies_symbol = 0x5e9d;
-  static constexpr Tagged_t ksplit_symbol = 0x5ead;
-  static constexpr Tagged_t kto_primitive_symbol = 0x5ebd;
-  static constexpr Tagged_t kis_concat_spreadable_symbol = 0x5ecd;
-  static constexpr Tagged_t kEmptySlowElementDictionary = 0x5edd;
-  static constexpr Tagged_t kEmptySymbolTable = 0x5f01;
-  static constexpr Tagged_t kEmptyOrderedHashMap = 0x5f1d;
-  static constexpr Tagged_t kEmptyOrderedHashSet = 0x5f31;
-  static constexpr Tagged_t kEmptyFeedbackMetadata = 0x5f45;
-  static constexpr Tagged_t kGlobalThisBindingScopeInfo = 0x5f51;
-  static constexpr Tagged_t kEmptyFunctionScopeInfo = 0x5f71;
-  static constexpr Tagged_t kNativeScopeInfo = 0x5f95;
-  static constexpr Tagged_t kShadowRealmScopeInfo = 0x5fad;
-  static constexpr Tagged_t kManyClosuresCell = 0x5fc5;
-  static constexpr Tagged_t kWasmNullPadding = 0x5fd5;
+      0x59e9;
+  static constexpr Tagged_t ktemplate_literal_slot_id_symbol = 0x59f9;
+  static constexpr Tagged_t kwasm_cross_instance_call_symbol = 0x5a09;
+  static constexpr Tagged_t kwasm_exception_tag_symbol = 0x5a19;
+  static constexpr Tagged_t kwasm_exception_values_symbol = 0x5a29;
+  static constexpr Tagged_t kwasm_uncatchable_symbol = 0x5a39;
+  static constexpr Tagged_t kwasm_debug_proxy_cache_symbol = 0x5a49;
+  static constexpr Tagged_t kwasm_debug_proxy_names_symbol = 0x5a59;
+  static constexpr Tagged_t kasync_iterator_symbol = 0x5a69;
+  static constexpr Tagged_t kintl_fallback_symbol = 0x5a99;
+  static constexpr Tagged_t kmatch_symbol = 0x5ad1;
+  static constexpr Tagged_t ksearch_symbol = 0x5af9;
+  static constexpr Tagged_t kunscopables_symbol = 0x5b25;
+  static constexpr Tagged_t kdispose_symbol = 0x5b55;
+  static constexpr Tagged_t kasync_dispose_symbol = 0x5b81;
+  static constexpr Tagged_t khas_instance_symbol = 0x5bb1;
+  static constexpr Tagged_t kto_string_tag_symbol = 0x5be1;
+  static constexpr Tagged_t kconstructor_string = 0x5c59;
+  static constexpr Tagged_t klength_string = 0x5c71;
+  static constexpr Tagged_t knext_string = 0x5c85;
+  static constexpr Tagged_t kresolve_string = 0x5c95;
+  static constexpr Tagged_t kthen_string = 0x5ca9;
+  static constexpr Tagged_t kvalueOf_string = 0x5cb9;
+  static constexpr Tagged_t kiterator_symbol = 0x5ccd;
+  static constexpr Tagged_t kmatch_all_symbol = 0x5cdd;
+  static constexpr Tagged_t kreplace_symbol = 0x5ced;
+  static constexpr Tagged_t kspecies_symbol = 0x5cfd;
+  static constexpr Tagged_t ksplit_symbol = 0x5d0d;
+  static constexpr Tagged_t kto_primitive_symbol = 0x5d1d;
+  static constexpr Tagged_t kis_concat_spreadable_symbol = 0x5d2d;
+  static constexpr Tagged_t kEmptySlowElementDictionary = 0x5d3d;
+  static constexpr Tagged_t kEmptySymbolTable = 0x5d61;
+  static constexpr Tagged_t kEmptyOrderedHashMap = 0x5d7d;
+  static constexpr Tagged_t kEmptyOrderedHashSet = 0x5d91;
+  static constexpr Tagged_t kEmptyFeedbackMetadata = 0x5da5;
+  static constexpr Tagged_t kGlobalThisBindingScopeInfo = 0x5db1;
+  static constexpr Tagged_t kEmptyFunctionScopeInfo = 0x5dd1;
+  static constexpr Tagged_t kNativeScopeInfo = 0x5df5;
+  static constexpr Tagged_t kShadowRealmScopeInfo = 0x5e0d;
+  static constexpr Tagged_t kManyClosuresCell = 0x5e25;
+  static constexpr Tagged_t kWasmNullPadding = 0x5e35;
   static constexpr Tagged_t kWasmNull = 0xfffd;
   static constexpr Tagged_t kJSMessageObjectMap = 0x20001;
   static constexpr Tagged_t kExternalMap = 0x20029;
@@ -1064,7 +1048,7 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kLastAllocatedRoot = 0x20111;
 };
 
-static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
+static constexpr std::array<Tagged_t, 1014> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kFreeSpaceMap,
     StaticReadOnlyRoot::kOnePointerFillerMap,
     StaticReadOnlyRoot::kTwoPointerFillerMap,
@@ -1674,6 +1658,7 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kbyte_offset_string,
     StaticReadOnlyRoot::kCompileError_string,
     StaticReadOnlyRoot::kcalendar_string,
+    StaticReadOnlyRoot::kcalendarId_string,
     StaticReadOnlyRoot::kcallee_string,
     StaticReadOnlyRoot::kcaller_string,
     StaticReadOnlyRoot::kcause_string,
@@ -1688,9 +1673,6 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kcurrent_string,
     StaticReadOnlyRoot::kDate_string,
     StaticReadOnlyRoot::kdate_to_string,
-    StaticReadOnlyRoot::kdateAdd_string,
-    StaticReadOnlyRoot::kdateFromFields_string,
-    StaticReadOnlyRoot::kdateUntil_string,
     StaticReadOnlyRoot::kday_string,
     StaticReadOnlyRoot::kdayOfWeek_string,
     StaticReadOnlyRoot::kdayOfYear_string,
@@ -1733,7 +1715,6 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kexception_string,
     StaticReadOnlyRoot::kexec_string,
     StaticReadOnlyRoot::kfalse_string,
-    StaticReadOnlyRoot::kfields_string,
     StaticReadOnlyRoot::kFinalizationRegistry_string,
     StaticReadOnlyRoot::kflags_string,
     StaticReadOnlyRoot::kFloat16Array_string,
@@ -1748,9 +1729,7 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kGenerator_string,
     StaticReadOnlyRoot::kget_space_string,
     StaticReadOnlyRoot::kget_string,
-    StaticReadOnlyRoot::kgetOffsetNanosecondsFor_string,
     StaticReadOnlyRoot::kgetOwnPropertyDescriptor_string,
-    StaticReadOnlyRoot::kgetPossibleInstantsFor_string,
     StaticReadOnlyRoot::kgetPrototypeOf_string,
     StaticReadOnlyRoot::kglobal_string,
     StaticReadOnlyRoot::kglobalThis_string,
@@ -1777,15 +1756,6 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kInt8Array_string,
     StaticReadOnlyRoot::kisExtensible_string,
     StaticReadOnlyRoot::kiso8601_string,
-    StaticReadOnlyRoot::kisoDay_string,
-    StaticReadOnlyRoot::kisoHour_string,
-    StaticReadOnlyRoot::kisoMicrosecond_string,
-    StaticReadOnlyRoot::kisoMillisecond_string,
-    StaticReadOnlyRoot::kisoMinute_string,
-    StaticReadOnlyRoot::kisoMonth_string,
-    StaticReadOnlyRoot::kisoNanosecond_string,
-    StaticReadOnlyRoot::kisoSecond_string,
-    StaticReadOnlyRoot::kisoYear_string,
     StaticReadOnlyRoot::kIterator_string,
     StaticReadOnlyRoot::kjsMemoryEstimate_string,
     StaticReadOnlyRoot::kjsMemoryRange_string,
@@ -1802,7 +1772,6 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kMapIterator_string,
     StaticReadOnlyRoot::kmax_byte_length_string,
     StaticReadOnlyRoot::kmedium_string,
-    StaticReadOnlyRoot::kmergeFields_string,
     StaticReadOnlyRoot::kmessage_string,
     StaticReadOnlyRoot::kmeta_string,
     StaticReadOnlyRoot::kminus_Infinity_string,
@@ -1814,7 +1783,6 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kminutes_string,
     StaticReadOnlyRoot::kModule_string,
     StaticReadOnlyRoot::kmonth_string,
-    StaticReadOnlyRoot::kmonthDayFromFields_string,
     StaticReadOnlyRoot::kmonths_string,
     StaticReadOnlyRoot::kmonthsInYear_string,
     StaticReadOnlyRoot::kmonthCode_string,
@@ -1921,6 +1889,7 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kthrow_string,
     StaticReadOnlyRoot::ktimed_out_string,
     StaticReadOnlyRoot::ktimeZone_string,
+    StaticReadOnlyRoot::ktimeZoneId_string,
     StaticReadOnlyRoot::ktoJSON_string,
     StaticReadOnlyRoot::ktoString_string,
     StaticReadOnlyRoot::ktrue_string,
@@ -1947,7 +1916,6 @@ static constexpr std::array<Tagged_t, 1030> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kwith_string,
     StaticReadOnlyRoot::kword_string,
     StaticReadOnlyRoot::kwritten_string,
-    StaticReadOnlyRoot::kyearMonthFromFields_string,
     StaticReadOnlyRoot::kyear_string,
     StaticReadOnlyRoot::kyears_string,
     StaticReadOnlyRoot::knot_mapped_symbol,
