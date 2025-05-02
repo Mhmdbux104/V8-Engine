@@ -57,54 +57,28 @@ void SandboxHardwareSupport::NotifyReadOnlyPageCreated(
       {addr, size}, perm, base::MemoryProtectionKey::kDefaultProtectionKey));
 }
 
-// static
-SandboxHardwareSupport::BlockAccessScope
-SandboxHardwareSupport::MaybeBlockAccess() {
-  return BlockAccessScope(pkey_);
-}
-
-SandboxHardwareSupport::BlockAccessScope::BlockAccessScope(int pkey)
-    : pkey_(pkey) {
+DisallowSandboxAccess::DisallowSandboxAccess() {
+  pkey_ = SandboxHardwareSupport::pkey_;
   if (pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey) {
+    // DisallowSandboxAccess do not (currently) support being nested. This
+    // DCHECK attempts to detect such nesting at runtime.
+    DCHECK_EQ(base::MemoryProtectionKey::GetKeyPermission(pkey_),
+              base::MemoryProtectionKey::Permission::kNoRestrictions);
     base::MemoryProtectionKey::SetPermissionsForKey(
         pkey_, base::MemoryProtectionKey::Permission::kDisableAccess);
   }
 }
 
-SandboxHardwareSupport::BlockAccessScope::~BlockAccessScope() {
+DisallowSandboxAccess::~DisallowSandboxAccess() {
   if (pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey) {
+    DCHECK_EQ(base::MemoryProtectionKey::GetKeyPermission(pkey_),
+              base::MemoryProtectionKey::Permission::kDisableAccess);
     base::MemoryProtectionKey::SetPermissionsForKey(
         pkey_, base::MemoryProtectionKey::Permission::kNoRestrictions);
   }
 }
 
-#else  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
-
-// static
-bool SandboxHardwareSupport::InitializeBeforeThreadCreation() { return false; }
-
-// static
-bool SandboxHardwareSupport::TryEnable(Address addr, size_t size) {
-  return false;
-}
-
-// static
-bool SandboxHardwareSupport::IsEnabled() { return false; }
-
-// static
-void SandboxHardwareSupport::SetDefaultPermissionsForSignalHandler() {}
-
-// static
-void SandboxHardwareSupport::NotifyReadOnlyPageCreated(
-    Address addr, size_t size, PageAllocator::Permission perm) {}
-
-// static
-SandboxHardwareSupport::BlockAccessScope
-SandboxHardwareSupport::MaybeBlockAccess() {
-  return BlockAccessScope();
-}
-
-#endif
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
 
 }  // namespace internal
 }  // namespace v8

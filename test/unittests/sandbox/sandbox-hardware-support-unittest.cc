@@ -26,7 +26,7 @@ TEST(SandboxHardwareSupportTest, Initialization) {
   sandbox.TearDown();
 }
 
-TEST(SandboxHardwareSupportTest, BlockAccessScope) {
+TEST(SandboxHardwareSupportTest, DisallowSandboxAccess) {
   // Skip this test if hardware sandboxing support cannot be enabled (likely
   // because the system doesn't support PKEYs, see the Initialization test).
   if (!SandboxHardwareSupport::InitializeBeforeThreadCreation()) return;
@@ -52,15 +52,16 @@ TEST(SandboxHardwareSupportTest, BlockAccessScope) {
   EXPECT_EQ(*in_sandbox_ptr, 0);
 
   {
-    SandboxHardwareSupport::BlockAccessScope no_sandbox_access =
-        SandboxHardwareSupport::MaybeBlockAccess();
+    DisallowSandboxAccess no_sandbox_access;
 
-    // Any (read) access to the sandbox address space should now crash.
-    // This is useful to ensure that a given piece of code cannot be influenced
-    // by attacker-controlled data inside the sandbox.
+#ifdef DEBUG
+    // In debug builds, any (read) access to the sandbox address space should
+    // now crash. This is useful to ensure that a given piece of code cannot be
+    // influenced by attacker-controlled data inside the sandbox.
     int value = 0;
     ASSERT_DEATH_IF_SUPPORTED(value = *in_sandbox_ptr, "");
     EXPECT_EQ(value, 0);
+#endif  // DEBUG
   }
 
   // Access should be possible again now.
