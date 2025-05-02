@@ -197,6 +197,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "81e14b12_09a52faf",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T21:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "780c3034_70122002",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5878c910_a20c0f66",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 4
@@ -314,6 +332,24 @@
       "side": 1,
       "message": "That\u0027s a fair point about temporal_rs changing it. Throwing a catchable error here does mirror what Intl does with ICU errors, so I\u0027m fine with it. Out of curiosity, what have you seen user code do with ICU internal errors?",
       "parentUuid": "ee56ceb1_5e302101",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b120de7e_9f070ba8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T21:00:49Z",
+      "side": 1,
+      "message": "User code in JS? I don\u0027t really know, unfortunately.",
+      "parentUuid": "b6f86452_e2216f78",
       "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -512,6 +548,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e8a83c_5d08b950",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T21:00:49Z",
+      "side": 1,
+      "message": "Decided to defer until b/415359720 is cleaned up, this ended up being a bigger rabbit hole than anticipated.",
+      "parentUuid": "a1516f54_b8186581",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a080c9c0_5d98a8b4",
@@ -525,6 +579,24 @@
       "writtenOn": "2025-05-02T19:30:04Z",
       "side": 1,
       "message": "The spec returns a Number value, not a BigInt: https://tc39.es/proposal-temporal/#sec-get-temporal.instant.prototype.epochmilliseconds",
+      "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b524526_1d8bda26",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-02T21:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a080c9c0_5d98a8b4",
       "revId": "a0faba2d9d1ddc67cab59915235166ee588152c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
