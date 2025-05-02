@@ -86,6 +86,24 @@
       "parentUuid": "f53f57fa_cdfa023c",
       "revId": "108df53719d61220146ccf7ee454fd69ff0a12e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d162d1_8dc4aac2",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-02T16:04:32Z",
+      "side": 1,
+      "message": "There\u0027s no such type as `kWasmNullFuncRef.AsExact()` (only indexed types can be `exact`), but I\u0027ve added the other suggested tests to my follow-up CL.",
+      "parentUuid": "a4bead5f_dad20aab",
+      "revId": "108df53719d61220146ccf7ee454fd69ff0a12e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
