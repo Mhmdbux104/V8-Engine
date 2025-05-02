@@ -16,6 +16,23 @@
       "message": "I need a new +1 for the renaming. 😊",
       "revId": "eca462edf52abd4a5fc32722dabe9912152f4850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8446c7f6_3a2688df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-02T12:20:24Z",
+      "side": 1,
+      "message": "LGTM thanks :)",
+      "revId": "eca462edf52abd4a5fc32722dabe9912152f4850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
