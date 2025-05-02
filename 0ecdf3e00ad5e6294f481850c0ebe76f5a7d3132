@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b774e6db_8dac1716",
+        "filename": "src/sandbox/hardware-support.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-02T06:56:26Z",
+      "side": 1,
+      "message": "typo: one",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "0ecdf3e00ad5e6294f481850c0ebe76f5a7d3132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
