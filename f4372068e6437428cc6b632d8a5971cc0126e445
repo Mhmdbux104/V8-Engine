@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f1d6b0_e75a7cc4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5922,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-02T17:22:57Z",
+      "side": 1,
+      "message": "Reordered this to avoid that potential failure case. There were some other BuildCheckMaps there too, so reordered them too.",
+      "parentUuid": "32f507fe_6fe69019",
+      "range": {
+        "startLine": 5922,
+        "startChar": 21,
+        "endLine": 5922,
+        "endChar": 54
+      },
+      "revId": "f4372068e6437428cc6b632d8a5971cc0126e445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d60022e6_421c2279",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-02T15:05:09Z",
       "side": 1,
       "message": "what if it happens here?",
+      "range": {
+        "startLine": 5929,
+        "startChar": 4,
+        "endLine": 5929,
+        "endChar": 6
+      },
+      "revId": "f4372068e6437428cc6b632d8a5971cc0126e445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6953dd22_4e22d3b8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5929,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-02T17:22:57Z",
+      "side": 1,
+      "message": "This should be fine, as we\u0027d still be generating dead code, and the only problem was that we couldn\u0027t decide whether or not we need a write barrier. But the latest version puts the check on top, it\u0027s simpler anyway.",
+      "parentUuid": "d60022e6_421c2279",
       "range": {
         "startLine": 5929,
         "startChar": 4,
