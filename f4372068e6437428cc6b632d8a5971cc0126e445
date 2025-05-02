@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "f4372068e6437428cc6b632d8a5971cc0126e445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f507fe_6fe69019",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5922,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-02T15:05:09Z",
+      "side": 1,
+      "message": "what if we\u0027ve extended the properties backing store and then bail out?",
+      "range": {
+        "startLine": 5922,
+        "startChar": 21,
+        "endLine": 5922,
+        "endChar": 54
+      },
+      "revId": "f4372068e6437428cc6b632d8a5971cc0126e445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60022e6_421c2279",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5929,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-02T15:05:09Z",
+      "side": 1,
+      "message": "what if it happens here?",
+      "range": {
+        "startLine": 5929,
+        "startChar": 4,
+        "endLine": 5929,
+        "endChar": 6
+      },
+      "revId": "f4372068e6437428cc6b632d8a5971cc0126e445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
