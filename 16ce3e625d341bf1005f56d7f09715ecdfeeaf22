@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nNotice that the root visitor used for full GC correctly handles all sorts of invalid addresses that look like tagged heap pointers, including weakly tagged. Maybe we should align behaviour. This fix was only for `kTaggedNullAddress`. All other tagged values are expected to be valid strong heap pointers by the scavenger root visitor.",
       "revId": "16ce3e625d341bf1005f56d7f09715ecdfeeaf22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f5f5ee_e196caf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-02T20:15:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "16ce3e625d341bf1005f56d7f09715ecdfeeaf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
