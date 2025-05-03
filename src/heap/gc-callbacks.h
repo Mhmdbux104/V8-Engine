@@ -152,8 +152,10 @@ class GCCallbacksInSafepoint final {
 // GCRootsProvider for all threads. See GCRootsProvider for more details.
 class GCRootsProviderScope final {
  public:
-  GCRootsProviderScope(LocalIsolate* local_isolate, GCRootsProvider* provider);
-  GCRootsProviderScope(LocalHeap* local_heap, GCRootsProvider* provider);
+  V8_INLINE GCRootsProviderScope(LocalIsolate* local_isolate,
+                                 GCRootsProvider* provider);
+  V8_INLINE GCRootsProviderScope(LocalHeap* local_heap,
+                                 GCRootsProvider* provider);
   ~GCRootsProviderScope();
 
   GCRootsProviderScope(GCRootsProviderScope&) = delete;
