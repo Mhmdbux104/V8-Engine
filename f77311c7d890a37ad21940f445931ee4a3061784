@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "394f3dbd_bce06155",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-05-03T18:18:05Z",
+      "side": 1,
+      "message": "loadWord will require ifdef right, to be 4-byte opcode always",
+      "parentUuid": "013e5e19_e864d093",
+      "revId": "f77311c7d890a37ad21940f445931ee4a3061784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1ae9dd7_c9e8fabb",
         "filename": "src/codegen/riscv/macro-assembler-riscv.h",
         "patchSetId": 1
