@@ -52,6 +52,10 @@ declare_args() {
   # add a dependency on the ICU library.
   v8_enable_i18n_support = true
 
+  # Enable Temporal API. Enabling this feature will
+  # add a dependency on the temporal_rs library.
+  v8_enable_temporal_support = build_with_node
+
   # Use static libraries instead of source_sets.
   v8_static_library = false
 
