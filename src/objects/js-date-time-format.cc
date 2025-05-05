@@ -2316,7 +2316,7 @@ MaybeDirectHandle<JSDateTimeFormat> JSDateTimeFormat::CreateDateTimeFormat(
   if (hour_cycle == HourCycle::kUndefined) {
     auto hc_extension_it = r.extensions.find("hc");
     if (hc_extension_it != r.extensions.end()) {
-      hc = ToHourCycle(hc_extension_it->second.c_str());
+      hc = ToHourCycle(hc_extension_it->second);
     }
   } else {
     hc = hour_cycle;
@@ -2409,9 +2409,8 @@ MaybeDirectHandle<JSDateTimeFormat> JSDateTimeFormat::CreateDateTimeFormat(
     // i. Let prop be the name given in the Property column of the row.
     // ii. Let value be ? GetOption(options, prop, "string", « the strings
     // given in the Values column of the row », undefined).
-    Maybe<bool> maybe_get_option =
-        GetStringOption(isolate, options, item.property.c_str(),
-                        item.allowed_values, service, &input);
+    Maybe<bool> maybe_get_option = GetStringOption(
+        isolate, options, item.property.c_str(), item.allowed_values, service, &input);
     MAYBE_RETURN(maybe_get_option, {});
     if (maybe_get_option.FromJust()) {
       // Record which fields are not undefined into explicit_format_components.
