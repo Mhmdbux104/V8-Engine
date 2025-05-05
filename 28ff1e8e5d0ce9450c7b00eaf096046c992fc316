@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd81598_b4edf031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T10:06:12Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe validation failure dates back to crrev.com/c/5445558 from a year ago, I don\u0027t know what still needs to be done there.",
+      "revId": "28ff1e8e5d0ce9450c7b00eaf096046c992fc316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
