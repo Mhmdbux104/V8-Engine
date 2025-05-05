@@ -16,6 +16,46 @@
       "message": "Oh, right, failures are because the other submodule CLs have not yet synced to V8",
       "revId": "39966d3d960bb31fc3e3ec00c3fc6fa1511dd9bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae833af_f2f5edcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-05T17:33:09Z",
+      "side": 1,
+      "message": "lgtm once deps are rolled and bots are green",
+      "revId": "39966d3d960bb31fc3e3ec00c3fc6fa1511dd9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1396494_1ebd7023",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-05T17:33:09Z",
+      "side": 1,
+      "message": "Nit: Weird comment formatting",
+      "range": {
+        "startLine": 1907,
+        "startChar": 28,
+        "endLine": 1907,
+        "endChar": 58
+      },
+      "revId": "39966d3d960bb31fc3e3ec00c3fc6fa1511dd9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
