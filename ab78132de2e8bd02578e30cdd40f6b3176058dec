@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1bd78db_09f4d327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T10:33:20Z",
+      "side": 1,
+      "message": "It\u0027s exactly the same patch as before, it just got reverted because it happened to flush out an unrelated issue. PTAL.",
+      "revId": "ab78132de2e8bd02578e30cdd40f6b3176058dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
