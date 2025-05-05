@@ -52,6 +52,81 @@
       "parentUuid": "5ab8958f_b7cb7198",
       "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78851a50_f633d3ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-05T09:58:55Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92373599_1bf45aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-05T09:58:55Z",
+      "side": 1,
+      "message": "I think this change is worth having because it removes one indirection when loading the dispatch table address.",
+      "parentUuid": "bed47342_25684fcf",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88707090_26cc37dd",
+        "filename": "src/codegen/loong64/macro-assembler-loong64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-05T09:58:55Z",
+      "side": 1,
+      "message": "Here and below: Isolate fields are expected to have small enough offsets. Please double-check if this is necessary.",
+      "range": {
+        "startLine": 423,
+        "startChar": 66,
+        "endLine": 423,
+        "endChar": 75
+      },
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4548de77_721ee21a",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-05T09:58:55Z",
+      "side": 1,
+      "message": "`\u003d kNullAddress;`",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
