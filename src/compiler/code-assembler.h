@@ -514,7 +514,14 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                            code_assembler_->SmiConstant(
                                static_cast<int>(ObjectTypeOf<A>::value))),
             std::make_pair(MachineType::AnyTagged(),
-                           code_assembler_->StringConstant(location_)));
+#if V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+                           // String constants currently don't work when
+                           // disallowing sandbox accesses.
+                           code_assembler_->SmiConstant(0)
+#else
+                           code_assembler_->StringConstant(location_)
+#endif
+                               ));
       }
 #endif
       return TNode<A>::UncheckedCast(node_);
