@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b344a374_9f3158af",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T14:21:51Z",
+      "side": 0,
+      "message": "This was no longer the case after crrev.com/c/5755945.",
+      "range": {
+        "startLine": 766,
+        "startChar": 4,
+        "endLine": 766,
+        "endChar": 53
+      },
+      "revId": "39c6df09dac1d0b7afaf694e2d767f683a029eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
