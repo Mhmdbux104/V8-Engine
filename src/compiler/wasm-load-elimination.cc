@@ -110,7 +110,6 @@ std::tuple<Node*, Node*> WasmLoadElimination::TruncateAndExtendOrType(
 
   wasm::TypeInModule node_type = value_type.AsWasm();
 
-  // TODO(12166): Adapt this if cross-module inlining is allowed.
   if (wasm::TypesUnrelated(node_type.type, field_type, node_type.module,
                            node_type.module)) {
     // Unrelated types can occur as a result of unreachable code.
