@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "369f8453_990be746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-05T12:10:19Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "eddd38ea5ba4e37c6bdbc557374eef262d0449ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b5af00_b63a8f34",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-05T12:10:19Z",
+      "side": 1,
+      "message": "nit: Do we need this additional indirection? Can\u0027t we put the logic into the `Builtins::...` functions directly and use the `BuiltinsEffectsState` as merely a data container?\n\nnit: I do find the naming slightly inconvienient (i.e. that the `effects_analyzer_` is a `BuiltinsEffectsState`).",
+      "range": {
+        "startLine": 595,
+        "startChar": 2,
+        "endLine": 595,
+        "endChar": 43
+      },
+      "revId": "eddd38ea5ba4e37c6bdbc557374eef262d0449ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e15abfd_07d9c4af",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-05T12:10:19Z",
+      "side": 1,
+      "message": "nit: Maybe put short comments on what these mean exactly.",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "eddd38ea5ba4e37c6bdbc557374eef262d0449ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
