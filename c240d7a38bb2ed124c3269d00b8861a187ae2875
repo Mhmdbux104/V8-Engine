@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e8e3cf_a4f54e69",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1960,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-05-05T15:18:50Z",
+      "side": 1,
+      "message": "+1 I always disliked the macros that hide some sort of control-flow.",
+      "range": {
+        "startLine": 1959,
+        "startChar": 0,
+        "endLine": 1960,
+        "endChar": 34
+      },
+      "revId": "c240d7a38bb2ed124c3269d00b8861a187ae2875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
