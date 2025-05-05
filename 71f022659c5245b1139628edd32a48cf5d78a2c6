@@ -40,6 +40,72 @@
       ],
       "revId": "71f022659c5245b1139628edd32a48cf5d78a2c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fb064e_766824ff",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 11
+      },
+      "lineNbr": 2468,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T09:45:06Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b98a7862_4e77ebfd",
+      "range": {
+        "startLine": 2468,
+        "startChar": 23,
+        "endLine": 2468,
+        "endChar": 29
+      },
+      "revId": "71f022659c5245b1139628edd32a48cf5d78a2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954cd2f6_68497045",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 11
+      },
+      "lineNbr": 2468,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T09:45:06Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b98a7862_4e77ebfd",
+      "range": {
+        "startLine": 2468,
+        "startChar": 23,
+        "endLine": 2468,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cefe679f_3228a39b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/mjsunit/mjsunit.status",
+              "range": {
+                "startLine": 2468,
+                "startChar": 0,
+                "endLine": 2469,
+                "endChar": 0
+              },
+              "replacement": "# TODO(ports): Support Wasm deopts on all platforms.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71f022659c5245b1139628edd32a48cf5d78a2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
