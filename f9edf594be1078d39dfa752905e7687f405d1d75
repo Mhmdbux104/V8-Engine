@@ -34,6 +34,24 @@
       "parentUuid": "e2d8302c_c6978a11",
       "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed47342_25684fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-05T08:15:11Z",
+      "side": 1,
+      "message": "\u003e The problem is that the CodeStubAssembler that is used to generate the wrappers is not necessarily in the same isolate group as the code will be run in.\n\nYes, understood.\n\n\u003e The Isolate is about 64k so I wasn\u0027t too worried about growing it ...\n\nThe problems with increasing isolates are as you noticed that only few fields can be accessed with efficient immediate encoding on arm and the increased setup cost. But yeah, isolates are big already. It\u0027s a bit of a how many sand grains make a pile situation :) So that\u0027s why I was asking, how hard would it be to load it from the isolate group instead of the isolate in CSA.\n\nThe performance issue is about loading it through the roots array vs. directly encoding the address. That part can be hot as it is involved in every call. I can trigger some benchmarks for you to get a feel, but it might be a good idea to just ifdef it either way for good measure (and e.g., put the code for that into a LoadCurrentJSDispatchTable helper).",
+      "parentUuid": "5ab8958f_b7cb7198",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
