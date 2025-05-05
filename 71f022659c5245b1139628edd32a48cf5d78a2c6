@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98a7862_4e77ebfd",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 11
+      },
+      "lineNbr": 2468,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-05T09:44:02Z",
+      "side": 1,
+      "message": "nit: Wasm deopts?",
+      "range": {
+        "startLine": 2468,
+        "startChar": 23,
+        "endLine": 2468,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3b12fe6_53dc6654",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/mjsunit/mjsunit.status",
+              "range": {
+                "startLine": 2468,
+                "startChar": 0,
+                "endLine": 2469,
+                "endChar": 0
+              },
+              "replacement": "# TODO(ports): Support Wasm deopts on all platforms.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71f022659c5245b1139628edd32a48cf5d78a2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
