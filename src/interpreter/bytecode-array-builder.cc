@@ -813,7 +813,8 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreContextSlot(Register context,
                                                              Variable* variable,
                                                              int depth) {
   int slot_index = variable->index();
-  if (variable->mode() != VariableMode::kConst &&
+  if (  // variable->mode() != VariableMode::kConst &&
+      variable->maybe_assigned() != kNotAssigned &&
       variable->scope()->has_context_cells()) {
     if (context.is_current_context() && depth == 0) {
       OutputStaCurrentContextSlot(slot_index);

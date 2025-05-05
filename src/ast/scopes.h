@@ -395,7 +395,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   }
 
   bool has_context_cells() const {
-    return v8_flags.script_context_cells && is_script_scope();
+    return v8_flags.script_context_cells &&
+           (is_script_scope() ||
+            (ContextLocalCount() < 5 && is_function_scope()));
   }
 
   bool is_wrapped_function() const {

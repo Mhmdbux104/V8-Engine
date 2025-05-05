@@ -424,17 +424,35 @@ TNode<Context> ConstructorBuiltinsAssembler::FastNewFunctionContext(
   StoreObjectFieldNoWriteBarrier(function_context, Context::kPreviousOffset,
                                  context);
 
-  // Initialize the varrest of the slots to undefined.
-  TNode<Oddball> undefined = UndefinedConstant();
-  TNode<IntPtrT> start_offset = IntPtrConstant(Context::kTodoHeaderSize);
-  CodeStubAssembler::VariableList vars(0, zone());
-  BuildFastLoop<IntPtrT>(
-      vars, start_offset, size,
-      [=, this](TNode<IntPtrT> offset) {
-        StoreObjectFieldNoWriteBarrier(function_context, offset, undefined);
-      },
-      kTaggedSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
-  return function_context;
+  if (scope_type == FUNCTION_SCOPE) {
+    // Initialize the varrest of the slots to undefined.
+    CodeStubAssembler::VariableList vars(0, zone());
+    TNode<IntPtrT> index_offset = IntPtrConstant(0);
+    BuildFastLoop<IntPtrT>(
+        vars, index_offset, slots_intptr,
+        [=, this](TNode<IntPtrT> index) {
+          TNode<IntPtrT> offset = ElementOffsetFromIndex(
+              index, PACKED_ELEMENTS, Context::kTodoHeaderSize);
+          TNode<Object> init_value =
+              LoadInitValueForFunctionContext(scope_info, index);
+          StoreObjectFieldNoWriteBarrier(function_context, offset, init_value);
+        },
+        1, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+    return function_context;
+
+  } else {
+    // Initialize the varrest of the slots to undefined.
+    TNode<Oddball> undefined = UndefinedConstant();
+    TNode<IntPtrT> start_offset = IntPtrConstant(Context::kTodoHeaderSize);
+    CodeStubAssembler::VariableList vars(0, zone());
+    BuildFastLoop<IntPtrT>(
+        vars, start_offset, size,
+        [=, this](TNode<IntPtrT> offset) {
+          StoreObjectFieldNoWriteBarrier(function_context, offset, undefined);
+        },
+        kTaggedSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+    return function_context;
+  }
 }
 
 TNode<JSRegExp> ConstructorBuiltinsAssembler::CreateRegExpLiteral(
