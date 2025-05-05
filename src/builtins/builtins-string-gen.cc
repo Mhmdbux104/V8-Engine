@@ -1826,6 +1826,89 @@ template V8_EXPORT_PRIVATE void StringBuiltinsAssembler::CopyStringCharacters(
     String::Encoding to_encoding);
 
 template <typename T>
+void StringBuiltinsAssembler::FastCopyStringCharacters(
+    TNode<T> from_string, TNode<String> to_string, TNode<IntPtrT> from_index,
+    TNode<IntPtrT> to_index, TNode<IntPtrT> character_count,
+    String::Encoding encoding) {
+  // from_string could be either a String or a RawPtrT in the case we pass in
+  // faked sequential strings when handling external subject strings.
+  bool one_byte = encoding == String::ONE_BYTE_ENCODING;
+  Comment("FastCopyStringCharacters ",
+          one_byte ? "ONE_BYTE_ENCODING" : "TWO_BYTE_ENCODING");
+
+  ElementsKind kind = one_byte ? UINT8_ELEMENTS : UINT16_ELEMENTS;
+  static_assert(OFFSET_OF_DATA_START(SeqOneByteString) ==
+                OFFSET_OF_DATA_START(SeqTwoByteString));
+  int header_size = OFFSET_OF_DATA_START(SeqOneByteString) - kHeapObjectTag;
+  TVARIABLE(IntPtrT, current_from_offset,
+            ElementOffsetFromIndex(from_index, kind, header_size));
+  TNode<IntPtrT> to_offset =
+      ElementOffsetFromIndex(to_index, kind, header_size);
+  TNode<IntPtrT> byte_count = ElementOffsetFromIndex(character_count, kind);
+  TNode<IntPtrT> limit_offset =
+      IntPtrAdd(current_from_offset.value(), byte_count);
+
+  TVARIABLE(IntPtrT, current_to_offset, to_offset);
+  VariableList vars({&current_to_offset}, zone());
+  int to_index_constant = 0, from_index_constant = 0;
+  bool index_same = (from_index == to_index ||
+                     (TryToInt32Constant(from_index, &from_index_constant) &&
+                      TryToInt32Constant(to_index, &to_index_constant) &&
+                      from_index_constant == to_index_constant));
+
+  Label one_by_one(this);
+  GotoIf(IntPtrLessThan(byte_count, IntPtrConstant(kSystemPointerSize)),
+         &one_by_one);
+
+  {
+    TNode<IntPtrT> chunked_limit_offset =
+        IntPtrAdd(current_from_offset.value(),
+                  UncheckedCast<IntPtrT>(
+                      WordShl(WordShr(byte_count, kSystemPointerSizeLog2),
+                              kSystemPointerSizeLog2)));
+    BuildFastLoop<IntPtrT>(
+        vars, current_from_offset.value(), chunked_limit_offset,
+        [&](TNode<IntPtrT> offset) {
+          compiler::Node* value =
+              Load(MachineType::UintPtr(), from_string, offset);
+          static_assert(kSystemPointerSize == 4 || kSystemPointerSize == 8);
+          StoreNoWriteBarrier(
+              kSystemPointerSize == 4 ? MachineRepresentation::kWord32
+                                      : MachineRepresentation::kWord64,
+              to_string, index_same ? offset : current_to_offset.value(),
+              value);
+          if (!index_same) {
+            Increment(&current_to_offset, kSystemPointerSize);
+          }
+        },
+        kSystemPointerSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+    current_from_offset = chunked_limit_offset;
+    Goto(&one_by_one);
+  }
+
+  BIND(&one_by_one);
+  {
+    // TODO(olivf): Unify code here.
+    MachineType type = one_byte ? MachineType::Uint8() : MachineType::Uint16();
+    MachineRepresentation rep = one_byte ? MachineRepresentation::kWord8
+                                         : MachineRepresentation::kWord16;
+    int step_increment = 1 << ElementsKindToShiftSize(kind);
+    BuildFastLoop<IntPtrT>(
+        vars, current_from_offset.value(), limit_offset,
+        [&](TNode<IntPtrT> offset) {
+          compiler::Node* value = Load(type, from_string, offset);
+          StoreNoWriteBarrier(rep, to_string,
+                              index_same ? offset : current_to_offset.value(),
+                              value);
+          if (!index_same) {
+            Increment(&current_to_offset, step_increment);
+          }
+        },
+        step_increment, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+  }
+}
+
+template <typename T>
 void StringBuiltinsAssembler::CopyStringCharacters(
     TNode<T> from_string, TNode<String> to_string, TNode<IntPtrT> from_index,
     TNode<IntPtrT> to_index, TNode<IntPtrT> character_count,
@@ -1911,9 +1994,8 @@ TNode<String> StringBuiltinsAssembler::AllocAndCopyStringCharacters(
   {
     TNode<String> result = AllocateNonEmptySeqOneByteString(
         Unsigned(TruncateIntPtrToInt32(character_count)));
-    CopyStringCharacters<T>(from, result, from_index, IntPtrConstant(0),
-                            character_count, String::ONE_BYTE_ENCODING,
-                            String::ONE_BYTE_ENCODING);
+    FastCopyStringCharacters<T>(from, result, from_index, IntPtrConstant(0),
+                                character_count, String::ONE_BYTE_ENCODING);
     var_result = result;
     Goto(&end);
   }
@@ -1996,9 +2078,8 @@ TNode<String> StringBuiltinsAssembler::AllocAndCopyStringCharacters(
     {
       TNode<String> result = AllocateNonEmptySeqTwoByteString(
           Unsigned(TruncateIntPtrToInt32(character_count)));
-      CopyStringCharacters<T>(from, result, from_index, IntPtrConstant(0),
-                              character_count, String::TWO_BYTE_ENCODING,
-                              String::TWO_BYTE_ENCODING);
+      FastCopyStringCharacters<T>(from, result, from_index, IntPtrConstant(0),
+                                  character_count, String::TWO_BYTE_ENCODING);
       var_result = result;
       Goto(&end);
     }
