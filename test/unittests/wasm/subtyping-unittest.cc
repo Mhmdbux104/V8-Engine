@@ -237,46 +237,46 @@ TEST_F(WasmSubtypingTest, Subtyping) {
   };
 
 // Some macros to help managing types and modules.
-#define SUBTYPE(type1, type2) \
-  EXPECT_TRUE(IsSubtypeOf(type1, type2, module1, module))
-#define SUBTYPE_IFF(type1, type2, condition) \
-  EXPECT_EQ(IsSubtypeOf(type1, type2, module1, module), condition)
-#define NOT_SUBTYPE(type1, type2) \
-  EXPECT_FALSE(IsSubtypeOf(type1, type2, module1, module))
+#define SUBTYPE(type1, type2)                      \
+  EXPECT_TRUE(IsSubtypeOf(type1, type2, module1)); \
+  EXPECT_TRUE(IsSubtypeOf(type1, type2, module1, module2))
+#define SUBTYPE_IFF(type1, type2, condition)                \
+  EXPECT_EQ(IsSubtypeOf(type1, type2, module1), condition); \
+  EXPECT_EQ(IsSubtypeOf(type1, type2, module1, module2), condition)
+#define NOT_SUBTYPE(type1, type2)                   \
+  EXPECT_FALSE(IsSubtypeOf(type1, type2, module1)); \
+  EXPECT_FALSE(IsSubtypeOf(type1, type2, module1, module2))
 // Use only with indexed types.
-#define VALID_SUBTYPE(type1, type2)                                        \
-  EXPECT_TRUE(ValidSubtypeDefinition(type1.ref_index(), type2.ref_index(), \
-                                     module1, module));                    \
-  EXPECT_TRUE(IsSubtypeOf(type1, type2, module1, module));
-#define NOT_VALID_SUBTYPE(type1, type2)                                     \
-  EXPECT_FALSE(ValidSubtypeDefinition(type1.ref_index(), type2.ref_index(), \
-                                      module1, module));
-#define IDENTICAL(kind, index1, index2)                                     \
-  EXPECT_TRUE(EquivalentTypes(refNull##kind(index1), refNull##kind(index2), \
-                              module1, module));
-#define DISTINCT(kind, index1, index2)                                       \
-  EXPECT_FALSE(EquivalentTypes(refNull##kind(index1), refNull##kind(index2), \
-                               module1, module));
-#define DISTINCT_SHARED(kind, index1, shared1, index2, shared2)         \
-  EXPECT_FALSE(EquivalentTypes(refNull##kind(index1, shared1),          \
-                               refNull##kind(index2, shared2), module1, \
-                               module));
-// For union and intersection, we have a version that also checks the module,
-// and one that does not.
+#define VALID_SUBTYPE(type1, type2)                                           \
+  EXPECT_TRUE(                                                                \
+      ValidSubtypeDefinition(type1.ref_index(), type2.ref_index(), module1)); \
+  EXPECT_TRUE(IsSubtypeOf(type1, type2, module1));                            \
+  EXPECT_TRUE(IsSubtypeOf(type1, type2, module1, module2))
+#define NOT_VALID_SUBTYPE(type1, type2) \
+  EXPECT_FALSE(                         \
+      ValidSubtypeDefinition(type1.ref_index(), type2.ref_index(), module1))
+#define IDENTICAL(kind, index1, index2)                                        \
+  EXPECT_TRUE(                                                                 \
+      EquivalentTypes(refNull##kind(index1), refNull##kind(index2), module1)); \
+  EXPECT_TRUE(EquivalentTypes(refNull##kind(index1), refNull##kind(index2),    \
+                              module1, module2))
+#define DISTINCT(kind, index1, index2)                                         \
+  EXPECT_FALSE(                                                                \
+      EquivalentTypes(refNull##kind(index1), refNull##kind(index2), module1)); \
+  EXPECT_FALSE(EquivalentTypes(refNull##kind(index1), refNull##kind(index2),   \
+                               module1, module2))
+#define DISTINCT_SHARED(kind, index1, shared1, index2, shared2)           \
+  EXPECT_FALSE(EquivalentTypes(refNull##kind(index1, shared1),            \
+                               refNull##kind(index2, shared2), module1)); \
+  EXPECT_FALSE(EquivalentTypes(refNull##kind(index1, shared1),            \
+                               refNull##kind(index2, shared2), module1,   \
+                               module2))
 #define UNION(type1, type2, type_result) \
-  EXPECT_EQ(Union(type1, type2, module1, module).type, type_result)
-#define UNION_M(type1, type2, type_result, module_result) \
-  EXPECT_EQ(Union(type1, type2, module1, module),         \
-            TypeInModule(type_result, module_result))
+  EXPECT_EQ(Union(type1, type2, module1).type, type_result)
 #define INTERSECTION(type1, type2, type_result) \
-  EXPECT_EQ(Intersection(type1, type2, module1, module).type, type_result)
-#define INTERSECTION_M(type1, type2, type_result, module_result) \
-  EXPECT_EQ(Intersection(type1, type2, module1, module),         \
-            TypeInModule(type_result, module_result))
+  EXPECT_EQ(Intersection(type1, type2, module1).type, type_result)
 
-  for (WasmModule* module : {module1, module2}) {
-    // Type judgements across modules should work the same as within one module.
-
+  {  // This block's only purpose is to ease reviewing.
     // Value types are unrelated, except if they are equal.
     for (ValueType subtype : numeric_types) {
       for (ValueType supertype : numeric_types) {
@@ -362,11 +362,11 @@ TEST_F(WasmSubtypingTest, Subtyping) {
       // Make sure symmetric relations are symmetric.
       for (ValueType ref_type2 : ref_types) {
         if (ref_type == ref_type2) {
-          EXPECT_TRUE(EquivalentTypes(ref_type, ref_type2, module, module1));
-          EXPECT_TRUE(EquivalentTypes(ref_type2, ref_type, module1, module));
+          EXPECT_TRUE(EquivalentTypes(ref_type, ref_type2, module2, module1));
+          EXPECT_TRUE(EquivalentTypes(ref_type2, ref_type, module1, module2));
         } else {
-          EXPECT_FALSE(EquivalentTypes(ref_type, ref_type2, module, module1));
-          EXPECT_FALSE(EquivalentTypes(ref_type2, ref_type, module1, module));
+          EXPECT_FALSE(EquivalentTypes(ref_type, ref_type2, module2, module1));
+          EXPECT_FALSE(EquivalentTypes(ref_type2, ref_type, module1, module2));
         }
       }
     }
@@ -700,7 +700,7 @@ TEST_F(WasmSubtypingTest, Subtyping) {
     UNION(kWasmFuncRef, array_type, kWasmTop);
     INTERSECTION(kWasmFuncRef, struct_type, kWasmBottom);
     INTERSECTION(kWasmFuncRef, array_type, kWasmBottom);
-    INTERSECTION_M(kWasmFuncRef, function_type, function_type, module);
+    INTERSECTION(kWasmFuncRef, function_type, function_type);
 
     UNION(kWasmExnRef, struct_type, kWasmTop);
     UNION(kWasmExnRef, array_type, kWasmTop);
@@ -729,7 +729,7 @@ TEST_F(WasmSubtypingTest, Subtyping) {
     UNION(kWasmStructRef, struct_type, kWasmStructRef);
     UNION(kWasmStructRef, array_type, kWasmEqRef);
     UNION(kWasmStructRef, function_type, kWasmTop);
-    INTERSECTION_M(kWasmStructRef, struct_type, struct_type, module);
+    INTERSECTION(kWasmStructRef, struct_type, struct_type);
     INTERSECTION(kWasmStructRef, array_type, kWasmBottom);
     INTERSECTION(kWasmStructRef, function_type, kWasmBottom);
 
@@ -743,11 +743,11 @@ TEST_F(WasmSubtypingTest, Subtyping) {
     UNION(kWasmArrayRef, array_type, kWasmArrayRef);
     UNION(kWasmArrayRef, function_type, kWasmTop);
     INTERSECTION(kWasmArrayRef, struct_type, kWasmBottom);
-    INTERSECTION_M(kWasmArrayRef, array_type, array_type, module);
+    INTERSECTION(kWasmArrayRef, array_type, array_type);
     INTERSECTION(kWasmArrayRef, function_type, kWasmBottom);
 
-    UNION_M(kWasmNullRef, struct_type, struct_type.AsNullable(), module);
-    UNION_M(kWasmNullRef, array_type, array_type.AsNullable(), module);
+    UNION(kWasmNullRef, struct_type, struct_type.AsNullable());
+    UNION(kWasmNullRef, array_type, array_type.AsNullable());
     UNION(kWasmNullRef, function_type, kWasmTop);
     INTERSECTION(kWasmNullRef, struct_type, kWasmBottom);
     INTERSECTION(kWasmNullRef, array_type, kWasmBottom);
@@ -778,15 +778,15 @@ TEST_F(WasmSubtypingTest, Subtyping) {
 
     // Concrete types of the same kind.
     // Subtyping relation.
-    UNION_M(refNullS(4), refS(1), refNullS(1), module1);
-    INTERSECTION_M(refNullS(4), refS(1), refS(4), module1);
-    INTERSECTION_M(refNullS(1), refNullS(4), refNullS(4), module);
+    UNION(refNullS(4), refS(1), refNullS(1));
+    INTERSECTION(refNullS(4), refS(1), refS(4));
+    INTERSECTION(refNullS(1), refNullS(4), refNullS(4));
     INTERSECTION(refS(0), refS(1), refS(1));
     INTERSECTION(refS(0).AsExact(), refS(1), kWasmBottom);
     INTERSECTION(refS(0), refS(1).AsExact(), refS(1).AsExact());
     INTERSECTION(refS(0).AsExact(), refS(1).AsExact(), kWasmBottom);
     // Common ancestor.
-    UNION_M(refS(4), refS(31), refS(1), module1);
+    UNION(refS(4), refS(31), refS(1));
     INTERSECTION(refS(4), refS(31), kWasmBottom);
     // No common ancestor.
     UNION(refA(6), refNullA(2), kWasmArrayRef);
@@ -831,7 +831,6 @@ TEST_F(WasmSubtypingTest, Subtyping) {
 
   // Generic test covering all kinds of always applicable rules (like
   // commutativity).
-  const WasmModule* module = module2;
   std::vector<ValueType> test_types;
   test_types.reserve(arraysize(numeric_types) + arraysize(ref_types));
   test_types.insert(test_types.end(), std::begin(numeric_types),
@@ -842,7 +841,6 @@ TEST_F(WasmSubtypingTest, Subtyping) {
   test_types.push_back(kWasmTop);
   for (const ValueType type_a : test_types) {
     SCOPED_TRACE("a = " + type_a.name());
-    TypeInModule a(type_a, module1);
     // Neutral elements: kWasmTop wrt. intersection, kWasmBottom wrt. union.
     INTERSECTION(type_a, kWasmTop, type_a);
     UNION(type_a, kWasmBottom, type_a);
@@ -855,46 +853,54 @@ TEST_F(WasmSubtypingTest, Subtyping) {
 
     for (const ValueType type_b : test_types) {
       SCOPED_TRACE("b = " + type_b.name());
-      TypeInModule b(type_b, module2);
 
       // There may not be any "cycles" in the type hierarchy.
-      if (IsSubtypeOf(a.type, b.type, module1) && a.type != b.type) {
-        EXPECT_FALSE(IsSubtypeOf(b.type, a.type, module1));
+      if (IsSubtypeOf(type_a, type_b, module1) && type_a != type_b) {
+        EXPECT_FALSE(IsSubtypeOf(type_b, type_a, module1));
       }
 
       // The union of two types is always a super type of both types.
-      TypeInModule union_ab = Union(a, b);
-      EXPECT_TRUE(IsSubtypeOf(a.type, union_ab.type, module1));
-      EXPECT_TRUE(IsSubtypeOf(b.type, union_ab.type, module1));
+      ValueType union_ab = Union(type_a, type_b, module1).type;
+      EXPECT_TRUE(IsSubtypeOf(type_a, union_ab, module1));
+      EXPECT_TRUE(IsSubtypeOf(type_b, union_ab, module1));
 
       // Test commutativity.
-      EXPECT_EQ(Union(a, b).type, Union(b, a).type);
-      EXPECT_EQ(Intersection(a, b).type, Intersection(b, a).type);
+      EXPECT_EQ(Union(type_a, type_b, module1).type,
+                Union(type_b, type_a, module1).type);
+      EXPECT_EQ(Intersection(type_a, type_b, module1).type,
+                Intersection(type_b, type_a, module1).type);
 
       // If the union of a and b is b, then a is a subtype of b, so the
       // intersection has to be a.
-      EXPECT_EQ(Union(a, b).type == b.type, Intersection(a, b).type == a.type);
+      EXPECT_EQ(Union(type_a, type_b, module1).type == type_b,
+                Intersection(type_a, type_b, module1).type == type_a);
 
       for (const ValueType type_c : test_types) {
         SCOPED_TRACE("c = " + type_c.name());
-        TypeInModule c(type_c, module1);
         // Test associativity.
-        EXPECT_EQ(Union(a, Union(b, c)).type, Union(Union(a, b), c).type);
-        EXPECT_EQ(Intersection(a, Intersection(b, c)).type,
-                  Intersection(Intersection(a, b), c).type);
+        EXPECT_EQ(
+            Union(type_a, Union(type_b, type_c, module1).type, module1).type,
+            Union(Union(type_a, type_b, module1).type, type_c, module1).type);
+        EXPECT_EQ(
+            Intersection(type_a, Intersection(type_b, type_c, module1).type,
+                         module1)
+                .type,
+            Intersection(Intersection(type_a, type_b, module1).type, type_c,
+                         module1)
+                .type);
 
         // Test transitivity.
-        if (IsSubtypeOf(a.type, b.type, module1) &&
-            IsSubtypeOf(b.type, c.type, module1)) {
-          EXPECT_TRUE(IsSubtypeOf(a.type, c.type, module1));
+        if (IsSubtypeOf(type_a, type_b, module1) &&
+            IsSubtypeOf(type_b, type_c, module1)) {
+          EXPECT_TRUE(IsSubtypeOf(type_a, type_c, module1));
         }
 
         // The Union(a, b) is the most specific supertype of a and b.
         // Therefore there may not be any type c that is a supertype of a and b
-        // but not a supertype of c.
-        if (IsSubtypeOf(a.type, c.type, module1) &&
-            IsSubtypeOf(b.type, c.type, module1)) {
-          EXPECT_TRUE(IsSubtypeOf(union_ab.type, c.type, module1));
+        // but not a supertype of their union.
+        if (IsSubtypeOf(type_a, type_c, module1) &&
+            IsSubtypeOf(type_b, type_c, module1)) {
+          EXPECT_TRUE(IsSubtypeOf(union_ab, type_c, module1));
         }
       }
     }
@@ -908,9 +914,7 @@ TEST_F(WasmSubtypingTest, Subtyping) {
 #undef IDENTICAL
 #undef DISTINCT
 #undef UNION
-#undef UNION_M
 #undef INTERSECTION
-#undef INTERSECTION_M
 }
 
 }  // namespace v8::internal::wasm::subtyping_unittest
