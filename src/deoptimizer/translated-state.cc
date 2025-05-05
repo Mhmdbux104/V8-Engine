@@ -1436,6 +1436,8 @@ int TranslatedState::CreateNextTranslatedValue(
       if (trace_file != nullptr) {
         PrintF(trace_file, V8PRIxPTR_FMT " ; %s ", uncompressed_value,
                converter.NameOfCPURegister(input_reg));
+        // Need temporary access to in-sandbox memory for printing the object.
+        AllowSandboxAccess temporary_sandbox_access;
         ShortPrint(Tagged<Object>(uncompressed_value), trace_file);
       }
       TranslatedValue translated_value =
