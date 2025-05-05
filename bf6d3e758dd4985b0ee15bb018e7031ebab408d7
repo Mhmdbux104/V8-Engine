@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8962531_9991b9dc",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-05T07:50:41Z",
+      "side": 1,
+      "message": "I think setting this in general is fine (and future me in 5 years won\u0027t have to wonder \"what goes wrong if we set start/end on non-reparse?\")",
+      "range": {
+        "startLine": 499,
+        "startChar": 42,
+        "endLine": 499,
+        "endChar": 52
+      },
+      "revId": "bf6d3e758dd4985b0ee15bb018e7031ebab408d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
