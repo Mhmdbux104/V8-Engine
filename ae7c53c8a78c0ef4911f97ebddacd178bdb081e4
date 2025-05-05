@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d9437f_be2d5173",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-05-05T22:52:52Z",
+      "side": 1,
+      "message": "lgtm, thanks for taking care of these counters. Just a heads up, my cl that adds a counter for base64 is just landed, so you will get a merge conflict probably.",
+      "revId": "ae7c53c8a78c0ef4911f97ebddacd178bdb081e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
