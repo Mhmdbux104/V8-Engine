@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85077ea_2730bc16",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-05T10:03:01Z",
+      "side": 0,
+      "message": "BTW, is this external reference still needed?",
+      "range": {
+        "startLine": 379,
+        "startChar": 16,
+        "endLine": 379,
+        "endChar": 62
+      },
+      "revId": "29ad46cc63d1f79a18ae2876f02abea6ebe6a681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
