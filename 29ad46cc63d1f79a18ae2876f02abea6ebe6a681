@@ -22,6 +22,30 @@
       },
       "revId": "29ad46cc63d1f79a18ae2876f02abea6ebe6a681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b15f32_3f9ea0bd",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-05T13:41:02Z",
+      "side": 0,
+      "message": "It\u0027s still used in the CodeStubAssembler during initial snapshot creation. These are relocated when deserialized, so they don\u0027t have this issue.  Replacing them with the new way of doing things doesn\u0027t work - not sure why.",
+      "parentUuid": "f85077ea_2730bc16",
+      "range": {
+        "startLine": 379,
+        "startChar": 16,
+        "endLine": 379,
+        "endChar": 62
+      },
+      "revId": "29ad46cc63d1f79a18ae2876f02abea6ebe6a681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c989c477_d94fd936",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-05T13:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bba1fe63_e5d111fd",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e2d8302c_c6978a11",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -164,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5701ce6a_3febfcbe",
+        "filename": "src/codegen/loong64/macro-assembler-loong64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-05T13:41:02Z",
+      "side": 1,
+      "message": "It is not necessary, since loong has 16 bit immediate offsets after scaling.\nAlso fixed type in architectures not covered by buildbots.",
+      "parentUuid": "88707090_26cc37dd",
+      "range": {
+        "startLine": 423,
+        "startChar": 66,
+        "endLine": 423,
+        "endChar": 75
+      },
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29442429_74203bf0",
@@ -177,6 +219,24 @@
       "writtenOn": "2025-05-05T10:04:07Z",
       "side": 1,
       "message": "this looks like the wrong place for this include.",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ca2dda_d083225a",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-05T13:41:02Z",
+      "side": 1,
+      "message": "It is in alphabetical order, so I presume you mean there is a modularity violation?\n\nBelow, in this file, there is a line by Igor:\n\nV8HeapCompressionScheme::InitBase(isolate-\u003ecage_base());\n\nThis needs the isolate.h include.  I think it gets it indirectly in the single-cage build, but not in the multi-cage build.",
+      "parentUuid": "29442429_74203bf0",
       "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -198,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ad2fd3_c915e50a",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-05T13:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1061b46_83053685",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1df4b92f_a440b08e",
@@ -215,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54cb927_a8032dac",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-05T13:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df4b92f_a440b08e",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4548de77_721ee21a",
@@ -228,6 +324,24 @@
       "writtenOn": "2025-05-05T09:58:55Z",
       "side": 1,
       "message": "`\u003d kNullAddress;`",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5323b1_533f357e",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-05T13:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4548de77_721ee21a",
       "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
