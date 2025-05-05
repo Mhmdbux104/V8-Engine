@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61836cf6_bb2e72a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-05T08:35:19Z",
+      "side": 1,
+      "message": "Wow, nice catch, thanks.",
+      "revId": "0e26c13d50833caaf4dcdb01e2c615c6e1a872a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "defe2314_563cc961",
@@ -31,6 +48,58 @@
       "writtenOn": "2025-05-05T08:23:48Z",
       "side": 1,
       "message": "Can we get away here with the CHECK? We could make it a DCHECK again.",
+      "revId": "0e26c13d50833caaf4dcdb01e2c615c6e1a872a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b55535_a0e1e7a5",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-05T08:35:19Z",
+      "side": 1,
+      "message": "probably yes.",
+      "parentUuid": "defe2314_563cc961",
+      "revId": "0e26c13d50833caaf4dcdb01e2c615c6e1a872a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4631bd5b_def0b620",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-05T08:35:19Z",
+      "side": 1,
+      "message": "Isn\u0027t this is only needed in the then case (which should be unlikely)?",
+      "revId": "0e26c13d50833caaf4dcdb01e2c615c6e1a872a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1497db6_f6ea5f88",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-05T08:35:19Z",
+      "side": 1,
+      "message": "Should we extend IsCompiledScope with a IsBaselineCompiledScope?",
       "revId": "0e26c13d50833caaf4dcdb01e2c615c6e1a872a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
