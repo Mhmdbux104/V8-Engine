@@ -33,6 +33,24 @@
       "message": "Is it possible to implement this without the extra field, by setting the iterated array to undefined?",
       "revId": "bb92619b92e221d5acefa8bc4aa908d40cfe4170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ea0ec8_27ea460d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-05-05T22:47:35Z",
+      "side": 1,
+      "message": "Hmm, I tried to do that with your comment here but that caause a bunch of test failures. And I realized that there are some similar decision on here 7 years ago. See below comments.\nProbably we can use it the same way?\n\n(Perhaps removing some condition or code path making that only works on TypedArray?)\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-array-gen.cc;l\u003d1483;drc\u003dcd4911e5a4064495524adbe33dc51f690e68f24c\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-call-reducer.cc;l\u003d6727;drc\u003d56090c75faa9bf8d58b502a0539ec20533f081d4",
+      "parentUuid": "225b5874_299adfbe",
+      "revId": "bb92619b92e221d5acefa8bc4aa908d40cfe4170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
