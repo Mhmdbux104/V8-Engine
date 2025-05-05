@@ -22,6 +22,30 @@
       },
       "revId": "56e749230e6c590c660182e897280760771d60e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca268297_f41686ac",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T16:14:11Z",
+      "side": 0,
+      "message": "Yeah, that ship has sailed a long time ago. 😊",
+      "parentUuid": "9ce5abdd_25eda78b",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 65
+      },
+      "revId": "56e749230e6c590c660182e897280760771d60e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

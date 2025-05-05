@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "06f03abd_5cbe6713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T16:14:11Z",
+      "side": 1,
+      "message": "LGTM with comments. 😊",
+      "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e7458d_6ce3b2b5",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T16:14:11Z",
+      "side": 1,
+      "message": "If we adapt these, we can remove the legacy overloads in wasm-subtyping.h?\nI think that would be worthwhile, so we don\u0027t forget it and it should also be trivial to do so in the turbofan code?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 47
+      },
+      "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "439e8314_1ba56264",
         "filename": "src/wasm/wasm-subtyping.h",
         "patchSetId": 2
@@ -82,6 +122,53 @@
         "startChar": 2,
         "endLine": 279,
         "endChar": 55
+      },
+      "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0078f84c_8125c9cd",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T16:14:11Z",
+      "side": 1,
+      "message": "Up to you, feel free to drop it. 😊",
+      "parentUuid": "a01dbc68_2bdbbfb4",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 55
+      },
+      "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd19a4f_0e4d98c4",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T16:14:11Z",
+      "side": 1,
+      "message": "Do we still use these? If not, let\u0027s drop a, b, c.",
+      "range": {
+        "startLine": 844,
+        "startChar": 4,
+        "endLine": 844,
+        "endChar": 36
       },
       "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
