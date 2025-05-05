@@ -1,6 +1,161 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "861838f8_696937bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "I like it. Some optional nits for more polishing.",
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179b4a65_61f007c4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2669,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "Could merge these blocks. (Not important because Clang will do it for you.)\n\nOr you could go one step further and adopt the common internal style and drop the `bool` (and optionally the `MaybeDirectHandle`) entirely, but that refactoring is probably harder to automate:\n\n```\nif (!CompileStreamedSource(i_isolate, v8_source, full_source_string, origin)\n        .ToHandle(\u0026sfi)) {\n  i_isolate-\u003eReportingPendingMessages();\n  return {};\n}\n```\n\nAgain below.",
+      "range": {
+        "startLine": 2668,
+        "startChar": 2,
+        "endLine": 2669,
+        "endChar": 31
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcf9c33_4e2183d7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3214,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "In these simpler cases it\u0027s more obvious that they could be merged:\n\n```\n  if (!ToLocal\u003cValue\u003e(maybe, \u0026result)) return {};\n```",
+      "range": {
+        "startLine": 3213,
+        "startChar": 2,
+        "endLine": 3214,
+        "endChar": 31
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a1e72f_630f5167",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4290,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "That\u0027s the same as simply\n\n```\n  return i::Object::Equals(i_isolate, self, other);\n```\n\nright?",
+      "range": {
+        "startLine": 4287,
+        "startChar": 2,
+        "endLine": 4290,
+        "endChar": 16
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "836f18b2_ee76709f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4407,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "Another case where you could just `return` here and drop lines 4410-4412. Same for lines 4417-4421.",
+      "range": {
+        "startLine": 4407,
+        "startChar": 4,
+        "endLine": 4407,
+        "endChar": 24
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ee4a54_bbfb5cae",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4435,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "same here, and in 4445.",
+      "range": {
+        "startLine": 4435,
+        "startChar": 4,
+        "endLine": 4435,
+        "endChar": 24
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840b5db1_12816c9d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4567,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "Same here, and in 4576, and in 4593.",
+      "range": {
+        "startLine": 4567,
+        "startChar": 4,
+        "endLine": 4567,
+        "endChar": 25
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcb9873e_d332ab0d",
@@ -19,6 +174,144 @@
         "startChar": 0,
         "endLine": 4580,
         "endChar": 44
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2604c463_12cfa2e0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4766,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "`return` here, drop 4769-4771",
+      "range": {
+        "startLine": 4766,
+        "startChar": 4,
+        "endLine": 4766,
+        "endChar": 17
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04afdb43_982ecb11",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4889,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "`return`, again in 4902, 4913, 4930",
+      "range": {
+        "startLine": 4889,
+        "startChar": 2,
+        "endLine": 4889,
+        "endChar": 22
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19138b0_dc606860",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4946,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "`return` here and in 4951, then `maybe` can go, but you\u0027ll need a `return {}` for line 4956.",
+      "range": {
+        "startLine": 4946,
+        "startChar": 4,
+        "endLine": 4946,
+        "endChar": 11
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3a5811_70e7de04",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4967,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "`return`, again in  4977",
+      "range": {
+        "startLine": 4967,
+        "startChar": 2,
+        "endLine": 4967,
+        "endChar": 22
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b533f1_c55e4a16",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5075,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "`return`, and a couple more times below",
+      "range": {
+        "startLine": 5075,
+        "startChar": 2,
+        "endLine": 5075,
+        "endChar": 15
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c8d37e_9a8113dd",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T16:58:34Z",
+      "side": 1,
+      "message": "I suppose applying the same treatment to this macro is left as an exercise for the future?",
+      "range": {
+        "startLine": 1009,
+        "startChar": 2,
+        "endLine": 1009,
+        "endChar": 52
       },
       "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
