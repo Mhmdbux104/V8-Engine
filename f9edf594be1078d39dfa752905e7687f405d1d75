@@ -241,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7defb52_563f22bc",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-05T14:26:25Z",
+      "side": 1,
+      "message": "Right, I was confused why this is suddenly needed here. But apparently `ptr-compr.h` fails to declare nor include Isolate. And with multi-cage mode we do indeed access isolate members in this file. So that makes sense after all.",
+      "parentUuid": "b8ca2dda_d083225a",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1061b46_83053685",
