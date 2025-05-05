@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6f94061d_d52971bf",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T17:28:28Z",
+      "side": 1,
+      "message": "It\u0027s slightly nontrivial (which is why I didn\u0027t do it at first), but of course it can be done if you wish.",
+      "parentUuid": "a4e7458d_6ce3b2b5",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 47
+      },
+      "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "439e8314_1ba56264",
         "filename": "src/wasm/wasm-subtyping.h",
         "patchSetId": 2
@@ -151,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9947b5_2cd47d09",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T17:28:28Z",
+      "side": 1,
+      "message": "Done as patch set 4.",
+      "parentUuid": "0078f84c_8125c9cd",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 55
+      },
+      "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cd19a4f_0e4d98c4",
@@ -164,6 +212,30 @@
       "writtenOn": "2025-05-05T16:14:11Z",
       "side": 1,
       "message": "Do we still use these? If not, let\u0027s drop a, b, c.",
+      "range": {
+        "startLine": 844,
+        "startChar": 4,
+        "endLine": 844,
+        "endChar": 36
+      },
+      "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53f969e_db35c1bc",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T17:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd19a4f_0e4d98c4",
       "range": {
         "startLine": 844,
         "startChar": 4,
