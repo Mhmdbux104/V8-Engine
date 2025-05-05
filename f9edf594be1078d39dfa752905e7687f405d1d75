@@ -16,6 +16,24 @@
       "message": "Thanks for working on that issue. I am not particularly happy with the implications for the non-multicage build here. Neither adding a field to every isolate nor loading it from there is necessary. Can\u0027t we access the current isolate group from CSA (not familiar with that code, cc @ishell).",
       "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab8958f_b7cb7198",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-05T07:50:54Z",
+      "side": 1,
+      "message": "The problem is that the CodeStubAssembler that is used to generate the wrappers is not necessarily in the same isolate group as the code will be run in. The wrappers are cached at the process level and they are mostly isolate- and isolate-group-independent. With this change, completely independent.\n\nThe Isolate is about 64k so I wasn\u0027t too worried about growing it, but if this causes a performance regression I\u0027m happy to rework it so it generates the old code for single cage builds, or for code other than the wrappers. I don\u0027t think I have access to any perf bots that can answer this question for me.",
+      "parentUuid": "e2d8302c_c6978a11",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
