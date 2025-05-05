@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c14fa7e_2a39b0be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-05-05T06:17:24Z",
+      "side": 1,
+      "message": "Can you share more background on the concrete problem being solved?",
+      "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6700eaa_a4c1e883",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-05-05T06:17:24Z",
+      "side": 1,
+      "message": "This could trigger arbitrary side effects still, e.g. when the prototype is a proxy or an object with an accessor for `name`. Same for all the `object-\u003eGet(context, name)` fallbacks below.\n\nIs that intentional? And if so, we should use a different name for this method, because it\u0027s not \"without side effects\".",
+      "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
