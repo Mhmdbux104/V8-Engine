@@ -329,9 +329,22 @@ macro AccessSloppyArgumentsCommon(
 
 @export
 macro SloppyArgumentsLoad(
-    receiver: JSObject, keyObject: Object): JSAny labels Bailout {
-  return UnsafeCast<JSAny>(
-      *AccessSloppyArgumentsCommon(receiver, keyObject) otherwise Bailout);
+    receiver: JSObject, keyObject: Object): Object labels Bailout {
+  const val = *AccessSloppyArgumentsCommon(receiver, keyObject)
+      otherwise Bailout;
+  const cell = Cast<ContextCell>(val) otherwise return val;
+  if (cell.state <= kContextCellSmi) {
+    return cell.tagged_value;
+  } else if (cell.state == kContextCellInt32) {
+    // TODO(victorgomes): maybe this has a smi value, so we don't need to
+    // allocate a heap number.
+    return AllocateHeapNumberWithValue(ChangeInt32ToFloat64(cell.int32_value));
+  } else {
+    dcheck(cell.state == kContextCellFloat64);
+    // TODO(victorgomes): and in this case tagged_value could have contained the
+    // HeapNumber from which this double_value value was initialized.
+    return AllocateHeapNumberWithValue(cell.double_value);
+  }
 }
 
 @export

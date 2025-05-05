@@ -730,6 +730,8 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   friend class JavaScriptFrame;
   friend class V8HeapExplorer;
 
+  void PrintContextWithHeader(std::ostream& os, const char* type);
+
  private:
 #ifdef DEBUG
   // Bootstrapping-aware type checks.

@@ -210,3 +210,27 @@ macro IndexOfLocalName(
         scopeInfo.context_local_names_hashtable, name) otherwise goto NotFound;
   }
 }
+
+@export
+macro LoadInitValueForFunctionContext(
+    scopeInfo: ScopeInfo, rawIndex: intptr): Object {
+  // if (!IsScriptContextCellsFlag()) return Undefined;
+  // if (Convert<intptr>(scopeInfo.context_local_count) >= 3) {
+  //   return Undefined;
+  // }
+  let index = rawIndex;
+  if (scopeInfo.flags.has_context_extension_slot) {
+    if (index == 0) {
+      return Undefined;
+    }
+    index = index - 1;
+  }
+  if (index >= Convert<intptr>(scopeInfo.context_local_count)) {
+    return Undefined;
+  }
+  const info = scopeInfo.context_local_infos[index];
+  if (info.maybe_assigned_flag == MaybeAssignedFlag::kNotAssigned) {
+    return Undefined;
+  }
+  return kUndefinedContextCell;
+}
