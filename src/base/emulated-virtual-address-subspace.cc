@@ -50,7 +50,7 @@ Address EmulatedVirtualAddressSubspace::AllocatePages(
 
     // Attempt to find a region in the mapped region.
     Address address = region_allocator_.AllocateRegion(hint, size, alignment);
-    if (address != RegionAllocator::kAllocationFailure) {
+    if (address != RegionAllocator<>::kAllocationFailure) {
       // Success. Only need to adjust the page permissions.
       if (parent_space_->SetPagePermissions(address, size, permissions)) {
         return address;

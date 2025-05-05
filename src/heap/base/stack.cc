@@ -41,6 +41,26 @@ bool Stack::IsOnStack(const void* slot) {
          slot <= v8::base::Stack::GetStackStartUnchecked();
 }
 
+void Stack::SetStackBottom() {
+  CHECK_EQ(current_segment_.bottom, current_segment_.start);
+  current_segment_.bottom = v8::base::Stack::GetCurrentStackPosition();
+  CHECK_LE(current_segment_.bottom, current_segment_.start);
+#ifdef V8_USE_SAFE_STACK
+  CHECK_EQ(current_segment_.unsafe_stack_bottom,
+           current_segment_.unsafe_stack_start);
+  current_segment_.unsafe_stack_bottom = __builtin___get_unsafe_stack_ptr();
+  CHECK_LE(current_segment_.unsafe_stack_bottom,
+           current_segment_.unsafe_stack_start);
+#endif  // V8_USE_SAFE_STACK
+}
+
+void Stack::ResetStackBottom() {
+  current_segment_.bottom = current_segment_.start;
+#ifdef V8_USE_SAFE_STACK
+  current_segment_.unsafe_stack_bottom = current_segment_.unsafe_stack_start;
+#endif  // V8_USE_SAFE_STACK
+}
+
 namespace {
 
 #ifdef V8_USE_ADDRESS_SANITIZER
@@ -92,19 +112,23 @@ void IteratePointersInUnsafeStackIfNecessary(StackVisitor* visitor,
                                              const Stack::Segment& segment) {
 #ifdef V8_USE_SAFE_STACK
   CHECK_NOT_NULL(segment.unsafe_stack_start);
+  CHECK_NOT_NULL(segment.unsafe_stack_bottom);
   CHECK_NOT_NULL(segment.unsafe_stack_top);
   // Source:
   // https://github.com/llvm/llvm-project/blob/main/compiler-rt/lib/safestack/safestack.cpp
   constexpr size_t kSafeStackAlignmentBytes = 16;
-  CHECK_GE(segment.unsafe_stack_start, segment.unsafe_stack_top);
+  CHECK_GE(segment.unsafe_stack_start, segment.unsafe_stack_bottom);
+  CHECK_GE(segment.unsafe_stack_bottom, segment.unsafe_stack_top);
   CHECK_EQ(0u, reinterpret_cast<uintptr_t>(segment.unsafe_stack_top) &
                    (kSafeStackAlignmentBytes - 1));
-  CHECK_EQ(0u, reinterpret_cast<uintptr_t>(segment.unsafe_stack_start) &
+  CHECK_EQ(0u, reinterpret_cast<uintptr_t>(segment.unsafe_stack_bottom) &
                    (kSafeStackAlignmentBytes - 1));
 
   for (const void* const* current =
            reinterpret_cast<const void* const*>(segment.unsafe_stack_top);
-       current < segment.unsafe_stack_start; ++current) {
+       current <
+       reinterpret_cast<const void* const*>(segment.unsafe_stack_bottom);
+       ++current) {
     const void* address_curr = *current;
     if (address_curr == nullptr) continue;
     visitor->VisitPointer(address_curr);
@@ -124,48 +148,130 @@ DISABLE_HWASAN
 // thread, e.g., for interrupt handling. Atomic reads are not enough as the
 // other thread may use a lock to synchronize the access.
 DISABLE_TSAN
-void IteratePointersInStack(StackVisitor* visitor,
-                            const Stack::Segment& segment) {
-  CHECK_NOT_NULL(segment.top);
+void IteratePointersInStack(
+    StackVisitor* visitor, const Stack::Segment& segment,
+    Stack::ExcludedStackRanges excluded_stack_ranges = {}) {
   CHECK_NOT_NULL(segment.start);
-  CHECK_GE(segment.start, segment.top);
+  CHECK_NOT_NULL(segment.bottom);
+  CHECK_NOT_NULL(segment.top);
+  CHECK_GE(segment.start, segment.bottom);
+  CHECK_GE(segment.bottom, segment.top);
   // All supported platforms should have their stack aligned to at least
   // sizeof(void*).
   constexpr size_t kMinStackAlignment = sizeof(void*);
   CHECK_EQ(0u,
            reinterpret_cast<uintptr_t>(segment.top) & (kMinStackAlignment - 1));
-  CHECK_EQ(0u, reinterpret_cast<uintptr_t>(segment.start) &
+  CHECK_EQ(0u, reinterpret_cast<uintptr_t>(segment.bottom) &
+                   (kMinStackAlignment - 1));
+
+#undef REPORT
+
+#ifdef REPORT
+  const size_t entire_stack =
+      reinterpret_cast<const void* const*>(segment.start) -
+      reinterpret_cast<const void* const*>(segment.top);
+  const size_t beyond_bottom =
+      reinterpret_cast<const void* const*>(segment.start) -
+      reinterpret_cast<const void* const*>(segment.bottom);
+  size_t excluded_total = 0;
+  size_t scanned_total = 0;
+  size_t zeroes = 0;
+#endif
+  auto excluded_it = excluded_stack_ranges.begin();
+  const void* const* next_to_exclude =
+      excluded_it != excluded_stack_ranges.end()
+          ? reinterpret_cast<const void* const*>(excluded_it->first)
+          : nullptr;
+  CHECK_EQ(0u, reinterpret_cast<uintptr_t>(next_to_exclude) &
                    (kMinStackAlignment - 1));
 
   for (const void* const* current =
            reinterpret_cast<const void* const*>(segment.top);
-       current < segment.start; ++current) {
+       current < reinterpret_cast<const void* const*>(segment.bottom);) {
+    DCHECK_IMPLIES(next_to_exclude != nullptr, current <= next_to_exclude);
+    if (current == next_to_exclude) {
+      current = reinterpret_cast<const void* const*>(excluded_it->second);
+      CHECK_EQ(0u,
+               reinterpret_cast<uintptr_t>(current) & (kMinStackAlignment - 1));
+#ifdef REPORT
+      excluded_total +=
+          current - reinterpret_cast<const void* const*>(excluded_it->first);
+#endif
+      ++excluded_it;
+      next_to_exclude =
+          excluded_it != excluded_stack_ranges.end()
+              ? reinterpret_cast<const void* const*>(excluded_it->first)
+              : nullptr;
+      CHECK_EQ(0u, reinterpret_cast<uintptr_t>(next_to_exclude) &
+                       (kMinStackAlignment - 1));
+      continue;
+    }
+#ifdef REPORT
+    ++scanned_total;
+#endif
     // MSAN: Instead of unpoisoning the whole stack, the slot's value is copied
     // into a local which is unpoisoned.
-    const void* address = *current;
+    const void* address = *current++;
     MSAN_MEMORY_IS_INITIALIZED(&address, sizeof(address));
     if (address == nullptr) {
+#ifdef REPORT
+      ++zeroes;
+#endif
       continue;
     }
     visitor->VisitPointer(address);
     IterateAsanFakeFrameIfNecessary(visitor, segment, address);
   }
+#ifdef REPORT
+  printf(
+      "%zu stack slot(s) were scanned, %zu excluded in %zu range(s), "
+      "%zu beyond bottom, %zu zero\n",
+      scanned_total, excluded_total, excluded_stack_ranges.size(),
+      beyond_bottom, zeroes);
+  CHECK_EQ(entire_stack, excluded_total + scanned_total + beyond_bottom);
+  USE(entire_stack);
+#endif
 }
 
 }  // namespace
 
 void Stack::IteratePointersForTesting(StackVisitor* visitor) {
-  SetMarkerAndCallback([this, visitor]() { IteratePointers(visitor); });
+  SetMarkerAndCallback([this, visitor]() {
+    IteratePointersUntilMarker(visitor);
+    IterateBackgroundStacks(visitor);
+  });
 }
 
-void Stack::IteratePointersUntilMarker(StackVisitor* visitor) const {
+void Stack::IteratePointersUntilMarker(
+    StackVisitor* visitor, ExcludedStackRanges excluded_stack_ranges) const {
+  IteratePointersInSegment(visitor, current_segment_, excluded_stack_ranges);
+}
+
+void Stack::IteratePointersFromAddressUntilMarker(
+    StackVisitor* visitor, const void* address,
+    ExcludedStackRanges excluded_stack_ranges) const {
+  DCHECK_NOT_NULL(address);
+  DCHECK(current_segment_.Contains(address));
+  // Use `address+1` so that `*address` is also scanned.
+  Segment segment = {reinterpret_cast<const uintptr_t*>(address) + 1,
+                     current_segment_.top};
+  IteratePointersInSegment(visitor, segment, excluded_stack_ranges);
+}
+
+void Stack::IteratePointersInSegment(
+    StackVisitor* visitor, Segment segment,
+    ExcludedStackRanges excluded_stack_ranges) const {
   // Temporarily stop checking MTE tags whilst scanning the stack (whilst V8
   // may not be tagging its portion of the stack, higher frames from the OS or
   // libc could be using stack tagging.)
   SuspendTagCheckingScope s;
-  IteratePointersInStack(visitor, current_segment_);
-  IteratePointersInUnsafeStackIfNecessary(visitor, current_segment_);
-  if (scan_simulator_callback_) {
+  if (scan_simulator_callback_ == nullptr) {
+    IteratePointersInStack(visitor, segment, excluded_stack_ranges);
+    IteratePointersInUnsafeStackIfNecessary(visitor, segment);
+  } else {
+    IteratePointersInStack(visitor, segment);
+    IteratePointersInUnsafeStackIfNecessary(visitor, segment);
+    // TODO(41480448): Pass excluded stack ranges to the callback.
     scan_simulator_callback_(visitor);
   }
 }

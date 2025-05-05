@@ -10295,6 +10295,22 @@ Isolate::SuppressMicrotaskExecutionScope::~SuppressMicrotaskExecutionScope() {
   i_isolate_->thread_local_top()->DecrementCallDepth(this);
 }
 
+Isolate::InterestingStackForV8Scope::InterestingStackForV8Scope(
+    Isolate* v8_isolate)
+    : v8_isolate_(v8_isolate) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  i::Heap* heap = i_isolate->heap();
+  CHECK_NOT_NULL(heap);
+  heap->stack().SetStackBottom();
+}
+
+Isolate::InterestingStackForV8Scope::~InterestingStackForV8Scope() {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate_);
+  i::Heap* heap = i_isolate->heap();
+  CHECK_NOT_NULL(heap);
+  heap->stack().ResetStackBottom();
+}
+
 i::ValueHelper::InternalRepresentationType Isolate::GetDataFromSnapshotOnce(
     size_t index) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);

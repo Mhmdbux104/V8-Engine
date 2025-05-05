@@ -7718,5 +7718,28 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
 #endif
 }
 
+std::vector<std::pair<const void*, const void*>>
+Isolate::CalculateExcludedStackRanges() {
+  std::vector<std::pair<const void*, const void*>> result;
+  for (StackFrameIterator it(this); !it.done(); it.Advance()) {
+    if (it.frame()->must_scan_conservatively()) continue;
+    Address start = it.frame()->InFastCCall() ? 0 : it.frame()->sp();
+    if (start == 0 || !IsOnCentralStack(start)) continue;
+    Address end = it.frame()->caller_sp();
+    if (end == 0 || !IsOnCentralStack(end)) continue;
+    DCHECK_LT(start, end);
+    if (!result.empty()) {
+      DCHECK_LE(result.back().second, reinterpret_cast<const void*>(start));
+      if (result.back().second == reinterpret_cast<const void*>(start)) {
+        result.back().second = reinterpret_cast<const void*>(end);
+        continue;
+      }
+    }
+    result.emplace_back(reinterpret_cast<const void*>(start),
+                        reinterpret_cast<const void*>(end));
+  }
+  return result;
+}
+
 }  // namespace internal
 }  // namespace v8

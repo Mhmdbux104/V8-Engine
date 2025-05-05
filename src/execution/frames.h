@@ -289,6 +289,8 @@ class StackFrame {
   }
   bool is_javascript() const { return IsJavaScript(type()); }
 
+  bool must_scan_conservatively() const { return false; }
+
   // Accessors.
   Address sp() const {
     DCHECK(!InFastCCall());
