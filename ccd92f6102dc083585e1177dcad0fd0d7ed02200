@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c2561a4_6a6770a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-05T13:40:56Z",
+      "side": 1,
+      "message": "Thanks, LGTM % wrong rename for PPC.",
+      "revId": "ccd92f6102dc083585e1177dcad0fd0d7ed02200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761a070f_0c835532",
+        "filename": "src/regexp/ppc/regexp-macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-05T13:40:56Z",
+      "side": 1,
+      "message": "```suggestion\nvoid RegExpMacroAssemblerPPC::CheckFixedLengthLoop(Label* on_equal) {\n```",
+      "range": {
+        "startLine": 237,
+        "startChar": 30,
+        "endLine": 237,
+        "endChar": 45
+      },
+      "revId": "ccd92f6102dc083585e1177dcad0fd0d7ed02200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
