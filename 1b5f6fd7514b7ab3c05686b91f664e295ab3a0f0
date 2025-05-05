@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "830532b5_6d41966a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2025-05-05T18:26:10Z",
+      "side": 1,
+      "message": "Thanks for the review! Please see replies inline.",
+      "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c123ec7_3bf95e6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2025-05-05T18:26:10Z",
+      "side": 1,
+      "message": "Historically, Runtime domain has been avoiding side-effects in a best-effort manner. It was not considered a security boundary, but we did not want DevTools to be easily detected and this detection to be misused in a chain of exploits.\n\nWe also naturally did not want to call the getter functions and had a distinct (...) rendering for those getters in console. That way it was easier to debug them and was not producing unintended side-effects.\n\nHere is a good example of the code that was ensuring it: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/inspector/value-mirror.cc;l\u003d1591\n\nUnfortunately, we assumed that if the scriptId is 0, this is a built-in function and it can\u0027t be hijacked. Which is not the case if that is a bound function. This code fixes it via unwrapping the bound functions. That improves the situation with the object previews.\n\nErrors are rendered separately though, so interrogating name, message, stack does not go through the same code, it directly uses -\u003eGet. This change is aligning the error description with object preview generation at not calling getters in a best-effort manner.",
+      "parentUuid": "4f34008e_156933e7",
+      "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6700eaa_a4c1e883",
@@ -49,6 +84,24 @@
       "writtenOn": "2025-05-05T06:17:24Z",
       "side": 1,
       "message": "This could trigger arbitrary side effects still, e.g. when the prototype is a proxy or an object with an accessor for `name`. Same for all the `object-\u003eGet(context, name)` fallbacks below.\n\nIs that intentional? And if so, we should use a different name for this method, because it\u0027s not \"without side effects\".",
+      "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583ebd4b_e9a28046",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2025-05-05T18:26:10Z",
+      "side": 1,
+      "message": "Great call! Let me write a test for it, and if the test is trivial, I\u0027ll extend the fix beyond the own property-ness. It is still fit the best-effort approach. While I am working on it, if you have ideas about other similar places, let me know and I\u0027ll include them!",
+      "parentUuid": "d6700eaa_a4c1e883",
       "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
