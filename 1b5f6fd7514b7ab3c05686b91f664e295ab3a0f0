@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f34008e_156933e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-05-05T06:18:05Z",
+      "side": 1,
+      "message": "In particular: Is the idea to make value mirrors 100% side-effect free?",
+      "parentUuid": "1c14fa7e_2a39b0be",
+      "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6700eaa_a4c1e883",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 3
