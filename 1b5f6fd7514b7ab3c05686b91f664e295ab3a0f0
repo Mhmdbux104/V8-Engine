@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c359c76d_5bec1855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2025-05-05T21:23:22Z",
+      "side": 1,
+      "message": "Marking as resolved, but am happy to follow up and expand.",
+      "parentUuid": "8c123ec7_3bf95e6d",
+      "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6700eaa_a4c1e883",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Great call! Let me write a test for it, and if the test is trivial, I\u0027ll extend the fix beyond the own property-ness. It is still fit the best-effort approach. While I am working on it, if you have ideas about other similar places, let me know and I\u0027ll include them!",
       "parentUuid": "d6700eaa_a4c1e883",
+      "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8fba38_6c7168f6",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2025-05-05T21:23:22Z",
+      "side": 1,
+      "message": "Added tests for those.",
+      "parentUuid": "583ebd4b_e9a28046",
       "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
