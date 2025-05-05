@@ -548,26 +548,24 @@ TNode<String> StringBuiltinsAssembler::StringAdd(
            &two_byte);
     // One-byte sequential string case
     result = AllocateNonEmptySeqOneByteString(new_length);
-    CopyStringCharacters(var_left.value(), result.value(), IntPtrConstant(0),
-                         IntPtrConstant(0), word_left_length,
-                         String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
-    CopyStringCharacters(var_right.value(), result.value(), IntPtrConstant(0),
-                         word_left_length, word_right_length,
-                         String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
+    BoundedCopyStringCharacters<ConsString::kMinLength - 1>(
+        var_left.value(), result.value(), IntPtrConstant(0), IntPtrConstant(0),
+        word_left_length, String::ONE_BYTE_ENCODING);
+    BoundedCopyStringCharacters<ConsString::kMinLength - 1>(
+        var_right.value(), result.value(), IntPtrConstant(0), word_left_length,
+        word_right_length, String::ONE_BYTE_ENCODING);
     Goto(&done);
 
     BIND(&two_byte);
     {
       // Two-byte sequential string case
       result = AllocateNonEmptySeqTwoByteString(new_length);
-      CopyStringCharacters(var_left.value(), result.value(), IntPtrConstant(0),
-                           IntPtrConstant(0), word_left_length,
-                           String::TWO_BYTE_ENCODING,
-                           String::TWO_BYTE_ENCODING);
-      CopyStringCharacters(var_right.value(), result.value(), IntPtrConstant(0),
-                           word_left_length, word_right_length,
-                           String::TWO_BYTE_ENCODING,
-                           String::TWO_BYTE_ENCODING);
+      BoundedCopyStringCharacters<ConsString::kMinLength - 1>(
+          var_left.value(), result.value(), IntPtrConstant(0),
+          IntPtrConstant(0), word_left_length, String::TWO_BYTE_ENCODING);
+      BoundedCopyStringCharacters<ConsString::kMinLength - 1>(
+          var_right.value(), result.value(), IntPtrConstant(0),
+          word_left_length, word_right_length, String::TWO_BYTE_ENCODING);
       Goto(&done);
     }
 
@@ -1824,6 +1822,96 @@ template V8_EXPORT_PRIVATE void StringBuiltinsAssembler::CopyStringCharacters(
     TNode<IntPtrT> from_index, TNode<IntPtrT> to_index,
     TNode<IntPtrT> character_count, String::Encoding from_encoding,
     String::Encoding to_encoding);
+
+template <int32_t MaxChars, typename T>
+void StringBuiltinsAssembler::BoundedCopyStringCharacters(
+    TNode<T> from_string, TNode<String> to_string, TNode<IntPtrT> from_index,
+    TNode<IntPtrT> to_index, TNode<IntPtrT> character_count,
+    String::Encoding encoding) {
+  // from_string could be either a String or a RawPtrT in the case we pass in
+  // faked sequential strings when handling external subject strings.
+  bool one_byte = encoding == String::ONE_BYTE_ENCODING;
+  Comment("BoundedCopyStringCharacters ",
+          one_byte ? "ONE_BYTE_ENCODING" : "TWO_BYTE_ENCODING");
+
+  ElementsKind kind = one_byte ? UINT8_ELEMENTS : UINT16_ELEMENTS;
+  static_assert(OFFSET_OF_DATA_START(SeqOneByteString) ==
+                OFFSET_OF_DATA_START(SeqTwoByteString));
+  int header_size = OFFSET_OF_DATA_START(SeqOneByteString) - kHeapObjectTag;
+  TNode<IntPtrT> from_offset =
+      ElementOffsetFromIndex(from_index, kind, header_size);
+
+  int to_index_constant = 0, from_index_constant = 0;
+  bool index_same = (from_index == to_index ||
+                     (TryToInt32Constant(from_index, &from_index_constant) &&
+                      TryToInt32Constant(to_index, &to_index_constant) &&
+                      from_index_constant == to_index_constant));
+
+  TNode<IntPtrT> to_offset =
+      index_same ? from_offset
+                 : ElementOffsetFromIndex(to_index, kind, header_size);
+
+  Label done(this), unreachable(this);
+
+  auto MoveNBytes = [&](TNode<IntPtrT> from, TNode<IntPtrT> to, int n) {
+    while (n > 0) {
+      int copied = 0;
+      if (n >= 8 && kSystemPointerSize == 8) {
+        compiler::Node* value = Load(MachineType::Uint64(), from_string, from);
+        StoreNoWriteBarrier(MachineRepresentation::kWord64, to_string, to,
+                            value);
+        copied = 8;
+      } else if (n >= 4) {
+        compiler::Node* value = Load(MachineType::Uint32(), from_string, from);
+        StoreNoWriteBarrier(MachineRepresentation::kWord32, to_string, to,
+                            value);
+        copied = 4;
+      } else if (n >= 2) {
+        compiler::Node* value = Load(MachineType::Uint16(), from_string, from);
+        StoreNoWriteBarrier(MachineRepresentation::kWord16, to_string, to,
+                            value);
+        copied = 2;
+      } else {
+        DCHECK_EQ(n, 1);
+        compiler::Node* value = Load(MachineType::Uint8(), from_string, from);
+        StoreNoWriteBarrier(MachineRepresentation::kWord8, to_string, to,
+                            value);
+        copied = 1;
+      }
+      DCHECK_GT(copied, 0);
+      n -= copied;
+      if (n == 0) {
+        break;
+      }
+      from = IntPtrAdd(from, IntPtrConstant(copied));
+      to = index_same ? from : IntPtrAdd(to, IntPtrConstant(copied));
+    }
+  };
+
+  DebugBreak();
+  std::array<int32_t, MaxChars> case_values;
+  std::array<Label*, MaxChars> case_labels;
+  std::array<std::unique_ptr<Label>, MaxChars> case_labels_store;
+  for (int32_t i = 0; i < MaxChars; ++i) {
+    case_labels_store[i].reset(new Label(this));
+    case_labels[i] = case_labels_store[i].get();
+    case_values[i] = i + 1;
+  }
+  Switch(character_count, &unreachable, case_values.data(), case_labels.data(),
+         case_values.size());
+
+  for (int32_t i = 0; i < MaxChars; ++i) {
+    Label* byte_move = case_labels[i];
+    BIND(byte_move);
+    MoveNBytes(from_offset, to_offset, (i + 1) * (one_byte ? 1 : 2));
+    Goto(&done);
+  }
+
+  BIND(&unreachable);
+  Abort(AbortReason::kInvalidJumpTableIndex);
+
+  BIND(&done);
+}
 
 template <typename T>
 void StringBuiltinsAssembler::CopyStringCharacters(

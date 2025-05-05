@@ -66,6 +66,14 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                             String::Encoding from_encoding,
                             String::Encoding to_encoding);
 
+  template <int32_t MaxChars, typename T>
+  void BoundedCopyStringCharacters(TNode<T> from_string,
+                                   TNode<String> to_string,
+                                   TNode<IntPtrT> from_index,
+                                   TNode<IntPtrT> to_index,
+                                   TNode<IntPtrT> character_count,
+                                   String::Encoding encoding);
+
   // Torque wrapper methods for CallSearchStringRaw for each combination of
   // search and subject character widths (char8/char16). This is a workaround
   // for Torque's current lack of support for extern macros with generics.
