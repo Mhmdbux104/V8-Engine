@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78700379_8ce5afba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-05T11:11:13Z",
+      "side": 1,
+      "message": "Yeah maybe. Probably in e.g. CombinedHeapObjectIterator::IsValidHeapObject().",
+      "parentUuid": "ecc26697_201c2bd1",
+      "revId": "b66e724c460589206bb837cefe6933fa0f3777df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "169763d0_6423b5ef",
