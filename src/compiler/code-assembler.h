@@ -503,7 +503,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
       static_assert(
           !FromTyped || !std::is_convertible_v<TNode<PreviousType>, TNode<A>>,
           "Unnecessary CAST: types are convertible.");
-#ifdef DEBUG
+#if defined(DEBUG) && !defined(V8_ENABLE_SANDBOX_HARDWARE_SUPPORT)
       if (v8_flags.slow_debug_code) {
         TNode<ExternalReference> function = code_assembler_->ExternalConstant(
             ExternalReference::check_object_type());
