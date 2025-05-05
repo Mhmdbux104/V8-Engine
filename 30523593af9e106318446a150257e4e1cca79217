@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "383cd2a8_4492f985",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T13:44:49Z",
+      "side": 1,
+      "message": "Renamed to `_CommonImpl`, which is hopefully less confusing. (FWIW, \"abstract\" was referring to the C++ class hierarchy, as the comment indicates, not to the Wasm types represented by those C++ classes.)",
+      "parentUuid": "237428d4_6bea391f",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 30
+      },
+      "revId": "30523593af9e106318446a150257e4e1cca79217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98d9761d_d9737e65",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5160061_106683e4",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T13:44:49Z",
+      "side": 1,
+      "message": "Nope, it works correctly for that case, because `IsHeapSubtypeOf` takes the `exact` bit into account, so for `(ref exact $super)` and `(ref sub)` we wouldn\u0027t get here because the latter is not a subtype of the former. Added tests to prove it.\nThat said, this observation implies that we don\u0027t need to compute `exactness` separately at all. It is always inherited from the subtype if there is a subtyping relationship.",
+      "parentUuid": "98d9761d_d9737e65",
+      "range": {
+        "startLine": 653,
+        "startChar": 4,
+        "endLine": 654,
+        "endChar": 76
+      },
+      "revId": "30523593af9e106318446a150257e4e1cca79217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92e61cd6_bd17dbad",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-05-05T07:06:20Z",
       "side": 1,
       "message": "Wouldn\u0027t this be the better assertion?\n\n```suggestion\nassertNull(instance.exports.main());\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 55
+      },
+      "revId": "30523593af9e106318446a150257e4e1cca79217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a64ae4_7e16338b",
+        "filename": "test/mjsunit/regress/wasm/regress-415062511.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T13:44:49Z",
+      "side": 1,
+      "message": "Done. (The repro case in the bug used a crash in `typeof`, but either check works.)",
+      "parentUuid": "92e61cd6_bd17dbad",
       "range": {
         "startLine": 15,
         "startChar": 0,
