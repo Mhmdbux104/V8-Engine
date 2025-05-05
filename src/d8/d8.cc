@@ -4538,6 +4538,56 @@ void Shell::OnExit(v8::Isolate* isolate, bool dispose) {
     }
   }
 
+  if (options.dump_number_string_cache_stats) {
+    base::MutexGuard mutex_guard(&counter_mutex_);
+    auto get_counter_value = [=](const char* name) -> uint64_t {
+      auto iter = counter_map_->find(name);
+      // We fail to find a counter, check whether the name is correct.
+      CHECK_NE(iter, counter_map_->end());
+      // These counters are used as uint32_t, no negative values are expected.
+      return static_cast<uint32_t>(iter->second->count());
+    };
+#define FETCH_SC(name, Name)                     \
+  uint64_t name = get_counter_value("c:" #Name); \
+  USE(name);
+    STATS_COUNTER_NATIVE_CODE_LIST(FETCH_SC)
+#undef FETCH_SC
+
+    double smi_miss_rate =
+        number_string_cache_smi_probes
+            ? static_cast<double>(number_string_cache_smi_misses) /
+                  number_string_cache_smi_probes
+            : std::numeric_limits<double>::quiet_NaN();
+
+    double double_miss_rate =
+        number_string_cache_double_probes
+            ? static_cast<double>(number_string_cache_double_misses) /
+                  number_string_cache_double_probes
+            : std::numeric_limits<double>::quiet_NaN();
+
+    // Also check write barriers count, if it's zero then there's a good
+    // chance that stats collection is disabled.
+    bool empty_stats = write_barriers == 0 &&
+                       number_string_cache_smi_misses == 0 &&
+                       number_string_cache_double_misses == 0;
+
+    std::cout << "=== NumberToString cache usage stats:\n";
+    if (empty_stats) {
+      std::cout << "=== WARNING: empty stats! Ensure gn args contain: "
+                   "`v8_enable_snapshot_native_code_counters = true`\n"
+                   "   and --native_code_counters is enabled\n";
+    } else {
+      std::cout << "=== SmiStringCache miss rate:    "         //
+                << std::setw(12) << smi_miss_rate << " ("      //
+                << number_string_cache_smi_misses << " / "     //
+                << number_string_cache_smi_probes << ")\n"     //
+                << "=== DoubleStringCache miss rate: "         //
+                << std::setw(12) << double_miss_rate << " ("   //
+                << number_string_cache_double_misses << " / "  //
+                << number_string_cache_double_probes << ")\n";
+    }
+  }
+
   if (options.dump_system_memory_stats) {
     int peak_memory_usage = base::OS::GetPeakMemoryUsageKb();
     std::cout << "System peak memory usage (kb): " << peak_memory_usage
@@ -5717,6 +5767,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     } else if (FlagMatches("--dump-counters-nvp", &argv[i])) {
       i::v8_flags.slow_histograms = true;
       options.dump_counters_nvp = true;
+    } else if (FlagMatches("--dump-number-string-cache-stats", &argv[i])) {
+      i::v8_flags.native_code_counters = true;
+      options.dump_number_string_cache_stats = true;
     } else if (FlagMatches("--dump-system-memory-stats", &argv[i])) {
       options.dump_system_memory_stats = true;
     } else if (FlagWithArgMatches("--icu-data-file", &flag_value, argc, argv,
@@ -6658,6 +6711,7 @@ int Shell::Main(int argc, char* argv[]) {
 
   Shell::counter_map_ = new CounterMap();
   if (options.dump_counters || options.dump_counters_nvp ||
+      options.dump_number_string_cache_stats ||
       i::TracingFlags::is_gc_stats_enabled()) {
     create_params.counter_lookup_callback = LookupCounter;
     create_params.create_histogram_callback = CreateHistogram;
