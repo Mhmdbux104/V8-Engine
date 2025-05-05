@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3f03a705_7f1fabe9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-05T09:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01526c6f_3cede814",
+      "revId": "50e53048803a7c76ff5bfc30d1c92311c2e36792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "126cef69_37f05d52",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9505c410_1bbe11e1",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-05T09:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5ce0b5_b991aac8",
+      "revId": "50e53048803a7c76ff5bfc30d1c92311c2e36792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22572601_5ba5e031",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-05-05T09:32:15Z",
       "side": 1,
       "message": "This needs to be marked `explicit` (I thought some presubmit check would complain...).",
+      "revId": "50e53048803a7c76ff5bfc30d1c92311c2e36792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1196ab8_f4d92430",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-05T09:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22572601_5ba5e031",
       "revId": "50e53048803a7c76ff5bfc30d1c92311c2e36792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
