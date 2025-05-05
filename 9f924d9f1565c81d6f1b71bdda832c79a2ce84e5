@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0095258_73962085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-05T13:29:45Z",
+      "side": 1,
+      "message": "@ishell: PTAL a quick look as well about your API preferences.",
+      "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
