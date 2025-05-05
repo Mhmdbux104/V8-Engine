@@ -1249,6 +1249,18 @@ void WasmEngine::AddIsolate(Isolate* isolate) {
     // critical section and to avoid lock-order-inversion issues.
     auto isolate_info = std::make_unique<IsolateInfo>(isolate, log_code);
     base::MutexGuard guard(&mutex_);
+
+    // Wasm relies on isolate sharing across all isolates (we lookup builtins
+    // per isolate but them install them in a table shared across isolates). To
+    // avoid anyone breaking this assumption in the future, we has the following
+    // CHECK.
+    if (!isolates_.empty()) {
+      Isolate* existing_isolate = isolates_.begin()->first;
+      CHECK_EQ(
+          Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, existing_isolate),
+          Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate));
+    }
+
     DCHECK_EQ(0, isolates_.count(isolate));
     isolates_.emplace(isolate, std::move(isolate_info));
   }

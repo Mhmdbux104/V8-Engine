@@ -5709,10 +5709,6 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
       heap()->js_dispatch_table_space());
 #endif  // V8_ENABLE_LEAPTIERING
 
-#if V8_ENABLE_WEBASSEMBLY
-  wasm::GetWasmEngine()->AddIsolate(this);
-#endif  // V8_ENABLE_WEBASSEMBLY
-
 #if defined(V8_ENABLE_ETW_STACK_WALKING)
   if (v8_flags.enable_etw_stack_walking ||
       v8_flags.enable_etw_by_custom_filter_only) {
@@ -5808,6 +5804,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   setup_delegate_ = nullptr;
 
   Builtins::InitializeIsolateDataTables(this);
+
+#if V8_ENABLE_WEBASSEMBLY
+  wasm::GetWasmEngine()->AddIsolate(this);
+#endif  // V8_ENABLE_WEBASSEMBLY
 
   // Extra steps in the logger after the heap has been set up.
   v8_file_logger_->LateSetup(this);
