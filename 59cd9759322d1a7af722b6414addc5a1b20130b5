@@ -16,6 +16,24 @@
       "message": "PTAL, I wasn\u0027t sure if we wanna set start/end generally so I restricted if when the `is_reparse` flag is set.",
       "revId": "59cd9759322d1a7af722b6414addc5a1b20130b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f2c0ab5_4a6d32f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-05-05T08:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a9574bf_1fe0d201",
+      "revId": "59cd9759322d1a7af722b6414addc5a1b20130b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
