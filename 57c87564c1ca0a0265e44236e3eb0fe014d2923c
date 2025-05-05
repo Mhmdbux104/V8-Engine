@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "20dfc0db_7edcfdf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-05T16:48:16Z",
+      "side": 1,
+      "message": "nit: duplicate \"feedback vector\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "09ff56ee_1c0aaa0c",
@@ -14,6 +37,138 @@
       "writtenOn": "2025-05-05T15:41:16Z",
       "side": 1,
       "message": "@saelo@chromium.org: PTAL from a sandbox perspective, this is also copying changes from your CL. I can either rebase it onto yours (then you\u0027ll need to also apply the other changes I did to your lines) or we just land it together and abandon your CL.\n\n@dlehmann@chromium.org: PTAL",
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b4094c_737d8584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-05T16:48:16Z",
+      "side": 1,
+      "message": "Looks like a nice cleanup :) Only nits, not important.",
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928e8725_0a420314",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-05T16:48:16Z",
+      "side": 1,
+      "message": "nit: add 415707239 to `TODO(mliedtke,415707239)`",
+      "range": {
+        "startLine": 574,
+        "startChar": 10,
+        "endLine": 574,
+        "endChar": 18
+      },
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8fd20c9_e79a38c1",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-05T16:48:16Z",
+      "side": 1,
+      "message": "nit: \"by\" -\u003e \"with\", also maybe a bit more explicit still (mentioning the types): \"The Smi in the feedback vector slot will be overwritten with the actual feedback vector object in the runtime function WasmLiftoffDeoptFinish\"",
+      "range": {
+        "startLine": 1268,
+        "startChar": 50,
+        "endLine": 1268,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "740a6385_158663b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/deoptimizer/deoptimizer.cc",
+              "range": {
+                "startLine": 1268,
+                "startChar": 0,
+                "endLine": 1270,
+                "endChar": 0
+              },
+              "replacement": "  // The Smi in the feedback vector slot will be overwritten with the actual\n  // feedback vector object in the runtime function WasmLiftoffDeoptFinish.\n"
+            },
+            {
+              "path": "src/deoptimizer/deoptimizer.cc",
+              "range": {
+                "startLine": 1420,
+                "startChar": 0,
+                "endLine": 1422,
+                "endChar": 0
+              },
+              "replacement": "  if (declared_func_index \u003c\n      static_cast\u003cint\u003e(wasm_trusted_instance-\u003etiering_budget_array().size())) {\n    wasm_trusted_instance-\u003etiering_budget_array()[declared_func_index].store(\n        v8_flags.wasm_tiering_budget, std::memory_order_relaxed);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c825ea_4be15631",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-05T16:48:16Z",
+      "side": 1,
+      "message": "nit: maybe instead say what we do here, see AI fix (good boy, AI)",
+      "range": {
+        "startLine": 530,
+        "startChar": 35,
+        "endLine": 530,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5aa99811_0aa8e6a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/runtime/runtime-wasm.cc",
+              "range": {
+                "startLine": 530,
+                "startChar": 0,
+                "endLine": 532,
+                "endChar": 0
+              },
+              "replacement": "              \"Wasm deoptimization: allocating feedback vector for function %s \"\n              \"[%d]\\n\",\n"
+            }
+          ]
+        }
+      ],
       "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
