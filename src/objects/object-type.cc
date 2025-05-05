@@ -14,8 +14,12 @@ namespace internal {
 Address CheckObjectType(Address raw_value, Address raw_type,
                         Address raw_location) {
 #ifdef DEBUG
+  // Allow sandbox access for the debug-only check of the object type.
+  AllowSandboxAccess temporary_sandbox_access;
   ObjectType type = static_cast<ObjectType>(Tagged<Smi>(raw_type).value());
+#if !V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
   Tagged<String> location = Cast<String>(Tagged<Object>(raw_location));
+#endif
   const char* expected;
 
   if (HAS_WEAK_HEAP_OBJECT_TAG(raw_value)) {
@@ -76,10 +80,18 @@ Address CheckObjectType(Address raw_value, Address raw_type,
   Tagged<MaybeObject> maybe_value(raw_value);
   std::stringstream value_description;
   Print(maybe_value, value_description);
+#if !V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
   FATAL(
       "Type cast failed in %s\n"
       "  Expected %s but found %s",
       location->ToAsciiArray(), expected, value_description.str().c_str());
+#else
+  FATAL(
+      "Type cast failed. [No code location available in hardware-enabled "
+      "sandbox builds.]\n"
+      "  Expected %s but found %s",
+      expected, value_description.str().c_str());
+#endif
 #else
   UNREACHABLE();
 #endif
