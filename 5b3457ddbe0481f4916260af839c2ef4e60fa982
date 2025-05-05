@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68f0fcb_0393bcce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T14:38:04Z",
+      "side": 1,
+      "message": "PTAL. I\u0027ve been meaning to do this for a looong time 😊",
+      "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "439e8314_1ba56264",
+        "filename": "src/wasm/wasm-subtyping.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T14:38:04Z",
+      "side": 1,
+      "message": "Unfortunately, we use this a few times outside the compiler, when checking types of imported tables/globals. Perhaps it\u0027ll go away eventually (replaced by canonical types?), but for now it\u0027s still in use.",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3dcc0b_2e52ec53",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T14:38:04Z",
+      "side": 1,
+      "message": "Here and in the other macros: we no longer loop over `module1` and `module2` (old line 277 vs new line 279), so instead the macros expand to both versions. The motivation for this is that for the `ValidSubtypeDefinition` checks, looping over both modules makes no sense, so in a manner of speaking, unrolling this loop allows us to eliminate some repeated work from it, so overall we end up doing less work.",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 52
+      },
+      "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01dbc68_2bdbbfb4",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T14:38:04Z",
+      "side": 1,
+      "message": "I can drop this as the last patch set before submitting if you want. Doing so will add around 500 lines of indentation-only changes.",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 55
+      },
+      "revId": "5b3457ddbe0481f4916260af839c2ef4e60fa982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
