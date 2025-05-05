@@ -16,6 +16,23 @@
       "message": ":]",
       "revId": "bb92619b92e221d5acefa8bc4aa908d40cfe4170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "225b5874_299adfbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-05T17:59:15Z",
+      "side": 1,
+      "message": "Is it possible to implement this without the extra field, by setting the iterated array to undefined?",
+      "revId": "bb92619b92e221d5acefa8bc4aa908d40cfe4170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
