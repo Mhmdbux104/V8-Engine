@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "af252927_428e8d03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-05-05T10:44:40Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "a03f03970a8d0dfa1a4c52a8e694b373451fd460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b14fc400_8e2da3e6",
         "filename": "test/debugger/debug/es6/debug-stepnext-for.js",
         "patchSetId": 2
