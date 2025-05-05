@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2aa1a00c_74ebfcbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T17:03:01Z",
+      "side": 1,
+      "message": "I added one more vector, I think it\u0027s clearer now? 😊",
+      "parentUuid": "20dfc0db_7edcfdf5",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "09ff56ee_1c0aaa0c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -71,6 +95,30 @@
       "writtenOn": "2025-05-05T16:48:16Z",
       "side": 1,
       "message": "nit: add 415707239 to `TODO(mliedtke,415707239)`",
+      "range": {
+        "startLine": 574,
+        "startChar": 10,
+        "endLine": 574,
+        "endChar": 18
+      },
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125e3a7e_ea2ccdcc",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T17:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "928e8725_0a420314",
       "range": {
         "startLine": 574,
         "startChar": 10,
@@ -132,6 +180,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90c9d98_b4e1b5c8",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T17:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8fd20c9_e79a38c1",
+      "range": {
+        "startLine": 1268,
+        "startChar": 50,
+        "endLine": 1268,
+        "endChar": 52
+      },
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71c825ea_4be15631",
@@ -169,6 +241,30 @@
           ]
         }
       ],
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e6c8ad_6436f4ad",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T17:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71c825ea_4be15631",
+      "range": {
+        "startLine": 530,
+        "startChar": 35,
+        "endLine": 530,
+        "endChar": 73
+      },
       "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
