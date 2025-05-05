@@ -16,6 +16,69 @@
       "message": "PTAL.\n\nThe test depends on the dependency CL, the production code does not.",
       "revId": "d94efd8078e0d3651caeed60b39095c3722a217c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a5e0f9_d3c54c97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T15:26:10Z",
+      "side": 1,
+      "message": "LGTM modulo the failures.",
+      "revId": "d94efd8078e0d3651caeed60b39095c3722a217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a12784c_92fb5f88",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T15:26:10Z",
+      "side": 1,
+      "message": "Oh, looking at the failure, this will be annoying, you might need to pass the `receiver_is_first_param` as an extra property in the `JSWasmCallParameters`... :/",
+      "range": {
+        "startLine": 512,
+        "startChar": 35,
+        "endLine": 514,
+        "endChar": 70
+      },
+      "revId": "d94efd8078e0d3651caeed60b39095c3722a217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e491f7ac_8b184278",
+        "filename": "test/mjsunit/wasm/custom-descriptors-inlining.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T15:26:10Z",
+      "side": 1,
+      "message": "Sounds like a good chance to introduce helpers to the wasm-module-builder.js soon? 😊",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "d94efd8078e0d3651caeed60b39095c3722a217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
