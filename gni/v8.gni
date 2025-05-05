@@ -52,6 +52,13 @@ declare_args() {
   # add a dependency on the ICU library.
   v8_enable_i18n_support = true
 
+  # Enable Temporal API. Enabling this feature will
+  # add a dependency on the temporal_rs library.
+  #
+  # We currently only want it enabled on d8 and chromium builds (Functionality
+  # is still not accessible unless --harmony-temporal is enabled at runtime)
+  v8_enable_temporal_support = !(defined(build_with_node) && build_with_node)
+
   # Use static libraries instead of source_sets.
   v8_static_library = false
 
