@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb9873e_d332ab0d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4580,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-05T16:01:39Z",
+      "side": 1,
+      "message": "we could probably remove this code entirely and forward the has_exception state implicitly.",
+      "range": {
+        "startLine": 4579,
+        "startChar": 0,
+        "endLine": 4580,
+        "endChar": 44
+      },
+      "revId": "faf64ced44485c9a17ed96c8bf067cbea500dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
