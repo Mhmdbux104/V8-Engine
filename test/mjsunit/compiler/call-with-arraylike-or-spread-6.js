@@ -28,7 +28,8 @@
     },
   });
 
-  var log_got_interpreted = true;
+  var log_got_interpreted = null;
+  log_got_interpreted = true;
 
   function log(a) {
     assertEquals(1, arguments.length);

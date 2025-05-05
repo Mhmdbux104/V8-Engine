@@ -18,7 +18,9 @@
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/dependent-code.h"
 #include "src/objects/heap-number.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/module-inl.h"
+#include "src/objects/objects-inl.h"
 #include "src/objects/property-cell.h"
 #include "src/objects/string-set-inl.h"
 #include "src/utils/boxed-float.h"
@@ -500,6 +502,11 @@ V8_INLINE bool IsEmptyDependentCode(Tagged<DependentCode> value,
   return value == DependentCode::empty_dependent_code(ReadOnlyRoots(isolate));
 }
 
+// V8_INLINE bool IsUndefinedContextCell(Tagged<Object> value, Isolate* isolate)
+// {
+//   return value == ReadOnlyRoots(isolate).undefined_context_cell();
+// }
+
 V8_INLINE void NotifyContextCellStateWillChange(DirectHandle<ContextCell> cell,
                                                 Isolate* isolate) {
   if (!IsEmptyDependentCode(cell->dependent_code(), isolate)) {
@@ -568,6 +575,19 @@ void Context::Set(DirectHandle<Context> context, int index,
     context->set(index, *new_value);
     return;
   }
+
+  // if (IsUndefinedContextCell(*old_value, isolate)) {
+  //   if (IsUndefined(*new_value)) return;
+  //   if (IsTheHole(*new_value)) {
+  //     // This can happened in let-variable in function contexts.
+  //     context->set(index, *new_value);
+  //     return;
+  //   }
+  //   DirectHandle<ContextCell> cell =
+  //       isolate->factory()->NewContextCell(Cast<JSAny>(new_value));
+  //   context->set(index, *cell);
+  //   return;
+  // }
 
   DirectHandle<ContextCell> cell = Cast<ContextCell>(old_value);
   switch (cell->state()) {

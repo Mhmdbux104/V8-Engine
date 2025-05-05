@@ -390,7 +390,7 @@ TNode<JSObject> ConstructorBuiltinsAssembler::FastNewObject(
 
 TNode<Context> ConstructorBuiltinsAssembler::FastNewFunctionContext(
     TNode<ScopeInfo> scope_info, TNode<Uint32T> slots, TNode<Context> context,
-    ScopeType scope_type) {
+    ScopeType scope_type, bool with_context_cells) {
   TNode<IntPtrT> slots_intptr = Signed(ChangeUint32ToWord(slots));
   TNode<IntPtrT> size = ElementOffsetFromIndex(slots_intptr, PACKED_ELEMENTS,
                                                Context::kTodoHeaderSize);
@@ -424,17 +424,46 @@ TNode<Context> ConstructorBuiltinsAssembler::FastNewFunctionContext(
   StoreObjectFieldNoWriteBarrier(function_context, Context::kPreviousOffset,
                                  context);
 
-  // Initialize the varrest of the slots to undefined.
-  TNode<Oddball> undefined = UndefinedConstant();
-  TNode<IntPtrT> start_offset = IntPtrConstant(Context::kTodoHeaderSize);
-  CodeStubAssembler::VariableList vars(0, zone());
-  BuildFastLoop<IntPtrT>(
-      vars, start_offset, size,
-      [=, this](TNode<IntPtrT> offset) {
-        StoreObjectFieldNoWriteBarrier(function_context, offset, undefined);
-      },
-      kTaggedSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
-  return function_context;
+  if (with_context_cells) {
+    // Initialize the varrest of the slots to undefined.
+    TNode<Oddball> undefined = UndefinedConstant();
+    TNode<IntPtrT> start_offset = IntPtrConstant(Context::kTodoHeaderSize);
+    CodeStubAssembler::VariableList vars(0, zone());
+    BuildFastLoop<IntPtrT>(
+        vars, start_offset, size,
+        [=, this](TNode<IntPtrT> offset) {
+          StoreObjectFieldNoWriteBarrier(function_context, offset, undefined);
+        },
+        kTaggedSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+
+    // Initialize the varrest of the slots to undefined.
+    // CodeStubAssembler::VariableList vars(0, zone());
+    TNode<IntPtrT> index_offset = IntPtrConstant(0);
+    BuildFastLoop<IntPtrT>(
+        vars, index_offset, slots_intptr,
+        [=, this](TNode<IntPtrT> index) {
+          TNode<IntPtrT> offset = ElementOffsetFromIndex(
+              index, PACKED_ELEMENTS, Context::kTodoHeaderSize);
+          TNode<Object> init_value =
+              LoadInitValueForFunctionContext(scope_info, index);
+          StoreObjectField(function_context, offset, init_value);
+        },
+        1, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+    return function_context;
+
+  } else {
+    // Initialize the varrest of the slots to undefined.
+    TNode<Oddball> undefined = UndefinedConstant();
+    TNode<IntPtrT> start_offset = IntPtrConstant(Context::kTodoHeaderSize);
+    CodeStubAssembler::VariableList vars(0, zone());
+    BuildFastLoop<IntPtrT>(
+        vars, start_offset, size,
+        [=, this](TNode<IntPtrT> offset) {
+          StoreObjectFieldNoWriteBarrier(function_context, offset, undefined);
+        },
+        kTaggedSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+    return function_context;
+  }
 }
 
 TNode<JSRegExp> ConstructorBuiltinsAssembler::CreateRegExpLiteral(
