@@ -16,6 +16,23 @@
       "message": "I\u0027ll send the chromium CL soon.",
       "revId": "74eab2e892a6368b342751cd0d3cff7eb5211b05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa9ac44_731aedb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-05T17:48:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "74eab2e892a6368b342751cd0d3cff7eb5211b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
