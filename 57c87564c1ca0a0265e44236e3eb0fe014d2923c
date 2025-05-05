@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ff56ee_1c0aaa0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T15:41:16Z",
+      "side": 1,
+      "message": "@saelo@chromium.org: PTAL from a sandbox perspective, this is also copying changes from your CL. I can either rebase it onto yours (then you\u0027ll need to also apply the other changes I did to your lines) or we just land it together and abandon your CL.\n\n@dlehmann@chromium.org: PTAL",
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
