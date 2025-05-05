@@ -84,6 +84,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1ea53e6b_d8c62e01",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T15:29:38Z",
+      "side": 1,
+      "message": "Yeah. It\u0027s never easy with the compilers.",
+      "parentUuid": "9a12784c_92fb5f88",
+      "range": {
+        "startLine": 512,
+        "startChar": 35,
+        "endLine": 514,
+        "endChar": 70
+      },
+      "revId": "d94efd8078e0d3651caeed60b39095c3722a217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e491f7ac_8b184278",
         "filename": "test/mjsunit/wasm/custom-descriptors-inlining.js",
         "patchSetId": 1
@@ -95,6 +119,30 @@
       "writtenOn": "2025-05-05T15:26:10Z",
       "side": 1,
       "message": "Sounds like a good chance to introduce helpers to the wasm-module-builder.js soon? 😊",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "d94efd8078e0d3651caeed60b39095c3722a217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62faaf82_704eea68",
+        "filename": "test/mjsunit/wasm/custom-descriptors-inlining.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-05T15:29:38Z",
+      "side": 1,
+      "message": "Yes, when the shape of the proposal begins to settle, we\u0027ll definitely want helpers for generating these sections.",
+      "parentUuid": "e491f7ac_8b184278",
       "range": {
         "startLine": 59,
         "startChar": 0,
