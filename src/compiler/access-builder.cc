@@ -1056,6 +1056,15 @@ FieldAccess AccessBuilder::ForJSArrayIteratorKind() {
 }
 
 // static
+FieldAccess AccessBuilder::ForJSArrayIteratorFlags() {
+  FieldAccess access = {
+      kTaggedBase,      JSArrayIterator::kFlagsOffset, MaybeHandle<Name>(),
+      OptionalMapRef(), TypeCache::Get()->kInt32,      MachineType::AnyTagged(),
+      kNoWriteBarrier,  "JSArrayIteratorFlags"};
+  return access;
+}
+
+// static
 FieldAccess AccessBuilder::ForJSStringIteratorString() {
   FieldAccess access = {kTaggedBase,          JSStringIterator::kStringOffset,
                         Handle<Name>(),       OptionalMapRef(),

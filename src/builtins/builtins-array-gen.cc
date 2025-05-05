@@ -1393,6 +1393,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
   Label if_typedarray(this), if_other(this, Label::kDeferred), if_array(this),
       if_generic(this, Label::kDeferred);
   Label set_done(this, Label::kDeferred);
+  Label set_js_iterator_object_done(this), if_not_done(this);
 
   // If O does not have all of the internal slots of an Array Iterator Instance
   // (22.1.5.3), throw a TypeError exception
@@ -1400,6 +1401,13 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
                          method_name);
 
   TNode<JSArrayIterator> iterator = CAST(maybe_iterator);
+
+  auto flags = PositiveSmiToUint32(
+      LoadObjectField<Smi>(iterator, JSArrayIterator::kFlagsOffset));
+  Branch(IsSetWord32<JSArrayIterator::DoneBit>(flags),
+         &set_js_iterator_object_done, &if_not_done);
+
+  BIND(&if_not_done);
 
   // Let a be O.[[IteratedObject]].
   TNode<JSReceiver> array = LoadJSArrayIteratorIteratedObject(iterator);
@@ -1435,7 +1443,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     GotoIf(Word32Equal(LoadAndUntagToWord32ObjectField(
                            iterator, JSArrayIterator::kKindOffset),
                        Int32Constant(static_cast<int>(IterationKind::kKeys))),
-           &allocate_iterator_result);
+           &set_js_iterator_object_done);
 
     Label if_hole(this, Label::kDeferred);
     TNode<Int32T> elements_kind = LoadMapElementsKind(array_map);
@@ -1475,7 +1483,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     Branch(Word32Equal(LoadAndUntagToWord32ObjectField(
                            iterator, JSArrayIterator::kKindOffset),
                        Int32Constant(static_cast<int>(IterationKind::kKeys))),
-           &allocate_iterator_result, &if_generic);
+           &set_js_iterator_object_done, &if_generic);
   }
 
   BIND(&set_done);
@@ -1501,7 +1509,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
         SelectConstant(IsJSArray(array), NumberConstant(kMaxUInt32),
                        NumberConstant(kMaxSafeInteger));
     StoreJSArrayIteratorNextIndex(iterator, max_length);
-    Goto(&allocate_iterator_result);
+    Goto(&set_js_iterator_object_done);
   }
 
   BIND(&if_generic);
@@ -1514,7 +1522,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
   {
     // Overflowing uintptr range also means end of iteration.
     TNode<UintPtrT> index_uintptr =
-        ChangeSafeIntegerNumberToUintPtr(index, &allocate_iterator_result);
+        ChangeSafeIntegerNumberToUintPtr(index, &set_js_iterator_object_done);
 
     // If we go outside of the {length}, we don't need to update the
     // [[ArrayIteratorNextIndex]] anymore, since a JSTypedArray's
@@ -1524,7 +1532,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     TNode<UintPtrT> length =
         LoadJSTypedArrayLengthAndCheckDetached(CAST(array), &detached);
     GotoIfNot(UintPtrLessThan(index_uintptr, length),
-              &allocate_iterator_result);
+              &set_js_iterator_object_done);
     // TODO(v8:4153): Consider storing next index as uintptr. Update this and
     // the relevant TurboFan code.
     StoreJSArrayIteratorNextIndex(
@@ -1537,7 +1545,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     GotoIf(Word32Equal(LoadAndUntagToWord32ObjectField(
                            iterator, JSArrayIterator::kKindOffset),
                        Int32Constant(static_cast<int>(IterationKind::kKeys))),
-           &allocate_iterator_result);
+           &set_js_iterator_object_done);
 
     TNode<Int32T> elements_kind = LoadMapElementsKind(array_map);
     TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(CAST(array));
@@ -1554,11 +1562,21 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     GotoIf(Word32Equal(LoadAndUntagToWord32ObjectField(
                            iterator, JSArrayIterator::kKindOffset),
                        Int32Constant(static_cast<int>(IterationKind::kValues))),
-           &allocate_iterator_result);
+           &set_js_iterator_object_done);
 
     TNode<JSObject> result =
         AllocateJSIteratorResultForEntry(context, index, var_value.value());
     Return(result);
+  }
+
+  BIND(&set_js_iterator_object_done);
+  {
+    TNode<Uint32T> set_flags = SelectConstant<Uint32T>(
+        IsTrue(var_done.value()), Uint32Constant(JSArrayIterator::Flag::kDone),
+        Uint32Constant(JSArrayIterator::Flag::kNone));
+
+    StoreJSArrayIteratorFlags(iterator, SmiFromUint32(set_flags));
+    Goto(&allocate_iterator_result);
   }
 
   BIND(&allocate_iterator_result);
