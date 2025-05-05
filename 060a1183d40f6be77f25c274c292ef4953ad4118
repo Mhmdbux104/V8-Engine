@@ -16,6 +16,23 @@
       "message": "Thanks for the reviews! Comments addressed, PTAL.",
       "revId": "060a1183d40f6be77f25c274c292ef4953ad4118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5874793_37aca4f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T14:08:44Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "060a1183d40f6be77f25c274c292ef4953ad4118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
