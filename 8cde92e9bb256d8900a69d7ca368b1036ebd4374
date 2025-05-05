@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5981a8d4_df96dc63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-05T23:18:50Z",
+      "side": 1,
+      "message": "lgtm\n\nDave, any thoughts?",
+      "revId": "8cde92e9bb256d8900a69d7ca368b1036ebd4374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
