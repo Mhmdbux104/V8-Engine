@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2640c88e_45970891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-05T10:04:07Z",
+      "side": 1,
+      "message": "Oh, I see. `LoadAddress` is doing more work than I thought it was! In that case nvm and I agree.",
+      "parentUuid": "92373599_1bf45aae",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88707090_26cc37dd",
@@ -125,6 +143,57 @@
         "endLine": 423,
         "endChar": 75
       },
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29442429_74203bf0",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-05T10:04:07Z",
+      "side": 1,
+      "message": "this looks like the wrong place for this include.",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1061b46_83053685",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-05T10:04:07Z",
+      "side": 1,
+      "message": "```suggestion\n#define V(CamelName, Size, name)                \\\n```",
+      "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df4b92f_a440b08e",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-05T10:04:07Z",
+      "side": 1,
+      "message": "```suggestion\n    return reinterpret_cast\u003cAddress\u003e(\u0026name##_); \\\n```",
       "revId": "f9edf594be1078d39dfa752905e7687f405d1d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
