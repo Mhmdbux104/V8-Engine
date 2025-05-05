@@ -56,6 +56,30 @@
       },
       "revId": "7a93eda0c51d4cc9d6e9bd0fc9e5873c467b9ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4086c76d_690961f9",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-05T10:18:19Z",
+      "side": 1,
+      "message": "I\u0027ve just done the same thing as TF here, the reasoning being that this is not a setting that I expect we\u0027ll want to tweak often. This limit basically means \"ignore the depth, but avoid going too deep just in case\".\nUnless you imagine this change in the near(ish) future, I would suggest to not expose a flag for this. WDYT?",
+      "parentUuid": "b8cf659b_927ef25e",
+      "range": {
+        "startLine": 501,
+        "startChar": 2,
+        "endLine": 502,
+        "endChar": 34
+      },
+      "revId": "7a93eda0c51d4cc9d6e9bd0fc9e5873c467b9ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
