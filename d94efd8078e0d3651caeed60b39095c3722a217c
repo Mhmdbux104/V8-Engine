@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3589d146_2769aff2",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T15:28:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a12784c_92fb5f88",
+      "range": {
+        "startLine": 512,
+        "startChar": 35,
+        "endLine": 514,
+        "endChar": 70
+      },
+      "revId": "d94efd8078e0d3651caeed60b39095c3722a217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e491f7ac_8b184278",
         "filename": "test/mjsunit/wasm/custom-descriptors-inlining.js",
         "patchSetId": 1
