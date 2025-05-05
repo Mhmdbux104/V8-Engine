@@ -66,9 +66,8 @@ Reduction WasmTyper::Reduce(Node* node) {
           NodeProperties::GetType(NodeProperties::GetValueInput(node, 0))
               .AsWasm();
       wasm::ValueType to_type = OpParameter<WasmTypeCheckConfig>(node->op()).to;
-      // TODO(12166): Change module parameters if we have cross-module inlining.
-      computed_type = wasm::Intersection(
-          object_type.type, to_type, object_type.module, object_type.module);
+      computed_type =
+          wasm::Intersection(object_type.type, to_type, object_type.module);
       break;
     }
     case IrOpcode::kAssertNotNull: {
@@ -112,7 +111,9 @@ Reduction WasmTyper::Reduce(Node* node) {
           computed_type = wasm_type;
         } else if (!wasm_type.type.is_bottom()) {
           // We do not want union of types from unreachable branches.
-          computed_type = wasm::Union(computed_type, wasm_type);
+          DCHECK_EQ(computed_type.module, wasm_type.module);
+          computed_type =
+              wasm::Union(computed_type.type, wasm_type.type, wasm_type.module);
         }
       }
       TRACE(
