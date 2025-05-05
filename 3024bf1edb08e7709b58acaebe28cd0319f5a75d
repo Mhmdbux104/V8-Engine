@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a5cca5_6c45b548",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-05T15:39:21Z",
+      "side": 1,
+      "message": "nit: `trace !\u003d nullptr`.\nAlso the pattern of iterating over traces is quite frequent. WDYT about iterator support for traces?",
+      "range": {
+        "startLine": 410,
+        "startChar": 36,
+        "endLine": 410,
+        "endChar": 41
+      },
+      "revId": "3024bf1edb08e7709b58acaebe28cd0319f5a75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0286e901_ea460569",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-05T15:39:21Z",
+      "side": 1,
+      "message": "nit: `has_actions()`",
+      "range": {
+        "startLine": 519,
+        "startChar": 7,
+        "endLine": 519,
+        "endChar": 19
+      },
+      "revId": "3024bf1edb08e7709b58acaebe28cd0319f5a75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a9e7b0_22c51c39",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-05T15:39:21Z",
+      "side": 1,
+      "message": "nit: UINT16_MAX",
+      "range": {
+        "startLine": 317,
+        "startChar": 16,
+        "endLine": 317,
+        "endChar": 21
+      },
+      "revId": "3024bf1edb08e7709b58acaebe28cd0319f5a75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f72cb2_6c0a4cda",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-05T15:39:21Z",
+      "side": 1,
+      "message": "Do we really need this field? Isn\u0027t it equivalent to `action_ !\u003d nullptr`?",
+      "range": {
+        "startLine": 339,
+        "startChar": 7,
+        "endLine": 339,
+        "endChar": 19
+      },
+      "revId": "3024bf1edb08e7709b58acaebe28cd0319f5a75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e943f91b_c8a51192",
+        "filename": "src/regexp/regexp-nodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-05T15:39:21Z",
+      "side": 1,
+      "message": "nit: `base::IsInRange(reg, register_from(), register_to())`",
+      "range": {
+        "startLine": 386,
+        "startChar": 11,
+        "endLine": 386,
+        "endChar": 57
+      },
+      "revId": "3024bf1edb08e7709b58acaebe28cd0319f5a75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29f5464_64b84650",
+        "filename": "src/regexp/regexp-nodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-05T15:39:21Z",
+      "side": 1,
+      "message": "Is this only to trigger the DCHECK? If so, I would prefer having a helper for the check and calling that here.",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 40
+      },
+      "revId": "3024bf1edb08e7709b58acaebe28cd0319f5a75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
