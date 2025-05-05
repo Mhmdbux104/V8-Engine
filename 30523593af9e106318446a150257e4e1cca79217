@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "237428d4_6bea391f",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T07:06:20Z",
+      "side": 1,
+      "message": "Why is it called `IsSubtypeOf_Abstract` but then there might not be any `TypeKind::kAbstractRef` involved?",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 30
+      },
+      "revId": "30523593af9e106318446a150257e4e1cca79217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98d9761d_d9737e65",
         "filename": "src/wasm/wasm-subtyping.cc",
         "patchSetId": 1
@@ -53,6 +76,29 @@
         "startChar": 4,
         "endLine": 654,
         "endChar": 76
+      },
+      "revId": "30523593af9e106318446a150257e4e1cca79217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e61cd6_bd17dbad",
+        "filename": "test/mjsunit/regress/wasm/regress-415062511.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-05T07:06:20Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be the better assertion?\n\n```suggestion\nassertNull(instance.exports.main());\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 55
       },
       "revId": "30523593af9e106318446a150257e4e1cca79217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
