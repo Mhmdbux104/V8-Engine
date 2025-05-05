@@ -113,11 +113,6 @@ AllowSandboxAccess::AllowSandboxAccess() {
 
   DCHECK_WITH_MSG(!has_active_allow_sandbox_access_scope_,
                   "AllowSandboxAccess scopes cannot be nested");
-  // We also currently enforce that a DisallowSandboxAccess is active, although
-  // we could relax that requirement if needed (e.g. in case of conditional
-  // DisallowSandboxAccess scopes). For that we could probably simply leave
-  // pkey_ as kNoMemoryProtectionKey to turn this scope into a no-op.
-  DCHECK_GT(disallow_sandbox_access_activation_counter_, 0);
 
   DCHECK_EQ(base::MemoryProtectionKey::GetKeyPermission(pkey_),
             base::MemoryProtectionKey::Permission::kDisableAccess);
@@ -133,12 +128,12 @@ AllowSandboxAccess::~AllowSandboxAccess() {
   }
 
   DCHECK(has_active_allow_sandbox_access_scope_);
-  DCHECK_GT(disallow_sandbox_access_activation_counter_, 0);
-
-  DCHECK_EQ(base::MemoryProtectionKey::GetKeyPermission(pkey_),
-            base::MemoryProtectionKey::Permission::kNoRestrictions);
-  base::MemoryProtectionKey::SetPermissionsForKey(
-      pkey_, base::MemoryProtectionKey::Permission::kDisableAccess);
+  if (disallow_sandbox_access_activation_counter_ > 0) {
+    DCHECK_EQ(base::MemoryProtectionKey::GetKeyPermission(pkey_),
+              base::MemoryProtectionKey::Permission::kNoRestrictions);
+    base::MemoryProtectionKey::SetPermissionsForKey(
+        pkey_, base::MemoryProtectionKey::Permission::kDisableAccess);
+  }
 
   has_active_allow_sandbox_access_scope_ = false;
 }

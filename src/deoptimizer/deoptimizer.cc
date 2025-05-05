@@ -570,12 +570,6 @@ Address Deoptimizer::EnsureValidReturnAddress(Isolate* isolate,
 
 void Deoptimizer::ComputeOutputFrames(Deoptimizer* deoptimizer) {
   deoptimizer->DoComputeOutputFrames();
-#if V8_ENABLE_WEBASSEMBLY
-  // TODO(mliedtke): Ideally we'd only reset this when destroying this object,
-  // however when calling the WasmLiftoffDeoptFinish builtin, we read from the
-  // heap (probably in DEBUG-only code).
-  deoptimizer->no_sandbox_access_during_wasm_deopt_.reset();
-#endif
 }
 
 const char* Deoptimizer::MessageFor(DeoptimizeKind kind) {
