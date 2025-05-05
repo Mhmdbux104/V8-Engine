@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c82fb3_9991a75f",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-05-05T14:08:38Z",
+      "side": 1,
+      "message": "NumberBitwiseAnd requires signed number and somewhat check failures on Deinit with `MachineType::Unsigned32` so I put `TypeCache::Get()-\u003ekInt32` and `MachineType::AnyTagged` with SmiTagged like length and this is... most of the check failures I have been spent time on... T_T.",
+      "revId": "25c156675754d2a28b9bb154970fc26fac9ba850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a54756_1d1fa345",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 13161,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-05-05T14:08:38Z",
+      "side": 1,
+      "message": "Since I\u0027m not familiar with the maglev side, I\u0027m not sure it is enough...",
+      "revId": "25c156675754d2a28b9bb154970fc26fac9ba850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
