@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81933fd_aa21b544",
+        "filename": "src/compiler/use-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-05T09:14:36Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be the other way around? Is checking for safe integers not less general than not checking for it.",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 63
+      },
+      "revId": "3a7a4ed8e30bd16f040bd53b31750e9697cbba4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4aae78_33c8adad",
+        "filename": "src/compiler/use-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-05T09:14:36Z",
+      "side": 1,
+      "message": "The entire `UseInfo` mess is already complex enough with all this explosion of combinations that need to be checked in the `RepresentationChanger`, that\u0027s why I would like to avoid adding yet another dimension here. Besides that, it\u0027s also not clear what the effect of this flag is for the other truncations.\n\nIsn\u0027t this something that can be expressed with the `TypeCheckKind` on the `UseInfo`?\n\nEdit1: I see, the problem is that the `type_check_kind` is not propagated. I don\u0027t have a good solution at the top of my head right now.",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "3a7a4ed8e30bd16f040bd53b31750e9697cbba4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
