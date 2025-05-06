@@ -34,6 +34,40 @@
       "parentUuid": "81867f74_ae67216e",
       "revId": "c1cc73c54d1d14172bd322e9326478071003017b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0118eacd_0eadc6ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-06T21:48:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c1cc73c54d1d14172bd322e9326478071003017b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785f955b_617e0553",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5984,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-06T21:48:05Z",
+      "side": 1,
+      "message": "Nit: Eh, might as well put the `ifdef` above the flag check.",
+      "revId": "c1cc73c54d1d14172bd322e9326478071003017b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
