@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f786903_f23287a5",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-06T09:22:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62c9fbd_11ba81be",
+      "revId": "da2241cd59d7ae967d02e6db6345e42bd4adf23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d47e98ec_afd030d7",
