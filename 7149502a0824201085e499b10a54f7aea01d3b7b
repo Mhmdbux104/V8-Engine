@@ -16,6 +16,23 @@
       "message": "Still lgtm.",
       "revId": "7149502a0824201085e499b10a54f7aea01d3b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6bd39f_b755b510",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-06T22:01:42Z",
+      "side": 1,
+      "message": "Removing review request until I have CI passing in https://chromium-review.googlesource.com/c/v8/v8/+/6508227/7",
+      "revId": "7149502a0824201085e499b10a54f7aea01d3b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
