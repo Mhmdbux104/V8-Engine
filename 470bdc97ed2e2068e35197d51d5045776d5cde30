@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ebf82e_7c1effbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-06T08:30:41Z",
+      "side": 1,
+      "message": "GN/bazel lgtm, I\u0027ll leave CC-file reviews to Shu-yu.\n\nI think most of the test failures on the bots are due to temporal being off due to a wrong default, see comment below.",
+      "revId": "470bdc97ed2e2068e35197d51d5045776d5cde30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2331b1_ab580a3e",
+        "filename": "gni/v8.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-06T08:30:41Z",
+      "side": 1,
+      "message": "I think you want the opposite. Otherwise you switch it off except on Node.\n\nYou also need to check if it\u0027s defined, because it is not on chromium:\n!(defined(build_with_node) \u0026\u0026 build_with_node)",
+      "range": {
+        "startLine": 57,
+        "startChar": 31,
+        "endLine": 57,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46e5832f_6cc64b72",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gni/v8.gni",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  v8_enable_temporal_support \u003d !(defined(build_with_node) \u0026\u0026 build_with_node)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "470bdc97ed2e2068e35197d51d5045776d5cde30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
