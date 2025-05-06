@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87d828c5_7b1459a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-05-06T07:04:07Z",
+      "side": 1,
+      "message": "My main question is: Why do you want to avoid side-effects now? We have been living with this for Error objects for quite some time, and it sort of worked for us. I\u0027m happy to change this model towards a world where we go the extra mile to never trigger a side effect from `ValueMirror`s, but it\u0027d be great to understand the motivation behind this.",
+      "parentUuid": "c359c76d_5bec1855",
+      "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6700eaa_a4c1e883",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 3
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "Added tests for those.",
       "parentUuid": "583ebd4b_e9a28046",
+      "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f692e13_c041aaf4",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-05-06T07:04:07Z",
+      "side": 1,
+      "message": "I was just looking at the code again with @szuend@chromium.org and it can still trigger side effects due to the `object-Get(context,name)` fallbacks, for example when the prototype is a proxy.\n\nHow about splitting this CL into two independent CLs: The first one fixes the bound function issue, which I\u0027m +1 on already. The second CL should be concerned with removing the side-effects for `Error` objects?",
+      "parentUuid": "6e8fba38_6c7168f6",
       "revId": "1b5f6fd7514b7ab3c05686b91f664e295ab3a0f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
