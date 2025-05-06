@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec975396_792390f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-06T18:26:20Z",
+      "side": 1,
+      "message": "Didn\u0027t look at the code but the general approach lgtm. There\u0027s no reason to use macros here instead of classes",
+      "revId": "d90eddb29e58fcef2dc70c021ab4e2b9710664b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51f3f008_5ecefb3b",
