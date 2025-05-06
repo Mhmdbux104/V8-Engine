@@ -86,6 +86,24 @@
       "parentUuid": "4bc46cf0_1001dee9",
       "revId": "3ce0ed4f06885e9c06e392da283aa09ef9f5b4cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d36fdb_6d234f39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-06T12:50:48Z",
+      "side": 1,
+      "message": "These 3 places is the exhaustive list. If you want the flag from within any libFuzzer fuzzer, you\u0027d need to teach that to the respective fuzzers.",
+      "parentUuid": "fccbcce4_3753b3b4",
+      "revId": "3ce0ed4f06885e9c06e392da283aa09ef9f5b4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
