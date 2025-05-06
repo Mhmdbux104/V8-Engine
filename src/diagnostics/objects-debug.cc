@@ -1918,15 +1918,7 @@ void JSArrayIterator::JSArrayIteratorVerify(Isolate* isolate) {
 
   CHECK_GE(Object::NumberValue(next_index()), 0);
   CHECK_LE(Object::NumberValue(next_index()), kMaxSafeInteger);
-
-  if (IsJSTypedArray(iterated_object())) {
-    // JSTypedArray::length is limited to Smi range.
-    CHECK(IsSmi(next_index()));
-    CHECK_LE(Object::NumberValue(next_index()), Smi::kMaxValue);
-  } else if (IsJSArray(iterated_object())) {
-    // JSArray::length is limited to Uint32 range.
-    CHECK_LE(Object::NumberValue(next_index()), kMaxUInt32);
-  }
+  CHECK_LE(Object::NumberValue(next_index()), kMaxUInt32);
 }
 
 void JSStringIterator::JSStringIteratorVerify(Isolate* isolate) {
