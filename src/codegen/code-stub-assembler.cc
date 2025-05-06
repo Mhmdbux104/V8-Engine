@@ -14644,8 +14644,8 @@ void CodeStubAssembler::BigInt64Comparison(Operation op, TNode<Object>& left,
 TNode<Boolean> CodeStubAssembler::RelationalComparison(
     Operation op, TNode<Object> left, TNode<Object> right,
     const LazyNode<Context>& context, TVariable<Smi>* var_type_feedback) {
-  Label return_true(this), return_false(this), do_float_comparison(this),
-      end(this);
+  Label return_true(this), number_vs_undefined(this), return_false(this),
+      do_float_comparison(this), end(this);
   TVARIABLE(Boolean, var_result);
   TVARIABLE(Float64T, var_left_float);
   TVARIABLE(Float64T, var_right_float);
@@ -14661,6 +14661,7 @@ TNode<Boolean> CodeStubAssembler::RelationalComparison(
     *var_type_feedback = SmiConstant(CompareOperationFeedback::kNone);
     loop_variable_list.push_back(var_type_feedback);
   }
+
   Label loop(this, loop_variable_list);
   Goto(&loop);
   BIND(&loop);
@@ -14680,6 +14681,7 @@ TNode<Boolean> CodeStubAssembler::RelationalComparison(
       GotoIf(TaggedIsSmi(right), &if_right_smi);
       TNode<Map> right_map = LoadMap(CAST(right));
       GotoIf(IsHeapNumberMap(right_map), &if_right_heapnumber);
+      GotoIf(TaggedEqual(right, UndefinedConstant()), &number_vs_undefined);
       TNode<Uint16T> right_instance_type = LoadMapInstanceType(right_map);
       Branch(IsBigIntInstanceType(right_instance_type), &if_right_bigint,
              &if_right_not_numeric);
@@ -14824,6 +14826,7 @@ TNode<Boolean> CodeStubAssembler::RelationalComparison(
               if_right_bigint(this, Label::kDeferred),
               if_right_not_numeric(this, Label::kDeferred);
           GotoIf(TaggedEqual(right_map, left_map), &if_right_heapnumber);
+          GotoIf(TaggedEqual(right, UndefinedConstant()), &number_vs_undefined);
           TNode<Uint16T> right_instance_type = LoadMapInstanceType(right_map);
           Branch(IsBigIntInstanceType(right_instance_type), &if_right_bigint,
                  &if_right_not_numeric);
@@ -15045,6 +15048,12 @@ TNode<Boolean> CodeStubAssembler::RelationalComparison(
           GotoIf(IsJSReceiverInstanceType(left_instance_type),
                  &if_left_receiver);
 
+          GotoIf(Word32And(TaggedEqual(var_left.value(), UndefinedConstant()),
+                           TaggedEqual(var_right.value(), UndefinedConstant())),
+                 (op == Operation::kEqual || op == Operation::kStrictEqual)
+                     ? &return_true
+                     : &return_false);
+
           var_right = CallBuiltin(Builtin::kToNumeric, context(), right);
           var_left = CallBuiltin(Builtin::kNonNumberToNumeric, context(), left);
           Goto(&loop);
@@ -15086,6 +15095,15 @@ TNode<Boolean> CodeStubAssembler::RelationalComparison(
       default:
         UNREACHABLE();
     }
+  }
+
+  BIND(&number_vs_undefined);
+  {
+    if (var_type_feedback != nullptr) {
+      CombineFeedback(var_type_feedback,
+                      CompareOperationFeedback::kNumberOrOddball);
+    }
+    Goto(&return_false);
   }
 
   BIND(&return_true);
