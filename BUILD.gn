@@ -6798,7 +6798,7 @@ v8_component("v8_libbase") {
 
   if (using_sanitizer && !build_with_chromium) {
     data_deps +=
-        [ "//build/config/clang:llvm-symbolizer_data($host_toolchain)" ]
+        [ "//build/config/clang:llvm-symbolizer_data" ]
   }
 
   if (v8_use_libm_trig_functions) {
