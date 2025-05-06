@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bf71af88_f4692365",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-06T09:45:49Z",
+      "side": 1,
+      "message": "I think we use the term \"feedback vector\" on 2 or 3 levels:\n1) the vector in the `WasmTrustedInstanceData` that contains all the feedback for a modlue.\n2) The vector inside that that contains all the feedback for a given function.\n3) The feedback for a single location which is also somewhat of a fixed length vector (I\u0027m not sure if we call that a feedback vector though.)\n😊",
+      "parentUuid": "a261599b_dae669ae",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "09ff56ee_1c0aaa0c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
