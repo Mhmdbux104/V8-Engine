@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67627fe1_9834b2b0",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-06T12:44:20Z",
+      "side": 1,
+      "message": "Okay, as discussed offline, instead of modifying the typer, I am dealing with the none type directly in SL.",
+      "parentUuid": "e45071da_e766beaf",
+      "range": {
+        "startLine": 712,
+        "startChar": 4,
+        "endLine": 720,
+        "endChar": 64
+      },
+      "revId": "6b44a9a16c6317fdb2933ff201fa4b4a7d9f2f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c1666f4_42123b9f",
