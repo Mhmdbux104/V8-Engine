@@ -1885,6 +1885,12 @@ class OutBuffer {
                         FullObjectSlot(&buffer_));
   }
 
+#ifdef DEBUG
+  size_t CurrentCapacityRequested() const {
+    return current_requested_capacity_;
+  }
+#endif
+
  private:
   V8_NOINLINE V8_PRESERVE_MOST void Extend(size_t min_size,
                                            GCRootsProvider* roots_provider) {
@@ -1967,6 +1973,7 @@ class OutBuffer {
 
 enum FastJsonStringifierResult {
   SUCCESS,
+  SUCCESS_EXTEND,
   JS_OBJECT,
   JS_ARRAY,
   UNDEFINED,
@@ -2167,9 +2174,9 @@ class ContinuationRecord {
   static constexpr Type ContinuationTypeFromResult(
       FastJsonStringifierResult result) {
     DCHECK(result == JS_OBJECT || result == JS_ARRAY);
-    static_assert(JS_OBJECT - 1 == Type::kObject);
-    static_assert(JS_ARRAY - 1 == Type::kArray);
-    return static_cast<Type>(result - 1);
+    static_assert(JS_OBJECT - 2 == Type::kObject);
+    static_assert(JS_ARRAY - 2 == Type::kArray);
+    return static_cast<Type>(result - 2);
   }
 
   static consteval Type ContinuationTypeForArray(ElementsKind kind,
@@ -2260,16 +2267,14 @@ class FastJsonStringifier final : public GCRootsProvider {
   V8_INLINE void Separator(bool comma) {
     if (comma) AppendCharacter(',');
   }
-  V8_INLINE void SerializeSmi(Tagged<Smi> object);
-  void SerializeDouble(double number);
+  V8_INLINE FastJsonStringifierResult SerializeSmi(Tagged<Smi> object);
+  FastJsonStringifierResult SerializeDouble(double number);
   template <bool no_escaping>
   FastJsonStringifierObjectKeyResult SerializeObjectKey(
-      Tagged<String> key, bool comma, Tagged<JSAny>* keepalive,
-      const DisallowGarbageCollection& no_gc);
+      Tagged<String> key, bool comma, const DisallowGarbageCollection& no_gc);
   template <typename StringT, bool no_escaping>
   FastJsonStringifierObjectKeyResult SerializeObjectKey(
-      Tagged<String> key, bool comma, Tagged<JSAny>* keepalive,
-      const DisallowGarbageCollection& no_gc);
+      Tagged<String> key, bool comma, const DisallowGarbageCollection& no_gc);
   template <typename StringT>
   V8_INLINE FastJsonStringifierResult SerializeString(
       Tagged<HeapObject> str, const DisallowGarbageCollection& no_gc);
@@ -2306,15 +2311,12 @@ class FastJsonStringifier final : public GCRootsProvider {
     buffer_.EnsureCapacity(size, this);
   }
 
-  template <typename T1, typename T2 = HeapObject>
-  V8_INLINE void EnsureCapacityAndKeep(size_t size, Tagged<T1>* keepalive1,
-                                       Tagged<T2>* keepalive2 = nullptr) {
+  template <typename T1>
+  V8_INLINE void EnsureCapacityAndKeep(size_t size, Tagged<T1>* keepalive1) {
     if (V8_UNLIKELY(!buffer_.HasCapacity(size))) {
       keepalive1_ = *keepalive1;
-      if (keepalive2) keepalive2_ = *keepalive2;
       buffer_.EnsureCapacity(size, this);
       *keepalive1 = Cast<T1>(keepalive1_);
-      if (keepalive2) *keepalive2 = Cast<T2>(keepalive2_);
     }
   }
 
@@ -2337,12 +2339,18 @@ class FastJsonStringifier final : public GCRootsProvider {
     buffer_.Append(chars, length);
   }
   template <size_t N>
-  V8_INLINE void AppendCStringLiteral(const char (&literal)[N]) {
+  V8_INLINE FastJsonStringifierResult
+  AppendCStringLiteral(const char (&literal)[N]) {
     // Note that the literal contains the zero char.
     constexpr size_t length = N - 1;
     static_assert(length > 0);
-    EnsureCapacity(length);
+    FastJsonStringifierResult result = SUCCESS;
+    if (V8_UNLIKELY(!buffer_.HasCapacity(length))) {
+      buffer_.EnsureCapacity(length, this);
+      result = SUCCESS_EXTEND;
+    }
     AppendCStringLiteralUnchecked(literal);
+    return result;
   }
 
   V8_INLINE void AppendCStringUnchecked(const char* chars, size_t len) {
@@ -2354,15 +2362,21 @@ class FastJsonStringifier final : public GCRootsProvider {
   V8_INLINE void AppendStringUnchecked(std::string_view str) {
     AppendCStringUnchecked(str.data(), str.length());
   }
-  V8_INLINE void AppendCString(const char* chars, size_t len) {
-    EnsureCapacity(len);
+  V8_INLINE FastJsonStringifierResult AppendCString(const char* chars,
+                                                    size_t len) {
+    FastJsonStringifierResult result = SUCCESS;
+    if (V8_UNLIKELY(!buffer_.HasCapacity(len))) {
+      buffer_.EnsureCapacity(len, this);
+      result = SUCCESS_EXTEND;
+    }
     AppendCStringUnchecked(chars, len);
+    return result;
   }
   V8_INLINE void AppendCString(const char* chars) {
     AppendCString(chars, strlen(chars));
   }
-  V8_INLINE void AppendString(std::string_view str) {
-    AppendCString(str.data(), str.length());
+  V8_INLINE FastJsonStringifierResult AppendString(std::string_view str) {
+    return AppendCString(str.data(), str.length());
   }
 
   template <typename SrcChar>
@@ -2462,7 +2476,8 @@ FastJsonStringifier<Char>::FastJsonStringifier(
               initial_buffer) {}
 
 template <typename Char>
-void FastJsonStringifier<Char>::SerializeSmi(Tagged<Smi> object) {
+FastJsonStringifierResult FastJsonStringifier<Char>::SerializeSmi(
+    Tagged<Smi> object) {
   static_assert(Smi::kMaxValue <= 2147483647);
   static_assert(Smi::kMinValue >= -2147483648);
   // sizeof(string) includes \0.
@@ -2470,42 +2485,41 @@ void FastJsonStringifier<Char>::SerializeSmi(Tagged<Smi> object) {
   char chars[kBufferSize];
   base::Vector<char> buffer(chars, kBufferSize);
   std::string_view str = IntToStringView(object.value(), buffer);
-  AppendString(str);
+  return AppendString(str);
 }
 
 template <typename Char>
-void FastJsonStringifier<Char>::SerializeDouble(double number) {
+FastJsonStringifierResult FastJsonStringifier<Char>::SerializeDouble(
+    double number) {
   if (V8_UNLIKELY(std::isinf(number) || std::isnan(number))) {
-    AppendCStringLiteral("null");
-    return;
+    return AppendCStringLiteral("null");
   }
   static constexpr uint32_t kBufferSize = 100;
   char chars[kBufferSize];
   base::Vector<char> buffer(chars, kBufferSize);
   std::string_view str = DoubleToStringView(number, buffer);
-  AppendString(str);
+  return AppendString(str);
 }
 
 template <typename Char>
 template <bool no_escaping>
 FastJsonStringifierObjectKeyResult
 FastJsonStringifier<Char>::SerializeObjectKey(
-    Tagged<String> key, bool comma, Tagged<JSAny>* keepalive,
-    const DisallowGarbageCollection& no_gc) {
+    Tagged<String> key, bool comma, const DisallowGarbageCollection& no_gc) {
 #if V8_STATIC_ROOTS_BOOL
   // This is slightly faster than the switch over instance types.
   ReadOnlyRoots roots(isolate_);
   Tagged<Map> map = key->map();
   if (map == roots.internalized_one_byte_string_map()) {
     V8_INLINE_STATEMENT return SerializeObjectKey<SeqOneByteString,
-                                                  no_escaping>(
-        key, comma, keepalive, no_gc);
+                                                  no_escaping>(key, comma,
+                                                               no_gc);
   } else if (map == roots.external_internalized_one_byte_string_map() ||
              map ==
                  roots.uncached_external_internalized_one_byte_string_map()) {
     V8_INLINE_STATEMENT return SerializeObjectKey<ExternalOneByteString,
-                                                  no_escaping>(
-        key, comma, keepalive, no_gc);
+                                                  no_escaping>(key, comma,
+                                                               no_gc);
   } else {
     if constexpr (is_one_byte) {
       DCHECK(InstanceTypeChecker::IsTwoByteString(map));
@@ -2517,13 +2531,13 @@ FastJsonStringifier<Char>::SerializeObjectKey(
       }
     } else {
       if (map == roots.internalized_two_byte_string_map()) {
-        return SerializeObjectKey<SeqTwoByteString, no_escaping>(
-            key, comma, keepalive, no_gc);
+        return SerializeObjectKey<SeqTwoByteString, no_escaping>(key, comma,
+                                                                 no_gc);
       } else if (
           map == roots.external_internalized_two_byte_string_map() ||
           map == roots.uncached_external_internalized_two_byte_string_map()) {
         return SerializeObjectKey<ExternalTwoByteString, no_escaping>(
-            key, comma, keepalive, no_gc);
+            key, comma, no_gc);
       }
     }
   }
@@ -2532,20 +2546,20 @@ FastJsonStringifier<Char>::SerializeObjectKey(
   switch (instance_type) {
     case INTERNALIZED_ONE_BYTE_STRING_TYPE:
       V8_INLINE_STATEMENT return SerializeObjectKey<SeqOneByteString,
-                                                    no_escaping>(
-          key, comma, keepalive, no_gc);
+                                                    no_escaping>(key, comma,
+                                                                 no_gc);
     case EXTERNAL_INTERNALIZED_ONE_BYTE_STRING_TYPE:
     case UNCACHED_EXTERNAL_INTERNALIZED_ONE_BYTE_STRING_TYPE:
       V8_INLINE_STATEMENT return SerializeObjectKey<ExternalOneByteString,
-                                                    no_escaping>(
-          key, comma, keepalive, no_gc);
+                                                    no_escaping>(key, comma,
+                                                                 no_gc);
     case INTERNALIZED_TWO_BYTE_STRING_TYPE:
-      return SerializeObjectKey<SeqTwoByteString, no_escaping>(
-          key, comma, keepalive, no_gc);
+      return SerializeObjectKey<SeqTwoByteString, no_escaping>(key, comma,
+                                                               no_gc);
     case EXTERNAL_INTERNALIZED_TWO_BYTE_STRING_TYPE:
     case UNCACHED_EXTERNAL_INTERNALIZED_TWO_BYTE_STRING_TYPE:
-      return SerializeObjectKey<ExternalTwoByteString, no_escaping>(
-          key, comma, keepalive, no_gc);
+      return SerializeObjectKey<ExternalTwoByteString, no_escaping>(key, comma,
+                                                                    no_gc);
     default:
       UNREACHABLE();
   }
@@ -2565,8 +2579,7 @@ template <typename Char>
 template <typename StringT, bool no_escaping>
 FastJsonStringifierObjectKeyResult
 FastJsonStringifier<Char>::SerializeObjectKey(
-    Tagged<String> obj, bool comma, Tagged<JSAny>* keepalive,
-    const DisallowGarbageCollection& no_gc) {
+    Tagged<String> obj, bool comma, const DisallowGarbageCollection& no_gc) {
   using StringChar = StringT::Char;
   if constexpr (is_one_byte && sizeof(StringChar) == 2) {
     // no_escaping is only possible if we have already seen all the keys in a
@@ -2578,6 +2591,7 @@ FastJsonStringifier<Char>::SerializeObjectKey(
       return FastJsonStringifierObjectKeyResult::kChangeEncoding;
     }
   } else {
+#ifdef DEBUG
     const uint32_t length = Cast<StringT>(obj)->length();
     size_t max_length;
     if constexpr (no_escaping) {
@@ -2586,7 +2600,8 @@ FastJsonStringifier<Char>::SerializeObjectKey(
       max_length = MaxEscapedStringLength(length);
     }
     max_length += 4 /* optional comma + 2x double quote + colon */;
-    EnsureCapacityAndKeep(max_length, &obj, keepalive);
+    DCHECK_EQ(buffer_.CurrentCapacityRequested(), max_length);
+#endif
     SeparatorUnchecked(comma);
     AppendCharacterUnchecked('"');
     const StringChar* chars = GetStringChars(Cast<StringT>(obj), no_gc);
@@ -2622,12 +2637,18 @@ FastJsonStringifierResult FastJsonStringifier<Char>::SerializeString(
     const uint32_t length = Cast<StringT>(obj)->length();
     const size_t extend_length =
         MaxEscapedStringLength(length) + 2 /* 2x double quote */;
-    EnsureCapacityAndKeep(extend_length, &obj);
+    FastJsonStringifierResult result = SUCCESS;
+    if (V8_UNLIKELY(!buffer_.HasCapacity(extend_length))) {
+      keepalive1_ = obj;
+      buffer_.EnsureCapacity(extend_length, this);
+      obj = Cast<HeapObject>(keepalive1_);
+      result = SUCCESS_EXTEND;
+    }
     AppendCharacterUnchecked('"');
     const StringChar* chars = GetStringChars(Cast<StringT>(obj), no_gc);
     AppendString(chars, length, no_gc);
     AppendCharacterUnchecked('"');
-    return SUCCESS;
+    return result;
   }
 }
 
@@ -2636,8 +2657,7 @@ FastJsonStringifierResult FastJsonStringifier<Char>::TrySerializeSimpleObject(
     Tagged<JSAny> object) {
   DisallowGarbageCollection no_gc;
   if (IsSmi(object)) {
-    SerializeSmi(Cast<Smi>(object));
-    return SUCCESS;
+    return SerializeSmi(Cast<Smi>(object));
   }
   Tagged<HeapObject> obj = Cast<HeapObject>(object);
   Tagged<Map> map = obj->map();
@@ -2680,19 +2700,15 @@ FastJsonStringifierResult FastJsonStringifier<Char>::TrySerializeSimpleObject(
       }
     }
     case HEAP_NUMBER_TYPE:
-      SerializeDouble(Cast<HeapNumber>(obj)->value());
-      return SUCCESS;
+      return SerializeDouble(Cast<HeapNumber>(obj)->value());
     case ODDBALL_TYPE:
       switch (Cast<Oddball>(obj)->kind()) {
         case Oddball::kFalse:
-          AppendCStringLiteral("false");
-          return SUCCESS;
+          return AppendCStringLiteral("false");
         case Oddball::kTrue:
-          AppendCStringLiteral("true");
-          return SUCCESS;
+          return AppendCStringLiteral("true");
         case Oddball::kNull:
-          AppendCStringLiteral("null");
-          return SUCCESS;
+          return AppendCStringLiteral("null");
         default:
           return UNDEFINED;
       }
@@ -2738,8 +2754,6 @@ template <typename Char>
 FastJsonStringifierResult
 FastJsonStringifier<Char>::SerializeJSPrimitiveWrapper(
     Tagged<JSPrimitiveWrapper> obj, const DisallowGarbageCollection& no_gc) {
-  DisableGCMole disable_gc_mole;
-
   // TODO(pthier): Consider extending IsStringWrapperToPrimitive to also cover
   // toString() and all JSPrimitiveWrappers to avoid some of the checks here.
   if (V8_UNLIKELY(MayHaveInterestingProperties(isolate_, obj))) {
@@ -2761,8 +2775,7 @@ FastJsonStringifier<Char>::SerializeJSPrimitiveWrapper(
       return SLOW_PATH;
     }
 
-    AppendCStringLiteral("{}");
-    return SUCCESS;
+    return AppendCStringLiteral("{}");
   } else if (IsString(raw)) {
     if (V8_UNLIKELY(!Protectors::IsStringWrapperToPrimitiveIntact(isolate_))) {
       return SLOW_PATH;
@@ -2809,19 +2822,16 @@ FastJsonStringifier<Char>::SerializeJSPrimitiveWrapper(
       return SLOW_PATH;
     }
     if (IsSmi(raw)) {
-      SerializeSmi(Cast<Smi>(raw));
-      return SUCCESS;
+      return SerializeSmi(Cast<Smi>(raw));
     }
     DCHECK(IsHeapNumber(raw));
-    SerializeDouble(Cast<HeapNumber>(raw)->value());
-    return SUCCESS;
+    return SerializeDouble(Cast<HeapNumber>(raw)->value());
   } else if (IsBoolean(raw)) {
     if (IsTrue(raw, isolate_)) {
-      AppendCStringLiteral("true");
+      return AppendCStringLiteral("true");
     } else {
-      AppendCStringLiteral("false");
+      return AppendCStringLiteral("false");
     }
-    return SUCCESS;
   } else if (IsBigInt(raw)) {
     return SLOW_PATH;
   }
@@ -2878,46 +2888,40 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeJSObject(
     DCHECK_LE(i.as_uint32(), kMaxNumberOfDescriptors);
     const uint16_t descriptor_idx = static_cast<uint16_t>(i.as_uint32());
 
-    Tagged<Name> name = resume_js_object_descriptors_->GetKey(i);
+    Tagged<Name> name = descriptors->GetKey(i);
     int property_index;
     if constexpr (fast_iterable_state != FastIterableState::kJsonFast) {
       if (V8_UNLIKELY(IsSymbol(name))) {
         if constexpr (fast_iterable_state == FastIterableState::kUnknown) {
-          resume_js_object_descriptors_->set_fast_iterable(
-              FastIterableState::kJsonSlow);
+          descriptors->set_fast_iterable(FastIterableState::kJsonSlow);
         }
         continue;
       }
-      PropertyDetails details = resume_js_object_descriptors_->GetDetails(i);
+      PropertyDetails details = descriptors->GetDetails(i);
       if (V8_UNLIKELY(details.IsDontEnum())) {
         if constexpr (fast_iterable_state == FastIterableState::kUnknown) {
-          resume_js_object_descriptors_->set_fast_iterable(
-              FastIterableState::kJsonSlow);
+          descriptors->set_fast_iterable(FastIterableState::kJsonSlow);
         }
         continue;
       }
       if (V8_UNLIKELY(details.location() != PropertyLocation::kField)) {
-        resume_js_object_descriptors_->set_fast_iterable(
-            FastIterableState::kJsonSlow);
+        descriptors->set_fast_iterable(FastIterableState::kJsonSlow);
         return SLOW_PATH;
       }
       DCHECK_EQ(PropertyKind::kData, details.kind());
       property_index = details.field_index();
     } else {
-      DCHECK_EQ(descriptor_idx,
-                resume_js_object_descriptors_->GetDetails(i).field_index());
+      DCHECK_EQ(descriptor_idx, descriptors->GetDetails(i).field_index());
       property_index = descriptor_idx;
     }
     const bool is_inobject = property_index < in_object_properties;
     Tagged<JSAny> property;
     if (is_inobject) {
       int offset = (in_object_properties_start + property_index) * kTaggedSize;
-      property = TaggedField<JSAny>::Relaxed_Load(
-          cage_base, resume_js_object_obj_, offset);
+      property = TaggedField<JSAny>::Relaxed_Load(cage_base, obj, offset);
     } else {
       property_index -= in_object_properties;
-      property = resume_js_object_obj_->property_array(cage_base)->get(
-          cage_base, property_index);
+      property = obj->property_array(cage_base)->get(cage_base, property_index);
     }
 
     DCHECK(IsInternalizedString(name));
@@ -2928,32 +2932,47 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeJSObject(
         // Even if we don't serialize the key, check if it is fast iterable to
         // avoid false positives in DescriptorArray::fast_iterable.
         if (!IsFastKey(key_name, no_gc)) {
-          resume_js_object_descriptors_->set_fast_iterable(
-              FastIterableState::kJsonSlow);
+          descriptors->set_fast_iterable(FastIterableState::kJsonSlow);
         }
       }
       continue;
     }
 
+    const uint32_t length = key_name->length();
+    size_t max_length;
+    if constexpr (fast_iterable_state == FastIterableState::kJsonFast) {
+      max_length = length;
+    } else {
+      max_length = MaxEscapedStringLength(length);
+    }
+    max_length += 4 /* optional comma + 2x double quote + colon */;
+
+    if (V8_UNLIKELY(!buffer_.HasCapacity(max_length))) {
+      keepalive1_ = property;
+      buffer_.EnsureCapacity(max_length, this);
+      property = Cast<JSAny>(keepalive1_);
+      obj = resume_js_object_obj_;
+      descriptors = resume_js_object_descriptors_;
+    }
+
     FastJsonStringifierObjectKeyResult key_result;
     if constexpr (fast_iterable_state == FastIterableState::kJsonFast) {
       V8_INLINE_STATEMENT key_result =
-          SerializeObjectKey<true>(key_name, comma, &property, no_gc);
+          SerializeObjectKey<true>(key_name, comma, no_gc);
       DCHECK_EQ(key_result, FastJsonStringifierObjectKeyResult::kSuccess);
     } else {
-      key_result = SerializeObjectKey<false>(key_name, comma, &property, no_gc);
+      key_result = SerializeObjectKey<false>(key_name, comma, no_gc);
       if (V8_UNLIKELY(key_result !=
                       FastJsonStringifierObjectKeyResult::kSuccess)) {
-        resume_js_object_descriptors_->set_fast_iterable(
-            FastIterableState::kJsonSlow);
+        descriptors->set_fast_iterable(FastIterableState::kJsonSlow);
         if constexpr (is_one_byte) {
           if (key_result ==
               FastJsonStringifierObjectKeyResult::kChangeEncoding) {
             stack_.emplace_back(
                 ContinuationRecord::ForJSObjectResume<fast_iterable_state>(
-                    resume_js_object_obj_, descriptor_idx + 1, nof_descriptors,
+                    obj, descriptor_idx + 1, nof_descriptors,
                     in_object_properties, in_object_properties_start,
-                    resume_js_object_descriptors_));
+                    descriptors));
             if (IsJSObject(property)) {
               stack_.emplace_back(ContinuationRecord::ForJSObject(property));
             } else if (IsJSArray(property)) {
@@ -2983,24 +3002,28 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeJSObject(
       case SUCCESS:
         comma = true;
         break;
+      case SUCCESS_EXTEND:
+        comma = true;
+        obj = resume_js_object_obj_;
+        descriptors = resume_js_object_descriptors_;
+        break;
       case UNDEFINED:
         break;
       case JS_OBJECT:
       case JS_ARRAY:
         stack_.push_back(
             ContinuationRecord::ForJSObjectResume<fast_iterable_state>(
-                resume_js_object_obj_, descriptor_idx + 1, nof_descriptors,
-                in_object_properties, in_object_properties_start,
-                resume_js_object_descriptors_));
+                obj, descriptor_idx + 1, nof_descriptors, in_object_properties,
+                in_object_properties_start, descriptors));
         stack_.push_back(ContinuationRecord::ForJSAny(property, result));
         return result;
       case CHANGE_ENCODING:
         if constexpr (is_one_byte) {
           stack_.push_back(
               ContinuationRecord::ForJSObjectResume<fast_iterable_state>(
-                  resume_js_object_obj_, descriptor_idx + 1, nof_descriptors,
+                  obj, descriptor_idx + 1, nof_descriptors,
                   in_object_properties, in_object_properties_start,
-                  resume_js_object_descriptors_));
+                  descriptors));
           stack_.push_back(ContinuationRecord::ForSimpleObject(property));
           return result;
         } else {
@@ -3011,12 +3034,12 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeJSObject(
         return result;
     }
   }
-  AppendCharacter('}');
+  EnsureCapacityAndKeep(1, &descriptors);
+  AppendCharacterUnchecked('}');
   if constexpr (fast_iterable_state == FastIterableState::kUnknown) {
-    if (nof_descriptors ==
-        resume_js_object_descriptors_->number_of_descriptors()) {
-      resume_js_object_descriptors_->set_fast_iterable_if(
-          FastIterableState::kJsonFast, FastIterableState::kUnknown);
+    if (nof_descriptors == descriptors->number_of_descriptors()) {
+      descriptors->set_fast_iterable_if(FastIterableState::kJsonFast,
+                                        FastIterableState::kUnknown);
     }
   }
   return SUCCESS;
@@ -3079,7 +3102,7 @@ FastJsonStringifier<Char>::SerializeFixedArrayWithInterruptCheck(
       FastJsonStringifierResult result =
           SerializeFixedArrayElement<kind, true, ArrayT>(
               Cast<ArrayT>(serialize_fixed_array_), i, length);
-      if (result != SUCCESS) {
+      if (result > SUCCESS_EXTEND) {
         return result;
       }
     }
@@ -3117,7 +3140,7 @@ FastJsonStringifierResult FastJsonStringifier<Char>::SerializeFixedArray(
     FastJsonStringifierResult result =
         SerializeFixedArrayElement<kind, false, ArrayT>(
             Cast<ArrayT>(serialize_fixed_array_), i, length);
-    if (result != SUCCESS) {
+    if (result > SUCCESS_EXTEND) {
       return result;
     }
   }
@@ -3153,8 +3176,7 @@ FastJsonStringifierResult FastJsonStringifier<Char>::SerializeFixedArrayElement(
     V8_INLINE_STATEMENT result = TrySerializeSimpleObject(obj);
     switch (result) {
       case UNDEFINED:
-        AppendCStringLiteral("null");
-        return SUCCESS;
+        return AppendCStringLiteral("null");
       case CHANGE_ENCODING:
         if constexpr (is_one_byte) {
           DCHECK(IsString(obj) || IsStringWrapper(obj));
@@ -3174,6 +3196,7 @@ FastJsonStringifierResult FastJsonStringifier<Char>::SerializeFixedArrayElement(
         stack_.push_back(ContinuationRecord::ForJSAny(obj, result));
         return result;
       case SUCCESS:
+      case SUCCESS_EXTEND:
       case SLOW_PATH:
       case EXCEPTION:
         return result;
@@ -3202,9 +3225,14 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeFrom(
   ContinuationRecord cont = stack_.back();
   stack_.pop_back();
   if (cont.type() == ContinuationRecord::kObjectKey) {
+    const uint32_t length = cont.object_key()->length();
+    size_t max_length = MaxEscapedStringLength(length) +
+                        4 /* optional comma + 2x double quote + colon */;
+    EnsureCapacity(max_length);
+
     // Serializing an object key caused an encoding change.
     FastJsonStringifierObjectKeyResult key_result = SerializeObjectKey<false>(
-        cont.object_key(), cont.object_key_comma(), nullptr, no_gc);
+        cont.object_key(), cont.object_key_comma(), no_gc);
     USE(key_result);
     DCHECK_NE(key_result, FastJsonStringifierObjectKeyResult::kChangeEncoding);
     // Resuming due to encoding change of an object key guarantees that there
@@ -3219,7 +3247,7 @@ FastJsonStringifierResult FastJsonStringifier<Char>::ResumeFrom(
   if (cont.type() == ContinuationRecord::kSimpleObject) {
     FastJsonStringifierResult result =
         TrySerializeSimpleObject(cont.simple_object());
-    if (V8_UNLIKELY(result != SUCCESS)) {
+    if (V8_UNLIKELY(result > SUCCESS_EXTEND)) {
       DCHECK_EQ(result, SLOW_PATH);
       return result;
     }
@@ -3357,8 +3385,9 @@ FastJsonStringifierResult FastJsonStringifier<Char>::SerializeObject(
         UNREACHABLE();
     }
     static_assert(SUCCESS == 0);
-    static_assert(JS_OBJECT == 1);
-    static_assert(JS_ARRAY == 2);
+    static_assert(SUCCESS_EXTEND == 1);
+    static_assert(JS_OBJECT == 2);
+    static_assert(JS_ARRAY == 3);
     if (V8_UNLIKELY(result > JS_ARRAY)) return result;
     if (stack_.empty()) return SUCCESS;
     cont = stack_.back();
@@ -3641,7 +3670,7 @@ MaybeDirectHandle<Object> FastJsonStringify(Isolate* isolate,
       result_is_one_byte = false;
     }
 
-    if (V8_LIKELY(result == SUCCESS)) {
+    if (V8_LIKELY(result <= SUCCESS_EXTEND)) {
       if (result_is_one_byte) {
         return direct_handle(one_byte_stringifier.GetResult(), isolate);
       } else {
