@@ -168,20 +168,27 @@ SlotCallbackResult Scavenger::RememberedSetEntryNeeded(
 
 bool Scavenger::HandleLargeObject(Tagged<Map> map, Tagged<HeapObject> object,
                                   int object_size, ObjectFields object_fields) {
-  if (MemoryChunk::FromHeapObject(object)->InNewLargeObjectSpace()) {
-    DCHECK_EQ(NEW_LO_SPACE,
-              MutablePageMetadata::FromHeapObject(object)->owner_identity());
-    if (object->relaxed_compare_and_swap_map_word_forwarded(
-            MapWord::FromMap(map), object)) {
-      local_surviving_new_large_objects_.insert({object, map});
-      promoted_size_ += object_size;
-      if (object_fields == ObjectFields::kMaybePointers) {
-        local_promoted_list_.Push({object, map, object_size});
-      }
-    }
-    return true;
+  if (object.address() !=
+      MutablePageMetadata::FromHeapObject(object)->ChunkAddress() +
+          MemoryChunkLayout::ObjectStartOffsetInDataPage()) {
+    return false;
   }
-  return false;
+
+  if (!MemoryChunk::FromHeapObject(object)->InNewLargeObjectSpace()) {
+    return false;
+  }
+
+  DCHECK_EQ(NEW_LO_SPACE,
+            MutablePageMetadata::FromHeapObject(object)->owner_identity());
+  if (object->relaxed_compare_and_swap_map_word_forwarded(MapWord::FromMap(map),
+                                                          object)) {
+    local_surviving_new_large_objects_.insert({object, map});
+    promoted_size_ += object_size;
+    if (object_fields == ObjectFields::kMaybePointers) {
+      local_promoted_list_.Push({object, map, object_size});
+    }
+  }
+  return true;
 }
 
 template <typename THeapObjectSlot,
