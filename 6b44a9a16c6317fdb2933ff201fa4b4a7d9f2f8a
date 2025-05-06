@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e45071da_e766beaf",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-06T09:32:27Z",
+      "side": 1,
+      "message": "This is still a pure function.\n\nThe problem here is that we are returning a None type. In the simplified lowering None is anything (`None.Is(Signed32())` holds), we then emit a pure node after simplified lowering. But we also add an `Unreachable` after the node since the type is None. BOOM. It crashes.\n\nWe could also allow the typer to return a None, and then in SimplifiedLowering force an speculative add.\nSomething like:\n```\n  template \u003cPhase T\u003e\n  void VisitSpeculativeAdditiveOp(Node* node, Truncation truncation,\n                                  SimplifiedLowering* lowering) {\n    Type upper_bound \u003d GetUpperBound(node);\n    if (!upper_bound.IsNone() \u0026\u0026\n        (upper_bound.Is(Type::Signed32()) ||\n         upper_bound.Is(Type::Unsigned32()) || truncation.IsUsedAsWord32())) {\n...\n    } else if (upper_bound.IsNone() || CanSpeculateAdditiveSafeInteger(node)) {\n      // \u003d\u003e AdditiveSafeIntegerAdd/Sub\n      VisitBinop\u003cT\u003e(node, UseInfo::CheckedSafeIntAsWord64(FeedbackSource{}),\n...\n```\n\nThis will always deopt! We could even emit a soft deopt immediately? Idk how one would do it here.\n\nThis is a very rare case that we know statically that the values are in the safe int range, but the sum is not. This can only happened while inlining and we haven\u0027t collect feedback of the callee, because we have already compiled it. The only possible number is actually (2^52 - 1). See example.",
+      "parentUuid": "ca54db9c_390d206b",
+      "range": {
+        "startLine": 712,
+        "startChar": 4,
+        "endLine": 720,
+        "endChar": 64
+      },
+      "revId": "6b44a9a16c6317fdb2933ff201fa4b4a7d9f2f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c1666f4_42123b9f",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-05T08:40:57Z",
       "side": 1,
       "message": "I\u0027m also confused about this: My understanding is that if we have `SpeculativeAdditiveSafeInteger` node, then the typer will always type it with the result being in the additive safe integer range, because that\u0027s the only range that it can produce (all other results will deoptimize).",
+      "range": {
+        "startLine": 1785,
+        "startChar": 4,
+        "endLine": 1785,
+        "endChar": 62
+      },
+      "revId": "6b44a9a16c6317fdb2933ff201fa4b4a7d9f2f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2066bf_38805183",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1785,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-06T09:32:27Z",
+      "side": 1,
+      "message": "Not true, this is different than a smi speculation. If it is expensive to speculate (needs checks in both sides), we do not speculate either. This will just be a Float64, no deopt.",
+      "parentUuid": "7c1666f4_42123b9f",
       "range": {
         "startLine": 1785,
         "startChar": 4,
