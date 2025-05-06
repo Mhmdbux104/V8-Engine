@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5547970_efab904d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-06T03:45:52Z",
+      "side": 1,
+      "message": "The fuchsia errors need to be fixed upstream in temporal_rs (have already landed a fix, need to wait for a release).\n\nThere\u0027s still a fair amount of CI that fails. I\u0027m not yet sure why, some of it has to do with the wasm_api_test but as far as I can tell it should have its deps set up correctly? I think it has to maybe do with the `features` config not getting inherited by that test.",
+      "revId": "63ee7722f0ac8a9e4591fb3488734180217bdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
