@@ -409,6 +409,9 @@ void EnableExperimentalWasmFeatures(v8::Isolate* isolate) {
       // See https://crbug.com/335082212.
       v8_flags.wasm_inlining_call_indirect = true;
 
+      // Fuzz revectorization, which is otherwise still considered experimental.
+      v8_flags.experimental_wasm_revectorize = true;
+
       // Enforce implications from enabling features.
       FlagList::EnforceFlagImplications();
 
