@@ -16,6 +16,121 @@
       "message": "@ishell: PTAL a quick look as well about your API preferences.",
       "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa31a9c_91d2336b",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-06T16:18:44Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 505,
+        "startChar": 22,
+        "endLine": 505,
+        "endChar": 23
+      },
+      "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6d2f06_67589bb2",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-06T16:18:44Z",
+      "side": 1,
+      "message": "How about naming these: `WithAddress()` and `WithMayGrow()`...",
+      "range": {
+        "startLine": 509,
+        "startChar": 36,
+        "endLine": 509,
+        "endChar": 43
+      },
+      "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff8c46f_144fd8ea",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-06T16:18:44Z",
+      "side": 1,
+      "message": "... and then these could be called `MayGrow()` and `Address()`.",
+      "range": {
+        "startLine": 529,
+        "startChar": 9,
+        "endLine": 529,
+        "endChar": 18
+      },
+      "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738f3ba2_acfccd5b",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-06T16:18:44Z",
+      "side": 1,
+      "message": "I\u0027d be totally okay to call this just `AllocatesPages()` because it\u0027s clear from the overload what is going on.",
+      "range": {
+        "startLine": 548,
+        "startChar": 16,
+        "endLine": 548,
+        "endChar": 37
+      },
+      "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67b4105_49c5e8f5",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-06T16:18:44Z",
+      "side": 1,
+      "message": "The difference in the implementations (betwween this version and `AllocateRegion()` is the search for a region. Can this be refactored into an Impl that takes some way of searching (callback?)?\n\nDuplication didn\u0027t seem too bad but it would be nice for readability, I think.",
+      "range": {
+        "startLine": 152,
+        "startChar": 42,
+        "endLine": 152,
+        "endChar": 63
+      },
+      "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
