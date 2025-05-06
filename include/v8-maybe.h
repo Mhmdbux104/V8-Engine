@@ -32,6 +32,8 @@ V8_EXPORT void FromJustIsNothing();
 template <class T>
 class Maybe : public cppgc::internal::ConditionalStackAllocatedBase<T> {
  public:
+  constexpr Maybe() = default;
+
   V8_INLINE bool IsNothing() const { return !has_value_; }
   V8_INLINE bool IsJust() const { return has_value_; }
 
@@ -93,15 +95,12 @@ class Maybe : public cppgc::internal::ConditionalStackAllocatedBase<T> {
   }
 
  private:
-  Maybe() : has_value_(false) {}
   explicit Maybe(const T& t) : has_value_(true), value_(t) {}
   explicit Maybe(T&& t) : has_value_(true), value_(std::move(t)) {}
 
-  bool has_value_;
+  bool has_value_ = false;
   T value_;
 
-  template <class U>
-  friend Maybe<U> Nothing();
   template <class U>
   friend Maybe<U> Just(const U& u);
   template <class U, std::enable_if_t<!std::is_lvalue_reference_v<U>>*>
