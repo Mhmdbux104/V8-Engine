@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dbbbf6_81b71d52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-06T11:32:22Z",
+      "side": 1,
+      "message": "Thanks Erik, LGTM % last comment.",
+      "revId": "aa94b66d0537e221cda5383b2ba46ff9b42356a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b66cda_8ce8ebcb",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-06T11:32:22Z",
+      "side": 1,
+      "message": "Please also add comments to these methods explaining the difference.",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 275,
+        "endChar": 56
+      },
+      "revId": "aa94b66d0537e221cda5383b2ba46ff9b42356a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
