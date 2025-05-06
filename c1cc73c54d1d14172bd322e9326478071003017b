@@ -68,6 +68,24 @@
       "message": "Nit: Eh, might as well put the `ifdef` above the flag check.",
       "revId": "c1cc73c54d1d14172bd322e9326478071003017b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce429f0_eda348dd",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5984,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-06T22:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "785f955b_617e0553",
+      "revId": "c1cc73c54d1d14172bd322e9326478071003017b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
