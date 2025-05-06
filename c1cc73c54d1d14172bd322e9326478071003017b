@@ -16,6 +16,24 @@
       "message": "My +1 for the config files still stands. I assume the remaining compilation failures can be tracked down?",
       "revId": "c1cc73c54d1d14172bd322e9326478071003017b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5a4ecb_7d5926d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-06T20:05:31Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s going to take a while, and I may need more help, but at the moment I\u0027m still fixing stuff I know how to debug.",
+      "parentUuid": "81867f74_ae67216e",
+      "revId": "c1cc73c54d1d14172bd322e9326478071003017b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
