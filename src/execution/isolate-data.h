@@ -145,6 +145,18 @@ struct JSBuiltinDispatchHandleRoot {
   V(LongTaskStatsCounter, kSizetSize, long_task_stats_counter)                 \
   V(ThreadLocalTop, ThreadLocalTop::kSizeInBytes, thread_local_top)            \
   V(HandleScopeData, HandleScopeData::kSizeInBytes, handle_scope_data)         \
+                                                                               \
+  /* SmiStringCache and DoubleStringCache related fields */                    \
+  V(SkipSmiStringCacheForNextGCCycles, kUInt8Size,                             \
+    skip_smi_string_cache_for_next_gc_cycles)                                  \
+  V(SkipDoubleStringCacheForNextGCCycles, kUInt8Size,                          \
+    skip_double_string_cache_for_next_gc_cycles)                               \
+  V(SmiStringCacheFailedQueryCount, kUInt16Size,                               \
+    smi_string_cache_failed_query_count)                                       \
+  V(DoubleStringCacheFailedQueryCount, kUInt16Size,                            \
+    double_string_cache_failed_query_count)                                    \
+  V(AlignmentPadding2, 2, alignment_padding2)                                  \
+                                                                               \
   V(EmbedderData, Internals::kNumIsolateDataSlots* kSystemPointerSize,         \
     embedder_data)                                                             \
   ISOLATE_DATA_FIELDS_POINTER_COMPRESSION(V)                                   \
@@ -443,6 +455,7 @@ class IsolateData final {
   uint8_t error_message_param_;
 
   // Ensure the following tables are kSystemPointerSize-byte aligned.
+  // The array is allowed to have zero length.
   static_assert(FIELD_SIZE(kTablesAlignmentPaddingOffset) > 0);
   uint8_t tables_alignment_padding_[FIELD_SIZE(kTablesAlignmentPaddingOffset)];
 
@@ -483,6 +496,24 @@ class IsolateData final {
 
   ThreadLocalTop thread_local_top_;
   HandleScopeData handle_scope_data_;
+
+  // Various SmiStringCache/DoubleStringCache related fields.
+  struct {
+    // When non zero, disables usage of SmiStringCache/DoubleStringCache.
+    // On GC this value is decremented until it reaches zero.
+    uint8_t skip_smi_string_cache_for_next_gc_cycles_ = 0;
+    uint8_t skip_double_string_cache_for_next_gc_cycles_ = 0;
+
+    // Fields counting consequtive query failures. Used for detecting
+    // SmiStringCache/DoubleStringCache trashing.
+    uint16_t smi_string_cache_failed_query_count_ = 0;
+    uint16_t double_string_cache_failed_query_count_ = 0;
+  };
+
+  // Ensure the following tables are kSystemPointerSize-byte aligned.
+  // The array is allowed to have zero length.
+  static_assert(FIELD_SIZE(kAlignmentPadding2Offset) > 0);
+  uint8_t alignment_padding2_[FIELD_SIZE(kAlignmentPadding2Offset)];
 
   // These fields are accessed through the API, offsets must be kept in sync
   // with v8::internal::Internals (in include/v8-internal.h) constants. The

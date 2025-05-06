@@ -4300,6 +4300,10 @@ void Isolate::CheckIsolateLayout() {
   static_assert(
       static_cast<int>(OFFSET_OF(Isolate, isolate_data_.embedder_data_)) ==
       Internals::kIsolateEmbedderDataOffset);
+
+  static_assert(
+      static_cast<int>(OFFSET_OF(Isolate, isolate_data_.embedder_data_)) ==
+      Internals::kIsolateEmbedderDataOffset);
 #ifdef V8_COMPRESS_POINTERS
   static_assert(static_cast<int>(OFFSET_OF(
                     Isolate, isolate_data_.external_pointer_table_)) ==
@@ -6067,6 +6071,11 @@ void Isolate::DumpAndResetStats() {
     wasm::GetWasmEngine()->DumpAndResetTurboStatistics();
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
+
+  if (v8_flags.trace_number_string_cache) {
+    PrintNumberStringCacheStats("DumpAndResetStats", true);
+  }
+
 #if V8_RUNTIME_CALL_STATS
   if (V8_UNLIKELY(TracingFlags::runtime_stats.load(std::memory_order_relaxed) ==
                   v8::tracing::TracingCategoryObserver::ENABLED_BY_NATIVE)) {
@@ -7718,6 +7727,106 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
     }
   }
 #endif
+}
+
+void Isolate::PrintNumberStringCacheStats(const char* comment,
+                                          bool final_summary) {
+#define FETCH_COUNTER(name) \
+  uint32_t name = static_cast<uint32_t>(counters()->name()->Get());
+
+  FETCH_COUNTER(write_barriers)
+  FETCH_COUNTER(number_string_cache_smi_probes)
+  FETCH_COUNTER(number_string_cache_smi_misses)
+  FETCH_COUNTER(number_string_cache_smi_bypasses)
+  FETCH_COUNTER(number_string_cache_double_probes)
+  FETCH_COUNTER(number_string_cache_double_misses)
+  FETCH_COUNTER(number_string_cache_double_bypasses)
+#undef FETCH_COUNTER
+
+  // Also check write barriers count, if it's zero then there's a good
+  // chance that stats collection is disabled.
+  bool empty_stats = write_barriers == 0 &&
+                     number_string_cache_smi_misses == 0 &&
+                     number_string_cache_double_misses == 0;
+
+  PrintF("=== NumberToString cache usage stats (%s):\n", comment);
+  if (final_summary && empty_stats) {
+    PrintF(
+        "=== WARNING: empty stats! Ensure gn args contain: "
+        "`v8_enable_snapshot_native_code_counters = true`\n");
+  } else {
+    double smi_miss_rate =
+        number_string_cache_smi_probes
+            ? static_cast<double>(number_string_cache_smi_misses) /
+                  number_string_cache_smi_probes
+            : std::numeric_limits<double>::quiet_NaN();
+
+    double double_miss_rate =
+        number_string_cache_double_probes
+            ? static_cast<double>(number_string_cache_double_misses) /
+                  number_string_cache_double_probes
+            : std::numeric_limits<double>::quiet_NaN();
+
+    PrintF("=== SmiStringCache miss rate:    %.6f (%d / %d), bypassed: %d\n",
+           smi_miss_rate, number_string_cache_smi_misses,
+           number_string_cache_smi_probes, number_string_cache_smi_bypasses);
+    PrintF("=== DoubleStringCache miss rate: %.6f (%d / %d), bypassed: %d\n",
+           double_miss_rate, number_string_cache_double_misses,
+           number_string_cache_double_probes,
+           number_string_cache_double_bypasses);
+  }
+
+  uint32_t smi_string_cache_capacity =
+      factory()->smi_string_cache()->capacity();
+  uint32_t smi_string_used_entries =
+      factory()->smi_string_cache()->GetUsedEntriesCount();
+
+  uint32_t double_string_cache_capacity =
+      factory()->double_string_cache()->capacity();
+  uint32_t double_string_used_entries =
+      factory()->double_string_cache()->GetUsedEntriesCount();
+
+  double smi_cache_utilization_rate =
+      static_cast<double>(smi_string_used_entries) / smi_string_cache_capacity;
+  double double_cache_utilization_rate =
+      static_cast<double>(double_string_used_entries) /
+      double_string_cache_capacity;
+  PrintF("=== SmiStringCache utilization:    %.6f (%d / %d)\n",  //
+         smi_cache_utilization_rate, smi_string_used_entries,
+         smi_string_cache_capacity);
+  PrintF("=== DoubleStringCache utilization: %.6f (%d / %d)\n",  //
+         double_cache_utilization_rate, double_string_used_entries,
+         double_string_cache_capacity);
+
+  if (v8_flags.trace_number_string_cache_verbose) {
+    if (smi_cache_utilization_rate > 0.7) {
+      factory()->smi_string_cache()->Print("=== Overutilized SmiStringCache:");
+    }
+    if (double_cache_utilization_rate > 0.2) {
+      factory()->double_string_cache()->Print(
+          "=== Overutilized DoubleStringCache:");
+    }
+  }
+  if (final_summary) {
+    PrintF("=== --clear_smi_string_cache_on_gc=%d\n",
+           v8_flags.clear_smi_string_cache_on_gc.value());
+    PrintF("=== --smi_string_cache_size_log2=%d\n",
+           v8_flags.smi_string_cache_size_log2.value());
+    PrintF("=== --skip_smi_string_cache_after_n_misses=%d\n",
+           v8_flags.skip_smi_string_cache_after_n_misses.value());
+    PrintF("=== --skip_smi_string_cache_for_gc_cycles=%d\n",
+           v8_flags.skip_smi_string_cache_for_gc_cycles.value());
+
+    PrintF("=== --clear_double_string_cache_on_gc=%d\n",
+           v8_flags.clear_double_string_cache_on_gc.value());
+    PrintF("=== --double_string_cache_size_log2=%d\n",
+           v8_flags.double_string_cache_size_log2.value());
+    PrintF("=== --skip_double_string_cache_after_n_misses=%d\n",
+           v8_flags.skip_double_string_cache_after_n_misses.value());
+    PrintF("=== --skip_double_string_cache_for_gc_cycles=%d\n",
+           v8_flags.skip_double_string_cache_for_gc_cycles.value());
+  }
+  PrintF("\n");
 }
 
 }  // namespace internal

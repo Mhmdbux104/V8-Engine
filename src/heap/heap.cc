@@ -1333,6 +1333,12 @@ void FreeCachesOnMemoryPressure(Isolate* isolate) {
   isolate->AbortConcurrentOptimization(BlockingBehavior::kDontBlock);
   isolate->ClearSerializerData();
   isolate->compilation_cache()->Clear();
+
+  // // Flush the number to string caches.
+  // // TODO(ishell): consider trimming of caches to initial size.
+  // isolate->factory()->smi_string_cache()->Clear();
+  // isolate->factory()->double_string_cache()->Clear();
+
   if (v8_flags.discard_memory_pool_before_memory_pressure_gcs) {
     IsolateGroup::current()->page_pool()->ReleaseImmediately();
   }
@@ -2683,7 +2689,17 @@ void Heap::MarkCompactPrologue() {
   RegExpResultsCache::Clear(regexp_multiple_cache());
   RegExpResultsCache_MatchGlobalAtom::Clear(this);
 
-  FlushNumberStringCache();
+  if (v8_flags.trace_number_string_cache) {
+    isolate()->PrintNumberStringCacheStats("MarkCompactPrologue", false);
+  }
+  // Flush the number to string caches.
+  if (v8_flags.clear_smi_string_cache_on_gc) {
+    smi_string_cache()->Clear();
+  }
+  if (v8_flags.clear_double_string_cache_on_gc) {
+    double_string_cache()->Clear();
+  }
+  isolate()->NotifyMajorGC();
 }
 
 void Heap::Scavenge() {
@@ -3133,15 +3149,6 @@ void Heap::ShrinkOldGenerationAllocationLimitIfNotConfigured() {
         std::min(new_global_allocation_limit, global_allocation_limit());
     SetOldGenerationAndGlobalAllocationLimit(
         new_old_generation_allocation_limit, new_global_allocation_limit);
-  }
-}
-
-void Heap::FlushNumberStringCache() {
-  // Flush the number to string cache.
-  int len = number_string_cache()->length();
-  ReadOnlyRoots roots{isolate()};
-  for (int i = 0; i < len; i++) {
-    number_string_cache()->set(i, roots.undefined_value(), SKIP_WRITE_BARRIER);
   }
 }
 

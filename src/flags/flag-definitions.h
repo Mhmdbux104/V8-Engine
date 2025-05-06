@@ -750,6 +750,34 @@ DEFINE_BOOL(cache_property_key_string_adds, false,
             "Enable caching property keys created by concatenating strings")
 DEFINE_WEAK_IMPLICATION(future, cache_property_key_string_adds)
 
+DEFINE_BOOL(clear_smi_string_cache_on_gc, true,
+            "Clear SmiStringCache before GC")
+DEFINE_BOOL(clear_double_string_cache_on_gc, true,
+            "Clear DoubleStringCache before GC")
+
+DEFINE_UINT(smi_string_cache_size_log2, 13 /* 8192 */,
+            "Full size of SmiStringCache")
+DEFINE_UINT(skip_smi_string_cache_after_n_misses, 1024,
+            "Disable SmiStringCache until next GC after N consecutive misses")
+DEFINE_UINT(skip_smi_string_cache_for_gc_cycles, 1,
+            "Disable SmiStringCache for N GC cycles, once trashing detected")
+
+DEFINE_UINT(double_string_cache_size_log2, 12 /* 4096 */,
+            "Full size of DoubleStringCache")
+DEFINE_UINT(
+    skip_double_string_cache_after_n_misses, 512,
+    "Disable DoubleStringCache until next GC after N consecutive misses")
+DEFINE_UINT(skip_double_string_cache_for_gc_cycles, 1,
+            "Disable DoubleStringCache for N GC cycles, once trashing detected")
+
+DEFINE_BOOL(trace_number_string_cache, false,
+            "Print NumberString caches stats on GC and at the end")
+DEFINE_WEAK_IMPLICATION(trace_number_string_cache, native_code_counters)
+DEFINE_BOOL(trace_number_string_cache_verbose, false,
+            "Verbose print NumberString caches stats")
+DEFINE_WEAK_IMPLICATION(trace_number_string_cache_verbose,
+                        trace_number_string_cache)
+
 #ifdef V8_ENABLE_EXTENSIBLE_RO_SNAPSHOT
 DEFINE_BOOL(extensible_ro_snapshot, true,
             "Whether custom embedder snapshots may extend ReadOnlySpace")

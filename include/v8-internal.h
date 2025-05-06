@@ -884,12 +884,16 @@ class Internals {
   static const int kErrorMessageParamSize = 1;
   static const int kTablesAlignmentPaddingSize = 1;
   static const int kRegExpStaticResultOffsetsVectorSize = kApiSystemPointerSize;
+  static const int kSmiStringCacheFailedQueryCountSize = kApiInt32Size;
+  static const int kDoubleStringCacheFailedQueryCountSize = kApiInt32Size;
   static const int kBuiltinTier0EntryTableSize = 7 * kApiSystemPointerSize;
   static const int kBuiltinTier0TableSize = 7 * kApiSystemPointerSize;
   static const int kLinearAllocationAreaSize = 3 * kApiSystemPointerSize;
   static const int kThreadLocalTopSize = 30 * kApiSystemPointerSize;
   static const int kHandleScopeDataSize =
       2 * kApiSystemPointerSize + 2 * kApiInt32Size;
+  static const int kVariousNumberStringCacheFlagsSize = 6;
+  static const int kAlignmentPadding2Size = 2;
 
   // ExternalPointerTable and TrustedPointerTable layout guarantees.
   static const int kExternalPointerTableBasePointerOffset = 0;
@@ -931,8 +935,11 @@ class Internals {
       kIsolateLongTaskStatsCounterOffset + kApiSizetSize;
   static const int kIsolateHandleScopeDataOffset =
       kIsolateThreadLocalTopOffset + kThreadLocalTopSize;
-  static const int kIsolateEmbedderDataOffset =
+  static const int kVariousNumberStringCacheFlagsOffset =
       kIsolateHandleScopeDataOffset + kHandleScopeDataSize;
+  static const int kIsolateEmbedderDataOffset =
+      kVariousNumberStringCacheFlagsOffset +
+      kVariousNumberStringCacheFlagsSize + kAlignmentPadding2Size;
 #ifdef V8_COMPRESS_POINTERS
   static const int kIsolateExternalPointerTableOffset =
       kIsolateEmbedderDataOffset + kNumIsolateDataSlots * kApiSystemPointerSize;
