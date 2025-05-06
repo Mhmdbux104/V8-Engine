@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13d62be_bbd110df",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-05-06T08:18:07Z",
+      "side": 1,
+      "message": "We also need to handle new generation pages:\n```suggestion\n    } else if (chunk-\u003eInYoungGeneration()) {\n      if (!chunk-\u003eIsQuarantined()) {\n        chunk-\u003eSetFlagNonExecutable(MemoryChunk::IS_QUARANTINED);\n      }\n    }\n```\nThis will cause some tests to fail, because they do not expect pages to be quarantined out of the blue.",
+      "revId": "b0335ea6407ba59c116d666e97fc7d535a72c3f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
