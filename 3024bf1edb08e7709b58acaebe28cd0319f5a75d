@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3fc4330_81438e92",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-06T07:39:46Z",
+      "side": 1,
+      "message": "Ah yes I see. This is still pretty confusing IMO. To me it would not be clear (if i look at this again in a year or so), what the difference between `action_ !\u003d nullptr` and `has_actions()` is. Can we have two different methods? `has_action()` as a replacement for `action_ !\u003d nullptr` and `has_any_actions()` (happy if you come up with a better name) for \"any trace in the chain has actions\"?",
+      "parentUuid": "36e6eacd_6fe870df",
+      "range": {
+        "startLine": 339,
+        "startChar": 7,
+        "endLine": 339,
+        "endChar": 19
+      },
+      "revId": "3024bf1edb08e7709b58acaebe28cd0319f5a75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e943f91b_c8a51192",
         "filename": "src/regexp/regexp-nodes.h",
         "patchSetId": 1
