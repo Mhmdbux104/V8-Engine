@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a261599b_dae669ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-06T08:49:12Z",
+      "side": 1,
+      "message": "Haha, it is indeed clearer 😄",
+      "parentUuid": "2aa1a00c_74ebfcbb",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "57c87564c1ca0a0265e44236e3eb0fe014d2923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "09ff56ee_1c0aaa0c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
