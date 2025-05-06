@@ -67,6 +67,24 @@
       "message": "Do we also need `src/heap/gc-callbacks.h` here?",
       "revId": "da2241cd59d7ae967d02e6db6345e42bd4adf23c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eaa53fa_cfc54f42",
+        "filename": "src/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-06T09:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d47e98ec_afd030d7",
+      "revId": "da2241cd59d7ae967d02e6db6345e42bd4adf23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
