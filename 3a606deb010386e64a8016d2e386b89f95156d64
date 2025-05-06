@@ -16,6 +16,23 @@
       "message": "Thanks for the review! Updated the CL",
       "revId": "3a606deb010386e64a8016d2e386b89f95156d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3052fe14_41cb98b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-05-06T09:18:02Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "3a606deb010386e64a8016d2e386b89f95156d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
