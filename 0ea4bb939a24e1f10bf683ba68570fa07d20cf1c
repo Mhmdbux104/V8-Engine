@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "673a85f8_5aa7be33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-06T03:29:04Z",
+      "side": 1,
+      "message": "I\u0027m able to successfully produce both builds:\n\n\n[19:43:23] मanishearth@renormalizer ~/dev/v8/v8 O_o \n$ gm x64.release-notemporal\n# autoninja -C out/x64.release-notemporal d8\nProxy started successfully.\nninja: Entering directory `out/x64.release-notemporal\u0027\n[0/1] Regenerating ninja files\n[2200/2201] LINK ./d8\nRBE Stats: down 157.57 MB, up 1.16 MB, 706 cache hits, 30 racing locals, 1443 racing remotes\n[19:46:17] मanishearth@renormalizer ~/dev/v8/v8 ^_^ \n$ gm x64.release\n# autoninja -C out/x64.release d8\nProxy started successfully.\nninja: Entering directory `out/x64.release\u0027\n[0/1] Regenerating ninja files\nninja: no work to do.\nRBE Stats: down 0 B, up 0 B, \n\n\n\nI do not yet know if I have successfully set it up to work for the node and bazel builds. Help on how to configure this would be greatly appreciated!",
+      "revId": "0ea4bb939a24e1f10bf683ba68570fa07d20cf1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
