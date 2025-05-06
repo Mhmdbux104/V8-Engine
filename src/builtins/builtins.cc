@@ -4,6 +4,8 @@
 
 #include "src/builtins/builtins.h"
 
+#include <fstream>
+
 #include "src/api/api-inl.h"
 #include "src/builtins/builtins-descriptors.h"
 #include "src/builtins/builtins-inl.h"
@@ -108,8 +110,6 @@ Builtin Builtins::GetBuiltinFromBytecodeOffset(BytecodeOffset id) {
          Builtins::KindOf(builtin) == TFS);
   return builtin;
 }
-
-void Builtins::TearDown() { initialized_ = false; }
 
 const char* Builtins::Lookup(Address pc) {
   // Off-heap pc's can be looked up through binary search.
@@ -557,6 +557,8 @@ Builtin ExampleBuiltinForTorqueFunctionPointerType(
       UNREACHABLE();
   }
 }
+
+void Builtins::TearDown() { initialized_ = false; }
 
 }  // namespace internal
 }  // namespace v8

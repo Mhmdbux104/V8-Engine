@@ -4,6 +4,7 @@
 
 #include <fstream>
 
+#include "src/builtins/builtins-effects-analyzer.h"
 #include "src/builtins/builtins-inl.h"
 #include "src/builtins/profile-data-reader.h"
 #include "src/codegen/assembler-inl.h"
@@ -377,6 +378,9 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   Builtins* builtins = isolate->builtins();
   DCHECK(!builtins->initialized_);
 
+  BuiltinsEffectsAnalyzer* builtins_effects_analyzer =
+      BuiltinsEffectsAnalyzer::Setup(isolate);
+
   if (v8_flags.dump_builtins_hashes_to_file) {
     // Create an empty file.
     std::ofstream(v8_flags.dump_builtins_hashes_to_file, std::ios_base::trunc);
@@ -488,6 +492,8 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   scheduler.AwaitAndFinalizeCurrentBatch(isolate);
   CHECK_EQ(Builtins::kBuiltinCount, builtins_built_without_job_count +
                                         scheduler.builtins_installed_count());
+
+  builtins_effects_analyzer->Finalize();
 
   // Add the generated builtins to the isolate.
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
