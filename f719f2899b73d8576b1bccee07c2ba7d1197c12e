@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea45c586_31f6575b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-06T15:49:23Z",
+      "side": 1,
+      "message": "And the requested (and planned) polishing. PTAL.",
+      "revId": "f719f2899b73d8576b1bccee07c2ba7d1197c12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccdfa497_d935d1a1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4737,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-06T15:49:23Z",
+      "side": 1,
+      "message": "FYI: This is an interesting place where we can\u0027t just return the result of the operation above, so I added a comment. I have no idea why this is the right thing to do though.\nSame below.",
+      "revId": "f719f2899b73d8576b1bccee07c2ba7d1197c12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
