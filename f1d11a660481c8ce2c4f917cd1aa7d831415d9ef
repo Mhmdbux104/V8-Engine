@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "837a76c0_4c985cc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-05-06T10:45:30Z",
+      "side": 1,
+      "message": "Hello. I fixed the compilation issue in the tests and the dry run passed. Unless there are any comments on the latest patch, could this be committed (as I don\u0027t have permission to do so)?",
+      "revId": "f1d11a660481c8ce2c4f917cd1aa7d831415d9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
