@@ -56,6 +56,30 @@
       },
       "revId": "3628fa46273b464ff5a2b2b2c9c7de9f98c13362",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da32b004_b26fdcc6",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-06T10:16:01Z",
+      "side": 1,
+      "message": "Yes, it\u0027s better to change invalid to unsupported, currently not all the patterns are supported, for unsupported patterns it will fall back to the normal path.",
+      "parentUuid": "193003fb_861afd91",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 22
+      },
+      "revId": "3628fa46273b464ff5a2b2b2c9c7de9f98c13362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
