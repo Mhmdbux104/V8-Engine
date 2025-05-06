@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccca03aa_98aea36b",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-06T13:48:14Z",
+      "side": 1,
+      "message": "I\u0027ve decoupled this from the Builtins class (so that it\u0027s easier to not include it in the shipped binary). And I\u0027ve renamed BuiltinsEffectsState to BuiltinsEffectsAnalyzer.",
+      "parentUuid": "e5b5af00_b63a8f34",
+      "range": {
+        "startLine": 595,
+        "startChar": 2,
+        "endLine": 595,
+        "endChar": 43
+      },
+      "revId": "eddd38ea5ba4e37c6bdbc557374eef262d0449ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e15abfd_07d9c4af",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-05T12:10:19Z",
       "side": 1,
       "message": "nit: Maybe put short comments on what these mean exactly.",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "eddd38ea5ba4e37c6bdbc557374eef262d0449ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628c98bc_d6a407d0",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-06T13:48:14Z",
+      "side": 1,
+      "message": "Done (I\u0027ve added a comment in the builtins-effects-analyzer.h file)",
+      "parentUuid": "8e15abfd_07d9c4af",
       "range": {
         "startLine": 46,
         "startChar": 11,

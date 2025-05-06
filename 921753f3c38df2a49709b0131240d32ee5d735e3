@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2683db65_764ba1e9",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-06T13:48:14Z",
+      "side": 1,
+      "message": "I\u0027ve extracted the whole BuiltinsEffectsAnalyzer to another file, but it currently has to be included in the shipped binary because the Turboshaft builtins pipeline is included in the shipped binary.\n\nI\u0027ll clean that in a follow up.",
+      "parentUuid": "195a63fb_bbf25229",
+      "range": {
+        "startLine": 672,
+        "startChar": 27,
+        "endLine": 672,
+        "endChar": 32
+      },
+      "revId": "921753f3c38df2a49709b0131240d32ee5d735e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b45f4f2e_0e8897a0",
