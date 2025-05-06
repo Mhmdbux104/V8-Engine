@@ -57,6 +57,30 @@
       ],
       "revId": "470bdc97ed2e2068e35197d51d5045776d5cde30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca18f38f_12afb199",
+        "filename": "gni/v8.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-06T16:30:54Z",
+      "side": 1,
+      "message": "oh! yes, thanks",
+      "parentUuid": "2b2331b1_ab580a3e",
+      "range": {
+        "startLine": 57,
+        "startChar": 31,
+        "endLine": 57,
+        "endChar": 46
+      },
+      "revId": "470bdc97ed2e2068e35197d51d5045776d5cde30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
