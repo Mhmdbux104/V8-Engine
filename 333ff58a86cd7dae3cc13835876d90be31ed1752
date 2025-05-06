@@ -33,6 +33,24 @@
       "message": "(Sorry for the noise.) Is anything expected from my side to move it forward? Thanks.",
       "revId": "333ff58a86cd7dae3cc13835876d90be31ed1752",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc76276_c40abb41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-06T12:27:51Z",
+      "side": 1,
+      "message": "Missing a compiler owner.\nDarius, PTAL!",
+      "parentUuid": "b4cac59e_1792a715",
+      "revId": "333ff58a86cd7dae3cc13835876d90be31ed1752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
