@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2fbf47_7445c63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-06T09:52:05Z",
+      "side": 1,
+      "message": "LGTM.\nCC\u0027ing @jie.pan@intel.com who is working on a specific revectorization fuzzer.",
+      "revId": "fb1b31d1d78d8f7fe287d2f8429a3c6231d88eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
