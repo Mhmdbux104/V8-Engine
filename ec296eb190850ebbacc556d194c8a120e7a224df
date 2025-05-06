@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3893e41f_439d3318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-06T13:52:19Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ec296eb190850ebbacc556d194c8a120e7a224df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6080a6_d31a109a",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-06T13:52:19Z",
+      "side": 1,
+      "message": "nit: Instead of exposing the labels directly, I think it\u0027s cleaner to have methods like `BindLoopTopLabel(masm)`, `GotoLoopTopLabel(masm)`, etc",
+      "range": {
+        "startLine": 381,
+        "startChar": 9,
+        "endLine": 382,
+        "endChar": 54
+      },
+      "revId": "ec296eb190850ebbacc556d194c8a120e7a224df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
