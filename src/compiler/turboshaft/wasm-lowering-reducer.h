@@ -235,7 +235,8 @@ class WasmLoweringReducer : public Next {
   V<Any> REDUCE(StructGet)(V<WasmStructNullable> object,
                            const wasm::StructType* type,
                            wasm::ModuleTypeIndex type_index, int field_index,
-                           bool is_signed, CheckForNull null_check) {
+                           bool is_signed, CheckForNull null_check,
+                           std::optional<AtomicMemoryOrder> memory_order) {
     auto [explicit_null_check, implicit_null_check] =
         null_checks_for_struct_op(null_check, field_index);
 
@@ -248,6 +249,11 @@ class WasmLoweringReducer : public Next {
                                                  : LoadOp::Kind::TaggedBase();
     if (!type->mutability(field_index)) {
       load_kind = load_kind.Immutable();
+    }
+    if (memory_order.has_value()) {
+      // TODO(mliedtke): Support acquire release semantics if specified as the
+      // memory order.
+      load_kind = load_kind.Atomic();
     }
     MemoryRepresentation repr =
         RepresentationFor(type->field(field_index), is_signed);
