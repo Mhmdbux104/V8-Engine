@@ -1318,6 +1318,18 @@ struct BuiltinCallDescriptor {
     static constexpr OpEffects kEffects = base_effects.CanReadMemory();
   };
 
+  struct WasmContNew : public Descriptor<WasmContNew> {
+    static constexpr auto kFunction = Builtin::kWasmAllocateNewCont;
+    using arguments_t = std::tuple<V<word32>, V<ExposedTrustedObject>>;
+    using results_t = std::tuple<V<wasmContinuationObject>>;
+
+    static constexpr bool kNeedsFrameState = true;
+    static constexpr bool kNeedsContext = true;
+    static constexpr Operator::Properties kProperties = Operator::kNoProperties;
+    static constexpr OpEffects kEffects =
+        base_effects.CanReadMemory().CanAllocate();
+  };
+
   struct ThrowDataViewDetachedError
       : public Descriptor<ThrowDataViewDetachedError> {
     static constexpr auto kFunction = Builtin::kThrowDataViewDetachedError;

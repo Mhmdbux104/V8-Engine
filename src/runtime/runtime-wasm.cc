@@ -1389,6 +1389,30 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateSuspender) {
   return *suspender;
 }
 
+// Allocate a new StackMemory together with a new WasmContinuation
+// Used in the implementation of cont.new
+RUNTIME_FUNCTION(Runtime_WasmAllocateNewCont) {
+  HandleScope scope(isolate);
+
+  std::unique_ptr<wasm::StackMemory> target_stack =
+      isolate->stack_pool().GetOrAllocate();
+  target_stack->jmpbuf()->parent = nullptr;
+  target_stack->jmpbuf()->stack_limit = target_stack->jslimit();
+  target_stack->jmpbuf()->sp = target_stack->base();
+  target_stack->jmpbuf()->fp = kNullAddress;
+  target_stack->jmpbuf()->state = wasm::JumpBuffer::Suspended;
+
+  // Set up jump buffer to point to function.
+  UNIMPLEMENTED();
+
+  // Set up a new continuation to model new coroutine.
+  DirectHandle<WasmContinuationObject> cont =
+      isolate->factory()->NewWasmContinuationObject();
+
+  target_stack->SetCurrentContinuation(cont);
+  return *cont;
+}
+
 #define RETURN_RESULT_OR_TRAP(call)                                            \
   do {                                                                         \
     DirectHandle<Object> result;                                               \

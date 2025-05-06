@@ -59,94 +59,95 @@ namespace v8::internal::wasm {
   V(WasmTraceEnter)                                                            \
   V(WasmTraceExit)                                                             \
   V(WasmTraceMemory)                                                           \
-  V(BigIntToI32Pair)                                                           \
-  V(BigIntToI64)                                                               \
-  V(CallRefIC)                                                                 \
-  V(CallIndirectIC)                                                            \
-  V(DoubleToI)                                                                 \
-  V(I32PairToBigInt)                                                           \
-  V(I64ToBigInt)                                                               \
-  V(RecordWriteSaveFP)                                                         \
-  V(RecordWriteIgnoreFP)                                                       \
-  V(ThrowDataViewTypeError)                                                    \
-  V(ThrowDataViewDetachedError)                                                \
-  V(ThrowDataViewOutOfBounds)                                                  \
-  V(ThrowIndexOfCalledOnNull)                                                  \
-  V(ThrowToLowerCaseCalledOnNull)                                              \
-  IF_INTL(V, WasmStringToLowerCaseIntl)                                        \
-  IF_TSAN(V, TSANRelaxedStore8IgnoreFP)                                        \
-  IF_TSAN(V, TSANRelaxedStore8SaveFP)                                          \
-  IF_TSAN(V, TSANRelaxedStore16IgnoreFP)                                       \
-  IF_TSAN(V, TSANRelaxedStore16SaveFP)                                         \
-  IF_TSAN(V, TSANRelaxedStore32IgnoreFP)                                       \
-  IF_TSAN(V, TSANRelaxedStore32SaveFP)                                         \
-  IF_TSAN(V, TSANRelaxedStore64IgnoreFP)                                       \
-  IF_TSAN(V, TSANRelaxedStore64SaveFP)                                         \
-  IF_TSAN(V, TSANSeqCstStore8IgnoreFP)                                         \
-  IF_TSAN(V, TSANSeqCstStore8SaveFP)                                           \
-  IF_TSAN(V, TSANSeqCstStore16IgnoreFP)                                        \
-  IF_TSAN(V, TSANSeqCstStore16SaveFP)                                          \
-  IF_TSAN(V, TSANSeqCstStore32IgnoreFP)                                        \
-  IF_TSAN(V, TSANSeqCstStore32SaveFP)                                          \
-  IF_TSAN(V, TSANSeqCstStore64IgnoreFP)                                        \
-  IF_TSAN(V, TSANSeqCstStore64SaveFP)                                          \
-  IF_TSAN(V, TSANRelaxedLoad32IgnoreFP)                                        \
-  IF_TSAN(V, TSANRelaxedLoad32SaveFP)                                          \
-  IF_TSAN(V, TSANRelaxedLoad64IgnoreFP)                                        \
-  IF_TSAN(V, TSANRelaxedLoad64SaveFP)                                          \
-  V(WasmAllocateArray_Uninitialized)                                           \
-  V(WasmAllocateSharedArray_Uninitialized)                                     \
-  V(WasmArrayCopy)                                                             \
-  V(WasmArrayNewSegment)                                                       \
-  V(WasmArrayInitSegment)                                                      \
-  V(WasmAllocateStructWithRtt)                                                 \
-  V(WasmAllocateDescriptorStruct)                                              \
-  V(WasmAllocateSharedStructWithRtt)                                           \
-  V(WasmOnStackReplace)                                                        \
-  V(WasmReject)                                                                \
-  V(WasmStringNewWtf8)                                                         \
-  V(WasmStringNewWtf16)                                                        \
-  V(WasmStringConst)                                                           \
-  V(WasmStringMeasureUtf8)                                                     \
-  V(WasmStringMeasureWtf8)                                                     \
-  V(WasmStringEncodeWtf8)                                                      \
-  V(WasmStringEncodeWtf16)                                                     \
-  V(WasmStringConcat)                                                          \
-  V(WasmStringEqual)                                                           \
-  V(WasmStringIsUSVSequence)                                                   \
-  V(WasmStringAsWtf16)                                                         \
-  V(WasmStringViewWtf16GetCodeUnit)                                            \
-  V(WasmStringCodePointAt)                                                     \
-  V(WasmStringViewWtf16Encode)                                                 \
-  V(WasmStringViewWtf16Slice)                                                  \
-  V(WasmStringNewWtf8Array)                                                    \
-  V(WasmStringNewWtf16Array)                                                   \
-  V(WasmStringEncodeWtf8Array)                                                 \
-  V(WasmStringToUtf8Array)                                                     \
-  V(WasmStringEncodeWtf16Array)                                                \
-  V(WasmStringAsWtf8)                                                          \
-  V(WasmStringViewWtf8Advance)                                                 \
-  V(WasmStringViewWtf8Encode)                                                  \
-  V(WasmStringViewWtf8Slice)                                                   \
-  V(WasmStringAsIter)                                                          \
-  V(WasmStringViewIterNext)                                                    \
-  V(WasmStringViewIterAdvance)                                                 \
-  V(WasmStringViewIterRewind)                                                  \
-  V(WasmStringViewIterSlice)                                                   \
-  V(WasmStringCompare)                                                         \
-  V(WasmStringIndexOf)                                                         \
-  V(WasmStringFromCodePoint)                                                   \
-  V(WasmStringHash)                                                            \
-  V(WasmAnyConvertExtern)                                                      \
-  V(WasmStringFromDataSegment)                                                 \
-  V(WasmStringAdd_CheckNone)                                                   \
-  V(DebugPrintFloat64)                                                         \
-  V(DebugPrintWordPtr)                                                         \
-  V(WasmFastApiCallTypeCheckAndUpdateIC)                                       \
-  V(DeoptimizationEntry_Eager)                                                 \
-  V(WasmLiftoffDeoptFinish)                                                    \
-  V(WasmPropagateException)                                                    \
-  IF_SHADOW_STACK(V, AdaptShadowStackForDeopt)
+  V(WasmContNew)
+V(BigIntToI32Pair)
+V(BigIntToI64)
+V(CallRefIC)
+V(CallIndirectIC)
+V(DoubleToI)
+V(I32PairToBigInt)
+V(I64ToBigInt)
+V(RecordWriteSaveFP)
+V(RecordWriteIgnoreFP)
+V(ThrowDataViewTypeError)
+V(ThrowDataViewDetachedError)
+V(ThrowDataViewOutOfBounds)
+V(ThrowIndexOfCalledOnNull)
+V(ThrowToLowerCaseCalledOnNull)
+IF_INTL(V, WasmStringToLowerCaseIntl)
+IF_TSAN(V, TSANRelaxedStore8IgnoreFP)
+IF_TSAN(V, TSANRelaxedStore8SaveFP)
+IF_TSAN(V, TSANRelaxedStore16IgnoreFP)
+IF_TSAN(V, TSANRelaxedStore16SaveFP)
+IF_TSAN(V, TSANRelaxedStore32IgnoreFP)
+IF_TSAN(V, TSANRelaxedStore32SaveFP)
+IF_TSAN(V, TSANRelaxedStore64IgnoreFP)
+IF_TSAN(V, TSANRelaxedStore64SaveFP)
+IF_TSAN(V, TSANSeqCstStore8IgnoreFP)
+IF_TSAN(V, TSANSeqCstStore8SaveFP)
+IF_TSAN(V, TSANSeqCstStore16IgnoreFP)
+IF_TSAN(V, TSANSeqCstStore16SaveFP)
+IF_TSAN(V, TSANSeqCstStore32IgnoreFP)
+IF_TSAN(V, TSANSeqCstStore32SaveFP)
+IF_TSAN(V, TSANSeqCstStore64IgnoreFP)
+IF_TSAN(V, TSANSeqCstStore64SaveFP)
+IF_TSAN(V, TSANRelaxedLoad32IgnoreFP)
+IF_TSAN(V, TSANRelaxedLoad32SaveFP)
+IF_TSAN(V, TSANRelaxedLoad64IgnoreFP)
+IF_TSAN(V, TSANRelaxedLoad64SaveFP)
+V(WasmAllocateArray_Uninitialized)
+V(WasmAllocateSharedArray_Uninitialized)
+V(WasmArrayCopy)
+V(WasmArrayNewSegment)
+V(WasmArrayInitSegment)
+V(WasmAllocateStructWithRtt)
+V(WasmAllocateDescriptorStruct)
+V(WasmAllocateSharedStructWithRtt)
+V(WasmOnStackReplace)
+V(WasmReject)
+V(WasmStringNewWtf8)
+V(WasmStringNewWtf16)
+V(WasmStringConst)
+V(WasmStringMeasureUtf8)
+V(WasmStringMeasureWtf8)
+V(WasmStringEncodeWtf8)
+V(WasmStringEncodeWtf16)
+V(WasmStringConcat)
+V(WasmStringEqual)
+V(WasmStringIsUSVSequence)
+V(WasmStringAsWtf16)
+V(WasmStringViewWtf16GetCodeUnit)
+V(WasmStringCodePointAt)
+V(WasmStringViewWtf16Encode)
+V(WasmStringViewWtf16Slice)
+V(WasmStringNewWtf8Array)
+V(WasmStringNewWtf16Array)
+V(WasmStringEncodeWtf8Array)
+V(WasmStringToUtf8Array)
+V(WasmStringEncodeWtf16Array)
+V(WasmStringAsWtf8)
+V(WasmStringViewWtf8Advance)
+V(WasmStringViewWtf8Encode)
+V(WasmStringViewWtf8Slice)
+V(WasmStringAsIter)
+V(WasmStringViewIterNext)
+V(WasmStringViewIterAdvance)
+V(WasmStringViewIterRewind)
+V(WasmStringViewIterSlice)
+V(WasmStringCompare)
+V(WasmStringIndexOf)
+V(WasmStringFromCodePoint)
+V(WasmStringHash)
+V(WasmAnyConvertExtern)
+V(WasmStringFromDataSegment)
+V(WasmStringAdd_CheckNone)
+V(DebugPrintFloat64)
+V(DebugPrintWordPtr)
+V(WasmFastApiCallTypeCheckAndUpdateIC)
+V(DeoptimizationEntry_Eager)
+V(WasmLiftoffDeoptFinish)
+V(WasmPropagateException)
+IF_SHADOW_STACK(V, AdaptShadowStackForDeopt)
 
 // Other wasm builtins that are not called via the far jump table, but need the
 // {is_wasm} assembler option for proper stack-switching support.
