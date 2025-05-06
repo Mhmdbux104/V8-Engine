@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b03609_ea420ec3",
+        "filename": "test/mjsunit/turboshaft/make-in-bounds-after-exhausted.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-06T07:53:51Z",
+      "side": 1,
+      "message": "I\u0027ve ran this test locally without your change, and it already passes.\n\nThis will trigger the wrong behavior:\n```\nfunction foo() {\n  let rab \u003d new ArrayBuffer(3, {maxByteLength: 5});\n  let ta \u003d new Int8Array(rab);\n  ta[0] \u003d 11;\n  ta[1] \u003d 22;\n  ta[2] \u003d 33;\n\n  let it \u003d ta.values();\n\n  let r \u003d it.next();\n  assertEquals(false, r.done);\n  assertEquals(11, r.value);\n\n  rab.resize(0);\n  r \u003d it.next();\n  assertEquals(true, r.done);\n  assertEquals(undefined, r.value);\n\n  rab.resize(5);\n  r \u003d it.next();\n  assertEquals(true, r.done);\n  assertEquals(undefined, r.value);\n}\n\n%PrepareFunctionForOptimization(foo);\nfoo();\n\n%OptimizeFunctionOnNextCall(foo);\nfoo();\n```",
+      "revId": "418dbe9432e04f8742ba83698eea66cc10bc8172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
