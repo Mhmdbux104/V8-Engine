@@ -350,6 +350,8 @@ const size_t kShortBuiltinCallsOldSpaceSizeThreshold = size_t{2} * GB;
 #define V8_EXPERIMENTAL_UNDEFINED_DOUBLE_BOOL false
 #endif
 
+#define V8_STACK_ALLOCATED CPPGC_STACK_ALLOCATED
+
 // Superclass for classes only using static method functions.
 // The subclass of AllStatic cannot be instantiated at all.
 class AllStatic {
