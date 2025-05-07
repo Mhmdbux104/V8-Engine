@@ -33,6 +33,41 @@
       "message": "I don\u0027t understand the fix. Where is the allocation happening before?",
       "revId": "ffe465bed8c5cd2cbfdef50ec302a96ad72828aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "325ab278_dd64882d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-07T18:53:15Z",
+      "side": 1,
+      "message": "lgtm % test case",
+      "revId": "ffe465bed8c5cd2cbfdef50ec302a96ad72828aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5692e29_b3948e68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-07T18:53:15Z",
+      "side": 1,
+      "message": "Oh I see, `GetBuffer()` could allocate a new buffer; I guess some TAs don\u0027t get an ArrayBuffer until it\u0027s accessed for the first time.\n\nThen this lgtm, but please add the test case.",
+      "parentUuid": "9f0ded63_5d9ed559",
+      "revId": "ffe465bed8c5cd2cbfdef50ec302a96ad72828aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
