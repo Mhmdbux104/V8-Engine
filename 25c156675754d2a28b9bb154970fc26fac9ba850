@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c035327_b8524fdb",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-05-07T06:23:27Z",
+      "side": 1,
+      "message": "Since we don\u0027t need an extra field, we don\u0027t need to change here.",
+      "parentUuid": "a4c82fb3_9991a75f",
+      "revId": "25c156675754d2a28b9bb154970fc26fac9ba850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13a54756_1d1fa345",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-05T14:08:38Z",
       "side": 1,
       "message": "Since I\u0027m not familiar with the maglev side, I\u0027m not sure it is enough...",
+      "revId": "25c156675754d2a28b9bb154970fc26fac9ba850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9474d14_024b6fec",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 13161,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-05-07T06:23:27Z",
+      "side": 1,
+      "message": "Since we don\u0027t need an extra field, we don\u0027t need to change here.",
+      "parentUuid": "13a54756_1d1fa345",
       "revId": "25c156675754d2a28b9bb154970fc26fac9ba850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
