@@ -70,6 +70,24 @@
       "parentUuid": "d30270eb_79a4ad08",
       "revId": "353369e15376646ef9d8a593606b7a063ebc08e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd245335_acaf11c7",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-05-07T08:27:54Z",
+      "side": 1,
+      "message": "x8-x15:s0,s1,a1-a5",
+      "parentUuid": "2898c0ed_64553537",
+      "revId": "353369e15376646ef9d8a593606b7a063ebc08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
