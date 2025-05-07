@@ -16,6 +16,42 @@
       "message": "```suggestion\nLoadWord(scratch2, scratch2, 6 * kInstrSize);\n```\nPlease use LoadWord replace ld/lw",
       "revId": "353369e15376646ef9d8a593606b7a063ebc08e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a953eea_bfe77adf",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-05-07T07:57:30Z",
+      "side": 1,
+      "message": "LoadWord will generate c.ld/lw with rvc extension if scratch2 is x8~x15 (the offset is 24 and meet c.ld requirement), but here need 4-bytes instruction. Do you think x8~x15 will not be assigned to scratch2?",
+      "parentUuid": "f66a44bf_bfef8a96",
+      "revId": "353369e15376646ef9d8a593606b7a063ebc08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d30270eb_79a4ad08",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-05-07T07:57:30Z",
+      "side": 1,
+      "message": "LoadWord will generate c.ld/lw with rvc extension if scratch2 is x8x15 (the offset is 24 and meet c.ld requirement), but here need 4-bytes instruction. Do you think x8x15 will not be assigned to scratch2?",
+      "parentUuid": "f66a44bf_bfef8a96",
+      "revId": "353369e15376646ef9d8a593606b7a063ebc08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
