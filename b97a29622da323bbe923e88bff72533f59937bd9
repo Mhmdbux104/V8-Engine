@@ -121,6 +121,30 @@
       ],
       "revId": "b97a29622da323bbe923e88bff72533f59937bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7c7c40_36291f62",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-05-07T07:47:30Z",
+      "side": 1,
+      "message": "+1, this is best effort after all. I downloaded the CL and tested the following two test cases:\n\n```\n  let stackCalledOnProxyPrototype \u003d false;\n  {\n    const baseProxy \u003d new Proxy({}, {\n      get: (target, prop) \u003d\u003e {\n        if (prop !\u003d\u003d \u0027name\u0027 \u0026\u0026 prop !\u003d\u003d \u0027message\u0027)\n          return Reflect.get(target, prop);\n        stackCalledOnProxyPrototype \u003d true;\n        return Reflect.get(target, prop);\n      },\n    });\n\n    const error \u003d new Error();\n    Object.setPrototypeOf(error, baseProxy);\n\n    console.log(error);\n  }\n```\n\n\n```\n  let callSiteApiCalled \u003d false;\n  {\n    Error.prepareStackTrace \u003d (error, frames) \u003d\u003e {\n      callSiteApiCalled \u003d true;\n      return \u0027value\u0027;\n    };\n\n    const error \u003d new Error();\n    console.log(error);\n  }\n```\n\nBoth of which run user code in the preview. Admittedly, the proxy prototype is a worst case example, but Error.prepareStackTrace is unfortunately used widely. In any case, we should update the function name (and the CL description) to reflect this reality.",
+      "parentUuid": "064bbcf4_d15511d5",
+      "range": {
+        "startLine": 258,
+        "startChar": 26,
+        "endLine": 258,
+        "endChar": 55
+      },
+      "revId": "b97a29622da323bbe923e88bff72533f59937bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
