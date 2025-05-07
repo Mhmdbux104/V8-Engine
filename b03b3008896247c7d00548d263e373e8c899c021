@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b467c02_87bd5bd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-07T14:55:14Z",
+      "side": 1,
+      "message": "PTAL with the eye of \"first review\" -- I\u0027m especially not sure about the blow up in the type bitset",
+      "revId": "b03b3008896247c7d00548d263e373e8c899c021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
