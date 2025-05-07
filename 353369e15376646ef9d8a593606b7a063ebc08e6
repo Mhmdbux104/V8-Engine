@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66a44bf_bfef8a96",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-05-07T07:33:05Z",
+      "side": 1,
+      "message": "```suggestion\nLoadWord(scratch2, scratch2, 6 * kInstrSize);\n```\nPlease use LoadWord replace ld/lw",
+      "revId": "353369e15376646ef9d8a593606b7a063ebc08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
