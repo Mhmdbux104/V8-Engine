@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d45910_e54042dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-07T01:16:50Z",
+      "side": 1,
+      "message": "Note: all non-linux failures can be ignored for now: they\u0027re fixed in the latest version of temporal_capi, which hasn\u0027t been released/imported yet",
+      "revId": "9baf1201e202b4c446ce22b026783f490f1d676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
