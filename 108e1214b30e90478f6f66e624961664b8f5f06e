@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "108e1214b30e90478f6f66e624961664b8f5f06e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5037b444_072af034",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-07T12:32:59Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "108e1214b30e90478f6f66e624961664b8f5f06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b405e9d4_8d88b8c2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6370,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-07T12:32:59Z",
+      "side": 1,
+      "message": "Use TryGetInt32Constant instead.",
+      "range": {
+        "startLine": 6370,
+        "startChar": 16,
+        "endLine": 6370,
+        "endChar": 28
+      },
+      "revId": "108e1214b30e90478f6f66e624961664b8f5f06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63103506_f3a75261",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6381,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-07T12:32:59Z",
+      "side": 1,
+      "message": "Nit: Could be encapsulated in `ReduceResult TryStringAt(ValueNode* string, ValueNode* index);`",
+      "range": {
+        "startLine": 6367,
+        "startChar": 0,
+        "endLine": 6381,
+        "endChar": 3
+      },
+      "revId": "108e1214b30e90478f6f66e624961664b8f5f06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6f65c4_c272babd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9462,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-07T12:32:59Z",
+      "side": 1,
+      "message": "Use TryGetInt32Constant instead.",
+      "range": {
+        "startLine": 9462,
+        "startChar": 37,
+        "endLine": 9462,
+        "endChar": 50
+      },
+      "revId": "108e1214b30e90478f6f66e624961664b8f5f06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
