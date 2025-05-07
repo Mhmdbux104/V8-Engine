@@ -134,6 +134,24 @@
       "parentUuid": "284d0cad_7be903d2",
       "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b00ef9_dd8d9221",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5226,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-05-07T17:23:28Z",
+      "side": 1,
+      "message": "Before I log off - I am guessing it might be crashing at the nullptrs configured for the non-getters in the interceptor configuration.",
+      "parentUuid": "3951eba5_ee3cf9e8",
+      "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
