@@ -88,6 +88,24 @@
       "parentUuid": "2898c0ed_64553537",
       "revId": "353369e15376646ef9d8a593606b7a063ebc08e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19cc9a18_791a6cfd",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-05-07T08:31:41Z",
+      "side": 1,
+      "message": "And you can add a CHECK(....).",
+      "parentUuid": "bd245335_acaf11c7",
+      "revId": "353369e15376646ef9d8a593606b7a063ebc08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
