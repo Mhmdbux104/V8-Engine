@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "7d4e939448b5d5be8f0c19d0329434b1e5ceacb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff9360f_c8b34ad4",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-07T19:55:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we provide the include for that as well? Otherwise the including site will need it separately?\n\n(Or just duplicate the marker stuff?)",
+      "range": {
+        "startLine": 353,
+        "startChar": 27,
+        "endLine": 353,
+        "endChar": 48
+      },
+      "revId": "7d4e939448b5d5be8f0c19d0329434b1e5ceacb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
