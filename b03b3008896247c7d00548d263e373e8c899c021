@@ -16,6 +16,115 @@
       "message": "PTAL with the eye of \"first review\" -- I\u0027m especially not sure about the blow up in the type bitset",
       "revId": "b03b3008896247c7d00548d263e373e8c899c021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c2e005_11e45d26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-07T15:33:25Z",
+      "side": 1,
+      "message": "Not a full review yet...",
+      "revId": "b03b3008896247c7d00548d263e373e8c899c021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb66ac6_abb1b128",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6295,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-07T15:33:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be else? Ie, no need to do a CheckSeqOneByteString subsumes CheckString.\n\nEdit: I guess it doesn\u0027t matter that much, since BuildCheckString will never emit anything due to the EnsureType.",
+      "range": {
+        "startLine": 6294,
+        "startChar": 7,
+        "endLine": 6295,
+        "endChar": 61
+      },
+      "revId": "b03b3008896247c7d00548d263e373e8c899c021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd612faf_9a2ec03b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6422,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-07T15:33:25Z",
+      "side": 1,
+      "message": "Nit: `is_one_byte_seq_String`",
+      "range": {
+        "startLine": 6422,
+        "startChar": 7,
+        "endLine": 6422,
+        "endChar": 26
+      },
+      "revId": "b03b3008896247c7d00548d263e373e8c899c021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b59c940_688e95ea",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-07T15:33:25Z",
+      "side": 1,
+      "message": "This looks confusing! 🤯\n\nWhat about instead use 2 x 16 bit numbers to identify the type?\n- First 16 bit is the standard node type.\n- Second one is a refinement that depends on the type.\n\nFor strings, this can be attributes:\n- kSequential\n- kInternalized\n- kOne/TwoBytes\n- Wrapper? (I guess this maybe should be its own type)\n\nWe could also btw, extend this to Numbers. We have a single type identifying number and a refinement for smi-ness / heap-ness.",
+      "range": {
+        "startLine": 634,
+        "startChar": 0,
+        "endLine": 641,
+        "endChar": 52
+      },
+      "revId": "b03b3008896247c7d00548d263e373e8c899c021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a12a98f0_dd1832ad",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-07T15:33:25Z",
+      "side": 1,
+      "message": "Here we would check the type attributes instead.",
+      "range": {
+        "startLine": 720,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 16
+      },
+      "revId": "b03b3008896247c7d00548d263e373e8c899c021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
