@@ -39,6 +39,30 @@
       },
       "revId": "7d4e939448b5d5be8f0c19d0329434b1e5ceacb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a11839_916ccb2d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-07T20:07:59Z",
+      "side": 1,
+      "message": "I added the include. I prefer not to duplicate so that there\u0027s one source of truth in case we need to make changes in the future.",
+      "parentUuid": "fff9360f_c8b34ad4",
+      "range": {
+        "startLine": 353,
+        "startChar": 27,
+        "endLine": 353,
+        "endChar": 48
+      },
+      "revId": "7d4e939448b5d5be8f0c19d0329434b1e5ceacb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
