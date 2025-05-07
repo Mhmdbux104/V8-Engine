@@ -68,6 +68,24 @@
       "parentUuid": "9f0ded63_5d9ed559",
       "revId": "ffe465bed8c5cd2cbfdef50ec302a96ad72828aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073f118f_711dc779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-05-07T18:53:20Z",
+      "side": 1,
+      "message": "Here, in `GetBuffer()`:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-array-buffer.cc;l\u003d314",
+      "parentUuid": "9f0ded63_5d9ed559",
+      "revId": "ffe465bed8c5cd2cbfdef50ec302a96ad72828aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
