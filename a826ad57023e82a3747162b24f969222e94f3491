@@ -22,6 +22,30 @@
       },
       "revId": "a826ad57023e82a3747162b24f969222e94f3491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e93aef_c873a8bc",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-07T09:41:33Z",
+      "side": 1,
+      "message": "Yes correct. The BuiltinCanAllocate that always returns true is only linked in mksnapshot.",
+      "parentUuid": "281bc529_85f3a7d1",
+      "range": {
+        "startLine": 755,
+        "startChar": 41,
+        "endLine": 755,
+        "endChar": 59
+      },
+      "revId": "a826ad57023e82a3747162b24f969222e94f3491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

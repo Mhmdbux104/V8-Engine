@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5327fbc_b5be37e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-07T09:41:33Z",
+      "side": 1,
+      "message": "I lost the +1s in the last patchset (where I changed how BuiltinsEffectsAnalyzer is destructed, because it wasn\u0027t destructed in some cctests, which caused memory leaks)",
+      "revId": "ba3080f2768677b3074aeb2f198bdc3c0bc96b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
