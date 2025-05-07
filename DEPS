@@ -822,6 +822,12 @@ hooks = [
                Var('rbe_instance'),
                ],
   },
+  {
+    'name': 'install_pkg_config',
+    'pattern': '.',
+    'condition': 'host_os == "linux" and host_cpu == "arm64"',
+    'action': ['tools/install_pkg_config.sh'],
+  },
 ]
 
 recursedeps = [
