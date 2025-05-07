@@ -50,6 +50,24 @@
       "message": "Looks like this should be assigned to `key_match`...",
       "revId": "a84acfc5cc3ebf8aa76009a6fa88577bdae5a2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e349aca9_a3b882be",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-07T09:49:26Z",
+      "side": 1,
+      "message": "Oops yes. Good catch, thanks!",
+      "parentUuid": "a6ca7985_41f95853",
+      "revId": "a84acfc5cc3ebf8aa76009a6fa88577bdae5a2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
