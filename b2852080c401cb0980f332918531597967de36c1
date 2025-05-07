@@ -52,6 +52,24 @@
       "parentUuid": "94c5c62a_4770a17b",
       "revId": "b2852080c401cb0980f332918531597967de36c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8108356_b9b2ded1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-05-07T08:22:58Z",
+      "side": 1,
+      "message": "I do not have access to the issue (somehow logged there with my personal address ...@gmail.com). At the same time I see my syntacore account here https://chromium-review.googlesource.com/dashboard/self",
+      "parentUuid": "3b7094aa_2c05d439",
+      "revId": "b2852080c401cb0980f332918531597967de36c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
