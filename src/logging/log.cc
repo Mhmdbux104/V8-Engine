@@ -1147,7 +1147,7 @@ class Ticker : public sampler::Sampler {
          perThreadData_->thread_state() != nullptr))
       return;
 #if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
-    i::RwxMemoryWriteScope::SetDefaultPermissionsForSignalHandler();
+    base::MemoryProtectionKey::SetDefaultPermissionsForAllKeysInSignalHandler();
 #endif
     TickSample sample;
     sample.Init(isolate, state, TickSample::kIncludeCEntryFrame, true);
