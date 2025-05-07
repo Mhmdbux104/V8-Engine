@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e268e09a_6f6d2db6",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-05-07T09:04:11Z",
+      "side": 1,
+      "message": "Since you have moved nop() out of the if() body then this nop() is not needed  anymore",
+      "range": {
+        "startLine": 1986,
+        "startChar": 0,
+        "endLine": 1986,
+        "endChar": 36
+      },
+      "revId": "353369e15376646ef9d8a593606b7a063ebc08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f66a44bf_bfef8a96",
         "filename": "src/codegen/riscv/macro-assembler-riscv.h",
         "patchSetId": 3
