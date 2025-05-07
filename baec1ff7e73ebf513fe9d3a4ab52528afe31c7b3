@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a158c19_525f8a7b",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-07T15:21:45Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "601c805d_f8b584fb",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 34
+      },
+      "revId": "baec1ff7e73ebf513fe9d3a4ab52528afe31c7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bd0d83c_82dfde1a",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-05-07T14:29:47Z",
       "side": 0,
       "message": "Moved to the CC file, this is a constructor we call once for each wasm wrapper we inline into JS...",
+      "revId": "baec1ff7e73ebf513fe9d3a4ab52528afe31c7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da07f571_e0411689",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-07T15:21:45Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "0bd0d83c_82dfde1a",
       "revId": "baec1ff7e73ebf513fe9d3a4ab52528afe31c7b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ac1d8b_7e5d0e59",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-07T15:21:45Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "383b9dd8_9233594c",
+      "revId": "baec1ff7e73ebf513fe9d3a4ab52528afe31c7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "477753f4_201e946e",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "240e7160_dab7b782",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-07T15:21:45Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "477753f4_201e946e",
+      "revId": "baec1ff7e73ebf513fe9d3a4ab52528afe31c7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c662d79_825474a2",
@@ -88,6 +166,24 @@
       "writtenOn": "2025-05-07T14:29:47Z",
       "side": 0,
       "message": "Completely unused. If you think we should still keep it, I\u0027ll move it to the CC file.",
+      "revId": "baec1ff7e73ebf513fe9d3a4ab52528afe31c7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac61c46e_da33f1a7",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-07T15:21:45Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "5c662d79_825474a2",
       "revId": "baec1ff7e73ebf513fe9d3a4ab52528afe31c7b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
