@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44419857_2aef77ed",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 8114,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-07T10:35:31Z",
+      "side": 1,
+      "message": "OK, I will submit another CL to chromium.",
+      "parentUuid": "9035c464_3c7d315c",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66d9720_a6f6cf8b",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5739aa64_6b7f98bb",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-07T10:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66d9720_a6f6cf8b",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6aabf41_cf5996f2",
@@ -65,6 +101,30 @@
       "writtenOn": "2025-04-30T09:02:15Z",
       "side": 1,
       "message": "Is there any reason to make them void?",
+      "range": {
+        "startLine": 5040,
+        "startChar": 32,
+        "endLine": 5040,
+        "endChar": 43
+      },
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64691bbd_31e23cd4",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5040,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-07T10:35:31Z",
+      "side": 1,
+      "message": "Currently, the generated function will end with store opcode, the store opcode doesn\u0027t return anything, so I set the return value of function to void.",
+      "parentUuid": "b6aabf41_cf5996f2",
       "range": {
         "startLine": 5040,
         "startChar": 32,
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8015c7d2_e25e1bf6",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5080,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-07T10:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ab3d68_ea7b007e",
+      "range": {
+        "startLine": 5078,
+        "startChar": 0,
+        "endLine": 5080,
+        "endChar": 74
+      },
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fca2ebf_b7aa5707",
@@ -111,6 +195,24 @@
       "writtenOn": "2025-04-30T09:02:15Z",
       "side": 1,
       "message": "Here is my concern with this solution: The main function really just does the \"regular\" stuff while the special code for this fuzzer only applies to the other functions, so they will only be executed when the main function decides to emit a call to them.\n\nIs there any reason why we don\u0027t do the double S128 stores for the main function as well?",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8365914c_6b747be5",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5097,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-07T10:35:31Z",
+      "side": 1,
+      "message": "I previously believed the the main function signature in generated wasm module should are fixed, with int32_t returned and main function is exported in all wasm module. I want to use generate void function which ends with store opcodes, seems I am wrong, now all the function return void with S128 stores in function body.",
+      "parentUuid": "3fca2ebf_b7aa5707",
       "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a9185d_bdaadff4",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5129,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-07T10:35:31Z",
+      "side": 1,
+      "message": "The DataRange\u0027s data is readonly, flip bit is DataRange requre adding new interface and make this class more complicated. Is the following code snippet OK? with 50% chance split the range.\n\nDataRange store2_range \u003d function_range.get\u003cbool\u003e()\n                         ? function_range.clone()\n                         : function_range.split();",
+      "parentUuid": "bd0df129_898981ec",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbb88160_fcaf5f8c",
@@ -145,6 +265,30 @@
       "writtenOn": "2025-04-30T09:02:15Z",
       "side": 1,
       "message": "So here is an issue with this:\nThis will always generate the pattern:\n1) generate first S128\n2) store first S128\n3) generate second S128\n4) store second S128\n\nWhile it could be very interesting to fuzz the \"interleaved\" calculations as well as the revectorization reducer does a non-trivial amount of reordering, so having more diversity in the generated patterns might cover more cases.\n\nSo should we maybe extend this to do either the current pattern with a 50% chance or the following pattern?\n1) Generate 4 \"interleaved S128 values:\n```\ngen_body.Generate\u003ckS128\u003e(\u0026function_range);\ngen_body.Generate\u003ckS128\u003e(\u0026copy);\ngen_body.Generate\u003ckS128\u003e(\u0026function_range);\ngen_body.Generate\u003ckS128\u003e(\u0026copy);\n```\n2) Emit two operations that each merge 2 S128 values and which are revectorizable (xor maybe?), the first one would consume the last two S128 values on the value stack and the second the first two.\n3) Emit the two stores directly after each other consuming the two S128 values from the \"merge\" operation created in (2).\n\nWDYT?\nIt\u0027s also an option to do this in a follow-up change to keep this change reasonably simple.",
+      "range": {
+        "startLine": 5143,
+        "startChar": 6,
+        "endLine": 5143,
+        "endChar": 38
+      },
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba8581d_e4d5719a",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5143,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-07T10:35:31Z",
+      "side": 1,
+      "message": "I prefer to do this in a follow-up change.",
+      "parentUuid": "dbb88160_fcaf5f8c",
       "range": {
         "startLine": 5143,
         "startChar": 6,
@@ -178,6 +322,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07fadc47_6fae94a4",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5151,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-07T10:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a4c298_00c24f8b",
+      "range": {
+        "startLine": 5151,
+        "startChar": 20,
+        "endLine": 5151,
+        "endChar": 26
+      },
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccef3845_9a540b0c",
@@ -195,6 +363,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86f4d00_ffd0faae",
+        "filename": "test/fuzzer/wasm/compile-revec.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-07T10:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccef3845_9a540b0c",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08099a01_d8c3b062",
@@ -208,6 +394,24 @@
       "writtenOn": "2025-04-30T09:02:15Z",
       "side": 1,
       "message": "We should make sure to enable the revectorization flag.\n\nThere are two options:\n1) Explicitly set it here in the fuzzer via `v8_flags.experimental_wasm_revectorize \u003d true`, probably wrapped in a static initializer, so we only do it once (as otherwise we might get TSAN reports if we are unlucky for unsynchronized read/write accesses). https://llvm.org/docs/LibFuzzer.html#startup-initialization\n2) Set this flag in `EnableExperimentalWasmFeatures`. This would set this flag for all fuzzers (we also need to make sure that we wrap the flag write in a `#ifdef V8_ENABLE_WASM_SIMD256_REVEC`) which might be a good idea once we think it\u0027s stable but as a first step it might be preferable to only set it for this fuzzer right now.",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "578e73f0_7f2f49df",
+        "filename": "test/fuzzer/wasm/compile-revec.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-07T10:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08099a01_d8c3b062",
       "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
