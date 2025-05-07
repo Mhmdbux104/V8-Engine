@@ -52,6 +52,24 @@
       "parentUuid": "6a61f380_807f998c",
       "revId": "418dbe9432e04f8742ba83698eea66cc10bc8172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23abce49_c84f0e46",
+        "filename": "test/mjsunit/turboshaft/make-in-bounds-after-exhausted.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-05-07T13:23:02Z",
+      "side": 1,
+      "message": "Yeah, PTAL",
+      "parentUuid": "469e1c4d_d5e8b9a9",
+      "revId": "418dbe9432e04f8742ba83698eea66cc10bc8172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
