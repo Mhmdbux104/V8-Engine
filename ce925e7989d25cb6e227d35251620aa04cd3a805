@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "ce925e7989d25cb6e227d35251620aa04cd3a805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec823ece_bf22262f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-07T13:37:14Z",
+      "side": 1,
+      "message": "I didn\u0027t spot an obvious mistake but the test cases do a nullptr access somewhere?",
+      "revId": "ce925e7989d25cb6e227d35251620aa04cd3a805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98077dbc_d1391e11",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3427,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-07T13:37:14Z",
+      "side": 1,
+      "message": "Probably. 😊",
+      "range": {
+        "startLine": 3427,
+        "startChar": 20,
+        "endLine": 3427,
+        "endChar": 28
+      },
+      "revId": "ce925e7989d25cb6e227d35251620aa04cd3a805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
