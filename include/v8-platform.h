@@ -500,10 +500,55 @@ class PageAllocator {
   };
 
   /**
+   * Optional hints for AllocatePages().
+   */
+  class AllocationHint final {
+   public:
+    AllocationHint() = default;
+
+    static constexpr AllocationHint WithAddress(void* address) {
+      return AllocationHint().SetAddress(address);
+    }
+
+    static constexpr AllocationHint WithMayGrow() {
+      return AllocationHint().SetMayGrow();
+    }
+
+    constexpr AllocationHint SetAddress(void* address) {
+      auto result = *this;
+      result.address_ = address;
+      return result;
+    }
+
+    constexpr AllocationHint SetMayGrow() {
+      auto result = *this;
+      result.may_grow_ = true;
+      return result;
+    }
+
+    bool MayGrow() const { return may_grow_; }
+    void* Address() const { return address_; }
+
+   private:
+    void* address_ = nullptr;
+    bool may_grow_ = false;
+  };
+
+  /**
    * Allocates memory in range with the given alignment and permission.
    */
   virtual void* AllocatePages(void* address, size_t length, size_t alignment,
                               Permission permissions) = 0;
+
+  /**
+   * Allocates memory in range with the given alignment and permission. In
+   * addition to AllocatePages it allows to pass in allocation hints. The
+   * underlying implementation may not make use of hints.
+   */
+  virtual void* AllocatePages(size_t length, size_t alignment,
+                              Permission permissions, AllocationHint hint) {
+    return AllocatePages(hint.Address(), length, alignment, permissions);
+  }
 
   /**
    * Resizes the previously allocated memory at the given address. Returns true
