@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33e336a_0884cf29",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-07T07:21:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aa31a9c_91d2336b",
+      "range": {
+        "startLine": 505,
+        "startChar": 22,
+        "endLine": 505,
+        "endChar": 23
+      },
+      "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c6d2f06_67589bb2",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e87e1ae_87a70441",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-07T07:21:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c6d2f06_67589bb2",
+      "range": {
+        "startLine": 509,
+        "startChar": 36,
+        "endLine": 509,
+        "endChar": 43
+      },
+      "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ff8c46f_144fd8ea",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-05-06T16:18:44Z",
       "side": 1,
       "message": "... and then these could be called `MayGrow()` and `Address()`.",
+      "range": {
+        "startLine": 529,
+        "startChar": 9,
+        "endLine": 529,
+        "endChar": 18
+      },
+      "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "169c5746_00a18e6a",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-07T07:21:32Z",
+      "side": 1,
+      "message": "+1 to this comment and the above. I like that as well.",
+      "parentUuid": "7ff8c46f_144fd8ea",
       "range": {
         "startLine": 529,
         "startChar": 9,
