@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c5c62a_4770a17b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-05-07T07:52:03Z",
+      "side": 1,
+      "message": "Looks like the patch caused some failures per https://issues.chromium.org/issues/416128193.\nUnfortunately, the issue is not accessible to me (\"access denied\"). Would it be possible to have a reproducer(s) for the issue?",
+      "revId": "b2852080c401cb0980f332918531597967de36c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
