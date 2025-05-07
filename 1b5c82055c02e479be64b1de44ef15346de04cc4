@@ -219,6 +219,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13d6f1ef_712399f9",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5097,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-07T11:02:42Z",
+      "side": 1,
+      "message": "Looking at `CallWasmFunctionForTesting` it requires the `main` function to return some kind of `i32` or `i64`. Furthermore, the parameters for the main function are also somewhat fixed as the fuzzer needs to know how to call the function.\n\nHave you run the fuzzer locally and verified that it works?",
+      "parentUuid": "8365914c_6b747be5",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd0df129_898981ec",
         "filename": "src/wasm/fuzzing/random-module-generation.cc",
         "patchSetId": 2
@@ -248,6 +266,24 @@
       "side": 1,
       "message": "The DataRange\u0027s data is readonly, flip bit is DataRange requre adding new interface and make this class more complicated. Is the following code snippet OK? with 50% chance split the range.\n\nDataRange store2_range \u003d function_range.get\u003cbool\u003e()\n                         ? function_range.clone()\n                         : function_range.split();",
       "parentUuid": "bd0df129_898981ec",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d70ba20_1eee9b76",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5129,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-07T11:02:42Z",
+      "side": 1,
+      "message": "Yeah, that means that it\u0027s less likely for the two paths to be very similar but not equal, it should be fine though.",
+      "parentUuid": "95a9185d_bdaadff4",
       "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
