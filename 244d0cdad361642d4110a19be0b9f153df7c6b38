@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "62760f74_960ce0df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-07T18:22:43Z",
+      "side": 1,
+      "message": "I think this is a great question overall. I didn\u0027t really investigate this but I spent some time thinking about it as well since I was wondering the same.\n\nWe assumed not compacting is not the source of the CSS regressions because `--no-compact-with-stack` didn\u0027t regress benchmark scores.\n\nAll of this is a tradeoff between spending less time in the GC and faster runtime due to more compact memory layout. What we were seeing with `--no-compact-with-stack` (since it didn\u0027t move benchmark scores) is that in our benchmarks the speedup from a more compact memory layout and the cost of compaction are either negligible or roughly the same, and thus any movement in benchmark scores was within noise. This might have been a lucky coincidence.\n\nWhat these new results indicate is that these costs are not negligible and were most likely just very similar. With this CL we do partial compaction so we pay some of the cost and gain some of the speedup from a compact memory layout and perhaps the costs are now no longer similar.\n\nFor example, perhaps some spaces are less affected by CSS but benefit more from compaction. Then this CL would let us compact them, which we didn\u0027t previously do. Code space or trusted space could be possible candidates. We could validate that theory by disabling compaction for one space and keeping it enabled for other spaces, and see how each space affects the benchmark scores.\n\nThis is all just a theory though so it may be completely wrong.",
+      "parentUuid": "ed46a71b_e5573206",
+      "range": {
+        "startLine": 17,
+        "startChar": 60,
+        "endLine": 17,
+        "endChar": 65
+      },
+      "revId": "244d0cdad361642d4110a19be0b9f153df7c6b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0b5cb07d_6f56a2eb",
