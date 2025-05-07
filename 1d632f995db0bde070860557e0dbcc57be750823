@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60732c71_05b8fedc",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3191,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-07T12:50:09Z",
+      "side": 1,
+      "message": "I\u0027d say yes to be consistent with `output_reps`, I didn\u0027t realize this was 64 bit only but makes sense as this is sandbox stuff. 😊\nUp to you, you can also just resolve and merge, I think we already have precedents where we use `Word64` instead of `WordPtr` for 64-bit-only code.",
+      "parentUuid": "f1f92958_4485418c",
+      "range": {
+        "startLine": 3191,
+        "startChar": 4,
+        "endLine": 3191,
+        "endChar": 10
+      },
+      "revId": "1d632f995db0bde070860557e0dbcc57be750823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89578d8c_566e0481",
         "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
         "patchSetId": 1
