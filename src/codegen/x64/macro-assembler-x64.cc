@@ -478,6 +478,45 @@ void MacroAssembler::RecordWriteField(Register object, int offset,
   }
 }
 
+void MacroAssembler::EnterSandbox() {
+  pushq(rax);
+  pushq(rcx);
+  pushq(rdx);
+
+  xorq(rcx, rcx);
+  xorq(rdx, rdx);
+
+  const int pkey = 0;
+  const int PKEY_DISABLE_WRITE = 2;
+
+  rdpkru();
+  orq(rax, Immediate((PKEY_DISABLE_WRITE) << (pkey * 2)));
+  wrpkru();
+
+  popq(rdx);
+  popq(rcx);
+  popq(rax);
+}
+
+void MacroAssembler::ExitSandbox() {
+  pushq(rax);
+  pushq(rcx);
+  pushq(rdx);
+
+  xorq(rcx, rcx);
+  xorq(rdx, rdx);
+
+  const int pkey = 0;
+
+  rdpkru();
+  andq(rax, Immediate(~(0b11 << (pkey * 2))));
+  wrpkru();
+
+  popq(rdx);
+  popq(rcx);
+  popq(rax);
+}
+
 void MacroAssembler::EncodeSandboxedPointer(Register value) {
   ASM_CODE_COMMENT(this);
 #ifdef V8_ENABLE_SANDBOX
