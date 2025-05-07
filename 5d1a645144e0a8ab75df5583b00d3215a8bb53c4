@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50eb82f7_8ef668d8",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9177,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T15:33:59Z",
+      "side": 1,
+      "message": "This matches the old logic: if the cache does not have full size and if we are overwriting a non-empty entry then we bailout to C++ where we\u0027ll switch the cache to full size if the memory saver mode is not enabled.\n\nI\u0027m now comparing agains initial size because:\n - MaxNumberToStringCacheSize() theoretically depends on the new space size but we use the value computed by mksnapshot,\n - it makes it easier to make full size configurable.",
+      "parentUuid": "c5ea608d_2a71ad73",
+      "range": {
+        "startLine": 9177,
+        "startChar": 17,
+        "endLine": 9177,
+        "endChar": 31
+      },
+      "revId": "5d1a645144e0a8ab75df5583b00d3215a8bb53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d89931a_8ec1d863",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-07T14:16:37Z",
       "side": 1,
       "message": "Is there a reason we don\u0027t try to store into the double cache, similar to the smi cache?",
+      "range": {
+        "startLine": 9248,
+        "startChar": 10,
+        "endLine": 9248,
+        "endChar": 32
+      },
+      "revId": "5d1a645144e0a8ab75df5583b00d3215a8bb53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879bf6ef_ab1aa5ad",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9248,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T15:33:59Z",
+      "side": 1,
+      "message": "Unlike Smi case we don\u0027t have a CSA implementation of double-to-string conversion, so we\u0027ll have to go to C++ anyway to create the string.",
+      "parentUuid": "6d89931a_8ec1d863",
       "range": {
         "startLine": 9248,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c679cbb0_d98a78d4",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T15:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a28ab292_a30f7bb8",
+      "range": {
+        "startLine": 1041,
+        "startChar": 0,
+        "endLine": 1041,
+        "endChar": 63
+      },
+      "revId": "5d1a645144e0a8ab75df5583b00d3215a8bb53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e41f240_b065285a",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-05-07T14:16:37Z",
       "side": 1,
       "message": "The lookup is unnecessary for `mode \u003d\u003d NumberCacheMode::kIgnore`",
+      "range": {
+        "startLine": 1089,
+        "startChar": 12,
+        "endLine": 1089,
+        "endChar": 59
+      },
+      "revId": "5d1a645144e0a8ab75df5583b00d3215a8bb53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e9ccd8_6b3dd32c",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T15:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e41f240_b065285a",
       "range": {
         "startLine": 1089,
         "startChar": 12,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b284bb27_30556296",
+        "filename": "src/objects/number-string-cache-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T15:33:59Z",
+      "side": 1,
+      "message": "Yeah, I think we can drop it. Done.",
+      "parentUuid": "73d1f68a_236753e4",
+      "range": {
+        "startLine": 137,
+        "startChar": 22,
+        "endLine": 137,
+        "endChar": 38
+      },
+      "revId": "5d1a645144e0a8ab75df5583b00d3215a8bb53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35000304_3c806413",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-05-07T14:16:37Z",
       "side": 1,
       "message": "Is this actually guaranteed for doubles? I know 0.0 *should* be a Smi, but is it always? What about 0 in a `PrimitiveWrapper`? Or loading it from a double elements-kind array?",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 11
+      },
+      "revId": "5d1a645144e0a8ab75df5583b00d3215a8bb53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71494020_aa655011",
+        "filename": "src/objects/number-string-cache-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T15:33:59Z",
+      "side": 1,
+      "message": "Right, we can drop this DCHECK because `HeapNumber` is indeed never a `Smi`.\n\nRegarding HeapNumbers with integer values, `FactoryBase\u003cImpl\u003e::NumberToString()` handles that out by checking if a HeapNumber we are trying to convert represents a Smi and if that\u0027s the case forwards the request to SmiStringCache.\n\nIn some cases we bypass that and call `FactoryBase\u003cImpl\u003e::HeapNumberToString()` directly in which case we end up having an entry for a double value that represents an integer but the string representation will be created correctly anyway.",
+      "parentUuid": "35000304_3c806413",
       "range": {
         "startLine": 162,
         "startChar": 2,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d7054f_7902b15c",
+        "filename": "src/objects/number-string-cache.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T15:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "647485d6_69d85e0a",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "5d1a645144e0a8ab75df5583b00d3215a8bb53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "897755ac_1ef2106e",
@@ -175,6 +343,30 @@
       "writtenOn": "2025-05-07T14:16:37Z",
       "side": 1,
       "message": "```suggestion\n  // Clears all entries in the table.\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "5d1a645144e0a8ab75df5583b00d3215a8bb53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418ec676_4d1ae016",
+        "filename": "src/objects/number-string-cache.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T15:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "897755ac_1ef2106e",
       "range": {
         "startLine": 44,
         "startChar": 16,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5099d64_6ca9e321",
+        "filename": "src/objects/number-string-cache.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T15:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0a2a9f2_e761b23a",
+      "range": {
+        "startLine": 70,
+        "startChar": 21,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "5d1a645144e0a8ab75df5583b00d3215a8bb53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6d63161_8dc5cacf",
@@ -231,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "760c09f7_62a6d680",
+        "filename": "src/objects/number-string-cache.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T15:33:59Z",
+      "side": 1,
+      "message": "In the next CL this will get a completely separate implementation with entries consisting of raw double + tagged string.\nLet\u0027s leave it like this for now in order to keep things simple.",
+      "parentUuid": "f6d63161_8dc5cacf",
+      "range": {
+        "startLine": 82,
+        "startChar": 43,
+        "endLine": 82,
+        "endChar": 57
+      },
+      "revId": "5d1a645144e0a8ab75df5583b00d3215a8bb53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb75b030_0d25ba91",
@@ -244,6 +484,30 @@
       "writtenOn": "2025-05-07T14:16:37Z",
       "side": 1,
       "message": "Do we ever want to create this cache in young space? If not, can we drop this argument and just use old space directly?",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 31
+      },
+      "revId": "5d1a645144e0a8ab75df5583b00d3215a8bb53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cf917d_c2f40378",
+        "filename": "src/objects/number-string-cache.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T15:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb75b030_0d25ba91",
       "range": {
         "startLine": 107,
         "startChar": 21,
