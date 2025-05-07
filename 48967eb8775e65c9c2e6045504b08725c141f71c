@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b99ea4_393ac5c9",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5233,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T16:30:10Z",
+      "side": 1,
+      "message": "And these lines are not necessary since we don\u0027t want RO promotion anyway.",
+      "range": {
+        "startLine": 5231,
+        "startChar": 0,
+        "endLine": 5233,
+        "endChar": 0
+      },
+      "revId": "48967eb8775e65c9c2e6045504b08725c141f71c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
