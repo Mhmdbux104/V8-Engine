@@ -307,14 +307,11 @@ double Platform::SystemClockTimeMillis() {
 
 // static
 void ThreadIsolatedAllocator::SetDefaultPermissionsForSignalHandler() {
-#if V8_HAS_PKU_JIT_WRITE_PROTECT
-  internal::RwxMemoryWriteScope::SetDefaultPermissionsForSignalHandler();
+  // TODO(saelo): probably this should move out of ThreadIsolatedAllocator as
+  // it is more generic now and e.g. also needed for sandbox hardware support.
+#if V8_HAS_PKU_SUPPORT
+  base::MemoryProtectionKey::SetDefaultPermissionsForAllKeysInSignalHandler();
 #endif
-#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
-  // TODO(sroettger): this could move to a more generic
-  // SecurityHardwareSupport::SetDefaultPermissionsForSignalHandler.
-  internal::SandboxHardwareSupport::SetDefaultPermissionsForSignalHandler();
-#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
 }
 
 // static
