@@ -88,6 +88,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   TNode<Boolean> ReduceStringPrototypeEndsWith(StringRef search_element_string);
   TNode<String> ReduceStringPrototypeCharAt();
   TNode<String> ReduceStringPrototypeCharAt(StringRef s, uint32_t index);
+  TNode<Number> ReduceStringPrototypeCharCodeAt(bool allow_oob);
   TNode<String> ReduceStringPrototypeSlice();
   TNode<Object> ReduceJSCallMathMinMaxWithArrayLike(Builtin builtin);
 
@@ -1167,6 +1168,18 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeCharAt(
 }
 
 TNode<String> JSCallReducerAssembler::ReduceStringPrototypeCharAt() {
+  TNode<Number> result_code = ReduceStringPrototypeCharCodeAt(true);
+  TNode<Boolean> is_nan = TNode<Boolean>::UncheckedCast(
+      graph()->NewNode(simplified()->ObjectIsNaN(), result_code));
+  return SelectIf<String>(is_nan)
+      .Then(_ { return EmptyStringConstant(); })
+      .Else(_ { return StringFromSingleCharCode(result_code); })
+      .ExpectFalse()
+      .Value();
+}
+
+TNode<Number> JSCallReducerAssembler::ReduceStringPrototypeCharCodeAt(
+    bool allow_oob) {
   TNode<Object> receiver = ReceiverInput();
   TNode<Object> index = ArgumentOrZero(0);
 
@@ -1174,12 +1187,27 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeCharAt() {
   TNode<Number> index_smi = CheckSmi(index);
   TNode<Number> length = StringLength(receiver_string);
 
-  TNode<Number> bounded_index = CheckBounds(index_smi, length);
+  // TODO(olivf): Collect feedback if the string is accessed OOB or not.
+  if (!allow_oob) {
+    TNode<Number> bounded_index = CheckBounds(index_smi, length);
+    return TNode<Number>::UncheckedCast(
+        (StringCharCodeAt(receiver_string, bounded_index)));
+  }
 
-  Node* result = StringCharCodeAt(receiver_string, bounded_index);
-  TNode<String> result_string =
-      StringFromSingleCharCode(TNode<Number>::UncheckedCast(result));
-  return result_string;
+  return SelectIf<Number>(NumberLessThan(index_smi, ZeroConstant()))
+      .Then(_ { return NaNConstant(); })
+      .Else(_ {
+        return SelectIf<Number>(NumberLessThan(index_smi, length))
+            .Then(_ {
+              return TNode<Number>::UncheckedCast(StringCharCodeAt(
+                  receiver_string, TypeGuard(Type::Unsigned32(), index_smi)));
+            })
+            .Else(_ { return NaNConstant(); })
+            .ExpectTrue()
+            .Value();
+      })
+      .ExpectFalse()
+      .Value();
 }
 
 TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSlice() {
@@ -5067,11 +5095,9 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
     case Builtin::kStringPrototypeCharAt:
       return ReduceStringPrototypeCharAt(node);
     case Builtin::kStringPrototypeCharCodeAt:
-      return ReduceStringPrototypeStringAt(simplified()->StringCharCodeAt(),
-                                           node);
+      return ReduceStringPrototypeStringCharCodeAt(node);
     case Builtin::kStringPrototypeCodePointAt:
-      return ReduceStringPrototypeStringAt(simplified()->StringCodePointAt(),
-                                           node);
+      return ReduceStringPrototypeStringCodePointAt(node);
     case Builtin::kStringPrototypeSubstring:
       return ReduceStringPrototypeSubstring(node);
     case Builtin::kStringPrototypeSlice:
@@ -6765,11 +6791,20 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
 }
 
 // ES6 section 21.1.3.2 String.prototype.charCodeAt ( pos )
+Reduction JSCallReducer::ReduceStringPrototypeStringCharCodeAt(Node* node) {
+  JSCallNode n(node);
+  CallParameters const& p = n.Parameters();
+  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+    return NoChange();
+  }
+
+  JSCallReducerAssembler a(this, node);
+  Node* subgraph = a.ReduceStringPrototypeCharCodeAt(false);
+  return ReplaceWithSubgraph(&a, subgraph);
+}
+
 // ES6 section 21.1.3.3 String.prototype.codePointAt ( pos )
-Reduction JSCallReducer::ReduceStringPrototypeStringAt(
-    const Operator* string_access_operator, Node* node) {
-  DCHECK(string_access_operator->opcode() == IrOpcode::kStringCharCodeAt ||
-         string_access_operator->opcode() == IrOpcode::kStringCodePointAt);
+Reduction JSCallReducer::ReduceStringPrototypeStringCodePointAt(Node* node) {
   JSCallNode n(node);
   CallParameters const& p = n.Parameters();
   if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
@@ -6794,8 +6829,8 @@ Reduction JSCallReducer::ReduceStringPrototypeStringAt(
                                     index, receiver_length, effect, control);
 
   // Return the character from the {receiver} as single character string.
-  Node* value = effect = graph()->NewNode(string_access_operator, receiver,
-                                          index, effect, control);
+  Node* value = effect = graph()->NewNode(simplified()->StringCodePointAt(),
+                                          receiver, index, effect, control);
 
   ReplaceWithValue(node, value, effect, control);
   return Replace(value);
