@@ -16,6 +16,23 @@
       "message": "Igor, PTAL as author of https://chromium-review.googlesource.com/c/v8/v8/+/6418422",
       "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aabc0c56_152ec4ba",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5226,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-05-07T15:08:04Z",
+      "side": 1,
+      "message": "I am trying to fix a crash in Node.js\u0027s v8 13.7 upgrade (https://github.com/nodejs/node/pull/58064#issuecomment-2854266597), which seems to come from https://chromium-review.googlesource.com/c/v8/v8/+/6418422. This patch fixes it for me locally, but I am unable to write a test to reproduce the crash - in the Node.js crash the InterceptorInfo comes from https://github.com/nodejs/node/blob/9aa1afb52741498345ec483ff72932520c5050ff/src/node_contextify.cc#L178-L187 which is the named interceptor of a global object template used in a serialized context, and it\u0027s in the RO space. This test case is the closest I could get but even the SealAndPrepareForPromotionToReadOnly() calls below does not seem to nudge them into the RO space, even though the promotion seems to be accepted (not crashing). Any suggestions on how to nudge the templates into the RO space?",
+      "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
