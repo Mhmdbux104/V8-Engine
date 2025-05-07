@@ -203,6 +203,30 @@
       },
       "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23172215_85888f8e",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-07T07:54:15Z",
+      "side": 1,
+      "message": "I have added an argument to AllocateRegion(). This will be convenient once I want to force alignment as well.",
+      "parentUuid": "c67b4105_49c5e8f5",
+      "range": {
+        "startLine": 152,
+        "startChar": 42,
+        "endLine": 152,
+        "endChar": 63
+      },
+      "revId": "9f924d9f1565c81d6f1b71bdda832c79a2ce84e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
