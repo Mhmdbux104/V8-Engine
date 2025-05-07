@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882f543b_eb5b2f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-07T15:07:47Z",
+      "side": 1,
+      "message": "pinpoint results look reasonable (except for the n-body-SP regression, which regressed because it used to inline a 450 bytes function \"for free\" since your last heapnum inlining CL, and I think that it\u0027s a bit too aggressive, so maybe we\u0027ll need another way to recover this) so I think that it makes sense to land. PTAL!",
+      "revId": "20d15f8a687d4893e32b0f961780a63a54b7b139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
