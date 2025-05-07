@@ -33,6 +33,94 @@
       "message": "\u003e I was just looking at the code again with Simon Zünd and it can still trigger side effects due to the object-Get(context,name) fallbacks, for example when the prototype is a proxy.\n \nI think it is covered with a test, could you be more specific? Happy to add the test.",
       "revId": "b97a29622da323bbe923e88bff72533f59937bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad9fac3_ea69be35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-05-07T06:24:10Z",
+      "side": 1,
+      "message": "Assuming that we rename the function to make it clear that it\u0027s still not side-effect free, I\u0027m fine with landing this. While it doesn\u0027t make `Error` objects completely side effect free wrt. `ValueMirror`, it\u0027s a step in the right direction.\n\n@szuend@chromium.org WDYT?",
+      "revId": "b97a29622da323bbe923e88bff72533f59937bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "064bbcf4_d15511d5",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-05-07T06:24:10Z",
+      "side": 1,
+      "message": "Let\u0027s rename this function to `getErrorProperty`, since the name is otherwise misleading (as it can still trigger side effects).",
+      "range": {
+        "startLine": 258,
+        "startChar": 26,
+        "endLine": 258,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "92e4cc8d_b58e179b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/inspector/value-mirror.cc",
+              "range": {
+                "startLine": 258,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "v8::MaybeLocal\u003cv8::Value\u003e getErrorProperty(\n"
+            },
+            {
+              "path": "src/inspector/value-mirror.cc",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 312,
+                "endChar": 0
+              },
+              "replacement": "    if (getErrorProperty(context, object, toV8String(isolate, \"name\"))\n"
+            },
+            {
+              "path": "src/inspector/value-mirror.cc",
+              "range": {
+                "startLine": 325,
+                "startChar": 0,
+                "endLine": 327,
+                "endChar": 0
+              },
+              "replacement": "    if (getErrorProperty(context, object, toV8String(isolate, \"stack\"))\n"
+            },
+            {
+              "path": "src/inspector/value-mirror.cc",
+              "range": {
+                "startLine": 341,
+                "startChar": 0,
+                "endLine": 343,
+                "endChar": 0
+              },
+              "replacement": "    if (getErrorProperty(context, object, toV8String(isolate, \"message\"))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b97a29622da323bbe923e88bff72533f59937bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
