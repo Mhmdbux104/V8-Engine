@@ -16,6 +16,23 @@
       "message": "We got the first bug from fuzzers. PTAL and let me know if you have suggestions.",
       "revId": "ffe465bed8c5cd2cbfdef50ec302a96ad72828aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0ded63_5d9ed559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-07T18:49:28Z",
+      "side": 1,
+      "message": "I don\u0027t understand the fix. Where is the allocation happening before?",
+      "revId": "ffe465bed8c5cd2cbfdef50ec302a96ad72828aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
