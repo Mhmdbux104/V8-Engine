@@ -24,6 +24,72 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c05e0d_96ad220b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-07T18:24:14Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a0956b61_3970524e",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "244d0cdad361642d4110a19be0b9f153df7c6b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e86842_8edc1aa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-07T18:24:14Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a0956b61_3970524e",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "26ef48aa_e4b8c269",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "/COMMIT_MSG",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 70
+              },
+              "replacement": "This change refines the side-effects of CSS (full or selective) in that"
+            }
+          ]
+        }
+      ],
+      "revId": "244d0cdad361642d4110a19be0b9f153df7c6b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e3140a7_a59e609d",
@@ -166,6 +232,24 @@
       "writtenOn": "2025-05-07T17:14:16Z",
       "side": 1,
       "message": "Maybe a `DCHECK` that this was `false` before?",
+      "revId": "244d0cdad361642d4110a19be0b9f153df7c6b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a314b3e0_a2fbcd7f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-07T18:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e443d9_2dea16fa",
       "revId": "244d0cdad361642d4110a19be0b9f153df7c6b38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
