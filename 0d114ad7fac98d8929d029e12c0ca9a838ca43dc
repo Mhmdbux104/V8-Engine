@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d379144_8129969a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-07T09:27:47Z",
+      "side": 1,
+      "message": "Thanks so much for splitting! This is much easier to review.\n\nI left some comments, in particular the `WasmFullDecoder` vs `BytecodeIterator` will require some more evaluation.",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df80476_28f962ee",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-07T09:27:47Z",
+      "side": 1,
+      "message": "Can you add a comment how this can happen?",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9735f1eb_65dba48e",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-07T09:27:47Z",
+      "side": 1,
+      "message": "Why `0`, and not the offset of the first instruction (after the locals)?",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6329350_a5da59cb",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-07T09:27:47Z",
+      "side": 1,
+      "message": "For all instructions listed here, \"ends the current block\" means that the block ends *after* that instruction, right? Can we make this clear somewhere in this comment?",
+      "range": {
+        "startLine": 35,
+        "startChar": 26,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac20ddd_4f859397",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-07T09:27:47Z",
+      "side": 1,
+      "message": "Any such instantiation of the function body decoder adds significantly to the binary size (multiple hundred kB IIRC). Can you please check how much this increases binary size?\n\nSince most logic of the `BasicBlockCalculator` is in the `NextInstruction` method anyway, I wonder if we could simply use a `BytecodeIterator` to iterate the opcodes of a function instead.",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168ac687_7d8e91bc",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-07T09:27:47Z",
+      "side": 1,
+      "message": "Both seem unused in this header.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b11dce8_a3f29e30",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-07T09:27:47Z",
+      "side": 1,
+      "message": "nit: This can be `namespace v8::internal::wasm {`.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4698deb_665714c8",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-07T09:27:47Z",
+      "side": 1,
+      "message": "Those two can be constexpr. If you set `kNoCodePosition` as the default value for the two fields, you can even use the default constructor for the first one.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a008fb09_4f0e64de",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-07T09:27:47Z",
+      "side": 1,
+      "message": "Use `\u003d default;`, and make it `constexpr`:\n`constexpr bool operator\u003d\u003d(const WasmCodeRange\u0026) const \u003d default;`",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87838e3d_38a59d2b",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-07T09:27:47Z",
+      "side": 1,
+      "message": "Please split this in two lines.",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
