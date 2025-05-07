@@ -34,6 +34,24 @@
       "parentUuid": "49b03609_ea420ec3",
       "revId": "418dbe9432e04f8742ba83698eea66cc10bc8172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469e1c4d_d5e8b9a9",
+        "filename": "test/mjsunit/turboshaft/make-in-bounds-after-exhausted.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-07T07:35:09Z",
+      "side": 1,
+      "message": "Mmmh, weird. I have an x64 machine, so maybe something architecture dependent somewhere, but I don\u0027t quite see what that could be.\n\nMaybe keep this test and add mine as well, so that we\u0027re sure to be covered? :)",
+      "parentUuid": "6a61f380_807f998c",
+      "revId": "418dbe9432e04f8742ba83698eea66cc10bc8172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
