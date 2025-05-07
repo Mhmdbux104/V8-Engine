@@ -145,6 +145,30 @@
       },
       "revId": "b97a29622da323bbe923e88bff72533f59937bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77fb56fe_d95b64d6",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2025-05-07T22:03:10Z",
+      "side": 1,
+      "message": "Thanks for these, they indeed work! I\u0027ll use them if I follow up.",
+      "parentUuid": "2d7c7c40_36291f62",
+      "range": {
+        "startLine": 258,
+        "startChar": 26,
+        "endLine": 258,
+        "endChar": 55
+      },
+      "revId": "b97a29622da323bbe923e88bff72533f59937bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
