@@ -4832,15 +4832,19 @@ class SloppyArgumentsElementsAccessor
         Cast<SloppyArgumentsElements>(parameters), isolate);
     uint32_t length = elements->length();
     if (entry.as_uint32() < length) {
-      // Read context mapped entry.
-      DisallowGarbageCollection no_gc;
-      Tagged<Object> probe =
-          elements->mapped_entries(entry.as_uint32(), kRelaxedLoad);
-      DCHECK(!IsTheHole(probe, isolate));
-      Tagged<Context> context = elements->context();
-      int context_entry = Smi::ToInt(probe);
-      DCHECK(!IsTheHole(context->GetNoCell(context_entry), isolate));
-      return handle(context->GetNoCell(context_entry), isolate);
+      Handle<Context> context = handle(elements->context(), isolate);
+      int context_entry;
+      {
+        // Read context mapped entry.
+        DisallowGarbageCollection no_gc;
+        Tagged<Object> probe =
+            elements->mapped_entries(entry.as_uint32(), kRelaxedLoad);
+        DCHECK(!IsTheHole(probe, isolate));
+        context_entry = Smi::ToInt(probe);
+        DCHECK(!context->IsElementTheHole(context_entry));
+      }
+      return indirect_handle(Context::Get(context, context_entry, isolate),
+                             isolate);
     } else {
       // Entry is not context mapped, defer to the arguments.
       Handle<Object> result = ArgumentsAccessor::GetImpl(
@@ -4863,11 +4867,11 @@ class SloppyArgumentsElementsAccessor
 
   static inline void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
                              Tagged<Object> value) {
-    SetImpl(holder->elements(), entry, value);
+    SetImpl(holder->elements(), entry, value, holder->GetIsolate());
   }
 
   static inline void SetImpl(Tagged<FixedArrayBase> store, InternalIndex entry,
-                             Tagged<Object> value) {
+                             Tagged<Object> value, Isolate* isolate) {
     Tagged<SloppyArgumentsElements> elements =
         Cast<SloppyArgumentsElements>(store);
     uint32_t length = elements->length();
@@ -4877,10 +4881,11 @@ class SloppyArgumentsElementsAccessor
       Tagged<Object> probe =
           elements->mapped_entries(entry.as_uint32(), kRelaxedLoad);
       DCHECK(!IsTheHole(probe));
-      Tagged<Context> context = Cast<Context>(elements->context());
+      Handle<Context> context =
+          Cast<Context>(handle(elements->context(), isolate));
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!IsTheHole(context->GetNoCell(context_entry)));
-      context->SetNoCell(context_entry, value);
+      DCHECK(!context->IsElementTheHole(context_entry));
+      Context::Set(context, context_entry, handle(value, isolate), isolate);
     } else {
       //  Entry is not context mapped defer to arguments.
       Tagged<FixedArray> arguments = elements->arguments();
@@ -4889,10 +4894,11 @@ class SloppyArgumentsElementsAccessor
       if (IsAliasedArgumentsEntry(current)) {
         Tagged<AliasedArgumentsEntry> alias =
             Cast<AliasedArgumentsEntry>(current);
-        Tagged<Context> context = Cast<Context>(elements->context());
+        Handle<Context> context =
+            Cast<Context>(handle(elements->context(), isolate));
         int context_entry = alias->aliased_context_slot();
-        DCHECK(!IsTheHole(context->GetNoCell(context_entry)));
-        context->SetNoCell(context_entry, value);
+        DCHECK(!context->IsElementTheHole(context_entry));
+        Context::Set(context, context_entry, handle(value, isolate), isolate);
       } else {
         ArgumentsAccessor::SetImpl(arguments, entry.adjust_down(length), value);
       }
@@ -5190,10 +5196,11 @@ class SlowSloppyArgumentsElementsAccessor
       DisallowGarbageCollection no_gc;
       Tagged<AliasedArgumentsEntry> alias =
           Cast<AliasedArgumentsEntry>(*result);
-      Tagged<Context> context = elements->context();
+      Handle<Context> context = handle(elements->context(), isolate);
       int context_entry = alias->aliased_context_slot();
-      DCHECK(!IsTheHole(context->GetNoCell(context_entry), isolate));
-      return handle(context->GetNoCell(context_entry), isolate);
+      DCHECK(!context->IsElementTheHole(context_entry));
+      return indirect_handle(Context::Get(context, context_entry, isolate),
+                             isolate);
     }
     return result;
   }
@@ -5241,10 +5248,10 @@ class SlowSloppyArgumentsElementsAccessor
       Tagged<Object> probe =
           elements->mapped_entries(entry.as_uint32(), kRelaxedLoad);
       DCHECK(!IsTheHole(probe, isolate));
-      Tagged<Context> context = elements->context();
+      Handle<Context> context = handle(elements->context(), isolate);
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!IsTheHole(context->GetNoCell(context_entry), isolate));
-      context->SetNoCell(context_entry, *value);
+      DCHECK(!context->IsElementTheHole(context_entry));
+      Context::Set(context, context_entry, value, isolate);
 
       // Redefining attributes of an aliased element destroys fast aliasing.
       elements->set_mapped_entries(entry.as_uint32(),
