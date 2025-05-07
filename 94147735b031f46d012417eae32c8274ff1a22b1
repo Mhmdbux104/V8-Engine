@@ -16,6 +16,46 @@
       "message": "Ping: Ready for the (final?) review",
       "revId": "94147735b031f46d012417eae32c8274ff1a22b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ca28d7_df53a32c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-07T14:17:39Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "94147735b031f46d012417eae32c8274ff1a22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "162cdd22_e6522b66",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-07T14:17:39Z",
+      "side": 1,
+      "message": "This seems wrong: this should return an operator that converts from Float64 to HoleyFloat64, and Identity is indeed the right thing. Or am I missing something?",
+      "range": {
+        "startLine": 407,
+        "startChar": 25,
+        "endLine": 407,
+        "endChar": 55
+      },
+      "revId": "94147735b031f46d012417eae32c8274ff1a22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

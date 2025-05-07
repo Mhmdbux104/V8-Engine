@@ -458,6 +458,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ab14f7_35127466",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-07T14:17:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "44c01600_410dbb16",
+      "range": {
+        "startLine": 609,
+        "startChar": 6,
+        "endLine": 609,
+        "endChar": 39
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bc4be19_9a233005",
@@ -495,6 +519,30 @@
       "side": 1,
       "message": "I assume it is because of the `kAllowReturnHole` mode of the `CheckFloat64Hole`.",
       "parentUuid": "4bc4be19_9a233005",
+      "range": {
+        "startLine": 1361,
+        "startChar": 29,
+        "endLine": 1361,
+        "endChar": 46
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13b406f_7964364a",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-07T14:17:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5d912f94_df0d9775",
       "range": {
         "startLine": 1361,
         "startChar": 29,
