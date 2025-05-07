@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74807512_b0deeec6",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-05-07T09:08:08Z",
+      "side": 1,
+      "message": "Ah I see, it\u0027s to make it always 6 opcodes long, then maybe just introduce int variable with about of opcodes and set it properly insidde if()body to  5 ( zba) or 6 ( non-zba)",
+      "parentUuid": "e268e09a_6f6d2db6",
+      "range": {
+        "startLine": 1986,
+        "startChar": 0,
+        "endLine": 1986,
+        "endChar": 36
+      },
+      "revId": "353369e15376646ef9d8a593606b7a063ebc08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f66a44bf_bfef8a96",
         "filename": "src/codegen/riscv/macro-assembler-riscv.h",
         "patchSetId": 3
