@@ -108,6 +108,9 @@ class V8_BASE_EXPORT VirtualAddressSubspace : public VirtualAddressSpaceBase {
   Address AllocatePages(Address hint, size_t size, size_t alignment,
                         PagePermissions permissions) override;
 
+  Address AllocatePageArray(Address hint, size_t size, size_t count,
+                            size_t alignment, PagePermissions access);
+
   void FreePages(Address address, size_t size) override;
 
   bool SetPagePermissions(Address address, size_t size,

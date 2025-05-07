@@ -53,7 +53,8 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // For managing the table's backing memory, the table is partitioned into
   // segments of this size. Segments can then be allocated and freed using the
   // AllocateAndInitializeSegment() and FreeTableSegment() routines.
-  static constexpr size_t kSegmentSize = 64 * KB;
+  static constexpr size_t kSegmentSize = 16 * KB;
+  static constexpr size_t kSegmentPoolSize = 4;
   static constexpr size_t kEntriesPerSegment = kSegmentSize / kEntrySize;
 
   // Struct representing a segment of the table.
@@ -195,6 +196,8 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // Same as above but fails if there is no space left.
   std::optional<std::pair<Segment, FreelistHead>>
   TryAllocateAndInitializeSegment();
+  std::optional<Segment> TryAllocateSegment();
+  std::optional<Segment> TryGetSegmentFromPool();
 
   // Initialize a table segment with a freelist.
   //
@@ -224,6 +227,17 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // This is used to manage the underlying OS pages, in particular to allocate
   // and free the segments that make up the table.
   VirtualAddressSpace* vas_ = nullptr;
+
+  // The segment pool contains allocated but not yet initialized pages. It is
+  // only used in combination with VirtualAddressSubSpaces. The pool reduces
+  // lock-contention on startup. Since we split allocations into smaller
+  // segments it takes less time to initialize the freelists.
+  bool UsesSegmentPool() const {
+    return kUseContiguousMemory && segment_pool_grow_mutex_.get();
+  }
+  std::unique_ptr<base::Mutex> segment_pool_grow_mutex_;
+  std::array<std::atomic<uint32_t>, kSegmentPoolSize> segment_pool_ = {0, 0, 0,
+                                                                       0};
 };
 
 }  // namespace internal
