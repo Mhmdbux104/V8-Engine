@@ -1544,6 +1544,8 @@ class MaglevGraphBuilder {
   ValueNode* GetTrustedConstant(compiler::HeapObjectRef ref,
                                 IndirectPointerTag tag);
 
+  ValueNode* GetConstantSingleCharacterStringFromCode(uint16_t);
+
   ValueNode* GetRegisterInput(Register reg) {
     DCHECK(!graph_->register_inputs().has(reg));
     graph_->register_inputs().set(reg);
@@ -2150,6 +2152,7 @@ class MaglevGraphBuilder {
   V(SetPrototypeHas)                           \
   V(StringConstructor)                         \
   V(StringFromCharCode)                        \
+  V(StringPrototypeCharAt)                     \
   V(StringPrototypeCharCodeAt)                 \
   V(StringPrototypeCodePointAt)                \
   V(StringPrototypeIterator)                   \

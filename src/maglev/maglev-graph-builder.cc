@@ -6343,6 +6343,23 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementAccessOnString(
     return {};
   }
 
+  // Try to constant-fold if receiver and index are constant
+  if (auto cst = TryGetConstant(object)) {
+    if (cst->IsString() && index_object->Is<Int32Constant>()) {
+      compiler::StringRef str = cst->AsString();
+      int idx = index_object->Cast<Int32Constant>()->value();
+      if (idx >= 0 && static_cast<uint32_t>(idx) < str.length()) {
+        if (std::optional<uint16_t> value = str.GetChar(broker(), idx)) {
+          return GetConstantSingleCharacterStringFromCode(*value);
+        }
+      } else {
+        if (broker()->dependencies()->DependOnNoElementsProtector()) {
+          return GetRootConstant(RootIndex::kUndefinedValue);
+        }
+      }
+    }
+  }
+
   // Ensure that {object} is actually a String.
   RETURN_IF_ABORT(BuildCheckString(object));
 
@@ -7596,6 +7613,18 @@ ValueNode* MaglevGraphBuilder::GetTrustedConstant(compiler::HeapObjectRef ref,
 #else
   return GetConstant(ref);
 #endif
+}
+
+ValueNode* MaglevGraphBuilder::GetConstantSingleCharacterStringFromCode(
+    uint16_t code) {
+  // Inline the one-byte character case from
+  // LookupSingleCharacterStringFromCode, to avoid unnecessary ref creation.
+  if (code <= String::kMaxOneByteCharCode) {
+    return GetRootConstant(RootsTable::SingleCharacterStringIndex(code));
+  }
+  return GetConstant(MakeRef(
+      broker(),
+      local_isolate()->factory()->LookupSingleCharacterStringFromCode(code)));
 }
 
 ReduceResult MaglevGraphBuilder::VisitGetNamedPropertyFromSuper() {
@@ -9393,6 +9422,53 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringFromCharCode(
   return AddNewNode<BuiltinStringFromCharCode>({GetTruncatedInt32ForToNumber(
       args[0], NodeType::kNumberOrOddball,
       TaggedToFloat64ConversionType::kNumberOrOddball)});
+}
+
+MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCharAt(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (!CanSpeculateCall()) return {};
+  ValueNode* receiver = GetValueOrUndefined(args.receiver());
+  ValueNode* index;
+  if (args.count() == 0) {
+    // Index is the undefined object. ToIntegerOrInfinity(undefined) = 0.
+    index = GetInt32Constant(0);
+  } else {
+    index = GetInt32ElementIndex(args[0]);
+  }
+  // Any other argument is ignored.
+
+  // Try to constant-fold if receiver and index are constant
+  if (auto cst = TryGetConstant(receiver)) {
+    if (cst->IsString() && index->Is<Int32Constant>()) {
+      compiler::StringRef str = cst->AsString();
+      int idx = index->Cast<Int32Constant>()->value();
+      if (idx >= 0 && static_cast<uint32_t>(idx) < str.length()) {
+        if (std::optional<uint16_t> value = str.GetChar(broker(), idx)) {
+          return GetConstantSingleCharacterStringFromCode(*value);
+        }
+      } else {
+        return GetRootConstant(RootIndex::kempty_string);
+      }
+    }
+  }
+
+  // Ensure that {receiver} is actually a String.
+  RETURN_IF_ABORT(BuildCheckString(receiver));
+  // And index is below length.
+  ValueNode* length = BuildLoadStringLength(receiver);
+  return Select(
+      [&](auto& builder) {
+        // Do unsafe conversions of length and index into uint32, to do an
+        // unsigned comparison. The index might actually be a negative signed
+        // value, but this "unsafe" cast will still work, converting it into a
+        // large unsigned value which compares greater than the length.
+        return BuildBranchIfUint32Compare(
+            builder, Operation::kLessThan,
+            AddNewNode<UnsafeInt32ToUint32>({index}),
+            AddNewNode<UnsafeInt32ToUint32>({length}));
+      },
+      [&]() { return AddNewNode<StringAt>({receiver, index}); },
+      [&]() { return GetRootConstant(RootIndex::kempty_string); });
 }
 
 MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCharCodeAt(
