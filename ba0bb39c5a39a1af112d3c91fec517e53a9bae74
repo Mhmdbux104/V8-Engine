@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ba0d25_7d9f4358",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 29
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T09:51:17Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"alloctions\" is a possible misspelling of \"allocations\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"alloctions\" is a possible misspelling of \"allocations\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "ba0bb39c5a39a1af112d3c91fec517e53a9bae74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6df2146_b7990174",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 29
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T09:51:17Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"interal\" is a possible misspelling of \"internal\", \"interval\", or \"integral\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"interal\" is a possible misspelling of \"internal\", \"interval\", or \"integral\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "ba0bb39c5a39a1af112d3c91fec517e53a9bae74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7040ee_69559b3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T09:51:17Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "ba0bb39c5a39a1af112d3c91fec517e53a9bae74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
