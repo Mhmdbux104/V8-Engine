@@ -16,6 +16,7 @@
 #endif
 #include <fcntl.h>
 #include <sched.h>  // for sched_yield
+#include <signal.h>
 #include <stdio.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
@@ -271,6 +272,28 @@ void OS::Initialize(AbortMode abort_mode, const char* const gc_fake_mmap) {
 #endif  // !V8_OS_FUCHSIA
 
 bool OS::IsHardwareEnforcedShadowStacksEnabled() { return false; }
+
+void OS::EnsureAlternativeSignalStackIsAvailableForCurrentThread() {
+  stack_t ss, old_ss;
+  memset(&ss, 0, sizeof(stack_t));
+  memset(&old_ss, 0, sizeof(stack_t));
+
+  if (sigaltstack(nullptr, &old_ss) == -1) {
+    FATAL("sigaltstack failed with error %d: %s", errno, strerror(errno));
+  }
+
+  // Check if an alternative stack is already registered. If not, register one.
+  if (old_ss.ss_flags & SS_DISABLE) {
+    ss.ss_sp = malloc(SIGSTKSZ);
+    CHECK_NE(ss.ss_sp, nullptr);
+    ss.ss_size = SIGSTKSZ;
+    ss.ss_flags = 0;
+
+    if (sigaltstack(&ss, nullptr) == -1) {
+      FATAL("sigaltstack failed with error %d: %s", errno, strerror(errno));
+    }
+  }
+}
 
 int OS::ActivationFrameAlignment() {
 #if V8_TARGET_ARCH_ARM
