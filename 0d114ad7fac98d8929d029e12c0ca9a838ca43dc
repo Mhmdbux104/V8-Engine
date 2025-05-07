@@ -94,6 +94,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67b7ff88_92df99f6",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-07T12:12:52Z",
+      "side": 1,
+      "message": "It adds 50176 bytes to the binary size of a x64 release build of d8. I\u0027ll see what happens with a `BytecodeIterator`.",
+      "parentUuid": "6ac20ddd_4f859397",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "168ac687_7d8e91bc",
         "filename": "src/wasm/wasm-code-coverage.h",
         "patchSetId": 1
