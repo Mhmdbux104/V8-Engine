@@ -16,6 +16,40 @@
       "message": "Thanks a lot for the reviews! I will land this CL in the evening to give everyone a chance to look at the most recent changes.",
       "revId": "974c1b1b3e4376f8d88ea515974870ffae006ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5dfb94_d1ce3c8d",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T10:12:20Z",
+      "side": 1,
+      "message": "How about making these fields non-static? Then we\u0027ll have\n```\n  AllocationHint().WithAddress(...)\n```\ninstead of\n```\n  AllocationHint::WithAddress(...)\n```\nand all the confusion will be gone.",
+      "revId": "974c1b1b3e4376f8d88ea515974870ffae006ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e5f62c_a26194bc",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T10:12:20Z",
+      "side": 1,
+      "message": "These fields could be made const.",
+      "revId": "974c1b1b3e4376f8d88ea515974870ffae006ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
