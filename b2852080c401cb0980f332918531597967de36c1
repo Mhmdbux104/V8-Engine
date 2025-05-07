@@ -70,6 +70,24 @@
       "parentUuid": "3b7094aa_2c05d439",
       "revId": "b2852080c401cb0980f332918531597967de36c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c607a6_41d25d51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-07T08:26:34Z",
+      "side": 1,
+      "message": "The details are here, maybe you can access them: https://clusterfuzz.com/testcase-detail/5191013366693888.\n\nOtherwise, given that it was found today, I guess it\u0027s not super security sensitive, and sharing the repro here should be fine, so:\n\n```\nfunction __f_1() {\n  return Math.clz32();\n}\n    for (let __v_5 \u003d 0; __v_5 \u003c 1e4; ++__v_5) {\n      let __v_6 \u003d __f_1();\n      if (__v_6 !\u003d\u003d 32) {\n        throw \"Failed opaqueClz32NoArgument\";\n      }\n    }\n```\n\nRun with flags `--correctness-fuzzer-suppressions --expose-gc --fuzzing --allow-natives-for-differential-fuzzing --invoke-weak-callbacks --omit-quit --harmony --js-staging --wasm-staging --no-wasm-async-compilation --wasm-max-mem-pages\u003d32767 --suppress-asm-messages --random-seed 1836682208` and I think that it won\u0027t throw, but if you add additionally flags `--turbo-filter\u003d~ --no-turbofan --no-sparkplug --liftoff --no-wasm-tier-up --no-maglev` then it will throw (or the other way around).",
+      "parentUuid": "f8108356_b9b2ded1",
+      "revId": "b2852080c401cb0980f332918531597967de36c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
