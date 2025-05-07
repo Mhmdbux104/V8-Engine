@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f6ec6c_c1d36787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-07T20:49:41Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "569b1b8ecd4c2945a4cc58b9461b5acec8331502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a3c304e_6980db63",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-05-07T20:45:30Z",
       "side": 1,
       "message": "It is the fuzzer test case and I couldn\u0027t make it smaller. I tried removing some lines (for example `new Float64Array(2418)` that I am not sure why is important here or removing one of the for loops), but the test was not failing in any other shape. So, I kept it as it was in the fuzzer test. The flag I passed was also important to catch the failure.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "569b1b8ecd4c2945a4cc58b9461b5acec8331502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba78325_9682c6c7",
+        "filename": "test/mjsunit/harmony/regress/regress-416166113.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-07T20:49:41Z",
+      "side": 1,
+      "message": "That\u0027s probably to accumulate memory use so as to trigger GC.",
+      "parentUuid": "2a3c304e_6980db63",
       "range": {
         "startLine": 5,
         "startChar": 0,
