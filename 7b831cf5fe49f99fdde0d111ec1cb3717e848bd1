@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8f4876_484fb6ac",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T10:08:54Z",
+      "side": 1,
+      "message": "Can we quit the loop before properly checking all descriptors?",
+      "range": {
+        "startLine": 1645,
+        "startChar": 35,
+        "endLine": 1645,
+        "endChar": 61
+      },
+      "revId": "7b831cf5fe49f99fdde0d111ec1cb3717e848bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
