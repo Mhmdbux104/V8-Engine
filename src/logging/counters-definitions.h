@@ -397,8 +397,10 @@ namespace internal {
   SC(megamorphic_stub_cache_misses, V8.MegamorphicStubCacheMisses)        \
   SC(number_string_cache_smi_probes, V8.NumberStringCacheSmiProbes)       \
   SC(number_string_cache_smi_misses, V8.NumberStringCacheSmiMisses)       \
+  SC(number_string_cache_smi_bypasses, V8.NumberStringCacheSmiBypasses)   \
   SC(number_string_cache_double_probes, V8.NumberStringCacheDoubleProbes) \
-  SC(number_string_cache_double_misses, V8.NumberStringCacheDoubleMisses)
+  SC(number_string_cache_double_misses, V8.NumberStringCacheDoubleMisses) \
+  SC(number_string_cache_double_bypasses, V8.NumberStringCacheDoubleBypasses)
 
 }  // namespace internal
 }  // namespace v8

@@ -67,7 +67,27 @@ void SmiStringCache::Set(Isolate* isolate, InternalIndex entry,
   // from preallocated_number_string_table instead.
   DCHECK_NE(number, kEmptySentinel);
 
+  // if (!isolate->CanUseSmiStringCache()) {
+  //   return;
+  // }
+
   DirectHandle<SmiStringCache> cache = isolate->factory()->smi_string_cache();
+
+  // if (isolate->CheckSmiStringCacheMissCountThreshold()) {
+  //   // Too many consecutive misses, cache doesn't seem to be usable.
+  //   // Disable it for next GCs.
+  //   if (v8_flags.trace_number_string_cache) {
+  //     PrintF(
+  //         "=== SmiStringCache is not helpful, disable until next GCs, "
+  //         "current utilization: %d / %d\n",
+  //         cache->GetUsedEntriesCount(), cache->capacity());
+  //   }
+  //   CHECK_LT(0u, v8_flags.skip_smi_string_cache_for_gc_cycles);
+  //   isolate->DisableSmiStringCacheForNextGCCycles();
+  //   // cache->Clear();
+  //   return;
+  // }
+
   DCHECK_EQ(entry, cache->GetEntryFor(number));
   uint32_t entry_index = entry.as_uint32() * kEntrySize;
 
@@ -75,6 +95,10 @@ void SmiStringCache::Set(Isolate* isolate, InternalIndex entry,
   if (cache->capacity() == kInitialSize &&
       cache->get(entry_index + kEntryKeyIndex) != kEmptySentinel &&
       !isolate->MemorySaverModeEnabled()) {
+    if (v8_flags.trace_number_string_cache) {
+      PrintF("=== SmiStringCache grow, current utilization: %d / %d\n",
+             cache->GetUsedEntriesCount(), cache->capacity());
+    }
     // Allocate full-size cache, recompute the entry and proceed with adding
     // the entry.
     uint32_t full_size =
@@ -104,7 +128,6 @@ DirectHandle<SmiStringCache> SmiStringCache::New(IsolateT* isolate,
   return result;
 }
 
-// Clears all entried in the table.
 void SmiStringCache::Clear() {
   MemsetTagged(RawFieldOfFirstElement(), kEmptySentinel, Super::capacity());
 }
@@ -129,6 +152,11 @@ Handle<Object> DoubleStringCache::Get(Isolate* isolate, InternalIndex entry,
                                       Tagged<HeapNumber> number) {
   DisallowGarbageCollection no_gc;
   Factory* factory = isolate->factory();
+
+  if (!isolate->CanUseDoubleStringCache()) {
+    return factory->undefined_value();
+  }
+
   Tagged<DoubleStringCache> cache = *factory->double_string_cache();
   uint32_t entry_index = entry.as_uint32() * kEntrySize;
 
@@ -145,6 +173,7 @@ Handle<Object> DoubleStringCache::Get(Isolate* isolate, InternalIndex entry,
   }
 
   if (match) {
+    isolate->ResetDoubleStringCacheMissCount();
     auto string = Cast<String>(cache->get(entry_index + kEntryValueIndex));
     return handle(string, isolate);
   }
@@ -155,8 +184,28 @@ Handle<Object> DoubleStringCache::Get(Isolate* isolate, InternalIndex entry,
 void DoubleStringCache::Set(Isolate* isolate, InternalIndex entry,
                             DirectHandle<HeapNumber> number,
                             DirectHandle<String> string) {
+  if (!isolate->CanUseDoubleStringCache()) {
+    return;
+  }
+
   DirectHandle<DoubleStringCache> cache =
       isolate->factory()->double_string_cache();
+
+  if (isolate->CheckDoubleStringCacheMissCountThreshold()) {
+    // Too many consecutive misses, cache doesn't seem to be usable.
+    // Disable it for next GCs.
+    if (v8_flags.trace_number_string_cache) {
+      PrintF(
+          "=== DoubleStringCache is not helpful, disable until next GCs, "
+          "current utilization: %d / %d\n",
+          cache->GetUsedEntriesCount(), cache->capacity());
+    }
+    CHECK_LT(0u, v8_flags.skip_double_string_cache_for_gc_cycles);
+    isolate->DisableDoubleStringCacheForNextGCCycles();
+    // cache->Clear();
+    return;
+  }
+
   DCHECK_EQ(entry, cache->GetEntryFor(*number));
   uint32_t entry_index = entry.as_uint32() * kEntrySize;
 
@@ -164,6 +213,10 @@ void DoubleStringCache::Set(Isolate* isolate, InternalIndex entry,
   if (cache->capacity() == kInitialSize &&
       cache->get(entry_index + kEntryKeyIndex) != kEmptySentinel &&
       !isolate->MemorySaverModeEnabled()) {
+    if (v8_flags.trace_number_string_cache) {
+      PrintF("=== DoubleStringCache grow, current utilization: %d / %d\n",
+             cache->GetUsedEntriesCount(), cache->capacity());
+    }
     // Allocate full-size cache, recompute the entry and proceed with adding
     // the entry.
     uint32_t full_size =

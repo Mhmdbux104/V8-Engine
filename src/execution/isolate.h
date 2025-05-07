@@ -1339,6 +1339,57 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return &isolate_data_.thread_local_top_;
   }
 
+  // Update heuristics that depend on GC counts.
+  void NotifyMajorGC() {
+    if (isolate_data_.skip_smi_string_cache_for_next_gc_cycles_) {
+      --isolate_data_.skip_smi_string_cache_for_next_gc_cycles_;
+    }
+    if (isolate_data_.skip_double_string_cache_for_next_gc_cycles_) {
+      --isolate_data_.skip_double_string_cache_for_next_gc_cycles_;
+    }
+  }
+  bool CanUseSmiStringCache() const {
+    return isolate_data_.skip_smi_string_cache_for_next_gc_cycles_ == 0;
+  }
+  void DisableSmiStringCacheForNextGCCycles() {
+    isolate_data_.skip_smi_string_cache_for_next_gc_cycles_ =
+        v8_flags.skip_smi_string_cache_for_gc_cycles;
+  }
+
+  bool CanUseDoubleStringCache() const {
+    return isolate_data_.skip_double_string_cache_for_next_gc_cycles_ == 0;
+  }
+  void DisableDoubleStringCacheForNextGCCycles() {
+    isolate_data_.skip_double_string_cache_for_next_gc_cycles_ =
+        v8_flags.skip_double_string_cache_for_gc_cycles;
+  }
+
+  void ResetSmiStringCacheMissCount() {
+    isolate_data_.smi_string_cache_failed_query_count_ = 0;
+  }
+  void ResetDoubleStringCacheMissCount() {
+    isolate_data_.double_string_cache_failed_query_count_ = 0;
+  }
+
+  // Increases missed SmiStringCache/DoubleStringCache query count, returns
+  // true if cache disabling threashold is reached.
+  bool CheckSmiStringCacheMissCountThreshold() {
+    if (++isolate_data_.smi_string_cache_failed_query_count_ >=
+        v8_flags.skip_smi_string_cache_after_n_misses) {
+      isolate_data_.smi_string_cache_failed_query_count_ = 0;
+      return true;
+    }
+    return false;
+  }
+  bool CheckDoubleStringCacheMissCountThreshold() {
+    if (++isolate_data_.double_string_cache_failed_query_count_ >=
+        v8_flags.skip_double_string_cache_after_n_misses) {
+      isolate_data_.double_string_cache_failed_query_count_ = 0;
+      return true;
+    }
+    return false;
+  }
+
   static constexpr uint32_t thread_in_wasm_flag_address_offset() {
     // For WebAssembly trap handlers there is a flag in thread-local storage
     // which indicates that the executing thread executes WebAssembly code. To

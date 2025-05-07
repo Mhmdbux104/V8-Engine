@@ -2686,9 +2686,17 @@ void Heap::MarkCompactPrologue() {
   RegExpResultsCache::Clear(regexp_multiple_cache());
   RegExpResultsCache_MatchGlobalAtom::Clear(this);
 
+  if (v8_flags.trace_number_string_cache) {
+    isolate()->PrintNumberStringCacheStats("MarkCompactPrologue", false);
+  }
   // Flush the number to string caches.
-  smi_string_cache()->Clear();
-  double_string_cache()->Clear();
+  if (v8_flags.clear_smi_string_cache_on_gc) {
+    smi_string_cache()->Clear();
+  }
+  if (v8_flags.clear_double_string_cache_on_gc) {
+    double_string_cache()->Clear();
+  }
+  isolate()->NotifyMajorGC();
 }
 
 void Heap::Scavenge() {

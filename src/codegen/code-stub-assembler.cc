@@ -9136,6 +9136,13 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
     Goto(&done);
     BIND(&query_cache);
 
+    // Label if_bypass_cache(this, Label::kDeferred);
+    // TNode<Uint8T> should_skip_cache = Load<Uint8T>(
+    //     IsolateField(IsolateFieldId::kSkipSmiStringCacheForNextGCCycles));
+    // // If it was detected that the cache is trashed with too many one-shot
+    // // entries then bypass it until it's enabled again.
+    // GotoIf(should_skip_cache, &if_bypass_cache);
+
     IncrementCounter(counters->number_string_cache_smi_probes(), 1);
 
     // Load the number string cache.
@@ -9163,6 +9170,11 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
     // Smi match, return value from cache entry.
     static_assert(SmiStringCache::kEntryValueIndex == 1);
     result = CAST(UnsafeLoadFixedArrayElement(cache, entry_index, kTaggedSize));
+    // // Reset failed query counter.
+    // StoreNoWriteBarrier(
+    //     MachineRepresentation::kWord16,
+    //     IsolateField(IsolateFieldId::kSmiStringCacheFailedQueryCount),
+    //     Int32Constant(0));
     Goto(&done);
 
     BIND(&if_smi_cache_missed);
@@ -9197,10 +9209,25 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
         Goto(&done);
       }
     }
+
+    // BIND(&if_bypass_cache);
+    // {
+    //   // Generate string and update string hash field.
+    //   result = IntToDecimalString(int32_value);
+    //   IncrementCounter(counters->number_string_cache_smi_bypasses(), 1);
+    //   Goto(bailout);
+    // }
   }
 
   BIND(&not_smi);
   {
+    Label if_bypass_cache(this);
+    TNode<Uint8T> should_skip_cache = Load<Uint8T>(
+        IsolateField(IsolateFieldId::kSkipDoubleStringCacheForNextGCCycles));
+    // If it was detected that the cache is trashed with too many one-shot
+    // entries then bypass it until it's enabled again.
+    GotoIf(should_skip_cache, &if_bypass_cache);
+
     IncrementCounter(counters->number_string_cache_double_probes(), 1);
 
     // Load the number string cache.
@@ -9243,10 +9270,19 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
     // Heap number match, return value from cache entry.
     static_assert(DoubleStringCache::kEntryValueIndex == 1);
     result = CAST(UnsafeLoadFixedArrayElement(cache, entry_index, kTaggedSize));
+    // Reset failed query counter.
+    StoreNoWriteBarrier(
+        MachineRepresentation::kWord16,
+        IsolateField(IsolateFieldId::kDoubleStringCacheFailedQueryCount),
+        Int32Constant(0));
     Goto(&done);
 
     BIND(&if_double_cache_missed);
     IncrementCounter(counters->number_string_cache_double_misses(), 1);
+    Goto(bailout);
+
+    BIND(&if_bypass_cache);
+    IncrementCounter(counters->number_string_cache_double_bypasses(), 1);
     Goto(bailout);
   }
   BIND(&done);
