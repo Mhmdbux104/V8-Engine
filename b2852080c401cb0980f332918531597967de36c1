@@ -16,6 +16,24 @@
       "message": "Looks like the patch caused some failures per https://issues.chromium.org/issues/416128193.\nUnfortunately, the issue is not accessible to me (\"access denied\"). Would it be possible to have a reproducer(s) for the issue?",
       "revId": "b2852080c401cb0980f332918531597967de36c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5ab7ce_2d51cd8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-07T07:55:13Z",
+      "side": 1,
+      "message": "Can you make sure that you\u0027re logged into the issue tracker with your yuri.gaevsky@syntacore.com email? Since the bug is assigned to you, you should have access.",
+      "parentUuid": "94c5c62a_4770a17b",
+      "revId": "b2852080c401cb0980f332918531597967de36c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
