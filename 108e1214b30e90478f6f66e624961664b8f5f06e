@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ca58af_58f989a1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6370,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-07T14:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b405e9d4_8d88b8c2",
+      "range": {
+        "startLine": 6370,
+        "startChar": 16,
+        "endLine": 6370,
+        "endChar": 28
+      },
+      "revId": "108e1214b30e90478f6f66e624961664b8f5f06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63103506_f3a75261",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdda3bd5_bb3dd6e6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6381,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-07T14:03:57Z",
+      "side": 1,
+      "message": "Done, it actually caught a bug too (can\u0027t DependOnNoElementsProtector for idx \u003c 0)",
+      "parentUuid": "63103506_f3a75261",
+      "range": {
+        "startLine": 6367,
+        "startChar": 0,
+        "endLine": 6381,
+        "endChar": 3
+      },
+      "revId": "108e1214b30e90478f6f66e624961664b8f5f06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e6f65c4_c272babd",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-05-07T12:32:59Z",
       "side": 1,
       "message": "Use TryGetInt32Constant instead.",
+      "range": {
+        "startLine": 9462,
+        "startChar": 37,
+        "endLine": 9462,
+        "endChar": 50
+      },
+      "revId": "108e1214b30e90478f6f66e624961664b8f5f06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ed4dbf_e82ab171",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9462,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-07T14:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6f65c4_c272babd",
       "range": {
         "startLine": 9462,
         "startChar": 37,
