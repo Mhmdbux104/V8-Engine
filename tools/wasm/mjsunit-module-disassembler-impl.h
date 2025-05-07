@@ -974,6 +974,17 @@ class MjsunitImmediatesPrinter {
     }
   }
 
+  void MemoryOrder(const MemoryOrderImmediate& memory_order) {
+    switch (memory_order.order) {
+      case AtomicMemoryOrder::kAcqRel:
+        out_ << " kAtomicAcqRel, ";
+        return;
+      case AtomicMemoryOrder::kSeqCst:
+        out_ << " kAtomicSeqCst,";
+        return;
+    }
+  }
+
   void SimdLane(SimdLaneImmediate& imm) { out_ << " " << imm.lane << ","; }
 
   void Field(FieldImmediate& imm) {
