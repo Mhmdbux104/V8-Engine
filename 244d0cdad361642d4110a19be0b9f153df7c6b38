@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0956b61_3970524e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-05-07T17:14:16Z",
+      "side": 1,
+      "message": "```suggestion\nThis change refines the side-effects of CSS (full or selective) in that\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "244d0cdad361642d4110a19be0b9f153df7c6b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e3140a7_a59e609d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 10
@@ -14,6 +37,30 @@
       "writtenOn": "2025-05-07T12:19:37Z",
       "side": 1,
       "message": "This seems huge? Any idea why?",
+      "range": {
+        "startLine": 17,
+        "startChar": 60,
+        "endLine": 17,
+        "endChar": 65
+      },
+      "revId": "244d0cdad361642d4110a19be0b9f153df7c6b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8825d4_40896730",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-05-07T17:14:16Z",
+      "side": 1,
+      "message": "I think that this should not be unexpected.  \nFrom the perspective of a CSS build, the title of this CL is probably misleading.  \nWe do not abort compaction for conservatively reached pages; this was already aborted for all pages in this build (except for stackless GC).  \nOn the contrary, the CL enables compaction for all pages that are not conservatively reached.\nCompaction is a good thing, hence the improvement.\nI\u0027m running some more benchmarks and will hopefully come back with concrete numbers explaining this, soon.",
+      "parentUuid": "0e3140a7_a59e609d",
       "range": {
         "startLine": 17,
         "startChar": 60,
@@ -37,6 +84,40 @@
       "writtenOn": "2025-05-06T21:27:58Z",
       "side": 1,
       "message": "ptal",
+      "revId": "244d0cdad361642d4110a19be0b9f153df7c6b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07bb261_5231401c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-05-07T17:14:16Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "244d0cdad361642d4110a19be0b9f153df7c6b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e443d9_2dea16fa",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-05-07T17:14:16Z",
+      "side": 1,
+      "message": "Maybe a `DCHECK` that this was `false` before?",
       "revId": "244d0cdad361642d4110a19be0b9f153df7c6b38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
