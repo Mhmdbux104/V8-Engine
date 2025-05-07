@@ -35,6 +35,92 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "316c2ee8_9ed12b90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-07T14:26:33Z",
+      "side": 1,
+      "message": "I\u0027m not 100% on the exact details of the lowerings (who is lol), but the overall reasoning seems solid to me.",
+      "revId": "94147735b031f46d012417eae32c8274ff1a22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56fbe93a_08b81a39",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-07T14:26:33Z",
+      "side": 1,
+      "message": "I don\u0027t think \"preserve undefined\" is the right naming here (and it confused me in the previous review); IIUC it\u0027s not that you\u0027re \"preserving\" an undefined NaN, it\u0027s that you\u0027re \"converting\" the undefined tagged value. Maybe \"ConvertUndefinedToNan\" would be better? Maybe it\u0027d even be worth having a different opcode than \"SilenceNan\", e.g. \"ConvertToHoleyDoubleElement\"? Or do I misunderstand this again?",
+      "range": {
+        "startLine": 3708,
+        "startChar": 59,
+        "endLine": 3708,
+        "endChar": 77
+      },
+      "revId": "94147735b031f46d012417eae32c8274ff1a22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1347bc8d_2a9c242b",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-07T14:26:33Z",
+      "side": 1,
+      "message": "amazing historical insight.",
+      "range": {
+        "startLine": 603,
+        "startChar": 18,
+        "endLine": 603,
+        "endChar": 41
+      },
+      "revId": "94147735b031f46d012417eae32c8274ff1a22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f40173_f90991e3",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-07T14:26:33Z",
+      "side": 1,
+      "message": "I think you want to move this inside the `is_found` branch; I believe it would anyway only be reachable for the case where we\u0027d end up handling the hole, but it\u0027s clearer what it\u0027s for (that we found a legitimate Undefined) if it\u0027s inside the `is_found`.",
+      "range": {
+        "startLine": 1309,
+        "startChar": 0,
+        "endLine": 1310,
+        "endChar": 46
+      },
+      "revId": "94147735b031f46d012417eae32c8274ff1a22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "162cdd22_e6522b66",

@@ -1106,6 +1106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95e06f9_2e999149",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-07T14:26:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "97abb490_0ad095b8",
+      "range": {
+        "startLine": 1231,
+        "startChar": 10,
+        "endLine": 1231,
+        "endChar": 44
+      },
+      "revId": "d671c51cb21f848f60adc91c44e1daeb628c7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9e2a432_fa9b238f",
