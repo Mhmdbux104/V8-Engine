@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "def85f68_ca107477",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-07T11:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed4fec37_332fa1a6",
+      "revId": "974c1b1b3e4376f8d88ea515974870ffae006ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1e5f62c_a26194bc",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-05-07T10:12:20Z",
       "side": 1,
       "message": "These fields could be made const.",
+      "revId": "974c1b1b3e4376f8d88ea515974870ffae006ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd810b7_5844cb03",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-07T11:01:26Z",
+      "side": 1,
+      "message": "Unfortunately we need to leave them non-const for copy assignment.",
+      "parentUuid": "d1e5f62c_a26194bc",
       "revId": "974c1b1b3e4376f8d88ea515974870ffae006ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
