@@ -33,6 +33,23 @@
       "message": "Igor PTAL (Toon seems to be too busy)",
       "revId": "a84acfc5cc3ebf8aa76009a6fa88577bdae5a2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ca7985_41f95853",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T09:34:53Z",
+      "side": 1,
+      "message": "Looks like this should be assigned to `key_match`...",
+      "revId": "a84acfc5cc3ebf8aa76009a6fa88577bdae5a2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
