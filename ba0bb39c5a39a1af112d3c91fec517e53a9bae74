@@ -110,6 +110,23 @@
       "message": "lgtm with nits",
       "revId": "ba0bb39c5a39a1af112d3c91fec517e53a9bae74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c5cfcc_87cd777a",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-07T10:03:08Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing that Set method does not modify current object but returns a new one. `WithBlah(..) const` could be better here.",
+      "revId": "ba0bb39c5a39a1af112d3c91fec517e53a9bae74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
