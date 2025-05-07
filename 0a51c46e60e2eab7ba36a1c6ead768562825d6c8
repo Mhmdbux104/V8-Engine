@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f662dbee_916b2022",
+        "filename": "gni/v8.gni",
+        "patchSetId": 18
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-07T20:07:07Z",
+      "side": 1,
+      "message": "Instead of waiting for upstream, I decided to just disable it on the broken platforms for now. I can remove this in a couple releases.",
+      "revId": "0a51c46e60e2eab7ba36a1c6ead768562825d6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
