@@ -891,10 +891,13 @@ class Internals {
   static const int kHandleScopeDataSize =
       2 * kApiSystemPointerSize + 2 * kApiInt32Size;
 
-  // ExternalPointerTable and TrustedPointerTable layout guarantees.
   static const int kExternalPointerTableBasePointerOffset = 0;
-  static const int kExternalPointerTableSize = 2 * kApiSystemPointerSize;
-  static const int kTrustedPointerTableSize = 2 * kApiSystemPointerSize;
+  static const int kExternalPointerTableSize = 2 * kApiSystemPointerSize +
+                                               sizeof(std::unique_ptr<int>) +
+                                               4 * sizeof(uint32_t);
+  static const int kTrustedPointerTableSize = 2 * kApiSystemPointerSize +
+                                              sizeof(std::unique_ptr<int>) +
+                                              4 * sizeof(uint32_t);
   static const int kTrustedPointerTableBasePointerOffset = 0;
 
   // IsolateData layout guarantees.

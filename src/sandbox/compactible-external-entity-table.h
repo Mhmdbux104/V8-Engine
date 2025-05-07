@@ -86,6 +86,7 @@ class V8_EXPORT_PRIVATE CompactibleExternalEntityTable
   using Base = ExternalEntityTable<Entry, size>;
 
  public:
+  static constexpr size_t kSize = Base::kSize;
   static constexpr bool kSupportsCompaction = true;
 
   struct CompactionResult {

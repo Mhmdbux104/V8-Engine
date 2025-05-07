@@ -218,6 +218,9 @@ class V8_EXPORT_PRIVATE CppHeapPointerTable
   static_assert(kMaxCppHeapPointers == kMaxCapacity);
 
  public:
+  // Size of an CppHeapPointerTable, for layout computation in IsolateData.
+  static int constexpr kSize = 2 * kSystemPointerSize;
+
   CppHeapPointerTable() = default;
   CppHeapPointerTable(const CppHeapPointerTable&) = delete;
   CppHeapPointerTable& operator=(const CppHeapPointerTable&) = delete;
