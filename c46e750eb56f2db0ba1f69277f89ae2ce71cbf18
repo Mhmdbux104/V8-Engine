@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e567abc5_e695f9d4",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-05-07T17:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03004aa1_acd8a8ca",
+      "range": {
+        "startLine": 1158,
+        "startChar": 45,
+        "endLine": 1158,
+        "endChar": 63
+      },
+      "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aabc0c56_152ec4ba",
@@ -90,6 +114,24 @@
       "side": 1,
       "message": "Ah, I got it.\n\nIn order to trigger the issue it\u0027s necessary to prevent promotion of InterceptorInfo to RO space (by default it\u0027s promoted and it doesn\u0027t hit ObjectSerializer).\n\nYou can do that by specifying non-promotable `data` field value in this config. Try to put a string there.",
       "parentUuid": "57d02f45_d1d6da1a",
+      "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3951eba5_ee3cf9e8",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5226,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-05-07T17:21:08Z",
+      "side": 1,
+      "message": "Thanks, not sure how I came to the opposite idea previously, running it again I see that the faulting InterceptorInfo is actually in the old space, and the updated test does trigger the DCHECK locally now.\n\nThis is hitting `DCHECK_IMPLIES(sandboxify, tag !\u003d kExternalPointerNullTag)` in `ObjectSerializer::OutputExternalReference` now though, not sure what\u0027s going on yet, going to look into it tomorrow.",
+      "parentUuid": "284d0cad_7be903d2",
       "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
