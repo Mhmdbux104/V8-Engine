@@ -4848,7 +4848,6 @@ class SloppyArgumentsElementsAccessor
       return Subclass::ConvertArgumentsStoreResult(isolate, elements, result);
     }
   }
-
   static void TransitionElementsKindImpl(Isolate* isolate,
                                          DirectHandle<JSObject> object,
                                          DirectHandle<Map> map) {

@@ -20,7 +20,8 @@
 // protector, which then remains invalidated.
 (function () {
   "use strict";
-  var log_got_interpreted = true;
+  var log_got_interpreted = null;
+  log_got_interpreted = true;
   %NeverOptimizeFunction(assertEquals);
 
   function log(a) {
