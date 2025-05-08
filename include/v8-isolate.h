@@ -635,7 +635,7 @@ class V8_EXPORT Isolate {
     kExplicitResourceManagement = 166,
     kWasmBranchHinting = 167,
     kWasmMultiValue = 168,
-    kUint8ArrayToFromBase64AndHex = 169,
+    kUint8arrayBase64Hex = 169,
     kAtomicsPause = 170,
     kTopLevelAwait = 171,
     kLogicalAssignment = 172,
