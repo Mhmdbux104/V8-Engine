@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12055d87_0db4588b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Nice! LGTM with comments.",
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9675efd_be67d085",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-05-08T09:38:03Z",
       "side": 1,
       "message": "I was a bit unsure if I wanted to introduce a new Turboshaft operation. Given that we reuse the generic load for everything, including atomic loads, I thought, it might be nicest to do the same for `StructGet` as well (and the same then for `StructSet`, `ArrayGet` and `ArraySet`) and it didn\u0027t feel painful to do so.",
+      "range": {
+        "startLine": 4930,
+        "startChar": 19,
+        "endLine": 4930,
+        "endChar": 32
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a5bbc7_3e0f7ef5",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 4930,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e9675efd_be67d085",
       "range": {
         "startLine": 4930,
         "startChar": 19,
@@ -41,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9889cb3f_274c38a8",
+        "filename": "src/compiler/turboshaft/fast-hash.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e45b7447_acbe637a",
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f78edff_40f9ece2",
@@ -60,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "081d0f2c_2870499e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 7077,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Maybe put that into a comment? `// Pretending that the op can write prevents reordering.`",
+      "parentUuid": "8f78edff_40f9ece2",
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdf0f8fc_864b4f23",
         "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
         "patchSetId": 9
@@ -71,6 +148,30 @@
       "writtenOn": "2025-05-08T09:38:03Z",
       "side": 1,
       "message": "As discussed, this is due to the \"mis-alignment\" of `WasmNull`, so we can try to solve this in a follow-up if desired.",
+      "range": {
+        "startLine": 243,
+        "startChar": 33,
+        "endLine": 243,
+        "endChar": 56
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09741b9_ac2cb6db",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Please add a `TODO` to capture that.",
+      "parentUuid": "cdf0f8fc_864b4f23",
       "range": {
         "startLine": 243,
         "startChar": 33,
@@ -104,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08912801_aacea67b",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Yeah, we should probably do it before we consider the implementation of the proposal finished, but I don\u0027t think it\u0027s high priority.",
+      "parentUuid": "122241d7_9fc52cec",
+      "range": {
+        "startLine": 256,
+        "startChar": 33,
+        "endLine": 256,
+        "endChar": 48
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4323689b_cd89fbdb",
@@ -117,6 +242,30 @@
       "writtenOn": "2025-05-08T09:38:03Z",
       "side": 1,
       "message": "This requires touching platform-specific things, so I didn\u0027t do it, yet.\nIt might also be something that I\u0027d push a bit further down as it isn\u0027t strictly required for evaluation, WDYT?",
+      "range": {
+        "startLine": 6811,
+        "startChar": 25,
+        "endLine": 6811,
+        "endChar": 71
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a7eff4_9c93a1f0",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6811,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Sounds good.\n\nIf you don\u0027t have one yet, I\u0027d recommend keeping a burndown list with all known things that still need to be taken care of eventually.",
+      "parentUuid": "4323689b_cd89fbdb",
       "range": {
         "startLine": 6811,
         "startChar": 25,
@@ -152,6 +301,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0d15bf3a_dbea362f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9482,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d7dfa2c9_ca65596a",
+      "range": {
+        "startLine": 9482,
+        "startChar": 27,
+        "endLine": 9482,
+        "endChar": 65
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b0f6cc00_a864ecc8",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 9
@@ -175,6 +348,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaa8e5bd_e18ff25c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6794,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "nit: `{...}`",
+      "range": {
+        "startLine": 6794,
+        "startChar": 10,
+        "endLine": 6794,
+        "endChar": 19
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c228bb74_00673dbc",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6813,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Since there is no subtyping between shared and unshared types, this could be `struct_obj.type.is_shared()`.",
+      "range": {
+        "startLine": 6813,
+        "startChar": 12,
+        "endLine": 6813,
+        "endChar": 21
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56b5fdda_0a7a41ee",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 9
@@ -191,6 +410,168 @@
         "startChar": 45,
         "endLine": 6821,
         "endChar": 54
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a2dbb9_e7b30b3d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6821,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Yeah, should be fine. I\u0027d shorten the comment a bit, perhaps:\n\n```\n          // Emitting atomic operations for unshared types as well would require\n          // aligning all i64 fields in them, potentially regressing memory\n          // usage.\n```",
+      "parentUuid": "56b5fdda_0a7a41ee",
+      "range": {
+        "startLine": 6821,
+        "startChar": 45,
+        "endLine": 6821,
+        "endChar": 54
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f0aba5_d5149f3e",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Passing this through isn\u0027t exactly beautiful, but as you can see from the `is_descriptor` parameter, I didn\u0027t have a better idea either.",
+      "range": {
+        "startLine": 565,
+        "startChar": 46,
+        "endLine": 565,
+        "endChar": 60
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa22064_a0745a0b",
+        "filename": "src/wasm/struct-types.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "I think this should be easy. Totally fine to do in a follow-up, but since I\u0027ve just thought about it, I\u0027ll provide a brain dump:\n\n- `Align` should be `private` and can read `is_shared_` directly. It can also be rephrased for formatting:\n```\n  uint32_t minimum \u003d is_shared_ ? kDoubleSize : kTaggedSize;\n  return RoundUp(offset, std::min(alignment, minimum));\n```\n- line 64 can then use it:\n```\n  if (!is_descriptor()) return 0;\n  return Align(kTaggedSize, field(0).value_kind_size());\n```\n- line 71 can stay as it is\n- line 91 can reuse line 64: `uint32_t offset \u003d field_offset(0);`",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 13
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da038fa_455a6b65",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "You can use this to replace `kRefNullAnyShared` in `subtyping-unittest:499`.",
+      "range": {
+        "startLine": 1245,
+        "startChar": 30,
+        "endLine": 1245,
+        "endChar": 47
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e0c3b8_357852a2",
+        "filename": "test/mjsunit/wasm/shared-everything/atomic-instructions.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Consider using the new syntax:\n```\nlet struct \u003d builder.addStruct({\n    fields: [makeF... ],\n    is_shared: isShared,\n  });\n```\n\nIf you rename `isShared` to `is_shared` you can even use the object literal shorthand where you don\u0027t have to spell it out twice when key and value are the same: `{fields: ..., is_shared}`.\n\nSame in line 49.",
+      "range": {
+        "startLine": 24,
+        "startChar": 27,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54491b49_940b8b3a",
+        "filename": "test/mjsunit/wasm/shared-everything/atomic-instructions.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "This code asks: \"what is my purpose?\"",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95500562_aa555357",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Maybe add `out_ \u003c\u003c \" /* INVALID */ \" \u003c\u003c static_cast\u003cint\u003e(memory_order.order);` after the `switch` (or in a `default:`) just in case a fuzzer ever thinks it\u0027d be fun to emit invalid order bytes?",
+      "range": {
+        "startLine": 985,
+        "startChar": 4,
+        "endLine": 985,
+        "endChar": 5
       },
       "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

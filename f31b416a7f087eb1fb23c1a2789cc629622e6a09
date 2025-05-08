@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5b7118_c6ed2a3e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5892,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b7bbaa1b_8ba7cf80",
+      "revId": "f31b416a7f087eb1fb23c1a2789cc629622e6a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a9f4f83_bfdd7b8f",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-05-08T09:38:03Z",
       "side": 1,
       "message": "Not really correct for `i8` and `i16`, though I\u0027m not sure if we want special handling for that case. (The struct.get tells you to use `get_s` or `get_u` instead.)",
+      "range": {
+        "startLine": 6804,
+        "startChar": 21,
+        "endLine": 6804,
+        "endChar": 51
+      },
+      "revId": "f31b416a7f087eb1fb23c1a2789cc629622e6a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dba0dc3_7ea42fb6",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6804,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-08T12:59:33Z",
+      "side": 1,
+      "message": "Could rephrase the error message to `... has invalid type %s\"` to make it more generic. Also, what is the word `Immediate` doing in the message?",
+      "parentUuid": "5a9f4f83_bfdd7b8f",
       "range": {
         "startLine": 6804,
         "startChar": 21,
