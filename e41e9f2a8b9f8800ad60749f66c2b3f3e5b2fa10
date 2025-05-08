@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9675efd_be67d085",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 4930,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T09:38:03Z",
+      "side": 1,
+      "message": "I was a bit unsure if I wanted to introduce a new Turboshaft operation. Given that we reuse the generic load for everything, including atomic loads, I thought, it might be nicest to do the same for `StructGet` as well (and the same then for `StructSet`, `ArrayGet` and `ArraySet`) and it didn\u0027t feel painful to do so.",
+      "range": {
+        "startLine": 4930,
+        "startChar": 19,
+        "endLine": 4930,
+        "endChar": 32
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45b7447_acbe637a",
+        "filename": "src/compiler/turboshaft/fast-hash.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T09:38:03Z",
+      "side": 1,
+      "message": "`fast_hash` should be fast and depends on \"high variance in their low bits\" according to the comment above, so this should be \"good enough\"? 😊",
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f78edff_40f9ece2",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 7077,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T09:38:03Z",
+      "side": 1,
+      "message": "This is the same as for atomic loads: We mark them as writing memory to prevent certain optimizations like re-ordering them.",
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf0f8fc_864b4f23",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T09:38:03Z",
+      "side": 1,
+      "message": "As discussed, this is due to the \"mis-alignment\" of `WasmNull`, so we can try to solve this in a follow-up if desired.",
+      "range": {
+        "startLine": 243,
+        "startChar": 33,
+        "endLine": 243,
+        "endChar": 56
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122241d7_9fc52cec",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T09:38:03Z",
+      "side": 1,
+      "message": "Not sure how relevant this will be for now? I guess, for the first prototype we might even focus on getting all the instructions in over doing these things that might not even affect all platforms?",
+      "range": {
+        "startLine": 256,
+        "startChar": 33,
+        "endLine": 256,
+        "endChar": 48
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4323689b_cd89fbdb",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6811,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T09:38:03Z",
+      "side": 1,
+      "message": "This requires touching platform-specific things, so I didn\u0027t do it, yet.\nIt might also be something that I\u0027d push a bit further down as it isn\u0027t strictly required for evaluation, WDYT?",
+      "range": {
+        "startLine": 6811,
+        "startChar": 25,
+        "endLine": 6811,
+        "endChar": 71
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7dfa2c9_ca65596a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9482,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T09:38:03Z",
+      "side": 1,
+      "message": "Not part of this CL as it also will be a bit more work.",
+      "range": {
+        "startLine": 9482,
+        "startChar": 27,
+        "endLine": 9482,
+        "endChar": 65
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f6cc00_a864ecc8",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T09:38:03Z",
+      "side": 1,
+      "message": "Just for readability reasons, so we don\u0027t have magic `+ 1` expressions in the calculations.",
+      "range": {
+        "startLine": 845,
+        "startChar": 28,
+        "endLine": 845,
+        "endChar": 34
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b5fdda_0a7a41ee",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6821,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T09:38:03Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be an issue, right?",
+      "range": {
+        "startLine": 6821,
+        "startChar": 45,
+        "endLine": 6821,
+        "endChar": 54
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

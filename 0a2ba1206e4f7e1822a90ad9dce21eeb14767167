@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105816a9_632be5b1",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4720,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T09:38:03Z",
+      "side": 0,
+      "message": "This needed to be moved to distinguish between shared-everything-threads and threads.",
+      "range": {
+        "startLine": 4720,
+        "startChar": 21,
+        "endLine": 4720,
+        "endChar": 32
+      },
+      "revId": "0a2ba1206e4f7e1822a90ad9dce21eeb14767167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
