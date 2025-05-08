@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66245de_e61b82a2",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-08T14:04:13Z",
+      "side": 1,
+      "message": "Just to double check (I am not an expert on the exception handling proposals): Is this correct for both the legacy and new EH proposal? In particular, in the legacy proposal, `catch`/`catch_all` were followed by a list of instructions (i.e., opening a new block). That feels like we would need a `PopControl(); PushControl(opcode);` or handling similar to `else` above.\n\nVs. in the new EH proposal, `catch` clauses themselves don\u0027t \"contain\" instructions, they just reference a label, i.e., an other block to jump to (that feels more declarative, not like starting a block).\n\nAre we sure that we can use the same code for both proposals?\nAnd if not (which I get the feeling of), should we restrict us just to the new proposal and not support coverage for legacy EH?",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5831bb5_d4a3314f",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-08T14:04:13Z",
+      "side": 1,
+      "message": "nit: Could you add a class comment what unit this code range is expressed in (namely byte offsets in the module wire bytes, right?).",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
