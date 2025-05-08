@@ -330,11 +330,12 @@ size_t PagedSpaceBase::Waste() const {
 }
 
 void PagedSpaceBase::ReleasePage(PageMetadata* page) {
-  ReleasePageImpl(page, MemoryAllocator::FreeMode::kImmediately);
+  ReleasePageImpl(page);
+  heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
+                                   page);
 }
 
-void PagedSpaceBase::ReleasePageImpl(PageMetadata* page,
-                                     MemoryAllocator::FreeMode free_mode) {
+void PagedSpaceBase::ReleasePageImpl(PageMetadata* page) {
   DCHECK(page->SweepingDone());
   DCHECK_EQ(0, page->live_bytes());
   DCHECK_EQ(page->owner(), this);
@@ -353,7 +354,6 @@ void PagedSpaceBase::ReleasePageImpl(PageMetadata* page,
   AccountUncommitted(page->size());
   DecrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
   accounting_stats_.DecreaseCapacity(page->area_size());
-  heap()->memory_allocator()->Free(free_mode, page);
 }
 
 std::unique_ptr<ObjectIterator> PagedSpaceBase::GetObjectIterator(Heap* heap) {
@@ -647,7 +647,8 @@ void OldSpace::AddPromotedPage(PageMetadata* page, FreeMode free_mode) {
 }
 
 void OldSpace::ReleasePage(PageMetadata* page) {
-  ReleasePageImpl(page, MemoryAllocator::FreeMode::kPool);
+  ReleasePageImpl(page);
+  heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, page);
 }
 
 void OldSpace::RelinkQuarantinedPageFreeList(PageMetadata* page,
@@ -677,7 +678,7 @@ void SharedSpace::ReleasePage(PageMetadata* page) {
   // Old-to-new slots in old objects may be overwritten with references to
   // shared objects. Postpone releasing empty pages so that updating old-to-new
   // slots in dead old objects may access the dead shared objects.
-  ReleasePageImpl(page, MemoryAllocator::FreeMode::kPostpone);
+  ReleasePageImpl(page);
 }
 
 }  // namespace internal

@@ -310,7 +310,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
     return committed_physical_memory_.load(std::memory_order_relaxed);
   }
 
-  void ReleasePageImpl(PageMetadata* page, MemoryAllocator::FreeMode free_mode);
+  void ReleasePageImpl(PageMetadata* page);
 
   void AddPageImpl(PageMetadata* page);
 

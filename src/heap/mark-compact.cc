@@ -933,7 +933,11 @@ void MarkCompactCollector::Finish() {
   sweeper_->StartMajorSweeperTasks();
 
   // Release empty pages now, when the pointer-update phase is done.
-  heap_->memory_allocator()->ReleaseQueuedPages();
+  for (MutablePageMetadata* page : queued_pages_to_be_freed_) {
+    heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
+                                    page);
+  }
+  queued_pages_to_be_freed_.clear();
 
   // Shrink pages if possible after processing and filtering slots.
   ShrinkPagesToObjectSizes(heap_, heap_->lo_space());
@@ -5977,6 +5981,9 @@ void MarkCompactCollector::ReleaseEvacuationCandidates() {
     p->SetLiveBytes(0);
     CHECK(p->SweepingDone());
     space->ReleasePage(p);
+    if (space->identity() == SHARED_SPACE) {
+      queued_pages_to_be_freed_.push_back(p);
+    }
   }
   old_space_evacuation_pages_.clear();
   compacting_ = false;
@@ -6067,6 +6074,9 @@ void MarkCompactCollector::StartSweepSpace(PagedSpace* space) {
                        static_cast<void*>(p));
         }
         space->ReleasePage(p);
+        if (space->identity() == SHARED_SPACE) {
+          queued_pages_to_be_freed_.push_back(p);
+        }
         continue;
       }
       unused_page_present = true;
@@ -6104,10 +6114,7 @@ bool ShouldPostponeFreeingEmptyPages(LargeObjectSpace* space) {
 void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
   PtrComprCageBase cage_base(heap_->isolate());
   size_t surviving_object_size = 0;
-  const MemoryAllocator::FreeMode free_mode =
-      ShouldPostponeFreeingEmptyPages(space)
-          ? MemoryAllocator::FreeMode::kPostpone
-          : MemoryAllocator::FreeMode::kImmediately;
+  const bool postpone_freeing = ShouldPostponeFreeingEmptyPages(space);
   for (auto it = space->begin(); it != space->end();) {
     LargePageMetadata* current = *(it++);
     DCHECK(!current->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
@@ -6115,8 +6122,12 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
     if (!marking_state_->IsMarked(object)) {
       // Object is dead and page can be released.
       space->RemovePage(current);
-      heap_->memory_allocator()->Free(free_mode, current);
-
+      if (postpone_freeing) {
+        queued_pages_to_be_freed_.push_back(current);
+      } else {
+        heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
+                                        current);
+      }
       continue;
     }
     if (!v8_flags.sticky_mark_bits) {
@@ -6131,6 +6142,8 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
 
 void MarkCompactCollector::Sweep() {
   DCHECK(!sweeper_->sweeping_in_progress());
+  DCHECK(queued_pages_to_be_freed_.empty());
+
   sweeper_->InitializeMajorSweeping();
 
   TRACE_GC_EPOCH_WITH_FLOW(
