@@ -69,22 +69,29 @@ void SegmentedTable<Entry, size>::Initialize() {
   static_assert(kUseContiguousMemory);
   DCHECK(IsAligned(kReservationSize, root_space->allocation_granularity()));
 
+  constexpr size_t alignment =
+      std::max(static_cast<size_t>(kMinimumOSPageSize), kSegmentSize);
+  static_assert(alignment % kSegmentSize == 0);
   if (root_space->CanAllocateSubspaces()) {
     auto subspace = root_space->AllocateSubspace(VirtualAddressSpace::kNoHint,
-                                                 kReservationSize, kSegmentSize,
+                                                 kReservationSize, alignment,
                                                  PagePermissions::kReadWrite);
     vas_ = subspace.release();
+    segment_pool_grow_mutex_ = new base::Mutex();
+    DCHECK(UsesSegmentPool());
   } else {
     // This may be required on old Windows versions that don't support
     // VirtualAlloc2, which is required for subspaces. In that case, just use a
     // fully-backed emulated subspace.
     Address reservation_base = root_space->AllocatePages(
-        VirtualAddressSpace::kNoHint, kReservationSize, kSegmentSize,
+        VirtualAddressSpace::kNoHint, kReservationSize, alignment,
         PagePermissions::kNoAccess);
     if (reservation_base) {
       vas_ = new base::EmulatedVirtualAddressSubspace(
           root_space, reservation_base, kReservationSize, kReservationSize);
     }
+    // EmulatedVirtualAddressSubspace does not suppert AllocatePagesArray.
+    DCHECK(!UsesSegmentPool());
   }
   if (!vas_) {
     V8::FatalProcessOutOfMemory(
@@ -106,6 +113,8 @@ void SegmentedTable<Entry, size>::Initialize() {
 template <typename Entry, size_t size>
 void SegmentedTable<Entry, size>::TearDown() {
   DCHECK(is_initialized());
+
+  if (segment_pool_grow_mutex_) delete segment_pool_grow_mutex_;
 
   base_ = nullptr;
 #ifdef V8_TARGET_ARCH_64_BIT
@@ -136,6 +145,67 @@ SegmentedTable<Entry, size>::InitializeFreeList(Segment segment,
 }
 
 template <typename Entry, size_t size>
+std::optional<typename SegmentedTable<Entry, size>::Segment>
+SegmentedTable<Entry, size>::TryGetSegmentFromPool() {
+  DCHECK(UsesSegmentPool());
+  for (size_t i = 0; i < kSegmentPoolSize; ++i) {
+    uint32_t segment = segment_pool_[i].load(std::memory_order_relaxed);
+    if (segment != 0) {
+      if (segment_pool_[i].compare_exchange_weak(segment, 0,
+                                                 std::memory_order_acq_rel)) {
+        return Segment::At(segment);
+      }
+    }
+  }
+  return {};
+}
+
+template <typename Entry, size_t size>
+std::optional<typename SegmentedTable<Entry, size>::Segment>
+SegmentedTable<Entry, size>::TryAllocateSegment() {
+  if (!UsesSegmentPool()) {
+    Address start =
+        vas_->AllocatePages(VirtualAddressSpace::kNoHint, kSegmentSize,
+                            kSegmentSize, PagePermissions::kReadWrite);
+    if (!start) {
+      return {};
+    }
+    uint32_t offset = static_cast<uint32_t>(start - vas_->base());
+    return Segment::At(offset);
+  }
+
+  if (auto segment = TryGetSegmentFromPool()) {
+    return segment;
+  }
+
+  base::MutexGuard guard(*segment_pool_grow_mutex_);
+  if (auto segment = TryGetSegmentFromPool()) {
+    return segment;
+  }
+
+  static_assert((kSegmentSize * kSegmentPoolSize) % kMinimumOSPageSize == 0);
+  Address start = vas_->AllocatePagesArray(
+      VirtualAddressSpace::kNoHint, kSegmentSize, kSegmentPoolSize,
+      kMinimumOSPageSize, PagePermissions::kReadWrite);
+
+  if (!start) {
+    return {};
+  }
+
+  uint32_t start_offset = static_cast<uint32_t>(start - vas_->base());
+  Segment segment = Segment::At(start_offset);
+  for (size_t i = 0; i < kSegmentPoolSize - 1; ++i) {
+    uint32_t offset =
+        static_cast<uint32_t>(start_offset + (i + 1) * kSegmentSize);
+    DCHECK_NE(offset, 0);
+    DCHECK_EQ(segment_pool_[i].load(std::memory_order_acquire), 0);
+    segment_pool_[i].store(offset, std::memory_order_release);
+  }
+
+  return segment;
+}
+
+template <typename Entry, size_t size>
 std::pair<typename SegmentedTable<Entry, size>::Segment,
           typename SegmentedTable<Entry, size>::FreelistHead>
 SegmentedTable<Entry, size>::AllocateAndInitializeSegment() {
@@ -150,22 +220,30 @@ template <typename Entry, size_t size>
 std::optional<std::pair<typename SegmentedTable<Entry, size>::Segment,
                         typename SegmentedTable<Entry, size>::FreelistHead>>
 SegmentedTable<Entry, size>::TryAllocateAndInitializeSegment() {
-  Address start =
-      vas_->AllocatePages(VirtualAddressSpace::kNoHint, kSegmentSize,
-                          kSegmentSize, PagePermissions::kReadWrite);
-  if (!start) {
-    return {};
-  }
-  uint32_t offset = static_cast<uint32_t>((start - vas_->base()));
-  Segment segment = Segment::At(offset);
-
-  FreelistHead freelist = InitializeFreeList(segment);
-
-  return {{segment, freelist}};
+  auto segment = TryAllocateSegment();
+  if (!segment) return {};
+  FreelistHead freelist = InitializeFreeList(*segment);
+  return {{*segment, freelist}};
 }
 
 template <typename Entry, size_t size>
 void SegmentedTable<Entry, size>::FreeTableSegment(Segment segment) {
+  if (UsesSegmentPool()) {
+    // Offset 0 is used as a marker for free entries. Thus we cannot store it in
+    // the pool.
+    if (segment.offset() != 0) {
+      base::MutexGuard guard(*segment_pool_grow_mutex_);
+      for (size_t i = 0; i < kSegmentPoolSize; ++i) {
+        uint32_t cur = segment_pool_[i].load(std::memory_order_relaxed);
+        if (cur == 0) {
+          if (segment_pool_[i].compare_exchange_weak(
+                  cur, segment.offset(), std::memory_order_acq_rel)) {
+            return;
+          }
+        }
+      }
+    }
+  }
   Address segment_start = vas_->base() + segment.offset();
   vas_->FreePages(segment_start, kSegmentSize);
 }
