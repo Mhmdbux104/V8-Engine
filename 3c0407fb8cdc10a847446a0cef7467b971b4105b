@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45802b79_ce028260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T10:05:25Z",
+      "side": 1,
+      "message": "PTAL (this is very mechanical, should be very skimmable :) )",
+      "revId": "3c0407fb8cdc10a847446a0cef7467b971b4105b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dbf33ae_29772e97",
+        "filename": "test/cctest/cctest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T10:05:25Z",
+      "side": 1,
+      "message": "FYI: This is the new accessor which is being used now (instead of reading the isolate from the `v8::Context` via (`this-\u003eGetIsolate()`, see `operator-\u003e` above).",
+      "revId": "3c0407fb8cdc10a847446a0cef7467b971b4105b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
