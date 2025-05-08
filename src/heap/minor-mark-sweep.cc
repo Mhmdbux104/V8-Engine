@@ -946,6 +946,7 @@ bool MinorMarkSweepCollector::StartSweepNewSpace() {
     if (live_bytes_on_page == 0) {
       if (paged_space->ShouldReleaseEmptyPage()) {
         paged_space->ReleasePage(p);
+        heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, p);
       } else {
         sweeper()->SweepEmptyNewSpacePage(p);
       }

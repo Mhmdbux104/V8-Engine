@@ -915,7 +915,8 @@ void PagedSpaceForNewSpace::RemovePage(PageMetadata* page) {
 void PagedSpaceForNewSpace::ReleasePage(PageMetadata* page) {
   DCHECK_LE(PageMetadata::kPageSize, current_capacity_);
   current_capacity_ -= PageMetadata::kPageSize;
-  PagedSpaceBase::ReleasePageImpl(page, MemoryAllocator::FreeMode::kPool);
+  PagedSpaceBase::ReleasePageImpl(page);
+  heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, page);
 }
 
 bool PagedSpaceForNewSpace::ShouldReleaseEmptyPage() const {
