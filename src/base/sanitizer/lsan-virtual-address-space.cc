@@ -35,6 +35,22 @@ Address LsanVirtualAddressSpace::AllocatePages(Address hint, size_t size,
   return result;
 }
 
+Address LsanVirtualAddressSpace::AllocatePagesArray(
+    Address hint, size_t size, size_t count, size_t alignment,
+    PagePermissions permissions) {
+  Address result =
+      vas_->AllocatePagesArray(hint, size, count, alignment, permissions);
+#if defined(LEAK_SANITIZER)
+  if (result) {
+    for (size_t i = 0; i < count; ++i) {
+      __lsan_register_root_region(reinterpret_cast<void*>(result + i * size),
+                                  size);
+    }
+  }
+#endif  // defined(LEAK_SANITIZER)
+  return result;
+}
+
 void LsanVirtualAddressSpace::FreePages(Address address, size_t size) {
   vas_->FreePages(address, size);
 #if defined(LEAK_SANITIZER)
