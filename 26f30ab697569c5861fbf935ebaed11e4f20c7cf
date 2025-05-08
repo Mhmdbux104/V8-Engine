@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a27207c_40543b86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-05-08T10:52:10Z",
+      "side": 1,
+      "message": "In void MacroAssembler::Switch() we do similar thing, but don\u0027t have to count instructions of main body, likely due to proper use of BlockTrampolinePoolFor , can we do the same here ? or just borrow whole code from MacroAssembler::Switch() adapting it to template nature of GenSwitchTable",
+      "revId": "26f30ab697569c5861fbf935ebaed11e4f20c7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
