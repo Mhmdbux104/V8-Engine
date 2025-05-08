@@ -50,6 +50,23 @@
       "message": "LGTM thanks :)",
       "revId": "9ac4366dc6923ec2186c3fdf28a8920e8ae54660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21783a8_2d0c5fb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-08T08:08:51Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "9ac4366dc6923ec2186c3fdf28a8920e8ae54660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
