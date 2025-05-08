@@ -70,6 +70,30 @@
       },
       "revId": "cfab35ed10a587d80159eed3145d331a74ad2603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a892be_02fa51fd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3267,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T09:38:36Z",
+      "side": 1,
+      "message": "Makes sense, let\u0027s see what works better in a followup.",
+      "parentUuid": "00d216b1_0c8b89e6",
+      "range": {
+        "startLine": 3267,
+        "startChar": 7,
+        "endLine": 3267,
+        "endChar": 14
+      },
+      "revId": "cfab35ed10a587d80159eed3145d331a74ad2603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
