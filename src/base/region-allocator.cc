@@ -143,7 +143,8 @@ void RegionAllocator::Merge(AllRegionsSet::iterator prev_iter,
 }
 
 RegionAllocator::Address RegionAllocator::AllocateRegion(
-    size_t size, AllocationStrategy allocation_strategy) {
+    size_t size, AllocationStrategy allocation_strategy,
+    size_t optional_extra_alignment) {
   DCHECK_NE(size, 0);
   DCHECK(IsAligned(size, page_size_));
 
@@ -154,6 +155,16 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(
   } else {
     DCHECK_EQ(allocation_strategy, AllocationStrategy::kLargestFit);
     region = FreeListFindLargestRegion(size);
+  }
+
+  if (optional_extra_alignment &&
+      !IsAligned(region->begin(), optional_extra_alignment)) {
+    size_t start = RoundUp(region->begin(), optional_extra_alignment);
+    if (start + size <= region->end()) {
+      region = Split(region, start - region->begin());
+      DCHECK_EQ(region->begin(), start);
+      DCHECK(IsAligned(region->begin(), optional_extra_alignment));
+    }
   }
 
   if (region == nullptr) return kAllocationFailure;
