@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f4b267_d3e1a546",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-08T08:16:42Z",
+      "side": 1,
+      "message": "Yea just to make it more aggressive. It\u0027s also somewhat justifiable: usually, we look at inlined_bytecode_size because we don\u0027t know whether inlining this function without inlining its inner calls will really be beneficial or not. However, when a function call has heapnumber inputs or outputs, then we know that inlining should help at least a little bit remove heap numbers...\n\n(but yea, it\u0027s just to be aggressive :D )",
+      "parentUuid": "edb33a76_4635ee2a",
+      "range": {
+        "startLine": 285,
+        "startChar": 44,
+        "endLine": 285,
+        "endChar": 61
+      },
+      "revId": "20d15f8a687d4893e32b0f961780a63a54b7b139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a544538e_5acbe8ed",
@@ -95,6 +119,30 @@
           ]
         }
       ],
+      "revId": "20d15f8a687d4893e32b0f961780a63a54b7b139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ad9889_3ff81563",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-08T08:16:42Z",
+      "side": 1,
+      "message": "Mmmh actually I think that it\u0027s more readable without the space:\n\n```\ncandidate: JSCall node #83 with frequency 1, has_heapnum_param:0, 1 target(s):\n```\nvs\n```\ncandidate: JSCall node #83 with frequency 1, has_heapnum_param: 0, 1 target(s):\n```\n\nAnd I prefer the former. Since you labelled your comment with \"mega-nit\", I guess that you don\u0027t care deeply about this, so I\u0027ll keep it without the space :p",
+      "parentUuid": "a544538e_5acbe8ed",
+      "range": {
+        "startLine": 910,
+        "startChar": 30,
+        "endLine": 910,
+        "endChar": 32
+      },
       "revId": "20d15f8a687d4893e32b0f961780a63a54b7b139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
