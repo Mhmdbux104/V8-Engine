@@ -343,7 +343,8 @@ TF_BUILTIN(LoadIC_FunctionPrototype, CodeStubAssembler) {
   Return(LoadJSFunctionPrototype(receiver, &miss));
 
   BIND(&miss);
-  TailCallRuntime(Runtime::kLoadIC_Miss, context, receiver, name, slot, vector);
+  TailCallRuntime(Runtime::kLoadIC_Miss, context, receiver, name, slot, vector,
+                  UndefinedConstant());
 }
 
 TF_BUILTIN(StoreGlobalIC_Slow, CodeStubAssembler) {
