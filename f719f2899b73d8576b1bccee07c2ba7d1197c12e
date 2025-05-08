@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "099ef495_8f37b3e1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2866,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T08:52:57Z",
+      "side": 1,
+      "message": "I think `maybe !\u003d Just(true)` is the clearest of all, and does not require adding a new method. Thanks for the suggestion!",
+      "parentUuid": "a536efae_bc0c9dfa",
+      "range": {
+        "startLine": 2865,
+        "startChar": 2,
+        "endLine": 2866,
+        "endChar": 35
+      },
+      "revId": "f719f2899b73d8576b1bccee07c2ba7d1197c12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "506aa984_e0822950",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-05-07T10:35:13Z",
       "side": 1,
       "message": "Seeing a hundred repetitions of this pattern, I\u0027m tempted to suggest moving the logic into `api_scope.Escape`, possibly renamed to `MaybeEscape` for clarity. Something like:\n\n```\ntemplate \u003ctypename T, typename U\u003e\nrequires...\nMaybeLocal\u003cT\u003e Escape(i::MaybeDirectHandle\u003cU\u003e maybe) {\n  i::DirectHandle\u003cU\u003e result;\n  if (!maybe.ToHandle(\u0026result)) return {};\n  return Utils::ToLocal\u003cT\u003e(result);\n}\n```\n\nAnd then this function could just do:\n\n```\nreturn api_scope.Escape\u003cBigInt\u003e(i::BigInt::FromObject(i_isolate, obj));\n```\n\nWDYT? Of course that could also be a separate cleanup.",
+      "range": {
+        "startLine": 3784,
+        "startChar": 4,
+        "endLine": 3784,
+        "endChar": 14
+      },
+      "revId": "f719f2899b73d8576b1bccee07c2ba7d1197c12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff85ad2_4c87fd10",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3784,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T08:52:57Z",
+      "side": 1,
+      "message": "Nice idea! I\u0027ll try that out in a followup.",
+      "parentUuid": "506aa984_e0822950",
       "range": {
         "startLine": 3784,
         "startChar": 4,
@@ -129,6 +177,30 @@
       "writtenOn": "2025-05-07T10:35:13Z",
       "side": 1,
       "message": "could `return i::JSArrayBuffer::Detach(obj, kForceForWasmMemory, i_key);` here, as the internal function is guaranteed to return either `Nothing` or `Just(true)`.\n\nSame in 9092.",
+      "range": {
+        "startLine": 9088,
+        "startChar": 8,
+        "endLine": 9088,
+        "endChar": 32
+      },
+      "revId": "f719f2899b73d8576b1bccee07c2ba7d1197c12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "248e0fed_4aae3544",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9088,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T08:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9419a446_3e8e5c76",
       "range": {
         "startLine": 9088,
         "startChar": 8,
