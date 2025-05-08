@@ -152,6 +152,24 @@
       "parentUuid": "3951eba5_ee3cf9e8",
       "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4878b29_519836b2",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5226,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-08T10:08:00Z",
+      "side": 1,
+      "message": "As a quick fix we can relax the DCHECK for nullptr values, but that would cause creation of external table entries for all these nullptrs on deserialization. It would be great to try to avoid that.",
+      "parentUuid": "89b00ef9_dd8d9221",
+      "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
