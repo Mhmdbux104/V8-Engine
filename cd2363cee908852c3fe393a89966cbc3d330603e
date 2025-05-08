@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a728225_c268f278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-08T08:21:07Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "cd2363cee908852c3fe393a89966cbc3d330603e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595bb4af_d392e792",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-05-08T08:21:07Z",
+      "side": 1,
+      "message": "nit: Please add comments briefly describing the enum values.",
+      "range": {
+        "startLine": 271,
+        "startChar": 19,
+        "endLine": 271,
+        "endChar": 29
+      },
+      "revId": "cd2363cee908852c3fe393a89966cbc3d330603e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
