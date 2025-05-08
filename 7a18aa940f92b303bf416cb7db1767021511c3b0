@@ -33,6 +33,24 @@
       "message": "It\u0027s not the `v8::Isolate` use counter name that needs to change, but the WebDX one on the blink side. We can name ours whatever we want.",
       "revId": "7a18aa940f92b303bf416cb7db1767021511c3b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8c4daa_aaeeec8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-05-08T17:29:57Z",
+      "side": 1,
+      "message": "Okay then. The WebDX side is already fixed.",
+      "parentUuid": "a93fbc28_a454f026",
+      "revId": "7a18aa940f92b303bf416cb7db1767021511c3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
