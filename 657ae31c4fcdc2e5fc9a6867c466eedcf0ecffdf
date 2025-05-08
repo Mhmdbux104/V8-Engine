@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06659e6_c8147544",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2025-05-08T16:18:07Z",
+      "side": 1,
+      "message": "generally lg",
+      "revId": "657ae31c4fcdc2e5fc9a6867c466eedcf0ecffdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769bc821_f8297de8",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 6868,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2025-05-08T16:18:07Z",
+      "side": 1,
+      "message": "can we put \"linux\" and \"arm64\" in this path somewhere, and add a comment with a link to a bug to remove this if we start providing a linux/arm64 toolchain?",
+      "revId": "657ae31c4fcdc2e5fc9a6867c466eedcf0ecffdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
