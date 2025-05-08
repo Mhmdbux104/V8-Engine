@@ -508,21 +508,31 @@ class PageAllocator {
 
     V8_WARN_UNUSED_RESULT constexpr AllocationHint WithAddress(
         void* address) const {
-      return AllocationHint(address, may_grow_);
+      return AllocationHint(address, optional_extra_alignment_, may_grow_);
     }
 
     V8_WARN_UNUSED_RESULT constexpr AllocationHint WithMayGrow() const {
-      return AllocationHint(address_, true);
+      return AllocationHint(address_, optional_extra_alignment_, true);
+    }
+
+    V8_WARN_UNUSED_RESULT constexpr AllocationHint WithOptionalExtraAlignment(
+        size_t alignment) const {
+      return AllocationHint(address_, alignment, may_grow_);
     }
 
     bool MayGrow() const { return may_grow_; }
     void* Address() const { return address_; }
+    size_t OptionalExtraAlignment() const { return optional_extra_alignment_; }
 
    private:
-    constexpr AllocationHint(void* address, bool may_grow)
-        : address_(address), may_grow_(may_grow) {}
+    constexpr AllocationHint(void* address, size_t optional_extra_alignment,
+                             bool may_grow)
+        : address_(address),
+          optional_extra_alignment_(optional_extra_alignment),
+          may_grow_(may_grow) {}
 
     void* address_ = nullptr;
+    size_t optional_extra_alignment_ = 0;
     bool may_grow_ = false;
   };
 
