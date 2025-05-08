@@ -94,6 +94,30 @@
       },
       "revId": "cfab35ed10a587d80159eed3145d331a74ad2603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858d9bd4_0aad6ca4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3267,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-08T09:39:21Z",
+      "side": 1,
+      "message": "Though actually, maybe the direct Escape from MaybeDirectHandle is a nice helper and local enough -- I\u0027ll leave it up to you actually.",
+      "parentUuid": "00d216b1_0c8b89e6",
+      "range": {
+        "startLine": 3267,
+        "startChar": 7,
+        "endLine": 3267,
+        "endChar": 14
+      },
+      "revId": "cfab35ed10a587d80159eed3145d331a74ad2603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
