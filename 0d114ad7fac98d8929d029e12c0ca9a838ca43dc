@@ -226,6 +226,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9abe9c16_22e07d24",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-08T12:23:11Z",
+      "side": 1,
+      "message": "We don\u0027t absolutely _need_ to skip unreachable code.\nBut where we\u0027ll then use the set of basic blocks in compiler code that relies on the `WasmFullDecoder` and skips unreachable instructions. For example, for Liftoff we generate the instrumentation in `NextInstruction()`, which is not called for unreachable instructions (https://chromium-review.googlesource.com/c/v8/v8/+/6479470/2/src/wasm/baseline/liftoff-compiler.cc#9652). We can still make it work, but it would be better to have \"more precise\" basic blocks that better match what the compilers do.",
+      "parentUuid": "b55cf175_86707465",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "168ac687_7d8e91bc",
         "filename": "src/wasm/wasm-code-coverage.h",
         "patchSetId": 1
