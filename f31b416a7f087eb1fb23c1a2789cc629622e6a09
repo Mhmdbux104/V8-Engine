@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1ca199_a7d33dea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "217f9593_44b96f43",
+      "revId": "f31b416a7f087eb1fb23c1a2789cc629622e6a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7bbaa1b_8ba7cf80",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "Could rephrase the error message to `... has invalid type %s\"` to make it more generic. Also, what is the word `Immediate` doing in the message?",
       "parentUuid": "5a9f4f83_bfdd7b8f",
+      "range": {
+        "startLine": 6804,
+        "startChar": 21,
+        "endLine": 6804,
+        "endChar": 51
+      },
+      "revId": "f31b416a7f087eb1fb23c1a2789cc629622e6a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffc53ca_cd0dd99d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6804,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Done. I don\u0027t know what the `Immediate` is for as it really doesn\u0027t add any information, I copied it over from the `struct.get`. Removed and also removed from the other corresponding instructions and tests. 😊",
+      "parentUuid": "7dba0dc3_7ea42fb6",
       "range": {
         "startLine": 6804,
         "startChar": 21,

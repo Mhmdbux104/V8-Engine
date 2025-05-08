@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9270f3de_b672c4cd",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 7077,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "081d0f2c_2870499e",
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdf0f8fc_864b4f23",
@@ -172,6 +190,30 @@
       "side": 1,
       "message": "Please add a `TODO` to capture that.",
       "parentUuid": "cdf0f8fc_864b4f23",
+      "range": {
+        "startLine": 243,
+        "startChar": 33,
+        "endLine": 243,
+        "endChar": 56
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d425913e_2bb80595",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e09741b9_ac2cb6db",
       "range": {
         "startLine": 243,
         "startChar": 33,
@@ -276,6 +318,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d584ff32_cabd5476",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6811,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Yes, I\u0027m tracking these. 😊",
+      "parentUuid": "17a7eff4_9c93a1f0",
+      "range": {
+        "startLine": 6811,
+        "startChar": 25,
+        "endLine": 6811,
+        "endChar": 71
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7dfa2c9_ca65596a",
@@ -369,6 +435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9eb865_88eb1fc8",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6794,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "clang-tidy runs on gerrit would be great. 😊\nDone.",
+      "parentUuid": "eaa8e5bd_e18ff25c",
+      "range": {
+        "startLine": 6794,
+        "startChar": 10,
+        "endLine": 6794,
+        "endChar": 19
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c228bb74_00673dbc",
@@ -382,6 +472,30 @@
       "writtenOn": "2025-05-08T12:59:33Z",
       "side": 1,
       "message": "Since there is no subtyping between shared and unshared types, this could be `struct_obj.type.is_shared()`.",
+      "range": {
+        "startLine": 6813,
+        "startChar": 12,
+        "endLine": 6813,
+        "endChar": 21
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57f3e49_b9714bc3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6813,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c228bb74_00673dbc",
       "range": {
         "startLine": 6813,
         "startChar": 12,
@@ -441,6 +555,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3ebda6c7_3afdac14",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6821,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01a2dbb9_e7b30b3d",
+      "range": {
+        "startLine": 6821,
+        "startChar": 45,
+        "endLine": 6821,
+        "endChar": 54
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d0f0aba5_d5149f3e",
         "filename": "src/wasm/module-decoder-impl.h",
         "patchSetId": 9
@@ -452,6 +590,30 @@
       "writtenOn": "2025-05-08T12:59:33Z",
       "side": 1,
       "message": "Passing this through isn\u0027t exactly beautiful, but as you can see from the `is_descriptor` parameter, I didn\u0027t have a better idea either.",
+      "range": {
+        "startLine": 565,
+        "startChar": 46,
+        "endLine": 565,
+        "endChar": 60
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced1d88d_c736a9ea",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Yeah, I think it\u0027s fine for now.",
+      "parentUuid": "d0f0aba5_d5149f3e",
       "range": {
         "startLine": 565,
         "startChar": 46,
@@ -485,6 +647,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f52b6d_f224d2df",
+        "filename": "src/wasm/struct-types.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Sounds good, I added it to my shared-everything TODO list and linked this comment, should be easy then. 😊",
+      "parentUuid": "7fa22064_a0745a0b",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 13
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6da038fa_455a6b65",
@@ -498,6 +684,30 @@
       "writtenOn": "2025-05-08T12:59:33Z",
       "side": 1,
       "message": "You can use this to replace `kRefNullAnyShared` in `subtyping-unittest:499`.",
+      "range": {
+        "startLine": 1245,
+        "startChar": 30,
+        "endLine": 1245,
+        "endChar": 47
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98783d1b_afdeed18",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da038fa_455a6b65",
       "range": {
         "startLine": 1245,
         "startChar": 30,
@@ -531,6 +741,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3ac1a5_32d8975c",
+        "filename": "test/mjsunit/wasm/shared-everything/atomic-instructions.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Nice! Done.",
+      "parentUuid": "33e0c3b8_357852a2",
+      "range": {
+        "startLine": 24,
+        "startChar": 27,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54491b49_940b8b3a",
@@ -554,6 +788,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed59923_0d774486",
+        "filename": "test/mjsunit/wasm/shared-everything/atomic-instructions.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "I\u0027m really good at copy-pasting. 😊",
+      "parentUuid": "54491b49_940b8b3a",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95500562_aa555357",
@@ -567,6 +825,30 @@
       "writtenOn": "2025-05-08T12:59:33Z",
       "side": 1,
       "message": "Maybe add `out_ \u003c\u003c \" /* INVALID */ \" \u003c\u003c static_cast\u003cint\u003e(memory_order.order);` after the `switch` (or in a `default:`) just in case a fuzzer ever thinks it\u0027d be fun to emit invalid order bytes?",
+      "range": {
+        "startLine": 985,
+        "startChar": 4,
+        "endLine": 985,
+        "endChar": 5
+      },
+      "revId": "e41e9f2a8b9f8800ad60749f66c2b3f3e5b2fa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87590dc_507d0b25",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T15:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95500562_aa555357",
       "range": {
         "startLine": 985,
         "startChar": 4,
