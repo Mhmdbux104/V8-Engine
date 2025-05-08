@@ -570,6 +570,7 @@ WasmEngine::~WasmEngine() {
     // WasmImportWrapperCache's {code_allocator_} frees its memory region.
     // Here we just pacify LSan.
     delete code;
+    PrintF("Deleted potentially dead WasmCode*: %p\n", code);
   }
 
   // All AsyncCompileJobs have been canceled.
