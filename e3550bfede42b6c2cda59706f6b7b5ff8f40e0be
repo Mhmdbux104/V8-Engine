@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43f732ba_5dacbc02",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T15:18:16Z",
+      "side": 1,
+      "message": "I think this already looks simpler than the version which uses the `WasmFullDecoder`. By just iterating opcodes, it\u0027s easier to understand what actually happens. You don\u0027t need to understand how the decoder works first.\n\nI would propose to try to simplify the algorithm further. As noted in the header file, the `control_` vector is basically a vector of booleans (which blocks are currently unreachable), and is only used to populate the `unreachable` bit of new block. That\u0027s simple enough.\n\nCan we get rid of the `at_block_end_` field? This transfers information between various methods, and makes it hard to understand what exactly is happening.\n\nIf possible, we should have a simple loop over a single switch statement. I think for every opcode it\u0027s pretty simple what needs to be done. Better a bit of repetition than this switch followed by some code (with a `continue`) followed by another switch.\nIf it\u0027s a single switch, then the relation between manipulating the `control_` vector and starting/ending blocks should be more obvious.",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d66245de_e61b82a2",
         "filename": "src/wasm/basic-block-calculator.cc",
         "patchSetId": 2
@@ -14,6 +31,91 @@
       "writtenOn": "2025-05-08T14:04:13Z",
       "side": 1,
       "message": "Just to double check (I am not an expert on the exception handling proposals): Is this correct for both the legacy and new EH proposal? In particular, in the legacy proposal, `catch`/`catch_all` were followed by a list of instructions (i.e., opening a new block). That feels like we would need a `PopControl(); PushControl(opcode);` or handling similar to `else` above.\n\nVs. in the new EH proposal, `catch` clauses themselves don\u0027t \"contain\" instructions, they just reference a label, i.e., an other block to jump to (that feels more declarative, not like starting a block).\n\nAre we sure that we can use the same code for both proposals?\nAnd if not (which I get the feeling of), should we restrict us just to the new proposal and not support coverage for legacy EH?",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dde612b_249f33e5",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T15:18:16Z",
+      "side": 1,
+      "message": "Returning the vector by non-const reference looks dangerous (not from a security perspective, but from a usability perspective).\nWould it be enough for callers if we return a read-only view, i.e. a `base::Vector\u003cconst WasmCodeRange\u003e`?\nThis would also be independent of the exact data structure used to store the ranges internally then.",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e15f06_1f4f6d4e",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T15:18:16Z",
+      "side": 1,
+      "message": "Is this used anywhere?",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c68bc6_eac2c3cb",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T15:18:16Z",
+      "side": 1,
+      "message": "Is this used anywhere except of `IsTryBlock()`, which looks dead?",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750ec945_71272db1",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T15:18:16Z",
+      "side": 1,
+      "message": "nit: if we have a zone already, we could use `ZoneVector` instead of `std::vector`.",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b52af1_2607e46f",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T15:18:16Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
