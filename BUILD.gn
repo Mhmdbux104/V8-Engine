@@ -1294,6 +1294,10 @@ config("features") {
   if (v8_enable_cet_shadow_stack) {
     defines += [ "V8_ENABLE_CET_SHADOW_STACK" ]
   }
+
+  # if (v8_enable_sparkplug_plus) {
+  #   defines += [ "V8_ENABLE_SPARKPLUG_PLUS" ]
+  # }
   if (v8_enable_cet_ibt) {
     defines += [ "V8_ENABLE_CET_IBT" ]
   }
@@ -2482,6 +2486,8 @@ template("run_mksnapshot") {
       # but the target OS is really |current_os|.
       "--target_os=$current_os",
       "--target_arch=$current_cpu",
+
+      # "--trace_turbo",
 
       "--embedded_src",
       rebase_path("$target_gen_dir/embedded${suffix}.${ext}", root_build_dir),
@@ -4344,6 +4350,7 @@ v8_header_set("v8_internal_headers") {
       "src/baseline/baseline-assembler.h",
       "src/baseline/baseline-batch-compiler.h",
       "src/baseline/baseline-compiler.h",
+      "src/baseline/baseline-optimizer.h",
     ]
   }
 
@@ -5822,6 +5829,7 @@ v8_source_set("v8_base_without_compiler") {
     sources += [
       "src/baseline/baseline-batch-compiler.cc",
       "src/baseline/baseline-compiler.cc",
+      "src/baseline/baseline-optimizer.cc",
     ]
   }
 

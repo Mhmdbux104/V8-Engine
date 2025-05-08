@@ -266,6 +266,7 @@ void BaselineBatchCompiler::EnqueueFunction(DirectHandle<JSFunction> function) {
                               &is_compiled_scope);
     return;
   }
+
   if (ShouldCompileBatch(*shared)) {
     if (concurrent()) {
       CompileBatchConcurrent(*shared);

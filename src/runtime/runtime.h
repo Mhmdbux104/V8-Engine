@@ -286,6 +286,7 @@ namespace internal {
   F(BytecodeBudgetInterruptWithStackCheck_Sparkplug, 1, 1) \
   F(BytecodeBudgetInterrupt_Maglev, 1, 1)                  \
   F(BytecodeBudgetInterruptWithStackCheck_Maglev, 1, 1)    \
+  F(OptimizeBaselineCode, 1, 1)                            \
   F(NotifyContextCellStateWillChange, 1, 1)                \
   F(NewError, 2, 1)                                        \
   F(NewReferenceError, 2, 1)                               \

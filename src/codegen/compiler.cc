@@ -3087,10 +3087,10 @@ bool Compiler::Compile(Isolate* isolate, DirectHandle<JSFunction> function,
 }
 
 // static
-bool Compiler::CompileSharedWithBaseline(Isolate* isolate,
-                                         Handle<SharedFunctionInfo> shared,
-                                         Compiler::ClearExceptionFlag flag,
-                                         IsCompiledScope* is_compiled_scope) {
+bool Compiler::CompileSharedWithBaseline(
+    Isolate* isolate, Handle<SharedFunctionInfo> shared,
+    Compiler::ClearExceptionFlag flag, IsCompiledScope* is_compiled_scope,
+    MaybeHandle<FeedbackVector> feedback_vector) {
   // We shouldn't be passing uncompiled functions into this function.
   DCHECK(is_compiled_scope->is_compiled());
 
@@ -3115,7 +3115,8 @@ bool Compiler::CompileSharedWithBaseline(Isolate* isolate,
     base::ScopedTimer timer(
         v8_flags.trace_baseline || v8_flags.log_function_events ? &time_taken
                                                                 : nullptr);
-    if (!GenerateBaselineCode(isolate, shared).ToHandle(&code)) {
+    if (!GenerateBaselineCode(isolate, shared, feedback_vector)
+             .ToHandle(&code)) {
       // TODO(leszeks): This can only fail because of an OOM. Do we want to
       // report these somehow, or silently ignore them?
       return false;
@@ -3143,7 +3144,13 @@ bool Compiler::CompileBaseline(Isolate* isolate,
                                ClearExceptionFlag flag,
                                IsCompiledScope* is_compiled_scope) {
   Handle<SharedFunctionInfo> shared(function->shared(isolate), isolate);
-  if (!CompileSharedWithBaseline(isolate, shared, flag, is_compiled_scope)) {
+  MaybeHandle<FeedbackVector> feedback_vector;
+  if (function->has_feedback_vector()) {
+    feedback_vector = MaybeHandle<FeedbackVector>(
+        function->feedback_vector(isolate), isolate);
+  }
+  if (!CompileSharedWithBaseline(isolate, shared, flag, is_compiled_scope,
+                                 feedback_vector)) {
     return false;
   }
 

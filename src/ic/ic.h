@@ -64,6 +64,8 @@ class IC {
 
   static inline bool IsHandler(Tagged<MaybeObject> object);
 
+  InlineCacheHint GetInlineCacheHintMonomorphic(Tagged<MaybeObject> handler);
+
   // Notify the IC system that a feedback has changed.
   static void OnFeedbackChanged(Isolate* isolate, Tagged<FeedbackVector> vector,
                                 FeedbackSlot slot, const char* reason);

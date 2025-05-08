@@ -91,7 +91,8 @@ void RelocInfoWriter::Write(const RelocInfo* rinfo) {
     } else if (RelocInfo::IsConstPool(rmode) ||
                RelocInfo::IsVeneerPool(rmode) || RelocInfo::IsDeoptId(rmode) ||
                RelocInfo::IsDeoptPosition(rmode) ||
-               RelocInfo::IsDeoptNodeId(rmode)) {
+               RelocInfo::IsDeoptNodeId(rmode) ||
+               RelocInfo::IsPatchableNearBuiltinEntry(rmode)) {
       WriteIntData(static_cast<int>(rinfo->data()));
     }
   }
@@ -162,7 +163,8 @@ void RelocIteratorBase<RelocInfoT>::next() {
                    RelocInfo::IsVeneerPool(rmode) ||
                    RelocInfo::IsDeoptId(rmode) ||
                    RelocInfo::IsDeoptPosition(rmode) ||
-                   RelocInfo::IsDeoptNodeId(rmode)) {
+                   RelocInfo::IsDeoptNodeId(rmode) ||
+                   RelocInfo::IsPatchableNearBuiltinEntry(rmode)) {
           if (SetMode(rmode)) {
             AdvanceReadInt();
             return;
@@ -314,6 +316,8 @@ void WritableRelocInfo::set_js_dispatch_handle(
   }
 }
 
+void WritableRelocInfo::set_data(intptr_t data) { data_ = data; }
+
 void RelocInfo::set_off_heap_target_address(Address target,
                                             ICacheFlushMode icache_flush_mode) {
   DCHECK(IsCodeTargetMode(rmode_));
@@ -362,6 +366,8 @@ const char* RelocInfo::RelocModeName(RelocInfo::Mode rmode) {
       return "js dispatch handle";
     case OFF_HEAP_TARGET:
       return "off heap target";
+    case PATCHABLE_BASELINE_NEAR_BUILTIN_ENTRY:
+      return "patchable baseline near builtin entry";
     case NEAR_BUILTIN_ENTRY:
       return "near builtin entry";
     case DEOPT_SCRIPT_OFFSET:
@@ -517,6 +523,7 @@ void RelocInfo::Verify(Isolate* isolate) {
       break;
     }
     case WASM_STUB_CALL:
+    case PATCHABLE_BASELINE_NEAR_BUILTIN_ENTRY:
     case NEAR_BUILTIN_ENTRY: {
       Address addr = target_address();
       CHECK_NE(addr, kNullAddress);

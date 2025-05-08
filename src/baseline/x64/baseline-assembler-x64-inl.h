@@ -558,10 +558,12 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
   Register weight = BaselineLeaveFrameDescriptor::WeightRegister();
   Register params_size = BaselineLeaveFrameDescriptor::ParamsSizeRegister();
 
+  Label skip_baseline_optimization;
   {
     ASM_CODE_COMMENT_STRING(masm, "Update Interrupt Budget");
 
     Label skip_interrupt_label;
+
     __ AddToInterruptBudgetAndJumpIfNotExceeded(weight, &skip_interrupt_label);
     {
       __ masm()->SmiTag(params_size);
@@ -573,10 +575,33 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
 
       __ Pop(kInterpreterAccumulatorRegister, params_size);
       __ masm()->SmiUntagUnsigned(params_size);
+      __ masm() -> jmp(&skip_baseline_optimization);
     }
     __ Bind(&skip_interrupt_label);
   }
 
+  {
+    ASM_CODE_COMMENT_STRING(masm, "Check if baseline code need optimization");
+    BaselineAssembler::ScratchRegisterScope scope(&basm);
+    Register feedback_vector = scope.AcquireScratch();
+    __ masm() -> Move(feedback_vector, __ FeedbackVectorOperand());
+    uint32_t flag_mask = FeedbackVector::RequestBaselineOptimizationBit::kMask;
+    __ masm()
+        -> testw(FieldOperand(feedback_vector, FeedbackVector::kFlagsOffset),
+                 Immediate(flag_mask));
+    __ masm() -> j(zero, &skip_baseline_optimization, Label::kNear);
+
+    __ masm() -> SmiTag(params_size);
+    __ Push(params_size, kInterpreterAccumulatorRegister);
+
+    __ LoadContext(kContextRegister);
+    __ Push(MemOperand(rbp, InterpreterFrameConstants::kFunctionOffset));
+    __ CallRuntime(Runtime::kOptimizeBaselineCode, 1);
+
+    __ Pop(kInterpreterAccumulatorRegister, params_size);
+    __ masm() -> SmiUntagUnsigned(params_size);
+  }
+  __ Bind(&skip_baseline_optimization);
   BaselineAssembler::ScratchRegisterScope scope(&basm);
   Register scratch = scope.AcquireScratch();
 

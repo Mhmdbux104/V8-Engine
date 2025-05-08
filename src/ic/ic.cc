@@ -305,6 +305,11 @@ void IC::OnFeedbackChanged(const char* reason) {
   vector_set_ = true;
   Tagged<FeedbackVector> vector = nexus()->vector();
   FeedbackSlot slot = nexus()->slot();
+
+  // if (IsLoadIC() && !vector->request_baseline_optimization()) {
+  //   vector->set_request_baseline_optimization(true);
+  // }
+
   OnFeedbackChanged(isolate(), vector, slot, reason);
 }
 
@@ -316,7 +321,6 @@ void IC::OnFeedbackChanged(Isolate* isolate, Tagged<FeedbackVector> vector,
     FeedbackVector::TraceFeedbackChange(isolate, vector, slot, reason);
   }
 #endif
-
   isolate->tiering_manager()->NotifyICChanged(vector);
 }
 
@@ -703,6 +707,25 @@ bool IC::UpdatePolymorphicIC(DirectHandle<Name> name,
   return true;
 }
 
+InlineCacheHint IC::GetInlineCacheHintMonomorphic(Tagged<MaybeObject> handler) {
+  if (IsLoadIC()) {
+    if (IsSmi(handler)) {
+      int handler_value = handler.ToSmi().value();
+      LoadHandler::Kind handler_kind =
+          LoadHandler::KindBits::decode(handler_value);
+      if (handler_kind == LoadHandler::Kind::kField) {
+        bool is_inobject = LoadHandler::IsInobjectBits::decode(handler_value);
+        bool is_double = LoadHandler::IsDoubleBits::decode(handler_value);
+        if (is_inobject && !is_double) {
+          return InlineCacheHint::kLoadICInObjectNonDoubleField;
+        }
+      }
+    }
+    return InlineCacheHint::kLoadICOthersMonomorphic;
+  }
+  return InlineCacheHint::kNone;
+}
+
 void IC::UpdateMonomorphicIC(const MaybeObjectDirectHandle& handler,
                              DirectHandle<Name> name) {
   DCHECK(IsHandler(*handler));
@@ -745,9 +768,17 @@ void IC::SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler) {
   switch (state()) {
     case NO_FEEDBACK:
       UNREACHABLE();
-    case UNINITIALIZED:
+    case UNINITIALIZED: {
       UpdateMonomorphicIC(handler, name);
+      if (GetInlineCacheHintMonomorphic(*handler) ==
+          InlineCacheHint::kLoadICInObjectNonDoubleField) {
+        Tagged<FeedbackVector> vector = nexus()->vector();
+        if (!vector->request_baseline_optimization()) {
+          vector->set_request_baseline_optimization(true);
+        }
+      }
       break;
+    }
     case RECOMPUTE_HANDLER:
     case MONOMORPHIC:
       if (IsGlobalIC()) {

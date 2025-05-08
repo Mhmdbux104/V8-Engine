@@ -416,6 +416,9 @@ class FeedbackVector
   inline bool interrupt_budget_reset_by_ic_change() const;
   inline void set_interrupt_budget_reset_by_ic_change(bool value);
 
+  inline bool request_baseline_optimization() const;
+  inline void set_request_baseline_optimization(bool value);
+
   // Check if this function was ever deoptimized. This flag can be used as a
   // blanked bailout for optimizations which are not guaranteed to be deopt-loop
   // free (such as hoisting checks out of loops).
@@ -952,6 +955,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   }
 
   InlineCacheState ic_state() const;
+  InlineCacheHint ic_hint() const;
   bool IsUninitialized() const {
     return ic_state() == InlineCacheState::UNINITIALIZED;
   }
