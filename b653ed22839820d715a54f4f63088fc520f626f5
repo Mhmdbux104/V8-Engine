@@ -16,6 +16,23 @@
       "message": "PTAL. This reverts most of crrev.com/c/6512692 and replaces it with a different approach (in `js-call-reducer.cc`).",
       "revId": "b653ed22839820d715a54f4f63088fc520f626f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf588217_f4009ae1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T14:20:19Z",
+      "side": 1,
+      "message": "Nice, much simpler!",
+      "revId": "b653ed22839820d715a54f4f63088fc520f626f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
