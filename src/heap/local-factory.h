@@ -47,11 +47,11 @@ class V8_EXPORT_PRIVATE LocalFactory : public FactoryBase<LocalFactory> {
   // it's a mutable root), but it still needs to define some cache-related
   // method that are used by FactoryBase. Those method do basically nothing in
   // the case of the LocalFactory.
-  int NumberToStringCacheHash(Tagged<Smi> number);
-  int NumberToStringCacheHash(double number);
-  void NumberToStringCacheSet(DirectHandle<Object> number, int hash,
+  uint32_t NumberToStringCacheHash(Tagged<Smi> number);
+  uint32_t NumberToStringCacheHash(double number);
+  void NumberToStringCacheSet(DirectHandle<Number> number, uint32_t hash,
                               DirectHandle<String> js_string);
-  Handle<Object> NumberToStringCacheGet(Tagged<Object> number, int hash);
+  Handle<Object> NumberToStringCacheGet(Tagged<Number> number, uint32_t hash);
 
  private:
   friend class FactoryBase<LocalFactory>;

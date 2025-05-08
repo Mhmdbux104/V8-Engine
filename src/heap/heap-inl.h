@@ -390,17 +390,18 @@ uint32_t Heap::GetNextTemplateSerialNumber() {
   return next_serial_number;
 }
 
-int Heap::MaxNumberToStringCacheSize() const {
+uint32_t Heap::MaxNumberToStringCacheSize() const {
+  static_assert(kInitialNumberStringCacheSize ==
+                NumberStringCache::kInitialNumberStringCacheSize);
   // Compute the size of the number string cache based on the max newspace size.
   // The number string cache has a minimum size based on twice the initial cache
   // size to ensure that it is bigger after being made 'full size'.
   size_t number_string_cache_size = max_semi_space_size_ / 512;
   number_string_cache_size =
-      std::max(static_cast<size_t>(kInitialNumberStringCacheSize * 2),
-               std::min(static_cast<size_t>(0x4000), number_string_cache_size));
-  // There is a string and a number per entry so the length is twice the number
-  // of entries.
-  return static_cast<int>(number_string_cache_size * 2);
+      std::max<size_t>(kInitialNumberStringCacheSize * 2,
+                       std::min<size_t>(0x4000, number_string_cache_size));
+
+  return static_cast<uint32_t>(number_string_cache_size);
 }
 
 void Heap::IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,

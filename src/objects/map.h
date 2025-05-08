@@ -78,6 +78,7 @@ enum InstanceType : uint16_t;
   V(JSWeakRef)                        \
   V(Map)                              \
   V(NativeContext)                    \
+  V(NumberStringCache)                \
   V(Oddball)                          \
   V(PreparseData)                     \
   V(PropertyArray)                    \

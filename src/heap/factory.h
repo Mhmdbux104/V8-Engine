@@ -1354,16 +1354,17 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
                                            AllocationType allocation);
 
   // Functions to get the hash of a number for the number_string_cache.
-  int NumberToStringCacheHash(Tagged<Smi> number);
-  int NumberToStringCacheHash(double number);
+  V8_INLINE uint32_t NumberToStringCacheHash(Tagged<Smi> number);
+  V8_INLINE uint32_t NumberToStringCacheHash(double number);
 
-  // Attempt to find the number in a small cache.  If we finds it, return
+  // Attempt to find the number in a small cache.  If we find it, return
   // the string representation of the number.  Otherwise return undefined.
-  V8_INLINE Handle<Object> NumberToStringCacheGet(Tagged<Object> number,
-                                                  int hash);
+  V8_INLINE Handle<Object> NumberToStringCacheGet(Tagged<Number> number,
+                                                  uint32_t hash);
 
   // Update the cache with a new number-string pair.
-  V8_INLINE void NumberToStringCacheSet(DirectHandle<Object> number, int hash,
+  V8_INLINE void NumberToStringCacheSet(DirectHandle<Number> number,
+                                        uint32_t hash,
                                         DirectHandle<String> js_string);
 
   // Creates a new JSArray with the given backing storage. Performs no
