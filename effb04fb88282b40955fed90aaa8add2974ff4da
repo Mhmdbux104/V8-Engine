@@ -16,6 +16,23 @@
       "message": "+jkummerow@chromium.org for OWNERS",
       "revId": "effb04fb88282b40955fed90aaa8add2974ff4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae53da58_0dba225d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2025-05-08T16:55:07Z",
+      "side": 1,
+      "message": "Thanks for the update, Peter. But looks like I don\u0027t have the permission to vote.",
+      "revId": "effb04fb88282b40955fed90aaa8add2974ff4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
