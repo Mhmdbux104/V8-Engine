@@ -244,6 +244,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1a1f0b1_101bfe97",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-08T16:39:34Z",
+      "side": 1,
+      "message": "Almost 50KB for the `WasmFullDecoder` really does seem like a lot.\n\nAlso a clarification question on whether/how precise we need the unreachable code tracking to be: We don\u0027t want to attribute bogus samples on unreachable instructions following an unconditional control-flow transfer (`unreachable`, `br`, `return_call`, etc.). So I do understand that these instructions should terminate the current block code range. But do we have to do anything more fancy than that?\nLiftoff and Turbofan take care of not calling `NextInstruction()` in unreachable code, so there won\u0027t be any instrumentation added to unreachable code anyway.\nSo then the only downside of not tracking unreachable code will be unnecessary code ranges. How many of those will there actually be in practice? I would assume very few, since production binaries are typically optimized with Binaryen, and that would strip unreachable code for size reasons alone already.",
+      "parentUuid": "9abe9c16_22e07d24",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "168ac687_7d8e91bc",
         "filename": "src/wasm/wasm-code-coverage.h",
         "patchSetId": 1

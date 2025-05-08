@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3688adab_3f2353a4",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-08T16:39:34Z",
+      "side": 1,
+      "message": "I have a high-level algorithm/conceptual question: IIUC, a regular `call` doesn\u0027t terminate the current block, i.e., there will be only a single instrumentation at the beginning of this Wasm block (pseudo code):\n```\n\u003cincrease block counter instrumentation\u003e\ninstructions*\ncall $f\ninstructions*\nend\n```\nHowever, what if $f traps (or throws and exception or the like) and we never get to the second block of `instructions*`? There will be samples attributed to the instructions after the call, right?\nIs this intended? If not, wouldn\u0027t we want to start a new block (and code range) at each instruction following a call (i.e., the return site)?",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4f0139_8d8147c8",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-08T16:39:34Z",
+      "side": 1,
+      "message": "Not sure if I understood the current algorithm correctly (and possibly also obsolete with Clemens\u0027 proposed simplification with less global state and a single switch of each opcode): But wouldn\u0027t an `else` both terminate the current block, and at the same time start a new one? I.e., shouldn\u0027t this call `PopControl(); PushControl(opcode)`?",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d66245de_e61b82a2",
         "filename": "src/wasm/basic-block-calculator.cc",
         "patchSetId": 2
@@ -133,6 +173,23 @@
       "writtenOn": "2025-05-08T14:04:13Z",
       "side": 1,
       "message": "nit: Could you add a class comment what unit this code range is expressed in (namely byte offsets in the module wire bytes, right?).",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "444d7968_55846658",
+        "filename": "test/unittests/wasm/basic-block-calculator-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-08T16:39:34Z",
+      "side": 1,
+      "message": "As I said above: I think this case is going to be very rare in practice, so I wouldn\u0027t mind if the expectation for the `WasmCodeRange`s here includes a range `{2,8}` (even if it will never have a sample attached to it.)",
       "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
