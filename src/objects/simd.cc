@@ -4,6 +4,8 @@
 
 #include "src/objects/simd.h"
 
+#include <cstdio>
+
 #include "src/base/cpu.h"
 #include "src/codegen/cpu-features.h"
 #include "src/objects/compressed-slots.h"
