@@ -237,6 +237,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac988ad8_eed09695",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5097,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-08T07:57:21Z",
+      "side": 1,
+      "message": "Yes, I ran fuzzer locally, but mainly focus on the compile phase. Since main is exported and will be called, Do you think it\u0027s better to keep the main function signature consistent? As in Patchset 2, main return int while other functions return void.",
+      "parentUuid": "13d6f1ef_712399f9",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd0df129_898981ec",
         "filename": "src/wasm/fuzzing/random-module-generation.cc",
         "patchSetId": 2
