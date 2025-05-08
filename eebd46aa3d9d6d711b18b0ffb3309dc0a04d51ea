@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7d5f1d_ffd5227e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-08T11:44:34Z",
+      "side": 1,
+      "message": "Darius, PTAL. I\u0027m also trying to figure out how to do the equivalent in TF (in a separate CL)",
+      "revId": "eebd46aa3d9d6d711b18b0ffb3309dc0a04d51ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
