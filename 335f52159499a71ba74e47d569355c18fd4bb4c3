@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d88f1b_1b190552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-08T16:16:57Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "335f52159499a71ba74e47d569355c18fd4bb4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72cc572_b66f885b",
+        "filename": "DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-08T16:16:57Z",
+      "side": 1,
+      "message": "Copied from the archive https://github.com/llvm/llvm-project/releases/download/llvmorg-20.1.4/LLVM-20.1.4-Linux-ARM64.tar.xz\n\nThen uploaded from within `tools/sanitizers` with \n`upload_to_google_storage.py -bchromium-v8/llvm/arm64 llvm-symbolizer`.",
+      "range": {
+        "startLine": 680,
+        "startChar": 23,
+        "endLine": 680,
+        "endChar": 60
+      },
+      "revId": "335f52159499a71ba74e47d569355c18fd4bb4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

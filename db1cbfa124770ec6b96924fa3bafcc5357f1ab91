@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5466bbd0_081ece25",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 6868,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-08T16:16:57Z",
+      "side": 0,
+      "message": "Fly-by simplification: There is only a host-toolchain version, but that\u0027s not actually the one we\u0027d want. For the symbolizer to work when testing, we need it in the target toolchain. So far we\u0027ve only used sanitizers in configurations where host\u003d\u003dtarget, so it never mattered.",
+      "range": {
+        "startLine": 6868,
+        "startChar": 52,
+        "endLine": 6868,
+        "endChar": 69
+      },
+      "revId": "db1cbfa124770ec6b96924fa3bafcc5357f1ab91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

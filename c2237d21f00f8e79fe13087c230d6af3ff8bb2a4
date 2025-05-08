@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e58e6cd_bde67a58",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-08T16:16:57Z",
+      "side": 1,
+      "message": "I\u0027ll flip this only on the linux-arm64-asan bot. In an earlier patchset I set it to True to test that it\u0027s going to work:\nhttps://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_arm64_asan_rel/b8715431884259681329/overview",
+      "range": {
+        "startLine": 52,
+        "startChar": 45,
+        "endLine": 52,
+        "endChar": 50
+      },
+      "revId": "c2237d21f00f8e79fe13087c230d6af3ff8bb2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
