@@ -4,6 +4,8 @@
 
 #include "src/objects/simd.h"
 
+#include <cstdio>
+
 #include "src/base/cpu.h"
 #include "src/codegen/cpu-features.h"
 #include "src/objects/compressed-slots.h"
@@ -1082,6 +1084,9 @@ bool ArrayBufferFromHex(const base::Vector<T>& input_vector, bool is_shared,
     result = HandleRemainingHexValues(input_vector, i);
     if (result.has_value()) {
       if (is_shared) {
+        printf("i: %d\n", i);
+        printf("index: %d\n", index);
+        printf("value: %d\n", result.value());
         std::atomic_ref<uint8_t>(buffer[index++])
             .store(result.value(), std::memory_order_relaxed);
       } else {
