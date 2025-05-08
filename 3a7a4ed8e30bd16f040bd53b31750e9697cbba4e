@@ -93,6 +93,30 @@
       },
       "revId": "3a7a4ed8e30bd16f040bd53b31750e9697cbba4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8526d507_1a258904",
+        "filename": "src/compiler/use-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-08T08:27:46Z",
+      "side": 1,
+      "message": "Not right now. We can land as it is and rethink it when we run into the first issues.",
+      "parentUuid": "41cf6dab_0fe0d9d1",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "3a7a4ed8e30bd16f040bd53b31750e9697cbba4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
