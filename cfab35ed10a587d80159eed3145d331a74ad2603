@@ -22,6 +22,30 @@
       },
       "revId": "cfab35ed10a587d80159eed3145d331a74ad2603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78343d77_7738a2af",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3267,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-08T09:00:33Z",
+      "side": 1,
+      "message": "I am currently adding an `EscapeMaybe` method to the scope that takes a `MaybeDirectHandle` and returns a `MaybeLocal`. We already have one on the `InternalEscapableScope` that takes `MaybeLocal` and returns `MaybeLocal`. Are you suggesting sticking to that signature and adding a `ToMaybeLocal` function that translates from `MaybeDirectHandle` to `MaybeLocal`?",
+      "parentUuid": "f79236a7_fdec9ee8",
+      "range": {
+        "startLine": 3267,
+        "startChar": 7,
+        "endLine": 3267,
+        "endChar": 14
+      },
+      "revId": "cfab35ed10a587d80159eed3145d331a74ad2603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
