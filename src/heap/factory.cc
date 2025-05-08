@@ -1934,6 +1934,15 @@ DirectHandle<WasmSuspenderObject> Factory::NewWasmSuspenderObject() {
   return suspender;
 }
 
+DirectHandle<WasmContinuationObject> Factory::NewWasmContinuationObject() {
+  Tagged<Map> map = *wasm_continuation_object_map();
+  Tagged<WasmContinuationObject> obj =
+      Cast<WasmContinuationObject>(AllocateRawWithImmortalMap(
+          map->instance_size(), AllocationType::kOld, map));
+
+  return handle(obj, isolate());
+}
+
 DirectHandle<WasmExportedFunctionData> Factory::NewWasmExportedFunctionData(
     DirectHandle<Code> export_wrapper,
     DirectHandle<WasmTrustedInstanceData> instance_data,

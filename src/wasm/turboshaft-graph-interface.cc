@@ -156,9 +156,9 @@ OpIndex WasmGraphBuilderBase::CallRuntime(
   OpIndex centry_stub =
       __ Load(isolate_root, LoadOp::Kind::RawAligned(),
               MemoryRepresentation::UintPtr(), builtin_slot_offset);
-  // CallRuntime is always called with 0 or 1 argument, so a vector of size 4
-  // always suffices.
-  SmallZoneVector<OpIndex, 4> centry_args(zone);
+  // CallRuntime is always called with 2 or fewer arguments, so a vector of size
+  // 5 always suffices.
+  SmallZoneVector<OpIndex, 5> centry_args(zone);
   for (OpIndex arg : args) centry_args.emplace_back(arg);
   centry_args.emplace_back(__ ExternalConstant(ExternalReference::Create(f)));
   centry_args.emplace_back(__ Word32Constant(fun->nargs));
@@ -4002,7 +4002,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   void ContNew(FullDecoder* decoder, const ContIndexImmediate& imm,
                const Value& func_ref, Value* result) {
-    UNIMPLEMENTED();
+    result->op = CallRuntime(decoder->zone(), Runtime::kWasmAllocateNewCont,
+                             {func_ref.op, __ Word32Constant(imm.index.index)},
+                             __ NoContextConstant());
   }
 
   void ContBind(FullDecoder* decoder, const ContIndexImmediate& orig_imm,

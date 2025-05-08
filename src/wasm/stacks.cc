@@ -163,6 +163,13 @@ bool StackMemory::IsValidContinuation(Tagged<WasmContinuationObject> cont) {
   return current_cont_ == cont;
 }
 
+Tagged<WasmContinuationObject> StackMemory::SetCurrentContinuation(
+    Tagged<WasmContinuationObject> cont) {
+  Tagged<WasmContinuationObject> current = current_cont_;
+  current_cont_ = cont;
+  return current;
+}
+
 std::unique_ptr<StackMemory> StackPool::GetOrAllocate() {
   while (size_ > kMaxSize) {
     size_ -= freelist_.back()->allocated_size();
