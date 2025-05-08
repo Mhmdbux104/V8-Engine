@@ -86,6 +86,12 @@ Address VirtualAddressSpace::AllocatePages(Address hint, size_t size,
                    static_cast<OS::MemoryPermission>(permissions)));
 }
 
+Address VirtualAddressSpace::AllocatePagesArray(Address hint, size_t size,
+                                                size_t count, size_t alignment,
+                                                PagePermissions permissions) {
+  return AllocatePages(hint, size * count, alignment, permissions);
+}
+
 void VirtualAddressSpace::FreePages(Address address, size_t size) {
   DCHECK(IsAligned(address, allocation_granularity()));
   DCHECK(IsAligned(size, allocation_granularity()));
@@ -244,9 +250,27 @@ Address VirtualAddressSubspace::AllocatePages(Address hint, size_t size,
   DCHECK(IsAligned(size, allocation_granularity()));
   DCHECK(IsSubset(permissions, max_page_permissions()));
 
+  return AllocatePagesArray(hint, size, 1, alignment, permissions);
+}
+
+Address VirtualAddressSubspace::AllocatePagesArray(
+    Address hint, size_t page_size, size_t count, size_t alignment,
+    PagePermissions permissions) {
+  size_t size = page_size * count;
+  DCHECK(IsAligned(alignment, allocation_granularity()));
+  DCHECK(IsAligned(hint, alignment));
+  DCHECK(IsAligned(size, allocation_granularity()));
+  DCHECK(IsSubset(permissions, max_page_permissions()));
+
   MutexGuard guard(&mutex_);
 
-  Address address = region_allocator_.AllocateRegion(hint, size, alignment);
+  Address address;
+  if (count == 1) {
+    address = region_allocator_.AllocateRegion(hint, size, alignment);
+  } else {
+    address = region_allocator_.AllocateRegionArray(hint, page_size, count,
+                                                    alignment);
+  }
   if (address == RegionAllocator::kAllocationFailure) return kNullAddress;
 
   if (!reservation_.Allocate(reinterpret_cast<void*>(address), size,
