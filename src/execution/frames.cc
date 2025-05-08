@@ -72,6 +72,24 @@ Address AddressOf(const StackHandler* handler) {
 
 }  // namespace
 
+#if V8_ENABLE_WEBASSEMBLY
+bool IsWasmToJsWrapperCSA(Isolate* isolate, Address pc) {
+  Tagged<Code> wrapper =
+      isolate->builtins()->code(Builtin::kWasmToJsWrapperCSA);
+  if (pc >= wrapper->instruction_start() && pc <= wrapper->instruction_end()) {
+    return true;
+  }
+
+  EmbeddedData embedded_data = EmbeddedData::FromBlob();
+  if (pc >= embedded_data.InstructionStartOf(Builtin::kWasmToJsWrapperCSA) &&
+      pc <= embedded_data.InstructionEndOf(Builtin::kWasmToJsWrapperCSA)) {
+    return true;
+  }
+
+  return false;
+}
+#endif
+
 // Iterator that supports traversing the stack handlers of a
 // particular frame. Needs to know the top of the handler chain.
 class StackHandlerIterator {
@@ -1017,9 +1035,7 @@ StackFrame::Type StackFrameIteratorForProfiler::ComputeStackFrameType(
   // fast_c_call_caller_pc_address, for which authentication does not work.
   const Address pc = StackFrame::unauthenticated_pc(state->pc_address);
 #if V8_ENABLE_WEBASSEMBLY
-  Tagged<Code> wrapper =
-      isolate()->builtins()->code(Builtin::kWasmToJsWrapperCSA);
-  if (pc >= wrapper->instruction_start() && pc <= wrapper->instruction_end()) {
+  if (IsWasmToJsWrapperCSA(isolate(), pc)) {
     return StackFrame::WASM_TO_JS;
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -1997,8 +2013,7 @@ void TypedFrame::Iterate(RootVisitor* v) const {
   CHECK(entry->code.has_value());
   Tagged<GcSafeCode> code = entry->code.value();
 #if V8_ENABLE_WEBASSEMBLY
-  bool is_generic_wasm_to_js =
-      code->is_builtin() && code->builtin_id() == Builtin::kWasmToJsWrapperCSA;
+  bool is_generic_wasm_to_js = IsWasmToJsWrapperCSA(isolate(), inner_pointer);
   bool is_optimized_wasm_to_js = this->type() == WASM_TO_JS_FUNCTION;
   if (is_generic_wasm_to_js) {
     IterateParamsOfGenericWasmToJSWrapper(v);
@@ -2250,10 +2265,7 @@ bool CommonFrame::HasTaggedOutgoingParams(
       wasm::GetWasmCodeManager()->LookupCode(isolate(), callee_pc());
   if (wasm_callee) return false;
 
-  Tagged<Code> wrapper =
-      isolate()->builtins()->code(Builtin::kWasmToJsWrapperCSA);
-  if (callee_pc() >= wrapper->instruction_start() &&
-      callee_pc() <= wrapper->instruction_end()) {
+  if (IsWasmToJsWrapperCSA(isolate(), callee_pc())) {
     return false;
   }
   return code_lookup->has_tagged_outgoing_params();
@@ -3531,11 +3543,7 @@ bool WasmFrame::at_to_number_conversion() const {
     return pos == 1;
   }
 
-  InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry =
-      isolate()->inner_pointer_to_code_cache()->GetCacheEntry(callee_pc());
-  CHECK(entry->code.has_value());
-  Tagged<GcSafeCode> code = entry->code.value();
-  if (code->builtin_id() != Builtin::kWasmToJsWrapperCSA) {
+  if (!IsWasmToJsWrapperCSA(isolate(), callee_pc())) {
     return false;
   }
 
