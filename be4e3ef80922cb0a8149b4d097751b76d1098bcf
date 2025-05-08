@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c98b10d_27027c5b",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-08T18:12:41Z",
+      "side": 1,
+      "message": "How about just `PushParamsAndDie`?\n\nThere are sandbox tests which corrupt strings and now we have a flaky  \"sandbox escape\" because instead of crashing we hit stack overflow while collecting a stack trace containing this bad string (see `test/mjsunit/sandbox/regress/regress-crbug-335810507.js`).",
+      "revId": "be4e3ef80922cb0a8149b4d097751b76d1098bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
