@@ -255,6 +255,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b95d002a_360ee810",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5097,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-08T08:10:36Z",
+      "side": 1,
+      "message": "Yeah, so I think in an ideal scenario what we\u0027d do is use the 2 S128 stores.\nFor simplicity you could just emit a single load of 4 bytes for any 4 Bytes within those 32 bytes we stored into. This way, if something goes wrong during revectorization, we have a certain chance of detecting it. (another option would be to load 8 i32s, xor them and then return that result, this has a higher chance of detecting any miscompilation leading to wrong execution results.",
+      "parentUuid": "ac988ad8_eed09695",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd0df129_898981ec",
         "filename": "src/wasm/fuzzing/random-module-generation.cc",
         "patchSetId": 2
