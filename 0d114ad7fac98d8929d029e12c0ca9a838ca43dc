@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c6d412_57119315",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-08T11:57:09Z",
+      "side": 1,
+      "message": "This should be a relic of a previous implementation; removed.",
+      "parentUuid": "9df80476_28f962ee",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9735f1eb_65dba48e",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71e14174_2f034c95",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-08T11:57:09Z",
+      "side": 1,
+      "message": "Starting with `0` makes the lcov output a little better, in my opinion, it\u0027s a little weird if the (func ... and locals declaration have zero count, and the first instruction has a count equal to the number of times that function was invoked.\nBut this can be changed, of course, if you think it makes little sense.",
+      "parentUuid": "9735f1eb_65dba48e",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6329350_a5da59cb",
         "filename": "src/wasm/basic-block-calculator.cc",
         "patchSetId": 1
@@ -65,6 +101,30 @@
       "writtenOn": "2025-05-07T09:27:47Z",
       "side": 1,
       "message": "For all instructions listed here, \"ends the current block\" means that the block ends *after* that instruction, right? Can we make this clear somewhere in this comment?",
+      "range": {
+        "startLine": 35,
+        "startChar": 26,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b3ee13_7f266320",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-08T11:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6329350_a5da59cb",
       "range": {
         "startLine": 35,
         "startChar": 26,
@@ -112,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78d5d238_0af60cfc",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-08T11:57:09Z",
+      "side": 1,
+      "message": "I modified the code to use a `BytecodeIterator`. The generated code is much smaller, on release_x64 (Windows) build the binary size of `d8` only increases of 1024 bytes, so we save 48KB.\nHowever, we now have to reimplement all the logic to recognize unreachable code, which comes for free with `WasmFullDecoder`. In particular, `WasmFullDecoder` provides all the logic to recognize `Catch` blocks that are unreachable because there is no possible `Throw` in the corresponding `Try` block and I don\u0027t think we should reimplement all that complex logic here.\nSo, personally I would prefer paying the 48KB price and go back to the previous implementation.",
+      "parentUuid": "67b7ff88_92df99f6",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "168ac687_7d8e91bc",
         "filename": "src/wasm/wasm-code-coverage.h",
         "patchSetId": 1
@@ -123,6 +201,30 @@
       "writtenOn": "2025-05-07T09:27:47Z",
       "side": 1,
       "message": "Both seem unused in this header.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6678b902_3938ee04",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-08T11:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "168ac687_7d8e91bc",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -156,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf79eeb_a0b7e273",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-08T11:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b11dce8_a3f29e30",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4698deb_665714c8",
@@ -169,6 +295,30 @@
       "writtenOn": "2025-05-07T09:27:47Z",
       "side": 1,
       "message": "Those two can be constexpr. If you set `kNoCodePosition` as the default value for the two fields, you can even use the default constructor for the first one.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8153c283_baf6f099",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-08T11:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4698deb_665714c8",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -196,6 +346,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ddadaf8_d58900c9",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-08T11:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a008fb09_4f0e64de",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87838e3d_38a59d2b",
@@ -209,6 +377,24 @@
       "writtenOn": "2025-05-07T09:27:47Z",
       "side": 1,
       "message": "Please split this in two lines.",
+      "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0eb4f0c_b98aaac2",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-08T11:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87838e3d_38a59d2b",
       "revId": "0d114ad7fac98d8929d029e12c0ca9a838ca43dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
