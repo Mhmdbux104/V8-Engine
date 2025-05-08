@@ -169,7 +169,9 @@ struct JSBuiltinDispatchHandleRoot {
     builtin_entry_table)                                                       \
   V(BuiltinTable, Builtins::kBuiltinCount* kSystemPointerSize, builtin_table)  \
   V(ActiveStack, kSystemPointerSize, active_stack)                             \
-  ISOLATE_DATA_FIELDS_LEAPTIERING(V)
+  ISOLATE_DATA_FIELDS_LEAPTIERING(V)                                           \
+  V(RawArgument0, kDoubleSize, raw_argument0)                                  \
+  V(RawArgument1, kDoubleSize, raw_argument1)
 
 #ifdef V8_COMPRESS_POINTERS
 #define ISOLATE_DATA_FIELDS_POINTER_COMPRESSION(V)      \
@@ -353,6 +355,16 @@ class IsolateData final {
         builtin)];
   }
 #endif  // V8_ENABLE_LEAPTIERING_BOOL && !V8_STATIC_DISPATCH_HANDLES_BOOL
+
+  // Accessors for raw arguments passed to runtime functions.
+  double GetRawDoubleArgument(uint32_t index) const {
+    DCHECK_LE(index, arraysize(raw_arguments_));
+    return raw_arguments_[index].double_value_;
+  }
+  Address GetRawAddressArgument(uint32_t index) const {
+    DCHECK_LE(index, arraysize(raw_arguments_));
+    return raw_arguments_[index].address_value_;
+  }
 
   bool stack_is_iterable() const {
     DCHECK(stack_is_iterable_ == 0 || stack_is_iterable_ == 1);
@@ -554,6 +566,19 @@ class IsolateData final {
   JSDispatchHandle
       builtin_dispatch_table_[JSBuiltinDispatchHandleRoot::kTableSize] = {};
 #endif  // V8_ENABLE_LEAPTIERING_BOOL && !V8_STATIC_DISPATCH_HANDLES_BOOL
+
+  // Location for passing raw values to runtime functions.
+  union RawArgument {
+    Address address_value_;
+    double double_value_;
+  };
+  union {
+    struct {
+      RawArgument raw_argument0_;
+      RawArgument raw_argument1_;
+    };
+    RawArgument raw_arguments_[2] = {};
+  };
 
   // Ensure the size is 8-byte aligned in order to make alignment of the field
   // following the IsolateData field predictable. This solves the issue with
