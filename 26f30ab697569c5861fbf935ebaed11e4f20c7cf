@@ -16,6 +16,24 @@
       "message": "In void MacroAssembler::Switch() we do similar thing, but don\u0027t have to count instructions of main body, likely due to proper use of BlockTrampolinePoolFor , can we do the same here ? or just borrow whole code from MacroAssembler::Switch() adapting it to template nature of GenSwitchTable",
       "revId": "26f30ab697569c5861fbf935ebaed11e4f20c7cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768e0c55_d6441e46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-05-08T10:54:26Z",
+      "side": 1,
+      "message": "You also can put a label and bind it right before \n```  for (size_t index \u003d 0; index \u003c case_count; ++index) {```\nThose you can get offset for table start using that label, not counting via auipc",
+      "parentUuid": "1a27207c_40543b86",
+      "revId": "26f30ab697569c5861fbf935ebaed11e4f20c7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
