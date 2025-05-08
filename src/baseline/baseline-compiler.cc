@@ -945,6 +945,18 @@ void BaselineCompiler::VisitGetNamedProperty() {
   CallBuiltin<Builtin::kLoadICBaseline>(RegisterOperand(0),  // object
                                         Constant<Name>(1),   // name
                                         IndexAsTagged(2));   // slot
+  // uint8_t flag = Flag8(3);
+  // InlineCacheHint hint = static_cast<InlineCacheHint>(flag);
+  // if (hint == InlineCacheHint::kLoadICInObjectNonDoubleField) {
+  //   CallBuiltin<Builtin::kLoadICInObjectNonDoubleFieldBaseline>(
+  //       RegisterOperand(0),  // object
+  //       Constant<Name>(1),   // name
+  //       IndexAsTagged(2));   // slot
+  // } else {
+  //   CallBuiltin<Builtin::kLoadICBaseline>(RegisterOperand(0),  // object
+  //                                         Constant<Name>(1),   // name
+  //                                         IndexAsTagged(2));   // slot
+  // }
 }
 
 void BaselineCompiler::VisitGetNamedPropertyFromSuper() {
