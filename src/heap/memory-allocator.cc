@@ -109,6 +109,12 @@ Address MemoryAllocator::AllocateAlignedMemory(
   if (hint.MayGrow()) {
     page_allocation_hint = page_allocation_hint.WithMayGrow();
   }
+#if V8_OS_LINUX
+  if (page_size == PageSize::kLarge) {
+    page_allocation_hint =
+        page_allocation_hint.WithOptionalExtraAlignment(2 * MB);
+  }
+#endif
   VirtualMemory reservation(page_allocator, chunk_size, page_allocation_hint,
                             alignment, permissions);
   if (!reservation.IsReserved()) return HandleAllocationFailure(executable);

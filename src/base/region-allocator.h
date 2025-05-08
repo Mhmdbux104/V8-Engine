@@ -76,8 +76,10 @@ class V8_BASE_EXPORT RegionAllocator final {
 
   // Allocates region of |size| (must be |page_size|-aligned). Returns
   // the address of the region on success or kAllocationFailure.
-  Address AllocateRegion(size_t size, AllocationStrategy allocation_strategy =
-                                          AllocationStrategy::kFirstFit);
+  Address AllocateRegion(
+      size_t size,
+      AllocationStrategy allocation_strategy = AllocationStrategy::kFirstFit,
+      size_t optional_extra_alignment = 0);
   // Same as above but tries to randomize the region displacement.
   Address AllocateRegion(RandomNumberGenerator* rng, size_t size);
 

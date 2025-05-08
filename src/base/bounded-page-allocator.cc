@@ -56,10 +56,13 @@ void* BoundedPageAllocator::AllocatePages(size_t size, size_t alignment,
       hint.MayGrow() ? RegionAllocator::AllocationStrategy::kLargestFit
                      : RegionAllocator::AllocationStrategy::kFirstFit;
 
+  const size_t optional_extra_alignment = hint.OptionalExtraAlignment();
+
   if (address == RegionAllocator::kAllocationFailure) {
     if (alignment <= allocate_page_size_) {
       // TODO(ishell): Consider using randomized version here.
-      address = region_allocator_.AllocateRegion(size, allocation_strategy);
+      address = region_allocator_.AllocateRegion(size, allocation_strategy,
+                                                 optional_extra_alignment);
     } else {
       address = region_allocator_.AllocateAlignedRegion(size, alignment);
     }
