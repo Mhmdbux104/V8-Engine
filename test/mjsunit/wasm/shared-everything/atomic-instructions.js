@@ -77,23 +77,22 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
         kAtomicPrefix, kExprStructAtomicGet, kAtomicSeqCst, struct, 1,
       ])
       .exportFunc();
-    // TODO(mliedtke): This requires new ISel support in Turbofan and Liftoff.
-    // builder.addFunction("atomicGetRef", makeSig(
-    //     [wasmRefNullType(struct)],
-    //     [wasmRefNullType(kWasmAnyRef).shared()]))
-    //   .addBody([
-    //     kExprLocalGet, 0,
-    //     kAtomicPrefix, kExprStructAtomicGet, kAtomicSeqCst, struct, 2,
-    //   ])
-    //   .exportFunc();
+    builder.addFunction("atomicGetRef", makeSig(
+        [wasmRefNullType(struct)],
+        [wasmRefNullType(kWasmAnyRef).shared()]))
+      .addBody([
+        kExprLocalGet, 0,
+        kAtomicPrefix, kExprStructAtomicGet, kAtomicSeqCst, struct, 2,
+      ])
+      .exportFunc();
 
     let wasm = builder.instantiate().exports;
     let structObj = wasm.newStruct(42, -64n, "test");
     assertEquals(42, wasm.atomicGet32(structObj));
     assertEquals(-64n, wasm.atomicGet64(structObj));
-    // assertEquals("test", wasm.atomicGetRef(structObj));
+    assertEquals("test", wasm.atomicGetRef(structObj));
     assertTraps(kTrapNullDereference, () => wasm.atomicGet32(null));
     assertTraps(kTrapNullDereference, () => wasm.atomicGet64(null));
-    // assertTraps(kTrapNullDereference, () => wasm.atomicGetRef(null));
+    assertTraps(kTrapNullDereference, () => wasm.atomicGetRef(null));
   }
 })();
