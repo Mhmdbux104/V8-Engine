@@ -185,6 +185,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5785b675_ccf9b72d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-05-08T14:32:01Z",
+      "side": 1,
+      "message": "Comparing three versions:\n1. No CSS, from around April 10.\n2. CSS with high addresses and stack filtering, same date.\n3. CSS with this patch, recent.\n\nNotice that 1 and 2 are a month earlier than 3.\n\nThe results are for all JetStream stories on my Linux cloudtop:\n- Number of full GC: with CSS it\u0027s a bit lower --- 44 vs 37 vs 37.\n- Number of minor GC: same but even lower now --- 4304 vs 4277 vs 4007.\n- Total time spent in GC: higher with CSS, much better now --- 6132 vs 8351 vs 6676 (ms).\n- Max new space size: higher with CSS, much better now --- 18726 vs 19386 vs 18847 (KB).\n- Max old space size: significantly higher with CSS, dramatically better now --- 161k vs 639k vs 237k (KB).\n\n(The only other significant difference is in the size of code space, which has gone up with the latest version, but I think it\u0027s not related to CSS but to other changes since April 10.)\n\nI think that the differences in max new/old space shows that compaction is really happening. I think that the performance improvement is not only due to faster GCs, but also because of less fragmentation.\n\nI\u0027m not sure if it\u0027s worth spending more time explaining this; I can\u0027t see a reason for not landing this CL.",
+      "parentUuid": "62760f74_960ce0df",
+      "range": {
+        "startLine": 17,
+        "startChar": 60,
+        "endLine": 17,
+        "endChar": 65
+      },
+      "revId": "244d0cdad361642d4110a19be0b9f153df7c6b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0b5cb07d_6f56a2eb",
