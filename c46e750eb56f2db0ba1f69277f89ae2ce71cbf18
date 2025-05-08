@@ -170,6 +170,24 @@
       "parentUuid": "89b00ef9_dd8d9221",
       "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739284ec_e2fc6ccc",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5226,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-05-08T16:33:23Z",
+      "side": 1,
+      "message": "There are still another DCHECK after removing this one: the one in `DCHECK(!tag_range.IsEmpty())` in `IsolateForPointerCompression::GetExternalPointerTableFor()` - I could remove that one again (then it\u0027ll just assume the null pointer is never shared which seems fine) though I am not sure whether there are other places that assume this would not be possible.\n\nAgree that skipping those might be ideal - maybe squeezing information about what interceptor it has into the available bits in InterceptorInfoFlags during serialization and use those bits to deserialize null pointers directly would be good enough?",
+      "parentUuid": "e4878b29_519836b2",
+      "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
