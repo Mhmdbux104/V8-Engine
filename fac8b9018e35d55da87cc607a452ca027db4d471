@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9b4a41_f832a5ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-09T14:15:13Z",
+      "side": 1,
+      "message": "PTAL. Will wait until Monday for landing this.\n\nThis is under the caveat that the new feature exhibits no observable differences.",
+      "revId": "fac8b9018e35d55da87cc607a452ca027db4d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
