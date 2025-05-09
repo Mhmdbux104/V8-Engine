@@ -2404,8 +2404,8 @@ const Operator* SimplifiedOperatorBuilder::TransitionAndStoreElement(
 
 const Operator* SimplifiedOperatorBuilder::StoreSignedSmallElement() {
   return zone()->New<Operator>(IrOpcode::kStoreSignedSmallElement,
-                               Operator::kNoDeopt | Operator::kNoThrow,
-                               "StoreSignedSmallElement", 3, 1, 1, 0, 1, 0);
+                               Operator::kNoThrow, "StoreSignedSmallElement", 3,
+                               1, 1, 0, 1, 0);
 }
 
 const Operator* SimplifiedOperatorBuilder::TransitionAndStoreNumberElement(
