@@ -97,12 +97,34 @@ class ObjectPreProcessor final {
             kFunctionTemplateInfoCallbackTag),
         o->callback(isolate_));  // Pass the non-redirected value.
   }
+#if V8_ENABLE_GEARBOX
+  V8_INLINE void ResetPlaceholderBuiltin(Tagged<Code> code) {
+    Builtin builtin_id = code->builtin_id();
+    if (Builtins::HasVariants(builtin_id)) {
+      // we shouldn't directly check for two different code object equal or not,
+      // because in the serialization process, v8 will copy builtin code object
+      // to another place firstly, so if we directly check for address of code
+      // object, it will fail.
+      DCHECK_EQ(isolate_->builtins()->code(builtin_id)->builtin_id(),
+                builtin_id);
+      // printf("serializer code builtin id: %s\n",
+      // Builtins::name(code->builtin_id()));
+      Tagged<Code> src = isolate_->builtins()->code(Builtin::kIllegal);
+      Code::CopyFieldsWithGearbox(code, src, isolate_, false);
+    }
+    // printf("serialization builtin id: %s\n",
+    // Builtins::name(code->builtin_id()));
+  }
+#endif
   void PreProcessCode(Tagged<Code> o) {
     o->ClearInstructionStartForSerialization(isolate_);
     CHECK(!o->has_source_position_table_or_bytecode_offset_table());
     CHECK(!o->has_deoptimization_data_or_interpreter_data());
 #ifdef V8_ENABLE_LEAPTIERING
     CHECK_EQ(o->js_dispatch_handle(), kNullJSDispatchHandle);
+#endif
+#if V8_ENABLE_GEARBOX
+    ResetPlaceholderBuiltin(o);
 #endif
   }
 
