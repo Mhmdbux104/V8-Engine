@@ -110,6 +110,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   TNode<Smi> CheckSmi(TNode<Object> value);
   TNode<Number> CheckNumber(TNode<Object> value);
   TNode<String> CheckString(TNode<Object> value);
+  TNode<String> CheckSeqOneByteString(TNode<Object> value);
   TNode<Number> CheckBounds(TNode<Number> value, TNode<Number> limit,
                             CheckBoundsFlags flags = {});
 
@@ -789,6 +790,12 @@ TNode<String> JSCallReducerAssembler::CheckString(TNode<Object> value) {
                                           value, effect(), control()));
 }
 
+TNode<String> JSCallReducerAssembler::CheckSeqOneByteString(
+    TNode<Object> value) {
+  return AddNode<String>(graph()->NewNode(simplified()->CheckSeqOneByteString(),
+                                          value, effect(), control()));
+}
+
 TNode<Number> JSCallReducerAssembler::CheckBounds(TNode<Number> value,
                                                   TNode<Number> limit,
                                                   CheckBoundsFlags flags) {
@@ -1171,7 +1178,20 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeCharAt() {
   TNode<Object> receiver = ReceiverInput();
   TNode<Object> index = ArgumentOrZero(0);
 
-  TNode<String> receiver_string = CheckString(receiver);
+  MapInference inference(broker(), receiver, effect());
+  bool is_seq_one_byte_string =
+      inference.AllOfInstanceTypes([](InstanceType instance_type) {
+        return InstanceTypeChecker::IsSeqString(instance_type) &&
+               InstanceTypeChecker::IsOneByteString(instance_type);
+      });
+
+  TNode<String> receiver_string;
+  if (is_seq_one_byte_string) {
+    receiver_string = CheckSeqOneByteString(receiver);
+  } else {
+    receiver_string = CheckString(receiver);
+  }
+
   TNode<Number> index_smi = CheckSmi(index);
   TNode<Number> length = StringLength(receiver_string);
 
@@ -1181,10 +1201,18 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeCharAt() {
       .Then(_ { return EmptyStringConstant(); })
       .Else(_ {
         return SelectIf<String>(NumberLessThan(index_smi, length))
-            .Then(_ {
-              return StringFromSingleCharCode(TNode<Number>::UncheckedCast(
-                  StringCharCodeAt(receiver_string,
-                                   TypeGuard(Type::Unsigned32(), index_smi))));
+            .Then(_->TNode<String> {
+              if (is_seq_one_byte_string) {
+                return StringFromSingleOneByteCharCode(
+                    TNode<Smi>::UncheckedCast(SeqOneByteStringCharCodeAt(
+                        receiver_string,
+                        TypeGuard(Type::Unsigned32(), index_smi))));
+              } else {
+                return StringFromSingleCharCode(
+                    TNode<Number>::UncheckedCast(StringCharCodeAt(
+                        receiver_string,
+                        TypeGuard(Type::Unsigned32(), index_smi))));
+              }
             })
             .Else(_ { return EmptyStringConstant(); })
             .ExpectTrue()
