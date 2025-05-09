@@ -1443,7 +1443,7 @@ class Sweeper::SweeperImpl final {
     using Handle = SingleThreadedHandle;
 
     static constexpr auto kMaxSweepDuration =
-        v8::base::TimeDelta::FromMilliseconds(5);
+        v8::base::TimeDelta::FromMicroseconds(500);
 
     IncrementalSweepTask(SweeperImpl& sweeper, cppgc::TaskPriority priority)
         : sweeper_(sweeper),
