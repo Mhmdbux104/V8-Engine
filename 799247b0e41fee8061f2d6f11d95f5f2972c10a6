@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c5e7085_67159a55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-09T13:14:53Z",
+      "side": 1,
+      "message": "+ Michi for base/* and heap/*\n\n@ Stephen : since your last review I disabled the pooling on windows, since it has an allocation granularity of 64kb. And I prefill the pool now when we create the table.",
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
