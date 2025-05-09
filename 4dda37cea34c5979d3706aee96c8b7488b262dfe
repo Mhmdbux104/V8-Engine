@@ -51,6 +51,24 @@
       "parentUuid": "bdce2ee8_08ee3b39",
       "revId": "4dda37cea34c5979d3706aee96c8b7488b262dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4744de_39d65c7b",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T08:09:48Z",
+      "side": 1,
+      "message": "I meant the colon after the \"TODO\". You used \"TODO: (issue): \", where it should be \"TODO(issue): \".\nURL is fine.",
+      "parentUuid": "f171a047_6e0adc38",
+      "revId": "4dda37cea34c5979d3706aee96c8b7488b262dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
