@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7d5d7f_36cae723",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T14:23:15Z",
+      "side": 1,
+      "message": "Leszek, PTAL.\nJakob K. FYI.\nJakob L.: There seems to be an issue with the RegExp API, returning `Null` in a `MaybeLocal\u003cv8::Object\u003e`. I think this needs to return `MaybeLocal\u003cv8::Value\u003e` instead.",
+      "revId": "28875e000b91d4aaa588d3a73901998bf6024245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bdc92b_6bd0938b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8087,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T14:23:15Z",
+      "side": 1,
+      "message": "Jakob L, FYI, there seems to be an issue with this API. I placed a TODO in your name.",
+      "revId": "28875e000b91d4aaa588d3a73901998bf6024245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
