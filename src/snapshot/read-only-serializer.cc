@@ -97,6 +97,28 @@ class ObjectPreProcessor final {
             kFunctionTemplateInfoCallbackTag),
         o->callback(isolate_));  // Pass the non-redirected value.
   }
+#if V8_ENABLE_GEARBOX
+  V8_INLINE void ResetPlaceholderBuiltin(Tagged<Code> code) {
+    if (Builtins::IsISXBuiltin(potential_ISX_id_)) {
+      // we shouldn't directly check for two different code object equal or not,
+      // because in the serialization process, v8 will copy builtin code object
+      // to another place firstly, so if we directly check for address of code
+      // object, it will fail.
+      Builtin cur_builtin_id = Builtins::GetNextBuiltin(potential_ISX_id_);
+      DCHECK_EQ(isolate_->builtins()->code(cur_builtin_id)->builtin_id(),
+                code->builtin_id());
+      // printf("serializer code builtin id: %s\n",
+      // Builtins::name(code->builtin_id()));
+      Tagged<Code> src = isolate_->builtins()->code(Builtin::kIllegal);
+      Code::CopyFieldsWithGearbox(code, src, isolate_, false);
+      // We should use the placeholder id instead of kIllegal.
+      code->set_builtin_id(cur_builtin_id);
+    }
+    potential_ISX_id_ = code->builtin_id();
+    // printf("serialization builtin id: %s\n",
+    // Builtins::name(code->builtin_id()));
+  }
+#endif
   void PreProcessCode(Tagged<Code> o) {
     o->ClearInstructionStartForSerialization(isolate_);
     CHECK(!o->has_source_position_table_or_bytecode_offset_table());
@@ -104,10 +126,16 @@ class ObjectPreProcessor final {
 #ifdef V8_ENABLE_LEAPTIERING
     CHECK_EQ(o->js_dispatch_handle(), kNullJSDispatchHandle);
 #endif
+#if V8_ENABLE_GEARBOX
+    ResetPlaceholderBuiltin(o);
+#endif
   }
 
   Isolate* const isolate_;
   ExternalReferenceEncoder extref_encoder_;
+#if V8_ENABLE_GEARBOX
+  Builtin potential_ISX_id_ = Builtins::kFirst;
+#endif
 };
 
 struct ReadOnlySegmentForSerialization {
