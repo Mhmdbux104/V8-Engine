@@ -33,6 +33,24 @@
       "message": "Nit: This syntax is slightly unusual; should be `TODO(issue): ...`.\nAlso the comment for the TODO seems inverted. Should this be \"Use a prebuilt ... TODO(issue): Switch to bundled...\"?",
       "revId": "4dda37cea34c5979d3706aee96c8b7488b262dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f171a047_6e0adc38",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-09T07:57:39Z",
+      "side": 1,
+      "message": "Right, I fix the inversion. With the syntax you mean to just use the issue number? The reason that I like a full URL is that from more tools you get clickable links, e.g. from within editors and the like. While TODO(number) only creates a link in very few chrome tools and there not even in all of them.",
+      "parentUuid": "bdce2ee8_08ee3b39",
+      "revId": "4dda37cea34c5979d3706aee96c8b7488b262dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
