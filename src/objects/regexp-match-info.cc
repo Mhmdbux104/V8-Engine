@@ -19,7 +19,7 @@ DirectHandle<RegExpMatchInfo> RegExpMatchInfo::New(Isolate* isolate,
       Allocate(isolate, capacity, &no_gc, allocation);
 
   ReadOnlyRoots roots{isolate};
-  MemsetTagged(result->RawFieldOfFirstElement(), Smi::zero(), capacity);
+  MemsetTagged<Smi::zero().ptr()>(result->RawFieldOfFirstElement(), capacity);
   result->set_number_of_capture_registers(capacity);
   result->set_last_subject(*isolate->factory()->empty_string(),
                            SKIP_WRITE_BARRIER);
