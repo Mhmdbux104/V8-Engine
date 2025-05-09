@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c755949_adcbafa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2025-05-09T09:55:13Z",
+      "side": 1,
+      "message": "Hi there!\n\nThis turns table-switches on on Arm64, but also on x64 for bytecode handlers. Overall, this looks like an overall win, although in my own experiments it may sometime regress.\n\nWDYT? I wonder if there\u0027s any additional benchmarking I should do.\n\nThanks,\nPierre",
+      "revId": "6216a83936491d4e995d27e930068c00f39a3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
