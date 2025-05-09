@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e769972e_8f4d32d0",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-09T15:31:40Z",
+      "side": 1,
+      "message": "I simplified the code and removed the double switch-loop. I still need to keep a `bool at_block_end` that says whether the next instruction should start a block, but it is not a data member anymore.",
+      "parentUuid": "43f732ba_5dacbc02",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3688adab_3f2353a4",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-08T16:39:34Z",
       "side": 1,
       "message": "I have a high-level algorithm/conceptual question: IIUC, a regular `call` doesn\u0027t terminate the current block, i.e., there will be only a single instrumentation at the beginning of this Wasm block (pseudo code):\n```\n\u003cincrease block counter instrumentation\u003e\ninstructions*\ncall $f\ninstructions*\nend\n```\nHowever, what if $f traps (or throws and exception or the like) and we never get to the second block of `instructions*`? There will be samples attributed to the instructions after the call, right?\nIs this intended? If not, wouldn\u0027t we want to start a new block (and code range) at each instruction following a call (i.e., the return site)?",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9d74c4_45c09cb0",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-09T15:31:40Z",
+      "side": 1,
+      "message": "Ignoring traps is by design, otherwise every load/store instruction would terminate its basic block. This was discussed in the spec https://docs.google.com/document/d/1NaD50lRija9DxHfb8X_rRlJ8EriqG_R20GM9E8Xf9ig/edit?pli\u003d1\u0026tab\u003dt.0.\n\nBut exceptions thrown by called functions are a very good point. Here we terminate blocks on throws, so probably it would make sense to terminate blocks also on call instructions. However, I am not sure this will work well with Turbofan/Turboshaft which does not split its basic blocks on call instruction, if I remember correctly.",
+      "parentUuid": "3688adab_3f2353a4",
       "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac772a3_56dd096a",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-09T15:31:40Z",
+      "side": 1,
+      "message": "All this code is gone. :)",
+      "parentUuid": "8c4f0139_8d8147c8",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66245de_e61b82a2",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-05-08T14:04:13Z",
       "side": 1,
       "message": "Just to double check (I am not an expert on the exception handling proposals): Is this correct for both the legacy and new EH proposal? In particular, in the legacy proposal, `catch`/`catch_all` were followed by a list of instructions (i.e., opening a new block). That feels like we would need a `PopControl(); PushControl(opcode);` or handling similar to `else` above.\n\nVs. in the new EH proposal, `catch` clauses themselves don\u0027t \"contain\" instructions, they just reference a label, i.e., an other block to jump to (that feels more declarative, not like starting a block).\n\nAre we sure that we can use the same code for both proposals?\nAnd if not (which I get the feeling of), should we restrict us just to the new proposal and not support coverage for legacy EH?",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d0d932_ec885fd0",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-09T15:31:40Z",
+      "side": 1,
+      "message": "All this code is gone.",
+      "parentUuid": "d66245de_e61b82a2",
       "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee94bc6_9a706b06",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-09T15:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dde612b_249f33e5",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49e15f06_1f4f6d4e",
@@ -105,6 +201,24 @@
       "writtenOn": "2025-05-08T15:18:16Z",
       "side": 1,
       "message": "Is this used anywhere?",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aca1f3a_0f561cce",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-09T15:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49e15f06_1f4f6d4e",
       "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d14440e_e31de9c8",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-09T15:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c68bc6_eac2c3cb",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "750ec945_71272db1",
@@ -139,6 +271,24 @@
       "writtenOn": "2025-05-08T15:18:16Z",
       "side": 1,
       "message": "nit: if we have a zone already, we could use `ZoneVector` instead of `std::vector`.",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be209ae6_d7c0dd5e",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-09T15:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "750ec945_71272db1",
       "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "927f3011_ecc0292c",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-09T15:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1b52af1_2607e46f",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5831bb5_d4a3314f",
@@ -177,6 +345,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b2486e_c89b7d6f",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-09T15:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5831bb5_d4a3314f",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "444d7968_55846658",
@@ -190,6 +376,24 @@
       "writtenOn": "2025-05-08T16:39:34Z",
       "side": 1,
       "message": "As I said above: I think this case is going to be very rare in practice, so I wouldn\u0027t mind if the expectation for the `WasmCodeRange`s here includes a range `{2,8}` (even if it will never have a sample attached to it.)",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7519c449_50f5cfdd",
+        "filename": "test/unittests/wasm/basic-block-calculator-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-09T15:31:40Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "444d7968_55846658",
       "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
