@@ -33,6 +33,7 @@ Reduction RedundancyElimination::Reduce(Node* node) {
     case IrOpcode::kCheckFloat64Hole:
     case IrOpcode::kCheckHeapObject:
     case IrOpcode::kCheckIf:
+    case IrOpcode::kCheckSeqOneByteString:
     case IrOpcode::kCheckInternalizedString:
     case IrOpcode::kCheckNotTaggedHole:
     case IrOpcode::kCheckNumber:
@@ -46,6 +47,7 @@ Reduction RedundancyElimination::Reduce(Node* node) {
     // These are not really check nodes, but behave the same in that they can be
     // folded together if repeated with identical inputs.
     case IrOpcode::kStringCharCodeAt:
+    case IrOpcode::kSeqOneByteStringCharCodeAt:
     case IrOpcode::kStringCodePointAt:
     case IrOpcode::kStringFromCodePointAt:
     case IrOpcode::kStringSubstring:
@@ -183,9 +185,15 @@ Subsumption CheckSubsumes(Node const* a, Node const* b,
     if (a->opcode() == IrOpcode::kCheckInternalizedString &&
         b->opcode() == IrOpcode::kCheckString) {
       // CheckInternalizedString(node) implies CheckString(node)
+    } else if (a->opcode() == IrOpcode::kCheckSeqOneByteString &&
+               b->opcode() == IrOpcode::kCheckString) {
+      // CheckSeqOneByteString(node) implies CheckString(node)
     } else if (a->opcode() == IrOpcode::kCheckString &&
                b->opcode() == IrOpcode::kCheckStringOrStringWrapper) {
       // CheckString(node) implies CheckStringOrStringWrapper(node)
+    } else if (a->opcode() == IrOpcode::kCheckSeqOneByteString &&
+               b->opcode() == IrOpcode::kCheckStringOrStringWrapper) {
+      // CheckSeqOneByteString(node) implies CheckStringOrStringWrapper(node)
     } else if (a->opcode() == IrOpcode::kCheckInternalizedString &&
                b->opcode() == IrOpcode::kCheckStringOrStringWrapper) {
       // CheckInteralizedString(node) implies CheckStringOrStringWrapper(node)
