@@ -7604,8 +7604,9 @@ class TransitionAndStoreArrayElement
                                           const compiler::MapRef& double_map)
       : Base(bitfield), fast_map_(fast_map), double_map_(double_map) {}
 
-  static constexpr OpProperties kProperties =
-      OpProperties::AnySideEffects() | OpProperties::DeferredCall();
+  static constexpr OpProperties kProperties = OpProperties::AnySideEffects() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::LazyDeopt();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kInt32,
       ValueRepresentation::kTagged};
@@ -10795,8 +10796,9 @@ class TransitionElementsKind
         transition_target_(transition_target) {}
 
   // TODO(leszeks): Special case the case where all transitions are fast.
-  static constexpr OpProperties kProperties =
-      OpProperties::AnySideEffects() | OpProperties::DeferredCall();
+  static constexpr OpProperties kProperties = OpProperties::AnySideEffects() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::LazyDeopt();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
@@ -10832,6 +10834,7 @@ class TransitionElementsKindOrCheckMap
         transition_sources_(transition_sources),
         transition_target_(transition_target) {}
 
+  // FIXME: this can lazy deopt, too!
   // TODO(leszeks): Special case the case where all transitions are fast.
   static constexpr OpProperties kProperties = OpProperties::AnySideEffects() |
                                               OpProperties::DeferredCall() |

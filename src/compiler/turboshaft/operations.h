@@ -5996,7 +5996,7 @@ struct StoreDataViewElementOp
 };
 
 struct TransitionAndStoreArrayElementOp
-    : FixedArityOperationT<3, TransitionAndStoreArrayElementOp> {
+    : FixedArityOperationT<4, TransitionAndStoreArrayElementOp> {
   enum class Kind : uint8_t {
     kElement,
     kNumberElement,
@@ -6014,7 +6014,8 @@ struct TransitionAndStoreArrayElementOp
           .CanReadHeapMemory()
           .CanWriteHeapMemory()
           // We rely on the input type and a valid index.
-          .CanDependOnChecks();
+          .CanDependOnChecks()
+          .CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   base::Vector<const MaybeRegisterRepresentation> inputs_rep(
@@ -6027,16 +6028,16 @@ struct TransitionAndStoreArrayElementOp
   V<JSArray> array() const { return Base::input<JSArray>(0); }
   V<WordPtr> index() const { return Base::input<WordPtr>(1); }
   V<Any> value() const { return Base::input<Any>(2); }
+  V<FrameState> frame_state() const { return Base::input<FrameState>(3); }
 
   TransitionAndStoreArrayElementOp(V<JSArray> array, V<WordPtr> index,
-                                   V<Any> value, Kind kind,
-                                   MaybeIndirectHandle<Map> fast_map,
+                                   V<Any> value, V<FrameState> frame_state,
+                                   Kind kind, MaybeIndirectHandle<Map> fast_map,
                                    MaybeIndirectHandle<Map> double_map)
-      : Base(array, index, value),
+      : Base(array, index, value, frame_state),
         kind(kind),
         fast_map(fast_map),
         double_map(double_map) {}
-
 
   RegisterRepresentation value_representation() const {
     switch (kind) {
@@ -6585,10 +6586,10 @@ struct MaybeGrowFastElementsOp
 };
 
 struct TransitionElementsKindOp
-    : FixedArityOperationT<1, TransitionElementsKindOp> {
+    : FixedArityOperationT<2, TransitionElementsKindOp> {
   ElementsTransition transition;
 
-  static constexpr OpEffects effects = OpEffects().CanCallAnything();
+  static constexpr OpEffects effects = OpEffects().CanCallAnything().CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   base::Vector<const MaybeRegisterRepresentation> inputs_rep(
@@ -6597,10 +6598,11 @@ struct TransitionElementsKindOp
   }
 
   OpIndex object() const { return Base::input(0); }
+  V<FrameState> frame_state() const { return Base::input<FrameState>(1); }
 
-  TransitionElementsKindOp(OpIndex object, const ElementsTransition& transition)
-      : Base(object), transition(transition) {}
-
+  TransitionElementsKindOp(OpIndex object, V<FrameState> frame_state,
+                           const ElementsTransition& transition)
+      : Base(object, frame_state), transition(transition) {}
 
   auto options() const { return std::tuple{transition}; }
 };

@@ -1927,6 +1927,7 @@ OpIndex GraphBuilder::Process(
     case IrOpcode::kTransitionAndStoreElement:
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          dominating_frame_state,
           TransitionAndStoreArrayElementOp::Kind::kElement,
           FastMapParameterOf(node->op()).object(),
           DoubleMapParameterOf(node->op()).object());
@@ -1934,6 +1935,7 @@ OpIndex GraphBuilder::Process(
     case IrOpcode::kTransitionAndStoreNumberElement:
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          dominating_frame_state,
           TransitionAndStoreArrayElementOp::Kind::kNumberElement, {},
           DoubleMapParameterOf(node->op()).object());
       return OpIndex::Invalid();
@@ -1945,12 +1947,14 @@ OpIndex GraphBuilder::Process(
               : TransitionAndStoreArrayElementOp::Kind::kNonNumberElement;
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
-          kind, FastMapParameterOf(node->op()).object(), {});
+          dominating_frame_state, kind, FastMapParameterOf(node->op()).object(),
+          {});
       return OpIndex::Invalid();
     }
     case IrOpcode::kStoreSignedSmallElement:
+    CHECK(dominating_frame_state.valid());
       __ StoreSignedSmallElement(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                                 Map(node->InputAt(2)));
+                                 Map(node->InputAt(2)), dominating_frame_state);
       return OpIndex::Invalid();
 
     case IrOpcode::kCompareMaps: {
@@ -2312,7 +2316,7 @@ OpIndex GraphBuilder::Process(
     }
 
     case IrOpcode::kTransitionElementsKind:
-      __ TransitionElementsKind(Map(node->InputAt(0)),
+      __ TransitionElementsKind(Map(node->InputAt(0)), dominating_frame_state,
                                 ElementsTransitionOf(node->op()));
       return OpIndex::Invalid();
     case IrOpcode::kTransitionElementsKindOrCheckMap: {

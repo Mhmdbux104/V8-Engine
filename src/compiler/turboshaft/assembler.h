@@ -3946,12 +3946,12 @@ class TurboshaftAssemblerOpInterface
     return CallRuntime<typename RuntimeCallDescriptor::TerminateExecution>(
         isolate, frame_state, context, LazyDeoptOnThrow::kNo, {});
   }
-  V<Object> CallRuntime_TransitionElementsKind(Isolate* isolate,
-                                               V<Context> context,
-                                               V<HeapObject> object,
-                                               V<Map> target_map) {
+  V<Object> CallRuntime_TransitionElementsKind(
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,
+      V<Context> context, V<HeapObject> object, V<Map> target_map) {
     return CallRuntime<typename RuntimeCallDescriptor::TransitionElementsKind>(
-        isolate, context, {object, target_map});
+        isolate, frame_state, context, LazyDeoptOnThrow::kNo,
+        {object, target_map});
   }
   V<Object> CallRuntime_TryMigrateInstance(Isolate* isolate, V<Context> context,
                                            V<HeapObject> heap_object) {
@@ -4663,16 +4663,18 @@ class TurboshaftAssemblerOpInterface
 
   void TransitionAndStoreArrayElement(
       V<JSArray> array, V<WordPtr> index, V<Any> value,
+      V<turboshaft::FrameState> frame_state,
       TransitionAndStoreArrayElementOp::Kind kind, MaybeHandle<Map> fast_map,
       MaybeHandle<Map> double_map) {
-    ReduceIfReachableTransitionAndStoreArrayElement(array, index, value, kind,
-                                                    fast_map, double_map);
+    ReduceIfReachableTransitionAndStoreArrayElement(
+        array, index, value, frame_state, kind, fast_map, double_map);
   }
 
   void StoreSignedSmallElement(V<JSArray> array, V<WordPtr> index,
-                               V<Word32> value) {
+                               V<Word32> value,
+                               V<turboshaft::FrameState> frame_state) {
     TransitionAndStoreArrayElement(
-        array, index, value,
+        array, index, value, frame_state,
         TransitionAndStoreArrayElementOp::Kind::kSignedSmallElement, {}, {});
   }
 
@@ -4761,8 +4763,9 @@ class TurboshaftAssemblerOpInterface
   }
 
   void TransitionElementsKind(V<HeapObject> object,
+                              V<turboshaft::FrameState> frame_state,
                               const ElementsTransition& transition) {
-    ReduceIfReachableTransitionElementsKind(object, transition);
+    ReduceIfReachableTransitionElementsKind(object, frame_state, transition);
   }
   void TransitionElementsKindOrCheckMap(
       V<HeapObject> object, V<Map> map, V<turboshaft::FrameState> frame_state,
