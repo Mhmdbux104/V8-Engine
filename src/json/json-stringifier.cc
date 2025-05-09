@@ -3522,7 +3522,9 @@ MaybeDirectHandle<Object> FastJsonStringify(Isolate* isolate,
         }
         ASSIGN_RETURN_ON_EXCEPTION(
             isolate, ret,
-            isolate->factory()->NewRawOneByteString(static_cast<int>(length)));
+            isolate->factory()->NewRawOneByteString(
+                static_cast<int>(length), AllocationType::kYoung,
+                AllocationHint().WithMayGrow()));
       }
       one_byte_stringifier.CopyResultTo(ret->GetChars(no_gc));
       return ret;
@@ -3537,9 +3539,11 @@ MaybeDirectHandle<Object> FastJsonStringify(Isolate* isolate,
         if (total_length > String::kMaxLength) {
           THROW_NEW_ERROR(isolate, NewInvalidStringLengthError());
         }
-        ASSIGN_RETURN_ON_EXCEPTION(isolate, ret,
-                                   isolate->factory()->NewRawTwoByteString(
-                                       static_cast<int>(total_length)));
+        ASSIGN_RETURN_ON_EXCEPTION(
+            isolate, ret,
+            isolate->factory()->NewRawTwoByteString(
+                static_cast<int>(total_length), AllocationType::kYoung,
+                AllocationHint().WithMayGrow()));
       }
       base::uc16* chars = ret->GetChars(no_gc);
       if (one_byte_length > 0) {
