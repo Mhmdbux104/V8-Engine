@@ -20,6 +20,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e7b0475b_54e19b64",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3770,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-09T14:33:20Z",
+      "side": 1,
+      "message": "I guess I need to port these to use the JSPrimitive Union...",
+      "range": {
+        "startLine": 3770,
+        "startChar": 10,
+        "endLine": 3770,
+        "endChar": 26
+      },
+      "revId": "28875e000b91d4aaa588d3a73901998bf6024245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "19bdc92b_6bd0938b",
         "filename": "src/api/api.cc",
         "patchSetId": 2
