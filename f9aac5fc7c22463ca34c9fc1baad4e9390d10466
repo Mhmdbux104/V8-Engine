@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "971ea95b_fecf84a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-05-09T12:02:31Z",
+      "side": 1,
+      "message": "Hello,\n\nMay I ask for how long the `v8_enable_temporal_support` is going to be available? Some of our platforms on ppc64/s390x do not yet fully support Rust. We can continue the V8 compilation by setting `v8_enable_temporal_support \u003d false` but does this mean Temporal will not work at all with no fallback? what are the implications of that?",
+      "revId": "f9aac5fc7c22463ca34c9fc1baad4e9390d10466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
