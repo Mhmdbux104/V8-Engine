@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35bcab92_2df1ce1e",
+        "filename": "src/common/segmented-table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-09T07:57:45Z",
+      "side": 1,
+      "message": "maybe use a unique_ptr for this?",
+      "range": {
+        "startLine": 242,
+        "startChar": 13,
+        "endLine": 242,
+        "endChar": 14
+      },
+      "revId": "188f58acbd3bc1ef0896d7ae60991e1ba4970de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcecc7db_5cea42f8",
+        "filename": "src/sandbox/external-entity-table-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-09T07:57:45Z",
+      "side": 1,
+      "message": "Could we always unseal all kNumReadOnlySegments in the UnsealScope and skip this SetPagePermissions + the ZeroInternalNullEntry() above?",
+      "range": {
+        "startLine": 295,
+        "startChar": 33,
+        "endLine": 295,
+        "endChar": 51
+      },
+      "revId": "188f58acbd3bc1ef0896d7ae60991e1ba4970de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
