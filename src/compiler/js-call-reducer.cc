@@ -8725,7 +8725,8 @@ Reduction JSCallReducer::ReduceRegExpPrototypeTest(Node* node) {
 
   for (MapRef map : regexp_maps) {
     access_infos.push_back(broker()->GetPropertyAccessInfo(
-        map, broker()->exec_string(), AccessMode::kLoad));
+        map, broker()->exec_string(), AccessMode::kLoad,
+        PropertyAccessSpeculationMode::kDefault));
   }
 
   PropertyAccessInfo ai_exec =

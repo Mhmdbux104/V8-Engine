@@ -900,8 +900,9 @@ OptionalNameRef JSHeapBroker::GetNameFeedback(FeedbackNexus const& nexus) {
   return MakeRefAssumeMemoryFence(this, raw_name);
 }
 
-PropertyAccessInfo JSHeapBroker::GetPropertyAccessInfo(MapRef map, NameRef name,
-                                                       AccessMode access_mode) {
+PropertyAccessInfo JSHeapBroker::GetPropertyAccessInfo(
+    MapRef map, NameRef name, AccessMode access_mode,
+    PropertyAccessSpeculationMode speculation_mode) {
   DCHECK_NOT_NULL(dependencies_);
 
   PropertyAccessTarget target({map, name, access_mode});
@@ -909,8 +910,8 @@ PropertyAccessInfo JSHeapBroker::GetPropertyAccessInfo(MapRef map, NameRef name,
   if (it != property_access_infos_.end()) return it->second;
 
   AccessInfoFactory factory(this, zone());
-  PropertyAccessInfo access_info =
-      factory.ComputePropertyAccessInfo(map, name, access_mode);
+  PropertyAccessInfo access_info = factory.ComputePropertyAccessInfo(
+      map, name, access_mode, speculation_mode);
   TRACE(this, "Storing PropertyAccessInfo for "
                   << access_mode << " of property " << name << " on map "
                   << map);

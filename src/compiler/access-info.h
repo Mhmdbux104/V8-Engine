@@ -241,8 +241,9 @@ class AccessInfoFactory final {
       ElementAccessFeedback const& feedback,
       ZoneVector<ElementAccessInfo>* access_infos) const;
 
-  PropertyAccessInfo ComputePropertyAccessInfo(MapRef map, NameRef name,
-                                               AccessMode access_mode) const;
+  PropertyAccessInfo ComputePropertyAccessInfo(
+      MapRef map, NameRef name, AccessMode access_mode,
+      PropertyAccessSpeculationMode speculation_mode) const;
 
   PropertyAccessInfo ComputeDictionaryProtoAccessInfo(
       MapRef receiver_map, NameRef name, JSObjectRef holder,
@@ -270,14 +271,14 @@ class AccessInfoFactory final {
   PropertyAccessInfo LookupTransition(MapRef map, NameRef name,
                                       OptionalJSObjectRef holder,
                                       PropertyAttributes attrs) const;
-  PropertyAccessInfo ComputeDataFieldAccessInfo(MapRef receiver_map, MapRef map,
-                                                NameRef name,
-                                                OptionalJSObjectRef holder,
-                                                InternalIndex descriptor,
-                                                AccessMode access_mode) const;
+  PropertyAccessInfo ComputeDataFieldAccessInfo(
+      MapRef receiver_map, MapRef map, NameRef name, OptionalJSObjectRef holder,
+      InternalIndex descriptor, AccessMode access_mode,
+      PropertyAccessSpeculationMode speculation_mode) const;
   PropertyAccessInfo ComputeAccessorDescriptorAccessInfo(
       MapRef receiver_map, NameRef name, MapRef map, OptionalJSObjectRef holder,
-      InternalIndex descriptor, AccessMode access_mode) const;
+      InternalIndex descriptor, AccessMode access_mode,
+      PropertyAccessSpeculationMode speculation_mode) const;
 
   PropertyAccessInfo Invalid() const {
     return PropertyAccessInfo::Invalid(zone());

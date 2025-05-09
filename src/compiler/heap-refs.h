@@ -71,6 +71,11 @@ inline bool IsDefiningStore(AccessMode mode) {
   return mode == AccessMode::kStoreInLiteral || mode == AccessMode::kDefine;
 }
 
+enum class PropertyAccessSpeculationMode {
+  kDefault,
+  kNoConstantLoads,
+};
+
 enum class OddballType : uint8_t {
   kNone,     // Not an Oddball.
   kBoolean,  // True or False.

@@ -6235,8 +6235,10 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
       return {};
     }
 
-    compiler::PropertyAccessInfo access_info =
-        broker()->GetPropertyAccessInfo(map, feedback.name(), access_mode);
+    // TODO(olivf): Pick speculation mode.
+    compiler::PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
+        map, feedback.name(), access_mode,
+        compiler::PropertyAccessSpeculationMode::kNoConstantLoads);
     access_infos_for_feedback.push_back(access_info);
   }
 
@@ -12581,7 +12583,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
   compiler::MapRef receiver_map = callable.map(broker());
   compiler::NameRef name = broker()->has_instance_symbol();
   compiler::PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
-      receiver_map, name, compiler::AccessMode::kLoad);
+      receiver_map, name, compiler::AccessMode::kLoad,
+      compiler::PropertyAccessSpeculationMode::kDefault);
 
   // TODO(v8:11457) Support dictionary mode holders here.
   if (access_info.IsInvalid() || access_info.HasDictionaryHolder()) {
