@@ -16,6 +16,24 @@
       "message": "PTAL. Nico reviewed the counterpart CL https://crrev.com/c/6531244, but took the afternoon off...",
       "revId": "95da3a07595f582d406590683907a19af148ce25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793ce2e8_3304cbd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-09T13:04:57Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ll be rubberstamping here.",
+      "parentUuid": "cd26b23e_a4e0b1ec",
+      "revId": "95da3a07595f582d406590683907a19af148ce25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
