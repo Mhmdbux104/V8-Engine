@@ -372,7 +372,7 @@ class JsonStringifier {
                  : static_cast<Tagged_t>(string.ptr());
     }
 
-    void Clear() { MemsetTagged(keys_, Smi::zero(), kSize); }
+    void Clear() { MemsetTagged<Smi::zero().ptr()>(keys_, kSize); }
 
     static void UpdatePointersCallback(void* cache) {
       reinterpret_cast<SimplePropertyKeyCache*>(cache)->Clear();

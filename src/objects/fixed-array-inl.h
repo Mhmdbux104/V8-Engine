@@ -328,7 +328,8 @@ Handle<TrustedFixedArray> TrustedFixedArray::New(IsolateT* isolate,
   std::optional<DisallowGarbageCollection> no_gc;
   Handle<TrustedFixedArray> result =
       Cast<TrustedFixedArray>(Allocate(isolate, capacity, &no_gc, allocation));
-  MemsetTagged((*result)->RawFieldOfFirstElement(), Smi::zero(), capacity);
+  MemsetTagged<Smi::zero().ptr()>((*result)->RawFieldOfFirstElement(),
+                                  capacity);
   return result;
 }
 
@@ -347,7 +348,8 @@ Handle<ProtectedFixedArray> ProtectedFixedArray::New(IsolateT* isolate,
   Handle<ProtectedFixedArray> result = Cast<ProtectedFixedArray>(Allocate(
       isolate, capacity, &no_gc,
       shared ? AllocationType::kSharedTrusted : AllocationType::kTrusted));
-  MemsetTagged((*result)->RawFieldOfFirstElement(), Smi::zero(), capacity);
+  MemsetTagged<Smi::zero().ptr()>((*result)->RawFieldOfFirstElement(),
+                                  capacity);
   return result;
 }
 
@@ -651,7 +653,8 @@ Handle<TrustedWeakFixedArray> TrustedWeakFixedArray::New(IsolateT* isolate,
   std::optional<DisallowGarbageCollection> no_gc;
   Handle<TrustedWeakFixedArray> result = Cast<TrustedWeakFixedArray>(
       Allocate(isolate, capacity, &no_gc, AllocationType::kTrusted));
-  MemsetTagged((*result)->RawFieldOfFirstElement(), Smi::zero(), capacity);
+  MemsetTagged<Smi::zero().ptr()>((*result)->RawFieldOfFirstElement(),
+                                  capacity);
   return result;
 }
 
@@ -666,7 +669,8 @@ Handle<ProtectedWeakFixedArray> ProtectedWeakFixedArray::New(IsolateT* isolate,
   std::optional<DisallowGarbageCollection> no_gc;
   Handle<ProtectedWeakFixedArray> result = Cast<ProtectedWeakFixedArray>(
       Allocate(isolate, capacity, &no_gc, AllocationType::kTrusted));
-  MemsetTagged((*result)->RawFieldOfFirstElement(), Smi::zero(), capacity);
+  MemsetTagged<Smi::zero().ptr()>((*result)->RawFieldOfFirstElement(),
+                                  capacity);
   return result;
 }
 
