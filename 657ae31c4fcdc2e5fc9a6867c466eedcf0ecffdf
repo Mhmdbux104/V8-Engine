@@ -51,6 +51,24 @@
       "parentUuid": "769bc821_f8297de8",
       "revId": "657ae31c4fcdc2e5fc9a6867c466eedcf0ecffdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "145fcf64_e345ea2a",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 6868,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-09T07:40:36Z",
+      "side": 1,
+      "message": "Done in https://crrev.com/c/6519361/9..10",
+      "parentUuid": "850da5ef_9042b56e",
+      "revId": "657ae31c4fcdc2e5fc9a6867c466eedcf0ecffdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
