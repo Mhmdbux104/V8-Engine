@@ -68,6 +68,227 @@
       "message": "@clemensb@chromium.org: Could you help out as second reviewer for the new revectorization fuzzer? 😊",
       "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db20dbc_3a88db51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "Thanks for adding a targetted fuzzer!\n\nI left a number of minor comments.\nI\u0027ll be OOO next week, so adding CR+1 already.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96054cd3_ba91f51d",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "This sentence does not parse in my head. Is there a \"that\" or \"which\" missing between \"opcodes\" and \"can\"?",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87caf3a4_08ebd261",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5021,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "Constants should be `constexpr` and named `kNumStructs` etc.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75464eb1_935c1f6c",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5040,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "Nit: missing punctuation.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914eca1a_950f566e",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5041,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "Please make this `constexpr` and name it `kNoReturnTypes`. Otherwise this might look like a data structure which is filled or modified subsequently.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "568b40a6_bf9a93bc",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5078,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "Nodes? These are instructions at this level.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0fcea1_6324b5f0",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5096,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "Is there a plan to use other opcodes later? If so, please add a comment. If not, make it a constant and name it appropriately (e.g. `kS128StoreOpcode`). Or just use `kExprS128StoreMem` instead.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff0e19a_8322aaa7",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5101,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "Another constant, so `kMemoryIndex0`.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85679e43_c5b84ab4",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "This applies for the whole block, below, so maybe mark it better as such, e.g. `// \u003d\u003d\u003d The first store. \u003d\u003d\u003d`. Same below for the second store.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ba3612_742c18b5",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5114,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "nit: punctuation missing.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266a87b0_6973d6d8",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5125,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "nit: punctuation missing.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55b8bdd_b8eedf1a",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "nit: punctuation missing.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2ca40d_db719f7b",
+        "filename": "test/fuzzer/wasm/compile-revec.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-09T10:55:51Z",
+      "side": 1,
+      "message": "This can be dropped after https://crrev.com/c/6512815.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
