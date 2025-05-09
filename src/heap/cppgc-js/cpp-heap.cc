@@ -1203,7 +1203,7 @@ class CollectCustomSpaceStatisticsAtLastGCTask final : public v8::Task {
 
  private:
   static constexpr v8::base::TimeDelta kStepSizeMs =
-      v8::base::TimeDelta::FromMilliseconds(5);
+      v8::base::TimeDelta::FromMicroseconds(500);
 
   cppgc::internal::HeapBase& heap_;
   std::vector<cppgc::CustomSpaceIndex> custom_spaces_;

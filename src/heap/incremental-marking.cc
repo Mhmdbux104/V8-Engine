@@ -51,9 +51,9 @@ static constexpr size_t kMajorGCYoungGenerationAllocationObserverStep = 64 * KB;
 static constexpr size_t kMajorGCOldGenerationAllocationObserverStep = 256 * KB;
 
 static constexpr v8::base::TimeDelta kMaxStepSizeOnTask =
-    v8::base::TimeDelta::FromMilliseconds(1);
+    v8::base::TimeDelta::FromMicroseconds(100);
 static constexpr v8::base::TimeDelta kMaxStepSizeOnAllocation =
-    v8::base::TimeDelta::FromMilliseconds(5);
+    v8::base::TimeDelta::FromMicroseconds(500);
 
 #ifndef DEBUG
 static constexpr size_t kV8ActivationThreshold = 8 * MB;
