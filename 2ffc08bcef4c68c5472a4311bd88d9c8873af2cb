@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7f83c3_72789be8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4054593
+      },
+      "writtenOn": "2025-05-09T12:22:14Z",
+      "side": 1,
+      "message": "My glory overload",
+      "revId": "2ffc08bcef4c68c5472a4311bd88d9c8873af2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
