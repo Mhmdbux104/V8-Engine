@@ -51,6 +51,23 @@
       "message": "LGTM 😊",
       "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a280f7b9_184ec5cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-09T09:15:55Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: Could you help out as second reviewer for the new revectorization fuzzer? 😊",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
