@@ -799,8 +799,8 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   Tagged<HeapObject> raw_obj =
       Allocate(allocation, size_in_bytes, HeapObject::RequiredAlignment(*map));
   raw_obj->set_map_after_allocation(isolate_, *map);
-  MemsetTagged(raw_obj->RawField(kTaggedSize),
-               Smi::uninitialized_deserialization_value(), size_in_tagged - 1);
+  MemsetTagged<Smi::uninitialized_deserialization_value().ptr()>(
+      raw_obj->RawField(kTaggedSize), size_in_tagged - 1);
   DCHECK(raw_obj->CheckRequiredAlignment(isolate()));
 
   // Make sure BytecodeArrays have a valid age, so that the marker doesn't

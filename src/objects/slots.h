@@ -588,11 +588,16 @@ inline void CopyTagged(Address dst, const Address src, size_t num_tagged);
 // Sets |counter| number of kTaggedSize-sized values starting at |start| slot.
 inline void MemsetTagged(Tagged_t* start, Tagged<MaybeObject> value,
                          size_t counter);
+template <Tagged_t value>
+inline void MemsetTagged(Tagged_t* start, size_t counter);
 
 // Sets |counter| number of kTaggedSize-sized values starting at |start| slot.
 template <typename T>
 inline void MemsetTagged(SlotBase<T, Tagged_t> start, Tagged<MaybeObject> value,
                          size_t counter);
+
+template <Tagged_t value, typename T>
+inline void MemsetTagged(SlotBase<T, Tagged_t> start, size_t counter);
 
 }  // namespace v8::internal
 
