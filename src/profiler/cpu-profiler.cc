@@ -431,6 +431,19 @@ void ProfilerCodeObserver::LogBuiltins() {
     rec->builtin = builtin;
     CodeEventHandlerInternal(evt_rec);
   }
+
+#if V8_ENABLE_WEBASSEMBLY
+  // We can call the WasmToJS wrapper from the embedded blob
+  CodeEventsContainer evt_rec(CodeEventRecord::Type::kReportBuiltin);
+  ReportBuiltinEventRecord* rec = &evt_rec.ReportBuiltinEventRecord_;
+  EmbeddedData embedded_data = EmbeddedData::FromBlob();
+  rec->instruction_start =
+      embedded_data.InstructionStartOf(Builtin::kWasmToJsWrapperCSA);
+  rec->instruction_size =
+      embedded_data.InstructionSizeOf(Builtin::kWasmToJsWrapperCSA);
+  rec->builtin = Builtin::kWasmToJsWrapperCSA;
+  CodeEventHandlerInternal(evt_rec);
+#endif
 }
 
 int CpuProfiler::GetProfilesCount() {
