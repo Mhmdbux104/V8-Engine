@@ -212,6 +212,7 @@
   'language/expressions/coalesce/tco-pos-null': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=9049
+  # Flaky
   'language/comments/hashbang/use-strict': [SKIP],
 
   # http://crbug/v8/10447
@@ -518,30 +519,31 @@
   'harness/detachArrayBuffer': [SKIP],
   'harness/detachArrayBuffer-host-detachArrayBuffer': [SKIP],
 
-  # https://github.com/tc39/test262/pull/3987
-  'language/module-code/import-attributes/allow-nlt-before-with': [FAIL],
-
   # https://issues.chromium.org/u/1/issues/373151161
   'intl402/Intl/getCanonicalLocales/unicode-ext-canonicalize-timezone': [SKIP],
 
   ############################ SKIPPED TESTS #############################
 
   # These tests take a looong time to run.
-  'built-ins/decodeURI/S15.1.3.1_A1.10_T1': [SKIP],
-  'built-ins/decodeURI/S15.1.3.1_A1.11_T1': [SKIP],
-  'built-ins/decodeURI/S15.1.3.1_A1.11_T2': [SKIP],
-  'built-ins/decodeURI/S15.1.3.1_A1.12_T1': [SKIP],
-  'built-ins/decodeURI/S15.1.3.1_A1.12_T2': [SKIP],
-  'built-ins/decodeURI/S15.1.3.1_A2.5_T1': [SKIP],
-  'built-ins/decodeURIComponent/S15.1.3.2_A1.11_T1': [SKIP],
-  'built-ins/decodeURIComponent/S15.1.3.2_A1.12_T1': [SKIP],
-  'built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1': [SKIP],
-  'language/literals/regexp/S7.8.5_A1.1_T2': [SKIP],
-  'language/literals/regexp/S7.8.5_A1.4_T2': [SKIP],
-  'language/literals/regexp/S7.8.5_A2.1_T2': [SKIP],
-  'language/literals/regexp/S7.8.5_A2.4_T2': [SKIP],
-  'built-ins/Array/prototype/slice/S15.4.4.10_A3_T1': [SKIP],
-  'built-ins/Array/prototype/slice/S15.4.4.10_A3_T2': [SKIP],
+  # Let's see at the checks
+  'built-ins/decodeURI/S15.1.3.1_A1.10_T1': [PASS],
+  'built-ins/decodeURI/S15.1.3.1_A1.11_T1': [PASS],
+  'built-ins/decodeURI/S15.1.3.1_A1.11_T2': [PASS],
+  'built-ins/decodeURI/S15.1.3.1_A1.12_T1': [PASS],
+  'built-ins/decodeURI/S15.1.3.1_A1.12_T2': [PASS],
+  'built-ins/decodeURI/S15.1.3.1_A2.5_T1': [PASS],
+  'built-ins/decodeURIComponent/S15.1.3.2_A1.11_T1': [PASS],
+  'built-ins/decodeURIComponent/S15.1.3.2_A1.12_T1': [PASS],
+  'built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1': [PASS
+  ],
+  # locally aren't slow
+  # Let's see at the checks
+  'language/literals/regexp/S7.8.5_A1.1_T2': [PASS],
+  'language/literals/regexp/S7.8.5_A1.4_T2': [PASS],
+  'language/literals/regexp/S7.8.5_A2.1_T2': [PASS],
+  'language/literals/regexp/S7.8.5_A2.4_T2': [PASS],
+  'built-ins/Array/prototype/slice/S15.4.4.10_A3_T1': [PASS],
+  'built-ins/Array/prototype/slice/S15.4.4.10_A3_T2': [PASS],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=7187
   'built-ins/Function/prototype/toString/line-terminator-normalisation-CR': [SKIP],
@@ -785,23 +787,10 @@
   'staging/sm/Iterator/prototype/some/check-fn-after-getting-iterator': [SKIP],
 }],
 
-
-
 ####
 # Roll-watcher patch
 [ALWAYS, {
-  'language/module-code/import-attributes/allow-nlt-before-with': [SKIP],
-}],
-# End roll-watcher patch
-####
-
-####
-# Roll-watcher patch
-[ALWAYS, {
-  'annexB/language/comments/single-line-html-close-first-line-1': [SKIP],
-  'annexB/language/comments/single-line-html-close-first-line-2': [SKIP],
-  'annexB/language/comments/single-line-html-close-first-line-3': [SKIP],
-  'intl402/DateTimeFormat/timezone-legacy-non-iana': [SKIP],
+  'intl402/DateTimeFormat/timezone-legacy-non-iana': [FAIL],
 }],
 # End roll-watcher patch
 ####
@@ -819,23 +808,6 @@
 [ALWAYS, {
   'built-ins/TypedArray/prototype/values/make-in-bounds-after-exhausted': [FAIL],
   'built-ins/TypedArray/prototype/values/make-out-of-bounds-after-exhausted': [FAIL],
-}],
-# End roll-watcher patch
-####
-
-####
-# Roll-watcher patch
-[ALWAYS, {
-  'language/expressions/assignment/target-super-computed-reference': [SKIP],
-}],
-# End roll-watcher patch
-####
-
-####
-# Roll-watcher patch
-[ALWAYS, {
-  'language/expressions/assignment/destructuring/iterator-destructuring-property-reference-target-evaluation-order': [SKIP],
-  'language/expressions/assignment/destructuring/keyed-destructuring-property-reference-target-evaluation-order': [SKIP],
 }],
 # End roll-watcher patch
 ####
@@ -863,11 +835,7 @@
 ####
 # Roll-watcher patch
 [ALWAYS, {
-  'built-ins/TypedArray/prototype/reduce/resizable-buffer-grow-mid-iteration': [SKIP],
-  'built-ins/TypedArray/prototype/reduce/resizable-buffer-shrink-mid-iteration': [SKIP],
-  'harness/asyncHelpers-throwsAsync-func-throws-sync': [SKIP],
-  'harness/asyncHelpers-throwsAsync-no-arg': [SKIP],
-  'intl402/NumberFormat/prototype/format/useGrouping-extended-en-IN': [SKIP],
+  'intl402/NumberFormat/prototype/format/useGrouping-extended-en-IN': [FAIL],
 }],
 # End roll-watcher patch
 ####
@@ -875,9 +843,9 @@
 ####
 # Roll-watcher patch
 [ALWAYS, {
-  'language/statements/with/get-mutable-binding-binding-deleted-in-get-unscopables-strict-mode': [SKIP],
-  'language/statements/with/set-mutable-binding-binding-deleted-in-get-unscopables-strict-mode': [SKIP],
-  'language/statements/with/set-mutable-binding-binding-deleted-with-typed-array-in-proto-chain-strict-mode': [SKIP],
+  'language/statements/with/get-mutable-binding-binding-deleted-in-get-unscopables-strict-mode': [FAIL],
+  'language/statements/with/set-mutable-binding-binding-deleted-in-get-unscopables-strict-mode': [FAIL],
+  'language/statements/with/set-mutable-binding-binding-deleted-with-typed-array-in-proto-chain-strict-mode': [FAIL],
 }],
 # End roll-watcher patch
 ####
@@ -885,12 +853,8 @@
 ####
 # Roll-watcher patch
 [ALWAYS, {
-  'built-ins/AsyncDisposableStack/prototype/Symbol.asyncDispose': [SKIP],
-  'built-ins/AsyncIteratorPrototype/Symbol.asyncDispose/is-function': [SKIP],
-  'built-ins/DisposableStack/prototype/Symbol.dispose': [SKIP],
-  'built-ins/Iterator/prototype/Symbol.dispose/is-function': [SKIP],
-  'language/destructuring/binding/keyed-destructuring-property-reference-target-evaluation-order-with-bindings': [SKIP],
-  'language/expressions/delete/super-property-uninitialized-this': [SKIP],
+  'language/destructuring/binding/keyed-destructuring-property-reference-target-evaluation-order-with-bindings': [FAIL],
+  'language/expressions/delete/super-property-uninitialized-this': [FAIL],
 }],
 # End roll-watcher patch
 ####
@@ -1080,7 +1044,6 @@
 ####
 # import test262@bc5c14176e2b11a78859571eb693f028c8822458
 [ALWAYS, {
- 'annexB/built-ins/RegExp/RegExp-trailing-escape-BMP': [SKIP],
  'language/expressions/dynamic-import/catch/nested-arrow-import-catch-import-defer-specifier-tostring-abrupt-rejects': [SKIP],
  'language/expressions/dynamic-import/catch/nested-async-arrow-function-await-import-defer-specifier-tostring-abrupt-rejects': [SKIP],
  'language/expressions/dynamic-import/catch/nested-async-arrow-function-return-await-import-defer-specifier-tostring-abrupt-rejects': [SKIP],
@@ -1168,29 +1131,29 @@
 ####
 # Roll-watcher patch
 [ALWAYS, {
-  'built-ins/String/prototype/match/cstm-matcher-on-bigint-primitive': [SKIP],
-  'built-ins/String/prototype/match/cstm-matcher-on-boolean-primitive': [SKIP],
-  'built-ins/String/prototype/match/cstm-matcher-on-number-primitive': [SKIP],
-  'built-ins/String/prototype/match/cstm-matcher-on-string-primitive': [SKIP],
-  'built-ins/String/prototype/matchAll/cstm-matchall-on-bigint-primitive': [SKIP],
-  'built-ins/String/prototype/matchAll/cstm-matchall-on-number-primitive': [SKIP],
-  'built-ins/String/prototype/matchAll/cstm-matchall-on-string-primitive': [SKIP],
-  'built-ins/String/prototype/replace/cstm-replace-on-bigint-primitive': [SKIP],
-  'built-ins/String/prototype/replace/cstm-replace-on-boolean-primitive': [SKIP],
-  'built-ins/String/prototype/replace/cstm-replace-on-number-primitive': [SKIP],
-  'built-ins/String/prototype/replace/cstm-replace-on-string-primitive': [SKIP],
-  'built-ins/String/prototype/replaceAll/cstm-replaceall-on-bigint-primitive': [SKIP],
-  'built-ins/String/prototype/replaceAll/cstm-replaceall-on-boolean-primitive': [SKIP],
-  'built-ins/String/prototype/replaceAll/cstm-replaceall-on-number-primitive': [SKIP],
-  'built-ins/String/prototype/replaceAll/cstm-replaceall-on-string-primitive': [SKIP],
-  'built-ins/String/prototype/search/cstm-search-on-bigint-primitive': [SKIP],
-  'built-ins/String/prototype/search/cstm-search-on-boolean-primitive': [SKIP],
-  'built-ins/String/prototype/search/cstm-search-on-number-primitive': [SKIP],
-  'built-ins/String/prototype/search/cstm-search-on-string-primitive': [SKIP],
-  'built-ins/String/prototype/split/cstm-split-on-bigint-primitive': [SKIP],
-  'built-ins/String/prototype/split/cstm-split-on-boolean-primitive': [SKIP],
-  'built-ins/String/prototype/split/cstm-split-on-number-primitive': [SKIP],
-  'built-ins/String/prototype/split/cstm-split-on-string-primitive': [SKIP],
+  'built-ins/String/prototype/match/cstm-matcher-on-bigint-primitive': [FAIL],
+  'built-ins/String/prototype/match/cstm-matcher-on-boolean-primitive': [FAIL],
+  'built-ins/String/prototype/match/cstm-matcher-on-number-primitive': [FAIL],
+  'built-ins/String/prototype/match/cstm-matcher-on-string-primitive': [FAIL],
+  'built-ins/String/prototype/matchAll/cstm-matchall-on-bigint-primitive': [FAIL],
+  'built-ins/String/prototype/matchAll/cstm-matchall-on-number-primitive': [FAIL],
+  'built-ins/String/prototype/matchAll/cstm-matchall-on-string-primitive': [FAIL],
+  'built-ins/String/prototype/replace/cstm-replace-on-bigint-primitive': [FAIL],
+  'built-ins/String/prototype/replace/cstm-replace-on-boolean-primitive': [FAIL],
+  'built-ins/String/prototype/replace/cstm-replace-on-number-primitive': [FAIL],
+  'built-ins/String/prototype/replace/cstm-replace-on-string-primitive': [FAIL],
+  'built-ins/String/prototype/replaceAll/cstm-replaceall-on-bigint-primitive': [FAIL],
+  'built-ins/String/prototype/replaceAll/cstm-replaceall-on-boolean-primitive': [FAIL],
+  'built-ins/String/prototype/replaceAll/cstm-replaceall-on-number-primitive': [FAIL],
+  'built-ins/String/prototype/replaceAll/cstm-replaceall-on-string-primitive': [FAIL],
+  'built-ins/String/prototype/search/cstm-search-on-bigint-primitive': [FAIL],
+  'built-ins/String/prototype/search/cstm-search-on-boolean-primitive': [FAIL],
+  'built-ins/String/prototype/search/cstm-search-on-number-primitive': [FAIL],
+  'built-ins/String/prototype/search/cstm-search-on-string-primitive': [FAIL],
+  'built-ins/String/prototype/split/cstm-split-on-bigint-primitive': [FAIL],
+  'built-ins/String/prototype/split/cstm-split-on-boolean-primitive': [FAIL],
+  'built-ins/String/prototype/split/cstm-split-on-number-primitive': [FAIL],
+  'built-ins/String/prototype/split/cstm-split-on-string-primitive': [FAIL],
   'intl402/DateTimeFormat/canonicalize-utc-timezone': [SKIP],
 }],
 # End roll-watcher patch
