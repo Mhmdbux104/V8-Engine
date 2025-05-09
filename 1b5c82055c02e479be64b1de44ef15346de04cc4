@@ -271,6 +271,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e71fdb_318c8435",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5097,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-09T03:11:43Z",
+      "side": 1,
+      "message": "Done, now main function and other functions have similar function body, the only difference is in main function, the 2 being stored S128 value will be load again, and xor all the i32x8 lanes to generate i32 return value.",
+      "parentUuid": "b95d002a_360ee810",
+      "revId": "1b5c82055c02e479be64b1de44ef15346de04cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd0df129_898981ec",

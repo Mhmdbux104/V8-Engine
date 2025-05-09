@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "658a47b2_415e84b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-09T03:11:43Z",
+      "side": 1,
+      "message": "New PatchSet is upload, main function returns i32 and others return void, main function body is same with others, except main will return the xor of eight i32 lanes.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
