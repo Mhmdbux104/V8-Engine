@@ -128,14 +128,14 @@ class ImportedFunctionEntry {
   // Initialize this entry as a Wasm to JS call. This accepts the isolate as a
   // parameter since it allocates a WasmImportData.
   void SetGenericWasmToJs(Isolate*, DirectHandle<JSReceiver> callable,
-                          wasm::Suspend suspend, const wasm::CanonicalSig* sig,
+                          wasm::ImportCallKind kind, wasm::Suspend suspend,
+                          const wasm::CanonicalSig* sig,
                           wasm::CanonicalTypeIndex sig_id);
-  V8_EXPORT_PRIVATE void SetCompiledWasmToJs(Isolate*,
-                                             DirectHandle<JSReceiver> callable,
-                                             wasm::WasmCode* wasm_to_js_wrapper,
-                                             wasm::Suspend suspend,
-                                             const wasm::CanonicalSig* sig,
-                                             wasm::CanonicalTypeIndex sig_id);
+  V8_EXPORT_PRIVATE void SetCompiledWasmToJs(
+      Isolate*, DirectHandle<JSReceiver> callable,
+      std::shared_ptr<wasm::WasmImportWrapperHandle> wrapper_handle,
+      wasm::Suspend suspend, const wasm::CanonicalSig* sig,
+      wasm::CanonicalTypeIndex sig_id);
 
   // Initialize this entry as a Wasm to Wasm call.
   void SetWasmToWasm(Tagged<WasmTrustedInstanceData> target_instance_object,
@@ -783,13 +783,12 @@ class WasmTagObject
 // decrement their refcounts when the WasmDispatchTable is freed.
 class WasmDispatchTableData {
  public:
-  WasmDispatchTableData() = default;
-  ~WasmDispatchTableData();
-
   // This class tracks wrapper entries since it owns the corresponding
   // CodePointerTable entries. This function can be used to check if a given
   // entry points to a wrapper.
-  V8_EXPORT_PRIVATE bool IsAWrapper(int index) const;
+  V8_EXPORT_PRIVATE
+  std::optional<std::shared_ptr<wasm::WasmImportWrapperHandle>>
+  MaybeGetWrapperHandle(int index) const;
 
 #ifdef DEBUG
   WasmCodePointer WrapperCodePointerForDebugging(int index);
@@ -802,20 +801,16 @@ class WasmDispatchTableData {
   // wrappers. This function adds an entry for a wrapper. If {compiled_wrapper}
   // is nullptr, the entry is for the generic wrapper.
   // The CodePointerTableEntry is reused for the generic and compiled wrapper.
-  WasmCodePointer Add(int index, Address call_target,
-                      wasm::WasmCode* compiled_wrapper,
-                      uint64_t signature_hash);
-  void Remove(int index, WasmCodePointer call_target);
+  void Add(int index,
+           std::shared_ptr<wasm::WasmImportWrapperHandle> wrapper_handle);
+  void Remove(int index);
 
   // The {wrappers_} data structure tracks installed wrappers, both generic
   // ({code} is nullptr) and compiled. It owns the CodePointerTable entry in
   // {call_target} and manages the {code} lifetime by incrementing and
   // decrementing the ref count as needed.
-  struct WrapperEntry {
-    WasmCodePointer call_target;
-    wasm::WasmCode* code;  // {nullptr} if this is the generic wrapper.
-  };
-  std::unordered_map<int, WrapperEntry> wrappers_;
+  std::unordered_map<int, std::shared_ptr<wasm::WasmImportWrapperHandle>>
+      wrappers_;
 };
 
 // The dispatch table is referenced from a WasmTableObject and from every
@@ -932,22 +927,24 @@ class WasmDispatchTable : public ExposedTrustedObject {
   // Set an entry for indirect calls to a WasmToJS wrapper.
   // {compiled_wrapper} needs to be set to the corresponding WasmCode, or
   // nullptr in case of the generic wrapper.
-  void V8_EXPORT_PRIVATE SetForWrapper(
-      int index, Tagged<WasmImportData> implicit_arg, Address call_target,
-      wasm::CanonicalTypeIndex sig_id, uint64_t signature_hash,
+  void V8_EXPORT_PRIVATE
+  SetForWrapper(int index, Tagged<WasmImportData> implicit_arg,
+                std::shared_ptr<wasm::WasmImportWrapperHandle> wrapper_handle,
+                wasm::CanonicalTypeIndex sig_id,
 #if V8_ENABLE_DRUMBRAKE
-      uint32_t function_index,
+                uint32_t function_index,
 #endif  // V8_ENABLE_DRUMBRAKE
-      wasm::WasmCode* compiled_wrapper, NewOrExistingEntry new_or_existing);
+                NewOrExistingEntry new_or_existing);
 
 #if V8_ENABLE_DRUMBRAKE
   inline uint32_t function_index(int index) const;
 #endif  // V8_ENABLE_DRUMBRAKE
 
   void Clear(int index, NewOrExistingEntry new_or_existing);
-  void InstallCompiledWrapper(int index, wasm::WasmCode* wrapper);
 
-  bool V8_EXPORT_PRIVATE IsAWrapper(int index) const;
+  V8_EXPORT_PRIVATE
+  std::optional<std::shared_ptr<wasm::WasmImportWrapperHandle>>
+  MaybeGetWrapperHandle(int index) const;
 
   static void V8_EXPORT_PRIVATE
   AddUse(Isolate* isolate, DirectHandle<WasmDispatchTable> dispatch_table,
@@ -1246,21 +1243,15 @@ class WasmJSFunctionData
   class OffheapData {
    public:
     explicit OffheapData(
-        std::shared_ptr<wasm::WasmImportWrapperHandle> wrapper_handle,
-        uint64_t signature_hash)
-        : wrapper_handle_(wrapper_handle), signature_hash_(signature_hash) {}
-
-    // These functions return the CPT entry owned by this class.
-    WasmCodePointer set_compiled_wrapper(wasm::WasmCode* wrapper);
-    WasmCodePointer set_generic_wrapper(Address call_target);
+        std::shared_ptr<wasm::WasmImportWrapperHandle> wrapper_handle)
+        : wrapper_handle_(wrapper_handle) {}
 
     std::shared_ptr<wasm::WasmImportWrapperHandle> wrapper_handle() const {
       return wrapper_handle_;
     }
 
    private:
-    std::shared_ptr<wasm::WasmImportWrapperHandle> wrapper_handle_;
-    const uint64_t signature_hash_;
+    const std::shared_ptr<wasm::WasmImportWrapperHandle> wrapper_handle_;
   };
 
   DECL_PROTECTED_POINTER_ACCESSORS(protected_offheap_data,
