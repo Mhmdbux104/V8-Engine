@@ -52,6 +52,24 @@
       "parentUuid": "b46f14bb_77257cf5",
       "revId": "4595954ec73904c40d4e75f8f1ba28741edf8788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b0d1f9_e17ed4b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-05-09T12:52:26Z",
+      "side": 1,
+      "message": "Or maybe it was the other way around and was confused about the output from the tool. Seems like Leszek might have pulled this here :s",
+      "parentUuid": "b159c835_0734d200",
+      "revId": "4595954ec73904c40d4e75f8f1ba28741edf8788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
