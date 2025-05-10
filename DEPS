@@ -306,9 +306,9 @@ deps = {
   'third_party/libc++abi/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + '1efb5e6d7c5eee01624f3730a935285405c9cd22',
   'third_party/libunwind/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '4acde988c52e6a325e3ce2ac761284f295f2ab39',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '09f6f7b1685888b16c0fe52a7a68f9dff8b8d60e',
   'third_party/llvm-libc/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + '61d7ed30110f97d6842304bc9035ee9cdae6b5e5',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + '4a2940b40b394ca57312aa9bbc8af430fe9a5340',
   'third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
