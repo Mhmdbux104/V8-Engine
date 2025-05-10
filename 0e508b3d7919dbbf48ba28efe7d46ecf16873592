@@ -34,6 +34,24 @@
       "parentUuid": "c79df19e_f1dbf897",
       "revId": "0e508b3d7919dbbf48ba28efe7d46ecf16873592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6f912c_a4600c29",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-10T03:45:59Z",
+      "side": 1,
+      "message": "Try to remove code generation for placeholder code object in a follow up CL.",
+      "parentUuid": "51e0440f_d0cac725",
+      "revId": "0e508b3d7919dbbf48ba28efe7d46ecf16873592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84886c3_61a10d8a",
+        "filename": "BUILD.gn",
+        "patchSetId": 69
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-10T03:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a81e6f_91385cb2",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb2ba074_bfffa5d8",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-30T12:19:10Z",
       "side": 1,
       "message": "Please land the CL with disabled Gearbox. And enable it in a follow-up CL only for relevant architectures. And please make it an error if someone enabled it for irrelevant architectures.",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34070884_5a31b363",
+        "filename": "BUILD.gn",
+        "patchSetId": 69
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-10T03:45:59Z",
+      "side": 1,
+      "message": "Will mark it as `false` before landing.",
+      "parentUuid": "cb2ba074_bfffa5d8",
       "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df193d5e_b08f7e6a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-10T03:45:59Z",
+      "side": 1,
+      "message": "I\u0027m not very clear about this comment, did you mean we should rename the `Builtins::HasVariants`? like `Builtins::IsPlaceholder`?",
+      "parentUuid": "203616e0_4041e456",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a675b6f_600954b5",
         "filename": "src/snapshot/read-only-deserializer.cc",
         "patchSetId": 69
@@ -82,6 +136,24 @@
       "writtenOn": "2025-04-30T12:19:10Z",
       "side": 1,
       "message": "Please move intermediate state to instance fields of the preprocessor object. And you could already give them proper names (code_isx, code_generic or something like that).\n\nIt might be simpler to first find all three Code object variants \u003cgeneric, ISX, placeholder (should be in kIllegal)\u003e first and then replace the placeholder one.\n\nPlease add static_assert about the expected order of variants IDs.",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e967cc2_f4b90f0b",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-10T03:45:59Z",
+      "side": 1,
+      "message": "IIUC, from the [macro](https://chromium-review.googlesource.com/c/v8/v8/+/5922604/72/src/builtins/builtins-definitions.h#25), I didn\u0027t find an elegant way to add a `static_assert`, but I though we could add a `DCHECK`, like `DCHECK_EQ(Builtins::GetNextBuiltin(potential_generic_code_-\u003ebuiltin_id()), potential_ISX_code_-\u003ebuiltin_id());` at `UpdatePlaceholderBuiltin`, which could do a similar guard like the `static_assert`, WDYT?",
+      "parentUuid": "2a675b6f_600954b5",
       "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "812622e3_dd746bee",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-10T03:45:59Z",
+      "side": 1,
+      "message": "In the current implement the builtin id (**before deserialization or after serialization**) of 3 adjacent Code object were: `\u003cx_generic, x_ISX, x (it\u0027s the placeholder builtin id, but not kIllegal)\u003e`.\n\nThe almost content of the `placeholder` Code object was copy from `kIllegal`, but the builtin id of the `placeholder` Code object was the **place holder builtin id** but not `kIllegal`.\n\nTherefore for the placeholder code object, its `builtin_id` feilds should never be `kIllegal`, we just copy some data feilds (like instruction, meta data start and size) from `kIllegal`. `x_ISX` or `x_generic` in serialization/deserialization process.\n\nPlease see the code for `CopyFieldsWithGearbox` at [here](https://chromium-review.googlesource.com/c/v8/v8/+/5922604/74/src/objects/code.cc#343).\n\nThe reason why I didn\u0027t use `kIllegal` as builtin id is that it may introduce more complexity to indentify the placeholder Code object in serializer/deserializer, because there may be multiple Code object with same builtin id.",
+      "parentUuid": "f037d81f_af41b56a",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16a308b0_271f2048",
         "filename": "src/snapshot/read-only-serializer.cc",
         "patchSetId": 69
@@ -116,6 +206,24 @@
       "writtenOn": "2025-04-30T12:19:10Z",
       "side": 1,
       "message": "Could you please consider checking if it\u0027s the placeholder entry by introducing\n```\nconstexpr std::optional\u003cBuiltin\u003e Builtins:: GetMultiversionPlaceholderIdFor(Builtin);\n```\nand using it like\n```\n  maybe_placeholder_id \u003d Builtins::GetMultiversionPlaceholderIdFor(code-\u003ebuiltin_id());\n  if (maybe_placeholder_id.has_value() \u0026\u0026\n      isolate_-\u003ebuiltins()-\u003ecode(maybe_placeholder_id.value()) \u003d\u003d code) {\n```",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d1248e_b6139c49",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-10T03:45:59Z",
+      "side": 1,
+      "message": "In the current implementation of Gearbox, **after the deserialization**, the builtin id of 3 variants looks like either: `\u003cx_generic, x_ISX, x_ISX\u003e` or `\u003cx_generic, x_ISX, x_generic\u003e`, so we may have to check for the 2nd builtin id `x_ISX` instead of the placeholder\u0027s (3st) builtin id.\n\nWRT to `GetMultiversionPlaceholderIdFor`, I though we couldn\u0027t check for whether the code object is a placeholder or not by just checking for its `builtin id` because it could be either `x_ISX` or `x_generic`.\n\nFor the check, I thought we could also use a `DCHECK`, like `DCHECK_EQ(isolate_-\u003ebuiltins()-\u003ecode(builtin_id)-\u003ebuiltin_id(), builtin_id)`, the reason why I didn\u0027t directly compare the two code object is that in thie serialization process, it may copy the builtin code object to another place first then it do the serialization, so we couldn\u0027t compare the address for the two code object, does that make sense?",
+      "parentUuid": "16a308b0_271f2048",
       "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d656c3a6_042b33b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 75
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-10T03:45:59Z",
+      "side": 1,
+      "message": "Thank you for you reply! I updated the CL and add more explanation in the comments, PTAL, thanks!",
+      "revId": "01eaac6c5cd916fd3bc4abd8e0668fe2cc724346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
