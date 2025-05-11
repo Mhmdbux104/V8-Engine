@@ -1519,6 +1519,9 @@ config("toolchain") {
       # Mark assembly code as BTI-compatible.
       asmflags = [ "-mmark-bti-property" ]
     }
+    if (current_cpu == "arm64") {
+      cflags += [ "-march=armv9.2-a" ]
+    }
   }
 
   # Mips64el simulators.

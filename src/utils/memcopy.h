@@ -63,6 +63,7 @@ V8_EXPORT_PRIVATE V8_INLINE void MemMove(void* dest, const void* src,
 const int kMinComplexConvertMemCopy = 12;
 #else
 #if defined(V8_OPTIMIZE_WITH_NEON)
+#include <arm_sve.h>
 // We intentionally use misaligned read/writes for NEON intrinsics, disable
 // alignment sanitization explicitly.
 // Overlapping writes help to save instructions, e.g. doing 2 two-byte writes
@@ -81,44 +82,19 @@ V8_CLANG_NO_SANITIZE("alignment")
 inline void MemCopy(void* dst, const void* src, size_t count) {
   auto* dst_u = static_cast<uint8_t*>(dst);
   const auto* src_u = static_cast<const uint8_t*>(src);
-  // Common cases. Handle before doing clz.
-  if (count == 0) {
-    return;
-  }
-  if (count == 1) {
-    *dst_u = *src_u;
-    return;
-  }
-  const size_t order =
-      sizeof(count) * CHAR_BIT - base::bits::CountLeadingZeros(count - 1);
-  switch (order) {
-    case 1:  // count: [2, 2]
-      *reinterpret_cast<uint16_t*>(dst_u) =
-          *reinterpret_cast<const uint16_t*>(src_u);
-      return;
-    case 2:  // count: [3, 4]
-      OverlappingWrites<uint16_t>(dst_u, src_u, count);
-      return;
-    case 3:  // count: [5, 8]
-      OverlappingWrites<uint32_t>(dst_u, src_u, count);
-      return;
-    case 4:  // count: [9, 16]
-      OverlappingWrites<uint64_t>(dst_u, src_u, count);
-      return;
-    case 5:  // count: [17, 32]
-      vst1q_u8(dst_u, vld1q_u8(src_u));
-      vst1q_u8(dst_u + count - sizeof(uint8x16_t),
-               vld1q_u8(src_u + count - sizeof(uint8x16_t)));
-      return;
-    default:  // count: [33, ...]
-      vst1q_u8(dst_u, vld1q_u8(src_u));
-      for (size_t i = count % sizeof(uint8x16_t); i < count;
-           i += sizeof(uint8x16_t)) {
-        vst1q_u8(dst_u + i, vld1q_u8(src_u + i));
-      }
-      return;
-  }
+  size_t i = 0;
+  const size_t inc = svcntb();
+  do {
+    svbool_t pg8 = svwhilelt_b8(i, count);
+    svuint8_t vec = svld1_u8(pg8, src_u + i);
+    svst1_u8(pg8, dst_u + i, vec);
+    i += inc;
+  } while (i < count);
 }
+
+//using MemCopy = __builtin_memcpy;
+//#define MemCopy(x, y, z) __builtin_memcpy(x, y, z)
+
 #else  // !defined(V8_OPTIMIZE_WITH_NEON)
 // Copy memory area to disjoint memory area.
 inline void MemCopy(void* dest, const void* src, size_t size) {
