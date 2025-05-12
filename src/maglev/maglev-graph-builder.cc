@@ -5708,6 +5708,7 @@ compiler::OptionalJSObjectRef MaglevGraphBuilder::TryGetConstantDataFieldHolder(
     compiler::PropertyAccessInfo const& access_info,
     ValueNode* lookup_start_object) {
   if (!access_info.IsFastDataConstant()) return {};
+  if (access_info.has_delayed_dependencies()) return {};
   if (access_info.holder().has_value()) {
     return access_info.holder();
   }
@@ -5756,6 +5757,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyGetterCall(
             ? ConvertReceiverMode::kNotNullOrUndefined
             : ConvertReceiverMode::kAny;
     CallArguments args(receiver_mode, {receiver});
+    access_info.RecordDelayedDependencies(broker()->dependencies());
     return TryReduceCallForConstant(constant.AsJSFunction(), args);
   } else {
     // Disable optimizations for super ICs using API getters, so that we get
@@ -5763,7 +5765,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyGetterCall(
     if (receiver != lookup_start_object) return {};
     compiler::FunctionTemplateInfoRef templ = constant.AsFunctionTemplateInfo();
     CallArguments args(ConvertReceiverMode::kNotNullOrUndefined, {receiver});
-
+    access_info.RecordDelayedDependencies(broker()->dependencies());
     return TryReduceCallForApiFunction(templ, {}, args);
   }
 }
@@ -5775,10 +5777,12 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertySetterCall(
   DCHECK_EQ(receiver, lookup_start_object);
   compiler::ObjectRef constant = access_info.constant().value();
   if (constant.IsJSFunction()) {
+    access_info.RecordDelayedDependencies(broker()->dependencies());
     CallArguments args(ConvertReceiverMode::kNotNullOrUndefined,
                        {receiver, value});
     RETURN_IF_ABORT(TryReduceCallForConstant(constant.AsJSFunction(), args));
   } else {
+    access_info.RecordDelayedDependencies(broker()->dependencies());
     compiler::FunctionTemplateInfoRef templ = constant.AsFunctionTemplateInfo();
     CallArguments args(ConvertReceiverMode::kNotNullOrUndefined,
                        {receiver, value});
@@ -6018,7 +6022,7 @@ bool AccessInfoGuaranteedConst(
       return false;
     }
   }
-  return true;
+  return !access_info.has_delayed_dependencies();
 }
 }  // namespace
 
@@ -6057,6 +6061,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
                                         lookup_start_object);
     case compiler::PropertyAccessInfo::kModuleExport: {
       ValueNode* cell = GetConstant(access_info.constant().value().AsCell());
+      access_info.RecordDelayedDependencies(broker()->dependencies());
       return BuildLoadTaggedField<LoadTaggedFieldForProperty>(
           cell, Cell::kValueOffset, name);
     }
@@ -6224,6 +6229,14 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
   ZoneVector<compiler::PropertyAccessInfo> access_infos(zone());
   ZoneVector<compiler::PropertyAccessInfo> access_infos_for_feedback(zone());
 
+  auto speculation_mode =
+      IsAnyStore(access_mode)
+          ? compiler::PropertyAccessSpeculationMode::kDefault
+          : (inferred_maps.size() > 1
+                 ? compiler::PropertyAccessSpeculationMode::kNoConstant
+                 : compiler::PropertyAccessSpeculationMode::
+                       kDelayConstantDependency);
+
   for (compiler::MapRef map : inferred_maps) {
     if (map.is_deprecated()) continue;
 
@@ -6235,8 +6248,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
       return {};
     }
 
-    compiler::PropertyAccessInfo access_info =
-        broker()->GetPropertyAccessInfo(map, feedback.name(), access_mode);
+    compiler::PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
+        map, feedback.name(), access_mode, speculation_mode);
     access_infos_for_feedback.push_back(access_info);
   }
 
@@ -12581,7 +12594,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
   compiler::MapRef receiver_map = callable.map(broker());
   compiler::NameRef name = broker()->has_instance_symbol();
   compiler::PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
-      receiver_map, name, compiler::AccessMode::kLoad);
+      receiver_map, name, compiler::AccessMode::kLoad,
+      compiler::PropertyAccessSpeculationMode::kDefault);
 
   // TODO(v8:11457) Support dictionary mode holders here.
   if (access_info.IsInvalid() || access_info.HasDictionaryHolder()) {
@@ -12640,6 +12654,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
           holder.value());
     }
 
+    access_info.RecordDelayedDependencies(broker()->dependencies());
     ValueNode* callable_node;
     if (callable_node_if_not_constant) {
       // Check that {callable_node_if_not_constant} is actually {callable}.

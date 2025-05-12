@@ -426,7 +426,8 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
 
 PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
     MapRef receiver_map, MapRef map, NameRef name, OptionalJSObjectRef holder,
-    InternalIndex descriptor, AccessMode access_mode) const {
+    InternalIndex descriptor, AccessMode access_mode,
+    PropertyAccessSpeculationMode speculation_mode) const {
   DCHECK(descriptor.is_found());
   // TODO(jgruber,v8:7790): Use DescriptorArrayRef instead.
   DirectHandle<DescriptorArray> descriptors =
@@ -511,22 +512,39 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
           map, field_owner_map, descriptor,
           descriptors_field_type_ref.value()));
 
+  auto AsDataField = [&]() {
+    return PropertyAccessInfo::DataField(
+        broker(), zone(), receiver_map, std::move(unrecorded_dependencies),
+        field_index, details_representation, field_type, field_owner_map,
+        field_map, holder, {});
+  };
+
+  if (speculation_mode == PropertyAccessSpeculationMode::kNoConstant) {
+    DCHECK(!IsAnyStore(access_mode));
+    return AsDataField();
+  }
+
   PropertyConstness constness =
       map.GetPropertyDetails(broker_, descriptor).constness();
   switch (constness) {
     case PropertyConstness::kMutable:
-      return PropertyAccessInfo::DataField(
-          broker(), zone(), receiver_map, std::move(unrecorded_dependencies),
-          field_index, details_representation, field_type, field_owner_map,
-          field_map, holder, {});
+      return AsDataField();
     case PropertyConstness::kConst:
       auto constness_dep = dependencies()->FieldConstnessDependencyOffTheRecord(
           map, field_owner_map, descriptor);
-      unrecorded_dependencies.push_back(constness_dep);
-      return PropertyAccessInfo::FastDataConstant(
+      if (speculation_mode !=
+          PropertyAccessSpeculationMode::kDelayConstantDependency) {
+        unrecorded_dependencies.push_back(constness_dep);
+      }
+      auto res = PropertyAccessInfo::FastDataConstant(
           zone(), receiver_map, std::move(unrecorded_dependencies), field_index,
           details_representation, field_type, field_owner_map, field_map,
           holder, {});
+      if (speculation_mode ==
+          PropertyAccessSpeculationMode::kDelayConstantDependency) {
+        res.AddDelayedDependency(constness_dep);
+      }
+      return res;
   }
   UNREACHABLE();
 }
@@ -539,7 +557,8 @@ PropertyAccessInfo AccessorAccessInfoHelper(
     Isolate* isolate, Zone* zone, JSHeapBroker* broker,
     const AccessInfoFactory* ai_factory, MapRef receiver_map, NameRef name,
     MapRef holder_map, OptionalJSObjectRef holder, AccessMode access_mode,
-    AccessorsObjectGetter get_accessors) {
+    AccessorsObjectGetter get_accessors,
+    PropertyAccessSpeculationMode speculation_mode) {
   if (holder_map.instance_type() == JS_MODULE_NAMESPACE_TYPE) {
     DCHECK(holder_map.object()->is_prototype_map());
     DirectHandle<PrototypeInfo> proto_info = broker->CanonicalPersistentHandle(
@@ -632,7 +651,8 @@ PropertyAccessInfo AccessorAccessInfoHelper(
           TryMakeRef(broker, cached_property_name.value());
       if (cached_property_name_ref.has_value()) {
         PropertyAccessInfo access_info = ai_factory->ComputePropertyAccessInfo(
-            holder_map, cached_property_name_ref.value(), access_mode);
+            holder_map, cached_property_name_ref.value(), access_mode,
+            speculation_mode);
         if (!access_info.IsInvalid()) return access_info;
       }
     }
@@ -653,7 +673,8 @@ PropertyAccessInfo AccessorAccessInfoHelper(
 PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
     MapRef receiver_map, NameRef name, MapRef holder_map,
     OptionalJSObjectRef holder, InternalIndex descriptor,
-    AccessMode access_mode) const {
+    AccessMode access_mode,
+    PropertyAccessSpeculationMode speculation_mode) const {
   DCHECK(descriptor.is_found());
   Handle<DescriptorArray> descriptors = broker()->CanonicalPersistentHandle(
       holder_map.object()->instance_descriptors(kRelaxedLoad));
@@ -666,7 +687,7 @@ PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
   };
   return AccessorAccessInfoHelper(isolate(), zone(), broker(), this,
                                   receiver_map, name, holder_map, holder,
-                                  access_mode, get_accessors);
+                                  access_mode, get_accessors, speculation_mode);
 }
 
 PropertyAccessInfo AccessInfoFactory::ComputeDictionaryProtoAccessInfo(
@@ -693,7 +714,8 @@ PropertyAccessInfo AccessInfoFactory::ComputeDictionaryProtoAccessInfo(
   };
   return AccessorAccessInfoHelper(isolate(), zone(), broker(), this,
                                   receiver_map, name, holder.map(broker()),
-                                  holder, access_mode, get_accessors);
+                                  holder, access_mode, get_accessors,
+                                  PropertyAccessSpeculationMode::kDefault);
 }
 
 bool AccessInfoFactory::TryLoadPropertyDetails(
@@ -741,7 +763,8 @@ bool AccessInfoFactory::TryLoadPropertyDetails(
 }
 
 PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
-    MapRef map, NameRef name, AccessMode access_mode) const {
+    MapRef map, NameRef name, AccessMode access_mode,
+    PropertyAccessSpeculationMode speculation_mode) const {
   CHECK(name.IsUniqueName());
 
   // Dictionary property const tracking is unsupported with concurrent inlining.
@@ -855,7 +878,8 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
       if (details.location() == PropertyLocation::kField) {
         if (details.kind() == PropertyKind::kData) {
           return ComputeDataFieldAccessInfo(receiver_map, map, name, holder,
-                                            index, access_mode);
+                                            index, access_mode,
+                                            speculation_mode);
         } else {
           DCHECK_EQ(PropertyKind::kAccessor, details.kind());
           // TODO(turbofan): Add support for general accessors?
@@ -865,7 +889,8 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
         DCHECK_EQ(PropertyLocation::kDescriptor, details.location());
         DCHECK_EQ(PropertyKind::kAccessor, details.kind());
         return ComputeAccessorDescriptorAccessInfo(receiver_map, name, map,
-                                                   holder, index, access_mode);
+                                                   holder, index, access_mode,
+                                                   speculation_mode);
       }
 
       UNREACHABLE();
@@ -990,6 +1015,15 @@ void PropertyAccessInfo::RecordDependencies(
     dependencies->RecordDependency(d);
   }
   unrecorded_dependencies_.clear();
+}
+
+void PropertyAccessInfo::RecordDelayedDependencies(
+    CompilationDependencies* dependencies) const {
+  for (CompilationDependency const* d : unrecorded_delayed_dependencies_) {
+    dependencies->RecordDependency(d);
+  }
+  const_cast<PropertyAccessInfo*>(this)
+      ->unrecorded_delayed_dependencies_.clear();
 }
 
 bool AccessInfoFactory::FinalizePropertyAccessInfos(

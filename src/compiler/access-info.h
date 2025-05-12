@@ -107,6 +107,10 @@ class PropertyAccessInfo final {
              Zone* zone) V8_WARN_UNUSED_RESULT;
 
   void RecordDependencies(CompilationDependencies* dependencies);
+  void RecordDelayedDependencies(CompilationDependencies* dependencies) const;
+  bool has_delayed_dependencies() const {
+    return !unrecorded_delayed_dependencies_.empty();
+  }
 
   bool IsInvalid() const { return kind() == kInvalid; }
   bool IsNotFound() const { return kind() == kNotFound; }
@@ -188,6 +192,10 @@ class PropertyAccessInfo final {
   }
   ElementsKind elements_kind() const { return elements_kind_; }
 
+  void AddDelayedDependency(const CompilationDependency* dep) {
+    unrecorded_delayed_dependencies_.push_back(dep);
+  }
+
  private:
   explicit PropertyAccessInfo(Zone* zone);
   PropertyAccessInfo(Zone* zone, Kind kind, OptionalJSObjectRef holder,
@@ -215,6 +223,8 @@ class PropertyAccessInfo final {
 
   // Members only used for fast mode holders:
   ZoneVector<CompilationDependency const*> unrecorded_dependencies_;
+  std::vector<CompilationDependency const*> unrecorded_delayed_dependencies_;
+
   OptionalMapRef transition_map_;
   FieldIndex field_index_;
   Representation field_representation_;
@@ -241,8 +251,9 @@ class AccessInfoFactory final {
       ElementAccessFeedback const& feedback,
       ZoneVector<ElementAccessInfo>* access_infos) const;
 
-  PropertyAccessInfo ComputePropertyAccessInfo(MapRef map, NameRef name,
-                                               AccessMode access_mode) const;
+  PropertyAccessInfo ComputePropertyAccessInfo(
+      MapRef map, NameRef name, AccessMode access_mode,
+      PropertyAccessSpeculationMode speculation_mode) const;
 
   PropertyAccessInfo ComputeDictionaryProtoAccessInfo(
       MapRef receiver_map, NameRef name, JSObjectRef holder,
@@ -270,14 +281,14 @@ class AccessInfoFactory final {
   PropertyAccessInfo LookupTransition(MapRef map, NameRef name,
                                       OptionalJSObjectRef holder,
                                       PropertyAttributes attrs) const;
-  PropertyAccessInfo ComputeDataFieldAccessInfo(MapRef receiver_map, MapRef map,
-                                                NameRef name,
-                                                OptionalJSObjectRef holder,
-                                                InternalIndex descriptor,
-                                                AccessMode access_mode) const;
+  PropertyAccessInfo ComputeDataFieldAccessInfo(
+      MapRef receiver_map, MapRef map, NameRef name, OptionalJSObjectRef holder,
+      InternalIndex descriptor, AccessMode access_mode,
+      PropertyAccessSpeculationMode speculation_mode) const;
   PropertyAccessInfo ComputeAccessorDescriptorAccessInfo(
       MapRef receiver_map, NameRef name, MapRef map, OptionalJSObjectRef holder,
-      InternalIndex descriptor, AccessMode access_mode) const;
+      InternalIndex descriptor, AccessMode access_mode,
+      PropertyAccessSpeculationMode speculation_mode) const;
 
   PropertyAccessInfo Invalid() const {
     return PropertyAccessInfo::Invalid(zone());
