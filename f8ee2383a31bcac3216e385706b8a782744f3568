@@ -16,6 +16,24 @@
       "message": "I renamed this method to make clear that this doesn\u0027t release the page anymore. However, we already have basically 2 different versions for doing this (see RemovePage() below). I think we should try to merge those methods as well eventually.",
       "revId": "f8ee2383a31bcac3216e385706b8a782744f3568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f099c79e_2f33382a",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-12T12:14:10Z",
+      "side": 1,
+      "message": "Acknowledged (having 2 versions is quite hard to follow)",
+      "parentUuid": "73843363_1e1c8950",
+      "revId": "f8ee2383a31bcac3216e385706b8a782744f3568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
