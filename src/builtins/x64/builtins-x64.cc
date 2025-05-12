@@ -4845,6 +4845,32 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
     __ pushq(Register::from_code(i));
   }
 
+  {
+    // The deoptimizer may have been triggered right after the return of a fast
+    // API call. In that case, exception handling and possible stack unwinding
+    // did not happen yet.
+    // We check here if a there is a pending exception by comparing the
+    // exception stored in the isolate with the no-exception sentinel
+    // (the_hole_value). A pending exception can only exist here right after a
+    // fast API call, because otherwise the CEntry stub would have taken care of
+    // it. If there is an exception, we call PropagateException to trigger stack
+    // unwinding.
+    Label no_exception;
+    __ movq(rax, __ ExternalReferenceAsOperand(ExternalReference::Create(
+                     IsolateAddressId::kExceptionAddress, isolate)));
+    __ Move(rbx, isolate->factory()->the_hole_value());
+    __ cmpq(rax, rbx);
+
+    __ j(equal, &no_exception);
+    __ Move(rsi, Context::kNoContext);
+    // We have to reset IsolateData::fast_c_call_caller_fp(), because otherwise
+    // the  stack unwinder thinks that we are still within the fast C call.
+    __ movq(__ ExternalReferenceAsOperand(IsolateFieldId::kFastCCallCallerFP),
+            Immediate(0));
+    __ CallRuntime(Runtime::FunctionId::kPropagateException);
+    __ bind(&no_exception);
+  }
+
   static constexpr int kSavedRegistersAreaSize =
       kNumberOfRegisters * kSystemPointerSize + kXmmRegsSize;
   static constexpr int kCurrentOffsetToReturnAddress = kSavedRegistersAreaSize;

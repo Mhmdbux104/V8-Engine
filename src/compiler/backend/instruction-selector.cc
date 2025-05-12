@@ -2209,6 +2209,11 @@ void InstructionSelectorT::VisitCall(OpIndex node, Block* handler) {
 #endif
       opcode = needs_frame_state ? kArchCallCFunctionWithFrameState
                                  : kArchCallCFunction;
+      if ((flags & CallDescriptor::kHasExceptionHandler) != 0) {
+        // TODO(ahaas): Tempory hack to pass a flag to the code generator. For
+        // the final CL this has to be done properly.
+        fp_param_count += 8;
+      }
       opcode |= ParamField::encode(gp_param_count) |
                 FPParamField::encode(fp_param_count);
       break;
