@@ -22,6 +22,30 @@
       },
       "revId": "8ce0a4673f096805cff38ad21561fd39387e4131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff18b110_fc22db37",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-05-12T14:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f88238b_d51d83c0",
+      "range": {
+        "startLine": 657,
+        "startChar": 7,
+        "endLine": 657,
+        "endChar": 20
+      },
+      "revId": "8ce0a4673f096805cff38ad21561fd39387e4131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
