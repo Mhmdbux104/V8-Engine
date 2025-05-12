@@ -16,6 +16,46 @@
       "message": "ptal again",
       "revId": "287616b82d648d0fcec061832f42030062d9c677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c765b7f_aa139558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-12T15:06:47Z",
+      "side": 1,
+      "message": "lgtm but please clarify the question below",
+      "revId": "287616b82d648d0fcec061832f42030062d9c677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08f6e42_66bcdf32",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-12T15:06:47Z",
+      "side": 1,
+      "message": "We need the consecutive pages because of RO space, right? Otherwise, what\u0027s the reason we need consecutive memory here? Please add that to the CL description.\n\nJust reading this code here doesn\u0027t make this clear.\n\n(Just saving the call overhead should not be an issue on PGO builds)",
+      "range": {
+        "startLine": 899,
+        "startChar": 2,
+        "endLine": 899,
+        "endChar": 20
+      },
+      "revId": "287616b82d648d0fcec061832f42030062d9c677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
