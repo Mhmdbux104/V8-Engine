@@ -88,6 +88,7 @@ class CollectionBarrier;
 class ConcurrentMarking;
 class CppHeap;
 class EphemeronRememberedSet;
+class FreeLargePagesTask;
 class GCTracer;
 class IncrementalMarking;
 class IsolateSafepoint;
@@ -689,6 +690,8 @@ class Heap final {
   bool HasHighFragmentation();
 
   void ActivateMemoryReducerIfNeeded();
+
+  void FreeLargePagesInBackground(std::vector<LargePageMetadata*> pages);
 
   V8_EXPORT_PRIVATE bool ShouldOptimizeForMemoryUsage();
 
@@ -2325,6 +2328,8 @@ class Heap final {
   std::unique_ptr<HeapProfiler> heap_profiler_;
 
   std::shared_ptr<v8::TaskRunner> task_runner_;
+
+  std::unique_ptr<FreeLargePagesTask> free_large_pages_task_;
 
   // This object controls virtual space reserved for code on the V8 heap. This
   // is only valid for 64-bit architectures where kPlatformRequiresCodeRange.
