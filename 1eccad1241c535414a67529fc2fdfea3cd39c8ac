@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91578b16_91b7da4b",
+        "filename": "src/heap/main-allocator-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-12T15:51:46Z",
+      "side": 0,
+      "message": "@ishell@chromium.org: It turns out that we don\u0027t align objects on the shared heap even if we request it (see https://crbug.com/40644235).\nFlipping this `#define` causes all kind of `static_assert` failures.\nDo you know if we already request `kDoubleAligned` in JS and therefore do you know if this change would affect JS?\n\nCould we do something more conservative for now like only considering the alignment if this is an allocation on the shared heap? I can\u0027t seem to figure out how I would know if this allocation is shared or unshared?",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "1eccad1241c535414a67529fc2fdfea3cd39c8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
