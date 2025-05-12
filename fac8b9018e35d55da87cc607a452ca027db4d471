@@ -16,6 +16,23 @@
       "message": "PTAL. Will wait until Monday for landing this.\n\nThis is under the caveat that the new feature exhibits no observable differences.",
       "revId": "fac8b9018e35d55da87cc607a452ca027db4d471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d2f3f8_accc1c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-12T08:14:51Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "revId": "fac8b9018e35d55da87cc607a452ca027db4d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
