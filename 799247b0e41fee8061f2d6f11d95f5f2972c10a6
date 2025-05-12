@@ -197,6 +197,30 @@
       },
       "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9873744_185864c1",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-12T08:56:58Z",
+      "side": 1,
+      "message": "Alternatively I have a solution that uses a bump-pointer style allocation mode for segmented tables which showed similar speedups. However, @sroettger@chromium.org found it too complex and favored this approach as an alternative.",
+      "parentUuid": "07905e23_5e7b4609",
+      "range": {
+        "startLine": 145,
+        "startChar": 56,
+        "endLine": 145,
+        "endChar": 61
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
