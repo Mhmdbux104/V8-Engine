@@ -16,6 +16,92 @@
       "message": "PTAL, thanks",
       "revId": "ddd4d8b4826b838374b4e0f7d9143acd53d47598",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42103798_274e8d6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-12T15:09:26Z",
+      "side": 1,
+      "message": "LGTM % comments, thanks for the cleanup :)",
+      "revId": "ddd4d8b4826b838374b4e0f7d9143acd53d47598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d997dfac_7ea57efb",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-12T15:09:26Z",
+      "side": 1,
+      "message": "Maybe Cast `op` to WordBinopOp and use `left` and `right`?",
+      "range": {
+        "startLine": 1600,
+        "startChar": 4,
+        "endLine": 1601,
+        "endChar": 80
+      },
+      "revId": "ddd4d8b4826b838374b4e0f7d9143acd53d47598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6667d32f_cef8dacc",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-12T15:09:26Z",
+      "side": 1,
+      "message": "That\u0027s `comparison-\u003eleft()`, no?",
+      "range": {
+        "startLine": 1624,
+        "startChar": 33,
+        "endLine": 1624,
+        "endChar": 44
+      },
+      "revId": "ddd4d8b4826b838374b4e0f7d9143acd53d47598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a29b719_ffc898ef",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4876,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-12T15:09:26Z",
+      "side": 1,
+      "message": "```suggestion\n  const Simd128TernaryOp\u0026 op \u003d Get(node).Cast\u003cSimd128TernaryOp\u003e();\n  InstructionOperand output \u003d CpuFeatures::IsSupported(DOTPROD)\n                                  ? g.DefineSameAsInput(node, 2)\n                                  : g.DefineAsRegister(node);\n  Emit(kArm64I32x4DotI8x16AddS, output, g.UseRegister(op.first()),\n       g.UseRegister(op.second()), g.UseRegister(op.third()));\n```\n\nBtw: \"I32x4DotI8x16I7x16AddS\", what an instruction name 😮",
+      "range": {
+        "startLine": 4871,
+        "startChar": 0,
+        "endLine": 4876,
+        "endChar": 63
+      },
+      "revId": "ddd4d8b4826b838374b4e0f7d9143acd53d47598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
