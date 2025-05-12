@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cba5d38_cb81f667",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-05-12T14:54:48Z",
+      "side": 1,
+      "message": "DebugEvaluateScopes don\u0027t come from the parser. They are created by manually creating a scope info that\u0027s marked as DebugEvaluateScope and deserializing that.",
+      "revId": "35c288d5cb93bdf41afe8e41ea6ae9e54db448b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
