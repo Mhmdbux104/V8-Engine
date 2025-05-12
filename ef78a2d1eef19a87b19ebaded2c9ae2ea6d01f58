@@ -16,6 +16,46 @@
       "message": "PTAL, thanks!",
       "revId": "ef78a2d1eef19a87b19ebaded2c9ae2ea6d01f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40988ec5_aa733717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-12T08:24:50Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "ef78a2d1eef19a87b19ebaded2c9ae2ea6d01f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed78eb9_a9ad4589",
+        "filename": "src/codegen/loong64/macro-assembler-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5295,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-12T08:24:50Z",
+      "side": 1,
+      "message": "Why do we need to subtract this?\nAssuming that `Ld_wu` is the load, couldn\u0027t this simply be?\n```suggestion\n  int pc_offset_of_load \u003d pc_offset();\n  Ld_wu(dst, src);\n```\nJust a nit and also no issue if I\u0027m just wrong here. (E.g. because the `Ld_wu` might emit more than one instruction or something similar.)\nThe same question appiles to the changes below.",
+      "range": {
+        "startLine": 5294,
+        "startChar": 2,
+        "endLine": 5295,
+        "endChar": 51
+      },
+      "revId": "ef78a2d1eef19a87b19ebaded2c9ae2ea6d01f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
