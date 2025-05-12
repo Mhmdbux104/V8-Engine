@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a03990_bf3b0697",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6848,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-12T10:17:03Z",
+      "side": 1,
+      "message": "Agree, I\u0027ll add a `TODO` for now.",
+      "parentUuid": "95488764_8495f6a9",
+      "range": {
+        "startLine": 6848,
+        "startChar": 7,
+        "endLine": 6848,
+        "endChar": 22
+      },
+      "revId": "5038476ec6924e34cb83002f52a48cf8275decf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dc418d5_ec905222",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-05-12T09:31:37Z",
       "side": 1,
       "message": "nit: `{}`",
+      "range": {
+        "startLine": 6882,
+        "startChar": 10,
+        "endLine": 6882,
+        "endChar": 19
+      },
+      "revId": "5038476ec6924e34cb83002f52a48cf8275decf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72bfc9fc_e93b965b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6882,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-12T10:17:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dc418d5_ec905222",
       "range": {
         "startLine": 6882,
         "startChar": 10,
