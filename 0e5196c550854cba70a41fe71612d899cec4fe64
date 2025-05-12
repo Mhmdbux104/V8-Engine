@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf4bac1_a72d2386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-12T07:22:53Z",
+      "side": 1,
+      "message": "PTAL. Gerrit claims this is only a whitespace change (doesn\u0027t show me the change due to my whitespace settings). Though it\u0027s a space in a string...",
+      "revId": "0e5196c550854cba70a41fe71612d899cec4fe64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
