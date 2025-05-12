@@ -16,6 +16,24 @@
       "message": "Same question as for the previous `BytecodeIterator` approach: Does this work for both legacy and new EH proposal? In particular, in the new proposal, `catch` and `catch_all` do not introduce blocks but are kind of declarative parts of the `try` block itself. Are we sure that we can use the same code for both proposals?\nAnd if not (which I get the feeling of), should we restrict us just to the new proposal and not support coverage for legacy EH?",
       "revId": "17067fa5adc2697f0a22cd4a4787588dac86b9ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242b5ee0_2faf0d14",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-12T10:51:02Z",
+      "side": 1,
+      "message": "This seem to work fine with the new proposal, there are unittests with the new EH proposal opcodes (https://chromium-review.googlesource.com/c/v8/v8/+/6518896/4/test/unittests/wasm/basic-block-calculator-unittest.cc#550:~:text\u003d573-,TestFunction(,581,-582), where the declarative catches are just part of the `try` instruction, as far as I have understood.",
+      "parentUuid": "0915089f_81ed2d1c",
+      "revId": "17067fa5adc2697f0a22cd4a4787588dac86b9ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

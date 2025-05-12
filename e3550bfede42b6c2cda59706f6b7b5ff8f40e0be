@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9782130c_763fa037",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-12T10:51:02Z",
+      "side": 1,
+      "message": "In Turbofan, we try to match the basic blocks that are generated in the first phase of the compilation to the basic blocks computed by the `BasicBlockCalculator`. This is because the instrumentation must be added to the TurboFan basic blocks, but these have some gaps and sometimes skip local.get instructions. (See the spec for details).\nI need to double check this, but if the TF basic blocks are not terminated by Call instructions it might be complicated to add instrumentation for the basic block that starts after the call instruction.\nIn any case, the code was modified to break basic blocks at Call instructions: https://chromium-review.googlesource.com/c/v8/v8/+/6518896/4/src/wasm/basic-block-calculator.cc#:~:text\u003dcase%20kExprReturnCall%3A,case%20kExprReturnCallRef%3A.",
+      "parentUuid": "aac6464d_49efedac",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c4f0139_8d8147c8",
