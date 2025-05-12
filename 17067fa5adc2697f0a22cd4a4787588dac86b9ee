@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9e27a6_0c0df1f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-12T11:40:38Z",
+      "side": 1,
+      "message": "LGTM with comment nit.",
+      "revId": "17067fa5adc2697f0a22cd4a4787588dac86b9ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a7811b_9aff883f",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-12T11:40:38Z",
+      "side": 1,
+      "message": "nit: Update comment to mention calls as well after code change.",
+      "revId": "17067fa5adc2697f0a22cd4a4787588dac86b9ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0915089f_81ed2d1c",
@@ -32,6 +66,24 @@
       "side": 1,
       "message": "This seem to work fine with the new proposal, there are unittests with the new EH proposal opcodes (https://chromium-review.googlesource.com/c/v8/v8/+/6518896/4/test/unittests/wasm/basic-block-calculator-unittest.cc#550:~:text\u003d573-,TestFunction(,581,-582), where the declarative catches are just part of the `try` instruction, as far as I have understood.",
       "parentUuid": "0915089f_81ed2d1c",
+      "revId": "17067fa5adc2697f0a22cd4a4787588dac86b9ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e1f930_566d77bb",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-12T11:40:38Z",
+      "side": 1,
+      "message": "Ah indeed, my bad. For `try_table`, the catches are a `CatchKind` immediate, not an opcode, so the code here is for legacy EH only.",
+      "parentUuid": "242b5ee0_2faf0d14",
       "revId": "17067fa5adc2697f0a22cd4a4787588dac86b9ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
