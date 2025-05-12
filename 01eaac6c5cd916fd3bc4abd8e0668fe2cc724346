@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "853d1301_327a53ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 75
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-12T08:35:09Z",
+      "side": 1,
+      "message": "Nice catch, thank you!",
+      "parentUuid": "9ca12e6e_f271695d",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "01eaac6c5cd916fd3bc4abd8e0668fe2cc724346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d656c3a6_042b33b8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 75
