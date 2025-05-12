@@ -427,9 +427,10 @@ void NewLargeObjectSpace::Flip() {
   }
 }
 
-void NewLargeObjectSpace::FreeDeadObjects(
+std::vector<LargePageMetadata*> NewLargeObjectSpace::RemoveDeadPages(
     const std::function<bool(Tagged<HeapObject>)>& is_dead) {
   DCHECK(!heap()->incremental_marking()->IsMarking());
+  std::vector<LargePageMetadata*> pages_to_free;
   size_t surviving_object_size = 0;
   PtrComprCageBase cage_base(heap()->isolate());
   for (auto it = begin(); it != end();) {
@@ -438,8 +439,7 @@ void NewLargeObjectSpace::FreeDeadObjects(
     Tagged<HeapObject> object = page->GetObject();
     if (is_dead(object)) {
       RemovePage(page);
-      heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
-                                       page);
+      pages_to_free.push_back(page);
     } else {
       surviving_object_size += static_cast<size_t>(object->Size(cage_base));
     }
@@ -447,6 +447,7 @@ void NewLargeObjectSpace::FreeDeadObjects(
   // Right-trimming does not update the objects_size_ counter. We are lazily
   // updating it after every GC.
   objects_size_ = surviving_object_size;
+  return pages_to_free;
 }
 
 void NewLargeObjectSpace::SetCapacity(size_t capacity) {

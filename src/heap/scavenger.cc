@@ -1006,8 +1006,12 @@ void ScavengerCollector::CollectGarbage() {
   // Since we promote all surviving large objects immediately, all remaining
   // large objects must be dead.
   // TODO(hpayer): Don't free all as soon as we have an intermediate generation.
-  heap_->new_lo_space()->FreeDeadObjects(
+  auto pages_to_free = heap_->new_lo_space()->RemoveDeadPages(
       [](Tagged<HeapObject>) { return true; });
+
+  if (!pages_to_free.empty()) {
+    heap_->FreeLargePagesInBackground(std::move(pages_to_free));
+  }
 
   new_space->GarbageCollectionEpilogue();
 

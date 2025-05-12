@@ -3788,6 +3788,34 @@ class ActivateMemoryReducerTask : public CancelableTask {
   Heap* heap_;
 };
 
+class FreeLargePagesTask : public CancelableTask {
+ public:
+  FreeLargePagesTask(Heap* heap, std::vector<LargePageMetadata*> pages)
+      : CancelableTask(heap->isolate()), heap_(heap), pages_(pages) {}
+
+  ~FreeLargePagesTask() override = default;
+  FreeLargePagesTask(const ActivateMemoryReducerTask&) = delete;
+  FreeLargePagesTask& operator=(const ActivateMemoryReducerTask&) = delete;
+
+ private:
+  // v8::internal::CancelableTask overrides.
+  void RunInternal() override {
+    for (LargePageMetadata* page : pages_) {
+      heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
+                                      page);
+    }
+  }
+
+  Heap* heap_;
+  std::vector<LargePageMetadata*> pages_;
+};
+
+void Heap::FreeLargePagesInBackground(std::vector<LargePageMetadata*> pages) {
+  auto task = std::make_unique<FreeLargePagesTask>(this, std::move(pages));
+  V8::GetCurrentPlatform()->PostTaskOnWorkerThread(TaskPriority::kUserVisible,
+                                                   std::move(task));
+}
+
 void Heap::ActivateMemoryReducerIfNeeded() {
   if (memory_reducer_ == nullptr) return;
   // This method may be called from any thread. Post a task to run it on the

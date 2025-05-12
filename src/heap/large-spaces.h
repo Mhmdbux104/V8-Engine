@@ -188,7 +188,8 @@ class NewLargeObjectSpace : public LargeObjectSpace {
 
   void Flip();
 
-  void FreeDeadObjects(const std::function<bool(Tagged<HeapObject>)>& is_dead);
+  std::vector<LargePageMetadata*> RemoveDeadPages(
+      const std::function<bool(Tagged<HeapObject>)>& is_dead);
 
   void SetCapacity(size_t capacity);
 

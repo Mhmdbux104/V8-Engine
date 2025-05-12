@@ -88,6 +88,7 @@ class CollectionBarrier;
 class ConcurrentMarking;
 class CppHeap;
 class EphemeronRememberedSet;
+class FreeLargePagesTask;
 class GCTracer;
 class IncrementalMarking;
 class IsolateSafepoint;
@@ -689,6 +690,8 @@ class Heap final {
   bool HasHighFragmentation();
 
   void ActivateMemoryReducerIfNeeded();
+
+  void FreeLargePagesInBackground(std::vector<LargePageMetadata*> pages);
 
   V8_EXPORT_PRIVATE bool ShouldOptimizeForMemoryUsage();
 
