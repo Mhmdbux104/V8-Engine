@@ -601,7 +601,7 @@ void WasmTableObject::UpdateDispatchTable(
 #endif
         wasm::GetWasmImportWrapperCache()->FindWrapper(call_target),
         WasmDispatchTable::kExistingEntry);
-  } else {
+  } else if (!v8_flags.wasm_jitless) {
     dispatch_table->SetForNonWrapper(
         entry_index, Cast<WasmTrustedInstanceData>(*implicit_arg), call_target,
         sig_id,
@@ -609,10 +609,24 @@ void WasmTableObject::UpdateDispatchTable(
         target_func_index,
 #endif
         WasmDispatchTable::kExistingEntry);
-  }
-
+  } else {
 #if V8_ENABLE_DRUMBRAKE
-  if (v8_flags.wasm_jitless) {
+    DCHECK(v8_flags.wasm_jitless);
+    if (IsWasmImportData(*implicit_arg)) {
+      uint64_t signature_hash = wasm::GetTypeCanonicalizer()
+                                    ->LookupFunctionSignature(sig_id)
+                                    ->signature_hash();
+      dispatch_table->SetForWrapper(
+          entry_index, Cast<WasmImportData>(*implicit_arg), Address{}, sig_id,
+          signature_hash, target_func_index, nullptr,
+          WasmDispatchTable::kExistingEntry);
+    } else {
+      dispatch_table->SetForNonWrapper(
+          entry_index, Cast<WasmTrustedInstanceData>(*implicit_arg),
+          call_target, sig_id, target_func_index,
+          WasmDispatchTable::kExistingEntry);
+    }
+
     Tagged<ProtectedWeakFixedArray> uses = dispatch_table->protected_uses();
     int used_length = GetUsedLength(uses);
     for (int i = kReservedSlotOffset; i < used_length; i += 2) {
@@ -625,8 +639,8 @@ void WasmTableObject::UpdateDispatchTable(
             table_index);
       }
     }
-  }
 #endif  // V8_ENABLE_DRUMBRAKE
+  }
 }
 
 // static
@@ -1616,7 +1630,9 @@ void ImportedFunctionEntry::SetCompiledWasmToJs(
       wasm_to_js_wrapper, WasmDispatchTable::kNewEntry);
 
 #if V8_ENABLE_DRUMBRAKE
-  instance_data_->imported_function_indices()->set(index_, -1);
+  if (v8_flags.wasm_jitless) {
+    instance_data_->imported_function_indices()->set(index_, -1);
+  }
 #endif  // V8_ENABLE_DRUMBRAKE
 }
 
@@ -2148,8 +2164,10 @@ DirectHandle<Code> WasmExportedFunction::GetWrapper(
     wasm::CanonicalTypeIndex sig_id, bool receiver_is_first_param,
     const WasmModule* module) {
 #if V8_ENABLE_DRUMBRAKE
-  return isolate->builtins()->code_handle(
-      Builtin::kGenericJSToWasmInterpreterWrapper);
+  if (v8_flags.wasm_jitless) {
+    return isolate->builtins()->code_handle(
+        Builtin::kGenericJSToWasmInterpreterWrapper);
+  }
 #endif  // V8_ENABLE_DRUMBRAKE
   Tagged<CodeWrapper> entry = wasm::WasmExportWrapperCache::Get(
       isolate, sig_id, receiver_is_first_param);
@@ -2793,9 +2811,11 @@ DirectHandle<WasmDispatchTable> WasmDispatchTable::Grow(
           import_data->set_call_origin(*new_table);
         } else {
 #if DEBUG
-          wasm::WasmCodeRefScope code_ref_scope;
-          DCHECK_NOT_NULL(
-              wasm::GetWasmImportWrapperCache()->FindWrapper(call_target));
+          if (!v8_flags.wasm_jitless) {
+            wasm::WasmCodeRefScope code_ref_scope;
+            DCHECK_NOT_NULL(
+                wasm::GetWasmImportWrapperCache()->FindWrapper(call_target));
+          }
 #endif  // DEBUG
         }
       }
