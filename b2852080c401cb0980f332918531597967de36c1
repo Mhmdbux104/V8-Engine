@@ -124,6 +124,23 @@
       "parentUuid": "307c208e_209b8449",
       "revId": "b2852080c401cb0980f332918531597967de36c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d3ad54_853bd3f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-05-12T16:35:51Z",
+      "side": 1,
+      "message": "Thanks for taking care of the revert and sorry for being late to the game.\n\nCreated https://chromium-review.googlesource.com/c/v8/v8/+/6532337 to reland the updated patch.",
+      "revId": "b2852080c401cb0980f332918531597967de36c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
