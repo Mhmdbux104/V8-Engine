@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400fede0_c57e1a9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-12T12:58:13Z",
+      "side": 1,
+      "message": "nit: `lifetime`\n\nAlso, I find this characterization confusing. It\u0027s the `OffheapData` that destroys the `WasmImportWrapperHandle`, not the other way around as this commit description seems to say. Perhaps you meant to write `...lifetime of the WasmJSFunctionData::OffheapData\u0027s code pointer table entry`? But then I\u0027d prefer to just call it `the WasmJSFunction\u0027s code pointer table entry`, as the `OffheapData` is just an implementation detail.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "ba03ea3f8b0fac2f2fdc95a7cc20ad2b7b9e0a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54636c7c_901984a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-12T12:58:13Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "ba03ea3f8b0fac2f2fdc95a7cc20ad2b7b9e0a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb454331_a31bb6d0",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-12T12:58:13Z",
+      "side": 1,
+      "message": "Would it be possible to avoid this `#include` by moving one or two method definitions below to `wasm-objects-inl.h`, so that this file can get by with a forward declaration of `WasmImportWrapperHandle`?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "ba03ea3f8b0fac2f2fdc95a7cc20ad2b7b9e0a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e504bb_465be30f",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-12T12:58:13Z",
+      "side": 1,
+      "message": "nit: no longer needs to be `explicit` when it takes two parameters.",
+      "range": {
+        "startLine": 1248,
+        "startChar": 4,
+        "endLine": 1248,
+        "endChar": 12
+      },
+      "revId": "ba03ea3f8b0fac2f2fdc95a7cc20ad2b7b9e0a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
