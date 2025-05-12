@@ -4671,9 +4671,12 @@ class RepresentationSelector {
             MachineRepresentation::kNone);
       }
       case IrOpcode::kTransitionElementsKind: {
-        return VisitUnop<T>(
+        VisitUnop<T>(
             node, UseInfo::CheckedHeapObjectAsTaggedPointer(FeedbackSource()),
             MachineRepresentation::kNone);
+        ProcessInput<T>(node, NodeProperties::FirstFrameStateIndex(node),
+                        UseInfo::AnyTagged());
+        return;
       }
       case IrOpcode::kTransitionElementsKindOrCheckMap: {
         return VisitUnop<T>(
