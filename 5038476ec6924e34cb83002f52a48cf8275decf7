@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "5038476ec6924e34cb83002f52a48cf8275decf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6dcf2a_dcbd5e34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-12T09:31:37Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "5038476ec6924e34cb83002f52a48cf8275decf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95488764_8495f6a9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6848,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-12T09:31:37Z",
+      "side": 1,
+      "message": "I wonder if we should merge this and the old non-atomic `StructSet`. But we can certainly leave them separate for now and reconsider that question as a potential cleanup later (when the proposal has stabilized).",
+      "range": {
+        "startLine": 6848,
+        "startChar": 7,
+        "endLine": 6848,
+        "endChar": 22
+      },
+      "revId": "5038476ec6924e34cb83002f52a48cf8275decf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc418d5_ec905222",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6882,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-12T09:31:37Z",
+      "side": 1,
+      "message": "nit: `{}`",
+      "range": {
+        "startLine": 6882,
+        "startChar": 10,
+        "endLine": 6882,
+        "endChar": 19
+      },
+      "revId": "5038476ec6924e34cb83002f52a48cf8275decf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
