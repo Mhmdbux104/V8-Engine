@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f88238b_d51d83c0",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-12T14:16:17Z",
+      "side": 1,
+      "message": "maybe DCHECK for is_eval, for documentation?",
+      "range": {
+        "startLine": 657,
+        "startChar": 7,
+        "endLine": 657,
+        "endChar": 20
+      },
+      "revId": "8ce0a4673f096805cff38ad21561fd39387e4131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
