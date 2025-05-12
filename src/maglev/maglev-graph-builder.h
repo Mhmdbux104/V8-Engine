@@ -602,7 +602,12 @@ class MaglevGraphBuilder {
     if (!v8_flags.turbofan || !v8_flags.use_osr || !v8_flags.osr_from_maglev)
       return false;
     if (!graph_->is_osr() && !v8_flags.always_osr_from_maglev) {
-      return false;
+      if (compilation_unit_->feedback().object()->osr_urgency() == 0 &&
+          !compilation_unit_->feedback()
+               .object()
+               ->maybe_has_optimized_osr_code()) {
+        return false;
+      }
     }
     // TODO(olivf) OSR from maglev requires lazy recompilation (see
     // CompileOptimizedOSRFromMaglev for details). Without this we end up in
