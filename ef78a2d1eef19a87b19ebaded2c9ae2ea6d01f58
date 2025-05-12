@@ -56,6 +56,30 @@
       },
       "revId": "ef78a2d1eef19a87b19ebaded2c9ae2ea6d01f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ea4c14_a10b5675",
+        "filename": "src/codegen/loong64/macro-assembler-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5295,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2025-05-12T08:37:40Z",
+      "side": 1,
+      "message": "Thanks for your review!\n\nAnd yes, it\u0027s because `Ld_wu` may emit more than one instruction(the src is a MemOperand other than just a register), but the actual load instruction should always be the last one.",
+      "parentUuid": "3ed78eb9_a9ad4589",
+      "range": {
+        "startLine": 5294,
+        "startChar": 2,
+        "endLine": 5295,
+        "endChar": 51
+      },
+      "revId": "ef78a2d1eef19a87b19ebaded2c9ae2ea6d01f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
