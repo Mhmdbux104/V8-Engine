@@ -883,6 +883,23 @@ class VirtualAddressSpace {
                 PagePermissions permissions) = 0;
 
   /**
+   * Allocates several consecutive private memory page allocations such that
+   * each allocation can be freed individually.
+   *
+   * See AllocatePages for details.
+   *
+   * Not guaranteed to be implemented on every subclass.
+   *
+   * \param count The number of consecutive allocations.
+   *
+   * \returns the start address of the allocated pages on success (with
+   * subsequent allocations at result + i * size) or zero on failure.
+   */
+  virtual V8_WARN_UNUSED_RESULT Address
+  AllocatePagesArray(Address hint, size_t size, size_t count, size_t alignment,
+                     PagePermissions permissions) = 0;
+
+  /**
    * Frees previously allocated pages.
    *
    * This function will terminate the process on failure as this implies a bug

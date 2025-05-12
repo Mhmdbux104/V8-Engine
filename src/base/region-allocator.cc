@@ -296,6 +296,24 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(Address hint,
   return address;
 }
 
+RegionAllocator::Address RegionAllocator::AllocateRegionArray(
+    size_t region_size, size_t count, size_t alignment) {
+  size_t size = region_size * count;
+  DCHECK(IsAligned(alignment, page_size()));
+
+  Address address = AllocateAlignedRegion(size, alignment);
+
+  AllRegionsSet::iterator region_iter = FindRegion(address);
+  Region* region = *region_iter;
+  for (size_t i = 0; i < count - 1; i++) {
+    DCHECK_EQ(region->size(), size - i * region_size);
+    region = Split(region, region_size);
+  }
+  CHECK_EQ(region->size(), region_size);
+
+  return address;
+}
+
 size_t RegionAllocator::TrimRegion(Address address, size_t new_size) {
   DCHECK(IsAligned(new_size, page_size_));
 
