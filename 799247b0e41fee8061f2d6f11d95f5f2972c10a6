@@ -293,6 +293,53 @@
       },
       "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c869f33_4228f6fa",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-12T10:06:47Z",
+      "side": 1,
+      "message": "Yes, I\u0027d only use the behavior of `retry\u003d\u003dtrue` unless the `\u003d\u003dfalse` fastpath really gains us something.",
+      "parentUuid": "21c32b3c_af295abd",
+      "range": {
+        "startLine": 145,
+        "startChar": 56,
+        "endLine": 145,
+        "endChar": 61
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca6339b_71ab453a",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-12T10:06:47Z",
+      "side": 1,
+      "message": "another",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 12
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
