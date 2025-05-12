@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "609eca67_225d489c",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-12T11:48:28Z",
+      "side": 1,
+      "message": "I understand and am happy to change it. I really just don\u0027t have a good idea what to return instead. suggestions welcome...",
+      "parentUuid": "98715414_29ed16d0",
+      "range": {
+        "startLine": 895,
+        "startChar": 32,
+        "endLine": 895,
+        "endChar": 39
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9b581e8_f42b15e0",
@@ -120,6 +144,30 @@
       "writtenOn": "2025-05-12T07:46:32Z",
       "side": 1,
       "message": "Either add hint support or remove the from the signature.",
+      "range": {
+        "startLine": 304,
+        "startChar": 10,
+        "endLine": 304,
+        "endChar": 15
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e06e5d9_d814a0b0",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-12T11:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b581e8_f42b15e0",
       "range": {
         "startLine": 304,
         "startChar": 10,
@@ -153,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d410061_41533d00",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-12T11:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bafeb3c8_0fc31037",
+      "range": {
+        "startLine": 77,
+        "startChar": 24,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e9c1c74_75fc9e47",
@@ -166,6 +238,30 @@
       "writtenOn": "2025-05-12T07:46:32Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 113,
+        "startChar": 30,
+        "endLine": 113,
+        "endChar": 31
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a279823_762fa650",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-12T11:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e9c1c74_75fc9e47",
       "range": {
         "startLine": 113,
         "startChar": 30,
@@ -343,6 +439,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8325194_c1fed581",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-12T11:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e77ecd3_2b563d38",
+      "range": {
+        "startLine": 145,
+        "startChar": 56,
+        "endLine": 145,
+        "endChar": 61
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aca6339b_71ab453a",
@@ -356,6 +476,30 @@
       "writtenOn": "2025-05-12T10:06:47Z",
       "side": 1,
       "message": "another",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 12
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd0d0cb_b0408b86",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-12T11:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aca6339b_71ab453a",
       "range": {
         "startLine": 185,
         "startChar": 5,
