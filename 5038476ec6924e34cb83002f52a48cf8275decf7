@@ -22,6 +22,30 @@
       },
       "revId": "5038476ec6924e34cb83002f52a48cf8275decf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8dd76a8_ea21d53e",
+        "filename": "test/mjsunit/wasm/shared-everything/atomic-instructions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-12T12:30:27Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "5c848f4f_38dc8cb7",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 34
+      },
+      "revId": "5038476ec6924e34cb83002f52a48cf8275decf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

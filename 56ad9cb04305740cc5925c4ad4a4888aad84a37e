@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "56ad9cb04305740cc5925c4ad4a4888aad84a37e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c70dd9_ce89e95a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-12T12:30:27Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "56ad9cb04305740cc5925c4ad4a4888aad84a37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca67f2fb_bd33bb87",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6936,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-12T12:30:27Z",
+      "side": 1,
+      "message": "guess what",
+      "range": {
+        "startLine": 6936,
+        "startChar": 10,
+        "endLine": 6936,
+        "endChar": 19
+      },
+      "revId": "56ad9cb04305740cc5925c4ad4a4888aad84a37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
