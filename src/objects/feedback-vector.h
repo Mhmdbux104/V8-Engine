@@ -404,6 +404,8 @@ class FeedbackVector
                            Tagged<Code> code);
   inline void RecomputeOptimizedOsrCodeFlags(
       Isolate* isolate, Handle<BytecodeArray> bytecode_array);
+  inline void ClearOptimizedOsrCode(Isolate* isolate,
+                                    Handle<BytecodeArray> bytecode_array);
 
 #ifdef V8_ENABLE_LEAPTIERING
   inline bool tiering_in_progress() const;

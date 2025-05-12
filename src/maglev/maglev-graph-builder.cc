@@ -10797,7 +10797,8 @@ ValueNode* MaglevGraphBuilder::BuildCallSelf(
 
 bool MaglevGraphBuilder::TargetIsCurrentCompilingUnit(
     compiler::JSFunctionRef target) {
-  if (compilation_unit_->info()->specialize_to_function_context()) {
+  if (compilation_unit_->info()->specialize_to_function_context() &&
+      !compilation_unit_->is_osr()) {
     return target.object().equals(
         compilation_unit_->info()->toplevel_function());
   }

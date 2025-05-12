@@ -728,8 +728,7 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
            ->shared_info()
            ->function_context_independent_compiled() &&
       compilation_info()->closure()->raw_feedback_cell()->map() ==
-          ReadOnlyRoots(isolate).one_closure_cell_map() &&
-      !compilation_info()->is_osr()) {
+          ReadOnlyRoots(isolate).one_closure_cell_map()) {
     compilation_info()->set_function_context_specializing();
     data_.ChooseSpecializationContext();
   }
