@@ -8219,6 +8219,14 @@ void BytecodeGenerator::BuildNewLocalActivationContext() {
   Scope* scope = closure_scope();
   DCHECK_EQ(current_scope(), closure_scope());
 
+  if (closure_scope()->arguments() &&
+      closure_scope()->GetArgumentsType() ==
+          CreateArgumentsType::kMappedArguments) {
+    // Getter/setters supporting ContextCells can be too expensive to propagate
+    // via the arguments object.
+    closure_scope()->force_no_context_cells();
+  }
+
   // Create the appropriate context.
   DCHECK(scope->is_function_scope() || scope->is_eval_scope());
   int slot_count = scope->num_heap_slots() - Context::MIN_CONTEXT_SLOTS;

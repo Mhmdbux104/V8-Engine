@@ -395,7 +395,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   }
 
   bool has_context_cells() const {
-    return v8_flags.script_context_cells && is_script_scope();
+    return v8_flags.script_context_cells && !force_no_context_cells_ &&
+           (is_script_scope() ||
+            (ContextLocalCount() < 3 && is_function_scope()));
   }
 
   bool is_wrapped_function() const {
@@ -406,6 +408,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     DCHECK(is_function_scope());
     is_wrapped_function_ = true;
   }
+
+  void force_no_context_cells() { force_no_context_cells_ = true; }
 
 #if V8_ENABLE_WEBASSEMBLY
   bool IsAsmModule() const;
@@ -849,6 +853,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // If the scope was generated for wrapped function syntax, which will affect
   // its UniqueIdInScript.
   bool is_wrapped_function_ : 1;
+
+  bool force_no_context_cells_ : 1;
 };
 
 class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
