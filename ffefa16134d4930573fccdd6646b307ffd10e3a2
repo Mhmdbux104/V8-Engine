@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34a6d48_a75cf5c4",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-12T13:38:53Z",
+      "side": 1,
+      "message": "This feels a bit expensive... Maybe if the set is cached this is fine though.\n\nEDIT: actually, why do you need to compute those maps? When do we use the MapInference for strings?",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 17
+      },
+      "revId": "ffefa16134d4930573fccdd6646b307ffd10e3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ec103a_3e034b82",
+        "filename": "src/compiler/string-builder-optimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-12T13:38:53Z",
+      "side": 1,
+      "message": "Don\u0027t bother too much: the StringBuilderOptimizer is never used, and we have no plans to use it again (I\u0027ll send a CL to remove it soon).",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 0
+      },
+      "revId": "ffefa16134d4930573fccdd6646b307ffd10e3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b67ce2_37e001e5",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3571,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-12T13:38:53Z",
+      "side": 1,
+      "message": "`TSA_DCHECK` is the Turboshaft equivalent of `CSA_DCHECK`, so you shouldn\u0027t use it here (in particular, it should only work on the main thread).\n\nBut it would be useful to have something like that... So, either drop this check, or add a similar macro that works in the background, or ask Nico or me to do it ;)",
+      "range": {
+        "startLine": 3571,
+        "startChar": 4,
+        "endLine": 3571,
+        "endChar": 14
+      },
+      "revId": "ffefa16134d4930573fccdd6646b307ffd10e3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
