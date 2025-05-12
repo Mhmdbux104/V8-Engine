@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aac6464d_49efedac",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-12T09:42:51Z",
+      "side": 1,
+      "message": "Mhm, why would that be a problem in Turbofan? We would just insert a second piece of instrumentation after the call, which increments another block counter. That doesn\u0027t introduce any control-flow itself or change the graph, does it?",
+      "parentUuid": "fc9d74c4_45c09cb0",
+      "revId": "e3550bfede42b6c2cda59706f6b7b5ff8f40e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c4f0139_8d8147c8",
         "filename": "src/wasm/basic-block-calculator.cc",
         "patchSetId": 2
