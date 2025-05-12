@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e48f4128_dbed9810",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-12T08:53:41Z",
+      "side": 1,
+      "message": "What did you have in mind? I just used the same api as `AllocatePages`.",
+      "parentUuid": "e4e1f97f_8a190bbc",
+      "range": {
+        "startLine": 895,
+        "startChar": 32,
+        "endLine": 895,
+        "endChar": 39
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9b581e8_f42b15e0",
         "filename": "src/base/region-allocator.cc",
         "patchSetId": 22
@@ -141,6 +165,30 @@
       "writtenOn": "2025-05-12T07:46:32Z",
       "side": 1,
       "message": "did you measure this impact here? I have a hard time seeing make a differnce unless this is all extremely hot and maybe then we should have more than 4 pages pooled?",
+      "range": {
+        "startLine": 145,
+        "startChar": 56,
+        "endLine": 145,
+        "endChar": 61
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07905e23_5e7b4609",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-12T08:53:41Z",
+      "side": 1,
+      "message": "The impact is a bit shy of 2% on bomb-workers overall score. There is a contested lock for allocating and initializing the freelist of these segments. That lock is process-wide (as all of these tables are). Thus at startup all isolates of all workers must wait for the freelists to be initialized. The main speedup here comes from the segments being smaller and thus quicker to initialize. The pooling is just there to not raise the number of allocation syscalls, which would cancel out the benefits.",
+      "parentUuid": "c47707a4_151ed063",
       "range": {
         "startLine": 145,
         "startChar": 56,
