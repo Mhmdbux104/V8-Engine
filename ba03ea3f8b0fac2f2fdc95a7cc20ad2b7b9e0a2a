@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "66380ade_2a5e8d6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-12T13:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "400fede0_c57e1a9e",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "ba03ea3f8b0fac2f2fdc95a7cc20ad2b7b9e0a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "54636c7c_901984a3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb575e1_4c53f561",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-12T13:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb454331_a31bb6d0",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "ba03ea3f8b0fac2f2fdc95a7cc20ad2b7b9e0a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67e504bb_465be30f",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-05-12T12:58:13Z",
       "side": 1,
       "message": "nit: no longer needs to be `explicit` when it takes two parameters.",
+      "range": {
+        "startLine": 1248,
+        "startChar": 4,
+        "endLine": 1248,
+        "endChar": 12
+      },
+      "revId": "ba03ea3f8b0fac2f2fdc95a7cc20ad2b7b9e0a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa1ed7b3_81827484",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-12T13:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67e504bb_465be30f",
       "range": {
         "startLine": 1248,
         "startChar": 4,
