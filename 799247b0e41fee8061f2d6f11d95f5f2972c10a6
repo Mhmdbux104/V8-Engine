@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98715414_29ed16d0",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-12T09:36:11Z",
+      "side": 1,
+      "message": "Well, yeah, that also is not great. If it\u0027s an array then any indicating of it being one would have really been nice. Working with `void*` means inheriting all its potential problems. On the API this means this will stay long term..",
+      "parentUuid": "e48f4128_dbed9810",
+      "range": {
+        "startLine": 895,
+        "startChar": 32,
+        "endLine": 895,
+        "endChar": 39
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9b581e8_f42b15e0",
@@ -213,6 +237,30 @@
       "side": 1,
       "message": "Alternatively I have a solution that uses a bump-pointer style allocation mode for segmented tables which showed similar speedups. However, @sroettger@chromium.org found it too complex and favored this approach as an alternative.",
       "parentUuid": "07905e23_5e7b4609",
+      "range": {
+        "startLine": 145,
+        "startChar": 56,
+        "endLine": 145,
+        "endChar": 61
+      },
+      "revId": "799247b0e41fee8061f2d6f11d95f5f2972c10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62703d81_774e961c",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-12T09:36:11Z",
+      "side": 1,
+      "message": "Sorry, with \"here\" I meant the `retry` flag specifically",
+      "parentUuid": "a9873744_185864c1",
       "range": {
         "startLine": 145,
         "startChar": 56,
