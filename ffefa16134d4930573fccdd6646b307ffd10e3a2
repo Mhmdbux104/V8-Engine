@@ -68,6 +68,30 @@
       },
       "revId": "ffefa16134d4930573fccdd6646b307ffd10e3a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674c63dc_484e3784",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3571,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-12T14:29:24Z",
+      "side": 1,
+      "message": "why does it only work on the main thread?",
+      "parentUuid": "38b67ce2_37e001e5",
+      "range": {
+        "startLine": 3571,
+        "startChar": 4,
+        "endLine": 3571,
+        "endChar": 14
+      },
+      "revId": "ffefa16134d4930573fccdd6646b307ffd10e3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
