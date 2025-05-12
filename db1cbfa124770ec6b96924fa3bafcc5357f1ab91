@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "011c1ff7_24b6680d",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-05-12T18:06:43Z",
+      "side": 1,
+      "message": "Hi Igor,\n\nThis test is now failing on big endian, would you know of any spots we might need to update on BE platforms?",
+      "revId": "db1cbfa124770ec6b96924fa3bafcc5357f1ab91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
