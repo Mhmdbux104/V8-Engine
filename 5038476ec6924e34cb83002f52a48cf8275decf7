@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c848f4f_38dc8cb7",
+        "filename": "test/mjsunit/wasm/shared-everything/atomic-instructions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-12T10:18:39Z",
+      "side": 0,
+      "message": "Unfortunately this didn\u0027t scale very well, This was already 14 module creations and would\u0027ve become more which was getting already slow-ish in debug builds and annoying in simulator builds.",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 34
+      },
+      "revId": "5038476ec6924e34cb83002f52a48cf8275decf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
