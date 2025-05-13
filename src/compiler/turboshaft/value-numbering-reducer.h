@@ -5,6 +5,9 @@
 #ifndef V8_COMPILER_TURBOSHAFT_VALUE_NUMBERING_REDUCER_H_
 #define V8_COMPILER_TURBOSHAFT_VALUE_NUMBERING_REDUCER_H_
 
+#include <iostream>
+#include <limits>
+
 #include "src/base/logging.h"
 #include "src/base/vector.h"
 #include "src/compiler/turboshaft/assembler.h"
@@ -12,6 +15,8 @@
 #include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/reducer-traits.h"
+#include "src/compiler/turboshaft/sidetable.h"
+#include "src/compiler/turboshaft/snapshot-table.h"
 #include "src/utils/utils.h"
 #include "src/zone/zone-containers.h"
 
@@ -69,6 +74,15 @@ namespace turboshaft {
 // in the linked list, setting all of their `hash` field to 0 (we prevent hashes
 // from being equal to 0, in order to detect empty entries: their hash is 0).
 
+#ifdef DEBUG
+#define TRACE(x)                                                           \
+  do {                                                                     \
+    if ((v8_flags.turboshaft_trace_gvn)) StdoutStream() << x << std::endl; \
+  } while (false)
+#else
+#define TRACE(x)
+#endif
+
 template <class Next>
 class TypeInferenceReducer;
 
@@ -113,6 +127,8 @@ class ValueNumberingReducer : public Next {
  public:
   TURBOSHAFT_REDUCER_BOILERPLATE(ValueNumbering)
 
+  ValueNumberingReducer() : block_end_epochs_(Asm().phase_zone()) {}
+
   template <typename Op>
   static constexpr bool CanBeGVNed() {
     constexpr Opcode opcode = operation_to_opcode_v<Op>;
@@ -139,19 +155,84 @@ class ValueNumberingReducer : public Next {
     OpIndex next_index = Asm().output_graph().next_operation_index(); \
     USE(next_index);                                                  \
     OpIndex result = Next::Reduce##Name(args...);                     \
+    TRACE("GVN on " << result.id() << " type=" << #Name);             \
+    UpdateEpoch<Name##Op>(next_index);                                \
     if (ShouldSkipOptimizationStep()) return result;                  \
-    if constexpr (!CanBeGVNed<Name##Op>()) return result;             \
+    if constexpr (!CanBeGVNed<Name##Op>()) {                          \
+      TRACE("> Operation incompatible with GVN.");                    \
+      return result;                                                  \
+    }                                                                 \
     DCHECK_EQ(next_index, result);                                    \
     return AddOrFind<Name##Op>(result);                               \
   }
   TURBOSHAFT_OPERATION_LIST(EMIT_OP)
 #undef EMIT_OP
 
+  template <typename Op>
+  void UpdateEpoch(OpIndex idx) {
+    if constexpr (std::is_same_v<Op, RetainOp>) {
+      // RetainOp has CanWrite property but doesn't actually write.
+      return;
+    }
+    // TODO: should we increment epoch for can_allocate as well?
+    if (std::optional<OpEffects> effects = Op::EffectsIfStatic()) {
+      if (effects.value().can_write()) {
+        TRACE("> incrementing epoch");
+        current_epoch_++;
+      }
+    } else {
+      const Op& op = Asm().Get(idx).template Cast<Op>();
+      if (op.Effects().can_write()) {
+        TRACE("> incrementing epoch");
+        current_epoch_++;
+      }
+    }
+  }
+
   void Bind(Block* block) {
+    RecordOldEpochAndSetNew(block);
     Next::Bind(block);
     ResetToBlock(block);
     dominator_path_.push_back(block);
     depths_heads_.push_back(nullptr);
+
+#ifdef DEBUG
+    if ((v8_flags.turboshaft_trace_gvn)) {
+      TRACE("\nCurrently in GVN table: ");
+      for (size_t i = 0; i < table_.size(); i++) {
+        Entry& entry = table_[i];
+        if (!entry.IsEmpty()) {
+          TRACE(" - " << entry.value << " epoch=" << entry.epoch);
+        }
+      }
+      TRACE("");
+    }
+#endif
+  }
+
+  void RecordOldEpochAndSetNew(Block* block) {
+    // Recording epoch for previous block.
+    if (current_block_ != nullptr) {
+      block_end_epochs_[current_block_->index()] = current_epoch_;
+    }
+
+    int max_predecessor_epoch = 0;
+    for (Block* pred : block->Predecessors()) {
+      if (block_end_epochs_[pred->index()] != 0) {
+        max_predecessor_epoch = std::max<int>(max_predecessor_epoch,
+                                              block_end_epochs_[pred->index()]);
+      }
+    }
+    current_epoch_ = max_predecessor_epoch;
+    current_block_ = block;
+
+    if (block->IsLoop()) {
+      // We assume that the backedge might invalidate everything that requires
+      // an epoch check. So, we increment the current_epoch, thus guaranteeing
+      // that we won't replace any CanRead operation in the loop by an operation
+      // from before the loop.
+      current_epoch_++;
+    }
   }
 
   // Resets {table_} up to the first dominator of {block} that it contains.
@@ -181,6 +262,8 @@ class ValueNumberingReducer : public Next {
   ScopeCounter* gvn_disabled_scope() { return &disabled_scope_; }
 
  private:
+  static constexpr int kMaxEpoch = std::numeric_limits<int>::max();
+
   // TODO(dmercadier): Once the mapping from Operations to Blocks has been added
   // to turboshaft, remove the `block` field from the `Entry` structure.
   struct Entry {
@@ -188,9 +271,18 @@ class ValueNumberingReducer : public Next {
     BlockIndex block;
     size_t hash = 0;
     Entry* depth_neighboring_entry = nullptr;
+    int epoch = kMaxEpoch;
 
     bool IsEmpty() const { return hash == 0; }
   };
+
+  bool CanGVN(OpEffects effects) {
+    return effects.IsSubsetOf(OpEffects()
+                                  .CanDependOnChecks()
+                                  .CanChangeControlFlow()
+                                  .CanAllocateWithoutIdentity()
+                                  .CanReadMemory());
+  }
 
   template <class Op>
   OpIndex AddOrFind(OpIndex op_idx) {
@@ -198,10 +290,11 @@ class ValueNumberingReducer : public Next {
 
     const Op& op = Asm().output_graph().Get(op_idx).template Cast<Op>();
     if (std::is_same_v<Op, PendingLoopPhiOp> || op.IsBlockTerminator() ||
-        (!op.Effects().repetition_is_eliminatable() &&
-         !std::is_same_v<Op, DeoptimizeIfOp>)) {
-      // GVNing DeoptimizeIf is safe, despite its lack of
-      // repetition_is_eliminatable.
+        (!CanGVN(op.Effects()) && !std::is_same_v<Op, DeoptimizeIfOp>)) {
+      // GVNing DeoptimizeIf is safe, despite the fact that it has the CanDeopt
+      // property, which implies CanLeaveCurrentFunction, which is generally not
+      // safe to GVN.
+      TRACE("> Effects or Opcode don't allow GVNing. Effects:" << op.Effects());
       return op_idx;
     }
     RehashIfNeeded();
@@ -210,14 +303,17 @@ class ValueNumberingReducer : public Next {
     Entry* entry = Find(op, &hash);
     if (entry->IsEmpty()) {
       // {op} is not present in the state, inserting it.
+      TRACE("> Could not GVN, but recording into table. epoch="
+            << current_epoch_);
       *entry = Entry{op_idx, Asm().current_block()->index(), hash,
-                     depths_heads_.back()};
+                     depths_heads_.back(), current_epoch_};
       depths_heads_.back() = entry;
       ++entry_count_;
       return op_idx;
     } else {
       // {op} is already present, removing it from the graph and returning the
       // previous one.
+      TRACE("> Will GVN!");
       Next::RemoveLast(op_idx);
       return entry->value;
     }
@@ -225,6 +321,7 @@ class ValueNumberingReducer : public Next {
 
   template <class Op>
   Entry* Find(const Op& op, size_t* hash_ret = nullptr) {
+    bool needs_epoch_check = op.Effects().can_read_mutable_memory();
     constexpr bool same_block_only = std::is_same_v<Op, PhiOp>;
     size_t hash = ComputeHash<same_block_only>(op);
     size_t start_index = hash & mask_;
@@ -233,6 +330,7 @@ class ValueNumberingReducer : public Next {
       if (entry.IsEmpty()) {
         // We didn't find {op} in {table_}. Returning where it could be
         // inserted.
+        TRACE("> Found empty entry ==> won't GVN.");
         if (hash_ret) *hash_ret = hash;
         return &entry;
       }
@@ -241,8 +339,12 @@ class ValueNumberingReducer : public Next {
         if (entry_op.Is<Op>() &&
             (!same_block_only ||
              entry.block == Asm().current_block()->index()) &&
+            (!needs_epoch_check || (current_epoch_ == entry.epoch)) &&
             entry_op.Cast<Op>().EqualsForGVN(op)) {
+          TRACE("> Found! Will GVN.");
           return &entry;
+        } else {
+          TRACE("> Colliding entry: " << entry.value << "=" << entry_op);
         }
       }
       // Making sure that we don't have an infinite loop.
@@ -349,11 +451,17 @@ class ValueNumberingReducer : public Next {
   size_t entry_count_ = 0;
   ZoneVector<Entry*> depths_heads_{Asm().phase_zone()};
   ScopeCounter disabled_scope_;
+  int current_epoch_ = 0;
+
+  Block* current_block_ = nullptr;
+  GrowingBlockSidetable<int> block_end_epochs_;
 };
 
 }  // namespace turboshaft
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
+
+#undef TRACE
 
 #endif  // V8_COMPILER_TURBOSHAFT_VALUE_NUMBERING_REDUCER_H_
