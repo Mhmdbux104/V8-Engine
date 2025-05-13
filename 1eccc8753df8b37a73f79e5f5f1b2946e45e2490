@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ed3e16_14b4bb60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-05-13T12:58:07Z",
+      "side": 1,
+      "message": "No change in total octane scores:\n\n```\n                               benchmark:    score |  master_ |      % |\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\n                                Richards:   2272.6 |   2276.7 |   -0.2 |\n                               DeltaBlue:   3754.4 S   3764.2 S   -0.3 |\n                                  Crypto:   2719.4 |   2716.8 |        |\n                                RayTrace:   4695.6 S   4722.4 S   -0.6 |\n                             EarleyBoyer:   3293.0 S   3294.7 |        |\n                                  RegExp:    474.9 |    470.1 |    1.0 |\n                                   Splay:   1510.4 S   1525.1 S   -1.0 |\n                            SplayLatency:   5380.2 S   5285.6 S    1.8 |\n                            NavierStokes:   4494.8 S   4151.7 S    8.3 |\n                                   PdfJS:   1774.8 S   1749.8 S    1.4 |\n                                Mandreel:   2239.0 |   2211.7 S    1.2 |\n                         MandreelLatency:   1790.0 |   1786.6 |    0.2 |\n                                 Gameboy:   3669.7 S   3608.0 S    1.7 |\n                                CodeLoad:   2194.3 |   2193.6 |        |\n                                   Box2D:   2268.8 S   2391.8 S   -5.1 |\n                                    zlib:   5633.9 |   5592.4 |    0.7 |\n                              Typescript:   2847.9 |   2843.4 |    0.2 |\n                                  Octane:   2602.5 S   2587.1 S    0.6 |\n---------------------------------------------------+----------+--------+\n```",
+      "revId": "1eccc8753df8b37a73f79e5f5f1b2946e45e2490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
