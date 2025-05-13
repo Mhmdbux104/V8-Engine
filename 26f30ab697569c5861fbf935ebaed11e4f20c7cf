@@ -87,6 +87,24 @@
       "message": "I\u0027m gonna try a different approach - unifying tihs and ::Switch to reduce code duplication and check it in Octane for possible perf degradation",
       "revId": "26f30ab697569c5861fbf935ebaed11e4f20c7cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8adc5c59_48218aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-05-13T13:05:45Z",
+      "side": 1,
+      "message": "Alternative patch to same issue https://chromium-review.googlesource.com/c/v8/v8/+/6540828",
+      "parentUuid": "9b24f762_18464377",
+      "revId": "26f30ab697569c5861fbf935ebaed11e4f20c7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
