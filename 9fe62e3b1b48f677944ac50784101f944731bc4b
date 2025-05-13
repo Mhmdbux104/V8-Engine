@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e2b022_6b55b63d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-13T14:30:27Z",
+      "side": 1,
+      "message": "ptal.\n\nSorry, I didn\u0027t notice until I had the fix that you marked that you\u0027re working on this issue.",
+      "revId": "9fe62e3b1b48f677944ac50784101f944731bc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
