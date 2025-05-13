@@ -16,6 +16,23 @@
       "message": "ptal again",
       "revId": "9571907690e603d2e73ec638f99be6de81e14a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "408d74ef_0adf95ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-13T08:40:34Z",
+      "side": 1,
+      "message": "just to clarify, I now removed the new virtual address space array allocation api and am using the existing api in a loop to fill the pool.",
+      "revId": "9571907690e603d2e73ec638f99be6de81e14a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
