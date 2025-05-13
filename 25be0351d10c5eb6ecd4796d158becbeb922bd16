@@ -16,6 +16,24 @@
       "message": "There is another issue related to the bug but it\u0027s not accessible to me:\n  https://issues.chromium.org/issues/416638316\nIs it possible to provide a short reproducer for it? Thanks...",
       "revId": "25be0351d10c5eb6ecd4796d158becbeb922bd16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c444e6b_77753c29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-13T08:19:05Z",
+      "side": 1,
+      "message": "Repro:\n```\nconst v1 \u003d new Int32Array(Int32Array, Int32Array, Int32Array);\nfunction f2() {\n    Math.clz32(v1.length);\n    return v1;\n}\nf2();\nf2();\n%OptimizeMaglevOnNextCall(f2);\nf2();\n```\nFlags:\n```\n--allow-natives-syntax --disable-abortjs --disable-in-process-stack-traces --fuzzing --jit-fuzzing\n```",
+      "parentUuid": "a8983901_c623eafc",
+      "revId": "25be0351d10c5eb6ecd4796d158becbeb922bd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
