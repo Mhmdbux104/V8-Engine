@@ -2504,18 +2504,16 @@ class MaglevGraphBuilder {
       compiler::PropertyAccessInfo const& access_info,
       ValueNode* lookup_start_object);
   compiler::OptionalObjectRef TryFoldLoadConstantDataField(
-      compiler::JSObjectRef holder,
-      compiler::PropertyAccessInfo const& access_info);
+      compiler::JSObjectRef holder, compiler::PropertyAccessInfo& access_info);
   std::optional<Float64> TryFoldLoadConstantDoubleField(
-      compiler::JSObjectRef holder,
-      compiler::PropertyAccessInfo const& access_info);
+      compiler::JSObjectRef holder, compiler::PropertyAccessInfo& access_info);
 
   // Returns the loaded value node but doesn't update the accumulator yet.
-  ValueNode* BuildLoadField(compiler::PropertyAccessInfo const& access_info,
+  ValueNode* BuildLoadField(compiler::PropertyAccessInfo& access_info,
                             ValueNode* lookup_start_object,
                             compiler::NameRef name);
   MaybeReduceResult TryBuildStoreField(
-      compiler::PropertyAccessInfo const& access_info, ValueNode* receiver,
+      compiler::PropertyAccessInfo& access_info, ValueNode* receiver,
       compiler::AccessMode access_mode);
   MaybeReduceResult TryBuildPropertyGetterCall(
       compiler::PropertyAccessInfo const& access_info, ValueNode* receiver,
@@ -2541,14 +2539,14 @@ class MaglevGraphBuilder {
 
   MaybeReduceResult TryBuildPropertyLoad(
       ValueNode* receiver, ValueNode* lookup_start_object,
-      compiler::NameRef name, compiler::PropertyAccessInfo const& access_info);
+      compiler::NameRef name, compiler::PropertyAccessInfo& access_info);
   MaybeReduceResult TryBuildPropertyStore(
       ValueNode* receiver, ValueNode* lookup_start_object,
-      compiler::NameRef name, compiler::PropertyAccessInfo const& access_info,
+      compiler::NameRef name, compiler::PropertyAccessInfo& access_info,
       compiler::AccessMode access_mode);
   MaybeReduceResult TryBuildPropertyAccess(
       ValueNode* receiver, ValueNode* lookup_start_object,
-      compiler::NameRef name, compiler::PropertyAccessInfo const& access_info,
+      compiler::NameRef name, compiler::PropertyAccessInfo& access_info,
       compiler::AccessMode access_mode);
   template <typename GenericAccessFunc>
   MaybeReduceResult TryBuildNamedAccess(
@@ -2617,7 +2615,7 @@ class MaglevGraphBuilder {
       ValueNode* receiver, ValueNode* lookup_start_object,
       compiler::NamedAccessFeedback const& feedback,
       compiler::AccessMode access_mode,
-      const ZoneVector<compiler::PropertyAccessInfo>& access_infos,
+      ZoneVector<compiler::PropertyAccessInfo>& access_infos,
       GenericAccessFunc&& build_generic_access);
 
   // Load elimination -- when loading or storing a simple property without

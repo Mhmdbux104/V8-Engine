@@ -83,8 +83,9 @@ class PropertyAccessInfo final {
   static PropertyAccessInfo FastDataConstant(
       Zone* zone, MapRef receiver_map,
       ZoneVector<CompilationDependency const*>&& unrecorded_dependencies,
-      FieldIndex field_index, Representation field_representation,
-      Type field_type, MapRef field_owner_map, OptionalMapRef field_map,
+      const CompilationDependency* field_constness, FieldIndex field_index,
+      Representation field_representation, Type field_type,
+      MapRef field_owner_map, OptionalMapRef field_map,
       OptionalJSObjectRef holder, OptionalMapRef transition_map);
   static PropertyAccessInfo FastAccessorConstant(
       Zone* zone, MapRef receiver_map, OptionalJSObjectRef holder,
@@ -107,11 +108,17 @@ class PropertyAccessInfo final {
              Zone* zone) V8_WARN_UNUSED_RESULT;
 
   void RecordDependencies(CompilationDependencies* dependencies);
+  void RecordFieldConstnessDependency(CompilationDependencies* dependencies);
 
   bool IsInvalid() const { return kind() == kInvalid; }
   bool IsNotFound() const { return kind() == kNotFound; }
   bool IsDataField() const { return kind() == kDataField; }
-  bool IsFastDataConstant() const { return kind() == kFastDataConstant; }
+  bool IsFastDataConstantStable() const {
+    return kind() == kFastDataConstant && !unrecorded_field_constness_;
+  }
+  bool IsFastDataConstantUnstable() const {
+    return kind() == kFastDataConstant;
+  }
   bool IsFastAccessorConstant() const {
     return kind() == kFastAccessorConstant;
   }
@@ -201,7 +208,8 @@ class PropertyAccessInfo final {
                      Representation field_representation, Type field_type,
                      MapRef field_owner_map, OptionalMapRef field_map,
                      ZoneVector<MapRef>&& lookup_start_object_maps,
-                     ZoneVector<CompilationDependency const*>&& dependencies);
+                     ZoneVector<CompilationDependency const*>&& dependencies,
+                     const CompilationDependency* field_constness = nullptr);
   PropertyAccessInfo(Zone* zone, Kind kind, OptionalJSObjectRef holder,
                      ZoneVector<MapRef>&& lookup_start_object_maps,
                      InternalIndex dictionary_index, NameRef name);
@@ -215,6 +223,7 @@ class PropertyAccessInfo final {
 
   // Members only used for fast mode holders:
   ZoneVector<CompilationDependency const*> unrecorded_dependencies_;
+  const CompilationDependency* unrecorded_field_constness_ = nullptr;
   OptionalMapRef transition_map_;
   FieldIndex field_index_;
   Representation field_representation_;

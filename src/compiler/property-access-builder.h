@@ -59,7 +59,7 @@ class PropertyAccessBuilder {
 
   // Builds the actual load for data-field and data-constant-field
   // properties (without heap-object or map checks).
-  Node* BuildLoadDataField(NameRef name, PropertyAccessInfo const& access_info,
+  Node* BuildLoadDataField(NameRef name, PropertyAccessInfo& access_info,
                            Node* lookup_start_object, Node** effect,
                            Node** control);
 
@@ -84,7 +84,7 @@ class PropertyAccessBuilder {
   SimplifiedOperatorBuilder* simplified() const;
 
   Node* TryFoldLoadConstantDataField(NameRef name,
-                                     PropertyAccessInfo const& access_info,
+                                     PropertyAccessInfo& access_info,
                                      Node* lookup_start_object);
   // Returns a node with the holder for the property access described by
   // {access_info}.

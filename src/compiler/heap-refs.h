@@ -32,6 +32,7 @@ class JSDataView;
 class JSGlobalProxy;
 class JSTypedArray;
 class NativeContext;
+class PropretyAccessInfo;
 class ScriptContextTable;
 template <typename>
 class Signature;
@@ -598,8 +599,8 @@ class JSObjectRef : public JSReceiverRef {
   // This is *not* allowed to be a double representation field. Those should use
   // GetOwnFastDoubleProperty, to avoid unnecessary HeapNumber allocation.
   OptionalObjectRef GetOwnFastConstantDataProperty(
-      JSHeapBroker* broker, Representation field_representation,
-      FieldIndex index, CompilationDependencies* dependencies) const;
+      JSHeapBroker* broker, PropertyAccessInfo& access_info,
+      CompilationDependencies* dependencies) const;
 
   // Return the value of the double property identified by the field {index}
   // if {index} is known to be an own data property of the object and the field
@@ -607,7 +608,7 @@ class JSObjectRef : public JSReceiverRef {
   // If a property was successfully read, then the function will take a
   // dependency to check the value of the property at code finalization time.
   std::optional<Float64> GetOwnFastConstantDoubleProperty(
-      JSHeapBroker* broker, FieldIndex index,
+      JSHeapBroker* broker, PropertyAccessInfo& access_info,
       CompilationDependencies* dependencies) const;
 
   // Return the value of the dictionary property at {index} in the dictionary
