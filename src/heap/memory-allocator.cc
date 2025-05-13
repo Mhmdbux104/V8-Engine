@@ -24,6 +24,7 @@
 #include "src/heap/zapping.h"
 #include "src/logging/log.h"
 #include "src/sandbox/hardware-support.h"
+#include "src/tasks/cancelable-task.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -52,6 +53,8 @@ MemoryAllocator::MemoryAllocator(Isolate* isolate,
 }
 
 void MemoryAllocator::TearDown() {
+  EnsureUnmapperIsDone();
+
   DCHECK_EQ(pool()->GetCount(isolate_), 0);
 
   // Check that spaces were torn down before MemoryAllocator.
@@ -352,6 +355,9 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
   switch (mode) {
     case FreeMode::kImmediately:
       PerformFreeMemory(chunk_metadata);
+      break;
+    case FreeMode::kBackground:
+      pages_to_free_in_background_.push_back(chunk_metadata);
       break;
     case FreeMode::kPool:
       // Ensure that we only ever put pages with their markbits cleared into the
@@ -663,6 +669,63 @@ void MemoryAllocator::DeleteMemoryChunk(MutablePageMetadata* metadata) {
     delete reinterpret_cast<LargePageMetadata*>(metadata);
   } else {
     delete reinterpret_cast<PageMetadata*>(metadata);
+  }
+}
+
+class UnmapperTask final : public CancelableTask {
+ public:
+  explicit UnmapperTask(Heap* heap)
+      : CancelableTask(heap->isolate()), heap_(heap) {}
+
+  ~UnmapperTask() override = default;
+  UnmapperTask(const UnmapperTask&) = delete;
+  UnmapperTask& operator=(const UnmapperTask&) = delete;
+
+ private:
+  // v8::internal::CancelableTask overrides.
+  void RunInternal() override {
+    MemoryAllocator* memory_allocator = heap_->memory_allocator();
+    std::vector<MutablePageMetadata*> pages =
+        std::move(memory_allocator->pages_to_free_in_background_);
+    for (MutablePageMetadata* page : pages) {
+      MemoryAllocator::DeleteMemoryChunk(page);
+    }
+    base::MutexGuard guard(
+        &memory_allocator->pages_to_free_in_background_mutex_);
+    memory_allocator->pages_freed_cv_.NotifyAll();
+  }
+
+  Heap* heap_;
+};
+
+void MemoryAllocator::EnsureUnmapperIsDone() {
+  if (page_unmapper_task_) {
+    TryAbortResult id =
+        isolate_->cancelable_task_manager()->TryAbort(*page_unmapper_task_);
+    if (id == TryAbortResult::kTaskRunning) {
+      base::MutexGuard guard(&pages_to_free_in_background_mutex_);
+      pages_freed_cv_.Wait(&pages_to_free_in_background_mutex_);
+    } else {
+      DCHECK(id == TryAbortResult::kTaskRemoved ||
+             id == TryAbortResult::kTaskAborted);
+    }
+    for (MutablePageMetadata* page : pages_to_free_in_background_) {
+      DeleteMemoryChunk(page);
+    }
+    pages_to_free_in_background_.clear();
+    page_unmapper_task_.reset();
+  }
+
+  DCHECK(!page_unmapper_task_.has_value());
+  DCHECK(pages_to_free_in_background_.empty());
+}
+
+void MemoryAllocator::PostUnmapperTaskIfNecessary() {
+  if (!pages_to_free_in_background_.empty()) {
+    auto task = std::make_unique<UnmapperTask>(isolate_->heap());
+    page_unmapper_task_ = task->id();
+    V8::GetCurrentPlatform()->PostTaskOnWorkerThread(TaskPriority::kUserVisible,
+                                                     std::move(task));
   }
 }
 
