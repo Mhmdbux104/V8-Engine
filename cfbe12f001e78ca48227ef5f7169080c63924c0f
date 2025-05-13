@@ -16,6 +16,23 @@
       "message": "Hi,\n\nReviewing builtins generated code, I noticed we had quite a lot of `lsl` instructions that could be folded into loads and stores, especially in the interpreter. And it seems TurboShaft made this easy to implement!\n\nOverall, I measured a ~2K reduction in the embedded blob code-size, so ~.1%. Pinpoint shows some improvement on pixel6 with speedometer3/Perf-dashboard and ignition-only. Trying to reproduce such gains locally on a comparable device, I can indeed see such improvement on that benchmark, but also some regressions on others (but overall still better).\n\nSo there might be some fluctuation in microbenchmarks as a result of this CL, but it should be positive overall. It is the right thing to do 😊\n\nWDTY?\nPierre",
       "revId": "cfbe12f001e78ca48227ef5f7169080c63924c0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a18e417_e6f4112f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-13T10:28:39Z",
+      "side": 1,
+      "message": "Nice, LGTM :)",
+      "revId": "cfbe12f001e78ca48227ef5f7169080c63924c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
