@@ -1979,6 +1979,8 @@ OpIndex GraphBuilder::Process(
     case IrOpcode::kTransitionAndStoreElement:
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          __ NoContextConstant(),  // FIXME
+          dominating_frame_state,
           TransitionAndStoreArrayElementOp::Kind::kElement,
           FastMapParameterOf(node->op()).object(),
           DoubleMapParameterOf(node->op()).object());
@@ -1986,6 +1988,8 @@ OpIndex GraphBuilder::Process(
     case IrOpcode::kTransitionAndStoreNumberElement:
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          __ NoContextConstant(),  // FIXME
+          dominating_frame_state,
           TransitionAndStoreArrayElementOp::Kind::kNumberElement, {},
           DoubleMapParameterOf(node->op()).object());
       return OpIndex::Invalid();
@@ -1997,12 +2001,16 @@ OpIndex GraphBuilder::Process(
               : TransitionAndStoreArrayElementOp::Kind::kNonNumberElement;
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
-          kind, FastMapParameterOf(node->op()).object(), {});
+          __ NoContextConstant(),  // FIXME
+          dominating_frame_state, kind, FastMapParameterOf(node->op()).object(),
+          {});
       return OpIndex::Invalid();
     }
     case IrOpcode::kStoreSignedSmallElement:
+      DCHECK(dominating_frame_state.valid());
       __ StoreSignedSmallElement(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                                 Map(node->InputAt(2)));
+                                 Map(node->InputAt(2)), __ NoContextConstant(),
+                                 dominating_frame_state);  // FIXME
       return OpIndex::Invalid();
 
     case IrOpcode::kCompareMaps: {
@@ -2363,16 +2371,24 @@ OpIndex GraphBuilder::Process(
           params.feedback());
     }
 
-    case IrOpcode::kTransitionElementsKind:
+    case IrOpcode::kTransitionElementsKind: {
+      compiler::FrameState frame_state{
+          NodeProperties::GetFrameStateInput(node)};
       __ TransitionElementsKind(Map(node->InputAt(0)),
+                                Map(frame_state.context()),
+                                Map(NodeProperties::GetFrameStateInput(node)),
                                 ElementsTransitionOf(node->op()));
       return OpIndex::Invalid();
+    }
     case IrOpcode::kTransitionElementsKindOrCheckMap: {
       DCHECK(dominating_frame_state.valid());
+      compiler::FrameState lazy_frame_state{
+          NodeProperties::GetFrameStateInput(node)};
       V<HeapObject> receiver = Map(node->InputAt(0));
       V<i::Map> map = __ LoadMapField(receiver);
       __ TransitionElementsKindOrCheckMap(
-          receiver, map, dominating_frame_state,
+          receiver, map, Map(lazy_frame_state.context()),
+          dominating_frame_state, Map(lazy_frame_state),
           ElementsTransitionWithMultipleSourcesOf(node->op()));
       return OpIndex::Invalid();
     }
