@@ -396,6 +396,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f91d8b3a_2b8d7f4b",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T15:39:49Z",
+      "side": 1,
+      "message": "Yes please. At least add a `TODO`, and ideally then address it in a follow-up 😊",
+      "parentUuid": "5992d5a7_c8a97f03",
+      "range": {
+        "startLine": 402,
+        "startChar": 13,
+        "endLine": 402,
+        "endChar": 23
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10fd8bc3_550282c0",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 45
@@ -525,6 +549,30 @@
       "side": 1,
       "message": "This is a drive by fix to have the same behavior as ResolvedWasmImport::ComputeKind. Without it, the new DCHECK triggers that on tierup, the WasmCodePointer stays the same.\nI discussed this with Thibaud and we think that this was missing from crrev.com/c/6237577. @thibaudm@chromium.org could you take a look at this part?",
       "parentUuid": "b8988038_bc573809",
+      "range": {
+        "startLine": 3222,
+        "startChar": 4,
+        "endLine": 3223,
+        "endChar": 51
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b61f4c_de9bfcf4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T15:39:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ba9dcbb4_7453b429",
       "range": {
         "startLine": 3222,
         "startChar": 4,
