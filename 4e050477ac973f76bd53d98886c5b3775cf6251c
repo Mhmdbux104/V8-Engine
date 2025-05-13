@@ -372,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5992d5a7_c8a97f03",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T15:13:54Z",
+      "side": 1,
+      "message": "I don\u0027t know. This is copied from [0] which didn\u0027t have any logging, so I didn\u0027t add it here either. Should I add it? :)\n\n[0] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-instantiate.cc;l\u003d2427;drc\u003d82b6b2d0b2e31ca90f57237ed64fd87962c4a4e7",
+      "parentUuid": "39efcac1_4007d75c",
+      "range": {
+        "startLine": 402,
+        "startChar": 13,
+        "endLine": 402,
+        "endChar": 23
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10fd8bc3_550282c0",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 45
