@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d4f9d3_236a432f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "Looks good, some minor comments.\n\nGiven the size of the CL, please remember to first upload a patch set that addresses comments without rebasing, and only afterwards another patch set that rebases (without manual changes, as far as possible).",
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2fc4f4_896ac373",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "Even here, `callable` (or `js_callable` if you wish) would be a more descriptive name. The _type_ of it may be `JSReceiver`, but the role it plays isn\u0027t a \"receiver\" at all.",
+      "range": {
+        "startLine": 2315,
+        "startChar": 7,
+        "endLine": 2315,
+        "endChar": 18
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbf5d60_57a73a5d",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 2420,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "This can go (see comments elsewhere).",
+      "range": {
+        "startLine": 2420,
+        "startChar": 2,
+        "endLine": 2420,
+        "endChar": 75
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca67a09_9cd662f5",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "Why does this matter? Is it perhaps `\u003e 0` that matters, but not `\u003d\u003d 1`? If you do want to enforce that the refcount is exactly 1, please add a brief comment with the reasoning.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d27c8353_49119f6b",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "nit: outdated (just drop it)",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 53
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a4648f_7ee3771e",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "Please drop, see below.",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 34
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884cd7dc_732bf8e1",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "This is unused in the callee (somewhat unsurprisingly: wrappers have no source positions), please just drop it. That will also allow you to drop the `const WasmModule*` parameter to `WIWC::Get`.",
+      "range": {
+        "startLine": 330,
+        "startChar": 31,
+        "endLine": 330,
+        "endChar": 47
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df36117a_fe9b0a2a",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "`callable`. Please also update the name in the `.h` file.",
+      "range": {
+        "startLine": 385,
+        "startChar": 29,
+        "endLine": 385,
+        "endChar": 40
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39efcac1_4007d75c",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "Why no logging here? Shouldn\u0027t this be the same sequence as lines 368-378?",
+      "range": {
+        "startLine": 402,
+        "startChar": 13,
+        "endLine": 402,
+        "endChar": 23
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10fd8bc3_550282c0",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "Unnecessary, you have `WasmDispatchTable::MaybeGetWrapperHandle` as a shortcut. (Or drop the shortcut and inline it in the single other place where it\u0027s currently used.)",
+      "range": {
+        "startLine": 589,
+        "startChar": 10,
+        "endLine": 589,
+        "endChar": 26
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc0c7c8_93109fbf",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "Uh, no. Sure, the entry address is non-`nullptr`, but (1) that makes this DCHECK pointless, and (2) what you presumably meant to check is a dupe of the line above.",
+      "range": {
+        "startLine": 675,
+        "startChar": 9,
+        "endLine": 675,
+        "endChar": 67
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8988038_bc573809",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "I don\u0027t see this behavior in the old code, why do we need it now?",
+      "range": {
+        "startLine": 3222,
+        "startChar": 4,
+        "endLine": 3223,
+        "endChar": 51
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfeab20_9f19ebc2",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "Outdated. Perhaps something like `Owns the {shared_ptr}s which manage the lifetimes of the {WasmImportWrapperHandle}s.`?",
+      "range": {
+        "startLine": 781,
+        "startChar": 54,
+        "endLine": 783,
+        "endChar": 65
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29432e01_3faa2d58",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "...but that doesn\u0027t seem to be its primary purpose any more? I guess this entire comment (786-788) needs an update?",
+      "range": {
+        "startLine": 787,
+        "startChar": 31,
+        "endLine": 788,
+        "endChar": 31
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f287268_252a43a2",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "`compiled_wrapper` does not exist any more.",
+      "range": {
+        "startLine": 920,
+        "startChar": 2,
+        "endLine": 921,
+        "endChar": 44
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "085292be_5ae8df6a",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "I wonder if we still need this indirection, now that `OffheapData` is a single-field wrapper of a `std::shared_ptr`. Couldn\u0027t the `TrustedManaged` point at the `WasmImportWrapperHandle` directly? That\u0027s a question for a separate CL though.",
+      "range": {
+        "startLine": 1232,
+        "startChar": 15,
+        "endLine": 1232,
+        "endChar": 78
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3401b9f8_db7d076f",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-13T13:14:54Z",
+      "side": 1,
+      "message": "`wrapper handle\u0027s`",
+      "range": {
+        "startLine": 1233,
+        "startChar": 26,
+        "endLine": 1233,
+        "endChar": 35
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
