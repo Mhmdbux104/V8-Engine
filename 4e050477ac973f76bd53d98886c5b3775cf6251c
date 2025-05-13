@@ -418,6 +418,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09e2931_10c559fd",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T15:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f91d8b3a_2b8d7f4b",
+      "range": {
+        "startLine": 402,
+        "startChar": 13,
+        "endLine": 402,
+        "endChar": 23
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10fd8bc3_550282c0",
