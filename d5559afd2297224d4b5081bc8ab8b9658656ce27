@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9da9faa_786c9446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-13T07:55:25Z",
+      "side": 1,
+      "message": "FYI, Clemens is OOO until next week",
+      "revId": "d5559afd2297224d4b5081bc8ab8b9658656ce27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
