@@ -18,7 +18,8 @@ class ConstructorBuiltinsAssembler : public CodeStubAssembler {
   TNode<Context> FastNewFunctionContext(TNode<ScopeInfo> scope_info,
                                         TNode<Uint32T> slots,
                                         TNode<Context> context,
-                                        ScopeType scope_type);
+                                        ScopeType scope_type,
+                                        bool with_context_cells = false);
 
   TNode<JSRegExp> CreateRegExpLiteral(TNode<HeapObject> maybe_feedback_vector,
                                       TNode<TaggedIndex> slot,
