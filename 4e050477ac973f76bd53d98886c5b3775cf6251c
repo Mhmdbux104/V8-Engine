@@ -135,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e513fa_f96849aa",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T15:11:48Z",
+      "side": 1,
+      "message": "Added a comment:\n```\n  // We\u0027re taking ownership of a WasmCode object that has just been allocated\n  // and should have a refcount of 1.\n```",
+      "parentUuid": "eca67a09_9cd662f5",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d27c8353_49119f6b",
@@ -148,6 +172,30 @@
       "writtenOn": "2025-05-13T13:14:54Z",
       "side": 1,
       "message": "nit: outdated (just drop it)",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 53
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b090fc9_15c1eb7f",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T15:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d27c8353_49119f6b",
       "range": {
         "startLine": 189,
         "startChar": 2,
@@ -486,6 +534,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e495a2_9d9c208c",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T15:11:48Z",
+      "side": 1,
+      "message": "Updated this and below, ptal.",
+      "parentUuid": "fdfeab20_9f19ebc2",
+      "range": {
+        "startLine": 781,
+        "startChar": 54,
+        "endLine": 783,
+        "endChar": 65
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29432e01_3faa2d58",
@@ -499,6 +571,30 @@
       "writtenOn": "2025-05-13T13:14:54Z",
       "side": 1,
       "message": "...but that doesn\u0027t seem to be its primary purpose any more? I guess this entire comment (786-788) needs an update?",
+      "range": {
+        "startLine": 787,
+        "startChar": 31,
+        "endLine": 788,
+        "endChar": 31
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a965dc_4e38a523",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T15:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29432e01_3faa2d58",
       "range": {
         "startLine": 787,
         "startChar": 31,
