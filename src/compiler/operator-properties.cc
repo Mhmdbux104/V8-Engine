@@ -262,6 +262,8 @@ bool OperatorProperties::HasFrameStateInput(const Operator* op) {
     case IrOpcode::kJSRegExpTest:
     case IrOpcode::kJSGetImportMeta:
     case IrOpcode::kJSStoreContext:
+    case IrOpcode::kTransitionElementsKind:
+    case IrOpcode::kTransitionElementsKindOrCheckMap:
 
     // Iterator protocol operations
     case IrOpcode::kJSGetIterator:
