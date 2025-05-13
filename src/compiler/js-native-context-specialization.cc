@@ -2168,20 +2168,36 @@ Reduction JSNativeContextSpecialization::ReduceJSDefineNamedOwnProperty(
 }
 
 Reduction JSNativeContextSpecialization::ReduceElementAccessOnString(
-    Node* node, Node* index, Node* value, KeyedAccessMode const& keyed_mode) {
+    Node* node, Node* index, Node* value,
+    ElementAccessFeedback const& feedback) {
   Node* receiver = NodeProperties::GetValueInput(node, 0);
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
 
   // Strings are immutable in JavaScript.
-  if (keyed_mode.access_mode() == AccessMode::kStore) return NoChange();
+  if (feedback.keyed_mode().access_mode() == AccessMode::kStore)
+    return NoChange();
 
   // `in` cannot be used on strings.
-  if (keyed_mode.access_mode() == AccessMode::kHas) return NoChange();
+  if (feedback.keyed_mode().access_mode() == AccessMode::kHas)
+    return NoChange();
 
   // Ensure that the {receiver} is actually a String.
-  receiver = effect = graph()->NewNode(
-      simplified()->CheckString(FeedbackSource()), receiver, effect, control);
+  bool is_one_byte_seq_string =
+      v8_flags.specialize_code_for_one_byte_seq_strings &&
+      base::all_of(feedback.transition_groups(), [](auto& maps) {
+        return base::all_of(maps, [](compiler::MapRef map) {
+          return map.IsSeqStringMap() && map.IsOneByteStringMap();
+        });
+      });
+
+  if (is_one_byte_seq_string) {
+    receiver = effect = graph()->NewNode(simplified()->CheckSeqOneByteString(),
+                                         receiver, effect, control);
+  } else {
+    receiver = effect = graph()->NewNode(
+        simplified()->CheckString(FeedbackSource()), receiver, effect, control);
+  }
 
   // Determine the {receiver} length.
   Node* length = graph()->NewNode(simplified()->StringLength(), receiver);
@@ -2189,7 +2205,8 @@ Reduction JSNativeContextSpecialization::ReduceElementAccessOnString(
   // Load the single character string from {receiver} or yield undefined
   // if the {index} is out of bounds (depending on the {load_mode}).
   value = BuildIndexedStringLoad(receiver, index, length, &effect, &control,
-                                 keyed_mode.load_mode());
+                                 feedback.keyed_mode().load_mode(),
+                                 is_one_byte_seq_string);
 
   ReplaceWithValue(node, value, effect, control);
   return Replace(value);
@@ -2282,8 +2299,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
 
   if (!refined_feedback.transition_groups().empty() &&
       refined_feedback.HasOnlyStringMaps(broker())) {
-    return ReduceElementAccessOnString(node, index, value,
-                                       refined_feedback.keyed_mode());
+    return ReduceElementAccessOnString(node, index, value, refined_feedback);
   }
 
   AccessInfoFactory access_info_factory(broker(), graph()->zone());
@@ -2548,8 +2564,10 @@ Reduction JSNativeContextSpecialization::ReduceElementLoadFromHeapConstant(
     // Load the single character string from {receiver} or yield
     // undefined if the {key} is out of bounds (depending on the
     // {load_mode}).
-    Node* value = BuildIndexedStringLoad(receiver, key, length, &effect,
-                                         &control, load_mode);
+    Node* value = BuildIndexedStringLoad(
+        receiver, key, length, &effect, &control, load_mode,
+        receiver_ref.AsString().IsSeqString() &&
+            receiver_ref.AsString().IsOneByteRepresentation());
     ReplaceWithValue(node, value, effect, control);
     return Replace(value);
   }
@@ -4117,7 +4135,7 @@ JSNativeContextSpecialization::
 
 Node* JSNativeContextSpecialization::BuildIndexedStringLoad(
     Node* receiver, Node* index, Node* length, Node** effect, Node** control,
-    KeyedAccessLoadMode load_mode) {
+    KeyedAccessLoadMode load_mode, bool is_one_byte_seq_string) {
   if (LoadModeHandlesOOB(load_mode) &&
       dependencies()->DependOnNoElementsProtector()) {
     // Ensure that the {index} is a valid String length.
@@ -4146,9 +4164,18 @@ Node* JSNativeContextSpecialization::BuildIndexedStringLoad(
                                     CheckBoundsFlag::kAbortOnOutOfBounds),
           index, length, etrue, if_true);
     }
-    Node* vtrue = etrue = graph()->NewNode(simplified()->StringCharCodeAt(),
-                                           receiver, index, etrue, if_true);
-    vtrue = graph()->NewNode(simplified()->StringFromSingleCharCode(), vtrue);
+    Node* vtrue;
+    if (is_one_byte_seq_string) {
+      vtrue = etrue =
+          graph()->NewNode(simplified()->SeqOneByteStringCharCodeAt(), receiver,
+                           index, etrue, if_true);
+      vtrue = graph()->NewNode(simplified()->StringFromSingleOneByteCharCode(),
+                               vtrue);
+    } else {
+      vtrue = etrue = graph()->NewNode(simplified()->StringCharCodeAt(),
+                                       receiver, index, etrue, if_true);
+      vtrue = graph()->NewNode(simplified()->StringFromSingleCharCode(), vtrue);
+    }
 
     Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
     Node* vfalse = jsgraph()->UndefinedConstant();
@@ -4166,9 +4193,18 @@ Node* JSNativeContextSpecialization::BuildIndexedStringLoad(
         index, length, *effect, *control);
 
     // Return the character from the {receiver} as single character string.
-    Node* value = *effect = graph()->NewNode(
-        simplified()->StringCharCodeAt(), receiver, index, *effect, *control);
-    value = graph()->NewNode(simplified()->StringFromSingleCharCode(), value);
+    Node* value;
+    if (is_one_byte_seq_string) {
+      value = *effect =
+          graph()->NewNode(simplified()->SeqOneByteStringCharCodeAt(), receiver,
+                           index, *effect, *control);
+      value = graph()->NewNode(simplified()->StringFromSingleOneByteCharCode(),
+                               value);
+    } else {
+      value = *effect = graph()->NewNode(simplified()->StringCharCodeAt(),
+                                         receiver, index, *effect, *control);
+      value = graph()->NewNode(simplified()->StringFromSingleCharCode(), value);
+    }
     return value;
   }
 }
