@@ -133,12 +133,12 @@ void ConservativeStackVisitorBase<ConcreteVisitor>::VisitPointer(
   if constexpr (ConcreteVisitor::kOnlyVisitMainV8Cage) {
     return;
   }
-#ifdef V8_EXTERNAL_CODE_SPACE
-  ExternalCodeCompressionScheme::ProcessIntermediatePointers(
-      address, [this](Address ptr) {
-        VisitConservativelyIfPointer(ptr, code_cage_base_);
-      });
-#endif  // V8_EXTERNAL_CODE_SPACE
+// #ifdef V8_EXTERNAL_CODE_SPACE
+//   ExternalCodeCompressionScheme::ProcessIntermediatePointers(
+//       address, [this](Address ptr) {
+//         VisitConservativelyIfPointer(ptr, code_cage_base_);
+//       });
+// #endif  // V8_EXTERNAL_CODE_SPACE
 #ifdef V8_ENABLE_SANDBOX
   TrustedSpaceCompressionScheme::ProcessIntermediatePointers(
       address, [this](Address ptr) {
@@ -161,10 +161,10 @@ void ConservativeStackVisitorBase<
     VisitConservativelyIfPointer(address, cage_base_);
   } else if constexpr (ConcreteVisitor::kOnlyVisitMainV8Cage) {
     return;
-#ifdef V8_EXTERNAL_CODE_SPACE
-  } else if (code_address_region_.contains(address)) {
-    VisitConservativelyIfPointer(address, code_cage_base_);
-#endif  // V8_EXTERNAL_CODE_SPACE
+// #ifdef V8_EXTERNAL_CODE_SPACE
+//   } else if (code_address_region_.contains(address)) {
+//     VisitConservativelyIfPointer(address, code_cage_base_);
+// #endif  // V8_EXTERNAL_CODE_SPACE
   }
 #ifdef V8_ENABLE_SANDBOX
   if (TrustedSpaceCompressionScheme::GetPtrComprCageBaseAddress(address) ==
