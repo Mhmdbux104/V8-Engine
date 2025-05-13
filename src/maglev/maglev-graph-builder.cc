@@ -5725,7 +5725,7 @@ MaglevGraphBuilder::TryFoldLoadDictPrototypeConstant(
 compiler::OptionalJSObjectRef MaglevGraphBuilder::TryGetConstantDataFieldHolder(
     compiler::PropertyAccessInfo const& access_info,
     ValueNode* lookup_start_object) {
-  if (!access_info.IsFastDataConstant()) return {};
+  if (!access_info.IsFastDataConstantUnstable()) return {};
   if (access_info.holder().has_value()) {
     return access_info.holder();
   }
@@ -5738,20 +5738,19 @@ compiler::OptionalJSObjectRef MaglevGraphBuilder::TryGetConstantDataFieldHolder(
 }
 
 compiler::OptionalObjectRef MaglevGraphBuilder::TryFoldLoadConstantDataField(
-    compiler::JSObjectRef holder,
-    compiler::PropertyAccessInfo const& access_info) {
+    compiler::JSObjectRef holder, compiler::PropertyAccessInfo& access_info) {
   DCHECK(!access_info.field_representation().IsDouble());
-  return holder.GetOwnFastConstantDataProperty(
-      broker(), access_info.field_representation(), access_info.field_index(),
-      broker()->dependencies());
+  compiler::OptionalObjectRef res = holder.GetOwnFastConstantDataProperty(
+      broker(), access_info, broker()->dependencies());
+  DCHECK_IMPLIES(res.has_value(), access_info.IsFastDataConstantStable());
+  return res;
 }
 
 std::optional<Float64> MaglevGraphBuilder::TryFoldLoadConstantDoubleField(
-    compiler::JSObjectRef holder,
-    compiler::PropertyAccessInfo const& access_info) {
+    compiler::JSObjectRef holder, compiler::PropertyAccessInfo& access_info) {
   DCHECK(access_info.field_representation().IsDouble());
-  return holder.GetOwnFastConstantDoubleProperty(
-      broker(), access_info.field_index(), broker()->dependencies());
+  return holder.GetOwnFastConstantDoubleProperty(broker(), access_info,
+                                                 broker()->dependencies());
 }
 
 MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyGetterCall(
@@ -5807,8 +5806,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertySetterCall(
 }
 
 ValueNode* MaglevGraphBuilder::BuildLoadField(
-    compiler::PropertyAccessInfo const& access_info,
-    ValueNode* lookup_start_object, compiler::NameRef name) {
+    compiler::PropertyAccessInfo& access_info, ValueNode* lookup_start_object,
+    compiler::NameRef name) {
   compiler::OptionalJSObjectRef constant_holder =
       TryGetConstantDataFieldHolder(access_info, lookup_start_object);
   if (constant_holder) {
@@ -5921,7 +5920,7 @@ ValueNode* MaglevGraphBuilder::BuildExtendPropertiesBackingStore(
 }
 
 MaybeReduceResult MaglevGraphBuilder::TryBuildStoreField(
-    compiler::PropertyAccessInfo const& access_info, ValueNode* receiver,
+    compiler::PropertyAccessInfo& access_info, ValueNode* receiver,
     compiler::AccessMode access_mode) {
   FieldIndex field_index = access_info.field_index();
   Representation field_representation = access_info.field_representation();
@@ -5944,7 +5943,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildStoreField(
       // we'll throw away the code.
       broker()->dependencies()->DependOnNoSlackTrackingChange(*original_map);
     }
-  } else if (access_info.IsFastDataConstant() &&
+  } else if (access_info.IsFastDataConstantUnstable() &&
              access_mode == compiler::AccessMode::kStore) {
     return EmitUnconditionalDeopt(DeoptimizeReason::kStoreToConstant);
   }
@@ -6022,7 +6021,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildStoreField(
 namespace {
 bool AccessInfoGuaranteedConst(
     compiler::PropertyAccessInfo const& access_info) {
-  if (!access_info.IsFastDataConstant() && !access_info.IsStringLength()) {
+  if (!access_info.IsFastDataConstantStable() &&
+      !access_info.IsStringLength()) {
     return false;
   }
 
@@ -6042,7 +6042,7 @@ bool AccessInfoGuaranteedConst(
 
 MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
     ValueNode* receiver, ValueNode* lookup_start_object, compiler::NameRef name,
-    compiler::PropertyAccessInfo const& access_info) {
+    compiler::PropertyAccessInfo& access_info) {
   if (access_info.holder().has_value() && !access_info.HasDictionaryHolder()) {
     broker()->dependencies()->DependOnStablePrototypeChains(
         access_info.lookup_start_object_maps(), kStartAtPrototype,
@@ -6058,6 +6058,10 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
     case compiler::PropertyAccessInfo::kFastDataConstant: {
       ValueNode* result =
           BuildLoadField(access_info, lookup_start_object, name);
+      // TODO(olivf): We should further delay this dependency into the loaded
+      // property cache as it is only useful if there is a later use of the
+      // constant with an effect in between.
+      access_info.RecordFieldConstnessDependency(broker()->dependencies());
       RecordKnownProperty(lookup_start_object, name, result,
                           AccessInfoGuaranteedConst(access_info),
                           compiler::AccessMode::kLoad);
@@ -6110,7 +6114,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
 
 MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyStore(
     ValueNode* receiver, ValueNode* lookup_start_object, compiler::NameRef name,
-    compiler::PropertyAccessInfo const& access_info,
+    compiler::PropertyAccessInfo& access_info,
     compiler::AccessMode access_mode) {
   if (access_info.holder().has_value()) {
     broker()->dependencies()->DependOnStablePrototypeChains(
@@ -6149,7 +6153,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyStore(
 
 MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyAccess(
     ValueNode* receiver, ValueNode* lookup_start_object, compiler::NameRef name,
-    compiler::PropertyAccessInfo const& access_info,
+    compiler::PropertyAccessInfo& access_info,
     compiler::AccessMode access_mode) {
   switch (access_mode) {
     case compiler::AccessMode::kLoad:
@@ -6266,7 +6270,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
 
   // Check for monomorphic case.
   if (access_infos.size() == 1) {
-    compiler::PropertyAccessInfo const& access_info = access_infos.front();
+    compiler::PropertyAccessInfo& access_info = access_infos.front();
     base::Vector<const compiler::MapRef> maps =
         base::VectorOf(access_info.lookup_start_object_maps());
     if (HasOnlyStringMaps(maps)) {
@@ -7285,7 +7289,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
     ValueNode* receiver, ValueNode* lookup_start_object,
     compiler::NamedAccessFeedback const& feedback,
     compiler::AccessMode access_mode,
-    const ZoneVector<compiler::PropertyAccessInfo>& access_infos,
+    ZoneVector<compiler::PropertyAccessInfo>& access_infos,
     GenericAccessFunc&& build_generic_access) {
   const bool is_any_store = compiler::IsAnyStore(access_mode);
   const int access_info_count = static_cast<int>(access_infos.size());
@@ -7343,7 +7347,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
   }
 
   for (int i = 0; i < access_info_count; i++) {
-    compiler::PropertyAccessInfo const& access_info = access_infos[i];
+    compiler::PropertyAccessInfo& access_info = access_infos[i];
     std::optional<MaglevSubGraphBuilder::Label> check_next_map;
     MaybeReduceResult map_check_result;
     const auto& maps = access_info.lookup_start_object_maps();
@@ -12659,22 +12663,22 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
                                     callable_node_if_not_constant);
   }
 
-  if (access_info.IsFastDataConstant()) {
+  if (access_info.IsFastDataConstantUnstable()) {
     compiler::OptionalJSObjectRef holder = access_info.holder();
     bool found_on_proto = holder.has_value();
     compiler::JSObjectRef holder_ref =
         found_on_proto ? holder.value() : callable;
     if (access_info.field_representation().IsDouble()) return {};
     compiler::OptionalObjectRef has_instance_field =
-        holder_ref.GetOwnFastConstantDataProperty(
-            broker(), access_info.field_representation(),
-            access_info.field_index(), broker()->dependencies());
+        holder_ref.GetOwnFastConstantDataProperty(broker(), access_info,
+                                                  broker()->dependencies());
     if (!has_instance_field.has_value() ||
         !has_instance_field->IsHeapObject() ||
         !has_instance_field->AsHeapObject().map(broker()).is_callable()) {
       return {};
     }
 
+    DCHECK(access_info.IsFastDataConstantStable());
     if (found_on_proto) {
       broker()->dependencies()->DependOnStablePrototypeChains(
           access_info.lookup_start_object_maps(), kStartAtPrototype,

@@ -755,18 +755,18 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
     return Changed(node).FollowedBy(ReduceJSOrdinaryHasInstance(node));
   }
 
-  if (access_info.IsFastDataConstant()) {
+  if (access_info.IsFastDataConstantUnstable()) {
     OptionalJSObjectRef holder = access_info.holder();
     bool found_on_proto = holder.has_value();
     JSObjectRef holder_ref = found_on_proto ? holder.value() : receiver.value();
     if (access_info.field_representation().IsDouble()) return NoChange();
     OptionalObjectRef constant = holder_ref.GetOwnFastConstantDataProperty(
-        broker(), access_info.field_representation(), access_info.field_index(),
-        dependencies());
+        broker(), access_info, dependencies());
     if (!constant.has_value() || !constant->IsHeapObject() ||
         !constant->AsHeapObject().map(broker()).is_callable()) {
       return NoChange();
     }
+    DCHECK(access_info.IsFastDataConstantStable());
 
     if (found_on_proto) {
       dependencies()->DependOnStablePrototypeChains(
@@ -1732,7 +1732,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     // Generate code for the various different property access patterns.
     Node* fallthrough_control = control;
     for (size_t j = 0; j < access_infos.size(); ++j) {
-      PropertyAccessInfo const& access_info = access_infos[j];
+      PropertyAccessInfo& access_info = access_infos[j];
       Node* this_value = value;
       Node* this_lookup_start_object = lookup_start_object;
       Node* this_receiver = receiver;
@@ -3021,7 +3021,7 @@ std::optional<JSNativeContextSpecialization::ValueEffectControl>
 JSNativeContextSpecialization::BuildPropertyLoad(
     Node* lookup_start_object, Node* receiver, Node* context, Node* frame_state,
     Node* effect, Node* control, NameRef name, ZoneVector<Node*>* if_exceptions,
-    PropertyAccessInfo const& access_info) {
+    PropertyAccessInfo& access_info) {
   // Determine actual holder and perform prototype chain checks.
   OptionalJSObjectRef holder = access_info.holder();
   if (holder.has_value() && !access_info.HasDictionaryHolder()) {
@@ -3086,7 +3086,8 @@ JSNativeContextSpecialization::BuildPropertyLoad(
           lookup_start_object);
     }
   } else {
-    DCHECK(access_info.IsDataField() || access_info.IsFastDataConstant() ||
+    DCHECK(access_info.IsDataField() ||
+           access_info.IsFastDataConstantUnstable() ||
            access_info.IsDictionaryProtoDataConstant());
     PropertyAccessBuilder access_builder(jsgraph(), broker());
     if (access_info.IsDictionaryProtoDataConstant()) {
@@ -3127,7 +3128,7 @@ std::optional<JSNativeContextSpecialization::ValueEffectControl>
 JSNativeContextSpecialization::BuildPropertyAccess(
     Node* lookup_start_object, Node* receiver, Node* value, Node* context,
     Node* frame_state, Node* effect, Node* control, NameRef name,
-    ZoneVector<Node*>* if_exceptions, PropertyAccessInfo const& access_info,
+    ZoneVector<Node*>* if_exceptions, PropertyAccessInfo& access_info,
     AccessMode access_mode) {
   switch (access_mode) {
     case AccessMode::kLoad:
@@ -3152,7 +3153,7 @@ JSNativeContextSpecialization::ValueEffectControl
 JSNativeContextSpecialization::BuildPropertyStore(
     Node* receiver, Node* value, Node* context, Node* frame_state, Node* effect,
     Node* control, NameRef name, ZoneVector<Node*>* if_exceptions,
-    PropertyAccessInfo const& access_info, AccessMode access_mode) {
+    PropertyAccessInfo& access_info, AccessMode access_mode) {
   // Determine actual holder and perform prototype chain checks.
   PropertyAccessBuilder access_builder(jsgraph(), broker());
   OptionalJSObjectRef holder = access_info.holder();
@@ -3171,7 +3172,8 @@ JSNativeContextSpecialization::BuildPropertyStore(
     InlinePropertySetterCall(receiver, value, context, frame_state, &effect,
                              &control, if_exceptions, access_info);
   } else {
-    DCHECK(access_info.IsDataField() || access_info.IsFastDataConstant());
+    DCHECK(access_info.IsDataField() ||
+           access_info.IsFastDataConstantUnstable());
     DCHECK(access_mode == AccessMode::kStore ||
            access_mode == AccessMode::kStoreInLiteral ||
            access_mode == AccessMode::kDefine);
@@ -3187,14 +3189,18 @@ JSNativeContextSpecialization::BuildPropertyStore(
               AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer()),
           storage, effect, control);
     }
-    if (access_info.IsFastDataConstant() && access_mode == AccessMode::kStore &&
-        !access_info.HasTransitionMap()) {
+    if (access_info.IsFastDataConstantUnstable() &&
+        access_mode == AccessMode::kStore && !access_info.HasTransitionMap()) {
       Node* deoptimize = graph()->NewNode(
           simplified()->CheckIf(DeoptimizeReason::kStoreToConstant),
           jsgraph()->FalseConstant(), effect, control);
       return ValueEffectControl(jsgraph()->UndefinedConstant(), deoptimize,
                                 control);
     }
+    // Commit constness dependency for access_info.GetConstFieldInfo().
+    // TODO(olivf): We should propagate the dependency to the field access and
+    // only record it if the constant value is uesd.
+    access_info.RecordFieldConstnessDependency(dependencies());
     FieldAccess field_access = {
         kTaggedBase,
         field_index.offset(),

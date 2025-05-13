@@ -238,9 +238,8 @@ std::optional<Node*> PropertyAccessBuilder::FoldLoadDictPrototypeConstant(
 }
 
 Node* PropertyAccessBuilder::TryFoldLoadConstantDataField(
-    NameRef name, PropertyAccessInfo const& access_info,
-    Node* lookup_start_object) {
-  if (!access_info.IsFastDataConstant()) return nullptr;
+    NameRef name, PropertyAccessInfo& access_info, Node* lookup_start_object) {
+  if (!access_info.IsFastDataConstantUnstable()) return nullptr;
 
   // First, determine if we have a constant holder to load from.
   OptionalJSObjectRef holder = access_info.holder();
@@ -274,13 +273,13 @@ Node* PropertyAccessBuilder::TryFoldLoadConstantDataField(
 
   if (access_info.field_representation().IsDouble()) {
     std::optional<Float64> value = holder->GetOwnFastConstantDoubleProperty(
-        broker(), access_info.field_index(), dependencies());
+        broker(), access_info, dependencies());
     return value.has_value() ? jsgraph()->ConstantNoHole(value->get_scalar())
                              : nullptr;
   }
   OptionalObjectRef value = holder->GetOwnFastConstantDataProperty(
-      broker(), access_info.field_representation(), access_info.field_index(),
-      dependencies());
+      broker(), access_info, dependencies());
+  DCHECK_IMPLIES(value.has_value(), access_info.IsFastDataConstantStable());
   return value.has_value() ? jsgraph()->ConstantNoHole(*value, broker())
                            : nullptr;
 }
@@ -348,10 +347,11 @@ Node* PropertyAccessBuilder::BuildLoadDataField(NameRef name, Node* holder,
   return value;
 }
 
-Node* PropertyAccessBuilder::BuildLoadDataField(
-    NameRef name, PropertyAccessInfo const& access_info,
-    Node* lookup_start_object, Node** effect, Node** control) {
-  DCHECK(access_info.IsDataField() || access_info.IsFastDataConstant());
+Node* PropertyAccessBuilder::BuildLoadDataField(NameRef name,
+                                                PropertyAccessInfo& access_info,
+                                                Node* lookup_start_object,
+                                                Node** effect, Node** control) {
+  DCHECK(access_info.IsDataField() || access_info.IsFastDataConstantUnstable());
 
   if (Node* value = TryFoldLoadConstantDataField(name, access_info,
                                                  lookup_start_object)) {
@@ -362,6 +362,10 @@ Node* PropertyAccessBuilder::BuildLoadDataField(
       ConvertRepresentation(access_info.field_representation());
   Node* storage = ResolveHolder(access_info, lookup_start_object);
 
+  // Commit constness dependency for access_info.GetConstFieldInfo().
+  // TODO(olivf): We should propagate the dependency to the field access and
+  // only record it if the constant value is uesd.
+  access_info.RecordFieldConstnessDependency(dependencies());
   FieldAccess field_access = {
       kTaggedBase,
       access_info.field_index().offset(),

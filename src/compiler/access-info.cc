@@ -131,14 +131,15 @@ PropertyAccessInfo PropertyAccessInfo::DataField(
 PropertyAccessInfo PropertyAccessInfo::FastDataConstant(
     Zone* zone, MapRef receiver_map,
     ZoneVector<CompilationDependency const*>&& dependencies,
-    FieldIndex field_index, Representation field_representation,
-    Type field_type, MapRef field_owner_map, OptionalMapRef field_map,
+    const CompilationDependency* field_constness, FieldIndex field_index,
+    Representation field_representation, Type field_type,
+    MapRef field_owner_map, OptionalMapRef field_map,
     OptionalJSObjectRef holder, OptionalMapRef transition_map) {
   DCHECK(!field_representation.IsNone());
   return PropertyAccessInfo(kFastDataConstant, holder, transition_map,
                             field_index, field_representation, field_type,
                             field_owner_map, field_map, {{receiver_map}, zone},
-                            std::move(dependencies));
+                            std::move(dependencies), field_constness);
 }
 
 // static
@@ -238,11 +239,13 @@ PropertyAccessInfo::PropertyAccessInfo(
     FieldIndex field_index, Representation field_representation,
     Type field_type, MapRef field_owner_map, OptionalMapRef field_map,
     ZoneVector<MapRef>&& lookup_start_object_maps,
-    ZoneVector<CompilationDependency const*>&& unrecorded_dependencies)
+    ZoneVector<CompilationDependency const*>&& unrecorded_dependencies,
+    const CompilationDependency* field_constness)
     : kind_(kind),
       lookup_start_object_maps_(lookup_start_object_maps),
       holder_(holder),
       unrecorded_dependencies_(std::move(unrecorded_dependencies)),
+      unrecorded_field_constness_(field_constness),
       transition_map_(transition_map),
       field_index_(field_index),
       field_representation_(field_representation),
@@ -377,8 +380,8 @@ bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
 }
 
 ConstFieldInfo PropertyAccessInfo::GetConstFieldInfo() const {
-  return IsFastDataConstant() ? ConstFieldInfo(*field_owner_map_)
-                              : ConstFieldInfo::None();
+  return IsFastDataConstantStable() ? ConstFieldInfo(*field_owner_map_)
+                                    : ConstFieldInfo::None();
 }
 
 AccessInfoFactory::AccessInfoFactory(JSHeapBroker* broker, Zone* zone)
@@ -522,11 +525,10 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
     case PropertyConstness::kConst:
       auto constness_dep = dependencies()->FieldConstnessDependencyOffTheRecord(
           map, field_owner_map, descriptor);
-      unrecorded_dependencies.push_back(constness_dep);
       return PropertyAccessInfo::FastDataConstant(
-          zone(), receiver_map, std::move(unrecorded_dependencies), field_index,
-          details_representation, field_type, field_owner_map, field_map,
-          holder, {});
+          zone(), receiver_map, std::move(unrecorded_dependencies),
+          constness_dep, field_index, details_representation, field_type,
+          field_owner_map, field_map, holder, {});
   }
   UNREACHABLE();
 }
@@ -992,6 +994,13 @@ void PropertyAccessInfo::RecordDependencies(
   unrecorded_dependencies_.clear();
 }
 
+void PropertyAccessInfo::RecordFieldConstnessDependency(
+    CompilationDependencies* dependencies) {
+  if (!unrecorded_field_constness_) return;
+  dependencies->RecordDependency(unrecorded_field_constness_);
+  unrecorded_field_constness_ = nullptr;
+}
+
 bool AccessInfoFactory::FinalizePropertyAccessInfos(
     ZoneVector<PropertyAccessInfo> access_infos, AccessMode access_mode,
     ZoneVector<PropertyAccessInfo>* result) const {
@@ -1235,11 +1244,10 @@ PropertyAccessInfo AccessInfoFactory::LookupTransition(
     case PropertyConstness::kConst:
       auto constness_dep = dependencies()->FieldConstnessDependencyOffTheRecord(
           transition_map, transition_map, number);
-      unrecorded_dependencies.push_back(constness_dep);
       return PropertyAccessInfo::FastDataConstant(
-          zone(), map, std::move(unrecorded_dependencies), field_index,
-          details_representation, field_type, transition_map, field_map, holder,
-          transition_map);
+          zone(), map, std::move(unrecorded_dependencies), constness_dep,
+          field_index, details_representation, field_type, transition_map,
+          field_map, holder, transition_map);
   }
   UNREACHABLE();
 }

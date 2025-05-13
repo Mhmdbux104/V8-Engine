@@ -18,12 +18,14 @@
     %EnsureFeedbackVectorForFunction(B);
 
 
+    let a = { value1: 123 };
+    let b = { value1: 123 };
     function lit_const_smi() {
-        let b = { value: 123 };
         maybe_sideeffect(b);
-        let v1 = b.value;
+        let v1 = a.value1;
         maybe_sideeffect(b);
-        let v2 = b.value;
+        let v2 = b.value1;
+        return v1 == v2;
         %TurbofanStaticAssert(Object.is(v1, v2));
         %TurbofanStaticAssert(Object.is(v2, 123));
     }
@@ -31,7 +33,9 @@
     %PrepareFunctionForOptimization(lit_const_smi);
     lit_const_smi(); lit_const_smi();
     %OptimizeFunctionOnNextCall(lit_const_smi); lit_const_smi();
-
+    assertTrue(lit_const_smi());
+    b.value1 = 42;
+    assertFalse(lit_const_smi());
 
     function lit_const_object() {
         let o = {x: 123};
