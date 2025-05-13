@@ -58,6 +58,7 @@ extern class WithContext extends Context generates 'TNode<Context>';
 extern class FunctionContext extends Context generates 'TNode<Context>';
 
 extern macro IsEmptyDependentCode(Object): bool;
+extern macro IsUndefinedContextCell(Object): bool;
 extern macro TryFloat64ToInt32(float64): int32 labels Failed;
 extern macro IsScriptContextCellsFlag(): bool;
 const kInitialContextSlotValue: Smi = 0;
@@ -85,7 +86,8 @@ macro AllocateSyntheticFunctionContext(
 }
 
 macro HasContextCells(c: Context): bool {
-  return IsScriptContextCellsFlag() && Is<ScriptContext>(c);
+  return IsScriptContextCellsFlag() &&
+      (Is<ScriptContext>(c) || Is<FunctionContext>(c));
 }
 
 extern class NativeContext extends Context;
@@ -319,6 +321,10 @@ builtin DetachContextCell(
   // We should only call this builtin if the slot contains a context cell.
   const c = UnsafeCast<Context>(theContext);
   const cell = Cast<ContextCell>(c.elements[i]) otherwise unreachable;
+  if (IsUndefinedContextCell(cell)) {
+    c.elements[i] = newValue;
+    return Undefined;
+  }
   NotifyContextCellStateWillChange(cell);
   cell.tagged_value = kZero;
   c.elements[i] = newValue;
@@ -370,6 +376,16 @@ macro StoreScriptContextElementImpl(
 
   if (!Is<ContextCell>(oldValue)) {
     c.elements[index] = newValue;
+    return;
+  }
+
+  if (IsUndefinedContextCell(oldValue)) {
+    if (newValue == Undefined) return;
+    if (newValue == TheHole) {
+      c.elements[index] = newValue;
+      return;
+    }
+    c.elements[index] = AllocateContextCell(newValue);
     return;
   }
 

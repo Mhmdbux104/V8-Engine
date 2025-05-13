@@ -373,6 +373,7 @@ void Scope::SetDefaults() {
   has_await_using_declaration_ = false;
 
   is_wrapped_function_ = false;
+  force_no_context_cells_ = false;
 
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
@@ -394,6 +395,12 @@ void DeclarationScope::set_is_asm_module() { is_asm_module_ = true; }
 
 bool Scope::IsAsmModule() const {
   return is_function_scope() && AsDeclarationScope()->is_asm_module();
+}
+
+bool Scope::has_context_cells() const {
+  return v8_flags.script_context_cells && !force_no_context_cells_ &&
+         (is_script_scope() ||
+          (scope_info()->ContextLocalCount() < 3 && is_function_scope()));
 }
 
 bool Scope::ContainsAsmModule() const {

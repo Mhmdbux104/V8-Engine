@@ -154,7 +154,7 @@ bytecodes: [
   /*   30 E> */ B(CreateFunctionContext), U8(0), U8(1),
                 B(PushContext), R(1),
   /*   46 S> */ B(LdaZero),
-  /*   46 E> */ B(StaCurrentContextSlotNoCell), U8(2),
+  /*   46 E> */ B(StaCurrentContextSlot), U8(2),
                 B(CreateBlockContext), U8(1),
                 B(PushContext), R(2),
                 B(LdaTheHole),

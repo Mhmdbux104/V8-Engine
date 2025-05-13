@@ -51,7 +51,7 @@ bytecodes: [
                 B(Ldar), R(this),
                 B(StaCurrentContextSlotNoCell), U8(3),
                 B(CreateMappedArguments),
-                B(StaCurrentContextSlotNoCell), U8(5),
+                B(StaCurrentContextSlot), U8(5),
                 B(Ldar), R(3),
                 B(StaCurrentContextSlotNoCell), U8(4),
                 B(CreateBlockContext), U8(1),
