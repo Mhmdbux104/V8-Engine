@@ -56,6 +56,30 @@
       },
       "revId": "287616b82d648d0fcec061832f42030062d9c677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59cbed8b_85dcde19",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-13T08:35:16Z",
+      "side": 1,
+      "message": "You know what, this is an excellent question. I am a bit embarrassed to say that in the current revision of the CL the r/o section is allocated in one piece. Also, in the performance critical cases we use the region alocator which already does that kind of optimization for us. In other words I think the answer here is, this is not needed at all...",
+      "parentUuid": "b08f6e42_66bcdf32",
+      "range": {
+        "startLine": 899,
+        "startChar": 2,
+        "endLine": 899,
+        "endChar": 20
+      },
+      "revId": "287616b82d648d0fcec061832f42030062d9c677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
