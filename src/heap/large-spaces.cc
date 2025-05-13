@@ -438,7 +438,7 @@ void NewLargeObjectSpace::FreeDeadObjects(
     Tagged<HeapObject> object = page->GetObject();
     if (is_dead(object)) {
       RemovePage(page);
-      heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
+      heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kBackground,
                                        page);
     } else {
       surviving_object_size += static_cast<size_t>(object->Size(cage_base));
