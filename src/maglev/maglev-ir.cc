@@ -6651,8 +6651,8 @@ void GenerateTransitionElementsKind(
     __ CompareTaggedAndJumpIf(
         map, transition_source.object(), kEqual,
         __ MakeDeferredCode(
-            [](MaglevAssembler* masm, Register object, Register map,
-               RegisterSnapshot register_snapshot,
+            [](MaglevAssembler* masm, NodeT* node, Register object,
+               Register map, RegisterSnapshot register_snapshot,
                compiler::MapRef transition_target, bool is_simple,
                ZoneLabelRef done, std::optional<Register> result_opt) {
               if (is_simple) {
@@ -6666,14 +6666,15 @@ void GenerateTransitionElementsKind(
                 __ Push(object, transition_target.object());
                 __ Move(kContextRegister, masm->native_context().object());
                 __ CallRuntime(Runtime::kTransitionElementsKind);
-                save_state.DefineSafepoint();
+                save_state.DefineSafepointWithLazyDeopt(
+                    node->lazy_deopt_info());
               }
               if (result_opt) {
                 __ MoveTagged(*result_opt, transition_target.object());
               }
               __ Jump(*done);
             },
-            object, map, node->register_snapshot(), transition_target,
+            node, object, map, node->register_snapshot(), transition_target,
             is_simple, done, result_opt));
   }
 }
