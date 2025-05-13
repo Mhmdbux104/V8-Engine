@@ -104,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88576dab_6d9fea47",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96054cd3_ba91f51d",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87caf3a4_08ebd261",
@@ -117,6 +135,24 @@
       "writtenOn": "2025-05-09T10:55:51Z",
       "side": 1,
       "message": "Constants should be `constexpr` and named `kNumStructs` etc.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba6a219_7c96703a",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5021,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87caf3a4_08ebd261",
       "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +174,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cffd75_e19cf91b",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5040,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75464eb1_935c1f6c",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "914eca1a_950f566e",
@@ -151,6 +205,24 @@
       "writtenOn": "2025-05-09T10:55:51Z",
       "side": 1,
       "message": "Please make this `constexpr` and name it `kNoReturnTypes`. Otherwise this might look like a data structure which is filled or modified subsequently.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2dae01_1eb68f58",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5041,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "914eca1a_950f566e",
       "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +244,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f7a9cf_d0ce263e",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5078,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "568b40a6_bf9a93bc",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff0fcea1_6324b5f0",
@@ -185,6 +275,24 @@
       "writtenOn": "2025-05-09T10:55:51Z",
       "side": 1,
       "message": "Is there a plan to use other opcodes later? If so, please add a comment. If not, make it a constant and name it appropriately (e.g. `kS128StoreOpcode`). Or just use `kExprS128StoreMem` instead.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af246e4_eda7c561",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5096,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff0fcea1_6324b5f0",
       "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +314,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "472bc518_5e9749f9",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5101,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff0e19a_8322aaa7",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85679e43_c5b84ab4",
@@ -219,6 +345,24 @@
       "writtenOn": "2025-05-09T10:55:51Z",
       "side": 1,
       "message": "This applies for the whole block, below, so maybe mark it better as such, e.g. `// \u003d\u003d\u003d The first store. \u003d\u003d\u003d`. Same below for the second store.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffcde8c_085e38e8",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5113,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85679e43_c5b84ab4",
       "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -240,6 +384,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e7610e_49f66dbe",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5114,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ba3612_742c18b5",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "266a87b0_6973d6d8",
@@ -253,6 +415,24 @@
       "writtenOn": "2025-05-09T10:55:51Z",
       "side": 1,
       "message": "nit: punctuation missing.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ffbccb0_18775fd6",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5125,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266a87b0_6973d6d8",
       "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -274,6 +454,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e3c4067_7c34a2f4",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55b8bdd_b8eedf1a",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f2ca40d_db719f7b",
@@ -287,6 +485,24 @@
       "writtenOn": "2025-05-09T10:55:51Z",
       "side": 1,
       "message": "This can be dropped after https://crrev.com/c/6512815.",
+      "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf2a2c5_03fd9b37",
+        "filename": "test/fuzzer/wasm/compile-revec.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-13T03:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f2ca40d_db719f7b",
       "revId": "0311da8df859776ec093fe05ae9946dce1c9dab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
