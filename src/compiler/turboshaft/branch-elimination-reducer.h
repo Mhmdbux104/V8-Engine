@@ -389,8 +389,8 @@ class BranchEliminationReducer : public Next {
       // The destination block in the old graph ends with a Return
       // and the old destination is a merge block, so we can directly
       // inline the destination block in place of the Goto.
-      Asm().CloneAndInlineBlock(destination_origin);
-      return {};
+      // Asm().CloneAndInlineBlock(destination_origin);
+      // return {};
     }
 
     goto no_change;
