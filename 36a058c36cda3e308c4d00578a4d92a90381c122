@@ -16,6 +16,23 @@
       "message": "PTAL, thanks",
       "revId": "36a058c36cda3e308c4d00578a4d92a90381c122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a582f26_aab681ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-13T10:16:29Z",
+      "side": 1,
+      "message": "Seems to still be wrong:\n```\nfunction foo(x) {\n  return x.v | (3 \u003c\u003c 29);\n}\n\nconst value \u003d 1073741822;\nlet obj \u003d {v: 3};\nobj.v \u003d value;\n\n%PrepareFunctionForOptimization(foo);\nprint(foo(obj));\n\n%OptimizeFunctionOnNextCall(foo);\nprint(foo(obj));\n```\n\nPrints 2147483646 with the interpreter and -2 with TF.",
+      "revId": "36a058c36cda3e308c4d00578a4d92a90381c122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
