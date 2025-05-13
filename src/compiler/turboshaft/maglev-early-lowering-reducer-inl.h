@@ -195,20 +195,20 @@ class MaglevEarlyLoweringReducer : public Next {
   }
 
   V<Map> TransitionMultipleElementsKind(
-      V<Object> object, V<Map> map,
+      V<Object> object, V<Map> map, V<FrameState> frame_state,
       const ZoneVector<compiler::MapRef>& transition_sources,
       const MapRef transition_target) {
     Label<Map> end(this);
 
-    TransitionElementsKind(object, map, transition_sources, transition_target,
-                           end);
+    TransitionElementsKind(object, map, frame_state, transition_sources,
+                           transition_target, end);
     GOTO(end, map);
     BIND(end, result);
     return result;
   }
 
   void TransitionElementsKind(
-      V<Object> object, V<Map> map,
+      V<Object> object, V<Map> map, V<FrameState> frame_state,
       const ZoneVector<compiler::MapRef>& transition_sources,
       const MapRef transition_target, Label<Map>& end) {
     // Turboshaft's TransitionElementsKind operation loads the map everytime, so
@@ -225,8 +225,9 @@ class MaglevEarlyLoweringReducer : public Next {
           __ StoreField(object, AccessBuilder::ForMap(), target_map);
         } else {
           __ CallRuntime_TransitionElementsKind(
-              isolate_, __ NoContextConstant(), V<HeapObject>::Cast(object),
-              target_map);
+              isolate_, frame_state,
+              __ NoContextConstant(),  // FIXME: need context
+              V<HeapObject>::Cast(object), target_map);
         }
         GOTO(end, target_map);
       }

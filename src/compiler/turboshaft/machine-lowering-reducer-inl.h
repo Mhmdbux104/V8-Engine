@@ -2659,8 +2659,8 @@ class MachineLoweringReducer : public Next {
 
   V<None> REDUCE(TransitionAndStoreArrayElement)(
       V<JSArray> array, V<WordPtr> index, OpIndex value,
-      TransitionAndStoreArrayElementOp::Kind kind, MaybeHandle<Map> fast_map,
-      MaybeHandle<Map> double_map) {
+      V<FrameState> frame_state, TransitionAndStoreArrayElementOp::Kind kind,
+      MaybeHandle<Map> fast_map, MaybeHandle<Map> double_map) {
     V<Map> map = __ LoadMapField(array);
     V<Word32> bitfield2 =
         __ template LoadField<Word32>(map, AccessBuilder::ForMapBitField2());
@@ -2720,11 +2720,11 @@ class MachineLoweringReducer : public Next {
             // {value} is a HeapNumber.
             TransitionElementsTo(array, HOLEY_SMI_ELEMENTS,
                                  HOLEY_DOUBLE_ELEMENTS,
-                                 double_map.ToHandleChecked());
+                                 double_map.ToHandleChecked(), frame_state);
             GOTO(do_store, HOLEY_DOUBLE_ELEMENTS);
           } ELSE {
             TransitionElementsTo(array, HOLEY_SMI_ELEMENTS, HOLEY_ELEMENTS,
-                                 fast_map.ToHandleChecked());
+                                 fast_map.ToHandleChecked(), frame_state);
             GOTO(do_store, HOLEY_ELEMENTS);
           }
         }
@@ -2738,7 +2738,7 @@ class MachineLoweringReducer : public Next {
         IF_NOT (UNLIKELY(__ TaggedEqual(
                     value_map, __ HeapConstant(factory_->heap_number_map())))) {
           TransitionElementsTo(array, HOLEY_DOUBLE_ELEMENTS, HOLEY_ELEMENTS,
-                               fast_map.ToHandleChecked());
+                               fast_map.ToHandleChecked(), frame_state);
           GOTO(do_store, HOLEY_ELEMENTS);
         }
 
@@ -2795,7 +2795,7 @@ class MachineLoweringReducer : public Next {
           // Transition {array} from HOLEY_SMI_ELEMENTS to
           // HOLEY_DOUBLE_ELEMENTS.
           TransitionElementsTo(array, HOLEY_SMI_ELEMENTS, HOLEY_DOUBLE_ELEMENTS,
-                               double_map.ToHandleChecked());
+                               double_map.ToHandleChecked(), frame_state);
         } ELSE {
           // We expect that our input array started at HOLEY_SMI_ELEMENTS, and
           // climbs the lattice up to HOLEY_DOUBLE_ELEMENTS. However, loop
@@ -2847,10 +2847,10 @@ class MachineLoweringReducer : public Next {
         IF_NOT (LIKELY(__ Int32LessThan(HOLEY_SMI_ELEMENTS, elements_kind))) {
           // Transition {array} from HOLEY_SMI_ELEMENTS to HOLEY_ELEMENTS.
           TransitionElementsTo(array, HOLEY_SMI_ELEMENTS, HOLEY_ELEMENTS,
-                               fast_map.ToHandleChecked());
+                               fast_map.ToHandleChecked(), frame_state);
         } ELSE IF (UNLIKELY(__ Int32LessThan(HOLEY_ELEMENTS, elements_kind))) {
           TransitionElementsTo(array, HOLEY_DOUBLE_ELEMENTS, HOLEY_ELEMENTS,
-                               fast_map.ToHandleChecked());
+                               fast_map.ToHandleChecked(), frame_state);
         }
 
         V<Object> elements = __ template LoadField<Object>(
@@ -3353,6 +3353,8 @@ class MachineLoweringReducer : public Next {
   }
 
   V<None> REDUCE(TransitionElementsKind)(V<HeapObject> object,
+                                         V<Context> context,
+                                         V<FrameState> frame_state,
                                          const ElementsTransition& transition) {
     V<Map> source_map = __ HeapConstant(transition.source().object());
     V<Map> target_map = __ HeapConstant(transition.target().object());
@@ -3369,8 +3371,8 @@ class MachineLoweringReducer : public Next {
           break;
         case ElementsTransition::kSlowTransition:
           // Instance migration, call out to the runtime for {object}.
-          __ CallRuntime_TransitionElementsKind(
-              isolate_, __ NoContextConstant(), object, target_map);
+          __ CallRuntime_TransitionElementsKind(isolate_, frame_state, context,
+                                                object, target_map);
           break;
       }
     }
@@ -3379,7 +3381,8 @@ class MachineLoweringReducer : public Next {
   }
 
   V<None> REDUCE(TransitionElementsKindOrCheckMap)(
-      V<HeapObject> object, V<Map> map, V<FrameState> frame_state,
+      V<HeapObject> object, V<Map> map, V<Context> context,
+      V<FrameState> eager_frame_state, V<FrameState> lazy_frame_state,
       const ElementsTransitionWithMultipleSources& transition) {
     Label<> done(this);
 
@@ -3401,15 +3404,15 @@ class MachineLoweringReducer : public Next {
           __ StoreField(object, AccessBuilder::ForMap(), target_map);
         } else {
           // Instance migration, call out to the runtime for {object}.
-          __ CallRuntime_TransitionElementsKind(
-              isolate_, __ NoContextConstant(), object, target_map);
+          __ CallRuntime_TransitionElementsKind(isolate_, lazy_frame_state,
+                                                context, object, target_map);
         }
         GOTO(done);
       }
     }
     // Successful transitions jumped to `done`. If we didn't jump, we know the
     // map is not the target map.
-    __ Deoptimize(frame_state, DeoptimizeReason::kWrongMap,
+    __ Deoptimize(eager_frame_state, DeoptimizeReason::kWrongMap,
                   transition.feedback());
 
     BIND(done);
@@ -3944,7 +3947,8 @@ class MachineLoweringReducer : public Next {
   }
 
   void TransitionElementsTo(V<JSArray> array, ElementsKind from,
-                            ElementsKind to, Handle<Map> target_map) {
+                            ElementsKind to, Handle<Map> target_map,
+                            V<FrameState> frame_state) {
     DCHECK(IsMoreGeneralElementsKindTransition(from, to));
     DCHECK(to == HOLEY_ELEMENTS || to == HOLEY_DOUBLE_ELEMENTS);
 
@@ -3953,8 +3957,10 @@ class MachineLoweringReducer : public Next {
                     __ HeapConstant(target_map));
     } else {
       // Instance migration, call out to the runtime for {array}.
-      __ CallRuntime_TransitionElementsKind(isolate_, __ NoContextConstant(),
-                                            array, __ HeapConstant(target_map));
+      __ CallRuntime_TransitionElementsKind(isolate_, frame_state,
+                                            __ NoContextConstant(),
+                                            array,  // FIXME: need context
+                                            __ HeapConstant(target_map));
     }
   }
 
