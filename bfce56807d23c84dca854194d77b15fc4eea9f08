@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6352b5ef_bc0fd916",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 76
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-13T17:36:34Z",
+      "side": 1,
+      "message": "// We can\u0027t compare this code object with Code objects from builtins table",
+      "revId": "bfce56807d23c84dca854194d77b15fc4eea9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

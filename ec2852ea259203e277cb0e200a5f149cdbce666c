@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "237b1042_4574774b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-13T17:36:34Z",
+      "side": 1,
+      "message": "I meant that we should create a new predicate IsPlaceholder. We\u0027d like to skip exactly placeholder entries (which will be either in ISX or generic state) but we\u0027d like to add ISX and generic builtins to the hash.",
+      "parentUuid": "df193d5e_b08f7e6a",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a675b6f_600954b5",
         "filename": "src/snapshot/read-only-deserializer.cc",
         "patchSetId": 69
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "IIUC, from the [macro](https://chromium-review.googlesource.com/c/v8/v8/+/5922604/72/src/builtins/builtins-definitions.h#25), I didn\u0027t find an elegant way to add a `static_assert`, but I though we could add a `DCHECK`, like `DCHECK_EQ(Builtins::GetNextBuiltin(potential_generic_code_-\u003ebuiltin_id()), potential_ISX_code_-\u003ebuiltin_id());` at `UpdatePlaceholderBuiltin`, which could do a similar guard like the `static_assert`, WDYT?",
       "parentUuid": "2a675b6f_600954b5",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2decf3_12716f40",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-13T17:36:34Z",
+      "side": 1,
+      "message": "I think it would be enough to check IDs of one multiversion builtin assuming that all of them will be generated using the same `WITH_GEARBOX` macro.",
+      "parentUuid": "6e967cc2_f4b90f0b",
       "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -193,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e3d2fb_7da89bb0",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-13T17:36:34Z",
+      "side": 1,
+      "message": "Thank you, you are right. I must have been lost context.",
+      "parentUuid": "812622e3_dd746bee",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16a308b0_271f2048",
@@ -224,6 +278,24 @@
       "side": 1,
       "message": "In the current implementation of Gearbox, **after the deserialization**, the builtin id of 3 variants looks like either: `\u003cx_generic, x_ISX, x_ISX\u003e` or `\u003cx_generic, x_ISX, x_generic\u003e`, so we may have to check for the 2nd builtin id `x_ISX` instead of the placeholder\u0027s (3st) builtin id.\n\nWRT to `GetMultiversionPlaceholderIdFor`, I though we couldn\u0027t check for whether the code object is a placeholder or not by just checking for its `builtin id` because it could be either `x_ISX` or `x_generic`.\n\nFor the check, I thought we could also use a `DCHECK`, like `DCHECK_EQ(isolate_-\u003ebuiltins()-\u003ecode(builtin_id)-\u003ebuiltin_id(), builtin_id)`, the reason why I didn\u0027t directly compare the two code object is that in thie serialization process, it may copy the builtin code object to another place first then it do the serialization, so we couldn\u0027t compare the address for the two code object, does that make sense?",
       "parentUuid": "16a308b0_271f2048",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa84f35_caccfc06",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-13T17:36:34Z",
+      "side": 1,
+      "message": "You are right! Sorry for the noise.\n\nI think \n`DCHECK_EQ(isolate_-\u003ebuiltins()-\u003ecode(builtin_id)-\u003ebuiltin_id(), builtin_id)` doesn\u0027t give us much.\n\nOne more idea that might drastically simplify things. What if we add a `Code` flag `IsPlaceholderBuiltin` and use that as a predicate for detecting placeholder objects?",
+      "parentUuid": "72d1248e_b6139c49",
       "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
