@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6e1d8f_f0478202",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4868,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-13T10:29:41Z",
+      "side": 1,
+      "message": "should we add debug code that checks that this is set in the first place?",
+      "range": {
+        "startLine": 4868,
+        "startChar": 7,
+        "endLine": 4868,
+        "endChar": 11
+      },
+      "revId": "c0067b25b2fc6e7fcc60ee35d64ef7f264c6200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc738534_911926a8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4870,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-13T10:29:41Z",
+      "side": 1,
+      "message": "what happens after this returns? Are we intentionally continuing here?",
+      "range": {
+        "startLine": 4870,
+        "startChar": 7,
+        "endLine": 4870,
+        "endChar": 18
+      },
+      "revId": "c0067b25b2fc6e7fcc60ee35d64ef7f264c6200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953fc56c_b4d44bb0",
+        "filename": "src/deoptimizer/x64/deoptimizer-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-13T10:29:41Z",
+      "side": 1,
+      "message": "should you double check that it\u0027s being patched to the same value?",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "c0067b25b2fc6e7fcc60ee35d64ef7f264c6200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
