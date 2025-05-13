@@ -607,6 +607,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8be9be_952884ec",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-05-13T17:02:24Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "49b61f4c_de9bfcf4",
+      "range": {
+        "startLine": 3222,
+        "startChar": 4,
+        "endLine": 3223,
+        "endChar": 51
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdfeab20_9f19ebc2",
