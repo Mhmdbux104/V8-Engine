@@ -177,7 +177,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleDeoptimizerCall(
                               exit->pos(), deoptimization_id);
   }
 
-  if (deopt_kind == DeoptimizeKind::kLazy) {
+  if (deopt_kind == DeoptimizeKind::kLazy ||
+      deopt_kind == DeoptimizeKind::kLazyAfterFastCall) {
     ++lazy_deopt_count_;
     masm()->BindExceptionHandler(exit->label());
   } else {
@@ -395,7 +396,8 @@ void CodeGenerator::AssembleCode() {
       // order, which is always the case since they are added to
       // deoptimization_exits_ in that order, and the optional sort operation
       // above preserves that order.
-      if (exit->kind() == DeoptimizeKind::kLazy) {
+      if (exit->kind() == DeoptimizeKind::kLazy ||
+          exit->kind() == DeoptimizeKind::kLazyAfterFastCall) {
         int trampoline_pc = exit->label()->pos();
         last_updated = safepoints()->UpdateDeoptimizationInfo(
             exit->pc_offset(), trampoline_pc, last_updated,

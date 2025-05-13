@@ -1174,6 +1174,7 @@ void InstructionSelectorT::InitializeCallBuffer(
   bool call_code_immediate = (flags & kCallCodeImmediate) != 0;
   bool call_address_immediate = (flags & kCallAddressImmediate) != 0;
   bool call_use_fixed_target_reg = (flags & kCallFixedTargetRegister) != 0;
+  DeoptimizeKind deopt_kind = DeoptimizeKind::kLazy;
   switch (buffer->descriptor->kind()) {
     case CallDescriptor::kCallCodeObject:
       buffer->instruction_args.push_back(
@@ -1184,6 +1185,7 @@ void InstructionSelectorT::InitializeCallBuffer(
               : g.UseRegister(callee));
       break;
     case CallDescriptor::kCallAddress:
+      deopt_kind = DeoptimizeKind::kLazyAfterFastCall;
       buffer->instruction_args.push_back(
           (call_address_immediate && this->IsExternalConstant(callee))
               ? g.UseImmediate(callee)
@@ -1257,8 +1259,8 @@ void InstructionSelectorT::InitializeCallBuffer(
     }
 
     int const state_id = sequence()->AddDeoptimizationEntry(
-        buffer->frame_state_descriptor, DeoptimizeKind::kLazy,
-        DeoptimizeReason::kUnknown, node.id(), FeedbackSource());
+        buffer->frame_state_descriptor, deopt_kind, DeoptimizeReason::kUnknown,
+        node.id(), FeedbackSource());
     buffer->instruction_args.push_back(g.TempImmediate(state_id));
 
     StateObjectDeduplicator deduplicator(instruction_zone());
@@ -2209,6 +2211,11 @@ void InstructionSelectorT::VisitCall(OpIndex node, Block* handler) {
 #endif
       opcode = needs_frame_state ? kArchCallCFunctionWithFrameState
                                  : kArchCallCFunction;
+      if ((flags & CallDescriptor::kHasExceptionHandler) != 0) {
+        // TODO(ahaas): Temporary hack to pass a flag to the code generator. For
+        // the final CL this has to be done properly.
+        fp_param_count += 8;
+      }
       opcode |= ParamField::encode(gp_param_count) |
                 FPParamField::encode(fp_param_count);
       break;

@@ -1651,7 +1651,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kArchCallCFunctionWithFrameState:
     case kArchCallCFunction: {
       int const num_gp_parameters = ParamField::decode(instr->opcode());
-      int const num_fp_parameters = FPParamField::decode(instr->opcode());
+      int num_fp_parameters = FPParamField::decode(instr->opcode());
+      bool need_handler = false;
+      if (num_fp_parameters >= 8) {
+        // TODO(ahaas): Temporary hack to receive a flag from the instruction
+        // selector. For the final CL this has to be done properly.
+        need_handler = true;
+        num_fp_parameters -= 8;
+      }
       Label return_location;
       SetIsolateDataSlots set_isolate_data_slots = SetIsolateDataSlots::kYes;
 #if V8_ENABLE_WEBASSEMBLY
@@ -1677,6 +1684,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
 
       RecordSafepoint(instr->reference_map(), pc_offset);
 
+      if (need_handler) {
+        handlers_.push_back({nullptr, pc_offset});
+      }
       bool const needs_frame_state =
           (arch_opcode == kArchCallCFunctionWithFrameState);
       if (needs_frame_state) {
