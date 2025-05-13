@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "962c3b11a819d0a7a948e7286f6c0a6be6f44dfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7e0817_a9ad51a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-13T14:09:16Z",
+      "side": 1,
+      "message": "LGTM with a follow-up question, thanks a lot for investigating and fixing the issue!",
+      "revId": "962c3b11a819d0a7a948e7286f6c0a6be6f44dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e884f9_3680d13e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6899,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-13T14:09:16Z",
+      "side": 1,
+      "message": "What\u0027s the logic for whether we need a write barrier? If the stored value is a `HeapObject`, we need one, otherwise we don\u0027t?\nIf yes, could you please add a `TODO(mliedtke): Only emit write barriers for reference types.`? \n```suggestion\n    TODO(mliedtke): Only emit write barriers for reference types.\n    ArrayFillImpl(decoder, pinned, obj, index, value, length, elem_kind,\n                  is_shared ? LiftoffAssembler::kNoSkipWriteBarrier\n                            : LiftoffAssembler::kSkipWriteBarrier);\n```",
+      "range": {
+        "startLine": 6897,
+        "startChar": 0,
+        "endLine": 6899,
+        "endChar": 67
+      },
+      "revId": "962c3b11a819d0a7a948e7286f6c0a6be6f44dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
