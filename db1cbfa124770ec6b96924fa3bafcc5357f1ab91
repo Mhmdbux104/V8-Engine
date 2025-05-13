@@ -80,6 +80,24 @@
       "parentUuid": "011c1ff7_24b6680d",
       "revId": "db1cbfa124770ec6b96924fa3bafcc5357f1ab91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b1d393_6e78e87e",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-05-13T12:32:07Z",
+      "side": 1,
+      "message": "Thanks a lot for your help, I\u0027ve made a patch here: http://crrev.com/c/6540148",
+      "parentUuid": "6b8a5332_f10a10eb",
+      "revId": "db1cbfa124770ec6b96924fa3bafcc5357f1ab91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
