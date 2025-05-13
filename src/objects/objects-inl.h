@@ -1693,19 +1693,30 @@ AllocationAlignment HeapObject::RequiredAlignment(Tagged<Map> map) {
   // in general for ByteArray, since they are used as backing store for typed
   // arrays now.
   // TODO(ishell, v8:8875): Consider using aligned allocations for BigInt.
-  if (USE_ALLOCATION_ALIGNMENT_BOOL) {
+  if (USE_ALLOCATION_ALIGNMENT_HEAP_NUMBER_BOOL) {
     int instance_type = map->instance_type();
 
-    static_assert(!USE_ALLOCATION_ALIGNMENT_BOOL ||
+    static_assert(!USE_ALLOCATION_ALIGNMENT_HEAP_NUMBER_BOOL ||
                   (sizeof(FixedDoubleArray::Header) & kDoubleAlignmentMask) ==
                       kTaggedSize);
     if (instance_type == FIXED_DOUBLE_ARRAY_TYPE) return kDoubleAligned;
 
-    static_assert(!USE_ALLOCATION_ALIGNMENT_BOOL ||
+    static_assert(!USE_ALLOCATION_ALIGNMENT_HEAP_NUMBER_BOOL ||
                   (offsetof(HeapNumber, value_) & kDoubleAlignmentMask) ==
                       kTaggedSize);
     if (instance_type == HEAP_NUMBER_TYPE) return kDoubleUnaligned;
   }
+#if V8_ENABLE_WEBASSEMBLY
+  if (USE_ALLOCATION_ALIGNMENT_BOOL && v8_flags.experimental_wasm_shared)
+      [[unlikely]] {
+    int instance_type = map->instance_type();
+    if ((instance_type == WASM_STRUCT_TYPE ||
+         instance_type == WASM_ARRAY_TYPE) &&
+        HeapLayout::InWritableSharedSpace(map)) {
+      return kDoubleAligned;
+    }
+  }
+#endif
   return kTaggedAligned;
 }
 
