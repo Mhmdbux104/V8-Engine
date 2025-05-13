@@ -682,6 +682,10 @@ class V8_BASE_EXPORT Stack {
     return frame_address;
   }
 
+  // Searches through the first few stack frames to find the frame that contains
+  // `on_stack_address`.
+  static StackSlot GetFrameAddressForAddress(void* on_stack_address);
+
 #undef DEFAULT_CURRENT_FRAME_ADDRESS
 
   // Returns the real stack frame if slot is part of a fake frame, and slot
