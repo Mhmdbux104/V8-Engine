@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1ac789_bad6c855",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 2420,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T15:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdbf5d60_57a73a5d",
+      "range": {
+        "startLine": 2420,
+        "startChar": 2,
+        "endLine": 2420,
+        "endChar": 75
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eca67a09_9cd662f5",
@@ -133,6 +157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55f7366_5714b6ab",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T15:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a4648f_7ee3771e",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 34
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "884cd7dc_732bf8e1",
@@ -146,6 +194,30 @@
       "writtenOn": "2025-05-13T13:14:54Z",
       "side": 1,
       "message": "This is unused in the callee (somewhat unsurprisingly: wrappers have no source positions), please just drop it. That will also allow you to drop the `const WasmModule*` parameter to `WIWC::Get`.",
+      "range": {
+        "startLine": 330,
+        "startChar": 31,
+        "endLine": 330,
+        "endChar": 47
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35edceca_295f697f",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T15:00:18Z",
+      "side": 1,
+      "message": "Nice, done!",
+      "parentUuid": "884cd7dc_732bf8e1",
       "range": {
         "startLine": 330,
         "startChar": 31,
