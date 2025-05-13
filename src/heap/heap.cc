@@ -967,6 +967,8 @@ void Heap::GarbageCollectionPrologue(
     minor_gc_job()->CancelTaskIfScheduled();
   }
 
+  FreeLargePages();
+
   // Reset GC statistics.
   promoted_objects_size_ = 0;
   previous_new_space_surviving_object_size_ = new_space_surviving_object_size_;
@@ -3788,6 +3790,47 @@ class ActivateMemoryReducerTask : public CancelableTask {
   Heap* heap_;
 };
 
+class FreeLargePagesTask final : public CancelableTask {
+ public:
+  explicit FreeLargePagesTask(Heap* heap)
+      : CancelableTask(heap->isolate()), heap_(heap) {}
+
+  ~FreeLargePagesTask() override = default;
+  FreeLargePagesTask(const FreeLargePagesTask&) = delete;
+  FreeLargePagesTask& operator=(const FreeLargePagesTask&) = delete;
+
+ private:
+  // v8::internal::CancelableTask overrides.
+  void RunInternal() override { heap_->FreeLargePages(); }
+
+  Heap* heap_;
+};
+
+void Heap::FreeLargePagesInBackground(std::vector<LargePageMetadata*> pages) {
+  {
+    base::MutexGuard guard(&large_pages_to_free_mutex_);
+    DCHECK(large_pages_to_free_.empty());
+    large_pages_to_free_ = std::move(pages);
+  }
+
+  auto task = std::make_unique<FreeLargePagesTask>(this);
+  V8::GetCurrentPlatform()->PostTaskOnWorkerThread(TaskPriority::kUserVisible,
+                                                   std::move(task));
+}
+
+void Heap::FreeLargePages() {
+  std::vector<LargePageMetadata*> pages;
+
+  {
+    base::MutexGuard guard(&large_pages_to_free_mutex_);
+    pages = std::move(large_pages_to_free_);
+  }
+
+  for (LargePageMetadata* page : pages) {
+    memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately, page);
+  }
+}
+
 void Heap::ActivateMemoryReducerIfNeeded() {
   if (memory_reducer_ == nullptr) return;
   // This method may be called from any thread. Post a task to run it on the
@@ -6122,6 +6165,8 @@ void Heap::StartTearDown() {
   }
 
   SetGCState(TEAR_DOWN);
+
+  FreeLargePages();
 
   // Background threads may allocate and block until GC is performed. However
   // this might never happen when the main thread tries to quit and doesn't
