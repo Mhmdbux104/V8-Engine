@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0abc9cd_7c999f46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-13T14:24:50Z",
+      "side": 1,
+      "message": "Leszek, PTAL at all\nDarius, PTAL at compiler",
+      "revId": "d9d32e0a8155619e2f80b9e3a0cf25b9c3dccef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd6573c_f68ff11c",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-13T14:24:50Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure we need this but since we attribute the calls to respective builtins I thought, why not...",
+      "range": {
+        "startLine": 655,
+        "startChar": 24,
+        "endLine": 655,
+        "endChar": 63
+      },
+      "revId": "d9d32e0a8155619e2f80b9e3a0cf25b9c3dccef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
