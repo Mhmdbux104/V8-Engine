@@ -34,6 +34,24 @@
       "parentUuid": "c9da9faa_786c9446",
       "revId": "d5559afd2297224d4b5081bc8ab8b9658656ce27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75c793d_6cfc22aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-13T09:48:22Z",
+      "side": 1,
+      "message": "For this CL, I would wait for his return, since he already has the context. Happy to start with further reviews though that build on top of this already.",
+      "parentUuid": "2c3241c3_cb0ff16b",
+      "revId": "d5559afd2297224d4b5081bc8ab8b9658656ce27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
