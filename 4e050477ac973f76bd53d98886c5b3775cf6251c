@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba6f82f_b5156925",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T15:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd2fc4f4_896ac373",
+      "range": {
+        "startLine": 2315,
+        "startChar": 7,
+        "endLine": 2315,
+        "endChar": 18
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdbf5d60_57a73a5d",
@@ -241,6 +265,30 @@
       "writtenOn": "2025-05-13T13:14:54Z",
       "side": 1,
       "message": "`callable`. Please also update the name in the `.h` file.",
+      "range": {
+        "startLine": 385,
+        "startChar": 29,
+        "endLine": 385,
+        "endChar": 40
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebcbfbf_4fe7c70e",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T15:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df36117a_fe9b0a2a",
       "range": {
         "startLine": 385,
         "startChar": 29,
