@@ -2319,6 +2319,41 @@ TEST(TestAlignedOverAllocation) {
   }
 }
 
+TEST(AlignedSharedSpaceAllocation) {
+  Heap* const heap = CcTest::heap();
+
+  // Initial LAB.
+  Tagged<HeapObject> initial_allocation =
+      heap->allocator()
+          ->AllocateRawWith<HeapAllocator::AllocationRetryMode::kRetryOrFail>(
+              2 * kTaggedSize, AllocationType::kSharedOld,
+              AllocationOrigin::kRuntime);
+  USE(initial_allocation);
+
+  const Address object1_start =
+      heap->allocator()->shared_space_allocator()->top();
+  const bool object1_is_double_aligned =
+      (object1_start % kDoubleAlignment) == 0;
+  Tagged<HeapObject> object1 =
+      heap->allocator()
+          ->AllocateRawWith<HeapAllocator::AllocationRetryMode::kRetryOrFail>(
+              5 * kTaggedSize, AllocationType::kSharedOld,
+              AllocationOrigin::kRuntime, AllocationAlignment::kDoubleAligned);
+  CHECK_EQ(object1->address() % kDoubleAlignment, 0);
+
+  const Address object2_start =
+      heap->allocator()->shared_space_allocator()->top();
+  const bool object2_is_double_aligned =
+      (object2_start % kDoubleAlignment) == 0;
+  CHECK_NE(object1_is_double_aligned, object2_is_double_aligned);
+  Tagged<HeapObject> object2 =
+      heap->allocator()
+          ->AllocateRawWith<HeapAllocator::AllocationRetryMode::kRetryOrFail>(
+              3 * kTaggedSize, AllocationType::kSharedOld,
+              AllocationOrigin::kRuntime, AllocationAlignment::kDoubleAligned);
+  CHECK_EQ(object2->address() % kDoubleAlignment, 0);
+}
+
 TEST(HeapNumberAlignment) {
   if (!v8_flags.allocation_site_pretenuring) return;
   ManualGCScope manual_gc_scope;
