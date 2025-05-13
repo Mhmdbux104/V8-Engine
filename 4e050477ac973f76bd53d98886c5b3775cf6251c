@@ -225,6 +225,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "929979f3_84b97de6",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T14:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10fd8bc3_550282c0",
+      "range": {
+        "startLine": 589,
+        "startChar": 10,
+        "endLine": 589,
+        "endChar": 26
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcc0c7c8_93109fbf",
@@ -248,6 +272,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee1ce38_8f7c41ed",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T14:46:35Z",
+      "side": 1,
+      "message": "somehow a rebase ended up adding duplicate lines. I thought I removed them all, but apparently not :). Done now",
+      "parentUuid": "dcc0c7c8_93109fbf",
+      "range": {
+        "startLine": 675,
+        "startChar": 9,
+        "endLine": 675,
+        "endChar": 67
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8988038_bc573809",
@@ -261,6 +309,30 @@
       "writtenOn": "2025-05-13T13:14:54Z",
       "side": 1,
       "message": "I don\u0027t see this behavior in the old code, why do we need it now?",
+      "range": {
+        "startLine": 3222,
+        "startChar": 4,
+        "endLine": 3223,
+        "endChar": 51
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba9dcbb4_7453b429",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T14:46:35Z",
+      "side": 1,
+      "message": "This is a drive by fix to have the same behavior as ResolvedWasmImport::ComputeKind. Without it, the new DCHECK triggers that on tierup, the WasmCodePointer stays the same.\nI discussed this with Thibaud and we think that this was missing from crrev.com/c/6237577. @thibaudm@chromium.org could you take a look at this part?",
+      "parentUuid": "b8988038_bc573809",
       "range": {
         "startLine": 3222,
         "startChar": 4,
@@ -342,6 +414,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "83fce291_b85d2039",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T14:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f287268_252a43a2",
+      "range": {
+        "startLine": 920,
+        "startChar": 2,
+        "endLine": 921,
+        "endChar": 44
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "085292be_5ae8df6a",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 45
@@ -376,6 +472,30 @@
       "writtenOn": "2025-05-13T13:14:54Z",
       "side": 1,
       "message": "`wrapper handle\u0027s`",
+      "range": {
+        "startLine": 1233,
+        "startChar": 26,
+        "endLine": 1233,
+        "endChar": 35
+      },
+      "revId": "4e050477ac973f76bd53d98886c5b3775cf6251c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267f0cb3_75af80d7",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-13T14:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3401b9f8_db7d076f",
       "range": {
         "startLine": 1233,
         "startChar": 26,
