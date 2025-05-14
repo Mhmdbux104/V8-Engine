@@ -16,6 +16,23 @@
       "message": "LGTM on the performance front, pinpoint jobs look good reasonable (and if not, we should see it rather soon on the perf bots).\nlet\u0027s wait on jakob\u0027s LGTM as well here.",
       "revId": "6b450a65db09ab1af24b101af8026b623bd2fa97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a13f7f_a0c6fd54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2025-05-14T16:59:53Z",
+      "side": 1,
+      "message": "Hi Jakob, I need a second +1, could you take a look?\n\nThanks!\nPierre",
+      "revId": "6b450a65db09ab1af24b101af8026b623bd2fa97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
