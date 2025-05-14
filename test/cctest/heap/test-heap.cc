@@ -2328,9 +2328,8 @@ TEST(HeapNumberAlignment) {
   Heap* heap = isolate->heap();
   HandleScope sc(isolate);
 
-  AllocationSpace space = v8_flags.single_generation ? OLD_SPACE : NEW_SPACE;
   const auto required_alignment =
-      HeapObject::RequiredAlignment(space, *factory->heap_number_map());
+      HeapObject::RequiredAlignment(false, *factory->heap_number_map());
   const int maximum_misalignment =
       Heap::GetMaximumFillToAlign(required_alignment);
 

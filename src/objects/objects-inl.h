@@ -1688,7 +1688,7 @@ WriteBarrierMode HeapObject::GetWriteBarrierMode(
 }
 
 // static
-AllocationAlignment HeapObject::RequiredAlignment(AllocationSpace space,
+AllocationAlignment HeapObject::RequiredAlignment(bool in_shared_space,
                                                   Tagged<Map> map) {
   // TODO(v8:4153): We should think about requiring double alignment
   // in general for ByteArray, since they are used as backing store for typed
@@ -1708,7 +1708,7 @@ AllocationAlignment HeapObject::RequiredAlignment(AllocationSpace space,
     if (instance_type == HEAP_NUMBER_TYPE) return kDoubleUnaligned;
   }
 #if V8_ENABLE_WEBASSEMBLY
-  if (USE_ALLOCATION_ALIGNMENT_BOOL && space == SHARED_SPACE &&
+  if (USE_ALLOCATION_ALIGNMENT_BOOL && in_shared_space &&
       v8_flags.experimental_wasm_shared) [[unlikely]] {
     int instance_type = map->instance_type();
     if ((instance_type == WASM_STRUCT_TYPE ||
@@ -1724,13 +1724,9 @@ AllocationAlignment HeapObject::RequiredAlignment(AllocationSpace space,
 }
 
 bool HeapObject::CheckRequiredAlignment(PtrComprCageBase cage_base) const {
-  // TODO(mliedtke): RO_SPACE is not correct. We'll either need to be able to
-  // figure out the correct allocation space or change the argument (e.g. to a
-  // boolean flag)?
-  AllocationSpace space =
-      HeapLayout::InWritableSharedSpace(*this) ? SHARED_SPACE : RO_SPACE;
+  const bool in_shared_space = HeapLayout::InWritableSharedSpace(*this);
   AllocationAlignment alignment =
-      HeapObject::RequiredAlignment(space, map(cage_base));
+      HeapObject::RequiredAlignment(in_shared_space, map(cage_base));
   CHECK_EQ(0, Heap::GetFillToAlign(address(), alignment));
   return true;
 }

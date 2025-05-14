@@ -85,7 +85,7 @@ CopyAndForwardResult Scavenger::SemiSpaceCopyObject(
                     std::is_same_v<THeapObjectSlot, HeapObjectSlot>,
                 "Only FullHeapObjectSlot and HeapObjectSlot are expected here");
   DCHECK(heap()->AllowedToBeMigrated(map, object, NEW_SPACE));
-  AllocationAlignment alignment = HeapObject::RequiredAlignment(NEW_SPACE, map);
+  AllocationAlignment alignment = HeapObject::RequiredAlignment(false, map);
   AllocationResult allocation =
       allocator_.Allocate(NEW_SPACE, object_size, alignment);
 
@@ -128,7 +128,7 @@ CopyAndForwardResult Scavenger::PromoteObject(Tagged<Map> map,
   AllocationSpace target_space =
       promotion_heap_choice == kPromoteIntoLocalHeap ? OLD_SPACE : SHARED_SPACE;
   AllocationAlignment alignment =
-      HeapObject::RequiredAlignment(target_space, map);
+      HeapObject::RequiredAlignment(!kPromoteIntoLocalHeap, map);
   AllocationResult allocation =
       allocator_.Allocate(target_space, object_size, alignment);
 

@@ -1604,12 +1604,11 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
     Tagged<Map> map = object->map(cage_base());
     AllocationResult allocation;
     if (target_space == OLD_SPACE && ShouldPromoteIntoSharedHeap(map)) {
-      AllocationAlignment alignment =
-          HeapObject::RequiredAlignment(SHARED_SPACE, map);
+      AllocationAlignment alignment = HeapObject::RequiredAlignment(true, map);
       allocation = local_allocator_->Allocate(SHARED_SPACE, size, alignment);
     } else {
       AllocationAlignment alignment =
-          HeapObject::RequiredAlignment(target_space, map);
+          HeapObject::RequiredAlignment(target_space == SHARED_SPACE, map);
       allocation = local_allocator_->Allocate(target_space, size, alignment);
     }
     if (allocation.To(target_object)) {
@@ -1712,7 +1711,7 @@ class EvacuateNewSpaceVisitor final : public EvacuateVisitorBase {
       Tagged<HeapObject>* target_object) {
     AllocationSpace space_allocated_in = NEW_SPACE;
     AllocationAlignment alignment =
-        HeapObject::RequiredAlignment(space_allocated_in, old_object->map());
+        HeapObject::RequiredAlignment(false, old_object->map());
     AllocationResult allocation =
         local_allocator_->Allocate(NEW_SPACE, size, alignment);
     if (allocation.IsFailure()) {
