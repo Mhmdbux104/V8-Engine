@@ -88,6 +88,7 @@ class CollectionBarrier;
 class ConcurrentMarking;
 class CppHeap;
 class EphemeronRememberedSet;
+class FreeLargePagesTask;
 class GCTracer;
 class IncrementalMarking;
 class IsolateSafepoint;
@@ -1892,7 +1893,7 @@ class Heap final {
   // some reporting/verification activities when compiled with DEBUG set.
   void GarbageCollectionPrologue(GarbageCollectionReason gc_reason,
                                  const v8::GCCallbackFlags gc_callback_flags);
-  void GarbageCollectionPrologueInSafepoint();
+  void GarbageCollectionPrologueInSafepoint(GarbageCollector collector);
   void GarbageCollectionEpilogue(GarbageCollector collector);
   void GarbageCollectionEpilogueInSafepoint(GarbageCollector collector);
 
@@ -2328,6 +2329,9 @@ class Heap final {
   std::unique_ptr<HeapProfiler> heap_profiler_;
 
   std::shared_ptr<v8::TaskRunner> task_runner_;
+
+  base::Mutex large_pages_to_free_mutex_;
+  std::vector<LargePageMetadata*> large_pages_to_free_;
 
   // This object controls virtual space reserved for code on the V8 heap. This
   // is only valid for 64-bit architectures where kPlatformRequiresCodeRange.
