@@ -2402,7 +2402,7 @@ bool InstanceBuilder::ProcessImportedFunction(
   // simplify all the code below.
   if (UseGenericWasmToJSWrapper(kind, expected_sig, resolved.suspend()) ||
       v8_flags.wasm_jitless) {
-    DCHECK(kind == ImportCallKind::kJSFunction);
+    DCHECK((kind == ImportCallKind::kJSFunction) || v8_flags.wasm_jitless);
     imported_entry.SetGenericWasmToJs(
         isolate_, callable, kind, resolved.suspend(), expected_sig, sig_index);
     return true;
