@@ -242,6 +242,24 @@
       "parentUuid": "b49ddb40_841c427e",
       "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a2bc08_8300204d",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5226,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-05-14T12:16:00Z",
+      "side": 1,
+      "message": "Thanks, I will try them locally with the Node.js build",
+      "parentUuid": "0c16bb19_0f700faa",
+      "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
