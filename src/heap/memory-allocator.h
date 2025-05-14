@@ -58,6 +58,8 @@ class MemoryAllocator {
     // Frees page immediately on the main thread.
     kImmediately,
 
+    kDelayed,
+
     // Pool page.
     kPool,
   };
@@ -221,6 +223,9 @@ class MemoryAllocator {
 
   static void DeleteMemoryChunk(MutablePageMetadata* metadata);
 
+  void EnsureUnmapperIsDone();
+  void PostUnmapperTaskIfNecessary();
+
  private:
   // Used to store all data about MemoryChunk allocation, e.g. in
   // AllocateUninitializedChunk.
@@ -353,6 +358,8 @@ class MemoryAllocator {
   }
 #endif  // DEBUG
 
+  void FreeQueuedPages();
+
   Isolate* isolate_;
 
   // Page allocator used for allocating data pages. Depending on the
@@ -414,9 +421,13 @@ class MemoryAllocator {
 
   mutable base::Mutex chunks_mutex_;
 
+  std::vector<MutablePageMetadata*> queued_pages_to_be_freed_;
+  std::optional<CancelableTaskManager::Id> unmapper_task_id_;
+
   V8_EXPORT_PRIVATE static size_t commit_page_size_;
   V8_EXPORT_PRIVATE static size_t commit_page_size_bits_;
 
+  friend class UnmapperTask;
   friend class heap::TestCodePageAllocatorScope;
   friend class heap::TestMemoryAllocatorScope;
 

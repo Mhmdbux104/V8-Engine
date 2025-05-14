@@ -158,6 +158,19 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(
 
   if (region == nullptr) return kAllocationFailure;
 
+#ifdef V8_OS_LINUX
+  constexpr size_t kOptionalExtraAlignment = 2 * 1024 * 1024;
+  if (allocation_strategy == AllocationStrategy::kLargestFit &&
+      !IsAligned(region->begin(), kOptionalExtraAlignment)) {
+    size_t start = RoundUp(region->begin(), kOptionalExtraAlignment);
+    if (start + size <= region->end()) {
+      region = Split(region, start - region->begin());
+      DCHECK_EQ(region->begin(), start);
+      DCHECK(IsAligned(region->begin(), kOptionalExtraAlignment));
+    }
+  }
+#endif
+
   if (region->size() != size) {
     Split(region, size);
   }

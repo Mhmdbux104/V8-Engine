@@ -985,10 +985,11 @@ void Heap::GarbageCollectionPrologue(
 #endif  // DEBUG
 }
 
-void Heap::GarbageCollectionPrologueInSafepoint() {
+void Heap::GarbageCollectionPrologueInSafepoint(GarbageCollector collector) {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_PROLOGUE_SAFEPOINT);
   gc_count_++;
   new_space_allocation_counter_ = NewSpaceAllocationCounter();
+  memory_allocator()->EnsureUnmapperIsDone();
 }
 
 size_t Heap::NewSpaceAllocationCounter() const {
@@ -1142,6 +1143,8 @@ void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
 #endif
     }
   }
+
+  memory_allocator()->PostUnmapperTaskIfNecessary();
 
   // Remove CollectionRequested flag from main thread state, as the collection
   // was just performed.
@@ -2248,7 +2251,7 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
 
   tracer()->StartInSafepoint(atomic_pause_start_time);
 
-  GarbageCollectionPrologueInSafepoint();
+  GarbageCollectionPrologueInSafepoint(collector);
 
   PerformHeapVerification();
 
