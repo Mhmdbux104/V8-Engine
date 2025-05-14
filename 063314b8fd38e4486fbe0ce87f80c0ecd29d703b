@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6975d2_12b04655",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4465,
+      "author": {
+        "id": 1378407
+      },
+      "writtenOn": "2025-05-14T06:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "850f364c_fa2189ab",
+      "range": {
+        "startLine": 4465,
+        "startChar": 35,
+        "endLine": 4465,
+        "endChar": 39
+      },
+      "revId": "063314b8fd38e4486fbe0ce87f80c0ecd29d703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ee404e3_c11e700d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-14T04:24:35Z",
       "side": 1,
       "message": "Maybe a sentence here in a comment or the CL description why we want/need the \"elided\" signal vs just not putting a \"sourceMapUrl\" field.",
+      "range": {
+        "startLine": 4466,
+        "startChar": 27,
+        "endLine": 4466,
+        "endChar": 45
+      },
+      "revId": "063314b8fd38e4486fbe0ce87f80c0ecd29d703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b866f5_8ab5a434",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4466,
+      "author": {
+        "id": 1378407
+      },
+      "writtenOn": "2025-05-14T06:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ee404e3_c11e700d",
       "range": {
         "startLine": 4466,
         "startChar": 27,
