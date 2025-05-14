@@ -16,6 +16,23 @@
       "message": "`BUILD.gn` LGTM; rubber-stamping all files with `riscv` in their name without actual review.",
       "revId": "b5a48cb87ef03abf6191adcebeecdeff78cf4414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56753baa_9c2c3c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-05-14T01:23:52Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b5a48cb87ef03abf6191adcebeecdeff78cf4414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
