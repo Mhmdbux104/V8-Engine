@@ -16,6 +16,24 @@
       "message": "Please add a CHECK that after deserialization this InterceptorInfo does not end up in RO space. Just to ensure this hack works.",
       "revId": "89eb2e8dcee796e7c1ea51046c564378c8f383bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d607f8_c1d46367",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5224,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-05-14T15:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c63b968_ccf115ec",
+      "revId": "89eb2e8dcee796e7c1ea51046c564378c8f383bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

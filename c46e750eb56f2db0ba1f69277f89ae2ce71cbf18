@@ -278,6 +278,24 @@
       "parentUuid": "97a2bc08_8300204d",
       "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe081604_9bf9acb8",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5226,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-05-14T15:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd8002f1_c8c5dd8f",
+      "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
