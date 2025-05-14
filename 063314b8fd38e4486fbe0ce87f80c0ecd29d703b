@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850f364c_fa2189ab",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4465,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-05-14T04:24:35Z",
+      "side": 1,
+      "message": "nit: The V8 pattern is to have a local `constexpr` for magic numbers like this (with the `kMaxSourceMapUrlLength` naming pattern).",
+      "range": {
+        "startLine": 4465,
+        "startChar": 35,
+        "endLine": 4465,
+        "endChar": 39
+      },
+      "revId": "063314b8fd38e4486fbe0ce87f80c0ecd29d703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee404e3_c11e700d",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4466,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-05-14T04:24:35Z",
+      "side": 1,
+      "message": "Maybe a sentence here in a comment or the CL description why we want/need the \"elided\" signal vs just not putting a \"sourceMapUrl\" field.",
+      "range": {
+        "startLine": 4466,
+        "startChar": 27,
+        "endLine": 4466,
+        "endChar": 45
+      },
+      "revId": "063314b8fd38e4486fbe0ce87f80c0ecd29d703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
