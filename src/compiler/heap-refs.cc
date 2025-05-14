@@ -15,6 +15,7 @@
 #endif
 
 #include "src/api/api-inl.h"
+#include "src/compiler/access-info.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/js-heap-broker-inl.h"
 #include "src/execution/protectors-inl.h"
@@ -2104,8 +2105,11 @@ std::optional<Tagged<Object>> JSObjectRef::GetOwnConstantElementFromHeap(
 }
 
 OptionalObjectRef JSObjectRef::GetOwnFastConstantDataProperty(
-    JSHeapBroker* broker, Representation field_representation, FieldIndex index,
+    JSHeapBroker* broker, PropertyAccessInfo& access_info,
     CompilationDependencies* dependencies) const {
+  Representation field_representation = access_info.field_representation();
+  FieldIndex index = access_info.field_index();
+
   // Use GetOwnFastConstantDoubleProperty for doubles.
   DCHECK(!field_representation.IsDouble());
 
@@ -2119,14 +2123,16 @@ OptionalObjectRef JSObjectRef::GetOwnFastConstantDataProperty(
 
   if (!result.has_value()) return {};
 
+  access_info.RecordFieldConstnessDependency(dependencies);
   dependencies->DependOnOwnConstantDataProperty(*this, map(broker), index,
                                                 *result);
   return result;
 }
 
 std::optional<Float64> JSObjectRef::GetOwnFastConstantDoubleProperty(
-    JSHeapBroker* broker, FieldIndex index,
+    JSHeapBroker* broker, PropertyAccessInfo& access_info,
     CompilationDependencies* dependencies) const {
+  FieldIndex index = access_info.field_index();
   std::optional<Tagged<Object>> constant =
       GetOwnFastConstantDataPropertyFromHeap(broker, *this,
                                              Representation::Double(), index);
@@ -2137,6 +2143,7 @@ std::optional<Float64> JSObjectRef::GetOwnFastConstantDoubleProperty(
   Float64 unboxed_value = Float64::FromBits(
       RacyReadHeapNumberBits(Cast<HeapNumber>(constant.value())));
 
+  access_info.RecordFieldConstnessDependency(dependencies);
   dependencies->DependOnOwnConstantDoubleProperty(*this, map(broker), index,
                                                   unboxed_value);
   return unboxed_value;

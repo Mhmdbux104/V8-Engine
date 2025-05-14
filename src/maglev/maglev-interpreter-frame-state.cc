@@ -25,6 +25,12 @@ namespace maglev {
 
 namespace {
 
+bool SameLoadedValue(
+    std::pair<const compiler::CompilationDependency*, ValueNode*> before,
+    std::pair<const compiler::CompilationDependency*, ValueNode*> after) {
+  return before.second == after.second;
+}
+
 NodeType GetNodeType(compiler::JSHeapBroker* broker, LocalIsolate* isolate,
                      const KnownNodeAspects& aspects, ValueNode* node) {
   // We first check the KnownNodeAspects in order to return the most precise
@@ -66,11 +72,14 @@ void KnownNodeAspects::Merge(const KnownNodeAspects& other, Zone* zone) {
   this->any_map_for_any_node_is_unstable = any_merged_map_is_unstable;
 
   auto merge_loaded_properties =
-      [](ZoneMap<ValueNode*, ValueNode*>& lhs,
-         const ZoneMap<ValueNode*, ValueNode*>& rhs) {
+      [](ZoneMap<ValueNode*, std::pair<const compiler::CompilationDependency*,
+                                       ValueNode*>>& lhs,
+         const ZoneMap<ValueNode*,
+                       std::pair<const compiler::CompilationDependency*,
+                                 ValueNode*>>& rhs) {
         // Loaded properties are maps of maps, so just do the destructive
         // intersection recursively.
-        DestructivelyIntersect(lhs, rhs);
+        DestructivelyIntersect(lhs, rhs, SameLoadedValue);
         return !lhs.empty();
       };
   DestructivelyIntersect(loaded_constant_properties,
@@ -329,9 +338,10 @@ bool KnownNodeAspects::IsCompatibleWithLoopHeader(
     return false;
   }
 
-  if (!MaybeEmptyAspectIncludes(
-          loop_header.loaded_properties, loaded_properties,
-          [](auto a, auto b) { return AspectIncludes(a, b, SameValue); })) {
+  if (!MaybeEmptyAspectIncludes(loop_header.loaded_properties,
+                                loaded_properties, [](auto a, auto b) {
+                                  return AspectIncludes(a, b, SameLoadedValue);
+                                })) {
     if (V8_UNLIKELY(v8_flags.trace_maglev_loop_speeling)) {
       std::cout << "KNA after loop has incompatible loaded_properties\n";
     }

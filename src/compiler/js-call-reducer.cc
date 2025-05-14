@@ -8764,7 +8764,7 @@ Reduction JSCallReducer::ReduceRegExpPrototypeTest(Node* node) {
       access_info_factory.FinalizePropertyAccessInfosAsOne(access_infos,
                                                            AccessMode::kLoad);
   if (ai_exec.IsInvalid()) return inference.NoChange();
-  if (!ai_exec.IsFastDataConstant()) return inference.NoChange();
+  if (!ai_exec.IsFastDataConstantUnstable()) return inference.NoChange();
 
   // Do not reduce if the exec method is not on the prototype chain.
   OptionalJSObjectRef holder = ai_exec.holder();
@@ -8772,13 +8772,13 @@ Reduction JSCallReducer::ReduceRegExpPrototypeTest(Node* node) {
 
   // Bail out if the exec method is not the original one.
   if (ai_exec.field_representation().IsDouble()) return inference.NoChange();
-  OptionalObjectRef constant = holder->GetOwnFastConstantDataProperty(
-      broker(), ai_exec.field_representation(), ai_exec.field_index(),
-      dependencies());
+  OptionalObjectRef constant =
+      holder->GetOwnFastConstantDataProperty(broker(), ai_exec, dependencies());
   if (!constant.has_value() ||
       !constant->equals(native_context().regexp_exec_function(broker()))) {
     return inference.NoChange();
   }
+  DCHECK(ai_exec.IsFastDataConstantStable());
 
   // Add proper dependencies on the {regexp}s [[Prototype]]s.
   dependencies()->DependOnStablePrototypeChains(

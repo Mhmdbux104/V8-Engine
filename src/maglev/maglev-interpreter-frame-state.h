@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "src/base/threaded-list.h"
+#include "src/compiler/access-info.h"
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/bytecode-liveness-map.h"
 #include "src/interpreter/bytecode-register.h"
@@ -426,8 +427,10 @@ struct KnownNodeAspects {
   };
   // Maps key->object->value, so that stores to a key can invalidate all loads
   // of that key (in case the objects are aliasing).
-  using LoadedPropertyMap =
-      ZoneMap<LoadedPropertyMapKey, ZoneMap<ValueNode*, ValueNode*>>;
+  using LoadedPropertyMap = ZoneMap<
+      LoadedPropertyMapKey,
+      ZoneMap<ValueNode*,
+              std::pair<const compiler::CompilationDependency*, ValueNode*>>>;
 
   // Valid across side-effecting calls, as long as we install a dependency.
   LoadedPropertyMap loaded_constant_properties;
