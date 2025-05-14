@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc962c09_c1cbc2da",
+        "filename": "src/heap/main-allocator-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-14T15:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0475af2_11c16e70",
+      "revId": "c2cee15faef3504f905b1fbca5a9ab6faf44cb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5a7e926_8b29c9bf",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec43219_6d817180",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-14T15:57:22Z",
+      "side": 1,
+      "message": "So enums allow implicit conversions to bool? Great, C++, good job... 😞\nDone.",
+      "parentUuid": "a5a7e926_8b29c9bf",
+      "revId": "c2cee15faef3504f905b1fbca5a9ab6faf44cb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c2a0d4d_17b6a5e7",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-05-14T15:45:21Z",
       "side": 1,
       "message": "Sorry, I think I might have misled you here. I checked `RefineAllocationTypeForInPlaceInternalizableString` and it seems this method can return kOld as well. It is probably safer to use `IsSharedAllocationType(allocation)` for the `Allocate()` call below.",
+      "revId": "c2cee15faef3504f905b1fbca5a9ab6faf44cb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f50547_cd359a54",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-14T15:57:22Z",
+      "side": 1,
+      "message": "Oh, indeed, thanks for checking!",
+      "parentUuid": "3c2a0d4d_17b6a5e7",
       "revId": "c2cee15faef3504f905b1fbca5a9ab6faf44cb16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
