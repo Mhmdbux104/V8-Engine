@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c485f3e8_84468783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-14T08:51:44Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "6d3a8035681fc2f05e7ec07ec2e06f6d813acddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4171467f_cc30221b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-14T08:51:44Z",
+      "side": 1,
+      "message": "This will become `callable` when you rebase, right?",
+      "range": {
+        "startLine": 2315,
+        "startChar": 7,
+        "endLine": 2315,
+        "endChar": 18
+      },
+      "revId": "6d3a8035681fc2f05e7ec07ec2e06f6d813acddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43b6a46_4e9f39ea",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-14T08:51:44Z",
+      "side": 1,
+      "message": "wrapper",
+      "range": {
+        "startLine": 117,
+        "startChar": 15,
+        "endLine": 117,
+        "endChar": 17
+      },
+      "revId": "6d3a8035681fc2f05e7ec07ec2e06f6d813acddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cdf09a8_b84a481f",
@@ -14,6 +77,30 @@
       "writtenOn": "2025-05-14T08:16:57Z",
       "side": 1,
       "message": "or maybe SetWasmToWrapper?",
+      "range": {
+        "startLine": 141,
+        "startChar": 25,
+        "endLine": 141,
+        "endChar": 37
+      },
+      "revId": "6d3a8035681fc2f05e7ec07ec2e06f6d813acddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4e36c0_63b817aa",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-14T08:51:44Z",
+      "side": 1,
+      "message": "Yeah, I\u0027d prefer that. \"Any\" is too generic, e.g. this shouldn\u0027t be used for Wasm-to-Wasm :-)\n\nBefore seeing this comment, I considered \"SetWasmToOther\"; \"SetWasmToNonWasm\" might also be an option, but I think \"SetWasmToWrapper\" is most accurate. Or we could even shorten that: how about just `SetWrapper`?",
+      "parentUuid": "2cdf09a8_b84a481f",
       "range": {
         "startLine": 141,
         "startChar": 25,
