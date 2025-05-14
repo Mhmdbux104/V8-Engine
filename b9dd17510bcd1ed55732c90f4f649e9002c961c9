@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "656dbeb3_ef89247e",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1571,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-14T13:46:23Z",
+      "side": 1,
+      "message": "I see, thanks! I think this is up to you then. Non-shared code should only be affected by that additional branch in MainAllocator, which is hopefully okay for performance.",
+      "parentUuid": "fc7fbadb_fcb98bbe",
+      "range": {
+        "startLine": 1571,
+        "startChar": 8,
+        "endLine": 1571,
+        "endChar": 37
+      },
+      "revId": "b9dd17510bcd1ed55732c90f4f649e9002c961c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "767dbd75_65a27a9f",
         "filename": "src/objects/objects-inl.h",
         "patchSetId": 2
@@ -126,6 +150,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5a54d93_4ae542ac",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-14T13:46:23Z",
+      "side": 1,
+      "message": "`is_shared` totally works as well if that\u0027s simpler, I\u0027ve only looked at the scavenger and mark-compact and in there the space was easily available but deserializer.cc seems harder.",
+      "parentUuid": "5dd8a90d_a7cb055e",
+      "revId": "b9dd17510bcd1ed55732c90f4f649e9002c961c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea600c40_9d083474",
         "filename": "src/objects/objects-inl.h",
         "patchSetId": 2
@@ -155,6 +197,24 @@
       "side": 1,
       "message": "Yes, the map and the object itself have to be in the same heap space for wasm.\nWe don\u0027t have constructed the `HeapObject`, yet, which is why we can\u0027t check the object yet (which is why this is a static function).",
       "parentUuid": "ea600c40_9d083474",
+      "revId": "b9dd17510bcd1ed55732c90f4f649e9002c961c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879bc5ad_9751bf8b",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-14T13:46:23Z",
+      "side": 1,
+      "message": "Ah totally missed that, thanks!",
+      "parentUuid": "523f226c_1f24caed",
       "revId": "b9dd17510bcd1ed55732c90f4f649e9002c961c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -220,6 +280,30 @@
       "side": 1,
       "message": "As discussed above, at least for wasm we don\u0027t really have a use-case for `kSystemPointerSizeAligned`, we need double-word alignment for our i64 values independently of the pointer size.",
       "parentUuid": "23648a3f_9085df3d",
+      "range": {
+        "startLine": 507,
+        "startChar": 2,
+        "endLine": 508,
+        "endChar": 77
+      },
+      "revId": "b9dd17510bcd1ed55732c90f4f649e9002c961c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c06ae5f_1aff5d63",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-14T13:46:23Z",
+      "side": 1,
+      "message": "I see, thanks for explaining!",
+      "parentUuid": "b3029b63_1c3722c4",
       "range": {
         "startLine": 507,
         "startChar": 2,
