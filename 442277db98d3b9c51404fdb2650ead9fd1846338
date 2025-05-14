@@ -22,6 +22,30 @@
       },
       "revId": "442277db98d3b9c51404fdb2650ead9fd1846338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fc7787_cda89c66",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-05-14T14:16:48Z",
+      "side": 1,
+      "message": "We can only have a DebugEvaluate scope if we had a scope_info, in which case we\u0027re not creating a new scope info... The reason why I had to change this line is because I\u0027m currently not checking that !scope_info_.is_null() before checking scope_info_.IsDebugEvaluateScope(); which would crash here because scope_info_.is_null() is basically guaranteed.",
+      "parentUuid": "6f433e61_f9281c52",
+      "range": {
+        "startLine": 281,
+        "startChar": 40,
+        "endLine": 281,
+        "endChar": 45
+      },
+      "revId": "442277db98d3b9c51404fdb2650ead9fd1846338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
