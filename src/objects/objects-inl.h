@@ -1711,12 +1711,14 @@ AllocationAlignment HeapObject::RequiredAlignment(AllocationSpace space,
   if (USE_ALLOCATION_ALIGNMENT_BOOL && space == SHARED_SPACE &&
       v8_flags.experimental_wasm_shared) [[unlikely]] {
     int instance_type = map->instance_type();
-    if ((instance_type == WASM_STRUCT_TYPE ||
-         instance_type == WASM_ARRAY_TYPE)) {
-      // The map of a shared wasm array / struct needs to be in the shared space
-      // as well.
+    if (instance_type == WASM_STRUCT_TYPE) {
+      // The map of a shared wasm struct needs to be in the shared space.
       DCHECK(HeapLayout::InWritableSharedSpace(map));
       return kDoubleAligned;
+    } else if (instance_type == WASM_ARRAY_TYPE) {
+      // The map of a shared wasm array needs to be in the shared space.
+      DCHECK(HeapLayout::InWritableSharedSpace(map));
+      return kDoubleUnaligned;
     }
   }
 #endif
