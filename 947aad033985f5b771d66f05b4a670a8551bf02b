@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d930d4c5_de429e34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-14T08:51:40Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "947aad033985f5b771d66f05b4a670a8551bf02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1143d99d_9bef0684",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7556,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-14T08:51:40Z",
+      "side": 1,
+      "message": "Not using a `DCHECK` because if this fails it could lead to a UaF.",
+      "range": {
+        "startLine": 7556,
+        "startChar": 2,
+        "endLine": 7556,
+        "endChar": 10
+      },
+      "revId": "947aad033985f5b771d66f05b4a670a8551bf02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
