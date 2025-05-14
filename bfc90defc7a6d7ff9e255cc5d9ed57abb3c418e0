@@ -111,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2119c24b_bdba4cde",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2065,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-14T16:55:14Z",
+      "side": 1,
+      "message": "The initial implementation was for Turboshaft... :)",
+      "parentUuid": "474ab239_ecfa6be2",
+      "range": {
+        "startLine": 2065,
+        "startChar": 39,
+        "endLine": 2065,
+        "endChar": 52
+      },
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1975248_a721d14e",
@@ -124,6 +148,30 @@
       "writtenOn": "2025-05-14T09:55:30Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 2068,
+        "startChar": 48,
+        "endLine": 2068,
+        "endChar": 61
+      },
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe07d33_6011d64d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2068,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-14T16:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1975248_a721d14e",
       "range": {
         "startLine": 2068,
         "startChar": 48,
@@ -153,6 +201,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "396bcff3_5bda1b23",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2074,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-14T16:55:14Z",
+      "side": 1,
+      "message": "This is true, my mistake. However, setting: `DEFINE_NEG_IMPLICATION(wasm_code_coverage, wasm_inlining)` causes this error:\n\n    Contradictory flag implications from --wasm-inlining-call-indirect \n    and --wasm-code-coverage for flag --wasm-inlining.\n    If a test variant caused this, it might be necessary to specify additional \n    contradictory flags in tools/testrunner/local/variants.py.`\n\nAdding both \n`DEFINE_NEG_IMPLICATION(wasm_code_coverage, wasm_inlining)`\nand\n`DEFINE_NEG_IMPLICATION(wasm_code_coverage, wasm_inlining_call_indirect)`\ndoesn\u0027t help.",
+      "parentUuid": "35743e3d_14d8daf6",
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "018fe8ee_261c8c93",
         "filename": "src/wasm/names-provider.cc",
         "patchSetId": 2
@@ -164,6 +230,24 @@
       "writtenOn": "2025-05-14T09:55:30Z",
       "side": 1,
       "message": "Could we avoid some code duplication by using `PrintFunctionName` or introducing some intermediate helper that returns an `std::optional\u003cconst char*\u003e` if there is a debug name available?\nAlso, AFAICT the only call site is `Coverage::CollectWasmData` where we don\u0027t actually need an intermediate `std::string` (because we are allocating a JS string immediately anyway), so could we alternatively use this (to be created) `std::optional\u003cconst char*\u003e` helper and otherwise directly create the `$func%d` JS string in-place?",
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "078e3305_2a5aaaa7",
+        "filename": "src/wasm/names-provider.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-14T16:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "018fe8ee_261c8c93",
       "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
