@@ -16,6 +16,23 @@
       "message": "Note: this should be rebased on https://chromium-review.googlesource.com/c/v8/v8/+/6518896...",
       "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d69041_4099a156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-14T08:30:15Z",
+      "side": 1,
+      "message": "I have created this CL with a branch created from the branch for the previous CL that introduces BasicBlockCalculator (https://chromium-review.googlesource.com/c/v8/v8/+/6518896). For this reason, some of the code is duplicated, until we merge the first CL and rebase.",
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
