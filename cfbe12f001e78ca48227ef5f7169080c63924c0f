@@ -33,6 +33,41 @@
       "message": "Nice, LGTM :)",
       "revId": "cfbe12f001e78ca48227ef5f7169080c63924c0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449037a6_8109c704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2025-05-14T16:49:28Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "7a18e417_e6f4112f",
+      "revId": "cfbe12f001e78ca48227ef5f7169080c63924c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c7d81a_7c5da865",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2025-05-14T16:49:28Z",
+      "side": 1,
+      "message": "Hi Nico, I\u0027m afraid I need a second review to be able to land, could you take a look?\n\nThanks,\nPierre",
+      "revId": "cfbe12f001e78ca48227ef5f7169080c63924c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
