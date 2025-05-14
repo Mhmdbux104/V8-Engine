@@ -181,6 +181,33 @@ void NamesProvider::WriteRef(StringBuilder& out, WireBytesRef ref) {
   out.write(wire_bytes_.begin() + ref.offset(), ref.length());
 }
 
+std::string NamesProvider::GetFunctionName(uint32_t function_index) {
+  // Function names are stored elsewhere, because we need to access them
+  // during (streaming) compilation when the NamesProvider isn't ready yet.
+  WireBytesRef ref = module_->lazily_generated_names.LookupFunctionName(
+      ModuleWireBytes(wire_bytes_), function_index);
+  if (ref.is_set()) {
+    return std::string(
+        reinterpret_cast<const char*>(wire_bytes_.begin() + ref.offset()),
+        ref.length());
+  }
+
+  {
+    base::MutexGuard lock(&mutex_);
+    if (!has_computed_function_import_names_) {
+      ComputeFunctionNamesFromImportsExports();
+    }
+  }
+  auto it = import_export_function_names_.find(function_index);
+  if (it != import_export_function_names_.end()) {
+    return it->second;
+  } else {
+    char buffer[16];
+    snprintf(buffer, 16, "$func%d", function_index);
+    return std::string(buffer);
+  }
+}
+
 void NamesProvider::PrintFunctionName(StringBuilder& out,
                                       uint32_t function_index,
                                       FunctionNamesBehavior behavior,

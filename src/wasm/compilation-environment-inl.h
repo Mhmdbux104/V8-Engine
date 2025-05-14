@@ -19,12 +19,13 @@ namespace v8::internal::wasm {
 inline CompilationEnv CompilationEnv::ForModule(
     const NativeModule* native_module) {
   return CompilationEnv(
-      native_module->module(), native_module->enabled_features(),
+      native_module->module(), native_module, native_module->enabled_features(),
       native_module->fast_api_targets(), native_module->fast_api_signatures());
 }
 
 constexpr CompilationEnv CompilationEnv::NoModuleAllFeaturesForTesting() {
-  return CompilationEnv(nullptr, WasmEnabledFeatures::All(), nullptr, nullptr);
+  return CompilationEnv(nullptr, nullptr, WasmEnabledFeatures::All(), nullptr,
+                        nullptr);
 }
 
 }  // namespace v8::internal::wasm
