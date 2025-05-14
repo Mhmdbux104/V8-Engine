@@ -87,7 +87,7 @@ using TaggedArrayHeader = typename TaggedArrayHeaderHelper<Shape, Super>::type;
   struct ExtraFields : public Super __VA_ARGS__ V8_OBJECT_END
 
 // Derived: must not have any fields - extra fields can be specified in the
-// Shap using V8_ARRAY_EXTRA_FIELDS.
+// Shape using V8_ARRAY_EXTRA_FIELDS.
 V8_OBJECT template <class Derived, class ShapeT, class Super = HeapObjectLayout>
 class TaggedArrayBase : public detail::TaggedArrayHeader<ShapeT, Super> {
   static_assert(std::is_base_of_v<HeapObjectLayout, Super>);

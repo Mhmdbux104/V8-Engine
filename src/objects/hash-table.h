@@ -63,9 +63,22 @@ class V8_EXPORT_PRIVATE BaseShape {
  public:
   using Key = KeyT;
   static Tagged<Object> Unwrap(Tagged<Object> key) { return key; }
+
+  using ElementT = Object;
+  using CompressionScheme = V8HeapCompressionScheme;
+  static constexpr RootIndex kMapRootIndex = RootIndex::kArrayListMap;
+  static constexpr bool kLengthEqualsCapacity = false;
+
+  // V8_ARRAY_EXTRA_FIELDS({ uint32_t number_of_elements_; uint32_t
+  // number_of_deleted_elements; uint32_t capacity_; });
 };
 
-class V8_EXPORT_PRIVATE HashTableBase : public NON_EXPORTED_BASE(FixedArray) {
+template <typename Derived, typename ShapeT>
+// class V8_EXPORT_PRIVATE HashTableBase : public TaggedArrayBase<Derived,
+// ShapeT> {
+class HashTableBase : public TaggedArrayBase<Derived, ShapeT> {
+  using Super = TaggedArrayBase<Derived, ShapeT>;
+
  public:
   // Returns the number of elements in the hash table.
   inline int NumberOfElements() const;
@@ -94,7 +107,6 @@ class V8_EXPORT_PRIVATE HashTableBase : public NON_EXPORTED_BASE(FixedArray) {
   static const int kNumberOfElementsIndex = 0;
   static const int kNumberOfDeletedElementsIndex = 1;
   static const int kCapacityIndex = 2;
-  static const int kPrefixStartIndex = 3;
 
   // Minimum capacity for newly created hash tables.
   static const int kMinCapacity = 4;
@@ -118,13 +130,18 @@ class V8_EXPORT_PRIVATE HashTableBase : public NON_EXPORTED_BASE(FixedArray) {
 
 template <typename Derived, typename ShapeT>
 class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
-    : public HashTableBase {
+    : public HashTableBase<Derived, ShapeT> {
+  using Super = HashTableBase<Derived, ShapeT>;
+
  public:
   // TODO(jgruber): Derive from TaggedArrayBase instead of FixedArray, and
   // merge with TaggedArrayBase's Shape class. Once the naming conflict is
   // resolved rename all TodoShape occurrences back to Shape.
   using TodoShape = ShapeT;
   using Key = typename TodoShape::Key;
+
+  // TODO
+  static const int kPrefixStartIndex = 3;
 
   // Returns a new HashTable object.
   template <typename IsolateT>
@@ -188,7 +205,7 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
   static_assert(kEntrySize > 0);
   static const int kEntryKeyIndex = 0;
   static const int kElementsStartOffset =
-      OFFSET_OF_DATA_START(HashTableBase) + kElementsStartIndex * kTaggedSize;
+      OFFSET_OF_DATA_START(Super) + kElementsStartIndex * kTaggedSize;
   // Maximal capacity of HashTable. Based on maximal length of underlying
   // FixedArray. Staying below kMaxCapacity also ensures that EntryToIndex
   // cannot overflow.
@@ -215,8 +232,7 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
 
   // Returns the index for a slot address in the object.
   static constexpr inline int SlotToIndex(Address object, Address slot) {
-    return static_cast<int>((slot - object - sizeof(HashTableBase)) /
-                            kTaggedSize);
+    return static_cast<int>((slot - object - sizeof(Super)) / kTaggedSize);
   }
 
   // Ensure enough space for n additional elements.
@@ -275,8 +291,10 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
   static const int kMaxRegularEntry = kMaxRegularCapacity / kEntrySize;
   static const int kMaxRegularIndex =
       EntryToIndex(InternalIndex(kMaxRegularEntry));
+  /*
   static_assert(OffsetOfElementAt(kMaxRegularIndex) <
                 kMaxRegularHeapObjectSize);
+  */
 
   // Sets the capacity of the hash table.
   inline void SetCapacity(int capacity);

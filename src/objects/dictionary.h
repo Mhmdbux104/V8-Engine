@@ -180,10 +180,10 @@ template <typename Derived, typename Shape>
 class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) BaseNameDictionary
     : public Dictionary<Derived, Shape> {
   using Key = typename Shape::Key;
+  using Super = Dictionary<Derived, Shape>;
 
  public:
-  static const int kNextEnumerationIndexIndex =
-      HashTableBase::kPrefixStartIndex;
+  static const int kNextEnumerationIndexIndex = Super::kPrefixStartIndex;
   static const int kObjectHashIndex = kNextEnumerationIndexIndex + 1;
   static const int kEntryValueIndex = 1;
 

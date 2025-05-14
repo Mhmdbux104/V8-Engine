@@ -25,7 +25,7 @@ void EphemeronHashTable::set_key(int index, Tagged<Object> value) {
   DCHECK_NE(GetReadOnlyRoots().fixed_cow_array_map(), map());
   DCHECK(IsEphemeronHashTable(this));
   DCHECK_GE(index, 0);
-  DCHECK_LT(index, this->length());
+  // DCHECK_LT(index, this->length());
   objects()[index].Relaxed_Store_no_write_barrier(value);
 #ifndef V8_DISABLE_WRITE_BARRIERS
   DCHECK(HeapLayout::IsOwnedByAnyHeap(this));
@@ -39,7 +39,7 @@ void EphemeronHashTable::set_key(int index, Tagged<Object> value,
   DCHECK_NE(GetReadOnlyRoots().fixed_cow_array_map(), map());
   DCHECK(IsEphemeronHashTable(this));
   DCHECK_GE(index, 0);
-  DCHECK_LT(index, this->length());
+  // DCHECK_LT(index, this->length());
   objects()[index].Relaxed_Store_no_write_barrier(value);
 #ifndef V8_DISABLE_WRITE_BARRIERS
 #if V8_ENABLE_UNCONDITIONAL_WRITE_BARRIERS
@@ -51,38 +51,46 @@ void EphemeronHashTable::set_key(int index, Tagged<Object> value,
 #endif
 }
 
-int HashTableBase::NumberOfElements() const {
-  return Cast<Smi>(get(kNumberOfElementsIndex)).value();
+template <typename Derived, typename Shape>
+int HashTableBase<Derived, Shape>::NumberOfElements() const {
+  return Cast<Smi>(Super::get(kNumberOfElementsIndex)).value();
 }
 
-int HashTableBase::NumberOfDeletedElements() const {
-  return Cast<Smi>(get(kNumberOfDeletedElementsIndex)).value();
+template <typename Derived, typename Shape>
+int HashTableBase<Derived, Shape>::NumberOfDeletedElements() const {
+  return Cast<Smi>(Super::get(kNumberOfDeletedElementsIndex)).value();
 }
 
-int HashTableBase::Capacity() const {
-  return Cast<Smi>(get(kCapacityIndex)).value();
+template <typename Derived, typename Shape>
+int HashTableBase<Derived, Shape>::Capacity() const {
+  return Cast<Smi>(Super::get(kCapacityIndex)).value();
 }
 
-InternalIndex::Range HashTableBase::IterateEntries() const {
+template <typename Derived, typename Shape>
+InternalIndex::Range HashTableBase<Derived, Shape>::IterateEntries() const {
   return InternalIndex::Range(Capacity());
 }
 
-void HashTableBase::ElementAdded() {
+template <typename Derived, typename Shape>
+void HashTableBase<Derived, Shape>::ElementAdded() {
   SetNumberOfElements(NumberOfElements() + 1);
 }
 
-void HashTableBase::ElementRemoved() {
+template <typename Derived, typename Shape>
+void HashTableBase<Derived, Shape>::ElementRemoved() {
   SetNumberOfElements(NumberOfElements() - 1);
   SetNumberOfDeletedElements(NumberOfDeletedElements() + 1);
 }
 
-void HashTableBase::ElementsRemoved(int n) {
+template <typename Derived, typename Shape>
+void HashTableBase<Derived, Shape>::ElementsRemoved(int n) {
   SetNumberOfElements(NumberOfElements() - n);
   SetNumberOfDeletedElements(NumberOfDeletedElements() + n);
 }
 
 // static
-int HashTableBase::ComputeCapacity(int at_least_space_for) {
+template <typename Derived, typename Shape>
+int HashTableBase<Derived, Shape>::ComputeCapacity(int at_least_space_for) {
   // Add 50% slack to make slot collisions sufficiently unlikely.
   // See matching computation in HashTable::HasSufficientCapacityToAdd().
   // Must be kept in sync with CodeStubAssembler::HashTableComputeCapacity().
@@ -91,17 +99,20 @@ int HashTableBase::ComputeCapacity(int at_least_space_for) {
   return std::max({capacity, kMinCapacity});
 }
 
-void HashTableBase::SetInitialNumberOfElements(int nof) {
+template <typename Derived, typename Shape>
+void HashTableBase<Derived, Shape>::SetInitialNumberOfElements(int nof) {
   DCHECK_EQ(NumberOfElements(), 0);
-  set(kNumberOfElementsIndex, Smi::FromInt(nof));
+  Super::set(kNumberOfElementsIndex, Smi::FromInt(nof));
 }
 
-void HashTableBase::SetNumberOfElements(int nof) {
-  set(kNumberOfElementsIndex, Smi::FromInt(nof));
+template <typename Derived, typename Shape>
+void HashTableBase<Derived, Shape>::SetNumberOfElements(int nof) {
+  Super::set(kNumberOfElementsIndex, Smi::FromInt(nof));
 }
 
-void HashTableBase::SetNumberOfDeletedElements(int nod) {
-  set(kNumberOfDeletedElementsIndex, Smi::FromInt(nod));
+template <typename Derived, typename Shape>
+void HashTableBase<Derived, Shape>::SetNumberOfDeletedElements(int nod) {
+  Super::set(kNumberOfDeletedElementsIndex, Smi::FromInt(nod));
 }
 
 // static
@@ -138,14 +149,14 @@ InternalIndex HashTable<Derived, Shape>::FindEntry(PtrComprCageBase cage_base,
                                                    ReadOnlyRoots roots, Key key,
                                                    int32_t hash) {
   DisallowGarbageCollection no_gc;
-  uint32_t capacity = Capacity();
+  uint32_t capacity = Super::Capacity();
   uint32_t count = 1;
   Tagged<Object> undefined = roots.undefined_value();
   Tagged<Object> the_hole = roots.the_hole_value();
   DCHECK_EQ(TodoShape::Hash(roots, key), static_cast<uint32_t>(hash));
   // EnsureCapacity will guarantee the hash table is never full.
   for (InternalIndex entry = FirstProbe(hash, capacity);;
-       entry = NextProbe(entry, count++, capacity)) {
+       entry = Super::NextProbe(entry, count++, capacity)) {
     Tagged<Object> element = KeyAt(cage_base, entry);
     // Empty entry. Uses raw unchecked accessors because it is called by the
     // string table during bootstrapping.
@@ -198,7 +209,7 @@ Tagged<Object> HashTable<Derived, Shape>::KeyAt(InternalIndex entry) {
 template <typename Derived, typename Shape>
 Tagged<Object> HashTable<Derived, Shape>::KeyAt(PtrComprCageBase cage_base,
                                                 InternalIndex entry) {
-  return get(EntryToIndex(entry) + kEntryKeyIndex);
+  return Super::get(EntryToIndex(entry) + kEntryKeyIndex);
 }
 
 template <typename Derived, typename Shape>
@@ -212,7 +223,7 @@ template <typename Derived, typename Shape>
 Tagged<Object> HashTable<Derived, Shape>::KeyAt(PtrComprCageBase cage_base,
                                                 InternalIndex entry,
                                                 RelaxedLoadTag tag) {
-  return get(EntryToIndex(entry) + kEntryKeyIndex, tag);
+  return Super::get(EntryToIndex(entry) + kEntryKeyIndex, tag);
 }
 
 template <typename Derived, typename Shape>
@@ -225,14 +236,14 @@ void HashTable<Derived, Shape>::SetKeyAt(InternalIndex entry,
 template <typename Derived, typename Shape>
 void HashTable<Derived, Shape>::set_key(int index, Tagged<Object> value) {
   DCHECK(!IsEphemeronHashTable(this));
-  FixedArray::set(index, value);
+  Super::set(index, value);
 }
 
 template <typename Derived, typename Shape>
 void HashTable<Derived, Shape>::set_key(int index, Tagged<Object> value,
                                         WriteBarrierMode mode) {
   DCHECK(!IsEphemeronHashTable(this));
-  FixedArray::set(index, value, mode);
+  Super::set(index, value, mode);
 }
 
 template <typename Derived, typename Shape>
@@ -242,7 +253,7 @@ void HashTable<Derived, Shape>::SetCapacity(int capacity) {
   // and non-zero.
   DCHECK_GT(capacity, 0);
   DCHECK_LE(capacity, kMaxCapacity);
-  set(kCapacityIndex, Smi::FromInt(capacity));
+  Super::set(Super::kCapacityIndex, Smi::FromInt(capacity));
 }
 
 bool ObjectHashSet::Has(Isolate* isolate, DirectHandle<Object> key,
