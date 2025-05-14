@@ -33,6 +33,121 @@
       "message": "I have created this CL with a branch created from the branch for the previous CL that introduces BasicBlockCalculator (https://chromium-review.googlesource.com/c/v8/v8/+/6518896). For this reason, some of the code is duplicated, until we merge the first CL and rebase.",
       "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab8e740_2b278615",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-14T09:55:30Z",
+      "side": 1,
+      "message": "Can you create a chained CL, i.e., one that is based on https://crrev.com/c/6518896, such that we don\u0027t see its changes here? I think that should be normally picked up automatically, if you `git branch --set-upstream-to\u003dyour-local-branch-for-6518896` on the branch for this CL and then `git cl upload`. Alternatively, you can `Rebase` with the button the top right in the Gerrit UI and select 6518896 manually (if there are no conflicts, which there shouldn\u0027t be.)",
+      "parentUuid": "18d69041_4099a156",
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58469db5_1e8a0e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-14T09:55:30Z",
+      "side": 1,
+      "message": "Some quick first comments. If possible, I would prefer to review the rest when this CL is rebased (see other comment) on top of https://crrev.com/c/6518896.",
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474ab239_ecfa6be2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2065,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-14T09:55:30Z",
+      "side": 1,
+      "message": "is \"in Turboshaft\" correct here? First, this CL is about Liftoff support; second, we want to support it in all tiers eventually, right?",
+      "range": {
+        "startLine": 2065,
+        "startChar": 39,
+        "endLine": 2065,
+        "endChar": 52
+      },
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1975248_a721d14e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2068,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-14T09:55:30Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 2068,
+        "startChar": 48,
+        "endLine": 2068,
+        "endChar": 61
+      },
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35743e3d_14d8daf6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2074,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-14T09:55:30Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s correct: `wasm_inlining_call_indirect` implies `wasm_inlining`; but that doesn\u0027t mean that `!wasm_inlining_call_indirect` implies `!wasm_inlining` (in fact, it\u0027s the other way around: `!wasm_inlining` implies `!wasm_inlining_call_indirect`). So this should be a negative implication from code coverage to `wasm_inlining`.",
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018fe8ee_261c8c93",
+        "filename": "src/wasm/names-provider.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-14T09:55:30Z",
+      "side": 1,
+      "message": "Could we avoid some code duplication by using `PrintFunctionName` or introducing some intermediate helper that returns an `std::optional\u003cconst char*\u003e` if there is a debug name available?\nAlso, AFAICT the only call site is `Coverage::CollectWasmData` where we don\u0027t actually need an intermediate `std::string` (because we are allocating a JS string immediately anyway), so could we alternatively use this (to be created) `std::optional\u003cconst char*\u003e` helper and otherwise directly create the `$func%d` JS string in-place?",
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
