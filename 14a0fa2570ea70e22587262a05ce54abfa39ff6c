@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "14a0fa2570ea70e22587262a05ce54abfa39ff6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c7c87a_148317e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-05-14T16:50:18Z",
+      "side": 1,
+      "message": "Nice catch, LGTM with a nit and a comment.",
+      "revId": "14a0fa2570ea70e22587262a05ce54abfa39ff6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2003bf_f2af43c0",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-05-14T16:50:18Z",
+      "side": 1,
+      "message": "Should we update this? Without context it looks like they are still encoded in the opcode. We could make them a separate bit field with a comment to say that they are passed as an extra argument.\n\nEDIT: Nevermind, I see that they are also used for `kArchPrepareCallCFunction` on some platforms, so we should not change their offset.\n\nSomething about `kArchPrepareCallCFunction` on ia32 and arm seems wrong though: we encode the total param count as `MiscField` in the instruction selector and decode them as `ParamField` + `FPParamField` in the code generator. We should fix this but that\u0027s out of scope for this CL.",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 46
+      },
+      "revId": "14a0fa2570ea70e22587262a05ce54abfa39ff6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287b9c2a_123d6449",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-05-14T16:50:18Z",
+      "side": 1,
+      "message": "Can you please add a quick comment here to say that we do this because there are not enough free bits left in the opcode?",
+      "range": {
+        "startLine": 2208,
+        "startChar": 0,
+        "endLine": 2211,
+        "endChar": 0
+      },
+      "revId": "14a0fa2570ea70e22587262a05ce54abfa39ff6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
