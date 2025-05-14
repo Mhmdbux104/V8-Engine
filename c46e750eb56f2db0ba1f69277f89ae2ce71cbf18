@@ -206,6 +206,24 @@
       "parentUuid": "739284ec_e2fc6ccc",
       "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49ddb40_841c427e",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5226,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-14T09:00:44Z",
+      "side": 1,
+      "message": "Hey Joyee!\nI think this should work: https://crrev.com/c/6542631/1..3\nFeel free to take that diff or I can land that CL.",
+      "parentUuid": "9eb41947_0e98365a",
+      "revId": "c46e750eb56f2db0ba1f69277f89ae2ce71cbf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
