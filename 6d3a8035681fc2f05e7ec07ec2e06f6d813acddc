@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ac5ce5_0a9775cc",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-14T09:07:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d43b6a46_4e9f39ea",
+      "range": {
+        "startLine": 117,
+        "startChar": 15,
+        "endLine": 117,
+        "endChar": 17
+      },
+      "revId": "6d3a8035681fc2f05e7ec07ec2e06f6d813acddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cdf09a8_b84a481f",
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "Yeah, I\u0027d prefer that. \"Any\" is too generic, e.g. this shouldn\u0027t be used for Wasm-to-Wasm :-)\n\nBefore seeing this comment, I considered \"SetWasmToOther\"; \"SetWasmToNonWasm\" might also be an option, but I think \"SetWasmToWrapper\" is most accurate. Or we could even shorten that: how about just `SetWrapper`?",
       "parentUuid": "2cdf09a8_b84a481f",
+      "range": {
+        "startLine": 141,
+        "startChar": 25,
+        "endLine": 141,
+        "endChar": 37
+      },
+      "revId": "6d3a8035681fc2f05e7ec07ec2e06f6d813acddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a02a25_01710527",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-14T09:07:12Z",
+      "side": 1,
+      "message": "I used SetWasmToWrapper because of the naming consistency with SetWasmToWasm",
+      "parentUuid": "1e4e36c0_63b817aa",
       "range": {
         "startLine": 141,
         "startChar": 25,
