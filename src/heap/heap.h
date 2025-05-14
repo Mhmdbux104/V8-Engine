@@ -199,10 +199,22 @@ class V8_EXPORT_PRIVATE ConservativePinningScope {
   // `frame_address` is used an initial fast frame address. If it doesn't cover
   // this scope, it will be ignored and replaced with a frame address that does
   // include this scope.
-  explicit ConservativePinningScope(
+  ConservativePinningScope(
       Heap* heap,
       const void* frame_address = v8::base::Stack::GetCurrentFrameAddress());
   ~ConservativePinningScope();
+
+ private:
+  Heap* const heap_;
+};
+
+// Temporarily enables precise pinning of objects reachable directly from stack
+// roots and main thread handles. This scope is equivalent to
+// `--precise-object-pinning`.
+class V8_EXPORT_PRIVATE PrecisePinningScope {
+ public:
+  explicit PrecisePinningScope(Heap* heap);
+  ~PrecisePinningScope();
 
  private:
   Heap* const heap_;
@@ -399,10 +411,12 @@ class Heap final {
   }
 
   bool ShouldUsePrecisePinningForMinorGC() const {
-    return v8_flags.scavenger_precise_object_pinning;
+    return v8_flags.scavenger_precise_object_pinning ||
+           (precise_pinning_scope_counter_ > 0);
   }
   bool ShouldUsePrecisePinningForMajorGC() const {
-    return v8_flags.precise_object_pinning;
+    return v8_flags.precise_object_pinning ||
+           (precise_pinning_scope_counter_ > 0);
   }
 
   EphemeronRememberedSet* ephemeron_remembered_set() {
@@ -2458,6 +2472,7 @@ class Heap final {
   // On-stack address used for selective consevative stack scanning. No value
   // means that selective conservative stack scanning is not enabled.
   std::optional<const void*> selective_stack_scan_start_address_;
+  size_t precise_pinning_scope_counter_ = 0;
 
   // Classes in "heap" can be friends.
   friend class ActivateMemoryReducerTask;
@@ -2499,6 +2514,7 @@ class Heap final {
   friend class PagedSpaceBase;
   friend class PagedSpaceForNewSpace;
   friend class PauseAllocationObserversScope;
+  friend class PrecisePinningScope;
   friend class PretenuringHandler;
   friend class ReadOnlyRoots;
   friend class DisableConservativeStackScanningScopeForTesting;
