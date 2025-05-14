@@ -142,6 +142,9 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // A new space page that will be promoted to old space by the end of the GC.
     // This flag should only ever be set during a scavenge cycle.
     WILL_BE_PROMOTED = 1u << 24,
+
+    // Was allocated with a MAY_GROW flag.
+    MAY_GROW = 1u << 25,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
@@ -321,6 +324,8 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   bool IsOnlyOldOrMajorMarkingOn() const {
     return GetFlags() & kIsOnlyOldOrMajorGCInProgressMask;
   }
+
+  bool IsMayGrow() const { return IsFlagSet(MAY_GROW); }
 
   bool IsQuarantined() const { return IsFlagSet(IS_QUARANTINED); }
 
