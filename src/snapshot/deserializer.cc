@@ -761,6 +761,7 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   DirectHandle<Map> map = Cast<Map>(ReadObject());
 
   AllocationType allocation = SpaceToAllocation(space);
+  bool in_shared_space = false;
 
   // When sharing a string table, all in-place internalizable and internalized
   // strings internalized strings are allocated in the shared heap.
@@ -774,6 +775,7 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
                        ->factory()
                        ->RefineAllocationTypeForInPlaceInternalizableString(
                            allocation, *map);
+      in_shared_space = true;
     }
   }
 
@@ -796,8 +798,10 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   //     before fields with objects.
   //     - We ensure this is the case by DCHECKing on object allocation that the
   //       previously allocated object has a valid size (see `Allocate`).
+
   Tagged<HeapObject> raw_obj =
-      Allocate(allocation, size_in_bytes, HeapObject::RequiredAlignment(*map));
+      Allocate(allocation, size_in_bytes,
+               HeapObject::RequiredAlignment(in_shared_space, *map));
   raw_obj->set_map_after_allocation(isolate_, *map);
   MemsetTagged(raw_obj->RawField(kTaggedSize),
                Smi::uninitialized_deserialization_value(), size_in_tagged - 1);
