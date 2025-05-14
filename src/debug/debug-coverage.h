@@ -37,6 +37,7 @@ struct CoverageFunction {
   int end;
   uint32_t count;
   Handle<String> name;
+
   // Blocks are sorted by start position, from outer to inner blocks.
   std::vector<CoverageBlock> blocks;
   bool has_block_coverage;
@@ -62,6 +63,10 @@ class Coverage : public std::vector<CoverageScript> {
   // depending on selected mode. The invocation count is not reset.
   static std::unique_ptr<Coverage> CollectBestEffort(Isolate* isolate);
 
+#if V8_ENABLE_WEBASSEMBLY
+  static std::unique_ptr<Coverage> CollectPreciseWasmData(Isolate* isolate);
+#endif  // V8_ENABLE_WEBASSEMBLY
+
   // Select code coverage mode.
   V8_EXPORT_PRIVATE static void SelectMode(Isolate* isolate,
                                            debug::CoverageMode mode);
@@ -69,6 +74,11 @@ class Coverage : public std::vector<CoverageScript> {
  private:
   static std::unique_ptr<Coverage> Collect(
       Isolate* isolate, v8::debug::CoverageMode collectionMode);
+
+#if V8_ENABLE_WEBASSEMBLY
+  static std::unique_ptr<Coverage> CollectWasmData(
+      Isolate* isolate, v8::debug::CoverageMode collectionMode);
+#endif  // V8_ENABLE_WEBASSEMBLY
 
   Coverage() = default;
 };
