@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab30d4e_de36f431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-05-14T11:23:53Z",
+      "side": 1,
+      "message": "PTAL!\nCc Jakob just FYI for the TODO to switch to TaggedArrayBase as superclass instead of FixedArray",
+      "revId": "358671ef776c6f8d549d5a1bb00e446799b6b46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
