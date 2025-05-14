@@ -58,6 +58,9 @@ class MemoryAllocator {
     // Frees page immediately on the main thread.
     kImmediately,
 
+    // Frees page on background thread.
+    kBackground,
+
     // Pool page.
     kPool,
   };
@@ -220,6 +223,9 @@ class MemoryAllocator {
   V8_EXPORT_PRIVATE void ReleasePooledChunksImmediately();
 
   static void DeleteMemoryChunk(MutablePageMetadata* metadata);
+
+  void EnsureUnmapperIsDone();
+  void PostUnmapperTaskIfNecessary();
 
  private:
   // Used to store all data about MemoryChunk allocation, e.g. in
@@ -414,9 +420,16 @@ class MemoryAllocator {
 
   mutable base::Mutex chunks_mutex_;
 
+  std::vector<MutablePageMetadata*> pages_to_free_in_background_;
+  std::optional<CancelableTaskManager::Id> page_unmapper_task_;
+
+  base::Mutex pages_to_free_in_background_mutex_;
+  base::ConditionVariable pages_freed_cv_;
+
   V8_EXPORT_PRIVATE static size_t commit_page_size_;
   V8_EXPORT_PRIVATE static size_t commit_page_size_bits_;
 
+  friend class UnmapperTask;
   friend class heap::TestCodePageAllocatorScope;
   friend class heap::TestMemoryAllocatorScope;
 
