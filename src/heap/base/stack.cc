@@ -166,8 +166,7 @@ void Stack::IteratePointersFromAddressUntilMarker(StackVisitor* visitor,
                                                   const void* address) const {
   DCHECK_NOT_NULL(address);
   DCHECK(current_segment_.Contains(address));
-  // Use `address+1` so that `*address` is also scanned.
-  Segment segment = {reinterpret_cast<const uintptr_t*>(address) + 1,
+  Segment segment = {reinterpret_cast<const uintptr_t*>(address),
                      current_segment_.top};
   IteratePointersInSegment(visitor, segment);
 }
