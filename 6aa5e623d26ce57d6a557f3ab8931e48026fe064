@@ -16,6 +16,29 @@
       "message": "PTAL, thanks",
       "revId": "6aa5e623d26ce57d6a557f3ab8931e48026fe064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eada724_8d7bd1a0",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-14T10:49:05Z",
+      "side": 1,
+      "message": "might be worth auditing other uses of `is_the_hole`, e.g. I see one in `JsonStringifier::SerializeFixedArrayElement`",
+      "range": {
+        "startLine": 1285,
+        "startChar": 22,
+        "endLine": 1285,
+        "endChar": 33
+      },
+      "revId": "6aa5e623d26ce57d6a557f3ab8931e48026fe064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
