@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ca686f_cac9ebac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-05-14T11:25:47Z",
+      "side": 1,
+      "message": "Hey Jakob, just FYI I gave this a shot (it\u0027s a TODO by you to switch HashTable to TaggedArrayBase as superclass), but it seems to be quite a bit more work than I have time available right now. Feel free to steal this CL if you want to work on this in the future, or you can just ignore it :)\nContext is https://chromium-review.googlesource.com/c/v8/v8/+/6540830 where this would be nice.",
+      "revId": "1bed03219c17dcc2cec3c27e831f761dc3d775e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
