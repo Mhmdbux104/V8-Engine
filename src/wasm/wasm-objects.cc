@@ -3809,6 +3809,10 @@ DirectHandle<Object> WasmToJSObject(Isolate* isolate,
   }
 }
 
+// For atomic array accesses it is required that the elements of a shared wasm
+// i64 array are 8-byte-aligned.
+static_assert(WasmArray::kHeaderSize % 8 == 0);
+
 }  // namespace wasm
 
 }  // namespace internal

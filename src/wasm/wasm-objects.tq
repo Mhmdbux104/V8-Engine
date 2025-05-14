@@ -299,9 +299,10 @@ extern class WasmStruct extends WasmObject {}
 @lowestInstanceTypeWithinParentClassRange
 extern class WasmArray extends WasmObject {
   length: uint32;
-
-  @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
-  @ifnot(TAGGED_SIZE_8_BYTES) optional_padding: void;
+  // Padding to ensure that the header is a multiple of 8 on 32 and 64 bit
+  // platforms, with and without pointer compression enabled. This is needed for
+  // atomic accesses on shared wasm arrays with i64 elements.
+  padding: uint32;
 }
 
 extern class WasmDescriptorOptions extends JSObject {

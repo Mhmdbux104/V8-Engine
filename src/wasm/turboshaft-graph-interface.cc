@@ -4684,6 +4684,12 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                 imm.array_type->element_type());
   }
 
+  void ArrayAtomicSet(FullDecoder* decoder, const Value& array_obj,
+                      const ArrayIndexImmediate& imm, const Value& index_val,
+                      const Value& value_val, AtomicMemoryOrder order) {
+    UNIMPLEMENTED();
+  }
+
   void ArrayLen(FullDecoder* decoder, const Value& array_obj, Value* result) {
     result->op = __ ArrayLength(V<WasmArrayNullable>::Cast(array_obj.op),
                                 array_obj.type.is_nullable()
