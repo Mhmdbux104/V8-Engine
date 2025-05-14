@@ -838,10 +838,10 @@ ElementAccessFeedback const& JSHeapBroker::ProcessFeedbackMapsForElementAccess(
 
   // Separate the actual receiver maps and the possible transition sources.
   for (MapRef map : maps) {
-    Tagged<Map> transition_target;
+    // Tagged<Map> transition_target;
 
     // Don't generate elements kind transitions from stable maps.
-    if (!map.is_stable()) {
+    /*if (!map.is_stable()) {
       // The lock is needed for UnusedPropertyFields (called deep inside
       // FindElementsKindTransitionedMap).
       MapUpdaterGuardIfNeeded mumd_scope(this);
@@ -853,16 +853,16 @@ ElementAccessFeedback const& JSHeapBroker::ProcessFeedbackMapsForElementAccess(
           ConcurrencyMode::kConcurrent);
     }
 
-    if (transition_target.is_null()) {
-      TransitionGroup group(1, map, zone());
-      transition_groups.insert({map, group});
-    } else {
+    if (transition_target.is_null()) {*/
+    TransitionGroup group(1, map, zone());
+    transition_groups.insert({map, group});
+    /*} else {
       MapRef target = MakeRefAssumeMemoryFence(this, transition_target);
       TransitionGroup new_group(1, target, zone());
       TransitionGroup& actual_group =
           transition_groups.insert({target, new_group}).first->second;
       actual_group.push_back(map);
-    }
+    }*/
   }
 
   ElementAccessFeedback* result =
