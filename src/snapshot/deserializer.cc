@@ -796,8 +796,11 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   //     before fields with objects.
   //     - We ensure this is the case by DCHECKing on object allocation that the
   //       previously allocated object has a valid size (see `Allocate`).
-  Tagged<HeapObject> raw_obj =
-      Allocate(allocation, size_in_bytes, HeapObject::RequiredAlignment(*map));
+
+  // TODO(mliedtke): RO_SPACE is incorrect but the snapshot space is less
+  // precise than the AllocationSpace, so we can't do a clean translation here.
+  Tagged<HeapObject> raw_obj = Allocate(
+      allocation, size_in_bytes, HeapObject::RequiredAlignment(RO_SPACE, *map));
   raw_obj->set_map_after_allocation(isolate_, *map);
   MemsetTagged(raw_obj->RawField(kTaggedSize),
                Smi::uninitialized_deserialization_value(), size_in_tagged - 1);
