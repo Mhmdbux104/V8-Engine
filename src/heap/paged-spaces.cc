@@ -256,19 +256,41 @@ void PagedSpaceBase::RemovePage(PageMetadata* page) {
   CHECK(page->SweepingDone());
   DCHECK_IMPLIES(identity() == NEW_SPACE,
                  page->Chunk()->IsFlagSet(MemoryChunk::TO_PAGE));
+  DCHECK_EQ(page->owner(), this);
   memory_chunk_list_.Remove(page);
   UnlinkFreeListCategories(page);
-  // Pages are only removed from new space when they are promoted to old space
-  // during a GC. This happens after sweeping as started and the allocation
-  // counters have been reset.
-  DCHECK_IMPLIES(identity() == NEW_SPACE,
-                 heap()->gc_state() != Heap::NOT_IN_GC);
   if (identity() == NEW_SPACE) {
     page->ReleaseFreeListCategories();
   } else {
     DecreaseAllocatedBytes(page->allocated_bytes(), page);
     free_list()->decrease_wasted_bytes(page->wasted_memory());
   }
+  DecreaseCapacity(page->area_size());
+  AccountUncommitted(page->size());
+  ForAll<ExternalBackingStoreType>(
+      [this, page](ExternalBackingStoreType type, int index) {
+        DecrementExternalBackingStoreBytes(
+            type, page->ExternalBackingStoreBytes(type));
+      });
+  DecrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
+}
+
+void PagedSpaceBase::RemovePageFromSpace(PageMetadata* page) {
+  RemovePageFromSpaceImpl(page);
+}
+
+void PagedSpaceBase::RemovePageFromSpaceImpl(PageMetadata* page) {
+  DCHECK(page->SweepingDone());
+  DCHECK_IMPLIES(identity() == NEW_SPACE,
+                 page->Chunk()->IsFlagSet(MemoryChunk::TO_PAGE));
+  DCHECK_EQ(page->owner(), this);
+  memory_chunk_list_.Remove(page);
+  UnlinkFreeListCategories(page);
+
+  if (IsAnyCodeSpace(identity())) {
+    heap()->isolate()->RemoveCodeMemoryChunk(page);
+  }
+
   DecreaseCapacity(page->area_size());
   AccountUncommitted(page->size());
   ForAll<ExternalBackingStoreType>(
@@ -327,31 +349,6 @@ size_t PagedSpaceBase::Available() const {
 
 size_t PagedSpaceBase::Waste() const {
   return free_list_->wasted_bytes();
-}
-
-void PagedSpaceBase::RemovePageFromSpace(PageMetadata* page) {
-  RemovePageFromSpaceImpl(page);
-}
-
-void PagedSpaceBase::RemovePageFromSpaceImpl(PageMetadata* page) {
-  DCHECK(page->SweepingDone());
-  DCHECK_EQ(0, page->live_bytes());
-  DCHECK_EQ(page->owner(), this);
-
-  DCHECK_IMPLIES(identity() == NEW_SPACE,
-                 page->Chunk()->IsFlagSet(MemoryChunk::TO_PAGE));
-
-  memory_chunk_list_.Remove(page);
-
-  free_list_->EvictFreeListItems(page);
-
-  if (identity() == CODE_SPACE) {
-    heap()->isolate()->RemoveCodeMemoryChunk(page);
-  }
-
-  AccountUncommitted(page->size());
-  DecrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
-  accounting_stats_.DecreaseCapacity(page->area_size());
 }
 
 std::unique_ptr<ObjectIterator> PagedSpaceBase::GetObjectIterator(Heap* heap) {
