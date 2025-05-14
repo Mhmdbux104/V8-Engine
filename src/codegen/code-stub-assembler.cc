@@ -7744,8 +7744,8 @@ TNode<BoolT> CodeStubAssembler::IsPrototypeTypedArrayPrototype(
 }
 
 void CodeStubAssembler::InvalidateStringWrapperToPrimitiveProtector() {
-  TNode<PropertyCell> cell = StringWrapperToPrimitiveProtectorConstant();
-  CallRuntime(Runtime::kInvalidateProtector, NoContextConstant(), cell);
+  CallRuntime(Runtime::kInvalidateStringWrapperToPrimitiveProtector,
+              NoContextConstant());
 }
 
 TNode<BoolT> CodeStubAssembler::IsFastAliasedArgumentsMap(
