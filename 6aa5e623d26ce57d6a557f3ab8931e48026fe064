@@ -39,6 +39,30 @@
       },
       "revId": "6aa5e623d26ce57d6a557f3ab8931e48026fe064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a561b679_c6600c1a",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-14T11:02:52Z",
+      "side": 1,
+      "message": "That\u0027s what I\u0027m currently doing, but didn\u0027t want to file this against that bug.",
+      "parentUuid": "7eada724_8d7bd1a0",
+      "range": {
+        "startLine": 1285,
+        "startChar": 22,
+        "endLine": 1285,
+        "endChar": 33
+      },
+      "revId": "6aa5e623d26ce57d6a557f3ab8931e48026fe064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
