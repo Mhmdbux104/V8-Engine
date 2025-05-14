@@ -525,7 +525,7 @@ void Trace::Flush(RegExpCompiler* compiler, RegExpNode* successor,
   // next match.  TODO(erikcorry): Perhaps it should use capture register 1
   // instead.
   bool update_current_position =
-      cp_offset_ != 0 && (mode != kFlushSuccess || assembler->global());
+      cp_offset_ != 0 && (mode != kFlushSuccess || IsGlobal(compiler->flags()));
 
   if (!has_any_actions() && (backtrack() == nullptr || mode == kFlushSuccess)) {
     // Here we just have some deferred cp advances to fix and we are back to
