@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "705d322f_f07cd138",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-14T11:03:23Z",
+      "side": 1,
+      "message": "Maybe move this empty line before Change-Id.",
+      "revId": "45fdf1ae216a14d5495703c1140eaa2777881745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "89ce49f9_c37381ac",
