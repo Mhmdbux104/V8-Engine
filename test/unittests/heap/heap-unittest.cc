@@ -713,18 +713,17 @@ TEST_F(HeapTest, ContainsSlow) {
   CHECK(!heap->lo_space()->ContainsSlow(0));
 }
 
-TEST_F(
-    HeapTest,
-    ConservativePinningScavengerDoesntMoveObjectReachableFromStackNoPromotion) {
+namespace {
+void TestConservativePinningScavengerDoesntMoveObjectReachableFromStackNoPromotion(  // NOLINT(whitespace/line_length)
+    HeapTest* test, bool test_stackless_gc) {
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
-  v8_flags.scavenger_conservative_object_pinning = true;
   v8_flags.scavenger_precise_object_pinning = false;
   v8_flags.scavenger_promote_quarantined_pages = false;
-  ManualGCScope manual_gc_scope(isolate());
+  ManualGCScope manual_gc_scope(test->isolate());
 
   IndirectHandle<HeapObject> number =
-      isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
+      test->isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
 
   // The conservative stack visitor will find this on the stack, so `number`
   // will not move during GCs with stack.
@@ -733,33 +732,54 @@ TEST_F(
   CHECK(HeapLayout::InYoungGeneration(*number));
 
   for (int i = 0; i < 10; i++) {
-    InvokeMinorGC();
+    test->InvokeMinorGC();
     CHECK(HeapLayout::InYoungGeneration(*number));
     CHECK_EQ(number_address, number->address());
   }
 
-  // `number` is already in the intermediate generation. A stackless GC should
-  // now evacuate the object to the old generation.
-  {
-    DisableConservativeStackScanningScopeForTesting no_stack_scanning(
-        isolate()->heap());
-    InvokeMinorGC();
+  if (test_stackless_gc) {
+    // `number` is already in the intermediate generation. A stackless GC should
+    // now evacuate the object to the old generation.
+    {
+      DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+          test->isolate()->heap());
+      test->InvokeMinorGC();
+    }
+    CHECK(!HeapLayout::InYoungGeneration(*number));
+    CHECK_NE(number_address, number->address());
   }
-  CHECK(!HeapLayout::InYoungGeneration(*number));
-  CHECK_NE(number_address, number->address());
+}
+}  // namespace
+
+TEST_F(
+    HeapTest,
+    ConservativePinningFlagScavengerDoesntMoveObjectReachableFromStackNoPromotion) {  // NOLINT(whitespace/line_length)
+  v8_flags.scavenger_conservative_object_pinning = true;
+  TestConservativePinningScavengerDoesntMoveObjectReachableFromStackNoPromotion(
+      this, true);
 }
 
-TEST_F(HeapTest,
-       ConservativePinningScavengerDoesntMoveObjectReachableFromStack) {
+TEST_F(
+    HeapTest,
+    ConservativePinningScopeScavengerDoesntMoveObjectReachableFromStackNoPromotion) {  // NOLINT(whitespace/line_length)
+  v8_flags.scavenger_conservative_object_pinning = false;
+  ConservativePinningScope conservative_pinning_scope(isolate()->heap());
+  TestConservativePinningScavengerDoesntMoveObjectReachableFromStackNoPromotion(
+      this, false);
+}
+
+namespace {
+V8_INLINE void
+TestConservativePinningScavengerDoesntMoveObjectReachableFromStack(
+    HeapTest* test) {
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
-  v8_flags.scavenger_conservative_object_pinning = true;
   v8_flags.scavenger_precise_object_pinning = false;
   v8_flags.scavenger_promote_quarantined_pages = true;
-  ManualGCScope manual_gc_scope(isolate());
+  ManualGCScope manual_gc_scope(test->isolate());
 
   IndirectHandle<HeapObject> number =
-      isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
+      test->isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
 
   // The conservative stack visitor will find this on the stack, so `number`
   // will not move during a GC with stack.
@@ -767,15 +787,29 @@ TEST_F(HeapTest,
 
   CHECK(HeapLayout::InYoungGeneration(*number));
 
-  InvokeMinorGC();
+  test->InvokeMinorGC();
   CHECK(HeapLayout::InYoungGeneration(*number));
   CHECK_EQ(number_address, number->address());
 
   // `number` is already in the intermediate generation. Another GC should
   // now promote the page to the old generation, again not moving the object.
-  InvokeMinorGC();
+  test->InvokeMinorGC();
   CHECK(!HeapLayout::InYoungGeneration(*number));
   CHECK_EQ(number_address, number->address());
+}
+}  // namespace
+
+TEST_F(HeapTest,
+       ConservativePinningFlagScavengerDoesntMoveObjectReachableFromStack) {
+  v8_flags.scavenger_conservative_object_pinning = true;
+  TestConservativePinningScavengerDoesntMoveObjectReachableFromStack(this);
+}
+
+TEST_F(HeapTest,
+       ConservativePinningScopeScavengerDoesntMoveObjectReachableFromStack) {
+  v8_flags.scavenger_conservative_object_pinning = false;
+  ConservativePinningScope conservative_pinning_scope(isolate()->heap());
+  TestConservativePinningScavengerDoesntMoveObjectReachableFromStack(this);
 }
 
 TEST_F(HeapTest, ConservativePinningScavengerObjectWithSelfReference) {
@@ -796,170 +830,17 @@ TEST_F(HeapTest, ConservativePinningScavengerObjectWithSelfReference) {
   InvokeMinorGC();
 }
 
-TEST_F(HeapTest,
-       PrecisePinningScavengerDoesntMoveObjectReachableFromHandlesNoPromotion) {
-  if (v8_flags.single_generation) return;
-  if (v8_flags.minor_ms) return;
-  v8_flags.scavenger_precise_object_pinning = true;
-  v8_flags.scavenger_conservative_object_pinning = false;
-  v8_flags.scavenger_promote_quarantined_pages = false;
-  ManualGCScope manual_gc_scope(isolate());
-
-  v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(isolate()));
-  IndirectHandle<HeapObject> number =
-      isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
-
-  Address number_address = number->address();
-
-  CHECK(HeapLayout::InYoungGeneration(*number));
-
-  for (int i = 0; i < 10; i++) {
-    InvokeMinorGC();
-    CHECK(HeapLayout::InYoungGeneration(*number));
-    CHECK_EQ(number_address, number->address());
-  }
-}
-
-TEST_F(HeapTest, PrecisePinningScavengerDoesntMoveObjectReachableFromHandles) {
-  if (v8_flags.single_generation) return;
-  if (v8_flags.minor_ms) return;
-  v8_flags.scavenger_precise_object_pinning = true;
-  v8_flags.scavenger_conservative_object_pinning = false;
-  v8_flags.scavenger_promote_quarantined_pages = true;
-  ManualGCScope manual_gc_scope(isolate());
-
-  v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(isolate()));
-  IndirectHandle<HeapObject> number =
-      isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
-
-  Address number_address = number->address();
-
-  CHECK(HeapLayout::InYoungGeneration(*number));
-
-  InvokeMinorGC();
-  CHECK(HeapLayout::InYoungGeneration(*number));
-  CHECK_EQ(number_address, number->address());
-
-  // `number` is already in the intermediate generation. Another GC should
-  // now move it to old gen.
-  InvokeMinorGC();
-  CHECK(!HeapLayout::InYoungGeneration(*number));
-  CHECK_EQ(number_address, number->address());
-}
-
-TEST_F(HeapTest,
-       PrecisePinningFullGCDoesntMoveYoungObjectReachableFromHandles) {
-  if (v8_flags.single_generation) return;
-  v8_flags.precise_object_pinning = true;
-  ManualGCScope manual_gc_scope(isolate());
-
-  v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(isolate()));
-  IndirectHandle<HeapObject> number =
-      isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
-
-  Address number_address = number->address();
-
-  CHECK(HeapLayout::InYoungGeneration(*number));
-  InvokeMajorGC();
-  CHECK(!HeapLayout::InYoungGeneration(*number));
-
-  CHECK_EQ(number_address, number->address());
-}
-
-TEST_F(HeapTest, PrecisePinningFullGCDoesntMoveOldObjectReachableFromHandles) {
-  v8_flags.precise_object_pinning = true;
-  v8_flags.manual_evacuation_candidates_selection = true;
-  ManualGCScope manual_gc_scope(isolate());
-
-  SimulateFullSpace(isolate()->heap()->old_space());
-
-  v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(isolate()));
-  IndirectHandle<HeapObject> number =
-      isolate()->factory()->NewHeapNumber<AllocationType::kOld>(42);
-
-  CHECK(!HeapLayout::InYoungGeneration(*number));
-
-  Address number_address = number->address();
-
-  i::MemoryChunk::FromHeapObject(*number)->SetFlagNonExecutable(
-      i::MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
-
-  InvokeMajorGC();
-
-  CHECK_EQ(number_address, number->address());
-}
-
-TEST_F(
-    HeapTest,
-    ConservativePinningScopeScavengeDoesntMoveObjectReachableFromStackNoPromotion) {  // NOLINT(whitespace/line_length)
-  if (v8_flags.single_generation) return;
-  if (v8_flags.minor_ms) return;
-  v8_flags.scavenger_conservative_object_pinning = false;
-  v8_flags.scavenger_precise_object_pinning = false;
-  v8_flags.scavenger_promote_quarantined_pages = false;
-  ManualGCScope manual_gc_scope(isolate());
-
-  ConservativePinningScope conservative_pinning_scope(isolate()->heap());
-
-  IndirectHandle<HeapObject> number =
-      isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
-
-  // The conservative stack visitor will find this on the stack, so `number`
-  // will not move during GCs with stack.
-  Address number_address = number->address();
-
-  CHECK(HeapLayout::InYoungGeneration(*number));
-
-  for (int i = 0; i < 10; i++) {
-    InvokeMinorGC();
-    CHECK(HeapLayout::InYoungGeneration(*number));
-    CHECK_EQ(number_address, number->address());
-  }
-}
-
-TEST_F(HeapTest,
-       ConservativePinningScopeScavengeDoesntMoveObjectReachableFromStack) {
-  if (v8_flags.single_generation) return;
-  if (v8_flags.minor_ms) return;
-  v8_flags.scavenger_conservative_object_pinning = false;
-  v8_flags.scavenger_precise_object_pinning = false;
-  v8_flags.scavenger_promote_quarantined_pages = true;
-  ManualGCScope manual_gc_scope(isolate());
-
-  ConservativePinningScope conservative_pinning_scope(isolate()->heap());
-
-  IndirectHandle<HeapObject> number =
-      isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
-
-  // The conservative stack visitor will find this on the stack, so `number`
-  // will not move during a GC with stack.
-  Address number_address = number->address();
-
-  CHECK(HeapLayout::InYoungGeneration(*number));
-
-  InvokeMinorGC();
-  CHECK(HeapLayout::InYoungGeneration(*number));
-  CHECK_EQ(number_address, number->address());
-
-  // `number` is already in the intermediate generation. Another GC should
-  // now promote the page to the old generation, again not moving the object.
-  InvokeMinorGC();
-  CHECK(!HeapLayout::InYoungGeneration(*number));
-  CHECK_EQ(number_address, number->address());
-}
-
-TEST_F(HeapTest,
-       ConservativePinningScopeMarkCompactDoesntMoveObjectReachableFromStack) {
+namespace {
+void TestConservativePinningMarkCompactDoesntMoveObjectReachableFromStack(
+    HeapTest* test) {
   v8_flags.manual_evacuation_candidates_selection = true;
   v8_flags.compact_with_stack = true;
-  ManualGCScope manual_gc_scope(isolate());
+  ManualGCScope manual_gc_scope(test->isolate());
 
-  SimulateFullSpace(isolate()->heap()->old_space());
-
-  ConservativePinningScope conservative_pinning_scope(isolate()->heap());
+  test->SimulateFullSpace(test->isolate()->heap()->old_space());
 
   IndirectHandle<HeapObject> number =
-      isolate()->factory()->NewHeapNumber<AllocationType::kOld>(42);
+      test->isolate()->factory()->NewHeapNumber<AllocationType::kOld>(42);
 
   // The conservative stack visitor will find this on the stack, so `number`
   // will not move during a GC with stack.
@@ -968,9 +849,184 @@ TEST_F(HeapTest,
   for (int i = 0; i < 10; i++) {
     i::MemoryChunk::FromHeapObject(*number)->SetFlagNonExecutable(
         i::MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
-    InvokeMajorGC();
+    test->InvokeMajorGC();
     CHECK_EQ(number_address, number->address());
   }
+}
+}  // namespace
+
+TEST_F(HeapTest,
+       ConservativePinningFlagDMarkCompactoesntMoveObjectReachableFromStack) {
+#ifndef V8_ENABLE_DIRECT_HANDLE
+  v8_flags.conservative_stack_scanning = true;
+#endif  // V8_ENABLE_DIRECT_HANDLE
+  CHECK(v8_flags.conservative_stack_scanning);
+  TestConservativePinningMarkCompactDoesntMoveObjectReachableFromStack(this);
+}
+
+#ifndef V8_ENABLE_DIRECT_HANDLE
+TEST_F(HeapTest,
+       ConservativePinningScopeMarkCompactDoesntMoveObjectReachableFromStack) {
+  v8_flags.conservative_stack_scanning = false;
+  ConservativePinningScope conservative_pinning_scope(isolate()->heap());
+  TestConservativePinningMarkCompactDoesntMoveObjectReachableFromStack(this);
+}
+#endif  // V8_ENABLE_DIRECT_HANDLE
+
+namespace {
+void TestPrecisePinningScavengerDoesntMoveObjectReachableFromHandlesNoPromotion(
+    HeapTest* test) {
+  if (v8_flags.single_generation) return;
+  if (v8_flags.minor_ms) return;
+  v8_flags.scavenger_conservative_object_pinning = false;
+  v8_flags.scavenger_promote_quarantined_pages = false;
+  ManualGCScope manual_gc_scope(test->isolate());
+
+  v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(test->isolate()));
+  IndirectHandle<HeapObject> number =
+      test->isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
+
+  Address number_address = number->address();
+
+  CHECK(HeapLayout::InYoungGeneration(*number));
+
+  for (int i = 0; i < 10; i++) {
+    test->InvokeMinorGC();
+    CHECK(HeapLayout::InYoungGeneration(*number));
+    CHECK_EQ(number_address, number->address());
+  }
+}
+}  // namespace
+
+TEST_F(
+    HeapTest,
+    PrecisePinningFlagScavengerDoesntMoveObjectReachableFromHandlesNoPromotion) {  // NOLINT(whitespace/line_length)
+  v8_flags.scavenger_precise_object_pinning = true;
+  TestPrecisePinningScavengerDoesntMoveObjectReachableFromHandlesNoPromotion(
+      this);
+}
+
+TEST_F(
+    HeapTest,
+    PrecisePinningScopeScavengerDoesntMoveObjectReachableFromHandlesNoPromotion) {  // NOLINT(whitespace/line_length)
+  v8_flags.scavenger_precise_object_pinning = false;
+  PrecisePinningScope precise_pinning_scope(isolate()->heap());
+  TestPrecisePinningScavengerDoesntMoveObjectReachableFromHandlesNoPromotion(
+      this);
+}
+
+namespace {
+void TestPrecisePinningScavengerDoesntMoveObjectReachableFromHandles(
+    HeapTest* test) {
+  if (v8_flags.single_generation) return;
+  if (v8_flags.minor_ms) return;
+  v8_flags.scavenger_conservative_object_pinning = false;
+  v8_flags.scavenger_promote_quarantined_pages = true;
+  ManualGCScope manual_gc_scope(test->isolate());
+
+  v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(test->isolate()));
+  IndirectHandle<HeapObject> number =
+      test->isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
+
+  Address number_address = number->address();
+
+  CHECK(HeapLayout::InYoungGeneration(*number));
+
+  test->InvokeMinorGC();
+  CHECK(HeapLayout::InYoungGeneration(*number));
+  CHECK_EQ(number_address, number->address());
+
+  // `number` is already in the intermediate generation. Another GC should
+  // now move it to old gen.
+  test->InvokeMinorGC();
+  CHECK(!HeapLayout::InYoungGeneration(*number));
+  CHECK_EQ(number_address, number->address());
+}
+}  // namespace
+
+TEST_F(HeapTest,
+       PrecisePinningFlagScavengerDoesntMoveObjectReachableFromHandles) {
+  v8_flags.scavenger_precise_object_pinning = true;
+  TestPrecisePinningScavengerDoesntMoveObjectReachableFromHandles(this);
+}
+
+TEST_F(HeapTest,
+       PrecisePinningScopeScavengerDoesntMoveObjectReachableFromHandles) {
+  v8_flags.scavenger_precise_object_pinning = false;
+  PrecisePinningScope precise_pinning_scope(isolate()->heap());
+  TestPrecisePinningScavengerDoesntMoveObjectReachableFromHandles(this);
+}
+
+namespace {
+void TestPrecisePinningMarkCompactDoesntMoveYoungObjectReachableFromHandles(
+    HeapTest* test) {
+  if (v8_flags.single_generation) return;
+  ManualGCScope manual_gc_scope(test->isolate());
+
+  v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(test->isolate()));
+  IndirectHandle<HeapObject> number =
+      test->isolate()->factory()->NewHeapNumber<AllocationType::kYoung>(42);
+
+  Address number_address = number->address();
+
+  CHECK(HeapLayout::InYoungGeneration(*number));
+  test->InvokeMajorGC();
+  CHECK(!HeapLayout::InYoungGeneration(*number));
+
+  CHECK_EQ(number_address, number->address());
+}
+}  // namespace
+
+TEST_F(HeapTest,
+       PrecisePinningFlagMarkCompactDoesntMoveYoungObjectReachableFromHandles) {
+  v8_flags.precise_object_pinning = true;
+  TestPrecisePinningMarkCompactDoesntMoveYoungObjectReachableFromHandles(this);
+}
+
+TEST_F(
+    HeapTest,
+    PrecisePinningScopeMarkCompactDoesntMoveYoungObjectReachableFromHandles) {
+  v8_flags.precise_object_pinning = false;
+  PrecisePinningScope precise_pinning_scope(isolate()->heap());
+  TestPrecisePinningMarkCompactDoesntMoveYoungObjectReachableFromHandles(this);
+}
+
+namespace {
+void TestPrecisePinningMarkCompactDoesntMoveOldObjectReachableFromHandles(
+    HeapTest* test) {
+  v8_flags.manual_evacuation_candidates_selection = true;
+  ManualGCScope manual_gc_scope(test->isolate());
+
+  test->SimulateFullSpace(test->isolate()->heap()->old_space());
+
+  v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(test->isolate()));
+  IndirectHandle<HeapObject> number =
+      test->isolate()->factory()->NewHeapNumber<AllocationType::kOld>(42);
+
+  CHECK(!HeapLayout::InYoungGeneration(*number));
+
+  Address number_address = number->address();
+
+  i::MemoryChunk::FromHeapObject(*number)->SetFlagNonExecutable(
+      i::MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
+
+  test->InvokeMajorGC();
+
+  CHECK_EQ(number_address, number->address());
+}
+}  // namespace
+
+TEST_F(HeapTest,
+       PrecisePinningFlagMarkCompactDoesntMoveOldObjectReachableFromHandles) {
+  v8_flags.precise_object_pinning = true;
+  TestPrecisePinningMarkCompactDoesntMoveOldObjectReachableFromHandles(this);
+}
+
+TEST_F(HeapTest,
+       PrecisePinningScopeMarkCompactDoesntMoveOldObjectReachableFromHandles) {
+  v8_flags.precise_object_pinning = false;
+  PrecisePinningScope precise_pinning_scope(isolate()->heap());
+  TestPrecisePinningMarkCompactDoesntMoveOldObjectReachableFromHandles(this);
 }
 
 TEST_F(HeapTest, ScavengerDoesntStrongifyWeakGlobals) {
@@ -999,7 +1055,7 @@ TEST_F(HeapTest, ScavengerDoesntStrongifyWeakGlobals) {
 
 namespace {
 template <typename GCCallback>
-void ConservativePinningScopeScavengeRetainsObjectReachableFromStack(
+void ConservativePinningScopeRetainsObjectReachableFromStack(
     HeapTest* test, AllocationType allocation_type, GCCallback gc_callback) {
   v8_flags.scavenger_conservative_object_pinning = false;
   v8_flags.scavenger_precise_object_pinning = false;
@@ -1038,10 +1094,10 @@ void ConservativePinningScopeScavengeRetainsObjectReachableFromStack(
 }  // namespace
 
 TEST_F(HeapTest,
-       ConservativePinningScopeScavengeRetainsObjectReachableFromStack) {
+       ConservativePinningScopeScavengerRetainsObjectReachableFromStack) {
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
-  ConservativePinningScopeScavengeRetainsObjectReachableFromStack(
+  ConservativePinningScopeRetainsObjectReachableFromStack(
       this, AllocationType::kYoung, [this](Tagged<String> object) {
         CHECK(HeapLayout::InYoungGeneration(object));
         InvokeMinorGC();
@@ -1051,7 +1107,7 @@ TEST_F(HeapTest,
 
 TEST_F(HeapTest,
        ConservativePinningScopeMarkCompactRetainsObjectReachableFromStack) {
-  ConservativePinningScopeScavengeRetainsObjectReachableFromStack(
+  ConservativePinningScopeRetainsObjectReachableFromStack(
       this, AllocationType::kOld,
       [this](Tagged<String> object) { InvokeMajorGC(); });
 }

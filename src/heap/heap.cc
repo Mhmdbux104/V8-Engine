@@ -7549,6 +7549,7 @@ CodePageMemoryModificationScopeForDebugging::
 ConservativePinningScope::ConservativePinningScope(Heap* heap,
                                                    const void* frame_address)
     : heap_(heap) {
+  DCHECK(heap_->IsMainThread());
   DCHECK(::heap::base::Stack::IsOnCurrentStack(this));
   DCHECK(!heap_->selective_stack_scan_start_address_.has_value());
   if (V8_UNLIKELY(this > frame_address)) {
@@ -7567,9 +7568,20 @@ ConservativePinningScope::ConservativePinningScope(Heap* heap,
   DCHECK(::heap::base::Stack::IsOnCurrentStack(frame_address));
   heap_->selective_stack_scan_start_address_ = frame_address;
 }
+
 ConservativePinningScope::~ConservativePinningScope() {
   DCHECK(heap_->selective_stack_scan_start_address_.has_value());
   heap_->selective_stack_scan_start_address_.reset();
+}
+
+PrecisePinningScope::PrecisePinningScope(Heap* heap) : heap_(heap) {
+  DCHECK(heap_->IsMainThread());
+  heap_->precise_pinning_scope_counter_++;
+}
+
+PrecisePinningScope::~PrecisePinningScope() {
+  DCHECK_LT(0, heap_->precise_pinning_scope_counter_);
+  heap_->precise_pinning_scope_counter_--;
 }
 
 #include "src/objects/object-macros-undef.h"
