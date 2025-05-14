@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc560f3_feeff97d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1571,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-14T15:22:50Z",
+      "side": 1,
+      "message": "Removing it then. If it regresses performance, we anyways need to do something about it, having a define that we still have to enable doesn\u0027t help.",
+      "parentUuid": "656dbeb3_ef89247e",
+      "range": {
+        "startLine": 1571,
+        "startChar": 8,
+        "endLine": 1571,
+        "endChar": 37
+      },
+      "revId": "b9dd17510bcd1ed55732c90f4f649e9002c961c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "767dbd75_65a27a9f",
@@ -162,6 +186,24 @@
       "side": 1,
       "message": "`is_shared` totally works as well if that\u0027s simpler, I\u0027ve only looked at the scavenger and mark-compact and in there the space was easily available but deserializer.cc seems harder.",
       "parentUuid": "5dd8a90d_a7cb055e",
+      "revId": "b9dd17510bcd1ed55732c90f4f649e9002c961c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e66c17_e6d0ad78",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-14T15:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a54d93_4ae542ac",
       "revId": "b9dd17510bcd1ed55732c90f4f649e9002c961c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
