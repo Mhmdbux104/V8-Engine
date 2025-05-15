@@ -18,6 +18,7 @@
 #include "src/heap/heap.h"
 #include "src/heap/large-page-metadata.h"
 #include "src/heap/memory-chunk-metadata.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/page-pool.h"
 #include "src/heap/read-only-spaces.h"
@@ -359,11 +360,17 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
       // marking bitmap and the marking bitmap is reused when this page is taken
       // out of the pool again.
       DCHECK(chunk_metadata->IsLivenessClear());
-      DCHECK_EQ(chunk_metadata->size(),
-                static_cast<size_t>(MutablePageMetadata::kPageSize));
       DCHECK_EQ(chunk->executable(), NOT_EXECUTABLE);
-      // The chunks added to this queue will be cached until memory reducing GC.
-      pool()->Add(isolate_, chunk_metadata);
+
+      if (chunk->IsLargePage()) {
+        // The chunks added to this queue will be cached until memory reducing
+        // GC.
+        pool()->AddLarge(isolate_, LargePageMetadata::cast(chunk_metadata));
+      } else {
+        // The chunks added to this queue will be cached until memory reducing
+        // GC.
+        pool()->Add(isolate_, chunk_metadata);
+      }
       break;
   }
 }
@@ -461,13 +468,24 @@ MemoryAllocator::RemapSharedPage(
   return shared_memory->RemapTo(reinterpret_cast<void*>(new_address));
 }
 
+bool SpaceSupportsPool(AllocationSpace space) {
+  return space == NEW_LO_SPACE || space == LO_SPACE;
+}
+
 LargePageMetadata* MemoryAllocator::AllocateLargePage(LargeObjectSpace* space,
                                                       size_t object_size,
                                                       Executability executable,
                                                       AllocationHint hint) {
-  std::optional<MemoryChunkAllocationResult> chunk_info =
-      AllocateUninitializedChunk(space, object_size, executable,
-                                 PageSize::kLarge, hint);
+  std::optional<MemoryChunkAllocationResult> chunk_info;
+
+  if (hint.MayGrow() && SpaceSupportsPool(space->identity())) {
+    chunk_info = AllocateUninitializedLargePageFromPool(space, object_size);
+  }
+
+  if (!chunk_info) {
+    chunk_info = AllocateUninitializedChunk(space, object_size, executable,
+                                            PageSize::kLarge, hint);
+  }
 
   if (!chunk_info) return nullptr;
 
@@ -488,6 +506,10 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(LargeObjectSpace* space,
     chunk = new (chunk_info->chunk) MemoryChunk(flags, metadata);
   } else {
     chunk = new (chunk_info->chunk) MemoryChunk(flags, metadata);
+  }
+
+  if (hint.MayGrow()) {
+    chunk->SetFlagNonExecutable(MemoryChunk::MAY_GROW);
   }
 
 #ifdef DEBUG
@@ -551,6 +573,31 @@ MemoryAllocator::AllocateUninitializedPageFromPool(Space* space) {
   // Pooled pages are always regular data pages.
   DCHECK_NE(CODE_SPACE, space->identity());
   DCHECK_NE(TRUSTED_SPACE, space->identity());
+  VirtualMemory reservation(data_page_allocator(), start, size);
+  if (heap::ShouldZapGarbage()) {
+    heap::ZapBlock(start, size, kZapValue);
+  }
+  size_ += size;
+  UpdateAllocatedSpaceLimits(start, start + size,
+                             Executability::NOT_EXECUTABLE);
+  return MemoryChunkAllocationResult{
+      chunk_metadata->Chunk(), chunk_metadata, size, area_start, area_end,
+      std::move(reservation),
+  };
+}
+
+std::optional<MemoryAllocator::MemoryChunkAllocationResult>
+MemoryAllocator::AllocateUninitializedLargePageFromPool(Space* space,
+                                                        size_t object_size) {
+  const size_t object_start_offset =
+      MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space->identity());
+  MemoryChunkMetadata* chunk_metadata =
+      pool()->RemoveLarge(isolate_, object_start_offset + object_size);
+  if (chunk_metadata == nullptr) return {};
+  const Address start = chunk_metadata->ChunkAddress();
+  const size_t size = chunk_metadata->size();
+  const Address area_start = start + object_start_offset;
+  const Address area_end = start + size;
   VirtualMemory reservation(data_page_allocator(), start, size);
   if (heap::ShouldZapGarbage()) {
     heap::ZapBlock(start, size, kZapValue);

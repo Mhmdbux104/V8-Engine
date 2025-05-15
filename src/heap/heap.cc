@@ -985,10 +985,13 @@ void Heap::GarbageCollectionPrologue(
 #endif  // DEBUG
 }
 
-void Heap::GarbageCollectionPrologueInSafepoint() {
+void Heap::GarbageCollectionPrologueInSafepoint(GarbageCollector collector) {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_PROLOGUE_SAFEPOINT);
   gc_count_++;
   new_space_allocation_counter_ = NewSpaceAllocationCounter();
+  if (collector == GarbageCollector::MARK_COMPACTOR) {
+    memory_allocator()->pool()->ReleaseLargePages();
+  }
 }
 
 size_t Heap::NewSpaceAllocationCounter() const {
@@ -2248,7 +2251,7 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
 
   tracer()->StartInSafepoint(atomic_pause_start_time);
 
-  GarbageCollectionPrologueInSafepoint();
+  GarbageCollectionPrologueInSafepoint(collector);
 
   PerformHeapVerification();
 
@@ -3793,6 +3796,15 @@ void Heap::ActivateMemoryReducerIfNeeded() {
   // This method may be called from any thread. Post a task to run it on the
   // isolate's main thread to avoid synchronization.
   task_runner_->PostTask(std::make_unique<ActivateMemoryReducerTask>(this));
+}
+
+std::optional<size_t> Heap::ComputeLargePageSize(Tagged<HeapObject> object) {
+  MutablePageMetadata* page = MutablePageMetadata::FromHeapObject(object);
+  if (page->IsLargePage()) {
+    LargePageMetadata* large_page = LargePageMetadata::cast(page);
+    return large_page->area_size();
+  }
+  return {};
 }
 
 void Heap::ActivateMemoryReducerIfNeededOnMainThread() {

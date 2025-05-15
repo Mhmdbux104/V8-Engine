@@ -438,8 +438,10 @@ void NewLargeObjectSpace::FreeDeadObjects(
     Tagged<HeapObject> object = page->GetObject();
     if (is_dead(object)) {
       RemovePage(page);
-      heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
-                                       page);
+      const MemoryAllocator::FreeMode free_mode =
+          page->Chunk()->IsMayGrow() ? MemoryAllocator::FreeMode::kPool
+                                     : MemoryAllocator::FreeMode::kImmediately;
+      heap()->memory_allocator()->Free(free_mode, page);
     } else {
       surviving_object_size += static_cast<size_t>(object->Size(cage_base));
     }
