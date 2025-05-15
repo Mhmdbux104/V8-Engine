@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e27d0b_f7dee310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-15T10:39:13Z",
+      "side": 1,
+      "message": "thanks 😊",
+      "revId": "2c116a9d747ae9c88c8dc9e6f4d7593f84e9c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f3e919_54b6fb1e",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-15T10:39:13Z",
+      "side": 1,
+      "message": "nit: use IsAnySharedSpace",
+      "range": {
+        "startLine": 1694,
+        "startChar": 13,
+        "endLine": 1694,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2696776_bd2fde23",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/objects-inl.h",
+              "range": {
+                "startLine": 1694,
+                "startChar": 0,
+                "endLine": 1695,
+                "endChar": 0
+              },
+              "replacement": "      IsAnySharedSpace(space) ? kInSharedSpace : kNotInSharedSpace, map);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2c116a9d747ae9c88c8dc9e6f4d7593f84e9c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
