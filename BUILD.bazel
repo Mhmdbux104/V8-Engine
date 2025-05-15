@@ -644,6 +644,7 @@ filegroup(
         "include/cppgc/heap-handle.h",
         "include/cppgc/heap-state.h",
         "include/cppgc/heap-statistics.h",
+        "include/cppgc/heap-variant.h",
         "include/cppgc/internal/api-constants.h",
         "include/cppgc/internal/atomic-entry-flag.h",
         "include/cppgc/internal/base-page-handle.h",
