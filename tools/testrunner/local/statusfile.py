@@ -253,6 +253,8 @@ def ReadStatusFile(content, variables):
   if ALWAYS not in variables:
     # Ensure we don't silently overwrite any build variables with our set of
     # default keywords in VARIABLES.
+    print(variables)
+    print(VARIABLES)
     for var in VARIABLES:
       assert var not in variables, (
           "build_config variable '%s' conflicts with VARIABLES" % var)
