@@ -50,6 +50,23 @@
       "message": "@ishell can you have a look as well, jakob is OOO",
       "revId": "6b450a65db09ab1af24b101af8026b623bd2fa97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d913581a_4d748286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-15T08:35:10Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6b450a65db09ab1af24b101af8026b623bd2fa97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
