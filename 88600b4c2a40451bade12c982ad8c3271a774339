@@ -16,6 +16,24 @@
       "message": "Hi Nico,\n\nI\u0027m porting this to ppc64/s390x and wanted to ask if it\u0027s necessary to use a specific operation i.e `ChangeOp` or it\u0027s ok to use a generic `Operation\u0026` everywhere to use it with `op.input()`? using the latter seems to compile fine.",
       "revId": "88600b4c2a40451bade12c982ad8c3271a774339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54a623f_22c1e024",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-15T13:54:45Z",
+      "side": 1,
+      "message": "Both works. I generally recommend to use specific operations where possible, as this allows named accessors to be used, which are more descriptive and don\u0027t break when inputs are added or removed from the operations (because that would shift the index when using `input(index)`).",
+      "parentUuid": "922df94b_36cc4c64",
+      "revId": "88600b4c2a40451bade12c982ad8c3271a774339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
