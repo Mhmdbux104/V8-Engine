@@ -51,6 +51,24 @@
       "parentUuid": "e6d141b6_a4c276a9",
       "revId": "a8a167af12cf0b93096a443bcf4444abe2f86426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d6d0dd_39f26ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-15T10:22:36Z",
+      "side": 1,
+      "message": "Yeah, absolutely. The segmented table assumes that each segment can be mmapped and mprotected individually.",
+      "parentUuid": "8e171579_7fba9144",
+      "revId": "a8a167af12cf0b93096a443bcf4444abe2f86426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
