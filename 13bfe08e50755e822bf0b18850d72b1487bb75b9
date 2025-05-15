@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ce560d79_a926d89e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-05-15T16:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcfebdfb_cadb3865",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "13bfe08e50755e822bf0b18850d72b1487bb75b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4b87549a_eb2b89b1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,23 @@
       "writtenOn": "2025-05-15T13:57:15Z",
       "side": 1,
       "message": "lgtm",
+      "revId": "13bfe08e50755e822bf0b18850d72b1487bb75b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b60ca9_29b4426d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-05-15T16:51:27Z",
+      "side": 1,
+      "message": "Thansk",
       "revId": "13bfe08e50755e822bf0b18850d72b1487bb75b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +95,30 @@
       "writtenOn": "2025-05-15T13:57:15Z",
       "side": 1,
       "message": "to the mutator",
+      "range": {
+        "startLine": 373,
+        "startChar": 55,
+        "endLine": 373,
+        "endChar": 56
+      },
+      "revId": "13bfe08e50755e822bf0b18850d72b1487bb75b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a262756_683c39f1",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-05-15T16:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca04bfa4_9acb4f3d",
       "range": {
         "startLine": 373,
         "startChar": 55,
