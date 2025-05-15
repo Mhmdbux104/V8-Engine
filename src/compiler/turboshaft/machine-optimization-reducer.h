@@ -1164,6 +1164,16 @@ class MachineOptimizationReducer : public Next {
       }
     }
 
+    if (kind == WordBinopOp::Kind::kBitwiseAnd) {
+      if (const WordBinopOp* left_and =
+              matcher_.Get(left).TryCast<Opmask::kBitwiseAnd>();
+          left_and && left_and->right() == right) {
+        DCHECK_EQ(left_and->rep, rep);
+        // (x & y) & y   ==>   x & y
+        return left;
+      }
+    }
+
     if (std::optional<V<Word>> ror = TryReduceToRor(left, right, kind, rep)) {
       return *ror;
     }
@@ -1879,6 +1889,16 @@ class MachineOptimizationReducer : public Next {
     // Try to remove the Select.
     if (std::optional<bool> decision = MatchBoolConstant(cond)) {
       return *decision ? vtrue : vfalse;
+    }
+
+    bool negated = false;
+    if (std::optional<V<Word32>> new_condition =
+            ReduceBranchCondition(cond, &negated)) {
+      if (negated) {
+        std::swap(vtrue, vfalse);
+        hint = NegateBranchHint(hint);
+      }
+      return __ Select(new_condition.value(), vtrue, vfalse, rep, hint, implem);
     }
 
     goto no_change;

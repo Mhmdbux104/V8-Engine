@@ -39,6 +39,8 @@
 #include "src/compiler/turboshaft/opmasks.h"
 #include "src/compiler/turboshaft/phase.h"
 #include "src/compiler/turboshaft/representations.h"
+#include "src/compiler/turboshaft/simplified-optimization-reducer.h"
+#include "src/compiler/turboshaft/value-numbering-reducer.h"
 #include "src/compiler/turboshaft/variable-reducer.h"
 #include "src/flags/flags.h"
 #include "src/heap/factory-inl.h"
@@ -66,8 +68,11 @@ struct GraphBuilder {
 
   Isolate* isolate;
   JSHeapBroker* broker;
+  Factory* factory;
   Zone* graph_zone;
-  using AssemblerT = TSAssembler<ExplicitTruncationReducer, VariableReducer>;
+  using AssemblerT =
+      TSAssembler<ExplicitTruncationReducer, SimplifiedOptimizationReducer,
+                  VariableReducer, ValueNumberingReducer>;
   AssemblerT assembler;
   SourcePositionTable* source_positions;
   NodeOriginTable* origins;
@@ -81,6 +86,7 @@ struct GraphBuilder {
         linkage(linkage),
         isolate(data->isolate()),
         broker(data->broker()),
+        factory(isolate->factory()),
         graph_zone(data->graph_zone()),
         assembler(data, data->graph(), data->graph(), phase_zone),
         source_positions(data->source_positions()),
@@ -1725,9 +1731,19 @@ OpIndex GraphBuilder::Process(
       return __ CheckTurboshaftTypeOf(input_index, rep, *type_opt, false);
     }
 
-    case IrOpcode::kNewConsString:
-      return __ NewConsString(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                              Map(node->InputAt(2)));
+    case IrOpcode::kNewConsString: {
+      V<String> first = Map(node->InputAt(1));
+      V<String> second = Map(node->InputAt(2));
+
+      V<Word32> first_encoding = __ StringEncoding(first);
+      V<Word32> second_encoding = __ StringEncoding(second);
+
+      static_assert(kOneByteStringTag != 0);
+      static_assert(kTwoByteStringTag == 0);
+      V<Word32> encoding = __ Word32BitwiseAnd(first_encoding, second_encoding);
+
+      return __ NewConsString(Map(node->InputAt(0)), first, second, encoding);
+    }
     case IrOpcode::kNewDoubleElements:
       return __ NewArray(Map(node->InputAt(0)), NewArrayOp::Kind::kDouble,
                          AllocationTypeOf(node->op()));
