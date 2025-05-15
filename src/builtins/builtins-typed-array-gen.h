@@ -29,6 +29,7 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
                                            TNode<UintPtrT> byte_offset);
 
   TNode<BoolT> IsScriptContextCellsFlag();
+  TNode<BoolT> IsFunctionContextCellsFlag();
 
   // Returns true if kind is either UINT8_ELEMENTS, UINT8_CLAMPED_ELEMENTS,
   // RAB_GSAB_UINT8_ELEMENTS, or RAB_GSAB_UINT8_CLAMPED_ELEMENTS.

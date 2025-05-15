@@ -867,7 +867,8 @@ assertEquals(undefined, Object.seal(arr).reduceRight(function(val) { return val 
 
 (function ReduceNonCallableOpt() {
   let done = false;
-  let f = (a, current) => {
+  let f = null;
+  f = (a, current) => {
     return a + Number(current);
   };
   let array = [1,'2',3];
@@ -1225,7 +1226,8 @@ assertEquals(undefined, Object.seal(arr).reduceRight(function(val) { return val 
 
 (function ReduceNonCallableOpt() {
   let done = false;
-  let f = (a, current) => {
+  let f = null;
+  f = (a, current) => {
     return a + Number(current);
   };
   let array = [1,'2',3];

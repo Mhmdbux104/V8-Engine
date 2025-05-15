@@ -118,7 +118,7 @@ frame size: 4
 parameter count: 1
 bytecode array length: 49
 bytecodes: [
-  /*   44 E> */ B(CreateFunctionContext), U8(0), U8(1),
+  /*   44 E> */ B(CreateFunctionContextWithCells), U8(0), U8(1),
                 B(PushContext), R(0),
                 B(Ldar), R(this),
                 B(StaCurrentContextSlotNoCell), U8(2),
