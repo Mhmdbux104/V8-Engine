@@ -33,6 +33,29 @@
       "message": "@leszeks@chromium.org: Could you please component-review `src/json` and `src/snapshot`? 😊",
       "revId": "0dcfdc9ad120095cf6725777f1339a26cf36d1da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995f98f3_e28ea55f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-15T08:29:12Z",
+      "side": 1,
+      "message": "maybe pass in the target space and do the SHARED_SPACE check inside the predicate?",
+      "range": {
+        "startLine": 1611,
+        "startChar": 40,
+        "endLine": 1611,
+        "endChar": 69
+      },
+      "revId": "0dcfdc9ad120095cf6725777f1339a26cf36d1da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
