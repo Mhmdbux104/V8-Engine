@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f97ed5_1b09d8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-15T12:49:49Z",
+      "side": 1,
+      "message": "Darius: PTAL.\n\nLeszek: FYI. We discussed this a couple of days ago. In local testing, this appears to be the right condition to use.",
+      "revId": "0bcb7325f44564d5870d02e082b41165dcc843bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
