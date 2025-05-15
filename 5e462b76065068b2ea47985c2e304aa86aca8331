@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eee1cdc_177960d0",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-05-15T08:29:36Z",
+      "side": 1,
+      "message": "Not sure I understand what you mean. What might crash in this case? In this context we\u0027re still executing with full access to all PKEYs, and the alternative stacks are always using the default pkey, regardless of whether we register them here or elsewhere. So I think that should work?",
+      "parentUuid": "c52d8f95_39aa62ef",
+      "range": {
+        "startLine": 285,
+        "startChar": 17,
+        "endLine": 285,
+        "endChar": 56
+      },
+      "revId": "5e462b76065068b2ea47985c2e304aa86aca8331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc123cc9_4492d7e6",
         "filename": "src/sandbox/hardware-support.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-14T11:23:32Z",
       "side": 1,
       "message": "Is it possible that a signal is delivered between this and the previous SetKeyForCurrentStack? Should this call come first maybe?",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 67
+      },
+      "revId": "5e462b76065068b2ea47985c2e304aa86aca8331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "217ba01c_23c4aab9",
+        "filename": "src/sandbox/hardware-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-05-15T08:29:36Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve flipped the order now and added a comment!",
+      "parentUuid": "cc123cc9_4492d7e6",
       "range": {
         "startLine": 53,
         "startChar": 12,
