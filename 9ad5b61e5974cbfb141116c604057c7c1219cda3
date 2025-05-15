@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ef6bed_e6e6672b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-15T12:13:19Z",
+      "side": 1,
+      "message": "ptal.\n\nThis is the only conceivable reason for a potential Air regression if we enable cons strings -- with some local measurements suggesting that it could fix it...",
+      "revId": "9ad5b61e5974cbfb141116c604057c7c1219cda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
