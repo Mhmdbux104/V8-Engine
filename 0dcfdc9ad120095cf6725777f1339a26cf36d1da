@@ -56,6 +56,30 @@
       },
       "revId": "0dcfdc9ad120095cf6725777f1339a26cf36d1da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fdd111f_9a1be56f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-15T08:33:08Z",
+      "side": 1,
+      "message": "Yes, totally agree, that\u0027s what we had in a previous patch set, the issue is that there are some callers where it\u0027s difficult or impossible to pick the exact `AllocationSpace` and then we\u0027d end up needing to pass some random choice that isn\u0027t shared for the unshared cases.\nSee https://chromium-review.googlesource.com/c/v8/v8/+/6540510/3..6\n\nIf you have a good answer for `HeapObject::CheckRequiredAlignment` and the deserializer.cc, we can go back to that signature. 😊",
+      "parentUuid": "995f98f3_e28ea55f",
+      "range": {
+        "startLine": 1611,
+        "startChar": 40,
+        "endLine": 1611,
+        "endChar": 69
+      },
+      "revId": "0dcfdc9ad120095cf6725777f1339a26cf36d1da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
