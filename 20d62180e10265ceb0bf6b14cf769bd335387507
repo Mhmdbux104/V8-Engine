@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21027472_0f08180a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-15T12:14:40Z",
+      "side": 1,
+      "message": "ptal. Let\u0027s enable that feature as it had enough time behind future to bake.\n(I will wait a bit longer before enabling pretenuring...)",
+      "revId": "20d62180e10265ceb0bf6b14cf769bd335387507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
