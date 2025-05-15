@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "8b674f3c14f3010dc6424664234ce527cea0fc67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67789f05_b02e2a49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-15T12:35:16Z",
+      "side": 1,
+      "message": "I guess this is pending removal of the bot :) https://issues.chromium.org/issues/417938344",
+      "revId": "8b674f3c14f3010dc6424664234ce527cea0fc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
