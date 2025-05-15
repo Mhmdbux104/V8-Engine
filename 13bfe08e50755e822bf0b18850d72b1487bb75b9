@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcfebdfb_cadb3865",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-15T13:57:15Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"unitialized\" is a possible misspelling of \"uninitialized\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"unitialized\" is a possible misspelling of \"uninitialized\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "13bfe08e50755e822bf0b18850d72b1487bb75b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b87549a_eb2b89b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-15T13:57:15Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "13bfe08e50755e822bf0b18850d72b1487bb75b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca04bfa4_9acb4f3d",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-15T13:57:15Z",
+      "side": 1,
+      "message": "to the mutator",
+      "range": {
+        "startLine": 373,
+        "startChar": 55,
+        "endLine": 373,
+        "endChar": 56
+      },
+      "revId": "13bfe08e50755e822bf0b18850d72b1487bb75b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a24f9a_6070aeee",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-15T13:57:15Z",
+      "side": 1,
+      "message": "I see that the default here is false (also in `DeferTraceToMutatorThreadIfConcurrent()`). I\u0027d have made concurrent (and most complex) the default so that any additional visitor gets the maximum freedom and \"main-thread-only\" is special. Lets leave this as-is since it\u0027s in line with the other call.",
+      "range": {
+        "startLine": 375,
+        "startChar": 45,
+        "endLine": 375,
+        "endChar": 50
+      },
+      "revId": "13bfe08e50755e822bf0b18850d72b1487bb75b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
