@@ -87,6 +87,30 @@
       },
       "revId": "a87ea6f27f3a24f5baec821dade52dce9c441cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb4a21e_193d2f13",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-15T14:05:43Z",
+      "side": 1,
+      "message": "Yes you\u0027re right, it should keep holes, my mistake.",
+      "parentUuid": "d41af9aa_d628dd0a",
+      "range": {
+        "startLine": 1492,
+        "startChar": 38,
+        "endLine": 1492,
+        "endChar": 50
+      },
+      "revId": "a87ea6f27f3a24f5baec821dade52dce9c441cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
