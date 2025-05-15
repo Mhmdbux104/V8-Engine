@@ -16,6 +16,23 @@
       "message": "PTAL! Pinpoint doesn\u0027t seem to always like this CL, but I think that it\u0027s for wrong reasons, and so I\u0027d like to land and see the performance impact on our \"real\" bots rather than on pinpoint.",
       "revId": "25d932840d3eb39c3b775bcad68b7efda29829a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb230ad_800cfa33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-15T12:38:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "25d932840d3eb39c3b775bcad68b7efda29829a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
