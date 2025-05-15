@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7546d1ee_fad87e56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-15T12:59:17Z",
+      "side": 1,
+      "message": "Thanks for the review! No-wasm builds fixed; landing.",
+      "revId": "033c817e13ee08c1284f7141a9986068dfcd54b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
