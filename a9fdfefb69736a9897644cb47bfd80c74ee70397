@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97eea43_df0b4f42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-15T12:46:05Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "a9fdfefb69736a9897644cb47bfd80c74ee70397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ca4540_1db73ad8",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-15T12:46:05Z",
+      "side": 1,
+      "message": "Drive-by cleanup suggested by clang-tidy.",
+      "range": {
+        "startLine": 1593,
+        "startChar": 4,
+        "endLine": 1593,
+        "endChar": 29
+      },
+      "revId": "a9fdfefb69736a9897644cb47bfd80c74ee70397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee6de995_593f9517",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4908,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-15T12:46:05Z",
+      "side": 1,
+      "message": "This is important so that we don\u0027t take the bailout at line 4913 in the first loop iteration (when looking at the receiver). A Wasm object never has any visible properties (neither fast nor slow) anyway, so we might as well skip it.",
+      "range": {
+        "startLine": 4908,
+        "startChar": 2,
+        "endLine": 4908,
+        "endChar": 66
+      },
+      "revId": "a9fdfefb69736a9897644cb47bfd80c74ee70397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
