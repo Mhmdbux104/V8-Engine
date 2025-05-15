@@ -22,20 +22,14 @@ BoundedPageAllocator::BoundedPageAllocator(
   DCHECK(IsAligned(allocate_page_size_, commit_page_size_));
 }
 
-BoundedPageAllocator::Address BoundedPageAllocator::begin() const {
-  return region_allocator_.begin();
-}
-
-size_t BoundedPageAllocator::size() const { return region_allocator_.size(); }
-
-void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
-                                          size_t alignment,
-                                          PageAllocator::Permission access) {
+void* BoundedPageAllocator::AllocatePages(
+    void* hint, size_t size, size_t alignment, PageAllocator::Permission access,
+    AllocationDirection allocation_direction) {
   MutexGuard guard(&mutex_);
   DCHECK(IsAligned(alignment, region_allocator_.page_size()));
   DCHECK(IsAligned(alignment, allocate_page_size_));
 
-  Address address = RegionAllocator::kAllocationFailure;
+  Address address = RegionAllocatorType::kAllocationFailure;
 
   Address hint_address = reinterpret_cast<Address>(hint);
   if (hint_address && IsAligned(hint_address, alignment) &&
@@ -45,16 +39,17 @@ void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
     }
   }
 
-  if (address == RegionAllocator::kAllocationFailure) {
+  if (address == RegionAllocatorType::kAllocationFailure) {
     if (alignment <= allocate_page_size_) {
       // TODO(ishell): Consider using randomized version here.
-      address = region_allocator_.AllocateRegion(size);
+      address = region_allocator_.AllocateRegion(size, allocation_direction);
     } else {
-      address = region_allocator_.AllocateAlignedRegion(size, alignment);
+      address = region_allocator_.AllocateAlignedRegion(size, alignment,
+                                                        allocation_direction);
     }
   }
 
-  if (address == RegionAllocator::kAllocationFailure) {
+  if (address == RegionAllocatorType::kAllocationFailure) {
     allocation_status_ = AllocationStatus::kRanOutOfReservation;
     return nullptr;
   }
@@ -172,7 +167,7 @@ bool BoundedPageAllocator::ReserveForSharedMemoryMapping(void* ptr,
   // allocate there since any extra space couldn't be used anyway.
   size_t region_size = RoundUp(size, allocate_page_size_);
   if (!region_allocator_.AllocateRegionAt(
-          address, region_size, RegionAllocator::RegionState::kExcluded)) {
+          address, region_size, RegionAllocatorType::RegionState::kExcluded)) {
     allocation_status_ = AllocationStatus::kHintedAddressTakenOrNotFound;
     return false;
   }
@@ -291,18 +286,6 @@ bool BoundedPageAllocator::RecommitPages(void* address, size_t size,
     allocation_status_ = AllocationStatus::kFailedToCommit;
   }
   return success;
-}
-
-bool BoundedPageAllocator::DiscardSystemPages(void* address, size_t size) {
-  return page_allocator_->DiscardSystemPages(address, size);
-}
-
-bool BoundedPageAllocator::DecommitPages(void* address, size_t size) {
-  return page_allocator_->DecommitPages(address, size);
-}
-
-bool BoundedPageAllocator::SealPages(void* address, size_t size) {
-  return page_allocator_->SealPages(address, size);
 }
 
 const char* BoundedPageAllocator::AllocationStatusToString(

@@ -6,7 +6,7 @@
 #define V8_HEAP_BASE_STACK_H_
 
 #include <map>
-#include <vector>
+#include <span>
 
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
@@ -37,27 +37,39 @@ class V8_EXPORT_PRIVATE Stack final {
   // Sets the start of the stack to the current stack start.
   void SetStackStart() {
     current_segment_.start = v8::base::Stack::GetStackStart();
+    current_segment_.bottom = current_segment_.start;
 #ifdef V8_USE_ADDRESS_SANITIZER
     current_segment_.asan_fake_stack = __asan_get_current_fake_stack();
 #endif  // V8_USE_ADDRESS_SANITIZER
 #ifdef V8_USE_SAFE_STACK
     current_segment_.unsafe_stack_start = __builtin___get_unsafe_stack_top();
+    current_segment_.unsafe_stack_bottom = current_segment_.unsafe_stack_start;
 #endif  // V8_USE_SAFE_STACK
   }
+
+  // Sets (and resets) the bottom of the stack to the current stack pointer.
+  void SetStackBottom();
+  void ResetStackBottom();
 
   // Returns true if |slot| is part of the stack and false otherwise.
   // It is a static method, ignoring the set stack start and marker, but it
   // considers the ASAN stack and SafeStack.
   static bool IsOnStack(const void* slot);
 
-  void IteratePointers(StackVisitor* visitor) const {
-    IteratePointersUntilMarker(visitor);
-    IterateBackgroundStacks(visitor);
-  }
+  using ExcludedStackRanges =
+      std::span<const std::pair<const void*, const void*>>;
 
   // Word-aligned iteration of the stack, starting at the `stack_marker_`
   // and going to the stack start. Slot values are passed on to `visitor`.
-  void IteratePointersUntilMarker(StackVisitor* visitor) const;
+  void IteratePointersUntilMarker(
+      StackVisitor* visitor,
+      ExcludedStackRanges excluded_stack_ranges = {}) const;
+
+  // Word-aligned iteration of the stack, starting at the `stack_marker_`
+  // and going to the given address. Slot values are passed on to `visitor`.
+  void IteratePointersFromAddressUntilMarker(
+      StackVisitor* visitor, const void* address,
+      ExcludedStackRanges excluded_stack_ranges = {}) const;
 
   // Iterate just the background stacks, if any.
   void IterateBackgroundStacks(StackVisitor* visitor) const;
@@ -94,10 +106,11 @@ class V8_EXPORT_PRIVATE Stack final {
 
   using IterateStackCallback = void (*)(Stack*, void*, const void*);
 
-  // This method combines SetMarkerAndCallback with IteratePointers.
-  // Callee-saved registers are pushed to the stack and then a word-aligned
-  // iteration of the stack is performed. Slot values are passed on to
-  // `visitor`. To be used for testing.
+  // This method combines SetMarkerAndCallback with IteratePointersUntilMarker
+  // and IterateBackgroundStacks. Callee-saved registers are pushed to the stack
+  // and then a word-aligned iteration of the stack is performed, as well as
+  // background stacks. Slot values are passed on to `visitor`. To be used for
+  // testing.
   void IteratePointersForTesting(StackVisitor* visitor);
 
   bool IsMarkerSet() const { return current_segment_.top != nullptr; }
@@ -119,10 +132,14 @@ class V8_EXPORT_PRIVATE Stack final {
 
   // Stack segments that may contain pointers and should be scanned.
   struct Segment {
-    // The start and top of the stack. It must be sp <= top <= start.
+    // The start, bottom and top of the stack.
+    // It must be sp <= top <= bottom <= start.
     // The top pointer is generally a marker that signals the end of the
     // interesting stack region in which on-heap pointers can be found.
+    // Similarly, the bottom pointer is a marker that signals the beginning
+    // of the interesting stack region.
     const void* start = nullptr;
+    const void* bottom = nullptr;
     const void* top = nullptr;
 
 #ifdef V8_USE_ADDRESS_SANITIZER
@@ -133,31 +150,40 @@ class V8_EXPORT_PRIVATE Stack final {
 #ifdef V8_USE_SAFE_STACK
     // Start and top for the unsafe stack that is used in clang with
     // -fsanitizer=safe-stack.
-    // It must be unsafe_sp <= unsafe_stack_top <= unsafe_stack_start.
+    // It must be: unsafe_sp <= unsafe_stack_top <= unsafe_stack_bottom <=
+    // unsafe_stack_start.
     // Notice that the terms "start" and "top" have here a different meaning in
     // the terminology used in this feature's documentation.
     const void* unsafe_stack_start = nullptr;
+    const void* unsafe_stack_bottom = nullptr;
     const void* unsafe_stack_top = nullptr;
 #endif  // V8_USE_SAFE_STACK
 
     Segment() = default;
     Segment(const void* stack_start, const void* stack_top)
-        : start(stack_start), top(stack_top) {
+        : start(stack_start), bottom(stack_start), top(stack_top) {
 #ifdef V8_USE_ADDRESS_SANITIZER
       asan_fake_stack = __asan_get_current_fake_stack();
 #endif  // V8_USE_ADDRESS_SANITIZER
 #ifdef V8_USE_SAFE_STACK
       unsafe_stack_start = __builtin___get_unsafe_stack_top();
+      unsafe_stack_bottom = unsafe_stack_start;
       unsafe_stack_top = __builtin___get_unsafe_stack_ptr();
 #endif  // V8_USE_SAFE_STACK
     }
+
+#ifdef DEBUG
+    bool Contains(const void* address) const {
+      return (start >= address) && (address >= top);
+    }
+#endif
   };
 
- private:
 #ifdef DEBUG
   static bool IsOnCurrentStack(const void* ptr);
 #endif
 
+ private:
   V8_NOINLINE void TrampolineCallbackHelper(void* argument,
                                             IterateStackCallback callback);
 
@@ -208,6 +234,10 @@ class V8_EXPORT_PRIVATE Stack final {
         background_stacks.erase(thread);
     }
   }
+
+  void IteratePointersInSegment(
+      StackVisitor* visitor, Segment segment,
+      ExcludedStackRanges excluded_stack_ranges) const;
 
   Segment current_segment_;
 

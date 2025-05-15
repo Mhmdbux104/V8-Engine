@@ -97,6 +97,9 @@ Address MemoryAllocator::AllocateAlignedMemory(
   DCHECK_EQ(space == CODE_SPACE || space == CODE_LO_SPACE,
             executable == EXECUTABLE);
   v8::PageAllocator* page_allocator = this->page_allocator(space);
+  v8::PageAllocator::AllocationDirection allocation_direction_for_space =
+      space == RO_SPACE ? v8::PageAllocator::AllocationDirection::kLowAddress
+                        : v8::PageAllocator::AllocationDirection::kHighAddress;
   DCHECK_LT(area_size, chunk_size);
 
   PageAllocator::Permission permissions =
@@ -104,7 +107,7 @@ Address MemoryAllocator::AllocateAlignedMemory(
           ? MutablePageMetadata::GetCodeModificationPermission()
           : PageAllocator::kReadWrite;
   VirtualMemory reservation(page_allocator, chunk_size, hint, alignment,
-                            permissions);
+                            permissions, allocation_direction_for_space);
   if (!reservation.IsReserved()) return HandleAllocationFailure(executable);
 
   // We cannot use the last chunk in the address space because we would
@@ -116,8 +119,8 @@ Address MemoryAllocator::AllocateAlignedMemory(
     CHECK(reserved_chunk_at_virtual_memory_limit_);
 
     // Retry reserve virtual memory.
-    reservation =
-        VirtualMemory(page_allocator, chunk_size, hint, alignment, permissions);
+    reservation = VirtualMemory(page_allocator, chunk_size, hint, alignment,
+                                permissions, allocation_direction_for_space);
     if (!reservation.IsReserved()) return HandleAllocationFailure(executable);
   }
 

@@ -396,7 +396,7 @@ void SandboxedArrayBufferAllocator::LazyInitialize(Sandbox* sandbox) {
   }
   DCHECK(IsAligned(backing_memory_base, kChunkSize));
 
-  region_alloc_ = std::make_unique<base::RegionAllocator>(
+  region_alloc_ = std::make_unique<base::RegionAllocator<>>(
       backing_memory_base, backing_memory_size, kAllocationGranularity);
   end_of_accessible_region_ = region_alloc_->begin();
 
@@ -442,7 +442,7 @@ void* SandboxedArrayBufferAllocator::Allocate(size_t length) {
 
   length = RoundUp(length, kAllocationGranularity);
   Address region = region_alloc_->AllocateRegion(length);
-  if (region == base::RegionAllocator::kAllocationFailure) return nullptr;
+  if (region == base::RegionAllocator<>::kAllocationFailure) return nullptr;
 
   // Check if the memory is inside the accessible region. If not, grow it.
   Address end = region + length;

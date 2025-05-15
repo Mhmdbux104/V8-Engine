@@ -499,11 +499,24 @@ class PageAllocator {
     kNoAccessWillJitLater
   };
 
+  enum class AllocationDirection { kLowAddress, kHighAddress };
+
   /**
    * Allocates memory in range with the given alignment and permission.
    */
   virtual void* AllocatePages(void* address, size_t length, size_t alignment,
                               Permission permissions) = 0;
+
+  /**
+   * Allocates memory in range with the given alignment and permission, and
+   * follows a specific preference of either low or high addresses (if
+   * supported).
+   */
+  virtual void* AllocatePages(void* address, size_t length, size_t alignment,
+                              Permission permissions,
+                              AllocationDirection allocation_direction) {
+    return AllocatePages(address, length, alignment, permissions);
+  }
 
   /**
    * Resizes the previously allocated memory at the given address. Returns true

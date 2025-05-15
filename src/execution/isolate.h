@@ -2434,6 +2434,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   std::shared_ptr<v8::TaskRunner> task_runner() const { return task_runner_; }
 
+  std::vector<std::pair<const void*, const void*>>
+  CalculateExcludedStackRanges();
+
  private:
   explicit Isolate(IsolateGroup* isolate_group);
   ~Isolate();
