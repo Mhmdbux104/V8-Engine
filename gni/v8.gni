@@ -124,7 +124,7 @@ declare_args() {
                        !(is_win && is_component_build) && is_clang
 
   # Use direct pointers in handles (v8::internal::Handle and v8::Local).
-  v8_enable_direct_handle = false
+  v8_enable_direct_handle = true
 
   # Check for off-stack allocated local handles.
   v8_enable_local_off_stack_check = false
