@@ -29,7 +29,7 @@ extern enum VariableAllocationInfo extends uint32 {
   UNUSED
 }
 
-extern enum VariableMode extends uint32 {
+extern enum VariableMode extends int32 {
   kLet,
   kConst,
   kUsing,
@@ -209,4 +209,15 @@ macro IndexOfLocalName(
     return NameToIndexHashTableLookup(
         scopeInfo.context_local_names_hashtable, name) otherwise goto NotFound;
   }
+}
+
+@export
+macro GetFunctionContextSlotInitialValue(
+    scopeInfo: ScopeInfo, index: intptr): Object {
+  dcheck(index < Convert<intptr>(scopeInfo.context_local_count));
+  const info = scopeInfo.context_local_infos[index];
+  if (info.maybe_assigned_flag != MaybeAssignedFlag::kNotAssigned) {
+    return UndefinedContextCellConstant();
+  }
+  return Undefined;
 }
