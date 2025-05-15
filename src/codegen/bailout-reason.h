@@ -117,7 +117,9 @@ namespace internal {
   V(kWasmSignatureMismatch, "Signature mismatch during Wasm indirect call")    \
   V(kFastCallFallbackInvalid, "Fast call fallback returned incorrect type")    \
   V(k32BitValueInRegisterIsNotSignExtended,                                    \
-    "32 bit value in register is not sign-extended")
+    "32 bit value in register is not sign-extended")                           \
+  V(kUnexpectedSandboxMode, "The sandboxing mode is not as expected")
+
 #define BAILOUT_MESSAGES_LIST(V)                                             \
   V(kNoReason, "no reason")                                                  \
                                                                              \

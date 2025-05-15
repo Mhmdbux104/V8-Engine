@@ -18,12 +18,59 @@ TEST(SandboxHardwareSupportTest, Initialization) {
 
   // If PKEYs are supported at runtime (and V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
   // is enabled at compile-time) we expect hardware sandbox support to work.
-  ASSERT_TRUE(SandboxHardwareSupport::InitializeBeforeThreadCreation());
+  ASSERT_TRUE(SandboxHardwareSupport::TryActivateBeforeThreadCreation());
   base::VirtualAddressSpace vas;
   Sandbox sandbox;
   sandbox.Initialize(&vas);
-  ASSERT_TRUE(SandboxHardwareSupport::IsEnabled());
+  ASSERT_TRUE(SandboxHardwareSupport::IsActive());
   sandbox.TearDown();
+}
+
+TEST(SandboxHardwareSupportTest, SimpleSandboxedCPPCode) {
+  // Skip this test if hardware sandboxing support cannot be enabled (likely
+  // because the system doesn't support PKEYs, see the Initialization test).
+  if (!SandboxHardwareSupport::TryActivateBeforeThreadCreation()) return;
+
+  base::VirtualAddressSpace global_vas;
+
+  Sandbox sandbox;
+  sandbox.Initialize(&global_vas);
+  ASSERT_TRUE(SandboxHardwareSupport::IsActive());
+
+  VirtualAddressSpace* sandbox_vas = sandbox.address_space();
+  size_t size = sandbox_vas->allocation_granularity();
+  size_t alignment = sandbox_vas->allocation_granularity();
+  Address ptr =
+      sandbox_vas->AllocatePages(VirtualAddressSpace::kNoHint, size, alignment,
+                                 PagePermissions::kReadWrite);
+  EXPECT_NE(ptr, kNullAddress);
+  EXPECT_TRUE(sandbox.Contains(ptr));
+
+  volatile int* out_of_sandbox_ptr = new int;
+  volatile int* in_sandbox_ptr = reinterpret_cast<int*>(ptr);
+
+  // Ensure that the ExitSandbox() function is fully resolved. Otherwise, in
+  // component builds calling this function for the first time will result in a
+  // symbol lookup, which will then result in a write to the GOT. In sandboxed
+  // mode, this write will crash. Another way around this problem is to force
+  // eager symbol resolution at startup, e.g. via LD_BIND_NOW=1.
+  ExitSandbox();
+
+  // The ASSERT_DEATH_IF_SUPPORTED macro is somewhat complicated and for
+  // example performs heap allocations. As such, we cannot run that macro while
+  // in sandboxed mode. Instead, we have to enter (and exit) sandboxed mode as
+  // part of the operation performed within ASSERT_DEATH_IF_SUPPORTED.
+#define RUN_SANDBOXED(stmt) \
+  {                         \
+    EnterSandbox();         \
+    stmt;                   \
+    ExitSandbox();          \
+  }
+
+  // Out-of-sandbox memory cannot be written to in sandboxed mode.
+  ASSERT_DEATH_IF_SUPPORTED(RUN_SANDBOXED(*out_of_sandbox_ptr = 42), "");
+  // In-sandbox memory on the other hand can be written to.
+  RUN_SANDBOXED(*in_sandbox_ptr = 43);
 }
 
 TEST(SandboxHardwareSupportTest, DisallowSandboxAccess) {
@@ -32,13 +79,13 @@ TEST(SandboxHardwareSupportTest, DisallowSandboxAccess) {
 
   // Skip this test if hardware sandboxing support cannot be enabled (likely
   // because the system doesn't support PKEYs, see the Initialization test).
-  if (!SandboxHardwareSupport::InitializeBeforeThreadCreation()) return;
+  if (!SandboxHardwareSupport::TryActivateBeforeThreadCreation()) return;
 
   base::VirtualAddressSpace global_vas;
 
   Sandbox sandbox;
   sandbox.Initialize(&global_vas);
-  ASSERT_TRUE(SandboxHardwareSupport::IsEnabled());
+  ASSERT_TRUE(SandboxHardwareSupport::IsActive());
 
   VirtualAddressSpace* sandbox_vas = sandbox.address_space();
   size_t size = sandbox_vas->allocation_granularity();
@@ -105,13 +152,13 @@ TEST(SandboxHardwareSupportTest, AllowSandboxAccess) {
 
   // Skip this test if hardware sandboxing support cannot be enabled (likely
   // because the system doesn't support PKEYs, see the Initialization test).
-  if (!SandboxHardwareSupport::InitializeBeforeThreadCreation()) return;
+  if (!SandboxHardwareSupport::TryActivateBeforeThreadCreation()) return;
 
   base::VirtualAddressSpace global_vas;
 
   Sandbox sandbox;
   sandbox.Initialize(&global_vas);
-  ASSERT_TRUE(SandboxHardwareSupport::IsEnabled());
+  ASSERT_TRUE(SandboxHardwareSupport::IsActive());
 
   VirtualAddressSpace* sandbox_vas = sandbox.address_space();
   size_t size = sandbox_vas->allocation_granularity();

@@ -6,6 +6,7 @@
 
 #if V8_HAS_PKU_SUPPORT
 
+#include <pthread.h>  // For SetKeyForCurrentStack.
 #include <sys/mman.h>  // For {mprotect()} protection macros.
 #undef MAP_TYPE  // Conflicts with MAP_TYPE in Torque-generated instance-types.h
 
@@ -151,6 +152,24 @@ void MemoryProtectionKey::SetDefaultPermissionsForAllKeysInSignalHandler() {
       SetPermissionsForKey(key, kDisableWrite);
     }
   }
+}
+
+bool MemoryProtectionKey::SetKeyForCurrentStack(int key) {
+  DCHECK_NE(kNoMemoryProtectionKey, key);
+
+  pthread_attr_t attr;
+  void* stackaddr;
+  size_t stacksize;
+
+  // Obtain this thread's stack bounds through the pthreads API.
+  // TODO(saelo): consider generalizing this and moving it into the platform
+  // API once we support other platforms here.
+  CHECK_EQ(pthread_getattr_np(pthread_self(), &attr), 0);
+  CHECK_EQ(pthread_attr_getstack(&attr, &stackaddr, &stacksize), 0);
+  CHECK_EQ(pthread_attr_destroy(&attr), 0);
+
+  return pkey_mprotect(stackaddr, stacksize,
+                       PROT_READ | PROT_WRITE | PROT_GROWSDOWN, key) == 0;
 }
 
 }  // namespace base

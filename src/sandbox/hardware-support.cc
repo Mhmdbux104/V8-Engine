@@ -5,48 +5,120 @@
 #include "src/sandbox/hardware-support.h"
 
 #include "src/base/platform/memory-protection-key.h"
+#include "src/base/platform/platform.h"
 
 namespace v8 {
 namespace internal {
 
 #ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
 
-int SandboxHardwareSupport::pkey_ =
+int SandboxHardwareSupport::sandbox_pkey_ =
+    base::MemoryProtectionKey::kNoMemoryProtectionKey;
+int SandboxHardwareSupport::extension_pkey_ =
     base::MemoryProtectionKey::kNoMemoryProtectionKey;
 
 // static
-bool SandboxHardwareSupport::InitializeBeforeThreadCreation() {
-  DCHECK_EQ(pkey_, base::MemoryProtectionKey::kNoMemoryProtectionKey);
-  pkey_ = base::MemoryProtectionKey::AllocateKey();
-  return pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey;
-}
+bool SandboxHardwareSupport::TryActivateBeforeThreadCreation() {
+  DCHECK(!IsActive());
 
-// static
-bool SandboxHardwareSupport::TryEnable(Address addr, size_t size) {
-  if (pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey) {
+  if (!base::MemoryProtectionKey::HasMemoryProtectionKeyAPIs()) {
     return false;
   }
 
-  // If we have a valid PKEY, we expect this to always succeed.
-  CHECK(base::MemoryProtectionKey::SetPermissionsAndKey(
-      {addr, size}, v8::PageAllocator::Permission::kNoAccess, pkey_));
+  sandbox_pkey_ = base::MemoryProtectionKey::AllocateKey();
+  if (sandbox_pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey) {
+    return false;
+  }
+
+  extension_pkey_ = base::MemoryProtectionKey::AllocateKey();
+  if (extension_pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey) {
+    base::MemoryProtectionKey::FreeKey(sandbox_pkey_);
+    sandbox_pkey_ = base::MemoryProtectionKey::kNoMemoryProtectionKey;
+    return false;
+  }
+
+  // Signal handlers may run without access to any non-default pkeys (for
+  // example on older Linux kernels). As such, they must all be registered with
+  // SA_ONSTACK and we must have an alternative stack available. Otherwise,
+  // they will immediately segfault as they cannot access the stack (to which
+  // we assign a pkey below). Here we ensure that an alternative stack is
+  // available for the main thread (which is currently the only thread that
+  // uses a stack with a non-default pkey).
+  // Note: this should happen before we assign a pkey to the stack below in
+  // case a signal is ever delivered between these two operations.
+  base::OS::EnsureAlternativeSignalStackIsAvailableForCurrentThread();
+
+  // The current hardware sandboxing prototype still requires full write access
+  // to the regular stack in sandboxed mode. To support that, we need to assign
+  // the extension_pkey_ to it here. For now, only the main thread should ever
+  // execute sandboxed code, but in the future we might have to do the same for
+  // other thread's stacks.
+  CHECK(base::MemoryProtectionKey::SetKeyForCurrentStack(extension_pkey_));
+
+  DCHECK(IsActive());
   return true;
 }
 
 // static
-bool SandboxHardwareSupport::IsEnabled() {
-  return pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey;
+bool SandboxHardwareSupport::IsActive() {
+  DCHECK_IMPLIES(
+      sandbox_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey,
+      extension_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey &&
+          extension_pkey_ != sandbox_pkey_);
+  DCHECK_IMPLIES(
+      sandbox_pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey,
+      extension_pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey);
+  return sandbox_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey;
 }
 
 // static
-void SandboxHardwareSupport::NotifyReadOnlyPageCreated(
+void SandboxHardwareSupport::RegisterSandboxMemory(Address addr, size_t size) {
+  if (!IsActive()) return;
+
+  CHECK(base::MemoryProtectionKey::SetPermissionsAndKey(
+      {addr, size}, v8::PageAllocator::Permission::kNoAccess, sandbox_pkey_));
+}
+
+void SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(Address addr,
+                                                                  size_t size) {
+  if (!IsActive()) return;
+
+  CHECK(base::MemoryProtectionKey::SetPermissionsAndKey(
+      {addr, size}, v8::PageAllocator::Permission::kReadWrite,
+      extension_pkey_));
+}
+
+// static
+void SandboxHardwareSupport::RegisterReadOnlyMemoryInsideSandbox(
     Address addr, size_t size, PageAllocator::Permission perm) {
-  if (!IsEnabled()) return;
+  if (!IsActive()) return;
 
   // Reset the pkey of the read-only page to the default pkey, since some
   // SBXCHECKs will safely read read-only data from the heap.
   CHECK(base::MemoryProtectionKey::SetPermissionsAndKey(
       {addr, size}, perm, base::MemoryProtectionKey::kDefaultProtectionKey));
+}
+
+// static
+void SandboxHardwareSupport::EnterSandboxedExecutionModeForCurrentThread() {
+  DCHECK(!CurrentThreadIsInSandboxedExecutionMode());
+  base::MemoryProtectionKey::SetPermissionsForKey(
+      base::MemoryProtectionKey::kDefaultProtectionKey,
+      base::MemoryProtectionKey::Permission::kDisableWrite);
+}
+
+// static
+void SandboxHardwareSupport::ExitSandboxedExecutionModeForCurrentThread() {
+  base::MemoryProtectionKey::SetPermissionsForKey(
+      base::MemoryProtectionKey::kDefaultProtectionKey,
+      base::MemoryProtectionKey::Permission::kNoRestrictions);
+}
+
+// static
+bool SandboxHardwareSupport::CurrentThreadIsInSandboxedExecutionMode() {
+  return base::MemoryProtectionKey::GetKeyPermission(
+             base::MemoryProtectionKey::kDefaultProtectionKey) ==
+         base::MemoryProtectionKey::Permission::kDisableWrite;
 }
 
 #ifdef DEBUG
@@ -62,7 +134,7 @@ thread_local unsigned disallow_sandbox_access_activation_counter_ = 0;
 thread_local bool has_active_allow_sandbox_access_scope_ = false;
 
 DisallowSandboxAccess::DisallowSandboxAccess() {
-  pkey_ = SandboxHardwareSupport::pkey_;
+  pkey_ = SandboxHardwareSupport::sandbox_pkey_;
   if (pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey) {
     return;
   }
@@ -111,7 +183,7 @@ AllowSandboxAccess::AllowSandboxAccess() {
                   "AllowSandboxAccess scopes cannot be nested");
   has_active_allow_sandbox_access_scope_ = true;
 
-  pkey_ = SandboxHardwareSupport::pkey_;
+  pkey_ = SandboxHardwareSupport::sandbox_pkey_;
   // We must have an active DisallowSandboxAccess so PKEYs must be supported.
   DCHECK_NE(pkey_, base::MemoryProtectionKey::kNoMemoryProtectionKey);
 

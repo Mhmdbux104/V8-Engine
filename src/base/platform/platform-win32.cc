@@ -821,6 +821,9 @@ bool OS::IsHardwareEnforcedShadowStacksEnabled() {
 }
 
 // static
+void OS::EnsureAlternativeSignalStackIsAvailableForCurrentThread() {}
+
+// static
 size_t OS::AllocatePageSize() {
   static size_t allocate_alignment = 0;
   if (allocate_alignment == 0) {
