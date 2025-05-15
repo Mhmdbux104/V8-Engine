@@ -39,6 +39,30 @@
       },
       "revId": "a87ea6f27f3a24f5baec821dade52dce9c441cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa8c3122_8485177c",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-15T13:58:40Z",
+      "side": 1,
+      "message": "Are you sure about that? I think concating should keep the holes. I will add a test, though.",
+      "parentUuid": "5097a6d0_07dac76d",
+      "range": {
+        "startLine": 1492,
+        "startChar": 38,
+        "endLine": 1492,
+        "endChar": 50
+      },
+      "revId": "a87ea6f27f3a24f5baec821dade52dce9c441cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
