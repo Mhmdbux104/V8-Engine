@@ -16,6 +16,23 @@
       "message": "Thanks a lot! LGTM",
       "revId": "0dcfdc9ad120095cf6725777f1339a26cf36d1da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b4d57a_0a319eff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-15T08:08:11Z",
+      "side": 1,
+      "message": "@leszeks@chromium.org: Could you please component-review `src/json` and `src/snapshot`? 😊",
+      "revId": "0dcfdc9ad120095cf6725777f1339a26cf36d1da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
