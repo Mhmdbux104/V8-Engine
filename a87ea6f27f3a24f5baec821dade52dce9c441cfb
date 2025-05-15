@@ -16,6 +16,29 @@
       "message": "PTAL, thanks",
       "revId": "a87ea6f27f3a24f5baec821dade52dce9c441cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5097a6d0_07dac76d",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-15T13:33:21Z",
+      "side": 1,
+      "message": "you should set_undefined in both cases I think (and add a test for it)",
+      "range": {
+        "startLine": 1492,
+        "startChar": 38,
+        "endLine": 1492,
+        "endChar": 50
+      },
+      "revId": "a87ea6f27f3a24f5baec821dade52dce9c441cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
