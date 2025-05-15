@@ -373,6 +373,7 @@ void Scope::SetDefaults() {
   has_await_using_declaration_ = false;
 
   is_wrapped_function_ = false;
+  force_no_context_cells_ = false;
 
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
@@ -387,6 +388,16 @@ bool Scope::HasSimpleParameters() {
 
 void DeclarationScope::set_should_eager_compile() {
   should_eager_compile_ = !was_lazily_parsed_;
+}
+
+bool Scope::HasContextCells() const {
+  if (force_no_context_cells_) return false;
+  if (is_script_scope()) return v8_flags.script_context_cells;
+  if (is_function_scope()) {
+    return v8_flags.function_context_cells &&
+           ContextLocalCount() < v8_flags.function_context_cells_max_size;
+  }
+  return false;
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -2946,6 +2957,7 @@ template V8_EXPORT_PRIVATE void DeclarationScope::AllocateScopeInfos(
     ParseInfo* info, DirectHandle<Script> script, LocalIsolate* isolate);
 
 int Scope::ContextLocalCount() const {
+  if (is_reparsed()) return scope_info()->ContextLocalCount();
   if (num_heap_slots() == 0) return 0;
   Variable* function =
       is_function_scope() ? AsDeclarationScope()->function_var() : nullptr;

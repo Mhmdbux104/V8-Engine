@@ -4553,10 +4553,9 @@ void BytecodeGenerator::BuildVariableLoad(Variable* variable,
           Variable* local_variable = variable->local_if_not_shadowed();
           int depth =
               execution_context()->ContextChainDepth(local_variable->scope());
-          ContextMode context_mode =
-              (local_variable->scope()->has_context_cells()
-                   ? ContextMode::kHasContextCells
-                   : ContextMode::kNoContextCells);
+          ContextMode context_mode = (local_variable->scope()->HasContextCells()
+                                          ? ContextMode::kHasContextCells
+                                          : ContextMode::kNoContextCells);
           builder()->LoadLookupContextSlot(variable->raw_name(), typeof_mode,
                                            context_mode,
                                            local_variable->index(), depth);
@@ -8218,6 +8217,14 @@ void BytecodeGenerator::BuildNewLocalActivationContext() {
   ValueResultScope value_execution_result(this);
   Scope* scope = closure_scope();
   DCHECK_EQ(current_scope(), closure_scope());
+
+  if (closure_scope()->arguments() &&
+      closure_scope()->GetArgumentsType() ==
+          CreateArgumentsType::kMappedArguments) {
+    // Getter/setters supporting ContextCells can be too expensive to propagate
+    // via the arguments object.
+    closure_scope()->force_no_context_cells();
+  }
 
   // Create the appropriate context.
   DCHECK(scope->is_function_scope() || scope->is_eval_scope());

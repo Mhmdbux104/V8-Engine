@@ -205,7 +205,13 @@ bool Context::IsScriptContext() const {
 }
 
 inline bool Context::HasContextCells() const {
-  return v8_flags.script_context_cells && IsScriptContext();
+  if (IsScriptContext()) return v8_flags.script_context_cells;
+  if (IsFunctionContext()) {
+    return v8_flags.function_context_cells &&
+           scope_info()->ContextLocalCount() <
+               v8_flags.function_context_cells_max_size;
+  }
+  return false;
 }
 
 bool Context::HasSameSecurityTokenAs(Tagged<Context> that) const {
