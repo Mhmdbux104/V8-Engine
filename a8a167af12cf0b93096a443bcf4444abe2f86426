@@ -16,6 +16,23 @@
       "message": "Hi Olivier,\n\nhttp://crrev.com/c/6542657 is causing ppc64 builds to fail during mksnapshot with this error:\n```\n#\n# Fatal error in , line 0\n# Check failed: 12 \u003d\u003d (*__errno_location ()).\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n./mksnapshot(v8::base::debug::StackTrace::StackTrace()+0x2c)\n./mksnapshot(+0x35ce2dc) \n./mksnapshot(V8_Fatal(char const*, ...)+0x170) \n./mksnapshot(v8::base::OS::SetPermissions\n./mksnapshot(v8::base::AddressSpaceReservation::Allocate\n./mksnapshot(v8::base::VirtualAddressSubspace::AllocatePages\n```\n\nPPC has 64KB page size and adding it to the list seems to fix the issue. Would you think this is the reason for the failure?",
       "revId": "a8a167af12cf0b93096a443bcf4444abe2f86426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d141b6_a4c276a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-15T06:52:13Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "a8a167af12cf0b93096a443bcf4444abe2f86426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
