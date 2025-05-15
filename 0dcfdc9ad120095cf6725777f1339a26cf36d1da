@@ -104,6 +104,30 @@
       },
       "revId": "0dcfdc9ad120095cf6725777f1339a26cf36d1da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d07da297_f80479f7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-15T10:36:23Z",
+      "side": 1,
+      "message": "Done in the newest patch set. Let me know if you\u0027re unhappy with the enum naming. 😊",
+      "parentUuid": "37085a31_fc5f4758",
+      "range": {
+        "startLine": 1611,
+        "startChar": 40,
+        "endLine": 1611,
+        "endChar": 69
+      },
+      "revId": "0dcfdc9ad120095cf6725777f1339a26cf36d1da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
