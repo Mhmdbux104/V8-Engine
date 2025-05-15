@@ -4823,9 +4823,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                                TNode<Int32T> key_low,
                                                TNode<Int32T> key_high,
                                                Label* if_not_equal);
-  TNode<String> LoadDoubleStringCacheEntryValue(TNode<DoubleStringCache> cache,
-                                                TNode<IntPtrT> entry_offset,
-                                                Label* if_empty_entry);
+  TNode<Object> LoadDoubleStringCacheEntryValue(TNode<DoubleStringCache> cache,
+                                                TNode<IntPtrT> entry_offset);
+  void StoreDoubleStringCacheEntry(TNode<DoubleStringCache> cache,
+                                   TNode<IntPtrT> entry_offset,
+                                   TNode<Int32T> key_mantissa,
+                                   TNode<Int32T> key_exp, TNode<String> value);
 
   void DcheckHasValidMap(TNode<HeapObject> object);
 

@@ -275,8 +275,8 @@ TEST(NumberToString) {
 
   const int test_count = arraysize(inputs);
   for (int i = 0; i < test_count; i++) {
-    uint32_t smi_cache_length_before_addition =
-        factory->smi_string_cache()->capacity();
+    // uint32_t smi_cache_length_before_addition =
+    //     factory->smi_string_cache()->capacity();
     uint32_t double_cache_length_before_addition =
         factory->double_string_cache()->capacity();
 
@@ -287,17 +287,17 @@ TEST(NumberToString) {
     if (IsUndefined(*result, isolate)) {
       // Query may fail if cache was resized, in which case the entry is not
       // added to the cache.
-      if (IsSmi(*input)) {
-        CHECK_LE(smi_cache_length_before_addition,
-                 SmiStringCache::kMaxCapacity);
-        CHECK_LT(SmiStringCache::kInitialSize,
-                 factory->smi_string_cache()->capacity());
-      } else {
-        CHECK_LE(double_cache_length_before_addition,
-                 DoubleStringCache::kInitialSize);
-        CHECK_LT(DoubleStringCache::kInitialSize,
-                 factory->double_string_cache()->capacity());
-      }
+      // if (IsSmi(*input)) {
+      //   CHECK_LE(smi_cache_length_before_addition,
+      //            SmiStringCache::kMaxCapacity);
+      //   CHECK_LT(SmiStringCache::kInitialSize,
+      //            factory->smi_string_cache()->capacity());
+      // } else {
+      CHECK_LE(double_cache_length_before_addition,
+               DoubleStringCache::kInitialSize);
+      CHECK_LT(DoubleStringCache::kInitialSize,
+               factory->double_string_cache()->capacity());
+      // }
       expected = factory->NumberToString(input);
       result = ft.Call(input).ToHandleChecked();
     }

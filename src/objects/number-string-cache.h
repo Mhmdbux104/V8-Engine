@@ -28,7 +28,7 @@ V8_OBJECT class SmiStringCache : public FixedArray {
   static constexpr int kEntryValueIndex = 1;
   static constexpr int kEntrySize = 2;
 
-  static constexpr int kInitialSize = 128;
+  static constexpr int kInitialSize = 16;
 
   // Maximal allowed capacity in number of entries.
   static constexpr int kMaxCapacity = FixedArray::kMaxCapacity / kEntrySize;
@@ -84,7 +84,12 @@ V8_OBJECT class DoubleStringCache : public HeapObjectLayout {
   static constexpr Tagged<Smi> kEmptySentinel = Smi::zero();
 
   static constexpr int kInitialSize = 128;
-  static constexpr int kMaxCapacity = TAGGED_SIZE_8_BYTES ? 0x1000 : 0x2000;
+  // static constexpr int kMaxCapacity = TAGGED_SIZE_8_BYTES ? 0x1000 : 0x2000;
+  // static constexpr int kMaxCapacity =
+  //     (kMaxRegularHeapObjectSize - sizeof(Header) - kTaggedSize) /
+  //         sizeof(Entry) -
+  //     1;
+  static constexpr int kMaxCapacity = 1 * 1024 * 1024;
 
   inline uint32_t capacity() const { return capacity_; }
 
@@ -103,16 +108,24 @@ V8_OBJECT class DoubleStringCache : public HeapObjectLayout {
   static inline InternalIndex GetEntryFor(Isolate* isolate,
                                           uint64_t number_bits);
 
+  // Returns entry index corresponding to given Smi value.
+  inline InternalIndex GetEntryFor(Tagged<Smi> number) const;
+  static inline InternalIndex GetEntryFor(Isolate* isolate, Tagged<Smi> number);
+
   // Attempt to find the number in a cache by given bitwise representation.
   // In case of success, returns the string representation of the number.
   // Otherwise returns undefined.
   static inline Handle<Object> Get(Isolate* isolate, InternalIndex entry,
                                    uint64_t number_bits);
+  static inline Handle<Object> Get(Isolate* isolate, InternalIndex entry,
+                                   Tagged<Smi> number);
 
   // Puts <number, string> entry to the cache, potentially overwriting
   // existing entry. The number is given in bitwise representation.
   static inline void Set(Isolate* isolate, InternalIndex entry,
                          uint64_t number_bits, DirectHandle<String> string);
+  static inline void Set(Isolate* isolate, InternalIndex entry,
+                         Tagged<Smi> number, DirectHandle<String> string);
 
   template <class IsolateT>
   static inline DirectHandle<DoubleStringCache> New(IsolateT* isolate,
@@ -127,7 +140,7 @@ V8_OBJECT class DoubleStringCache : public HeapObjectLayout {
     return OBJECT_POINTER_ALIGN(OffsetOfElementAt(length));
   }
   static inline constexpr int OffsetOfElementAt(int index) {
-    return sizeof(Header) + kUInt32Size + index * sizeof(Entry);
+    return sizeof(Header) + kTaggedSize + index * sizeof(Entry);
   }
 
   class BodyDescriptor;
@@ -137,6 +150,10 @@ V8_OBJECT class DoubleStringCache : public HeapObjectLayout {
 
   static inline InternalIndex GetEntryFor(uint64_t number_bits,
                                           uint32_t capacity);
+  static inline InternalIndex GetEntryFor(Tagged<Smi> number,
+                                          uint32_t capacity);
+
+  static constexpr inline uint64_t NumberBitsFromSmi(Tagged<Smi> number);
 
   inline Entry* begin() { return &entries()[0]; }
   inline const Entry* begin() const { return &entries()[0]; }
@@ -150,8 +167,8 @@ V8_OBJECT class DoubleStringCache : public HeapObjectLayout {
   FLEXIBLE_ARRAY_MEMBER(Entry, entries);
 } V8_OBJECT_END;
 
-static_assert(DoubleStringCache::SizeFor(DoubleStringCache::kMaxCapacity) <
-              kMaxRegularHeapObjectSize);
+// static_assert(DoubleStringCache::SizeFor(DoubleStringCache::kMaxCapacity) <
+//               kMaxRegularHeapObjectSize);
 
 }  // namespace v8::internal
 

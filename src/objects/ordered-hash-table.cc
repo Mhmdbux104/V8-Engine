@@ -249,7 +249,7 @@ Handle<FixedArray> OrderedHashSet::ConvertToKeysArray(
       if (Object::ToArrayIndex(key, &index_value)) {
         // Avoid trashing the number to string cache with numbers that
         // are not likely to be needed.
-        bool use_cache = i < SmiStringCache::kMaxCapacity;
+        bool use_cache = i < DoubleStringCache::kMaxCapacity;
         key = *isolate->factory()->Uint32ToString(index_value, use_cache);
       } else {
         CHECK(IsName(key));

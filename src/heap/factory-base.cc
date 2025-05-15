@@ -1100,10 +1100,10 @@ inline Handle<String> FactoryBase<Impl>::SmiToString(Tagged<Smi> number,
   InternalIndex entry = InternalIndex::NotFound();
   if constexpr (kCanUseCache) {
     if (mode != NumberCacheMode::kIgnore) {
-      entry = SmiStringCache::GetEntryFor(isolate(), number);
+      entry = DoubleStringCache::GetEntryFor(isolate(), number);
     }
     if (mode == NumberCacheMode::kBoth) {
-      Handle<Object> cached = SmiStringCache::Get(isolate(), entry, number);
+      Handle<Object> cached = DoubleStringCache::Get(isolate(), entry, number);
       if (!IsUndefined(*cached, isolate())) return Cast<String>(cached);
     }
   }
@@ -1117,7 +1117,7 @@ inline Handle<String> FactoryBase<Impl>::SmiToString(Tagged<Smi> number,
   }
   if constexpr (kCanUseCache) {
     if (mode != NumberCacheMode::kIgnore) {
-      SmiStringCache::Set(isolate(), entry, number, result);
+      DoubleStringCache::Set(isolate(), entry, number, result);
     }
   }
 

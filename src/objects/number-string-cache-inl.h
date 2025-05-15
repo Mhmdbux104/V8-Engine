@@ -114,8 +114,9 @@ InternalIndex DoubleStringCache::GetEntryFor(uint64_t number_bits,
                                              uint32_t capacity) {
   uint32_t hash = static_cast<uint32_t>(number_bits) ^
                   static_cast<uint32_t>(number_bits >> 32);
-  uint32_t mask = capacity - 1;
-  return InternalIndex{hash & mask};
+  return InternalIndex{hash % capacity};
+  // uint32_t mask = capacity - 1;
+  // return InternalIndex{hash & mask};
 }
 
 InternalIndex DoubleStringCache::GetEntryFor(uint64_t number_bits) const {
@@ -126,6 +127,31 @@ InternalIndex DoubleStringCache::GetEntryFor(uint64_t number_bits) const {
 InternalIndex DoubleStringCache::GetEntryFor(Isolate* isolate,
                                              uint64_t number_bits) {
   return isolate->factory()->double_string_cache()->GetEntryFor(number_bits);
+}
+
+// LINT.IfChange(SmiNumberHash)
+// static
+constexpr uint64_t DoubleStringCache::NumberBitsFromSmi(Tagged<Smi> number) {
+  uint64_t number_bits = static_cast<uint32_t>(number.value());
+  number_bits |= uint64_t{kHoleNanUpper32} << 32;
+  return number_bits;
+}
+
+// static
+InternalIndex DoubleStringCache::GetEntryFor(Tagged<Smi> number,
+                                             uint32_t capacity) {
+  return GetEntryFor(NumberBitsFromSmi(number), capacity);
+}
+// LINT.ThenChange(/src/codegen/code-stub-assembler.cc:SmiNumberHash)
+
+InternalIndex DoubleStringCache::GetEntryFor(Tagged<Smi> number) const {
+  return GetEntryFor(number, capacity());
+}
+
+// static
+InternalIndex DoubleStringCache::GetEntryFor(Isolate* isolate,
+                                             Tagged<Smi> number) {
+  return isolate->factory()->double_string_cache()->GetEntryFor(number);
 }
 
 // static
@@ -155,6 +181,13 @@ Handle<Object> DoubleStringCache::Get(Isolate* isolate,
 }
 
 // static
+Handle<Object> DoubleStringCache::Get(Isolate* isolate,
+                                      InternalIndex entry_index,
+                                      Tagged<Smi> number) {
+  return Get(isolate, entry_index, NumberBitsFromSmi(number));
+}
+
+// static
 void DoubleStringCache::Set(Isolate* isolate, InternalIndex entry_index,
                             uint64_t number_bits, DirectHandle<String> string) {
   DirectHandle<DoubleStringCache> cache =
@@ -169,8 +202,9 @@ void DoubleStringCache::Set(Isolate* isolate, InternalIndex entry_index,
       !isolate->MemorySaverModeEnabled()) {
     // Allocate full-size cache, recompute the entry and proceed with adding
     // the entry.
-    uint32_t full_size =
-        base::bits::RoundUpToPowerOfTwo32(v8_flags.double_string_cache_size);
+    // uint32_t full_size =
+    //     base::bits::RoundUpToPowerOfTwo32(v8_flags.double_string_cache_size);
+    uint32_t full_size = v8_flags.double_string_cache_size;
     CHECK_LT(kInitialSize, full_size);
     CHECK_LE(full_size, kMaxCapacity);
     cache = DoubleStringCache::New(isolate, full_size);
@@ -182,6 +216,12 @@ void DoubleStringCache::Set(Isolate* isolate, InternalIndex entry_index,
   DisallowGarbageCollection no_gc;
   entry->key_.set_value_as_bits(number_bits);
   entry->value_.store(&**cache, *string);
+}
+
+// static
+void DoubleStringCache::Set(Isolate* isolate, InternalIndex entry,
+                            Tagged<Smi> number, DirectHandle<String> string) {
+  Set(isolate, entry, NumberBitsFromSmi(number), string);
 }
 
 // static

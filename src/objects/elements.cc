@@ -1302,7 +1302,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
         if (convert == GetKeysConversion::kConvertToString) {
           // Avoid trashing the number to string cache with numbers that
           // are not likely to be needed.
-          bool use_cache = i < SmiStringCache::kMaxCapacity;
+          bool use_cache = i < DoubleStringCache::kMaxCapacity;
           DirectHandle<String> index_string =
               isolate->factory()->SizeToString(i, use_cache);
           list->set(insertion_index, *index_string);

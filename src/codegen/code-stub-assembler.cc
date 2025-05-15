@@ -9139,20 +9139,37 @@ void CodeStubAssembler::GotoIfNotDoubleStringCacheEntryKeyEqual(
   GotoIfNot(Word32Equal(entry_key_high, key_high), if_not_equal);
 }
 
-TNode<String> CodeStubAssembler::LoadDoubleStringCacheEntryValue(
-    TNode<DoubleStringCache> number_string_cache, TNode<IntPtrT> entry_offset,
-    Label* if_empty_entry) {
+TNode<Object> CodeStubAssembler::LoadDoubleStringCacheEntryValue(
+    TNode<DoubleStringCache> cache, TNode<IntPtrT> entry_offset) {
   TNode<IntPtrT> entry_value_offset = IntPtrAdd(
       entry_offset, IntPtrConstant(OFFSET_OF_DATA_START(DoubleStringCache) +
                                    offsetof(DoubleStringCache::Entry, value_)));
 
-  TNode<Object> maybe_value =
-      LoadObjectField(number_string_cache, entry_value_offset);
+  return LoadObjectField(cache, entry_value_offset);
+}
 
-  static_assert(DoubleStringCache::kEmptySentinel.IsSmi());
-  GotoIf(TaggedIsSmi(maybe_value), if_empty_entry);
+void CodeStubAssembler::StoreDoubleStringCacheEntry(
+    TNode<DoubleStringCache> cache, TNode<IntPtrT> entry_offset,
+    TNode<Int32T> key_low, TNode<Int32T> key_high, TNode<String> value) {
+  const int offset_key = OFFSET_OF_DATA_START(DoubleStringCache) +
+                         offsetof(DoubleStringCache::Entry, key_);
+  const int offset_value = OFFSET_OF_DATA_START(DoubleStringCache) +
+                           offsetof(DoubleStringCache::Entry, value_);
 
-  return CAST(maybe_value);
+  StoreObjectFieldNoWriteBarrier<Int32T>(
+      cache,
+      IntPtrAdd(entry_offset,
+                IntPtrConstant(offset_key + kIeeeDoubleMantissaWordOffset)),
+      key_low);
+
+  StoreObjectFieldNoWriteBarrier<Int32T>(
+      cache,
+      IntPtrAdd(entry_offset,
+                IntPtrConstant(offset_key + kIeeeDoubleExponentWordOffset)),
+      key_high);
+
+  StoreObjectField(cache, IntPtrAdd(entry_offset, IntPtrConstant(offset_value)),
+                   value);
 }
 
 TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
@@ -9205,28 +9222,37 @@ TNode<String> CodeStubAssembler::SmiToString(TNode<Smi> smi_input,
   IncrementCounter(counters->number_string_cache_smi_probes(), 1);
 
   // Load the number string cache.
-  TNode<SmiStringCache> cache = CAST(LoadRoot(RootIndex::kSmiStringCache));
+  TNode<DoubleStringCache> cache =
+      CAST(LoadRoot(RootIndex::kDoubleStringCache));
 
   // Make the hash mask from the length of the number string cache. It
   // contains two elements (number and string) for each cache entry.
-  TNode<Uint32T> cache_length = LoadAndUntagFixedArrayBaseLengthAsUint32(
-      ReinterpretCast<FixedArray>(cache));
-  TNode<Int32T> one = Int32Constant(1);
-  TNode<Word32T> mask = Int32Sub(Word32Shr(cache_length, one), one);
+  TNode<Uint32T> cache_capacity =
+      LoadObjectField<Uint32T>(cache, offsetof(DoubleStringCache, capacity_));
+  // TNode<Word32T> mask = Int32Sub(cache_capacity, Int32Constant(1));
 
   // Load the smi key, make sure it matches the smi we're looking for.
-  TNode<Word32T> hash = Word32And(int32_value, mask);
-  TNode<IntPtrT> entry_index = Signed(ChangeUint32ToWord(Int32Add(hash, hash)));
-  static_assert(SmiStringCache::kEntryKeyIndex == 0);
-  TNode<Object> smi_key = UnsafeLoadFixedArrayElement(cache, entry_index);
+  // LINT.IfChange(SmiNumberHash)
+  TNode<Int32T> smi_high = Int32Constant(kHoleNanUpper32);
+  TNode<Word32T> hash = Word32Xor(int32_value, smi_high);
+  // TNode<Word32T> entry = Word32And(hash, mask);
+  TNode<Word32T> entry = Uint32Mod(Unsigned(hash), cache_capacity);
+  TNode<IntPtrT> entry_offset = DoubleStringCacheEntryToOffset(entry);
+  // LINT.ThenChange(/src/objects/number-string-cache-inl.h:SmiNumberHash)
+
   Label if_smi_cache_missed(this);
-  CSA_DCHECK(this, TaggedNotEqual(smi_input,
-                                  SmiConstant(SmiStringCache::kEmptySentinel)));
-  GotoIf(TaggedNotEqual(smi_key, smi_input), &if_smi_cache_missed);
+  TNode<Object> maybe_value =
+      LoadDoubleStringCacheEntryValue(cache, entry_offset);
+
+  // Cache entry's key must match the heap number value we're looking for.
+  GotoIfNotDoubleStringCacheEntryKeyEqual(cache, entry_offset, int32_value,
+                                          smi_high, &if_smi_cache_missed);
+
+  static_assert(DoubleStringCache::kEmptySentinel.IsSmi());
+  GotoIf(TaggedIsSmi(maybe_value), &if_smi_cache_missed);
 
   // Smi match, return value from cache entry.
-  static_assert(SmiStringCache::kEntryValueIndex == 1);
-  result = CAST(UnsafeLoadFixedArrayElement(cache, entry_index, kTaggedSize));
+  result = CAST(maybe_value);
   Goto(&done);
 
   BIND(&if_smi_cache_missed);
@@ -9236,12 +9262,12 @@ TNode<String> CodeStubAssembler::SmiToString(TNode<Smi> smi_input,
 
     if (bailout) {
       // Bailout when the cache is not full-size and the entry is occupied.
-      const int kInitialCacheSize =
-          SmiStringCache::kInitialSize * SmiStringCache::kEntrySize;
-      GotoIfNot(Word32Equal(cache_length, Uint32Constant(kInitialCacheSize)),
+      const int kInitialCacheSize = DoubleStringCache::kInitialSize;
+      GotoIfNot(Word32Equal(cache_capacity, Uint32Constant(kInitialCacheSize)),
                 &store_to_cache);
 
-      GotoIf(TaggedEqual(smi_key, SmiConstant(SmiStringCache::kEmptySentinel)),
+      GotoIf(TaggedEqual(maybe_value,
+                         SmiConstant(DoubleStringCache::kEmptySentinel)),
              &store_to_cache);
       Goto(bailout);
 
@@ -9255,14 +9281,12 @@ TNode<String> CodeStubAssembler::SmiToString(TNode<Smi> smi_input,
       result = IntToDecimalString(int32_value);
 
       // Store string into cache.
-      CSA_DCHECK(this,
-                 TaggedNotEqual(smi_input,
-                                SmiConstant(SmiStringCache::kEmptySentinel)));
-      static_assert(SmiStringCache::kEntryKeyIndex == 0);
-      static_assert(SmiStringCache::kEntryValueIndex == 1);
-      UnsafeStoreFixedArrayElement(cache, entry_index, smi_input);
-      UnsafeStoreFixedArrayElement(cache, entry_index, result.value(),
-                                   UPDATE_WRITE_BARRIER, kTaggedSize);
+      CSA_DCHECK(
+          this, TaggedNotEqual(result.value(),
+                               SmiConstant(DoubleStringCache::kEmptySentinel)));
+
+      StoreDoubleStringCacheEntry(cache, entry_offset, int32_value, smi_high,
+                                  result.value());
       Goto(&done);
     }
   }
@@ -9288,24 +9312,30 @@ TNode<String> CodeStubAssembler::Float64ToString(TNode<Float64T> input,
   // contains two elements (number and string) for each cache entry.
   TNode<Uint32T> cache_capacity =
       LoadObjectField<Uint32T>(cache, offsetof(DoubleStringCache, capacity_));
-  TNode<Word32T> mask = Int32Sub(cache_capacity, Int32Constant(1));
+  // TNode<Word32T> mask = Int32Sub(cache_capacity, Int32Constant(1));
 
   // Make a hash from the two 32-bit values of the double.
   TNode<Int32T> low = Signed(Float64ExtractLowWord32(input));
   TNode<Int32T> high = Signed(Float64ExtractHighWord32(input));
-  TNode<Word32T> entry = Word32And(Word32Xor(low, high), mask);
+  TNode<Word32T> hash = Word32Xor(low, high);
+  // TNode<Word32T> entry = Word32And(hash, mask);
+  TNode<Word32T> entry = Uint32Mod(Unsigned(hash), cache_capacity);
   TNode<IntPtrT> entry_offset = DoubleStringCacheEntryToOffset(entry);
 
   // Cache entry's value must not be the EmptySentinel.
   Label if_double_cache_missed(this);
-  result = LoadDoubleStringCacheEntryValue(cache, entry_offset,
-                                           &if_double_cache_missed);
+  TNode<Object> maybe_value =
+      LoadDoubleStringCacheEntryValue(cache, entry_offset);
 
   // Cache entry's key must match the heap number value we're looking for.
   GotoIfNotDoubleStringCacheEntryKeyEqual(cache, entry_offset, low, high,
                                           &if_double_cache_missed);
 
+  static_assert(DoubleStringCache::kEmptySentinel.IsSmi());
+  GotoIf(TaggedIsSmi(maybe_value), &if_double_cache_missed);
+
   // Heap number match, return value from cache entry.
+  result = CAST(maybe_value);
   Goto(&done);
 
   BIND(&if_double_cache_missed);
