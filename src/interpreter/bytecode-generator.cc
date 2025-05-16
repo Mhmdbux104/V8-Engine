@@ -4553,10 +4553,9 @@ void BytecodeGenerator::BuildVariableLoad(Variable* variable,
           Variable* local_variable = variable->local_if_not_shadowed();
           int depth =
               execution_context()->ContextChainDepth(local_variable->scope());
-          ContextMode context_mode =
-              (local_variable->scope()->has_context_cells()
-                   ? ContextMode::kHasContextCells
-                   : ContextMode::kNoContextCells);
+          ContextMode context_mode = (local_variable->scope()->HasContextCells()
+                                          ? ContextMode::kHasContextCells
+                                          : ContextMode::kNoContextCells);
           builder()->LoadLookupContextSlot(variable->raw_name(), typeof_mode,
                                            context_mode,
                                            local_variable->index(), depth);

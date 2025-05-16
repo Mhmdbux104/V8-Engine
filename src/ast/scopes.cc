@@ -389,6 +389,25 @@ void DeclarationScope::set_should_eager_compile() {
   should_eager_compile_ = !was_lazily_parsed_;
 }
 
+bool Scope::HasContextCells() const {
+  if (is_reparsed()) return scope_info()->HasContextCells();
+  if (is_declaration_scope()) {
+    // Don't add context cells if the context slots could leak to an arguments
+    // object.
+    const DeclarationScope* decl_scope = AsDeclarationScope();
+    if (decl_scope->arguments() && decl_scope->GetArgumentsType() ==
+                                       CreateArgumentsType::kMappedArguments) {
+      return false;
+    }
+  }
+  if (is_script_scope()) return v8_flags.script_context_cells;
+  if (is_function_scope() && v8_flags.function_context_cells) {
+    int count = ContextLocalCount();
+    return count > 0 && count < v8_flags.function_context_cells_max_size;
+  }
+  return false;
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 void DeclarationScope::set_is_asm_module() { is_asm_module_ = true; }
 
@@ -2946,6 +2965,7 @@ template V8_EXPORT_PRIVATE void DeclarationScope::AllocateScopeInfos(
     ParseInfo* info, DirectHandle<Script> script, LocalIsolate* isolate);
 
 int Scope::ContextLocalCount() const {
+  DCHECK(!is_reparsed());
   if (num_heap_slots() == 0) return 0;
   Variable* function =
       is_function_scope() ? AsDeclarationScope()->function_var() : nullptr;
