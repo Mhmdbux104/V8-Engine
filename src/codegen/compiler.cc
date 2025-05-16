@@ -56,6 +56,7 @@
 #include "src/objects/map.h"
 #include "src/objects/object-list-macros.h"
 #include "src/objects/objects-body-descriptors-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/string.h"
 #include "src/parsing/parse-info.h"
@@ -3285,9 +3286,22 @@ MaybeDirectHandle<JSFunction> Compiler::GetFunctionFromEval(
   CompilationCache* compilation_cache = isolate->compilation_cache();
   InfoCellPair eval_result = compilation_cache->LookupEval(
       source, outer_info, context, language_mode, eval_cache_position);
-  DirectHandle<FeedbackCell> feedback_cell;
-  if (eval_result.has_feedback_cell()) {
-    feedback_cell = direct_handle(eval_result.feedback_cell(), isolate);
+  if (eval_result.has_js_function()) {
+    DirectHandle<JSFunction> result =
+        direct_handle(eval_result.js_function(), isolate);
+    if (v8_flags.reuse_scope_infos) {
+      CHECK_EQ(result->context()->scope_info(), context->scope_info());
+    }
+    Tagged<FeedbackCell> feedback_cell = result->raw_feedback_cell();
+    FeedbackCell::ClosureCountTransition cell_transition =
+        feedback_cell->IncrementClosureCount(isolate);
+    if (cell_transition == FeedbackCell::kOneToMany &&
+        result->code(isolate)->is_context_specialized()) {
+      result->UpdateCode(isolate,
+                         *BUILTIN_CODE(isolate, InterpreterEntryTrampoline));
+    }
+    result->set_context(*context, UPDATE_WRITE_BARRIER);
+    return result;
   }
 
   DirectHandle<SharedFunctionInfo> shared_info;
@@ -3359,27 +3373,19 @@ MaybeDirectHandle<JSFunction> Compiler::GetFunctionFromEval(
 
   DirectHandle<JSFunction> result;
   if (eval_result.has_shared()) {
-    if (eval_result.has_feedback_cell()) {
-      result = Factory::JSFunctionBuilder{isolate, shared_info, context}
-                   .set_feedback_cell(feedback_cell)
-                   .set_allocation_type(AllocationType::kYoung)
-                   .Build();
-    } else {
-      result = Factory::JSFunctionBuilder{isolate, shared_info, context}
-                   .set_allocation_type(AllocationType::kYoung)
-                   .Build();
-      // TODO(mythria): I don't think we need this here. PostInstantiation
-      // already initializes feedback cell.
-      JSFunction::InitializeFeedbackCell(isolate, result, &is_compiled_scope,
-                                         true);
-      if (allow_eval_cache) {
-        // Make sure to cache this result.
-        DirectHandle<FeedbackCell> new_feedback_cell(
-            result->raw_feedback_cell(), isolate);
-        compilation_cache->UpdateEval(source, outer_info, context,
-                                      new_feedback_cell, language_mode,
-                                      eval_cache_position);
-      }
+    result = Factory::JSFunctionBuilder{isolate, shared_info, context}
+                 .set_allocation_type(AllocationType::kYoung)
+                 .Build();
+    // TODO(mythria): I don't think we need this here. PostInstantiation
+    // already initializes feedback cell.
+    JSFunction::InitializeFeedbackCell(isolate, result, &is_compiled_scope,
+                                       true);
+    if (allow_eval_cache) {
+      // Make sure to cache this result.
+      DirectHandle<FeedbackCell> new_feedback_cell(result->raw_feedback_cell(),
+                                                   isolate);
+      compilation_cache->UpdateEval(source, outer_info, result, language_mode,
+                                    eval_cache_position);
     }
   } else {
     result = Factory::JSFunctionBuilder{isolate, shared_info, context}
@@ -3390,12 +3396,8 @@ MaybeDirectHandle<JSFunction> Compiler::GetFunctionFromEval(
     JSFunction::InitializeFeedbackCell(isolate, result, &is_compiled_scope,
                                        true);
     if (allow_eval_cache) {
-      // Add the SharedFunctionInfo and the LiteralsArray to the eval cache if
-      // we didn't retrieve from there.
-      DirectHandle<FeedbackCell> new_feedback_cell(result->raw_feedback_cell(),
-                                                   isolate);
-      compilation_cache->PutEval(source, outer_info, context, shared_info,
-                                 new_feedback_cell, eval_cache_position);
+      compilation_cache->PutEval(source, outer_info, result,
+                                 eval_cache_position);
     }
   }
   CHECK(is_compiled_scope.is_compiled());

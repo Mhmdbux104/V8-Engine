@@ -118,6 +118,7 @@ enum class DeoptimizeReason : uint8_t {
     "dependent allocation site transition changed")                           \
   V(ContextCellChange, "dependent context cell state changed")                \
   V(EmptyContextExtensionChange, "dependent empty context extension changed") \
+  V(Eval, "eval cache of previously context-specialized code")                \
   V(WeakObjects, "embedded weak objects cleared")                             \
   V(Debugger, "JS debugger attached")                                         \
   V(Testing, "for testing")                                                   \
