@@ -290,6 +290,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f855ad5_8a96db7a",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-16T11:13:46Z",
+      "side": 1,
+      "message": "Right, I meant the comparison goes into the runtime.",
+      "parentUuid": "93ddb685_d390ff5d",
+      "range": {
+        "startLine": 852,
+        "startChar": 4,
+        "endLine": 852,
+        "endChar": 29
+      },
+      "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e670c319_835254ae",
