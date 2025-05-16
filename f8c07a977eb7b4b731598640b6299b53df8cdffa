@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b0f9b2_814ab46d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7292389b_73924633",
+      "revId": "f8c07a977eb7b4b731598640b6299b53df8cdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b93a3d88_4be9b6e6",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08891022_37012c2d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2960,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b93a3d88_4be9b6e6",
+      "revId": "f8c07a977eb7b4b731598640b6299b53df8cdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a32931b8_6b07c993",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-05-16T12:15:15Z",
       "side": 1,
       "message": "Leftover.",
+      "revId": "f8c07a977eb7b4b731598640b6299b53df8cdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83783c08_5db9fc59",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a32931b8_6b07c993",
       "revId": "f8c07a977eb7b4b731598640b6299b53df8cdffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4264c992_ee618ad4",
+        "filename": "src/builtins/constructor.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77c3987d_8a551de5",
+      "range": {
+        "startLine": 72,
+        "startChar": 49,
+        "endLine": 72,
+        "endChar": 65
+      },
+      "revId": "f8c07a977eb7b4b731598640b6299b53df8cdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eae67fd3_a0b30e96",
@@ -105,6 +183,24 @@
       "writtenOn": "2025-05-16T12:15:15Z",
       "side": 1,
       "message": "This doesn\u0027t look like a right place for such a decision. Note that this flag will not survive reparsing. I think it\u0027s better to add such a flag to ScopeInfo and set it accordingly there.",
+      "revId": "f8c07a977eb7b4b731598640b6299b53df8cdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bbd068_64e6eed9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 8226,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eae67fd3_a0b30e96",
       "revId": "f8c07a977eb7b4b731598640b6299b53df8cdffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +222,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a322beef_647ddf6b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3439,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3cbbe4a_fa8cd60b",
+      "revId": "f8c07a977eb7b4b731598640b6299b53df8cdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee7f25b9_7ae0bf99",
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac0782d_971ce327",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee7f25b9_7ae0bf99",
+      "revId": "f8c07a977eb7b4b731598640b6299b53df8cdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4def1eff_73d838b1",
@@ -156,6 +288,24 @@
       "writtenOn": "2025-05-16T12:15:15Z",
       "side": 1,
       "message": "Nit, here and below: please wrap the comment.",
+      "revId": "f8c07a977eb7b4b731598640b6299b53df8cdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7517b2e6_e79f5b27",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T13:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4def1eff_73d838b1",
       "revId": "f8c07a977eb7b4b731598640b6299b53df8cdffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

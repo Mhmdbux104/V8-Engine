@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0b296b_fd63ab5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T13:43:20Z",
+      "side": 1,
+      "message": "Thanks for the great review! PTAL again!",
+      "revId": "ad3e42bf8a1e52a9d63ea48982ff2f6ff6c81b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
