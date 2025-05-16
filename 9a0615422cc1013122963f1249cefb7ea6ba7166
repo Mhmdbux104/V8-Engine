@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8dca564_48a47444",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-16T15:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "982f9d2d_6df2c16d",
+      "range": {
+        "startLine": 1385,
+        "startChar": 19,
+        "endLine": 1385,
+        "endChar": 37
+      },
+      "revId": "9a0615422cc1013122963f1249cefb7ea6ba7166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb31879e_04070780",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48df642d_539e0703",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-16T15:17:46Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "eb31879e_04070780",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 13
+      },
+      "revId": "9a0615422cc1013122963f1249cefb7ea6ba7166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e7e60f2_cb13ec27",
@@ -111,6 +159,30 @@
       "writtenOn": "2025-05-16T12:32:00Z",
       "side": 1,
       "message": "Wouldn\u0027t it be simpler (and more robust) to duplicate the `static_assert` to the two places (in `objects-inl.h` and `wasm.tq`) that currently rely on this property? There\u0027s precedent for `static_assert` in `.tq` files, so that seems to work.",
+      "range": {
+        "startLine": 3623,
+        "startChar": 8,
+        "endLine": 3623,
+        "endChar": 16
+      },
+      "revId": "9a0615422cc1013122963f1249cefb7ea6ba7166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926cdcd4_804c6f38",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3623,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-16T15:17:46Z",
+      "side": 1,
+      "message": "Yes, it would be simpler, but then we have to include `wasm-objects` into `objects-inl.h` which is used everywhere and all of that just for a `static_assert`.",
+      "parentUuid": "3e7e60f2_cb13ec27",
       "range": {
         "startLine": 3623,
         "startChar": 8,
