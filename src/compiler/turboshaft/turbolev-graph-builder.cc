@@ -2763,6 +2763,10 @@ class GraphBuildingNodeProcessor {
     V<String> right = Map(node->rhs());
     return StringConcatHelper(node, left, right);
   }
+  maglev::ProcessResult Process(maglev::NonConsStringConcat* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
+  }
   maglev::ProcessResult Process(maglev::UnwrapStringWrapper* node,
                                 const maglev::ProcessingState& state) {
     V<HeapObject> string_or_wrapper = Map(node->value_input());

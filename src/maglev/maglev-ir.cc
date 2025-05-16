@@ -5094,6 +5094,23 @@ void StringConcat::GenerateCode(MaglevAssembler* masm,
   DCHECK_EQ(kReturnRegister0, ToRegister(result()));
 }
 
+void NonConsStringConcat::SetValueLocationConstraints() {
+  using D = NonConsStringAddDescriptor;
+  UseFixed(lhs(), D::GetRegisterParameter(D::kLeft));
+  UseFixed(rhs(), D::GetRegisterParameter(D::kRight));
+  DefineAsFixed(this, kReturnRegister0);
+}
+void NonConsStringConcat::GenerateCode(MaglevAssembler* masm,
+                                       const ProcessingState& state) {
+  __ CallBuiltin<Builtin::kNonConsStringAdd>(
+      masm->native_context().object(),  // context
+      lhs(),                            // left
+      rhs()                             // right
+  );
+  masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
+  DCHECK_EQ(kReturnRegister0, ToRegister(result()));
+}
+
 void ConsStringMap::SetValueLocationConstraints() {
   UseRegister(lhs());
   UseRegister(rhs());

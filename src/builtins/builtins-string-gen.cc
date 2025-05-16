@@ -481,6 +481,85 @@ TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
   return CAST(result);
 }
 
+TNode<String> StringBuiltinsAssembler::NonConsStringAdd(
+    TNode<ContextOrEmptyContext> context, TNode<String> left,
+    TNode<String> right, TNode<Uint32T> left_length,
+    TNode<Uint32T> right_length, TNode<Uint32T> new_length) {
+  CSA_DCHECK(this, IsZeroOrContext(context));
+
+  TVARIABLE(String, result);
+  TVARIABLE(String, var_left, left);
+  TVARIABLE(String, var_right, right);
+
+  Label retry(this, {&var_left, &var_right}), slow(this),
+      runtime(this, Label::kDeferred), done(this, &result);
+
+  Goto(&retry);
+
+  BIND(&retry);
+  Comment("Full string concatenate");
+  TNode<Int32T> left_instance_type = LoadInstanceType(var_left.value());
+  TNode<Int32T> right_instance_type = LoadInstanceType(var_right.value());
+  // Compute intersection and difference of instance types.
+
+  TNode<Int32T> ored_instance_types =
+      Word32Or(left_instance_type, right_instance_type);
+  TNode<Word32T> xored_instance_types =
+      Word32Xor(left_instance_type, right_instance_type);
+
+  // Check if both strings have the same encoding and both are sequential.
+  GotoIf(IsSetWord32(xored_instance_types, kStringEncodingMask), &runtime);
+  GotoIf(IsSetWord32(ored_instance_types, kStringRepresentationMask), &slow);
+
+  TNode<IntPtrT> word_left_length = Signed(ChangeUint32ToWord(left_length));
+  TNode<IntPtrT> word_right_length = Signed(ChangeUint32ToWord(right_length));
+
+  Label two_byte(this);
+  GotoIf(Word32Equal(
+             Word32And(ored_instance_types, Int32Constant(kStringEncodingMask)),
+             Int32Constant(kTwoByteStringTag)),
+         &two_byte);
+  // One-byte sequential string case
+  result = AllocateNonEmptySeqOneByteString(new_length);
+  CopyStringCharacters(var_left.value(), result.value(), IntPtrConstant(0),
+                       IntPtrConstant(0), word_left_length,
+                       String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
+  CopyStringCharacters(var_right.value(), result.value(), IntPtrConstant(0),
+                       word_left_length, word_right_length,
+                       String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
+  Goto(&done);
+
+  BIND(&two_byte);
+  {
+    // Two-byte sequential string case
+    result = AllocateNonEmptySeqTwoByteString(new_length);
+    CopyStringCharacters(var_left.value(), result.value(), IntPtrConstant(0),
+                         IntPtrConstant(0), word_left_length,
+                         String::TWO_BYTE_ENCODING, String::TWO_BYTE_ENCODING);
+    CopyStringCharacters(var_right.value(), result.value(), IntPtrConstant(0),
+                         word_left_length, word_right_length,
+                         String::TWO_BYTE_ENCODING, String::TWO_BYTE_ENCODING);
+    Goto(&done);
+  }
+
+  BIND(&slow);
+  {
+    // Try to unwrap indirect strings, restart the above attempt on success.
+    MaybeDerefIndirectStrings(&var_left, left_instance_type, &var_right,
+                              right_instance_type, &retry);
+    Goto(&runtime);
+  }
+
+  BIND(&runtime);
+  {
+    result = CAST(CallRuntime(Runtime::kStringAdd, context, left, right));
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return result.value();
+}
+
 TNode<String> StringBuiltinsAssembler::StringAdd(
     TNode<ContextOrEmptyContext> context, TNode<String> left,
     TNode<String> right) {
@@ -678,6 +757,19 @@ TF_BUILTIN(StringAdd_CheckNone, StringBuiltinsAssembler) {
       UncheckedParameter<ContextOrEmptyContext>(Descriptor::kContext);
   CSA_DCHECK(this, IsZeroOrContext(context));
   Return(StringAdd(context, left, right));
+}
+
+TF_BUILTIN(NonConsStringAdd, StringBuiltinsAssembler) {
+  auto left = Parameter<String>(Descriptor::kLeft);
+  auto right = Parameter<String>(Descriptor::kRight);
+  TNode<Uint32T> left_length = LoadStringLengthAsWord32(left);
+  TNode<Uint32T> right_length = LoadStringLengthAsWord32(right);
+  TNode<Uint32T> new_length = Uint32Add(left_length, right_length);
+  TNode<ContextOrEmptyContext> context =
+      UncheckedParameter<ContextOrEmptyContext>(Descriptor::kContext);
+  CSA_DCHECK(this, IsZeroOrContext(context));
+  Return(NonConsStringAdd(context, left, right, left_length, right_length,
+                          new_length));
 }
 
 TF_BUILTIN(SubString, StringBuiltinsAssembler) {

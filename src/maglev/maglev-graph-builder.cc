@@ -2758,63 +2758,67 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
 
   size_t left_min_length = StringLengthStaticLowerBound(left);
   size_t right_min_length = StringLengthStaticLowerBound(right);
-  bool result_is_cons_string =
-      left_min_length + right_min_length >= ConsString::kMinLength;
-
-  // TODO(olivf): Support the fast case with a non-cons string fallback.
-  if (!result_is_cons_string) {
-    return MaybeReduceResult::Fail();
-  }
 
   ValueNode* left_length = BuildLoadStringLength(left);
   ValueNode* right_length = BuildLoadStringLength(right);
 
+  ValueNode* new_length;
+  MaybeReduceResult folded =
+      TryFoldInt32BinaryOperation<Operation::kAdd>(left_length, right_length);
+  if (folded.HasValue()) {
+    new_length = folded.value();
+  } else {
+    new_length = AddNewNode<Int32AddWithOverflow>({left_length, right_length});
+  }
+
+  RETURN_IF_ABORT(TryBuildCheckInt32Condition(
+      new_length, GetInt32Constant(String::kMaxLength),
+      AssertCondition::kUnsignedLessThanEqual,
+      DeoptimizeReason::kStringTooLarge));
+
   auto BuildConsString = [&]() {
-    ValueNode* new_length;
-    MaybeReduceResult folded =
-        TryFoldInt32BinaryOperation<Operation::kAdd>(left_length, right_length);
-    if (folded.HasValue()) {
-      new_length = folded.value();
-    } else {
-      new_length =
-          AddNewNode<Int32AddWithOverflow>({left_length, right_length});
-    }
-
-    // TODO(olivf): Add unconditional deopt support to the Select builder
-    // instead of disabling unconditional deopt it here.
-    MaybeReduceResult too_long = TryBuildCheckInt32Condition(
-        new_length, GetInt32Constant(String::kMaxLength),
-        AssertCondition::kUnsignedLessThanEqual,
-        DeoptimizeReason::kStringTooLarge,
-        /* allow_unconditional_deopt */ false);
-    CHECK(!too_long.IsDoneWithAbort());
-
-    ValueNode* new_map = BuildNewConsStringMap(left, right);
-    VirtualObject* cons_string =
-        CreateConsString(new_map, new_length, left, right);
-    ValueNode* allocation =
-        BuildInlinedAllocation(cons_string, allocation_type);
-
-    return allocation;
+    auto DoBuildConsString = [&]() {
+      ValueNode* new_map = BuildNewConsStringMap(left, right);
+      VirtualObject* cons_string =
+          CreateConsString(new_map, new_length, left, right);
+      return BuildInlinedAllocation(cons_string, allocation_type);
+    };
+    return Select(
+        [&](auto& builder) {
+          if (left_min_length > 0) return BranchResult::kAlwaysFalse;
+          return BuildBranchIfInt32Compare(builder, Operation::kEqual,
+                                           left_length, GetInt32Constant(0));
+        },
+        [&] { return right; },
+        [&] {
+          return Select(
+              [&](auto& builder) {
+                if (right_min_length > 0) return BranchResult::kAlwaysFalse;
+                return BuildBranchIfInt32Compare(builder, Operation::kEqual,
+                                                 right_length,
+                                                 GetInt32Constant(0));
+              },
+              [&] { return left; }, DoBuildConsString);
+        });
   };
 
-  return Select(
-      [&](auto& builder) {
-        if (left_min_length > 0) return BranchResult::kAlwaysFalse;
-        return BuildBranchIfInt32Compare(builder, Operation::kEqual,
-                                         left_length, GetInt32Constant(0));
-      },
-      [&] { return right; },
-      [&] {
-        return Select(
-            [&](auto& builder) {
-              if (right_min_length > 0) return BranchResult::kAlwaysFalse;
-              return BuildBranchIfInt32Compare(builder, Operation::kEqual,
-                                               right_length,
-                                               GetInt32Constant(0));
-            },
-            [&] { return left; }, [&] { return BuildConsString(); });
-      });
+  ValueNode* res;
+  if (left_min_length + right_min_length >= ConsString::kMinLength) {
+    res = BuildConsString();
+  } else {
+    res = Select(
+        [&](auto& builder) {
+          return BuildBranchIfInt32Compare(
+              builder, Operation::kGreaterThanOrEqual, new_length,
+              GetInt32Constant(ConsString::kMinLength));
+        },
+        BuildConsString,
+        [&] { return AddNewNode<NonConsStringConcat>({left, right}); });
+  }
+  RecordKnownProperty(res,
+                      KnownNodeAspects::LoadedPropertyMapKey::StringLength(),
+                      new_length, true, compiler::AccessMode::kStore);
+  return res;
 }
 
 ValueNode* MaglevGraphBuilder::BuildUnwrapStringWrapper(ValueNode* input) {
@@ -4477,6 +4481,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kUnwrapStringWrapper:
     case Opcode::kStringAt:
     case Opcode::kStringConcat:
+    case Opcode::kNonConsStringConcat:
     case Opcode::kBuiltinStringFromCharCode:
       return NodeType::kString;
     case Opcode::kCheckedInternalizedString:
