@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9424930_d4232a76",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T10:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb33f01_dd78ea19",
+      "range": {
+        "startLine": 820,
+        "startChar": 6,
+        "endLine": 820,
+        "endChar": 53
+      },
+      "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "696ac50d_020053d3",
@@ -106,6 +130,30 @@
           ]
         }
       ],
+      "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d956f8e6_5c2e199d",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T10:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "696ac50d_020053d3",
+      "range": {
+        "startLine": 823,
+        "startChar": 6,
+        "endLine": 823,
+        "endChar": 39
+      },
       "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +219,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4123a665_5d772dd2",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T10:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dea8760_38a7b5ad",
+      "range": {
+        "startLine": 849,
+        "startChar": 8,
+        "endLine": 849,
+        "endChar": 35
+      },
+      "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6adee928_52a4d3df",
@@ -184,6 +256,30 @@
       "writtenOn": "2025-05-16T09:39:19Z",
       "side": 1,
       "message": "I guess this goes into the runtime for external strings -- can you verify whether this happens in our benchmarks?",
+      "range": {
+        "startLine": 852,
+        "startChar": 4,
+        "endLine": 852,
+        "endChar": 29
+      },
+      "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ddb685_d390ff5d",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T10:50:58Z",
+      "side": 1,
+      "message": "This is not a call to the runtime, it simply checks if the left or right are thin or cons strings (with second string empty).\n\nIf it is, it derefs them and try again.\n\nHowever, yeah, external strings (and incompatible representations) should fallthrough to the runtime. In JS, we seem to hit this in chai-wtb and coffeescript-wtb.",
+      "parentUuid": "6adee928_52a4d3df",
       "range": {
         "startLine": 852,
         "startChar": 4,
@@ -231,6 +327,30 @@
           ]
         }
       ],
+      "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0126b8_76d4a2ba",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-16T10:50:58Z",
+      "side": 1,
+      "message": "😊",
+      "parentUuid": "e670c319_835254ae",
+      "range": {
+        "startLine": 854,
+        "startChar": 4,
+        "endLine": 854,
+        "endChar": 77
+      },
       "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
