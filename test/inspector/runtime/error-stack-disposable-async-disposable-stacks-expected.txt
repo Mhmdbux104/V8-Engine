@@ -1,0 +1,151 @@
+Checks that error stack trace works correctly on disposable and asynDisposable stacks.
+
+Running test: testErrorStackWithRuntimeDisabled
+{
+    id : <messageId>
+    result : {
+        exceptionDetails : {
+            columnNumber : 8
+            exception : {
+                className : SuppressedError
+                description : SuppressedError: An error was suppressed during disposal     at DisposableStack.dispose (<anonymous>)     at foo (test.js:18:9)     at <anonymous>:1:1
+                objectId : <objectId>
+                subtype : error
+                type : object
+            }
+            exceptionId : <exceptionId>
+            lineNumber : 17
+            scriptId : <scriptId>
+            text : Uncaught
+        }
+        result : {
+            className : SuppressedError
+            description : SuppressedError: An error was suppressed during disposal     at DisposableStack.dispose (<anonymous>)     at foo (test.js:18:9)     at <anonymous>:1:1
+            objectId : <objectId>
+            subtype : error
+            type : object
+        }
+    }
+}
+{
+    id : <messageId>
+    result : {
+        exceptionDetails : {
+            columnNumber : 0
+            exception : {
+                className : SuppressedError
+                description : SuppressedError: An error was suppressed during disposal     at AsyncDisposableStack.disposeAsync (<anonymous>)     at async_foo (test.js:37:15)     at bar (test.js:41:9)     at <anonymous>:1:1
+                objectId : <objectId>
+                subtype : error
+                type : object
+            }
+            exceptionId : <exceptionId>
+            lineNumber : 0
+            text : Uncaught (in promise) SuppressedError: An error was suppressed during disposal
+        }
+        result : {
+            className : SuppressedError
+            description : SuppressedError: An error was suppressed during disposal     at AsyncDisposableStack.disposeAsync (<anonymous>)     at async_foo (test.js:37:15)     at bar (test.js:41:9)     at <anonymous>:1:1
+            objectId : <objectId>
+            subtype : error
+            type : object
+        }
+    }
+}
+
+Running test: testErrorStackWithRuntimeEnabled
+{
+    id : <messageId>
+    result : {
+        exceptionDetails : {
+            columnNumber : 8
+            exception : {
+                className : SuppressedError
+                description : SuppressedError: An error was suppressed during disposal     at DisposableStack.dispose (<anonymous>)     at foo (test.js:18:9)     at <anonymous>:1:1
+                objectId : <objectId>
+                subtype : error
+                type : object
+            }
+            exceptionId : <exceptionId>
+            lineNumber : 17
+            scriptId : <scriptId>
+            stackTrace : {
+                callFrames : [
+                    [0] : {
+                        columnNumber : 8
+                        functionName : foo
+                        lineNumber : 17
+                        scriptId : <scriptId>
+                        url : test.js
+                    }
+                    [1] : {
+                        columnNumber : 0
+                        functionName : 
+                        lineNumber : 0
+                        scriptId : <scriptId>
+                        url : 
+                    }
+                ]
+            }
+            text : Uncaught
+        }
+        result : {
+            className : SuppressedError
+            description : SuppressedError: An error was suppressed during disposal     at DisposableStack.dispose (<anonymous>)     at foo (test.js:18:9)     at <anonymous>:1:1
+            objectId : <objectId>
+            subtype : error
+            type : object
+        }
+    }
+}
+{
+    id : <messageId>
+    result : {
+        exceptionDetails : {
+            columnNumber : 15
+            exception : {
+                className : SuppressedError
+                description : SuppressedError: An error was suppressed during disposal     at AsyncDisposableStack.disposeAsync (<anonymous>)     at async_foo (test.js:37:15)     at bar (test.js:41:9)     at <anonymous>:1:1
+                objectId : <objectId>
+                subtype : error
+                type : object
+            }
+            exceptionId : <exceptionId>
+            lineNumber : 37
+            scriptId : <scriptId>
+            stackTrace : {
+                callFrames : [
+                    [0] : {
+                        columnNumber : 14
+                        functionName : async_foo
+                        lineNumber : 36
+                        scriptId : <scriptId>
+                        url : test.js
+                    }
+                    [1] : {
+                        columnNumber : 8
+                        functionName : bar
+                        lineNumber : 40
+                        scriptId : <scriptId>
+                        url : test.js
+                    }
+                    [2] : {
+                        columnNumber : 0
+                        functionName : 
+                        lineNumber : 0
+                        scriptId : <scriptId>
+                        url : 
+                    }
+                ]
+            }
+            text : Uncaught (in promise) SuppressedError: An error was suppressed during disposal
+        }
+        result : {
+            className : SuppressedError
+            description : SuppressedError: An error was suppressed during disposal     at AsyncDisposableStack.disposeAsync (<anonymous>)     at async_foo (test.js:37:15)     at bar (test.js:41:9)     at <anonymous>:1:1
+            objectId : <objectId>
+            subtype : error
+            type : object
+        }
+    }
+}
