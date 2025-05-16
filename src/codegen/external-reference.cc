@@ -44,6 +44,7 @@
 #include "src/strings/string-search.h"
 #include "src/strings/unicode-inl.h"
 #include "third_party/fp16/src/include/fp16.h"
+#include "third_party/simdutf/simdutf.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-external-refs.h"
@@ -1512,8 +1513,9 @@ FUNCTION_REFERENCE(has_unpaired_surrogate, HasUnpairedSurrogate)
 
 void ReplaceUnpairedSurrogates(const uint16_t* source_code_units,
                                uint16_t* dest_code_units, size_t length) {
-  return unibrow::Utf16::ReplaceUnpairedSurrogates(source_code_units,
-                                                   dest_code_units, length);
+  return simdutf::to_well_formed_utf16(
+      reinterpret_cast<const char16_t*>(source_code_units), length,
+      reinterpret_cast<char16_t*>(dest_code_units));
 }
 
 FUNCTION_REFERENCE(replace_unpaired_surrogates, ReplaceUnpairedSurrogates)
