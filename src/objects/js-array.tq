@@ -282,17 +282,18 @@ struct FastJSArrayWitness {
   macro Push(value: JSAny): void labels Failed {
     dcheck(this.arrayIsPushable);
     if (this.hasDoubles) {
+      dcheck(this.map.elements_kind == ElementsKind::PACKED_DOUBLE_ELEMENTS);
       BuildAppendJSArray(
-          ElementsKind::HOLEY_DOUBLE_ELEMENTS, this.unstable, value)
+          ElementsKind::PACKED_DOUBLE_ELEMENTS, this.unstable, value)
           otherwise Failed;
     } else if (this.hasSmis) {
-      BuildAppendJSArray(ElementsKind::HOLEY_SMI_ELEMENTS, this.unstable, value)
+      dcheck(this.map.elements_kind == ElementsKind::PACKED_SMI_ELEMENTS);
+      BuildAppendJSArray(
+          ElementsKind::PACKED_SMI_ELEMENTS, this.unstable, value)
           otherwise Failed;
     } else {
-      dcheck(
-          this.map.elements_kind == ElementsKind::HOLEY_ELEMENTS ||
-          this.map.elements_kind == ElementsKind::PACKED_ELEMENTS);
-      BuildAppendJSArray(ElementsKind::HOLEY_ELEMENTS, this.unstable, value)
+      dcheck(this.map.elements_kind == ElementsKind::PACKED_ELEMENTS);
+      BuildAppendJSArray(ElementsKind::PACKED_ELEMENTS, this.unstable, value)
           otherwise Failed;
     }
   }

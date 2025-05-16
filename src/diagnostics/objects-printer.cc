@@ -560,8 +560,13 @@ double GetScalarElement(Tagged<T> array, int index) {
 }
 
 template <class T>
-void DoPrintElements(std::ostream& os, Tagged<Object> object, int length) {
+void DoPrintElements(std::ostream& os, Tagged<Object> object, int length,
+                     std::optional<ElementsKind> elements_kind) {
   const bool print_the_hole = std::is_same_v<T, FixedDoubleArray>;
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+  const bool print_undefined = std::is_same_v<T, FixedDoubleArray> &&
+                               elements_kind == HOLEY_DOUBLE_ELEMENTS;
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
   Tagged<T> array = Cast<T>(object);
   if (length == 0) return;
   int previous_index = 0;
@@ -583,7 +588,7 @@ void DoPrintElements(std::ostream& os, Tagged<Object> object, int length) {
     if (print_the_hole && IsTheHoleAt(array, i - 1)) {
       os << "<the_hole>";
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
-    } else if (IsUndefinedAt(array, i - 1)) {
+    } else if (print_undefined && IsUndefinedAt(array, i - 1)) {
       os << "undefined";
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     } else {
@@ -737,7 +742,8 @@ void JSObject::PrintElements(std::ostream& os) {
     }
     case HOLEY_DOUBLE_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS: {
-      DoPrintElements<FixedDoubleArray>(os, elements(), elements()->length());
+      DoPrintElements<FixedDoubleArray>(os, elements(), elements()->length(),
+                                        map()->elements_kind());
       break;
     }
 
@@ -1630,7 +1636,7 @@ void PropertyArray::PropertyArrayPrint(std::ostream& os) {
 void FixedDoubleArray::FixedDoubleArrayPrint(std::ostream& os) {
   PrintHeader(os, "FixedDoubleArray");
   os << "\n - length: " << length();
-  DoPrintElements<FixedDoubleArray>(os, this, length());
+  DoPrintElements<FixedDoubleArray>(os, this, length(), std::nullopt);
   os << "\n";
 }
 
