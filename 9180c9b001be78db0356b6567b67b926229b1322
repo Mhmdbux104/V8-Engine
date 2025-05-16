@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11166f5_1d19495e",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz/suppressions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-16T08:44:16Z",
+      "side": 0,
+      "message": "This comment was outdated. Since https://chromium.googlesource.com/v8/v8/+/d3e3b5ab82162c2bed632717239f88e3c15eb986 there should not be any optimization differences. Just the known difference between architectures.",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "9180c9b001be78db0356b6567b67b926229b1322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
