@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ffede9_e85848dc",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-16T12:40:27Z",
+      "side": 1,
+      "message": "Note, this is the infra-side hard-timeout, which only kicks in if our test runner doesn\u0027t gracefully terminate by itself (which is the --total-timeout-sec we specify below).",
+      "range": {
+        "startLine": 2688,
+        "startChar": 22,
+        "endLine": 2688,
+        "endChar": 26
+      },
+      "revId": "cb49b354682e90d8022d3c9a9e687d512323399c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66037fab_1036839e",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 1665,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-16T12:40:27Z",
+      "side": 1,
+      "message": "See e.g.:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8714723432514032673/+/u/Num_Fuzz_-_combined/slowest_tests\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8714721897592957921/+/u/Num_Fuzz_-_combined/slowest_tests\n\nThere are maybe some more candidates for skipping.",
+      "range": {
+        "startLine": 1665,
+        "startChar": 2,
+        "endLine": 1665,
+        "endChar": 23
+      },
+      "revId": "cb49b354682e90d8022d3c9a9e687d512323399c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a263542c_ed1402ad",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-16T12:40:27Z",
+      "side": 1,
+      "message": "Overrides this guy: https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/testrunner/base_runner.py;l\u003d658;drc\u003df80c84985253346b237614f9ae08af77e90352f3",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 25
+      },
+      "revId": "cb49b354682e90d8022d3c9a9e687d512323399c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
