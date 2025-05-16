@@ -16,6 +16,223 @@
       "message": "PTAL!",
       "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb33f01_dd78ea19",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-16T09:39:19Z",
+      "side": 1,
+      "message": "kStringRepresentationAndEncodingMask",
+      "range": {
+        "startLine": 820,
+        "startChar": 6,
+        "endLine": 820,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "82548450_2b5190bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/builtins/builtins-string-gen.cc",
+              "range": {
+                "startLine": 820,
+                "startChar": 0,
+                "endLine": 822,
+                "endChar": 0
+              },
+              "replacement": "      kStringRepresentationAndEncodingMask |\n      (kStringRepresentationAndEncodingMask \u003c\u003c 8);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696ac50d_020053d3",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-16T09:39:19Z",
+      "side": 1,
+      "message": "kSeqOneByteStringTag (and similarly kSeqTwoByteStringTag)",
+      "range": {
+        "startLine": 823,
+        "startChar": 6,
+        "endLine": 823,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "31f6645b_dca758be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/builtins/builtins-string-gen.cc",
+              "range": {
+                "startLine": 823,
+                "startChar": 0,
+                "endLine": 825,
+                "endChar": 0
+              },
+              "replacement": "      kSeqOneByteStringTag | (kSeqOneByteStringTag \u003c\u003c 8);\n"
+            },
+            {
+              "path": "src/builtins/builtins-string-gen.cc",
+              "range": {
+                "startLine": 826,
+                "startChar": 0,
+                "endLine": 828,
+                "endChar": 0
+              },
+              "replacement": "      kSeqTwoByteStringTag | (kSeqTwoByteStringTag \u003c\u003c 8);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dea8760_38a7b5ad",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-16T09:39:19Z",
+      "side": 1,
+      "message": "`notbothseqstrings`",
+      "range": {
+        "startLine": 849,
+        "startChar": 8,
+        "endLine": 849,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9aa13610_ad8808b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/builtins/builtins-string-gen.cc",
+              "range": {
+                "startLine": 829,
+                "startChar": 0,
+                "endLine": 830,
+                "endChar": 0
+              },
+              "replacement": "      if_notbothseqstrings(this);\n"
+            },
+            {
+              "path": "src/builtins/builtins-string-gen.cc",
+              "range": {
+                "startLine": 835,
+                "startChar": 0,
+                "endLine": 836,
+                "endChar": 0
+              },
+              "replacement": "         \u0026if_bothtwobytesseqstrings, \u0026if_notbothseqstrings);\n"
+            },
+            {
+              "path": "src/builtins/builtins-string-gen.cc",
+              "range": {
+                "startLine": 849,
+                "startChar": 0,
+                "endLine": 850,
+                "endChar": 0
+              },
+              "replacement": "  BIND(\u0026if_notbothseqstrings);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adee928_52a4d3df",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-16T09:39:19Z",
+      "side": 1,
+      "message": "I guess this goes into the runtime for external strings -- can you verify whether this happens in our benchmarks?",
+      "range": {
+        "startLine": 852,
+        "startChar": 4,
+        "endLine": 852,
+        "endChar": 29
+      },
+      "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e670c319_835254ae",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-16T09:39:19Z",
+      "side": 1,
+      "message": "done 😊",
+      "range": {
+        "startLine": 854,
+        "startChar": 4,
+        "endLine": 854,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1ba786f_ab1a4a8f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/builtins/builtins-string-gen.cc",
+              "range": {
+                "startLine": 854,
+                "startChar": 0,
+                "endLine": 855,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8b3c4158ad156a1b439b1257e50f7c02d1e93785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
