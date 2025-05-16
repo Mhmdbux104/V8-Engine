@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "d0b48ca25e05b41a122640b8740718659e959e39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc55592_baceac92",
+        "filename": "src/compiler/use-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-16T09:30:48Z",
+      "side": 1,
+      "message": "Every fiber of my being hates this. The singular reason I am considering this to be acceptable is that we will replace SL eventually and I don\u0027t have the capacity right now to spend more time on thinking about this stuff ...",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "d0b48ca25e05b41a122640b8740718659e959e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
