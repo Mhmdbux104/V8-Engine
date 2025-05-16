@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4990cf8b_ae5f59f8",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-16T10:01:54Z",
+      "side": 0,
+      "message": "I just deleted this because it only supports a boolean value and I used the `AllocationAlignment` enum instead. Any reason why we shouldn\u0027t use C++ enums for such runtime functions?",
+      "range": {
+        "startLine": 1091,
+        "startChar": 6,
+        "endLine": 1091,
+        "endChar": 29
+      },
+      "revId": "d9def09d3bf80cdd6862d374d00fba246a75b2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

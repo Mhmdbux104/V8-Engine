@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a0247a4_8f8d4160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-16T10:01:54Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL.\n@dmercadier@chromium.org: Could you please review the turboshaft changes as second reviewer? 😊",
+      "revId": "9a0615422cc1013122963f1249cefb7ea6ba7166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb31879e_04070780",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-16T10:01:54Z",
+      "side": 1,
+      "message": "Note that I didn\u0027t really implement aligned allocations in Turboshaft, instead we only support it for shared heaps in wasm.\nThis is also expressed in the `AllocateOp::Validate`.",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 13
+      },
+      "revId": "9a0615422cc1013122963f1249cefb7ea6ba7166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
