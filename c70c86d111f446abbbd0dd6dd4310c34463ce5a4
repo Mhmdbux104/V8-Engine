@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75f623b_6c16aea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-16T16:25:48Z",
+      "side": 1,
+      "message": "Argh, that\u0027s bad. We badly need code coverage for V8 to be able to detect this kind of bugs... :/",
+      "revId": "c70c86d111f446abbbd0dd6dd4310c34463ce5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
