@@ -6153,6 +6153,59 @@ class LiftoffCompiler {
 
   void AtomicFence(FullDecoder* decoder) { __ AtomicFence(); }
 
+  void StructAtomicRMW(FullDecoder* decoder, WasmOpcode opcode,
+                       const Value& struct_object, const FieldImmediate& field,
+                       const Value& field_value, AtomicMemoryOrder order,
+                       Value* result) {
+    const StructType* struct_type = field.struct_imm.struct_type;
+    ValueKind field_kind = struct_type->field(field.field_imm.index).kind();
+    int offset = StructFieldOffset(struct_type, field.field_imm.index);
+    LiftoffRegList pinned;
+    LiftoffRegister value = pinned.set(__ PopToRegister(pinned));
+    LiftoffRegister obj = pinned.set(__ PopToRegister(pinned));
+
+    auto [explicit_check, implicit_check] =
+        null_checks_for_struct_op(struct_object.type, field.field_imm.index);
+    if (implicit_check) {
+      // TODO(mliedtke): Support implicit null checks for atomic operations.
+      // Note that we can't do implicit null checks for i64 due to WasmNull not
+      // being 8-byte-aligned!
+      implicit_check = false;
+      explicit_check = true;
+    }
+
+    if (explicit_check) {
+      MaybeEmitNullCheck(decoder, obj.gp(), pinned, struct_object.type);
+    }
+    LiftoffRegister result_reg =
+        __ GetUnusedRegister(reg_class_for(field_kind), pinned);
+    switch (opcode) {
+      case kExprStructAtomicAdd:
+        __ AtomicAdd(obj.gp(), no_reg, offset, value, result_reg,
+                     StoreType::ForValueKind(field_kind), false);
+        break;
+      case kExprStructAtomicSub:
+        __ AtomicSub(obj.gp(), no_reg, offset, value, result_reg,
+                     StoreType::ForValueKind(field_kind), false);
+        break;
+      case kExprStructAtomicAnd:
+        __ AtomicAnd(obj.gp(), no_reg, offset, value, result_reg,
+                     StoreType::ForValueKind(field_kind), false);
+        break;
+      case kExprStructAtomicOr:
+        __ AtomicOr(obj.gp(), no_reg, offset, value, result_reg,
+                    StoreType::ForValueKind(field_kind), false);
+        break;
+      case kExprStructAtomicXor:
+        __ AtomicXor(obj.gp(), no_reg, offset, value, result_reg,
+                     StoreType::ForValueKind(field_kind), false);
+        break;
+      default:
+        UNREACHABLE();
+    }
+    __ PushRegister(field_kind, result_reg);
+  }
+
   // Pop a VarState and if needed transform it to an intptr.
   // When truncating from u64 to u32, the {*high_word} is updated to contain
   // the ORed combination of all high words.
