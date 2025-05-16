@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "97bd6b4eec2c3f2fdbff1913d02964fa5303f9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ccb0f79_6bbe8860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-16T14:31:06Z",
+      "side": 1,
+      "message": "PS, the code duplication is on purpose. Non-leaptiering is currently deprecated (i.e., there is no option for it in BUILD.gn anymore). But I still want to not actively break it just yet -- just in case. I expect that I will remove everything behind `#ifndef V8_ENABLE_LEAPTIERING` in the next v8 version.",
+      "revId": "97bd6b4eec2c3f2fdbff1913d02964fa5303f9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
