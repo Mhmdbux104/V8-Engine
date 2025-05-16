@@ -245,24 +245,25 @@ class FastCApiObject {
       if (maybe_element.IsEmpty()) return sum;
 
       v8::Local<v8::Value> element = maybe_element.ToLocalChecked();
-      if (element->IsNumber()) {
-        double value = element->ToNumber(isolate->GetCurrentContext())
-                           .ToLocalChecked()
-                           ->Value();
-        sum += value;
-      } else if (element->IsUndefined()) {
+      if (element->IsUndefined()) {
         // Hole: ignore the element.
       } else {
-        isolate->ThrowError("unexpected element type in JSArray");
-        return sum;
+        Local<Number> value;
+        if (!element->ToNumber(isolate->GetCurrentContext()).ToLocal(&value)) {
+          // If the ToNumber conversion failed, then there should be an
+          // exception.
+          DCHECK(reinterpret_cast<i::Isolate*>(isolate)->has_exception());
+          return sum;
+        }
+        sum += value->Value();
       }
     }
     return sum;
   }
 
-  static Type AddAllSequenceFastCallback(Local<Object> receiver,
-                                         Local<Object> seq_arg,
-                                         FastApiCallbackOptions& options) {
+  static int AddAllSequenceFastCallback(Local<Object> receiver,
+                                        Local<Object> seq_arg,
+                                        FastApiCallbackOptions& options) {
     if (seq_arg->IsUint32Array()) {
       return AddAllTypedArrayFastCallback<uint32_t>(receiver, seq_arg, options);
     }
