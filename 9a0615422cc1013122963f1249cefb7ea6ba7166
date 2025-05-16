@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5da803_0f571b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-16T12:32:00Z",
+      "side": 1,
+      "message": "LGTM with minor comments",
+      "revId": "9a0615422cc1013122963f1249cefb7ea6ba7166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982f9d2d_6df2c16d",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-16T12:32:00Z",
+      "side": 1,
+      "message": "I think you can use `Parameter`: the Smi tag is checkable.",
+      "range": {
+        "startLine": 1385,
+        "startChar": 19,
+        "endLine": 1385,
+        "endChar": 37
+      },
+      "revId": "9a0615422cc1013122963f1249cefb7ea6ba7166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb31879e_04070780",
@@ -36,6 +76,29 @@
         "startChar": 4,
         "endLine": 249,
         "endChar": 13
+      },
+      "revId": "9a0615422cc1013122963f1249cefb7ea6ba7166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7e60f2_cb13ec27",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3623,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-16T12:32:00Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be simpler (and more robust) to duplicate the `static_assert` to the two places (in `objects-inl.h` and `wasm.tq`) that currently rely on this property? There\u0027s precedent for `static_assert` in `.tq` files, so that seems to work.",
+      "range": {
+        "startLine": 3623,
+        "startChar": 8,
+        "endLine": 3623,
+        "endChar": 16
       },
       "revId": "9a0615422cc1013122963f1249cefb7ea6ba7166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

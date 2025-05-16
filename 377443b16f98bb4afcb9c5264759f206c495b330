@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4fc9370_1a6d0a0b",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-16T12:32:00Z",
+      "side": 0,
+      "message": "Related to your question in `runtime.h`: this code illustrates that there could have been an additional `SomeOtherFlag::decode(flags)`.",
+      "range": {
+        "startLine": 448,
+        "startChar": 6,
+        "endLine": 448,
+        "endChar": 45
+      },
+      "revId": "377443b16f98bb4afcb9c5264759f206c495b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

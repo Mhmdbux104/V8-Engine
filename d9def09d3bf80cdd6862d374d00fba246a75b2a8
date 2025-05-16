@@ -22,6 +22,30 @@
       },
       "revId": "d9def09d3bf80cdd6862d374d00fba246a75b2a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94d18f5_bbaaa6f1",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-16T12:32:00Z",
+      "side": 0,
+      "message": "`BitField` is useful when multiple flags/enums/etc share a single larger field, e.g. if we passed the allocaten space in the same Smi as the alignment. Since we\u0027re not doing that, I think it\u0027s fine to simplify this; we can always reintroduce a BitField if we need it in the future.",
+      "parentUuid": "4990cf8b_ae5f59f8",
+      "range": {
+        "startLine": 1091,
+        "startChar": 6,
+        "endLine": 1091,
+        "endChar": 29
+      },
+      "revId": "d9def09d3bf80cdd6862d374d00fba246a75b2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
