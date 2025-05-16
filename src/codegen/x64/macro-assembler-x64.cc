@@ -1238,6 +1238,8 @@ void MacroAssembler::AssertFeedbackVector(Register object, Register scratch) {
 }
 #endif  // V8_ENABLE_DEBUG_CODE
 
+#ifdef V8_ENABLE_LEAPTIERING
+
 void MacroAssembler::GenerateTailCallToReturnedCode(
     Runtime::FunctionId function_id, JumpMode jump_mode) {
   // ----------- S t a t e -------------
@@ -1255,11 +1257,49 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
     Push(kJavaScriptCallNewTargetRegister);
     SmiTag(kJavaScriptCallArgCountRegister);
     Push(kJavaScriptCallArgCountRegister);
-#ifdef V8_ENABLE_LEAPTIERING
     // No need to SmiTag since dispatch handles always look like Smis.
     static_assert(kJSDispatchHandleShift > 0);
     Push(kJavaScriptCallDispatchHandleRegister);
-#endif
+    // Function is also the parameter to the runtime call.
+    Push(kJavaScriptCallTargetRegister);
+
+    CallRuntime(function_id, 1);
+
+    // Restore target function, new target, actual argument count, and dispatch
+    // handle.
+    Pop(kJavaScriptCallDispatchHandleRegister);
+    LoadEntrypointFromJSDispatchTable(rcx,
+                                      kJavaScriptCallDispatchHandleRegister);
+    Pop(kJavaScriptCallArgCountRegister);
+    SmiUntagUnsigned(kJavaScriptCallArgCountRegister);
+    Pop(kJavaScriptCallNewTargetRegister);
+    Pop(kJavaScriptCallTargetRegister);
+  }
+
+  static_assert(kJavaScriptCallCodeStartRegister == rcx, "ABI mismatch");
+  DCHECK_EQ(jump_mode, JumpMode::kJump);
+  jmp(rcx);
+}
+
+#else
+
+void MacroAssembler::GenerateTailCallToReturnedCode(
+    Runtime::FunctionId function_id, JumpMode jump_mode) {
+  // ----------- S t a t e -------------
+  //  -- rax : actual argument count (preserved for callee)
+  //  -- rdx : new target (preserved for callee)
+  //  -- rdi : target function (preserved for callee)
+  //  -- r15 : dispatch handle (preserved for callee)
+  // -----------------------------------
+  ASM_CODE_COMMENT(this);
+  {
+    FrameScope scope(this, StackFrame::INTERNAL);
+    // Push a copy of the target function, the new target, the actual argument
+    // count, and the dispatch handle.
+    Push(kJavaScriptCallTargetRegister);
+    Push(kJavaScriptCallNewTargetRegister);
+    SmiTag(kJavaScriptCallArgCountRegister);
+    Push(kJavaScriptCallArgCountRegister);
     // Function is also the parameter to the runtime call.
     Push(kJavaScriptCallTargetRegister);
 
@@ -1268,9 +1308,6 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
 
     // Restore target function, new target, actual argument count, and dispatch
     // handle.
-#ifdef V8_ENABLE_LEAPTIERING
-    Pop(kJavaScriptCallDispatchHandleRegister);
-#endif
     Pop(kJavaScriptCallArgCountRegister);
     SmiUntagUnsigned(kJavaScriptCallArgCountRegister);
     Pop(kJavaScriptCallNewTargetRegister);
@@ -1279,6 +1316,8 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
   static_assert(kJavaScriptCallCodeStartRegister == rcx, "ABI mismatch");
   JumpCodeObject(rcx, kJSEntrypointTag, jump_mode);
 }
+
+#endif  // V8_ENABLE_LEAPTIERING
 
 void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
     Register optimized_code, Register closure, Register scratch1,
