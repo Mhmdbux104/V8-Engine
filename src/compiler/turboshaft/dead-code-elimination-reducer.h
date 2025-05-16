@@ -177,52 +177,81 @@ inline std::ostream& operator<<(std::ostream& stream,
 
 class DeadCodeAnalysis {
  public:
-  explicit DeadCodeAnalysis(Graph& graph, Zone* phase_zone)
-      : graph_(graph),
-        liveness_(graph.op_id_count(), OperationState::kDead, phase_zone,
-                  &graph),
-        entry_control_state_(graph.block_count(), ControlState::Unreachable(),
-                             phase_zone),
-        rewritable_branch_targets_(phase_zone, &graph) {}
+ enum class Version {
+   kSimplified,
+   kFull,
+ };
+ explicit DeadCodeAnalysis(Graph& graph, Zone* phase_zone,
+                           Version version = Version::kFull)
+     : graph_(graph),
+       liveness_(graph.op_id_count(), OperationState::kDead, phase_zone,
+                 &graph),
+       entry_control_state_(graph.block_count(), ControlState::Unreachable(),
+                            phase_zone),
+       rewritable_branch_targets_(phase_zone, &graph),
+       version_(version) {}
 
-  template <bool trace_analysis>
-  std::pair<FixedOpIndexSidetable<OperationState::Liveness>,
-            SparseOpIndexSideTable<BlockIndex>>
-  Run() {
-    if constexpr (trace_analysis) {
-      std::cout << "===== Running Dead Code Analysis =====\n";
-    }
-    for (uint32_t unprocessed_count = graph_.block_count();
-         unprocessed_count > 0;) {
-      BlockIndex block_index = static_cast<BlockIndex>(unprocessed_count - 1);
-      --unprocessed_count;
+ template <bool trace_analysis>
+ std::pair<FixedOpIndexSidetable<OperationState::Liveness>,
+           SparseOpIndexSideTable<BlockIndex>>
+ Run() {
+   if constexpr (trace_analysis) {
+     std::cout << "===== Running Dead Code Analysis ("
+               << (version_ == Version::kFull ? "full" : "simplified")
+               << ")=====\n";
+   }
+   if (version_ == Version::kSimplified) {
+     // We initially mark all loop Phis as live to avoid having to revisit
+     // loops.
+     for (const Block& block : graph_.blocks()) {
+       if (block.IsLoop()) {
+         entry_control_state_[block.index()] = ControlState::NotEliminatable();
+         for (OpIndex index : graph_.OperationIndices(block)) {
+          const Operation& op = graph_.Get(index);
+           if (op.Is<PhiOp>()) {
+             liveness_[index] = OperationState::kLive;
+             for (OpIndex input : op.inputs()) {
+               liveness_[input] = OperationState::kLive;
+             }
+           }
+         }
+       }
+       OpIndex terminator = graph_.PreviousIndex(block.end());
+       liveness_[terminator] = OperationState::kLive;
+     }
+   }
 
-      const Block& block = graph_.Get(block_index);
-      ProcessBlock<trace_analysis>(block, &unprocessed_count);
-    }
+   for (uint32_t unprocessed_count = graph_.block_count();
+        unprocessed_count > 0;) {
+     BlockIndex block_index = static_cast<BlockIndex>(unprocessed_count - 1);
+     --unprocessed_count;
 
-    if constexpr (trace_analysis) {
-      std::cout << "===== Results =====\n== Operation State ==\n";
-      for (Block b : graph_.blocks()) {
-        std::cout << PrintAsBlockHeader{b} << ":\n";
-        for (OpIndex index : graph_.OperationIndices(b)) {
-          std::cout << " " << std::setw(8) << liveness_[index] << " "
-                    << std::setw(3) << index.id() << ": " << graph_.Get(index)
-                    << "\n";
-        }
-      }
+     const Block& block = graph_.Get(block_index);
+     ProcessBlock<trace_analysis>(block, &unprocessed_count);
+   }
 
-      std::cout << "== Rewritable Branches ==\n";
-      for (auto [branch_id, target] : rewritable_branch_targets_) {
-        DCHECK(target.valid());
-        std::cout << " " << std::setw(3) << branch_id << ": Branch ==> Goto "
-                  << target.id() << "\n";
-      }
-      std::cout << "==========\n";
-    }
+   if constexpr (trace_analysis) {
+     std::cout << "===== Results =====\n== Operation State ==\n";
+     for (Block b : graph_.blocks()) {
+       std::cout << PrintAsBlockHeader{b} << ":\n";
+       for (OpIndex index : graph_.OperationIndices(b)) {
+         std::cout << " " << std::setw(8) << liveness_[index] << " "
+                   << std::setw(3) << index.id() << ": " << graph_.Get(index)
+                   << "\n";
+       }
+     }
 
-    return {std::move(liveness_), std::move(rewritable_branch_targets_)};
-  }
+     std::cout << "== Rewritable Branches ==\n";
+     for (auto [branch_id, target] : rewritable_branch_targets_) {
+       DCHECK(target.valid());
+       std::cout << " " << std::setw(3) << branch_id << ": Branch ==> Goto "
+                 << target.id() << "\n";
+     }
+     std::cout << "==========\n";
+   }
+
+   return {std::move(liveness_), std::move(rewritable_branch_targets_)};
+ }
 
   template <bool trace_analysis>
   void ProcessBlock(const Block& block, uint32_t* unprocessed_count) {
@@ -264,7 +293,8 @@ class DeadCodeAnalysis {
         // The function contains a call, so it's not a leaf function.
         is_leaf_function_ = false;
       } else if (op.Is<BranchOp>() || op.Is<GotoOp>()) {
-        if (control_state != ControlState::NotEliminatable()) {
+        if (op_state != OperationState::kLive &&
+            control_state != ControlState::NotEliminatable()) {
           // Branch is still dead.
           DCHECK_EQ(op_state, OperationState::kDead);
           // If we know a target block we can rewrite into a goto.
@@ -408,6 +438,7 @@ class DeadCodeAnalysis {
   FixedOpIndexSidetable<OperationState::Liveness> liveness_;
   FixedBlockSidetable<ControlState> entry_control_state_;
   SparseOpIndexSideTable<BlockIndex> rewritable_branch_targets_;
+  Version version_;
   // The stack check at function entry of leaf functions can be eliminated, as
   // it is guaranteed that another stack check will be hit eventually. This flag
   // records if the current function is a leaf function.
@@ -469,8 +500,8 @@ class DeadCodeEliminationReducer
   std::optional<FixedOpIndexSidetable<OperationState::Liveness>> liveness_;
   SparseOpIndexSideTable<BlockIndex> branch_rewrite_targets_{
       Asm().phase_zone(), &Asm().input_graph()};
-  DeadCodeAnalysis analyzer_{Asm().modifiable_input_graph(),
-                             Asm().phase_zone()};
+  DeadCodeAnalysis analyzer_{Asm().modifiable_input_graph(), Asm().phase_zone(),
+                             DeadCodeAnalysis::Version::kFull};
 };
 
 #include "src/compiler/turboshaft/undef-assembler-macros.inc"
