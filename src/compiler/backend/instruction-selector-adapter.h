@@ -378,7 +378,7 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
   }
 
 #if !(defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_IA32) || \
-      defined(V8_TARGET_ARCH_ARM64))
+      defined(V8_TARGET_ARCH_ARM64) || defined(V8_TARGET_ARCH_ARM))
   int value_input_count(turboshaft::OpIndex node) const {
     return graph_->Get(node).input_count;
   }
