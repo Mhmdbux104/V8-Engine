@@ -828,6 +828,41 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
 #endif  // V8_ENABLE_LEAPTIERING
 }
 
+#ifdef V8_ENABLE_LEAPTIERING
+
+void MacroAssembler::GenerateTailCallToReturnedCode(
+    Runtime::FunctionId function_id) {
+  // ----------- S t a t e -------------
+  //  -- eax : actual argument count
+  //  -- edx : new target (preserved for callee)
+  //  -- edi : target function (preserved for callee)
+  // -----------------------------------
+  ASM_CODE_COMMENT(this);
+  {
+    FrameScope scope(this, StackFrame::INTERNAL);
+    // Push a copy of the target function, the new target and the actual
+    // argument count.
+    push(kJavaScriptCallTargetRegister);
+    push(kJavaScriptCallNewTargetRegister);
+    SmiTag(kJavaScriptCallArgCountRegister);
+    push(kJavaScriptCallArgCountRegister);
+    // Function is also the parameter to the runtime call.
+    push(kJavaScriptCallTargetRegister);
+
+    CallRuntime(function_id, 1);
+
+    // Restore target function, new target and actual argument count.
+    pop(kJavaScriptCallArgCountRegister);
+    SmiUntag(kJavaScriptCallArgCountRegister);
+    pop(kJavaScriptCallNewTargetRegister);
+    pop(kJavaScriptCallTargetRegister);
+  }
+  static_assert(kJavaScriptCallCodeStartRegister == ecx, "ABI mismatch");
+  JumpJSFunction(kJavaScriptCallTargetRegister);
+}
+
+#else
+
 void MacroAssembler::GenerateTailCallToReturnedCode(
     Runtime::FunctionId function_id) {
   // ----------- S t a t e -------------
@@ -860,8 +895,6 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
   static_assert(kJavaScriptCallCodeStartRegister == ecx, "ABI mismatch");
   JumpCodeObject(ecx);
 }
-
-#ifndef V8_ENABLE_LEAPTIERING
 
 // Read off the flags in the feedback vector and check if there
 // is optimized code or a tiering state that needs to be processed.
