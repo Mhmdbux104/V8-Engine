@@ -22,6 +22,7 @@
 #include "src/objects/oddball-inl.h"
 #include "src/objects/ordered-hash-table.h"
 #include "src/objects/smi.h"
+#include "src/objects/string.h"
 #include "src/objects/tagged.h"
 #include "src/strings/string-builder-inl.h"
 
