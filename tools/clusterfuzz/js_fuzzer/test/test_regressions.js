@@ -45,7 +45,7 @@ function createFuzzTest(fake_db, settings, inputFiles) {
 }
 
 function execFile(jsFile) {
-  execSync("node " + jsFile, {stdio: ['pipe']});
+  execSync("node --allow-natives-syntax " + jsFile, {stdio: ['pipe']});
 }
 
 describe('Regression tests', () => {
