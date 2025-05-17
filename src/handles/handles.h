@@ -393,9 +393,9 @@ static constexpr bool is_direct_handle_v = is_direct_handle<T>::value;
 
 #ifdef V8_ENABLE_DIRECT_HANDLE
 
-// Direct handles should not be used without conservative stack scanning,
-// as this would break the correctness of the GC.
-static_assert(v8_flags.conservative_stack_scanning.value());
+// Direct handles should not be used without object pinning, as this would break
+// the correctness of the GC.
+static_assert(v8_flags.precise_object_pinning.value());
 
 // ----------------------------------------------------------------------------
 // Base class for DirectHandle instantiations. Don't use directly.
@@ -469,6 +469,11 @@ class V8_TRIVIAL_ABI DirectHandleBase :
     Register();
   }
 
+  void SetValue(Address obj) {
+    // TODO(42203211): This is BAD, let's leave it for now!!!
+    obj_ = *HandleBase::indirect_handle(obj);
+  }
+
   // This is a direct pointer to either a tagged object or SMI. Design overview:
   // https://docs.google.com/document/d/1uRGYQM76vk1fc_aDqDH3pm2qhaJtnK2oyzeVng4cS6I/
   Address obj_;
@@ -515,11 +520,11 @@ class DirectHandle : public DirectHandleBase {
   V8_INLINE DirectHandle() : DirectHandle(kTaggedNullAddress) {}
 
   V8_INLINE DirectHandle(Tagged<T> object, Isolate* isolate)
-      : DirectHandle(object) {}
+      : DirectHandle(Handle<T>(object, isolate)) {}
   V8_INLINE DirectHandle(Tagged<T> object, LocalIsolate* isolate)
-      : DirectHandle(object) {}
+      : DirectHandle(Handle<T>(object, isolate)) {}
   V8_INLINE DirectHandle(Tagged<T> object, LocalHeap* local_heap)
-      : DirectHandle(object) {}
+      : DirectHandle(Handle<T>(object, local_heap)) {}
 
   V8_INLINE static DirectHandle FromAddress(Address object) {
     return DirectHandle(object);
@@ -529,7 +534,7 @@ class DirectHandle : public DirectHandleBase {
   }
 
   V8_INLINE static DirectHandle<T> New(Tagged<T> object, Isolate* isolate) {
-    return DirectHandle<T>(object);
+    return DirectHandle(Handle<T>(object, isolate));
   }
 
   // Constructor for handling automatic up casting.
@@ -586,7 +591,7 @@ class DirectHandle : public DirectHandleBase {
   // handle assignments, when the migration to direct handles is complete.
   void SetValue(Tagged<T> new_value) {
     SLOW_DCHECK(obj_ != kTaggedNullAddress && IsDereferenceAllowed());
-    obj_ = new_value.ptr();
+    DirectHandleBase::SetValue(new_value.ptr());
   }
 
   using MaybeType = MaybeDirectHandle<T>;
@@ -604,7 +609,6 @@ class DirectHandle : public DirectHandleBase {
   template <typename To, typename From>
   friend inline DirectHandle<To> UncheckedCast(DirectHandle<From> value);
 
-  V8_INLINE explicit DirectHandle(Tagged<T> object);
   V8_INLINE explicit DirectHandle(Address object) : DirectHandleBase(object) {}
 
   explicit DirectHandle(no_checking_tag do_not_check)

@@ -873,6 +873,8 @@ UNINITIALIZED_TEST(PromotionMarkCompact) {
 }
 
 UNINITIALIZED_TEST(PromotionScavenge) {
+// With direct handles we cannot disable precise object pinning.
+#ifndef V8_ENABLE_DIRECT_HANDLE
   if (v8_flags.minor_ms) return;
   if (v8_flags.single_generation) return;
 
@@ -914,9 +916,12 @@ UNINITIALIZED_TEST(PromotionScavenge) {
     // sharing.
     CHECK(heap->SharedHeapContains(*one_byte_seq));
   }
+#endif
 }
 
 UNINITIALIZED_TEST(PromotionScavengeOldToShared) {
+// With direct handles we cannot disable precise object pinning.
+#ifndef V8_ENABLE_DIRECT_HANDLE
   if (v8_flags.minor_ms) {
     // Promoting from new space directly to shared heap is not implemented in
     // MinorMS.
@@ -976,6 +981,7 @@ UNINITIALIZED_TEST(PromotionScavengeOldToShared) {
         MutablePageMetadata::cast(old_object_chunk->Metadata()),
         slot.address()));
   }
+#endif
 }
 
 UNINITIALIZED_TEST(PromotionMarkCompactNewToShared) {
@@ -2768,10 +2774,8 @@ class ClientIsolateThreadForConservativePinningScope : public v8::base::Thread {
 };
 
 UNINITIALIZED_TEST(ConservativePinningScopeInClientIsolate) {
-  // `v8_flags.conservative_stack_scanning` is constexpr in some builds.
-  if (v8_flags.conservative_stack_scanning) {
-    return;
-  }
+// With direct handles we cannot disable precise object pinning.
+#ifndef V8_ENABLE_DIRECT_HANDLE
   v8_flags.shared_string_table = true;
   v8_flags.scavenger_conservative_object_pinning = false;
   v8_flags.precise_object_pinning = false;
@@ -2792,6 +2796,7 @@ UNINITIALIZED_TEST(ConservativePinningScopeInClientIsolate) {
   }
 
   thread.Join();
+#endif
 }
 
 }  // namespace test_shared_strings

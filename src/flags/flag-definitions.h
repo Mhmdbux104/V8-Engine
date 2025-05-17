@@ -460,14 +460,8 @@ DEFINE_BOOL_READONLY(
     single_generation, V8_SINGLE_GENERATION_BOOL,
     "allocate all objects from young generation to old generation")
 
-#ifdef V8_ENABLE_DIRECT_HANDLE
-// Direct handles require conservative stack scanning.
-DEFINE_BOOL_READONLY(conservative_stack_scanning, true,
-                     "use conservative stack scanning")
-#else
 DEFINE_EXPERIMENTAL_FEATURE(conservative_stack_scanning,
                             "use conservative stack scanning")
-#endif  // V8_ENABLE_DIRECT_HANDLE
 DEFINE_IMPLICATION(conservative_stack_scanning,
                    scavenger_conservative_object_pinning)
 
@@ -477,15 +471,14 @@ DEFINE_IMPLICATION(conservative_stack_scanning,
 #define V8_ENABLE_DIRECT_HANDLE_BOOL false
 #endif
 DEFINE_BOOL_READONLY(direct_handle, V8_ENABLE_DIRECT_HANDLE_BOOL,
-                     "use direct handles with conservative stack scanning")
-// Do not use direct handles without conservative stack scanning, as this would
-// break the correctness of the GC.
-DEFINE_NEG_NEG_IMPLICATION(conservative_stack_scanning, direct_handle)
+                     "use direct handles")
+// Do not use direct handles without object pinning, as this would break the
+// correctness of the GC.
+DEFINE_NEG_NEG_IMPLICATION(precise_object_pinning, direct_handle)
 
 DEFINE_BOOL(scavenger_conservative_object_pinning, false,
-            "Objects reachable from the native stack during "
-            "scavenge will be pinned and "
-            "won't move.")
+            "Objects reachable from the native stack during scavenge will be "
+            "pinned and won't move.")
 DEFINE_BOOL(
     stress_scavenger_conservative_object_pinning, false,
     "Treat some precise references as conservative references to stress "
@@ -504,12 +497,19 @@ DEFINE_IMPLICATION(stress_scavenger_conservative_object_pinning_random,
                    stress_scavenger_conservative_object_pinning)
 
 DEFINE_BOOL(scavenger_precise_object_pinning, false,
-            "Objects reachable from handles during scavenge "
-            "will be pinned and won't move.")
+            "Objects reachable from handles during scavenge will be pinned and "
+            "won't move.")
 
+#ifdef V8_ENABLE_DIRECT_HANDLE
+// Direct handles require precise object pinning.
+DEFINE_BOOL_READONLY(
+    precise_object_pinning, true,
+    "Objects reachable from handles during GC will be pinned and won't move.")
+#else
 DEFINE_BOOL(
     precise_object_pinning, false,
     "Objects reachable from handles during GC will be pinned and won't move.")
+#endif
 DEFINE_IMPLICATION(precise_object_pinning, scavenger_precise_object_pinning)
 
 DEFINE_BOOL(scavenger_promote_quarantined_pages, true,
