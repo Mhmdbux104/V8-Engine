@@ -16,6 +16,23 @@
       "message": "ptal again, tsan fix",
       "revId": "a588e4ff207cfe938163fdf0869d6c14f58afb0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca464c27_10332870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-18T10:40:47Z",
+      "side": 1,
+      "message": "looks good, but the bot is still red",
+      "revId": "a588e4ff207cfe938163fdf0869d6c14f58afb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
