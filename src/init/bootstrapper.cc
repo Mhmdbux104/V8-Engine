@@ -6913,8 +6913,15 @@ void Genesis::TransferNamedProperties(DirectHandle<JSObject> from,
       DCHECK(!IsCell(*value));
       DCHECK(!IsTheHole(*value, isolate()));
       PropertyDetails details = properties->DetailsAt(key_index);
-      DCHECK_EQ(PropertyKind::kData, details.kind());
-      JSObject::AddProperty(isolate(), to, key, value, details.attributes());
+      if (details.kind() == PropertyKind::kData) {
+        JSObject::AddProperty(isolate(), to, key, value, details.attributes());
+      } else {
+        DCHECK_EQ(details.kind(), PropertyKind::kAccessor);
+        DCHECK(!to->HasFastProperties());
+        PropertyDetails d(PropertyKind::kAccessor, details.attributes(),
+                          PropertyCellType::kMutable);
+        JSObject::SetNormalizedProperty(to, key, value, d);
+      }
     }
   }
 }

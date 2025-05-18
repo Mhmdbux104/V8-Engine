@@ -11,7 +11,7 @@
 namespace v8 {
 namespace internal {
 
-constexpr int kMaxJSStructFields = 999;
+constexpr int kMaxJSStructFields = 499;
 // Note: For Wasm structs, we currently allow 2000 fields, because there was
 // specific demand for that. Ideally we'd have the same limit, but JS structs
 // rely on DescriptorArrays and are hence limited to 1020 fields at most.
