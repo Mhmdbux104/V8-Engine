@@ -52,6 +52,24 @@
       "parentUuid": "25e0f91d_2aeecfac",
       "revId": "f9aac5fc7c22463ca34c9fc1baad4e9390d10466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6caa7ae_2ad85a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-18T15:31:34Z",
+      "side": 1,
+      "message": "I don\u0027t think that should happen: libc should still be libc, and Rust\u0027s stdlib is its own thing. It\u0027s potentially some issue downstream of the toolchain being made properly available.",
+      "parentUuid": "82678d63_f27aa462",
+      "revId": "f9aac5fc7c22463ca34c9fc1baad4e9390d10466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
