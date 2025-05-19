@@ -407,8 +407,7 @@ constexpr auto RunMicrotasksEntryDescriptor::registers() {
 }
 
 constexpr auto WasmJSToWasmWrapperDescriptor::registers() {
-  // Arbitrarily picked register.
-  return RegisterArray(t0);
+  return RegisterArray(s11);
 }
 
 }  // namespace internal
