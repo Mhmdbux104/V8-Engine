@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6a32bd_26b798eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130134
+      },
+      "writtenOn": "2025-05-19T17:12:23Z",
+      "side": 1,
+      "message": "LGTM... It seems that I am not a V8 committer, so I can\u0027t vote CR+1...",
+      "revId": "9e6724ea78e02b2e69174a714ea03fb642adef33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
