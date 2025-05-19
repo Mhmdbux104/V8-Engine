@@ -219,6 +219,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6394239d_52ea220c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2074,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-19T13:06:12Z",
+      "side": 1,
+      "message": "Oh, thanks for raising this! We forgot to update the implications when enabling call_indirect inlining by default. Fixed in https://crrev.com/c/6564464.\n\nJust specifying `DEFINE_NEG_IMPLICATION(wasm_code_coverage, wasm_inlining)` should work now, I think.",
+      "parentUuid": "396bcff3_5bda1b23",
+      "revId": "bfc90defc7a6d7ff9e255cc5d9ed57abb3c418e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "018fe8ee_261c8c93",
         "filename": "src/wasm/names-provider.cc",
         "patchSetId": 2
