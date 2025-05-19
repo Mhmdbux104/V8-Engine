@@ -828,7 +828,7 @@ class WasmDispatchTable : public ExposedTrustedObject {
       kTableTypeOffset + kUInt32Size + kPaddingSize;
 
   // Entries consist of
-  // - target (pointer)
+  // - target (WasmCodePointer == entry in WasmCodePointerTable)
 #if V8_ENABLE_DRUMBRAKE
   // - function_index (uint32_t) (located in place of target pointer).
 #endif  // V8_ENABLE_DRUMBRAKE
@@ -840,13 +840,10 @@ class WasmDispatchTable : public ExposedTrustedObject {
   // function index.
   static constexpr size_t kFunctionIndexBias = kTargetBias;
 #endif  // V8_ENABLE_DRUMBRAKE
-  static constexpr size_t kImplicitArgBias = kTargetBias + kSystemPointerSize;
+  static_assert(sizeof(WasmCodePointer) == kUInt32Size);
+  static constexpr size_t kImplicitArgBias = kTargetBias + kUInt32Size;
   static constexpr size_t kSigBias = kImplicitArgBias + kTaggedSize;
-  static constexpr size_t kEntryPaddingOffset = kSigBias + kInt32Size;
-  static constexpr size_t kEntryPaddingBytes =
-      kEntryPaddingOffset % kTaggedSize;
-  static_assert(kEntryPaddingBytes == 4 || kEntryPaddingBytes == 0);
-  static constexpr size_t kEntrySize = kEntryPaddingOffset + kEntryPaddingBytes;
+  static constexpr size_t kEntrySize = kSigBias + kInt32Size;
 
   // Tagged and system-pointer-sized fields must be tagged-size-aligned.
   static_assert(IsAligned(kEntriesOffset, kTaggedSize));
@@ -866,10 +863,6 @@ class WasmDispatchTable : public ExposedTrustedObject {
     DCHECK_LT(index, kMaxLength);
     return SizeFor(index);
   }
-
-  // Clear uninitialized padding space for deterministic object content.
-  // Depending on the V8 build mode there could be no padding.
-  inline void clear_entry_padding(int index);
 
   // The current length of this dispatch table. This is always <= the capacity.
   inline int length() const;
