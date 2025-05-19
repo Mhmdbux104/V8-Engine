@@ -3393,7 +3393,7 @@ bool FastJsonStringifier<Char>::AppendStringSIMD(
 
     needs_escaping = true;
     size_t index = hw::FindKnownFirstTrue(tag, result);
-    Char found_char = block[index];
+    Char found_char = hw::ExtractLane(input, index);
     const size_t char_index = block - chars + index;
     const size_t copy_length = char_index - uncopied_src_index;
     buffer_.Append(chars + uncopied_src_index, copy_length);
