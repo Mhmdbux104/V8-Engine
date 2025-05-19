@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f1620d_40864275",
+        "filename": "src/wasm/basic-block-calculator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-19T13:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d55b81b3_72a93105",
+      "revId": "d5559afd2297224d4b5081bc8ab8b9658656ce27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd88585c_e25a912e",
@@ -119,6 +137,30 @@
       "writtenOn": "2025-05-19T12:30:16Z",
       "side": 1,
       "message": "A `FunctionBody` contains more than needed here; a `base::Vector\u003cconst uint8_t` would do. You could also remove the `function-body-decoder.h` include from this header then, and add it to the cc file instead.",
+      "range": {
+        "startLine": 20,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "d5559afd2297224d4b5081bc8ab8b9658656ce27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8e0b93_a2e3dd04",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-19T13:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd88585c_e25a912e",
       "range": {
         "startLine": 20,
         "startChar": 35,
@@ -146,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "387f00b3_ef5d87b0",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-19T13:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c505901_c08885db",
+      "revId": "d5559afd2297224d4b5081bc8ab8b9658656ce27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "463b28fc_a31d593c",
@@ -159,6 +219,30 @@
       "writtenOn": "2025-05-19T12:30:16Z",
       "side": 1,
       "message": "typo? \"at\" instead of \"a\"?",
+      "range": {
+        "startLine": 14,
+        "startChar": 69,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "d5559afd2297224d4b5081bc8ab8b9658656ce27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af0f069_ccddd7bf",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-19T13:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "463b28fc_a31d593c",
       "range": {
         "startLine": 14,
         "startChar": 69,
