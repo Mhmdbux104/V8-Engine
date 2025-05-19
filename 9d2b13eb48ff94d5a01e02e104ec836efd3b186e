@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e07301_bf3698f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-19T08:10:40Z",
+      "side": 1,
+      "message": "Please elaborate. What\u0027s being fixed, how?",
+      "revId": "9d2b13eb48ff94d5a01e02e104ec836efd3b186e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46bb112_9ba0e172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-19T08:10:40Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "9d2b13eb48ff94d5a01e02e104ec836efd3b186e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a115c3_e7c9c64b",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-19T08:10:40Z",
+      "side": 1,
+      "message": "(no action necessary): It\u0027s very subtle that `asm-\u003eglobal()` is pattern-level and `compiler-\u003eflags()` is toggled by mode modifiers. We should clarify the names soon..",
+      "revId": "9d2b13eb48ff94d5a01e02e104ec836efd3b186e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
