@@ -1363,7 +1363,7 @@ ComparisonResult String::Compare(Isolate* isolate, DirectHandle<String> x,
     return ComparisonResult::kLessThan;
   }
 
-  int const d = x->Get(0) - y->Get(0);
+  int d = x->Get(0) - y->Get(0);
   if (d < 0) {
     return ComparisonResult::kLessThan;
   } else if (d > 0) {

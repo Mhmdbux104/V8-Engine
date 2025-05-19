@@ -909,6 +909,10 @@ ExternalReference ExternalReference::address_of_script_context_cells_flag() {
   return ExternalReference(&v8_flags.script_context_cells);
 }
 
+ExternalReference ExternalReference::address_of_function_context_cells_flag() {
+  return ExternalReference(&v8_flags.function_context_cells);
+}
+
 ExternalReference ExternalReference::address_of_load_from_stack_count(
     const char* function_name) {
   return ExternalReference(
