@@ -39,6 +39,30 @@
       },
       "revId": "27e71ecc3e48c5471f9a03fbafce6d3bc64c9d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b2b8d0_69775c84",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-19T10:56:31Z",
+      "side": 1,
+      "message": "it\u0027s necessary for the `MapInference` API, really this is checking \"are these maps reliable or could there have been a side effect invalidating them\", where for stable maps the latter is known false.",
+      "parentUuid": "dd72c511_d8c9648a",
+      "range": {
+        "startLine": 1238,
+        "startChar": 6,
+        "endLine": 1238,
+        "endChar": 64
+      },
+      "revId": "27e71ecc3e48c5471f9a03fbafce6d3bc64c9d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
