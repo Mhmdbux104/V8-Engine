@@ -1833,7 +1833,11 @@ class RepresentationSelector {
     }
 
     if (CanSpeculateAdditiveSafeInteger(node)) {
-      if (!truncation.IsUnused() && truncation.IsUsedAsWord32()) {
+      // Only eliminate the node if its typing rule can be satisfied, namely
+      // that a safe integer is produced.
+      if (truncation.IsUnused()) return VisitUnused<T>(node);
+
+      if (truncation.IsUsedAsWord32()) {
         // This case handles addition where the result might be truncated to
         // word32. Even if the inputs might be larger than 2^32, we can safely
         // perform 32-bit addition *here* if the inputs are in the additive safe
