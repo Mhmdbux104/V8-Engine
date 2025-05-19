@@ -4013,7 +4013,7 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
 
   __ StoreRootRelative(IsolateData::active_stack_offset(), target_stack);
   SwitchStacks(masm, active_stack, false, scratch, {target_stack});
-  regs.ResetExcept(target_stack, kReturnRegister0);
+  regs.ResetExcept(target_stack, kReturnRegister0, active_stack);
 
   // -------------------------------------------
   // Load state from target jmpbuf (longjmp).
@@ -4386,6 +4386,10 @@ void JSToWasmWrapperHelper(MacroAssembler* masm, wasm::Promise mode) {
       zero_reg,
       MemOperand(fp, StackSwitchFrameConstants::kGCScanSlotCountOffset));
   {
+    // do not use t0(x5) as target for calls to avoid RAS pollution
+    if (!regs.IsUsed(t0)) {
+      regs.Reserve(t0);
+    }
     DEFINE_SCOPED(call_target);
     __ LoadWasmCodePointer(
         call_target,

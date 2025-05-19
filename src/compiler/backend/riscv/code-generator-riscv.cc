@@ -771,6 +771,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         DCHECK_IMPLIES(
             instr->HasCallDescriptorFlag(CallDescriptor::kFixedTargetRegister),
             reg == kJavaScriptCallCodeStartRegister);
+        UseScratchRegisterScope temps(masm());
+        // do not use t0(x5) as target for calls/jumps to avoid RAS pollution
+        if (t0 == reg) {
+          Register scratch = temps.Acquire();
+          __ Move(scratch, reg);
+          reg = scratch;
+        }
         __ CallCodeObject(reg, tag);
       }
       RecordCallPosition(instr);
@@ -784,6 +791,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           instr->HasCallDescriptorFlag(CallDescriptor::kFixedTargetRegister)
               ? kJavaScriptCallCodeStartRegister
               : builtin_index;
+      UseScratchRegisterScope temps(masm());
+      // do not use t0(x5) as target for calls to avoid RAS pollution
+      if (t0 == target) {
+        Register scratch = temps.Acquire();
+        __ Move(scratch, target);
+        target = scratch;
+      }
       __ CallBuiltinByIndex(builtin_index, target);
       RecordCallPosition(instr);
       frame_access_state()->ClearSPDelta();
@@ -797,9 +811,16 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         Address wasm_code = static_cast<Address>(constant.ToInt64());
         __ Call(wasm_code, constant.rmode());
       } else if (arch_opcode == kArchCallWasmFunctionIndirect) {
+        Register target = i.InputRegister(0);
+        UseScratchRegisterScope temps(masm());
+        // do not use t0(x5) as target for calls to avoid RAS pollution
+        if (t0 == target) {
+          Register scratch = temps.Acquire();
+          __ Move(scratch, target);
+          target = scratch;
+        }
         __ CallWasmCodePointer(
-            i.InputRegister(0),
-            i.InputInt64(instr->WasmSignatureHashInputIndex()));
+            target, i.InputInt64(instr->WasmSignatureHashInputIndex()));
       } else {
         __ Call(i.InputRegister(0));
       }
@@ -817,6 +838,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         DCHECK_IMPLIES(
             instr->HasCallDescriptorFlag(CallDescriptor::kFixedTargetRegister),
             reg == kJavaScriptCallCodeStartRegister);
+        UseScratchRegisterScope temps(masm());
+        // do not use t0(x5) as target for jumps to avoid RAS pollution
+        if (t0 == reg) {
+          Register scratch = temps.Acquire();
+          __ Move(scratch, reg);
+          reg = scratch;
+        }
         __ JumpCodeObject(reg, tag);
       }
       frame_access_state()->ClearSPDelta();
@@ -831,11 +859,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         Address wasm_code = static_cast<Address>(constant.ToInt64());
         __ Jump(wasm_code, constant.rmode());
       } else {
-        __ AddWord(kScratchReg, i.InputOrZeroRegister(0), 0);
+        __ Move(kScratchReg, i.InputOrZeroRegister(0));
         if (arch_opcode == kArchTailCallWasmIndirect) {
+          Register target = i.InputRegister(0);
+          // do not use t0(x5) as target for calls/jumps to avoid RAS pollution
+          if (t0 == target) {
+            target = kScratchReg;
+          }
           __ CallWasmCodePointer(
-              i.InputRegister(0),
-              i.InputInt64(instr->WasmSignatureHashInputIndex()),
+              target, i.InputInt64(instr->WasmSignatureHashInputIndex()),
               CallJumpMode::kTailCall);
         } else {
           __ Jump(kScratchReg);

@@ -4937,6 +4937,9 @@ void MacroAssembler::LoadRootRegisterOffset(Register destination,
 
 void MacroAssembler::Jump(Register target, Condition cond, Register rs,
                           const Operand& rt) {
+  CHECK_WITH_MSG(t0 != target,
+                 "don't use x5 as target for jumps to avoid RAS pollution");
+
   BlockTrampolinePoolScope block_trampoline_pool(this);
   if (cond == cc_always) {
     jr(target);
@@ -5007,6 +5010,8 @@ void MacroAssembler::Jump(const ExternalReference& reference) {
 // Note: To call gcc-compiled C code on riscv64, you must call through t6.
 void MacroAssembler::Call(Register target, Condition cond, Register rs,
                           const Operand& rt) {
+  CHECK_WITH_MSG(t0 != target,
+                 "don't use x5 as target for calls to avoid RAS pollution");
   BlockTrampolinePoolScope block_trampoline_pool(this);
   if (cond == cc_always) {
     jalr(ra, target, 0);
@@ -5472,7 +5477,8 @@ void MacroAssembler::LoadAddress(Register dst, Label* target,
 void MacroAssembler::Switch(Register scratch, Register value,
                             int case_value_base, Label** labels,
                             int num_labels) {
-  Register table = scratch;
+  // do not use t0(x5) as target for jumps to avoid RAS pollution
+  Register table = (t0 == scratch) ? kScratchReg : scratch;
   Label fallthrough, jump_table;
   if (case_value_base != 0) {
     SubWord(value, value, Operand(case_value_base));
@@ -7621,6 +7627,13 @@ void MacroAssembler::CallWasmCodePointer(Register target,
                                          uint64_t signature_hash,
                                          CallJumpMode call_jump_mode) {
   ResolveWasmCodePointer(target, signature_hash);
+  UseScratchRegisterScope temps(this);
+  // do not use t0(x5) as target for calls/jumps to avoid RAS pollution
+  if (t0 == target) {
+    Register scratch = temps.Acquire();
+    Move(scratch, target);
+    target = scratch;
+  }
   if (call_jump_mode == CallJumpMode::kTailCall) {
     Jump(target);
   } else {
