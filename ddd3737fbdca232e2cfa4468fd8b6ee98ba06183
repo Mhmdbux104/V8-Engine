@@ -34,6 +34,24 @@
       "parentUuid": "a56a1215_3587f7b3",
       "revId": "ddd3737fbdca232e2cfa4468fd8b6ee98ba06183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cecfc579_81b6b69a",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-19T12:18:47Z",
+      "side": 0,
+      "message": "Ack, since the \"target\" is not a full pointer any more but a WasmCodePointer, we do not need any alignment at all any more AFAICT. I uploaded a CL to reduce the stored size of the \"target\" from `kSystemPointerSize` to `kUint32Size`: https://crrev.com/c/6563864",
+      "parentUuid": "b56bd54a_cfaa75f2",
+      "revId": "ddd3737fbdca232e2cfa4468fd8b6ee98ba06183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
