@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe654a1_2872220c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T10:31:50Z",
+      "side": 1,
+      "message": "Didn\u0027t notice this comment. If you apply the diffs to the existing functions then it would avoid the code churn and make it easier to follow the history of changes around those functions. I think it\u0027s not that scary to add a couple of #ifdefs ))",
+      "parentUuid": "3ccb0f79_6bbe8860",
+      "revId": "97bd6b4eec2c3f2fdbff1913d02964fa5303f9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5e5e326_68354647",
