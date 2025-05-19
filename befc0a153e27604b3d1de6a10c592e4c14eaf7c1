@@ -16,6 +16,23 @@
       "message": "Following up on https://chromium-review.googlesource.com/c/v8/v8/+/6556442, although this stands on its own, the kArchThrowTerminator has been dead code since the move to TurboShaft.",
       "revId": "befc0a153e27604b3d1de6a10c592e4c14eaf7c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c217a1_1245f39b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-19T12:29:31Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "befc0a153e27604b3d1de6a10c592e4c14eaf7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
