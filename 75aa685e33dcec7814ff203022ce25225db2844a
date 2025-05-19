@@ -16,6 +16,24 @@
       "message": "Hi Zhijing, thank you for your fix. I\u0027m wondering what failure cases have been caused by this bug? Could you please provide more information?",
       "revId": "75aa685e33dcec7814ff203022ce25225db2844a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28f40dd_21058cb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-05-19T03:13:57Z",
+      "side": 1,
+      "message": "Sorry, I gave too little information. I think this patch can optimize the performance of the following sequence which I extract it from Builtins LoadIC. \n```\n23:Comparison(#4, #22)[Equal, Tagged]\n24:Branch(#23)[B314, B4, False]\n```\nThe Comparison\u0027s register representation is Tagged, but now in VisitWordCompareZero just check whether its register representation is Word32/Word64/Float32/Float64, so it will hust emit kRiscvCmpZero or kRiscvCmpZero32. This means that we need to perform operations on lhs and rhs first, then compare the result with zero, and then provide it to the branch instruction.\nFor example, before adding this patch, the asm code is:\n```\nld   a6, 416(s6)\nxor  a7, a3, a6\nseqz a7, a7\nbne  a7, zero_reg\n```\nafter adding this patch:\n```\nld   a6, 416(s6)\nbne  a3, a6\n```\nSo we can remove 2 instructions in here. I think this situation is relatively common in Builtins.",
+      "parentUuid": "9313fba0_8bb5fa14",
+      "revId": "75aa685e33dcec7814ff203022ce25225db2844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
