@@ -33,6 +33,46 @@
       "message": "Need a second +1 :)",
       "revId": "4dde17b0ae21a56a8c4941f22e1bec75e1858161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d92bc7_cfc921df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-19T13:14:26Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "4dde17b0ae21a56a8c4941f22e1bec75e1858161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ff4c38_c212eb42",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-19T13:14:26Z",
+      "side": 1,
+      "message": "This leaves us with an empty `else` block. Can we reorder the cases to have\n\n    #if V8_ENABLE_DRUMBRAKE\n      } else if (v8_flags.wasm_jitless) {\n        ...\n    #endif\n      } else {\n        ...",
+      "range": {
+        "startLine": 608,
+        "startChar": 0,
+        "endLine": 609,
+        "endChar": 23
+      },
+      "revId": "4dde17b0ae21a56a8c4941f22e1bec75e1858161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
