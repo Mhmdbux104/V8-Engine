@@ -25,7 +25,7 @@
 #include "src/temporal/temporal-parser.h"
 #include "third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_0/bindings/cpp/temporal_rs/I128Nanoseconds.hpp"
 #include "third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_0/bindings/cpp/temporal_rs/Instant.hpp"
-#include "third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_0/bindings/cpp/temporal_rs/TemporalUnit.hpp"
+#include "third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_0/bindings/cpp/temporal_rs/Unit.hpp"
 
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/intl-objects.h"
@@ -38,8 +38,8 @@ namespace v8::internal {
 
 namespace {
 
-using temporal_rs::TemporalRoundingMode;
-using temporal_rs::TemporalUnit;
+using temporal_rs::RoundingMode;
+using TemporalUnit = temporal_rs::Unit;
 
 /**
  * This header declare the Abstract Operations defined in the
@@ -410,22 +410,22 @@ Maybe<uint32_t> GetRoundingIncrementOption(
 }
 
 // sec-temporal-getroundingmodeoption
-Maybe<TemporalRoundingMode> GetRoundingModeOption(
+Maybe<RoundingMode> GetRoundingModeOption(
     Isolate* isolate, DirectHandle<JSReceiver> options,
-    TemporalRoundingMode fallback, const char* method_name) {
+    RoundingMode fallback, const char* method_name) {
   // 1. Return ? GetOption(normalizedOptions, "roundingMode", "string", «
   // "ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor", "halfExpand",
   // "halfTrunc", "halfEven" », fallback).
 
-  return GetStringOption<TemporalRoundingMode>(
+  return GetStringOption<RoundingMode>(
       isolate, options, "roundingMode", method_name,
       {"ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor",
        "halfExpand", "halfTrunc", "halfEven"},
-      {TemporalRoundingMode::Ceil, TemporalRoundingMode::Floor,
-       TemporalRoundingMode::Expand, TemporalRoundingMode::Trunc,
-       TemporalRoundingMode::HalfCeil, TemporalRoundingMode::HalfFloor,
-       TemporalRoundingMode::HalfExpand, TemporalRoundingMode::HalfTrunc,
-       TemporalRoundingMode::HalfEven},
+      {RoundingMode::Ceil, RoundingMode::Floor,
+       RoundingMode::Expand, RoundingMode::Trunc,
+       RoundingMode::HalfCeil, RoundingMode::HalfFloor,
+       RoundingMode::HalfExpand, RoundingMode::HalfTrunc,
+       RoundingMode::HalfEven},
       fallback);
 }
 
@@ -1587,11 +1587,11 @@ MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::Round(
       DirectHandle<JSTemporalInstant>());
 
   // 8. Let roundingMode be ? GetRoundingModeOption(roundTo, half-expand).
-  TemporalRoundingMode rounding_mode;
+  RoundingMode rounding_mode;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, rounding_mode,
       temporal::GetRoundingModeOption(
-          isolate, round_to, TemporalRoundingMode::HalfExpand, method_name),
+          isolate, round_to, RoundingMode::HalfExpand, method_name),
       DirectHandle<JSTemporalInstant>());
 
   // 9. Let smallestUnit be ? GetTemporalUnitValuedOption(roundTo,
