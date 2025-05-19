@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a61dbce9_ee83c3f8",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-19T21:58:24Z",
+      "side": 1,
+      "message": "If you use it as a default parameter value, I believe it should use the caller\u0027s `__FUNCTION__`. This is exactly what we do for `SourceLocation` as well (see for example https://source.chromium.org/chromium/chromium/src/+/main:v8/include/cppgc/persistent.h;drc\u003d6ef89d114b0b24c6e7e244db4ada54f5cbbe99e6;l\u003d61).",
+      "parentUuid": "55c8dcc7_5dec3b17",
+      "range": {
+        "startLine": 2002,
+        "startChar": 54,
+        "endLine": 2002,
+        "endChar": 60
+      },
+      "revId": "ee6a4e5a7608a4287f54726bb9e9ccd6caf3bba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a421043_791280b4",
         "filename": "src/heap/memory-balancer.cc",
         "patchSetId": 3
