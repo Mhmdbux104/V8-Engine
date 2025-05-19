@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c63b25_d462a079",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4868,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-19T19:30:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a6e1d8f_f0478202",
+      "range": {
+        "startLine": 4868,
+        "startChar": 7,
+        "endLine": 4868,
+        "endChar": 11
+      },
+      "revId": "c0067b25b2fc6e7fcc60ee35d64ef7f264c6200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc738534_911926a8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a36a520_4bee6633",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4870,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-19T19:30:34Z",
+      "side": 1,
+      "message": "If this call returns, then we can just continue the execution here and do the deoptimization.",
+      "parentUuid": "cc738534_911926a8",
+      "range": {
+        "startLine": 4870,
+        "startChar": 7,
+        "endLine": 4870,
+        "endChar": 18
+      },
+      "revId": "c0067b25b2fc6e7fcc60ee35d64ef7f264c6200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "953fc56c_b4d44bb0",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-05-13T10:29:41Z",
       "side": 1,
       "message": "should you double check that it\u0027s being patched to the same value?",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "c0067b25b2fc6e7fcc60ee35d64ef7f264c6200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d569d2d0_ddd6ddb0",
+        "filename": "src/deoptimizer/x64/deoptimizer-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-19T19:30:34Z",
+      "side": 1,
+      "message": "This could be a good check, but I think it should not be part of this CL",
+      "parentUuid": "953fc56c_b4d44bb0",
       "range": {
         "startLine": 43,
         "startChar": 7,
