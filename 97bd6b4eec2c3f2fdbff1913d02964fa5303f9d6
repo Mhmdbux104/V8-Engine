@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5789a42f_5865be0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-19T11:18:25Z",
+      "side": 1,
+      "message": "Fair. Initially I also wanted to rename the functions in the same go. But that turned out too annoying. But with the current version that keeps the api, moving the ifdefs inside is trivial again. Will do that.",
+      "parentUuid": "7fe654a1_2872220c",
+      "revId": "97bd6b4eec2c3f2fdbff1913d02964fa5303f9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5e5e326_68354647",
