@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdc990df_93597296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-05-19T22:23:45Z",
+      "side": 1,
+      "message": "Shu, I changed the test as you suggested.",
+      "revId": "7c514b8f48d03baf3860a9cf34109d56853103f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74516223_ecec3403",
+        "filename": "test/debugger/debug/debug-step-into-explicit-resource-management.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-05-19T22:23:45Z",
+      "side": 1,
+      "message": "If I have `return 43` instead of this line, this line will be stepped into twice, but with `console.log(43)` it works as expected. Is this because of coming back to this location after `return`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "7c514b8f48d03baf3860a9cf34109d56853103f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
