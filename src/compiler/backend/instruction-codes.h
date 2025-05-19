@@ -437,7 +437,7 @@ using DeoptFrameStateOffsetField = DeoptImmedArgsCountField::Next<int, 8>;
 // parameter counts of a direct call into C and are given 5 bits each, which
 // allow storing a number up to the current maximum parameter count, which is 20
 // (see kMaxCParameters defined in macro-assembler.h).
-using ParamField = FlagsConditionField::Next<int, 5>;
+using ParamField = base::BitField<int, 0, 5>;
 using FPParamField = ParamField::Next<int, 5>;
 
 // {MiscField} is used for a variety of things, depending on the opcode.
