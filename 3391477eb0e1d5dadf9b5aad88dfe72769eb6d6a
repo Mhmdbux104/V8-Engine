@@ -16,6 +16,23 @@
       "message": "Hi,\n\nLooking at builtins disassembly, I saw many of back-to-back `brk; brk` instructions. It turns out to be because of subtleties of the TF -\u003e TS transformation, where TurboFan used to generate a `no-op` for Throw() node, whereas TurboShaft (correctly I think) generates a `brk`.\n\nWhat do you think of this fix? I don\u0027t think we\u0027d have this issue if we were to generate TurboShaft IR directly, like with the TSA experimental builtins. But I figured this CL would be OK in the meantime, I do measure a 1.4% reduction in the embedded blob code size after this.\n\nWDYT?",
       "revId": "3391477eb0e1d5dadf9b5aad88dfe72769eb6d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09993475_100462ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-19T10:55:48Z",
+      "side": 1,
+      "message": "LGTM thanks :)",
+      "revId": "3391477eb0e1d5dadf9b5aad88dfe72769eb6d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
