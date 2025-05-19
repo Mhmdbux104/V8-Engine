@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78efe13_ca036b73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T14:41:47Z",
+      "side": 1,
+      "message": "Is there a `Bug` for this item?",
+      "revId": "08cf712873fd5a69879bdaa02696e5536c58d2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "86163f64_8d8cbcee",
@@ -14,6 +31,23 @@
       "writtenOn": "2025-05-19T12:50:37Z",
       "side": 1,
       "message": "ptal",
+      "revId": "08cf712873fd5a69879bdaa02696e5536c58d2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8a241a_2f5693b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T14:41:47Z",
+      "side": 1,
+      "message": "lgtm with a nit",
       "revId": "08cf712873fd5a69879bdaa02696e5536c58d2ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
