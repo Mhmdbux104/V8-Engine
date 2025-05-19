@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb58fd54_211fb364",
+        "filename": "src/wasm/basic-block-calculator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-19T16:21:08Z",
+      "side": 1,
+      "message": "That\u0027s much better!",
+      "parentUuid": "7b4e37e6_17071b43",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "956ea56f99dd3b8bc27a342e8ba0411f6e749ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fd9f507_cf36b711",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-19T13:54:02Z",
       "side": 1,
       "message": "This is just `code`. And `func_body` is unused then.",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 110,
+        "endChar": 72
+      },
+      "revId": "956ea56f99dd3b8bc27a342e8ba0411f6e749ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58af2a92_164220f2",
+        "filename": "test/unittests/wasm/basic-block-calculator-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-19T16:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fd9f507_cf36b711",
       "range": {
         "startLine": 109,
         "startChar": 16,
