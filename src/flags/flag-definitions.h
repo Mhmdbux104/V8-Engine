@@ -903,8 +903,8 @@ DEFINE_NEG_NEG_IMPLICATION(allocation_site_tracking,
                            allocation_site_pretenuring)
 
 // Flags for experimental implementation features.
-DEFINE_BOOL(allocation_site_pretenuring, true,
-            "pretenure with allocation sites")
+DEFINE_BOOL_READONLY(allocation_site_pretenuring, true,
+                     "pretenure with allocation sites")
 DEFINE_BOOL(page_promotion, true, "promote pages based on utilization")
 DEFINE_INT(page_promotion_threshold, 70,
            "min percentage of live bytes on a page to enable fast evacuation "
@@ -1150,7 +1150,8 @@ DEFINE_WEAK_IMPLICATION(trace_baseline, trace_baseline_batch_compilation)
 #define FLAG FLAG_FULL
 
 // Internalize into a shared string table in the shared isolate
-DEFINE_BOOL(shared_string_table, false, "internalize strings into shared table")
+DEFINE_BOOL_READONLY(shared_string_table, false,
+                     "internalize strings into shared table")
 DEFINE_IMPLICATION(harmony_struct, shared_string_table)
 DEFINE_IMPLICATION(shared_string_table, shared_heap)
 DEFINE_BOOL_READONLY(always_use_string_forwarding_table, false,
@@ -1518,8 +1519,9 @@ DEFINE_BOOL(fast_api_allow_float_in_sim, false,
 DEFINE_NEG_IMPLICATION(fuzzing, fast_api_allow_float_in_sim)
 
 #ifdef V8_USE_ZLIB
-DEFINE_BOOL(turbo_compress_frame_translations, false,
-            "compress deoptimization frame translations (experimental)")
+DEFINE_BOOL_READONLY(
+    turbo_compress_frame_translations, false,
+    "compress deoptimization frame translations (experimental)")
 #else
 DEFINE_BOOL_READONLY(
     turbo_compress_frame_translations, false,
@@ -2884,7 +2886,8 @@ DEFINE_BOOL(verify_snapshot_checksum, DEBUG_BOOL,
             "default in debug builds and once per process for Android.")
 DEFINE_BOOL(profile_deserialization, false,
             "Print the time it takes to deserialize the snapshot.")
-DEFINE_BOOL(trace_deserialization, false, "Trace the snapshot deserialization.")
+DEFINE_BOOL_READONLY(trace_deserialization, false,
+                     "Trace the snapshot deserialization.")
 DEFINE_BOOL(serialization_statistics, false,
             "Collect statistics on serialized objects.")
 // Regexp
@@ -3097,7 +3100,7 @@ DEFINE_NEG_NEG_IMPLICATION(text_is_readable, partial_constant_pool)
 //
 DEFINE_BOOL(trace_minor_ms_parallel_marking, false,
             "trace parallel marking for the young generation")
-DEFINE_BOOL(minor_ms, false, "perform young generation mark sweep GCs")
+DEFINE_BOOL_READONLY(minor_ms, false, "perform young generation mark sweep GCs")
 DEFINE_IMPLICATION(minor_ms, page_promotion)
 
 DEFINE_BOOL(concurrent_minor_ms_marking, true,
@@ -3530,8 +3533,8 @@ DEFINE_BOOL(parallel_pause_for_gc_in_background, true,
 DEFINE_BOOL(incremental_marking_for_gc_in_background, true,
             "Use parallel threads in the atomic pause for background GCs")
 
-DEFINE_EXPERIMENTAL_FEATURE(shared_heap,
-                            "Enables a shared heap between isolates.")
+DEFINE_BOOL_READONLY(shared_heap, false,
+                     "Enables a shared heap between isolates.")
 
 #if defined(V8_USE_LIBM_TRIG_FUNCTIONS)
 DEFINE_BOOL(use_libm_trig_functions, true, "use libm trig functions")

@@ -2934,8 +2934,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   }
 
   TNode<BoolT> HasSharedStringTableFlag() {
-    return LoadRuntimeFlag(
-        ExternalReference::address_of_shared_string_table_flag());
+    return BoolConstant(v8_flags.shared_string_table);
   }
 
   TNode<BoolT> IsAdditiveSafeIntegerFeedbackEnabled() {

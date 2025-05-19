@@ -883,10 +883,6 @@ ExternalReference ExternalReference::address_of_runtime_stats_flag() {
   return ExternalReference(&TracingFlags::runtime_stats);
 }
 
-ExternalReference ExternalReference::address_of_shared_string_table_flag() {
-  return ExternalReference(&v8_flags.shared_string_table);
-}
-
 #ifdef V8_ENABLE_CET_SHADOW_STACK
 ExternalReference ExternalReference::address_of_cet_compatible_flag() {
   return ExternalReference(&v8_flags.cet_compatible);
