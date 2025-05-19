@@ -16,6 +16,40 @@
       "message": "thanks",
       "revId": "74ed50349fa119737bca41c79c813547d07fa463",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3e3be5_faccea0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T12:25:43Z",
+      "side": 1,
+      "message": "lgtm with final nit",
+      "revId": "74ed50349fa119737bca41c79c813547d07fa463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5889cf9_c633042d",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T12:25:43Z",
+      "side": 1,
+      "message": "IIUC this should go after `ReplaceClosureCodeWithOptimizedCode` function since the function is declared for all configurations (even though it\u0027s not used in non-leaptiering mode). That would also match the other ports.",
+      "revId": "74ed50349fa119737bca41c79c813547d07fa463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
