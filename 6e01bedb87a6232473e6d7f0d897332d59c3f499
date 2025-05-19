@@ -16,6 +16,88 @@
       "message": "ptal",
       "revId": "6e01bedb87a6232473e6d7f0d897332d59c3f499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b4106f_3b6bc0eb",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-19T14:16:31Z",
+      "side": 1,
+      "message": "nit: This comment doesn\u0027t really fit.",
+      "range": {
+        "startLine": 890,
+        "startChar": 7,
+        "endLine": 890,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "637e71fa_0dfdc7b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/cctest/cctest.status",
+              "range": {
+                "startLine": 890,
+                "startChar": 0,
+                "endLine": 891,
+                "endChar": 0
+              },
+              "replacement": "}],  # arch \u003d\u003d arm64 and not simulator_run\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6e01bedb87a6232473e6d7f0d897332d59c3f499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a0a36d_e1cf6a52",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-19T14:16:31Z",
+      "side": 1,
+      "message": "nit: This comment doesn\u0027t really fit.",
+      "range": {
+        "startLine": 362,
+        "startChar": 20,
+        "endLine": 362,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "42e5a4b6_acdfe337",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/unittests/unittests.status",
+              "range": {
+                "startLine": 362,
+                "startChar": 0,
+                "endLine": 363,
+                "endChar": 0
+              },
+              "replacement": " }],  # arch \u003d\u003d arm64 and not simulator_run\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6e01bedb87a6232473e6d7f0d897332d59c3f499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
