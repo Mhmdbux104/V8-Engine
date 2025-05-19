@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac01436_2fb7ada0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-05-19T21:27:56Z",
+      "side": 1,
+      "message": "We were checking the output_length in the fast paths correctly and input_length in the slow path incorrectly. I don\u0027t know why the test262 tests did not catch this (we have tests with small buffer size).",
+      "revId": "68757f1dc86679cc611000da4d5f7049b605471b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
