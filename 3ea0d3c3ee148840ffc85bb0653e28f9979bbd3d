@@ -16,6 +16,75 @@
       "message": "Hi Darius and Matthias, PTAL, Thanks!",
       "revId": "3ea0d3c3ee148840ffc85bb0653e28f9979bbd3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136be88f_f9af0c9b",
+        "filename": "src/compiler/turboshaft/use-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-19T08:40:24Z",
+      "side": 1,
+      "message": "nit: rename to Simd128UseMap",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "3ea0d3c3ee148840ffc85bb0653e28f9979bbd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "834f802c_32c8dd9c",
+        "filename": "src/compiler/turboshaft/use-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-19T08:40:24Z",
+      "side": 1,
+      "message": "```suggestion\n              // Identify input_reps of ReturnOp (which doesn\u0027t track inputs_rep, \n              ∕/ except for the Word32 popcount input).\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 16,
+        "endLine": 64,
+        "endChar": 49
+      },
+      "revId": "3ea0d3c3ee148840ffc85bb0653e28f9979bbd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e12f8e_e513531d",
+        "filename": "src/compiler/turboshaft/use-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-19T08:40:24Z",
+      "side": 1,
+      "message": "I\u0027m slightly worried that we might be missing other cases than ReturnOp where operations have incomplete inputs_rep.\n\n\u003d\u003d\u003e please add a slow DCHECK loop that checks hasSimd128Output for each input before the `return true`.",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 14
+      },
+      "revId": "3ea0d3c3ee148840ffc85bb0653e28f9979bbd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
