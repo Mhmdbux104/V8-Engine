@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6fca44_2eec3976",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-19T18:38:45Z",
+      "side": 1,
+      "message": "Thanks for the fix! lgtm % comment",
+      "revId": "2e2c58875d31f8fd9d959e34e3106b9d4a4935f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780911f0_089ec41c",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-19T18:38:45Z",
+      "side": 1,
+      "message": "It\u0027d be less of a refactoring hazard if `OutputLongShortNarrowNumericOr2Digit` had a `bool` out parameter that set when it displayed the output, instead of recomputing it here.",
+      "revId": "2e2c58875d31f8fd9d959e34e3106b9d4a4935f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
