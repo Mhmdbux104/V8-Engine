@@ -2528,8 +2528,23 @@ class MachineLoweringReducer : public Next {
   V<String> REDUCE(StringConcat)(V<Smi> length, V<String> left,
                                  V<String> right) {
     // TODO(nicohartmann@): Port StringBuilder once it is stable.
-    return __ CallBuiltin_StringAdd_CheckNone(isolate_, __ NoContextConstant(),
-                                              left, right);
+    Label<> new_cons_string(this), call_builtin(this);
+    Label<String> done(this);
+
+    V<Word32> int32_length = __ UntagSmi(length);
+    GOTO_IF(__ Int32LessThanOrEqual(int32_length, ConsString::kMinLength),
+            call_builtin);
+    GOTO_IF(__ TaggedEqual(right, __ HeapConstant(factory_->empty_string())),
+            call_builtin);
+
+    GOTO(done, __ NewConsString(int32_length, left, right));
+
+    BIND(call_builtin);
+    GOTO(done, __ CallBuiltin_StringAdd_CheckNone(
+                   isolate_, __ NoContextConstant(), left, right));
+
+    BIND(done, result);
+    return result;
   }
 
   V<Boolean> REDUCE(StringComparison)(V<String> left, V<String> right,
