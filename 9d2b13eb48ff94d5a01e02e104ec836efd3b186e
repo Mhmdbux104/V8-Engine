@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "455deabe_10f81184",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-19T09:23:22Z",
+      "side": 1,
+      "message": "It now looks like the performanced issue was just a flake.\n\nI was also worried about correctness.  Iwas worried about string split which uses a non-global regexp, but works in a global sort of way.  But after looking at https://chromium-review.googlesource.com/c/v8/v8/+/5979834 it looks like only one iteration is done at a time, and it doesn\u0027t use the same trick of looking at the current pointer register to start the next step.\n\nSo I think this change is not needed.",
+      "parentUuid": "75e07301_bf3698f0",
+      "revId": "9d2b13eb48ff94d5a01e02e104ec836efd3b186e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e46bb112_9ba0e172",
