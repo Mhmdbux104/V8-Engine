@@ -15,7 +15,8 @@ from testrunner.testproc import fuzzer
 from testrunner.testproc.combiner import CombinerProc
 from testrunner.testproc.execution import ExecutionProc
 from testrunner.testproc.expectation import ExpectationProc
-from testrunner.testproc.filter import StatusFileFilterProc, NameFilterProc
+from testrunner.testproc.filter import (
+    NameFilterProc, RareTestFilterProc, StatusFileFilterProc)
 from testrunner.testproc.loader import LoadProc
 from testrunner.utils import random_utils
 from testrunner.testproc.rerun import RerunProc
@@ -167,6 +168,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
         loader,
         NameFilterProc(args) if args else None,
         StatusFileFilterProc(None, None),
+        RareTestFilterProc(self.options.fuzzer_rng(), 0.75),
         # TODO(majeski): Improve sharding when combiner is present. Maybe select
         # different random seeds for shards instead of splitting tests.
         ShardProc.create(self.options),
