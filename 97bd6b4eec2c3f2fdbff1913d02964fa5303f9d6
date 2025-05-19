@@ -33,6 +33,46 @@
       "message": "PS, the code duplication is on purpose. Non-leaptiering is currently deprecated (i.e., there is no option for it in BUILD.gn anymore). But I still want to not actively break it just yet -- just in case. I expect that I will remove everything behind `#ifndef V8_ENABLE_LEAPTIERING` in the next v8 version.",
       "revId": "97bd6b4eec2c3f2fdbff1913d02964fa5303f9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3043bc5_b24e641c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T10:03:20Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "97bd6b4eec2c3f2fdbff1913d02964fa5303f9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e5e326_68354647",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T10:03:20Z",
+      "side": 1,
+      "message": "Nit: I think it would be simpler to follow the diffs if we had one version with #ifdefs inside. It\u0027s essentially this part + `mov` after the runtime call.",
+      "range": {
+        "startLine": 2137,
+        "startChar": 0,
+        "endLine": 2138,
+        "endChar": 48
+      },
+      "revId": "97bd6b4eec2c3f2fdbff1913d02964fa5303f9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
