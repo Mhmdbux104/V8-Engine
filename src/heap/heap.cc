@@ -1538,7 +1538,7 @@ void Heap::SetOldGenerationAndGlobalMaximumSize(
 
 void Heap::SetOldGenerationAndGlobalAllocationLimit(
     size_t new_old_generation_allocation_limit,
-    size_t new_global_allocation_limit) {
+    size_t new_global_allocation_limit, const char* caller) {
   CHECK_GE(new_global_allocation_limit, new_old_generation_allocation_limit);
 #if defined(V8_USE_PERFETTO)
   TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
@@ -1554,6 +1554,14 @@ void Heap::SetOldGenerationAndGlobalAllocationLimit(
                                          std::memory_order_relaxed);
   global_allocation_limit_.store(new_global_allocation_limit,
                                  std::memory_order_relaxed);
+  if (v8_flags.trace_gc_nvp) [[unlikely]] {
+    isolate()->PrintWithTimestamp(
+        "action=SetOldGenerationAndGlobalAllocationLimit "
+        "old_generation_allocation_limit=%zu global_allocation_limit=%zu "
+        "caller=%s\n",
+        new_old_generation_allocation_limit, new_global_allocation_limit,
+        caller);
+  }
 }
 
 void Heap::ResetOldGenerationAndGlobalAllocationLimit() {
@@ -1561,7 +1569,7 @@ void Heap::ResetOldGenerationAndGlobalAllocationLimit() {
 
   SetOldGenerationAndGlobalAllocationLimit(
       initial_old_generation_size_,
-      GlobalMemorySizeFromV8Size(initial_old_generation_size_));
+      GlobalMemorySizeFromV8Size(initial_old_generation_size_), __FUNCTION__);
   set_using_initial_limit(true);
 }
 
@@ -2529,7 +2537,7 @@ void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
     } else {
       SetOldGenerationAndGlobalAllocationLimit(
           new_limits.old_generation_allocation_limit,
-          new_limits.global_allocation_limit);
+          new_limits.global_allocation_limit, __FUNCTION__);
     }
 
     CheckIneffectiveMarkCompact(
@@ -2542,7 +2550,8 @@ void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
     new_global_allocation_limit =
         std::min(new_global_allocation_limit, global_allocation_limit());
     SetOldGenerationAndGlobalAllocationLimit(
-        new_old_generation_allocation_limit, new_global_allocation_limit);
+        new_old_generation_allocation_limit, new_global_allocation_limit,
+        __FUNCTION__);
   }
 
   CHECK_EQ(max_global_memory_size_,
@@ -2591,7 +2600,8 @@ void Heap::RecomputeLimitsAfterLoadingIfNeeded() {
   new_global_allocation_limit =
       std::max(new_global_allocation_limit, global_allocation_limit());
   SetOldGenerationAndGlobalAllocationLimit(new_old_generation_allocation_limit,
-                                           new_global_allocation_limit);
+                                           new_global_allocation_limit,
+                                           __FUNCTION__);
 
   CHECK_EQ(max_global_memory_size_,
            GlobalMemorySizeFromV8Size(max_old_generation_size_));
@@ -3137,7 +3147,8 @@ void Heap::ShrinkOldGenerationAllocationLimitIfNotConfigured() {
     new_global_allocation_limit =
         std::min(new_global_allocation_limit, global_allocation_limit());
     SetOldGenerationAndGlobalAllocationLimit(
-        new_old_generation_allocation_limit, new_global_allocation_limit);
+        new_old_generation_allocation_limit, new_global_allocation_limit,
+        __FUNCTION__);
   }
 }
 
@@ -7377,7 +7388,7 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
       auto new_limits = ComputeNewAllocationLimits(this);
       SetOldGenerationAndGlobalAllocationLimit(
           new_limits.old_generation_allocation_limit,
-          new_limits.global_allocation_limit);
+          new_limits.global_allocation_limit, __FUNCTION__);
     }
   }
 }
