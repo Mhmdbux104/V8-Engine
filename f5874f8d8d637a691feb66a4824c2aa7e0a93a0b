@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26716088_b0b1912c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6183,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-19T15:36:56Z",
+      "side": 1,
+      "message": "It turns out, it\u0027s even more painful. With `PopToModifiableRegister` it\u0027s very easy to reach a situation where we don\u0027t need an extra register for `new_value` but we could e.g. just reuse `value`.\n\nUnfortunately if we replace `__ emit_i64_add(new_value, result_reg, value);` with `__ emit_i64_add(value, result_reg, value);`, the implementation on ia32 suddenly starts to modify `result_reg`, however we may not touch that register as that is our result value that needs to be kept alive and unmodified.",
+      "range": {
+        "startLine": 6183,
+        "startChar": 3,
+        "endLine": 6183,
+        "endChar": 12
+      },
+      "revId": "f5874f8d8d637a691feb66a4824c2aa7e0a93a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "244a20ce_96cb4185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-19T15:36:56Z",
+      "side": 1,
+      "message": "PTAL. Due to the unshared atomics stuff, this got surprisingly large. 😞",
+      "revId": "242143925a9304318ae7b7226b54d86be5355b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

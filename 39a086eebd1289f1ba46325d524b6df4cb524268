@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3e21d1_27d8e871",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-19T15:36:56Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed for now though it obviously is very aggressive to kill everything at an atomic rmw operation?",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 433,
+        "endChar": 71
+      },
+      "revId": "39a086eebd1289f1ba46325d524b6df4cb524268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1548257c_2cd9e906",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6187,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-19T15:36:56Z",
+      "side": 1,
+      "message": "Concerns raised on the proposal via https://github.com/WebAssembly/shared-everything-threads/issues/98",
+      "range": {
+        "startLine": 6186,
+        "startChar": 9,
+        "endLine": 6187,
+        "endChar": 50
+      },
+      "revId": "39a086eebd1289f1ba46325d524b6df4cb524268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
