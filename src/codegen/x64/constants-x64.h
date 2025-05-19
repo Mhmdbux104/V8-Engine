@@ -21,6 +21,8 @@ constexpr int kRootRegisterBias = 128;
 // between all Code objects in the range.
 constexpr size_t kMaxPCRelativeCodeRangeInMB = 2048;
 
+constexpr size_t kMaxSizeOfMoveAfterFastCall = 8;
+
 }  // namespace internal
 }  // namespace v8
 
