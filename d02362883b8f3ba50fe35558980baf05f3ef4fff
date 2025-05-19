@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcbdfdcd_af99f93e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-05-19T10:29:35Z",
+      "side": 1,
+      "message": "Can we delete t0 from allocated register? To avoid duplicate code like\n```code\n  if (t0 \u003d\u003d target) {\n    Register scratch \u003d temps.Acquire();\n    Move(scratch, target);\n    target \u003d scratch;\n  }\n```\nAnd we can add s1/s2 into allocated register",
+      "parentUuid": "2c1010ab_d0851e8d",
+      "revId": "d02362883b8f3ba50fe35558980baf05f3ef4fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1be52c7_1b4d301b",
         "filename": "src/codegen/riscv/interface-descriptors-riscv-inl.h",
         "patchSetId": 2
