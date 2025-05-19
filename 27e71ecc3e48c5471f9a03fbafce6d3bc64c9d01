@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9c37a5_a8116e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T10:54:24Z",
+      "side": 1,
+      "message": "Non-owner\u0027s lgtm with a nit",
+      "revId": "27e71ecc3e48c5471f9a03fbafce6d3bc64c9d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd72c511_d8c9648a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T10:54:24Z",
+      "side": 1,
+      "message": "Here and below: it this necessary given that string maps are RO objects?",
+      "range": {
+        "startLine": 1238,
+        "startChar": 6,
+        "endLine": 1238,
+        "endChar": 64
+      },
+      "revId": "27e71ecc3e48c5471f9a03fbafce6d3bc64c9d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
