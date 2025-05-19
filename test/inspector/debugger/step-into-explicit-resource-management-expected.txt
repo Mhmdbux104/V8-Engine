@@ -1,0 +1,38 @@
+Check step into disposall callbacks.
+
+Running test: testStepInto
+f (:9:6)
+(anonymous) (:0:0)
+
+f (:10:14)
+(anonymous) (:0:0)
+
+f (:12:18)
+(anonymous) (:0:0)
+
+f (:18:18)
+(anonymous) (:0:0)
+
+[Symbol.dispose] (:21:12)
+f (:18:18)
+(anonymous) (:0:0)
+
+[Symbol.dispose] (:21:22)
+f (:18:18)
+(anonymous) (:0:0)
+
+[Symbol.dispose] (:15:12)
+f (:18:18)
+(anonymous) (:0:0)
+
+[Symbol.dispose] (:15:22)
+f (:18:18)
+(anonymous) (:0:0)
+
+f (:25:14)
+(anonymous) (:0:0)
+
+f (:26:4)
+(anonymous) (:0:0)
+
+(anonymous) (:0:3)
