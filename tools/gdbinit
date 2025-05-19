@@ -733,3 +733,5 @@ def direct_handle_pretty_printers(val):
 gdb.pretty_printers.append(direct_handle_pretty_printers)
 
 end
+
+# set debug separate-debug-file on
