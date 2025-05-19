@@ -234,11 +234,16 @@ void LateLoadEliminationAnalyzer::ProcessBlock(const Block& block,
         DCHECK(op.IsBlockTerminator() && SuccessorBlocks(op).empty());
         break;
 
+#if V8_ENABLE_WEBASSEMBLY
+      case Opcode::kAtomicRMW:
+        ProcessAtomicRMW(op_idx, op.Cast<AtomicRMWOp>());
+        break;
+#endif
+
       case Opcode::kCatchBlockBegin:
       case Opcode::kRetain:
       case Opcode::kDidntThrow:
       case Opcode::kCheckException:
-      case Opcode::kAtomicRMW:
       case Opcode::kAtomicWord32Pair:
       case Opcode::kMemoryBarrier:
       case Opcode::kParameter:
@@ -417,6 +422,20 @@ void LateLoadEliminationAnalyzer::ProcessStore(OpIndex op_idx,
     }
   }
 }
+
+#if V8_ENABLE_WEBASSEMBLY
+void LateLoadEliminationAnalyzer::ProcessAtomicRMW(OpIndex op_idx,
+                                                   const AtomicRMWOp& store) {
+  TRACE("> ProcessAtomicRMW(" << op_idx << ")");
+  // With shared-everything-treads atomic rmw operations are also used for heap
+  // operations. TODO(mliedtke): We might want to add the information whether
+  // such an operation is on-heap or off-heap?
+  // This would also allow us to get rid of the BitcastTaggedToWordPtr.
+  if (!v8_flags.experimental_wasm_shared) return;
+  TRACE(">> Invalidating whole maybe-aliasing memory");
+  memory_.InvalidateMaybeAliasing();
+}
+#endif
 
 // Since we only loosely keep track of what can or can't alias, we assume that
 // anything that was guaranteed to not alias with anything (because it's in
