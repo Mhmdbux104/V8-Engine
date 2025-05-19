@@ -16,6 +16,23 @@
       "message": "Could you take a look, Matthias?\nCC Paolo, for https://crrev.com/c/6541895/5?tab\u003dcomments",
       "revId": "9a3b39fb499224d7230db1a9e2cf4d695d6d8c8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa46027a_136c478e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-19T13:05:22Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9a3b39fb499224d7230db1a9e2cf4d695d6d8c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
