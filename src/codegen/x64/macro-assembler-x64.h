@@ -1071,6 +1071,7 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void ReplaceClosureCodeWithOptimizedCode(Register optimized_code,
                                            Register closure, Register scratch1,
                                            Register slot_address);
+  // TODO(olivf): Rename to GenerateTailCallToUpdatedFunction.
   void GenerateTailCallToReturnedCode(Runtime::FunctionId function_id,
                                       JumpMode jump_mode = JumpMode::kJump);
 #ifndef V8_ENABLE_LEAPTIERING
