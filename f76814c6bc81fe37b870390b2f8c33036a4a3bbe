@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b054e8_5f7a2583",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-19T07:42:04Z",
+      "side": 1,
+      "message": "rather than calling this here, let\u0027s make unibrow call simdutf, so that other callers also benefit.",
+      "range": {
+        "startLine": 1516,
+        "startChar": 18,
+        "endLine": 1516,
+        "endChar": 38
+      },
+      "revId": "f76814c6bc81fe37b870390b2f8c33036a4a3bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
