@@ -132,6 +132,9 @@ class Graph final : public ZoneObject {
   void add_inlined_bytecode_size(int size) {
     total_inlined_bytecode_size_ += size;
   }
+  void subtract_inlined_bytecode_size(int size) {
+    total_inlined_bytecode_size_ -= size;
+  }
 
   int total_peeled_bytecode_size() const { return total_peeled_bytecode_size_; }
   void add_peeled_bytecode_size(int size) {

@@ -803,6 +803,8 @@ class MaglevGraphBuilder {
       std::cout << std::endl;
     }
 
+    dead_bytecodes_++;
+
     // If the current bytecode is a jump to elsewhere, then this jump is
     // also dead and we should make sure to merge it as a dead predecessor.
     interpreter::Bytecode bytecode = iterator_.current_bytecode();
@@ -3341,6 +3343,8 @@ class MaglevGraphBuilder {
 
   std::unordered_set<Node*> new_nodes_;
 #endif
+
+  int dead_bytecodes_ = 0;
 
   // Some helpers for CSE
 

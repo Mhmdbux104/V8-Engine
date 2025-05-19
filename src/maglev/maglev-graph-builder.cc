@@ -8750,6 +8750,9 @@ ReduceResult MaglevGraphBuilder::BuildEagerInlineCall(
   latest_checkpointed_frame_.reset();
   ClearCurrentAllocationBlock();
 
+  graph()->subtract_inlined_bytecode_size(std::min(
+      inner_unit->bytecode().length(), inner_graph_builder.dead_bytecodes_));
+
   if (result.IsDoneWithAbort()) {
     DCHECK_NULL(inner_graph_builder.current_block_);
     current_block_ = nullptr;
