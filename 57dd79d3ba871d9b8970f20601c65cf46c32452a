@@ -16,6 +16,91 @@
       "message": "PTAL again!",
       "revId": "57dd79d3ba871d9b8970f20601c65cf46c32452a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c69dad_6ed04834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T10:28:21Z",
+      "side": 1,
+      "message": "lgtm with final nits",
+      "revId": "57dd79d3ba871d9b8970f20601c65cf46c32452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e73e8a_d97447ad",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T10:28:21Z",
+      "side": 1,
+      "message": "`#ifdef OBJECT_PRINT`",
+      "revId": "57dd79d3ba871d9b8970f20601c65cf46c32452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a342ed_a34fa901",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T10:28:21Z",
+      "side": 1,
+      "message": "Do we need it this way? Maybe just `dcheck(c-\u003escope_info()-\u003eHasContextCells());`? Otherwise we\u0027d have to make sure this predicate matches what we have in C++ code.",
+      "revId": "57dd79d3ba871d9b8970f20601c65cf46c32452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b29f57_2d8bd517",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T10:28:21Z",
+      "side": 1,
+      "message": "Please explain why does it make things simpler.",
+      "revId": "57dd79d3ba871d9b8970f20601c65cf46c32452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247d9460_a595a185",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-19T10:28:21Z",
+      "side": 1,
+      "message": "This change doesn\u0027t seem to belong to this CL.",
+      "revId": "57dd79d3ba871d9b8970f20601c65cf46c32452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
