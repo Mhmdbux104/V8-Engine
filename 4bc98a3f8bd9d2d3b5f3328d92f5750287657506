@@ -33,6 +33,24 @@
       "message": "LGTM % failing tests. Would be interesting to understand why there\u0027s a 32/64 bit difference in this case, which seems surprising.",
       "revId": "4bc98a3f8bd9d2d3b5f3328d92f5750287657506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35ff614_ba4f2f48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-19T15:32:57Z",
+      "side": 1,
+      "message": "The difference comes from the `kHeapLimitMultiplier` which is computed as `kSystemPointerSize / 4`. This results in 64-bit systems having twice the initial (and maximum) heap size than 32-bit systems.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.h;l\u003d322;drc\u003d9d19f8234f89e19d106ea8fcbcda5dca4ef9c31e\n\nI now configure the same (lower) limit on all platforms, but then return a significantly increased limit in the near-heap-limit callback. This works for the reproducer, let\u0027s see if this is a good idea generally or if this creates more OOMs or other problems.",
+      "parentUuid": "30989af3_5dfb299e",
+      "revId": "4bc98a3f8bd9d2d3b5f3328d92f5750287657506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
