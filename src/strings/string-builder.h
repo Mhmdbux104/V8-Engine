@@ -123,13 +123,13 @@ class IncrementalStringBuilder {
   V8_INLINE DirectHandle<String> accumulator() { return accumulator_; }
 
   V8_INLINE void set_accumulator(DirectHandle<String> string) {
-    accumulator_.SetValue(*string);
+    accumulator_.SetValue(*string, isolate_);
   }
 
   V8_INLINE DirectHandle<String> current_part() { return current_part_; }
 
   V8_INLINE void set_current_part(DirectHandle<String> string) {
-    current_part_.SetValue(*string);
+    current_part_.SetValue(*string, isolate_);
   }
 
   // Add the current part to the accumulator.

@@ -850,7 +850,11 @@ TEST_F(HeapTest, PrecisePinningScavengerDoesntMoveObjectReachableFromHandles) {
 TEST_F(HeapTest,
        PrecisePinningFullGCDoesntMoveYoungObjectReachableFromHandles) {
   if (v8_flags.single_generation) return;
+#ifdef V8_ENABLE_DIRECT_HANDLE
+  static_assert(v8_flags.precise_object_pinning.value());
+#else
   v8_flags.precise_object_pinning = true;
+#endif
   ManualGCScope manual_gc_scope(isolate());
 
   v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(isolate()));
@@ -867,7 +871,11 @@ TEST_F(HeapTest,
 }
 
 TEST_F(HeapTest, PrecisePinningFullGCDoesntMoveOldObjectReachableFromHandles) {
+#ifdef V8_ENABLE_DIRECT_HANDLE
+  static_assert(v8_flags.precise_object_pinning.value());
+#else
   v8_flags.precise_object_pinning = true;
+#endif
   v8_flags.manual_evacuation_candidates_selection = true;
   ManualGCScope manual_gc_scope(isolate());
 

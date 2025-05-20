@@ -108,10 +108,6 @@ inline std::ostream& operator<<(std::ostream& os, IndirectHandle<T> handle) {
 
 #ifdef V8_ENABLE_DIRECT_HANDLE
 
-template <typename T>
-V8_INLINE DirectHandle<T>::DirectHandle(Tagged<T> object)
-    : DirectHandle(object.ptr()) {}
-
 template <typename T, typename U>
 inline bool Is(DirectHandle<U> value) {
   return value.is_null() || Is<T>(*value);

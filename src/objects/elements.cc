@@ -2397,7 +2397,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
       dst_elms = Cast<BackingStore>(
           isolate->heap()->LeftTrimFixedArray(dst_elms, src_index));
       // Updates this backing_store handle.
-      backing_store.SetValue(dst_elms);
+      backing_store.SetValue(dst_elms, isolate);
       receiver->set_elements(dst_elms);
       // Adjust the hole offset as the array has been shrunk.
       hole_end -= src_index;

@@ -2208,7 +2208,7 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastGetOwnValuesOrEntries(
   // side-effects.
   bool stable = *map == object->map();
   if (stable) {
-    descriptors.SetValue(map->instance_descriptors(isolate));
+    descriptors.SetValue(map->instance_descriptors(isolate), isolate);
   }
 
   for (InternalIndex index : InternalIndex::Range(number_of_own_descriptors)) {
@@ -2243,7 +2243,7 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastGetOwnValuesOrEntries(
         ASSIGN_RETURN_ON_EXCEPTION_VALUE(
             isolate, prop_value, Object::GetProperty(&it), Nothing<bool>());
         stable = object->map() == *map;
-        descriptors.SetValue(map->instance_descriptors(isolate));
+        descriptors.SetValue(map->instance_descriptors(isolate), isolate);
       }
     } else {
       // If the map did change, do a slower lookup. We are still guaranteed that

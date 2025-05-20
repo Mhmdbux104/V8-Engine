@@ -170,10 +170,12 @@ class LocalBase : public api_internal::DirectHandleBase {
   V8_INLINE LocalBase(const LocalBase<S>& other) : DirectHandleBase(other) {}
 
   V8_INLINE static LocalBase<T> New(Isolate* isolate, internal::Address value) {
-    return LocalBase<T>(value);
+    return LocalBase<T>(*HandleScope::CreateHandle(
+        reinterpret_cast<internal::Isolate*>(isolate), value));
   }
 
   V8_INLINE static LocalBase<T> New(Isolate* isolate, T* that) {
+    if (internal::ValueHelper::IsEmpty(that)) return LocalBase<T>();
     return LocalBase<T>::New(isolate,
                              internal::ValueHelper::ValueAsAddress(that));
   }
