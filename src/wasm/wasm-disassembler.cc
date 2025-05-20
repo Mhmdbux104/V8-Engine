@@ -602,12 +602,7 @@ class ImmediatesPrinter {
         owner_->PrintHexNumber(out_, payload);
       }
     } else {
-      std::ostringstream o;
-      // TODO(dlehmann): Change to `std::format` (C++20) or to `std::to_chars`
-      // (C++17) once available, so that `0.1` isn't printed as `0.100000001`
-      // any more.
-      o << std::setprecision(std::numeric_limits<float>::max_digits10) << f;
-      out_ << " " << o.str();
+      out_ << std::format(" {}", f);
     }
   }
 

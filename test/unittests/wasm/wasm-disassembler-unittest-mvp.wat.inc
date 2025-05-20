@@ -239,9 +239,7 @@
     f32.const +nan:0xfffff
     f32.le
     drop
-    ;; TODO(dlehmann): Change to `0.1`, once `ImmediatesPrinter` is improved to
-    ;; print floats as shortest round-trippable decimal representation.
-    f32.const 0.100000001
+    f32.const 0.1
     f32.const 1234567.5
     f32.ge
     drop
