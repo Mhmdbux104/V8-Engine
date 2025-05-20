@@ -56,6 +56,30 @@
       },
       "revId": "0ca80a1965aab1fa87a32ecbef83bed3d5cfc7fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ad10d9_26c6eed4",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-05-20T17:05:49Z",
+      "side": 1,
+      "message": "Ahh, okay; done. The steps in https://v8.dev/docs/api#how-to-change-v8%E2%80%99s-public-api led me to believe I was on the right track.",
+      "parentUuid": "0f65d257_08a88c5f",
+      "range": {
+        "startLine": 947,
+        "startChar": 2,
+        "endLine": 947,
+        "endChar": 15
+      },
+      "revId": "0ca80a1965aab1fa87a32ecbef83bed3d5cfc7fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
