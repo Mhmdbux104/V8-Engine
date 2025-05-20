@@ -420,6 +420,7 @@ class V8_EXPORT_PRIVATE ObjectRef {
   Maybe<double> OddballToNumber(JSHeapBroker* broker) const;
 
   bool should_access_heap() const;
+  bool is_read_only() const;
 
   ObjectData* data() const;
 
