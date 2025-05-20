@@ -33,6 +33,24 @@
       "message": "`JSDisposableStackBase` objects also have a Smi-tagged enum field named `status`. Since heap snapshots are mainly for tracking down memory leaks, not about introspecting objects, I don\u0027t do anything with that field here. Lmk if you\u0027d prefer the Smi value to be printed as well.",
       "revId": "f0778c3139fb6e487c33e40ebdd333ee74d79a37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3fe351_440df865",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-05-20T04:53:38Z",
+      "side": 1,
+      "message": "No, I think this is quiet alright, thanks!",
+      "parentUuid": "696ca58f_e7904fae",
+      "revId": "f0778c3139fb6e487c33e40ebdd333ee74d79a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
