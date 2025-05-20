@@ -46,6 +46,30 @@
       },
       "revId": "f5874f8d8d637a691feb66a4824c2aa7e0a93a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3718fd72_49d0d23c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6183,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-20T16:09:16Z",
+      "side": 1,
+      "message": "Alright, here we go:\nThe code needs to not modify `result_reg` (or `lhs`) in the implementation, as that register is still used later on!\nThe code for `OpWithCarry`:\n```\n1 |  LiftoffRegList keep_alive{lhs.high_gp(), rhs};\n2 |  Register dst_low \u003d keep_alive.has(dst.low_gp())\n3 |                         ? assm-\u003eGetUnusedRegister(kGpReg, keep_alive).gp()\n4 |                         : dst.low_gp();\n5 |\n6 |  if (dst_low !\u003d lhs.low_gp()) assm-\u003emov(dst_low, lhs.low_gp());\n7 |  (assm-\u003e*op)(dst_low, rhs.low_gp());\n```\nIn line 2 `keep_alive.has(dst.low_gp())` returns true in that case as `dst.low_gp()` is the same as `rhs.low_gp()` which is in the `keep_alive` list.\nSo we call `GetUnusedRegister` and we guarantee that we don\u0027t use `dst.log_gp()`, or `rhs`. So instead we pick another register: `lhs.low_gp()` which is not in the `keep_alive` list.\nLine 6 doesn\u0027t do anything and line 7 then modifies `lhs.low_gp()`.",
+      "parentUuid": "26e4d7b5_2f58da98",
+      "range": {
+        "startLine": 6183,
+        "startChar": 3,
+        "endLine": 6183,
+        "endChar": 12
+      },
+      "revId": "f5874f8d8d637a691feb66a4824c2aa7e0a93a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
