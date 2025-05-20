@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73363f3a_9f35ab19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-20T06:31:36Z",
+      "side": 1,
+      "message": "PTAL. Multiple failures on this bot in a row... Let\u0027s let it block CQ fully.",
+      "revId": "72c0d9ffc065e1a03033dfe6e971387ebbcc2e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
