@@ -104,6 +104,30 @@
       },
       "revId": "0ca80a1965aab1fa87a32ecbef83bed3d5cfc7fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e51e4339_4a6204bd",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-05-20T18:28:55Z",
+      "side": 1,
+      "message": "Totally understandable, not complaining -- it was just that the example in the docs doesn\u0027t use \"deprecate soon\", so I missed it (it\u0027s mentioned, but the steps involving Chrome don\u0027t list it). Also possible I misread something. Anyway, happy to follow procedure :).",
+      "parentUuid": "7402da3f_a10dfcad",
+      "range": {
+        "startLine": 947,
+        "startChar": 2,
+        "endLine": 947,
+        "endChar": 15
+      },
+      "revId": "0ca80a1965aab1fa87a32ecbef83bed3d5cfc7fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
