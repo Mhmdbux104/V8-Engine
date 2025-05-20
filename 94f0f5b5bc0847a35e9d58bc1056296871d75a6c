@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "94f0f5b5bc0847a35e9d58bc1056296871d75a6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b389932_7bdb993d",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-05-20T11:15:55Z",
+      "side": 1,
+      "message": "nit: looks like we could provide this more generally, at least d8-console.cc has the same code too",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 62
+      },
+      "revId": "94f0f5b5bc0847a35e9d58bc1056296871d75a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
