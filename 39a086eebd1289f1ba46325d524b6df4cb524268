@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "792c6cb2_a840009a",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-20T14:53:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6c3e21d1_27d8e871",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 433,
+        "endChar": 71
+      },
+      "revId": "39a086eebd1289f1ba46325d524b6df4cb524268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1548257c_2cd9e906",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-19T15:36:56Z",
       "side": 1,
       "message": "Concerns raised on the proposal via https://github.com/WebAssembly/shared-everything-threads/issues/98",
+      "range": {
+        "startLine": 6186,
+        "startChar": 9,
+        "endLine": 6187,
+        "endChar": 50
+      },
+      "revId": "39a086eebd1289f1ba46325d524b6df4cb524268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e0e26f_86d8a411",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6187,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-20T14:53:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1548257c_2cd9e906",
       "range": {
         "startLine": 6186,
         "startChar": 9,
