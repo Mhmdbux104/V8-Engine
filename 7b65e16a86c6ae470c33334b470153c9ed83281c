@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d927f5a_f78db44b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "Adding also Jakob for debug/*.",
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe5833bb_71368099",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-05-19T14:07:17Z",
       "side": 1,
       "message": "I am not really familiar with `src/debug/`, but is it correct that this parameter is unused? And if there is no difference to the collection mode, do we need both the `CollectPreciseWasmData` and `CollectWasmData` variants if one just forwards to the other?\n\nAlso, nit casing: `collection_mode`",
+      "range": {
+        "startLine": 634,
+        "startChar": 46,
+        "endLine": 634,
+        "endChar": 60
+      },
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba005d2_72c094fb",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "I thought that we could ignore `collectionMode` for Wasm. For JS it can assume five values: `kBestEffort` and `kPreciseCount` rely on feedback vectors and do not apply here; `kPreciseBinary` tells if a function was ever called, `kBlockBinary` tells if a block was called. In my opinion for Wasm the only interesting case is `kBlockCount`, that collects the counters of each basic block.",
+      "parentUuid": "fe5833bb_71368099",
       "range": {
         "startLine": 634,
         "startChar": 46,
@@ -116,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25a1b9b_9e68c84c",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "Good point, that was a relic of old implementations.",
+      "parentUuid": "c2724038_e656048c",
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73774487_343ba29c",
@@ -146,6 +205,24 @@
       "writtenOn": "2025-05-19T14:07:17Z",
       "side": 1,
       "message": "High-level (possibly stupid) question, not a Liftoff-expert: Why do we need to emit \"for_debugging_ code\" with the block counters? I assume this spills more values to the stack to make them inspectable, does the block counter increment somehow rely on this? The dependency is not quite clear to me.",
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d4f4c9_f0faa059",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "This is due to a comment from Clemens, that in an initial implementation of `LiftoffCompiler::NextInstruction` (in a different CL) noticed that the code with two `if`s could be slow, given how often this function is called:\n\n    void NextInstruction(FullDecoder* decoder, WasmOpcode opcode) {\n      ...\n      // Add a single check, so that the fast path can be inlined while\n      // {EmitDebuggingInfo} stays outlined.\n      if (V8_UNLIKELY(for_debugging_)) {\n        EmitDebuggingInfo(decoder, opcode);\n      }\n\n      if (opcode !\u003d kExprLoop) {\n        // Coverage instrumention for \u0027loop\u0027 instructions is emitted in Loop().\n        MaybeEmitCoverageInstrumentation(decoder, opcode);\n      }\n      ...\n    }\n\nTo make this faster, we moved the `MaybeEmitCoverageInstrumentation` inside the `for_debugging_` check, but then we need to have that flag set when code coverage is enabled.",
+      "parentUuid": "8aec0108_ea66e2a0",
       "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -211,6 +288,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d4a52b3_4dea530c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "Yes it is better! :)",
+      "parentUuid": "c4df316b_ec0d257a",
+      "range": {
+        "startLine": 1371,
+        "startChar": 7,
+        "endLine": 1371,
+        "endChar": 39
+      },
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "600a54da_385bb2cd",
@@ -224,6 +325,30 @@
       "writtenOn": "2025-05-19T14:07:17Z",
       "side": 1,
       "message": "If we anyway use this as an `Address`, why not make the field of this type directly (I think that also makes the semantics clearer than a pointer).",
+      "range": {
+        "startLine": 1382,
+        "startChar": 34,
+        "endLine": 1382,
+        "endChar": 76
+      },
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0280453_dcf648a1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "600a54da_385bb2cd",
       "range": {
         "startLine": 1382,
         "startChar": 34,
@@ -299,6 +424,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "082e4450_f2787e01",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "819c0d80_94055861",
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d38a26b_77ded8f4",
@@ -312,6 +455,24 @@
       "writtenOn": "2025-05-19T14:07:17Z",
       "side": 1,
       "message": "leftover?",
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2429ce6f_472079b7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9795,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "Yes. :|",
+      "parentUuid": "0d38a26b_77ded8f4",
       "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -333,6 +494,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8039607c_5ec46052",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9858,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e222ecb_2018905f",
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "013b7734_4a7a6782",
@@ -346,6 +525,24 @@
       "writtenOn": "2025-05-19T14:07:17Z",
       "side": 1,
       "message": "nit: the `NativeModule` already points to the `WasmModule`, so I am wondering if (a) now `module` is superfluous, or (b) we could just store the information you need here in the `CompilationEnv`, not the whole native module.",
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8928ea2_bd7d1f53",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "013b7734_4a7a6782",
       "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -401,6 +598,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5c13f7_3bde20dc",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f96dca4_7b04d1e1",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4d7bcdb_53e6f4ea",
@@ -432,6 +653,24 @@
           ]
         }
       ],
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e6d965_83769f6a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-20T14:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4d7bcdb_53e6f4ea",
       "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
