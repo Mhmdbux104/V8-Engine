@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2728e961_972c5cf1",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4811,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-20T12:36:38Z",
+      "side": 1,
+      "message": "I moved the `#define` to register-arm.h now, and use this `#define` both here and in c-linkage.cc.\n\nEntering a frame here instead of just pushing `lr` interferes with stack unwinding.",
+      "parentUuid": "92f40d7c_1397e3a6",
+      "range": {
+        "startLine": 4811,
+        "startChar": 1,
+        "endLine": 4811,
+        "endChar": 7
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45e1a12c_648c1ad6",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-20T09:06:14Z",
       "side": 1,
       "message": "throughout, use CompareRoot (it will do tricks like for static roots, embed the static root constant as an immediate)",
+      "range": {
+        "startLine": 4824,
+        "startChar": 5,
+        "endLine": 4824,
+        "endChar": 13
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340685cb_e8ce69ef",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4824,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-20T12:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45e1a12c_648c1ad6",
       "range": {
         "startLine": 4824,
         "startChar": 5,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54114ce7_ae81cd61",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4825,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-20T12:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8762d86_c10345ad",
+      "range": {
+        "startLine": 4825,
+        "startChar": 8,
+        "endLine": 4825,
+        "endChar": 9
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92e614a6_65e426cb",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-05-20T09:06:14Z",
       "side": 1,
       "message": "I guess these comments need updating",
+      "range": {
+        "startLine": 2877,
+        "startChar": 45,
+        "endLine": 2877,
+        "endChar": 62
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8cb9ab3_26c519a0",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2877,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-20T12:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92e614a6_65e426cb",
       "range": {
         "startLine": 2877,
         "startChar": 45,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d5cb0a_a5c8bf81",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-20T12:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeef01c1_b8495a67",
+      "range": {
+        "startLine": 2896,
+        "startChar": 8,
+        "endLine": 2896,
+        "endChar": 42
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78dad78b_800f7aba",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-05-20T09:06:14Z",
       "side": 1,
       "message": "really it\u0027s not a \"move\", it\u0027s a \"stack restore\", since it\u0027s different for different arches.",
+      "range": {
+        "startLine": 2615,
+        "startChar": 27,
+        "endLine": 2615,
+        "endChar": 31
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd1242f_278a5702",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-20T12:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78dad78b_800f7aba",
       "range": {
         "startLine": 2615,
         "startChar": 27,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af24794d_655e6aef",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-20T12:36:38Z",
+      "side": 1,
+      "message": "Yes, `Drop(0)` does not generate any code.",
+      "parentUuid": "0925ba63_1c997a42",
+      "range": {
+        "startLine": 2221,
+        "startChar": 11,
+        "endLine": 2221,
+        "endChar": 38
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "101d6250_641e3b3b",
@@ -192,6 +360,30 @@
       "writtenOn": "2025-05-20T09:06:14Z",
       "side": 1,
       "message": "will this always be a fast API call?",
+      "range": {
+        "startLine": 1187,
+        "startChar": 25,
+        "endLine": 1187,
+        "endChar": 37
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c4d3a7_831c3cf5",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-20T12:36:38Z",
+      "side": 1,
+      "message": "No, this can be any C call, but if it is not a fast API call, then the flags in the CallDescriptor are such that no deopt trampoline will be generated.",
+      "parentUuid": "101d6250_641e3b3b",
       "range": {
         "startLine": 1187,
         "startChar": 25,
