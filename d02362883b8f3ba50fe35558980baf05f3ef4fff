@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc2c5f49_791d43c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-05-20T12:57:25Z",
+      "side": 1,
+      "message": "Surprizingly, the change of `t0` to `s1` (or to `s2`):\n```\n--- a/src/codegen/riscv/register-riscv.h\n+++ b/src/codegen/riscv/register-riscv.h\n@@ -29,7 +29,7 @@ namespace internal {\n // builtin-riscv64\n #define ALWAYS_ALLOCATABLE_GENERAL_REGISTERS(V)  \\\n              V(a0)  V(a1)  V(a2)  V(a3) \\\n-             V(a4)  V(a5)  V(a6)  V(a7)  V(t0)  \\\n+             V(a4)  V(a5)  V(a6)  V(a7)  V(s2)  \\\n              V(t1)  V(t2)  V(t4)  V(s7)  V(s8) V(s9) V(s10)\n\n```\ncauses assertions at build phase.",
+      "parentUuid": "bcbdfdcd_af99f93e",
+      "revId": "d02362883b8f3ba50fe35558980baf05f3ef4fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1be52c7_1b4d301b",
         "filename": "src/codegen/riscv/interface-descriptors-riscv-inl.h",
         "patchSetId": 2
