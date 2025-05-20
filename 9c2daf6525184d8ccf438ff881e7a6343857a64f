@@ -16,6 +16,23 @@
       "message": "Thanks Darius for the comments and suggestion! Patchset is updated. PTAL, Thanks!",
       "revId": "9c2daf6525184d8ccf438ff881e7a6343857a64f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f39380_30f19e05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-20T09:20:01Z",
+      "side": 1,
+      "message": "Perfect, thanks, LGTM :)",
+      "revId": "9c2daf6525184d8ccf438ff881e7a6343857a64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
