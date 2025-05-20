@@ -103,6 +103,30 @@
       },
       "revId": "7c514b8f48d03baf3860a9cf34109d56853103f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb318c12_ceccc2d6",
+        "filename": "test/inspector/runtime/error-stack-explicit-resource-management.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-05-20T18:15:40Z",
+      "side": 1,
+      "message": "I added this test for `Error.stack`. I applied your suggestion and changed the expected output as well. Thanks.",
+      "parentUuid": "8a67c2bc_4b7dc63d",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 86
+      },
+      "revId": "7c514b8f48d03baf3860a9cf34109d56853103f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
