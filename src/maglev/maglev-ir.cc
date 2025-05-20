@@ -6614,39 +6614,61 @@ void GenerateTransitionElementsKind(
   DCHECK(!compiler::AnyMapIsHeapNumber(transition_sources));
   DCHECK(!IsHeapNumberMap(*transition_target.object()));
 
+  Label* simple_transition = nullptr;
+  Label* complex_transition = nullptr;
+
   for (const compiler::MapRef transition_source : transition_sources) {
     bool is_simple = IsSimpleMapChangeTransition(
         transition_source.elements_kind(), transition_target.elements_kind());
 
-    // TODO(leszeks): If there are a lot of transition source maps, move the
-    // source into a register and share the deferred code between maps.
-    __ CompareTaggedAndJumpIf(
-        map, transition_source.object(), kEqual,
-        __ MakeDeferredCode(
+    if (is_simple) {
+      if (simple_transition == nullptr) {
+        simple_transition = __ MakeDeferredCode(
             [](MaglevAssembler* masm, Register object, Register map,
                RegisterSnapshot register_snapshot,
-               compiler::MapRef transition_target, bool is_simple,
-               ZoneLabelRef done, std::optional<Register> result_opt) {
-              if (is_simple) {
-                __ MoveTagged(map, transition_target.object());
-                __ StoreTaggedFieldWithWriteBarrier(
-                    object, HeapObject::kMapOffset, map, register_snapshot,
-                    MaglevAssembler::kValueIsCompressed,
-                    MaglevAssembler::kValueCannotBeSmi);
-              } else {
+               compiler::MapRef transition_target, ZoneLabelRef done,
+               std::optional<Register> result_opt) {
+              __ MoveTagged(map, transition_target.object());
+              __ StoreTaggedFieldWithWriteBarrier(
+                  object, HeapObject::kMapOffset, map, register_snapshot,
+                  MaglevAssembler::kValueIsCompressed,
+                  MaglevAssembler::kValueCannotBeSmi);
+              if (result_opt) {
+                __ MoveTagged(*result_opt, transition_target.object());
+              }
+              __ Jump(*done);
+            },
+            object, map, node->register_snapshot(), transition_target, done,
+            result_opt);
+      }
+      __ CompareTaggedAndJumpIf(map, transition_source.object(), kEqual,
+                                simple_transition);
+    } else {
+      if (complex_transition == nullptr) {
+        complex_transition = __ MakeDeferredCode(
+            [](MaglevAssembler* masm, Register object, Register map,
+               RegisterSnapshot register_snapshot,
+               compiler::MapRef transition_target, ZoneLabelRef done,
+               std::optional<Register> result_opt,
+               LazyDeoptInfo* lazy_deopt_info) {
+              {
                 SaveRegisterStateForCall save_state(masm, register_snapshot);
                 __ Push(object, transition_target.object());
                 __ Move(kContextRegister, masm->native_context().object());
                 __ CallRuntime(Runtime::kTransitionElementsKind);
-                save_state.DefineSafepoint();
+                save_state.DefineSafepointWithLazyDeopt(lazy_deopt_info);
               }
               if (result_opt) {
                 __ MoveTagged(*result_opt, transition_target.object());
               }
               __ Jump(*done);
             },
-            object, map, node->register_snapshot(), transition_target,
-            is_simple, done, result_opt));
+            object, map, node->register_snapshot(), transition_target, done,
+            result_opt, node->lazy_deopt_info());
+      }
+      __ CompareTaggedAndJumpIf(map, transition_source.object(), kEqual,
+                                complex_transition);
+    }
   }
 }
 
@@ -6659,6 +6681,7 @@ int TransitionElementsKind::MaxCallStackArgs() const {
 void TransitionElementsKind::SetValueLocationConstraints() {
   UseRegister(object_input());
   UseRegister(map_input());
+  UseRegister(context());
   DefineAsRegister(this);
 }
 
@@ -6687,6 +6710,7 @@ int TransitionElementsKindOrCheckMap::MaxCallStackArgs() const {
 void TransitionElementsKindOrCheckMap::SetValueLocationConstraints() {
   UseRegister(object_input());
   UseRegister(map_input());
+  UseRegister(context());
 }
 
 void TransitionElementsKindOrCheckMap::GenerateCode(
