@@ -2641,6 +2641,14 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
       }
 
       case StackFrame::BUILTIN: {
+        // For builtin frames we are guaranteed not to find a handler.
+        if (catchable_by_js) {
+          CHECK_EQ(-1, BuiltinFrame::cast(frame)->LookupExceptionHandlerInTable(
+                           nullptr, nullptr));
+        }
+        break;
+      }
+      case StackFrame::INTERNAL: {
         auto code = frame->GcSafeLookupCode();
         if (code->builtin_id() ==
             Builtin::kDeoptimizationEntry_LazyAfterFastCall) {
@@ -2681,11 +2689,6 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
                               code->InstructionStart(this, frame->pc()), offset,
                               code->constant_pool(), frame->sp(), frame->fp(),
                               visited_frames);
-        }
-        // For builtin frames we are guaranteed not to find a handler.
-        if (catchable_by_js) {
-          CHECK_EQ(-1, BuiltinFrame::cast(frame)->LookupExceptionHandlerInTable(
-                           nullptr, nullptr));
         }
         break;
       }

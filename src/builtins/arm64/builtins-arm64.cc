@@ -5408,13 +5408,13 @@ void Builtins::Generate_DeoptimizationEntry_LazyAfterFastCall(
   __ CompareRoot(scratch, RootIndex::kTheHoleValue);
   __ B(eq, &no_exception);
 
+  __ EnterFrame(StackFrame::INTERNAL);
   const RegList kCalleeSaveRegisters = {C_CALL_CALLEE_SAVE_REGISTERS};
   const DoubleRegList kCalleeSaveFPRegisters = {
       C_CALL_CALLEE_SAVE_FP_REGISTERS};
   // DeoptimizeEntry_Lazy uses the `lr` register to determine where the deopt
   // came from. The runtime call below overwrites the `lr` register. We have to
   // spill it on the stack here to preserve it.
-  __ Push<MacroAssembler::kSignLR>(lr, xzr);
   __ PushAll(kCalleeSaveFPRegisters);
   __ PushAll(kCalleeSaveRegisters);
   __ Mov(kContextRegister, Operand(Context::kNoContext));
@@ -5433,7 +5433,7 @@ void Builtins::Generate_DeoptimizationEntry_LazyAfterFastCall(
   __ bti(BranchTargetIdentifier::kBtiCall);
   __ PopAll(kCalleeSaveRegisters);
   __ PopAll(kCalleeSaveFPRegisters);
-  __ Pop<MacroAssembler::kAuthLR>(xzr, lr);
+  __ LeaveFrame(StackFrame::INTERNAL);
   __ bind(&no_exception);
   __ TailCallBuiltin(Builtin::kDeoptimizationEntry_Lazy);
 }

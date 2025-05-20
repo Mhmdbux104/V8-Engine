@@ -5100,6 +5100,8 @@ void Builtins::Generate_DeoptimizationEntry_LazyAfterFastCall(
   __ CompareRoot(rax, RootIndex::kTheHoleValue);
 
   __ j(equal, &no_exception);
+
+  __ EnterFrame(StackFrame::INTERNAL);
   const RegList kCalleeSaveRegisters = {C_CALL_CALLEE_SAVE_REGISTERS};
   const DoubleRegList kCalleeSaveFPRegisters = {
       C_CALL_CALLEE_SAVE_FP_REGISTERS};
@@ -5119,6 +5121,8 @@ void Builtins::Generate_DeoptimizationEntry_LazyAfterFastCall(
   __ CallRuntime(Runtime::FunctionId::kPropagateException);
   __ PopAll(kCalleeSaveRegisters);
   __ PopAll(kCalleeSaveFPRegisters);
+  __ LeaveFrame(StackFrame::INTERNAL);
+
   __ bind(&no_exception);
   __ TailCallBuiltin(Builtin::kDeoptimizationEntry_Lazy);
 }

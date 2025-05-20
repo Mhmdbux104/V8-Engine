@@ -4820,9 +4820,7 @@ void Builtins::Generate_DeoptimizationEntry_LazyAfterFastCall(
   const RegList kCalleeSaveRegisters = {C_CALL_CALLEE_SAVE_REGISTERS};
   const DoubleRegList kCalleeSaveFPRegisters = {
       C_CALL_CALLEE_SAVE_FP_REGISTERS};
-  // Just push lr instead of using `__ EnterFrame`, as an additional frame would
-  // interfere with stack unwinding.
-  __ Push(lr);
+  __ EnterFrame(StackFrame::INTERNAL);
   __ PushAll(kCalleeSaveFPRegisters);
   __ PushAll(kCalleeSaveRegisters);
   __ mov(kContextRegister, Operand(Context::kNoContext));
@@ -4840,7 +4838,7 @@ void Builtins::Generate_DeoptimizationEntry_LazyAfterFastCall(
   __ CallRuntime(Runtime::FunctionId::kPropagateException);
   __ PopAll(kCalleeSaveRegisters);
   __ PopAll(kCalleeSaveFPRegisters);
-  __ Pop(lr);
+  __ LeaveFrame(StackFrame::BUILTIN);
   __ bind(&no_exception);
   __ TailCallBuiltin(Builtin::kDeoptimizationEntry_Lazy);
 }
