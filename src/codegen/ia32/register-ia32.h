@@ -157,6 +157,8 @@ constexpr Register kRootRegister = ebx;
 constexpr DoubleRegister kFPReturnRegister0 = xmm0;
 constexpr DoubleRegister kScratchDoubleReg = xmm7;
 
+#define C_CALL_CALLEE_SAVE_REGISTERS esi, edi, ebx
+#define C_CALL_CALLEE_SAVE_FP_REGISTERS
 }  // namespace internal
 }  // namespace v8
 
