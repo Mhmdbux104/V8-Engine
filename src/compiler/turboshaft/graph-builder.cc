@@ -1977,20 +1977,32 @@ OpIndex GraphBuilder::Process(
                               Map(node->InputAt(4)),
                               ExternalArrayTypeOf(node->op()));
       return OpIndex::Invalid();
-    case IrOpcode::kTransitionAndStoreElement:
+    case IrOpcode::kTransitionAndStoreElement: {
+      compiler::FrameState lazy_frame_state{
+          NodeProperties::GetFrameStateInput(node)};
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          Map(lazy_frame_state.context()),
+          Map(NodeProperties::GetFrameStateInput(node)),
           TransitionAndStoreArrayElementOp::Kind::kElement,
           FastMapParameterOf(node->op()).object(),
           DoubleMapParameterOf(node->op()).object());
       return OpIndex::Invalid();
-    case IrOpcode::kTransitionAndStoreNumberElement:
+    }
+    case IrOpcode::kTransitionAndStoreNumberElement: {
+      compiler::FrameState lazy_frame_state{
+          NodeProperties::GetFrameStateInput(node)};
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          Map(lazy_frame_state.context()),
+          Map(NodeProperties::GetFrameStateInput(node)),
           TransitionAndStoreArrayElementOp::Kind::kNumberElement, {},
           DoubleMapParameterOf(node->op()).object());
       return OpIndex::Invalid();
+    }
     case IrOpcode::kTransitionAndStoreNonNumberElement: {
+      compiler::FrameState lazy_frame_state{
+          NodeProperties::GetFrameStateInput(node)};
       auto kind =
           ValueTypeParameterOf(node->op())
                   .Is(compiler::Type::BooleanOrNullOrUndefined())
@@ -1998,14 +2010,20 @@ OpIndex GraphBuilder::Process(
               : TransitionAndStoreArrayElementOp::Kind::kNonNumberElement;
       __ TransitionAndStoreArrayElement(
           Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
-          kind, FastMapParameterOf(node->op()).object(), {});
+          Map(lazy_frame_state.context()),
+          Map(NodeProperties::GetFrameStateInput(node)), kind,
+          FastMapParameterOf(node->op()).object(), {});
       return OpIndex::Invalid();
     }
-    case IrOpcode::kStoreSignedSmallElement:
+    case IrOpcode::kStoreSignedSmallElement: {
+      compiler::FrameState lazy_frame_state{
+          NodeProperties::GetFrameStateInput(node)};
       __ StoreSignedSmallElement(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                                 Map(node->InputAt(2)));
+                                 Map(node->InputAt(2)),
+                                 Map(lazy_frame_state.context()),
+                                 Map(NodeProperties::GetFrameStateInput(node)));
       return OpIndex::Invalid();
-
+    }
     case IrOpcode::kCompareMaps: {
       const ZoneRefSet<v8::internal::Map>& maps =
           CompareMapsParametersOf(node->op());
@@ -2364,16 +2382,24 @@ OpIndex GraphBuilder::Process(
           params.feedback());
     }
 
-    case IrOpcode::kTransitionElementsKind:
+    case IrOpcode::kTransitionElementsKind: {
+      compiler::FrameState frame_state{
+          NodeProperties::GetFrameStateInput(node)};
       __ TransitionElementsKind(Map(node->InputAt(0)),
+                                Map(frame_state.context()),
+                                Map(NodeProperties::GetFrameStateInput(node)),
                                 ElementsTransitionOf(node->op()));
       return OpIndex::Invalid();
+    }
     case IrOpcode::kTransitionElementsKindOrCheckMap: {
       DCHECK(dominating_frame_state.valid());
+      compiler::FrameState lazy_frame_state{
+          NodeProperties::GetFrameStateInput(node)};
       V<HeapObject> receiver = Map(node->InputAt(0));
       V<i::Map> map = __ LoadMapField(receiver);
       __ TransitionElementsKindOrCheckMap(
-          receiver, map, dominating_frame_state,
+          receiver, map, Map(lazy_frame_state.context()),
+          dominating_frame_state, Map(lazy_frame_state),
           ElementsTransitionWithMultipleSourcesOf(node->op()));
       return OpIndex::Invalid();
     }

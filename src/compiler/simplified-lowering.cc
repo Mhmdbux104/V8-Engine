@@ -4177,7 +4177,8 @@ class RepresentationSelector {
         } else {
           ProcessInput<T>(node, 2, UseInfo::AnyTagged());  // value
         }
-
+        ProcessInput<T>(node, NodeProperties::FirstFrameStateIndex(node),
+                        UseInfo::AnyTagged());
         ProcessRemainingInputs<T>(node, 3);
         SetOutput<T>(node, MachineRepresentation::kNone);
         return;
@@ -4671,14 +4672,20 @@ class RepresentationSelector {
             MachineRepresentation::kNone);
       }
       case IrOpcode::kTransitionElementsKind: {
-        return VisitUnop<T>(
+        VisitUnop<T>(
             node, UseInfo::CheckedHeapObjectAsTaggedPointer(FeedbackSource()),
             MachineRepresentation::kNone);
+        ProcessInput<T>(node, NodeProperties::FirstFrameStateIndex(node),
+                        UseInfo::AnyTagged());
+        return;
       }
       case IrOpcode::kTransitionElementsKindOrCheckMap: {
-        return VisitUnop<T>(
+        VisitUnop<T>(
             node, UseInfo::CheckedHeapObjectAsTaggedPointer(FeedbackSource()),
             MachineRepresentation::kNone);
+        ProcessInput<T>(node, NodeProperties::FirstFrameStateIndex(node),
+                        UseInfo::AnyTagged());
+        return;
       }
       case IrOpcode::kCompareMaps:
         return VisitUnop<T>(
