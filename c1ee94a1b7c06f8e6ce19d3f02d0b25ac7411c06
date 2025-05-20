@@ -16,6 +16,52 @@
       "message": "This... might be getting a bit out of hand, WDYT?",
       "revId": "c1ee94a1b7c06f8e6ce19d3f02d0b25ac7411c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9c92fd_f747fbc5",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-20T16:21:37Z",
+      "side": 1,
+      "message": "I still think the string kindness should be a different field.\n\nPretty diagram btw!",
+      "range": {
+        "startLine": 643,
+        "startChar": 0,
+        "endLine": 658,
+        "endChar": 52
+      },
+      "revId": "c1ee94a1b7c06f8e6ce19d3f02d0b25ac7411c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013e02b2_43ae1894",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-20T16:21:37Z",
+      "side": 1,
+      "message": "Cool snippet!",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 953,
+        "endChar": 15
+      },
+      "revId": "c1ee94a1b7c06f8e6ce19d3f02d0b25ac7411c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
