@@ -446,13 +446,14 @@ void DeoptAllOsrLoopsContainingDeoptExit(Isolate* isolate,
     if (it.current_bytecode() != interpreter::Bytecode::kJumpLoop) continue;
     bool has_osr_code = TryGetOptimizedOsrCode(isolate, vector, it, &code);
     if (has_osr_code) {
-      has_turbofan_code |= code->is_turbofanned();
-      has_maglev_code |= code->is_maglevved();
       bool exit_in_loop =
           base::IsInRange(deopt_exit_offset.ToInt(), it.GetJumpTargetOffset(),
                           it.current_offset());
       if (exit_in_loop) {
         osr_codes.push_back(code);
+      } else {
+        has_turbofan_code |= code->is_turbofanned();
+        has_maglev_code |= code->is_maglevved();
       }
     }
   }
