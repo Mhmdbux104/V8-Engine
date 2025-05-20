@@ -39,6 +39,53 @@
       },
       "revId": "7c514b8f48d03baf3860a9cf34109d56853103f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f1da85_172772d1",
+        "filename": "test/debugger/debug/debug-step-into-explicit-resource-management.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-05-20T04:52:12Z",
+      "side": 1,
+      "message": "Yes, this is expected. It is because V8 only ever emits one \"return\" bytecode per function. Any early returns are \"goto\" to the real \"return\" byte code.\n\nThis means for stepping you\u0027ll pause first on the \"return statement\" (goto bytecode) and then at the end of the function (the return bytecode).",
+      "parentUuid": "74516223_ecec3403",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "7c514b8f48d03baf3860a9cf34109d56853103f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a67c2bc_4b7dc63d",
+        "filename": "test/inspector/runtime/error-stack-explicit-resource-management.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-05-20T04:52:12Z",
+      "side": 1,
+      "message": "Is this for the `Error.stack` property or the call frames / async stack trace? For the latter the test harness has some helpers to print them a bit better.\n\nCall `session.setupScriptMap();` at the top of the file here, and then you can do:\n\n```\nsession.logCallFrames(params.stackTrace.callFrames);\nsession.logAsyncStackTrace(params.stackTrace.parent);\n```\n\nTo print the structured stack trace. For `Error.stack` you could extract the `description` of `exception` in `exceptionDetails`.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 86
+      },
+      "revId": "7c514b8f48d03baf3860a9cf34109d56853103f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
