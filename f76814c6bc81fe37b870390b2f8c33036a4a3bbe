@@ -22,6 +22,30 @@
       },
       "revId": "f76814c6bc81fe37b870390b2f8c33036a4a3bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7bb6d44_78904ae4",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-05-20T13:24:42Z",
+      "side": 1,
+      "message": "yes, definitely. thank you for the review.",
+      "parentUuid": "d3b054e8_5f7a2583",
+      "range": {
+        "startLine": 1516,
+        "startChar": 18,
+        "endLine": 1516,
+        "endChar": 38
+      },
+      "revId": "f76814c6bc81fe37b870390b2f8c33036a4a3bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
