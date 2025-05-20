@@ -130,7 +130,7 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '79fe6147149c124bf7b4370aa623db917609486b',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '2263856e4c6de03a8d6cfddebb4e5ef573af2d2e',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'cd169314af80e77a75eb25e2c0df8798f35bc04a',
   'buildtools/linux64': {
@@ -476,7 +476,7 @@ deps = {
   'third_party/perfetto':
     Var('android_url') + '/platform/external/perfetto.git' + '@' + '40b529923598b739b2892a536a7692eedbed5685',
   'third_party/protobuf':
-    Var('chromium_url') + '/chromium/src/third_party/protobuf.git' + '@' + '6ee9fb293d240f2f7ffb89a74ce915f06fad11a3',
+    Var('chromium_url') + '/chromium/src/third_party/protobuf.git' + '@' + 'cc4087cfb1a50514cdcd821f8fc0097e6fcbffc0',
   'third_party/re2/src':
     Var('chromium_url') + '/external/github.com/google/re2.git' + '@' + 'c84a140c93352cdabbfb547c531be34515b12228',
   'third_party/requests': {
@@ -534,7 +534,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '4821bf77c8c0b33c5fde3e95c894a455fd22ed8d',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '4e2e7b926a033fc85695da101404f79b7ce2d7a7',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '7f264ffa7ea055546c200c13bf476a5c44c30c8c',
   'tools/protoc_wrapper':
     Var('chromium_url') + '/chromium/src/tools/protoc_wrapper.git' + '@' + '502dcad5230ec1da544e7720b15d91782f040d9f',
   'third_party/abseil-cpp': {
