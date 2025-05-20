@@ -6,6 +6,7 @@
 #define V8_WASM_BASELINE_LIFTOFF_COMPILER_H_
 
 #include "src/wasm/function-compiler.h"
+#include "src/wasm/wasm-code-coverage.h"
 
 namespace v8 {
 namespace internal {
