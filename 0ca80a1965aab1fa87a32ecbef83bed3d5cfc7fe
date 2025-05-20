@@ -80,6 +80,30 @@
       },
       "revId": "0ca80a1965aab1fa87a32ecbef83bed3d5cfc7fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7402da3f_a10dfcad",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-20T17:09:37Z",
+      "side": 1,
+      "message": "We need one release with \"deprecate soon\" and one with \"deprecated\" before we can remove the APIs. That\u0027s what we signed up for.",
+      "parentUuid": "d1ad10d9_26c6eed4",
+      "range": {
+        "startLine": 947,
+        "startChar": 2,
+        "endLine": 947,
+        "endChar": 15
+      },
+      "revId": "0ca80a1965aab1fa87a32ecbef83bed3d5cfc7fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
