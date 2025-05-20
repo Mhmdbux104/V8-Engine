@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ece79f8_a269dd5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-05-20T17:28:42Z",
+      "side": 1,
+      "message": "The assertion mentioned above (assuming the changes in `src/builtins/riscv/builtins-riscv.cc` are reverted and `t0`--\u003e`s1`):\n```\n#\n# Fatal error in ../../src/compiler/backend/register-allocator.cc, line 1503\n# Debug check failed: is_input || is_output implies data()-\u003econfig()-\u003eIsAllocatableGeneralCode( operand-\u003efixed_register_index()).\n#\n#\n#\n#FailureMessage Object: 0x7f6caeffbd18\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n    .../chromium/v8/out/riscv64.debug/libv8_libbase.so(v8::base::debug::StackTrace::StackTrace()+0x1e) [0x7f6cc1a5f58e]\n    .../chromium/v8/out/riscv64.debug/libv8_libplatform.so(+0x4a3ed) [0x7f6cc19d13ed]\n    .../chromium/v8/out/riscv64.debug/libv8_libbase.so(V8_Fatal(char const*, int, char const*, ...)+0x205) [0x7f6cc1a39ff5]\n    .../chromium/v8/out/riscv64.debug/libv8_libbase.so(+0x4b9ac) [0x7f6cc1a399ac]\n    .../chromium/v8/out/riscv64.debug/libv8_libbase.so(V8_Dcheck(char const*, int, char const*)+0x4d) [0x7f6cc1a3a0cd]\n    ./mksnapshot(v8::internal::compiler::ConstraintBuilder::AllocateFixed(v8::internal::compiler::UnallocatedOperand*, int, bool, bool, bool)+0x794) [0x562ace8ff124]\n    ./mksnapshot(v8::internal::compiler::ConstraintBuilder::MeetConstraintsAfter(int)+0x397) [0x562ace900097]\n    ./mksnapshot(v8::internal::compiler::ConstraintBuilder::MeetRegisterConstraints(v8::internal::compiler::InstructionBlock const*)+0xb3) [0x562ace8ff2c3]\n    ./mksnapshot(v8::internal::compiler::ConstraintBuilder::MeetRegisterConstraints()+0x4d) [0x562ace8ff1fd]\n    ./mksnapshot(auto v8::internal::compiler::turboshaft::Pipeline::Run\u003cv8::internal::compiler::turboshaft::MeetRegisterConstraintsPhase\u003e()+0x118) [0x562acf31a0c8]\n    ./mksnapshot(v8::internal::compiler::turboshaft::Pipeline::AllocateRegisters(v8::internal::RegisterConfiguration const*, v8::internal::compiler::CallDescriptor*, bool)+0x123) [0x562acf319ce3]\n    ./mksnapshot(v8::internal::compiler::turboshaft::Pipeline::AllocateRegisters(v8::internal::compiler::CallDescriptor*)+0x68) [0x562acec34db8]\n    ./mksnapshot(v8::internal::compiler::turboshaft::Pipeline::GenerateCode(v8::internal::compiler::Linkage*, std::__Cr::shared_ptr\u003cv8::internal::compiler::OsrHelper\u003e, v8::internal::JumpOptimizationInfo*, v8::internal::ProfileDataFromFile\n const*, int)+0xf3) [0x562acf31c263]\n    ./mksnapshot(v8::internal::compiler::CodeAssemblerTurboshaftCompilationJob::ExecuteJobImpl(v8::internal::RuntimeCallStats*, v8::internal::LocalIsolate*)+0x15f) [0x562acec28d5f]\n    ./mksnapshot(v8::internal::OptimizedCompilationJob::ExecuteJob(v8::internal::RuntimeCallStats*, v8::internal::LocalIsolate*)+0x128) [0x562acc2fac48]\n    ./mksnapshot(v8::internal::OptimizingCompileTaskExecutor::RunCompilationJob(v8::internal::OptimizingCompileTaskState\u0026, v8::internal::Isolate*, v8::internal::LocalIsolate\u0026, v8::internal::TurbofanCompilationJob*)+0x23c) [0x562acc4502fc]\n    ./mksnapshot(v8::internal::OptimizingCompileTaskExecutor::CompileTask::Run(v8::JobDelegate*)+0x2d0) [0x562acc4586d0]\n    .../chromium/v8/out/riscv64.debug/libv8_libplatform.so(v8::platform::DefaultJobWorker::Run()+0xbe) [0x7f6cc19cf78e]\n    .../chromium/v8/out/riscv64.debug/libv8_libplatform.so(v8::platform::DefaultWorkerThreadsTaskRunner::WorkerThread::Run()+0xac) [0x7f6cc19d724c]\n    .../workspaces/sc/chromium/v8/out/riscv64.debug/libv8_libbase.so(v8::base::Thread::NotifyStartedAndRun()+0x32) [0x7f6cc1a5ec92]\n    .../chromium/v8/out/riscv64.debug/libv8_libbase.so(+0x6fbf3) [0x7f6cc1a5dbf3]\n    /lib/x86_64-linux-gnu/libc.so.6(+0x94ac3) [0x7f6cc0cb1ac3]\n    /lib/x86_64-linux-gnu/libc.so.6(+0x126850) [0x7f6cc0d43850]\nReturn code is -5\n```\nIt\u0027s from compiler side so the change `t0 \u003d\u003d\u003e s1 and/or s2` doesn\u0027t look an easy task to do. :-( WDYT?",
+      "parentUuid": "fc2c5f49_791d43c0",
+      "revId": "d02362883b8f3ba50fe35558980baf05f3ef4fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1be52c7_1b4d301b",
         "filename": "src/codegen/riscv/interface-descriptors-riscv-inl.h",
         "patchSetId": 2
