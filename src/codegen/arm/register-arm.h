@@ -335,6 +335,9 @@ constexpr DoubleRegister kFPReturnRegister0 = d0;
 
 constexpr Register kMaglevExtraScratchRegister = r9;
 
+#define C_CALL_CALLEE_SAVE_REGISTERS r4, r5, r6, r7, r8, r9, r10
+#define C_CALL_CALLEE_SAVE_FP_REGISTERS d8, d9, d10, d11, d12, d13, d14, d15
+
 }  // namespace internal
 }  // namespace v8
 
