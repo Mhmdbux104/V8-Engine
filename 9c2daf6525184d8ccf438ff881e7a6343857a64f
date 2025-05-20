@@ -33,6 +33,92 @@
       "message": "Perfect, thanks, LGTM :)",
       "revId": "9c2daf6525184d8ccf438ff881e7a6343857a64f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "284cab21_e1da5132",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-20T09:40:50Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "9c2daf6525184d8ccf438ff881e7a6343857a64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be03ed11_0b7153a9",
+        "filename": "src/compiler/turboshaft/use-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-20T09:40:50Z",
+      "side": 1,
+      "message": "Nit: `skips`",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "9c2daf6525184d8ccf438ff881e7a6343857a64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d469b2_fab1b434",
+        "filename": "src/compiler/turboshaft/use-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-20T09:40:50Z",
+      "side": 1,
+      "message": "Why do we only check the output for operations that produce exactly one value?\nWhat about let\u0027s say calls that might return multiple values, one of which might be S128? I guess, the revectorizer doesn\u0027t care about such cases? We should probably still document it somewhere.",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "9c2daf6525184d8ccf438ff881e7a6343857a64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21cdc550_5d12136b",
+        "filename": "src/compiler/turboshaft/use-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-20T09:40:50Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n                return op.outputs_rep().size() \u003d\u003d 1 \u0026\u0026\n                    op.outputs_rep()[0] \u003d\u003d RegisterRepresentation::Simd128();\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "9c2daf6525184d8ccf438ff881e7a6343857a64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
