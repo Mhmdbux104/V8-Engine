@@ -16,6 +16,190 @@
       "message": "PTAL",
       "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f40d7c_1397e3a6",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4811,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-20T09:06:14Z",
+      "side": 1,
+      "message": "why is this `#define`d here and not reusing the definitions in c-linkage.cc?\n\nwhy is lr a saved register rather than pushing a frame?",
+      "range": {
+        "startLine": 4811,
+        "startChar": 1,
+        "endLine": 4811,
+        "endChar": 7
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e1a12c_648c1ad6",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4824,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-20T09:06:14Z",
+      "side": 1,
+      "message": "throughout, use CompareRoot (it will do tricks like for static roots, embed the static root constant as an immediate)",
+      "range": {
+        "startLine": 4824,
+        "startChar": 5,
+        "endLine": 4824,
+        "endChar": 13
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8762d86_c10345ad",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4825,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-20T09:06:14Z",
+      "side": 1,
+      "message": "why not do this compare before the register push/pop? your scratch registers shouldn\u0027t be callee saved afaik",
+      "range": {
+        "startLine": 4825,
+        "startChar": 8,
+        "endLine": 4825,
+        "endChar": 9
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e614a6_65e426cb",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2877,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-20T09:06:14Z",
+      "side": 1,
+      "message": "I guess these comments need updating",
+      "range": {
+        "startLine": 2877,
+        "startChar": 45,
+        "endLine": 2877,
+        "endChar": 62
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeef01c1_b8495a67",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-20T09:06:14Z",
+      "side": 1,
+      "message": "there\u0027s no nop padding here?",
+      "range": {
+        "startLine": 2896,
+        "startChar": 8,
+        "endLine": 2896,
+        "endChar": 42
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78dad78b_800f7aba",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-20T09:06:14Z",
+      "side": 1,
+      "message": "really it\u0027s not a \"move\", it\u0027s a \"stack restore\", since it\u0027s different for different arches.",
+      "range": {
+        "startLine": 2615,
+        "startChar": 27,
+        "endLine": 2615,
+        "endChar": 31
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0925ba63_1c997a42",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-20T09:06:14Z",
+      "side": 1,
+      "message": "if kMaxSizeOfMoveAfterFastCall is 4, can this happen? Is it a case where claim_slots \u003d\u003d 0?",
+      "range": {
+        "startLine": 2221,
+        "startChar": 11,
+        "endLine": 2221,
+        "endChar": 38
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101d6250_641e3b3b",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-20T09:06:14Z",
+      "side": 1,
+      "message": "will this always be a fast API call?",
+      "range": {
+        "startLine": 1187,
+        "startChar": 25,
+        "endLine": 1187,
+        "endChar": 37
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
