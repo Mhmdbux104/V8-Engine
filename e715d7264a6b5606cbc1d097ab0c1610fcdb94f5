@@ -16,6 +16,184 @@
       "message": "PTAL. These decoder tests were still missing.",
       "revId": "e715d7264a6b5606cbc1d097ab0c1610fcdb94f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ece6f3b_935f6730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-20T16:19:47Z",
+      "side": 1,
+      "message": "LGTM with nits/question.",
+      "revId": "e715d7264a6b5606cbc1d097ab0c1610fcdb94f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e240b97e_2fbaebb9",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6097,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-20T16:19:47Z",
+      "side": 1,
+      "message": "nit: Maybe `OwnedFunctionSig`, since this is not really a (GC) handle? Also nice helper, would this be useful in other places as well and should thus be put in some header/somewhere wider?",
+      "range": {
+        "startLine": 6097,
+        "startChar": 6,
+        "endLine": 6097,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bf601674_866c7e98",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/unittests/wasm/function-body-decoder-unittest.cc",
+              "range": {
+                "startLine": 6097,
+                "startChar": 0,
+                "endLine": 6098,
+                "endChar": 0
+              },
+              "replacement": "class OwnedFunctionSig {\n"
+            },
+            {
+              "path": "test/unittests/wasm/function-body-decoder-unittest.cc",
+              "range": {
+                "startLine": 6099,
+                "startChar": 0,
+                "endLine": 6101,
+                "endChar": 0
+              },
+              "replacement": "  OwnedFunctionSig(std::initializer_list\u003cValueType\u003e returns,\n                   std::initializer_list\u003cValueType\u003e params) {\n"
+            },
+            {
+              "path": "test/unittests/wasm/function-body-decoder-unittest.cc",
+              "range": {
+                "startLine": 6146,
+                "startChar": 0,
+                "endLine": 6148,
+                "endChar": 0
+              },
+              "replacement": "  OwnedFunctionSig sig_get({element_type.Unpacked()}, {struct_type});\n  OwnedFunctionSig sig_set({}, {struct_type, element_type.Unpacked()});\n"
+            },
+            {
+              "path": "test/unittests/wasm/function-body-decoder-unittest.cc",
+              "range": {
+                "startLine": 6177,
+                "startChar": 0,
+                "endLine": 6181,
+                "endChar": 0
+              },
+              "replacement": "  OwnedFunctionSig sig_get({element_type.Unpacked()}, {array_type, kWasmI32});\n  OwnedFunctionSig sig_set({}, {array_type, kWasmI32, element_type.Unpacked()});\n"
+            },
+            {
+              "path": "test/unittests/wasm/function-body-decoder-unittest.cc",
+              "range": {
+                "startLine": 6231,
+                "startChar": 0,
+                "endLine": 6232,
+                "endChar": 0
+              },
+              "replacement": "  OwnedFunctionSig sig_get({element_type.Unpacked()}, {struct_type});\n"
+            },
+            {
+              "path": "test/unittests/wasm/function-body-decoder-unittest.cc",
+              "range": {
+                "startLine": 6251,
+                "startChar": 0,
+                "endLine": 6253,
+                "endChar": 0
+              },
+              "replacement": "  OwnedFunctionSig sig_get({element_type.Unpacked()}, {array_type, kWasmI32});\n"
+            },
+            {
+              "path": "test/unittests/wasm/function-body-decoder-unittest.cc",
+              "range": {
+                "startLine": 6287,
+                "startChar": 0,
+                "endLine": 6289,
+                "endChar": 0
+              },
+              "replacement": "  OwnedFunctionSig sig({element_type.Unpacked()},\n                       {struct_type, element_type.Unpacked()});\n"
+            },
+            {
+              "path": "test/unittests/wasm/function-body-decoder-unittest.cc",
+              "range": {
+                "startLine": 6321,
+                "startChar": 0,
+                "endLine": 6323,
+                "endChar": 0
+              },
+              "replacement": "  OwnedFunctionSig sig({element_type.Unpacked()},\n                       {array_type, kWasmI32, element_type.Unpacked()});\n"
+            },
+            {
+              "path": "test/unittests/wasm/function-body-decoder-unittest.cc",
+              "range": {
+                "startLine": 6370,
+                "startChar": 0,
+                "endLine": 6381,
+                "endChar": 0
+              },
+              "replacement": "  OwnedFunctionSig sig_struct_load_i32({kWasmI32}, {struct_i32});\n  OwnedFunctionSig sig_struct_load_i16({kWasmI32}, {struct_i16});\n  OwnedFunctionSig sig_struct_store_i32({}, {struct_i32, kWasmI32});\n  OwnedFunctionSig sig_struct_rmw_i32({kWasmI32}, {struct_i32, kWasmI32});\n  OwnedFunctionSig sig_array_load_i32({kWasmI32}, {array_i32, kWasmI32});\n  OwnedFunctionSig sig_array_load_i16({kWasmI32}, {array_i16, kWasmI32});\n  OwnedFunctionSig sig_array_store_i32({}, {array_i32, kWasmI32, kWasmI32});\n  OwnedFunctionSig sig_array_rmw_i32({kWasmI32},\n                                     {array_i32, kWasmI32, kWasmI32});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e715d7264a6b5606cbc1d097ab0c1610fcdb94f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b74afe_34db41ea",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6178,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-20T16:19:47Z",
+      "side": 1,
+      "message": "Just to understand: Why do we add the `i32` argument to the signature and `local.get 1` below?",
+      "revId": "e715d7264a6b5606cbc1d097ab0c1610fcdb94f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f5b5da_c2014b34",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6368,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-20T16:19:47Z",
+      "side": 1,
+      "message": "Where\u0027s that 2 coming from?",
+      "range": {
+        "startLine": 6368,
+        "startChar": 46,
+        "endLine": 6368,
+        "endChar": 48
+      },
+      "revId": "e715d7264a6b5606cbc1d097ab0c1610fcdb94f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
