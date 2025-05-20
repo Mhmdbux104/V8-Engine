@@ -16,6 +16,46 @@
       "message": "Added a comment referencing simdutf bug.",
       "revId": "0dd798f3cadaece16aa5e87bcac5a36025ab8828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c204d9_78b09ccf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-20T18:25:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0dd798f3cadaece16aa5e87bcac5a36025ab8828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ecdd1b_2b25a596",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-20T18:25:09Z",
+      "side": 1,
+      "message": "Please file an issue and do `TODO(number)`.",
+      "range": {
+        "startLine": 1214,
+        "startChar": 10,
+        "endLine": 1214,
+        "endChar": 17
+      },
+      "revId": "0dd798f3cadaece16aa5e87bcac5a36025ab8828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
