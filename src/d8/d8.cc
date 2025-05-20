@@ -5393,11 +5393,29 @@ void Worker::SetCurrentWorker(Worker* worker) {
 // static
 Worker* Worker::GetCurrentWorker() { return current_worker_; }
 
+// Stack size for workers is limited to 500KB because default stack size for
+// secondary threads is 512KB on macOS. See GetDefaultThreadStackSize() in
+// base/threading/platform_thread_apple.mm for details.
+//
+// For 32-bit Windows, the stack region always starts with an odd number of
+// reserved pages, followed by two guard pages, followed by the committed
+// memory for the stack, and the worker stack size need to be reduced
+// (https://crbug.com/1412239).
+//
+// Note: this constant was copied from Blink's v8_initializer.cc.
+#if defined(V8_TARGET_ARCH_32_BIT) && defined(V8_TARGET_OS_WIN)
+static constexpr int kWorkerMaxStackSize = 492 * 1024;
+#else
+static constexpr int kWorkerMaxStackSize = 500 * 1024;
+#endif
+
 void Worker::ExecuteInThread() {
   v8::base::FlushDenormalsScope denormals_scope(flush_denormals_);
 
   Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = Shell::array_buffer_allocator;
+  create_params.constraints.set_stack_limit(reinterpret_cast<uint32_t*>(
+      i::GetCurrentStackPosition() - kWorkerMaxStackSize));
   isolate_ = Isolate::New(create_params);
 
   // Make the Worker instance available to the whole thread.
