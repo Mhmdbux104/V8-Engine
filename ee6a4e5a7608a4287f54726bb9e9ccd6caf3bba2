@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad949c7b_0fa1cad9",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-20T06:38:20Z",
+      "side": 1,
+      "message": "I see, thanks! It works with `__builtin_FUNCTION()` instead of `__FUNCTION__`.",
+      "parentUuid": "a61dbce9_ee83c3f8",
+      "range": {
+        "startLine": 2002,
+        "startChar": 54,
+        "endLine": 2002,
+        "endChar": 60
+      },
+      "revId": "ee6a4e5a7608a4287f54726bb9e9ccd6caf3bba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a421043_791280b4",
@@ -102,6 +126,30 @@
       "writtenOn": "2025-05-19T12:26:04Z",
       "side": 1,
       "message": "nit: If using a default value for `caller` above, I think you could omit the explicit name here as well.",
+      "range": {
+        "startLine": 57,
+        "startChar": 58,
+        "endLine": 57,
+        "endChar": 72
+      },
+      "revId": "ee6a4e5a7608a4287f54726bb9e9ccd6caf3bba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c35623_70b4fa37",
+        "filename": "src/heap/memory-balancer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-20T06:38:20Z",
+      "side": 1,
+      "message": "I used \"MemoryBalancer\" here on purpose as this I believe is more helpful compared to \"RefreshLimit\".",
+      "parentUuid": "5a421043_791280b4",
       "range": {
         "startLine": 57,
         "startChar": 58,
