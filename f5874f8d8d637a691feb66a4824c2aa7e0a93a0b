@@ -70,6 +70,30 @@
       },
       "revId": "f5874f8d8d637a691feb66a4824c2aa7e0a93a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e1dc7c_6aad4b73",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6183,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-20T16:12:37Z",
+      "side": 1,
+      "message": "I think in general it is questionable whether the assembler should be allowed to call `GetUnusedRegister` without taking a `LiftoffRegList` as an argument for any already `pinned` registers.\nOn ia32 though we wouldn\u0027t have enough registers if we did that anyways.",
+      "parentUuid": "3718fd72_49d0d23c",
+      "range": {
+        "startLine": 6183,
+        "startChar": 3,
+        "endLine": 6183,
+        "endChar": 12
+      },
+      "revId": "f5874f8d8d637a691feb66a4824c2aa7e0a93a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
