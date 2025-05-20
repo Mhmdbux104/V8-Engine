@@ -4,7 +4,11 @@
 
 #include "src/heap/page-pool.h"
 
+#include <algorithm>
+
+#include "src/base/platform/mutex.h"
 #include "src/execution/isolate.h"
+#include "src/heap/large-page-metadata.h"
 #include "src/heap/memory-allocator.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/tasks/cancelable-task.h"
@@ -218,14 +222,18 @@ void PagePool::ReleaseOnTearDown(Isolate* isolate) {
       zone_pool_.ClearShared();
     }
   }
+
+  ReleaseLargePages();
 }
 
 void PagePool::ReleaseImmediately(Isolate* isolate) {
+  ReleaseLargePages();
   page_pool_.ClearLocal(isolate);
   zone_pool_.ClearLocal(isolate);
 }
 
 void PagePool::ReleaseImmediately() {
+  ReleaseLargePages();
   page_pool_.ClearLocal();
   page_pool_.ClearShared();
   zone_pool_.ClearLocal();
@@ -233,6 +241,7 @@ void PagePool::ReleaseImmediately() {
 }
 
 void PagePool::TearDown() {
+  ReleaseLargePages();
   page_pool_.TearDown();
   zone_pool_.TearDown();
 }
@@ -279,6 +288,47 @@ MutablePageMetadata* PagePool::Remove(Isolate* isolate) {
     return result.value().release();
   }
   return nullptr;
+}
+
+void PagePool::AddLarge(Isolate* isolate, LargePageMetadata* chunk) {
+  DCHECK_NOT_NULL(isolate);
+  // This method is called only on the main thread and only during the
+  // atomic pause so a lock is not needed.
+  DCHECK_NOT_NULL(chunk);
+  DCHECK(chunk->Chunk()->IsLargePage());
+  DCHECK_NE(chunk->Chunk()->executable(), EXECUTABLE);
+  chunk->ReleaseAllAllocatedMemory();
+  base::MutexGuard guard(&large_pool_mutex_);
+  large_pool_.push_back(chunk);
+}
+
+LargePageMetadata* PagePool::RemoveLarge(Isolate* isolate, size_t chunk_size) {
+  base::MutexGuard guard(&large_pool_mutex_);
+  auto selected = large_pool_.end();
+
+  for (auto it = large_pool_.begin(); it != large_pool_.end(); it++) {
+    const size_t page_size = (*it)->size();
+    if (page_size < chunk_size) continue;
+    if (selected == large_pool_.end() || page_size < (*selected)->size()) {
+      selected = it;
+    }
+  }
+
+  if (selected == large_pool_.end()) {
+    return nullptr;
+  }
+
+  LargePageMetadata* result = *selected;
+  large_pool_.erase(selected);
+  return result;
+}
+
+void PagePool::ReleaseLargePages() {
+  base::MutexGuard guard(&large_pool_mutex_);
+  for (LargePageMetadata* page : large_pool_) {
+    MemoryAllocator::DeleteMemoryChunk(page);
+  }
+  large_pool_.clear();
 }
 
 void PagePool::AddZoneReservation(Isolate* isolate,
