@@ -33,6 +33,23 @@
       "message": "ptal",
       "revId": "d40f281dd9e03a055c74a45e2830e5b954ec1121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d819eb_a0a330c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-20T08:01:03Z",
+      "side": 1,
+      "message": "another reviewer change since leszeks@ just walked in 😊\nPtal, the only diff to the previously landed version is the test fix: https://chromium-review.googlesource.com/c/v8/v8/+/6564412/1..2",
+      "revId": "d40f281dd9e03a055c74a45e2830e5b954ec1121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
