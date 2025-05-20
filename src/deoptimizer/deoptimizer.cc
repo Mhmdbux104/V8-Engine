@@ -1739,6 +1739,7 @@ bool Deoptimizer::DeoptExitIsInsideOsrLoop(Isolate* isolate,
 
   interpreter::BytecodeArrayIterator it(bytecode_array, osr_offset.ToInt());
   CHECK(it.CurrentBytecodeIsValidOSREntry());
+  it.SetOffset(it.GetJumpTargetOffset());
 
   for (; !it.done(); it.Advance()) {
     const int current_offset = it.current_offset();
