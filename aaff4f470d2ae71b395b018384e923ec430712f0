@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff0dee5_48833913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-21T09:34:02Z",
+      "side": 1,
+      "message": "PTAL. Spotted poor performance after looking at the bots more closely when evaluating the new allocation-offset instance for numfuzz.",
+      "revId": "aaff4f470d2ae71b395b018384e923ec430712f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b33444_3fd109da",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-21T09:34:02Z",
+      "side": 1,
+      "message": "These are chosen based on various recent slow-test stats on numfuzz:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8714465985176513281/+/u/Num_Fuzz_-_combined/slowest_tests\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8714447428522867569/+/u/Num_Fuzz_-_combined/slowest_tests\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8714449735016518657/+/u/Num_Fuzz_-_interrupt/slowest_tests\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8714449735016518657/+/u/Num_Fuzz_-_deopt/slowest_tests\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8714447426672888289/+/u/Num_Fuzz_-_delay/slowest_tests\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8714447426672888289/+/u/Num_Fuzz_-_marking/slowest_tests\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8714447426672888289/+/u/Num_Fuzz_-_combined/slowest_tests",
+      "revId": "aaff4f470d2ae71b395b018384e923ec430712f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ccc7d0_32dc51a8",
+        "filename": "tools/testrunner/testdata/testroot8/out/build/d8_mocked.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-21T09:34:02Z",
+      "side": 1,
+      "message": "C/P testroot8 from testroot7, except the status file. Both are used to test numfuzz. Currently there\u0027s no easy way to share some of the files somehow.",
+      "revId": "aaff4f470d2ae71b395b018384e923ec430712f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80d2724_26958642",
+        "filename": "tools/testrunner/testdata/testroot8/test/sweet/sweet.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-21T09:34:02Z",
+      "side": 1,
+      "message": "That\u0027s the only difference to test root 7.",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "aaff4f470d2ae71b395b018384e923ec430712f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
