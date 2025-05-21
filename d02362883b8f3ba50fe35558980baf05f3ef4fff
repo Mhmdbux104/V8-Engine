@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c173e1ca_15e882d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-05-21T02:00:09Z",
+      "side": 1,
+      "message": "```code\n// static\nconstexpr auto InterpreterDispatchDescriptor::registers() {\n  return RegisterArray(\n      kInterpreterAccumulatorRegister, kInterpreterBytecodeOffsetRegister,\n      kInterpreterBytecodeArrayRegister, kInterpreterDispatchTableRegister);\n}\n```\nkInterpreterBytecodeOffsetRegister is t0 defined in src/codegen/riscv/register-riscv.h:295",
+      "parentUuid": "4bfdca64_53ba0a5a",
+      "revId": "d02362883b8f3ba50fe35558980baf05f3ef4fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1be52c7_1b4d301b",
         "filename": "src/codegen/riscv/interface-descriptors-riscv-inl.h",
         "patchSetId": 2
