@@ -22,6 +22,30 @@
       },
       "revId": "3d2dff1a40e2d3756b6d501f82a27bd69ddd6b96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c620642d_b0e40bec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-21T12:27:06Z",
+      "side": 1,
+      "message": "Fair point. Done. Also renamed some referring code places and comments accordingly.",
+      "parentUuid": "ae3f2701_fc532d72",
+      "range": {
+        "startLine": 13,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "3d2dff1a40e2d3756b6d501f82a27bd69ddd6b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
