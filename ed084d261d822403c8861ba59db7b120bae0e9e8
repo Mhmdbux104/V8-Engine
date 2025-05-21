@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f8e6c9_b515d13f",
+        "filename": "src/maglev/riscv/maglev-assembler-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-05-21T10:04:16Z",
+      "side": 1,
+      "message": "could you update the comment as well ? (also pls edit abvoid -\u003e avoid)",
+      "revId": "ed084d261d822403c8861ba59db7b120bae0e9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
