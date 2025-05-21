@@ -57,6 +57,7 @@ void BaselineAssembler::RecordComment(const char* string) {
 }
 void BaselineAssembler::Trap() { __ Trap(); }
 void BaselineAssembler::DebugBreak() { __ DebugBreak(); }
+void BaselineAssembler::AssertInsideSandbox() { __ AssertInsideSandbox(); }
 void BaselineAssembler::CallRuntime(Runtime::FunctionId function, int nargs) {
   __ CallRuntime(function, nargs);
 }

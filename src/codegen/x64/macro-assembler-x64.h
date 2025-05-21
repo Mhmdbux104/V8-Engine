@@ -779,6 +779,7 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // SandboxHardwareSupport for more details.
   void EnterSandbox();
   void ExitSandbox();
+  void AssertInsideSandbox();
 
   // Transform a SandboxedPointer from/to its encoded form, which is used when
   // the pointer is stored on the heap and ensures that the pointer will always

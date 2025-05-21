@@ -537,6 +537,29 @@ void MacroAssembler::ExitSandbox() {
 #endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
 }
 
+void MacroAssembler::AssertInsideSandbox() {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  pushq(rax);
+  pushq(rcx);
+  pushq(rdx);
+
+  xorq(rcx, rcx);
+  xorq(rdx, rdx);
+
+  const int pkey = 0;
+  const int PKEY_DISABLE_WRITE = 2;
+
+  rdpkru();
+  andl(rax, Immediate(0b11 << (pkey * 2)));
+  cmpl(rax, Immediate(PKEY_DISABLE_WRITE));
+  Assert(equal, AbortReason::kUnexpectedSandboxMode);
+
+  popq(rdx);
+  popq(rcx);
+  popq(rax);
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+}
+
 void MacroAssembler::EncodeSandboxedPointer(Register value) {
   ASM_CODE_COMMENT(this);
 #ifdef V8_ENABLE_SANDBOX
@@ -924,7 +947,9 @@ void MacroAssembler::CallRecordWriteStub(Register object, Register slot_address,
   if (false) {
 #endif
   } else {
+    ExitSandbox();
     CallBuiltin(Builtins::RecordWrite(fp_mode));
+    EnterSandbox();
   }
 }
 
@@ -1146,10 +1171,11 @@ void MacroAssembler::Abort(AbortReason reason) {
   }
 
   // Without debug code, save the code size and just trap.
-  if (!v8_flags.debug_code || v8_flags.trap_on_abort) {
-    int3();
-    return;
-  }
+  // if (!v8_flags.debug_code || v8_flags.trap_on_abort) {
+  int3();
+  return;
+  //}
+  /*
 
   if (should_abort_hard()) {
     // We don't care if we constructed a frame. Just pretend we did.
@@ -1180,6 +1206,7 @@ void MacroAssembler::Abort(AbortReason reason) {
 
   // Control will not return here.
   int3();
+  */
 }
 
 void MacroAssembler::CallRuntime(const Runtime::Function* f,
@@ -4871,6 +4898,8 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
   Label delete_allocated_handles;
   Label leave_exit_frame;
 
+  __ ExitSandbox();
+
   using ER = ExternalReference;
 
   Isolate* isolate = masm->isolate();
@@ -4967,6 +4996,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
   __ AssertJSAny(return_value, scratch,
                  AbortReason::kAPICallReturnedInvalidObject);
 
+  __ EnterSandbox();
   if (argc_operand == nullptr) {
     DCHECK_NE(slots_to_drop_on_return, 0);
     __ ret(slots_to_drop_on_return * kSystemPointerSize);

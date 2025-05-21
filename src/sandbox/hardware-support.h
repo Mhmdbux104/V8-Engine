@@ -33,6 +33,13 @@ class V8_EXPORT_PRIVATE SandboxHardwareSupport {
   // before and succeeded in allocating the memory protection keys.
   static bool IsActive();
 
+  // Enable sandbox hardware support for the current thread.
+  //
+  // Any thread that wishes to use EnterSandbox/ExitSandbox must first call
+  // this function. Internally, this will ensure that the thread's stack memory
+  // is correctly set up for hardware sandboxing.
+  static void EnableForCurrentThread();
+
   // Register the memory for the sandbox.
   //
   // This will set up the memory protection keys for the sandbox address space.

@@ -351,6 +351,8 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   Label invoke, handler_entry, exit;
   Label not_outermost_js, not_outermost_js_2;
 
+  __ EnterSandbox();
+
   {
     NoRootArrayScope uninitialized_root_register(masm);
 
@@ -547,6 +549,8 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   __ popq(r13);
   __ popq(r12);
   __ addq(rsp, Immediate(2 * kSystemPointerSize));  // remove markers
+
+  __ ExitSandbox();
 
   // Restore frame pointer and return.
   __ popq(rbp);
@@ -1111,6 +1115,8 @@ void ResetFeedbackVectorOsrUrgency(MacroAssembler* masm,
 void Builtins::Generate_InterpreterEntryTrampoline(
     MacroAssembler* masm, InterpreterEntryTrampolineMode mode) {
   Register closure = rdi;
+
+  __ AssertInsideSandbox();
 
   // Get the bytecode array from the function object and load it into
   // kInterpreterBytecodeArrayRegister.
@@ -3680,6 +3686,10 @@ void GenerateExceptionHandlingLandingPad(MacroAssembler* masm,
 }
 
 void JSToWasmWrapperHelper(MacroAssembler* masm, wasm::Promise mode) {
+  // TODO(saelo): in the future it would be nice if we could entirely stay
+  // within the sandbox when switching between Wasm and JS.
+  __ ExitSandbox();
+
   bool stack_switch = mode == wasm::kPromise || mode == wasm::kStressSwitch;
   __ EnterFrame(stack_switch ? StackFrame::STACK_SWITCH
                              : StackFrame::JS_TO_WASM);
@@ -3797,7 +3807,9 @@ void JSToWasmWrapperHelper(MacroAssembler* masm, wasm::Promise mode) {
   // stack layout. We could add a signature hash and pass it through to verify
   // it here, but an attacker that could corrupt the signature could also
   // corrupt that signature hash (which is outside of the sandbox).
+  __ EnterSandbox();
   __ CallWasmCodePointerNoSignatureCheck(call_target);
+  __ ExitSandbox();
 
   __ movq(
       thread_in_wasm_flag_addr,
@@ -3858,6 +3870,7 @@ void JSToWasmWrapperHelper(MacroAssembler* masm, wasm::Promise mode) {
 
   __ LeaveFrame(stack_switch ? StackFrame::STACK_SWITCH
                              : StackFrame::JS_TO_WASM);
+  __ EnterSandbox();
   __ ret(0);
 
   // Catch handler for the stack-switching wrapper: reject the promise with the
@@ -4227,6 +4240,8 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
 
   using ER = ExternalReference;
 
+  __ ExitSandbox();
+
   // rax: number of arguments including receiver
   // rbx: pointer to C function  (C callee-saved)
   // rbp: frame pointer of calling JS frame (restored after C call)
@@ -4357,6 +4372,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
     __ leaq(rsp, Operand(kArgvRegister, kReceiverOnStackSize));
     __ PushReturnAddressFrom(rcx);
   }
+  __ EnterSandbox();
   __ ret(0);
 
   // Handling of exception.
@@ -4832,6 +4848,8 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
                                   DeoptimizeKind deopt_kind) {
   Isolate* isolate = masm->isolate();
 
+  __ ExitSandbox();
+
   // Save all xmm (simd / double) registers, they will later be copied to the
   // deoptimizer's FrameDescription.
   static constexpr int kXmmRegsSize = kSimd128Size * XMMRegister::kNumRegisters;
@@ -5022,6 +5040,8 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
 
   __ movb(__ ExternalReferenceAsOperand(IsolateFieldId::kStackIsIterable),
           Immediate(1));
+
+  __ EnterSandbox();
 
   // Return to the continuation point.
   __ ret(0);

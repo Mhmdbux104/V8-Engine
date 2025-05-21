@@ -1664,6 +1664,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
 #endif  // V8_ENABLE_WEBASSEMBLY
       int pc_offset;
+      __ ExitSandbox();
       if (HasImmediateInput(instr, 0)) {
         ExternalReference ref = i.InputExternalReference(0);
         pc_offset = __ CallCFunction(ref, num_gp_parameters + num_fp_parameters,
@@ -1674,6 +1675,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
             __ CallCFunction(func, num_gp_parameters + num_fp_parameters,
                              set_isolate_data_slots, &return_location);
       }
+      __ EnterSandbox();
 
       RecordSafepoint(instr->reference_map(), pc_offset);
 

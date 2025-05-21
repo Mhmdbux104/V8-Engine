@@ -979,6 +979,13 @@ class LiftoffCompiler {
 
     __ CodeEntry();
 
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+    if (v8_flags.debug_code) {
+      // Wasm code should always execute in sandboxed mode.
+      __ AssertInsideSandbox();
+    }
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+
     if (v8_flags.wasm_inlining) {
       CODE_COMMENT("frame setup");
       int declared_func_index =

@@ -37,6 +37,29 @@ bool SandboxHardwareSupport::TryActivateBeforeThreadCreation() {
     return false;
   }
 
+  DCHECK(IsActive());
+
+  EnableForCurrentThread();
+
+  return true;
+}
+
+// static
+bool SandboxHardwareSupport::IsActive() {
+  DCHECK_IMPLIES(
+      sandbox_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey,
+      extension_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey &&
+          extension_pkey_ != sandbox_pkey_);
+  DCHECK_IMPLIES(
+      sandbox_pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey,
+      extension_pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey);
+  return sandbox_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey;
+}
+
+// static
+void SandboxHardwareSupport::EnableForCurrentThread() {
+  if (!IsActive()) return;
+
   // Signal handlers may run without access to any non-default pkeys (for
   // example on older Linux kernels). As such, they must all be registered with
   // SA_ONSTACK and we must have an alternative stack available. Otherwise,
@@ -53,22 +76,8 @@ bool SandboxHardwareSupport::TryActivateBeforeThreadCreation() {
   // the extension_pkey_ to it here. For now, only the main thread should ever
   // execute sandboxed code, but in the future we might have to do the same for
   // other thread's stacks.
-  CHECK(base::MemoryProtectionKey::SetKeyForCurrentStack(extension_pkey_));
-
-  DCHECK(IsActive());
-  return true;
-}
-
-// static
-bool SandboxHardwareSupport::IsActive() {
-  DCHECK_IMPLIES(
-      sandbox_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey,
-      extension_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey &&
-          extension_pkey_ != sandbox_pkey_);
-  DCHECK_IMPLIES(
-      sandbox_pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey,
-      extension_pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey);
-  return sandbox_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey;
+  CHECK(
+      base::MemoryProtectionKey::SetKeyForCurrentThreadsStack(extension_pkey_));
 }
 
 // static
