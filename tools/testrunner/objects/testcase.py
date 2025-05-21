@@ -345,6 +345,10 @@ class TestCase(object):
     return statusfile.HEAVY in self._statusfile_outcomes
 
   @property
+  def is_rare(self):
+    return statusfile.RARE in self._statusfile_outcomes
+
+  @property
   def is_slow(self):
     return statusfile.SLOW in self._statusfile_outcomes
 
