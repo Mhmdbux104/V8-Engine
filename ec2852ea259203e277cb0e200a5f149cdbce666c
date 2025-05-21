@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a186b0d0_7750f131",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-21T07:39:52Z",
+      "side": 1,
+      "message": "Good suggestion! I renamed it.",
+      "parentUuid": "237b1042_4574774b",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a675b6f_600954b5",
@@ -190,6 +208,24 @@
       "side": 1,
       "message": "I think it would be enough to check IDs of one multiversion builtin assuming that all of them will be generated using the same `WITH_GEARBOX` macro.",
       "parentUuid": "6e967cc2_f4b90f0b",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "468f2774_3524c431",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-21T07:39:52Z",
+      "side": 1,
+      "message": "Yes, in the `UpdatePlaceholderBuiltin` we just call `DCHECK_EQ(Builtins::GetNextBuiltin(potential_generic_code_-\u003ebuiltin_id()), potential_ISX_code_-\u003ebuiltin_id());` once when we iterate over the placeholder builtin.",
+      "parentUuid": "be2decf3_12716f40",
       "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -296,6 +332,24 @@
       "side": 1,
       "message": "You are right! Sorry for the noise.\n\nI think \n`DCHECK_EQ(isolate_-\u003ebuiltins()-\u003ecode(builtin_id)-\u003ebuiltin_id(), builtin_id)` doesn\u0027t give us much.\n\nOne more idea that might drastically simplify things. What if we add a `Code` flag `IsPlaceholderBuiltin` and use that as a predicate for detecting placeholder objects?",
       "parentUuid": "72d1248e_b6139c49",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51bbb201_5d375a1c",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-21T07:39:52Z",
+      "side": 1,
+      "message": "I tried to introduce the bit inside `Code` flag, PTAL, but I though it seems we could only use it `deserializer`, because when in `serializer` we have not set the bit yet.",
+      "parentUuid": "afa84f35_caccfc06",
       "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
