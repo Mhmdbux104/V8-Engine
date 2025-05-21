@@ -1712,6 +1712,27 @@
   # BUG(v8:13882) Skipped until we have a solution.
   'compiler/osr-literals': [SKIP],
   'compiler/osr-literals-adapted': [SKIP],
+
+  # Slow tests that we only choose randomly on NumFuzz.
+  'compiler/division-by-constant': [RARE, PASS],
+  'compiler/inlining-exponential': [RARE, PASS],
+  'es6/big-weakmap': [RARE, PASS],
+  'harmony/atomics-waitasync-*': [RARE, PASS],
+  'harmony/regexp-property-*': [RARE, PASS],
+  'harmony/sharedarraybuffer-worker-gc-stress': [RARE, PASS],
+  'regress/regress-1000635': [RARE, PASS],
+  'regress/regress-1020031': [RARE, PASS],
+  'regress/regress-crbug-632800': [RARE, PASS],
+  'regress/regress-crbug-854299': [RARE, PASS],
+  'regress/wasm/regress-808848': [RARE, PASS],
+  'shared-memory/*': [RARE, PASS],
+  'typedarray-growablesharedarraybuffer-atomics': [RARE, PASS],
+  'wasm/atomics-memory64': [RARE, PASS],
+  'wasm/futex': [RARE, PASS],
+  'wasm/many-modules': [RARE, PASS],
+  'wasm/max-wasm-functions': [RARE, PASS],
+  'wasm/memory-resizable-buffer-array-*': [RARE, PASS],
+  'wasm/shared-memory*': [RARE, PASS],
 }], # gc_fuzzer or deopt_fuzzer or interrupt_fuzzer
 
 ##############################################################################
