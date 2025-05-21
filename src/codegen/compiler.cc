@@ -187,6 +187,7 @@ class CompilerTracer : public AllStatic {
                                        bool osr, double ms_prepare,
                                        double ms_execute, double ms_finalize) {
     if (!v8_flags.trace_opt) return;
+    function->raw_feedback_cell()->Print();
     CodeTracer::Scope scope(isolate->GetCodeTracer());
     PrintTracePrefix(scope, "completed compiling", function, CodeKind::MAGLEV);
     if (osr) PrintF(scope.file(), " OSR");
@@ -1040,7 +1041,14 @@ class OptimizedCodeCache : public AllStatic {
 
     if (IsOSR(osr_offset)) {
       DCHECK(CodeKindCanOSR(kind));
-      DCHECK(!is_function_context_specializing);
+      if (is_function_context_specializing &&
+          function->raw_feedback_cell()->map() !=
+              ReadOnlyRoots(isolate).one_closure_cell_map()) {
+        feedback_vector->ClearOptimizedOsrCode(
+            isolate,
+            handle(function->shared()->GetBytecodeArray(isolate), isolate));
+        return;
+      }
       Tagged<SharedFunctionInfo> shared = function->shared();
       Handle<BytecodeArray> bytecode(shared->GetBytecodeArray(isolate),
                                      isolate);
@@ -4576,8 +4584,11 @@ void Compiler::PostInstantiation(Isolate* isolate,
     JSFunction::InitializeFeedbackCell(isolate, function, is_compiled_scope,
                                        false);
 
-#ifndef V8_ENABLE_LEAPTIERING
     if (function->has_feedback_vector()) {
+      function->feedback_vector()->ClearOptimizedOsrCode(
+          isolate,
+          handle(function->shared()->GetBytecodeArray(isolate), isolate));
+#ifndef V8_ENABLE_LEAPTIERING
       // Evict any deoptimized code on feedback vector. We need to do this after
       // creating the closure, since any heap allocations could trigger a GC and
       // deoptimized the code on the feedback vector. So check for any
@@ -4591,8 +4602,8 @@ void Compiler::PostInstantiation(Isolate* isolate,
         DCHECK(function->shared()->is_compiled());
         function->UpdateOptimizedCode(isolate, code);
       }
-    }
 #endif  // !V8_ENABLE_LEAPTIERING
+    }
 
     if (v8_flags.always_turbofan && shared->allows_lazy_compilation() &&
         !shared->optimization_disabled() &&

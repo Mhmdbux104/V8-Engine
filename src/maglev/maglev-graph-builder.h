@@ -245,6 +245,9 @@ class MaglevGraphBuilder {
       graph()->parameters().push_back(v);
       SetArgument(i, v);
     }
+    if (compilation_unit_->is_osr()) {
+      OsrAnalyzePrequel();
+    }
 
     BuildRegisterFrameInitialization();
 
@@ -268,10 +271,6 @@ class MaglevGraphBuilder {
       CHECK(scope_info.HasContext());
       graph()->record_scope_info(GetContext(), scope_info);
     }
-    if (compilation_unit_->is_osr()) {
-      OsrAnalyzePrequel();
-    }
-
     BuildBody();
   }
 

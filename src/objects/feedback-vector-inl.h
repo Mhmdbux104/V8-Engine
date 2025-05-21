@@ -316,6 +316,25 @@ void FeedbackVector::RecomputeOptimizedOsrCodeFlags(
   }
 }
 
+void FeedbackVector::ClearOptimizedOsrCode(
+    Isolate* isolate, Handle<BytecodeArray> bytecode_array) {
+  if (!maybe_has_optimized_osr_code()) return;
+  interpreter::BytecodeArrayIterator it(bytecode_array);
+  for (; !it.done(); it.Advance()) {
+    if (it.current_bytecode() != interpreter::Bytecode::kJumpLoop) continue;
+    auto slot_idx = it.GetSlotOperand(2);
+    if (GetOptimizedOsrCode(isolate, {}, slot_idx)) {
+      Set(slot_idx, ClearedValue(isolate));
+    }
+  }
+  if (maybe_has_maglev_osr_code()) {
+    set_maybe_has_optimized_osr_code(false, CodeKind::MAGLEV);
+  }
+  if (maybe_has_turbofan_osr_code()) {
+    set_maybe_has_optimized_osr_code(false, CodeKind::TURBOFAN_JS);
+  }
+}
+
 // Conversion from an integer index to either a slot or an ic slot.
 // static
 FeedbackSlot FeedbackVector::ToSlot(intptr_t index) {
