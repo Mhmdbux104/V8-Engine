@@ -2510,6 +2510,9 @@ DEFINE_BOOL(riscv_b_extension, false,
 DEFINE_BOOL(
     use_aliases, true,
     "use aliases for instruction mnemonics when printing code (RISCV only)")
+
+DEFINE_BOOL(riscv_scalar_unaligned_access, false,
+            "support misaligned scalar memory access (RISCV only)")
 #endif
 
 // Controlling source positions for Torque/CSA code.
