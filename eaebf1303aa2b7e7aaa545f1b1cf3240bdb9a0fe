@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99813158_70de730d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-21T21:44:30Z",
+      "side": 1,
+      "message": "See b/417265048 for details. There are some bugs in how epochs work with the Rust import, so temporal_capi 0.0.6-\u003e0.0.7 are stored in the same epoch but have a breaking change. This prepares v8 for the upcoming change",
+      "revId": "eaebf1303aa2b7e7aaa545f1b1cf3240bdb9a0fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
