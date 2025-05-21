@@ -4739,6 +4739,14 @@ void LiftoffAssembler::set_trap_on_oob_mem64(Register index, uint64_t max_index,
   j(above_equal, trap_label);
 }
 
+void LiftoffAssembler::emit_inc_block_counter(Address counters_address,
+                                              uint32_t block_index) {
+  Register counter_addr = kScratchRegister;
+  movq(counter_addr, Immediate64((uint64_t)counters_address +
+                                 block_index * sizeof(uint32_t)));
+  incl(Operand(counter_addr, 0));
+}
+
 void LiftoffAssembler::StackCheck(Label* ool_code) {
   cmpq(rsp, StackLimitAsOperand(StackLimitKind::kInterruptStackLimit));
   j(below_equal, ool_code);

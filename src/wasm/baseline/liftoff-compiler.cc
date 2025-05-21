@@ -26,6 +26,7 @@
 #include "src/utils/utils.h"
 #include "src/wasm/baseline/liftoff-assembler-inl.h"
 #include "src/wasm/baseline/liftoff-register.h"
+#include "src/wasm/basic-block-calculator.h"
 #include "src/wasm/compilation-environment-inl.h"
 #include "src/wasm/function-body-decoder-impl.h"
 #include "src/wasm/function-compiler.h"
@@ -608,12 +609,15 @@ class LiftoffCompiler {
                   CompilationEnv* env, Zone* zone,
                   std::unique_ptr<AssemblerBuffer> buffer,
                   DebugSideTableBuilder* debug_sidetable_builder,
-                  const LiftoffOptions& options)
+                  const LiftoffOptions& options,
+                  WasmFunctionCoverageData* coverage_data)
       : asm_(zone, std::move(buffer)),
         descriptor_(GetLoweredCallDescriptor(zone, call_descriptor)),
         env_(env),
         debug_sidetable_builder_(debug_sidetable_builder),
-        for_debugging_(options.for_debugging),
+        for_debugging_(v8_flags.wasm_code_coverage && !options.for_debugging
+                           ? kForDebugging
+                           : options.for_debugging),
         func_index_(options.func_index),
         out_of_line_code_(zone),
         source_position_table_builder_(zone),
@@ -622,6 +626,7 @@ class LiftoffCompiler {
         safepoint_table_builder_(zone_),
         next_breakpoint_ptr_(options.breakpoints.begin()),
         next_breakpoint_end_(options.breakpoints.end()),
+        coverage_current_code_range_(0),
         dead_breakpoint_(options.dead_breakpoint),
         handlers_(zone),
         max_steps_(options.max_steps),
@@ -639,6 +644,13 @@ class LiftoffCompiler {
         next_breakpoint_ptr_ == next_breakpoint_end_,
         next_breakpoint_ptr_ == nullptr && next_breakpoint_end_ == nullptr);
     DCHECK_IMPLIES(!for_debugging_, debug_sidetable_builder_ == nullptr);
+
+    if (v8_flags.wasm_code_coverage) {
+      DCHECK_NOT_NULL(coverage_data);
+      coverage_code_ranges_ = coverage_data->GetCodeRanges();
+      coverage_counts_ =
+          reinterpret_cast<Address>(coverage_data->GetCountsBuffer());
+    }
   }
 
   bool did_bailout() const { return bailout_reason_ != kSuccess; }
@@ -1362,6 +1374,28 @@ class LiftoffCompiler {
     }
   }
 
+  void EmitCoverageInstrumentationIfReachable(FullDecoder* decoder,
+                                              WasmOpcode opcode) {
+    if (!decoder->control_at(0)->reachable()) return;
+
+    while (coverage_current_code_range_ < coverage_code_ranges_.size()) {
+      if (coverage_code_ranges_[coverage_current_code_range_].end <
+          decoder->position()) {
+        coverage_current_code_range_++;
+      } else if (coverage_code_ranges_[coverage_current_code_range_].start <=
+                 decoder->position()) {
+        // Emit code coverage instrumentation.
+        __ emit_inc_block_counter(coverage_counts_,
+                                  coverage_current_code_range_);
+        coverage_current_code_range_++;
+        return;
+      } else {
+        return;
+      }
+    }
+    DCHECK_EQ(coverage_current_code_range_, coverage_code_ranges_.size());
+  }
+
   void NextInstruction(FullDecoder* decoder, WasmOpcode opcode) {
     TraceCacheState(decoder);
     SLOW_DCHECK(__ ValidateCacheState());
@@ -1379,7 +1413,14 @@ class LiftoffCompiler {
 
     // Add a single check, so that the fast path can be inlined while
     // {EmitDebuggingInfo} stays outlined.
-    if (V8_UNLIKELY(for_debugging_)) EmitDebuggingInfo(decoder, opcode);
+    if (V8_UNLIKELY(for_debugging_)) {
+      EmitDebuggingInfo(decoder, opcode);
+
+      if (v8_flags.wasm_code_coverage && (opcode != kExprLoop)) {
+        // Coverage instrumention for 'loop' instructions is emitted in Loop().
+        EmitCoverageInstrumentationIfReachable(decoder, opcode);
+      }
+    }
   }
 
   void EmitBreakpoint(FullDecoder* decoder) {
@@ -1418,6 +1459,10 @@ class LiftoffCompiler {
     loop->label_state.Split(*__ cache_state());
 
     PushControl(loop);
+
+    if (V8_UNLIKELY(v8_flags.wasm_code_coverage)) {
+      EmitCoverageInstrumentationIfReachable(decoder, kExprLoop);
+    }
 
     if (!dynamic_tiering()) {
       // When the budget-based tiering mechanism is enabled, use that to
@@ -9861,6 +9906,11 @@ class LiftoffCompiler {
   const int* next_breakpoint_ptr_ = nullptr;
   const int* next_breakpoint_end_ = nullptr;
 
+  // Code coverage.
+  base::Vector<const WasmCodeRange> coverage_code_ranges_;
+  uint32_t coverage_current_code_range_;
+  Address coverage_counts_;
+
   // Introduce a dead breakpoint to ensure that the calculation of the return
   // address in OSR is correct.
   int dead_breakpoint_ = 0;
@@ -9908,6 +9958,9 @@ class LiftoffCompiler {
       trap_handler::IsTrapHandlerEnabled() && V8_STATIC_ROOTS_BOOL
           ? compiler::NullCheckStrategy::kTrapHandler
           : compiler::NullCheckStrategy::kExplicit;
+
+  // For code coverage.
+  std::vector<WasmCodeRange> basic_block_ranges_;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(LiftoffCompiler);
 };
@@ -9957,13 +10010,29 @@ WasmCompilationResult ExecuteLiftoffCompilation(
                  compiler_options.for_debugging == kForDebugging);
   WasmDetectedFeatures unused_detected_features;
 
+  WasmFunctionCoverageData* function_coverage_data = nullptr;
+  if (V8_UNLIKELY(v8_flags.wasm_code_coverage)) {
+    DCHECK_NOT_NULL(env->module_coverage_data);
+    int func_index = compiler_options.func_index;
+
+    function_coverage_data =
+        env->module_coverage_data->GetFunctionCoverageData(func_index);
+    if (!function_coverage_data) {
+      BasicBlockCalculator basic_block_calculator(
+          &zone, {func_body.start, static_cast<size_t>(func_body_size)});
+      basic_block_calculator.ComputeBasicBlocks();
+      function_coverage_data = env->module_coverage_data->InstallCoverageData(
+          func_index, basic_block_calculator.GetCodeRanges());
+    }
+  }
+
   WasmFullDecoder<Decoder::NoValidationTag, LiftoffCompiler> decoder(
       &zone, env->module, env->enabled_features,
       compiler_options.detected_features ? compiler_options.detected_features
                                          : &unused_detected_features,
       func_body, call_descriptor, env, &zone,
       NewLiftoffAssemblerBuffer(func_body_size), debug_sidetable_builder.get(),
-      compiler_options);
+      compiler_options, function_coverage_data);
   decoder.Decode();
   LiftoffCompiler* compiler = &decoder.interface();
   if (decoder.failed()) compiler->OnFirstError(&decoder);
@@ -10047,7 +10116,8 @@ std::unique_ptr<DebugSideTable> GenerateLiftoffDebugSideTable(
       LiftoffOptions{}
           .set_func_index(code->index())
           .set_for_debugging(code->for_debugging())
-          .set_breakpoints(breakpoints));
+          .set_breakpoints(breakpoints),
+      nullptr);
   decoder.Decode();
   DCHECK(decoder.ok());
   DCHECK(!decoder.interface().did_bailout());

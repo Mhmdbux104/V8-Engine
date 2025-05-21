@@ -4203,6 +4203,18 @@ void LiftoffAssembler::set_trap_on_oob_mem64(Register index, uint64_t max_index,
   B(trap_label, kUnsignedGreaterThanEqual);
 }
 
+void LiftoffAssembler::emit_inc_block_counter(Address counters_address,
+                                              uint32_t block_index) {
+  UseScratchRegisterScope temps(this);
+  Register counter_addr = temps.AcquireX();
+  Register value = temps.AcquireW();
+  Mov(counter_addr.X(),
+      Immediate((uint64_t)counters_address + block_index * sizeof(uint32_t)));
+  Ldr(value, MemOperand(counter_addr.X(), 0));
+  Add(value, value, 1);
+  Str(value, MemOperand(counter_addr.X(), 0));
+}
+
 void LiftoffAssembler::StackCheck(Label* ool_code) {
   UseScratchRegisterScope temps(this);
   Register limit_address = temps.AcquireX();
