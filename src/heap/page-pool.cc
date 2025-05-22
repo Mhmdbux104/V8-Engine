@@ -4,7 +4,11 @@
 
 #include "src/heap/page-pool.h"
 
+#include <algorithm>
+
+#include "src/base/platform/mutex.h"
 #include "src/execution/isolate.h"
+#include "src/heap/large-page-metadata.h"
 #include "src/heap/memory-allocator.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/tasks/cancelable-task.h"
@@ -168,7 +172,104 @@ size_t PagePool::PoolImpl<PoolEntry>::ReleaseUpTo(InternalTime release_time) {
   return freed;
 }
 
+bool PagePool::LargePagePoolImpl::Add(std::vector<LargePageMetadata*>& pages,
+                                      InternalTime time) {
+  bool added_to_pool = false;
+  base::MutexGuard guard(&mutex_);
+
+  for (auto& page : pages) {
+    if (total_size_ + page->size() > kMaxTotalSizeOfPooledLargePages) {
+      continue;
+    }
+
+    total_size_ += page->size();
+    pages_.emplace_back(time, LargePageMemory(page));
+    page = nullptr;
+    added_to_pool = true;
+  }
+
+  DCHECK_EQ(total_size_, ComputeTotalSize());
+  return added_to_pool;
+}
+
+LargePageMetadata* PagePool::LargePagePoolImpl::Remove(size_t chunk_size) {
+  base::MutexGuard guard(&mutex_);
+  auto selected = pages_.end();
+
+  for (auto it = pages_.begin(); it != pages_.end(); it++) {
+    const size_t page_size = it->second->size();
+    if (page_size < chunk_size) continue;
+    if (selected == pages_.end() || page_size < selected->second->size()) {
+      selected = it;
+    }
+  }
+
+  if (selected == pages_.end()) {
+    return nullptr;
+  }
+
+  LargePageMetadata* result = selected->second.release();
+  total_size_ -= result->size();
+  pages_.erase(selected);
+  DCHECK_EQ(total_size_, ComputeTotalSize());
+  return result;
+}
+
+void PagePool::LargePagePoolImpl::ReleaseAll() {
+  std::vector<std::pair<InternalTime, LargePageMemory>> pages_to_free;
+
+  {
+    base::MutexGuard guard(&mutex_);
+    pages_to_free = std::move(pages_);
+    total_size_ = 0;
+  }
+
+  // Entries will be freed automatically here.
+}
+
+size_t PagePool::LargePagePoolImpl::ReleaseUpTo(InternalTime release_time) {
+  std::vector<LargePageMemory> entries_to_free;
+  size_t freed = 0;
+  {
+    base::MutexGuard guard(&mutex_);
+    std::erase_if(pages_, [this, &entries_to_free, release_time](auto& entry) {
+      if (entry.first <= release_time) {
+        total_size_ -= entry.second->size();
+        entries_to_free.push_back(std::move(entry.second));
+        return true;
+      }
+      return false;
+    });
+
+    DCHECK_EQ(total_size_, ComputeTotalSize());
+  }
+  // Entries will be freed automatically here.
+  return freed;
+}
+
+size_t PagePool::LargePagePoolImpl::ComputeTotalSize() const {
+  size_t result = 0;
+
+  for (auto& entry : pages_) {
+    result += entry.second->size();
+  }
+
+  return result;
+}
+
+void PagePool::LargePagePoolImpl::TearDown() { CHECK(pages_.empty()); }
+
 PagePool::~PagePool() = default;
+
+PagePool::LargePageMemory::~LargePageMemory() {
+  if (page_) {
+    MemoryAllocator::DeleteMemoryChunk(page_);
+  }
+}
+
+LargePageMetadata* PagePool::LargePageMemory::release() {
+  return std::exchange(page_, nullptr);
+}
 
 class PagePool::ReleasePooledChunksTask final : public CancelableTask {
  public:
@@ -218,11 +319,14 @@ void PagePool::ReleaseOnTearDown(Isolate* isolate) {
       zone_pool_.ClearShared();
     }
   }
+
+  large_pool_.ReleaseAll();
 }
 
 void PagePool::ReleaseImmediately(Isolate* isolate) {
   page_pool_.ClearLocal(isolate);
   zone_pool_.ClearLocal(isolate);
+  large_pool_.ReleaseAll();
 }
 
 void PagePool::ReleaseImmediately() {
@@ -230,11 +334,13 @@ void PagePool::ReleaseImmediately() {
   page_pool_.ClearShared();
   zone_pool_.ClearLocal();
   page_pool_.ClearShared();
+  large_pool_.ReleaseAll();
 }
 
 void PagePool::TearDown() {
   page_pool_.TearDown();
   zone_pool_.TearDown();
+  large_pool_.TearDown();
 }
 
 void PagePool::ReleaseUpTo(Isolate* isolate_for_printing,
@@ -265,7 +371,6 @@ void PagePool::Add(Isolate* isolate, MutablePageMetadata* chunk) {
   DCHECK(!chunk->Chunk()->IsLargePage());
   DCHECK(!chunk->Chunk()->IsTrusted());
   DCHECK_NE(chunk->Chunk()->executable(), EXECUTABLE);
-  chunk->ReleaseAllAllocatedMemory();
   page_pool_.PutLocal(isolate,
                       PageMemory(chunk, [](MutablePageMetadata* metadata) {
                         MemoryAllocator::DeleteMemoryChunk(metadata);
@@ -279,6 +384,31 @@ MutablePageMetadata* PagePool::Remove(Isolate* isolate) {
     return result.value().release();
   }
   return nullptr;
+}
+
+void PagePool::AddLarge(Isolate* isolate,
+                        std::vector<LargePageMetadata*> pages) {
+  const InternalTime time = next_time_.fetch_add(1, std::memory_order_relaxed);
+  const bool added_to_pool = large_pool_.Add(pages, time);
+  if (added_to_pool) {
+    static constexpr base::TimeDelta kLargePageReleaseTaskDelayInSeconds =
+        base::TimeDelta::FromSeconds(1);
+    auto task =
+        std::make_unique<LargePageReleaseWorkerTask>(isolate, this, time);
+    V8::GetCurrentPlatform()->PostDelayedTaskOnWorkerThread(
+        TaskPriority::kBestEffort, std::move(task),
+        kLargePageReleaseTaskDelayInSeconds.InSecondsF());
+  }
+
+  for (LargePageMetadata* page : pages) {
+    if (page) {
+      MemoryAllocator::DeleteMemoryChunk(page);
+    }
+  }
+}
+
+LargePageMetadata* PagePool::RemoveLarge(Isolate* isolate, size_t chunk_size) {
+  return large_pool_.Remove(chunk_size);
 }
 
 void PagePool::AddZoneReservation(Isolate* isolate,
