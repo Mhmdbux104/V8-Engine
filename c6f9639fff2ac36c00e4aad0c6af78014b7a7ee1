@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e66dbe9_fa9e5ec4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 6973,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-22T10:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "774317b0_db59f6e5",
+      "range": {
+        "startLine": 6973,
+        "startChar": 16,
+        "endLine": 6973,
+        "endChar": 68
+      },
+      "revId": "c6f9639fff2ac36c00e4aad0c6af78014b7a7ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f4a11ea_826aa906",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-20T14:53:00Z",
       "side": 1,
       "message": "Not really needed. Same in the next line.",
+      "range": {
+        "startLine": 6271,
+        "startChar": 41,
+        "endLine": 6271,
+        "endChar": 52
+      },
+      "revId": "c6f9639fff2ac36c00e4aad0c6af78014b7a7ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c44cc6_706af622",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6271,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-22T10:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f4a11ea_826aa906",
       "range": {
         "startLine": 6271,
         "startChar": 41,
