@@ -16,6 +16,46 @@
       "message": "Sorry for later response, addressed comments, PTAL, thanks!",
       "revId": "520dab9977eb657965217ef5c4af8ac599e38971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d31b09_a23c9b9f",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 77
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-22T18:33:12Z",
+      "side": 1,
+      "message": "`is_gearbox_placeholder_builtin` or `is_multiversion_builtin_placeholder` or something like that would be a better name. I\u0027ve realized we already have `BuildPlaceholder`, so using just \"placeholder\" here might cause some confusion.",
+      "range": {
+        "startLine": 446,
+        "startChar": 18,
+        "endLine": 446,
+        "endChar": 32
+      },
+      "revId": "520dab9977eb657965217ef5c4af8ac599e38971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31504b8b_aaf3bcc2",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-22T18:33:12Z",
+      "side": 1,
+      "message": "We should set this bit during `Code` object creation based on `Builtins::IsPlaceholder(builtin)` predicate. \nSee `Factory::NewCodeObjectForEmbeddedBuiltin` and `setup-builtins-internal.cc` where the original builtins `Code` objects are created.\n\nAnd then you can also use `if (code-\u003eis_placeholder())` to trigger this block.",
+      "revId": "520dab9977eb657965217ef5c4af8ac599e38971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
