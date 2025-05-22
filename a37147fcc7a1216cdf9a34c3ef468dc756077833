@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c181d91_571b5b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-22T07:51:27Z",
+      "side": 1,
+      "message": "The chromium side update CL that will flip the config is https://chromium-review.googlesource.com/c/chromium/src/+/6576286 . That PR is not yet landable since it references commits from this CL that have not yet made it to v8 main.",
+      "revId": "a37147fcc7a1216cdf9a34c3ef468dc756077833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
