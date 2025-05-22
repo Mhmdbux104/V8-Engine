@@ -5369,62 +5369,62 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
   Effect effect = n.effect();
   Control control = n.control();
 
+  bool feedback_is_sufficient = false;
+
   if (p.feedback().IsValid()) {
     ProcessedFeedback const& feedback =
         broker()->GetFeedbackForCall(p.feedback());
-    if (feedback.IsInsufficient()) {
-      return ReduceForInsufficientFeedback(
-          node, DeoptimizeReason::kInsufficientTypeFeedbackForConstruct);
-    }
+    if (!feedback.IsInsufficient()) {
+      feedback_is_sufficient = true;
+      OptionalHeapObjectRef feedback_target = feedback.AsCall().target();
+      if (feedback_target.has_value() && feedback_target->IsAllocationSite()) {
+        // The feedback is an AllocationSite, which means we have called the
+        // Array function and collected transition (and pretenuring) feedback
+        // for the resulting arrays.  This has to be kept in sync with the
+        // implementation in Ignition.
 
-    OptionalHeapObjectRef feedback_target = feedback.AsCall().target();
-    if (feedback_target.has_value() && feedback_target->IsAllocationSite()) {
-      // The feedback is an AllocationSite, which means we have called the
-      // Array function and collected transition (and pretenuring) feedback
-      // for the resulting arrays.  This has to be kept in sync with the
-      // implementation in Ignition.
+        Node* array_function = jsgraph()->ConstantNoHole(
+            native_context().array_function(broker()), broker());
 
-      Node* array_function = jsgraph()->ConstantNoHole(
-          native_context().array_function(broker()), broker());
+        // Check that the {target} is still the {array_function}.
+        Node* check = graph()->NewNode(simplified()->ReferenceEqual(), target,
+                                       array_function);
+        effect = graph()->NewNode(
+            simplified()->CheckIf(DeoptimizeReason::kWrongCallTarget), check,
+            effect, control);
 
-      // Check that the {target} is still the {array_function}.
-      Node* check = graph()->NewNode(simplified()->ReferenceEqual(), target,
-                                     array_function);
-      effect = graph()->NewNode(
-          simplified()->CheckIf(DeoptimizeReason::kWrongCallTarget), check,
-          effect, control);
+        // Turn the {node} into a {JSCreateArray} call.
+        NodeProperties::ReplaceEffectInput(node, effect);
+        static_assert(JSConstructNode::NewTargetIndex() == 1);
+        node->ReplaceInput(n.NewTargetIndex(), array_function);
+        node->RemoveInput(n.FeedbackVectorIndex());
+        NodeProperties::ChangeOp(
+            node, javascript()->CreateArray(
+                      arity, feedback_target->AsAllocationSite()));
+        return Changed(node);
+      } else if (feedback_target.has_value() &&
+                 !HeapObjectMatcher(new_target).HasResolvedValue() &&
+                 feedback_target->map(broker()).is_constructor()) {
+        Node* new_target_feedback =
+            jsgraph()->ConstantNoHole(*feedback_target, broker());
 
-      // Turn the {node} into a {JSCreateArray} call.
-      NodeProperties::ReplaceEffectInput(node, effect);
-      static_assert(JSConstructNode::NewTargetIndex() == 1);
-      node->ReplaceInput(n.NewTargetIndex(), array_function);
-      node->RemoveInput(n.FeedbackVectorIndex());
-      NodeProperties::ChangeOp(
-          node, javascript()->CreateArray(arity,
-                                          feedback_target->AsAllocationSite()));
-      return Changed(node);
-    } else if (feedback_target.has_value() &&
-               !HeapObjectMatcher(new_target).HasResolvedValue() &&
-               feedback_target->map(broker()).is_constructor()) {
-      Node* new_target_feedback =
-          jsgraph()->ConstantNoHole(*feedback_target, broker());
+        // Check that the {new_target} is still the {new_target_feedback}.
+        Node* check = graph()->NewNode(simplified()->ReferenceEqual(),
+                                       new_target, new_target_feedback);
+        effect = graph()->NewNode(
+            simplified()->CheckIf(DeoptimizeReason::kWrongCallTarget), check,
+            effect, control);
 
-      // Check that the {new_target} is still the {new_target_feedback}.
-      Node* check = graph()->NewNode(simplified()->ReferenceEqual(), new_target,
-                                     new_target_feedback);
-      effect = graph()->NewNode(
-          simplified()->CheckIf(DeoptimizeReason::kWrongCallTarget), check,
-          effect, control);
+        // Specialize the JSConstruct node to the {new_target_feedback}.
+        node->ReplaceInput(n.NewTargetIndex(), new_target_feedback);
+        NodeProperties::ReplaceEffectInput(node, effect);
+        if (target == new_target) {
+          node->ReplaceInput(n.TargetIndex(), new_target_feedback);
+        }
 
-      // Specialize the JSConstruct node to the {new_target_feedback}.
-      node->ReplaceInput(n.NewTargetIndex(), new_target_feedback);
-      NodeProperties::ReplaceEffectInput(node, effect);
-      if (target == new_target) {
-        node->ReplaceInput(n.TargetIndex(), new_target_feedback);
+        // Try to further reduce the JSConstruct {node}.
+        return Changed(node).FollowedBy(ReduceJSConstruct(node));
       }
-
-      // Try to further reduce the JSConstruct {node}.
-      return Changed(node).FollowedBy(ReduceJSConstruct(node));
     }
   }
 
@@ -5462,6 +5462,8 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
           sfi.HasBuiltinId() ? sfi.builtin_id() : Builtin::kNoBuiltinId;
       switch (builtin) {
         case Builtin::kArrayConstructor: {
+          // Lazy deopt to collect better allocation site feedback.
+          if (!feedback_is_sufficient) break;
           // TODO(bmeurer): Deal with Array subclasses here.
           // Turn the {node} into a {JSCreateArray} call.
           static_assert(JSConstructNode::NewTargetIndex() == 1);
@@ -5603,6 +5605,11 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
 
     // Try to further reduce the JSConstruct {node}.
     return Changed(node).FollowedBy(ReduceJSConstruct(node));
+  }
+
+  if (!feedback_is_sufficient) {
+    return ReduceForInsufficientFeedback(
+        node, DeoptimizeReason::kInsufficientTypeFeedbackForConstruct);
   }
 
   return NoChange();
