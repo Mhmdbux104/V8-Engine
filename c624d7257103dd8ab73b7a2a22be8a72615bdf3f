@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f064130_6dfaa65a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T11:49:10Z",
+      "side": 1,
+      "message": "Added both Leszek and Michael for review, as this adds a new check in a pretty central place. Please check if you agree that this is a good thing to enforce.",
+      "revId": "c624d7257103dd8ab73b7a2a22be8a72615bdf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
