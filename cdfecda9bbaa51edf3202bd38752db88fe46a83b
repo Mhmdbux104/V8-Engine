@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "273fd627_4ccc76ab",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T13:01:21Z",
+      "side": 1,
+      "message": "no need for a canonical handle here (or any handle at all I think, tagged should be fine since the value won\u0027t go across a GC or safepoint). Same for the above two I think.",
+      "range": {
+        "startLine": 1174,
+        "startChar": 20,
+        "endLine": 1174,
+        "endChar": 45
+      },
+      "revId": "cdfecda9bbaa51edf3202bd38752db88fe46a83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bc8fb2b_5dba47de",
         "filename": "src/compiler/access-info.cc",
         "patchSetId": 3
@@ -78,6 +101,30 @@
       "writtenOn": "2025-05-22T12:56:13Z",
       "side": 1,
       "message": "(and creating an explicit operation where we store the elementskind is more straightforward than handling this builtin later and trying to figure out what\u0027s the correct elementskind at that point)\n\n(I guess Maglev could also do the builtin reduction though but.. I find this approach simpler; figuring out earlier that we\u0027re loading the typed array length)",
+      "parentUuid": "38e53edd_adf346d3",
+      "range": {
+        "startLine": 1176,
+        "startChar": 10,
+        "endLine": 1177,
+        "endChar": 49
+      },
+      "revId": "cdfecda9bbaa51edf3202bd38752db88fe46a83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f38584_8cf0d8fb",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T13:01:21Z",
+      "side": 1,
+      "message": "Good reason. You should nevertheless probably make JSCallReducer also emit `simplified()-\u003eTypedArrayLength()`, right now I think it emits a \"raw\" load of the length. This can be a followup.",
       "parentUuid": "38e53edd_adf346d3",
       "range": {
         "startLine": 1176,
