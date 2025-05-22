@@ -649,7 +649,7 @@ constexpr int kJSDispatchHandleSize = sizeof(JSDispatchHandle);
 // dispatch handle directly. We just need to be sure that no GC can happen
 // between the load of the dispatch handle and the use.
 constexpr JSDispatchHandle kPlaceholderDispatchHandle(0x0);
-// Dispatch handle constant that can be used for direct calls when it is known
+// Dispatch handDLe constant that can be used for direct calls when it is known
 // that the callee doesn't use the dispatch handle. This is for example the
 // case when performing direct calls to JS builtins.
 constexpr JSDispatchHandle kInvalidDispatchHandle(0xffffffff
