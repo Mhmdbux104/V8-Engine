@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2a4da7_9fe93ee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-22T10:59:15Z",
+      "side": 1,
+      "message": "ptal.\n\nFollowing the discussion in last hot topics, we should add support in gcmole before starting to use the scope.",
+      "revId": "0e21f228823b69bed849665a6a7f669e08e0e432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
