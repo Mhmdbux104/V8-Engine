@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d77bd010_f7dc25b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-05-22T21:59:31Z",
+      "side": 1,
+      "message": "its significantly faster because it usually skips creating a HandleScope, breaking out the cases from String::Flatten is just ensuring those paths don\u0027t need a HandleScope",
+      "parentUuid": "18bb826b_534301fc",
+      "revId": "d08916dcba42b88d79e58f3d33b7fc18377dda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8f0053c_2bfdaeb3",
         "filename": "src/api/api.cc",
         "patchSetId": 2
