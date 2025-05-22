@@ -26,8 +26,18 @@ class EphemeronRememberedSet final {
                                            kEphemeronTableListSegmentSize>;
 
   using IndicesSet = std::unordered_set<int>;
+
+// When compiling MSVC STL with ClangCL on Windows, there is a bug in the
+// std::unordered_map implementation that can lead to stale entries
+// in the map when it's looked up or iterated from a different thread.
+// Work around it by using a std::map instead.
+#if defined(_MSVC_STL_VERSION)
+  using TableMap =
+      std::map<Tagged<EphemeronHashTable>, IndicesSet, Object::Comparer>;
+#else
   using TableMap = std::unordered_map<Tagged<EphemeronHashTable>, IndicesSet,
                                       Object::Hasher>;
+#endif
 
   void RecordEphemeronKeyWrite(Tagged<EphemeronHashTable> table,
                                Address key_slot);
