@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b97e7799_cddf81fa",
+        "filename": "src/codegen/arm/register-arm.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-22T09:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42fda434_01a8f9d8",
+      "range": {
+        "startLine": 338,
+        "startChar": 1,
+        "endLine": 338,
+        "endChar": 7
+      },
+      "revId": "e228f97c34f1e441e7b872f6fdba65a21eb4dec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fc13e97_00887b4e",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-22T09:01:10Z",
       "side": 1,
       "message": "this only ever needs to generate one nop, right? No need for a while loop? You could also make this an if-else on claim_slots \u003d 0, which is more similar to the x64 equivalent code",
+      "range": {
+        "startLine": 2219,
+        "startChar": 4,
+        "endLine": 2219,
+        "endChar": 9
+      },
+      "revId": "e228f97c34f1e441e7b872f6fdba65a21eb4dec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0f7794_b49def58",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-22T09:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fc13e97_00887b4e",
       "range": {
         "startLine": 2219,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "175d5bce_92081eba",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-22T09:35:11Z",
+      "side": 1,
+      "message": "That\u0027s not the only invariant, all lazy DeoptimizationExits also have to be sorted by their `pc_offset()`, and for this second invariant, `kLazy` and `kLazyAfterFastCall` should not be sorted separately.",
+      "parentUuid": "020407ac_b63b3f09",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 72
+      },
+      "revId": "e228f97c34f1e441e7b872f6fdba65a21eb4dec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9377c73d_e530db0b",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-05-22T09:01:10Z",
       "side": 1,
       "message": "why does this PatchToJump not need a writable jit allocation, but yours does?",
+      "range": {
+        "startLine": 383,
+        "startChar": 27,
+        "endLine": 383,
+        "endChar": 38
+      },
+      "revId": "e228f97c34f1e441e7b872f6fdba65a21eb4dec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f59a0a_d907589b",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-22T09:35:11Z",
+      "side": 1,
+      "message": "`v8_flags.cet_compatible` seems to not have been implemented yet on arm64.",
+      "parentUuid": "9377c73d_e530db0b",
       "range": {
         "startLine": 383,
         "startChar": 27,

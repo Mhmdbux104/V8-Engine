@@ -416,6 +416,30 @@
       },
       "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f46f66_f40fc485",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-22T09:35:11Z",
+      "side": 1,
+      "message": "Should we rename it to `kLazyAfterCCall`?\n\nIndeed, on the instruction-selection level, fast API calls don\u0027t exist, they are just like normal C calls. Other C calls that have a frame state could also deoptimize, if there is ever another C call that needs a frame state.",
+      "parentUuid": "7d5a1126_576ddc15",
+      "range": {
+        "startLine": 1187,
+        "startChar": 25,
+        "endLine": 1187,
+        "endChar": 37
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
