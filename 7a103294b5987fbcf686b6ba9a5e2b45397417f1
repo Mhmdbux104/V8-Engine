@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "7a103294b5987fbcf686b6ba9a5e2b45397417f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74cbb10f_f9e58f5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-22T13:40:57Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "7a103294b5987fbcf686b6ba9a5e2b45397417f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94521a22_f69c1a58",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2285,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-22T13:40:57Z",
+      "side": 1,
+      "message": "nit: it\u0027s not obvious from context what the type is here, so please spell it out.",
+      "range": {
+        "startLine": 2285,
+        "startChar": 6,
+        "endLine": 2285,
+        "endChar": 10
+      },
+      "revId": "7a103294b5987fbcf686b6ba9a5e2b45397417f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
