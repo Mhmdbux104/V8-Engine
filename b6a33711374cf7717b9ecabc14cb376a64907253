@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7540fb27_7dbba32e",
+        "filename": "src/compiler/turboshaft/loop-finder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-22T12:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db246dda_538bb515",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "b6a33711374cf7717b9ecabc14cb376a64907253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80fedd56_b3cd8f37",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54716926_9fd17ea5",
+        "filename": "src/compiler/turboshaft/loop-finder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-22T12:10:29Z",
+      "side": 1,
+      "message": "Renamed to ConfigFlags :)",
+      "parentUuid": "80fedd56_b3cd8f37",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "b6a33711374cf7717b9ecabc14cb376a64907253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1506cf87_e07dd7ad",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-05-22T08:24:57Z",
       "side": 1,
       "message": "nit: Prefer `using Config \u003d ...` please.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 48
+      },
+      "revId": "b6a33711374cf7717b9ecabc14cb376a64907253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e703d46_3bc86294",
+        "filename": "src/compiler/turboshaft/loop-finder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-22T12:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1506cf87_e07dd7ad",
       "range": {
         "startLine": 47,
         "startChar": 2,
