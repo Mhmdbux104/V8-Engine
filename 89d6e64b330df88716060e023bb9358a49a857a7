@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87ae14f6_6171c2f8",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3408137
+      },
+      "writtenOn": "2025-05-22T06:28:37Z",
+      "side": 1,
+      "message": "To confirm: Are push permissions needed for this group to this ref or was it just the force part you think isn\u0027t needed?",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "89d6e64b330df88716060e023bb9358a49a857a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3436dc2b_3b128191",
         "filename": "project.config",
         "patchSetId": 2
