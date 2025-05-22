@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf3d598d_da5d55f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-05-22T07:49:17Z",
+      "side": 1,
+      "message": "I am not a big fan of these changes. \nI noticed that TargetSupportsUnalignedAccess is used in interpreter-assembler.cc, which involves reading bytecode in the interpreter. This means that unaligned load and store instructions would be generated during the AOT compilation phase and then distributed to specific platforms along with the browser or other embedders, i.e. snapshot.bin. Unless the vendor constructs and maintains a binary version that directly corresponds to the hardware, it is unreasonable for the v8 builder to assume whether the runtime platform supports fast unaligned access. Making such assumptions could lead to unexpected performance regressions. \nI believe more time is needed to verify whether the above assumptions are valid on architectures such as RISC-V.",
+      "revId": "06a8779d48ce64725a1a4b7758bfc3c67f5b3599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
