@@ -56,6 +56,30 @@
       },
       "revId": "89d6e64b330df88716060e023bb9358a49a857a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12210e09_9d108b38",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-22T06:26:32Z",
+      "side": 1,
+      "message": "I used the Gerrit UI to set the other ACL and then just let it create this change. I think either Gerrit is not fully deterministic in this regard or some version upgrade makes it change orders like that sometimes. Guess it should not matter?",
+      "parentUuid": "3436dc2b_3b128191",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 163
+      },
+      "revId": "89d6e64b330df88716060e023bb9358a49a857a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
