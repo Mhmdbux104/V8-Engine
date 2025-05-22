@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "537082f501532460da0efb60c98d7d9ded8a1bcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a997fae_c6af0d33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-22T12:48:21Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "537082f501532460da0efb60c98d7d9ded8a1bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33fde80f_910c4efb",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-22T12:48:21Z",
+      "side": 1,
+      "message": "Nit: if you moved this CHECK one line down then you could have used `as_variant` and avoid the static casts.",
+      "revId": "537082f501532460da0efb60c98d7d9ded8a1bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3924038f_d036a0b5",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-22T12:48:21Z",
+      "side": 1,
+      "message": "Maybe also `DCHECK(IsInternalizedString(*const_str_operand));`?",
+      "revId": "537082f501532460da0efb60c98d7d9ded8a1bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
