@@ -3639,6 +3639,8 @@ void Shell::ScheduleTermination(
 }
 
 void Shell::Quit(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  // During fuzzing, quit just leads to unnecessary bail outs.
+  if (i::v8_flags.fuzzing) return;
   DCHECK(i::ValidateCallbackInfo(info));
   base::CallOnce(&quit_once_, &QuitOnce,
                  const_cast<v8::FunctionCallbackInfo<v8::Value>*>(&info));
