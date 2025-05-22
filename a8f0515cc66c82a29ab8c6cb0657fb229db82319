@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b734cf7_710c2c8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-22T05:51:31Z",
+      "side": 1,
+      "message": "PTAL again. I\u0027ve reverted the d8 changes, we\u0027ll have to look into that later.",
+      "revId": "a8f0515cc66c82a29ab8c6cb0657fb229db82319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
