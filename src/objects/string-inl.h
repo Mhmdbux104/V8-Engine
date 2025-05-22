@@ -448,6 +448,35 @@ bool StringShape::IsExternalTwoByte() const {
          InstanceTypeChecker::IsTwoByteString(map_or_type());
 }
 
+uint32_t StringShape::representation_tag() const {
+#if V8_STATIC_ROOTS_BOOL
+  uint32_t type = map_or_type()->instance_type();
+#else
+  uint32_t type = map_or_type();
+#endif
+  switch (type & kStringRepresentationAndEncodingMask) {
+    case kSeqStringTag | kOneByteStringTag:
+      return kSeqOneByteStringTag;
+    case kSeqStringTag | kTwoByteStringTag:
+      return kSeqTwoByteStringTag;
+    case kConsStringTag | kOneByteStringTag:
+    case kConsStringTag | kTwoByteStringTag:
+      return kConsStringTag;
+    case kExternalStringTag | kOneByteStringTag:
+      return kExternalOneByteStringTag;
+    case kExternalStringTag | kTwoByteStringTag:
+      return kExternalTwoByteStringTag;
+    case kSlicedStringTag | kOneByteStringTag:
+    case kSlicedStringTag | kTwoByteStringTag:
+      return kSlicedStringTag;
+    case kThinStringTag | kOneByteStringTag:
+    case kThinStringTag | kTwoByteStringTag:
+      return kThinStringTag;
+    default:
+      UNREACHABLE();
+  }
+}
+
 static_assert((kStringRepresentationAndEncodingMask) ==
               Internals::kStringRepresentationAndEncodingMask);
 
