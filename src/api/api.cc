@@ -11101,6 +11101,28 @@ String::ValueView::ValueView(v8::Isolate* v8_isolate,
   }
 }
 
+// static
+std::optional<String::DirectStringView> String::TryGetViewIfDirectString(
+    Isolate* isolate, Local<v8::String> str) {
+  DCHECK(v8_flags.precise_object_pinning);
+
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i::HandleScope scope(i_isolate);
+  i::DirectHandle<i::String> i_str = Utils::OpenDirectHandle(*str);
+
+  if (!i::StringShape(*i_str).IsDirect()) return std::nullopt;
+  DCHECK(!i::StringShape(*i_str).IsExternal());
+
+  return i_str->DispatchToSpecificType(
+      base::overloaded{[&](i::Tagged<i::SeqOneByteString> s) {
+                         return DirectStringView(s->chars(), s->length());
+                       },
+                       [&](i::Tagged<i::SeqTwoByteString> s) {
+                         return DirectStringView(s->chars(), s->length());
+                       },
+                       [&](i::Tagged<i::String> s) { return std::nullopt; }});
+}
+
 String::ValueView::~ValueView() {
   using i::DisallowGarbageCollectionInRelease;
   DisallowGarbageCollectionInRelease* no_gc =

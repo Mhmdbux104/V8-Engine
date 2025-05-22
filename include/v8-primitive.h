@@ -5,6 +5,8 @@
 #ifndef INCLUDE_V8_PRIMITIVE_H_
 #define INCLUDE_V8_PRIMITIVE_H_
 
+#include <optional>
+
 #include "v8-data.h"          // NOLINT(build/include_directory)
 #include "v8-internal.h"      // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
@@ -739,6 +741,44 @@ class V8_EXPORT String : public Name {
                 kDisallowGarbageCollectionAlign) char no_gc_debug_scope_
         [internal::Internals::kDisallowGarbageCollectionSize];
   };
+
+  class V8_EXPORT DirectStringView {
+   public:
+    const uint8_t* data8() const {
+#if V8_ENABLE_CHECKS
+      CheckOneByte(true);
+#endif
+      return data8_;
+    }
+    const uint16_t* data16() const {
+#if V8_ENABLE_CHECKS
+      CheckOneByte(false);
+#endif
+      return data16_;
+    }
+    uint32_t length() const { return length_; }
+    bool is_one_byte() const { return is_one_byte_; }
+
+   private:
+    void CheckOneByte(bool is_one_byte) const;
+
+    DirectStringView(const uint8_t* data, uint32_t length)
+        : data8_(data), length_(length), is_one_byte_(true) {}
+    DirectStringView(const uint16_t* data, uint32_t length)
+        : data16_(data), length_(length), is_one_byte_(false) {}
+
+    union {
+      const uint8_t* data8_;
+      const uint16_t* data16_;
+    };
+    uint32_t length_;
+    bool is_one_byte_;
+
+    friend class String;
+  };
+
+  static std::optional<DirectStringView> TryGetViewIfDirectString(
+      Isolate* isolate, Local<v8::String> str);
 
  private:
   void VerifyExternalStringResourceBase(ExternalStringResourceBase* v,
