@@ -194,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9d1c57b_dc944ced",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4913,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "Right, but we also should not call `GetUnusedRegister` here.\nI see two simple options:\n1. Use `CacheStatePreservingTempRegisters`.\n2. Use a fixed scratch register and always push/pop that to preserve its value.",
+      "parentUuid": "73774487_343ba29c",
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8aec0108_ea66e2a0",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 5

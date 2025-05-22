@@ -1,0 +1,288 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6dbeb5_7604a6ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "I am not through yet, but leaving a first batch of comments.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8984693d_436ad414",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "This seems overly specific. Can we just pass a single address instead (doing the address computation centrally in the `LiftoffCompiler`), and then call this method `emit_inc_i32_at` or something along this line?\n\nAlso, does this need to be an atomic increment because the code will be executed in parallel? If so, this should be reflected in the name.",
+      "range": {
+        "startLine": 1529,
+        "startChar": 0,
+        "endLine": 1530,
+        "endChar": 59
+      },
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c45ce4_66e7ceca",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "I would prefer to pass in `kForDebugging` from the caller already (via the `options`), and having a `DCHECK` below, like for other things that are only used for debugging.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "280effd5_acf5ae4a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "nit: default values can be specified at the field declaration directly.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2db2d4a_dbdff731",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "It looks like this whole code would become significantly shorter if `coverage_current_code_range_` would be a pointer instead of an index.\n\nThis whole method should then be something like:\n\n    if (coverage_current_code_range_ \u003d\u003d coverage_code_ranges_.end()) return;\n    while (coverage_current_code_range_-\u003eend \u003c decoder-\u003eposition()) {\n      ++coverage_current_code_range_;\n    }\n    if (coverage_current_code_range_-\u003estart \u003c\u003d decoder-\u003eposition()) {\n      __ emit ...\n      ++coverage_current_code_range_;\n    }\n\nAs long as we expect every instruction to be part of *some* code range then this should work without nesting the `if`s inside of the `while` loop.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89d99b2_445e0c8e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "See the comment above: We want `NextInstruction` to be inlinable. If you check what it currently does, then everything except for the `if (V8_UNLIKELY(for_debugging_)) EmitDebuggingInfo(decoder, opcode);` is compiled out in release builds, and the single check+call will be inlined thousands of times. We want to keep this property. So the new code needs to be inside `EmitDebuggingInfo`.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690213e8_27cd4897",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9912,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "Can we give this a better name, like `coverage_count_array_addr_` (or similar)?",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0d4582_786be412",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9963,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "Does this have any uses?",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0f1770_d8a8c7ef",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 10024,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need synchronization, as it can run concurrently?",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8041a5_d5f8b7ff",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 10120,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "I wonder if we should make this part of the `LiftoffOptions`. It\u0027s a bit different than the other options, but it would make it much easier to see what this argument is.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6420addf_bba61aa7",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "This is the only change in this file. We should be able to move this include to the `cc` file.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60c1b7f_4f76f879",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "Note to myself, for later: We should double-check if the `NativeModule` outlives the `CompilationEnv`. It used to be the case that the `NativeModule` could die while background compilation was running, but maybe this changed at some point.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc689c06_b45177ad",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "What is \"slots\"? That\u0027s \"number of code ranges\", right?",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef12e82_86035a74",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "Why don\u0027t we just hand out the `WasmCodeRange` instead?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3d5dd5_30d9167d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "FYI, `module_-\u003efunctions.size()` also includes imported functions. Not sure if that\u0027s worth optimizing, but we could skip all included functions and only allocate coverage data for declared functions. That number would be `module_-\u003enum_declared_functions`.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af96176_02dc0bc4",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T12:52:16Z",
+      "side": 1,
+      "message": "As references cannot point to `nullptr` (would be UB otherwise), we should at least DCHECK that `coverage_data_` is initialized.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
