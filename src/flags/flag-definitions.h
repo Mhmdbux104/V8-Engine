@@ -508,7 +508,7 @@ DEFINE_BOOL(scavenger_precise_object_pinning, false,
             "will be pinned and won't move.")
 
 DEFINE_BOOL(
-    precise_object_pinning, false,
+    precise_object_pinning, true,
     "Objects reachable from handles during GC will be pinned and won't move.")
 DEFINE_IMPLICATION(precise_object_pinning, scavenger_precise_object_pinning)
 

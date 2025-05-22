@@ -907,6 +907,7 @@ V8_OBJECT class SeqOneByteString : public SeqString {
   friend class maglev::MaglevAssembler;
   friend class compiler::AccessBuilder;
   friend class TorqueGeneratedSeqOneByteStringAsserts;
+  friend class v8::String;
 
   FLEXIBLE_ARRAY_MEMBER(Char, chars);
 } V8_OBJECT_END;
@@ -979,6 +980,7 @@ V8_OBJECT class SeqTwoByteString : public SeqString {
   friend class maglev::BuiltinStringFromCharCode;
   friend class compiler::AccessBuilder;
   friend class TorqueGeneratedSeqTwoByteStringAsserts;
+  friend class v8::String;
 
   FLEXIBLE_ARRAY_MEMBER(Char, chars);
 } V8_OBJECT_END;
