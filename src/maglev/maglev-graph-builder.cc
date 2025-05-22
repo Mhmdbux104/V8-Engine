@@ -3500,13 +3500,14 @@ ValueNode* MaglevGraphBuilder::LoadAndCacheContextSlot(
   }
   known_node_aspects().UpdateMayHaveAliasingContexts(context);
   if (context_mode == ContextMode::kHasContextCells &&
-      v8_flags.script_context_cells && slot_mutability == kMutable) {
+      (v8_flags.script_context_cells || v8_flags.function_context_cells) &&
+      slot_mutability == kMutable) {
     // We collect feedback only for mutable context slots.
     cached_value = TrySpecializeLoadContextSlot(context, index);
     if (cached_value) return cached_value;
     return cached_value =
                BuildLoadTaggedField<LoadTaggedFieldForScriptContextSlot>(
-                   context, index);
+                   context, offset);
   }
   return cached_value = BuildLoadTaggedField<LoadTaggedFieldForContextSlot>(
              context, offset);
@@ -3611,7 +3612,7 @@ ReduceResult MaglevGraphBuilder::StoreAndCacheContextSlot(
       0);
 
   Node* store = nullptr;
-  if (v8_flags.script_context_cells &&
+  if ((v8_flags.script_context_cells || v8_flags.function_context_cells) &&
       context_mode == ContextMode::kHasContextCells) {
     MaybeReduceResult result =
         TrySpecializeStoreContextSlot(context, index, value, &store);
