@@ -285,6 +285,9 @@ class MemoryAllocator {
   std::optional<MemoryChunkAllocationResult> AllocateUninitializedPageFromPool(
       Space* space);
 
+  std::optional<MemoryChunkAllocationResult>
+  AllocateUninitializedLargePageFromPool(Space* space, size_t chunk_size);
+
   // Initializes pages in a chunk. Returns the first page address.
   // This function and GetChunkId() are provided for the mark-compact
   // collector to rebuild page headers in the from space, which is

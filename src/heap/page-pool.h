@@ -7,6 +7,7 @@
 
 #include "absl/container/flat_hash_map.h"
 #include "src/base/platform/mutex.h"
+#include "src/heap/large-page-metadata.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -36,6 +37,9 @@ class PagePool final {
   //   (3) Steal from another isolate.
   MutablePageMetadata* Remove(Isolate* isolate);
 
+  bool TryAddLarge(Isolate* isolate, LargePageMetadata* chunk);
+  LargePageMetadata* RemoveLarge(Isolate* isolate, size_t chunk_size);
+
   // Adds a zone reservation to the pool.
   void AddZoneReservation(Isolate* isolate, VirtualMemory zone_reservation);
 
@@ -52,6 +56,8 @@ class PagePool final {
   V8_EXPORT_PRIVATE void ReleaseImmediately(Isolate* isolate);
   // Releases pooled pages of all isolates.
   void ReleaseImmediately();
+
+  void ReleaseLargePages();
 
   // Tear down this page pool. Frees all pooled pages immediately.
   void TearDown();
@@ -101,8 +107,26 @@ class PagePool final {
     mutable base::Mutex mutex_;
   };
 
+  class LargePagePoolImpl final {
+   public:
+    ~LargePagePoolImpl() { DCHECK(pages_.empty()); }
+
+    bool TryAdd(LargePageMetadata* page);
+    LargePageMetadata* Remove(size_t chunk_size);
+    void ReleaseAll();
+
+   private:
+    base::Mutex mutex_;
+    std::vector<LargePageMetadata*> pages_;
+    size_t total_size_ = 0;
+  };
+
+  constexpr static size_t kMaxTotalSizeOfPooledLargePages = 32 * MB;
+
   PoolImpl<PageMemory> page_pool_;
   PoolImpl<VirtualMemory> zone_pool_;
+
+  LargePagePoolImpl large_pool_;
 
   // Released shared pool pages at least as old as `release_time`. Returns the
   // number of freed pages.
