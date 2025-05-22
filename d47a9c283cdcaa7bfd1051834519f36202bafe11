@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072dc662_d15737ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-22T11:28:03Z",
+      "side": 1,
+      "message": "PTAL! Igor: context correctness, Darius: compiler ownership.",
+      "revId": "d47a9c283cdcaa7bfd1051834519f36202bafe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
