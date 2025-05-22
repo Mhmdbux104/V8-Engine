@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9532e656_b67ebb24",
+        "filename": "test/mjsunit/protector-cell/typedarray-length-7.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T12:51:45Z",
+      "side": 0,
+      "message": "do we still have equivalent tests that check the TA behaviour without checking the protector?",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "73b5bf8d4fb71a97710be650d6c2b65ed9162d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

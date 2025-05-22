@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "cdfecda9bbaa51edf3202bd38752db88fe46a83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc8fb2b_5dba47de",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T12:51:45Z",
+      "side": 1,
+      "message": "remind me: what\u0027s the reason for special casing the builtin here rather than making `PropertyAccessInfo::TypedArrayLength(zone(), receiver_map)` be the reduction of this builtin in js-call-reducer?",
+      "range": {
+        "startLine": 1176,
+        "startChar": 10,
+        "endLine": 1177,
+        "endChar": 49
+      },
+      "revId": "cdfecda9bbaa51edf3202bd38752db88fe46a83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
