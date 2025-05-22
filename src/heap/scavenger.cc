@@ -486,40 +486,40 @@ class ObjectPinningVisitorBase : public RootVisitor {
     DCHECK(!HasWeakHeapObjectTag(object));
     DCHECK(!MapWord::IsPacked(object.ptr()));
     DCHECK(!HeapLayout::IsSelfForwarded(object));
-    if (IsAllocationMemento(object)) {
-      // Don't pin allocation mementos since they should not survive a GC.
-      return;
-    }
-    if (scavenger_.PromoteIfLargeObject(object)) {
-      // Large objects are not moved and thus don't require pinning. Instead,
-      // we scavenge large pages eagerly to keep them from being reclaimed (if
-      // the page is only reachable from stack).
-      return;
-    }
-    DCHECK(!MemoryChunk::FromHeapObject(object)->IsLargePage());
-    DCHECK(HeapLayout::InYoungGeneration(object));
-    DCHECK(Heap::InFromPage(object));
-    Address object_address = object.address();
-    MapWord map_word = object->map_word(kRelaxedLoad);
-    DCHECK(!map_word.IsForwardingAddress());
-    DCHECK(std::all_of(
-        pinned_objects_.begin(), pinned_objects_.end(),
-        [object_address](ScavengerCollector::PinnedObjectEntry& entry) {
-          return entry.address != object_address;
-        }));
-    int object_size = object->SizeFromMap(map_word.ToMap());
-    DCHECK_LT(0, object_size);
-    pinned_objects_.push_back(
-        {object_address, map_word, static_cast<size_t>(object_size)});
-    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-    if (!chunk->IsQuarantined()) {
-      chunk->SetFlagNonExecutable(MemoryChunk::IS_QUARANTINED);
-      if (v8_flags.scavenger_promote_quarantined_pages &&
-          heap_->semi_space_new_space()->ShouldPageBePromoted(chunk)) {
-        chunk->SetFlagNonExecutable(MemoryChunk::WILL_BE_PROMOTED);
-      }
-    }
-    scavenger_.PinAndPushObject(chunk, object, map_word);
+    // if (IsAllocationMemento(object)) {
+    //   // Don't pin allocation mementos since they should not survive a GC.
+    //   return;
+    // }
+    // if (scavenger_.PromoteIfLargeObject(object)) {
+    //   // Large objects are not moved and thus don't require pinning. Instead,
+    //   // we scavenge large pages eagerly to keep them from being reclaimed (if
+    //   // the page is only reachable from stack).
+    //   return;
+    // }
+    // DCHECK(!MemoryChunk::FromHeapObject(object)->IsLargePage());
+    // DCHECK(HeapLayout::InYoungGeneration(object));
+    // DCHECK(Heap::InFromPage(object));
+    // Address object_address = object.address();
+    // MapWord map_word = object->map_word(kRelaxedLoad);
+    // DCHECK(!map_word.IsForwardingAddress());
+    // DCHECK(std::all_of(
+    //     pinned_objects_.begin(), pinned_objects_.end(),
+    //     [object_address](ScavengerCollector::PinnedObjectEntry& entry) {
+    //       return entry.address != object_address;
+    //     }));
+    // int object_size = object->SizeFromMap(map_word.ToMap());
+    // DCHECK_LT(0, object_size);
+    // pinned_objects_.push_back(
+    //     {object_address, map_word, static_cast<size_t>(object_size)});
+    // MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+    // if (!chunk->IsQuarantined()) {
+    //   chunk->SetFlagNonExecutable(MemoryChunk::IS_QUARANTINED);
+    //   if (v8_flags.scavenger_promote_quarantined_pages &&
+    //       heap_->semi_space_new_space()->ShouldPageBePromoted(chunk)) {
+    //     chunk->SetFlagNonExecutable(MemoryChunk::WILL_BE_PROMOTED);
+    //   }
+    // }
+    // scavenger_.PinAndPushObject(chunk, object, map_word);
   }
 
  private:
