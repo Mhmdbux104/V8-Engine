@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ef254388_53486b8a",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T11:59:47Z",
+      "side": 1,
+      "message": "I\u0027ll leave as is for now because I also want some amount of parity with the TF types, but I\u0027ll experiment a bit separately with adding separate node type extensions.",
+      "parentUuid": "5b9c92fd_f747fbc5",
+      "range": {
+        "startLine": 643,
+        "startChar": 0,
+        "endLine": 658,
+        "endChar": 52
+      },
+      "revId": "c1ee94a1b7c06f8e6ce19d3f02d0b25ac7411c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "013e02b2_43ae1894",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 1
