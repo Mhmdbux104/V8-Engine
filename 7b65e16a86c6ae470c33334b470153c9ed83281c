@@ -210,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b2fe82_0eebb8c8",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4913,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d1c57b_dc944ced",
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8aec0108_ea66e2a0",
@@ -241,6 +259,24 @@
       "side": 1,
       "message": "This is due to a comment from Clemens, that in an initial implementation of `LiftoffCompiler::NextInstruction` (in a different CL) noticed that the code with two `if`s could be slow, given how often this function is called:\n\n    void NextInstruction(FullDecoder* decoder, WasmOpcode opcode) {\n      ...\n      // Add a single check, so that the fast path can be inlined while\n      // {EmitDebuggingInfo} stays outlined.\n      if (V8_UNLIKELY(for_debugging_)) {\n        EmitDebuggingInfo(decoder, opcode);\n      }\n\n      if (opcode !\u003d kExprLoop) {\n        // Coverage instrumention for \u0027loop\u0027 instructions is emitted in Loop().\n        MaybeEmitCoverageInstrumentation(decoder, opcode);\n      }\n      ...\n    }\n\nTo make this faster, we moved the `MaybeEmitCoverageInstrumentation` inside the `for_debugging_` check, but then we need to have that flag set when code coverage is enabled.",
       "parentUuid": "8aec0108_ea66e2a0",
+      "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8099203c_dcba7542",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2d4f4c9_f0faa059",
       "revId": "7b65e16a86c6ae470c33334b470153c9ed83281c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

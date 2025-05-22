@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c390e8_47c721e4",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8984693d_436ad414",
+      "range": {
+        "startLine": 1529,
+        "startChar": 0,
+        "endLine": 1530,
+        "endChar": 59
+      },
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1c45ce4_66e7ceca",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-05-22T12:52:16Z",
       "side": 1,
       "message": "I would prefer to pass in `kForDebugging` from the caller already (via the `options`), and having a `DCHECK` below, like for other things that are only used for debugging.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eea4053_3ad8a22e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1c45ce4_66e7ceca",
       "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d829ed_0ea14893",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280effd5_acf5ae4a",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2db2d4a_dbdff731",
@@ -88,6 +148,24 @@
       "writtenOn": "2025-05-22T12:52:16Z",
       "side": 1,
       "message": "It looks like this whole code would become significantly shorter if `coverage_current_code_range_` would be a pointer instead of an index.\n\nThis whole method should then be something like:\n\n    if (coverage_current_code_range_ \u003d\u003d coverage_code_ranges_.end()) return;\n    while (coverage_current_code_range_-\u003eend \u003c decoder-\u003eposition()) {\n      ++coverage_current_code_range_;\n    }\n    if (coverage_current_code_range_-\u003estart \u003c\u003d decoder-\u003eposition()) {\n      __ emit ...\n      ++coverage_current_code_range_;\n    }\n\nAs long as we expect every instruction to be part of *some* code range then this should work without nesting the `if`s inside of the `while` loop.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7465f3d8_aeb911df",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2db2d4a_dbdff731",
       "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fe9733_92969d7a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Got it now :)",
+      "parentUuid": "a89d99b2_445e0c8e",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "690213e8_27cd4897",
@@ -122,6 +218,24 @@
       "writtenOn": "2025-05-22T12:52:16Z",
       "side": 1,
       "message": "Can we give this a better name, like `coverage_count_array_addr_` (or similar)?",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "496a4d0d_1d8b7194",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9912,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "690213e8_27cd4897",
       "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3299b6cd_457e8d8e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9963,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Duplicated, old code 😐",
+      "parentUuid": "2d0d4582_786be412",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a0f1770_d8a8c7ef",
@@ -156,6 +288,24 @@
       "writtenOn": "2025-05-22T12:52:16Z",
       "side": 1,
       "message": "Doesn\u0027t this need synchronization, as it can run concurrently?",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d8d6ba4_3f53e9e2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 10024,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Good point! It should be sufficient to synchronize the access to `WasmModuleCoverageData`.",
+      "parentUuid": "3a0f1770_d8a8c7ef",
       "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +329,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e404bbc_af5c7abd",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 10120,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "It was part of `LiftoffOptions` until patchset 4, see https://chromium-review.googlesource.com/c/v8/v8/+/6541895/4/src/wasm/baseline/liftoff-compiler.cc.\nI changed that after a comment. A small issue is that in `ExecuteLiftoffCompilation` the options object is const, but that would be the best place to set code_coverage fields in the options.",
+      "parentUuid": "7b8041a5_d5f8b7ff",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6420addf_bba61aa7",
         "filename": "src/wasm/baseline/liftoff-compiler.h",
         "patchSetId": 8
@@ -190,6 +358,24 @@
       "writtenOn": "2025-05-22T12:52:16Z",
       "side": 1,
       "message": "This is the only change in this file. We should be able to move this include to the `cc` file.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1af7f87_2da8029f",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6420addf_bba61aa7",
       "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -228,6 +414,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1d3e00_ed5c0674",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc689c06_b45177ad",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ef12e82_86035a74",
@@ -241,6 +445,30 @@
       "writtenOn": "2025-05-22T12:52:16Z",
       "side": 1,
       "message": "Why don\u0027t we just hand out the `WasmCodeRange` instead?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2c607b_26f1b7f8",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ef12e82_86035a74",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -268,6 +496,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3103a621_3905759c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef3d5dd5_30d9167d",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af96176_02dc0bc4",
@@ -281,6 +527,24 @@
       "writtenOn": "2025-05-22T12:52:16Z",
       "side": 1,
       "message": "As references cannot point to `nullptr` (would be UB otherwise), we should at least DCHECK that `coverage_data_` is initialized.",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5472811_3062ce43",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-22T19:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2af96176_02dc0bc4",
       "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
