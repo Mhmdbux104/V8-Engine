@@ -76,6 +76,11 @@ class MaglevCompilationJob final : public OptimizedCompilationJob {
 
   BailoutReason bailout_reason_ = BailoutReason::kNoReason;
 
+  std::vector<OptimizedCompilationInfo::InlinedFunctionHolder>&
+  inlined_functions() {
+    return info()->inlined_functions();
+  }
+
  private:
   explicit MaglevCompilationJob(Isolate* isolate,
                                 std::unique_ptr<MaglevCompilationInfo>&& info);

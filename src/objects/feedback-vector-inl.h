@@ -196,6 +196,33 @@ void FeedbackVector::set_interrupt_budget_reset_by_ic_change(bool value) {
   set_flags(InterruptBudgetResetByIcChangeBit::update(flags(), value));
 }
 
+bool FeedbackVector::profiling() const { return ProfilingBit::decode(flags()); }
+
+void FeedbackVector::set_profiling(bool value) {
+  set_flags(ProfilingBit::update(flags(), value));
+}
+
+bool FeedbackVector::deserialized() const {
+  return DeserializedBit::decode(flags());
+}
+
+void FeedbackVector::set_deserialized(bool value) {
+  set_flags(DeserializedBit::update(flags(), value));
+}
+
+bool FeedbackVector::delay_deserialize() const {
+  return DelayDeserializeBit::decode(flags());
+}
+
+void FeedbackVector::set_delay_deserialize(bool value) {
+  set_flags(DelayDeserializeBit::update(flags(), value));
+}
+
+SmiElementsToNonSmiElementsState
+FeedbackVector::smi_elements_to_non_smi_elements_state() const {
+  return SmiElementsToNonSmiElementsStateBits::decode(flags());
+}
+
 bool FeedbackVector::was_once_deoptimized() const {
   return invocation_count_before_stable(kRelaxedLoad) ==
          kInvocationCountBeforeStableDeoptSentinel;
