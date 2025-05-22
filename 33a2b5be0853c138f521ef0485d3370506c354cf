@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397e7523_e70f7c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-22T13:39:45Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL. 😊",
+      "revId": "33a2b5be0853c138f521ef0485d3370506c354cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
