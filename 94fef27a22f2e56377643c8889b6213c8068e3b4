@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52032ceb_373e4111",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T08:50:18Z",
+      "side": 1,
+      "message": "we don\u0027t want them to be more alike, the intention is that embedders that don\u0027t use multi-sandbox don\u0027t need to worry about the multi-sandbox API.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "94fef27a22f2e56377643c8889b6213c8068e3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
