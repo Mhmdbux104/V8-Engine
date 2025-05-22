@@ -16,6 +16,40 @@
       "message": "PTAL! Igor: context correctness, Darius: compiler ownership.",
       "revId": "d47a9c283cdcaa7bfd1051834519f36202bafe11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fca1b2b_b6befde0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-22T11:36:26Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "d47a9c283cdcaa7bfd1051834519f36202bafe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3bc86fc_1c451617",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-22T11:36:26Z",
+      "side": 1,
+      "message": "How about adding a bit more details (something like this):\n... and even though this code will not be executed it might still\ntrigger a DCHECK at later phases after context specialization which guards against using LoadContextNoCell for contexts having ContextCells.",
+      "revId": "d47a9c283cdcaa7bfd1051834519f36202bafe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
