@@ -433,12 +433,12 @@ Handle<JSObject> CreateObjectLiteral(
     }
   }
 
-  if (map->is_dictionary_map() && !has_null_prototype) {
-    // TODO(cbruni): avoid making the boilerplate fast again, the clone stub
-    // supports dict-mode objects directly.
-    JSObject::MigrateSlowToFast(
-        boilerplate, boilerplate->map()->UnusedPropertyFields(), "FastLiteral");
-  }
+  // if (map->is_dictionary_map() && !has_null_prototype) {
+  //   // TODO(cbruni): avoid making the boilerplate fast again, the clone stub
+  //   // supports dict-mode objects directly.
+  //   JSObject::MigrateSlowToFast(
+  //       boilerplate, boilerplate->map()->UnusedPropertyFields(), "FastLiteral");
+  // }
   return boilerplate;
 }
 
