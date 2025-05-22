@@ -464,6 +464,30 @@
       },
       "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e8c118_bac08ac0",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-05-22T10:34:19Z",
+      "side": 1,
+      "message": "As discussed offline, die fields on the isolate also get set for all C calls, not just for fast API calls. I added a TODO that we should rename the fields on the isolate and here to reflect that they are used for all C calls, not just for fast API calls.",
+      "parentUuid": "70f25096_cc919035",
+      "range": {
+        "startLine": 1187,
+        "startChar": 25,
+        "endLine": 1187,
+        "endChar": 37
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
