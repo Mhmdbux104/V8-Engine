@@ -584,11 +584,6 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceCallOperation(
     Node* control, FeedbackSlot slot) const {
   DCHECK(op->opcode() == IrOpcode::kJSCall ||
          op->opcode() == IrOpcode::kJSCallWithSpread);
-  if (Node* node = BuildDeoptIfFeedbackIsInsufficient(
-          slot, effect, control,
-          DeoptimizeReason::kInsufficientTypeFeedbackForCall)) {
-    return LoweringResult::Exit(node);
-  }
   return LoweringResult::NoChange();
 }
 
@@ -598,11 +593,6 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceConstructOperation(
   DCHECK(op->opcode() == IrOpcode::kJSConstruct ||
          op->opcode() == IrOpcode::kJSConstructWithSpread ||
          op->opcode() == IrOpcode::kJSConstructForwardAllArgs);
-  if (Node* node = BuildDeoptIfFeedbackIsInsufficient(
-          slot, effect, control,
-          DeoptimizeReason::kInsufficientTypeFeedbackForConstruct)) {
-    return LoweringResult::Exit(node);
-  }
   return LoweringResult::NoChange();
 }
 
