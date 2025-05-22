@@ -16,6 +16,92 @@
       "message": "PTAL! :)",
       "revId": "b6a33711374cf7717b9ecabc14cb376a64907253",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34c3fc1_c25209b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-22T08:24:57Z",
+      "side": 1,
+      "message": "LGTM except for a few nitpicky nits",
+      "revId": "b6a33711374cf7717b9ecabc14cb376a64907253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db246dda_538bb515",
+        "filename": "src/compiler/turboshaft/loop-finder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-22T08:24:57Z",
+      "side": 1,
+      "message": "nit: Naming feels confusing because it\u0027s not obvious what the `Maybe` means and you would expect it to return a call or something like that. I don\u0027t think it\u0027s a huge issue, but a different name would make me feel more comfortable (maybe something like `CollectLoopInfo`?)",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "b6a33711374cf7717b9ecabc14cb376a64907253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fedd56_b3cd8f37",
+        "filename": "src/compiler/turboshaft/loop-finder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-22T08:24:57Z",
+      "side": 1,
+      "message": "nit: I find the combination of `Options` and `Config` a bit wasteful. What about naming these `ConfigFlags` (or just `Flags`).",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "b6a33711374cf7717b9ecabc14cb376a64907253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1506cf87_e07dd7ad",
+        "filename": "src/compiler/turboshaft/loop-finder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-22T08:24:57Z",
+      "side": 1,
+      "message": "nit: Prefer `using Config \u003d ...` please.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 48
+      },
+      "revId": "b6a33711374cf7717b9ecabc14cb376a64907253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
