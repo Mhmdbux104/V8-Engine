@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc48f2ec_ad00a9f1",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-22T06:37:16Z",
+      "side": 1,
+      "message": "Maybe this wasn\u0027t the best example, since this was a submitted change. Other examples are the lkgr ref: https://chromium.googlesource.com/v8/v8/+/refs/heads/13.7-lkgr which is not a branch on its own but points to certain commits on the 13.7 branch.\n\nSimilar refs/heads/chromium/*",
+      "parentUuid": "f507ad39_7241ef41",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "89d6e64b330df88716060e023bb9358a49a857a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3436dc2b_3b128191",
