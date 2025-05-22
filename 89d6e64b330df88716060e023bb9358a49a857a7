@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f507ad39_7241ef41",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-22T06:33:38Z",
+      "side": 1,
+      "message": "Yes, push is needed for our normal auto-roller that creates and updates refs directly under head. Like https://chromium.googlesource.com/v8/v8/+/refs/heads/13.7.152",
+      "parentUuid": "87ae14f6_6171c2f8",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "89d6e64b330df88716060e023bb9358a49a857a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3436dc2b_3b128191",
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "I used the Gerrit UI to set the other ACL and then just let it create this change. I think either Gerrit is not fully deterministic in this regard or some version upgrade makes it change orders like that sometimes. Guess it should not matter?",
       "parentUuid": "3436dc2b_3b128191",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 163
+      },
+      "revId": "89d6e64b330df88716060e023bb9358a49a857a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85dcd186_1b5a9af0",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-22T06:33:38Z",
+      "side": 1,
+      "message": "Btw, this is reproducible. Just go to:\nhttps://chromium-review.googlesource.com/admin/repos/v8/v8,access\nedit -\u003e switch push permission -\u003e save for review.\n\nJust created another test change to confirm:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6574442",
+      "parentUuid": "12210e09_9d108b38",
       "range": {
         "startLine": 220,
         "startChar": 1,
