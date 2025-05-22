@@ -33,6 +33,24 @@
       "message": "I thought that we would at some point use `Cast()` on those paths as well. At least that\u0027s how I remember it.",
       "revId": "c624d7257103dd8ab73b7a2a22be8a72615bdf3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94e906f_d3c76960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-22T14:54:41Z",
+      "side": 1,
+      "message": "Nope, we don\u0027t :) \nI tried an alternative approach of implementing `Utils::Convert\u003cFrom, To\u003e` as `Local\u003cData\u003e::FromSlot(...).As\u003cTo\u003e()` instead of `Local\u003cTo\u003e::FromSlot(...)`, but that does not work for types that do not provide a `Cast` method. So we would also need two alternative implementations, and then I think it\u0027s nicer to have the central check in the `Local` constructor as implemented in this CL.",
+      "parentUuid": "c510e2cd_7be67475",
+      "revId": "c624d7257103dd8ab73b7a2a22be8a72615bdf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
