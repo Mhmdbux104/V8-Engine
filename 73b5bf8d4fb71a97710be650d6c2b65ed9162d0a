@@ -22,6 +22,30 @@
       },
       "revId": "73b5bf8d4fb71a97710be650d6c2b65ed9162d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5174c084_de7af8f6",
+        "filename": "test/mjsunit/protector-cell/typedarray-length-7.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-22T12:53:09Z",
+      "side": 0,
+      "message": "yep, see the commit message :)",
+      "parentUuid": "9532e656_b67ebb24",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "73b5bf8d4fb71a97710be650d6c2b65ed9162d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
