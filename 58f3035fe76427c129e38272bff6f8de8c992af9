@@ -440,6 +440,30 @@
       },
       "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f25096_cc919035",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T09:56:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure it\u0027s just a naming issue, \"LazyAfterCCall\" by any name would still be checking the fast api fields on the isolate",
+      "parentUuid": "f6f46f66_f40fc485",
+      "range": {
+        "startLine": 1187,
+        "startChar": 25,
+        "endLine": 1187,
+        "endChar": 37
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
