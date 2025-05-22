@@ -50,6 +50,24 @@
       "message": "How about adding a bit more details (something like this):\n... and even though this code will not be executed it might still\ntrigger a DCHECK at later phases after context specialization which guards against using LoadContextNoCell for contexts having ContextCells.",
       "revId": "d47a9c283cdcaa7bfd1051834519f36202bafe11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "557e9328_d7e14ad4",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-22T11:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3bc86fc_1c451617",
+      "revId": "d47a9c283cdcaa7bfd1051834519f36202bafe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
