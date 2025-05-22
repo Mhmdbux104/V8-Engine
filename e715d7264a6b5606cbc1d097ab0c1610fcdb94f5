@@ -156,6 +156,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e214e948_95d1ec49",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6097,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-22T11:01:41Z",
+      "side": 1,
+      "message": "Ah, there is a similar helper already, just using a `Zone` instead. As we have a zone available, let\u0027s just use that. 😊",
+      "parentUuid": "e240b97e_2fbaebb9",
+      "range": {
+        "startLine": 6097,
+        "startChar": 6,
+        "endLine": 6097,
+        "endChar": 29
+      },
+      "revId": "e715d7264a6b5606cbc1d097ab0c1610fcdb94f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23b74afe_34db41ea",
@@ -175,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ff43b81_d990fbb3",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6178,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-22T11:01:41Z",
+      "side": 1,
+      "message": "Well, because the atomic get needs to take the array and the index. The test case didn\u0027t do that properly which didn\u0027t matter as we first validate the immediates and only then look at the stack. So because we error out earlier, I didn\u0027t notice that the `ATOMIC_GET` macro was missing an extra argument. 😊",
+      "parentUuid": "23b74afe_34db41ea",
+      "revId": "e715d7264a6b5606cbc1d097ab0c1610fcdb94f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3f5b5da_c2014b34",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 6
@@ -186,6 +228,30 @@
       "writtenOn": "2025-05-20T16:19:47Z",
       "side": 1,
       "message": "Where\u0027s that 2 coming from?",
+      "range": {
+        "startLine": 6368,
+        "startChar": 46,
+        "endLine": 6368,
+        "endChar": 48
+      },
+      "revId": "e715d7264a6b5606cbc1d097ab0c1610fcdb94f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e972603_072851c2",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6368,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-22T11:01:41Z",
+      "side": 1,
+      "message": "It\u0027s the one invalid value we test via:\n`for (uint8_t memory_order \u003d 0; memory_order \u003c 3; ++memory_order) {`",
+      "parentUuid": "b3f5b5da_c2014b34",
       "range": {
         "startLine": 6368,
         "startChar": 46,
