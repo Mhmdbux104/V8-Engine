@@ -392,6 +392,30 @@
       },
       "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5a1126_576ddc15",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T09:01:10Z",
+      "side": 1,
+      "message": "Is that DCHECKable? It\u0027s a bit of a layering violation to assert that this is a fast call here based on a collection of implicit assumptions, so those assumptions should at least be explicit.",
+      "parentUuid": "05c4d3a7_831c3cf5",
+      "range": {
+        "startLine": 1187,
+        "startChar": 25,
+        "endLine": 1187,
+        "endChar": 37
+      },
+      "revId": "58f3035fe76427c129e38272bff6f8de8c992af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,98 @@
       "message": "I enter a frame now.",
       "revId": "e228f97c34f1e441e7b872f6fdba65a21eb4dec1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42fda434_01a8f9d8",
+        "filename": "src/codegen/arm/register-arm.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T09:01:10Z",
+      "side": 1,
+      "message": "the other register list defines are further up in the file, please keep these together.",
+      "range": {
+        "startLine": 338,
+        "startChar": 1,
+        "endLine": 338,
+        "endChar": 7
+      },
+      "revId": "e228f97c34f1e441e7b872f6fdba65a21eb4dec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc13e97_00887b4e",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T09:01:10Z",
+      "side": 1,
+      "message": "this only ever needs to generate one nop, right? No need for a while loop? You could also make this an if-else on claim_slots \u003d 0, which is more similar to the x64 equivalent code",
+      "range": {
+        "startLine": 2219,
+        "startChar": 4,
+        "endLine": 2219,
+        "endChar": 9
+      },
+      "revId": "e228f97c34f1e441e7b872f6fdba65a21eb4dec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020407ac_b63b3f09",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T09:01:10Z",
+      "side": 1,
+      "message": "is this actually needed? Having LazyAfterFastCall be emitted after Lazy doesn\u0027t break the listed invariant of Lazy being after Eager.",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 72
+      },
+      "revId": "e228f97c34f1e441e7b872f6fdba65a21eb4dec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9377c73d_e530db0b",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-22T09:01:10Z",
+      "side": 1,
+      "message": "why does this PatchToJump not need a writable jit allocation, but yours does?",
+      "range": {
+        "startLine": 383,
+        "startChar": 27,
+        "endLine": 383,
+        "endChar": 38
+      },
+      "revId": "e228f97c34f1e441e7b872f6fdba65a21eb4dec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
