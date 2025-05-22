@@ -1986,6 +1986,12 @@ void LiftoffStackSlots::Construct(int param_slots) {
 
 bool LiftoffAssembler::supports_f16_mem_access() { return false; }
 
+void LiftoffAssembler::emit_inc_block_counter(Address counters_address,
+                                              uint32_t block_index) {
+  // Wasm code coverage not supported on riscv64 yet.
+  UNREACHABLE();
+}
+
 }  // namespace v8::internal::wasm
 
 #endif  // V8_WASM_BASELINE_RISCV_LIFTOFF_ASSEMBLER_RISCV64_INL_H_

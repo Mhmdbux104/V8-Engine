@@ -4926,6 +4926,14 @@ bool LiftoffAssembler::emit_f16x8_qfms(LiftoffRegister dst,
 
 bool LiftoffAssembler::supports_f16_mem_access() { return false; }
 
+void LiftoffAssembler::emit_inc_block_counter(Address counters_address,
+                                              uint32_t block_index) {
+  Register counter_addr = GetUnusedRegister(kGpReg, {}).gp();
+  mov(counter_addr,
+      Immediate(counters_address + block_index * sizeof(uint32_t)));
+  inc(Operand(counter_addr, 0));
+}
+
 void LiftoffAssembler::StackCheck(Label* ool_code) {
   CompareStackLimit(esp, StackLimitKind::kInterruptStackLimit);
   j(below_equal, ool_code);

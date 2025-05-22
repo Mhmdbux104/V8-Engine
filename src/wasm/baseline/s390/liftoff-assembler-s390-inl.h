@@ -2821,6 +2821,12 @@ F16_BINOP_LIST(VISIT_F16_BINOP)
 #undef VISIT_F16_BINOP
 #undef F16_BINOP_LIST
 
+void LiftoffAssembler::emit_inc_block_counter(Address counters_address,
+                                              uint32_t block_index) {
+  // Wasm code coverage not supported on s390 yet.
+  UNREACHABLE();
+}
+
 bool LiftoffAssembler::supports_f16_mem_access() { return false; }
 
 bool LiftoffAssembler::emit_f16x8_extract_lane(LiftoffRegister dst,

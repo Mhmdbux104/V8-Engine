@@ -4681,6 +4681,17 @@ bool LiftoffAssembler::emit_f16x8_qfms(LiftoffRegister dst,
 
 bool LiftoffAssembler::supports_f16_mem_access() { return false; }
 
+void LiftoffAssembler::emit_inc_block_counter(Address counters_address,
+                                              uint32_t block_index) {
+  LiftoffRegList pinned;
+  Register counter_addr = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();
+  Register value = GetUnusedRegister(kGpReg, pinned).gp();
+  mov(counter_addr, Operand(counters_address + block_index * sizeof(uint32_t)));
+  ldr(value, MemOperand(counter_addr, 0));
+  add(value, value, Operand(1));
+  str(value, MemOperand(counter_addr, 0));
+}
+
 void LiftoffAssembler::StackCheck(Label* ool_code) {
   UseScratchRegisterScope temps(this);
   Register limit_address = temps.Acquire();
