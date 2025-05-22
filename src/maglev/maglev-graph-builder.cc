@@ -11563,36 +11563,56 @@ ReduceResult MaglevGraphBuilder::BuildCallWithFeedback(
     const compiler::FeedbackSource& feedback_source) {
   const compiler::ProcessedFeedback& processed_feedback =
       broker()->GetFeedbackForCall(feedback_source);
-  if (processed_feedback.IsInsufficient()) {
-    return EmitUnconditionalDeopt(
-        DeoptimizeReason::kInsufficientTypeFeedbackForCall);
+
+  compiler::OptionalJSFunctionRef known_target;
+  if (auto constant_target =
+          TryGetConstant(broker(), local_isolate(), target_node)) {
+    if (constant_target->IsJSFunction()) {
+      compiler::JSFunctionRef constant_function =
+          constant_target->AsJSFunction();
+      if (constant_function.feedback_vector(broker()).has_value()) {
+        known_target = constant_target->AsJSFunction();
+      }
+    }
+  }
+  if (!processed_feedback.IsInsufficient()) {
+    DCHECK_EQ(processed_feedback.kind(), compiler::ProcessedFeedback::kCall);
+    const compiler::CallFeedback& call_feedback = processed_feedback.AsCall();
+
+    if (call_feedback.target().has_value() &&
+        call_feedback.target()->IsJSFunction()) {
+      CallFeedbackContent content = call_feedback.call_feedback_content();
+      known_target = call_feedback.target()->AsJSFunction();
+      if (content == CallFeedbackContent::kReceiver) {
+        compiler::NativeContextRef native_context =
+            broker()->target_native_context();
+        compiler::JSFunctionRef apply_function =
+            native_context.function_prototype_apply(broker());
+        RETURN_IF_ABORT(BuildCheckValueByReference(
+            target_node, apply_function, DeoptimizeReason::kWrongCallTarget));
+        PROCESS_AND_RETURN_IF_DONE(
+            TryReduceFunctionPrototypeApplyCallWithReceiver(known_target, args,
+                                                            feedback_source),
+            SetAccumulator);
+        known_target = apply_function;
+      } else {
+        DCHECK_EQ(CallFeedbackContent::kTarget, content);
+      }
+    }
   }
 
-  DCHECK_EQ(processed_feedback.kind(), compiler::ProcessedFeedback::kCall);
-  const compiler::CallFeedback& call_feedback = processed_feedback.AsCall();
+  if (known_target.has_value()) {
+    PROCESS_AND_RETURN_IF_DONE(
+        TryReduceCallForTarget(target_node, *known_target, args,
+                               feedback_source),
+        SetAccumulator);
+  }
 
-  if (call_feedback.target().has_value() &&
-      call_feedback.target()->IsJSFunction()) {
-    CallFeedbackContent content = call_feedback.call_feedback_content();
-    compiler::JSFunctionRef feedback_target =
-        call_feedback.target()->AsJSFunction();
-    if (content == CallFeedbackContent::kReceiver) {
-      compiler::NativeContextRef native_context =
-          broker()->target_native_context();
-      compiler::JSFunctionRef apply_function =
-          native_context.function_prototype_apply(broker());
-      RETURN_IF_ABORT(BuildCheckValueByReference(
-          target_node, apply_function, DeoptimizeReason::kWrongCallTarget));
-      PROCESS_AND_RETURN_IF_DONE(
-          TryReduceFunctionPrototypeApplyCallWithReceiver(feedback_target, args,
-                                                          feedback_source),
-          SetAccumulator);
-      feedback_target = apply_function;
-    } else {
-      DCHECK_EQ(CallFeedbackContent::kTarget, content);
-    }
-    RETURN_IF_ABORT(BuildCheckValueByReference(
-        target_node, feedback_target, DeoptimizeReason::kWrongCallTarget));
+  if (processed_feedback.IsInsufficient() &&
+      !target_node->Is<CreateClosure>() &&
+      !target_node->Is<FastCreateClosure>()) {
+    return EmitUnconditionalDeopt(
+        DeoptimizeReason::kInsufficientTypeFeedbackForCall);
   }
 
   PROCESS_AND_RETURN_IF_DONE(ReduceCall(target_node, args, feedback_source),
@@ -12476,40 +12496,48 @@ ReduceResult MaglevGraphBuilder::BuildConstruct(
     compiler::FeedbackSource& feedback_source) {
   compiler::ProcessedFeedback const& processed_feedback =
       broker()->GetFeedbackForCall(feedback_source);
+
+  compiler::OptionalHeapObjectRef known_target;
+  if (auto constant_target =
+          TryGetConstant(broker(), local_isolate(), target)) {
+    if (constant_target->IsJSFunction() &&
+        (!constant_target->AsJSFunction().shared(broker()).HasBuiltinId() ||
+         constant_target->AsJSFunction().shared(broker()).builtin_id() !=
+             Builtin::kArrayConstructor)) {
+      known_target = constant_target->AsHeapObject();
+    }
+  }
+  if (!processed_feedback.IsInsufficient()) {
+    DCHECK_EQ(processed_feedback.kind(), compiler::ProcessedFeedback::kCall);
+    compiler::OptionalHeapObjectRef feedback_target =
+        processed_feedback.AsCall().target();
+    if (feedback_target.has_value() && feedback_target->IsAllocationSite()) {
+      // The feedback is an AllocationSite, which means we have called the
+      // Array function and collected transition (and pretenuring) feedback
+      // for the resulting arrays.
+      compiler::JSFunctionRef array_function =
+          broker()->target_native_context().array_function(broker());
+      RETURN_IF_ABORT(BuildCheckValueByReference(
+          target, array_function, DeoptimizeReason::kWrongConstructor));
+      PROCESS_AND_RETURN_IF_DONE(
+          TryReduceConstructArrayConstructor(
+              array_function, args, feedback_target->AsAllocationSite()),
+          SetAccumulator);
+    } else {
+      if (feedback_target.has_value()) {
+        known_target = feedback_target.value();
+      }
+    }
+  }
+  if (known_target.has_value()) {
+    PROCESS_AND_RETURN_IF_DONE(
+        TryReduceConstruct(*known_target, target, new_target, args,
+                           feedback_source),
+        SetAccumulator);
+  }
   if (processed_feedback.IsInsufficient()) {
     return EmitUnconditionalDeopt(
         DeoptimizeReason::kInsufficientTypeFeedbackForConstruct);
-  }
-
-  DCHECK_EQ(processed_feedback.kind(), compiler::ProcessedFeedback::kCall);
-  compiler::OptionalHeapObjectRef feedback_target =
-      processed_feedback.AsCall().target();
-  if (feedback_target.has_value() && feedback_target->IsAllocationSite()) {
-    // The feedback is an AllocationSite, which means we have called the
-    // Array function and collected transition (and pretenuring) feedback
-    // for the resulting arrays.
-    compiler::JSFunctionRef array_function =
-        broker()->target_native_context().array_function(broker());
-    RETURN_IF_ABORT(BuildCheckValueByReference(
-        target, array_function, DeoptimizeReason::kWrongConstructor));
-    PROCESS_AND_RETURN_IF_DONE(
-        TryReduceConstructArrayConstructor(array_function, args,
-                                           feedback_target->AsAllocationSite()),
-        SetAccumulator);
-  } else {
-    if (feedback_target.has_value()) {
-      PROCESS_AND_RETURN_IF_DONE(
-          TryReduceConstruct(feedback_target.value(), target, new_target, args,
-                             feedback_source),
-          SetAccumulator);
-    }
-    if (compiler::OptionalHeapObjectRef maybe_constant =
-            TryGetConstant(target)) {
-      PROCESS_AND_RETURN_IF_DONE(
-          TryReduceConstruct(maybe_constant.value(), target, new_target, args,
-                             feedback_source),
-          SetAccumulator);
-    }
   }
   ValueNode* context = GetContext();
   SetAccumulator(BuildGenericConstruct(target, new_target, context, args,
