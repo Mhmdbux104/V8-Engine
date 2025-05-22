@@ -56,6 +56,30 @@
       },
       "revId": "b182b9a79718fa83f9d494290552fa34bbed36a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a4b9b9_647f0a29",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-22T08:42:45Z",
+      "side": 1,
+      "message": "As discussed offline, it\u0027s declared with the generic JS_OPERATION_LIST macro thingy, so it might be confusing to not have a corresponding definition.",
+      "parentUuid": "0f469b88_fb818da2",
+      "range": {
+        "startLine": 1150,
+        "startChar": 0,
+        "endLine": 1150,
+        "endChar": 55
+      },
+      "revId": "b182b9a79718fa83f9d494290552fa34bbed36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
