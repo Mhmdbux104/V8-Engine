@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb97a77e_37f61a07",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-22T05:17:25Z",
+      "side": 1,
+      "message": "nit: Remove the camel-case naming here as well (since you do it below, thanks). Just `it`?",
+      "revId": "9917085116d083223ef865aebe86a3e080b8c2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad84a07_2d9fd63f",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-22T05:17:25Z",
+      "side": 1,
+      "message": "No, the Iterator contains a DisallowGarbageCollection.",
+      "revId": "9917085116d083223ef865aebe86a3e080b8c2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbd1353_d6e2340e",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-22T05:17:25Z",
+      "side": 1,
+      "message": "This could allocate. Please also check the other functions you call in this block.",
+      "revId": "9917085116d083223ef865aebe86a3e080b8c2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
