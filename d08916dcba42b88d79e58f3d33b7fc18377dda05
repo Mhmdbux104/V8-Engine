@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4259f473_6b5df965",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11100,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-05-22T21:13:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this would improve things. What\u0027s the benefit of cascaded if clauses compared to the existing solution?",
+      "parentUuid": "e5e4f069_f5c0dde9",
+      "range": {
+        "startLine": 11100,
+        "startChar": 2,
+        "endLine": 11100,
+        "endChar": 8
+      },
+      "revId": "d08916dcba42b88d79e58f3d33b7fc18377dda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5387a976_65b7999e",
         "filename": "src/api/api.cc",
         "patchSetId": 2
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5c45f78_3ae47854",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11134,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-05-22T21:13:56Z",
+      "side": 1,
+      "message": "We\u0027re flattening a string, and creating a direct handle. I think this is necessary. We can remove this and make this the responsibility of the caller, which IMHO might be faster, but I\u0027m not sure. I can remove it.",
+      "parentUuid": "5387a976_65b7999e",
+      "range": {
+        "startLine": 11134,
+        "startChar": 0,
+        "endLine": 11134,
+        "endChar": 6
+      },
+      "revId": "d08916dcba42b88d79e58f3d33b7fc18377dda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3b57698_65616278",
         "filename": "src/objects/string-inl.h",
         "patchSetId": 2
@@ -84,6 +132,24 @@
       "writtenOn": "2025-05-22T18:40:17Z",
       "side": 1,
       "message": "This function spends time distinguishing between a cons and a slice, but it\u0027s never used (perhaps the inlining removes it again).",
+      "revId": "d08916dcba42b88d79e58f3d33b7fc18377dda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d087acc_68a69283",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-05-22T21:13:56Z",
+      "side": 1,
+      "message": "I expect inlining to remove the unnecessary ops for the StringView constructor, but I\u0027m not sure.",
+      "parentUuid": "d3b57698_65616278",
       "revId": "d08916dcba42b88d79e58f3d33b7fc18377dda05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
