@@ -573,6 +573,18 @@ class MachineLoweringReducer : public Next {
         BIND(done, result);
         return result;
       }
+      case ObjectIsOp::Kind::kSeqOneByteString: {
+        DCHECK_EQ(input_assumptions, ObjectIsOp::InputAssumptions::kHeapObject);
+        // Load instance type from map.
+        V<Map> map = __ LoadMapField(input);
+        V<Word32> instance_type = __ LoadInstanceTypeField(map);
+
+        return __ Word32Equal(
+            __ Word32BitwiseAnd(
+                instance_type,
+                (kIsNotStringMask | kStringRepresentationAndEncodingMask)),
+            kSeqOneByteStringTag);
+      }
       case ObjectIsOp::Kind::kInternalizedString: {
         DCHECK_EQ(input_assumptions, ObjectIsOp::InputAssumptions::kHeapObject);
         // Load instance type from map.
@@ -1038,6 +1050,10 @@ class MachineLoweringReducer : public Next {
         V<Word32> input_w32 = V<Word32>::Cast(input);
 
         switch (input_interpretation) {
+          case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
+              kOneByteCharCode:
+            // TODO(leszeks): Should we Word32BitwiseAnd with 0xFF here?
+            return StringFromSingleOneByteCharCode(input_w32);
           case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kCharCode:
             return StringFromSingleCharCode(
                 __ Word32BitwiseAnd(input_w32, 0xFFFF));
@@ -2275,7 +2291,17 @@ class MachineLoweringReducer : public Next {
 
   V<Word32> REDUCE(StringAt)(V<String> string, V<WordPtr> pos,
                              StringAtOp::Kind kind) {
-    if (kind == StringAtOp::Kind::kCharCode) {
+    if (kind == StringAtOp::Kind::kSeqOneByte) {
+      // TODO(leszeks): Assert this somehow.
+      // TSA_DCHECK(
+      //     this,
+      //     __ Word32Equal(__ Word32BitwiseAnd(
+      //                        __ LoadInstanceTypeField(__
+      //                        LoadMapField(string)),
+      //                        kStringRepresentationAndEncodingMask),
+      //                    kSeqOneByteStringTag));
+      return LoadFromSeqString(string, pos, __ Word32Constant(true));
+    } else if (kind == StringAtOp::Kind::kCharCode) {
       Label<Word32> done(this);
 
       if (const ConstantOp* cst =
@@ -3542,6 +3568,19 @@ class MachineLoweringReducer : public Next {
 
     BIND(done, result);
     return result;
+  }
+
+  V<String> StringFromSingleOneByteCharCode(V<Word32> code) {
+    // TODO(leszeks): Assert this somehow.
+    // TSA_DCHECK(this,
+    //            __ Uint32LessThanOrEqual(code, String::kMaxOneByteCharCode));
+
+    // Load the string for the {code} directly from the roots table.
+    V<WordPtr> index = __ ChangeUint32ToUintPtr(code);
+    return __ LoadOffHeap(
+        __ LoadRootRegister(), index,
+        IsolateData::root_slot_offset(RootIndex::kFirstSingleCharacterString),
+        MemoryRepresentation::UncompressedTaggedPointer());
   }
 
   V<String> StringFromSingleCharCode(V<Word32> code) {

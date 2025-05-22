@@ -45,6 +45,7 @@ class V8_EXPORT_PRIVATE TypedOptimization final
   Reduction ReduceCheckNumber(Node* node);
   Reduction ReduceCheckNumberFitsInt32(Node* node);
   Reduction ReduceCheckString(Node* node);
+  Reduction ReduceCheckSeqOneByteString(Node* node);
   Reduction ReduceCheckStringOrStringWrapper(Node* node);
   Reduction ReduceCheckEqualsInternalizedString(Node* node);
   Reduction ReduceCheckEqualsSymbol(Node* node);

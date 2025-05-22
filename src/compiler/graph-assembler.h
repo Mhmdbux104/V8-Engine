@@ -1055,6 +1055,9 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
                                               TNode<Number> new_length,
                                               TNode<Number> old_length);
   Node* StringCharCodeAt(TNode<String> string, TNode<Number> position);
+  Node* SeqOneByteStringCharCodeAt(TNode<String> string,
+                                   TNode<Number> position);
+  TNode<String> StringFromSingleOneByteCharCode(TNode<Smi> code);
   TNode<String> StringFromSingleCharCode(TNode<Number> code);
   TNode<Object> DoubleArrayMax(TNode<JSArray> array);
   TNode<Object> DoubleArrayMin(TNode<JSArray> array);

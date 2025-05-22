@@ -120,7 +120,7 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
                                               AccessMode access_mode,
                                               KeyedAccessLoadMode load_mode);
   Reduction ReduceElementAccessOnString(Node* node, Node* index, Node* value,
-                                        KeyedAccessMode const& keyed_mode);
+                                        ElementAccessFeedback const& feedback);
 
   Reduction ReduceEagerDeoptimize(Node* node, DeoptimizeReason reason);
   Reduction ReduceJSToString(Node* node);
@@ -202,7 +202,8 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
   // Construct appropriate subgraph to load from a String.
   Node* BuildIndexedStringLoad(Node* receiver, Node* index, Node* length,
                                Node** effect, Node** control,
-                               KeyedAccessLoadMode load_mode);
+                               KeyedAccessLoadMode load_mode,
+                               bool is_one_byte_seq_string);
 
   // Construct appropriate subgraph to extend properties backing store.
   Node* BuildExtendPropertiesBackingStore(MapRef map, Node* properties,

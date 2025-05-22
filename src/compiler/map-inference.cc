@@ -57,8 +57,11 @@ bool MapInference::AnyOfInstanceTypesAre(InstanceType type) const {
 }
 
 bool MapInference::AllOfInstanceTypes(std::function<bool(InstanceType)> f) {
-  SetNeedGuardIfUnreliable();
-  return AllOfInstanceTypesUnsafe(f);
+  if (AllOfInstanceTypesUnsafe(f)) {
+    SetNeedGuardIfUnreliable();
+    return true;
+  }
+  return false;
 }
 
 bool MapInference::AllOfInstanceTypesUnsafe(

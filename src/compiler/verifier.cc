@@ -1225,12 +1225,21 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckValueInputIs(node, 1, Type::Unsigned32());
       CheckTypeIs(node, Type::UnsignedSmall());
       break;
+    case IrOpcode::kSeqOneByteStringCharCodeAt:
+      CheckValueInputIs(node, 0, Type::String());
+      CheckValueInputIs(node, 1, Type::Unsigned32());
+      CheckTypeIs(node, Type::UnsignedSmall());
+      break;
     case IrOpcode::kStringCodePointAt:
       CheckValueInputIs(node, 0, Type::String());
       CheckValueInputIs(node, 1, Type::Unsigned32());
       CheckTypeIs(node, Type::UnsignedSmall());
       break;
     case IrOpcode::kStringFromSingleCharCode:
+      CheckValueInputIs(node, 0, Type::Number());
+      CheckTypeIs(node, Type::String());
+      break;
+    case IrOpcode::kStringFromSingleOneByteCharCode:
       CheckValueInputIs(node, 0, Type::Number());
       CheckTypeIs(node, Type::String());
       break;
@@ -1554,6 +1563,10 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kCheckIf:
       CheckValueInputIs(node, 0, Type::Boolean());
       CheckNotTyped(node);
+      break;
+    case IrOpcode::kCheckSeqOneByteString:
+      CheckValueInputIs(node, 0, Type::Any());
+      CheckTypeIs(node, Type::String());
       break;
     case IrOpcode::kCheckInternalizedString:
       CheckValueInputIs(node, 0, Type::Any());

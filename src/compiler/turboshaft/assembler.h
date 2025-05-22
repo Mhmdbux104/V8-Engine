@@ -4558,6 +4558,9 @@ class TurboshaftAssemblerOpInterface
   V<Word32> StringCharCodeAt(V<String> string, V<WordPtr> position) {
     return StringAt(string, position, StringAtOp::Kind::kCharCode);
   }
+  V<Word32> SeqOneByteStringCharCodeAt(V<String> string, V<WordPtr> position) {
+    return StringAt(string, position, StringAtOp::Kind::kSeqOneByte);
+  }
   V<Word32> StringCodePointAt(V<String> string, V<WordPtr> position) {
     return StringAt(string, position, StringAtOp::Kind::kCodePoint);
   }

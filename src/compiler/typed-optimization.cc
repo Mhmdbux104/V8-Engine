@@ -53,6 +53,8 @@ Reduction TypedOptimization::Reduce(Node* node) {
       return ReduceCheckNumberFitsInt32(node);
     case IrOpcode::kCheckString:
       return ReduceCheckString(node);
+    case IrOpcode::kCheckSeqOneByteString:
+      return ReduceCheckSeqOneByteString(node);
     case IrOpcode::kCheckStringOrStringWrapper:
       return ReduceCheckStringOrStringWrapper(node);
     case IrOpcode::kCheckEqualsInternalizedString:
@@ -302,6 +304,16 @@ Reduction TypedOptimization::ReduceCheckString(Node* node) {
   Node* const input = NodeProperties::GetValueInput(node, 0);
   Type const input_type = NodeProperties::GetType(input);
   if (input_type.Is(Type::String())) {
+    ReplaceWithValue(node, input);
+    return Replace(input);
+  }
+  return NoChange();
+}
+
+Reduction TypedOptimization::ReduceCheckSeqOneByteString(Node* node) {
+  Node* const input = NodeProperties::GetValueInput(node, 0);
+  Type const input_type = NodeProperties::GetType(input);
+  if (input_type.Is(Type::ROInternalizedOneByteString())) {
     ReplaceWithValue(node, input);
     return Replace(input);
   }
@@ -585,8 +597,10 @@ Reduction TypedOptimization::ReduceStringComparison(Node* node) {
   Node* const rhs = NodeProperties::GetValueInput(node, 1);
   Type lhs_type = NodeProperties::GetType(lhs);
   Type rhs_type = NodeProperties::GetType(rhs);
-  if (lhs->opcode() == IrOpcode::kStringFromSingleCharCode) {
-    if (rhs->opcode() == IrOpcode::kStringFromSingleCharCode) {
+  if (lhs->opcode() == IrOpcode::kStringFromSingleCharCode ||
+      lhs->opcode() == IrOpcode::kStringFromSingleOneByteCharCode) {
+    if (rhs->opcode() == IrOpcode::kStringFromSingleCharCode ||
+        rhs->opcode() == IrOpcode::kStringFromSingleOneByteCharCode) {
       Node* left = NodeProperties::GetValueInput(lhs, 0);
       Node* right = NodeProperties::GetValueInput(rhs, 0);
       Type left_type = NodeProperties::GetType(left);
@@ -613,7 +627,8 @@ Reduction TypedOptimization::ReduceStringComparison(Node* node) {
       return TryReduceStringComparisonOfStringFromSingleCharCode(
           node, lhs, rhs_type, false);
     }
-  } else if (rhs->opcode() == IrOpcode::kStringFromSingleCharCode) {
+  } else if (rhs->opcode() == IrOpcode::kStringFromSingleCharCode ||
+             rhs->opcode() == IrOpcode::kStringFromSingleOneByteCharCode) {
     return TryReduceStringComparisonOfStringFromSingleCharCode(node, rhs,
                                                                lhs_type, true);
   }
@@ -638,7 +653,8 @@ Reduction TypedOptimization::ReduceStringLength(Node* node) {
       // The first value input to the {input} is the resulting length.
       return Replace(input->InputAt(0));
     }
-    case IrOpcode::kStringFromSingleCharCode: {
+    case IrOpcode::kStringFromSingleCharCode:
+    case IrOpcode::kStringFromSingleOneByteCharCode: {
       // Note that this isn't valid for StringFromCodePointAt, since it the
       // string it returns can be 1 or 2 characters long.
       return Replace(jsgraph()->ConstantNoHole(1));

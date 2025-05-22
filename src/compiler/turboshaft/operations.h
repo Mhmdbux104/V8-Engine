@@ -4599,6 +4599,7 @@ struct ObjectIsOp : FixedArityOperationT<1, ObjectIsOp> {
     kCallable,
     kConstructor,
     kDetectableCallable,
+    kSeqOneByteString,
     kInternalizedString,
     kNonCallable,
     kNumber,
@@ -4765,6 +4766,7 @@ struct ConvertUntaggedToJSPrimitiveOp
     kDoubleOrHole,
     kDoubleOrUndefined,
     kDoubleOrUndefinedOrHole,
+    kOneByteCharCode,
     kCharCode,
     kCodePoint,
   };
@@ -4834,7 +4836,8 @@ struct ConvertUntaggedToJSPrimitiveOp
       case JSPrimitiveKind::kString:
         DCHECK_EQ(input_rep, WordRepresentation::Word32());
         DCHECK_EQ(input_interpretation,
-                  any_of(InputInterpretation::kCharCode,
+                  any_of(InputInterpretation::kOneByteCharCode,
+                         InputInterpretation::kCharCode,
                          InputInterpretation::kCodePoint));
         break;
     }
@@ -5474,6 +5477,7 @@ struct LoadRootRegisterOp : FixedArityOperationT<0, LoadRootRegisterOp> {
 
 struct StringAtOp : FixedArityOperationT<2, StringAtOp> {
   enum class Kind : uint8_t {
+    kSeqOneByte,
     kCharCode,
     kCodePoint,
   };

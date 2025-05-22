@@ -1162,6 +1162,8 @@ std::ostream& operator<<(std::ostream& os, ObjectIsOp::Kind kind) {
       return os << "Constructor";
     case ObjectIsOp::Kind::kDetectableCallable:
       return os << "DetectableCallable";
+    case ObjectIsOp::Kind::kSeqOneByteString:
+      return os << "SeqOneByteString";
     case ObjectIsOp::Kind::kInternalizedString:
       return os << "InternalizedString";
     case ObjectIsOp::Kind::kNonCallable:
@@ -1282,6 +1284,8 @@ std::ostream& operator<<(
     case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
         kDoubleOrUndefinedOrHole:
       return os << "DoubleOrUndefinedOrHole";
+    case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kOneByteCharCode:
+      return os << "OneByteCharCode";
     case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kCharCode:
       return os << "CharCode";
     case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kCodePoint:
@@ -1487,6 +1491,8 @@ std::ostream& operator<<(std::ostream& os, BigIntUnaryOp::Kind kind) {
 
 std::ostream& operator<<(std::ostream& os, StringAtOp::Kind kind) {
   switch (kind) {
+    case StringAtOp::Kind::kSeqOneByte:
+      return os << "SeqOneByte";
     case StringAtOp::Kind::kCharCode:
       return os << "CharCode";
     case StringAtOp::Kind::kCodePoint:

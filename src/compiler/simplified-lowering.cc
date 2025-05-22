@@ -3857,11 +3857,21 @@ class RepresentationSelector {
         return VisitBinop<T>(node, UseInfo::AnyTagged(), UseInfo::Word(),
                              MachineRepresentation::kWord32);
       }
+      case IrOpcode::kSeqOneByteStringCharCodeAt: {
+        // TODO(leszeks): Should this be Word8?
+        return VisitBinop<T>(node, UseInfo::AnyTagged(), UseInfo::Word(),
+                             MachineRepresentation::kWord32);
+      }
       case IrOpcode::kStringCodePointAt: {
         return VisitBinop<T>(node, UseInfo::AnyTagged(), UseInfo::Word(),
                              MachineRepresentation::kWord32);
       }
       case IrOpcode::kStringFromSingleCharCode: {
+        VisitUnop<T>(node, UseInfo::TruncatingWord32(),
+                     MachineRepresentation::kTaggedPointer);
+        return;
+      }
+      case IrOpcode::kStringFromSingleOneByteCharCode: {
         VisitUnop<T>(node, UseInfo::TruncatingWord32(),
                      MachineRepresentation::kTaggedPointer);
         return;
@@ -3928,6 +3938,15 @@ class RepresentationSelector {
         ProcessInput<T>(node, 0, UseInfo::Bool());
         ProcessRemainingInputs<T>(node, 1);
         SetOutput<T>(node, MachineRepresentation::kNone);
+        return;
+      }
+      case IrOpcode::kCheckSeqOneByteString: {
+        // Don't use VisitCheck because we don't have a Type for
+        // SeqOneByteString, and we can't use String since then an earlier
+        // CheckString would eliminate this check.
+        VisitUnop<T>(
+            node, UseInfo::CheckedHeapObjectAsTaggedPointer(FeedbackSource()),
+            MachineRepresentation::kTaggedPointer, Type::String());
         return;
       }
       case IrOpcode::kCheckInternalizedString: {

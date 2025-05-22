@@ -23,6 +23,7 @@ bitfield struct TurbofanTypeLowBits extends uint32 {
   other_signed32: bool: 1 bit;
   other_number: bool: 1 bit;
   other_string: bool: 1 bit;
+  other_internalized_string: bool: 1 bit;
   negative31: bool: 1 bit;
   null: bool: 1 bit;
   undefined: bool: 1 bit;
@@ -31,7 +32,7 @@ bitfield struct TurbofanTypeLowBits extends uint32 {
   minus_zero: bool: 1 bit;
   naN: bool: 1 bit;
   symbol: bool: 1 bit;
-  internalized_string: bool: 1 bit;
+  r_o_internalized_one_byte_string: bool: 1 bit;
   other_callable: bool: 1 bit;
   other_object: bool: 1 bit;
   other_undetectable: bool: 1 bit;
@@ -48,10 +49,10 @@ bitfield struct TurbofanTypeLowBits extends uint32 {
   negative_big_int_63: bool: 1 bit;
   other_big_int: bool: 1 bit;
   wasm_object: bool: 1 bit;
-  sandboxed_pointer: bool: 1 bit;
 }
 
 bitfield struct TurbofanTypeHighBits extends uint32 {
+  sandboxed_pointer: bool: 1 bit;
   machine: bool: 1 bit;
   hole: bool: 1 bit;
   string_wrapper: bool: 1 bit;
@@ -138,7 +139,7 @@ macro TestTurbofanBitsetType(
       if (s.IsNotInternalized()) {
         return bitsetLow.other_string;
       } else {
-        return bitsetLow.internalized_string;
+        return bitsetLow.other_internalized_string;
       }
     }
     case (proxy: JSProxy): {

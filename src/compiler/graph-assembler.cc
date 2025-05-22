@@ -577,9 +577,21 @@ Node* JSGraphAssembler::StringCharCodeAt(TNode<String> string,
                                   position, effect(), control()));
 }
 
+Node* JSGraphAssembler::SeqOneByteStringCharCodeAt(TNode<String> string,
+                                                   TNode<Number> position) {
+  return AddNode(graph()->NewNode(simplified()->SeqOneByteStringCharCodeAt(),
+                                  string, position, effect(), control()));
+}
+
 TNode<String> JSGraphAssembler::StringFromSingleCharCode(TNode<Number> code) {
   return AddNode<String>(
       graph()->NewNode(simplified()->StringFromSingleCharCode(), code));
+}
+
+TNode<String> JSGraphAssembler::StringFromSingleOneByteCharCode(
+    TNode<Smi> code) {
+  return AddNode<String>(
+      graph()->NewNode(simplified()->StringFromSingleOneByteCharCode(), code));
 }
 
 class ArrayBufferViewAccessBuilder {

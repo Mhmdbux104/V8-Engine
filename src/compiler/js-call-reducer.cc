@@ -110,6 +110,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   TNode<Smi> CheckSmi(TNode<Object> value);
   TNode<Number> CheckNumber(TNode<Object> value);
   TNode<String> CheckString(TNode<Object> value);
+  TNode<String> CheckSeqOneByteString(TNode<Object> value);
   TNode<Number> CheckBounds(TNode<Number> value, TNode<Number> limit,
                             CheckBoundsFlags flags = {});
 
@@ -794,6 +795,12 @@ TNode<String> JSCallReducerAssembler::CheckString(TNode<Object> value) {
                                           value, effect(), control()));
 }
 
+TNode<String> JSCallReducerAssembler::CheckSeqOneByteString(
+    TNode<Object> value) {
+  return AddNode<String>(graph()->NewNode(simplified()->CheckSeqOneByteString(),
+                                          value, effect(), control()));
+}
+
 TNode<Number> JSCallReducerAssembler::CheckBounds(TNode<Number> value,
                                                   TNode<Number> limit,
                                                   CheckBoundsFlags flags) {
@@ -1176,7 +1183,22 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeCharAt() {
   TNode<Object> receiver = ReceiverInput();
   TNode<Object> index = ArgumentOrZero(0);
 
-  TNode<String> receiver_string = CheckString(receiver);
+  MapInference inference(broker(), receiver, effect());
+  bool is_seq_one_byte_string =
+      inference.HaveMaps() &&
+      inference.AllOfInstanceTypes([](InstanceType instance_type) {
+        return InstanceTypeChecker::IsSeqString(instance_type) &&
+               InstanceTypeChecker::IsOneByteString(instance_type);
+      }) &&
+      inference.RelyOnMapsViaStability(broker()->dependencies());
+
+  TNode<String> receiver_string;
+  if (is_seq_one_byte_string) {
+    receiver_string = CheckSeqOneByteString(receiver);
+  } else {
+    receiver_string = CheckString(receiver);
+  }
+
   TNode<Number> index_smi = CheckSmi(index);
   TNode<Number> length = StringLength(receiver_string);
 
@@ -1186,10 +1208,18 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeCharAt() {
       .Then(_ { return EmptyStringConstant(); })
       .Else(_ {
         return SelectIf<String>(NumberLessThan(index_smi, length))
-            .Then(_ {
-              return StringFromSingleCharCode(TNode<Number>::UncheckedCast(
-                  StringCharCodeAt(receiver_string,
-                                   TypeGuard(Type::Unsigned32(), index_smi))));
+            .Then(_->TNode<String> {
+              if (is_seq_one_byte_string) {
+                return StringFromSingleOneByteCharCode(
+                    TNode<Smi>::UncheckedCast(SeqOneByteStringCharCodeAt(
+                        receiver_string,
+                        TypeGuard(Type::Unsigned32(), index_smi))));
+              } else {
+                return StringFromSingleCharCode(
+                    TNode<Number>::UncheckedCast(StringCharCodeAt(
+                        receiver_string,
+                        TypeGuard(Type::Unsigned32(), index_smi))));
+              }
             })
             .Else(_ { return EmptyStringConstant(); })
             .ExpectTrue()
@@ -1203,13 +1233,29 @@ TNode<Number> JSCallReducerAssembler::ReduceStringPrototypeCharCodeAt() {
   TNode<Object> receiver = ReceiverInput();
   TNode<Object> index = ArgumentOrZero(0);
 
-  TNode<String> receiver_string = CheckString(receiver);
+  MapInference inference(broker(), receiver, effect());
+  bool is_seq_one_byte_string =
+      inference.HaveMaps() &&
+      inference.AllOfInstanceTypes([](InstanceType instance_type) {
+        return InstanceTypeChecker::IsSeqString(instance_type) &&
+               InstanceTypeChecker::IsOneByteString(instance_type);
+      }) &&
+      inference.RelyOnMapsViaStability(broker()->dependencies());
+
+  TNode<String> receiver_string;
+  if (is_seq_one_byte_string) {
+    receiver_string = CheckSeqOneByteString(receiver);
+  } else {
+    receiver_string = CheckString(receiver);
+  }
   TNode<Number> index_smi = CheckSmi(index);
   TNode<Number> length = StringLength(receiver_string);
 
   TNode<Number> bounded_index = CheckBounds(index_smi, length);
   return TNode<Number>::UncheckedCast(
-      (StringCharCodeAt(receiver_string, bounded_index)));
+      is_seq_one_byte_string
+          ? SeqOneByteStringCharCodeAt(receiver_string, bounded_index)
+          : StringCharCodeAt(receiver_string, bounded_index));
 }
 
 TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSlice() {
@@ -6850,7 +6896,27 @@ Reduction JSCallReducer::ReduceStringPrototypeStringCodePointAt(Node* node) {
   Effect effect = n.effect();
   Control control = n.control();
 
+  MapInference inference(broker(), receiver, effect);
+  bool is_seq_one_byte_string =
+      inference.HaveMaps() &&
+      inference.AllOfInstanceTypes([](InstanceType instance_type) {
+        return InstanceTypeChecker::IsSeqString(instance_type) &&
+               InstanceTypeChecker::IsOneByteString(instance_type);
+      }) &&
+      inference.RelyOnMapsViaStability(broker()->dependencies());
+
   // Ensure that the {receiver} is actually a String.
+  TNode<String> receiver_string;
+  if (is_seq_one_byte_string) {
+    // No need to add speculation feedback here, we're already assuming that we
+    // can rely on the maps.
+    receiver = effect = graph()->NewNode(simplified()->CheckSeqOneByteString(),
+                                         receiver, effect, control);
+  } else {
+    receiver = effect = graph()->NewNode(
+        simplified()->CheckString(p.feedback()), receiver, effect, control);
+  }
+
   receiver = effect = graph()->NewNode(simplified()->CheckString(p.feedback()),
                                        receiver, effect, control);
 
@@ -6863,8 +6929,16 @@ Reduction JSCallReducer::ReduceStringPrototypeStringCodePointAt(Node* node) {
                                     index, receiver_length, effect, control);
 
   // Return the character from the {receiver} as single character string.
-  Node* value = effect = graph()->NewNode(simplified()->StringCodePointAt(),
-                                          receiver, index, effect, control);
+  Node* value;
+  if (is_seq_one_byte_string) {
+    // For one-byte strings, codePointAt == charCodeAt.
+    value = effect =
+        graph()->NewNode(simplified()->SeqOneByteStringCharCodeAt(), receiver,
+                         index, effect, control);
+  } else {
+    value = effect = graph()->NewNode(simplified()->StringCodePointAt(),
+                                      receiver, index, effect, control);
+  }
 
   ReplaceWithValue(node, value, effect, control);
   return Replace(value);

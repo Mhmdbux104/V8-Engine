@@ -50,6 +50,7 @@ bool IsLiteralString(Node* node, JSHeapBroker* broker) {
              m.Ref(broker).AsString().IsContentAccessible();
     }
     case IrOpcode::kStringFromSingleCharCode:
+    case IrOpcode::kStringFromSingleOneByteCharCode:
       return true;
     default:
       return false;
@@ -252,9 +253,21 @@ OneOrTwoByteAnalysis::State OneOrTwoByteAnalysis::OneOrTwoByte(Node* node) {
       }
     }
 
+    case IrOpcode::kStringFromSingleOneByteCharCode: {
+      Node* input = node->InputAt(0);
+      states_[node->id()] = State::kOneByte;
+      return State::kOneByte;
+    }
+
     case IrOpcode::kStringFromSingleCharCode: {
       Node* input = node->InputAt(0);
       switch (input->opcode()) {
+        case IrOpcode::kSeqOneByteStringCharCodeAt: {
+          State state = State::kOneByte;
+          states_[node->id()] = state;
+          return state;
+        }
+
         case IrOpcode::kStringCharCodeAt: {
           State state = OneOrTwoByte(input->InputAt(0));
           states_[node->id()] = state;
@@ -487,6 +500,7 @@ bool OpcodeIsAllowed(IrOpcode::Value op) {
     case IrOpcode::kStringConcat:
     case IrOpcode::kNewConsString:
     case IrOpcode::kStringCharCodeAt:
+    case IrOpcode::kSeqOneByteStringCharCodeAt:
     case IrOpcode::kStringCodePointAt:
     case IrOpcode::kStringIndexOf:
     case IrOpcode::kObjectIsString:

@@ -1195,6 +1195,13 @@ Type Type::HeapConstant(HeapObjectRef value, JSHeapBroker* broker, Zone* zone) {
   BitsetType::bitset bitset =
       BitsetType::Lub(value.GetHeapObjectType(broker), broker);
   if (Type(bitset).IsSingleton()) return Type(bitset);
+  if (bitset == BitsetType::kInternalizedString) {
+    if (value.is_read_only()) {
+      if (value.AsString().IsOneByteRepresentation()) {
+        bitset = BitsetType::kROInternalizedOneByteString;
+      }
+    }
+  }
   return HeapConstantType::New(value, bitset, zone);
 }
 

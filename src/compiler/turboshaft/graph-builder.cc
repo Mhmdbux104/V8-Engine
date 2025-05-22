@@ -865,6 +865,8 @@ OpIndex GraphBuilder::Process(
                        DeoptimizeReason::k##reason, feedback);                \
     return input;                                                             \
   }
+      CHECK_OBJECT_IS_CASE(CheckSeqOneByteString, SeqOneByteString, HeapObject,
+                           NotASeqOneByteString, {})
       CHECK_OBJECT_IS_CASE(CheckInternalizedString, InternalizedString,
                            HeapObject, WrongInstanceType, {})
       CHECK_OBJECT_IS_CASE(CheckNumber, Number, None, NotANumber,
@@ -976,6 +978,8 @@ OpIndex GraphBuilder::Process(
                                        Signed)
       CONVERT_PRIMITIVE_TO_OBJECT_CASE(StringFromSingleCharCode, String, Word32,
                                        CharCode)
+      CONVERT_PRIMITIVE_TO_OBJECT_CASE(StringFromSingleOneByteCharCode, String,
+                                       Word32, OneByteCharCode)
       CONVERT_PRIMITIVE_TO_OBJECT_CASE(StringFromSingleCodePoint, String,
                                        Word32, CodePoint)
       CONVERT_PRIMITIVE_TO_OBJECT_CASE(ChangeFloat64HoleToTagged,
@@ -1884,6 +1888,9 @@ OpIndex GraphBuilder::Process(
 
     case IrOpcode::kStringCharCodeAt:
       return __ StringCharCodeAt(Map(node->InputAt(0)), Map(node->InputAt(1)));
+    case IrOpcode::kSeqOneByteStringCharCodeAt:
+      return __ SeqOneByteStringCharCodeAt(Map(node->InputAt(0)),
+                                           Map(node->InputAt(1)));
     case IrOpcode::kStringCodePointAt:
       return __ StringCodePointAt(Map(node->InputAt(0)), Map(node->InputAt(1)));
 

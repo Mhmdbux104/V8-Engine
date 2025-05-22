@@ -81,11 +81,19 @@ bool PropertyAccessBuilder::TryBuildStringCheck(JSHeapBroker* broker,
                                                 Node** receiver, Effect* effect,
                                                 Control control) {
   if (HasOnlyStringMaps(broker, maps)) {
-    // Monormorphic string access (ignoring the fact that there are multiple
-    // String maps).
-    *receiver = *effect =
-        graph()->NewNode(simplified()->CheckString(FeedbackSource()), *receiver,
-                         *effect, control);
+    if (v8_flags.specialize_code_for_one_byte_seq_strings &&
+        base::all_of(maps, [](compiler::MapRef map) {
+          return map.IsSeqStringMap() && map.IsOneByteStringMap();
+        })) {
+      *receiver = *effect = graph()->NewNode(
+          simplified()->CheckSeqOneByteString(), *receiver, *effect, control);
+    } else {
+      // Monormorphic string access (ignoring the fact that there are multiple
+      // String maps).
+      *receiver = *effect =
+          graph()->NewNode(simplified()->CheckString(FeedbackSource()),
+                           *receiver, *effect, control);
+    }
     return true;
   }
   return false;

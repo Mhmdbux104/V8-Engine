@@ -432,6 +432,7 @@ class Typer::Visitor : public Reducer {
   static Type SameValueTyper(Type, Type, Typer*);
   static Type SameValueNumbersOnlyTyper(Type, Type, Typer*);
   static Type StringFromSingleCharCodeTyper(Type, Typer*);
+  static Type StringFromSingleOneByteCharCodeTyper(Type, Typer*);
   static Type StringFromSingleCodePointTyper(Type, Typer*);
 
   Reduction UpdateType(Node* node, Type current) {
@@ -2381,6 +2382,10 @@ Type Typer::Visitor::StringFromSingleCharCodeTyper(Type type, Typer* t) {
   return Type::String();
 }
 
+Type Typer::Visitor::StringFromSingleOneByteCharCodeTyper(Type type, Typer* t) {
+  return Type::String();
+}
+
 Type Typer::Visitor::StringFromSingleCodePointTyper(Type type, Typer* t) {
   return Type::String();
 }
@@ -2397,12 +2402,20 @@ Type Typer::Visitor::TypeStringCharCodeAt(Node* node) {
   return typer_->cache_->kUint16;
 }
 
+Type Typer::Visitor::TypeSeqOneByteStringCharCodeAt(Node* node) {
+  return typer_->cache_->kUint8;
+}
+
 Type Typer::Visitor::TypeStringCodePointAt(Node* node) {
   return Type::Range(0.0, String::kMaxCodePoint, zone());
 }
 
 Type Typer::Visitor::TypeStringFromSingleCharCode(Node* node) {
   return TypeUnaryOp(node, StringFromSingleCharCodeTyper);
+}
+
+Type Typer::Visitor::TypeStringFromSingleOneByteCharCode(Node* node) {
+  return TypeUnaryOp(node, StringFromSingleOneByteCharCodeTyper);
 }
 
 Type Typer::Visitor::TypeStringFromSingleCodePoint(Node* node) {
@@ -2438,6 +2451,13 @@ Type Typer::Visitor::TypeCheckHeapObject(Node* node) {
 }
 
 Type Typer::Visitor::TypeCheckIf(Node* node) { UNREACHABLE(); }
+
+Type Typer::Visitor::TypeCheckSeqOneByteString(Node* node) {
+  Type arg = Operand(node, 0);
+  // We can't use a type more precise than string because seq-one-byteness is
+  // not stable (due to in-place internalization and externalization).
+  return Type::Intersect(arg, Type::String(), zone());
+}
 
 Type Typer::Visitor::TypeCheckInternalizedString(Node* node) {
   Type arg = Operand(node, 0);

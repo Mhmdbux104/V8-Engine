@@ -464,6 +464,7 @@
   V(CheckFloat64Hole)                       \
   V(CheckHeapObject)                        \
   V(CheckIf)                                \
+  V(CheckSeqOneByteString)                  \
   V(CheckInternalizedString)                \
   V(CheckMaps)                              \
   V(CheckNotTaggedHole)                     \
@@ -539,10 +540,12 @@
   V(StoreToObject)                          \
   V(StoreTypedElement)                      \
   V(StringCharCodeAt)                       \
+  V(SeqOneByteStringCharCodeAt)             \
   V(StringCodePointAt)                      \
   V(StringConcat)                           \
   V(StringFromCodePointAt)                  \
   V(StringFromSingleCharCode)               \
+  V(StringFromSingleOneByteCharCode)        \
   V(StringFromSingleCodePoint)              \
   V(StringIndexOf)                          \
   V(StringLength)                           \

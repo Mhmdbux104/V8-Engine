@@ -14,6 +14,8 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/turbofan-graph.h"
 #include "src/compiler/verifier.h"
+#include "src/objects/instance-type-inl.h"
+#include "src/objects/objects-definitions.h"
 
 namespace v8 {
 namespace internal {
@@ -28,14 +30,12 @@ bool NodeProperties::IsValueEdge(Edge edge) {
                       node->op()->ValueInputCount());
 }
 
-
 // static
 bool NodeProperties::IsContextEdge(Edge edge) {
   Node* const node = edge.from();
   return IsInputRange(edge, FirstContextIndex(node),
                       OperatorProperties::GetContextInputCount(node->op()));
 }
-
 
 // static
 bool NodeProperties::IsFrameStateEdge(Edge edge) {
@@ -44,7 +44,6 @@ bool NodeProperties::IsFrameStateEdge(Edge edge) {
                       OperatorProperties::GetFrameStateInputCount(node->op()));
 }
 
-
 // static
 bool NodeProperties::IsEffectEdge(Edge edge) {
   Node* const node = edge.from();
@@ -52,14 +51,12 @@ bool NodeProperties::IsEffectEdge(Edge edge) {
                       node->op()->EffectInputCount());
 }
 
-
 // static
 bool NodeProperties::IsControlEdge(Edge edge) {
   Node* const node = edge.from();
   return IsInputRange(edge, FirstControlIndex(node),
                       node->op()->ControlInputCount());
 }
-
 
 // static
 bool NodeProperties::IsExceptionalCall(Node* node, Node** out_exception) {
@@ -94,7 +91,6 @@ void NodeProperties::ReplaceValueInput(Node* node, Node* value, int index) {
   node->ReplaceInput(FirstValueIndex(node) + index, value);
 }
 
-
 // static
 void NodeProperties::ReplaceValueInputs(Node* node, Node* value) {
   int value_input_count = node->op()->ValueInputCount();
@@ -105,13 +101,11 @@ void NodeProperties::ReplaceValueInputs(Node* node, Node* value) {
   }
 }
 
-
 // static
 void NodeProperties::ReplaceContextInput(Node* node, Node* context) {
   CHECK(OperatorProperties::HasContextInput(node->op()));
   node->ReplaceInput(FirstContextIndex(node), context);
 }
-
 
 // static
 void NodeProperties::ReplaceControlInput(Node* node, Node* control, int index) {
@@ -120,14 +114,12 @@ void NodeProperties::ReplaceControlInput(Node* node, Node* control, int index) {
   node->ReplaceInput(FirstControlIndex(node) + index, control);
 }
 
-
 // static
 void NodeProperties::ReplaceEffectInput(Node* node, Node* effect, int index) {
   CHECK_LE(0, index);
   CHECK_LT(index, node->op()->EffectInputCount());
   return node->ReplaceInput(FirstEffectIndex(node) + index, effect);
 }
-
 
 // static
 void NodeProperties::ReplaceFrameStateInput(Node* node, Node* frame_state) {
@@ -139,7 +131,6 @@ void NodeProperties::ReplaceFrameStateInput(Node* node, Node* frame_state) {
 void NodeProperties::RemoveNonValueInputs(Node* node) {
   node->TrimInputCount(node->op()->ValueInputCount());
 }
-
 
 // static
 void NodeProperties::RemoveValueInputs(Node* node) {
@@ -198,7 +189,6 @@ void NodeProperties::ReplaceUses(Node* node, Node* value, Node* effect,
   }
 }
 
-
 // static
 void NodeProperties::ChangeOp(Node* node, const Operator* new_op) {
   node->set_op(new_op);
@@ -238,7 +228,6 @@ Node* NodeProperties::FindProjection(Node* node, size_t projection_index) {
   return nullptr;
 }
 
-
 // static
 void NodeProperties::CollectValueProjections(Node* node, Node** projections,
                                              size_t projection_count) {
@@ -254,7 +243,6 @@ void NodeProperties::CollectValueProjections(Node* node, Node** projections,
     projections[ProjectionIndexOf(use->op())] = use;
   }
 }
-
 
 // static
 void NodeProperties::CollectControlProjections(Node* node, Node** projections,
@@ -451,6 +439,42 @@ NodeProperties::InferMapsResult NodeProperties::InferMapsUnsafe(
         }
         break;
       }
+      case IrOpcode::kCheckSeqOneByteString: {
+        Node* const object = GetValueInput(effect, 0);
+        if (IsSame(receiver, object)) {
+          *maps_out = ZoneRefSet<Map>();
+
+          {
+            // TODO(leszeks): Cache the SeqOneByteString map set.
+#define STRING_MAP(instance_type, size, name, Name)          \
+  if (InstanceTypeChecker::IsSeqString(instance_type) &&     \
+      InstanceTypeChecker::IsOneByteString(instance_type)) { \
+    maps_out->insert(broker->name##_map(), broker->zone());  \
+  }
+            STRING_TYPE_LIST(STRING_MAP)
+#undef STRING_MAP
+          }
+
+          return result;
+        }
+        break;
+      }
+      case IrOpcode::kCheckString: {
+        Node* const object = GetValueInput(effect, 0);
+        if (IsSame(receiver, object)) {
+          // TODO(leszeks): Cache the string map set.
+          *maps_out = ZoneRefSet<Map>(
+              {
+#define STRING_MAP(instance_type, size, name, Name) broker->name##_map(),
+                  STRING_TYPE_LIST(STRING_MAP)
+#undef STRING_MAP
+              },
+              broker->zone());
+
+          return result;
+        }
+        break;
+      }
       case IrOpcode::kTransitionElementsKindOrCheckMap: {
         Node* const object = GetValueInput(effect, 0);
         if (IsSame(receiver, object)) {
@@ -602,6 +626,7 @@ bool NodeProperties::CanBeNullOrUndefined(JSHeapBroker* broker, Node* receiver,
                                           Effect effect) {
   if (CanBePrimitive(broker, receiver, effect)) {
     switch (receiver->opcode()) {
+      case IrOpcode::kCheckSeqOneByteString:
       case IrOpcode::kCheckInternalizedString:
       case IrOpcode::kCheckNumber:
       case IrOpcode::kCheckNumberFitsInt32:

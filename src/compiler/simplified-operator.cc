@@ -866,6 +866,7 @@ bool operator==(AssertNotNullParameters const& lhs,
   V(StringConcat, Operator::kNoProperties, 3, 0)                             \
   V(StringToNumber, Operator::kNoProperties, 1, 0)                           \
   V(StringFromSingleCharCode, Operator::kNoProperties, 1, 0)                 \
+  V(StringFromSingleOneByteCharCode, Operator::kNoProperties, 1, 0)          \
   V(StringFromSingleCodePoint, Operator::kNoProperties, 1, 0)                \
   V(StringIndexOf, Operator::kNoProperties, 3, 0)                            \
   V(StringLength, Operator::kNoProperties, 1, 0)                             \
@@ -936,23 +937,24 @@ bool operator==(AssertNotNullParameters const& lhs,
   V(NewConsString, Operator::kNoProperties, 3, 0)                            \
   V(Unsigned32Divide, Operator::kNoProperties, 2, 0)
 
-#define EFFECT_DEPENDENT_OP_LIST(V)                       \
-  V(BigIntAdd, Operator::kNoProperties, 2, 1)             \
-  V(BigIntSubtract, Operator::kNoProperties, 2, 1)        \
-  V(BigIntMultiply, Operator::kNoProperties, 2, 1)        \
-  V(BigIntDivide, Operator::kNoProperties, 2, 1)          \
-  V(BigIntModulus, Operator::kNoProperties, 2, 1)         \
-  V(BigIntBitwiseAnd, Operator::kNoProperties, 2, 1)      \
-  V(BigIntBitwiseOr, Operator::kNoProperties, 2, 1)       \
-  V(BigIntBitwiseXor, Operator::kNoProperties, 2, 1)      \
-  V(BigIntShiftLeft, Operator::kNoProperties, 2, 1)       \
-  V(BigIntShiftRight, Operator::kNoProperties, 2, 1)      \
-  V(StringCharCodeAt, Operator::kNoProperties, 2, 1)      \
-  V(StringCodePointAt, Operator::kNoProperties, 2, 1)     \
-  V(StringFromCodePointAt, Operator::kNoProperties, 2, 1) \
-  V(StringSubstring, Operator::kNoProperties, 3, 1)       \
-  V(DateNow, Operator::kNoProperties, 0, 1)               \
-  V(DoubleArrayMax, Operator::kNoProperties, 1, 1)        \
+#define EFFECT_DEPENDENT_OP_LIST(V)                            \
+  V(BigIntAdd, Operator::kNoProperties, 2, 1)                  \
+  V(BigIntSubtract, Operator::kNoProperties, 2, 1)             \
+  V(BigIntMultiply, Operator::kNoProperties, 2, 1)             \
+  V(BigIntDivide, Operator::kNoProperties, 2, 1)               \
+  V(BigIntModulus, Operator::kNoProperties, 2, 1)              \
+  V(BigIntBitwiseAnd, Operator::kNoProperties, 2, 1)           \
+  V(BigIntBitwiseOr, Operator::kNoProperties, 2, 1)            \
+  V(BigIntBitwiseXor, Operator::kNoProperties, 2, 1)           \
+  V(BigIntShiftLeft, Operator::kNoProperties, 2, 1)            \
+  V(BigIntShiftRight, Operator::kNoProperties, 2, 1)           \
+  V(StringCharCodeAt, Operator::kNoProperties, 2, 1)           \
+  V(SeqOneByteStringCharCodeAt, Operator::kNoProperties, 2, 1) \
+  V(StringCodePointAt, Operator::kNoProperties, 2, 1)          \
+  V(StringFromCodePointAt, Operator::kNoProperties, 2, 1)      \
+  V(StringSubstring, Operator::kNoProperties, 3, 1)            \
+  V(DateNow, Operator::kNoProperties, 0, 1)                    \
+  V(DoubleArrayMax, Operator::kNoProperties, 1, 1)             \
   V(DoubleArrayMin, Operator::kNoProperties, 1, 1)
 
 #define SPECULATIVE_NUMBER_BINOP_LIST(V)      \
@@ -965,6 +967,7 @@ bool operator==(AssertNotNullParameters const& lhs,
   V(CheckEqualsInternalizedString, 2, 0)  \
   V(CheckEqualsSymbol, 2, 0)              \
   V(CheckHeapObject, 1, 1)                \
+  V(CheckSeqOneByteString, 1, 1)          \
   V(CheckInternalizedString, 1, 1)        \
   V(CheckNotTaggedHole, 1, 1)             \
   V(CheckReceiver, 1, 1)                  \
