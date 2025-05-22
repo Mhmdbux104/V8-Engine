@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32d214e5_6b9eb9d5",
+        "filename": "src/compiler/turboshaft/use-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-05-22T01:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be03ed11_0b7153a9",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "9c2daf6525184d8ccf438ff881e7a6343857a64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13d469b2_fab1b434",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bd14c2_359f4015",
+        "filename": "src/compiler/turboshaft/use-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-05-22T01:23:37Z",
+      "side": 1,
+      "message": "You are right. Previously I just add a fast check on single output Simd128 operations, and leave all others by evaluating the inputs rep. Now since not all input reps are tracked, we may still need a full check on all outputs. But considering this is only used by revectorizer and to avoid more complexity we will just document it as you suggested. I have updated the comments for that!",
+      "parentUuid": "13d469b2_fab1b434",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "9c2daf6525184d8ccf438ff881e7a6343857a64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21cdc550_5d12136b",
@@ -111,6 +159,30 @@
       "writtenOn": "2025-05-20T09:40:50Z",
       "side": 1,
       "message": "Nit:\n```suggestion\n                return op.outputs_rep().size() \u003d\u003d 1 \u0026\u0026\n                    op.outputs_rep()[0] \u003d\u003d RegisterRepresentation::Simd128();\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "9c2daf6525184d8ccf438ff881e7a6343857a64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30d796d_a6624097",
+        "filename": "src/compiler/turboshaft/use-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-05-22T01:23:37Z",
+      "side": 1,
+      "message": "Cool, Thanks!",
+      "parentUuid": "21cdc550_5d12136b",
       "range": {
         "startLine": 56,
         "startChar": 16,
