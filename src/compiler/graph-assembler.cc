@@ -392,7 +392,8 @@ void JSGraphAssembler::TransitionAndStoreElement(MapRef double_map,
                                                  TNode<Object> value) {
   AddNode(graph()->NewNode(
       simplified()->TransitionAndStoreElement(double_map, fast_map), object,
-      index, value, effect(), control()));
+      index, value, NodeProperties::GetFrameStateInput(object), effect(),
+      control()));
 }
 
 TNode<Number> JSGraphAssembler::StringLength(TNode<String> string) {
