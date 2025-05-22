@@ -278,7 +278,7 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   friend class PoolTest;
   friend class PagePool;
 
-  // Unless you manually create a new isolate group, all isolates in a process
+  // Unless YOU manually create a new isolate group, all isolates in a process
   // are in the same isolate group and share process-wide resources from
   // that default group.
   static IsolateGroup* default_isolate_group_;
