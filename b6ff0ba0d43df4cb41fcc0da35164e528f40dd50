@@ -107,6 +107,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e018b4af_652920d9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4370,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-23T10:44:25Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised that Simd128 doesn\u0027t help on x64.\n\n@yolanda.chen@intel.com or @jie.pan@intel.com, any chance you (or anyone from Intel) would have a bit of spare time to check if enabling Simd128 here for x64 would be beneficial? Or, if you have intuition on why it doesn\u0027t help, I\u0027m curious :)",
+      "range": {
+        "startLine": 4360,
+        "startChar": 0,
+        "endLine": 4370,
+        "endChar": 6
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a275d5b_3e999e8e",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 2
