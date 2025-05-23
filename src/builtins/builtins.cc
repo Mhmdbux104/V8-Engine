@@ -385,7 +385,8 @@ void Builtins::InitializeIsolateDataTables(Isolate* isolate) {
     DCHECK(Builtins::IsBuiltinId(isolate->builtins()->code(i)->builtin_id()));
     DCHECK(!isolate->builtins()->code(i)->has_instruction_stream());
     isolate_data->builtin_entry_table()[ToInt(i)] =
-        embedded_data.InstructionStartOf(i);
+        embedded_data.InstructionStartOf(
+            isolate->builtins()->code(i)->builtin_id());
   }
 
   // T0 tables.
