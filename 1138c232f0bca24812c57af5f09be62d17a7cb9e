@@ -87,6 +87,30 @@
       },
       "revId": "1138c232f0bca24812c57af5f09be62d17a7cb9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535db181_9a3723ed",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-23T15:53:16Z",
+      "side": 1,
+      "message": "NVM, this can be solved by declaring a second constructor without arguments. Done in https://crrev.com/c/6578641.\nWe cannot easily limit it to debug-only scopes though, so all per-isolate scopes can be called without an argument now.",
+      "parentUuid": "6217d904_b518a72b",
+      "range": {
+        "startLine": 909,
+        "startChar": 55,
+        "endLine": 909,
+        "endChar": 76
+      },
+      "revId": "1138c232f0bca24812c57af5f09be62d17a7cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
