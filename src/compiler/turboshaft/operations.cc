@@ -1164,6 +1164,8 @@ std::ostream& operator<<(std::ostream& os, ObjectIsOp::Kind kind) {
       return os << "DetectableCallable";
     case ObjectIsOp::Kind::kInternalizedString:
       return os << "InternalizedString";
+    case ObjectIsOp::Kind::kJSFunction:
+      return os << "JSFunction";
     case ObjectIsOp::Kind::kNonCallable:
       return os << "NonCallable";
     case ObjectIsOp::Kind::kNumber:

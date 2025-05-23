@@ -3586,6 +3586,22 @@ void StoreContextSlotWithWriteBarrier::GenerateCode(
   __ bind(*done);
 }
 
+void CheckJSFunction::SetValueLocationConstraints() {
+  UseRegister(receiver_input());
+}
+void CheckJSFunction::GenerateCode(MaglevAssembler* masm,
+                                   const ProcessingState& state) {
+  Register object = ToRegister(receiver_input());
+  if (check_type() == CheckType::kOmitHeapObjectCheck) {
+    __ AssertNotSmi(object);
+  } else {
+    __ EmitEagerDeoptIfSmi(this, object, DeoptimizeReason::kWrongValue);
+  }
+  __ JumpIfObjectTypeNotInRange(
+      object, FIRST_JS_FUNCTION_TYPE, LAST_JS_FUNCTION_TYPE,
+      __ GetDeoptLabel(this, DeoptimizeReason::kWrongValue));
+}
+
 void CheckString::SetValueLocationConstraints() {
   UseRegister(receiver_input());
 }

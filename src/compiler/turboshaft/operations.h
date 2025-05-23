@@ -4601,6 +4601,7 @@ struct ObjectIsOp : FixedArityOperationT<1, ObjectIsOp> {
     kConstructor,
     kDetectableCallable,
     kInternalizedString,
+    kJSFunction,
     kNonCallable,
     kNumber,
     kNumberOrUndefined,
