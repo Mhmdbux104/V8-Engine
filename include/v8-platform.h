@@ -1133,6 +1133,9 @@ class Platform {
    */
   virtual int NumberOfWorkerThreads() = 0;
 
+  virtual std::shared_ptr<v8::TaskRunner> GetSingleThreadedTaskRunner(
+      v8::TaskPriority priority, const std::string& name) = 0;
+
   /**
    * Returns a TaskRunner which can be used to post a task on the foreground.
    * The TaskRunner's NonNestableTasksEnabled() must be true. This function

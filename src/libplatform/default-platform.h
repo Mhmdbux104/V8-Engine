@@ -55,6 +55,8 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
 
   // v8::Platform implementation.
   int NumberOfWorkerThreads() override;
+  std::shared_ptr<TaskRunner> GetSingleThreadedTaskRunner(
+    v8::TaskPriority priority, const std::string& name) override;
   std::shared_ptr<TaskRunner> GetForegroundTaskRunner(
       v8::Isolate* isolate, TaskPriority priority) override;
   void PostTaskOnWorkerThreadImpl(TaskPriority priority,

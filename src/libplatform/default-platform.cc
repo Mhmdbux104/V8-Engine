@@ -197,6 +197,11 @@ void DefaultPlatform::RunIdleTasks(v8::Isolate* isolate,
   }
 }
 
+std::shared_ptr<TaskRunner> DefaultPlatform::GetSingleThreadedTaskRunner(
+  v8::TaskPriority priority, const std::string& name) {
+  FATAL("NOT REACHED");
+}
+
 std::shared_ptr<TaskRunner> DefaultPlatform::GetForegroundTaskRunner(
     v8::Isolate* isolate, TaskPriority priority) {
   base::MutexGuard guard(&lock_);
