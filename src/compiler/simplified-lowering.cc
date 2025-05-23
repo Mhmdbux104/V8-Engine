@@ -4177,8 +4177,11 @@ class RepresentationSelector {
         } else {
           ProcessInput<T>(node, 2, UseInfo::AnyTagged());  // value
         }
-
-        ProcessRemainingInputs<T>(node, 3);
+        ProcessInput<T>(node, NodeProperties::FirstFrameStateIndex(node),
+                        UseInfo::AnyTagged());
+        ProcessInput<T>(node, NodeProperties::FirstContextIndex(node),
+                        UseInfo::AnyTagged());
+        ProcessRemainingInputs<T>(node, 4);
         SetOutput<T>(node, MachineRepresentation::kNone);
         return;
       }
@@ -4671,14 +4674,26 @@ class RepresentationSelector {
             MachineRepresentation::kNone);
       }
       case IrOpcode::kTransitionElementsKind: {
-        return VisitUnop<T>(
-            node, UseInfo::CheckedHeapObjectAsTaggedPointer(FeedbackSource()),
-            MachineRepresentation::kNone);
+        ProcessInput<T>(
+            node, 0,
+            UseInfo::CheckedHeapObjectAsTaggedPointer(FeedbackSource()));
+        SetOutput<T>(node, MachineRepresentation::kNone, Type::Any());
+        ProcessInput<T>(node, NodeProperties::FirstContextIndex(node),
+                        UseInfo::AnyTagged());
+        ProcessInput<T>(node, NodeProperties::FirstFrameStateIndex(node),
+                        UseInfo::AnyTagged());
+        return;
       }
       case IrOpcode::kTransitionElementsKindOrCheckMap: {
-        return VisitUnop<T>(
-            node, UseInfo::CheckedHeapObjectAsTaggedPointer(FeedbackSource()),
-            MachineRepresentation::kNone);
+        ProcessInput<T>(
+            node, 0,
+            UseInfo::CheckedHeapObjectAsTaggedPointer(FeedbackSource()));
+        SetOutput<T>(node, MachineRepresentation::kNone, Type::Any());
+        ProcessInput<T>(node, NodeProperties::FirstContextIndex(node),
+                        UseInfo::AnyTagged());
+        ProcessInput<T>(node, NodeProperties::FirstFrameStateIndex(node),
+                        UseInfo::AnyTagged());
+        return;
       }
       case IrOpcode::kCompareMaps:
         return VisitUnop<T>(
