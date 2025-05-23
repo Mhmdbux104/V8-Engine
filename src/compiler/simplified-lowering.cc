@@ -1796,12 +1796,14 @@ class RepresentationSelector {
     }
     DCHECK_EQ(2, node->op()->ValueInputCount());
     // Only speculate AdditiveSafeInteger if one of the sides are already known
-    // to be in the AdditiveSafeInteger range, since the check is relatively
-    // expensive.
+    // to be in the AdditiveSafeInteger range and the other side is at least a
+    // number, since the check is relatively expensive.
     Type lhs_type = TypeOf(node->InputAt(0));
     Type rhs_type = TypeOf(node->InputAt(1));
-    return lhs_type.Is(type_cache_->kAdditiveSafeInteger) ||
-           rhs_type.Is(type_cache_->kAdditiveSafeInteger);
+    return (lhs_type.Is(type_cache_->kAdditiveSafeInteger) &&
+            rhs_type.Is(Type::NumberOrOddball())) ||
+           (lhs_type.Is(Type::NumberOrOddball()) &&
+            rhs_type.Is(type_cache_->kAdditiveSafeInteger));
   }
 
   template <Phase T>
