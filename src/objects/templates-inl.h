@@ -350,6 +350,46 @@ uint32_t TemplateInfo::GetHash() const {
 }
 
 // static
+MaybeHandle<Object> TemplateInfo::ProbeFunctionTemplatesCache(
+    Isolate* isolate, DirectHandle<NativeContext> native_context,
+    int serial_number, CachingMode caching_mode) {
+  if (serial_number == kUninitializedSerialNumber) {
+    return {};
+  }
+
+  if (serial_number < kFastTemplateInstantiationsCacheSize) {
+    Tagged<FixedArray> fast_cache =
+        native_context->fast_template_instantiations_cache();
+    Tagged<Object> object = fast_cache->get(serial_number * 2);
+    if (IsTheHole(object, isolate)) {
+      return {};
+    }
+    return handle(object, isolate);
+  }
+  return {};
+}
+
+// static
+MaybeHandle<Object> TemplateInfo::ProbeInstantiationsCache(
+    Isolate* isolate, DirectHandle<NativeContext> native_context,
+    int serial_number, CachingMode caching_mode) {
+  if (serial_number == kUninitializedSerialNumber) {
+    return {};
+  }
+
+  if (serial_number < kFastTemplateInstantiationsCacheSize) {
+    Tagged<FixedArray> fast_cache =
+        native_context->fast_template_instantiations_cache();
+    Tagged<Object> object = fast_cache->get(serial_number * 2 + 1);
+    if (IsTheHole(object, isolate)) {
+      return {};
+    }
+    return handle(object, isolate);
+  }
+  return {};
+}
+
+// static
 MaybeHandle<Object> TemplateInfo::ProbeInstantiationsCache(
     Isolate* isolate, DirectHandle<NativeContext> native_context,
     DirectHandle<TemplateInfo> info, CachingMode caching_mode) {
@@ -363,7 +403,7 @@ MaybeHandle<Object> TemplateInfo::ProbeInstantiationsCache(
   if (serial_number < kFastTemplateInstantiationsCacheSize) {
     Tagged<FixedArray> fast_cache =
         native_context->fast_template_instantiations_cache();
-    Tagged<Object> object = fast_cache->get(serial_number);
+    Tagged<Object> object = fast_cache->get(serial_number * 2 + 1);
     if (IsTheHole(object, isolate)) {
       return {};
     }
@@ -393,7 +433,8 @@ void TemplateInfo::CacheTemplateInstantiation(
   if (serial_number < kFastTemplateInstantiationsCacheSize) {
     Handle<FixedArray> fast_cache =
         handle(native_context->fast_template_instantiations_cache(), isolate);
-    fast_cache->set(serial_number, *object);
+    fast_cache->set(serial_number * 2, *info);
+    fast_cache->set(serial_number * 2 + 1, *object);
     return;
   }
   Handle<EphemeronHashTable> cache =
@@ -422,7 +463,10 @@ void TemplateInfo::UncacheTemplateInstantiation(
     Tagged<FixedArray> fast_cache =
         native_context->fast_template_instantiations_cache();
     DCHECK(!IsUndefined(fast_cache->get(serial_number), isolate));
-    fast_cache->set(serial_number, ReadOnlyRoots{isolate}.the_hole_value(),
+    fast_cache->set(serial_number * 2, ReadOnlyRoots{isolate}.the_hole_value(),
+                    SKIP_WRITE_BARRIER);
+    fast_cache->set(serial_number * 2 + 1,
+                    ReadOnlyRoots{isolate}.the_hole_value(),
                     SKIP_WRITE_BARRIER);
     return;
   }
