@@ -56,6 +56,30 @@
       },
       "revId": "33a2b5be0853c138f521ef0485d3370506c354cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1251c31d_867c7be4",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4877,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-23T13:34:40Z",
+      "side": 1,
+      "message": "I mean it\u0027s the clean solution where we can use a switch case and be sure that we still end up with the value being initialized.\nOtherwise this would need to be\n```suggestion\n    BinOp op;\n    switch (opcode) {\n      case kExprArrayAtomicAdd:\n        op \u003d BinOp::kAdd;\n        break;\n      case kExprArrayAtomicSub:\n        op \u003d BinOp::kSub;\n        break;\n      case kExprArrayAtomicAnd:\n        op \u003d BinOp::kAnd;\n        break;\n      case kExprArrayAtomicOr:\n        op \u003d BinOp::kOr;\n        break;\n      case kExprArrayAtomicXor:\n        op \u003d BinOp::kXor;\n        break;\n      default:\n        UNIMPLEMENTED();\n    }\n```\nwhich is more code and less safe. Let me know if you disagree and I can apply the diff in some follow-up CL.",
+      "parentUuid": "0d7331e7_061623a3",
+      "range": {
+        "startLine": 4862,
+        "startChar": 16,
+        "endLine": 4877,
+        "endChar": 5
+      },
+      "revId": "33a2b5be0853c138f521ef0485d3370506c354cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
