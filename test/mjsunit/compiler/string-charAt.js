@@ -22,8 +22,11 @@
   assertEquals(" ", foo(3));
   assertEquals("s", foo(10));
   assertOptimized(foo);
+  // deoptimisation happens because of
+  // index being out of bounds
   assertEquals("", foo(100));
   assertEquals("", foo(-1));
+  assertUnoptimized(foo);
 })();
 
 // Variable string and constant index
@@ -40,8 +43,16 @@
   assertEquals("e", foo("hello"));
   assertEquals("y", foo("hya"));
   assertOptimized(foo);
+  // deoptimisation happens because of index being out of bounds.
   assertEquals("", foo(""));
   assertEquals("", foo("a"));
+  assertUnoptimized(foo);
+  // deoptimization happens again if the arg is not a string at all.
+  %OptimizeFunctionOnNextCall(foo);
+  assertEquals("", foo(""));
+  assertOptimized(foo);
+  foo({charAt: function(x) {}});
+  assertUnoptimized(foo);
 })();
 
 // Constant string and constant index
