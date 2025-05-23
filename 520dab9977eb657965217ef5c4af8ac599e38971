@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "011445c9_554c72fb",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 77
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-23T08:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9d31b09_a23c9b9f",
+      "range": {
+        "startLine": 446,
+        "startChar": 18,
+        "endLine": 446,
+        "endChar": 32
+      },
+      "revId": "520dab9977eb657965217ef5c4af8ac599e38971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31504b8b_aaf3bcc2",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-05-22T18:33:12Z",
       "side": 1,
       "message": "We should set this bit during `Code` object creation based on `Builtins::IsPlaceholder(builtin)` predicate. \nSee `Factory::NewCodeObjectForEmbeddedBuiltin` and `setup-builtins-internal.cc` where the original builtins `Code` objects are created.\n\nAnd then you can also use `if (code-\u003eis_placeholder())` to trigger this block.",
+      "revId": "520dab9977eb657965217ef5c4af8ac599e38971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded470e9_8be0aed4",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-23T08:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31504b8b_aaf3bcc2",
       "revId": "520dab9977eb657965217ef5c4af8ac599e38971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
