@@ -284,10 +284,7 @@ void MainAllocator::FreeLinearAllocationAreaAndResetFreeList() {
 
 void MainAllocator::MoveOriginalTopForward() {
   DCHECK(SupportsPendingAllocation());
-  base::MutexGuard guard(linear_area_original_data().linear_area_lock());
-  DCHECK_GE(top(), linear_area_original_data().get_original_top_acquire());
-  DCHECK_LE(top(), linear_area_original_data().get_original_limit_relaxed());
-  linear_area_original_data().set_original_top_release(top());
+  linear_area_original_data().SetTopAndLimit(top(), limit());
 }
 
 void MainAllocator::ResetLab(Address start, Address end, Address extended_end) {
@@ -301,18 +298,13 @@ void MainAllocator::ResetLab(Address start, Address end, Address extended_end) {
   allocation_info().Reset(start, end);
 
   if (SupportsPendingAllocation()) {
-    base::MutexGuard guard(linear_area_original_data().linear_area_lock());
-    linear_area_original_data().set_original_limit_relaxed(extended_end);
-    linear_area_original_data().set_original_top_release(start);
+    linear_area_original_data().SetTopAndLimit(start, extended_end);
   }
 }
 
 bool MainAllocator::IsPendingAllocation(Address object_address) {
   DCHECK(SupportsPendingAllocation());
-  base::MutexGuard guard(linear_area_original_data().linear_area_lock());
-  Address top = original_top_acquire();
-  Address limit = original_limit_relaxed();
-  DCHECK_LE(top, limit);
+  auto [top, limit] = linear_area_original_data().GetTopAndLimitLocked();
   return top && top <= object_address && object_address < limit;
 }
 
@@ -346,7 +338,7 @@ void MainAllocator::FreeLinearAllocationArea() {
 
 void MainAllocator::ExtendLAB(Address limit) {
   DCHECK(supports_extending_lab());
-  DCHECK_LE(limit, original_limit_relaxed());
+  DCHECK_LE(limit, linear_area_original_data().GetLimit());
   allocation_info().SetLimit(limit);
 }
 
@@ -404,11 +396,11 @@ void MainAllocator::Verify() const {
 
   if (SupportsPendingAllocation()) {
     // Ensure that original_top <= top <= limit <= original_limit.
-    DCHECK_LE(linear_area_original_data().get_original_top_acquire(),
-              allocation_info().top());
+    auto [original_top, original_limit] =
+        linear_area_original_data().GetTopAndLimit();
+    DCHECK_LE(original_top, allocation_info().top());
     DCHECK_LE(allocation_info().top(), allocation_info().limit());
-    DCHECK_LE(allocation_info().limit(),
-              linear_area_original_data().get_original_limit_relaxed());
+    DCHECK_LE(allocation_info().limit(), original_limit);
   } else {
     DCHECK_LE(allocation_info().top(), allocation_info().limit());
   }
@@ -888,7 +880,7 @@ bool PagedSpaceAllocatorPolicy::TryExtendLAB(int size_in_bytes) {
   Address current_top = allocator_->top();
   if (current_top == kNullAddress) return false;
   Address current_limit = allocator_->limit();
-  Address max_limit = allocator_->original_limit_relaxed();
+  Address max_limit = allocator_->linear_area_original_data().GetLimit();
   if (current_top + size_in_bytes > max_limit) {
     return false;
   }
@@ -924,9 +916,10 @@ void PagedSpaceAllocatorPolicy::FreeLinearAllocationAreaUnsynchronized() {
   Address current_top = allocator_->top();
   Address current_limit = allocator_->limit();
 
-  Address current_max_limit = allocator_->supports_extending_lab()
-                                  ? allocator_->original_limit_relaxed()
-                                  : current_limit;
+  Address current_max_limit =
+      allocator_->supports_extending_lab()
+          ? allocator_->linear_area_original_data().GetLimit()
+          : current_limit;
   DCHECK_IMPLIES(!allocator_->supports_extending_lab(),
                  current_max_limit == current_limit);
 
@@ -947,6 +940,21 @@ void PagedSpaceAllocatorPolicy::FreeLinearAllocationAreaUnsynchronized() {
                  space_heap()->marking_state()->IsUnmarked(
                      HeapObject::FromAddress(current_top)));
   space_->Free(current_top, current_max_limit - current_top);
+}
+
+std::pair<Address, Address> LinearAreaOriginalData::GetTopAndLimitLocked()
+    const {
+  base::MutexGuard guard(mutex_);
+  return GetTopAndLimit();
+}
+
+void LinearAreaOriginalData::SetTopAndLimit(Address top, Address limit) {
+  base::MutexGuard guard(mutex_);
+  // The order of the two stores is important. See GetTopAndLimit().
+  original_limit_.store(limit, std::memory_order_relaxed);
+  // Use acquire/release semantics here to prevent subsequent stores to move
+  // before this store here.
+  original_top_.exchange(top, std::memory_order_acq_rel);
 }
 
 }  // namespace internal
