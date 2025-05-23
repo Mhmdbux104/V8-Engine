@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "f3671e250444b927ab4c28353d8c1aa131bbe515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875e21ed_96f797fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-23T14:56:19Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised that this helps, because if a call doesn\u0027t have feedback, it make sense to me that we\u0027d deopt rather than increasing the size of the graph and adding additional side-effects that will hurt other optimizations.\n\nYet it seems to improve ai-astar quite a bit. Do you know more about what\u0027s going on exactly? Is the idea that deopts are just so slow that it\u0027s better to generate code that is a little bit worse but with fewer deopts?\n\nAnyways, it improves performance, so LGTM.\n\n(I\u0027m on vacation for the next 2 weeks FYI, so you\u0027ll need to find another reviewer to +1 once you lose my +1 :p )",
+      "revId": "f3671e250444b927ab4c28353d8c1aa131bbe515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf9e0b4_31cce034",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4257,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-23T14:56:19Z",
+      "side": 1,
+      "message": "nit: add braces around this line",
+      "range": {
+        "startLine": 4256,
+        "startChar": 45,
+        "endLine": 4257,
+        "endChar": 18
+      },
+      "revId": "f3671e250444b927ab4c28353d8c1aa131bbe515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15cf928_7b4aa400",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-23T14:56:19Z",
+      "side": 1,
+      "message": "This is now empty, please remove it (and the declaration of the method as well).",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 1
+      },
+      "revId": "f3671e250444b927ab4c28353d8c1aa131bbe515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
