@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "052aac58_dfe4bbc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-23T09:31:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1a9a1160_44ef7009",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "bc34bbc8bc1b16177c06c693dd86ba3b217a1573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f0c9b924_a0781dbb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -37,6 +61,23 @@
       "writtenOn": "2025-05-13T12:05:37Z",
       "side": 1,
       "message": "LGTM",
+      "revId": "bc34bbc8bc1b16177c06c693dd86ba3b217a1573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33c1864_5a761282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-23T09:31:36Z",
+      "side": 1,
+      "message": "i think i need to resolve this comment to get this CL out of my \"your turn\" list",
       "revId": "bc34bbc8bc1b16177c06c693dd86ba3b217a1573",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
