@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d17590_6c5f1e8a",
+        "filename": "src/deoptimizer/ppc/deoptimizer-ppc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-05-23T02:02:38Z",
+      "side": 1,
+      "message": "Hi Andreas,\n\nCould you please take a look at this CL. In this function (also in s390x) we are emitting more than one instruction which could take 12 to 24 bytes. I\u0027m assuming it\u0027s safe do so as our buffer is 64 bytes and the instructions we are overwriting are the optimized instructions which we no longer need?",
+      "revId": "4e234ac486d3c356abcac738c9aa545b7497f712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
