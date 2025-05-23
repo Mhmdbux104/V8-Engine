@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c90d2c_a3c1c585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-23T08:20:18Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "cdfecda9bbaa51edf3202bd38752db88fe46a83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "273fd627_4ccc76ab",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-05-22T13:01:21Z",
       "side": 1,
       "message": "no need for a canonical handle here (or any handle at all I think, tagged should be fine since the value won\u0027t go across a GC or safepoint). Same for the above two I think.",
+      "range": {
+        "startLine": 1174,
+        "startChar": 20,
+        "endLine": 1174,
+        "endChar": 45
+      },
+      "revId": "cdfecda9bbaa51edf3202bd38752db88fe46a83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb25dde_06d7b6a4",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-23T08:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "273fd627_4ccc76ab",
       "range": {
         "startLine": 1174,
         "startChar": 20,
@@ -126,6 +167,30 @@
       "side": 1,
       "message": "Good reason. You should nevertheless probably make JSCallReducer also emit `simplified()-\u003eTypedArrayLength()`, right now I think it emits a \"raw\" load of the length. This can be a followup.",
       "parentUuid": "38e53edd_adf346d3",
+      "range": {
+        "startLine": 1176,
+        "startChar": 10,
+        "endLine": 1177,
+        "endChar": 49
+      },
+      "revId": "cdfecda9bbaa51edf3202bd38752db88fe46a83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95219399_303876f1",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-23T08:20:18Z",
+      "side": 1,
+      "message": "As discussed offline, leaving that as a follow up. We\u0027d need to think what to do with different maps. I\u0027m hoping that the TypedArrayLength operator would handle the majority use case and maybe the performance isn\u0027t horrible even if the the JSCallReducer can then does the slow thing (byte length shifted by element size shift) after the typed array length has been removed.",
+      "parentUuid": "19f38584_8cf0d8fb",
       "range": {
         "startLine": 1176,
         "startChar": 10,
