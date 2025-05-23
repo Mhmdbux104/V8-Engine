@@ -1391,7 +1391,7 @@ DEFINE_INT(max_inlined_bytecode_size, 460,
 // overhead, enable better load elimination and escape analysis, removes heap
 // number allocations...), so small functions usually ignore the limits above
 // and use {max_inlined_bytecode_size_small_total} instead.
-DEFINE_INT(max_inlined_bytecode_size_cumulative, 920,
+DEFINE_INT(max_inlined_bytecode_size_cumulative, 1800,
            "maximum cumulative size of bytecode considered for inlining")
 DEFINE_INT(max_inlined_bytecode_size_absolute, 4600,
            "maximum absolute size of bytecode considered for inlining")
