@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "24a50cbfbfe1a1ecd94bb66ce499bd603681fc80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1b032d_47c0996d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-23T10:38:18Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "24a50cbfbfe1a1ecd94bb66ce499bd603681fc80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd59205_ce0aafb1",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-23T10:38:18Z",
+      "side": 1,
+      "message": "nit: Could this be `GE`? We had issues with single block loops in the past. Not sure this can happen here, though.",
+      "range": {
+        "startLine": 231,
+        "startChar": 17,
+        "endLine": 231,
+        "endChar": 19
+      },
+      "revId": "24a50cbfbfe1a1ecd94bb66ce499bd603681fc80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
