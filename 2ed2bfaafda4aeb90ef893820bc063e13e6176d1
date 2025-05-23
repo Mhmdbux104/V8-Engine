@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d04c9ad_9d75d473",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-05-23T07:10:56Z",
+      "side": 1,
+      "message": "Should this depend on `v8_flags.maglev` (and `v8_flags.turbofan`)?",
+      "revId": "2ed2bfaafda4aeb90ef893820bc063e13e6176d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
