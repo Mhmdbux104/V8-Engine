@@ -89,10 +89,10 @@ class NumFuzzer(base_runner.BaseTestRunner):
                            "flag to the test")
 
     # Combine multiple tests
-    parser.add_option("--combine-tests", default=False, action="store_true",
+    parser.add_option("--combine-tests", default=True, action="store_true",
                       help="Combine multiple tests as one and run with "
                            "try-catch wrapper")
-    parser.add_option("--combine-max", default=100, type="int",
+    parser.add_option("--combine-max", default=10, type="int",
                       help="Maximum number of tests to combine")
     parser.add_option("--combine-min", default=2, type="int",
                       help="Minimum number of tests to combine")
