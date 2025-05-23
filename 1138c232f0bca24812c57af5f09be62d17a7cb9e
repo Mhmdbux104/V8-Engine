@@ -63,6 +63,30 @@
       },
       "revId": "1138c232f0bca24812c57af5f09be62d17a7cb9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6217d904_b518a72b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-23T15:10:37Z",
+      "side": 1,
+      "message": "Ohh this is not that easy.\nFirst of all, the definition of those scopes is a huge macro list mess.\nAnd second, this would require moving lots of definitions to a new inl header, because `Isolate::Current()` cannot be used in the `assert-scope.h` header...",
+      "parentUuid": "e36da937_05b7e9b9",
+      "range": {
+        "startLine": 909,
+        "startChar": 55,
+        "endLine": 909,
+        "endChar": 76
+      },
+      "revId": "1138c232f0bca24812c57af5f09be62d17a7cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
