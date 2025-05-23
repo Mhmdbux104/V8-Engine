@@ -3313,6 +3313,8 @@ class MaglevGraphBuilder {
 
   InterpreterFrameState current_interpreter_frame_;
   compiler::FeedbackSource current_speculation_feedback_;
+  SpeculationMode current_speculation_mode_ =
+      SpeculationMode::kDisallowSpeculation;
 
   ValueNode* inlined_new_target_ = nullptr;
 
@@ -3396,7 +3398,7 @@ class MaglevGraphBuilder {
   }
 
   bool CanSpeculateCall() const {
-    return current_speculation_feedback_.IsValid();
+    return current_speculation_mode_ == SpeculationMode::kAllowSpeculation;
   }
 
   inline void MarkNodeDead(Node* node) {
