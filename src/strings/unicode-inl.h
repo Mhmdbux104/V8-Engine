@@ -176,13 +176,7 @@ uchar Utf8::ValueOf(const uint8_t* bytes, size_t length, size_t* cursor) {
   return CalculateValue(bytes, length, cursor);
 }
 
-unsigned Utf8::LengthOneByte(uint8_t c) {
-  if (c <= kMaxOneByteChar) {
-    return 1;
-  } else {
-    return 2;
-  }
-}
+unsigned Utf8::LengthOneByte(uint8_t c) { return 1 + (c > kMaxOneByteChar); }
 
 unsigned Utf8::Length(uchar c, int previous) {
   if (c <= kMaxOneByteChar) {
@@ -198,12 +192,6 @@ unsigned Utf8::Length(uchar c, int previous) {
   } else {
     return 4;
   }
-}
-
-bool Utf8::IsValidCharacter(uchar c) {
-  return c < 0xD800u || (c >= 0xE000u && c < 0xFDD0u) ||
-         (c > 0xFDEFu && c <= 0x10FFFFu && (c & 0xFFFEu) != 0xFFFEu &&
-          c != kBadChar);
 }
 
 template <typename Char>

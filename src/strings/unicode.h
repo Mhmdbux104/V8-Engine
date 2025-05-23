@@ -199,9 +199,6 @@ class V8_EXPORT_PRIVATE Utf8 {
                                          Utf8IncrementalBuffer* buffer);
   static uchar ValueOfIncrementalFinish(State* state);
 
-  // Excludes non-characters from the set of valid code points.
-  static inline bool IsValidCharacter(uchar c);
-
   // Validate if the input has a valid utf-8 encoding. Unlike JS source code
   // this validation function will accept any unicode code point, including
   // kBadChar and BOMs.
