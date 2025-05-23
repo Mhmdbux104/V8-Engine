@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b811996_3ee38bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-23T17:10:03Z",
+      "side": 1,
+      "message": "Reminder for Darius: Note that this might trigger block-visitation-dependent compile time regressions for Wasm again, see https://crbug.com/383661627 for an example issue in the past, and https://crrev.com/c/6097998 for the hacky fix we added, namely \"unrolling\" with an unroll count of 1, which reorders blocks in \"good\" way. This CL here might have broken this, not sure.",
+      "revId": "2372a5059e202b6b78d908234ced1ac8a81ce008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
