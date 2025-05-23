@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbef97b_16bf7dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-23T12:39:56Z",
+      "side": 1,
+      "message": "please take a look at this one-liner\n\n(try jobs were green in the second latest patch set, and the last one is just cleanup)",
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
