@@ -689,11 +689,11 @@ enum class NodeType : uint32_t {
 
 inline constexpr NodeType EmptyNodeType() { return static_cast<NodeType>(0); }
 
-inline constexpr NodeType CombineType(NodeType left, NodeType right) {
+inline constexpr NodeType IntersectType(NodeType left, NodeType right) {
   return static_cast<NodeType>(static_cast<int>(left) &
                                static_cast<int>(right));
 }
-inline constexpr NodeType IntersectType(NodeType left, NodeType right) {
+inline constexpr NodeType UnionType(NodeType left, NodeType right) {
   return static_cast<NodeType>(static_cast<int>(left) |
                                static_cast<int>(right));
 }
@@ -711,7 +711,7 @@ inline constexpr bool NodeTypeIsUnstable(NodeType type) {
   // type is unstable.
   if (NodeTypeCanBe(type, NodeType::kString)) {
     // Extract out the string part of the node type.
-    NodeType string_type = CombineType(type, NodeType::kString);
+    NodeType string_type = IntersectType(type, NodeType::kString);
     // The generic internalized string type is ok, since it doesn't consider
     // seqness and internalized strings stay internalized.
     if (string_type == NodeType::kInternalizedString) return false;
@@ -739,11 +739,11 @@ static_assert(NodeTypeIsUnstable(NodeType::kSeqInternalizedOneByteString));
 // information about it.
 static_assert(!NodeTypeIsUnstable(NodeType::kString));
 // A type which contains an unstable string should also be unstable.
-static_assert(NodeTypeIsUnstable(IntersectType(NodeType::kNumber,
-                                               NodeType::kSeqOneByteString)));
+static_assert(NodeTypeIsUnstable(UnionType(NodeType::kNumber,
+                                           NodeType::kSeqOneByteString)));
 // A type which contains a stable string should also be stable.
-static_assert(!NodeTypeIsUnstable(
-    IntersectType(NodeType::kNumber, NodeType::kInternalizedString)));
+static_assert(!NodeTypeIsUnstable(UnionType(NodeType::kNumber,
+                                            NodeType::kInternalizedString)));
 
 inline constexpr NodeType MakeTypeStable(NodeType type) {
   // Strings can be in-place internalized, turned into thin strings, and
@@ -755,10 +755,10 @@ inline constexpr NodeType MakeTypeStable(NodeType type) {
   if (NodeTypeCanBe(type, NodeType::kString)) {
     if (!NodeTypeCanBe(type, NodeType::kNonInternalizedString)) {
       // Strings that can't be non-internalized become generic internalized.
-      type = IntersectType(type, NodeType::kInternalizedString);
+      type = UnionType(type, NodeType::kInternalizedString);
     } else {
       // All other strings become fully generic.
-      type = IntersectType(type, NodeType::kString);
+      type = UnionType(type, NodeType::kString);
     }
   }
   DCHECK(!NodeTypeIsUnstable(type));
@@ -775,9 +775,9 @@ static_assert(MakeTypeStable(NodeType::kSeqInternalizedOneByteString) ==
               NodeType::kInternalizedString);
 // Stabilizing a type which is partially an unstable string should generalize
 // the string part of the type
-static_assert(MakeTypeStable(IntersectType(NodeType::kNumber,
-                                           NodeType::kSeqOneByteString)) ==
-              IntersectType(NodeType::kNumber, NodeType::kString));
+static_assert(MakeTypeStable(UnionType(NodeType::kNumber,
+                                       NodeType::kSeqOneByteString)) ==
+              UnionType(NodeType::kNumber, NodeType::kString));
 
 // Assert that the Unknown type is constructed correctly.
 #define ADD_STATIC_ASSERT(Name, Value) \
@@ -9816,7 +9816,7 @@ class Phi : public ValueNodeT<Phi> {
 
   void merge_post_loop_type(NodeType type) {
     DCHECK(!has_key());
-    post_loop_type_ = IntersectType(post_loop_type_, type);
+    post_loop_type_ = UnionType(post_loop_type_, type);
   }
   void set_post_loop_type(NodeType type) {
     DCHECK(!has_key());
@@ -9832,7 +9832,7 @@ class Phi : public ValueNodeT<Phi> {
 
   void merge_type(NodeType type) {
     DCHECK(!has_key());
-    type_ = IntersectType(type_, type);
+    type_ = UnionType(type_, type);
   }
   void set_type(NodeType type) {
     DCHECK(!has_key());
