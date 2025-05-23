@@ -4937,6 +4937,9 @@ void MacroAssembler::LoadRootRegisterOffset(Register destination,
 
 void MacroAssembler::Jump(Register target, Condition cond, Register rs,
                           const Operand& rt) {
+  DCHECK_WITH_MSG(t0 != target,
+                  "don't use x5 as target for jumps to avoid RAS pollution");
+
   BlockTrampolinePoolScope block_trampoline_pool(this);
   if (cond == cc_always) {
     jr(target);
@@ -5007,6 +5010,8 @@ void MacroAssembler::Jump(const ExternalReference& reference) {
 // Note: To call gcc-compiled C code on riscv64, you must call through t6.
 void MacroAssembler::Call(Register target, Condition cond, Register rs,
                           const Operand& rt) {
+  DCHECK_WITH_MSG(t0 != target,
+                  "don't use x5 as target for calls to avoid RAS pollution");
   BlockTrampolinePoolScope block_trampoline_pool(this);
   if (cond == cc_always) {
     jalr(ra, target, 0);
@@ -7621,6 +7626,13 @@ void MacroAssembler::CallWasmCodePointer(Register target,
                                          uint64_t signature_hash,
                                          CallJumpMode call_jump_mode) {
   ResolveWasmCodePointer(target, signature_hash);
+  UseScratchRegisterScope temps(this);
+  // do not use t0(x5) as target for calls/jumps to avoid RAS pollution
+  if (t0 == target) {
+    Register scratch = temps.Acquire();
+    Move(scratch, target);
+    target = scratch;
+  }
   if (call_jump_mode == CallJumpMode::kTailCall) {
     Jump(target);
   } else {
