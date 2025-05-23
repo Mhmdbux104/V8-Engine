@@ -34,6 +34,24 @@
       "parentUuid": "42d17590_6c5f1e8a",
       "revId": "4e234ac486d3c356abcac738c9aa545b7497f712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ffa7f2f_173e9961",
+        "filename": "src/deoptimizer/ppc/deoptimizer-ppc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-05-23T11:04:55Z",
+      "side": 1,
+      "message": "Thank you for the information and for reviewing.",
+      "parentUuid": "1a7c7f66_3df5ce7f",
+      "revId": "4e234ac486d3c356abcac738c9aa545b7497f712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
