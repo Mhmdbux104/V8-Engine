@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8462e5_7c6f3d60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-05-23T15:58:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d77bd010_f7dc25b4",
+      "revId": "d08916dcba42b88d79e58f3d33b7fc18377dda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8f0053c_2bfdaeb3",
@@ -145,6 +163,30 @@
       "side": 1,
       "message": "DispatchToSpecificType doesn\u0027t have \"default\" value, but rather requires each type to be explicitly handled. I can move implementations for ThinString, ConstString and SlicedString to a lambda function, but this might hurt performance. Any recommendations that avoids code duplication?",
       "parentUuid": "c8215807_e2cb394f",
+      "range": {
+        "startLine": 11100,
+        "startChar": 2,
+        "endLine": 11100,
+        "endChar": 8
+      },
+      "revId": "d08916dcba42b88d79e58f3d33b7fc18377dda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8814f359_5ab1eed0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11100,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-05-23T15:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03120988_f99d905d",
       "range": {
         "startLine": 11100,
         "startChar": 2,
