@@ -573,6 +573,23 @@ class MachineLoweringReducer : public Next {
         BIND(done, result);
         return result;
       }
+      case ObjectIsOp::Kind::kJSFunction: {
+        Label<Word32> done(this);
+
+        // Check for Smi if necessary.
+        if (NeedsHeapObjectCheck(input_assumptions)) {
+          GOTO_IF(__ IsSmi(input), done, 0);
+        }
+
+        V<Map> map = __ LoadMapField(input);
+        V<Word32> instance_type = __ LoadInstanceTypeField(map);
+        GOTO(done, __ Uint32LessThanOrEqual(
+                       __ Word32Sub(instance_type, FIRST_JS_FUNCTION_TYPE),
+                       LAST_JS_FUNCTION_TYPE - FIRST_JS_FUNCTION_TYPE));
+
+        BIND(done, result);
+        return result;
+      }
       case ObjectIsOp::Kind::kInternalizedString: {
         DCHECK_EQ(input_assumptions, ObjectIsOp::InputAssumptions::kHeapObject);
         // Load instance type from map.

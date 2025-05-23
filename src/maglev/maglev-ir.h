@@ -352,6 +352,7 @@ class ExceptionHandlerInfo;
   V(CheckMapsWithMigration)                   \
   V(CheckMapsWithAlreadyLoadedMap)            \
   V(CheckDetectableCallable)                  \
+  V(CheckJSFunction)                          \
   V(CheckJSReceiverOrNullOrUndefined)         \
   V(CheckNotHole)                             \
   V(CheckHoleyFloat64NotHole)                 \
@@ -7187,6 +7188,31 @@ class CheckInstanceType : public FixedInputNodeT<1, CheckInstanceType> {
   using CheckTypeBitField = NextBitField<CheckType, 1>;
   const InstanceType first_instance_type_;
   const InstanceType last_instance_type_;
+};
+
+class CheckJSFunction : public FixedInputNodeT<1, CheckJSFunction> {
+  using Base = FixedInputNodeT<1, CheckJSFunction>;
+
+ public:
+  explicit CheckJSFunction(uint64_t bitfield, CheckType check_type)
+      : Base(CheckTypeBitField::update(bitfield, check_type)) {}
+
+  static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  static constexpr int kReceiverIndex = 0;
+  Input& receiver_input() { return input(kReceiverIndex); }
+  CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+  auto options() const { return std::tuple{check_type()}; }
+
+ private:
+  using CheckTypeBitField = NextBitField<CheckType, 1>;
 };
 
 class CheckString : public FixedInputNodeT<1, CheckString> {
