@@ -202,6 +202,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1d63c7_2a2219de",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11134,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-05-23T15:57:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c45f78_3ae47854",
+      "range": {
+        "startLine": 11134,
+        "startChar": 0,
+        "endLine": 11134,
+        "endChar": 6
+      },
+      "revId": "d08916dcba42b88d79e58f3d33b7fc18377dda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3b57698_65616278",
@@ -233,6 +257,24 @@
       "side": 1,
       "message": "I expect inlining to remove the unnecessary ops for the StringView constructor, but I\u0027m not sure.",
       "parentUuid": "d3b57698_65616278",
+      "revId": "d08916dcba42b88d79e58f3d33b7fc18377dda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5453132_b23207c4",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-05-23T15:57:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d087acc_68a69283",
       "revId": "d08916dcba42b88d79e58f3d33b7fc18377dda05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
