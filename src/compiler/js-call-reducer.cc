@@ -1891,7 +1891,10 @@ TNode<JSArray> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeMap(
         native_context.GetInitialJSArrayMap(broker(), HOLEY_DOUBLE_ELEMENTS);
     MapRef holey_map =
         native_context.GetInitialJSArrayMap(broker(), HOLEY_ELEMENTS);
-    TransitionAndStoreElement(holey_double_map, holey_map, a, k, v);
+
+    Checkpoint(MapLoopLazyFrameState(frame_state_params, k));
+    TransitionAndStoreElement(holey_double_map, holey_map, a, k, v, context,
+                              NodeProperties::GetFrameStateInput(a));
 
     Goto(&continue_label);
     Bind(&continue_label);
