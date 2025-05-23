@@ -6788,11 +6788,12 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
       // different from what the specification says, which is changing the
       // [[IteratedObject]] field to undefined, but that makes it difficult
       // to eliminate the map checks and "length" accesses in for..of loops.
-      //
-      // This is not necessary for JSTypedArray's, since the length of those
-      // cannot change later and so if we were ever out of bounds for them
-      // we will stay out-of-bounds forever.
       Node* end_index = jsgraph()->ConstantNoHole(index_access.type.Max());
+      efalse = graph()->NewNode(simplified()->StoreField(index_access),
+                                iterator, end_index, efalse, if_false);
+    } else {
+      Node* end_index =
+          jsgraph()->ConstantNoHole(JSArrayBuffer::kMaxByteLength);
       efalse = graph()->NewNode(simplified()->StoreField(index_access),
                                 iterator, end_index, efalse, if_false);
     }
