@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b441e7_ce9abd2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-23T13:44:02Z",
+      "side": 1,
+      "message": "Only reviewing src/maglev...",
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "410e1161_8fef3512",
@@ -129,6 +146,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5ff2c77_1d8795d2",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 6702,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-23T13:44:02Z",
+      "side": 1,
+      "message": "It is not clear to me why we need the lazy deopt now? Can TransitionElementsKind deopt our code?",
+      "range": {
+        "startLine": 6702,
+        "startChar": 27,
+        "endLine": 6702,
+        "endChar": 55
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea420774_88ba669a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 6714,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-23T13:44:02Z",
+      "side": 1,
+      "message": "This looks complicated, why not pass the NodeT* to the lambda and the if there, something like that:\n\n```\n __ CompareTaggedAndJumpIf(\n        map, transition_source.object(), kEqual,\n        __ MakeDeferredCode(\n            [](MaglevAssembler* masm, Register object, Register map,\n               compiler::MapRef transition_target, bool is_simple,\n               ZoneLabelRef done, NodeT* node, std::optional\u003cRegister\u003e result_opt) {\n              if (is_simple) {\n                __ MoveTagged(map, transition_target.object());\n                __ StoreTaggedFieldWithWriteBarrier(\n                    object, HeapObject::kMapOffset, map, node-\u003eregister_snapshot(),\n                    MaglevAssembler::kValueIsCompressed,\n                    MaglevAssembler::kValueCannotBeSmi);\n              } else {\n                SaveRegisterStateForCall save_state(masm, node-\u003eregister_snapshot());\n                __ Push(object, transition_target.object());\n                __ Move(kContextRegister, masm-\u003enative_context().object());\n                __ CallRuntime(Runtime::kTransitionElementsKind);\n                save_state.DefineSafepointWithLazyDeopt(node-\u003elazy_deopt_info());\n              }\n              if (result_opt) {\n                __ MoveTagged(*result_opt, transition_target.object());\n              }\n              __ Jump(*done);\n            },\n            object, map, transition_target,\n            is_simple, done, node, result_opt));\n```",
+      "range": {
+        "startLine": 6667,
+        "startChar": 2,
+        "endLine": 6714,
+        "endChar": 5
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8236d2_c5488122",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-23T13:44:02Z",
+      "side": 1,
+      "message": "What is a checkpoint? Maybe explain in a comment?",
+      "range": {
+        "startLine": 1376,
+        "startChar": 3,
+        "endLine": 1376,
+        "endChar": 24
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8439601c_5207f453",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 28
@@ -140,6 +226,30 @@
       "writtenOn": "2025-05-23T13:16:40Z",
       "side": 1,
       "message": "As far as I can tell, deopt info is stored before the inputs rather than after the data.",
+      "range": {
+        "startLine": 2453,
+        "startChar": 50,
+        "endLine": 2453,
+        "endChar": 69
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fb9baf_855d13a3",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-23T13:44:02Z",
+      "side": 1,
+      "message": "What is the \"node data\"? Node inputs? As Darius said, deopt info come before inputs.\n\nOr do you mean? ExceptionHandlerInfo and RegisterSnapshots? Maybe write this, instead of \"data\".",
+      "parentUuid": "8439601c_5207f453",
       "range": {
         "startLine": 2453,
         "startChar": 50,
