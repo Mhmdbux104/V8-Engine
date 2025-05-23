@@ -16,6 +16,303 @@
       "message": "addressed comments, PTAL, thanks!",
       "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aee4c76_7c8b6fc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 78
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "looks good! thank you!\nfinal nits and renaming suggestions",
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477a8730_e2213b63",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 78
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "`_Generic`",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38bbf835_33890842",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 78
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "If you defined `operator--` then we can use `++builtin`/`--builtin` instead of GetNextBuiltin/GetPreviousBuiltin.",
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6135a0_a1d6e72f",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 78
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "`IsISXVariant`",
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b46873d_39e1c44b",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 78
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "`IsGenericVariant`",
+      "range": {
+        "startLine": 151,
+        "startChar": 31,
+        "endLine": 151,
+        "endChar": 47
+      },
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7821f4b5_929b6250",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 78
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "`IsGearboxPlaceholder`",
+      "range": {
+        "startLine": 180,
+        "startChar": 31,
+        "endLine": 180,
+        "endChar": 44
+      },
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47056403_185fde52",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 78
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "`--builtin`",
+      "range": {
+        "startLine": 181,
+        "startChar": 24,
+        "endLine": 181,
+        "endChar": 51
+      },
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6826c8a_b3627167",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 78
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "`GetGearboxPlaceholderFromVariant`",
+      "range": {
+        "startLine": 184,
+        "startChar": 34,
+        "endLine": 184,
+        "endChar": 66
+      },
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da62d6c9_3f957c0e",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 78
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "Given that we have operator++, this could be just:\n```\n  ++builtin;\n  DCHECK_LE(builtin, Builtins::kLast);\n  return builtin;\n```",
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145774b3_e09b4139",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 78
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "Ditto:\n```\n  ++builtin;\n  ++builtin;\n  DCHECK_LE(builtin, Builtins::kLast);\n  return builtin;  \n```",
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1112128a_811b9a5f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 78
+      },
+      "lineNbr": 2978,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "The flag is initialized to false, please set it to `true` only if it\u0027s a placeholder.",
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419c9dd1_383e3b6e",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 78
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "Please add {} around multiline \"then\" block.",
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c5ae1c_b9be9992",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 78
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "`GearboxPlaceholder`",
+      "range": {
+        "startLine": 337,
+        "startChar": 23,
+        "endLine": 337,
+        "endChar": 34
+      },
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5bb39f_68995752",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 78
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "`ResetGearboxPlaceholderBuiltin`",
+      "range": {
+        "startLine": 101,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 40
+      },
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3455f94b_3ed174be",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 78
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "This comment looks outdated. We don\u0027t need to compare anymore.",
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

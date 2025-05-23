@@ -230,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d89e83c6_8a041520",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "468f2774_3524c431",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f037d81f_af41b56a",
@@ -350,6 +368,24 @@
       "side": 1,
       "message": "I tried to introduce the bit inside `Code` flag, PTAL, but I though it seems we could only use it `deserializer`, because when in `serializer` we have not set the bit yet.",
       "parentUuid": "afa84f35_caccfc06",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7f22f1_c72b7e2d",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 69
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-23T09:37:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "51bbb201_5d375a1c",
       "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
