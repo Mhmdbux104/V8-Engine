@@ -16,6 +16,138 @@
       "message": "please take a look at this one-liner\n\n(try jobs were green in the second latest patch set, and the last one is just cleanup)",
       "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "391c6505_98c8424b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-23T13:16:40Z",
+      "side": 1,
+      "message": "LGTM\n\n+ @victorgomes@chromium.org to have a look at src/maglev, in particular regarding the \"nodes can now both eager and lazy deopt\" stuff :)",
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410e1161_8fef3512",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-23T13:16:40Z",
+      "side": 1,
+      "message": "Maybe add a comment explaining that this frame_state is fine for an eager deopt (which is the kind of framestates that Checkpoint should contain) despite being a lazy framestate.",
+      "range": {
+        "startLine": 1895,
+        "startChar": 15,
+        "endLine": 1895,
+        "endChar": 59
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010fd31b_865d0fbd",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-23T13:16:40Z",
+      "side": 1,
+      "message": "This is identical as the kTransitionElementsKindOrCheckMap case below no? If so, then just fallthrough rather than duplicating the processing.",
+      "range": {
+        "startLine": 4683,
+        "startChar": 8,
+        "endLine": 4692,
+        "endChar": 7
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ed3bd5_1034ab0e",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-23T13:16:40Z",
+      "side": 1,
+      "message": "These 2 still can\u0027t deopt?",
+      "range": {
+        "startLine": 2467,
+        "startChar": 0,
+        "endLine": 2482,
+        "endChar": 74
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e332ca_8e6c0581",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 6035,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-23T13:16:40Z",
+      "side": 1,
+      "message": "If this depends on the Kind, please either make the effects non-static (cf LoadOp for instance), or add a comment that we could do it.\n(currently, it doesn\u0027t matter much that something can deopt or not, in particular if it already Reads and Writes memory, so the latter is probably the best option)",
+      "range": {
+        "startLine": 6035,
+        "startChar": 10,
+        "endLine": 6035,
+        "endChar": 21
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8439601c_5207f453",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-05-23T13:16:40Z",
+      "side": 1,
+      "message": "As far as I can tell, deopt info is stored before the inputs rather than after the data.",
+      "range": {
+        "startLine": 2453,
+        "startChar": 50,
+        "endLine": 2453,
+        "endChar": 69
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
