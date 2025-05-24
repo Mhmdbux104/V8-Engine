@@ -625,6 +625,10 @@ class V8_EXPORT_PRIVATE NativeModule final {
   NativeModule& operator=(const NativeModule&) = delete;
   ~NativeModule();
 
+  void Disassemble(std::ostream& out, std::vector<int>& function_body_offsets,
+                   std::map<uint32_t, uint32_t>& bytecode_disasm_offsets,
+                   uint32_t* number_of_lines);
+
   // {AddCode} is thread safe w.r.t. other calls to {AddCode} or methods adding
   // code below, i.e. it can be called concurrently from background threads.
   // The returned code still needs to be published via {PublishCode}.
