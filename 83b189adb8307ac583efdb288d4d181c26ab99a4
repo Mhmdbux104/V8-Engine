@@ -86,6 +86,24 @@
       "parentUuid": "b8237991_f49a4e0c",
       "revId": "83b189adb8307ac583efdb288d4d181c26ab99a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99ff68d_d8cb0244",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-05-24T08:09:36Z",
+      "side": 1,
+      "message": "I removed that check and use JSArrayBuffer::kMaxByteLength PTAL",
+      "parentUuid": "38bcb216_095fbbd4",
+      "revId": "83b189adb8307ac583efdb288d4d181c26ab99a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
