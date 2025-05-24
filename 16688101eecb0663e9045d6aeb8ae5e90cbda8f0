@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9bfca4_f9c5b038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-24T09:43:25Z",
+      "side": 1,
+      "message": "PTAL. Slow in gc stress with ia32. Marking it extends the timeout:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8714061530702500913/+/u/Check_-_d8/slowest_tests",
+      "revId": "16688101eecb0663e9045d6aeb8ae5e90cbda8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
