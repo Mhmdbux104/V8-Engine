@@ -818,6 +818,9 @@ class Shell : public i::AllStatic {
   static void WriteIgnitionDispatchCountersFile(v8::Isolate* isolate);
   // Append LCOV coverage data to file.
   static void WriteLcovData(v8::Isolate* isolate, const char* file);
+#if V8_ENABLE_WEBASSEMBLY
+  static void WriteWasmLcovData(v8::Isolate* isolate, const char* file);
+#endif  // V8_ENABLE_WEBASSEMBLY
   static Counter* GetCounter(const char* name, bool is_histogram);
   static Local<String> Stringify(Isolate* isolate, Local<Value> value);
   static void RunShell(Isolate* isolate);
