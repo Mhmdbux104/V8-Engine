@@ -1400,6 +1400,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
   Label if_typedarray(this), if_other(this, Label::kDeferred), if_array(this),
       if_generic(this, Label::kDeferred);
   Label set_done(this, Label::kDeferred);
+  Label not_done(this);
 
   // If O does not have all of the internal slots of an Array Iterator Instance
   // (22.1.5.3), throw a TypeError exception
@@ -1414,6 +1415,16 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
   // Let index be O.[[ArrayIteratorNextIndex]].
   TNode<Number> index = LoadJSArrayIteratorNextIndex(iterator);
   CSA_DCHECK(this, IsNumberNonNegativeSafeInteger(index));
+
+  TNode<Number> max_length = SelectConstant(
+      IsJSTypedArray(array), NumberConstant(JSArrayBuffer::kMaxByteLength),
+      SelectConstant(IsJSArray(array), NumberConstant(kMaxUInt32),
+                     NumberConstant(kMaxSafeInteger)));
+
+  BranchIfNumberGreaterThanOrEqual(index, max_length, &allocate_iterator_result,
+                                   &not_done);
+
+  BIND(&not_done);
 
   // Dispatch based on the type of the {array}.
   TNode<Map> array_map = LoadMap(array);
@@ -1497,16 +1508,10 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     // The terminal value we chose here depends on the type of the {array},
     // for JSArray's we use kMaxUInt32 so that TurboFan can always use
     // Word32 representation for fast-path indices (and this is safe since
-    // the "length" of JSArray's is limited to Unsigned32 range). For other
+    // the "length" of JSArray's is limited to Unsigned32 range).
+    // And TypedArray does have Smi::kMaxValue. For other
     // JSReceiver's we have to use kMaxSafeInteger, since the "length" can
     // be any arbitrary value in the safe integer range.
-    //
-    // Note specifically that JSTypedArray's will never take this path, so
-    // we don't need to worry about their maximum value.
-    CSA_DCHECK(this, Word32BinaryNot(IsJSTypedArray(array)));
-    TNode<Number> max_length =
-        SelectConstant(IsJSArray(array), NumberConstant(kMaxUInt32),
-                       NumberConstant(kMaxSafeInteger));
     StoreJSArrayIteratorNextIndex(iterator, max_length);
     Goto(&allocate_iterator_result);
   }
@@ -1530,8 +1535,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     Label detached(this);
     TNode<UintPtrT> length =
         LoadJSTypedArrayLengthAndCheckDetached(CAST(array), &detached);
-    GotoIfNot(UintPtrLessThan(index_uintptr, length),
-              &allocate_iterator_result);
+    GotoIfNot(UintPtrLessThan(index_uintptr, length), &set_done);
     // TODO(v8:4153): Consider storing next index as uintptr. Update this and
     // the relevant TurboFan code.
     StoreJSArrayIteratorNextIndex(

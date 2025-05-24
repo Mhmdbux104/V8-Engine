@@ -1030,6 +1030,10 @@ bool Heap::CreateImportantReadOnlyObjects() {
   set_smi_max_value_plus_one(
       *factory->NewHeapNumber<AllocationType::kReadOnly>(0.0 - kSmiMinValue));
 
+  set_array_buffer_max_byte_length_value(
+      *factory->NewHeapNumber<AllocationType::kReadOnly>(
+          JSArrayBuffer::kMaxByteLength));
+
   return true;
 }
 

@@ -38,6 +38,8 @@ class RootVisitor;
   V(HeapNumber, minus_infinity_value, MinusInfinityValue) \
   V(HeapNumber, max_safe_integer, MaxSafeInteger)         \
   V(HeapNumber, max_uint_32, MaxUInt32)                   \
+  V(HeapNumber, array_buffer_max_byte_length_value,       \
+    ArrayBufferMaxByteLengthValue)                        \
   V(HeapNumber, smi_min_value, SmiMinValue)               \
   V(HeapNumber, smi_max_value_plus_one, SmiMaxValuePlusOne)
 
