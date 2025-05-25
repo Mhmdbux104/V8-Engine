@@ -24,12 +24,7 @@
 #include "src/strings/string-builder-inl.h"
 #include "src/temporal/temporal-parser.h"
 #include "third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_0/bindings/cpp/temporal_rs/I128Nanoseconds.hpp"
-#include "third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_0/bindings/cpp/temporal_rs/Instant.hpp"
-#ifdef TEMPORAL_CAPI_VERSION_0_0_6
-#include "third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_0/bindings/cpp/temporal_rs/TemporalUnit.hpp"
-#else  // TEMPORAL_CAPI_VERSION_0_0_6
 #include "third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_0/bindings/cpp/temporal_rs/Unit.hpp"
-#endif  // TEMPORAL_CAPI_VERSION_0_0_6
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-date-time-format.h"
@@ -41,13 +36,7 @@ namespace v8::internal {
 
 namespace {
 
-#ifdef TEMPORAL_CAPI_VERSION_0_0_6
-using temporal_rs::TemporalRoundingMode;
-using temporal_rs::TemporalUnit;
-#else   // TEMPORAL_CAPI_VERSION_0_0_6
-using TemporalRoundingMode = temporal_rs::RoundingMode;
-using TemporalUnit = temporal_rs::Unit;
-#endif  // TEMPORAL_CAPI_VERSION_0_0_6
+using temporal_rs::RoundingMode;
 
 /**
  * This header declare the Abstract Operations defined in the
@@ -134,7 +123,7 @@ enum class Precision { k0, k1, k2, k3, k4, k5, k6, k7, k8, k9, kAuto, kMinute };
 
 enum class MatchBehaviour { kMatchExactly, kMatchMinutes };
 
-// #sec-temporal-gettemporalunit
+// #sec-temporal-GetTemporalUnit
 enum class UnitGroup {
   kDate,
   kTime,
@@ -191,15 +180,14 @@ MaybeDirectHandle<JSType> ConstructRustWrappingType(
         // these errors
         THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INTERNAL_ERROR());
     }
-    return MaybeDirectHandle<JSTemporalInstant>();
+    return MaybeDirectHandle<JSType>();
   }
-
   // Managed requires shared ownership
-  std::shared_ptr<temporal_rs::Instant> rust_shared =
+  std::shared_ptr<typename JSType::RustType> rust_shared =
       std::move(rust_result).ok().value();
 
-  DirectHandle<Managed<temporal_rs::Instant>> managed =
-      Managed<temporal_rs::Instant>::From(isolate, 0, rust_shared);
+  DirectHandle<Managed<typename JSType::RustType>> managed =
+      Managed<typename JSType::RustType>::From(isolate, 0, rust_shared);
 
   ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target, JSType)
   object->initialize_with_wrapped_rust_value(*managed);
@@ -217,13 +205,96 @@ MaybeDirectHandle<JSType> ConstructRustWrappingType(
   }
 
 DEFINE_ACCESSORS_FOR_RUST_WRAPPER(instant, JSTemporalInstant)
+DEFINE_ACCESSORS_FOR_RUST_WRAPPER(duration, JSTemporalDuration)
 
 namespace temporal {
-// #sec-temporal-gettemporalunitvaluedoption
+
+// #sec-temporal-tointegerifintegral
+Maybe<double> ToIntegerIfIntegral(Isolate* isolate,
+                                  DirectHandle<Object> argument) {
+  // 1. Let number be ? ToNumber(argument).
+  DirectHandle<Number> number;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, number, Object::ToNumber(isolate, argument), Nothing<double>());
+  double number_double = Object::NumberValue(*number);
+  // 2. If number is not an integral Number, throw a RangeError exception.
+  if (!std::isfinite(number_double) ||
+      std::floor(std::abs(number_double)) != std::abs(number_double)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(), Nothing<double>());
+  }
+  // 3. Return ℝ(number).
+  return Just(number_double);
+}
+
+// #sec-temporal-gettemporalfractionalseconddigitsoption
+Maybe<temporal_rs::Precision> GetTemporalFractionalSecondDigitsOption(
+    Isolate* isolate, DirectHandle<JSReceiver> normalized_options,
+    const char* method_name) {
+  auto auto_val =
+      temporal_rs::Precision{.is_minute = false, .precision = std::nullopt};
+
+  Factory* factory = isolate->factory();
+  // 1. Let digitsValue be ?Get(options, "fractionalSecondDigits").
+  DirectHandle<Object> digits_val;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, digits_val,
+      JSReceiver::GetProperty(isolate, normalized_options,
+                              factory->fractionalSecondDigits_string()),
+      Nothing<temporal_rs::Precision>());
+
+  // 2. If digitsValue is undefined, return auto.
+  if (IsUndefined(*digits_val)) {
+    return Just(auto_val);
+  }
+
+  // 3. If digitsValue is not a Number, then
+  //  a. If ? ToString(digitsValue) is not "auto", throw a RangeError exception.
+  //  b. Return auto.
+  if (!IsNumber(*digits_val)) {
+    DirectHandle<String> string;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, string,
+                                     Object::ToString(isolate, digits_val),
+                                     Nothing<temporal_rs::Precision>());
+    if (!String::Equals(isolate, string, factory->auto_string())) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
+                        factory->fractionalSecondDigits_string()),
+          Nothing<temporal_rs::Precision>());
+    }
+    return Just(auto_val);
+  }
+  // 4. If digitsValue is NaN, +∞𝔽, or -∞𝔽, throw a RangeError exception.
+  if (IsNaN(*digits_val) ||
+      std::isinf(Object::NumberValue(Cast<Number>(*digits_val)))) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
+                      factory->fractionalSecondDigits_string()),
+        Nothing<temporal_rs::Precision>());
+  }
+  // 5. Let digitCount be floor(ℝ(digitsValue)).
+  int64_t digit_count =
+      std::floor(Object::NumberValue(Cast<Number>(*digits_val)));
+  // 6. If digitCount < 0 or digitCount > 9, throw a RangeError exception.
+  if (digit_count < 0 || digit_count > 9) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
+                      factory->fractionalSecondDigits_string()),
+        Nothing<temporal_rs::Precision>());
+  }
+
+  return Just(
+      temporal_rs::Precision{.is_minute = false, .precision = digit_count});
+}
+
+// #sec-temporal-GetTemporalUnitvaluedoption
 // In the spec text, the extraValues is defined as an optional argument of
 // "a List of ECMAScript language values". Most of the caller does not pass in
 // value for extraValues, which is represented by the default
-// TemporalUnit::NotPresent. For the three places in the spec text calling
+// temporal_rs::Unit::NotPresent. For the three places in the spec text calling
 // GetTemporalUnit with an extraValues argument:
 // << "day" >> is passed in as in the algorithm of
 //   Temporal.PlainDateTime.prototype.round() and
@@ -231,92 +302,96 @@ namespace temporal {
 // << "auto" >> is passed in as in the algorithm of
 // Temporal.Duration.prototype.round().
 // Therefore we can simply use a Unit of three possible value, the default
-// TemporalUnit::NotPresent, TemporalUnit::Day, and TemporalUnit::Auto to cover
-// all the possible value for extraValues.
-std::optional<TemporalUnit> GetTemporalUnit(
+// temporal_rs::Unit::NotPresent, temporal_rs::Unit::Day, and
+// temporal_rs::Unit::Auto to cover all the possible value for extraValues.
+std::optional<temporal_rs::Unit> GetTemporalUnit(
     Isolate* isolate, DirectHandle<JSReceiver> normalized_options,
     const char* key, UnitGroup unit_group,
-    std::optional<TemporalUnit> default_value, bool default_is_required,
+    std::optional<temporal_rs::Unit> default_value, bool default_is_required,
     const char* method_name,
-    std::optional<TemporalUnit> extra_values = std::nullopt) {
+    std::optional<temporal_rs::Unit> extra_values = std::nullopt) {
   std::vector<const char*> str_values;
-  std::vector<std::optional<TemporalUnit>> enum_values;
+  std::vector<std::optional<temporal_rs::Unit>> enum_values;
   switch (unit_group) {
     case UnitGroup::kDate:
-      if (default_value == TemporalUnit::Auto ||
-          extra_values == TemporalUnit::Auto) {
+      if (default_value == temporal_rs::Unit::Auto ||
+          extra_values == temporal_rs::Unit::Auto) {
         str_values = {"year",  "month",  "week",  "day", "auto",
                       "years", "months", "weeks", "days"};
-        enum_values = {
-            TemporalUnit::Year,  TemporalUnit::Month, TemporalUnit::Week,
-            TemporalUnit::Day,   TemporalUnit::Auto,  TemporalUnit::Year,
-            TemporalUnit::Month, TemporalUnit::Week,  TemporalUnit::Day};
+        enum_values = {temporal_rs::Unit::Year,  temporal_rs::Unit::Month,
+                       temporal_rs::Unit::Week,  temporal_rs::Unit::Day,
+                       temporal_rs::Unit::Auto,  temporal_rs::Unit::Year,
+                       temporal_rs::Unit::Month, temporal_rs::Unit::Week,
+                       temporal_rs::Unit::Day};
       } else {
         DCHECK(default_value == std::nullopt ||
-               default_value == TemporalUnit::Year ||
-               default_value == TemporalUnit::Month ||
-               default_value == TemporalUnit::Week ||
-               default_value == TemporalUnit::Day);
+               default_value == temporal_rs::Unit::Year ||
+               default_value == temporal_rs::Unit::Month ||
+               default_value == temporal_rs::Unit::Week ||
+               default_value == temporal_rs::Unit::Day);
         str_values = {"year",  "month",  "week",  "day",
                       "years", "months", "weeks", "days"};
-        enum_values = {TemporalUnit::Year, TemporalUnit::Month,
-                       TemporalUnit::Week, TemporalUnit::Day,
-                       TemporalUnit::Year, TemporalUnit::Month,
-                       TemporalUnit::Week, TemporalUnit::Day};
+        enum_values = {temporal_rs::Unit::Year, temporal_rs::Unit::Month,
+                       temporal_rs::Unit::Week, temporal_rs::Unit::Day,
+                       temporal_rs::Unit::Year, temporal_rs::Unit::Month,
+                       temporal_rs::Unit::Week, temporal_rs::Unit::Day};
       }
       break;
     case UnitGroup::kTime:
-      if (default_value == TemporalUnit::Auto ||
-          extra_values == TemporalUnit::Auto) {
+      if (default_value == temporal_rs::Unit::Auto ||
+          extra_values == temporal_rs::Unit::Auto) {
         str_values = {"hour",        "minute",       "second",
                       "millisecond", "microsecond",  "nanosecond",
                       "auto",        "hours",        "minutes",
                       "seconds",     "milliseconds", "microseconds",
                       "nanoseconds"};
-        enum_values = {TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
-                       TemporalUnit::Auto,        TemporalUnit::Hour,
-                       TemporalUnit::Minute,      TemporalUnit::Second,
-                       TemporalUnit::Millisecond, TemporalUnit::Microsecond,
-                       TemporalUnit::Nanosecond};
-      } else if (default_value == TemporalUnit::Day ||
-                 extra_values == TemporalUnit::Day) {
+        enum_values = {
+            temporal_rs::Unit::Hour,        temporal_rs::Unit::Minute,
+            temporal_rs::Unit::Second,      temporal_rs::Unit::Millisecond,
+            temporal_rs::Unit::Microsecond, temporal_rs::Unit::Nanosecond,
+            temporal_rs::Unit::Auto,        temporal_rs::Unit::Hour,
+            temporal_rs::Unit::Minute,      temporal_rs::Unit::Second,
+            temporal_rs::Unit::Millisecond, temporal_rs::Unit::Microsecond,
+            temporal_rs::Unit::Nanosecond};
+      } else if (default_value == temporal_rs::Unit::Day ||
+                 extra_values == temporal_rs::Unit::Day) {
         str_values = {"hour",        "minute",       "second",
                       "millisecond", "microsecond",  "nanosecond",
                       "day",         "hours",        "minutes",
                       "seconds",     "milliseconds", "microseconds",
                       "nanoseconds", "days"};
-        enum_values = {TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
-                       TemporalUnit::Day,         TemporalUnit::Hour,
-                       TemporalUnit::Minute,      TemporalUnit::Second,
-                       TemporalUnit::Millisecond, TemporalUnit::Microsecond,
-                       TemporalUnit::Nanosecond,  TemporalUnit::Day};
+        enum_values = {
+            temporal_rs::Unit::Hour,        temporal_rs::Unit::Minute,
+            temporal_rs::Unit::Second,      temporal_rs::Unit::Millisecond,
+            temporal_rs::Unit::Microsecond, temporal_rs::Unit::Nanosecond,
+            temporal_rs::Unit::Day,         temporal_rs::Unit::Hour,
+            temporal_rs::Unit::Minute,      temporal_rs::Unit::Second,
+            temporal_rs::Unit::Millisecond, temporal_rs::Unit::Microsecond,
+            temporal_rs::Unit::Nanosecond,  temporal_rs::Unit::Day};
       } else {
         DCHECK(default_value == std::nullopt ||
-               default_value == TemporalUnit::Hour ||
-               default_value == TemporalUnit::Minute ||
-               default_value == TemporalUnit::Second ||
-               default_value == TemporalUnit::Millisecond ||
-               default_value == TemporalUnit::Microsecond ||
-               default_value == TemporalUnit::Nanosecond);
+               default_value == temporal_rs::Unit::Hour ||
+               default_value == temporal_rs::Unit::Minute ||
+               default_value == temporal_rs::Unit::Second ||
+               default_value == temporal_rs::Unit::Millisecond ||
+               default_value == temporal_rs::Unit::Microsecond ||
+               default_value == temporal_rs::Unit::Nanosecond);
         str_values = {"hour",         "minute",       "second",
                       "millisecond",  "microsecond",  "nanosecond",
                       "hours",        "minutes",      "seconds",
                       "milliseconds", "microseconds", "nanoseconds"};
-        enum_values = {TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
-                       TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond};
+        enum_values = {
+            temporal_rs::Unit::Hour,        temporal_rs::Unit::Minute,
+            temporal_rs::Unit::Second,      temporal_rs::Unit::Millisecond,
+            temporal_rs::Unit::Microsecond, temporal_rs::Unit::Nanosecond,
+            temporal_rs::Unit::Hour,        temporal_rs::Unit::Minute,
+            temporal_rs::Unit::Second,      temporal_rs::Unit::Millisecond,
+            temporal_rs::Unit::Microsecond, temporal_rs::Unit::Nanosecond};
       }
       break;
     case UnitGroup::kDateTime:
-      if (default_value == TemporalUnit::Auto ||
-          extra_values == TemporalUnit::Auto) {
+      if (default_value == temporal_rs::Unit::Auto ||
+          extra_values == temporal_rs::Unit::Auto) {
         str_values = {"year",         "month",        "week",
                       "day",          "hour",         "minute",
                       "second",       "millisecond",  "microsecond",
@@ -324,17 +399,18 @@ std::optional<TemporalUnit> GetTemporalUnit(
                       "months",       "weeks",        "days",
                       "hours",        "minutes",      "seconds",
                       "milliseconds", "microseconds", "nanoseconds"};
-        enum_values = {TemporalUnit::Year,        TemporalUnit::Month,
-                       TemporalUnit::Week,        TemporalUnit::Day,
-                       TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
-                       TemporalUnit::Auto,        TemporalUnit::Year,
-                       TemporalUnit::Month,       TemporalUnit::Week,
-                       TemporalUnit::Day,         TemporalUnit::Hour,
-                       TemporalUnit::Minute,      TemporalUnit::Second,
-                       TemporalUnit::Millisecond, TemporalUnit::Microsecond,
-                       TemporalUnit::Nanosecond};
+        enum_values = {
+            temporal_rs::Unit::Year,        temporal_rs::Unit::Month,
+            temporal_rs::Unit::Week,        temporal_rs::Unit::Day,
+            temporal_rs::Unit::Hour,        temporal_rs::Unit::Minute,
+            temporal_rs::Unit::Second,      temporal_rs::Unit::Millisecond,
+            temporal_rs::Unit::Microsecond, temporal_rs::Unit::Nanosecond,
+            temporal_rs::Unit::Auto,        temporal_rs::Unit::Year,
+            temporal_rs::Unit::Month,       temporal_rs::Unit::Week,
+            temporal_rs::Unit::Day,         temporal_rs::Unit::Hour,
+            temporal_rs::Unit::Minute,      temporal_rs::Unit::Second,
+            temporal_rs::Unit::Millisecond, temporal_rs::Unit::Microsecond,
+            temporal_rs::Unit::Nanosecond};
       } else {
         str_values = {
             "year",        "month",        "week",         "day",
@@ -342,16 +418,17 @@ std::optional<TemporalUnit> GetTemporalUnit(
             "microsecond", "nanosecond",   "years",        "months",
             "weeks",       "days",         "hours",        "minutes",
             "seconds",     "milliseconds", "microseconds", "nanoseconds"};
-        enum_values = {TemporalUnit::Year,        TemporalUnit::Month,
-                       TemporalUnit::Week,        TemporalUnit::Day,
-                       TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
-                       TemporalUnit::Year,        TemporalUnit::Month,
-                       TemporalUnit::Week,        TemporalUnit::Day,
-                       TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond};
+        enum_values = {
+            temporal_rs::Unit::Year,        temporal_rs::Unit::Month,
+            temporal_rs::Unit::Week,        temporal_rs::Unit::Day,
+            temporal_rs::Unit::Hour,        temporal_rs::Unit::Minute,
+            temporal_rs::Unit::Second,      temporal_rs::Unit::Millisecond,
+            temporal_rs::Unit::Microsecond, temporal_rs::Unit::Nanosecond,
+            temporal_rs::Unit::Year,        temporal_rs::Unit::Month,
+            temporal_rs::Unit::Week,        temporal_rs::Unit::Day,
+            temporal_rs::Unit::Hour,        temporal_rs::Unit::Minute,
+            temporal_rs::Unit::Second,      temporal_rs::Unit::Millisecond,
+            temporal_rs::Unit::Microsecond, temporal_rs::Unit::Nanosecond};
       }
       break;
   }
@@ -366,12 +443,12 @@ std::optional<TemporalUnit> GetTemporalUnit(
 
   // 9. Let value be ? GetOption(normalizedOptions, key, "string",
   // allowedValues, defaultValue).
-  std::optional<TemporalUnit> value;
+  std::optional<temporal_rs::Unit> value;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, value,
-      GetStringOption<std::optional<TemporalUnit>>(isolate, normalized_options,
-                                                   key, method_name, str_values,
-                                                   enum_values, default_value),
+      GetStringOption<std::optional<temporal_rs::Unit>>(
+          isolate, normalized_options, key, method_name, str_values,
+          enum_values, default_value),
       std::nullopt);
 
   // 10. If value is undefined and default is required, throw a RangeError
@@ -418,23 +495,83 @@ Maybe<uint32_t> GetRoundingIncrementOption(
 }
 
 // sec-temporal-getroundingmodeoption
-Maybe<TemporalRoundingMode> GetRoundingModeOption(
-    Isolate* isolate, DirectHandle<JSReceiver> options,
-    TemporalRoundingMode fallback, const char* method_name) {
+Maybe<RoundingMode> GetRoundingModeOption(Isolate* isolate,
+                                          DirectHandle<JSReceiver> options,
+                                          RoundingMode fallback,
+                                          const char* method_name) {
   // 1. Return ? GetOption(normalizedOptions, "roundingMode", "string", «
   // "ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor", "halfExpand",
   // "halfTrunc", "halfEven" », fallback).
 
-  return GetStringOption<TemporalRoundingMode>(
+  return GetStringOption<RoundingMode>(
       isolate, options, "roundingMode", method_name,
       {"ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor",
        "halfExpand", "halfTrunc", "halfEven"},
-      {TemporalRoundingMode::Ceil, TemporalRoundingMode::Floor,
-       TemporalRoundingMode::Expand, TemporalRoundingMode::Trunc,
-       TemporalRoundingMode::HalfCeil, TemporalRoundingMode::HalfFloor,
-       TemporalRoundingMode::HalfExpand, TemporalRoundingMode::HalfTrunc,
-       TemporalRoundingMode::HalfEven},
+      {RoundingMode::Ceil, RoundingMode::Floor, RoundingMode::Expand,
+       RoundingMode::Trunc, RoundingMode::HalfCeil, RoundingMode::HalfFloor,
+       RoundingMode::HalfExpand, RoundingMode::HalfTrunc,
+       RoundingMode::HalfEven},
       fallback);
+}
+
+// #sec-temporal-getdifferencesettings
+//
+// This does not perform any validity checks, it only does the minimum needed
+// to construct a DifferenceSettings object. temporal_rs handles the rest
+Maybe<temporal_rs::DifferenceSettings> GetDifferenceSettingsWithoutChecks(
+    Isolate* isolate, DirectHandle<Object> options_obj, UnitGroup unit_group,
+    std::optional<temporal_rs::Unit> fallback_smallest_unit,
+    const char* method_name) {
+  DirectHandle<JSReceiver> options;
+  // 1. Set options to ? GetOptionsObject(options).
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, options, GetOptionsObject(isolate, options_obj, method_name),
+      Nothing<temporal_rs::DifferenceSettings>());
+
+  // 2. Let largestUnit be ?GetTemporalUnitValuedOption(options, "largestUnit",
+  // unitGroup, auto).
+  auto largest_unit =
+      GetTemporalUnit(isolate, options, "largestUnit", unit_group,
+                      temporal_rs::Unit::Auto, false, method_name);
+  // GetTemporalUnit returns an optional, not a Maybe, so we can't use
+  // MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE
+  RETURN_VALUE_IF_EXCEPTION(isolate,
+                            Nothing<temporal_rs::DifferenceSettings>());
+
+  // 3. If disallowedUnits contains largestUnit, throw a RangeError exception.
+  // (skip, to be validated later)
+
+  // 4. Let roundingIncrement be ?GetRoundingIncrementOption(options).
+  uint32_t rounding_increment;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_increment,
+      temporal::GetRoundingIncrementOption(isolate, options),
+      Nothing<temporal_rs::DifferenceSettings>());
+
+  // 5. Let roundingMode be ?GetRoundingModeOption(options, trunc).
+  RoundingMode rounding_mode;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_mode,
+      temporal::GetRoundingModeOption(isolate, options, RoundingMode::Trunc,
+                                      method_name),
+      Nothing<temporal_rs::DifferenceSettings>());
+
+  // 7. Let smallestUnit be ?GetTemporalUnitValuedOption(options,
+  // "smallestUnit", unitGroup, fallbackSmallestUnit).
+  auto smallest_unit = GetTemporalUnit(
+      isolate, options, "smallestUnit", unit_group, fallback_smallest_unit,
+      !fallback_smallest_unit.has_value(), method_name);
+  // GetTemporalUnit returns an optional, not a Maybe, so we can't use
+  // MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE
+  RETURN_VALUE_IF_EXCEPTION(isolate,
+                            Nothing<temporal_rs::DifferenceSettings>());
+
+  // remaining steps are validation, to be performed later
+
+  return Just(temporal_rs::DifferenceSettings{.largest_unit = largest_unit,
+                                              .smallest_unit = smallest_unit,
+                                              .rounding_mode = rounding_mode,
+                                              .increment = rounding_increment});
 }
 
 }  // namespace temporal
@@ -449,6 +586,81 @@ MaybeDirectHandle<JSTemporalTimeZone> CreateTemporalTimeZone(
     Isolate* isolate, DirectHandle<String> identifier) {
   UNIMPLEMENTED();
 }
+
+// #sec-temporal-totemporalinstant
+MaybeDirectHandle<JSTemporalInstant> ToTemporalInstant(
+    Isolate* isolate, DirectHandle<Object> item, const char* method_name) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. If item is an Object, then
+  // a. If item has an [[InitializedTemporalInstant]] or
+  //    [[InitializedTemporalZonedDateTime]] internal slot, then
+  if (IsJSTemporalInstant(*item)) {
+    auto instant = Cast<JSTemporalInstant>(item);
+    auto ns = instant->instant()->raw()->epoch_nanoseconds();
+    // i. Return !CreateTemporalInstant(item.[[EpochNanoseconds]]).
+    return ConstructRustWrappingType<JSTemporalInstant>(
+        isolate, CONSTRUCTOR(instant), CONSTRUCTOR(instant),
+        temporal_rs::Instant::try_new(ns));
+  }
+  // c. Set item to ?ToPrimitive(item, STRING).
+  DirectHandle<Object> item_prim;
+  if (IsJSReceiver(*item)) {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, item_prim,
+        JSReceiver::ToPrimitive(isolate, Cast<JSReceiver>(item),
+                                ToPrimitiveHint::kString));
+  } else {
+    item_prim = item;
+  }
+
+  if (!IsString(*item_prim)) {
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
+  }
+
+  DirectHandle<String> item_string = Cast<String>(item_prim);
+  item_string = String::Flatten(isolate, item_string);
+
+  DirectHandle<JSTemporalInstant> result;
+
+  DisallowGarbageCollection no_gc;
+  auto flat = item_string->GetFlatContent(no_gc);
+  if (flat.IsOneByte()) {
+    auto content = flat.ToOneByteVector();
+    // reinterpret_cast since std string types accept signed chars
+    std::string_view view(reinterpret_cast<const char*>(content.data()),
+                          content.size());
+    auto rust_result = temporal_rs::Instant::from_utf8(view);
+
+    // This could alternatively be written with an
+    // lazy construction of rust_result, but it's not easy to lazy-construct
+    // diplomat::result, so we instead manually release before calling
+    // something that may allocate
+    no_gc.Release();
+
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result,
+        ConstructRustWrappingType<JSTemporalInstant>(
+            isolate, CONSTRUCTOR(instant), CONSTRUCTOR(instant),
+            std::move(rust_result)));
+
+  } else {
+    auto content = flat.ToUC16Vector();
+    std::u16string_view view(reinterpret_cast<const char16_t*>(content.data()),
+                             content.size());
+    auto rust_result = temporal_rs::Instant::from_utf16(view);
+    no_gc.Release();
+
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result,
+        ConstructRustWrappingType<JSTemporalInstant>(
+            isolate, CONSTRUCTOR(instant), CONSTRUCTOR(instant),
+            std::move(rust_result)));
+  }
+
+  return result;
+}
+
 }  // namespace temporal
 
 // #sec-temporal.duration
@@ -460,7 +672,79 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::Constructor(
     DirectHandle<Object> minutes, DirectHandle<Object> seconds,
     DirectHandle<Object> milliseconds, DirectHandle<Object> microseconds,
     DirectHandle<Object> nanoseconds) {
-  UNIMPLEMENTED();
+  // 1. If NewTarget is undefined, then
+  if (IsUndefined(*new_target)) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate,
+                    NewTypeError(MessageTemplate::kMethodInvokedOnWrongType,
+                                 isolate->factory()->NewStringFromAsciiChecked(
+                                     "Temporal.Duration")));
+  }
+  // 2. Let y be ? ToIntegerIfIntegral(years).
+  double y;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, y, temporal::ToIntegerIfIntegral(isolate, years),
+      DirectHandle<JSTemporalDuration>());
+
+  // 3. Let mo be ? ToIntegerIfIntegral(months).
+  double mo;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, mo, temporal::ToIntegerIfIntegral(isolate, months),
+      DirectHandle<JSTemporalDuration>());
+
+  // 4. Let w be ? ToIntegerIfIntegral(weeks).
+  double w;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, w, temporal::ToIntegerIfIntegral(isolate, weeks),
+      DirectHandle<JSTemporalDuration>());
+
+  // 5. Let d be ? ToIntegerIfIntegral(days).
+  double d;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, d, temporal::ToIntegerIfIntegral(isolate, days),
+      DirectHandle<JSTemporalDuration>());
+
+  // 6. Let h be ? ToIntegerIfIntegral(hours).
+  double h;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, h, temporal::ToIntegerIfIntegral(isolate, hours),
+      DirectHandle<JSTemporalDuration>());
+
+  // 7. Let m be ? ToIntegerIfIntegral(minutes).
+  double m;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, m, temporal::ToIntegerIfIntegral(isolate, minutes),
+      DirectHandle<JSTemporalDuration>());
+
+  // 8. Let s be ? ToIntegerIfIntegral(seconds).
+  double s;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, s, temporal::ToIntegerIfIntegral(isolate, seconds),
+      DirectHandle<JSTemporalDuration>());
+
+  // 9. Let ms be ? ToIntegerIfIntegral(milliseconds).
+  double ms;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, ms, temporal::ToIntegerIfIntegral(isolate, milliseconds),
+      DirectHandle<JSTemporalDuration>());
+
+  // 10. Let mis be ? ToIntegerIfIntegral(microseconds).
+  double mis;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, mis, temporal::ToIntegerIfIntegral(isolate, microseconds),
+      DirectHandle<JSTemporalDuration>());
+
+  // 11. Let ns be ? ToIntegerIfIntegral(nanoseconds).
+  double ns;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, ns, temporal::ToIntegerIfIntegral(isolate, nanoseconds),
+      DirectHandle<JSTemporalDuration>());
+
+  // 12. Return ?CreateTemporalDuration(y, mo, w, d, h, m, s, ms, mis, ns,
+  // NewTarget).
+  return ConstructRustWrappingType<JSTemporalDuration>(
+      isolate, CONSTRUCTOR(duration), CONSTRUCTOR(duration),
+      temporal_rs::Duration::create(y, mo, w, d, h, m, s, ms, mis, ms));
 }
 
 // #sec-temporal.duration.compare
@@ -552,7 +836,11 @@ MaybeDirectHandle<String> JSTemporalDuration::ToLocaleString(
 MaybeDirectHandle<String> JSTemporalDuration::ToString(
     Isolate* isolate, DirectHandle<JSTemporalDuration> duration,
     DirectHandle<Object> options_obj) {
-  UNIMPLEMENTED();
+  // https://github.com/boa-dev/temporal/pull/312
+  // dummy impl to avoid crashes in the interpreter
+  IncrementalStringBuilder builder(isolate);
+  builder.AppendString("<tbd ToString impl>");
+  return builder.Finish().ToHandleChecked();
 }
 
 // #sec-temporal.timezone
@@ -1542,13 +1830,37 @@ MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::Constructor(
       isolate, target, new_target, epoch_nanoseconds);
 }
 
+// #sec-temporal.instant.from
+MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::From(
+    Isolate* isolate, DirectHandle<Object> item) {
+  const char* method_name = "Temporal.Instant.prototype.from";
+  DirectHandle<JSTemporalInstant> item_instant;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, item_instant,
+      temporal::ToTemporalInstant(isolate, item, method_name));
+
+  return item_instant;
+}
+
 // #sec-temporal.instant.prototype.equals
 MaybeDirectHandle<Oddball> JSTemporalInstant::Equals(
     Isolate* isolate, DirectHandle<JSTemporalInstant> handle,
     DirectHandle<Object> other_obj) {
   TEMPORAL_ENTER_FUNC();
+  const char* method_name = "Temporal.Instant.prototype.equals";
 
-  UNIMPLEMENTED();
+  DirectHandle<JSTemporalInstant> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other,
+      temporal::ToTemporalInstant(isolate, other_obj, method_name));
+
+  auto this_ns = handle->instant()->raw()->epoch_nanoseconds();
+  auto other_ns = other->instant()->raw()->epoch_nanoseconds();
+
+  // equals() isn't exposed over FFI, but it's easy enough to do here
+  // in the future we can use https://github.com/boa-dev/temporal/pull/311
+  return isolate->factory()->ToBoolean(this_ns.high == other_ns.high &&
+                                       this_ns.low == other_ns.low);
 }
 
 // #sec-temporal.instant.prototype.round
@@ -1595,16 +1907,16 @@ MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::Round(
       DirectHandle<JSTemporalInstant>());
 
   // 8. Let roundingMode be ? GetRoundingModeOption(roundTo, half-expand).
-  TemporalRoundingMode rounding_mode;
+  RoundingMode rounding_mode;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, rounding_mode,
-      temporal::GetRoundingModeOption(
-          isolate, round_to, TemporalRoundingMode::HalfExpand, method_name),
+      temporal::GetRoundingModeOption(isolate, round_to,
+                                      RoundingMode::HalfExpand, method_name),
       DirectHandle<JSTemporalInstant>());
 
   // 9. Let smallestUnit be ? GetTemporalUnitValuedOption(roundTo,
   // "smallestUnit", time, required
-  std::optional<TemporalUnit> smallest_unit = temporal::GetTemporalUnit(
+  std::optional<temporal_rs::Unit> smallest_unit = temporal::GetTemporalUnit(
       isolate, round_to, "smallestUnit", UnitGroup::kTime, std::nullopt, true,
       method_name);
   // GetTemporalUnit returns an optional, not a Maybe, so we can't use
@@ -1677,14 +1989,77 @@ MaybeDirectHandle<String> JSTemporalInstant::ToLocaleString(
 MaybeDirectHandle<String> JSTemporalInstant::ToString(
     Isolate* isolate, DirectHandle<JSTemporalInstant> instant,
     DirectHandle<Object> options_obj) {
-  // TODO(42201538) this is an incorrect impl, exists solely so that the
-  // interpreter doesn't keep hitting ToString() unimplementeds temporal_rs has
-  // code for this, but it's missing from the CAPI
-  // (https://github.com/boa-dev/temporal/pull/276)
+  const char* method_name = "Temporal.Duration.prototype.toString";
+
+  // 3. Set options to ? GetOptionsObject(options).
+  DirectHandle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, options, GetOptionsObject(isolate, options_obj, method_name));
+
+  // 5. Let digits be ?
+  // GetTemporalFractionalSecondDigitsOption(resolvedOptions).
+
+  temporal_rs::Precision digits;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, digits,
+      temporal::GetTemporalFractionalSecondDigitsOption(isolate, options,
+                                                        method_name),
+      DirectHandle<String>());
+
+  // 6. Let roundingMode be ? GetRoundingModeOption(resolvedOptions, trunc).
+
+  RoundingMode rounding_mode;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_mode,
+      temporal::GetRoundingModeOption(isolate, options, RoundingMode::Trunc,
+                                      method_name),
+      DirectHandle<String>());
+
+  // 7. Let smallestUnit be ? GetTemporalUnitValuedOption(resolvedOptions,
+  // "smallestUnit", time, unset).
+
+  std::optional<temporal_rs::Unit> smallest_unit = temporal::GetTemporalUnit(
+      isolate, options, "smallestUnit", UnitGroup::kTime, std::nullopt, false,
+      method_name);
+
+  // GetTemporalUnit returns an optional, not a Maybe, so we can't use
+  // MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE
+  RETURN_VALUE_IF_EXCEPTION(isolate, DirectHandle<String>());
+
+  // 8. If smallestUnit is hour, throw a RangeError exception.
+  if (smallest_unit == temporal_rs::Unit::Hour) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
+                      isolate->factory()->smallestUnit_string()),
+        DirectHandle<String>());
+  }
+
+  // 9. Let timeZone be ? Get(resolvedOptions, "timeZone").
+  // 10. If timeZone is not undefined, then
+  // a. Set timeZone to ? ToTemporalTimeZoneIdentifier(timeZone).
+  // TODO (manishearth) timezone stuff
+
+  auto rust_options = temporal_rs::ToStringRoundingOptions{
+      .precision = digits,
+      .smallest_unit = smallest_unit,
+      .rounding_mode = rounding_mode,
+  };
+
+  // silence unused warning for now
+  (void)rust_options;
+  // This is currently inefficient, can be improved after
+  // https://github.com/rust-diplomat/diplomat/issues/866 is fixed
+  //
+  // This also cannot be used until
+  // https://github.com/boa-dev/temporal/issues/309 is fixed auto output =
+  // instant->instant()
+  //                   ->raw()
+  //                   ->to_ixdtf_string_with_compiled_data(nullptr,
+  //                   rust_options) .ok() .value();
+
   IncrementalStringBuilder builder(isolate);
-  auto ns = instant->instant()->raw()->epoch_milliseconds();
-  builder.AppendInt(static_cast<int>(ns));
-  builder.AppendString("ms since epoch");
+  builder.AppendString("<tbd ToString impl>");
   return builder.Finish().ToHandleChecked();
 }
 
@@ -1715,9 +2090,35 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalInstant::Until(
 // #sec-temporal.instant.prototype.since
 MaybeDirectHandle<JSTemporalDuration> JSTemporalInstant::Since(
     Isolate* isolate, DirectHandle<JSTemporalInstant> handle,
-    DirectHandle<Object> other, DirectHandle<Object> options) {
+    DirectHandle<Object> other_obj, DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
-  UNIMPLEMENTED();
+  const char* method_name = "Temporal.Duration.prototype.since";
+
+  // 1. Set other to ?ToTemporalInstant(other).
+  DirectHandle<JSTemporalInstant> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other,
+      temporal::ToTemporalInstant(isolate, other_obj, method_name));
+
+  auto settings = temporal_rs::DifferenceSettings{.largest_unit = std::nullopt,
+                                                  .smallest_unit = std::nullopt,
+                                                  .rounding_mode = std::nullopt,
+                                                  .increment = std::nullopt};
+
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, settings,
+      temporal::GetDifferenceSettingsWithoutChecks(
+          isolate, options, UnitGroup::kTime, temporal_rs::Unit::Nanosecond,
+          method_name),
+      DirectHandle<JSTemporalDuration>());
+
+  auto this_rust = handle->instant()->raw();
+  auto other_rust = other->instant()->raw();
+
+  auto diff = this_rust->since(*other_rust, settings);
+
+  return ConstructRustWrappingType<JSTemporalDuration>(
+      isolate, CONSTRUCTOR(duration), CONSTRUCTOR(duration), std::move(diff));
 }
 namespace temporal {
 
