@@ -33,6 +33,24 @@
       "message": "I think this test is simply broken; and StringLengthGetter shouldn\u0027t have accessed `info.This()` there but rather `info.Holder()` (which it does if `This` isn\u0027t an object. This code is weird.)\n\nIn general it might make sense to allow `Value` as `this` since that\u0027s what strict-mode receivers are.",
       "revId": "a8cce32a04dc426d6cc2b583ccdb1fcf9858075a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d17df0_aa3a3f1b",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T08:55:01Z",
+      "side": 1,
+      "message": "Ack, if there are scenarios where `this` is not an `Object`, then we should change this API. But that probably requires introducing a `ThisV2` or similar method...",
+      "parentUuid": "e8af3de8_62b52cb0",
+      "revId": "a8cce32a04dc426d6cc2b583ccdb1fcf9858075a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
