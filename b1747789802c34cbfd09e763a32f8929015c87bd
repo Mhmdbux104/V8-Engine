@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11bc8a4_1d91e3ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-05-26T13:29:18Z",
+      "side": 1,
+      "message": "Hi Matthias,\n\nWe currently use gcc 12 and std::format isn\u0027t available until gcc 13.1 . Would you know of a workaround we can implement to make this compatible?",
+      "revId": "b1747789802c34cbfd09e763a32f8929015c87bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
