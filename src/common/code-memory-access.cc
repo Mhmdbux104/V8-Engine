@@ -116,6 +116,8 @@ void ThreadIsolation::Initialize(
     ConstructNew(&trusted_data_.jit_pages_);
   }
 
+  CHECK_IMPLIES(v8_flags.force_memory_protection_keys, enable);
+
   if (!enable) {
     return;
   }
@@ -127,10 +129,11 @@ void ThreadIsolation::Initialize(
            GetPlatformPageAllocator()->CommitPageSize());
 
   // TODO(sroettger): make this immutable once there's OS support.
-  base::MemoryProtectionKey::SetPermissionsAndKey(
+  bool success = base::MemoryProtectionKey::SetPermissionsAndKey(
       {reinterpret_cast<Address>(&trusted_data_), sizeof(trusted_data_)},
       v8::PageAllocator::Permission::kRead,
       base::MemoryProtectionKey::kDefaultProtectionKey);
+  CHECK_IMPLIES(v8_flags.force_memory_protection_keys, success);
 #endif
 }
 
