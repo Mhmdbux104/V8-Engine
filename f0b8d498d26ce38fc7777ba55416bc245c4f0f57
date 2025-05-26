@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba340d3_ff74f6bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T14:07:38Z",
+      "side": 1,
+      "message": "Michael, please check if this in an acceptable precondition and test change :) \n\nFollowing CLs are relying on the \"current isolate\" to be set during GC.",
+      "revId": "f0b8d498d26ce38fc7777ba55416bc245c4f0f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
