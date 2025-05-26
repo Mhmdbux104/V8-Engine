@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a4d8af_aeeb68df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-26T05:50:53Z",
+      "side": 1,
+      "message": "Resurrecting this one as well. There are no (visible?) perf benefits on JS2, but allocating in CSA still makes sense. PTAL",
+      "revId": "eb3695bdbb989a0deaaa105ac5903c5f80826f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
