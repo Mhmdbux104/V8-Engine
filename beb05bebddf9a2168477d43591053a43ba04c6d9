@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7ebee8_6ce066b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-26T05:59:17Z",
+      "side": 1,
+      "message": "PTAL. No visible benefits but as this is the common case I think we should still add this early bailout (so we can skip e.g. delete-function detection and other things).",
+      "revId": "beb05bebddf9a2168477d43591053a43ba04c6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
