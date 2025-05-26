@@ -20,6 +20,188 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45272107_182e2e9f",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4422,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-26T15:02:51Z",
+      "side": 1,
+      "message": "Leftover debug output? In that case, also remove now dead `module_name`.",
+      "fixSuggestions": [
+        {
+          "fixId": "f2c7a83a_c2bcf539",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/d8/d8.cc",
+              "range": {
+                "startLine": 4420,
+                "startChar": 0,
+                "endLine": 4424,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9b9a64_c2794303",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4430,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-26T15:02:51Z",
+      "side": 1,
+      "message": "This will silently truncate the file_path if it\u0027s longer than `kMaxPath`. Can we avoid this with `std::stringstream` or something else?",
+      "range": {
+        "startLine": 4430,
+        "startChar": 4,
+        "endLine": 4430,
+        "endChar": 12
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9bc9de_aeab3cc8",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4443,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-26T15:02:51Z",
+      "side": 1,
+      "message": "We just normalized the `file_path` above, can we store that in a `std::string` instead, and reuse it above and here?",
+      "fixSuggestions": [
+        {
+          "fixId": "6180f932_798374d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/d8/d8.cc",
+              "range": {
+                "startLine": 4429,
+                "startChar": 0,
+                "endLine": 4433,
+                "endChar": 0
+              },
+              "replacement": "    std::string normalized_file_path \u003d NormalizePath(file, GetWorkingDirectory());\n    char file_path_buffer[kMaxPath];\n    snprintf(file_path_buffer, kMaxPath, \"%s/wasm-module-%zu.disasm\",\n             DirName(normalized_file_path).c_str(), i);\n    std::string file_path \u003d file_path_buffer;\n    std::ofstream disasm_file(file_path.c_str());\n"
+            },
+            {
+              "path": "src/d8/d8.cc",
+              "range": {
+                "startLine": 4443,
+                "startChar": 0,
+                "endLine": 4444,
+                "endChar": 0
+              },
+              "replacement": "    sink \u003c\u003c file_path \u003c\u003c std::endl;\n"
+            },
+            {
+              "path": "src/d8/d8.cc",
+              "range": {
+                "startLine": 4530,
+                "startChar": 0,
+                "endLine": 4531,
+                "endChar": 0
+              },
+              "replacement": "    sink \u003c\u003c NormalizePath(file_name.c_str(), GetWorkingDirectory()) \u003c\u003c std::endl;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc822f5_d47ef11c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4466,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-26T15:02:51Z",
+      "side": 1,
+      "message": "nit: `block_count`",
+      "range": {
+        "startLine": 4466,
+        "startChar": 17,
+        "endLine": 4466,
+        "endChar": 22
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd6d859_1311e873",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4487,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-26T15:02:51Z",
+      "side": 1,
+      "message": "Instead of `upper_bound` and then `--it`, why not `lower_bound`?",
+      "range": {
+        "startLine": 4487,
+        "startChar": 42,
+        "endLine": 4487,
+        "endChar": 53
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57a4fc4_41fd77ce",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4489,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-26T15:02:51Z",
+      "side": 1,
+      "message": "And then here we should check for `end()`, not `begin()`. Also, if either the `start_offset` or `end_offset is not found in the `bytecode_disasm_offsets` map, shouldn\u0027t we just `continue` instead of generating a possibly bogus record?",
+      "range": {
+        "startLine": 4489,
+        "startChar": 43,
+        "endLine": 4489,
+        "endChar": 48
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b274282e_505fe567",
         "filename": "src/d8/d8.h",
         "patchSetId": 2
@@ -72,6 +254,29 @@
           ]
         }
       ],
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea5b177_c8c8d013",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-26T15:02:51Z",
+      "side": 1,
+      "message": "Also document from what to what this maps. IIUC it goes from an offset in Wasm wire bytes to line in the disassembler text output?",
+      "range": {
+        "startLine": 629,
+        "startChar": 49,
+        "endLine": 629,
+        "endChar": 72
+      },
       "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
