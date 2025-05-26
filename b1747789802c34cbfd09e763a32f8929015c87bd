@@ -70,6 +70,24 @@
       "parentUuid": "4c059a59_13d7c281",
       "revId": "b1747789802c34cbfd09e763a32f8929015c87bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "465cfd4b_f8663866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-05-26T14:21:52Z",
+      "side": 1,
+      "message": "That\u0027right, we don\u0027t use the build toolchain/libraries provided by V8 toolchain (under third_party). Even if we move to clang we still need to use our own toolchain as chromium uses the latest clang versions at all times which doesn\u0027t really work for us. It looks like we need to upgrade to gcc 13 soon at a minimum.",
+      "parentUuid": "1cc44a16_eedd05c6",
+      "revId": "b1747789802c34cbfd09e763a32f8929015c87bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
