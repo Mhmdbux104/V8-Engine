@@ -107,7 +107,7 @@ Tagged<Code> SharedFunctionInfo::GetCode(Isolate* isolate) const {
 #if V8_ENABLE_WEBASSEMBLY
     if (IsWasmExportedFunctionData(data)) {
       // Having a WasmExportedFunctionData means the code is in there.
-      DCHECK(HasWasmExportedFunctionData());
+      DCHECK(HasWasmExportedFunctionData(isolate));
       return wasm_exported_function_data()->wrapper_code(isolate);
     }
     if (IsWasmJSFunctionData(data)) {
@@ -320,7 +320,7 @@ Tagged<CoverageInfo> SharedFunctionInfo::GetCoverageInfo(
 
 std::unique_ptr<char[]> SharedFunctionInfo::DebugNameCStr() const {
 #if V8_ENABLE_WEBASSEMBLY
-  if (HasWasmExportedFunctionData()) {
+  if (HasWasmExportedFunctionData(GetCurrentIsolateForSandbox())) {
     return WasmExportedFunction::GetDebugName(
         wasm_exported_function_data()->sig());
   }
@@ -335,7 +335,7 @@ std::unique_ptr<char[]> SharedFunctionInfo::DebugNameCStr() const {
 Handle<String> SharedFunctionInfo::DebugName(
     Isolate* isolate, DirectHandle<SharedFunctionInfo> shared) {
 #if V8_ENABLE_WEBASSEMBLY
-  if (shared->HasWasmExportedFunctionData()) {
+  if (shared->HasWasmExportedFunctionData(isolate)) {
     return isolate->factory()
         ->NewStringFromUtf8(base::CStrVector(shared->DebugNameCStr().get()))
         .ToHandleChecked();
@@ -727,7 +727,7 @@ int SharedFunctionInfo::StartPosition() const {
     return 0;
   }
 #if V8_ENABLE_WEBASSEMBLY
-  if (HasWasmExportedFunctionData()) {
+  if (HasWasmExportedFunctionData(GetCurrentIsolateForSandbox())) {
     Tagged<WasmTrustedInstanceData> instance_data =
         wasm_exported_function_data()->instance_data();
     int func_index = wasm_exported_function_data()->function_index();
@@ -755,7 +755,7 @@ int SharedFunctionInfo::EndPosition() const {
     return 0;
   }
 #if V8_ENABLE_WEBASSEMBLY
-  if (HasWasmExportedFunctionData()) {
+  if (HasWasmExportedFunctionData(GetCurrentIsolateForSandbox())) {
     Tagged<WasmTrustedInstanceData> instance_data =
         wasm_exported_function_data()->instance_data();
     int func_index = wasm_exported_function_data()->function_index();

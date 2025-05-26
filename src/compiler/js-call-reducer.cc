@@ -3877,7 +3877,7 @@ Reduction JSCallReducer::ReduceCallWasmFunction(Node* node,
   }
 
   // Read the trusted object only once to ensure a consistent view on it.
-  Tagged<Object> trusted_data = shared.object()->GetTrustedData();
+  Tagged<Object> trusted_data = shared.object()->GetTrustedData(isolate());
   if (!IsWasmExportedFunctionData(trusted_data)) return NoChange();
   Tagged<WasmExportedFunctionData> function_data =
       Cast<WasmExportedFunctionData>(trusted_data);
@@ -5241,7 +5241,7 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
   if ((flags() & kInlineJSToWasmCalls) &&
       // Peek at the trusted object; ReduceCallWasmFunction will do that again
       // and crash if this is not a WasmExportedFunctionData any more then.
-      IsWasmExportedFunctionData(shared.object()->GetTrustedData())) {
+      IsWasmExportedFunctionData(shared.object()->GetTrustedData(isolate()))) {
     return ReduceCallWasmFunction(node, shared);
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
