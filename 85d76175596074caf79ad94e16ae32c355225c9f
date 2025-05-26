@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8601d839_0e599d3b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-26T17:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "553d2ea4_ecf69c87",
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "382cac48_8ac15be8",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-05-26T13:38:01Z",
       "side": 1,
       "message": "Aren\u0027t these redundant? They are just `code_ranges().size()` and `code_ranges()[index]`, right? If so, we should just remove them.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3375be72_4d504065",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-26T17:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "382cac48_8ac15be8",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82869ca0_712c3b5c",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-26T17:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae60b21_6ec37eb2",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdc03c4f_daad550c",
@@ -94,6 +160,30 @@
       "writtenOn": "2025-05-26T13:38:01Z",
       "side": 1,
       "message": "As a simple accessor, this should be lower case (`code_ranges()`), and can be implemented as `return code_ranges_.as_vector();`, or `return base::VectorOf(code_ranges_);`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "767dab36_bfeccbb5",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-26T17:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc03c4f_daad550c",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc98d541_710a6b95",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-26T17:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1272b35_692cef5e",
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c515a871_32789e34",
@@ -134,6 +242,30 @@
       "writtenOn": "2025-05-26T13:38:01Z",
       "side": 1,
       "message": "The function count never changes, so this does not need to be protected by the mutex. And the function can use lower case naming.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 3
+      },
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd21c201_ca9a7918",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-26T17:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c515a871_32789e34",
       "range": {
         "startLine": 84,
         "startChar": 0,

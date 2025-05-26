@@ -415,6 +415,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfce2d59_9d2322d9",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-26T17:55:53Z",
+      "side": 1,
+      "message": "Thanks for catching that. Evidently, I hadn\u0027t considered the lifespan of NativeModules. I think that the best workaround is to use a `shared_ptr\u003cWasmModuleCoverageData\u003e`, even if that causes the `CompilationEnv` constructor not to be `constexpr` anymore.",
+      "parentUuid": "4552db81_b5dbe045",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc689c06_b45177ad",
