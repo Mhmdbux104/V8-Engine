@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8be511d_3c0b2184",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-26T12:44:35Z",
+      "side": 1,
+      "message": "Please cleanup the commit message.",
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b274282e_505fe567",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-26T12:44:35Z",
+      "side": 1,
+      "message": "This function seems to be purely internal, i.e., only called by `WriteLcovData`, never separately from it. So in that case, keep it only to the `cc` file?",
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679d0330_28ff080f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-26T12:44:35Z",
+      "side": 1,
+      "message": "Can we avoid the allocation, by writing the `const char*` directly?",
+      "range": {
+        "startLine": 975,
+        "startChar": 12,
+        "endLine": 975,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9cfe8fae_711f3baa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/wasm/wasm-code-manager.cc",
+              "range": {
+                "startLine": 975,
+                "startChar": 0,
+                "endLine": 976,
+                "endChar": 0
+              },
+              "replacement": "    out_.write(src, length);\n    out_ \u003c\u003c std::endl;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49744a59_9b3f791a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-05-26T12:44:35Z",
+      "side": 1,
+      "message": "nits:\n- Return number of lines as a value instead of via out parameter.\n- After that, add a comment for the return value.\n- Naming: If the function is really only used for lcov (which it seems right now), this should be reflected in the name. Or do we have plans of using this elsewhere, too?",
+      "range": {
+        "startLine": 630,
+        "startChar": 19,
+        "endLine": 630,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8de53431_762d9740",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/wasm/wasm-code-manager.h",
+              "range": {
+                "startLine": 628,
+                "startChar": 0,
+                "endLine": 631,
+                "endChar": 0
+              },
+              "replacement": "  // Disassemble the module\u0027s code, and return the number of lines.\n  uint32_t DisassembleForLcov(\n      std::ostream\u0026 out, std::vector\u003cint\u003e\u0026 function_body_offsets,\n      std::map\u003cuint32_t, uint32_t\u003e\u0026 bytecode_disasm_offsets);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
