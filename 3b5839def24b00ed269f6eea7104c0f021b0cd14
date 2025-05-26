@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f578ca_8a1ace98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-26T13:17:21Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "410e1161_8fef3512",
@@ -65,6 +82,30 @@
       "writtenOn": "2025-05-23T13:16:40Z",
       "side": 1,
       "message": "Maybe add a comment explaining that this frame_state is fine for an eager deopt (which is the kind of framestates that Checkpoint should contain) despite being a lazy framestate.",
+      "range": {
+        "startLine": 1895,
+        "startChar": 15,
+        "endLine": 1895,
+        "endChar": 59
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c9812c_490f9bdf",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-26T13:17:21Z",
+      "side": 1,
+      "message": "Adding this non-descriptive comment:\n\n```\n    // TransitionAndStoreElement can lazy deopt this function, and we need to\n    // resume in a state where we have called the callback but not stored the\n    // value yet. MapLoopLazyFrameState contains the correct continuation for\n    // that. This FrameState is fine for an eager deopt despite being a lazy\n    // FrameState.\n```\nbut my TF foo is too weak to know *why* it\u0027s okay here, beyond \"it seems to work\". We can refine this comment when you\u0027re back.",
+      "parentUuid": "410e1161_8fef3512",
       "range": {
         "startLine": 1895,
         "startChar": 15,
@@ -98,6 +139,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a063922_148d7fcf",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-26T13:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "010fd31b_865d0fbd",
+      "range": {
+        "startLine": 4683,
+        "startChar": 8,
+        "endLine": 4692,
+        "endChar": 7
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03ed3bd5_1034ab0e",
@@ -111,6 +176,30 @@
       "writtenOn": "2025-05-23T13:16:40Z",
       "side": 1,
       "message": "These 2 still can\u0027t deopt?",
+      "range": {
+        "startLine": 2467,
+        "startChar": 0,
+        "endLine": 2482,
+        "endChar": 74
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa720ed3_15131ca2",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-26T13:17:21Z",
+      "side": 1,
+      "message": "Oops, this is an error, thanks for catching it. These can deopt. The fuzzers hopefully would\u0027ve found cases where they do! Now we will never know.",
+      "parentUuid": "03ed3bd5_1034ab0e",
       "range": {
         "startLine": 2467,
         "startChar": 0,
@@ -144,6 +233,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f8b1c0_ed88e028",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 6035,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-26T13:17:21Z",
+      "side": 1,
+      "message": "Hmm hmm, I don\u0027t think it depends on the Kind, since this is just a kind of the value we\u0027re storing, whereas to have a \"TransitionAndWhatever\" operation we\u0027ve already figured out we have polymorphic feedback and will try to transition (and thus, potentially deopt if something depends on the AllocationSite\u0027s ElementsKind).",
+      "parentUuid": "a2e332ca_8e6c0581",
+      "range": {
+        "startLine": 6035,
+        "startChar": 10,
+        "endLine": 6035,
+        "endChar": 21
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5ff2c77_1d8795d2",
@@ -157,6 +270,30 @@
       "writtenOn": "2025-05-23T13:44:02Z",
       "side": 1,
       "message": "It is not clear to me why we need the lazy deopt now? Can TransitionElementsKind deopt our code?",
+      "range": {
+        "startLine": 6702,
+        "startChar": 27,
+        "endLine": 6702,
+        "endChar": 55
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c713e1_b8351c09",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 6702,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-26T13:17:21Z",
+      "side": 1,
+      "message": "TransitionElementsKind now updates the AllocationSite\u0027s ElementsKind, and if something depends on that, that will now be lazy deopted.",
+      "parentUuid": "e5ff2c77_1d8795d2",
       "range": {
         "startLine": 6702,
         "startChar": 27,
@@ -190,6 +327,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f19ffb4_cd16b7fc",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 6714,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-26T13:17:21Z",
+      "side": 1,
+      "message": "As discussed offline, we need to not create one DeferredCode per loop iteration, since the deopt infos can\u0027t handle that. Refactored this a bit based on our discussion.",
+      "parentUuid": "ea420774_88ba669a",
+      "range": {
+        "startLine": 6667,
+        "startChar": 2,
+        "endLine": 6714,
+        "endChar": 5
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a8236d2_c5488122",
@@ -203,6 +364,30 @@
       "writtenOn": "2025-05-23T13:44:02Z",
       "side": 1,
       "message": "What is a checkpoint? Maybe explain in a comment?",
+      "range": {
+        "startLine": 1376,
+        "startChar": 3,
+        "endLine": 1376,
+        "endChar": 24
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1fcdb1d_ef4128fa",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-26T13:17:21Z",
+      "side": 1,
+      "message": "It was already there before this CL, so leaving it out.",
+      "parentUuid": "5a8236d2_c5488122",
       "range": {
         "startLine": 1376,
         "startChar": 3,
@@ -250,6 +435,30 @@
       "side": 1,
       "message": "What is the \"node data\"? Node inputs? As Darius said, deopt info come before inputs.\n\nOr do you mean? ExceptionHandlerInfo and RegisterSnapshots? Maybe write this, instead of \"data\".",
       "parentUuid": "8439601c_5207f453",
+      "range": {
+        "startLine": 2453,
+        "startChar": 50,
+        "endLine": 2453,
+        "endChar": 69
+      },
+      "revId": "3b5839def24b00ed269f6eea7104c0f021b0cd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "affdc848_66395530",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-26T13:17:21Z",
+      "side": 1,
+      "message": "Oops, yes, it\u0027s the other way around. Shortened this to be just \"We first have an eager deopt info (if any), then a lazy deopt info (if any).\"",
+      "parentUuid": "01fb9baf_855d13a3",
       "range": {
         "startLine": 2453,
         "startChar": 50,
