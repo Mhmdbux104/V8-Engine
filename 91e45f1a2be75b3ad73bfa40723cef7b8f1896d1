@@ -399,6 +399,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4552db81_b5dbe045",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T13:38:01Z",
+      "side": 1,
+      "message": "I don\u0027t see why the `NativeModule` cannot die while we are compiling. So let\u0027s assume that it can, and then this change introduces a racy UAF.\nI am happy to be convinced otherwise :) \n\nI see that we create the `CompilationEnv` in `ExecuteCompilationUnits` while holding a `BackgroundCompileScope` (this scope keeps the `NativeModule` alive). Then we leave that scope, compile, then enter the scope again to check if the module is still alive, and publish the compilation result.\n\nIt looks like we have a similar problem with the `fast_api_targets` above...",
+      "parentUuid": "f60c1b7f_4f76f879",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc689c06_b45177ad",
         "filename": "src/wasm/wasm-code-coverage.h",
         "patchSetId": 8

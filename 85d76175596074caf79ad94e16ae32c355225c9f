@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4992d6d2_4025fb66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T13:38:01Z",
+      "side": 1,
+      "message": "More comments, in particular we have UAF problems if I am not mistaken.\n\nI still did not look at the src/debug changes.",
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553d2ea4_ecf69c87",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T13:38:01Z",
+      "side": 1,
+      "message": "Similar to my comment on the `CompilationEnv`: We hold a pointer to a data structure here which could be deleted while compilation is running.\nIt\u0027s not super critical because we only read from it, but it\u0027s still a use-after-free, if I am not overlooking something.",
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382cac48_8ac15be8",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T13:38:01Z",
+      "side": 1,
+      "message": "Aren\u0027t these redundant? They are just `code_ranges().size()` and `code_ranges()[index]`, right? If so, we should just remove them.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae60b21_6ec37eb2",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T13:38:01Z",
+      "side": 1,
+      "message": "Can we move this to the constructor?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc03c4f_daad550c",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T13:38:01Z",
+      "side": 1,
+      "message": "As a simple accessor, this should be lower case (`code_ranges()`), and can be implemented as `return code_ranges_.as_vector();`, or `return base::VectorOf(code_ranges_);`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1272b35_692cef5e",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T13:38:01Z",
+      "side": 1,
+      "message": "We should try to not overwrite data that was installed by another thread while we were waiting for the mutex.\nIf there is already something registered for this function, we should just return that (and we could `DCHECK` that the code ranges match the `code_ranges` argument).",
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c515a871_32789e34",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T13:38:01Z",
+      "side": 1,
+      "message": "The function count never changes, so this does not need to be protected by the mutex. And the function can use lower case naming.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 3
+      },
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
