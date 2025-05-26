@@ -128,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2eff4e_8e412325",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4370,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-05-26T09:07:52Z",
+      "side": 1,
+      "message": "Hi Darius, the memcpy implementation on x64 normally has dynamic dispatch based on size and architecture. See llvm\u0027s memcpy in libc, which uses avx/sse (Simd128/256) when count \u003e 64: https://github.com/llvm/llvm-project/blob/main/libc/src/string/memory_utils/x86_64/inline_memcpy.h#L202",
+      "parentUuid": "e018b4af_652920d9",
+      "range": {
+        "startLine": 4360,
+        "startChar": 0,
+        "endLine": 4370,
+        "endChar": 6
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a275d5b_3e999e8e",
