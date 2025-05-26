@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8204ad58_39bf4cd8",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T07:24:50Z",
+      "side": 1,
+      "message": "maybe instead of `classOf` via `toString`, we should use `instanceof`, e.g. `if (value instanceof Array)` etc.",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "f7c7f4525f90be8cd416b05599aa700f013abbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d95821aa_fb50c259",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T07:24:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure I would use fromEntries here, map keys can be arbitrary objects and we probably want to recurse into them",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "f7c7f4525f90be8cd416b05599aa700f013abbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d95651_b38a98ae",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T07:24:50Z",
+      "side": 1,
+      "message": "toString(fun)?",
+      "range": {
+        "startLine": 120,
+        "startChar": 18,
+        "endLine": 120,
+        "endChar": 24
+      },
+      "revId": "f7c7f4525f90be8cd416b05599aa700f013abbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
