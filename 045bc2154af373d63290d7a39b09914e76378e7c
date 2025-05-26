@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84827393_daa5330a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-26T13:42:44Z",
+      "side": 1,
+      "message": "Hi Pierre, this is a follow up to your CL https://chromium-review.googlesource.com/c/v8/v8/+/6505642 ; I\u0027m suspecting you meant this. Sorry for not catching it earlier!",
+      "revId": "045bc2154af373d63290d7a39b09914e76378e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
