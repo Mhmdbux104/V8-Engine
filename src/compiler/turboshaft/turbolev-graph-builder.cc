@@ -6328,8 +6328,8 @@ std::optional<BailoutReason> MaglevGraphBuildingPhase::Run(PipelineData* data,
 
   // Copying {inlined_functions} from Maglev to Turboshaft.
   for (OptimizedCompilationInfo::InlinedFunctionHolder holder :
-       maglev_graph->inlined_functions()) {
-    data->info()->inlined_functions().push_back(holder);
+       compilation_info.get()->inlined_functions()) {
+    compilation_info.get()->inlined_functions().push_back(holder);
   }
 
   if (V8_UNLIKELY(bailout.has_value() &&
