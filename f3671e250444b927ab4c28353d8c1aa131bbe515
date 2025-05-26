@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae99c6da_c87c1e90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-26T11:48:50Z",
+      "side": 1,
+      "message": "I think it\u0027s not that surprising. What costs is warming up again and spending time in slow tiers. If we can avoid it for calls which are cold anyway it makes sense. In ai-astar in particular there is a very hot search function which we otherwise deopt twice without gaining anything.",
+      "parentUuid": "875e21ed_96f797fa",
+      "revId": "f3671e250444b927ab4c28353d8c1aa131bbe515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cf9e0b4_31cce034",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed5afc4_f0744305",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4257,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-26T11:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cf9e0b4_31cce034",
+      "range": {
+        "startLine": 4256,
+        "startChar": 45,
+        "endLine": 4257,
+        "endChar": 18
+      },
+      "revId": "f3671e250444b927ab4c28353d8c1aa131bbe515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a15cf928_7b4aa400",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-05-23T14:56:19Z",
       "side": 1,
       "message": "This is now empty, please remove it (and the declaration of the method as well).",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 1
+      },
+      "revId": "f3671e250444b927ab4c28353d8c1aa131bbe515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a18cd669_d85008cd",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-26T11:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a15cf928_7b4aa400",
       "range": {
         "startLine": 582,
         "startChar": 0,
