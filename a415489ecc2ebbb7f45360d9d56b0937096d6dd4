@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03dd581e_c9cc91e9",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T13:02:22Z",
+      "side": 1,
+      "message": "Ah yes, makes sense, thanks.",
+      "parentUuid": "deffd30a_14b54a7c",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "a415489ecc2ebbb7f45360d9d56b0937096d6dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ad1e818_a5513991",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "... and recurse into it? Does that make sense?",
       "parentUuid": "2ad1e818_a5513991",
+      "range": {
+        "startLine": 108,
+        "startChar": 11,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "a415489ecc2ebbb7f45360d9d56b0937096d6dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc29191b_59afd2f8",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T13:02:22Z",
+      "side": 1,
+      "message": "if it\u0027s non-default, maybe",
+      "parentUuid": "cba5d4e0_6a26fd43",
       "range": {
         "startLine": 108,
         "startChar": 11,
