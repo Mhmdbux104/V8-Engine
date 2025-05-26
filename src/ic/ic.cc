@@ -12,6 +12,7 @@
 #include "src/base/logging.h"
 #include "src/builtins/accessors.h"
 #include "src/common/assert-scope.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/execution.h"
@@ -179,7 +180,10 @@ void IC::TraceIC(const char* type, DirectHandle<Object> name, State old_state,
 }
 
 IC::IC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
-       FeedbackSlotKind kind)
+       FeedbackSlotKind kind,
+       MaybeHandle<JSFunction> function_from_baseline_frame,
+       MaybeHandle<BytecodeArray> bytecode_array_from_interpreter_frame,
+       int bytecode_hint_offset)
     : isolate_(isolate),
       vector_set_(false),
       kind_(kind),
@@ -190,6 +194,10 @@ IC::IC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
   DCHECK_IMPLIES(!vector.is_null(), kind_ == nexus_.kind());
   state_ = (vector.is_null()) ? NO_FEEDBACK : nexus_.ic_state();
   old_state_ = state_;
+  function_from_baseline_frame_ = function_from_baseline_frame;
+  bytecode_array_from_interpreter_frame_ =
+      bytecode_array_from_interpreter_frame;
+  bytecode_hint_offset_ = bytecode_hint_offset;
 }
 
 static void LookupForRead(LookupIterator* it, bool is_has_property) {
@@ -400,7 +408,9 @@ MaybeDirectHandle<Object> LoadIC::Load(Handle<JSAny> object, Handle<Name> name,
       // Ensure the IC state progresses.
       TRACE_HANDLER_STATS(isolate(), LoadIC_NonReceiver);
       update_lookup_start_object_map(object);
-      SetCache(name, LoadHandler::LoadSlow(isolate()));
+      InlineCacheHint hint =
+          IsLoadIC() ? InlineCacheHint::kLoadICGeneric : InlineCacheHint::kNone;
+      SetCache(name, LoadHandler::LoadSlow(isolate()), hint);
       TraceIC("LoadIC", name);
     }
 
@@ -703,6 +713,89 @@ bool IC::UpdatePolymorphicIC(DirectHandle<Name> name,
   return true;
 }
 
+Builtin IC::GetTargetBuiltin(InlineCacheHint hint) {
+  if (hint == InlineCacheHint::kLoadICInObjectNonDoubleField) {
+    return Builtin::kLoadICInObjectNonDoubleFieldBaseline;
+  } else if (hint == InlineCacheHint::kLoadICOutOfObjectNonDoubleField) {
+    return Builtin::kLoadICOutOfObjectNonDoubleFieldBaseline;
+  } else if (hint == InlineCacheHint::kLoadICConstantFromPrototype) {
+    return Builtin::kLoadICConstantFromPrototypeBaseline;
+  } else if (hint == InlineCacheHint::kLoadICGeneric) {
+    return Builtin::kLoadICBaseline;
+  } else if (hint == InlineCacheHint::kLoadICPolymorphic ||
+             hint == InlineCacheHint::kLoadICMegamorphic) {
+    return Builtin::kLoadICPolyOrMegaBaseline;
+  } else {
+    UNREACHABLE();
+  }
+}
+
+void IC::MaybePatchCode(InlineCacheHint hint) {
+  if (!isolate()->is_short_builtin_calls_enabled()) return;
+  if (hint == InlineCacheHint::kNone) return;
+
+  // Patch baseline JIT'd code if it is from baseline frame.
+  MaybeHandle<JSFunction> maybe_function = function_from_baseline_frame();
+  Handle<JSFunction> function;
+  if (maybe_function.ToHandle(&function)) {
+    DisallowGarbageCollection no_gc;
+    const Address entry = Isolate::c_entry_fp(isolate_->thread_local_top());
+    Address* pc_address =
+        reinterpret_cast<Address*>(entry + ExitFrameConstants::kCallerPCOffset);
+    Address pc =
+        StackFrame::ReadPC(pc_address) - Assembler::kCallTargetAddressOffset;
+
+    Address current = Assembler::target_address_at(pc, kNullAddress);
+    Address target = Builtins::EntryOf(GetTargetBuiltin(hint), isolate_);
+
+    if (current != target &&
+        current !=
+            Builtins::EntryOf(Builtin::kLoadICPolyOrMegaBaseline, isolate_)) {
+      // Tagged<SharedFunctionInfo> shared = function->shared();
+      // DCHECK(shared->HasBaselineCode());
+      // Tagged<Code> code = shared->baseline_code(kAcquireLoad);
+      // Tagged<InstructionStream> istream = code->instruction_stream();
+      // WritableJitAllocation jit_allocation =
+      //     WritableJitAllocation::ForInstructionStream(istream);
+      // Assembler::set_target_address_at(pc, kNullAddress, target,
+      // &jit_allocation,
+      //                                  FLUSH_ICACHE_IF_NEEDED);
+      // printf("pc: %lx\n", pc);
+      // JavaScriptStackFrameIterator it(isolate());
+      // JavaScriptFrame* frame = it.frame();
+      // printf("is_baseline = %d\n", frame->is_baseline());
+      // Print(*code);
+      Assembler::set_target_address_at(pc, kNullAddress, target, nullptr,
+                                       FLUSH_ICACHE_IF_NEEDED);
+      // if (v8_flags.print_code) {
+      //   Print(*code);
+      // }
+    }
+  }
+
+  // Patch bytecode if it is from interpreter frame.
+  MaybeHandle<BytecodeArray> maybe_bytecode_array =
+      bytecode_array_from_interpreter_frame();
+  Handle<BytecodeArray> bytecode_array;
+  if (maybe_bytecode_array.ToHandle(&bytecode_array)) {
+    int hint_offset = bytecode_hint_offset();
+    DCHECK_NE(hint_offset, kInvalidBytecodeHintOffset);
+    DisallowGarbageCollection no_gc;
+    InlineCacheHint current_hint =
+        static_cast<InlineCacheHint>((*bytecode_array)->get(hint_offset));
+    if (hint != current_hint) {
+      if (current_hint == InlineCacheHint::kLoadICMegamorphic) return;
+      if (current_hint == InlineCacheHint::kLoadICPolymorphic &&
+          hint != InlineCacheHint::kLoadICMegamorphic) {
+        // If the current hint is polymorphic, we can only change it to
+        // megamorphic
+        return;
+      }
+      (*bytecode_array)->set(hint_offset, static_cast<uint8_t>(hint));
+    }
+  }
+}
+
 void IC::UpdateMonomorphicIC(const MaybeObjectDirectHandle& handler,
                              DirectHandle<Name> name) {
   DCHECK(IsHandler(*handler));
@@ -734,20 +827,38 @@ bool IC::IsTransitionOfMonomorphicTarget(Tagged<Map> source_map,
   return transitioned_map == target_map;
 }
 
-void IC::SetCache(DirectHandle<Name> name, Handle<Object> handler) {
-  SetCache(name, MaybeObjectHandle(handler));
+InlineCacheHint IC::GetInlineCacheHintPolymorphic() {
+  if (IsLoadIC()) {
+    return InlineCacheHint::kLoadICPolymorphic;
+  }
+  return InlineCacheHint::kNone;
 }
 
-void IC::SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler) {
+InlineCacheHint IC::GetInlineCacheHintMegamorphic() {
+  if (IsLoadIC()) {
+    return InlineCacheHint::kLoadICMegamorphic;
+  }
+  return InlineCacheHint::kNone;
+}
+
+void IC::SetCache(DirectHandle<Name> name, Handle<Object> handler,
+                  InlineCacheHint hint) {
+  SetCache(name, MaybeObjectHandle(handler), hint);
+}
+
+void IC::SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler,
+                  InlineCacheHint hint) {
   DCHECK(IsHandler(*handler));
   // Currently only load and store ICs support non-code handlers.
   DCHECK(IsAnyLoad() || IsAnyStore() || IsAnyHas());
   switch (state()) {
     case NO_FEEDBACK:
       UNREACHABLE();
-    case UNINITIALIZED:
+    case UNINITIALIZED: {
       UpdateMonomorphicIC(handler, name);
+      MaybePatchCode(hint);
       break;
+    }
     case RECOMPUTE_HANDLER:
     case MONOMORPHIC:
       if (IsGlobalIC()) {
@@ -756,7 +867,10 @@ void IC::SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler) {
       }
       [[fallthrough]];
     case POLYMORPHIC:
-      if (UpdatePolymorphicIC(name, handler)) break;
+      if (UpdatePolymorphicIC(name, handler)) {
+        MaybePatchCode(GetInlineCacheHintPolymorphic());
+        break;
+      }
       if (UpdateMegaDOMIC(handler, name)) break;
       if (!is_keyed() || state() == RECOMPUTE_HANDLER) {
         CopyICToMegamorphicCache(name);
@@ -767,6 +881,7 @@ void IC::SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler) {
       [[fallthrough]];
     case MEGAMORPHIC:
       UpdateMegamorphicCache(lookup_start_object_map(), name, handler);
+      MaybePatchCode(GetInlineCacheHintMegamorphic());
       // Indicate that we've handled this case.
       vector_set_ = true;
       break;
@@ -777,6 +892,8 @@ void IC::SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler) {
 
 void LoadIC::UpdateCaches(LookupIterator* lookup) {
   MaybeObjectHandle handler;
+  InlineCacheHint hint =
+      IsLoadIC() ? InlineCacheHint::kLoadICGeneric : InlineCacheHint::kNone;
   if (lookup->state() == LookupIterator::ACCESS_CHECK) {
     handler = MaybeObjectHandle(LoadHandler::LoadSlow(isolate()));
   } else if (!lookup->IsFound()) {
@@ -809,7 +926,7 @@ void LoadIC::UpdateCaches(LookupIterator* lookup) {
         return;
       }
     }
-    handler = ComputeHandler(lookup);
+    handler = ComputeHandler(lookup, &hint);
     auto holder = lookup->GetHolder<Object>();
     CHECK(*holder == *(lookup->lookup_start_object()) ||
           LoadHandler::CanHandleHolderNotLookupStart(*handler.object()) ||
@@ -818,7 +935,7 @@ void LoadIC::UpdateCaches(LookupIterator* lookup) {
   // Can't use {lookup->name()} because the LookupIterator might be in
   // "elements" mode for keys that are strings representing integers above
   // JSArray::kMaxIndex.
-  SetCache(lookup->GetName(), handler);
+  SetCache(lookup->GetName(), handler, hint);
   TraceIC("LoadIC", lookup->GetName());
 }
 
@@ -843,7 +960,8 @@ void IC::UpdateMegamorphicCache(DirectHandle<Map> map, DirectHandle<Name> name,
   }
 }
 
-MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
+MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup,
+                                         InlineCacheHint* hint) {
   DirectHandle<Object> receiver = lookup->GetReceiver();
   ReadOnlyRoots roots(isolate());
 
@@ -916,6 +1034,11 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
       if (Accessors::IsJSObjectFieldAccessor(isolate(), map, lookup->name(),
                                              &field_index)) {
         TRACE_HANDLER_STATS(isolate(), LoadIC_LoadFieldDH);
+        if (IsLoadIC() && !field_index.is_double()) {
+          *hint = field_index.is_inobject()
+                      ? InlineCacheHint::kLoadICInObjectNonDoubleField
+                      : InlineCacheHint::kLoadICOutOfObjectNonDoubleField;
+        }
         return MaybeObjectHandle(
             LoadHandler::LoadField(isolate(), field_index));
       }
@@ -943,7 +1066,7 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
             Cast<AccessorPair>(accessors);
         if (lookup->TryLookupCachedProperty(accessor_pair)) {
           DCHECK_EQ(LookupIterator::DATA, lookup->state());
-          return MaybeObjectHandle(ComputeHandler(lookup));
+          return MaybeObjectHandle(ComputeHandler(lookup, hint));
         }
 
         Handle<Object> getter(accessor_pair->getter(), isolate());
@@ -1078,8 +1201,14 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
         FieldIndex field = lookup->GetFieldIndex();
         smi_handler = LoadHandler::LoadField(isolate(), field);
         TRACE_HANDLER_STATS(isolate(), LoadIC_LoadFieldDH);
-        if (holder_is_lookup_start_object)
+        if (holder_is_lookup_start_object) {
+          if (IsLoadIC() && !field.is_double()) {
+            *hint = field.is_inobject()
+                        ? InlineCacheHint::kLoadICInObjectNonDoubleField
+                        : InlineCacheHint::kLoadICOutOfObjectNonDoubleField;
+          }
           return MaybeObjectHandle(smi_handler);
+        }
         TRACE_HANDLER_STATS(isolate(), LoadIC_LoadFieldFromPrototypeDH);
       }
       if (lookup->constness() == PropertyConstness::kConst &&
@@ -1106,6 +1235,9 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
 
           smi_handler = LoadHandler::LoadConstantFromPrototype(isolate());
           TRACE_HANDLER_STATS(isolate(), LoadIC_LoadConstantFromPrototypeDH);
+          if (IsLoadIC()) {
+            *hint = InlineCacheHint::kLoadICConstantFromPrototype;
+          }
           return MaybeObjectHandle(LoadHandler::LoadFromPrototype(
               isolate(), map, holder, *smi_handler, weak_value));
         }
@@ -2780,6 +2912,45 @@ RUNTIME_FUNCTION(Runtime_LoadIC_Miss) {
     ic.UpdateState(receiver, key);
     RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
   }
+}
+
+RUNTIME_FUNCTION(Runtime_LoadIC_Miss_FromBaseline) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(5, args.length());
+  // Runtime functions don't follow the IC's calling convention.
+  Handle<JSAny> receiver = args.at<JSAny>(0);
+  Handle<Name> key = args.at<Name>(1);
+  int slot = args.tagged_index_value_at(2);
+  Handle<FeedbackVector> vector = args.at<FeedbackVector>(3);
+  FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot);
+  Handle<JSFunction> function_from_baseline_frame = args.at<JSFunction>(4);
+
+  FeedbackSlotKind kind = vector->GetKind(vector_slot);
+  DCHECK(IsLoadICKind(kind));
+  LoadIC ic(isolate, vector, vector_slot, kind, function_from_baseline_frame);
+  ic.UpdateState(receiver, key);
+  RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
+}
+
+RUNTIME_FUNCTION(Runtime_LoadIC_Miss_FromInterpreter) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(6, args.length());
+  // Runtime functions don't follow the IC's calling convention.
+  Handle<JSAny> receiver = args.at<JSAny>(0);
+  Handle<Name> key = args.at<Name>(1);
+  int slot = args.tagged_index_value_at(2);
+  Handle<FeedbackVector> vector = args.at<FeedbackVector>(3);
+  FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot);
+  Handle<BytecodeArray> bytecode_array = args.at<BytecodeArray>(4);
+  int raw_hint_offset = args.tagged_index_value_at(5);
+  int hint_offset =
+      raw_hint_offset - BytecodeArray::kHeaderSize + kHeapObjectTag;
+
+  FeedbackSlotKind kind = vector->GetKind(vector_slot);
+  DCHECK(IsLoadICKind(kind));
+  LoadIC ic(isolate, vector, vector_slot, kind, bytecode_array, hint_offset);
+  ic.UpdateState(receiver, key);
+  RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
 }
 
 RUNTIME_FUNCTION(Runtime_LoadNoFeedbackIC_Miss) {
