@@ -37,25 +37,10 @@ bool SandboxHardwareSupport::TryActivateBeforeThreadCreation() {
     return false;
   }
 
-  // Signal handlers may run without access to any non-default pkeys (for
-  // example on older Linux kernels). As such, they must all be registered with
-  // SA_ONSTACK and we must have an alternative stack available. Otherwise,
-  // they will immediately segfault as they cannot access the stack (to which
-  // we assign a pkey below). Here we ensure that an alternative stack is
-  // available for the main thread (which is currently the only thread that
-  // uses a stack with a non-default pkey).
-  // Note: this should happen before we assign a pkey to the stack below in
-  // case a signal is ever delivered between these two operations.
-  base::OS::EnsureAlternativeSignalStackIsAvailableForCurrentThread();
-
-  // The current hardware sandboxing prototype still requires full write access
-  // to the regular stack in sandboxed mode. To support that, we need to assign
-  // the extension_pkey_ to it here. For now, only the main thread should ever
-  // execute sandboxed code, but in the future we might have to do the same for
-  // other thread's stacks.
-  CHECK(base::MemoryProtectionKey::SetKeyForCurrentStack(extension_pkey_));
-
   DCHECK(IsActive());
+
+  EnableForCurrentThread();
+
   return true;
 }
 
@@ -72,6 +57,30 @@ bool SandboxHardwareSupport::IsActive() {
 }
 
 // static
+void SandboxHardwareSupport::EnableForCurrentThread() {
+  if (!IsActive()) return;
+
+  // Signal handlers may run without access to any non-default pkeys (for
+  // example on older Linux kernels). As such, they must all be registered with
+  // SA_ONSTACK and we must have an alternative stack available. Otherwise,
+  // they will immediately segfault as they cannot access the stack (to which
+  // we assign a pkey below). Here we ensure that an alternative stack is
+  // available for the main thread (which is currently the only thread that
+  // uses a stack with a non-default pkey).
+  // Note: this should happen before we assign a pkey to the stack below in
+  // case a signal is ever delivered between these two operations.
+  base::OS::EnsureAlternativeSignalStackIsAvailableForCurrentThread();
+
+  // The current hardware sandboxing prototype still requires full write access
+  // to the regular stack in sandboxed mode. To support that, we need to assign
+  // the extension_pkey_ to it here. For now, only the main thread should ever
+  // execute sandboxed code, but in the future we might have to do the same for
+  // other thread's stacks.
+  CHECK(
+      base::MemoryProtectionKey::SetKeyForCurrentThreadsStack(extension_pkey_));
+}
+
+// static
 void SandboxHardwareSupport::RegisterSandboxMemory(Address addr, size_t size) {
   if (!IsActive()) return;
 
@@ -83,6 +92,8 @@ void SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(Address addr,
                                                                   size_t size) {
   if (!IsActive()) return;
 
+  // TODO(saelo): do we want to do this here?
+  addr = RoundDown(addr, 0x1000);
   CHECK(base::MemoryProtectionKey::SetPermissionsAndKey(
       {addr, size}, v8::PageAllocator::Permission::kReadWrite,
       extension_pkey_));
@@ -101,7 +112,9 @@ void SandboxHardwareSupport::RegisterReadOnlyMemoryInsideSandbox(
 
 // static
 void SandboxHardwareSupport::EnterSandboxedExecutionModeForCurrentThread() {
-  DCHECK(!CurrentThreadIsInSandboxedExecutionMode());
+  if (!IsActive()) return;
+
+  DCHECK_EQ(CurrentSandboxingMode(), CodeSandboxingMode::kUnsandboxed);
   base::MemoryProtectionKey::SetPermissionsForKey(
       base::MemoryProtectionKey::kDefaultProtectionKey,
       base::MemoryProtectionKey::Permission::kDisableWrite);
@@ -109,16 +122,22 @@ void SandboxHardwareSupport::EnterSandboxedExecutionModeForCurrentThread() {
 
 // static
 void SandboxHardwareSupport::ExitSandboxedExecutionModeForCurrentThread() {
+  if (!IsActive()) return;
+
   base::MemoryProtectionKey::SetPermissionsForKey(
       base::MemoryProtectionKey::kDefaultProtectionKey,
       base::MemoryProtectionKey::Permission::kNoRestrictions);
 }
 
 // static
-bool SandboxHardwareSupport::CurrentThreadIsInSandboxedExecutionMode() {
-  return base::MemoryProtectionKey::GetKeyPermission(
-             base::MemoryProtectionKey::kDefaultProtectionKey) ==
-         base::MemoryProtectionKey::Permission::kDisableWrite;
+CodeSandboxingMode SandboxHardwareSupport::CurrentSandboxingMode() {
+  if (base::MemoryProtectionKey::GetKeyPermission(
+          base::MemoryProtectionKey::kDefaultProtectionKey) ==
+      base::MemoryProtectionKey::Permission::kDisableWrite) {
+    return CodeSandboxingMode::kSandboxed;
+  } else {
+    return CodeSandboxingMode::kUnsandboxed;
+  }
 }
 
 #ifdef DEBUG
