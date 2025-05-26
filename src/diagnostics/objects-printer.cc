@@ -4416,6 +4416,8 @@ V8_DEBUGGING_EXPORT extern "C" void _v8_internal_Print_StoreHandler(
 }
 
 V8_DEBUGGING_EXPORT extern "C" void _v8_internal_Print_Code(void* object) {
+  i::ExitSandbox();
+
   i::Address address = reinterpret_cast<i::Address>(object);
   i::Isolate* isolate = i::Isolate::Current();
 

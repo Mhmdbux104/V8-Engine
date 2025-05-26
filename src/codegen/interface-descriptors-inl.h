@@ -125,7 +125,8 @@ void StaticCallInterfaceDescriptor<DerivedDescriptor>::Initialize(
   DCHECK_GE(return_double_registers.size(), DerivedDescriptor::kReturnCount);
   data->InitializeRegisters(
       DerivedDescriptor::flags(), DerivedDescriptor::kEntrypointTag,
-      DerivedDescriptor::kReturnCount, DerivedDescriptor::GetParameterCount(),
+      DerivedDescriptor::kSandboxingMode, DerivedDescriptor::kReturnCount,
+      DerivedDescriptor::GetParameterCount(),
       DerivedDescriptor::kStackArgumentOrder,
       DerivedDescriptor::GetRegisterParameterCount(), registers.data(),
       double_registers.data(), return_registers.data(),
@@ -535,6 +536,9 @@ OnStackReplacementDescriptor::ExpectedParameterCountRegister() {
 constexpr auto VoidDescriptor::registers() { return RegisterArray(); }
 
 // static
+constexpr auto JSEntryDescriptor::registers() { return RegisterArray(); }
+
+// static
 constexpr auto AllocateDescriptor::registers() {
   return RegisterArray(kAllocateSizeRegister);
 }
@@ -756,6 +760,11 @@ constexpr auto ArraySingleArgumentConstructorDescriptor::registers() {
   // This descriptor must use the same set of registers as the
   // ArrayNArgumentsConstructorDescriptor.
   return ArrayNArgumentsConstructorDescriptor::registers();
+}
+
+// static
+constexpr auto RunMicrotasksEntryTrampolineDescriptor::registers() {
+  return RunMicrotasksEntryDescriptor::registers();
 }
 
 // static

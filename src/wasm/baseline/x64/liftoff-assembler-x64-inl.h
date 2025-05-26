@@ -361,8 +361,11 @@ void LiftoffAssembler::CheckTierUp(int declared_func_index, int budget_used,
       WasmTrustedInstanceData::kTieringBudgetArrayOffset);
   movq(budget_array, Operand{instance_data, kArrayOffset});
 
+  // TODO(XXX): Probably we want this array to be inside the sandbox?
+  ExitSandbox();
   int offset = kInt32Size * declared_func_index;
   subl(Operand{budget_array, offset}, Immediate(budget_used));
+  EnterSandbox();
   j(negative, ool_label);
 }
 

@@ -779,6 +779,18 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // SandboxHardwareSupport for more details.
   void EnterSandbox();
   void ExitSandbox();
+  void AssertInsideSandbox();
+
+  // Helper functions for temporarily exiting sandboxed execution mode if the
+  // current code runs sandboxed and the target code runs unsandboxed. These
+  // are mostly useful inside shared routines that are used for both sandboxed-
+  // and unsandboxed code. Examples include CallBuiltin and CallCFunction which
+  // may both need to temporarily switch out of sandboxed execution mode.
+  void ExitSandboxForCallIfNecessary(CodeSandboxingMode target_sandboxing_mode =
+                                         CodeSandboxingMode::kUnsandboxed);
+  void ReenterSandboxAfterCallIfNecessary(
+      CodeSandboxingMode target_sandboxing_mode =
+          CodeSandboxingMode::kUnsandboxed);
 
   // Transform a SandboxedPointer from/to its encoded form, which is used when
   // the pointer is stored on the heap and ensures that the pointer will always

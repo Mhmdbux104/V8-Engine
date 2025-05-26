@@ -227,9 +227,9 @@ namespace internal {
   ASM(JSConstructEntry, JSEntry)                                               \
   ASM(JSRunMicrotasksEntry, RunMicrotasksEntry)                                \
   /* Call a JSValue. */                                                        \
-  ASM(JSEntryTrampoline, JSEntry)                                              \
+  ASM(JSEntryTrampoline, JSEntryTrampoline)                                    \
   /* Construct a JSValue. */                                                   \
-  ASM(JSConstructEntryTrampoline, JSEntry)                                     \
+  ASM(JSConstructEntryTrampoline, JSEntryTrampoline)                           \
   ASM(ResumeGeneratorTrampoline, ResumeGenerator)                              \
                                                                                \
   /* String helpers */                                                         \
@@ -397,7 +397,7 @@ namespace internal {
                                                                                \
   /* Microtask helpers */                                                      \
   TFS(EnqueueMicrotask, NeedsContext::kYes, kMicrotask)                        \
-  ASM(RunMicrotasksTrampoline, RunMicrotasksEntry)                             \
+  ASM(RunMicrotasksTrampoline, RunMicrotasksEntryTrampoline)                   \
   TFC(RunMicrotasks, RunMicrotasks)                                            \
                                                                                \
   /* Object property helpers */                                                \
