@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2efbc3_a238646f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 11166,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T06:46:24Z",
+      "side": 1,
+      "message": "ThinStrings are known to be flat (and to point to an seq or external string)",
+      "range": {
+        "startLine": 11152,
+        "startChar": 0,
+        "endLine": 11166,
+        "endChar": 9
+      },
+      "revId": "764cedb9c8a33e1f39d64f4f4aff64f0922217f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8992bf_41a23102",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 11185,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T06:46:24Z",
+      "side": 1,
+      "message": "sliced strings are known to be flat, just with an offset.",
+      "range": {
+        "startLine": 11185,
+        "startChar": 42,
+        "endLine": 11185,
+        "endChar": 59
+      },
+      "revId": "764cedb9c8a33e1f39d64f4f4aff64f0922217f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
