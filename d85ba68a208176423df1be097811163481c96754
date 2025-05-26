@@ -80,6 +80,30 @@
       },
       "revId": "d85ba68a208176423df1be097811163481c96754",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96354c8d_f07fbec1",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-26T15:20:51Z",
+      "side": 1,
+      "message": "I already tried the closing parenthesis on a new line here: https://chromium-review.googlesource.com/c/v8/v8/+/6586930/3/src/wasm/wasm-objects.cc#3647\nSo that doesn\u0027t seem to be the reason.",
+      "parentUuid": "11240fbe_bff8f567",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 23
+      },
+      "revId": "d85ba68a208176423df1be097811163481c96754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
