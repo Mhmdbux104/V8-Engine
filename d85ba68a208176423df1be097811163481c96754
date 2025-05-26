@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50307fe7_e1956aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-26T15:16:41Z",
+      "side": 1,
+      "message": "Guess to land this you need to switch off the analyzer. I think it just complains about the // clang format on thing. Since that\u0027s in between. It doesn\u0027t complain about the other file.",
+      "revId": "d85ba68a208176423df1be097811163481c96754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9bcb85_459c7b88",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-05-26T14:48:34Z",
       "side": 1,
       "message": "Documentation: https://g3doc.corp.google.com/java/com/google/devtools/staticanalysis/pipeline/analyzers/contrib/g3doc/IfThisThenAnalyzer.md?cl\u003dhead#multiple-paths\nShows multi-line `LINT.ThenChange(`.\nUsing it:\n\u003e Note that multiline blocks are not supported. \nhttps://chromium-review.googlesource.com/c/v8/v8/+/6586930/4/src/heap/memory-chunk.h#180",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 23
+      },
+      "revId": "d85ba68a208176423df1be097811163481c96754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11240fbe_bff8f567",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-26T15:16:41Z",
+      "side": 1,
+      "message": "Though in your example the closing parenthesis was in the same line as the wrapped paths. Maybe it needs to be in a separate line in the end? No strong opinion, but if this is not supported, it should as this is less readable.",
+      "parentUuid": "ce9bcb85_459c7b88",
       "range": {
         "startLine": 180,
         "startChar": 7,
