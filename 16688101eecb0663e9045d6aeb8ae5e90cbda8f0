@@ -16,6 +16,47 @@
       "message": "PTAL. Slow in gc stress with ia32. Marking it extends the timeout:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8714061530702500913/+/u/Check_-_d8/slowest_tests",
       "revId": "16688101eecb0663e9045d6aeb8ae5e90cbda8f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aed2451_a09919e2",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T06:18:17Z",
+      "side": 1,
+      "message": "too many regresses?",
+      "range": {
+        "startLine": 441,
+        "startChar": 11,
+        "endLine": 441,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b5a7d018_069e9931",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/mjsunit/mjsunit.status",
+              "range": {
+                "startLine": 441,
+                "startChar": 0,
+                "endLine": 442,
+                "endChar": 0
+              },
+              "replacement": "  \u0027regress/regress-904275\u0027: [PASS, SLOW],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "16688101eecb0663e9045d6aeb8ae5e90cbda8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
