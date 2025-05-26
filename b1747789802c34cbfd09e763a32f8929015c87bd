@@ -16,6 +16,24 @@
       "message": "Hi Matthias,\n\nWe currently use gcc 12 and std::format isn\u0027t available until gcc 13.1 . Would you know of a workaround we can implement to make this compatible?",
       "revId": "b1747789802c34cbfd09e763a32f8929015c87bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6d5c89_47e39da4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-26T13:51:02Z",
+      "side": 1,
+      "message": "For non-tests we have a similar issue for bazel builds: https://chromium-review.googlesource.com/c/v8/v8/+/6565366 (though I hope that we can update the bazel configuration soonish.\nI\u0027ve uploaded a CL to use a `std::stringstream` instead: https://chromium-review.googlesource.com/c/v8/v8/+/6586671\n\nIs there an estimated timeline when you\u0027d probably end up with gcc 13.1 or newer? (Does it depend on the \"default toolchain\" on the linux distribution to update gcc or do you (as the port maintainers) \"own\" the compiler version that is used for building V8?)",
+      "parentUuid": "c11bc8a4_1d91e3ae",
+      "revId": "b1747789802c34cbfd09e763a32f8929015c87bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
