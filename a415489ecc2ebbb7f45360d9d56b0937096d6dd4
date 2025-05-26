@@ -22,6 +22,29 @@
       },
       "revId": "a415489ecc2ebbb7f45360d9d56b0937096d6dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad1e818_a5513991",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T12:50:25Z",
+      "side": 1,
+      "message": "for a potential followup, it could be interesting to print the object prototype here too",
+      "range": {
+        "startLine": 108,
+        "startChar": 11,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "a415489ecc2ebbb7f45360d9d56b0937096d6dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
