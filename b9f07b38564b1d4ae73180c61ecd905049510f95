@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a476210_1a53cffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-26T13:23:25Z",
+      "side": 1,
+      "message": "src/maglev LGTM!",
+      "revId": "b9f07b38564b1d4ae73180c61ecd905049510f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9336b1_811e6abd",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 6665,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-26T13:23:25Z",
+      "side": 1,
+      "message": "Nit: I guess \u0026 is enough here. Clang should be able to optimize all accesses...",
+      "range": {
+        "startLine": 6663,
+        "startChar": 31,
+        "endLine": 6665,
+        "endChar": 42
+      },
+      "revId": "b9f07b38564b1d4ae73180c61ecd905049510f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
