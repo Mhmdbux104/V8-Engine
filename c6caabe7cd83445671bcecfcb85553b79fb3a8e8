@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bd6513_16d902e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T14:06:45Z",
+      "side": 1,
+      "message": "Leszek, sending this to you again because it touches so many directories...\n\nFYI, the if-this-then-that linter seems to be buggy; Matthias is looking into this.",
+      "revId": "c6caabe7cd83445671bcecfcb85553b79fb3a8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
