@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9785c36e_d5e0e12c",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-26T12:25:52Z",
+      "side": 1,
+      "message": "Done though it required a bit of a restructuring to preserve the previous semantics.",
+      "parentUuid": "8204ad58_39bf4cd8",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "f7c7f4525f90be8cd416b05599aa700f013abbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d95821aa_fb50c259",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b44900_bfa48f32",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-26T12:25:52Z",
+      "side": 1,
+      "message": "It indeed didn\u0027t recurse. Added another test now that uses a recursive map key. I use now Array.from and just reuse the prettyPrint array method. That recurses and looks like what I\u0027d pass to a Map constructor.",
+      "parentUuid": "d95821aa_fb50c259",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "f7c7f4525f90be8cd416b05599aa700f013abbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10d95651_b38a98ae",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-05-26T07:24:50Z",
       "side": 1,
       "message": "toString(fun)?",
+      "range": {
+        "startLine": 120,
+        "startChar": 18,
+        "endLine": 120,
+        "endChar": 24
+      },
+      "revId": "f7c7f4525f90be8cd416b05599aa700f013abbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f85b90_a2437efd",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-26T12:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10d95651_b38a98ae",
       "range": {
         "startLine": 120,
         "startChar": 18,
