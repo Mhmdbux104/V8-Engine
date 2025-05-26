@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94509152_4503c3e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-26T08:30:25Z",
+      "side": 1,
+      "message": "I think the pku bots are opt in. Can you make it block on them by adding this to the footer here:\nCq-Include-Trybots: luci.v8.try:v8_linux64_pku_rel,v8_linux64_pku_dbg",
+      "revId": "54c14ae1408694a641d24b9485250c179d3ff610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ef37a3_8d3991da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-26T08:30:25Z",
+      "side": 1,
+      "message": "Could you add a line like:\n\u0027test_args\u0027: [\u0027--extra-flags\u0027, \u0027--force-memory-protection-keys\u0027]\n\nto all the pku bots in:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/infra/testing/builders.pyl?q\u003dbuilders.pyl",
+      "revId": "54c14ae1408694a641d24b9485250c179d3ff610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
