@@ -51,6 +51,24 @@
       "parentUuid": "e8af3de8_62b52cb0",
       "revId": "a8cce32a04dc426d6cc2b583ccdb1fcf9858075a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75057dd_7b5939c7",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-05-26T13:18:13Z",
+      "side": 1,
+      "message": "Actually I was wrong... `Holder` should always be an `Object` (only objects can actually supposedly hold properties like these accessors), whereas `This` for this particular use is `Value` since it\u0027s a string; and the `Holder` is probably its prototype. I don\u0027t think there\u0027s another use beyond this particular case though; so perhaps we should finally sunset using the API for this kind of thing.",
+      "parentUuid": "a3d17df0_aa3a3f1b",
+      "revId": "a8cce32a04dc426d6cc2b583ccdb1fcf9858075a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
