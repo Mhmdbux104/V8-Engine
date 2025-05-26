@@ -6,6 +6,7 @@
 #define INCLUDE_CPPGC_TAGGED_MEMBER_H_
 
 #include <atomic>
+#include <concept>
 #include <cstddef>
 #include <type_traits>
 
