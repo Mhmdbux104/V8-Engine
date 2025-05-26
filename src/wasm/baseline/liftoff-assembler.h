@@ -1526,6 +1526,8 @@ class LiftoffAssembler : public MacroAssembler {
   inline void set_trap_on_oob_mem64(Register index, uint64_t max_index,
                                     Label* trap_label);
 
+  inline void emit_inc_i32_at(Address address);
+
   inline void StackCheck(Label* ool_code);
 
   inline void AssertUnreachable(AbortReason reason);
