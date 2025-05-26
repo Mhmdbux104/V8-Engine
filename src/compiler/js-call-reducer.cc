@@ -1222,21 +1222,40 @@ TNode<Number> JSCallReducerAssembler::ReduceStringPrototypeCharCodeAt() {
 
 TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSlice() {
   TNode<Object> receiver = ReceiverInput();
-  TNode<Object> start = Argument(0);
-  TNode<Object> end = ArgumentOrUndefined(1);
-
   TNode<String> receiver_string = CheckString(receiver);
-  TNode<Number> start_smi = CheckSmi(start);
+
+  TNode<Object> start = Argument(0);
 
   TNode<Number> length = StringLength(receiver_string);
 
+  // Special case str.slice(-1) to str.charAt(str.length - 1)
+  // if (ArgumentCount() == 1 && start->opcode() == IrOpcode::kNumberConstant) {
+  //   double const value = OpParameter<double>(start->op());
+  //   if (value == -1) {
+  //     return SelectIf<String>(
+  //                ReferenceEqual(receiver_string, EmptyStringConstant()))
+  //         .Then(_ { return EmptyStringConstant(); })
+  //         .Else(_ {
+  //           return StringFromSingleCharCode(
+  //               TNode<Number>::UncheckedCast(StringCharCodeAt(
+  //                   receiver_string,
+  //                   TypeGuard(Type::Unsigned32(), NumberAdd(length,
+  //                   TNode<Number>::UncheckedCast(start))))));
+  //         })
+  //         .Value();
+  //   }
+  // }
+
+  TNode<Object> end = ArgumentOrUndefined(1);
+
+  TNode<Number> start_smi = CheckSmi(start);
   TNode<Number> end_smi = SelectIf<Number>(IsUndefined(end))
                               .Then(_ { return length; })
                               .Else(_ { return CheckSmi(end); })
                               .ExpectFalse()
                               .Value();
 
-  TNode<Number> zero = TNode<Number>::UncheckedCast(ZeroConstant());
+  TNode<Number> zero = ZeroConstant();
   TNode<Number> from_untyped =
       SelectIf<Number>(NumberLessThan(start_smi, zero))
           .Then(_ { return NumberMax(NumberAdd(length, start_smi), zero); })

@@ -51,6 +51,8 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorReducer final
   Reduction ReplaceNumber(double value);
   Reduction ReplaceNumber(int32_t value);
 
+  Reduction ReduceStringSubstring(Node* node);
+
   Factory* factory() const;
   TFGraph* graph() const;
   MachineOperatorBuilder* machine() const;

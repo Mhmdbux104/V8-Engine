@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "src/codegen/machine-type.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/js-heap-broker.h"
@@ -281,10 +282,172 @@ Reduction SimplifiedOperatorReducer::Reduce(Node* node) {
       }
       break;
     }
+    case IrOpcode::kStringSubstring:
+      return ReduceStringSubstring(node);
+
     default:
       break;
   }
   return NoChange();
+}
+
+Reduction SimplifiedOperatorReducer::ReduceStringSubstring(Node* node) {
+  // Pattern matches a substring of the last character in a string (optionally
+  // with a range check that the last character exists, i.e. that the string
+  // is not empty):
+  // ┌───────────────┐                   ┌───────────────┐
+  // │  Some string  │                   │  Some string  │
+  // └┬─────────────┬┘                   └┬─────────────┬┘
+  //  │       ┌─────▼──────┐              │       ┌─────▼──────┐
+  //  │       │StringLength│              │       │StringLength│
+  //  │       └┬──────────┬┘              │       └┬──────────┬┘
+  //  │  ┌─────┘          └────────┐      │  ┌─────┘          └───┐
+  //  │  │ ┌─────────────────┐     │      │  │ ┌─────────────────┐│
+  //  │  │ │Int32Constant[-1]│     │      │  │ │Int32Constant[-1]││
+  //  │  │ └┬────────────────┘     │      │  │ └┬────────────────┘│
+  //  │┌─▼──▼───┐┌────────────────┐│      │┌─▼──▼───┐             │
+  //  ││Int32Add││Int32Constant[0]││  or  ││Int32Add│             │
+  //  │└──────┬─┘└───┬─┬──────────┘│      │└──────┬─┘             │
+  //  │       └────┬─│─│─┐         │      │       └──────────┐    │
+  //  │ ┌──────────▼─▼┐│ │         │      │                  │    │
+  //  │ │Int32LessThan││ │         │      │                  │    │
+  //  │ └────────────┬┘│ │         │      │                  │    │
+  //  │            ┌─▼─▼─▼┐        │      │                  │    │
+  //  │            │Select│        │      │                  │    │
+  //  └────────┐   └─────┬┘┌───────┘      └────────┐         │ ┌──┘
+  //        ┌──▼─────────▼─▼┐                   ┌──▼─────────▼─▼┐
+  //        │StringSubstring│                   │StringSubstring│
+  //        └───────────────┘                   └───────────────┘
+  //
+  // and replaces with a charAt operation for the last character (optionally
+  // with an empty string check).
+  //
+  //         ┌───────────────┐                   ┌───────────────┐
+  //         │  Some string  │                   │  Some string  │
+  //         └┬──────────┬───┘                   └┬──────────┬───┘
+  //      ┌───┴────────┐ │                    ┌───┴────────┐ │
+  //      │StringLength│ │                    │StringLength│ │
+  //      └┬───────────┘ │                    └┬───────────┘ │
+  //       │ ┌─────────────────┐               │ ┌─────────────────┐
+  //       │ │Int32Constant[-1]│               │ │Int32Constant[-1]│
+  //       │ └┬────────────────┘               │ └┬────────────────┘
+  //     ┌─▼──▼───┐      │                   ┌─▼──▼───┐      │
+  //     │Int32Add│      │            or     │Int32Add│      │
+  //     └─┬────┬─┘      │                   └──────┬─┘      │
+  //       │    └────────│──┐                       └────────│──┐
+  //       │     ┌───────▼──▼─────┐                  ┌───────▼──▼─────┐
+  //       │     │StringCharCodeAt│                  │StringCharCodeAt│
+  //       │     └──────────┬─────┘                  └──────────┬─────┘
+  //       │    ┌───────────▼──────┐                ┌───────────▼──────┐
+  //       │    │StringFromCharCode│                │StringFromCharCode│
+  //       │    └─────────────────┬┘                └──────────────────┘
+  //       │┌────────────────┐    │
+  //       ││Int32Constant[0]│    │
+  //       │└──────┬─────────┘    │
+  //       └─────┐ │              │
+  //  ┌──────────▼─▼┐┌───────────┐│
+  //  │Int32LessThan││EmptyString││
+  //  └────────────┬┘└───┬───────┘│
+  //               └───┐ │ ┌──────┘
+  //                 ┌─▼─▼─▼┐
+  //                 │Select│
+  //                 └──────┘
+
+  NodeMatcher m_string(node->InputAt(0));
+  NodeMatcher m_start(SkipValueIdentities(node->InputAt(1)));
+  NodeMatcher m_end(SkipValueIdentities(node->InputAt(2)));
+
+  bool has_length_check = false;
+  Node* m_start_value;
+  Node* m_length_check = nullptr;
+  if (m_start.IsSelect()) {
+    // Checks for the sub-pattern:
+    // ┌───────┐┌────────────────┐
+    // │ Value ││Int32Constant[0]│
+    // └─────┬─┘└───┬─┬──────────┘
+    //       └────┬─│─│─┐
+    // ┌──────────▼─▼┐│ │
+    // │Int32LessThan││ │
+    // └────────────┬┘│ │
+    //            ┌─▼─▼─▼┐
+    //            │Select│
+    //            └──────┘
+    // and sets
+    //   m_start_value = [Value]
+    //   m_length_check = [Int32LessThan]
+    if (!NodeMatcher(m_start.InputAt(0)).IsInt32LessThan()) return NoChange();
+    Int32BinopMatcher m_check_length(m_start.InputAt(0));
+    if (!m_check_length.right().Is(0)) return NoChange();
+    // TODO(leszeks): I guess any value here should be fine, not just zero,
+    // but realistically this is the only value we'll see here since it's a
+    // bounds check for the start of the string.
+    if (!Int32Matcher(m_start.InputAt(1)).Is(0)) return NoChange();
+    if (m_start.InputAt(2) != m_check_length.left().node()) return NoChange();
+    has_length_check = true;
+    m_start_value = m_start.InputAt(2);
+    m_length_check = m_check_length.node();
+  } else {
+    m_start_value = m_start.node();
+  }
+
+  // Check for the sub-pattern:
+  //        ┌────────────┐
+  //        │StringLength│ <- m_start_add.left() / m_end
+  //        └┬──────────┬┘
+  //   ┌─────┘          └───┐
+  //   │ ┌─────────────────┐│
+  //   │ │Int32Constant[-1]││
+  //   │ └┬────────────────┘│
+  // ┌─▼──▼───┐             │
+  // │Int32Add│ <- m_start_value
+  // └──────┬─┘             │
+  //        └──────────┐    │
+  //   ┄────┐          │ ┌──┘
+  //      ┌─▼──────────▼─▼┐
+  //      │StringSubstring│
+  //      └───────────────┘
+  //
+  // TODO(leszeks): We could have more advanced matching of the invariant that
+  // `m_start == m_end - 1`
+  if (!NodeMatcher(m_start_value).IsInt32Add()) return NoChange();
+  Int32BinopMatcher m_start_add(m_start_value);
+  if (m_start_add.left().node() != m_end.node()) return NoChange();
+  if (!m_start_add.right().Is(-1)) return NoChange();
+
+  // TODO(leszeks): This StringLength check is not actually strictly needed, but
+  // realistically it's the only way we'd ever have start and end matching this
+  // pattern.
+  if (!m_end.IsStringLength()) return NoChange();
+
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  // Reuse the start index as the index into the string -- however,
+  // StringCharCodeAt expects a WordPtr, not a Word32, so make sure to change
+  // the type if needed.
+  if (kSystemPointerSize == 8) {
+    m_start_value = graph()->NewNode(
+        jsgraph()->machine()->ChangeUint32ToUint64(), m_start_value);
+  }
+  Node* char_code_at = effect =
+      graph()->NewNode(simplified()->StringCharCodeAt(), m_string.node(),
+                       m_start_value, effect, control);
+  Node* char_at =
+      graph()->NewNode(simplified()->StringFromSingleCharCode(), char_code_at);
+
+  // Emit a length check if needed, reusing the [Int32LessThan] from the start
+  // index validation.
+  Node* value = char_at;
+  if (has_length_check) {
+    SelectParameters params = SelectParametersOf(m_start.op());
+    value = graph()->NewNode(
+        jsgraph()->common()->Select(MachineRepresentation::kTaggedPointer,
+                                    params.hint(), params.semantics()),
+        m_length_check, jsgraph()->EmptyStringConstant(), value);
+  }
+
+  ReplaceWithValue(node, value, effect, control);
+  return Changed(node);
 }
 
 Reduction SimplifiedOperatorReducer::Change(Node* node, const Operator* op,

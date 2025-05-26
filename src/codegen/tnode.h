@@ -408,6 +408,9 @@ class TNode {
 
   operator compiler::Node*() const { return node_; }
 
+  const compiler::Node* operator->() const { return node_; }
+  compiler::Node* operator->() { return node_; }
+
   explicit operator bool() const { return node_ != nullptr; }
 
   static TNode UncheckedCast(compiler::Node* node) { return TNode(node); }
