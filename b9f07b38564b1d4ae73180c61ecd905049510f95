@@ -39,6 +39,30 @@
       },
       "revId": "b9f07b38564b1d4ae73180c61ecd905049510f95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81841380_4c28b503",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 6665,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-26T13:30:33Z",
+      "side": 1,
+      "message": "Ah cool, I was somehow under impression that that\u0027s forbidden, but looks like that\u0027s obsolete",
+      "parentUuid": "3d9336b1_811e6abd",
+      "range": {
+        "startLine": 6663,
+        "startChar": 31,
+        "endLine": 6665,
+        "endChar": 42
+      },
+      "revId": "b9f07b38564b1d4ae73180c61ecd905049510f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
