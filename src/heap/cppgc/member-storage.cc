@@ -14,7 +14,7 @@ namespace internal {
 
 #if defined(CPPGC_POINTER_COMPRESSION)
 alignas(api_constants::kCachelineSize) CageBaseGlobal::Base
-    CageBaseGlobal::g_base_ = {CageBaseGlobal::kLowerHalfWordMask};
+    CageBaseGlobal::g_base_ = {{CageBaseGlobal::kLowerHalfWordMask, {}}};
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
 // Debugging helpers.

@@ -10,6 +10,7 @@
 #include <type_traits>
 
 #include "cppgc/internal/api-constants.h"
+#include "cppgc/internal/atomic-entry-flag.h"
 #include "cppgc/internal/caged-heap.h"
 #include "cppgc/internal/logging.h"
 #include "cppgc/sentinel-pointer.h"
@@ -48,15 +49,22 @@ class V8_EXPORT CageBaseGlobal final {
     return (g_base_.base & ~kLowerHalfWordMask) != 0;
   }
 
+  V8_INLINE static bool WriteBarrierEnabled() {
+    return g_base_.write_barrier_enabled_.MightBeEntered();
+  }
+
  private:
   // We keep the lower halfword as ones to speed up decompression.
   static constexpr uintptr_t kLowerHalfWordMask =
       (api_constants::kCagedHeapReservationAlignment - 1);
 
   static union alignas(api_constants::kCachelineSize) Base {
-    uintptr_t base;
+    struct {
+      uintptr_t base;
+      AtomicEntryFlag write_barrier_enabled_;
+    };
     char cache_line[api_constants::kCachelineSize];
-  } g_base_ CPPGC_REQUIRE_CONSTANT_INIT;
+  } g_base_;
 
   CageBaseGlobal() = delete;
 

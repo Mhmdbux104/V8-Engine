@@ -22,6 +22,7 @@
 #include "src/heap/cppgc/marking-state.h"
 #include "src/heap/cppgc/marking-visitor.h"
 #include "src/heap/cppgc/marking-worklists.h"
+#include "src/heap/cppgc/member-storage.h"
 #include "src/heap/cppgc/process-heap.h"
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/write-barrier.h"
@@ -39,7 +40,7 @@ bool EnterIncrementalMarkingIfNeeded(MarkingConfig config, HeapBase& heap) {
   if (config.marking_type == MarkingConfig::MarkingType::kIncremental ||
       config.marking_type ==
           MarkingConfig::MarkingType::kIncrementalAndConcurrent) {
-    WriteBarrier::FlagUpdater::Enter();
+    CageBaseGlobalUpdater::EnterWriteBarrier();
     heap.set_incremental_marking_in_progress(true);
     return true;
   }
@@ -50,7 +51,7 @@ bool ExitIncrementalMarkingIfNeeded(MarkingConfig config, HeapBase& heap) {
   if (config.marking_type == MarkingConfig::MarkingType::kIncremental ||
       config.marking_type ==
           MarkingConfig::MarkingType::kIncrementalAndConcurrent) {
-    WriteBarrier::FlagUpdater::Exit();
+    CageBaseGlobalUpdater::ExitWriteBarrier();
     heap.set_incremental_marking_in_progress(false);
     return true;
   }
