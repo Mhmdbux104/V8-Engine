@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb3bfb1_57df1ba8",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T08:55:24Z",
+      "side": 1,
+      "message": "We have a new pattern for this:\n\n`if (Tagged\u003cJSFunction\u003e getter; TryCast\u003cJSFunction\u003e(maybe_getter, \u0026getter))`",
+      "range": {
+        "startLine": 1172,
+        "startChar": 10,
+        "endLine": 1172,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65038229_14b44363",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/compiler/access-info.cc",
+              "range": {
+                "startLine": 1172,
+                "startChar": 0,
+                "endLine": 1174,
+                "endChar": 0
+              },
+              "replacement": "      if (Tagged\u003cJSFunction\u003e getter;\n          TryCast\u003cJSFunction\u003e(maybe_getter, \u0026getter)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd1d8c20b02fbb9ff1907563bbc400a378607304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
