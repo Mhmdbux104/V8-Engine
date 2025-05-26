@@ -513,6 +513,10 @@ RegExpNode* RegExpClassRanges::ToNode(RegExpCompiler* compiler,
   static constexpr int kMaxRangesToInline = 32;  // Arbitrary.
   if (ranges->length() > kMaxRangesToInline) result->SetDoNotInline();
 
+  if (result->alternatives()->length() == 1) {
+    return result->alternatives()->at(0).node();
+  }
+
   return result;
 }
 
@@ -679,8 +683,8 @@ RegExpClassSetOperand* RegExpClassSetExpression::ComputeExpression(
 namespace {
 
 int CompareFirstChar(RegExpTree* const* a, RegExpTree* const* b) {
-  RegExpAtom* atom1 = (*a)->AsAtom();
-  RegExpAtom* atom2 = (*b)->AsAtom();
+  RegExpAtom* atom1 = (*a)->AsText()->FirstAtom();
+  RegExpAtom* atom2 = (*b)->AsText()->FirstAtom();
   base::uc16 character1 = atom1->data().at(0);
   base::uc16 character2 = atom2->data().at(0);
   if (character1 < character2) return -1;
@@ -697,8 +701,8 @@ int CompareCaseInsensitive(const icu::UnicodeString& a,
 
 int CompareFirstCharCaseInsensitive(RegExpTree* const* a,
                                     RegExpTree* const* b) {
-  RegExpAtom* atom1 = (*a)->AsAtom();
-  RegExpAtom* atom2 = (*b)->AsAtom();
+  RegExpAtom* atom1 = (*a)->AsText()->FirstAtom();
+  RegExpAtom* atom2 = (*b)->AsText()->FirstAtom();
   return CompareCaseInsensitive(icu::UnicodeString{atom1->data().at(0)},
                                 icu::UnicodeString{atom2->data().at(0)});
 }
@@ -742,8 +746,8 @@ int CompareCaseInsensitive(
 int CompareFirstCharCaseInsensitive(
     unibrow::Mapping<unibrow::Ecma262Canonicalize>* canonicalize,
     RegExpTree* const* a, RegExpTree* const* b) {
-  RegExpAtom* atom1 = (*a)->AsAtom();
-  RegExpAtom* atom2 = (*b)->AsAtom();
+  RegExpAtom* atom1 = (*a)->AsText()->FirstAtom();
+  RegExpAtom* atom2 = (*b)->AsText()->FirstAtom();
   return CompareCaseInsensitive(canonicalize, atom1->data().at(0),
                                 atom2->data().at(0));
 }
@@ -779,7 +783,9 @@ bool RegExpDisjunction::SortConsecutiveAtoms(RegExpCompiler* compiler) {
   for (int i = 0; i < length; i++) {
     while (i < length) {
       RegExpTree* alternative = alternatives->at(i);
-      if (alternative->IsAtom()) break;
+      if (alternative->IsText() && alternative->AsText()->StartsWithAtom()) {
+        break;
+      }
       i++;
     }
     // i is length or it is the index of an atom.
@@ -788,7 +794,9 @@ bool RegExpDisjunction::SortConsecutiveAtoms(RegExpCompiler* compiler) {
     i++;
     while (i < length) {
       RegExpTree* alternative = alternatives->at(i);
-      if (!alternative->IsAtom()) break;
+      if (!alternative->IsText() || !alternative->AsText()->StartsWithAtom()) {
+        break;
+      }
       i++;
     }
     // Sort atoms to get ones with common prefixes together.
@@ -832,12 +840,13 @@ void RegExpDisjunction::RationalizeConsecutiveAtoms(RegExpCompiler* compiler) {
   int i = 0;
   while (i < length) {
     RegExpTree* alternative = alternatives->at(i);
-    if (!alternative->IsAtom()) {
+    if (!alternative->IsText() || !alternative->AsText()->StartsWithAtom()) {
       alternatives->at(write_posn++) = alternatives->at(i);
       i++;
       continue;
     }
-    RegExpAtom* const atom = alternative->AsAtom();
+    RegExpAtom* const atom = alternative->AsText()->FirstAtom();
+
 #ifdef V8_INTL_SUPPORT
     icu::UnicodeString common_prefix(atom->data().at(0));
 #else
@@ -853,8 +862,10 @@ void RegExpDisjunction::RationalizeConsecutiveAtoms(RegExpCompiler* compiler) {
     i++;
     while (i < length) {
       alternative = alternatives->at(i);
-      if (!alternative->IsAtom()) break;
-      RegExpAtom* const alt_atom = alternative->AsAtom();
+      if (!alternative->IsText() || !alternative->AsText()->StartsWithAtom()) {
+        break;
+      }
+      RegExpAtom* const alt_atom = alternative->AsText()->FirstAtom();
 #ifdef V8_INTL_SUPPORT
       icu::UnicodeString new_prefix(alt_atom->data().at(0));
       if (!Equals(ignore_case, new_prefix, common_prefix)) break;
@@ -872,11 +883,18 @@ void RegExpDisjunction::RationalizeConsecutiveAtoms(RegExpCompiler* compiler) {
       // common prefix if the terms were similar or presorted in the input.
       // Find out how long the common prefix is.
       int run_length = i - first_with_prefix;
-      RegExpAtom* const alt_atom =
-          alternatives->at(first_with_prefix)->AsAtom();
+      RegExpAtom* const alt_atom = alternatives->at(first_with_prefix)
+                                       ->AsText()
+                                       ->elements()
+                                       ->at(0)
+                                       .atom();
+      alternatives->at(first_with_prefix)->AsAtom();
       for (int j = 1; j < run_length && prefix_length > 1; j++) {
-        RegExpAtom* old_atom =
-            alternatives->at(j + first_with_prefix)->AsAtom();
+        RegExpAtom* old_atom = alternatives->at(j + first_with_prefix)
+                                   ->AsText()
+                                   ->elements()
+                                   ->at(0)
+                                   .atom();
         for (int k = 1; k < prefix_length; k++) {
 #ifdef V8_INTL_SUPPORT
           if (!CharAtEquals(ignore_case, k, alt_atom, old_atom)) {
@@ -895,16 +913,20 @@ void RegExpDisjunction::RationalizeConsecutiveAtoms(RegExpCompiler* compiler) {
       ZoneList<RegExpTree*>* suffixes =
           zone->New<ZoneList<RegExpTree*>>(run_length, zone);
       for (int j = 0; j < run_length; j++) {
-        RegExpAtom* old_atom =
-            alternatives->at(j + first_with_prefix)->AsAtom();
+        RegExpText* new_text = zone->New<RegExpText>(zone);
+        RegExpText* old_text =
+            alternatives->at(j + first_with_prefix)->AsText();
+        RegExpAtom* old_atom = old_text->FirstAtom();
         int len = old_atom->length();
-        if (len == prefix_length) {
-          suffixes->Add(zone->New<RegExpEmpty>(), zone);
-        } else {
-          RegExpTree* suffix = zone->New<RegExpAtom>(
+        if (len != prefix_length) {
+          RegExpAtom* suffix = zone->New<RegExpAtom>(
               old_atom->data().SubVector(prefix_length, old_atom->length()));
-          suffixes->Add(suffix, zone);
+          new_text->AddElement(TextElement::Atom(suffix), zone);
         }
+        for (int k = 1; k < old_text->elements()->length(); k++) {
+          new_text->AddElement(old_text->elements()->at(k), zone);
+        }
+        suffixes->Add(new_text, zone);
       }
       pair->Add(zone->New<RegExpDisjunction>(suffixes), zone);
       alternatives->at(write_posn++) = zone->New<RegExpAlternative>(pair);
