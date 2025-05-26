@@ -33,6 +33,24 @@
       "message": "lgtm modulo redness",
       "revId": "ccfba7de2f67acaa48e320f6a76b92ebfbf73f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bca9fb7_fdded5a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-26T14:21:56Z",
+      "side": 1,
+      "message": "Thanks, redness is unrelated, but blocking the CQ: https://crbug.com/420405281",
+      "parentUuid": "4f3c0468_cc77390b",
+      "revId": "ccfba7de2f67acaa48e320f6a76b92ebfbf73f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
