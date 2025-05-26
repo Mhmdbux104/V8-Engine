@@ -31,6 +31,7 @@ class BasicBlock {
         state_(state) {}
 
   NodeIdT first_id() const {
+    DCHECK(!is_dead());
     if (has_phi()) return phis()->first()->id();
     return first_non_phi_id();
   }
@@ -57,7 +58,10 @@ class BasicBlock {
     return control_node()->id();
   }
 
-  ZoneVector<Node*>& nodes() { return nodes_; }
+  ZoneVector<Node*>& nodes() {
+    DCHECK(!is_dead());
+    return nodes_;
+  }
 
   ControlNode* control_node() const { return control_node_; }
   void set_control_node(ControlNode* control_node) {
