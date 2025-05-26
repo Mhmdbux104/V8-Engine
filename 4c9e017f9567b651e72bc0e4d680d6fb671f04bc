@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d8ad68_fa7d8a6f",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-26T14:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c223b47a_d74886e5",
+      "range": {
+        "startLine": 203,
+        "startChar": 15,
+        "endLine": 203,
+        "endChar": 23
+      },
+      "revId": "4c9e017f9567b651e72bc0e4d680d6fb671f04bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "261e9c10_5e8e994b",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f938c8a_bddd020c",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-26T14:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261e9c10_5e8e994b",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 32
+      },
+      "revId": "4c9e017f9567b651e72bc0e4d680d6fb671f04bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5783d73f_65aa2e1b",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-05-26T13:49:28Z",
       "side": 1,
       "message": "Nit: we could lift this to a reduce operation and do:\n```\nbool is_dead \u003d succ-\u003eReduceForEachPredecessor([block](bool acc, BasicBloc* pred) {\n  return acc || (pred !\u003d block \u0026\u0026 pred-\u003eis_dead());\n}, false);\n```\n\nEdit2: I wonder if walking back the predecessors is faster than just using a `reachable_blocks` container.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 20
+      },
+      "revId": "4c9e017f9567b651e72bc0e4d680d6fb671f04bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a2ff27_80df78af",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-26T14:10:40Z",
+      "side": 1,
+      "message": "ok, done.\n\nre. what is faster, you could be right, though it should happen very infrequently that we do discover a dead block at all.",
+      "parentUuid": "5783d73f_65aa2e1b",
       "range": {
         "startLine": 219,
         "startChar": 0,
