@@ -199,6 +199,60 @@ constexpr bool CanBeStoreToNonEscapedObject() {
   return CanBeStoreToNonEscapedObject(NodeBase::opcode_of<NodeT>);
 }
 
+class BasicBlockSweeper {
+ public:
+  void PreProcessGraph(Graph* graph) {}
+
+  template <typename NodeT>
+  ProcessResult Process(NodeT* node, const ProcessingState& state) {
+    return ProcessResult::kContinue;
+  }
+
+  void MarkDead(BasicBlock* block) {
+    block->mark_dead();
+    block->ForEachSuccessor([&](BasicBlock* succ) {
+      if (succ->is_dead()) {
+        return;
+      }
+      bool is_dead = true;
+      succ->ForEachPredecessor([&](BasicBlock* pred) {
+        if (pred != block && !pred->is_dead()) {
+          is_dead = false;
+        }
+      });
+      if (is_dead) {
+        MarkDead(succ);
+      } else {
+        DCHECK(succ->has_state());
+        succ->state()->RemovePredecessorAt(block->predecessor_id());
+      }
+    });
+  }
+
+  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    if (block->has_state() && block->state()->IsUnreachable()) {
+      MarkDead(block);
+      found_dead_ = true;
+      return BlockProcessResult::kSkip;
+    }
+    return BlockProcessResult::kContinue;
+  }
+  BlockProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockProcessResult::kContinue;
+  }
+  void PostPhiProcessing() {}
+
+  void PostProcessGraph(Graph* graph) {
+    if (found_dead_) {
+      graph->IterateGraphAndSweepDeadBlocks(
+          [&](BasicBlock* block) { return block->is_dead(); });
+    }
+  }
+
+ private:
+  bool found_dead_ = false;
+};
+
 class AnyUseMarkingProcessor {
  public:
   void PreProcessGraph(Graph* graph) {}
