@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4179940f_0b3d7b9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-26T11:23:41Z",
+      "side": 1,
+      "message": "It\u0027s more complicated... so follow up! 😊",
+      "parentUuid": "043af1f8_357561fa",
+      "revId": "aea60e27110191724c74c2c6afe7342cea04608c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4abd47f4_3ca20270",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-26T11:07:07Z",
       "side": 1,
       "message": "`Bug:`!",
+      "revId": "aea60e27110191724c74c2c6afe7342cea04608c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbeb506_08841c99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-26T11:23:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4abd47f4_3ca20270",
       "revId": "aea60e27110191724c74c2c6afe7342cea04608c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
