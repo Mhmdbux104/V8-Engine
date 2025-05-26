@@ -13,6 +13,7 @@
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/marker.h"
 #include "src/heap/cppgc/marking-visitor.h"
+#include "src/heap/cppgc/member-storage.h"
 
 #if defined(CPPGC_CAGED_HEAP)
 #include "include/cppgc/internal/caged-heap-local-data.h"
@@ -20,9 +21,6 @@
 
 namespace cppgc {
 namespace internal {
-
-// static
-AtomicEntryFlag WriteBarrier::write_barrier_enabled_;
 
 // static
 void WriteBarrier::DijkstraMarkingBarrierSlowWithSentinelCheck(
@@ -176,7 +174,7 @@ void YoungGenerationEnabler::Enable() {
   if (++instance.is_enabled_ == 1) {
     // Enter the flag so that the check in the write barrier will always trigger
     // when young generation is enabled.
-    WriteBarrier::FlagUpdater::Enter();
+    CageBaseGlobalUpdater::EnterWriteBarrier();
   }
 }
 
@@ -185,7 +183,7 @@ void YoungGenerationEnabler::Disable() {
   v8::base::MutexGuard _(&instance.mutex_);
   DCHECK_LT(0, instance.is_enabled_);
   if (--instance.is_enabled_ == 0) {
-    WriteBarrier::FlagUpdater::Exit();
+    CageBaseGlobalUpdater::ExitWriteBarrier();
   }
 }
 

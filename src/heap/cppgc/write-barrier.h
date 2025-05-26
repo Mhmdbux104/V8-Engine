@@ -12,15 +12,6 @@
 namespace cppgc {
 namespace internal {
 
-class WriteBarrier::FlagUpdater final {
- public:
-  static void Enter() { write_barrier_enabled_.Enter(); }
-  static void Exit() { write_barrier_enabled_.Exit(); }
-
- private:
-  FlagUpdater() = delete;
-};
-
 #if defined(CPPGC_YOUNG_GENERATION)
 class V8_EXPORT_PRIVATE YoungGenerationEnabler final {
  public:

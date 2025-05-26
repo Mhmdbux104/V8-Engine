@@ -25,6 +25,13 @@ class CageBaseGlobalUpdater final {
     CPPGC_DCHECK(CageBaseGlobal::IsBaseConsistent());
     return CageBaseGlobal::g_base_.base & ~CageBaseGlobal::kLowerHalfWordMask;
   }
+
+  static void EnterWriteBarrier() {
+    return CageBaseGlobal::g_base_.write_barrier_enabled_.Enter();
+  }
+  static void ExitWriteBarrier() {
+    return CageBaseGlobal::g_base_.write_barrier_enabled_.Exit();
+  }
 };
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 

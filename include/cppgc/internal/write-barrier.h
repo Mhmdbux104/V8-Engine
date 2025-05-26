@@ -112,10 +112,7 @@ class V8_EXPORT WriteBarrier final {
   static void CheckParams(Type expected_type, const Params& params) {}
 #endif  // !V8_ENABLE_CHECKS
 
-  // The FlagUpdater class allows cppgc internal to update
-  // |write_barrier_enabled_|.
-  class FlagUpdater;
-  static bool IsEnabled() { return write_barrier_enabled_.MightBeEntered(); }
+  static bool IsEnabled() { return CageBaseGlobal::WriteBarrierEnabled(); }
 
  private:
   WriteBarrier() = delete;
@@ -149,8 +146,6 @@ class V8_EXPORT WriteBarrier final {
       const CagedHeapLocalData& local_data, const void* object,
       HeapHandle* heap_handle);
 #endif  // CPPGC_YOUNG_GENERATION
-
-  static AtomicEntryFlag write_barrier_enabled_;
 };
 
 template <WriteBarrier::Type type>
