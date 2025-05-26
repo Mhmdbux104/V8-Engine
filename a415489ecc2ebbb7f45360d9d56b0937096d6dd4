@@ -141,6 +141,30 @@
       },
       "revId": "a415489ecc2ebbb7f45360d9d56b0937096d6dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1622b0f1_0156faae",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-26T13:03:27Z",
+      "side": 1,
+      "message": "OK, I\u0027ll look into it in a follow up.",
+      "parentUuid": "dc29191b_59afd2f8",
+      "range": {
+        "startLine": 108,
+        "startChar": 11,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "a415489ecc2ebbb7f45360d9d56b0937096d6dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
