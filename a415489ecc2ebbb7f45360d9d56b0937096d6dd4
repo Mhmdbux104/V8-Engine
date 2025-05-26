@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9e1849_0c53b90e",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T12:49:36Z",
+      "side": 1,
+      "message": "I guess for this you could use `if (value.constructor \u003d\u003d\u003d Object) { prettyPrintedObject(...) } else fallback`",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "a415489ecc2ebbb7f45360d9d56b0937096d6dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
