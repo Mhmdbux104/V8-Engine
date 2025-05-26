@@ -34,6 +34,24 @@
       "parentUuid": "c11bc8a4_1d91e3ae",
       "revId": "b1747789802c34cbfd09e763a32f8929015c87bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c059a59_13d7c281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-05-26T13:56:43Z",
+      "side": 1,
+      "message": "Thank you for your help.\n\nWe maintain multiple operating systems on powerpc64 and s390x. gcc 13 is available on RHEL but may not be on AIX/IBMi as of yet (need to double check). We also need to maintain builds of Node.js, their infrastructure and the operating systems they need to support. If we upgrade to gcc 13 then we also need to upgrade the Node.js infrastructure. Goal is to try and move to clang altogether but that may take a bit longer. For the time being I can start the conversation on moving up to gcc 13.",
+      "parentUuid": "bc6d5c89_47e39da4",
+      "revId": "b1747789802c34cbfd09e763a32f8929015c87bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
