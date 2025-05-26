@@ -7,6 +7,8 @@
 
 #include "absl/container/flat_hash_map.h"
 #include "src/base/platform/mutex.h"
+#include "src/heap/large-page-metadata.h"
+#include "src/tasks/cancelable-task.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -36,6 +38,9 @@ class PagePool final {
   //   (3) Steal from another isolate.
   MutablePageMetadata* Remove(Isolate* isolate);
 
+  void AddLarge(Isolate* isolate, std::vector<LargePageMetadata*>& pages);
+  LargePageMetadata* RemoveLarge(Isolate* isolate, size_t chunk_size);
+
   // Adds a zone reservation to the pool.
   void AddZoneReservation(Isolate* isolate, VirtualMemory zone_reservation);
 
@@ -53,6 +58,9 @@ class PagePool final {
   // Releases pooled pages of all isolates.
   void ReleaseImmediately();
 
+  // Releases all large pooled pages.
+  void ReleaseAllLarge();
+
   // Tear down this page pool. Frees all pooled pages immediately.
   void TearDown();
 
@@ -68,9 +76,13 @@ class PagePool final {
  private:
   class ReleasePooledChunksTask;
 
-  // Simple wrapper to be able to free the page via destructors.
+  // Simple wrapper to be able to free the regular page via destructors.
   using PageMemory = std::unique_ptr<MutablePageMetadata,
                                      std::function<void(MutablePageMetadata*)>>;
+  // Simple wrapper to be able to free the large page via destructors.
+  using LargePageMemory =
+      std::unique_ptr<LargePageMetadata,
+                      std::function<void(LargePageMetadata*)>>;
 
   template <typename PoolEntry>
   class PoolImpl final {
@@ -101,8 +113,53 @@ class PagePool final {
     mutable base::Mutex mutex_;
   };
 
+  class LargePagePoolImpl final {
+   public:
+    ~LargePagePoolImpl() { DCHECK(pages_.empty()); }
+
+    bool Add(std::vector<LargePageMetadata*>& pages, InternalTime time);
+    LargePageMetadata* Remove(size_t chunk_size);
+    void ReleaseAll();
+    size_t ReleaseUpTo(InternalTime release_time);
+
+    void TearDown();
+    size_t ComputeTotalSize() const;
+
+   private:
+    base::Mutex mutex_;
+    std::vector<std::pair<InternalTime, LargePageMemory>> pages_;
+    size_t total_size_ = 0;
+  };
+
+  class ReleasePooledLargeChunksTask final : public CancelableTask {
+   public:
+    explicit ReleasePooledLargeChunksTask(Isolate* isolate, PagePool* pool,
+                                          InternalTime time)
+        : CancelableTask(isolate),
+          isolate_(isolate),
+          pool_(pool),
+          time_(time) {}
+
+    ~ReleasePooledLargeChunksTask() override = default;
+    ReleasePooledLargeChunksTask(const ReleasePooledLargeChunksTask&) = delete;
+    ReleasePooledLargeChunksTask& operator=(
+        const ReleasePooledLargeChunksTask&) = delete;
+
+   private:
+    // v8::internal::CancelableTask overrides.
+    void RunInternal() override { pool_->ReleaseUpTo(isolate_, time_); }
+
+    Isolate* isolate_;
+    PagePool* pool_;
+    InternalTime time_;
+  };
+
+  constexpr static size_t kMaxTotalSizeOfPooledLargePages = 128 * MB;
+
   PoolImpl<PageMemory> page_pool_;
   PoolImpl<VirtualMemory> zone_pool_;
+
+  LargePagePoolImpl large_pool_;
 
   // Released shared pool pages at least as old as `release_time`. Returns the
   // number of freed pages.
