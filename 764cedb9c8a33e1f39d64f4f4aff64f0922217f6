@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e069c7f_b8bd1b4d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 11120,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-26T08:09:38Z",
+      "side": 1,
+      "message": "I don\u0027t get it to be honest, this is basically inlining String-\u003eGetFlatContent into this method, and I\u0027d have expected that to get inlined already. `GetFlatContent` doesn\u0027t need a handle scope, could you call that before creating the handle scope and flatten if `!flat_content.IsFlat()`, without all this inlined reimplementation?",
+      "range": {
+        "startLine": 11120,
+        "startChar": 2,
+        "endLine": 11120,
+        "endChar": 49
+      },
+      "revId": "764cedb9c8a33e1f39d64f4f4aff64f0922217f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f2efbc3_a238646f",
         "filename": "src/api/api.cc",
         "patchSetId": 4
