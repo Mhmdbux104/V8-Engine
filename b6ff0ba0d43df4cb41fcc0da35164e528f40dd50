@@ -385,6 +385,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0b5dcd_2bcfb7d4",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4372,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-27T11:47:28Z",
+      "side": 1,
+      "message": "Ack, thanks for clarifying. :)",
+      "parentUuid": "f6c0b3ad_8039c79a",
+      "range": {
+        "startLine": 4372,
+        "startChar": 7,
+        "endLine": 4372,
+        "endChar": 43
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfb0518a_7817cb45",
@@ -592,6 +616,24 @@
       "side": 1,
       "message": "Yeah, okay, sounds good. Looking again at the bounds checking code, I guess the only time the size check will fail is when the memory size is zero? Is there any way of avoiding that test in this code, maybe this check happens elsewhere?",
       "parentUuid": "aa93a028_df9ed8b2",
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33bd1622_ca90647d",
+        "filename": "test/mjsunit/wasm/memory-copy-inline.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-27T11:47:28Z",
+      "side": 1,
+      "message": "Which check are you referring to?\nI was referring to your bounds checks which can fail for all kinds of reasons like the size being larger than the remaining memory size from the start address etc.\n\nFor `MemoryAddressToUintPtrOrOOBTrap` on 64 bit platforms it will never fail, so you don\u0027t need to consider that.",
+      "parentUuid": "89054182_f04daf67",
       "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
