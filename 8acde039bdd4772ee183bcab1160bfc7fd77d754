@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1c731f_64f2701d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T18:47:30Z",
+      "side": 1,
+      "message": "PTAL.\n\nFWIW, I\u0027m not planning to work on improving our score on these tests. I randomly stumbled upon them, and... they needed help. I couldn\u0027t just leave them.",
+      "revId": "8acde039bdd4772ee183bcab1160bfc7fd77d754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822bbd19_f9233046",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T18:47:30Z",
+      "side": 1,
+      "message": "If you don\u0027t assign `result`, you can\u0027t check its value in assertions later. (Well, you can, but it won\u0027t be the value you expect.)",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "8acde039bdd4772ee183bcab1160bfc7fd77d754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20aedfe6_7c597b06",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T18:47:30Z",
+      "side": 1,
+      "message": "Out of an abundance of caution, I decided to not run the risk of polluting the benchmark\u0027s result with repeated global property accesses from the hot timed loop.",
+      "range": {
+        "startLine": 419,
+        "startChar": 4,
+        "endLine": 419,
+        "endChar": 14
+      },
+      "revId": "8acde039bdd4772ee183bcab1160bfc7fd77d754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

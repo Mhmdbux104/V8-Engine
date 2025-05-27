@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2175676a_d989b0b3",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T18:47:30Z",
+      "side": 0,
+      "message": "We\u0027ve always been ignoring the results of the four `*Constructor*` tests. Since we care less about creation performance and more about execution performance, and since these are mostly Scavenger stress tests anyway, I decided to just drop them.\n(If you disagree, we can also restore them.)",
+      "range": {
+        "startLine": 17,
+        "startChar": 14,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "5c198837c21b9b6cde113c4cb35d00e6b368f9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483d7700_fb768c6a",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T18:47:30Z",
+      "side": 0,
+      "message": "Nobody even looks at the result of `teardown()`, so if we want to check anything, we have to `assert(...)` it directly.",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 10
+      },
+      "revId": "5c198837c21b9b6cde113c4cb35d00e6b368f9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf81d89f_c4c36da1",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T18:47:30Z",
+      "side": 0,
+      "message": "Might as well reuse `result`.",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 12
+      },
+      "revId": "5c198837c21b9b6cde113c4cb35d00e6b368f9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8bef09b_58af4e74",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T18:47:30Z",
+      "side": 0,
+      "message": "Might as well reuse `class Class`.",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 13
+      },
+      "revId": "5c198837c21b9b6cde113c4cb35d00e6b368f9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7aeae1_55efed0f",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T18:47:30Z",
+      "side": 0,
+      "message": "This assignment is not very useful considering that it will be overwritten in line 198 (and then again a few more times afterwards) before any of the benchmarks defined in this file actually get to run.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 1
+      },
+      "revId": "5c198837c21b9b6cde113c4cb35d00e6b368f9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdb911c_86faf5af",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T18:47:30Z",
+      "side": 0,
+      "message": "This was brilliant not only because `run()` doesn\u0027t write to `value`, but also because the value of `value` that we\u0027d see here was set by line 341, not 433.",
+      "range": {
+        "startLine": 445,
+        "startChar": 11,
+        "endLine": 445,
+        "endChar": 16
+      },
+      "revId": "5c198837c21b9b6cde113c4cb35d00e6b368f9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e54140_c4bd88bc",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T18:47:30Z",
+      "side": 0,
+      "message": "Yeah, no, this always returned `false`, because `Object.prototype` doesn\u0027t have an own property of name `\"[object Object]\"` (\u003d\u003d `o.toString()`).",
+      "range": {
+        "startLine": 494,
+        "startChar": 12,
+        "endLine": 494,
+        "endChar": 49
+      },
+      "revId": "5c198837c21b9b6cde113c4cb35d00e6b368f9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4976c2_dd38f798",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T18:47:30Z",
+      "side": 0,
+      "message": "Nobody looks at the return value of `run()` either.",
+      "range": {
+        "startLine": 523,
+        "startChar": 4,
+        "endLine": 523,
+        "endChar": 17
+      },
+      "revId": "5c198837c21b9b6cde113c4cb35d00e6b368f9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
