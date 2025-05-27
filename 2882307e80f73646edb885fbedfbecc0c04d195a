@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3511c9_871821d3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4274,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-27T12:15:47Z",
+      "side": 1,
+      "message": "Unfortuantely, `AllocationFlag` doesn\u0027t have a \"double unaligned\" option, so this is just a static_assert for now.",
+      "range": {
+        "startLine": 4274,
+        "startChar": 2,
+        "endLine": 4274,
+        "endChar": 15
+      },
+      "revId": "2882307e80f73646edb885fbedfbecc0c04d195a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfffd5f3_8389a89b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-27T12:15:47Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.\n@ishell@chromium.org: Please component-review `src/codegen`.",
+      "revId": "94ec9889034ed6275d83d8749f060f3788ec9d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
