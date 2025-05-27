@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3edbeff9_9d775c99",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T19:37:55Z",
+      "side": 0,
+      "message": "clang-tidy complained about these constructors not being `explicit`. Rather than marking them as such, we can just drop them entirely.",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 49
+      },
+      "revId": "5c198837c21b9b6cde113c4cb35d00e6b368f9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
