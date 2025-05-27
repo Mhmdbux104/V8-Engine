@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "013d2090_53f5929c",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-27T13:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "507cafb1_5c02070c",
+      "revId": "3bd349c09a30bc1e2849547ad1ca67ed96801175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa25227f_779cc186",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-27T13:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed46cbb3_b5d2595a",
+      "revId": "3bd349c09a30bc1e2849547ad1ca67ed96801175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff2066b0_c40acd49",
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "148061f7_05d10bc4",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-27T13:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2066b0_c40acd49",
+      "revId": "3bd349c09a30bc1e2849547ad1ca67ed96801175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8528c91c_f3bfa24e",
@@ -65,6 +119,30 @@
       "writtenOn": "2025-05-27T12:35:43Z",
       "side": 1,
       "message": "```suggestion\n                old_atom-\u003edata().SubVector(prefix_length, len));\n```",
+      "range": {
+        "startLine": 933,
+        "startChar": 58,
+        "endLine": 933,
+        "endChar": 76
+      },
+      "revId": "3bd349c09a30bc1e2849547ad1ca67ed96801175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2acffe45_719887a4",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-27T13:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8528c91c_f3bfa24e",
       "range": {
         "startLine": 933,
         "startChar": 58,
