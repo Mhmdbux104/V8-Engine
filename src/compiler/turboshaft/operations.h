@@ -4612,6 +4612,7 @@ struct ObjectIsOp : FixedArityOperationT<1, ObjectIsOp> {
     kSmi,
     kString,
     kStringOrStringWrapper,
+    kStringOrOddball,
     kSymbol,
     kUndetectable,
   };
@@ -5717,6 +5718,7 @@ struct StringConcatOp : FixedArityOperationT<3, StringConcatOp> {
 struct StringComparisonOp : FixedArityOperationT<2, StringComparisonOp> {
   enum class Kind : uint8_t {
     kEqual,
+    kEqualAllowOddballs,
     kLessThan,
     kLessThanOrEqual,
   };

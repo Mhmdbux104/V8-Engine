@@ -4603,8 +4603,12 @@ class TurboshaftAssemblerOpInterface
                               StringComparisonOp::Kind kind) {
     return ReduceIfReachableStringComparison(left, right, kind);
   }
-  V<Boolean> StringEqual(V<String> left, V<String> right) {
-    return StringComparison(left, right, StringComparisonOp::Kind::kEqual);
+  V<Boolean> StringEqual(V<String> left, V<String> right,
+                         bool allow_oddballs = false) {
+    return StringComparison(left, right,
+                            allow_oddballs
+                                ? StringComparisonOp::Kind::kEqualAllowOddballs
+                                : StringComparisonOp::Kind::kEqual);
   }
   V<Boolean> StringLessThan(V<String> left, V<String> right) {
     return StringComparison(left, right, StringComparisonOp::Kind::kLessThan);
