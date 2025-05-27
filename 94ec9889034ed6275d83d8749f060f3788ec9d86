@@ -68,6 +68,24 @@
       "parentUuid": "087d0c7c_2b2ffc42",
       "revId": "94ec9889034ed6275d83d8749f060f3788ec9d86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49929b67_077cb377",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4296,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T12:23:21Z",
+      "side": 1,
+      "message": "Yep, storing of RO roots don\u0027t require WBs.",
+      "parentUuid": "d8eefd19_25cfe274",
+      "revId": "94ec9889034ed6275d83d8749f060f3788ec9d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
