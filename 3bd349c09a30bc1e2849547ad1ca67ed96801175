@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed46cbb3_b5d2595a",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-27T12:35:43Z",
+      "side": 1,
+      "message": "nit: What about calling this `StartsWithAtom` too, for consistency? It\u0027s not immediately clear that \"IsAtomic\" means \"a Text node that happens to start with an Atom\".",
+      "revId": "3bd349c09a30bc1e2849547ad1ca67ed96801175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507cafb1_5c02070c",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-27T12:35:43Z",
+      "side": 1,
+      "message": "nit: no need for `static` in the anonymous namespace.",
+      "revId": "3bd349c09a30bc1e2849547ad1ca67ed96801175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2066b0_c40acd49",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-27T12:35:43Z",
+      "side": 1,
+      "message": "```suggestion\n                old_atom-\u003edata().SubVector(prefix_length, len));\n```",
+      "revId": "3bd349c09a30bc1e2849547ad1ca67ed96801175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8528c91c_f3bfa24e",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-27T12:35:43Z",
+      "side": 1,
+      "message": "```suggestion\n                old_atom-\u003edata().SubVector(prefix_length, len));\n```",
+      "range": {
+        "startLine": 933,
+        "startChar": 58,
+        "endLine": 933,
+        "endChar": 76
+      },
+      "revId": "3bd349c09a30bc1e2849547ad1ca67ed96801175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
