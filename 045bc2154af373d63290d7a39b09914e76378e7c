@@ -34,6 +34,23 @@
       "parentUuid": "84827393_daa5330a",
       "revId": "045bc2154af373d63290d7a39b09914e76378e7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "482bf154_632ad9e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-27T06:41:50Z",
+      "side": 1,
+      "message": "looks like that test failure is unrelated to my CL, since I\u0027m also getting it here: https://chromium-review.googlesource.com/c/v8/v8/+/6519400\n\n-\u003e just going to retry this",
+      "revId": "045bc2154af373d63290d7a39b09914e76378e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
