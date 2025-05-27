@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca3d803_41e652ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-27T05:31:47Z",
+      "side": 1,
+      "message": "Please add short text explaining what you fixed.",
+      "revId": "725d04727b78fc6612a082a076b9f6189e67c897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "309c1637_9d7347fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-27T05:31:47Z",
+      "side": 1,
+      "message": "Thanks! Note one test is still failing/timing out.",
+      "revId": "725d04727b78fc6612a082a076b9f6189e67c897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
