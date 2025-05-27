@@ -654,6 +654,24 @@
       "parentUuid": "33bd1622_ca90647d",
       "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf6cc93_4b519ed1",
+        "filename": "test/mjsunit/wasm/memory-copy-inline.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-27T12:41:25Z",
+      "side": 1,
+      "message": "Ah, yeah, makes sense that the only case that part of the condition catches is `0`.\nI don\u0027t think we can do much about it (i.e. I don\u0027t think there is any trick that would allow us to get rid of this check.)\n\u003e if the max memory size is 0\n\nYou mean the \"memory size\" though not \"max memory size\"? (The latter being the maximum size the memory can grow to.)\nHaving a memory without any allocated pages is not unexpectable (assuming dynamic allocations of memory pages during the lifetime of a wasm module, some modules can use static initialization without any dynamic malloc calls.)",
+      "parentUuid": "c81b1910_0efecdaa",
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
