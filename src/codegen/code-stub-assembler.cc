@@ -4283,6 +4283,18 @@ TNode<HeapNumber> CodeStubAssembler::AllocateHeapNumberWithValue(
   return result;
 }
 
+TNode<HeapNumber> CodeStubAssembler::AllocateSharedHeapNumberWithValue(
+    TNode<Float64T> value) {
+  TNode<HeapObject> allocation = CallRuntime<HeapObject>(
+      Runtime::kAllocateInSharedHeap, NoContextConstant(),
+      SmiConstant(sizeof(HeapNumber)),
+      SmiConstant(AllocationAlignment::kTaggedAligned));
+  StoreMap(allocation, CAST(LoadRoot(RootIndex::kHeapNumberMap)));
+  TNode<HeapNumber> result = UncheckedCast<HeapNumber>(allocation);
+  StoreHeapNumberValue(result, value);
+  return result;
+}
+
 TNode<ContextCell> CodeStubAssembler::AllocateContextCell(
     TNode<Object> tagged_value) {
   TNode<HeapObject> result =
