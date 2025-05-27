@@ -1362,6 +1362,40 @@ class MachineLoweringReducer : public Next {
         BIND(done, result);
         return result;
       }
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+      // TODO(nicohartmann): Consider merging this into
+      // ConvertHeapObjectToFloat64OrDeopt.
+      case ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kHoleyFloat64: {
+        DCHECK_EQ(from_kind, ConvertJSPrimitiveToUntaggedOrDeoptOp::
+                                 JSPrimitiveKind::kNumberOrOddball);
+        Label<Float64> done(this);
+
+        IF (LIKELY(__ ObjectIsSmi(object))) {
+          GOTO(done,
+               __ ChangeInt32ToFloat64(__ UntagSmi(V<Smi>::Cast(object))));
+        } ELSE {
+          V<Map> map = __ LoadMapField(V<HeapObject>::Cast(object));
+          __ DebugPrint(map);
+          GOTO_IF(
+              __ TaggedEqual(map, __ HeapConstant(factory_->undefined_map())),
+              done, UndefinedNan());
+          __ DebugPrint(__ WordPtrConstant(1));
+          GOTO_IF(__ TaggedEqual(map, __ HeapConstant(factory_->hole_map())),
+                  done, HoleNan());
+          __ DebugPrint(__ WordPtrConstant(2));
+          V<Float64> value = ConvertHeapObjectToFloat64OrDeopt(
+              object, frame_state, from_kind, feedback);
+          __ DebugPrint(value);
+          V<Float64> silenced_value = __ Float64SilenceNaN(value);
+          __ DebugPrint(silenced_value);
+          GOTO(done, silenced_value);
+        }
+
+        BIND(done, result);
+        return result;
+      }
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+
       case ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kArrayIndex: {
         DCHECK_EQ(from_kind, ConvertJSPrimitiveToUntaggedOrDeoptOp::
                                  JSPrimitiveKind::kNumberOrString);
