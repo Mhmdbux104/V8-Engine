@@ -27,6 +27,6 @@ var end_of_time =  8.64e15;
 
 locales.forEach(function(loc) {
   var df = new Intl.DateTimeFormat(loc, {month: "long"});
-  assertFalse(df.format(end_of_time) == '');
+  assertNotEquals('', df.format(end_of_time));
 }
 );
