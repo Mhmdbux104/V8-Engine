@@ -15,6 +15,7 @@
 #include "src/heap/index-generator.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata.h"
+#include "src/heap/page-metadata.h"
 #include "src/heap/parallel-work-item.h"
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/slot-set.h"
@@ -249,6 +250,9 @@ class ScavengerCollector {
 
   void CompleteSweepingQuarantinedPagesIfNeeded();
 
+  void Prepare() { preparation_job_.Start(); }
+  void CancelPreparation() { preparation_job_.Cancel(); }
+
  private:
   class JobTask : public v8::JobTask {
    public:
@@ -353,6 +357,44 @@ class ScavengerCollector {
     std::unique_ptr<JobHandle> job_handle_;
   };
 
+  // Iterates new space concurrently and builds object start bitmaps in the
+  // pages' marking bitmaps to speed up CSS in Scavenger in case it is needed.
+  class PreparationJob {
+   public:
+    explicit PreparationJob(ScavengerCollector* collector)
+        : collector_(collector) {}
+    ~PreparationJob() { Cancel(); }
+
+    void Start();
+    // Returns true if a job was actually stopped.
+    bool Stop();
+    // Stop and clear markbits.
+    void Cancel();
+
+   private:
+    class JobTask : public v8::JobTask {
+     public:
+      JobTask(Heap* heap);
+
+      void Run(JobDelegate* delegate) override;
+
+      size_t GetMaxConcurrency(size_t worker_count) const override {
+        return is_done_.load(std::memory_order_relaxed) ? 0 : 1;
+      }
+
+      uint64_t trace_id() const { return trace_id_; }
+
+     private:
+      Heap* const heap_;
+      PageMetadata* current_page_;
+      const uint64_t trace_id_;
+      std::atomic_bool is_done_{false};
+    };
+
+    ScavengerCollector* const collector_;
+    std::unique_ptr<JobHandle> job_handle_;
+  };
+
   void MergeSurvivingNewLargeObjects(
       const SurvivingNewLargeObjectsMap& objects);
 
@@ -378,6 +420,7 @@ class ScavengerCollector {
   SurvivingNewLargeObjectsMap surviving_new_large_objects_;
   std::atomic<size_t> estimate_concurrency_{0};
   QuarantinedPageSweeper quarantined_page_sweeper_;
+  PreparationJob preparation_job_;
 
   friend class Scavenger;
 };

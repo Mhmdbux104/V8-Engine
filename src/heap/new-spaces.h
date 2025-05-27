@@ -433,6 +433,10 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
 
   V8_INLINE bool IsAddressBelowAgeMark(Address address) const;
 
+  void DisableParkedAllocationBuffersUntilNextGC() {
+    should_use_parked_allocation_buffers_ = false;
+  }
+
  private:
   bool IsFromSpaceCommitted() const { return from_space_.IsCommitted(); }
 
@@ -493,6 +497,8 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
 
   // The target capacity of a semi space.
   size_t target_capacity_ = 0;
+
+  bool should_use_parked_allocation_buffers_ = true;
 
   friend class SemiSpaceObjectIterator;
   friend class SemiSpaceNewSpaceAllocatorPolicy;
