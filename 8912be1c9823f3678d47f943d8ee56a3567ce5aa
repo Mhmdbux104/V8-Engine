@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5dab201_bf2de342",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8be511d_3c0b2184",
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45272107_182e2e9f",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76eb9d72_274128df",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4422,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "ops...",
+      "parentUuid": "45272107_182e2e9f",
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb9b9a64_c2794303",
@@ -66,6 +102,30 @@
       "writtenOn": "2025-05-26T15:02:51Z",
       "side": 1,
       "message": "This will silently truncate the file_path if it\u0027s longer than `kMaxPath`. Can we avoid this with `std::stringstream` or something else?",
+      "range": {
+        "startLine": 4430,
+        "startChar": 4,
+        "endLine": 4430,
+        "endChar": 12
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c195f1b_25cd1e47",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4430,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9b9a64_c2794303",
       "range": {
         "startLine": 4430,
         "startChar": 4,
@@ -131,6 +191,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf5d520_2854960e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4443,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b9bc9de_aeab3cc8",
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765b0ad2_08ccc57c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4443,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b9bc9de_aeab3cc8",
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc822f5_d47ef11c",
@@ -154,6 +250,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "471f7f21_af371a24",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4466,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc822f5_d47ef11c",
+      "range": {
+        "startLine": 4466,
+        "startChar": 17,
+        "endLine": 4466,
+        "endChar": 22
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9defddae_289eb027",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4466,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc822f5_d47ef11c",
+      "range": {
+        "startLine": 4466,
+        "startChar": 17,
+        "endLine": 4466,
+        "endChar": 22
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cd6d859_1311e873",
@@ -167,6 +311,30 @@
       "writtenOn": "2025-05-26T15:02:51Z",
       "side": 1,
       "message": "Instead of `upper_bound` and then `--it`, why not `lower_bound`?",
+      "range": {
+        "startLine": 4487,
+        "startChar": 42,
+        "endLine": 4487,
+        "endChar": 53
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5ab83d_ca31323d",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4487,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "We don\u0027t want overlapping line ranges in the lcov data. For example, let\u0027s say we have this bytecode:\n\n    line#   offset  instruction\n     4       92   (func $foo ... )\n    ...\n    12      107     block $label0  \n    13      109       local.get $var0\n    14      111       br_table $label0 $label1 $label2 $label3 $label4\n    15      118     end $label 0\n    \nwe have this in the bytecode_disasm_offsets map:\n\n    offset -\u003e line#\n     92    -\u003e  4\n    ...\n    107    -\u003e 12\n    109    -\u003e 13\n    111    -\u003e 14\n    118    -\u003e 15\n    \nif we have these basic blocks:\n\n    [92, 117]\n    [118, 118]\n    \nwe want to emit these line ranges:\n\n    [4, 14]\n    [15, 15]\n    \nbut with the changes you propose we would have:\n\n    [4, 15]\n    [15. 15]\n    \nFor the first code range, bytecode_disasm_offsets.lower_bound(92) -\u003e 4 is ok, but bytecode_disasm_offsets.lower_bound(117) -\u003e 15 is wrong. Ranges are inclusive at both ends; in this example the first range ends at the last byte of the `br_table` instruction.",
+      "parentUuid": "5cd6d859_1311e873",
       "range": {
         "startLine": 4487,
         "startChar": 42,
@@ -202,6 +370,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0567c43_b012c3e3",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4489,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "This should not be a problem, the set of code ranges should cover all the instructions in the function (eventually with count\u003d\u003d0).",
+      "parentUuid": "b57a4fc4_41fd77ce",
+      "range": {
+        "startLine": 4489,
+        "startChar": 43,
+        "endLine": 4489,
+        "endChar": 48
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b274282e_505fe567",
         "filename": "src/d8/d8.h",
         "patchSetId": 2
@@ -213,6 +405,24 @@
       "writtenOn": "2025-05-26T12:44:35Z",
       "side": 1,
       "message": "This function seems to be purely internal, i.e., only called by `WriteLcovData`, never separately from it. So in that case, keep it only to the `cc` file?",
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "468a3ec4_e88c41dd",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b274282e_505fe567",
       "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +468,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62e1416_08a99e59",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "679d0330_28ff080f",
+      "range": {
+        "startLine": 975,
+        "startChar": 12,
+        "endLine": 975,
+        "endChar": 36
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ea5b177_c8c8d013",
@@ -271,6 +505,30 @@
       "writtenOn": "2025-05-26T15:02:51Z",
       "side": 1,
       "message": "Also document from what to what this maps. IIUC it goes from an offset in Wasm wire bytes to line in the disassembler text output?",
+      "range": {
+        "startLine": 629,
+        "startChar": 49,
+        "endLine": 629,
+        "endChar": 72
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b9e1b41_9d6e60e6",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ea5b177_c8c8d013",
       "range": {
         "startLine": 629,
         "startChar": 49,
@@ -318,6 +576,30 @@
           ]
         }
       ],
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5283a5d_3acc552e",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T17:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49744a59_9b3f791a",
+      "range": {
+        "startLine": 630,
+        "startChar": 19,
+        "endLine": 630,
+        "endChar": 44
+      },
       "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
