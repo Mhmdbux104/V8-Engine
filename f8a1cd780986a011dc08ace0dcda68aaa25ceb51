@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "576a3404_6bba9bb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "Thanks, this starts looking good.\n\nA final set of comments, then I am through.",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2209ecb7_1adf8add",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "This explains why we store function names in the `function_names` vector, so we should move this comment there.",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd188638_1597d3f2",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "Did you think about atomicity here (what about multi-threaded execution)?\nI think this is worth a comment somewhere, however we decide here. If we want atomicity, we should put this in the method name. If not, we should document somewhere why races are OK.",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d1d242c_275119dd",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9906,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "Please add a short comment to each field, and mention that the code ranges are kept alive via a `shared_ptr` in the `CompilationEnv`.",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "871fd93b_c40d684f",
+        "filename": "src/wasm/compilation-environment-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "If you avoid calling the non-constexpr constructor here and instead initialize the fields directly, you can keep the `constexpr` on this static method (the default constructor of `std::shared_ptr` is `constexpr`).",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69877800_9fb3e472",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "nit: use std::move to avoid an increment+decrement of the atomic ref counter.",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395046b9_41dbb82a",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "This needs an `explicit` (some presubmit check should have flagged this).",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156da80a_7626e36c",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "Sorry for not flagging this earlier, but this could actually use a similar API as above, i.e. just `base::Vector\u003cconst uint32_t\u003e counts()` (or `counts_buffer`, if you prefer that), and callers can then either call `data()` or use `[]` (which already contains the DCHECK).",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc8ad49_05963500",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "If you return the `shared_ptr` as a const reference, then it\u0027s the caller\u0027s choice if they want to hold a `shared_ptr` themselves, or if they just immediately access the raw pointer (as in the `Coverage::CollectWasmData` method). In the latter case, this saves one increase and decrease of the atomic ref counter.",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8d7ee0_70f4db83",
+        "filename": "test/mjsunit/wasm/wasm-code-coverage.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "Having code as a huge string has multiple disadvantages (missing auto-format, missing highlighting, missing code navigation).\nA better approach is just defining the function here, and then using `func.toString()`, or `(${func})()` wrapped in backticks if you want to be able to pass it to eval directly.",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

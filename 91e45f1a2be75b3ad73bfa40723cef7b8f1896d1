@@ -347,6 +347,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "021526e1_0626bf2b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 10120,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "Yeah, passing the options as const reference looks like the right thing, so we should keep that (and also avoid any `const_cast`ing). What if we move the logic from `ExecuteLiftoffCompilation` to the `LiftoffCompiler` constructor?",
+      "parentUuid": "7e404bbc_af5c7abd",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6420addf_bba61aa7",
         "filename": "src/wasm/baseline/liftoff-compiler.h",
         "patchSetId": 8

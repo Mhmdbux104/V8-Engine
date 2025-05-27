@@ -231,6 +231,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36e3bbd8_c647675f",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T15:30:05Z",
+      "side": 1,
+      "message": "You didn\u0027t like the idea of the DCHECK?",
+      "parentUuid": "dc98d541_710a6b95",
+      "revId": "85d76175596074caf79ad94e16ae32c355225c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c515a871_32789e34",
         "filename": "src/wasm/wasm-code-coverage.h",
         "patchSetId": 10
