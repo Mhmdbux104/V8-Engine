@@ -33,7 +33,13 @@ namespace {
 
 inline bool IsJSArrayFastElementMovingAllowed(Isolate* isolate,
                                               Tagged<JSArray> receiver) {
-  return JSObject::PrototypeHasNoElements(isolate, receiver);
+  Tagged<NativeContext> context = receiver->GetCreationContext().value();
+  Tagged<Map> map = receiver->map();
+  if (V8_LIKELY(map->prototype() == context->initial_array_prototype()) &&
+      Protectors::IsNoElementsIntact(isolate)) {
+    return true;
+  }
+  return V8_LIKELY(JSObject::PrototypeHasNoElements(isolate, receiver));
 }
 
 inline bool HasSimpleElements(Tagged<JSObject> current) {
@@ -103,13 +109,13 @@ void MatchArrayElementsKindToArguments(Isolate* isolate,
 // This is enough for deleting elements, but not enough for adding them (cf.
 // IsJSArrayWithAddableFastElements). Returns |false| if not applicable.
 V8_WARN_UNUSED_RESULT
-inline bool IsJSArrayWithExtensibleFastElements(Isolate* isolate,
-                                                DirectHandle<Object> receiver,
-                                                DirectHandle<JSArray>* array) {
-  if (!TryCast<JSArray>(receiver, array)) return false;
-  ElementsKind origin_kind = (*array)->GetElementsKind();
-  if (IsFastElementsKind(origin_kind)) {
-    DCHECK(!IsDictionaryElementsKind(origin_kind));
+V8_INLINE bool IsJSArrayWithExtensibleFastElements(
+    Isolate* isolate, DirectHandle<Object> receiver,
+    ElementsKind* elements_kind, DirectHandle<JSArray>* array) {
+  if (V8_UNLIKELY(!TryCast<JSArray>(receiver, array))) return false;
+  *elements_kind = (*array)->GetElementsKind();
+  if (V8_LIKELY(IsFastElementsKind(*elements_kind))) {
+    DCHECK(!IsDictionaryElementsKind(*elements_kind));
     DCHECK((*array)->map()->is_extensible());
     return true;
   }
@@ -121,8 +127,9 @@ inline bool IsJSArrayWithExtensibleFastElements(Isolate* isolate,
 V8_WARN_UNUSED_RESULT
 inline bool IsJSArrayWithAddableFastElements(Isolate* isolate,
                                              DirectHandle<Object> receiver,
+                                             ElementsKind* kind,
                                              DirectHandle<JSArray>* array) {
-  if (!IsJSArrayWithExtensibleFastElements(isolate, receiver, array))
+  if (!IsJSArrayWithExtensibleFastElements(isolate, receiver, kind, array))
     return false;
 
   // If there may be elements accessors in the prototype chain, the fast path
@@ -159,11 +166,12 @@ V8_WARN_UNUSED_RESULT Maybe<double> GetRelativeIndex(Isolate* isolate,
 }
 
 // Returns "length", has "fast-path" for JSArrays.
-V8_WARN_UNUSED_RESULT Maybe<double> GetLengthProperty(
+V8_WARN_UNUSED_RESULT Maybe<size_t> GetLengthProperty(
     Isolate* isolate, DirectHandle<JSReceiver> receiver) {
-  if (IsJSArray(*receiver)) {
+  if (V8_LIKELY(IsJSArray(*receiver))) {
     auto array = Cast<JSArray>(receiver);
-    double length = Object::NumberValue(array->length());
+    size_t length;
+    CHECK(Object::ToIntegerIndex(array->length(), &length));
     DCHECK(0 <= length && length <= kMaxSafeInteger);
 
     return Just(length);
@@ -172,14 +180,14 @@ V8_WARN_UNUSED_RESULT Maybe<double> GetLengthProperty(
   DirectHandle<Object> raw_length_number;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, raw_length_number,
-      Object::GetLengthFromArrayLike(isolate, receiver), Nothing<double>());
-  return Just(Object::NumberValue(*raw_length_number));
+      Object::GetLengthFromArrayLike(isolate, receiver), Nothing<size_t>());
+  return Just(static_cast<size_t>(Object::NumberValue(*raw_length_number)));
 }
 
 // Set "length" property, has "fast-path" for JSArrays.
 // Returns Nothing if something went wrong.
 V8_WARN_UNUSED_RESULT MaybeDirectHandle<Object> SetLengthProperty(
-    Isolate* isolate, DirectHandle<JSReceiver> receiver, double length) {
+    Isolate* isolate, DirectHandle<JSReceiver> receiver, size_t length) {
   if (IsJSArray(*receiver)) {
     DirectHandle<JSArray> array = Cast<JSArray>(receiver);
     if (!JSArray::HasReadOnlyLength(array)) {
@@ -263,7 +271,8 @@ V8_WARN_UNUSED_RESULT bool TryFastArrayFill(
   if (!IsJSObject(*receiver)) return false;
 
   DirectHandle<JSArray> array;
-  if (!IsJSArrayWithAddableFastElements(isolate, receiver, &array)) {
+  ElementsKind kind;
+  if (!IsJSArrayWithAddableFastElements(isolate, receiver, &kind, &array)) {
     return false;
   }
 
@@ -365,7 +374,7 @@ BUILTIN(ArrayPrototypeFill) {
       isolate, receiver, Object::ToObject(isolate, args.receiver()));
 
   // 2. Let len be ? ToLength(? Get(O, "length")).
-  double length;
+  size_t length;
   MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, length, GetLengthProperty(isolate, receiver));
 
@@ -472,7 +481,8 @@ BUILTIN(ArrayPush) {
   HandleScope scope(isolate);
   DirectHandle<Object> receiver = args.receiver();
   DirectHandle<JSArray> array;
-  if (!IsJSArrayWithAddableFastElements(isolate, receiver, &array)) {
+  ElementsKind kind;
+  if (!IsJSArrayWithAddableFastElements(isolate, receiver, &kind, &array)) {
     return GenericArrayPush(isolate, &args);
   }
 
@@ -566,7 +576,8 @@ BUILTIN(ArrayPop) {
   HandleScope scope(isolate);
   DirectHandle<Object> receiver = args.receiver();
   DirectHandle<JSArray> array;
-  if (!IsJSArrayWithExtensibleFastElements(isolate, receiver, &array)) {
+  ElementsKind kind;
+  if (!IsJSArrayWithExtensibleFastElements(isolate, receiver, &kind, &array)) {
     return GenericArrayPop(isolate, &args);
   }
 
@@ -579,27 +590,24 @@ BUILTIN(ArrayPop) {
 
   DirectHandle<Object> result;
   if (IsJSArrayFastElementMovingAllowed(isolate, *array)) {
-    // Fast Elements Path
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result, array->GetElementsAccessor()->Pop(isolate, array));
-  } else {
-    // Use Slow Lookup otherwise
-    uint32_t new_length = len - 1;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result, JSReceiver::GetElement(isolate, array, new_length));
-
-    // The length could have become read-only during the last GetElement() call,
-    // so check again.
-    if (JSArray::HasReadOnlyLength(array)) {
-      THROW_NEW_ERROR_RETURN_FAILURE(
-          isolate, NewTypeError(MessageTemplate::kStrictReadOnlyProperty,
-                                isolate->factory()->length_string(),
-                                Object::TypeOf(isolate, array), array));
-    }
-    bool set_len_ok;
-    MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, set_len_ok, JSArray::SetLength(isolate, array, new_length));
+    return ElementsAccessor::ForKind(kind)->Pop(isolate, array);
   }
+  // Use Slow Lookup otherwise
+  uint32_t new_length = len - 1;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, result, JSReceiver::GetElement(isolate, array, new_length));
+
+  // The length could have become read-only during the last GetElement() call,
+  // so check again.
+  if (JSArray::HasReadOnlyLength(array)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kStrictReadOnlyProperty,
+                              isolate->factory()->length_string(),
+                              Object::TypeOf(isolate, array), array));
+  }
+  bool set_len_ok;
+  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, set_len_ok, JSArray::SetLength(isolate, array, new_length));
 
   return *result;
 }
@@ -607,18 +615,15 @@ BUILTIN(ArrayPop) {
 namespace {
 
 // Returns true, iff we can use ElementsAccessor for shifting.
-V8_WARN_UNUSED_RESULT bool CanUseFastArrayShift(
-    Isolate* isolate, DirectHandle<JSReceiver> receiver) {
-  if (V8_COMPRESS_POINTERS_8GB_BOOL) return false;
+V8_WARN_UNUSED_RESULT bool CanUseFastArrayShift(Isolate* isolate,
+                                                DirectHandle<Object> receiver,
+                                                ElementsKind* kind) {
+  if constexpr (V8_COMPRESS_POINTERS_8GB_BOOL) return false;
 
   DirectHandle<JSArray> array;
-  if (!IsJSArrayWithExtensibleFastElements(isolate, receiver, &array)) {
-    return false;
-  }
-  if (!IsJSArrayFastElementMovingAllowed(isolate, *array)) {
-    return false;
-  }
-  return !JSArray::HasReadOnlyLength(array);
+  return IsJSArrayWithExtensibleFastElements(isolate, receiver, kind, &array) &&
+         IsJSArrayFastElementMovingAllowed(isolate, *array) &&
+         !JSArray::HasReadOnlyLength(array);
 }
 
 V8_WARN_UNUSED_RESULT Tagged<Object> GenericArrayShift(
@@ -684,13 +689,19 @@ V8_WARN_UNUSED_RESULT Tagged<Object> GenericArrayShift(
 BUILTIN(ArrayShift) {
   HandleScope scope(isolate);
 
+  ElementsKind kind;
+  if (V8_LIKELY(CanUseFastArrayShift(isolate, args.receiver(), &kind))) {
+    DirectHandle<JSArray> array = Cast<JSArray>(args.receiver());
+    return ElementsAccessor::ForKind(kind)->Shift(isolate, array);
+  }
+
   // 1. Let O be ? ToObject(this value).
   DirectHandle<JSReceiver> receiver;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, receiver, Object::ToObject(isolate, args.receiver()));
 
   // 2. Let len be ? ToLength(? Get(O, "length")).
-  double length;
+  size_t length;
   MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, length, GetLengthProperty(isolate, receiver));
 
@@ -702,12 +713,6 @@ BUILTIN(ArrayShift) {
 
     // b. Return undefined.
     return ReadOnlyRoots(isolate).undefined_value();
-  }
-
-  if (CanUseFastArrayShift(isolate, receiver)) {
-    DirectHandle<JSArray> array = Cast<JSArray>(receiver);
-    RETURN_RESULT_OR_FAILURE(
-        isolate, array->GetElementsAccessor()->Shift(isolate, array));
   }
 
   return GenericArrayShift(isolate, receiver, length);
