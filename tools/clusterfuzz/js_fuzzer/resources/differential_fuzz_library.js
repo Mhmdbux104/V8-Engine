@@ -22,11 +22,35 @@ var __hash = 0;
   const map = Array.prototype.map;
   const substring = String.prototype.substring;
   const toString = Object.prototype.toString;
+  const stringify = JSON.stringify;
+
+  const BigIntValueOf = BigInt.prototype.valueOf;
+  const BooleanValueOf = Boolean.prototype.valueOf;
+  const DateValueOf = Date.prototype.valueOf;
+  const NumberValueOf = Number.prototype.valueOf;
+  const StringValueOf = String.prototype.valueOf;
 
   const wrapped = (inner) => inner ? `{${inner}}` : "";
 
   // For standard cases use original prettyPrinted from mjsunit.
   const origPrettyPrinted = prettyPrinted;
+
+  function ValueOf(value) {
+    switch (classOf(value)) {
+      case "Number":
+        return NumberPrototypeValueOf.call(value);
+      case "BigInt":
+        return BigIntPrototypeValueOf.call(value);
+      case "String":
+        return StringPrototypeValueOf.call(value);
+      case "Boolean":
+        return BooleanPrototypeValueOf.call(value);
+      case "Date":
+        return DatePrototypeValueOf.call(value);
+      default:
+        return value;
+    }
+  }
 
   // Override prettyPrinted with a version that also recursively prints
   // objects, arrays and object properties with a depth of 4. We don't track
@@ -36,22 +60,30 @@ var __hash = 0;
       return "...";
     }
     switch (typeof value) {
+      case "string":
+        return stringify(value);
+      case "bigint":
+        return String(value) + "n";
+      case "number":
+        if (value === 0 && (1 / value) < 0) return "-0";
+      case "boolean":
+      case "undefined":
+      case "symbol":
+        return String(value);
       case "function":
         return prettyPrintedFunction(value, depth);
       case "object":
         if (value === null) return "null";
         let typedArray = false;
         if (value instanceof Array) return prettyPrintedArray(value, depth);
-        if (value instanceof Set) return prettyPrintedSet(value, depth);
+        if (value instanceof BigInt) return prettyWithClass(value, depth);
+        if (value instanceof Boolean) return prettyWithClass(value, depth);
+        if (value instanceof Date) return prettyWithClass(value, depth);
         if (value instanceof Map) return prettyPrintedMap(value, depth);
-        if (value instanceof Number ||
-            value instanceof BigInt ||
-            value instanceof String ||
-            value instanceof Boolean ||
-            value instanceof Date ||
-            value instanceof RegExp) {
-          return prettyPrintedObjectFallback(value, depth);
-        }
+        if (value instanceof Number) return prettyWithClass(value, depth);
+        if (value instanceof Set) return prettyPrintedSet(value, depth);
+        if (value instanceof String) return prettyWithClass(value, depth);
+        if (value instanceof RegExp) return prettyWithProperties(value, depth);
 
         if (value instanceof Int8Array ||
             value instanceof Uint8Array ||
@@ -64,13 +96,12 @@ var __hash = 0;
             value instanceof Float64Array ||
             value instanceof BigInt64Array ||
             value instanceof BigUint64Array) {
-          return prettyPrintedObjectFallback(value, depth, true);
+          return prettyPrintedTypedArray(value, depth);
         }
 
         return prettyPrintedObject(value, depth);
     }
-    // Fall through to original version for all other types.
-    return origPrettyPrinted(value);
+    return String(value);
   }
 
   function prettyPrintedObjectProperties(object, depth, forArray) {
@@ -110,9 +141,20 @@ var __hash = 0;
     return `${object.constructor.name || "Object"}{${content}}`;
   }
 
-  function prettyPrintedObjectFallback(object, depth, array=false) {
+  function prettyWithClass(object, depth) {
+    const props = prettyPrintedObjectProperties(object, depth, false);
+    const name = object.constructor?.name ?? "Object";
+    return `${name}(${prettyPrinted(object.valueOf())})${wrapped(props)}`;
+  }
+
+  function prettyPrintedTypedArray(object, depth) {
+    const props = prettyPrintedObjectProperties(object, depth, true);
+    return `${object.constructor.name}[${object.join(",")}]${wrapped(props)}`;
+  }
+
+  function prettyWithProperties(object, depth, array=false) {
     const props = prettyPrintedObjectProperties(object, depth, array);
-    return `${origPrettyPrinted(object)}${wrapped(props)}`;
+    return `${object.toString()}${wrapped(props)}`;
   }
 
   function prettyPrintedFunction(fun, depth) {
