@@ -128,12 +128,21 @@ const char* ExternalReferenceTable::ResolveSymbol(void* address) {
 
 // static
 void ExternalReferenceTable::InitializeOncePerIsolateGroup(
-    MemorySpan<Address> shared_external_references) {
+    IsolateGroup* group, MemorySpan<Address> shared_external_references) {
   int index = 0;
 
   // kNullAddress is preserved through serialization/deserialization.
   AddIsolateIndependent(kNullAddress, &index, shared_external_references);
+
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+  Sandbox* old_sandbox = Sandbox::current();
+  Sandbox::set_current(group->sandbox());
+#endif
   AddIsolateIndependentReferences(&index, shared_external_references);
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+  Sandbox::set_current(old_sandbox);
+#endif
+
   AddBuiltins(&index, shared_external_references);
   AddRuntimeFunctions(&index, shared_external_references);
   AddAccessors(&index, shared_external_references);

@@ -69,7 +69,7 @@ class ExternalReferenceTable {
   }
 
   static void InitializeOncePerIsolateGroup(
-      MemorySpan<Address> shared_external_references);
+      IsolateGroup* group, MemorySpan<Address> shared_external_references);
   static const char* NameOfIsolateIndependentAddress(
       Address address, MemorySpan<Address> shared_external_references);
 

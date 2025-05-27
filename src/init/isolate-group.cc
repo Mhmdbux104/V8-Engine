@@ -354,7 +354,7 @@ IsolateGroup* IsolateGroup::New() {
   // configurations.
   IsolateGroupAccessScope group_access_scope(group);
   ExternalReferenceTable::InitializeOncePerIsolateGroup(
-      group->external_ref_table());
+      group, group->external_ref_table());
   return group;
 }
 

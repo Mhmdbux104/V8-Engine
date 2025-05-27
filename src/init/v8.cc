@@ -233,7 +233,7 @@ void V8::Initialize() {
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   ExternalReferenceTable::InitializeOncePerIsolateGroup(
-      IsolateGroup::current()->external_ref_table());
+      IsolateGroup::current(), IsolateGroup::current()->external_ref_table());
   AdvanceStartupState(V8StartupState::kV8Initialized);
 }
 
