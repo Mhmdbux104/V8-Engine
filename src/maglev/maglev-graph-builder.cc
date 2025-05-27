@@ -11657,6 +11657,8 @@ ReduceResult MaglevGraphBuilder::BuildCallWithFeedback(
           CHECK(scope_info.HasContext());
           graph()->record_scope_info(context, scope_info);
         }
+        known_node_aspects().set_may_have_aliasing_contexts(
+            KnownNodeAspects::ContextSlotLoadsAlias::Yes);
         PROCESS_AND_RETURN_IF_DONE(
             TryBuildCallKnownJSFunction(
                 context, target_node,

@@ -446,6 +446,10 @@ struct KnownNodeAspects {
     DCHECK_NE(may_have_aliasing_contexts_, ContextSlotLoadsAlias::Invalid);
     return may_have_aliasing_contexts_;
   }
+  void set_may_have_aliasing_contexts(ContextSlotLoadsAlias value) {
+    DCHECK_NE(may_have_aliasing_contexts_, ContextSlotLoadsAlias::Invalid);
+    may_have_aliasing_contexts_ = value;
+  }
   void UpdateMayHaveAliasingContexts(ValueNode* context) {
     if (context->Is<InitialValue>()) {
       if (may_have_aliasing_contexts() == ContextSlotLoadsAlias::None) {
