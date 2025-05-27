@@ -2057,14 +2057,6 @@ void CopyOrMoveRangeImpl(Heap* heap, Tagged<HeapObject> dst_object,
   DCHECK_GT(len, 0);
   DCHECK_NE(dst_object->map(), ReadOnlyRoots(heap).fixed_cow_array_map());
 
-  MemoryChunk* dst_chunk = MemoryChunk::FromHeapObject(dst_object);
-  // Young generation object with marking being off, we can use plain memcopy
-  // without write barriers.
-  if (!dst_chunk->IsFlagSet(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING)) {
-    non_atomic_op(dst_slot, src_slot, len);
-    return;
-  }
-
   const TSlot dst_end(dst_slot + len);
   // Falling through here means either old generation object or marking being
   // on.
@@ -2086,8 +2078,8 @@ void CopyOrMoveRangeImpl(Heap* heap, Tagged<HeapObject> dst_object,
 }  // namespace
 
 template <typename TSlot>
-void Heap::MoveRange(Tagged<HeapObject> dst_object, const TSlot dst_slot,
-                     const TSlot src_slot, int len, WriteBarrierMode mode) {
+void Heap::MoveRangeImpl(Tagged<HeapObject> dst_object, const TSlot dst_slot,
+                         const TSlot src_slot, int len, WriteBarrierMode mode) {
   // Ensure no range overflow.
   DCHECK(dst_slot < TSlot(dst_slot + len));
   DCHECK(src_slot < src_slot + len);
@@ -2125,16 +2117,16 @@ void Heap::MoveRange(Tagged<HeapObject> dst_object, const TSlot dst_slot,
                       atomic_callback, non_atomic_callback);
 }
 
-template V8_EXPORT_PRIVATE void Heap::MoveRange<ObjectSlot>(
+template V8_EXPORT_PRIVATE void Heap::MoveRangeImpl<ObjectSlot>(
     Tagged<HeapObject> dst_object, ObjectSlot dst_slot, ObjectSlot src_slot,
     int len, WriteBarrierMode mode);
-template V8_EXPORT_PRIVATE void Heap::MoveRange<MaybeObjectSlot>(
+template V8_EXPORT_PRIVATE void Heap::MoveRangeImpl<MaybeObjectSlot>(
     Tagged<HeapObject> dst_object, MaybeObjectSlot dst_slot,
     MaybeObjectSlot src_slot, int len, WriteBarrierMode mode);
 
 template <typename TSlot>
-void Heap::CopyRange(Tagged<HeapObject> dst_object, const TSlot dst_slot,
-                     const TSlot src_slot, int len, WriteBarrierMode mode) {
+void Heap::CopyRangeImpl(Tagged<HeapObject> dst_object, const TSlot dst_slot,
+                         const TSlot src_slot, int len, WriteBarrierMode mode) {
   // Ensure ranges do not overlap.
   DCHECK(TSlot(dst_slot + len) <= src_slot || (src_slot + len) <= dst_slot);
 
@@ -2156,10 +2148,10 @@ void Heap::CopyRange(Tagged<HeapObject> dst_object, const TSlot dst_slot,
                       atomic_callback, non_atomic_callback);
 }
 
-template V8_EXPORT_PRIVATE void Heap::CopyRange<ObjectSlot>(
+template V8_EXPORT_PRIVATE void Heap::CopyRangeImpl<ObjectSlot>(
     Tagged<HeapObject> dst_object, ObjectSlot dst_slot, ObjectSlot src_slot,
     int len, WriteBarrierMode mode);
-template V8_EXPORT_PRIVATE void Heap::CopyRange<MaybeObjectSlot>(
+template V8_EXPORT_PRIVATE void Heap::CopyRangeImpl<MaybeObjectSlot>(
     Tagged<HeapObject> dst_object, MaybeObjectSlot dst_slot,
     MaybeObjectSlot src_slot, int len, WriteBarrierMode mode);
 

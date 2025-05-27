@@ -445,6 +445,43 @@ IgnoreLocalGCRequests::~IgnoreLocalGCRequests() {
   heap_->ignore_local_gc_requests_depth_--;
 }
 
+template <typename TSlot>
+void Heap::CopyRange(Tagged<HeapObject> dst_object, const TSlot dst_slot,
+                     const TSlot src_slot, int len, WriteBarrierMode mode) {
+  DCHECK_GT(len, 0);
+  DCHECK_NE(dst_object->map(), ReadOnlyRoots(this).fixed_cow_array_map());
+
+  MemoryChunk* dst_chunk = MemoryChunk::FromHeapObject(dst_object);
+  // Young generation object with marking being off, we can use plain memcopy
+  // without write barriers.
+  if (V8_LIKELY(!dst_chunk->IsFlagSet(
+          MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING))) {
+    MemCopy(dst_slot.ToVoidPtr(), src_slot.ToVoidPtr(), len * kTaggedSize);
+    return;
+  }
+  CopyRangeImpl(dst_object, dst_slot, src_slot, len, mode);
+}
+
+template <typename TSlot>
+void Heap::MoveRange(Tagged<HeapObject> dst_object, const TSlot dst_slot,
+                     const TSlot src_slot, int len, WriteBarrierMode mode) {
+  DCHECK_GT(len, 0);
+  DCHECK_NE(dst_object->map(), ReadOnlyRoots(this).fixed_cow_array_map());
+  // Ensure no range overflow.
+  DCHECK(dst_slot < TSlot(dst_slot + len));
+  DCHECK(src_slot < src_slot + len);
+
+  MemoryChunk* dst_chunk = MemoryChunk::FromHeapObject(dst_object);
+  // Young generation object with marking being off, we can use plain memcopy
+  // without write barriers.
+  if (V8_LIKELY(!dst_chunk->IsFlagSet(
+          MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING))) {
+    MemMove(dst_slot.ToVoidPtr(), src_slot.ToVoidPtr(), len * kTaggedSize);
+    return;
+  }
+  MoveRangeImpl(dst_object, dst_slot, src_slot, len, mode);
+}
+
 }  // namespace internal
 }  // namespace v8
 

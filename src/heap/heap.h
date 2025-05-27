@@ -445,16 +445,14 @@ class Heap final {
   // Move `len` tagged elements from `src_slot` to `dst_slot` of `dst_object`.
   // The source and destination memory ranges can overlap.
   template <typename TSlot>
-  V8_EXPORT_PRIVATE void MoveRange(Tagged<HeapObject> dst_object,
-                                   TSlot dst_slot, TSlot src_slot, int len,
-                                   WriteBarrierMode mode);
+  V8_INLINE void MoveRange(Tagged<HeapObject> dst_object, TSlot dst_slot,
+                           TSlot src_slot, int len, WriteBarrierMode mode);
 
   // Copy `len` tagged elements from `src_slot` to `dst_slot` of `dst_object`.
   // The source and destination memory ranges must not overlap.
   template <typename TSlot>
-  V8_EXPORT_PRIVATE void CopyRange(Tagged<HeapObject> dst_object,
-                                   TSlot dst_slot, TSlot src_slot, int len,
-                                   WriteBarrierMode mode);
+  V8_INLINE void CopyRange(Tagged<HeapObject> dst_object, TSlot dst_slot,
+                           TSlot src_slot, int len, WriteBarrierMode mode);
 
   // Initialize a filler object to keep the ability to iterate over the heap
   // when introducing gaps within pages. This method will verify that no slots
@@ -1776,6 +1774,20 @@ class Heap final {
 #undef ROOT_ACCESSOR
 
   int NumberOfScavengeTasks();
+
+  // Move `len` tagged elements from `src_slot` to `dst_slot` of `dst_object`.
+  // The source and destination memory ranges can overlap.
+  template <typename TSlot>
+  V8_EXPORT_PRIVATE void MoveRangeImpl(Tagged<HeapObject> dst_object,
+                                       TSlot dst_slot, TSlot src_slot, int len,
+                                       WriteBarrierMode mode);
+
+  // Copy `len` tagged elements from `src_slot` to `dst_slot` of `dst_object`.
+  // The source and destination memory ranges must not overlap.
+  template <typename TSlot>
+  V8_EXPORT_PRIVATE void CopyRangeImpl(Tagged<HeapObject> dst_object,
+                                       TSlot dst_slot, TSlot src_slot, int len,
+                                       WriteBarrierMode mode);
 
   // Checks whether a global GC is necessary
   GarbageCollector SelectGarbageCollector(AllocationSpace space,
