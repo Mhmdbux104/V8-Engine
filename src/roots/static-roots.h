@@ -1054,18 +1054,18 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kShadowRealmScopeInfo = 0x6015;
   static constexpr Tagged_t kManyClosuresCell = 0x602d;
   static constexpr Tagged_t kPreallocatedNumberStringTable = 0x603d;
-  static constexpr Tagged_t kWasmNullPadding = 0x6775;
-  static constexpr Tagged_t kWasmNull = 0xfffd;
-  static constexpr Tagged_t kJSMessageObjectMap = 0x20001;
-  static constexpr Tagged_t kExternalMap = 0x20029;
-  static constexpr Tagged_t kCppHeapExternalMap = 0x20051;
-  static constexpr Tagged_t kJSSharedArrayMap = 0x20079;
-  static constexpr Tagged_t kJSAtomicsMutexMap = 0x200c1;
-  static constexpr Tagged_t kJSAtomicsConditionMap = 0x200e9;
-  static constexpr Tagged_t kNoOpInterceptorInfo = 0x20111;
+  static constexpr Tagged_t kWasmNullPadding = 0x122f5;
+  static constexpr Tagged_t kWasmNull = 0x1fffd;
+  static constexpr Tagged_t kJSMessageObjectMap = 0x30001;
+  static constexpr Tagged_t kExternalMap = 0x30029;
+  static constexpr Tagged_t kCppHeapExternalMap = 0x30051;
+  static constexpr Tagged_t kJSSharedArrayMap = 0x30079;
+  static constexpr Tagged_t kJSAtomicsMutexMap = 0x300c1;
+  static constexpr Tagged_t kJSAtomicsConditionMap = 0x300e9;
+  static constexpr Tagged_t kNoOpInterceptorInfo = 0x30111;
 
   static constexpr Tagged_t kFirstAllocatedRoot = 0x11;
-  static constexpr Tagged_t kLastAllocatedRoot = 0x20111;
+  static constexpr Tagged_t kLastAllocatedRoot = 0x30111;
 };
 
 static constexpr std::array<Tagged_t, 1034> StaticReadOnlyRootsPointerTable = {

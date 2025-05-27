@@ -370,6 +370,11 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   V8_WARN_UNUSED_RESULT MaybeHandle<SeqTwoByteString> NewRawSharedTwoByteString(
       int length);
 
+  // Creates internalized number string in read only space without putting
+  // it into StringTable. Used by initial heap setup to populate preallocated
+  // number string table.
+  Handle<String> NewPreallocatedNumberString(uint32_t value);
+
   // Allocates a new BigInt with {length} digits. Only to be used by
   // MutableBigInt::New*.
   Handle<FreshlyAllocatedBigInt> NewBigInt(

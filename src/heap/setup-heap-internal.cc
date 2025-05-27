@@ -1107,8 +1107,17 @@ bool Heap::CreateReadOnlyObjects() {
       Context::BIGINT_FUNCTION_INDEX);
 
   for (const ConstantStringInit& entry : kNotImportantConstantStringTable) {
-    DirectHandle<String> str = factory->InternalizeString(entry.contents);
-    roots_table()[entry.index] = str->ptr();
+    if (entry.index >= RootIndex::kzero_string &&
+        entry.index <= RootIndex::knine_string) {
+      int value = static_cast<int>(entry.index) -
+                  static_cast<int>(RootIndex::kzero_string);
+      Handle<String> str = factory->NewPreallocatedNumberString(value);
+      roots_table()[entry.index] = str->ptr();
+
+    } else {
+      DirectHandle<String> str = factory->InternalizeString(entry.contents);
+      roots_table()[entry.index] = str->ptr();
+    }
   }
 
 #define ENSURE_SINGLE_CHAR_STRINGS_ARE_SINGLE_CHAR(_, name, contents) \
@@ -1304,11 +1313,9 @@ bool Heap::CreateReadOnlyObjects() {
 
     // This code duplicates FactoryBase::SmiToNumber.
     for (int i = 10; i < kPreallocatedNumberStringTableSize; ++i) {
-      std::string_view string = IntToStringView(i, buffer);
-      Handle<String> str = factory->InternalizeString(
-          base::OneByteVector(string.data(), string.length()));
-
+      Handle<String> str = factory->NewPreallocatedNumberString(i);
       DCHECK(ReadOnlyHeap::Contains(*str));
+
       preallocated_number_string_table->set(i, *str);
     }
     set_preallocated_number_string_table(*preallocated_number_string_table);

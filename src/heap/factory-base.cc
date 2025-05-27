@@ -1004,6 +1004,34 @@ MaybeHandle<String> FactoryBase<Impl>::NewStringFromOneByte(
             string.begin(), length);
   return result;
 }
+
+template <typename Impl>
+Handle<String> FactoryBase<Impl>::NewPreallocatedNumberString(uint32_t value) {
+  // Only these numbers bypass internalized string table.
+  DCHECK_LT(value, kPreallocatedNumberStringTableSize);
+
+  char arr[16];
+  base::Vector<char> buffer(arr, arraysize(arr));
+  std::string_view string = IntToStringView(value, buffer);
+
+  int length = static_cast<int>(string.length());
+  Handle<SeqOneByteString> result =
+      AllocateRawOneByteInternalizedString(length, String::kEmptyHashField);
+  CHECK(ReadOnlyHeap::Contains(*result));
+
+  DisallowGarbageCollection no_gc;
+  // Copy the characters into the new object.
+  // SharedStringAccessGuardIfNeeded is NotNeeded because {result} is freshly
+  // allocated and hasn't escaped the factory yet, so it can't be concurrently
+  // accessed.
+  CopyChars(Cast<SeqOneByteString>(*result)->GetChars(
+                no_gc, SharedStringAccessGuardIfNeeded::NotNeeded()),
+            string.data(), length);
+
+  result->EnsureHash();
+  return result;
+}
+
 namespace {
 
 template <typename Impl>

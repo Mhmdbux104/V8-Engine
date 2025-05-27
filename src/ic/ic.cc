@@ -1484,7 +1484,9 @@ KeyType TryConvertKey(Handle<Object> key, Isolate* isolate, intptr_t* index_out,
     return kIntPtr;
   }
   if (IsString(*key)) {
-    key = isolate->factory()->InternalizeString(Cast<String>(key));
+    // Don't internalize the key yet, in order to avoid pollution of
+    // internalized string table.
+    Cast<String>(*key)->EnsureRawHash();
     uint32_t maybe_array_index;
     if (Cast<String>(*key)->AsArrayIndex(&maybe_array_index)) {
       if (maybe_array_index <= INT_MAX) {
@@ -1495,6 +1497,7 @@ KeyType TryConvertKey(Handle<Object> key, Isolate* isolate, intptr_t* index_out,
       // that the IC could handle. Don't try to take the named-property path.
       return kBailout;
     }
+    key = isolate->factory()->InternalizeString(Cast<String>(key));
     *name_out = Cast<String>(key);
     return kName;
   }

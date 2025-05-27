@@ -2913,7 +2913,7 @@ constexpr uint64_t kInvalidWasmSignatureHash = ~uint64_t{0};
 
 enum class CallJumpMode { kCall, kTailCall };
 
-constexpr int kPreallocatedNumberStringTableSize = 100;
+constexpr int kPreallocatedNumberStringTableSize = 2500;
 
 enum class SilenceNanMode {
   kSilenceUndefined,

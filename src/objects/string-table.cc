@@ -425,12 +425,29 @@ DirectHandle<String> StringTable::LookupKey(IsolateT* isolate,
   // allocation if another write also did an allocation. This assumes that
   // writes are rarer than reads.
 
+  // First try to check if the string represents one of the preallocated
+  // number strings.
+  {
+    uint32_t field = key->raw_hash_field();
+
+    if (String::ContainsCachedArrayIndex(field)) {
+      uint32_t index = String::ArrayIndexValueBits::decode(field);
+      // Get the string from preallocated number string table.
+      if (index < kPreallocatedNumberStringTableSize) {
+        ReadOnlyRoots roots(isolate_);
+        Tagged<String> result =
+            Cast<String>(roots.preallocated_number_string_table()->get(index));
+        return handle(result, isolate_);
+      }
+    }
+  }
+
   // Load the current string table data, in case another thread updates the
   // data while we're reading.
   Data* const current_data = data_.load(std::memory_order_acquire);
   OffHeapStringHashSet& current_table = current_data->table();
 
-  // First try to find the string in the table. This is safe to do even if the
+  // Try to find the string in the table. This is safe to do even if the
   // table is now reallocated; we won't find a stale entry in the old table
   // because the new table won't delete it's corresponding entry until the
   // string is dead, in which case it will die in this table too and worst
