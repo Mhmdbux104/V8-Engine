@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5107e1_2053213b",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-27T21:36:22Z",
+      "side": 1,
+      "message": "n.b. this manual DEPS roll will probably not be needed by the time this CL is approved, but it is needed in its current state to pull in the temporal_rs update.",
+      "revId": "7120ce8b02c363a6a8cff4605d07bb3b38f0d496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
