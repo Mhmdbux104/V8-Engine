@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30fece7e_ae19fb38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-27T12:21:59Z",
+      "side": 1,
+      "message": "+Igor\nAs discussed, I am landing this now while Igor is working on a fix for the string length getter.",
+      "revId": "a8cce32a04dc426d6cc2b583ccdb1fcf9858075a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8af3de8_62b52cb0",
