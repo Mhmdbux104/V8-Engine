@@ -16,6 +16,115 @@
       "message": "Jakob and Nico, PTAL.",
       "revId": "5636d4f71fa5b8c1c3f1d2f44dbcc5ada395b01e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd18b243_f6490792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T17:52:46Z",
+      "side": 1,
+      "message": "LGTM with comments. Thanks for fixing this!",
+      "revId": "5636d4f71fa5b8c1c3f1d2f44dbcc5ada395b01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21cf3407_ce5b57c0",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T17:52:46Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `nan`?\n\nSame below (657).",
+      "range": {
+        "startLine": 645,
+        "startChar": 34,
+        "endLine": 645,
+        "endChar": 37
+      },
+      "revId": "5636d4f71fa5b8c1c3f1d2f44dbcc5ada395b01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8727fa_f13768b2",
+        "filename": "test/mjsunit/regress/wasm/regress-419199730.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T17:52:46Z",
+      "side": 1,
+      "message": "I\u0027d drop all these flags (and the `%IsLiftoffFunction` asserts). There\u0027s no harm in letting the test driver run this test in different modes, is there? It\u0027s fine to trust that one of the runs will be in the default configuration, where functions start out as Liftoff. (Manually triggering tier-up makes sense to ensure that the optimizing compiler is tested.)",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 60
+      },
+      "revId": "5636d4f71fa5b8c1c3f1d2f44dbcc5ada395b01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3df1e0_07a8c613",
+        "filename": "test/mjsunit/regress/wasm/regress-419199730.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T17:52:46Z",
+      "side": 1,
+      "message": "Why do we need two functions?\n\nWouldn\u0027t the following simplification be enough to replace lines 22-38:\n\n```\nconst nan_pattern \u003d 0xfff9_0000|0;\nassertEquals(nan_pattern, F32NanSub(0));\n%WasmTierUpFunction(F32NanSub);\nassertEquals(nan_pattern, F32NanSub(0));\n```\n\nIf you want to have two functions, the second one could have the NaN as the rhs :-)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 73
+      },
+      "revId": "5636d4f71fa5b8c1c3f1d2f44dbcc5ada395b01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b4b179d_7beb73f3",
+        "filename": "test/mjsunit/regress/wasm/regress-419199730.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-27T17:52:46Z",
+      "side": 1,
+      "message": "Does it need to be dynamic tiering? `%WasmTierUpFunction(F32NanSubOpt)` is much more efficient because it doesn\u0027t need a loop.",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "5636d4f71fa5b8c1c3f1d2f44dbcc5ada395b01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
