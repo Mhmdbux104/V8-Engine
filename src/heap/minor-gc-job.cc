@@ -11,6 +11,7 @@
 #include "src/flags/flags.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/scavenger.h"
 #include "src/init/v8.h"
 #include "src/tasks/cancelable-task.h"
 
@@ -84,6 +85,9 @@ class ScheduleMinorGCTaskObserver final : public AllocationObserver {
     heap_->allocator()->new_space_allocator()->RemoveAllocationObserver(this);
     DCHECK(was_added_to_space_);
     was_added_to_space_ = false;
+    if (!v8_flags.minor_ms) {
+      heap_->scavenger_collector_->Prepare();
+    }
   }
 
  private:
