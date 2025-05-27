@@ -16,6 +16,23 @@
       "message": "Back-porting to 13.8",
       "revId": "ff0eaf4912b0047b051ffaf34c86fcbcbf49e1fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ada201d_c6ace95e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-27T08:44:14Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ff0eaf4912b0047b051ffaf34c86fcbcbf49e1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
