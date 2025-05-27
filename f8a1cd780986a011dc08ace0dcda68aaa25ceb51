@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d7bca0_4f2f185d",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T20:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2209ecb7_1adf8add",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd188638_1597d3f2",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce33895e_be961d21",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T20:34:31Z",
+      "side": 1,
+      "message": "Yes, I think we should ignore atomicity :) Added the comment.",
+      "parentUuid": "bd188638_1597d3f2",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d1d242c_275119dd",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-05-27T15:30:05Z",
       "side": 1,
       "message": "Please add a short comment to each field, and mention that the code ranges are kept alive via a `shared_ptr` in the `CompilationEnv`.",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c9f241_2e829131",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9906,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T20:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d1d242c_275119dd",
       "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ae49dbf_33d6d858",
+        "filename": "src/wasm/compilation-environment-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T20:34:31Z",
+      "side": 1,
+      "message": "Not sure if I understand how that should work... I tried adding a default constructor and initializing the fields, but it gives this error:\n\n    ../..\\src/wasm/compilation-environment-inl.h(27,42): error: constexpr function\u0027s return type \u0027CompilationEnv\u0027 is not a literal type\n       27 | constexpr CompilationEnv CompilationEnv::NoModuleAllFeaturesForTesting() {\n          |                                          ^\n    ../..\\src/wasm/compilation-environment.h(63,43): note: \u0027CompilationEnv\u0027 is not literal because it has data member \u0027module_coverage_data\u0027 of non-literal type \n    \u0027std::shared_ptr\u003cWasmModuleCoverageData\u003e\u0027\n       63 |   std::shared_ptr\u003cWasmModuleCoverageData\u003e module_coverage_data;\n          |                                           ^",
+      "parentUuid": "871fd93b_c40d684f",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69877800_9fb3e472",
         "filename": "src/wasm/compilation-environment.h",
         "patchSetId": 11
@@ -99,6 +171,24 @@
       "writtenOn": "2025-05-27T15:30:05Z",
       "side": 1,
       "message": "nit: use std::move to avoid an increment+decrement of the atomic ref counter.",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e00892_7aa9b032",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T20:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69877800_9fb3e472",
       "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +206,24 @@
       "writtenOn": "2025-05-27T15:30:05Z",
       "side": 1,
       "message": "This needs an `explicit` (some presubmit check should have flagged this).",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93285289_5e2107a3",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T20:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "395046b9_41dbb82a",
       "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77ce9c1_061e65ba",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T20:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "156da80a_7626e36c",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cc8ad49_05963500",
@@ -160,6 +292,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8f30c1_f340f8af",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T20:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc8ad49_05963500",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec8d7ee0_70f4db83",
@@ -173,6 +323,24 @@
       "writtenOn": "2025-05-27T15:30:05Z",
       "side": 1,
       "message": "Having code as a huge string has multiple disadvantages (missing auto-format, missing highlighting, missing code navigation).\nA better approach is just defining the function here, and then using `func.toString()`, or `(${func})()` wrapped in backticks if you want to be able to pass it to eval directly.",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf381a9_44d0df77",
+        "filename": "test/mjsunit/wasm/wasm-code-coverage.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T20:34:31Z",
+      "side": 1,
+      "message": "In my defense, test/mjsunit/code-coverage-block.js works in the same way, with JS code declared as a huge string. :)\nI will make the changes in a later patchset because they are quite large.",
+      "parentUuid": "ec8d7ee0_70f4db83",
       "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

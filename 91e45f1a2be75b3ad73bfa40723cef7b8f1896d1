@@ -365,6 +365,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61d66f11_869dc05e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 10120,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-27T20:34:31Z",
+      "side": 1,
+      "message": "It is difficult to do this in the `LiftoffCompiler` constructor because there we don\u0027t have the `NativeModule` needed to retrieve the `ModuleWireBytes` needed for the `BasicBlockCalculator`",
+      "parentUuid": "021526e1_0626bf2b",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6420addf_bba61aa7",
         "filename": "src/wasm/baseline/liftoff-compiler.h",
         "patchSetId": 8
