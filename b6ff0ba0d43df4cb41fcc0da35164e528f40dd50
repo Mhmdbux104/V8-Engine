@@ -636,6 +636,24 @@
       "parentUuid": "89054182_f04daf67",
       "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81b1910_0efecdaa",
+        "filename": "test/mjsunit/wasm/memory-copy-inline.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-27T12:31:29Z",
+      "side": 1,
+      "message": "We check that the access size is less than the max memory size, and since we already have a constant, small, upper bound on the access we already know that we\u0027re accessing less than a page. So, the only reason that check would fail is if the max memory size is 0, which I feel like would be an uncommon case and something maybe cached already. I don\u0027t know if that makes much sense though...",
+      "parentUuid": "33bd1622_ca90647d",
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
