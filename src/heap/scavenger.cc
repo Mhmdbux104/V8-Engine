@@ -28,6 +28,7 @@
 #include "src/heap/large-page-metadata-inl.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/marking.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata-inl.h"
@@ -393,12 +394,8 @@ class YoungGenerationConservativeStackVisitor
         [](const PageMetadata* page) {
           return page->marking_bitmap()->IsClean();
         }));
-    DCHECK(std::all_of(
-        isolate_->heap()->semi_space_new_space()->from_space().begin(),
-        isolate_->heap()->semi_space_new_space()->from_space().end(),
-        [](const PageMetadata* page) {
-          return page->marking_bitmap()->IsClean();
-        }));
+    USE(isolate_);
+    // From space could have set markbits leftover from a previous scavenge.
   }
 
   ~YoungGenerationConservativeStackVisitor() {
@@ -408,10 +405,6 @@ class YoungGenerationConservativeStackVisitor
         [](const PageMetadata* page) {
           return page->marking_bitmap()->IsClean();
         }));
-    for (PageMetadata* page :
-         isolate_->heap()->semi_space_new_space()->from_space()) {
-      page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
-    }
   }
 
  private:
@@ -775,19 +768,34 @@ size_t ScavengerCollector::QuarantinedPageSweeper::JobTask::SweepPage(
   Address start = page->area_start();
   std::sort(pinned_objects_on_page.begin(), pinned_objects_on_page.end());
   size_t filler_size_on_page = 0;
-  for (const auto& [object_adress, object_size] : pinned_objects_on_page) {
-    DCHECK_LE(start, object_adress);
-    if (start != object_adress) {
-      size_t filler_size = object_adress - start;
+  const bool should_set_markbits = chunk->IsToPage();
+  MarkingBitmap* bitmap = page->marking_bitmap();
+  DCHECK(bitmap->IsClean());
+  for (const auto& [object_address, object_size] : pinned_objects_on_page) {
+    if (should_set_markbits) {
+      MarkingBitmap::MarkBitFromAddress(bitmap, object_address)
+          .Set<AccessMode::NON_ATOMIC>();
+    }
+    DCHECK_LE(start, object_address);
+    if (start != object_address) {
+      size_t filler_size = object_address - start;
       free_space_handler(heap_, start, filler_size, should_zap_);
+      if (should_set_markbits) {
+        MarkingBitmap::MarkBitFromAddress(bitmap, start)
+            .Set<AccessMode::NON_ATOMIC>();
+      }
       filler_size_on_page += filler_size;
     }
-    start = object_adress + object_size;
+    start = object_address + object_size;
   }
   Address end = page->area_end();
   if (start != end) {
     size_t filler_size = end - start;
     free_space_handler(heap_, start, filler_size, should_zap_);
+    if (should_set_markbits) {
+      MarkingBitmap::MarkBitFromAddress(bitmap, start)
+          .Set<AccessMode::NON_ATOMIC>();
+    }
     filler_size_on_page += filler_size;
   }
   return filler_size_on_page;
@@ -898,6 +906,10 @@ void ScavengerCollector::CollectGarbage() {
         heap_->IterateRootsForPrecisePinning(&handles_visitor);
       }
     }
+    for (PageMetadata* page : new_space->from_space()) {
+      page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
+    }
+
     const bool is_using_precise_pinning =
         heap_->ShouldUsePrecisePinningForMinorGC();
     if (is_using_precise_pinning) {
