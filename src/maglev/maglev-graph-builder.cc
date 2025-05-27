@@ -1938,6 +1938,37 @@ ValueNode* MaglevGraphBuilder::GetFloat64(ValueNode* value) {
                                TaggedToFloat64ConversionType::kOnlyNumber);
 }
 
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+ValueNode* MaglevGraphBuilder::GetHoleyFloat64(ValueNode* value,
+                                               bool convert_hole_to_undefined) {
+  ValueRepresentation representation =
+      value->properties().value_representation();
+  NodeInfo* node_info = GetOrCreateInfoFor(value);
+
+  if (representation == ValueRepresentation::kFloat64) {
+    // We need to silence NaNs, because we start interpreting some bit patterns
+    // differently.
+    return AddNewNode<HoleyFloat64ToMaybeNanFloat64>({value});
+  } else if (representation == ValueRepresentation::kHoleyFloat64) {
+    if (!convert_hole_to_undefined) return value;
+    if (!IsEmptyNodeType(node_info->type()) &&
+        NodeTypeIs(node_info->type(), NodeType::kNumberOrBoolean)) {
+      // We don't have holes, so we don't need to convert anything.
+      return value;
+    }
+    return AddNewNode<ConvertHoleyFloat64HoleToUndefined>({value});
+  } else if (representation == ValueRepresentation::kTagged) {
+    return AddNewNode<CheckedNumberOrOddballToHoleyFloat64>(
+        {value} /*, TaggedToFloat64ConversionType::kNumberOrOddball*/);
+  } else if (representation == ValueRepresentation::kInt32) {
+    auto& alternative = node_info->alternative();
+    return alternative.set_float64(AddNewNode<ChangeInt32ToFloat64>({value}));
+  }
+
+  UNREACHABLE();
+}
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+
 ValueNode* MaglevGraphBuilder::GetFloat64ForToNumber(
     ValueNode* value, NodeType allowed_input_type,
     TaggedToFloat64ConversionType conversion_type) {
@@ -6865,6 +6896,21 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementLoadOnJSArrayOrJSObject(
   }
 }
 
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+ReduceResult MaglevGraphBuilder::ConvertForStoring(ValueNode* value,
+                                                   ElementsKind kind) {
+  if (kind == ElementsKind::HOLEY_DOUBLE_ELEMENTS) {
+    return GetHoleyFloat64(value, /*convert hole to undefined*/ true);
+  } else if (kind == ElementsKind::PACKED_DOUBLE_ELEMENTS) {
+    return GetSilencedNaN(GetFloat64(value));
+  } else if (IsSmiElementsKind(kind)) {
+    return GetSmiValue(value);
+  }
+  return value;
+}
+
+#else
+
 ReduceResult MaglevGraphBuilder::ConvertForStoring(ValueNode* value,
                                                    ElementsKind kind) {
   if (IsDoubleElementsKind(kind)) {
@@ -6886,6 +6932,7 @@ ReduceResult MaglevGraphBuilder::ConvertForStoring(ValueNode* value,
   if (IsSmiElementsKind(kind)) return GetSmiValue(value);
   return value;
 }
+#endif
 
 MaybeReduceResult MaglevGraphBuilder::TryBuildElementStoreOnJSArrayOrJSObject(
     ValueNode* object, ValueNode* index_object, ValueNode* value,
