@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfb4566_de1ab508",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4370,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-27T09:13:37Z",
+      "side": 1,
+      "message": "So, would you like me to change the patch to use Simd128 for x64 too then?",
+      "parentUuid": "a9294f31_ddbb816e",
+      "range": {
+        "startLine": 4360,
+        "startChar": 0,
+        "endLine": 4370,
+        "endChar": 6
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a275d5b_3e999e8e",
