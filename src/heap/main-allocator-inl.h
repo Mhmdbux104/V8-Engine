@@ -10,6 +10,7 @@
 
 #include "src/flags/flags.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/incremental-marking.h"
 #include "src/heap/marking-state-inl.h"
 
 namespace v8 {
@@ -55,6 +56,13 @@ AllocationResult MainAllocator::AllocateFastUnaligned(int size_in_bytes,
   DCHECK_IMPLIES(black_allocation_ == BlackAllocation::kAlwaysEnabled,
                  space_heap()->marking_state()->IsMarked(obj));
 
+  const bool should_set_markbit =
+      !v8_flags.minor_ms && (space_->identity() == NEW_SPACE) &&
+      !space_->heap()->incremental_marking()->IsMajorMarking();
+  if (should_set_markbit) {
+    MarkBit::From(obj).Set<AccessMode::ATOMIC>();
+  }
+
   return AllocationResult::FromObject(obj);
 }
 
@@ -81,6 +89,13 @@ AllocationResult MainAllocator::AllocateFastAligned(
 
   DCHECK_IMPLIES(black_allocation_ == BlackAllocation::kAlwaysEnabled,
                  space_heap()->marking_state()->IsMarked(obj));
+
+  const bool should_set_markbit =
+      !v8_flags.minor_ms && (space_->identity() == NEW_SPACE) &&
+      !space_->heap()->incremental_marking()->IsMajorMarking();
+  if (should_set_markbit) {
+    MarkBit::From(obj).Set<AccessMode::ATOMIC>();
+  }
 
   return AllocationResult::FromObject(obj);
 }
