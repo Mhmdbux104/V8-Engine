@@ -15,10 +15,9 @@ class Protectors : public AllStatic {
   static const int kProtectorValid = 1;
   static const int kProtectorInvalid = 0;
 
-#define DECLARED_PROTECTORS_ON_ISOLATE(V)                                     \
+#define DECLARED_PROTECTORS_ON_ISOLATE(V) \
   V(ArrayBufferDetaching, ArrayBufferDetachingProtector,                      \
-    array_buffer_detaching_protector)                                         \
-  V(ArrayConstructor, ArrayConstructorProtector, array_constructor_protector) \
+    array_buffer_detaching_protector)                                         \\
   V(ArrayIteratorLookupChain, ArrayIteratorProtector,                         \
     array_iterator_protector)                                                 \
   V(ArraySpeciesLookupChain, ArraySpeciesProtector, array_species_protector)  \
