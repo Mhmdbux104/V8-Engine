@@ -633,12 +633,29 @@ class MachineOptimizationReducer : public Next {
       }
     }
 
-    // lhs <op> NaN  =>  NaN
-    if (matcher_.MatchNaN(rhs) ||
-        (matcher_.MatchNaN(lhs) && kind != Kind::kPower)) {
+    // lhs <op> NaN  =>  NaN (except for Kind::kPower).
+    // NaN <op> rhs  =>  NaN
+    if (i::Float32 nan;
+        (matcher_.MatchFloat32Constant(lhs, &nan) && nan.is_nan() &&
+         kind != Kind::kPower) ||
+        (matcher_.MatchFloat32Constant(rhs, &nan) && nan.is_nan())) {
+      DCHECK_IMPLIES(!signalling_nan_possible, nan.is_quiet_nan());
       // Return a quiet NaN since Wasm operations could have signalling NaN as
       // input but not as output.
-      return __ FloatConstant(std::numeric_limits<double>::quiet_NaN(), rep);
+      return nan.is_quiet_nan() ? lhs
+                                : __ Float32Constant(nan.make_nan_quiet());
+    }
+
+    // Same for float64.
+    if (i::Float64 nan;
+        (matcher_.MatchFloat64Constant(lhs, &nan) && nan.is_nan() &&
+         kind != Kind::kPower) ||
+        (matcher_.MatchFloat64Constant(rhs, &nan) && nan.is_nan())) {
+      DCHECK_IMPLIES(!signalling_nan_possible, nan.is_quiet_nan());
+      // Return a quiet NaN since Wasm operations could have signalling NaN as
+      // input but not as output.
+      return nan.is_quiet_nan() ? lhs
+                                : __ Float64Constant(nan.make_nan_quiet());
     }
 
     if (matcher_.Is<ConstantOp>(rhs)) {
