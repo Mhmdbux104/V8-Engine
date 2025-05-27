@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb336652_4a4e7fc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-27T13:44:49Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "d7273d67524d7532bee7d053b5e665e0c0f365ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bfb9d0_7ac858d7",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-27T13:44:49Z",
+      "side": 1,
+      "message": "This enables us to use these print functions to wrap expressions.",
+      "revId": "d7273d67524d7532bee7d053b5e665e0c0f365ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02aaaa6_1f7d7d06",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz/mutations.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-27T13:44:49Z",
+      "side": 1,
+      "message": "This part demonstrates that we skip functions, e.g. in mutations_skip_fun_expected.js. Otherwise we might do normal printing, e.g. directly after declarations, or block printing.",
+      "revId": "d7273d67524d7532bee7d053b5e665e0c0f365ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8d37c1_bcb0978a",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz/mutations.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-27T13:44:49Z",
+      "side": 1,
+      "message": "In the test that prints block varibles, this part shows that the correct in-scope vars are printed, and that they are printed, e.g. before return statements. See mutations_block_expected.js.",
+      "revId": "d7273d67524d7532bee7d053b5e665e0c0f365ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b6a518_ff80ad03",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz/mutations.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-27T13:44:49Z",
+      "side": 1,
+      "message": "The last example is to ensure that __v_14 and __v_15 don\u0027t leak into the scope of the while block. Which they did before I added the extra check for availableVariables.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "d7273d67524d7532bee7d053b5e665e0c0f365ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccaa49c9_ccbe2c2e",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz/mutations_block_expected.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-27T13:44:49Z",
+      "side": 1,
+      "message": "Here we do the extra block printing, but not the normal printing.",
+      "revId": "d7273d67524d7532bee7d053b5e665e0c0f365ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9185862_b63151de",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz/mutations_expected.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-27T13:44:49Z",
+      "side": 1,
+      "message": "Here we get normal printing, e.g. after declarations, not skipping functions and not doing extra block printing.",
+      "revId": "d7273d67524d7532bee7d053b5e665e0c0f365ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3469b004_b94dd971",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz/mutations_skip_fun_expected.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-27T13:44:49Z",
+      "side": 1,
+      "message": "Same as mutations_expected, except that we now skip functions.",
+      "revId": "d7273d67524d7532bee7d053b5e665e0c0f365ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c0048d_fac8719b",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz_fuzzilli/expected_code_0.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-27T13:44:49Z",
+      "side": 1,
+      "message": "The following 4 files have pseudo-random testing. Due to the additions, the random seeds changed and here are some pseudo-random changes.",
+      "revId": "d7273d67524d7532bee7d053b5e665e0c0f365ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
