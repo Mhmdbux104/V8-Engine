@@ -51,6 +51,24 @@
       "message": "The problem is that the external references are set up with this stack trace:\n\ncodegen/external-reference-table.cc:174:3  v8::internal::ExternalReferenceTable::AddIsolateIndependentReferences(...)\ncodegen/external-reference-table.cc:136:3  v8::internal::ExternalReferenceTable::InitializeOncePerIsolateGroup(...)\ninit/isolate-group.cc:356:3  v8::internal::IsolateGroup::New()\n\nThis fails because the current isolate group can be null.\n\nI have a different proposed change which is perhaps less intrusive at\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6589896",
       "revId": "fb1d59ca786fdfaa148497c4dc4d3d4a5717dccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb90bed3_d30902e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-27T15:00:38Z",
+      "side": 1,
+      "message": "The response mentioning Isolate::Current() was posted in error - please read the one below it instead.",
+      "parentUuid": "92e2682d_118cd138",
+      "revId": "fb1d59ca786fdfaa148497c4dc4d3d4a5717dccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
