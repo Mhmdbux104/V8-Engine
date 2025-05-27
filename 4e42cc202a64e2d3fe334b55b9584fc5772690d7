@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12666d42_c1b81088",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-05-27T09:40:37Z",
+      "side": 1,
+      "message": "Found out why the test was timing out:\nFixing the optimization for uv modes broke it for normal modes.\nNow I think I have a version that works all the time.",
+      "revId": "4e42cc202a64e2d3fe334b55b9584fc5772690d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
