@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562c5e6d_37ac955c",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_differential_fuzz_library.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-27T20:21:37Z",
+      "side": 1,
+      "message": "We track an overall hash of all the pretty printed strings in a diff fuzz case. Because of some minor changes in the composure of the pretty printed values, the strings are slightly different now, and as a result the hashes.",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "aeebe1e3b2cf8e49b10ea868a4cfe88b688f465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

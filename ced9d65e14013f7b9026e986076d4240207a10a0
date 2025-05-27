@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e91b0d0_f0c568b2",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-27T20:21:37Z",
+      "side": 0,
+      "message": "When changing the tests I spotted this small bug. I used substring wrong before. The second value is exclusive. The pretty printed strings are now wrapped in quotations. In the test, the final quotation was first missing.",
+      "range": {
+        "startLine": 158,
+        "startChar": 39,
+        "endLine": 158,
+        "endChar": 70
+      },
+      "revId": "ced9d65e14013f7b9026e986076d4240207a10a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
