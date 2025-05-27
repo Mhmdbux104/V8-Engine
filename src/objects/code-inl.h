@@ -520,6 +520,21 @@ void Code::set_marked_for_deoptimization(bool flag) {
 
 inline void Code::SetMarkedForDeoptimization(Isolate* isolate,
                                              LazyDeoptimizeReason reason) {
+  if (v8_flags.trace_feedback_serialization && !marked_for_deoptimization()) {
+    static int count = 0, maglev_count = 0, turbofan_count = 0;
+    count++;
+    printf(" %s ", __func__);
+    if (is_maglevved()) {
+      maglev_count++;
+      printf("maglev");
+    } else {
+      turbofan_count++;
+      printf("turbofan");
+    }
+    printf(" count %d %d %d %s %d %d\n", count, maglev_count, turbofan_count,
+           DeoptimizeReasonToString(reason), inlined_bytecode_size(),
+           !osr_offset().IsNone());
+  }
   set_marked_for_deoptimization(true);
   // Eager deopts are already logged by the deoptimizer.
   if (reason != LazyDeoptimizeReason::kEagerDeopt &&
