@@ -16,6 +16,23 @@
       "message": "thanks!",
       "revId": "dec972c3bb1b3fc6324633e5be30de3b12793e35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2852c53d_13f47528",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-27T06:44:27Z",
+      "side": 1,
+      "message": "That try bot error looks sus, I\u0027m also getting it in another CL: https://chromium-review.googlesource.com/c/v8/v8/+/6586928 \n\n-\u003e prob unrelated to this one, going to just try again",
+      "revId": "dec972c3bb1b3fc6324633e5be30de3b12793e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
