@@ -200,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2a5599_b9092e75",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4370,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-27T09:29:57Z",
+      "side": 1,
+      "message": "Yes, I think Simd128 is better on X64.",
+      "parentUuid": "8cfb4566_de1ab508",
+      "range": {
+        "startLine": 4360,
+        "startChar": 0,
+        "endLine": 4370,
+        "endChar": 6
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a275d5b_3e999e8e",
