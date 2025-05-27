@@ -388,7 +388,13 @@ base::EnumSet<CodeFlushMode> GetCodeFlushMode(Isolate* isolate) {
     // doesn't do anything if either one of them isn't enabled.
     DCHECK(v8_flags.fuzzing || v8_flags.flush_baseline_code ||
            v8_flags.flush_bytecode);
-    code_flush_mode.Add(CodeFlushMode::kStressFlushCode);
+    code_flush_mode.Add(CodeFlushMode::kForceFlush);
+  }
+
+  if (isolate->heap()->IsLastResortGC() &&
+      (v8_flags.flush_code_based_on_time ||
+       v8_flags.flush_code_based_on_tab_visibility)) {
+    code_flush_mode.Add(CodeFlushMode::kForceFlush);
   }
 
   return code_flush_mode;
@@ -396,7 +402,8 @@ base::EnumSet<CodeFlushMode> GetCodeFlushMode(Isolate* isolate) {
 
 }  // namespace
 
-void MarkCompactCollector::StartMarking() {
+void MarkCompactCollector::StartMarking(
+    std::shared_ptr<::heap::base::IncrementalMarkingSchedule> schedule) {
   // The state for background thread is saved here and maintained for the whole
   // GC cycle. Both CppHeap and regular V8 heap will refer to this flag.
   use_background_threads_in_cycle_ = heap_->ShouldUseBackgroundThreads();
@@ -413,10 +420,9 @@ void MarkCompactCollector::StartMarking() {
 
   // CppHeap's marker must be initialized before the V8 marker to allow
   // exchanging of worklists.
-  if (heap_->cpp_heap()) {
+  if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap())) {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_EMBEDDER_PROLOGUE);
-    CppHeap::From(heap_->cpp_heap())
-        ->InitializeMarking(CppHeap::CollectionType::kMajor);
+    cpp_heap->InitializeMarking(CppHeap::CollectionType::kMajor, schedule);
   }
 
   std::vector<Address> contexts =
@@ -770,8 +776,8 @@ void MarkCompactCollector::Prepare() {
     StartMarking();
     if (heap_->cpp_heap_) {
       TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_EMBEDDER_PROLOGUE);
-      // StartTracing immediately starts marking which requires V8 worklists to
-      // be set up.
+      // `StartMarking()` immediately starts marking which requires V8 worklists
+      // to be set up.
       CppHeap::From(heap_->cpp_heap_)->StartMarking();
     }
   }
@@ -879,23 +885,7 @@ void MarkCompactCollector::Finish() {
     if (!new_space->EnsureCurrentCapacity()) {
       heap_->FatalProcessOutOfMemory("NewSpace::EnsureCurrentCapacity");
     }
-    // With Minor MS we have already set the mode at the beginning of sweeping
-    // the young generation.
-    if (!v8_flags.minor_ms) {
-      DCHECK_EQ(Heap::ResizeNewSpaceMode::kNone, resize_new_space_);
-      resize_new_space_ = heap_->ShouldResizeNewSpace();
-    }
-    switch (resize_new_space_) {
-      case ResizeNewSpaceMode::kShrink:
-        heap_->ReduceNewSpaceSize();
-        break;
-      case ResizeNewSpaceMode::kGrow:
-        heap_->ExpandNewSpaceSize();
-        break;
-      case ResizeNewSpaceMode::kNone:
-        break;
-    }
-    resize_new_space_ = ResizeNewSpaceMode::kNone;
+    heap_->ResizeNewSpace();
   }
 
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_FINISH);
@@ -5926,11 +5916,7 @@ void MarkCompactCollector::StartSweepNewSpace() {
 
   int will_be_swept = 0;
 
-  DCHECK_EQ(Heap::ResizeNewSpaceMode::kNone, resize_new_space_);
-  resize_new_space_ = heap_->ShouldResizeNewSpace();
-  if (resize_new_space_ == Heap::ResizeNewSpaceMode::kShrink) {
-    paged_space->StartShrinking();
-  }
+  heap_->StartResizeNewSpace();
 
   DCHECK(empty_new_space_pages_to_be_swept_.empty());
   for (auto it = paged_space->begin(); it != paged_space->end();) {

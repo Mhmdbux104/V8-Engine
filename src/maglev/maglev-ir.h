@@ -1072,6 +1072,8 @@ class OpProperties {
   constexpr bool can_throw() const {
     return kCanThrowBit::decode(bitfield_) && can_lazy_deopt();
   }
+  // TODO(olivf) We should negate all of these properties which would give them
+  // a less error-prone default state.
   constexpr bool can_read() const { return kCanReadBit::decode(bitfield_); }
   constexpr bool can_write() const { return kCanWriteBit::decode(bitfield_); }
   constexpr bool can_allocate() const {
@@ -1811,6 +1813,18 @@ constexpr const T* ObjectPtrBeforeAddress(const void* address) {
 
 }  // namespace detail
 
+#define DEOPTIMIZE_REASON_FIELD                                             \
+ private:                                                                   \
+  using ReasonField =                                                       \
+      NextBitField<DeoptimizeReason, base::bits::WhichPowerOfTwo<size_t>(   \
+                                         base::bits::RoundUpToPowerOfTwo32( \
+                                             kDeoptimizeReasonCount))>;     \
+                                                                            \
+ public:                                                                    \
+  DeoptimizeReason deoptimize_reason() const {                              \
+    return ReasonField::decode(bitfield());                                 \
+  }
+
 struct KnownNodeAspects;
 class NodeBase : public ZoneObject {
  private:
@@ -1913,6 +1927,8 @@ class NodeBase : public ZoneObject {
     DCHECK_LT(index, input_count());
     return *(input_base() - index);
   }
+
+  std::optional<int32_t> TryGetInt32ConstantInput(int index);
 
   // Input iterators, use like:
   //
@@ -2316,8 +2332,6 @@ class Node : public NodeBase {
 
   inline ValueLocation& result();
 
-  Node* NextNode() const { return next_; }
-
   static constexpr bool participate_in_cse(Opcode op) {
     return StaticPropertiesForOpcode(op).can_participate_in_cse() &&
            !IsConstantNode(op) && !IsControlNode(op) && !IsZeroCostNode(op) &&
@@ -2332,13 +2346,6 @@ class Node : public NodeBase {
 
  protected:
   using NodeBase::NodeBase;
-
- private:
-  Node** next() { return &next_; }
-  Node* next_ = nullptr;
-
-  friend List;
-  friend base::ThreadedListTraits<Node>;
 };
 
 // All non-control nodes with a result.
@@ -4851,7 +4858,8 @@ class TryOnStackReplacement : public FixedInputNodeT<1, TryOnStackReplacement> {
 
   static constexpr OpProperties kProperties =
       OpProperties::DeferredCall() | OpProperties::EagerDeopt() |
-      OpProperties::Call() | OpProperties::NotIdempotent();
+      OpProperties::Call() | OpProperties::CanAllocate() |
+      OpProperties::NotIdempotent();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -5038,8 +5046,9 @@ class NumberToString : public FixedInputValueNodeT<1, NumberToString> {
  public:
   explicit NumberToString(uint64_t bitfield) : Base(bitfield) {}
 
-  static constexpr OpProperties kProperties =
-      OpProperties::Call() | OpProperties::LazyDeopt();
+  static constexpr OpProperties kProperties = OpProperties::Call() |
+                                              OpProperties::CanAllocate() |
+                                              OpProperties::LazyDeopt();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -5297,8 +5306,9 @@ class CreateArrayLiteral : public FixedInputValueNodeT<0, CreateArrayLiteral> {
 
   // The implementation currently calls runtime.
   static constexpr OpProperties kProperties =
-      OpProperties::Call() | OpProperties::CanThrow() |
-      OpProperties::LazyDeopt() | OpProperties::NotIdempotent();
+      OpProperties::Call() | OpProperties::CanAllocate() |
+      OpProperties::CanThrow() | OpProperties::LazyDeopt() |
+      OpProperties::NotIdempotent();
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -5366,8 +5376,9 @@ class CreateObjectLiteral
 
   // The implementation currently calls runtime.
   static constexpr OpProperties kProperties =
-      OpProperties::Call() | OpProperties::CanThrow() |
-      OpProperties::LazyDeopt() | OpProperties::NotIdempotent();
+      OpProperties::Call() | OpProperties::CanAllocate() |
+      OpProperties::CanThrow() | OpProperties::LazyDeopt() |
+      OpProperties::NotIdempotent();
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -5945,11 +5956,25 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
     object_ = object;
   }
 
+#ifdef DEBUG
+  void set_is_returned_value_from_inline_call() {
+    is_returned_value_from_inline_call_ = true;
+  }
+
+  bool is_returned_value_from_inline_call() const {
+    return is_returned_value_from_inline_call_;
+  }
+#endif  // DEBUG
+
  private:
   VirtualObject* object_;
   EscapeAnalysisResult escape_analysis_result_;
   int non_escaping_use_count_ = 0;
   int offset_ = -1;  // Set by AllocationBlock.
+
+#ifdef DEBUG
+  bool is_returned_value_from_inline_call_ = false;
+#endif  // DEBUG
 
   InlinedAllocation* next_ = nullptr;
   InlinedAllocation** next() { return &next_; }
@@ -6035,8 +6060,9 @@ class ArgumentsElements : public FixedInputValueNodeT<1, ArgumentsElements> {
         type_(type),
         formal_parameter_count_(formal_parameter_count) {}
 
-  static constexpr OpProperties kProperties =
-      OpProperties::Call() | OpProperties::NotIdempotent();
+  static constexpr OpProperties kProperties = OpProperties::Call() |
+                                              OpProperties::CanAllocate() |
+                                              OpProperties::NotIdempotent();
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
@@ -6174,9 +6200,9 @@ class CreateRegExpLiteral
   int flags() const { return flags_; }
 
   // The implementation currently calls runtime.
-  static constexpr OpProperties kProperties = OpProperties::Call() |
-                                              OpProperties::NotIdempotent() |
-                                              OpProperties::CanThrow();
+  static constexpr OpProperties kProperties =
+      OpProperties::Call() | OpProperties::CanAllocate() |
+      OpProperties::NotIdempotent() | OpProperties::CanThrow();
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -6211,8 +6237,9 @@ class CreateClosure : public FixedInputValueNodeT<1, CreateClosure> {
   Input& context() { return input(0); }
 
   // The implementation currently calls runtime.
-  static constexpr OpProperties kProperties =
-      OpProperties::Call() | OpProperties::NotIdempotent();
+  static constexpr OpProperties kProperties = OpProperties::Call() |
+                                              OpProperties::CanAllocate() |
+                                              OpProperties::NotIdempotent();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -6401,8 +6428,9 @@ class CheckValue : public FixedInputNodeT<1, CheckValue> {
   using Base = FixedInputNodeT<1, CheckValue>;
 
  public:
-  explicit CheckValue(uint64_t bitfield, const compiler::HeapObjectRef value)
-      : Base(bitfield), value_(value) {}
+  explicit CheckValue(uint64_t bitfield, const compiler::HeapObjectRef value,
+                      DeoptimizeReason reason)
+      : Base(bitfield | ReasonField::encode(reason)), value_(value) {}
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
@@ -6423,7 +6451,9 @@ class CheckValue : public FixedInputNodeT<1, CheckValue> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  auto options() const { return std::tuple{value_}; }
+  auto options() const { return std::tuple{value_, deoptimize_reason()}; }
+
+  DEOPTIMIZE_REASON_FIELD
 
  private:
   const compiler::HeapObjectRef value_;
@@ -6433,8 +6463,9 @@ class CheckValueEqualsInt32 : public FixedInputNodeT<1, CheckValueEqualsInt32> {
   using Base = FixedInputNodeT<1, CheckValueEqualsInt32>;
 
  public:
-  explicit CheckValueEqualsInt32(uint64_t bitfield, int32_t value)
-      : Base(bitfield), value_(value) {}
+  explicit CheckValueEqualsInt32(uint64_t bitfield, int32_t value,
+                                 DeoptimizeReason reason)
+      : Base(bitfield | ReasonField::encode(reason)), value_(value) {}
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
@@ -6449,7 +6480,9 @@ class CheckValueEqualsInt32 : public FixedInputNodeT<1, CheckValueEqualsInt32> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  auto options() const { return std::tuple{value_}; }
+  auto options() const { return std::tuple{value_, deoptimize_reason()}; }
+
+  DEOPTIMIZE_REASON_FIELD
 
  private:
   const int32_t value_;
@@ -6460,8 +6493,9 @@ class CheckValueEqualsFloat64
   using Base = FixedInputNodeT<1, CheckValueEqualsFloat64>;
 
  public:
-  explicit CheckValueEqualsFloat64(uint64_t bitfield, Float64 value)
-      : Base(bitfield), value_(value) {
+  explicit CheckValueEqualsFloat64(uint64_t bitfield, Float64 value,
+                                   DeoptimizeReason reason)
+      : Base(bitfield | ReasonField::encode(reason)), value_(value) {
     DCHECK(!value.is_nan());
   }
 
@@ -6478,7 +6512,9 @@ class CheckValueEqualsFloat64
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  auto options() const { return std::tuple{value_}; }
+  auto options() const { return std::tuple{value_, deoptimize_reason()}; }
+
+  DEOPTIMIZE_REASON_FIELD
 
  private:
   const Float64 value_;
@@ -6488,7 +6524,8 @@ class CheckFloat64IsNan : public FixedInputNodeT<1, CheckFloat64IsNan> {
   using Base = FixedInputNodeT<1, CheckFloat64IsNan>;
 
  public:
-  explicit CheckFloat64IsNan(uint64_t bitfield) : Base(bitfield) {}
+  explicit CheckFloat64IsNan(uint64_t bitfield, DeoptimizeReason reason)
+      : Base(bitfield | ReasonField::encode(reason)) {}
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
@@ -6499,7 +6536,11 @@ class CheckFloat64IsNan : public FixedInputNodeT<1, CheckFloat64IsNan> {
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  auto options() const { return std::tuple{deoptimize_reason()}; }
+
+  DEOPTIMIZE_REASON_FIELD
 };
 
 class CheckValueEqualsString
@@ -6508,8 +6549,9 @@ class CheckValueEqualsString
 
  public:
   explicit CheckValueEqualsString(uint64_t bitfield,
-                                  compiler::InternalizedStringRef value)
-      : Base(bitfield), value_(value) {}
+                                  compiler::InternalizedStringRef value,
+                                  DeoptimizeReason reason)
+      : Base(bitfield | ReasonField::encode(reason)), value_(value) {}
 
   // Can allocate if strings are flattened for comparison.
   static constexpr OpProperties kProperties = OpProperties::CanAllocate() |
@@ -6528,7 +6570,9 @@ class CheckValueEqualsString
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  auto options() const { return std::tuple{value_}; }
+  auto options() const { return std::tuple{value_, deoptimize_reason()}; }
+
+  DEOPTIMIZE_REASON_FIELD
 
  private:
   const compiler::InternalizedStringRef value_;
@@ -6538,7 +6582,8 @@ class CheckDynamicValue : public FixedInputNodeT<2, CheckDynamicValue> {
   using Base = FixedInputNodeT<2, CheckDynamicValue>;
 
  public:
-  explicit CheckDynamicValue(uint64_t bitfield) : Base(bitfield) {}
+  explicit CheckDynamicValue(uint64_t bitfield, DeoptimizeReason reason)
+      : Base(bitfield | ReasonField::encode(reason)) {}
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr typename Base::InputTypes kInputTypes{
@@ -6557,7 +6602,11 @@ class CheckDynamicValue : public FixedInputNodeT<2, CheckDynamicValue> {
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  auto options() const { return std::tuple{deoptimize_reason()}; }
+
+  DEOPTIMIZE_REASON_FIELD
 };
 
 class CheckSmi : public FixedInputNodeT<1, CheckSmi> {
@@ -6976,24 +7025,20 @@ class CheckInt32Condition : public FixedInputNodeT<2, CheckInt32Condition> {
   AssertCondition condition() const {
     return ConditionField::decode(bitfield());
   }
-  DeoptimizeReason reason() const { return ReasonField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  auto options() const { return std::tuple{condition(), reason()}; }
+  auto options() const { return std::tuple{condition(), deoptimize_reason()}; }
+
+  DEOPTIMIZE_REASON_FIELD
 
  private:
   using ConditionField =
-      NextBitField<AssertCondition, base::bits::WhichPowerOfTwo<size_t>(
-                                        base::bits::RoundUpToPowerOfTwo32(
-                                            kNumAssertConditions))>;
-  using ReasonField =
-      ConditionField::Next<DeoptimizeReason,
-                           base::bits::WhichPowerOfTwo<size_t>(
-                               base::bits::RoundUpToPowerOfTwo32(
-                                   kDeoptimizeReasonCount))>;
+      ReasonField::Next<AssertCondition, base::bits::WhichPowerOfTwo<size_t>(
+                                             base::bits::RoundUpToPowerOfTwo32(
+                                                 kNumAssertConditions))>;
 };
 
 class DebugBreak : public FixedInputNodeT<0, DebugBreak> {
@@ -8792,9 +8837,9 @@ class StringConcat : public FixedInputValueNodeT<2, StringConcat> {
  public:
   explicit StringConcat(uint64_t bitfield) : Base(bitfield) {}
 
-  static constexpr OpProperties kProperties = OpProperties::Call() |
-                                              OpProperties::LazyDeopt() |
-                                              OpProperties::CanThrow();
+  static constexpr OpProperties kProperties =
+      OpProperties::Call() | OpProperties::CanAllocate() |
+      OpProperties::LazyDeopt() | OpProperties::CanThrow();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
@@ -10043,8 +10088,9 @@ class ConvertReceiver : public FixedInputValueNodeT<1, ConvertReceiver> {
   Input& receiver_input() { return input(0); }
 
   // The implementation currently calls runtime.
-  static constexpr OpProperties kProperties =
-      OpProperties::Call() | OpProperties::NotIdempotent();
+  static constexpr OpProperties kProperties = OpProperties::Call() |
+                                              OpProperties::CanAllocate() |
+                                              OpProperties::NotIdempotent();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -10689,20 +10735,17 @@ class Deopt : public TerminalControlNodeT<0, Deopt> {
 
  public:
   explicit Deopt(uint64_t bitfield, DeoptimizeReason reason)
-      : Base(bitfield), reason_(reason) {
+      : Base(bitfield | ReasonField::encode(reason)) {
     DCHECK_EQ(NodeBase::opcode(), opcode_of<Deopt>);
   }
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
 
-  DeoptimizeReason reason() const { return reason_; }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
- private:
-  DeoptimizeReason reason_;
+  DEOPTIMIZE_REASON_FIELD
 };
 
 class Switch : public FixedInputNodeTMixin<1, ConditionalControlNode, Switch> {

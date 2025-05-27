@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#ifndef V8_WASM_STRUCT_TYPES_H_
+#define V8_WASM_STRUCT_TYPES_H_
+
 #if !V8_ENABLE_WEBASSEMBLY
 #error This header should only be included if WebAssembly is enabled.
 #endif  // !V8_ENABLE_WEBASSEMBLY
-
-#ifndef V8_WASM_STRUCT_TYPES_H_
-#define V8_WASM_STRUCT_TYPES_H_
 
 #include "src/base/iterator.h"
 #include "src/base/macros.h"
@@ -289,6 +289,8 @@ class ArrayType : public ArrayTypeBase {
   }
 
   ValueType element_type() const { return rep_; }
+  // Only for the ModuleDecoder, to finish populating the type.
+  ValueType* element_type_writable_ptr() { return &rep_; }
 
  private:
   ValueType rep_;
@@ -326,6 +328,7 @@ class ContType : public ZoneObject {
   ModuleTypeIndex contfun_typeindex() const { return index_; }
 
  private:
+  // TODO(jkummerow): Consider storing a HeapType instead.
   ModuleTypeIndex index_;
 };
 

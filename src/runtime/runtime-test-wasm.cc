@@ -1044,12 +1044,19 @@ RUNTIME_FUNCTION(Runtime_CheckIsOnCentralStack) {
 // raw bit field. Useful for sandbox tests.
 RUNTIME_FUNCTION(Runtime_BuildRefTypeBitfield) {
   SealHandleScope scope(isolate);
-  if (args.length() != 1 || !IsSmi(args[0])) {
+  if (args.length() != 2 || !IsSmi(args[0]) || !IsWasmInstanceObject(args[1])) {
     return CrashUnlessFuzzing(isolate);
   }
   DisallowGarbageCollection no_gc;
-  uint32_t type_index = Cast<Smi>(args[0]).value();
-  wasm::ValueType t = wasm::ValueType::Ref(wasm::ModuleTypeIndex{type_index});
+  wasm::ModuleTypeIndex type_index{
+      static_cast<uint32_t>(Cast<Smi>(args[0]).value())};
+  const wasm::WasmModule* module = Cast<WasmInstanceObject>(args[1])->module();
+  // If we get an invalid type index, make up the additional data; the result
+  // may still be useful for fuzzers for causing interesting confusion.
+  wasm::ValueType t =
+      module->has_type(type_index)
+          ? wasm::ValueType::Ref(module->heap_type(type_index))
+          : wasm::ValueType::Ref(type_index, false, wasm::RefTypeKind::kStruct);
   return Smi::FromInt(t.raw_bit_field());
 }
 

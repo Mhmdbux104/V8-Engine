@@ -103,7 +103,8 @@ class MarkCompactCollector final {
   // Returns whether compaction is running.
   bool StartCompaction(StartCompactionMode mode);
 
-  void StartMarking();
+  void StartMarking(
+      std::shared_ptr<::heap::base::IncrementalMarkingSchedule> schedule = {});
 
   static inline bool IsOnEvacuationCandidate(Tagged<MaybeObject> obj) {
     return MemoryChunk::FromAddress(obj.ptr())->IsEvacuationCandidate();
@@ -452,8 +453,6 @@ class MarkCompactCollector final {
   //   two bits are used, so it is okay if this counter overflows and wraps
   //   around.
   unsigned epoch_ = 0;
-
-  ResizeNewSpaceMode resize_new_space_ = ResizeNewSpaceMode::kNone;
 
   // Bytecode flushing is disabled when the code coverage mode is changed. Since
   // that can happen while a GC is happening and we need the

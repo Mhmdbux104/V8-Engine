@@ -509,6 +509,10 @@ DEFINE_EXPERIMENTAL_FEATURE(scavenger_precise_pinning_objects,
                             "won't move.")
 DEFINE_IMPLICATION(scavenger_precise_pinning_objects, separate_gc_phases)
 
+DEFINE_BOOL(scavenger_promote_quarantined_pages, true,
+            "Quarantined pages in the intermediate generation will be promoted "
+            "to old space")
+
 #ifdef V8_ENABLE_LOCAL_OFF_STACK_CHECK
 #define V8_ENABLE_LOCAL_OFF_STACK_CHECK_BOOL true
 #else
@@ -940,10 +944,6 @@ DEFINE_EXPERIMENTAL_FEATURE(feedback_normalization,
 DEFINE_BOOL_READONLY(internalize_on_the_fly, true,
                      "internalize string keys for generic keyed ICs on the fly")
 
-// Flag for sealed, frozen elements kind instead of dictionary elements kind
-DEFINE_BOOL_READONLY(enable_sealed_frozen_elements_kind, true,
-                     "Enable sealed, frozen elements kind")
-
 // Flags for data representation optimizations
 DEFINE_BOOL(unbox_double_arrays, true, "automatically unbox arrays of doubles")
 DEFINE_BOOL_READONLY(string_slices, true, "use string slices")
@@ -1177,7 +1177,7 @@ DEFINE_BOOL(maglev_overwrite_budget, false,
 DEFINE_WEAK_IMPLICATION(maglev, maglev_overwrite_budget)
 DEFINE_NEG_IMPLICATION(stress_concurrent_inlining, maglev_overwrite_budget)
 DEFINE_WEAK_VALUE_IMPLICATION(maglev_overwrite_budget,
-                              invocation_count_for_turbofan, 6000)
+                              invocation_count_for_turbofan, 10000)
 DEFINE_BOOL(maglev_overwrite_osr_budget, false,
             "whether maglev resets the OSR interrupt budget")
 DEFINE_WEAK_IMPLICATION(maglev_osr, maglev_overwrite_osr_budget)
@@ -1870,6 +1870,10 @@ DEFINE_BOOL(stress_wasm_memory_moving, false,
             "always move non-shared bounds-checked Wasm memory on grow")
 DEFINE_BOOL(flush_liftoff_code, true,
             "enable flushing liftoff code on memory pressure signal")
+DEFINE_BOOL(stress_branch_hinting, false,
+            "stress branch hinting by generating a random hint for each branch "
+            "instruction")
+DEFINE_WEAK_IMPLICATION(fuzzing, stress_branch_hinting)
 
 DEFINE_SIZE_T(wasm_max_module_size, wasm::kV8MaxWasmModuleSize,
               "maximum allowed size of wasm modules")
@@ -2089,6 +2093,9 @@ DEFINE_INT(incremental_marking_soft_trigger, 0,
 DEFINE_INT(incremental_marking_hard_trigger, 0,
            "threshold for starting incremental marking immediately in percent "
            "of available space: limit - size")
+DEFINE_BOOL(incremental_marking_unified_schedule, false,
+            "Use a single schedule for determining a marking schedule between "
+            "JS and C++ objects.")
 DEFINE_BOOL(trace_unmapper, false, "Trace the unmapping")
 DEFINE_BOOL(parallel_scavenge, true, "parallel scavenge")
 DEFINE_BOOL(minor_gc_task, true, "schedule minor GC tasks")
@@ -2269,7 +2276,7 @@ DEFINE_VALUE_IMPLICATION(fuzzer_gc_analysis, stress_scavenge, 99)
 DEFINE_BOOL(
     reclaim_unmodified_wrappers, true,
     "reclaim otherwise unreachable unmodified wrapper objects when possible")
-DEFINE_BOOL(parallel_reclaim_unmodified_wrappers, false,
+DEFINE_BOOL(parallel_reclaim_unmodified_wrappers, true,
             "reclaim wrapper objects in parallel")
 
 // These flags will be removed after experiments. Do not rely on them.
@@ -3433,7 +3440,7 @@ DEFINE_BOOL(parallel_pause_for_gc_in_background, true,
 DEFINE_BOOL(incremental_marking_for_gc_in_background, true,
             "Use parallel threads in the atomic pause for background GCs")
 
-DEFINE_BOOL(update_allocation_limits_after_loading, false,
+DEFINE_BOOL(update_allocation_limits_after_loading, true,
             "force recomputation of allocation limites when leaving the "
             "loading RAIL mode (either on a RAIL mode change or incremental "
             "marking start).")

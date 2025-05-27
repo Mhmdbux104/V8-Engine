@@ -24,6 +24,7 @@ class UpdateInputsProcessor {
 
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) {}
+  void PostProcessBasicBlock(BasicBlock* block) {}
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
     return BlockProcessResult::kContinue;
   }
@@ -82,6 +83,13 @@ class MaglevInliner {
       graph_->inlineable_calls().pop_back();
       ValueNode* result = BuildInlineFunction(details);
       if (result) {
+        if (auto alloc = result->TryCast<InlinedAllocation>()) {
+          // TODO(victorgomes): Support eliding VOs.
+          alloc->ForceEscaping();
+#ifdef DEBUG
+          alloc->set_is_returned_value_from_inline_call();
+#endif  // DEBUG
+        }
         GraphProcessor<UpdateInputsProcessor> substitute_use(
             details->generic_call_node, result);
         substitute_use.ProcessGraph(graph_);
@@ -111,11 +119,9 @@ class MaglevInliner {
     std::vector<BasicBlock*> saved_bb = TruncateGraphAt(call_block);
 
     // Truncate the basic block and remove the generic call node.
-    Node::List rem_nodes_in_call_block;
     ControlNode* control_node = call_block->control_node();
-    call_block->TruncateAt(generic_node, &rem_nodes_in_call_block);
-    DCHECK_EQ(*rem_nodes_in_call_block.begin(), generic_node);
-    rem_nodes_in_call_block.DropHead();
+    ZoneVector<Node*> rem_nodes_in_call_block =
+        call_block->Split(generic_node, details->callee->zone());
 
     // Set the inner graph builder to build in the truncated call block.
     inner_graph_builder.set_current_block(call_block);
@@ -139,26 +145,12 @@ class MaglevInliner {
         EnsureTagged(inner_graph_builder, result.value());
 
     // Resume execution using the final block of the inner builder.
-    BasicBlock* final_block = inner_graph_builder.current_block();
-    DCHECK_NOT_NULL(final_block);
 
     // Add remaining nodes to the final block and use the control flow of the
     // old call block.
-    for (Node* n : rem_nodes_in_call_block) {
-      n->set_owner(final_block);
-    }
-    final_block->nodes().Append(std::move(rem_nodes_in_call_block));
-    CHECK_NULL(final_block->control_node());
-    control_node->set_owner(final_block);
-    final_block->set_control_node(control_node);
-
-    // Add the final block to the graph.
-    graph_->Add(final_block);
-    if (details->callee->has_graph_labeller()) {
-      // Only need to register the block, since the control node should already
-      // be registered.
-      details->callee->graph_labeller()->RegisterBasicBlock(final_block);
-    }
+    BasicBlock* final_block = inner_graph_builder.FinishInlinedBlockForCaller(
+        control_node, rem_nodes_in_call_block);
+    DCHECK_NOT_NULL(final_block);
 
     // Update the predecessor of the successors of the {final_block}, that were
     // previously pointing to {call_block}.
@@ -199,8 +191,7 @@ class MaglevInliner {
                                           std::forward<Args>(args)...);
     DCHECK(!node->properties().can_eager_deopt());
     DCHECK(!node->properties().can_lazy_deopt());
-    DCHECK_NOT_NULL(builder.current_block());
-    builder.current_block()->nodes().Add(node);
+    builder.node_buffer().push_back(node);
     RegisterNode(builder, node);
     return node;
   }

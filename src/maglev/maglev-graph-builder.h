@@ -409,12 +409,46 @@ class MaglevGraphBuilder {
     }
   }
 
-  BasicBlock* current_block() { return current_block_; }
   void set_current_block(BasicBlock* block) { current_block_ = block; }
+  BasicBlock* FinishInlinedBlockForCaller(
+      ControlNode* control_node, ZoneVector<Node*> rem_nodes_in_call_block);
+
+  ZoneVector<Node*>& node_buffer() { return graph_->node_buffer(); }
 
   uint32_t NewObjectId() { return graph_->NewObjectId(); }
 
   bool is_turbolev() const { return is_turbolev_; }
+
+  // Inlining configuration. For Maglev, we use the Maglev flags, and for
+  // Turbolev, we use the Turbofan flags.
+  int max_inlined_bytecode_size() {
+    if (is_turbolev()) {
+      return v8_flags.max_inlined_bytecode_size;
+    } else {
+      return v8_flags.max_maglev_inlined_bytecode_size;
+    }
+  }
+  int max_inlined_bytecode_size_small() {
+    if (is_turbolev()) {
+      return v8_flags.max_inlined_bytecode_size_small;
+    } else {
+      return v8_flags.max_maglev_inlined_bytecode_size_small;
+    }
+  }
+  float min_inlining_frequency() {
+    if (is_turbolev()) {
+      return v8_flags.min_inlining_frequency;
+    } else {
+      return v8_flags.min_maglev_inlining_frequency;
+    }
+  }
+  int max_inlined_bytecode_size_cumulative() {
+    if (is_turbolev()) {
+      return v8_flags.max_inlined_bytecode_size_cumulative;
+    } else {
+      return v8_flags.max_maglev_inlined_bytecode_size_cumulative;
+    }
+  }
 
  private:
   // Helper class for building a subgraph with its own control flow, that is not
@@ -543,6 +577,8 @@ class MaglevGraphBuilder {
   }
 
   void ProcessMergePointAtExceptionHandlerStart(int offset) {
+    DCHECK_EQ(current_allocation_block_, nullptr);
+
     MergePointInterpreterFrameState& merge_state = *merge_states_[offset];
     DCHECK_EQ(merge_state.predecessor_count(), 0);
 
@@ -585,6 +621,9 @@ class MaglevGraphBuilder {
   void ProcessMergePointPredecessors(
       MergePointInterpreterFrameState& merge_state,
       BasicBlockRef& jump_targets) {
+    // TODO(olivf): Support allocation folding across control flow.
+    DCHECK_EQ(current_allocation_block_, nullptr);
+
     // Merges aren't simple fallthroughs, so we should reset state which is
     // cached directly on the builder instead of on the merge states.
     ResetBuilderCachedState();
@@ -779,7 +818,7 @@ class MaglevGraphBuilder {
         DCHECK(!preserve_known_node_aspects);
         // TODO(leszeks): Re-evaluate this DCHECK, we might hit it if the only
         // bytecodes in this basic block were only register juggling.
-        // DCHECK(!current_block_->nodes().is_empty());
+        // DCHECK(!node_buffer().empty());
         BasicBlock* predecessor;
         if (merge_state->is_loop() && !merge_state->is_resumable_loop() &&
             need_checkpointed_loop_entry()) {
@@ -813,7 +852,7 @@ class MaglevGraphBuilder {
         }
         ProcessMergePointAtExceptionHandlerStart(offset);
       } else if (merge_state->is_unmerged_unreachable_loop()) {
-        // We encoutered a loop header that is only reachable by the JumpLoop
+        // We encountered a loop header that is only reachable by the JumpLoop
         // back-edge, but the bytecode_analysis didn't notice upfront. This can
         // e.g. be a loop that is entered on a dead fall-through.
         static_assert(kLoopsMustBeEnteredThroughHeader);
@@ -911,7 +950,7 @@ class MaglevGraphBuilder {
   void AddInitializedNodeToGraph(Node* node) {
     // VirtualObjects should never be add to the Maglev graph.
     DCHECK(!node->Is<VirtualObject>());
-    current_block_->nodes().Add(node);
+    node_buffer().push_back(node);
     node->set_owner(current_block_);
     if (has_graph_labeller())
       graph_labeller()->RegisterNode(node, compilation_unit_,
@@ -966,7 +1005,8 @@ class MaglevGraphBuilder {
       }
       if constexpr (IsCommutativeNode(Node::opcode_of<NodeT>)) {
         static_assert(NodeT::kInputCount == 2);
-        if (inputs[0] > inputs[1]) {
+        if ((IsConstantNode(inputs[0]->opcode()) || inputs[0] > inputs[1]) &&
+            !IsConstantNode(inputs[1]->opcode())) {
           std::swap(inputs[0], inputs[1]);
         }
       }
@@ -1075,10 +1115,6 @@ class MaglevGraphBuilder {
                       NodeT::kProperties.can_eager_deopt() +
                       NodeT::kProperties.can_lazy_deopt() <=
                   1);
-    if constexpr (NodeT::kProperties.can_eager_deopt() ||
-                  NodeT::kProperties.can_lazy_deopt()) {
-      ClearCurrentAllocationBlock();
-    }
     AttachDeoptCheckpoint(node);
     AttachEagerDeoptInfo(node);
     AttachLazyDeoptInfo(node);
@@ -1644,8 +1680,7 @@ class MaglevGraphBuilder {
       DCHECK_EQ(result->opcode(), Opcode::kForInPrepare);
     }
     // {result} must be the last node in the current block.
-    DCHECK(current_block_->nodes().Contains(result));
-    DCHECK_EQ(result->NextNode(), nullptr);
+    DCHECK_EQ(node_buffer().back(), result);
     return AddNewNode<GetSecondReturnedValue>({});
   }
 
@@ -1725,6 +1760,13 @@ class MaglevGraphBuilder {
                   NodeT::kProperties.can_deopt() ||
                   NodeT::kProperties.can_throw()) {
       unobserved_context_slot_stores_.clear();
+    }
+
+    if constexpr (Node::opcode_of<NodeT> != Opcode::kAllocationBlock &&
+                  (NodeT::kProperties.can_eager_deopt() ||
+                   NodeT::kProperties.can_lazy_deopt() ||
+                   NodeT::kProperties.can_allocate())) {
+      ClearCurrentAllocationBlock();
     }
 
     // Don't do anything for nodes without side effects.
@@ -1858,6 +1900,15 @@ class MaglevGraphBuilder {
     }
   }
 
+  void FlushNodesToBlock() {
+    ZoneVector<Node*>& nodes = current_block_->nodes();
+    size_t old_size = nodes.size();
+    nodes.resize(old_size + node_buffer().size());
+    std::copy(node_buffer().begin(), node_buffer().end(),
+              nodes.begin() + old_size);
+    node_buffer().clear();
+  }
+
   template <typename ControlNodeT, typename... Args>
   BasicBlock* FinishBlock(std::initializer_list<ValueNode*> control_inputs,
                           Args&&... args) {
@@ -1877,7 +1928,11 @@ class MaglevGraphBuilder {
     // stores, which we push on split and pop on merge.
     unobserved_context_slot_stores_.clear();
 
+    // TODO(olivf): Support allocation folding across control flow.
+    ClearCurrentAllocationBlock();
+
     BasicBlock* block = current_block_;
+    FlushNodesToBlock();
     current_block_ = nullptr;
 
     graph()->Add(block);
@@ -2197,10 +2252,17 @@ class MaglevGraphBuilder {
       std::optional<MaglevSubGraphBuilder::Label>& if_not_matched);
   // Emits an unconditional deopt and returns false if the node is a constant
   // that doesn't match the ref.
-  ReduceResult BuildCheckValue(ValueNode* node, compiler::ObjectRef ref);
-  ReduceResult BuildCheckValue(ValueNode* node, compiler::HeapObjectRef ref);
+  ReduceResult BuildCheckInternalizedStringValueOrByReference(
+      ValueNode* node, compiler::HeapObjectRef ref, DeoptimizeReason reason);
+  ReduceResult BuildCheckNumericalValueOrByReference(ValueNode* node,
+                                                     compiler::ObjectRef ref,
+                                                     DeoptimizeReason reason);
+  ReduceResult BuildCheckValueByReference(ValueNode* node,
+                                          compiler::HeapObjectRef ref,
+                                          DeoptimizeReason reason);
   ReduceResult BuildCheckNumericalValue(ValueNode* node,
-                                        compiler::ObjectRef ref);
+                                        compiler::ObjectRef ref,
+                                        DeoptimizeReason reason);
 
   ValueNode* BuildConvertHoleToUndefined(ValueNode* node);
   ReduceResult BuildCheckNotHole(ValueNode* node);
@@ -2868,7 +2930,7 @@ class MaglevGraphBuilder {
         if (iterator.GetJumpTargetOffset() < entrypoint_) {
           static_assert(kLoopsMustBeEnteredThroughHeader);
           if (predecessor_count(iterator.GetJumpTargetOffset()) == 1) {
-            // We encoutered a JumpLoop whose loop header is not reachable
+            // We encountered a JumpLoop whose loop header is not reachable
             // otherwise. This loop is either dead or the JumpLoop will bail
             // with DeoptimizeReason::kOSREarlyExit.
             InitializePredecessorCount(iterator.GetJumpTargetOffset(), 0);
@@ -3090,6 +3152,7 @@ class MaglevGraphBuilder {
   }
 
   int inlining_id_ = SourcePosition::kNotInlined;
+  int next_handler_table_index_ = 0;
 
   DeoptFrameScope* current_deopt_scope_ = nullptr;
 
@@ -3098,12 +3161,12 @@ class MaglevGraphBuilder {
     int handler;
   };
   ZoneStack<HandlerTableEntry> catch_block_stack_;
-  int next_handler_table_index_ = 0;
 
 #ifdef DEBUG
   bool IsNodeCreatedForThisBytecode(ValueNode* node) const {
     return new_nodes_.find(node) != new_nodes_.end();
   }
+
   std::unordered_set<Node*> new_nodes_;
 #endif
 

@@ -120,6 +120,27 @@ bool ReverseBytesSupported(size_t size_in_bytes) {
   }
 }
 
+enum class BranchHintingMode {
+  kNone,
+  kModuleProvided,
+  kStress,
+};
+
+class BranchHintingStresser {
+ public:
+  BranchHint GetNextHint() {
+    // To strike a balance between randomness and simplicity, we simply
+    // iterate over the bits of the random seed.
+    int bit = v8_flags.random_seed & (1 << cursor_);
+    static_assert(sizeof(v8_flags.random_seed) * kBitsPerByte == 32);
+    cursor_ = (cursor_ + 1) & 31;
+    return bit == 0 ? BranchHint::kFalse : BranchHint::kTrue;
+  }
+
+ private:
+  int cursor_{0};
+};
+
 }  // namespace
 
 // TODO(14108): Annotate runtime functions as not having side effects
@@ -461,9 +482,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       OpIndex op;
       if (!type.is_defaultable()) {
         DCHECK(type.is_reference());
-        // TODO(jkummerow): Consider using "the hole" instead, to make any
-        // illegal uses more obvious.
-        op = __ Null(type.AsNullable());
+        op = __ RootConstant(RootIndex::kOptimizedOut);
       } else {
         op = DefaultValue(type);
       }
@@ -535,8 +554,14 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     }
 
     auto branch_hints_it = decoder->module_->branch_hints.find(func_index_);
-    if (branch_hints_it != decoder->module_->branch_hints.end()) {
+    if (v8_flags.stress_branch_hinting) {
+      // Stress mode takes precedence over a branch hints section.
+      branch_hinting_mode_ = BranchHintingMode::kStress;
+    } else if (branch_hints_it != decoder->module_->branch_hints.end()) {
       branch_hints_ = &branch_hints_it->second;
+      branch_hinting_mode_ = BranchHintingMode::kModuleProvided;
+    } else {
+      branch_hinting_mode_ = BranchHintingMode::kNone;
     }
   }
 
@@ -1971,8 +1996,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
            type.is_reference_to(HeapType::kExternString) ||
            type.is_reference_to(HeapType::kExtern));
     if (type.is_reference_to(HeapType::kExtern)) {
-      type =
-          ValueType::RefMaybeNull(HeapType::kExternString, type.nullability());
+      type = ValueType::RefMaybeNull(kWasmRefExternString, type.nullability());
     }
     return __ AnnotateWasmType(value, type);
   }
@@ -2696,7 +2720,6 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
             imm.table_imm.table->address_type, index.op);
 
         DCHECK(!shared_);
-        constexpr bool kNotShared = false;
         // Load the instance here even though it's only used below, in the hope
         // that load elimination can use it when fetching the target next.
         V<WasmTrustedInstanceData> instance = trusted_instance_data(kNotShared);
@@ -2881,7 +2904,6 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
             imm.table_imm.table->address_type, index.op);
 
         DCHECK(!shared_);
-        constexpr bool kNotShared = false;
         // Load the instance here even though it's only used below, in the hope
         // that load elimination can use it when fetching the target next.
         V<WasmTrustedInstanceData> instance = trusted_instance_data(kNotShared);
@@ -2993,7 +3015,6 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     if (should_inline(decoder, feedback_slot_,
                       std::numeric_limits<int>::max())) {
       DCHECK(!shared_);
-      constexpr bool kNotShared = false;
       V<FixedArray> func_refs = LOAD_IMMUTABLE_INSTANCE_FIELD(
           trusted_instance_data(kNotShared), FuncRefs,
           MemoryRepresentation::TaggedPointer());
@@ -3124,7 +3145,6 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     if (should_inline(decoder, feedback_slot_,
                       std::numeric_limits<int>::max())) {
       DCHECK(!shared_);
-      constexpr bool kNotShared = false;
       V<FixedArray> func_refs = LOAD_IMMUTABLE_INSTANCE_FIELD(
           trusted_instance_data(kNotShared), FuncRefs,
           MemoryRepresentation::TaggedPointer());
@@ -4255,9 +4275,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                                     WasmTableObject::kEntriesOffset);
     OpIndex entry = __ LoadFixedArrayElement(entries, index_wordptr);
 
-    if (IsSubtypeOf(imm.table->type, kWasmFuncRef, decoder->module_) ||
-        IsSubtypeOf(imm.table->type, ValueType::RefNull(HeapType::kFuncShared),
-                    decoder->module_)) {
+    if (imm.table->type.ref_type_kind() == RefTypeKind::kFunction) {
       // If the entry has map type Tuple2, call WasmFunctionTableGet which will
       // initialize the function table entry.
       Label<Object> resolved(&asm_);
@@ -4295,9 +4313,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     V<WordPtr> index_wordptr =
         TableAddressToUintPtrOrOOBTrap(imm.table->address_type, index.op);
 
-    if (IsSubtypeOf(imm.table->type, kWasmFuncRef, decoder->module_) ||
-        IsSubtypeOf(imm.table->type, ValueType::RefNull(HeapType::kFuncShared),
-                    decoder->module_)) {
+    if (imm.table->type.ref_type_kind() == RefTypeKind::kFunction) {
       CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableSetFuncRef>(
           decoder, {__ IntPtrConstant(imm.index),
                     __ Word32Constant(extract_shared_data ? 1 : 0),
@@ -4709,8 +4725,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           __ WordPtrShiftLeft(input_wordptr, kSmiShiftSize + kSmiTagSize + 1),
           1);
     }
-    result->op = __ AnnotateWasmType(__ BitcastWordPtrToSmi(result->op),
-                                     kWasmI31Ref.AsNonNull());
+    result->op =
+        __ AnnotateWasmType(__ BitcastWordPtrToSmi(result->op), kWasmRefI31);
   }
 
   void I31GetS(FullDecoder* decoder, const Value& input, Value* result) {
@@ -4744,11 +4760,12 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   void RefTest(FullDecoder* decoder, ModuleTypeIndex ref_index,
                const Value& object, Value* result, bool null_succeeds) {
-    bool shared = decoder->module_->type(ref_index).is_shared;
-    V<Map> rtt = __ RttCanon(managed_object_maps(shared), ref_index);
+    HeapType target = decoder->module_->heap_type(ref_index);
+    V<Map> rtt =
+        __ RttCanon(managed_object_maps(target.is_shared()), ref_index);
     compiler::WasmTypeCheckConfig config{
         object.type, ValueType::RefMaybeNull(
-                         ref_index, null_succeeds ? kNullable : kNonNullable)};
+                         target, null_succeeds ? kNullable : kNonNullable)};
     result->op = __ WasmTypeCheck(object.op, rtt, config);
   }
 
@@ -4768,8 +4785,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       Forward(decoder, object, result);
       return;
     }
-    bool shared = decoder->module_->type(ref_index).is_shared;
-    V<Map> rtt = __ RttCanon(managed_object_maps(shared), ref_index);
+    ValueType target = result->type;
+    DCHECK_EQ(target.ref_index(), ref_index);
+    V<Map> rtt =
+        __ RttCanon(managed_object_maps(target.is_shared()), ref_index);
     DCHECK_EQ(result->type.is_nullable(), null_succeeds);
     compiler::WasmTypeCheckConfig config{object.type, result->type};
     result->op = __ WasmTypeCast(object.op, rtt, config);
@@ -4792,14 +4811,19 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     result->op = __ WasmTypeCast(object.op, rtt, config);
   }
 
+  // TODO(jkummerow): Pass {target} to the interface.
   void BrOnCast(FullDecoder* decoder, ModuleTypeIndex ref_index,
                 const Value& object, Value* value_on_branch, uint32_t br_depth,
                 bool null_succeeds) {
-    bool shared = decoder->module_->type(ref_index).is_shared;
-    V<Map> rtt = __ RttCanon(managed_object_maps(shared), ref_index);
-    compiler::WasmTypeCheckConfig config{
-        object.type, ValueType::RefMaybeNull(
-                         ref_index, null_succeeds ? kNullable : kNonNullable)};
+    // Note: we cannot just take {ref_index} and {null_succeeds} from
+    // {value_on_branch->type} because of
+    // https://github.com/WebAssembly/gc/issues/516.
+    ValueType target =
+        ValueType::RefMaybeNull(decoder->module_->heap_type(ref_index),
+                                null_succeeds ? kNullable : kNonNullable);
+    V<Map> rtt =
+        __ RttCanon(managed_object_maps(target.is_shared()), ref_index);
+    compiler::WasmTypeCheckConfig config{object.type, target};
     return BrOnCastImpl(decoder, rtt, config, object, value_on_branch, br_depth,
                         null_succeeds);
   }
@@ -4818,11 +4842,12 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   void BrOnCastFail(FullDecoder* decoder, ModuleTypeIndex ref_index,
                     const Value& object, Value* value_on_fallthrough,
                     uint32_t br_depth, bool null_succeeds) {
-    bool shared = decoder->module_->type(ref_index).is_shared;
-    V<Map> rtt = __ RttCanon(managed_object_maps(shared), ref_index);
-    compiler::WasmTypeCheckConfig config{
-        object.type, ValueType::RefMaybeNull(
-                         ref_index, null_succeeds ? kNullable : kNonNullable)};
+    ValueType target =
+        ValueType::RefMaybeNull(decoder->module_->heap_type(ref_index),
+                                null_succeeds ? kNullable : kNonNullable);
+    V<Map> rtt =
+        __ RttCanon(managed_object_maps(target.is_shared()), ref_index);
+    compiler::WasmTypeCheckConfig config{object.type, target};
     return BrOnCastFailImpl(decoder, rtt, config, object, value_on_fallthrough,
                             br_depth, null_succeeds);
   }
@@ -7280,7 +7305,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     ModuleTypeIndex sig_index = imm.sig_imm.index;
     bool needs_type_check =
         needs_type_or_null_check &&
-        !EquivalentTypes(table->type.AsNonNull(), ValueType::Ref(sig_index),
+        !EquivalentTypes(table->type.AsNonNull(),
+                         ValueType::Ref(imm.sig_imm.heap_type()),
                          decoder->module_, decoder->module_);
     bool needs_null_check =
         needs_type_or_null_check && table->type.is_nullable();
@@ -8353,17 +8379,17 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   }
 
   BranchHint GetBranchHint(FullDecoder* decoder) {
-    WasmBranchHint hint =
-        branch_hints_ ? branch_hints_->GetHintFor(decoder->pc_relative_offset())
-                      : WasmBranchHint::kNoHint;
-    switch (hint) {
-      case WasmBranchHint::kNoHint:
-        return BranchHint::kNone;
-      case WasmBranchHint::kUnlikely:
-        return BranchHint::kFalse;
-      case WasmBranchHint::kLikely:
-        return BranchHint::kTrue;
+    // Minimize overhead when branch hints aren't being used.
+    if (branch_hinting_mode_ == BranchHintingMode::kNone) {
+      return BranchHint::kNone;
     }
+    if (branch_hinting_mode_ == BranchHintingMode::kModuleProvided) {
+      return branch_hints_->GetHintFor(decoder->pc_relative_offset());
+    }
+    if (branch_hinting_mode_ == BranchHintingMode::kStress) {
+      return branch_hinting_stresser_.GetNextHint();
+    }
+    UNREACHABLE();
   }
 
  private:
@@ -8488,7 +8514,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   int func_index_;
   bool shared_;
   const WireBytesStorage* wire_bytes_;
+  BranchHintingMode branch_hinting_mode_;
   const BranchHintMap* branch_hints_ = nullptr;
+  BranchHintingStresser branch_hinting_stresser_;
   InliningTree* inlining_decisions_ = nullptr;
   int feedback_slot_ = -1;
   // Inlining budget in case of --no-liftoff.

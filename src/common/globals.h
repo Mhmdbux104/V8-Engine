@@ -1455,6 +1455,7 @@ enum class GarbageCollectionReason : int {
   kFinalizeConcurrentMinorMS = 26,
   kCppHeapAllocationFailure = 27,
   kFrozen = 28,
+  kIdleContextDisposal = 29,
 
   NUM_REASONS,
 };
@@ -1523,6 +1524,8 @@ constexpr const char* ToString(GarbageCollectionReason reason) {
       return "CppHeap allocation failure";
     case GarbageCollectionReason::kFrozen:
       return "frozen";
+    case GarbageCollectionReason::kIdleContextDisposal:
+      return "idle context disposal";
     case GarbageCollectionReason::NUM_REASONS:
       UNREACHABLE();
   }
@@ -1596,7 +1599,7 @@ enum class PageSize { kRegular, kLarge };
 enum class CodeFlushMode {
   kFlushBytecode,
   kFlushBaselineCode,
-  kStressFlushCode,
+  kForceFlush,
 };
 
 enum class ExternalBackingStoreType {
@@ -1618,8 +1621,8 @@ bool inline IsByteCodeFlushingEnabled(base::EnumSet<CodeFlushMode> mode) {
   return mode.contains(CodeFlushMode::kFlushBytecode);
 }
 
-bool inline IsStressFlushingEnabled(base::EnumSet<CodeFlushMode> mode) {
-  return mode.contains(CodeFlushMode::kStressFlushCode);
+bool inline IsForceFlushingEnabled(base::EnumSet<CodeFlushMode> mode) {
+  return mode.contains(CodeFlushMode::kForceFlush);
 }
 
 bool inline IsFlushingDisabled(base::EnumSet<CodeFlushMode> mode) {

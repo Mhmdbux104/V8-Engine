@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#ifndef V8_WASM_WASM_CONSTANTS_H_
+#define V8_WASM_WASM_CONSTANTS_H_
+
 #if !V8_ENABLE_WEBASSEMBLY
 #error This header should only be included if WebAssembly is enabled.
 #endif  // !V8_ENABLE_WEBASSEMBLY
-
-#ifndef V8_WASM_WASM_CONSTANTS_H_
-#define V8_WASM_WASM_CONSTANTS_H_
 
 #include <cstddef>
 #include <cstdint>
@@ -55,6 +55,10 @@ enum ValueTypeCode : uint8_t {
   kStringViewWtf8Code = 0x66,   // -0x1a
   kStringViewWtf16Code = 0x62,  // -0x1e
   kStringViewIterCode = 0x61,   // -0x1f
+
+  // For decoding, we build an array for all heap types with these bounds:
+  kFirstHeapTypeCode = kStringViewIterCode,  // Lowest assigned code.
+  kLastHeapTypeCode = kNoContCode,           // Highest assigned code.
 };
 
 // Binary encoding of type definitions.

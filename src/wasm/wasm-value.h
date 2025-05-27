@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#ifndef V8_WASM_WASM_VALUE_H_
+#define V8_WASM_WASM_VALUE_H_
+
 #if !V8_ENABLE_WEBASSEMBLY
 #error This header should only be included if WebAssembly is enabled.
 #endif  // !V8_ENABLE_WEBASSEMBLY
-
-#ifndef V8_WASM_WASM_VALUE_H_
-#define V8_WASM_WASM_VALUE_H_
 
 #include "src/base/memory.h"
 #include "src/common/simd128.h"
@@ -46,7 +46,7 @@ ASSERT_TRIVIALLY_COPYABLE(DirectHandle<Object>);
 // A wasm value with type information.
 class WasmValue {
  public:
-  WasmValue() : type_(CanonicalValueType::Primitive(kVoid)), bit_pattern_{} {}
+  WasmValue() : type_(kWasmVoid), bit_pattern_{} {}
 
 #define DEFINE_TYPE_SPECIFIC_METHODS(name, localtype, ctype)                  \
   explicit WasmValue(ctype v) : type_(localtype), bit_pattern_{} {            \

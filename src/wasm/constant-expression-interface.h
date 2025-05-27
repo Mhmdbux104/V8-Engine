@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#ifndef V8_WASM_CONSTANT_EXPRESSION_INTERFACE_H_
+#define V8_WASM_CONSTANT_EXPRESSION_INTERFACE_H_
+
 #if !V8_ENABLE_WEBASSEMBLY
 #error This header should only be included if WebAssembly is enabled.
 #endif  // !V8_ENABLE_WEBASSEMBLY
-
-#ifndef V8_WASM_CONSTANT_EXPRESSION_INTERFACE_H_
-#define V8_WASM_CONSTANT_EXPRESSION_INTERFACE_H_
 
 #include "src/wasm/decoder.h"
 #include "src/wasm/function-body-decoder-impl.h"
@@ -79,14 +79,14 @@ class V8_EXPORT_PRIVATE ConstantExpressionInterface {
   WasmValue computed_value() const {
     DCHECK(generate_value());
     // The value has to be initialized.
-    DCHECK_NE(computed_value_.type(), CanonicalValueType::Primitive(kVoid));
+    DCHECK_NE(computed_value_.type(), kWasmVoid);
     return computed_value_;
   }
   bool end_found() const { return end_found_; }
   bool has_error() const { return error_ != MessageTemplate::kNone; }
   MessageTemplate error() const {
     DCHECK(has_error());
-    DCHECK_EQ(computed_value_.type(), CanonicalValueType::Primitive(kVoid));
+    DCHECK_EQ(computed_value_.type(), kWasmVoid);
     return error_;
   }
 

@@ -14,6 +14,7 @@
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
 #include "src/handles/traced-handles-inl.h"
+#include "src/heap/gc-tracer-inl.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/objects/objects.h"
@@ -395,31 +396,16 @@ class ParallelWeakHandlesProcessor {
     explicit Job(Derived& derived) : derived_(derived) {}
 
     void Run(JobDelegate* delegate) override {
-      // The following logic parallelizes the handling of the doubly-linked
-      // list. We basically race through the list from begin() with acquiring
-      // exclusive access by incrementing a single counter.
-      auto it = derived_.young_blocks_.begin();
-      size_t current = 0;
-      for (size_t index = derived_.processed_young_blocks_.fetch_add(
-               1, std::memory_order_relaxed);
-           index < derived_.num_young_blocks_;
-           index = derived_.processed_young_blocks_.fetch_add(
-               +1, std::memory_order_relaxed)) {
-        while (current < index) {
-          it++;
-          current++;
-        }
-        TracedNodeBlock* block = *it;
-        DCHECK(block->InYoungList());
-        if (delegate->IsJoiningThread()) {
-          derived_.template ProcessBlock</*IsMainThread=*/true>(block);
-        } else {
-          derived_.template ProcessBlock</*IsMainThread=*/false>(block);
-        }
-        // TracedNodeBlock is the minimum granularity of processing.
-        if (delegate->ShouldYield()) {
-          return;
-        }
+      if (delegate->IsJoiningThread()) {
+        TRACE_GC_WITH_FLOW(derived_.heap()->tracer(), Derived::kMainThreadScope,
+                           derived_.trace_id_, TRACE_EVENT_FLAG_FLOW_IN);
+        RunImpl</*IsMainThread=*/true>(delegate);
+      } else {
+        TRACE_GC_EPOCH_WITH_FLOW(derived_.heap()->tracer(),
+                                 Derived::kBackgroundThreadScope,
+                                 ThreadKind::kBackground, derived_.trace_id_,
+                                 TRACE_EVENT_FLAG_FLOW_IN);
+        RunImpl</*IsMainThread=*/false>(delegate);
       }
     }
 
@@ -442,32 +428,77 @@ class ParallelWeakHandlesProcessor {
     }
 
    private:
+    template <bool IsMainThread>
+    void RunImpl(JobDelegate* delegate) {
+      // The following logic parallelizes the handling of the doubly-linked
+      // list. We basically race through the list from begin() with acquiring
+      // exclusive access by incrementing a single counter.
+      auto it = derived_.young_blocks_.begin();
+      size_t current = 0;
+      for (size_t index = derived_.processed_young_blocks_.fetch_add(
+               1, std::memory_order_relaxed);
+           index < derived_.num_young_blocks_;
+           index = derived_.processed_young_blocks_.fetch_add(
+               +1, std::memory_order_relaxed)) {
+        while (current < index) {
+          it++;
+          current++;
+        }
+        TracedNodeBlock* block = *it;
+        DCHECK(block->InYoungList());
+        derived_.template ProcessBlock<IsMainThread>(block);
+        // TracedNodeBlock is the minimum granularity of processing.
+        if (delegate->ShouldYield()) {
+          return;
+        }
+      }
+    }
+
     Derived& derived_;
   };
 
-  ParallelWeakHandlesProcessor(TracedNodeBlock::YoungList& young_blocks,
+  ParallelWeakHandlesProcessor(Heap* heap,
+                               TracedNodeBlock::YoungList& young_blocks,
                                size_t num_young_blocks)
-      : young_blocks_(young_blocks), num_young_blocks_(num_young_blocks) {}
+      : heap_(heap),
+        young_blocks_(young_blocks),
+        num_young_blocks_(num_young_blocks),
+        trace_id_(reinterpret_cast<uint64_t>(this) ^
+                  heap_->tracer()->CurrentEpoch(
+                      GCTracer::Scope::SCAVENGER_SCAVENGE)) {}
 
   void Run() {
+    TRACE_GC_NOTE_WITH_FLOW(Derived::kStartNote, trace_id(),
+                            TRACE_EVENT_FLAG_FLOW_OUT);
     V8::GetCurrentPlatform()
         ->CreateJob(v8::TaskPriority::kUserBlocking,
                     std::make_unique<Job>(static_cast<Derived&>(*this)))
         ->Join();
   }
 
+  Heap* heap() const { return heap_; }
+  uint64_t trace_id() const { return trace_id_; }
+
  private:
+  Heap* heap_;
   TracedNodeBlock::YoungList& young_blocks_;
   const size_t num_young_blocks_;
+  const uint64_t trace_id_;
   std::atomic<size_t> processed_young_blocks_{0};
 };
 
 class ComputeWeaknessProcessor final
     : public ParallelWeakHandlesProcessor<ComputeWeaknessProcessor> {
  public:
-  ComputeWeaknessProcessor(TracedNodeBlock::YoungList& young_blocks,
+  static constexpr auto kMainThreadScope =
+      GCTracer::Scope::SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL;
+  static constexpr auto kBackgroundThreadScope = GCTracer::Scope::
+      SCAVENGER_BACKGROUND_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL;
+  static constexpr char kStartNote[] = "ComputeWeaknessProcessor start";
+
+  ComputeWeaknessProcessor(Heap* heap, TracedNodeBlock::YoungList& young_blocks,
                            size_t num_young_blocks)
-      : ParallelWeakHandlesProcessor(young_blocks, num_young_blocks) {}
+      : ParallelWeakHandlesProcessor(heap, young_blocks, num_young_blocks) {}
 
   template <bool IsMainThread>
   void ProcessBlock(TracedNodeBlock* block) {
@@ -491,7 +522,9 @@ void TracedHandles::ComputeWeaknessForYoungObjects() {
   if (!SupportsClearingWeakNonLiveWrappers()) {
     return;
   }
-  ComputeWeaknessProcessor(young_blocks_, num_young_blocks_).Run();
+  ComputeWeaknessProcessor job(isolate_->heap(), young_blocks_,
+                               num_young_blocks_);
+  job.Run();
 }
 
 namespace {
@@ -499,12 +532,17 @@ namespace {
 class ClearWeaknessProcessor final
     : public ParallelWeakHandlesProcessor<ClearWeaknessProcessor> {
  public:
+  static constexpr auto kMainThreadScope =
+      GCTracer::Scope::SCAVENGER_TRACED_HANDLES_RESET_PARALLEL;
+  static constexpr auto kBackgroundThreadScope =
+      GCTracer::Scope::SCAVENGER_BACKGROUND_TRACED_HANDLES_RESET_PARALLEL;
+  static constexpr char kStartNote[] = "ClearWeaknessProcessor start";
+
   ClearWeaknessProcessor(TracedNodeBlock::YoungList& young_blocks,
                          size_t num_young_blocks, Heap* heap,
                          RootVisitor* visitor,
                          WeakSlotCallbackWithHeap should_reset_handle)
-      : ParallelWeakHandlesProcessor(young_blocks, num_young_blocks),
-        heap_(heap),
+      : ParallelWeakHandlesProcessor(heap, young_blocks, num_young_blocks),
         visitor_(visitor),
         handler_(heap->GetEmbedderRootsHandler()),
         should_reset_handle_(should_reset_handle) {}
@@ -519,7 +557,7 @@ class ClearWeaknessProcessor final
       DCHECK(node->is_in_use());
       DCHECK(node->is_in_young_list());
 
-      const bool should_reset = should_reset_handle_(heap_, node->location());
+      const bool should_reset = should_reset_handle_(heap(), node->location());
       if (should_reset) {
         FullObjectSlot slot = node->location();
         bool node_cleared = true;
@@ -551,7 +589,6 @@ class ClearWeaknessProcessor final
   }
 
  private:
-  Heap* heap_;
   RootVisitor* visitor_;
   EmbedderRootsHandler* handler_;
   WeakSlotCallbackWithHeap should_reset_handle_;
@@ -584,9 +621,9 @@ void TracedHandles::ProcessWeakYoungObjects(
 #endif
 
   disable_block_handling_on_free_ = true;
-  ClearWeaknessProcessor cwp(young_blocks_, num_young_blocks_, heap, visitor,
+  ClearWeaknessProcessor job(young_blocks_, num_young_blocks_, heap, visitor,
                              should_reset_handle);
-  cwp.Run();
+  job.Run();
   disable_block_handling_on_free_ = false;
 
   // Post processing on block level.
@@ -634,7 +671,7 @@ void TracedHandles::ProcessWeakYoungObjects(
       continue;
     }
     block->SetReprocessing(false);
-    cwp.template ProcessBlock</*IsMainThread=*/true>(block);
+    job.template ProcessBlock</*IsMainThread=*/true>(block);
     DCHECK(!block->NeedsReprocessing());
     // The nodes are fully freed and accounted but still reported as locally
     // freed as we reuse the processor.
