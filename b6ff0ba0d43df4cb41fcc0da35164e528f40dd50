@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63170696_6c3e6c67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-27T10:33:46Z",
+      "side": 1,
+      "message": "I don\u0027t think I run them before... I\u0027m also not sure what benchmarks exist :) is there a doc you can point me to?",
+      "parentUuid": "1a096d60_98f7dca0",
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16f24cdf_430f1087",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-05-22T13:34:46Z",
       "side": 1,
       "message": "I\u0027m not a fan of these type suffixes. Can we instead encode the meaning more clearly? Maybe something like `dst_index` or `dst_offset`? (Same for `src_uintptr`)\n\nEdit: I acknowledge that this seems to be the pattern in the surrounidng code, let\u0027s maybe still use more clear namings here, those suffixes were probably used because in Turbofan we only had `Node*`, so the type information was relevant.",
+      "range": {
+        "startLine": 4324,
+        "startChar": 32,
+        "endLine": 4324,
+        "endChar": 43
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020ae3d7_e9d18f47",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4324,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-27T10:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16f24cdf_430f1087",
       "range": {
         "startLine": 4324,
         "startChar": 32,
@@ -82,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "060e044a_87fd8ee4",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4325,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-27T10:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee149756_474de1a0",
+      "range": {
+        "startLine": 4325,
+        "startChar": 21,
+        "endLine": 4325,
+        "endChar": 59
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea840d69_44542f08",
@@ -95,6 +161,30 @@
       "writtenOn": "2025-05-22T13:34:46Z",
       "side": 1,
       "message": "`bytes_to_copy` or `copy_length` or something that makes it clear that this depends on the memcpy operation and not on the memory? (i.e. it is not the memory size)",
+      "range": {
+        "startLine": 4339,
+        "startChar": 43,
+        "endLine": 4339,
+        "endChar": 49
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d187e3_43115cf4",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4339,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-27T10:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea840d69_44542f08",
       "range": {
         "startLine": 4339,
         "startChar": 43,
@@ -249,6 +339,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6c0b3ad_8039c79a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4372,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-27T10:33:46Z",
+      "side": 1,
+      "message": "Indeed. As well as making it easier to implement, regarding possible overlap, I\u0027m hoping that doing the loads upfront can hide some of their latency too.",
+      "parentUuid": "9a275d5b_3e999e8e",
+      "range": {
+        "startLine": 4372,
+        "startChar": 7,
+        "endLine": 4372,
+        "endChar": 43
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfb0518a_7817cb45",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 2
@@ -260,6 +374,30 @@
       "writtenOn": "2025-05-22T13:34:46Z",
       "side": 1,
       "message": "Nit:\n```suggestion\n    for (MemoryRepresentation mem_rep : memory_reps) {\n```\n(same below)",
+      "range": {
+        "startLine": 4376,
+        "startChar": 9,
+        "endLine": 4376,
+        "endChar": 13
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e49335f1_a163eb52",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4376,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-27T10:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb0518a_7817cb45",
       "range": {
         "startLine": 4376,
         "startChar": 9,
@@ -283,6 +421,24 @@
       "writtenOn": "2025-05-22T13:34:46Z",
       "side": 1,
       "message": "`DCHECK_EQ(store_index, loads.size());`?",
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf07028c_c492f322",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4409,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-27T10:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d6c6006_e5aff785",
       "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -357,6 +513,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "004d3b08_318fd9bd",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4445,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-27T10:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f1863b_5cee1e36",
+      "range": {
+        "startLine": 4436,
+        "startChar": 0,
+        "endLine": 4445,
+        "endChar": 5
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa93a028_df9ed8b2",
@@ -370,6 +550,24 @@
       "writtenOn": "2025-05-22T13:34:46Z",
       "side": 1,
       "message": "As you added code for the multi-memory scenario, I think we should also have some test cases for it?\nFor the copying itself we don\u0027t need much more than covering a few of the cases above but can we get test cases for all the different kinds of bounds check failures?",
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89054182_f04daf67",
+        "filename": "test/mjsunit/wasm/memory-copy-inline.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-27T10:33:46Z",
+      "side": 1,
+      "message": "Yeah, okay, sounds good. Looking again at the bounds checking code, I guess the only time the size check will fail is when the memory size is zero? Is there any way of avoiding that test in this code, maybe this check happens elsewhere?",
+      "parentUuid": "aa93a028_df9ed8b2",
       "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
