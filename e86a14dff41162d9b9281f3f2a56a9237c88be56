@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64ddf21_25456dc3",
+        "filename": "test/intl/date-format/month-far-future.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157920
+      },
+      "writtenOn": "2025-05-27T20:50:59Z",
+      "side": 1,
+      "message": "OK this didn\u0027t work, I just assumed it would. Where is the list of assertions that can be used in these tests?",
+      "revId": "e86a14dff41162d9b9281f3f2a56a9237c88be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
