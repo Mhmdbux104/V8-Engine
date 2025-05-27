@@ -4281,18 +4281,26 @@ class GraphBuildingNodeProcessor {
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
     ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind kind;
-    switch (node->conversion_type()) {
-      case maglev::TaggedToFloat64ConversionType::kOnlyNumber:
-        kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::kNumber;
-        break;
-      case maglev::TaggedToFloat64ConversionType::kNumberOrBoolean:
-        kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
-            kNumberOrBoolean;
-        break;
-      case maglev::TaggedToFloat64ConversionType::kNumberOrOddball:
-        kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
-            kNumberOrOddball;
-        break;
+    if constexpr (std::is_same_v<
+                      NumberToFloat64Op,
+                      maglev::CheckedNumberOrOddballToHoleyFloat64>) {
+      kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
+          kNumberOrOddball;
+    } else {
+      switch (node->conversion_type()) {
+        case maglev::TaggedToFloat64ConversionType::kOnlyNumber:
+          kind =
+              ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::kNumber;
+          break;
+        case maglev::TaggedToFloat64ConversionType::kNumberOrBoolean:
+          kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
+              kNumberOrBoolean;
+          break;
+        case maglev::TaggedToFloat64ConversionType::kNumberOrOddball:
+          kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
+              kNumberOrOddball;
+          break;
+      }
     }
     SetMap(node,
            __ ConvertJSPrimitiveToUntaggedOrDeopt(
