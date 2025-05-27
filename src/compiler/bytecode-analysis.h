@@ -161,6 +161,8 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis : public ZoneObject {
   // opposed to the number of bytes in the bytecode).
   int bytecode_count() const { return bytecode_count_; }
 
+  int osr_context_depth() const { return osr_context_depth_; }
+
  private:
   BytecodeLivenessMap& liveness_map() {
     DCHECK(analyze_liveness_);
@@ -176,7 +178,8 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis : public ZoneObject {
   ZoneVector<ResumeJumpTarget> resume_jump_targets_;
   ZoneMap<int, int> end_to_header_;
   ZoneMap<int, LoopInfo> header_to_info_;
-  int osr_entry_point_;
+  int osr_entry_point_ = -1;
+  int osr_context_depth_ = 0;
   std::optional<BytecodeLivenessMap> liveness_map_;
   int bytecode_count_ = -1;
 

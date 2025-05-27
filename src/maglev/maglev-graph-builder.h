@@ -41,6 +41,7 @@
 #include "src/objects/arguments.h"
 #include "src/objects/bytecode-array.h"
 #include "src/objects/elements-kind.h"
+#include "src/objects/js-function.h"
 #include "src/objects/string.h"
 #include "src/utils/memcopy.h"
 
@@ -246,6 +247,9 @@ class MaglevGraphBuilder {
       graph()->parameters().push_back(v);
       SetArgument(i, v);
     }
+    if (compilation_unit_->is_osr()) {
+      OsrAnalyzePrequel();
+    }
 
     BuildRegisterFrameInitialization();
 
@@ -269,10 +273,14 @@ class MaglevGraphBuilder {
       CHECK(scope_info.HasContext());
       graph()->record_scope_info(GetContext(), scope_info);
     }
-    if (compilation_unit_->is_osr()) {
-      OsrAnalyzePrequel();
-    }
 
+    if (compilation_unit_->is_osr() &&
+        compilation_unit_->info()->specialize_to_function_context()) {
+      AddNewNode<CheckMaps>(
+          {BuildLoadTaggedField(GetClosure(), JSFunction::kFeedbackCellOffset)},
+          broker()->one_closure_cell_map(), CheckType::kOmitHeapObjectCheck,
+          zone());
+    }
     BuildBody();
   }
 

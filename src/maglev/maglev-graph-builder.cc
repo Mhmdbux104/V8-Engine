@@ -1083,7 +1083,18 @@ void MaglevGraphBuilder::BuildRegisterFrameInitialization(
         broker(), broker()->CanonicalPersistentHandle(
                       compilation_unit_->info()->toplevel_function()));
     closure = GetConstant(function);
-    context = GetConstant(function.context(broker()));
+    auto function_context = GetConstant(function.context(broker()));
+    if (graph()->is_osr()) {
+      if (graph()->osr_context_depth_ == 0) {
+        context = function_context;
+      } else if (graph()->osr_context_depth_ == 1) {
+        known_node_aspects()
+            .loaded_context_constants[{context, Context::PREVIOUS_INDEX}] =
+            function_context;
+      }
+    } else {
+      context = function_context;
+    }
   }
   InitializeRegister(interpreter::Register::current_context(), context);
   InitializeRegister(interpreter::Register::function_closure(), closure);
@@ -11091,7 +11102,8 @@ ValueNode* MaglevGraphBuilder::BuildCallSelf(
 
 bool MaglevGraphBuilder::TargetIsCurrentCompilingUnit(
     compiler::JSFunctionRef target) {
-  if (compilation_unit_->info()->specialize_to_function_context()) {
+  if (compilation_unit_->info()->specialize_to_function_context() &&
+      !compilation_unit_->is_osr()) {
     return target.object().equals(
         compilation_unit_->info()->toplevel_function());
   }
@@ -14533,19 +14545,10 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
 void MaglevGraphBuilder::OsrAnalyzePrequel() {
   DCHECK_EQ(compilation_unit_->info()->toplevel_compilation_unit(),
             compilation_unit_);
-
   // TODO(olivf) We might want to start collecting known_node_aspects_ here.
-  for (iterator_.SetOffset(0); iterator_.current_offset() != entrypoint_;
-       iterator_.Advance()) {
-    switch (iterator_.current_bytecode()) {
-      case interpreter::Bytecode::kPushContext: {
-        graph()->record_scope_info(GetContext(), {});
-        // Nothing left to analyze...
-        return;
-      }
-      default:
-        continue;
-    }
+  if (bytecode_analysis_.osr_context_depth() > 0) {
+    graph()->osr_context_depth_ = bytecode_analysis_.osr_context_depth();
+    graph()->record_scope_info(GetContext(), {});
   }
 }
 

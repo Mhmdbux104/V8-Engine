@@ -50,7 +50,6 @@ static bool SpecializeToFunctionContext(
     Isolate* isolate, BytecodeOffset osr_offset,
     DirectHandle<JSFunction> function,
     std::optional<bool> specialize_to_function_context_override) {
-  if (osr_offset != BytecodeOffset::None()) return false;
   if (!v8_flags.maglev_function_context_specialization) return false;
   if (specialize_to_function_context_override.has_value()) {
     return specialize_to_function_context_override.value();

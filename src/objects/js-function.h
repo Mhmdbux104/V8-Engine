@@ -284,6 +284,8 @@ class JSFunction : public TorqueGeneratedJSFunction<
   // be written with release store semantics.
   DECL_RELEASE_ACQUIRE_ACCESSORS(raw_feedback_cell, Tagged<FeedbackCell>)
 
+  inline bool HasOnlyOneClosure(Isolate* isolate);
+
   // Functions related to feedback vector. feedback_vector() can be used once
   // the function has feedback vectors allocated. feedback vectors may not be
   // available after compile when lazily allocating feedback vectors.

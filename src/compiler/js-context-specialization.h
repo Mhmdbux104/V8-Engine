@@ -76,6 +76,9 @@ class V8_EXPORT_PRIVATE JSContextSpecialization final : public AdvancedReducer {
   MaybeHandle<JSFunction> closure() const { return closure_; }
   JSHeapBroker* broker() const { return broker_; }
 
+  OptionalContextRef GetSpecializationContext(JSHeapBroker* broker, Node* node,
+                                              size_t* distance,
+                                              Maybe<OuterContext> maybe_outer);
   JSGraph* const jsgraph_;
   Maybe<OuterContext> outer_;
   MaybeHandle<JSFunction> closure_;

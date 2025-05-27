@@ -49,6 +49,11 @@ DEF_GETTER(JSFunction, feedback_vector, Tagged<FeedbackVector>) {
   return Cast<FeedbackVector>(raw_feedback_cell(cage_base)->value(cage_base));
 }
 
+bool JSFunction::HasOnlyOneClosure(Isolate* isolate) {
+  return raw_feedback_cell()->map() ==
+         ReadOnlyRoots(isolate).one_closure_cell_map();
+}
+
 Tagged<ClosureFeedbackCellArray> JSFunction::closure_feedback_cell_array()
     const {
   DCHECK(has_closure_feedback_cell_array());

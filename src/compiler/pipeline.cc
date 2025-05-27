@@ -728,8 +728,7 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
            ->shared_info()
            ->function_context_independent_compiled() &&
       compilation_info()->closure()->raw_feedback_cell()->map() ==
-          ReadOnlyRoots(isolate).one_closure_cell_map() &&
-      !compilation_info()->is_osr()) {
+          ReadOnlyRoots(isolate).one_closure_cell_map()) {
     compilation_info()->set_function_context_specializing();
     data_.ChooseSpecializationContext();
   }
@@ -868,14 +867,16 @@ struct GraphBuilderPhase {
     JSFunctionRef closure = MakeRef(broker, data->info()->closure());
     BytecodeArrayRef bytecode = MakeRef(broker, data->info()->bytecode_array());
     CallFrequency frequency(1.0f);
-    BuildGraphFromBytecode(
-        broker, temp_zone, closure.shared(broker), bytecode,
-        closure.raw_feedback_cell(broker), data->info()->osr_offset(),
-        data->jsgraph(), frequency, data->source_positions(),
-        data->node_origins(), SourcePosition::kNotInlined,
-        data->info()->code_kind(), flags, &data->info()->tick_counter(),
-        ObserveNodeInfo{data->observe_node_manager(),
-                        data->info()->node_observer()});
+    BuildGraphFromBytecode(broker, temp_zone, closure.shared(broker), bytecode,
+                           closure.raw_feedback_cell(broker),
+                           data->info()->function_context_specializing(),
+                           data->info()->osr_offset(), data->jsgraph(),
+                           frequency, data->source_positions(),
+                           data->node_origins(), SourcePosition::kNotInlined,
+                           data->info()->code_kind(), flags,
+                           &data->info()->tick_counter(),
+                           ObserveNodeInfo{data->observe_node_manager(),
+                                           data->info()->node_observer()});
 
     // We need to be certain that the parameter count reported by our output
     // Code object matches what the code we compile expects. Otherwise, this

@@ -143,13 +143,15 @@ bool IsContextParameter(Node* node) {
              .ContextParameterIndex_MaybeNonStandardLayout();
 }
 
+}  // anonymous namespace
+
 // Given a context {node} and the {distance} from that context to the target
 // context (which we want to read from or store to), try to return a
 // specialization context.  If successful, update {distance} to whatever
 // distance remains from the specialization context.
-OptionalContextRef GetSpecializationContext(JSHeapBroker* broker, Node* node,
-                                            size_t* distance,
-                                            Maybe<OuterContext> maybe_outer) {
+OptionalContextRef JSContextSpecialization::GetSpecializationContext(
+    JSHeapBroker* broker, Node* node, size_t* distance,
+    Maybe<OuterContext> maybe_outer) {
   switch (node->opcode()) {
     case IrOpcode::kHeapConstant: {
       // TODO(jgruber,chromium:1209798): Using kAssumeMemoryFence works around
@@ -174,13 +176,25 @@ OptionalContextRef GetSpecializationContext(JSHeapBroker* broker, Node* node,
       }
       break;
     }
+    case IrOpcode::kOsrValue: {
+      if (static_cast<const Operator1<int>*>(node->op())->parameter() ==
+          Linkage::kOsrContextSpillSlotIndex) {
+        OuterContext outer;
+        if (maybe_outer.To(&outer) &&
+            *distance >=
+                outer.distance + jsgraph_->graph()->osr_context_depth_) {
+          *distance -= outer.distance;
+          *distance += jsgraph_->graph()->osr_context_depth_;
+          return MakeRef(broker, outer.context);
+        }
+      }
+      break;
+    }
     default:
       break;
   }
   return OptionalContextRef();
 }
-
-}  // anonymous namespace
 
 Reduction JSContextSpecialization::ReduceJSLoadContextNoCell(Node* node) {
   DCHECK_EQ(IrOpcode::kJSLoadContextNoCell, node->opcode());

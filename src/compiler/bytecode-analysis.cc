@@ -582,6 +582,14 @@ void BytecodeAnalysis::BytecodeAnalysisImpl::Analyze() {
       }
     }
 
+    if (res_.osr_entry_point_ > current_offset) {
+      if (bytecode == Bytecode::kPushContext) {
+        res_.osr_context_depth_++;
+      } else if (bytecode == Bytecode::kPopContext) {
+        res_.osr_context_depth_--;
+      }
+    }
+
     // We have to pop from loop_stack_ if:
     // 1) We entered the body of the loop
     // 2) If we have a JumpLoop that jumps to itself (i.e an empty loop)

@@ -273,18 +273,20 @@ void FeedbackVector::set_maybe_has_turbofan_code(bool value) {
 #endif  // V8_ENABLE_LEAPTIERING
 
 std::optional<Tagged<Code>> FeedbackVector::GetOptimizedOsrCode(
-    Isolate* isolate, Handle<BytecodeArray> bytecode, FeedbackSlot slot) {
+    Isolate* isolate, bool need_unspecialized, Handle<BytecodeArray> bytecode,
+    FeedbackSlot slot) {
   Tagged<MaybeObject> maybe_code = Get(isolate, slot);
   if (maybe_code.IsCleared()) return {};
 
   Tagged<Code> code =
       Cast<CodeWrapper>(maybe_code.GetHeapObject())->code(isolate);
-  if (code->marked_for_deoptimization()) {
+  if (code->marked_for_deoptimization() ||
+      (need_unspecialized && code->is_context_specialized())) {
     // Clear the cached Code object if deoptimized.
     // TODO(jgruber): Add tracing.
     Set(slot, ClearedValue(isolate));
     if (!bytecode.is_null()) {
-      RecomputeOptimizedOsrCodeFlags(isolate, bytecode);
+      RecomputeOptimizedOsrCodeFlags(isolate, need_unspecialized, bytecode);
     }
     return {};
   }
@@ -293,13 +295,15 @@ std::optional<Tagged<Code>> FeedbackVector::GetOptimizedOsrCode(
 }
 
 void FeedbackVector::RecomputeOptimizedOsrCodeFlags(
-    Isolate* isolate, Handle<BytecodeArray> bytecode_array) {
+    Isolate* isolate, bool need_unspecialized,
+    Handle<BytecodeArray> bytecode_array) {
   bool turbofan = false;
   bool maglev = false;
   interpreter::BytecodeArrayIterator it(bytecode_array);
   for (; !it.done(); it.Advance()) {
     if (it.current_bytecode() != interpreter::Bytecode::kJumpLoop) continue;
-    if (auto code = GetOptimizedOsrCode(isolate, {}, it.GetSlotOperand(2))) {
+    if (auto code = GetOptimizedOsrCode(isolate, need_unspecialized, {},
+                                        it.GetSlotOperand(2))) {
       if ((*code)->marked_for_deoptimization()) continue;
       turbofan |= (*code)->is_turbofanned();
       maglev |= (*code)->is_maglevved();

@@ -10,6 +10,7 @@
 #include "src/codegen/source-position-table.h"
 #include "src/codegen/tick-counter.h"
 #include "src/common/assert-scope.h"
+#include "src/compiler/access-builder.h"
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/compilation-dependencies.h"
@@ -42,8 +43,9 @@ class BytecodeGraphBuilder {
   BytecodeGraphBuilder(
       JSHeapBroker* broker, Zone* local_zone, NativeContextRef native_context,
       SharedFunctionInfoRef shared_info, BytecodeArrayRef bytecode,
-      FeedbackCellRef feedback_cell, BytecodeOffset osr_offset,
-      JSGraph* jsgraph, CallFrequency const& invocation_frequency,
+      FeedbackCellRef feedback_cell, bool context_specialize,
+      BytecodeOffset osr_offset, JSGraph* jsgraph,
+      CallFrequency const& invocation_frequency,
       SourcePositionTable* source_positions, NodeOriginTable* node_origins,
       int inlining_id, CodeKind code_kind, BytecodeGraphBuilderFlags flags,
       TickCounter* tick_counter, ObserveNodeInfo const& observe_node_info);
@@ -466,6 +468,7 @@ class BytecodeGraphBuilder {
   BytecodeAnalysis const bytecode_analysis_;
   Environment* environment_;
   BytecodePositionDecorator* decorator_;
+  bool const context_specialize_;
   bool const osr_;
   int currently_peeled_loop_offset_;
 
@@ -1043,7 +1046,8 @@ public GraphDecorator {
 BytecodeGraphBuilder::BytecodeGraphBuilder(
     JSHeapBroker* broker, Zone* local_zone, NativeContextRef native_context,
     SharedFunctionInfoRef shared_info, BytecodeArrayRef bytecode,
-    FeedbackCellRef feedback_cell, BytecodeOffset osr_offset, JSGraph* jsgraph,
+    FeedbackCellRef feedback_cell, bool context_specialize,
+    BytecodeOffset osr_offset, JSGraph* jsgraph,
     CallFrequency const& invocation_frequency,
     SourcePositionTable* source_positions, NodeOriginTable* node_origins,
     int inlining_id, CodeKind code_kind, BytecodeGraphBuilderFlags flags,
@@ -1077,6 +1081,7 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
           flags & BytecodeGraphBuilderFlag::kAnalyzeEnvironmentLiveness),
       environment_(nullptr),
       decorator_(nullptr),
+      context_specialize_(context_specialize),
       osr_(!osr_offset.IsNone()),
       currently_peeled_loop_offset_(-1),
       skip_first_stack_and_tierup_check_(
@@ -1265,6 +1270,9 @@ class BytecodeGraphBuilder::OsrIteratorState {
         saved_states_(graph_builder->local_zone()) {}
 
   void ProcessOsrPrelude() {
+    graph_builder_->graph()->osr_context_depth_ =
+        graph_builder_->bytecode_analysis().osr_context_depth();
+
     ZoneVector<int> outer_loop_offsets(graph_builder_->local_zone());
     int osr_entry = graph_builder_->bytecode_analysis().osr_entry_point();
 
@@ -1390,6 +1398,15 @@ void BytecodeGraphBuilder::AdvanceToOsrEntryAndPeelLoops() {
   iterator_states.ProcessOsrPrelude();
   int osr_entry = bytecode_analysis().osr_entry_point();
   CHECK_EQ(bytecode_iterator().current_offset(), osr_entry);
+
+  if (context_specialize_) {
+    PrepareEagerCheckpoint();
+    Node* cell = NewNode(
+        simplified()->LoadField(AccessBuilder::ForJSFunctionFeedbackCell()),
+        GetFunctionClosure());
+    ZoneRefSet<Map> maps({broker_->one_closure_cell_map()});
+    NewNode(simplified()->CheckMaps(CheckMapsFlag::kNone, maps), cell);
+  }
 
   // Suppose we have n nested loops, loop_0 being the outermost one, and
   // loop_n being the OSR loop. We start iterating the bytecode at the header
@@ -4645,16 +4662,16 @@ void BytecodeGraphBuilder::UpdateSourceAndBytecodePosition(int offset) {
 void BuildGraphFromBytecode(
     JSHeapBroker* broker, Zone* local_zone, SharedFunctionInfoRef shared_info,
     BytecodeArrayRef bytecode, FeedbackCellRef feedback_cell,
-    BytecodeOffset osr_offset, JSGraph* jsgraph,
+    bool context_specialize, BytecodeOffset osr_offset, JSGraph* jsgraph,
     CallFrequency const& invocation_frequency,
     SourcePositionTable* source_positions, NodeOriginTable* node_origins,
     int inlining_id, CodeKind code_kind, BytecodeGraphBuilderFlags flags,
     TickCounter* tick_counter, ObserveNodeInfo const& observe_node_info) {
   BytecodeGraphBuilder builder(
       broker, local_zone, broker->target_native_context(), shared_info,
-      bytecode, feedback_cell, osr_offset, jsgraph, invocation_frequency,
-      source_positions, node_origins, inlining_id, code_kind, flags,
-      tick_counter, observe_node_info);
+      bytecode, feedback_cell, context_specialize, osr_offset, jsgraph,
+      invocation_frequency, source_positions, node_origins, inlining_id,
+      code_kind, flags, tick_counter, observe_node_info);
   builder.CreateGraph();
 }
 

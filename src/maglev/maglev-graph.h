@@ -265,6 +265,8 @@ class Graph final : public ZoneObject {
     scope_infos_[context] = scope_info;
   }
 
+  int osr_context_depth_ = 0;
+
   Zone* zone() const { return blocks_.zone(); }
 
   BasicBlock::Id max_block_id() const { return max_block_id_; }

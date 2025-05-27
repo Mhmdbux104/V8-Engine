@@ -58,6 +58,7 @@ class Deoptimizer : public Malloced {
   //  }  // This is the outermost loop containing the osr'd loop.
   static bool DeoptExitIsInsideOsrLoop(Isolate* isolate,
                                        Tagged<JSFunction> function,
+                                       Tagged<Code> code,
                                        BytecodeOffset deopt_exit_offset,
                                        BytecodeOffset osr_offset,
                                        CodeKind code_kind);

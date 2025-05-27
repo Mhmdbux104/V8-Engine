@@ -1693,9 +1693,10 @@ void Deoptimizer::DoComputeOutputFrames() {
       (compiled_code_->osr_offset().IsNone()
            ? function_->code(isolate()).SafeEquals(compiled_code_)
            : (!osr_early_exit &&
-              DeoptExitIsInsideOsrLoop(
-                  isolate(), function_, bytecode_offset_in_outermost_frame_,
-                  compiled_code_->osr_offset(), compiled_code_->kind())))) {
+              DeoptExitIsInsideOsrLoop(isolate(), function_, compiled_code_,
+                                       bytecode_offset_in_outermost_frame_,
+                                       compiled_code_->osr_offset(),
+                                       compiled_code_->kind())))) {
     if (v8_flags.profile_guided_optimization &&
         function_->shared()->cached_tiering_decision() !=
             CachedTieringDecision::kDelayMaglev) {
@@ -1739,6 +1740,7 @@ void Deoptimizer::DoComputeOutputFrames() {
 // static
 bool Deoptimizer::DeoptExitIsInsideOsrLoop(Isolate* isolate,
                                            Tagged<JSFunction> function,
+                                           Tagged<Code> code,
                                            BytecodeOffset deopt_exit_offset,
                                            BytecodeOffset osr_offset,
                                            CodeKind code_kind) {
@@ -1747,6 +1749,9 @@ bool Deoptimizer::DeoptExitIsInsideOsrLoop(Isolate* isolate,
   DCHECK(!deopt_exit_offset.IsNone());
   DCHECK(!osr_offset.IsNone());
 
+  if (code->is_context_specialized() && !function->HasOnlyOneClosure(isolate)) {
+    return true;
+  }
   Handle<BytecodeArray> bytecode_array(
       function->shared()->GetBytecodeArray(isolate), isolate);
   DCHECK(interpreter::BytecodeArrayIterator::IsValidOffset(

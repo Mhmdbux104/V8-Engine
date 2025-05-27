@@ -6803,6 +6803,10 @@ class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
                      CheckType check_type, Zone* zone)
       : Base(CheckTypeBitField::update(bitfield, check_type)),
         maps_(maps.begin(), maps.end(), zone) {}
+  explicit CheckMaps(uint64_t bitfield, const compiler::MapRef map,
+                     CheckType check_type, Zone* zone)
+      : Base(CheckTypeBitField::update(bitfield, check_type)),
+        maps_({map}, zone) {}
 
   static constexpr OpProperties kProperties =
       OpProperties::EagerDeopt() | OpProperties::CanRead();

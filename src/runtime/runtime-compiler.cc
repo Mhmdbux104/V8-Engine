@@ -401,10 +401,11 @@ RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
 namespace {
 
 bool TryGetOptimizedOsrCode(Isolate* isolate, Tagged<FeedbackVector> vector,
+                            bool needs_unspecialized,
                             const interpreter::BytecodeArrayIterator& it,
                             Tagged<Code>* code_out) {
-  std::optional<Tagged<Code>> maybe_code =
-      vector->GetOptimizedOsrCode(isolate, {}, it.GetSlotOperand(2));
+  std::optional<Tagged<Code>> maybe_code = vector->GetOptimizedOsrCode(
+      isolate, needs_unspecialized, {}, it.GetSlotOperand(2));
   if (maybe_code.has_value()) {
     *code_out = maybe_code.value();
     return true;
@@ -444,7 +445,8 @@ bool DeoptAllOsrLoopsContainingDeoptExit(Isolate* isolate,
   for (; !it.done(); it.Advance()) {
     // We're only interested in loop ranges.
     if (it.current_bytecode() != interpreter::Bytecode::kJumpLoop) continue;
-    bool has_osr_code = TryGetOptimizedOsrCode(isolate, vector, it, &code);
+    bool has_osr_code = TryGetOptimizedOsrCode(
+        isolate, vector, !function->HasOnlyOneClosure(isolate), it, &code);
     if (has_osr_code) {
       if (base::IsInRange(deopt_exit_offset.ToInt(), it.GetJumpTargetOffset(),
                           it.current_offset())) {
@@ -542,9 +544,10 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   const BytecodeOffset osr_offset = optimized_code->osr_offset();
   bool any_marked = false;
 
-  if (osr_offset.IsNone() || Deoptimizer::DeoptExitIsInsideOsrLoop(
-                                 isolate, *function, deopt_exit_offset,
-                                 osr_offset, optimized_code->kind())) {
+  if (osr_offset.IsNone() ||
+      Deoptimizer::DeoptExitIsInsideOsrLoop(isolate, *function, *optimized_code,
+                                            deopt_exit_offset, osr_offset,
+                                            optimized_code->kind())) {
     function->ResetTieringRequests();
     if (!optimized_code->marked_for_deoptimization()) {
       optimized_code->SetMarkedForDeoptimization(

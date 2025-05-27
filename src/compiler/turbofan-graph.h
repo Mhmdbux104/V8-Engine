@@ -100,6 +100,8 @@ class V8_EXPORT_PRIVATE TFGraph final : public NON_EXPORTED_BASE(ZoneObject) {
   void RecordSimdStore(Node* store);
   ZoneVector<Node*> const& GetSimdStoreNodes();
 
+  int osr_context_depth_ = 0;
+
  private:
   friend class NodeMarkerBase;
 
