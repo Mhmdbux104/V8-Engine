@@ -1960,8 +1960,8 @@ RegExpNode* RegExpQuantifier::ToNode(int min, int max, bool is_greedy,
   // simpler since we don't need to make the special zero length match check
   // from step 2.1.  If the min and max are small we can unroll a little in
   // this case.
-  static const int kMaxUnrolledMinMatches = 3;  // Unroll (foo)+ and (foo){3,}
-  static const int kMaxUnrolledMaxMatches = 3;  // Unroll (foo)? and (foo){x,3}
+  static const int kMaxUnrolledMinMatches = 5;  // Unroll (foo)+ and (foo){5,}
+  static const int kMaxUnrolledMaxMatches = 5;  // Unroll (foo)? and (foo){x,5}
   if (max == 0) return on_success;  // This can happen due to recursion.
   bool body_can_be_empty = (body->min_match() == 0);
   int body_start_reg = RegExpCompiler::kNoRegister;
