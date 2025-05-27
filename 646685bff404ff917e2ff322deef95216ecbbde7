@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7754113_364f1120",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 81
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T10:44:42Z",
+      "side": 1,
+      "message": "Is there a tracking `Bug:` you can mention here? Please add create one if it doesn\u0027t exist yet.",
+      "revId": "646685bff404ff917e2ff322deef95216ecbbde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1b7896c3_6f9e3d69",
@@ -14,6 +31,171 @@
       "writtenOn": "2025-05-27T07:24:02Z",
       "side": 1,
       "message": "Addressed comments, PTAL, thanks!",
+      "revId": "646685bff404ff917e2ff322deef95216ecbbde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab2a705_52510351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 81
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T10:44:42Z",
+      "side": 1,
+      "message": "looks good, final nits",
+      "revId": "646685bff404ff917e2ff322deef95216ecbbde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94849d08_7212f8ca",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 81
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T10:44:42Z",
+      "side": 1,
+      "message": "Please put this version behind `#ifdef V8_ENABLE_GEARBOX` and use the old code otherwise.",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 0
+      },
+      "revId": "646685bff404ff917e2ff322deef95216ecbbde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e46d9f_0000a2a6",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 81
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T10:44:42Z",
+      "side": 1,
+      "message": "Nit: enabling.",
+      "revId": "646685bff404ff917e2ff322deef95216ecbbde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe21662_05ca0636",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 81
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T10:44:42Z",
+      "side": 1,
+      "message": "Please rename it to `CpuHasISXSupport`.",
+      "revId": "646685bff404ff917e2ff322deef95216ecbbde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "260a96b6_1251ff67",
+        "filename": "src/objects/code.h",
+        "patchSetId": 81
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T10:44:42Z",
+      "side": 1,
+      "message": "It\u0027s not used, let\u0027s not add it.",
+      "revId": "646685bff404ff917e2ff322deef95216ecbbde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f4eb64_44e50f55",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 81
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T10:44:42Z",
+      "side": 1,
+      "message": "Please move this DCHECK up out of if (it must hold regardless of whether CPU supports ISX or not).",
+      "revId": "646685bff404ff917e2ff322deef95216ecbbde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5382c48_f58a7018",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 81
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T10:44:42Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "646685bff404ff917e2ff322deef95216ecbbde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc94f08_bfba530c",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 81
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T10:44:42Z",
+      "side": 1,
+      "message": "Please move these up too.",
+      "revId": "646685bff404ff917e2ff322deef95216ecbbde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec8c34d_7c4fa0c1",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 81
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T10:44:42Z",
+      "side": 1,
+      "message": "Typo: `Gearbox`.",
+      "range": {
+        "startLine": 372,
+        "startChar": 10,
+        "endLine": 372,
+        "endChar": 16
+      },
       "revId": "646685bff404ff917e2ff322deef95216ecbbde7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -447,6 +447,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94febec9_bf81762e",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 78
+      },
+      "lineNbr": 2978,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-27T10:44:42Z",
+      "side": 1,
+      "message": "I\u0027m sorry for not being clear, I just wanted to suggest to write it this way:\n```\n  if (IsGearbox) {\n    set_is_gearbox(true);\n  }\n```",
+      "parentUuid": "8d05be57_9c49b9bd",
+      "revId": "e0755960cffdd30da97b306821f1e25fb8b5f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "419c9dd1_383e3b6e",
         "filename": "src/objects/code.cc",
         "patchSetId": 78
