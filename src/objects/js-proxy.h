@@ -23,8 +23,10 @@ class KeyAccumulator;
 class JSProxy : public TorqueGeneratedJSProxy<JSProxy, JSReceiver> {
  public:
   V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSProxy> New(
-      Isolate* isolate, DirectHandle<Object>, DirectHandle<Object>);
+      Isolate* isolate, DirectHandle<Object>, DirectHandle<Object>,
+      bool revocable);
 
+  V8_INLINE bool is_revocable() const;
   V8_INLINE bool IsRevoked() const;
   static void Revoke(DirectHandle<JSProxy> proxy);
 
@@ -118,6 +120,10 @@ class JSProxy : public TorqueGeneratedJSProxy<JSProxy, JSReceiver> {
                                       DirectHandle<Symbol> private_name,
                                       PropertyDescriptor* desc,
                                       Maybe<ShouldThrow> should_throw);
+
+  using IsRevocableBit = base::BitField<bool, 0, 1>;
+
+  static constexpr int kIsRevocableBit = IsRevocableBit::encode(true);
 
   TQ_OBJECT_CONSTRUCTORS(JSProxy)
 };

@@ -5,6 +5,7 @@
 extern class JSProxy extends JSReceiver {
   target: JSReceiver|Null;
   handler: JSReceiver|Null;
+  flags: Smi;
 }
 
 extern shape JSProxyRevocableResult extends JSObject {
