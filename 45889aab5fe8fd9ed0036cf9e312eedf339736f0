@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "45889aab5fe8fd9ed0036cf9e312eedf339736f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9028802d_950c0cf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-05-28T13:12:55Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "45889aab5fe8fd9ed0036cf9e312eedf339736f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
