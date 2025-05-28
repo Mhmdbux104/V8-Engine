@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06213f34_79384c74",
+        "filename": "src/wasm/compilation-environment-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-28T14:32:02Z",
+      "side": 1,
+      "message": "Hm, OK, maybe C++ is not ready for that yet :)\nThen we just keep it non-`constexpr`.",
+      "parentUuid": "7ae49dbf_33d6d858",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69877800_9fb3e472",

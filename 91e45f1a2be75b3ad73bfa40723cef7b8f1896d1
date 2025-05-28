@@ -381,6 +381,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a0733f_c55f6a6a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 10120,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-05-28T14:32:02Z",
+      "side": 1,
+      "message": "Ah, I see. I briefly panicked because we also shouldn\u0027t have the `NativeModule` in `ExecuteLiftoffCompilation`. But we don\u0027t, so that\u0027s fine.\nThe difference is that we have the `FunctionBody` there, but not in the Liftoff compiler. Then just keep it as-is.",
+      "parentUuid": "61d66f11_869dc05e",
+      "revId": "91e45f1a2be75b3ad73bfa40723cef7b8f1896d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6420addf_bba61aa7",
