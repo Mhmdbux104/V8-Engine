@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf98bde_b734b426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-28T10:34:09Z",
+      "side": 1,
+      "message": "Igor: PTAL.\n\nMatthias: for `src/compiler/OWNERS`. As you can see, in this patch the new `if`-block just duplicates the fallback path (while avoiding the `DCHECK`s on the latter). The next CL will replace that with a useful implementation :)",
+      "revId": "de65f3b5281b7a9cb399583ced4a11e46cd8a5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
