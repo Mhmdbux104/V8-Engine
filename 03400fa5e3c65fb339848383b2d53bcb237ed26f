@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b73fd8_5bc1cf23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-28T08:03:30Z",
+      "side": 1,
+      "message": "resurrecting this CL now that I\u0027ve reworked the Maglev type system; ptal again",
+      "revId": "03400fa5e3c65fb339848383b2d53bcb237ed26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

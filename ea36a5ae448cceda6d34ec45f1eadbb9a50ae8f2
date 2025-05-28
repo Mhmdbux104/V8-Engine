@@ -311,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7362a264_11851c93",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15768,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-28T08:03:30Z",
+      "side": 1,
+      "message": "Yes, so, this code sends the \"lhs is oddball, rhs is string\" cases away, so, here we have \"lhs is oddball, rhs is not string\". The code below only wants undefined or null, so, I moved the boolean check here (used to be line 15729 in the previous version). (Added a comment.)",
+      "parentUuid": "2acf828f_937896bd",
+      "range": {
+        "startLine": 15768,
+        "startChar": 23,
+        "endLine": 15768,
+        "endChar": 35
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f79e7d6_5f48707b",
@@ -324,6 +348,30 @@
       "writtenOn": "2025-03-24T09:11:25Z",
       "side": 1,
       "message": "`kDisallow`? Better yet, `kOmitStringCheck`.",
+      "range": {
+        "startLine": 3244,
+        "startChar": 25,
+        "endLine": 3244,
+        "endChar": 39
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004ac430_89051a59",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3244,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-28T08:03:30Z",
+      "side": 1,
+      "message": "see below",
+      "parentUuid": "0f79e7d6_5f48707b",
       "range": {
         "startLine": 3244,
         "startChar": 25,
@@ -371,6 +419,30 @@
           ]
         }
       ],
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3d3c59_c8de46d9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-28T08:03:30Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "a4e5284b_6e3ea98d",
+      "range": {
+        "startLine": 3277,
+        "startChar": 0,
+        "endLine": 3284,
+        "endChar": 36
+      },
       "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -551,6 +623,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1c31f5_c9496548",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-28T08:03:30Z",
+      "side": 1,
+      "message": "With the new type system, that\u0027s gone now :)",
+      "parentUuid": "635dddeb_5784b1ba",
+      "range": {
+        "startLine": 668,
+        "startChar": 4,
+        "endLine": 668,
+        "endChar": 19
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6decb25_e39a1d70",
@@ -642,6 +738,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11d68f4_048246c6",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-28T08:03:30Z",
+      "side": 1,
+      "message": "This was indeed incorrect, reworked the type system to make it easy to express this type.",
+      "parentUuid": "d6decb25_e39a1d70",
+      "range": {
+        "startLine": 674,
+        "startChar": 4,
+        "endLine": 674,
+        "endChar": 25
+      },
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24700559_fac5f954",
@@ -719,6 +839,30 @@
           ]
         }
       ],
+      "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e94ab0_814ad26d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4660,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-28T08:03:30Z",
+      "side": 1,
+      "message": "made this StringEqualsInputs::kOnlyStrings / kStringsAndOddballs",
+      "parentUuid": "24700559_fac5f954",
+      "range": {
+        "startLine": 4660,
+        "startChar": 47,
+        "endLine": 4660,
+        "endChar": 60
+      },
       "revId": "ea36a5ae448cceda6d34ec45f1eadbb9a50ae8f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
