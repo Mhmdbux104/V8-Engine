@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a84fdf_b0bdfbbf",
+        "filename": "src/codegen/external-reference-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T10:42:00Z",
+      "side": 1,
+      "message": "what if we made the whole group \"current\", in the callee? Making just the sandbox but not the isolate group \"current\" doesn\u0027t smell right.",
+      "range": {
+        "startLine": 131,
+        "startChar": 18,
+        "endLine": 131,
+        "endChar": 23
+      },
+      "revId": "611349bfb22b7503f2544979db647b0e71352aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
