@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471ee01f_9c5ffc19",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-28T08:52:39Z",
+      "side": 1,
+      "message": "It is not clear to me why immutable slots wouldn\u0027t be able to alias.",
+      "range": {
+        "startLine": 3504,
+        "startChar": 0,
+        "endLine": 3508,
+        "endChar": 3
+      },
+      "revId": "26da7cf2c7a7dc2d95a1461014d20ad395ba2c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc2ecc8_412115ac",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-28T08:52:39Z",
+      "side": 1,
+      "message": "Not need anymore, since you use the input already...",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d7d5b69d_d3a00b7d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-interpreter-frame-state.cc",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "26da7cf2c7a7dc2d95a1461014d20ad395ba2c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
