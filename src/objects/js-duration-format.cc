@@ -290,12 +290,13 @@ MaybeDirectHandle<JSDurationFormat> JSDurationFormat::New(
   // requestedLocales, opt, %DurationFormat%.[[RelevantExtensionKeys]],
   // %DurationFormat%.[[LocaleData]]).
   std::set<std::string> relevant_extension_keys{"nu"};
-  Intl::ResolvedLocale r;
-  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, r,
+  Maybe<Intl::ResolvedLocale> maybe_resolve_locale =
       Intl::ResolveLocale(isolate, JSDurationFormat::GetAvailableLocales(),
-                          requested_locales, matcher, relevant_extension_keys),
-      DirectHandle<JSDurationFormat>());
+                          requested_locales, matcher, relevant_extension_keys);
+  if (maybe_resolve_locale.IsNothing()) {
+    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kIcuError));
+  }
+  Intl::ResolvedLocale r = maybe_resolve_locale.FromJust();
 
   // 10. Let locale be r.[[locale]].
   icu::Locale r_locale = r.icu_locale;
