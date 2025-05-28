@@ -22,6 +22,30 @@
       },
       "revId": "17aa045a0e75a14b78be575c95dacd66eede4ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e18b27_e2a1256f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-28T16:17:00Z",
+      "side": 0,
+      "message": "It was a change that needed to be coordinated across many CLs so I was trying to batch it up (since it conflicts with this CL). But I\u0027ll split it out.",
+      "parentUuid": "9f7b408d_f5368f2a",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "17aa045a0e75a14b78be575c95dacd66eede4ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
