@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf8b66a_c155422b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-05-28T14:28:25Z",
+      "side": 1,
+      "message": "+cbruni for d8-platforms.cc",
+      "revId": "86ec7107bdf57e703fe344153d8bbe4bfb6b9c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
