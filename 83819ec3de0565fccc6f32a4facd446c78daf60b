@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d410e6ec_21f0a126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-28T06:59:49Z",
+      "side": 1,
+      "message": "Looks good to me, but I don\u0027t have the rights to give a +1.",
+      "revId": "83819ec3de0565fccc6f32a4facd446c78daf60b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
