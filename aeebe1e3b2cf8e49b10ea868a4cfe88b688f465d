@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fecf2c7a_238bdc25",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-05-28T08:35:57Z",
+      "side": 1,
+      "message": "Slightly confused why you stringify strings. The AI says it\u0027s because you want to make control characters and newlines visible.",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "aeebe1e3b2cf8e49b10ea868a4cfe88b688f465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "562c5e6d_37ac955c",
