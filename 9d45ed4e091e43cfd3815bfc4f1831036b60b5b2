@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ce9fc5_97ae5ebe",
+        "filename": "test/unittests/api/deserialize-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-28T06:45:33Z",
+      "side": 1,
+      "message": "Instead of explicit Enter and Exit calls, could you use a scope  but initialize it with the context you create?\nE.g. use `std::optional\u003cv8::Context::Scope\u003e` with emplace in the ctor and reset in the dtor",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "9d45ed4e091e43cfd3815bfc4f1831036b60b5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca5a1f4_2c2fd35a",
+        "filename": "test/unittests/api/deserialize-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-28T06:45:33Z",
+      "side": 1,
+      "message": "Please explain why it would have been incorrect",
+      "range": {
+        "startLine": 326,
+        "startChar": 39,
+        "endLine": 326,
+        "endChar": 58
+      },
+      "revId": "9d45ed4e091e43cfd3815bfc4f1831036b60b5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4923178f_a2530601",
+        "filename": "test/unittests/api/deserialize-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-28T06:45:33Z",
+      "side": 1,
+      "message": "nit: Maybe `AsScriptOrigin`? Reading the code below, it\u0027s not always clear imo what `Get` gets.",
+      "range": {
+        "startLine": 334,
+        "startChar": 15,
+        "endLine": 334,
+        "endChar": 18
+      },
+      "revId": "9d45ed4e091e43cfd3815bfc4f1831036b60b5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
