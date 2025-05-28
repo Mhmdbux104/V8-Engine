@@ -484,6 +484,13 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
       IsolateAddressId::kExceptionAddress, masm->isolate());
   __ Store(exception, rax);
   __ LoadRoot(rax, RootIndex::kException);
+  // TODO(saelo): this is a bit unfortunate. We enter sandboxed execution mode
+  // only in the entry_trampoline, but we might get here without returning from
+  // it in case of an exception. Maybe instead we could let our caller already
+  // enter sandboxed execution mode, or we could let this builtin enter
+  // sandboxed execution mode if we're not the RunMicrotasks entrypoint since
+  // that must currently run unsandboxed.
+  __ ExitSandbox();
   __ jmp(&exit);
 
   // Invoke: Link this frame into the handler chain.
@@ -579,6 +586,10 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
   // - intptr_t argc
   // - Address** argv (pointer to array of tagged Object pointers)
   // (see Handle::Invoke in execution.cc).
+
+  __ EnterSandbox();
+  // This builtins transitions into sandboxed execution mode.
+  __ SetSandboxingModeForCurrentBuiltin(CodeSandboxingMode::kSandboxed);
 
   // Open a C++ scope for the FrameScope.
   {
@@ -682,6 +693,8 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     // context and the function left on the stack by the code
     // invocation.
   }
+
+  __ ExitSandbox();
 
   __ ret(0);
 }
@@ -1111,6 +1124,8 @@ void ResetFeedbackVectorOsrUrgency(MacroAssembler* masm,
 void Builtins::Generate_InterpreterEntryTrampoline(
     MacroAssembler* masm, InterpreterEntryTrampolineMode mode) {
   Register closure = rdi;
+
+  __ AssertInsideSandbox();
 
   // Get the bytecode array from the function object and load it into
   // kInterpreterBytecodeArrayRegister.
@@ -1758,6 +1773,8 @@ void Builtins::Generate_InterpreterPushArgsThenFastConstructFunction(
 }
 
 static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
+  __ AssertInsideSandbox();
+
   // Set the return address to the correct point in the interpreter entry
   // trampoline.
   Label builtin_trampoline, trampoline_loaded;
@@ -3782,11 +3799,15 @@ void JSToWasmWrapperHelper(MacroAssembler* masm, wasm::Promise mode) {
   }
   DCHECK_EQ(next_offset, stack_params_offset);
 
+  // The thread_in_wasm_flag is outside the sandbox so we must temporarily exit
+  // sandboxed execution mode here. TODO(saelo): get rid of this workaround.
+  __ ExitSandbox();
   Register thread_in_wasm_flag_addr = r12;
   __ movq(
       thread_in_wasm_flag_addr,
       MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
   __ movl(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(1));
+  __ EnterSandbox();
   if (stack_switch) {
     __ Move(MemOperand(rbp, StackSwitchFrameConstants::kGCScanSlotCountOffset),
             0);
@@ -3799,10 +3820,12 @@ void JSToWasmWrapperHelper(MacroAssembler* masm, wasm::Promise mode) {
   // corrupt that signature hash (which is outside of the sandbox).
   __ CallWasmCodePointerNoSignatureCheck(call_target);
 
+  __ ExitSandbox();
   __ movq(
       thread_in_wasm_flag_addr,
       MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
   __ movl(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(0));
+  __ EnterSandbox();
   thread_in_wasm_flag_addr = no_reg;
 
   wrapper_buffer = rcx;
@@ -4227,6 +4250,14 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
 
   using ER = ExternalReference;
 
+  // TODO(XXX): At the moment, all C++ code expects to run unsandboxed. In the
+  // future, we should hopefully be able to also run C++ builtins and runtime
+  // functions in sandboxed execution mode. At that point, we'd probably need
+  // dedicated CEntry variants for switching out of sandboxed execution mode.
+  __ ExitSandbox();
+  // This builtins transitions out of sandboxed execution mode.
+  __ SetSandboxingModeForCurrentBuiltin(CodeSandboxingMode::kUnsandboxed);
+
   // rax: number of arguments including receiver
   // rbx: pointer to C function  (C callee-saved)
   // rbp: frame pointer of calling JS frame (restored after C call)
@@ -4357,6 +4388,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
     __ leaq(rsp, Operand(kArgvRegister, kReceiverOnStackSize));
     __ PushReturnAddressFrom(rcx);
   }
+  __ EnterSandbox();
   __ ret(0);
 
   // Handling of exception.
@@ -4414,6 +4446,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   __ movq(c_entry_fp_operand, Immediate(0));
 
   // Compute the handler entry address and jump to it.
+  __ EnterSandbox();
   __ movq(rdi,
           masm->ExternalReferenceAsOperand(pending_handler_entrypoint_address));
   __ jmp(rdi);
@@ -4832,6 +4865,10 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
                                   DeoptimizeKind deopt_kind) {
   Isolate* isolate = masm->isolate();
 
+  __ ExitSandbox();
+  // This builtins transitions out of sandboxed execution mode.
+  __ SetSandboxingModeForCurrentBuiltin(CodeSandboxingMode::kUnsandboxed);
+
   // Save all xmm (simd / double) registers, they will later be copied to the
   // deoptimizer's FrameDescription.
   static constexpr int kXmmRegsSize = kSimd128Size * XMMRegister::kNumRegisters;
@@ -5022,6 +5059,8 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
 
   __ movb(__ ExternalReferenceAsOperand(IsolateFieldId::kStackIsIterable),
           Immediate(1));
+
+  __ EnterSandbox();
 
   // Return to the continuation point.
   __ ret(0);

@@ -90,6 +90,9 @@ class SharedEngineThread : public v8::base::Thread {
       : Thread(Options("SharedEngineThread")), callback_(callback) {}
 
   void Run() override {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+    SandboxHardwareSupport::EnableForCurrentThread();
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
     SharedEngineIsolate isolate;
     callback_(&isolate);
   }

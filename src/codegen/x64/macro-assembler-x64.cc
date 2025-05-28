@@ -484,6 +484,13 @@ void MacroAssembler::EnterSandbox() {
   pushq(rcx);
   pushq(rdx);
 
+  Label done;
+  cmpb(
+      ExternalReferenceAsOperand(
+          ExternalReference::sandbox_hardware_support_is_active_address(), rax),
+      Immediate(0));
+  j(equal, &done, Label::kNear);
+
   xorq(rcx, rcx);
   xorq(rdx, rdx);
 
@@ -501,6 +508,8 @@ void MacroAssembler::EnterSandbox() {
   orq(rax, Immediate((PKEY_DISABLE_WRITE) << (pkey * 2)));
   wrpkru();
 
+  bind(&done);
+
   popq(rdx);
   popq(rcx);
   popq(rax);
@@ -512,6 +521,13 @@ void MacroAssembler::ExitSandbox() {
   pushq(rax);
   pushq(rcx);
   pushq(rdx);
+
+  Label done;
+  cmpb(
+      ExternalReferenceAsOperand(
+          ExternalReference::sandbox_hardware_support_is_active_address(), rax),
+      Immediate(0));
+  j(equal, &done, Label::kNear);
 
   xorq(rcx, rcx);
   xorq(rdx, rdx);
@@ -531,10 +547,67 @@ void MacroAssembler::ExitSandbox() {
   andq(rax, Immediate(~(0b11 << (pkey * 2))));
   wrpkru();
 
+  bind(&done);
+
   popq(rdx);
   popq(rcx);
   popq(rax);
 #endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+}
+
+void MacroAssembler::AssertInsideSandbox() {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  pushq(rax);
+  pushq(rcx);
+  pushq(rdx);
+
+  Label done;
+  cmpb(
+      ExternalReferenceAsOperand(
+          ExternalReference::sandbox_hardware_support_is_active_address(), rax),
+      Immediate(0));
+  j(equal, &done, Label::kNear);
+
+  xorq(rcx, rcx);
+  xorq(rdx, rdx);
+
+  const int pkey = 0;
+  const int PKEY_DISABLE_WRITE = 2;
+
+  rdpkru();
+  andl(rax, Immediate(0b11 << (pkey * 2)));
+  cmpl(rax, Immediate(PKEY_DISABLE_WRITE));
+  Assert(equal, AbortReason::kUnexpectedSandboxMode);
+
+  bind(&done);
+
+  popq(rdx);
+  popq(rcx);
+  popq(rax);
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+}
+
+void MacroAssembler::SwitchSandboxingModeTo(CodeSandboxingMode mode) {
+  switch (mode) {
+    case CodeSandboxingMode::kSandboxed:
+      return EnterSandbox();
+    case CodeSandboxingMode::kUnsandboxed:
+      return ExitSandbox();
+  }
+}
+
+void MacroAssembler::SwitchSandboxingModeBeforeCallIfNeeded(
+    CodeSandboxingMode target_sandboxing_mode) {
+  if (sandboxing_mode() != target_sandboxing_mode) {
+    SwitchSandboxingModeTo(target_sandboxing_mode);
+  }
+}
+
+void MacroAssembler::SwitchSandboxingModeAfterCallIfNeeded(
+    CodeSandboxingMode target_sandboxing_mode) {
+  if (sandboxing_mode() != target_sandboxing_mode) {
+    SwitchSandboxingModeTo(sandboxing_mode());
+  }
 }
 
 void MacroAssembler::EncodeSandboxedPointer(Register value) {
@@ -1146,10 +1219,11 @@ void MacroAssembler::Abort(AbortReason reason) {
   }
 
   // Without debug code, save the code size and just trap.
-  if (!v8_flags.debug_code || v8_flags.trap_on_abort) {
-    int3();
-    return;
-  }
+  // if (!v8_flags.debug_code || v8_flags.trap_on_abort) {
+  int3();
+  return;
+  //}
+  /*
 
   if (should_abort_hard()) {
     // We don't care if we constructed a frame. Just pretend we did.
@@ -1180,6 +1254,7 @@ void MacroAssembler::Abort(AbortReason reason) {
 
   // Control will not return here.
   int3();
+  */
 }
 
 void MacroAssembler::CallRuntime(const Runtime::Function* f,
@@ -3207,6 +3282,7 @@ void MacroAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode) {
     TailCallBuiltin(builtin);
     return;
   }
+  // TODO(saelo): check sandboxing mode transition?
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   jmp(code_object, rmode);
 }
@@ -3220,16 +3296,19 @@ void MacroAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode,
     TailCallBuiltin(builtin, cc);
     return;
   }
+  // TODO(saelo): check sandboxing mode transition?
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   j(cc, code_object, rmode);
 }
 
 void MacroAssembler::Call(ExternalReference ext) {
+  // TODO(saelo): check sandboxing mode transition?
   LoadAddress(kScratchRegister, ext);
   call(kScratchRegister);
 }
 
 void MacroAssembler::Call(Operand op) {
+  // TODO(saelo): check sandboxing mode transition?
   if (!CpuFeatures::IsSupported(INTEL_ATOM)) {
     call(op);
   } else {
@@ -3239,6 +3318,7 @@ void MacroAssembler::Call(Operand op) {
 }
 
 void MacroAssembler::Call(Address destination, RelocInfo::Mode rmode) {
+  // TODO(saelo): check sandboxing mode transition?
   Move(kScratchRegister, destination, rmode);
   call(kScratchRegister);
 }
@@ -3251,6 +3331,7 @@ void MacroAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
     CallBuiltin(builtin);
     return;
   }
+  // TODO(saelo): check sandboxing mode transition?
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   call(code_object, rmode);
 }
@@ -3279,11 +3360,16 @@ Operand MacroAssembler::EntryFromBuiltinIndexAsOperand(Register builtin_index) {
 }
 
 void MacroAssembler::CallBuiltinByIndex(Register builtin_index) {
+  // TODO(saelo): check sandboxing mode transition?
   Call(EntryFromBuiltinIndexAsOperand(builtin_index));
 }
 
 void MacroAssembler::CallBuiltin(Builtin builtin) {
   ASM_CODE_COMMENT_STRING(this, CommentForOffHeapTrampoline("call", builtin));
+
+  // Check if this builtin call transitions out of sandboxed execution mode.
+  SwitchSandboxingModeBeforeCallIfNeeded(Builtins::SandboxingModeOf(builtin));
+
   switch (options().builtin_call_jump_mode) {
     case BuiltinCallJumpMode::kAbsolute:
       Call(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET);
@@ -3300,9 +3386,16 @@ void MacroAssembler::CallBuiltin(Builtin builtin) {
       break;
     }
   }
+
+  SwitchSandboxingModeAfterCallIfNeeded(Builtins::SandboxingModeOf(builtin));
 }
 
 void MacroAssembler::TailCallBuiltin(Builtin builtin) {
+  if (sandboxing_mode() != Builtins::SandboxingModeOf(builtin)) {
+    printf("INVALID SANDBOX TRANSITION IN TAIL CALL FROM %s TO %s\n",
+           Builtins::name(this->builtin()), Builtins::name(builtin));
+  }
+  // DCHECK_EQ(sandboxing_mode(), Builtins::SandboxingModeOf(builtin));
   ASM_CODE_COMMENT_STRING(this,
                           CommentForOffHeapTrampoline("tail call", builtin));
   switch (options().builtin_call_jump_mode) {
@@ -3324,6 +3417,7 @@ void MacroAssembler::TailCallBuiltin(Builtin builtin) {
 }
 
 void MacroAssembler::TailCallBuiltin(Builtin builtin, Condition cc) {
+  DCHECK_EQ(sandboxing_mode(), Builtins::SandboxingModeOf(builtin));
   ASM_CODE_COMMENT_STRING(this,
                           CommentForOffHeapTrampoline("tail call", builtin));
   switch (options().builtin_call_jump_mode) {
@@ -4667,12 +4761,13 @@ int MacroAssembler::CallCFunction(ExternalReference function, int num_arguments,
   // CallCFunction method called below.
   LoadAddress(rax, function);
   return CallCFunction(rax, num_arguments, set_isolate_data_slots,
-                       return_location);
+                       return_location, CodeSandboxingMode::kUnsandboxed);
 }
 
 int MacroAssembler::CallCFunction(Register function, int num_arguments,
                                   SetIsolateDataSlots set_isolate_data_slots,
-                                  Label* return_location) {
+                                  Label* return_location,
+                                  CodeSandboxingMode target_sandboxing_mode) {
   ASM_CODE_COMMENT(this);
   DCHECK_LE(num_arguments, kMaxCParameters);
   DCHECK(has_frame());
@@ -4680,6 +4775,8 @@ int MacroAssembler::CallCFunction(Register function, int num_arguments,
   if (v8_flags.debug_code) {
     CheckStackAlignment();
   }
+
+  SwitchSandboxingModeBeforeCallIfNeeded(target_sandboxing_mode);
 
   // Save the frame pointer and PC so that the stack layout remains iterable,
   // even without an ExitFrame which normally exists between JS and C frames.
@@ -4711,6 +4808,8 @@ int MacroAssembler::CallCFunction(Register function, int num_arguments,
   int argument_slots_on_stack =
       ArgumentStackSlotsForCFunctionCall(num_arguments);
   movq(rsp, Operand(rsp, argument_slots_on_stack * kSystemPointerSize));
+
+  SwitchSandboxingModeAfterCallIfNeeded(target_sandboxing_mode);
 
   return call_pc_offset;
 }
@@ -4927,6 +5026,9 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
 #endif  // V8_RUNTIME_CALL_STATS
   }
 
+  DCHECK_EQ(__ sandboxing_mode(), CodeSandboxingMode::kSandboxed);
+  __ ExitSandbox();
+
   __ RecordComment("Call the api function directly.");
   __ call(function_address);
   __ bind(&done_api_call);
@@ -4954,6 +5056,8 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
     __ movq(argc_reg, *argc_operand);
   }
   __ LeaveExitFrame();
+
+  __ EnterSandbox();
 
   {
     ASM_CODE_COMMENT_STRING(masm,

@@ -34,6 +34,7 @@ class BaselineAssembler {
   V8_INLINE void RecordComment(const char* string);
   inline void Trap();
   inline void DebugBreak();
+  inline void AssertInsideSandbox();
 
   template <typename Field>
   inline void DecodeField(Register reg);

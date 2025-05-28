@@ -5229,6 +5229,11 @@ void Worker::WorkerThread::Run() {
   // remaining reference can be from a JavaScript object via a Managed.
   auto worker = std::move(worker_);
   worker_ = nullptr;
+
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  i::SandboxHardwareSupport::EnableForCurrentThread();
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+
   worker->ExecuteInThread();
   Shell::RemoveRunningWorker(worker);
 }

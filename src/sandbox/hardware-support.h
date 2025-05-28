@@ -7,6 +7,7 @@
 
 #include "include/v8-platform.h"
 #include "src/common/globals.h"
+#include "src/sandbox/code-sandboxing-mode.h"
 
 namespace v8 {
 namespace internal {
@@ -32,6 +33,13 @@ class V8_EXPORT_PRIVATE SandboxHardwareSupport {
   // This will return true iff TryActivateBeforeThreadCreation() was called
   // before and succeeded in allocating the memory protection keys.
   static bool IsActive();
+
+  // Enable sandbox hardware support for the current thread.
+  //
+  // Any thread that wishes to use EnterSandbox/ExitSandbox must first call
+  // this function. Internally, this will ensure that the thread's stack memory
+  // is correctly set up for hardware sandboxing.
+  static void EnableForCurrentThread();
 
   // Register the memory for the sandbox.
   //
@@ -62,8 +70,13 @@ class V8_EXPORT_PRIVATE SandboxHardwareSupport {
   static void EnterSandboxedExecutionModeForCurrentThread();
   static void ExitSandboxedExecutionModeForCurrentThread();
 
-  // Returns whether the current thread is executing in sandboxed mode.
-  static bool CurrentThreadIsInSandboxedExecutionMode();
+  // Returns the sandboxing mode of the current thread.
+  static CodeSandboxingMode CurrentSandboxingMode();
+
+  // For use in generated code.
+  static Address is_active_flag_address() {
+    return reinterpret_cast<Address>(&is_active_);
+  }
 
  private:
   friend class DisallowSandboxAccess;
@@ -78,7 +91,7 @@ class V8_EXPORT_PRIVATE SandboxHardwareSupport {
   //
   // 2. To remove read access from (untrusted) in-sandbox memory. This can be
   //    used to get a certain level of guarantees that code cannot be influenced
-  //    by attacker-controlled data. See MaybeBlockAccess().
+  //    by attacker-controlled data. See DisallowSandboxAccess.
   //
   static int sandbox_pkey_;
 
@@ -90,6 +103,8 @@ class V8_EXPORT_PRIVATE SandboxHardwareSupport {
   // Ideally, at some point in the future this key will no longer be needed so
   // that sandboxed code cannot write to any out-of-sandbox memory.
   static int extension_pkey_;
+
+  static bool is_active_;
 };
 #endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
 
@@ -114,6 +129,16 @@ inline void ExitSandbox() {
   SandboxHardwareSupport::ExitSandboxedExecutionModeForCurrentThread();
 #endif
 }
+
+// Scope object to enter sandboxed execution mode during its lifetime.
+class V8_NODISCARD V8_ALLOW_UNUSED SandboxedExecutionScope {
+ public:
+  SandboxedExecutionScope() { EnterSandbox(); }
+  ~SandboxedExecutionScope() { ExitSandbox(); }
+
+  SandboxedExecutionScope(const SandboxedExecutionScope&) = delete;
+  SandboxedExecutionScope& operator=(const SandboxedExecutionScope&) = delete;
+};
 
 // Scope object to document and enforce that code does not access in-sandbox
 // data. This provides a certain level of guarantees that code cannot be

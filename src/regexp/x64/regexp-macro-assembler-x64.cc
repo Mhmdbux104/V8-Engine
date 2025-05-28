@@ -909,6 +909,8 @@ DirectHandle<HeapObject> RegExpMacroAssemblerX64::GetCode(
   // physical frame is generated.
   FrameScope scope(&masm_, StackFrame::MANUAL);
 
+  __ AssertInsideSandbox();
+
   // Actually emit code to start a new stack frame. This pushes the frame type
   // marker into the stack slot at kFrameTypeOffset.
   static_assert(kFrameTypeOffset == -1 * kSystemPointerSize);
