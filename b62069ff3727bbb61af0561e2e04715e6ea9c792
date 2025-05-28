@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc3c59f_1ae04930",
+        "filename": "src/objects/free-space-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-05-28T15:26:44Z",
+      "side": 1,
+      "message": "Lets add a `DCHECK(size % kTaggedSize \u003d\u003d 0)` or similar",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "b62069ff3727bbb61af0561e2e04715e6ea9c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
