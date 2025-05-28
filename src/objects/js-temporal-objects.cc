@@ -239,61 +239,73 @@ std::optional<TemporalUnit> GetTemporalUnit(
     std::optional<TemporalUnit> default_value, bool default_is_required,
     const char* method_name,
     std::optional<TemporalUnit> extra_values = std::nullopt) {
-  std::vector<const char*> str_values;
-  std::vector<std::optional<TemporalUnit>> enum_values;
+  std::span<const char* const> str_values;
+  std::span<const std::optional<TemporalUnit::Value>> enum_values;
   switch (unit_group) {
     case UnitGroup::kDate:
       if (default_value == TemporalUnit::Auto ||
           extra_values == TemporalUnit::Auto) {
-        str_values = {"year",  "month",  "week",  "day", "auto",
-                      "years", "months", "weeks", "days"};
-        enum_values = {
-            TemporalUnit::Year,  TemporalUnit::Month, TemporalUnit::Week,
-            TemporalUnit::Day,   TemporalUnit::Auto,  TemporalUnit::Year,
-            TemporalUnit::Month, TemporalUnit::Week,  TemporalUnit::Day};
+        static auto strs = std::array{"year",  "month",  "week",  "day", "auto",
+                                      "years", "months", "weeks", "days"};
+        static auto enums =
+            std::to_array<const std::optional<TemporalUnit::Value>>(
+                {TemporalUnit::Year, TemporalUnit::Month, TemporalUnit::Week,
+                 TemporalUnit::Day, TemporalUnit::Auto, TemporalUnit::Year,
+                 TemporalUnit::Month, TemporalUnit::Week, TemporalUnit::Day});
+        str_values = strs;
+        enum_values = enums;
       } else {
         DCHECK(default_value == std::nullopt ||
                default_value == TemporalUnit::Year ||
                default_value == TemporalUnit::Month ||
                default_value == TemporalUnit::Week ||
                default_value == TemporalUnit::Day);
-        str_values = {"year",  "month",  "week",  "day",
-                      "years", "months", "weeks", "days"};
-        enum_values = {TemporalUnit::Year, TemporalUnit::Month,
-                       TemporalUnit::Week, TemporalUnit::Day,
-                       TemporalUnit::Year, TemporalUnit::Month,
-                       TemporalUnit::Week, TemporalUnit::Day};
+        static auto strs = std::array{"year",  "month",  "week",  "day",
+                                      "years", "months", "weeks", "days"};
+        static auto enums =
+            std::to_array<const std::optional<TemporalUnit::Value>>(
+                {TemporalUnit::Year, TemporalUnit::Month, TemporalUnit::Week,
+                 TemporalUnit::Day, TemporalUnit::Year, TemporalUnit::Month,
+                 TemporalUnit::Week, TemporalUnit::Day});
+        str_values = strs;
+        enum_values = enums;
       }
       break;
     case UnitGroup::kTime:
       if (default_value == TemporalUnit::Auto ||
           extra_values == TemporalUnit::Auto) {
-        str_values = {"hour",        "minute",       "second",
-                      "millisecond", "microsecond",  "nanosecond",
-                      "auto",        "hours",        "minutes",
-                      "seconds",     "milliseconds", "microseconds",
-                      "nanoseconds"};
-        enum_values = {TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
-                       TemporalUnit::Auto,        TemporalUnit::Hour,
-                       TemporalUnit::Minute,      TemporalUnit::Second,
-                       TemporalUnit::Millisecond, TemporalUnit::Microsecond,
-                       TemporalUnit::Nanosecond};
+        static auto strs = std::array{
+            "hour",        "minute",     "second",       "millisecond",
+            "microsecond", "nanosecond", "auto",         "hours",
+            "minutes",     "seconds",    "milliseconds", "microseconds",
+            "nanoseconds"};
+        static auto enums =
+            std::to_array<const std::optional<TemporalUnit::Value>>(
+                {TemporalUnit::Hour, TemporalUnit::Minute, TemporalUnit::Second,
+                 TemporalUnit::Millisecond, TemporalUnit::Microsecond,
+                 TemporalUnit::Nanosecond, TemporalUnit::Auto,
+                 TemporalUnit::Hour, TemporalUnit::Minute, TemporalUnit::Second,
+                 TemporalUnit::Millisecond, TemporalUnit::Microsecond,
+                 TemporalUnit::Nanosecond});
+        str_values = strs;
+        enum_values = enums;
       } else if (default_value == TemporalUnit::Day ||
                  extra_values == TemporalUnit::Day) {
-        str_values = {"hour",        "minute",       "second",
-                      "millisecond", "microsecond",  "nanosecond",
-                      "day",         "hours",        "minutes",
-                      "seconds",     "milliseconds", "microseconds",
-                      "nanoseconds", "days"};
-        enum_values = {TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
-                       TemporalUnit::Day,         TemporalUnit::Hour,
-                       TemporalUnit::Minute,      TemporalUnit::Second,
-                       TemporalUnit::Millisecond, TemporalUnit::Microsecond,
-                       TemporalUnit::Nanosecond,  TemporalUnit::Day};
+        static auto strs = std::array{
+            "hour",        "minute",     "second",       "millisecond",
+            "microsecond", "nanosecond", "day",          "hours",
+            "minutes",     "seconds",    "milliseconds", "microseconds",
+            "nanoseconds", "days"};
+        static auto enums =
+            std::to_array<const std::optional<TemporalUnit::Value>>(
+                {TemporalUnit::Hour, TemporalUnit::Minute, TemporalUnit::Second,
+                 TemporalUnit::Millisecond, TemporalUnit::Microsecond,
+                 TemporalUnit::Nanosecond, TemporalUnit::Day,
+                 TemporalUnit::Hour, TemporalUnit::Minute, TemporalUnit::Second,
+                 TemporalUnit::Millisecond, TemporalUnit::Microsecond,
+                 TemporalUnit::Nanosecond, TemporalUnit::Day});
+        str_values = strs;
+        enum_values = enums;
       } else {
         DCHECK(default_value == std::nullopt ||
                default_value == TemporalUnit::Hour ||
@@ -302,56 +314,68 @@ std::optional<TemporalUnit> GetTemporalUnit(
                default_value == TemporalUnit::Millisecond ||
                default_value == TemporalUnit::Microsecond ||
                default_value == TemporalUnit::Nanosecond);
-        str_values = {"hour",         "minute",       "second",
-                      "millisecond",  "microsecond",  "nanosecond",
-                      "hours",        "minutes",      "seconds",
-                      "milliseconds", "microseconds", "nanoseconds"};
-        enum_values = {TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
-                       TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond};
+        static auto strs = std::array{
+            "hour",        "minute",       "second",       "millisecond",
+            "microsecond", "nanosecond",   "hours",        "minutes",
+            "seconds",     "milliseconds", "microseconds", "nanoseconds"};
+        static auto enums =
+            std::to_array<const std::optional<TemporalUnit::Value>>(
+                {TemporalUnit::Hour, TemporalUnit::Minute, TemporalUnit::Second,
+                 TemporalUnit::Millisecond, TemporalUnit::Microsecond,
+                 TemporalUnit::Nanosecond, TemporalUnit::Hour,
+                 TemporalUnit::Minute, TemporalUnit::Second,
+                 TemporalUnit::Millisecond, TemporalUnit::Microsecond,
+                 TemporalUnit::Nanosecond});
+        str_values = strs;
+        enum_values = enums;
       }
       break;
     case UnitGroup::kDateTime:
       if (default_value == TemporalUnit::Auto ||
           extra_values == TemporalUnit::Auto) {
-        str_values = {"year",         "month",        "week",
-                      "day",          "hour",         "minute",
-                      "second",       "millisecond",  "microsecond",
-                      "nanosecond",   "auto",         "years",
-                      "months",       "weeks",        "days",
-                      "hours",        "minutes",      "seconds",
-                      "milliseconds", "microseconds", "nanoseconds"};
-        enum_values = {TemporalUnit::Year,        TemporalUnit::Month,
-                       TemporalUnit::Week,        TemporalUnit::Day,
-                       TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
-                       TemporalUnit::Auto,        TemporalUnit::Year,
-                       TemporalUnit::Month,       TemporalUnit::Week,
-                       TemporalUnit::Day,         TemporalUnit::Hour,
-                       TemporalUnit::Minute,      TemporalUnit::Second,
-                       TemporalUnit::Millisecond, TemporalUnit::Microsecond,
-                       TemporalUnit::Nanosecond};
+        static auto strs = std::array{
+            "year",        "month",      "week",         "day",
+            "hour",        "minute",     "second",       "millisecond",
+            "microsecond", "nanosecond", "auto",         "years",
+            "months",      "weeks",      "days",         "hours",
+            "minutes",     "seconds",    "milliseconds", "microseconds",
+            "nanoseconds"};
+        static auto enums =
+            std::to_array<const std::optional<TemporalUnit::Value>>(
+                {TemporalUnit::Year,        TemporalUnit::Month,
+                 TemporalUnit::Week,        TemporalUnit::Day,
+                 TemporalUnit::Hour,        TemporalUnit::Minute,
+                 TemporalUnit::Second,      TemporalUnit::Millisecond,
+                 TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
+                 TemporalUnit::Auto,        TemporalUnit::Year,
+                 TemporalUnit::Month,       TemporalUnit::Week,
+                 TemporalUnit::Day,         TemporalUnit::Hour,
+                 TemporalUnit::Minute,      TemporalUnit::Second,
+                 TemporalUnit::Millisecond, TemporalUnit::Microsecond,
+                 TemporalUnit::Nanosecond});
+        str_values = strs;
+        enum_values = enums;
       } else {
-        str_values = {
+        static auto strs = std::array{
             "year",        "month",        "week",         "day",
             "hour",        "minute",       "second",       "millisecond",
             "microsecond", "nanosecond",   "years",        "months",
             "weeks",       "days",         "hours",        "minutes",
             "seconds",     "milliseconds", "microseconds", "nanoseconds"};
-        enum_values = {TemporalUnit::Year,        TemporalUnit::Month,
-                       TemporalUnit::Week,        TemporalUnit::Day,
-                       TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
-                       TemporalUnit::Year,        TemporalUnit::Month,
-                       TemporalUnit::Week,        TemporalUnit::Day,
-                       TemporalUnit::Hour,        TemporalUnit::Minute,
-                       TemporalUnit::Second,      TemporalUnit::Millisecond,
-                       TemporalUnit::Microsecond, TemporalUnit::Nanosecond};
+        static auto enums =
+            std::to_array<const std::optional<TemporalUnit::Value>>(
+                {TemporalUnit::Year,        TemporalUnit::Month,
+                 TemporalUnit::Week,        TemporalUnit::Day,
+                 TemporalUnit::Hour,        TemporalUnit::Minute,
+                 TemporalUnit::Second,      TemporalUnit::Millisecond,
+                 TemporalUnit::Microsecond, TemporalUnit::Nanosecond,
+                 TemporalUnit::Year,        TemporalUnit::Month,
+                 TemporalUnit::Week,        TemporalUnit::Day,
+                 TemporalUnit::Hour,        TemporalUnit::Minute,
+                 TemporalUnit::Second,      TemporalUnit::Millisecond,
+                 TemporalUnit::Microsecond, TemporalUnit::Nanosecond});
+        str_values = strs;
+        enum_values = enums;
       }
       break;
   }
@@ -366,12 +390,12 @@ std::optional<TemporalUnit> GetTemporalUnit(
 
   // 9. Let value be ? GetOption(normalizedOptions, key, "string",
   // allowedValues, defaultValue).
-  std::optional<TemporalUnit> value;
+  std::optional<TemporalUnit::Value> value;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, value,
-      GetStringOption<std::optional<TemporalUnit>>(isolate, normalized_options,
-                                                   key, method_name, str_values,
-                                                   enum_values, default_value),
+      GetStringOption<std::optional<TemporalUnit::Value>>(
+          isolate, normalized_options, key, method_name, str_values,
+          enum_values, default_value),
       std::nullopt);
 
   // 10. If value is undefined and default is required, throw a RangeError
@@ -425,16 +449,17 @@ Maybe<TemporalRoundingMode> GetRoundingModeOption(
   // "ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor", "halfExpand",
   // "halfTrunc", "halfEven" », fallback).
 
-  return GetStringOption<TemporalRoundingMode>(
-      isolate, options, "roundingMode", method_name,
-      {"ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor",
-       "halfExpand", "halfTrunc", "halfEven"},
+  static const auto values = std::to_array<TemporalRoundingMode>(
       {TemporalRoundingMode::Ceil, TemporalRoundingMode::Floor,
        TemporalRoundingMode::Expand, TemporalRoundingMode::Trunc,
        TemporalRoundingMode::HalfCeil, TemporalRoundingMode::HalfFloor,
        TemporalRoundingMode::HalfExpand, TemporalRoundingMode::HalfTrunc,
-       TemporalRoundingMode::HalfEven},
-      fallback);
+       TemporalRoundingMode::HalfEven});
+  return GetStringOption<TemporalRoundingMode>(
+      isolate, options, "roundingMode", method_name,
+      std::array{"ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor",
+                 "halfExpand", "halfTrunc", "halfEven"},
+      values, fallback);
 }
 
 }  // namespace temporal
