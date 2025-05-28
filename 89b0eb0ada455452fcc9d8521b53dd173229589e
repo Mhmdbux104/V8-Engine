@@ -1,0 +1,231 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c7b8e7_3bfb5035",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "```suggestion\n[temporal] Add more Instant APIs; add Duration\n```",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b17deb_0de558a9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "```suggestion\n// Helper function to split the string into its two constituent encodings\n```",
+      "range": {
+        "startLine": 166,
+        "startChar": 64,
+        "endLine": 166,
+        "endChar": 74
+      },
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "111457f8_0bc04522",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "Should add a `string \u003d String::Flatten(isolate, string)` at the top. Above the `no_gc`, since it can allocate.",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4413f095_019bc5b5",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "```suggestion\n      nearbyint(number_double) !\u003d number_double) {\n```",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e62271_83b9160b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "Style nit: usually the step comments go above the code themselves. So `a` and `b` here would be in the if body.",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "248017d1_72742ca2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "Style nit: Maybe assign the number value of `digits_val` to a variable since it\u0027s used multiple times. The `IsNaN` just calls `std::isnan` on the double.",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e799bb6_207f20a4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "It\u0027s more idiomatic to check `largest_unit`, then return an exception (while assuming isolate already has pending exception set on it) if it\u0027s nothing.\n\nSame below for `smallest_unit`.",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087c13d2_0ac9a8c6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "is \"to be validated later\" a TODO for this code or is it actually validated later? It\u0027s observable that this check happens at this step because of the options bag processing, so it can\u0027t be reordered.",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec629905_9a12fd18",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "Nit: probably prefer a different variable name than `string`. We don\u0027t use `std::string` in V8, but still.",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32923c8_7bbb2196",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "You should `Cast\u003cString\u003e` here instead of `Object::ToString`, which will do coercion and possibly call user code.",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05369a8f_d410970b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "Nit: Here and elsewhere, prefer `const char method_name[]`. Something something relocs?",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0056d27_20a221df",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "Check `smallest_unit`",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1dce291_03dc0b86",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T20:53:37Z",
+      "side": 1,
+      "message": "Check `smallest_unit`.",
+      "revId": "89b0eb0ada455452fcc9d8521b53dd173229589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
