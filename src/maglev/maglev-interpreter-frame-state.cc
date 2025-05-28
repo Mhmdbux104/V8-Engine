@@ -102,6 +102,24 @@ bool NextInIgnoreList(typename ZoneSet<Key>::const_iterator& ignore,
 void KnownNodeAspects::UpdateMayHaveAliasingContexts(
     compiler::JSHeapBroker* broker, LocalIsolate* local_isolate,
     ValueNode* context) {
+  while (true) {
+    if (auto load_prev_ctxt =
+            context->TryCast<LoadTaggedFieldForContextSlotNoCells>()) {
+      auto input = load_prev_ctxt->input(0).node();
+      USE(input);
+      DCHECK(NodeTypeIs(GetNodeType(broker, local_isolate, *this, input),
+                        NodeType::kContext) ||
+             (input->Is<Phi>() &&
+              input->Cast<Phi>()->post_loop_type() == NodeType::kContext));
+      DCHECK_EQ(load_prev_ctxt->offset(),
+                Context::OffsetOfElementAt(Context::PREVIOUS_INDEX));
+      context = input;
+      // Recurse until we find the root.
+      continue;
+    }
+    break;
+  }
+
   if (context->Is<InitialValue>()) {
     if (may_have_aliasing_contexts() == ContextSlotLoadsAlias::kNone) {
       may_have_aliasing_contexts_ =
@@ -118,19 +136,9 @@ void KnownNodeAspects::UpdateMayHaveAliasingContexts(
                ContextSlotLoadsAlias::kOnlyLoadsRelativeToConstant) {
       may_have_aliasing_contexts_ = ContextSlotLoadsAlias::kYes;
     }
-  } else if (auto load_prev_ctxt =
-                 context->TryCast<LoadTaggedFieldForContextSlotNoCells>()) {
-    auto input = load_prev_ctxt->input(0).node();
-    USE(input);
-    DCHECK(NodeTypeIs(GetNodeType(broker, local_isolate, *this, input),
-                      NodeType::kContext) ||
-           (input->Is<Phi>() &&
-            input->Cast<Phi>()->post_loop_type() == NodeType::kContext));
-    DCHECK_EQ(load_prev_ctxt->offset(),
-              Context::OffsetOfElementAt(Context::PREVIOUS_INDEX));
-    // TODO(olivf): We would like to remove this, but it currently fails test
-    // maglev/regress/regress-367758074.js.
-    may_have_aliasing_contexts_ = ContextSlotLoadsAlias::kYes;
+  } else if (context->Is<CreateFunctionContext>() ||
+             context->Is<InlinedAllocation>()) {
+    // These can be precisely tracked.
   } else if (auto load = context->TryCast<LoadTaggedField>()) {
     // Currently, the only way to leak a context via load tagged field is with
     // JSFunction or JSGeneratorObject.
@@ -141,8 +149,7 @@ void KnownNodeAspects::UpdateMayHaveAliasingContexts(
   } else {
     // This DCHECK only shows which kind of nodes can be a context, even if this
     // DCHECK fails, it is always safe to set aliasing context mode to kYes.
-    DCHECK(context->Is<InlinedAllocation>() ||
-           context->Is<CreateFunctionContext>() || context->Is<CallRuntime>() ||
+    DCHECK(context->Is<CallRuntime>() ||
            context->Is<GeneratorRestoreRegister>() || context->Is<Phi>());
     may_have_aliasing_contexts_ = ContextSlotLoadsAlias::kYes;
   }
@@ -237,6 +244,7 @@ KnownNodeAspects::KnownNodeAspects(const KnownNodeAspects& other,
       if (loop_effects->may_have_aliasing_contexts) {
         may_have_aliasing_contexts_ = ContextSlotLoadsAlias::kYes;
       } else {
+        DCHECK_EQ(may_have_aliasing_contexts_, ContextSlotLoadsAlias::kNone);
         may_have_aliasing_contexts_ = other.may_have_aliasing_contexts();
       }
     }
