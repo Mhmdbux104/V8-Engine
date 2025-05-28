@@ -13,8 +13,6 @@
 namespace v8 {
 namespace internal {
 
-#include "torque-generated/src/objects/free-space-tq.inc"
-
 // FreeSpace are fixed-size free memory blocks used by the heap and GC.
 // They look like heap objects (are heap object tagged and have a map) so that
 // the heap remains iterable.  They have a size and a next pointer.
@@ -30,10 +28,11 @@ namespace internal {
 //    31 bits),
 // b) it's independent of the pointer compression base and pointer compression
 //    scheme.
-class FreeSpace : public TorqueGeneratedFreeSpace<FreeSpace, HeapObject> {
+class FreeSpace : public HeapObjectLayout {
  public:
   // [size]: size of the free space including the header.
-  DECL_RELAXED_INT_ACCESSORS(size)
+  inline int size(RelaxedLoadTag) const;
+
   static inline void SetSize(const WritableFreeSpace& writable_free_space,
                              int size, RelaxedStoreTag);
   inline int Size();
@@ -49,9 +48,16 @@ class FreeSpace : public TorqueGeneratedFreeSpace<FreeSpace, HeapObject> {
   class BodyDescriptor;
 
  private:
+  friend class Heap;
+
   inline bool IsValid() const;
 
-  TQ_OBJECT_CONSTRUCTORS(FreeSpace)
+  TaggedMember<Smi> size_;
+#ifdef V8_EXTERNAL_CODE_SPACE
+  TaggedMember<Smi> next_;
+#else
+  TaggedMember<FreeSpace> next_;
+#endif  // V8_EXTERNAL_CODE_SPACE
 };
 
 }  // namespace internal
