@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cbab618_1e00b308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-28T12:11:13Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "de65f3b5281b7a9cb399583ced4a11e46cd8a5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2b720b_99daa2c3",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-28T12:11:13Z",
+      "side": 1,
+      "message": "`handler` is not used, do we need to pass it here? \nDid you mean to check that the handler is one of the generic ones?",
+      "range": {
+        "startLine": 611,
+        "startChar": 33,
+        "endLine": 611,
+        "endChar": 71
+      },
+      "revId": "de65f3b5281b7a9cb399583ced4a11e46cd8a5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a5bd860_05a55ccb",
