@@ -56,6 +56,30 @@
       },
       "revId": "9780f03746d07cdfef889b883a62bf6f1497156c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27bd4dcf_a0695aff",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-05-28T01:45:35Z",
+      "side": 1,
+      "message": "Yes, here the store seeds are sorted in ascending order, so the diff should be positive, but operator- is used in other places, and in future we may compare the load diff with negative value. e.g. load and store in different order. I prefer to keep it here.",
+      "parentUuid": "9cc3ff5b_4135282c",
+      "range": {
+        "startLine": 1413,
+        "startChar": 8,
+        "endLine": 1413,
+        "endChar": 43
+      },
+      "revId": "9780f03746d07cdfef889b883a62bf6f1497156c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
