@@ -141,8 +141,10 @@ Maybe<ShowTimeZone> ToShowTimeZoneNameOption(Isolate* isolate,
   // 1. Return ? GetOption(normalizedOptions, "timeZoneName", "string", «
   // "auto", "never" », "auto").
   return GetStringOption<ShowTimeZone>(
-      isolate, options, "timeZoneName", method_name, {"auto", "never"},
-      {ShowTimeZone::kAuto, ShowTimeZone::kNever}, ShowTimeZone::kAuto);
+      isolate, options, "timeZoneName", method_name,
+      std::array{"auto", "never"},
+      std::array{ShowTimeZone::kAuto, ShowTimeZone::kNever},
+      ShowTimeZone::kAuto);
 }
 
 // #sec-temporal-toshowoffsetoption
@@ -153,8 +155,8 @@ Maybe<ShowOffset> ToShowOffsetOption(Isolate* isolate,
   // 1. Return ? GetOption(normalizedOptions, "offset", "string", « "auto",
   // "never" », "auto").
   return GetStringOption<ShowOffset>(
-      isolate, options, "offset", method_name, {"auto", "never"},
-      {ShowOffset::kAuto, ShowOffset::kNever}, ShowOffset::kAuto);
+      isolate, options, "offset", method_name, std::array{"auto", "never"},
+      std::array{ShowOffset::kAuto, ShowOffset::kNever}, ShowOffset::kAuto);
 }
 
 enum class Precision { k0, k1, k2, k3, k4, k5, k6, k7, k8, k9, kAuto, kMinute };
@@ -363,12 +365,13 @@ Maybe<RoundingMode> ToTemporalRoundingMode(Isolate* isolate,
 
   return GetStringOption<RoundingMode>(
       isolate, options, "roundingMode", method_name,
-      {"ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor",
-       "halfExpand", "halfTrunc", "halfEven"},
-      {RoundingMode::kCeil, RoundingMode::kFloor, RoundingMode::kExpand,
-       RoundingMode::kTrunc, RoundingMode::kHalfCeil, RoundingMode::kHalfFloor,
-       RoundingMode::kHalfExpand, RoundingMode::kHalfTrunc,
-       RoundingMode::kHalfEven},
+      std::array{"ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor",
+                 "halfExpand", "halfTrunc", "halfEven"},
+      std::array{RoundingMode::kCeil, RoundingMode::kFloor,
+                 RoundingMode::kExpand, RoundingMode::kTrunc,
+                 RoundingMode::kHalfCeil, RoundingMode::kHalfFloor,
+                 RoundingMode::kHalfExpand, RoundingMode::kHalfTrunc,
+                 RoundingMode::kHalfEven},
       fallback);
 }
 
@@ -2211,8 +2214,8 @@ Maybe<ShowOverflow> ToTemporalOverflow(Isolate* isolate,
   // "reject" », "constrain").
   return GetStringOption<ShowOverflow>(
       isolate, Cast<JSReceiver>(options), "overflow", method_name,
-      {"constrain", "reject"},
-      {ShowOverflow::kConstrain, ShowOverflow::kReject},
+      std::array{"constrain", "reject"},
+      std::array{ShowOverflow::kConstrain, ShowOverflow::kReject},
       ShowOverflow::kConstrain);
 }
 
@@ -2227,8 +2230,9 @@ Maybe<Offset> ToTemporalOffset(Isolate* isolate, DirectHandle<Object> options,
   // "ignore", "reject" », fallback).
   return GetStringOption<Offset>(
       isolate, Cast<JSReceiver>(options), "offset", method_name,
-      {"prefer", "use", "ignore", "reject"},
-      {Offset::kPrefer, Offset::kUse, Offset::kIgnore, Offset::kReject},
+      std::array{"prefer", "use", "ignore", "reject"},
+      std::array{Offset::kPrefer, Offset::kUse, Offset::kIgnore,
+                 Offset::kReject},
       fallback);
 }
 
@@ -2243,9 +2247,9 @@ Maybe<Disambiguation> ToTemporalDisambiguation(Isolate* isolate,
   // "compatible", "earlier", "later", "reject" », "compatible").
   return GetStringOption<Disambiguation>(
       isolate, Cast<JSReceiver>(options), "disambiguation", method_name,
-      {"compatible", "earlier", "later", "reject"},
-      {Disambiguation::kCompatible, Disambiguation::kEarlier,
-       Disambiguation::kLater, Disambiguation::kReject},
+      std::array{"compatible", "earlier", "later", "reject"},
+      std::array{Disambiguation::kCompatible, Disambiguation::kEarlier,
+                 Disambiguation::kLater, Disambiguation::kReject},
       Disambiguation::kCompatible);
 }
 
@@ -4723,51 +4727,61 @@ Maybe<Unit> GetTemporalUnit(Isolate* isolate,
                             Unit default_value, bool default_is_required,
                             const char* method_name,
                             Unit extra_values = Unit::kNotPresent) {
-  std::vector<const char*> str_values;
-  std::vector<Unit> enum_values;
+  std::span<const char* const> str_values;
+  std::span<const Unit> enum_values;
   switch (unit_group) {
     case UnitGroup::kDate:
       if (default_value == Unit::kAuto || extra_values == Unit::kAuto) {
-        str_values = {"year",  "month",  "week",  "day", "auto",
-                      "years", "months", "weeks", "days"};
-        enum_values = {Unit::kYear,  Unit::kMonth, Unit::kWeek,
-                       Unit::kDay,   Unit::kAuto,  Unit::kYear,
-                       Unit::kMonth, Unit::kWeek,  Unit::kDay};
+        static const auto strs =
+            std::array{"year",  "month",  "week",  "day", "auto",
+                       "years", "months", "weeks", "days"};
+        static const auto enums = std::array{
+            Unit::kYear, Unit::kMonth, Unit::kWeek, Unit::kDay, Unit::kAuto,
+            Unit::kYear, Unit::kMonth, Unit::kWeek, Unit::kDay};
+        str_values = strs;
+        enum_values = enums;
       } else {
         DCHECK(default_value == Unit::kNotPresent ||
                default_value == Unit::kYear || default_value == Unit::kMonth ||
                default_value == Unit::kWeek || default_value == Unit::kDay);
-        str_values = {"year",  "month",  "week",  "day",
-                      "years", "months", "weeks", "days"};
-        enum_values = {Unit::kYear, Unit::kMonth, Unit::kWeek, Unit::kDay,
+        static const auto strs = std::array{"year",  "month",  "week",  "day",
+                                            "years", "months", "weeks", "days"};
+        static const auto enums =
+            std::array{Unit::kYear, Unit::kMonth, Unit::kWeek, Unit::kDay,
                        Unit::kYear, Unit::kMonth, Unit::kWeek, Unit::kDay};
+        str_values = strs;
+        enum_values = enums;
       }
       break;
     case UnitGroup::kTime:
       if (default_value == Unit::kAuto || extra_values == Unit::kAuto) {
-        str_values = {"hour",        "minute",       "second",
-                      "millisecond", "microsecond",  "nanosecond",
-                      "auto",        "hours",        "minutes",
-                      "seconds",     "milliseconds", "microseconds",
-                      "nanoseconds"};
-        enum_values = {
+        static const auto strs = std::array{
+            "hour",        "minute",     "second",       "millisecond",
+            "microsecond", "nanosecond", "auto",         "hours",
+            "minutes",     "seconds",    "milliseconds", "microseconds",
+            "nanoseconds"};
+        static const auto enums = std::array{
             Unit::kHour,        Unit::kMinute,      Unit::kSecond,
             Unit::kMillisecond, Unit::kMicrosecond, Unit::kNanosecond,
             Unit::kAuto,        Unit::kHour,        Unit::kMinute,
             Unit::kSecond,      Unit::kMillisecond, Unit::kMicrosecond,
             Unit::kNanosecond};
+        str_values = strs;
+        enum_values = enums;
       } else if (default_value == Unit::kDay || extra_values == Unit::kDay) {
-        str_values = {"hour",        "minute",       "second",
-                      "millisecond", "microsecond",  "nanosecond",
-                      "day",         "hours",        "minutes",
-                      "seconds",     "milliseconds", "microseconds",
-                      "nanoseconds", "days"};
-        enum_values = {
+        static const auto strs = std::array{
+            "hour",        "minute",     "second",       "millisecond",
+            "microsecond", "nanosecond", "day",          "hours",
+            "minutes",     "seconds",    "milliseconds", "microseconds",
+            "nanoseconds", "days"};
+        static const auto enums = std::array{
             Unit::kHour,        Unit::kMinute,      Unit::kSecond,
             Unit::kMillisecond, Unit::kMicrosecond, Unit::kNanosecond,
             Unit::kDay,         Unit::kHour,        Unit::kMinute,
             Unit::kSecond,      Unit::kMillisecond, Unit::kMicrosecond,
             Unit::kNanosecond,  Unit::kDay};
+        str_values = strs;
+        enum_values = enums;
       } else {
         DCHECK(default_value == Unit::kNotPresent ||
                default_value == Unit::kHour || default_value == Unit::kMinute ||
@@ -4775,27 +4789,29 @@ Maybe<Unit> GetTemporalUnit(Isolate* isolate,
                default_value == Unit::kMillisecond ||
                default_value == Unit::kMicrosecond ||
                default_value == Unit::kNanosecond);
-        str_values = {"hour",         "minute",       "second",
-                      "millisecond",  "microsecond",  "nanosecond",
-                      "hours",        "minutes",      "seconds",
-                      "milliseconds", "microseconds", "nanoseconds"};
-        enum_values = {
+        static const auto strs = std::array{
+            "hour",        "minute",       "second",       "millisecond",
+            "microsecond", "nanosecond",   "hours",        "minutes",
+            "seconds",     "milliseconds", "microseconds", "nanoseconds"};
+        static const auto enums = std::array{
             Unit::kHour,        Unit::kMinute,      Unit::kSecond,
             Unit::kMillisecond, Unit::kMicrosecond, Unit::kNanosecond,
             Unit::kHour,        Unit::kMinute,      Unit::kSecond,
             Unit::kMillisecond, Unit::kMicrosecond, Unit::kNanosecond};
+        str_values = strs;
+        enum_values = enums;
       }
       break;
     case UnitGroup::kDateTime:
       if (default_value == Unit::kAuto || extra_values == Unit::kAuto) {
-        str_values = {"year",         "month",        "week",
-                      "day",          "hour",         "minute",
-                      "second",       "millisecond",  "microsecond",
-                      "nanosecond",   "auto",         "years",
-                      "months",       "weeks",        "days",
-                      "hours",        "minutes",      "seconds",
-                      "milliseconds", "microseconds", "nanoseconds"};
-        enum_values = {
+        static const auto strs = std::array{
+            "year",        "month",      "week",         "day",
+            "hour",        "minute",     "second",       "millisecond",
+            "microsecond", "nanosecond", "auto",         "years",
+            "months",      "weeks",      "days",         "hours",
+            "minutes",     "seconds",    "milliseconds", "microseconds",
+            "nanoseconds"};
+        static const auto enums = std::array{
             Unit::kYear,        Unit::kMonth,       Unit::kWeek,
             Unit::kDay,         Unit::kHour,        Unit::kMinute,
             Unit::kSecond,      Unit::kMillisecond, Unit::kMicrosecond,
@@ -4803,14 +4819,16 @@ Maybe<Unit> GetTemporalUnit(Isolate* isolate,
             Unit::kMonth,       Unit::kWeek,        Unit::kDay,
             Unit::kHour,        Unit::kMinute,      Unit::kSecond,
             Unit::kMillisecond, Unit::kMicrosecond, Unit::kNanosecond};
+        str_values = strs;
+        enum_values = enums;
       } else {
-        str_values = {
+        static const auto strs = std::array{
             "year",        "month",        "week",         "day",
             "hour",        "minute",       "second",       "millisecond",
             "microsecond", "nanosecond",   "years",        "months",
             "weeks",       "days",         "hours",        "minutes",
             "seconds",     "milliseconds", "microseconds", "nanoseconds"};
-        enum_values = {
+        static const auto enums = std::array{
             Unit::kYear,        Unit::kMonth,       Unit::kWeek,
             Unit::kDay,         Unit::kHour,        Unit::kMinute,
             Unit::kSecond,      Unit::kMillisecond, Unit::kMicrosecond,
@@ -4818,6 +4836,8 @@ Maybe<Unit> GetTemporalUnit(Isolate* isolate,
             Unit::kWeek,        Unit::kDay,         Unit::kHour,
             Unit::kMinute,      Unit::kSecond,      Unit::kMillisecond,
             Unit::kMicrosecond, Unit::kNanosecond};
+        str_values = strs;
+        enum_values = enums;
       }
       break;
   }
@@ -12048,8 +12068,9 @@ Maybe<ShowCalendar> ToShowCalendarOption(Isolate* isolate,
   // "auto", "always", "never" », "auto").
   return GetStringOption<ShowCalendar>(
       isolate, options, "calendarName", method_name,
-      {"auto", "always", "never"},
-      {ShowCalendar::kAuto, ShowCalendar::kAlways, ShowCalendar::kNever},
+      std::array{"auto", "always", "never"},
+      std::array{ShowCalendar::kAuto, ShowCalendar::kAlways,
+                 ShowCalendar::kNever},
       ShowCalendar::kAuto);
 }
 
