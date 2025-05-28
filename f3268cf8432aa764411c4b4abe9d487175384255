@@ -104,6 +104,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "374d8f75_7ad69509",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T14:45:55Z",
+      "side": 1,
+      "message": "What about `safeValueOf \u003d Object.prototype.valueOf; safeValueOf.call(object)`?",
+      "parentUuid": "cb140bd1_9e71238f",
+      "range": {
+        "startLine": 150,
+        "startChar": 22,
+        "endLine": 150,
+        "endChar": 41
+      },
+      "revId": "f3268cf8432aa764411c4b4abe9d487175384255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c16e8852_f6a99655",
