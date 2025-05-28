@@ -16,6 +16,69 @@
       "message": "As discussed recently. PTAL.",
       "revId": "4b4a1cccbb2832ec504ef6d36324cbb4b7384bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76012bfd_76c843ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T09:37:17Z",
+      "side": 1,
+      "message": "nice. lgtm with comments.",
+      "revId": "4b4a1cccbb2832ec504ef6d36324cbb4b7384bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94211cc_eb5fe37a",
+        "filename": "src/objects/js-proxy.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T09:37:17Z",
+      "side": 1,
+      "message": "can this be an int32?",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "4b4a1cccbb2832ec504ef6d36324cbb4b7384bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61015058_904897b7",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2881,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T09:37:17Z",
+      "side": 1,
+      "message": "probably good to `CHECK` if we want to depend on this",
+      "range": {
+        "startLine": 2881,
+        "startChar": 2,
+        "endLine": 2881,
+        "endChar": 8
+      },
+      "revId": "4b4a1cccbb2832ec504ef6d36324cbb4b7384bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
