@@ -1378,6 +1378,8 @@ inline std::ostream& operator<<(std::ostream& os, AllocationSpace space) {
   return os << ToString(space);
 }
 
+enum class CheckHeapLimitReached { kYes, kNo };
+
 enum class AllocationType : uint8_t {
   kYoung,  // Regular object allocated in NEW_SPACE or NEW_LO_SPACE.
   kOld,    // Regular object allocated in OLD_SPACE or LO_SPACE.
