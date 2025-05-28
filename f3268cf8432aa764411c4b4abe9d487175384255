@@ -152,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4bfb8c_57989aa7",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T14:53:04Z",
+      "side": 1,
+      "message": "Shame. Probably the only actual problematic one is Date though so special casing that could make sense.",
+      "parentUuid": "c3eb0906_fbd2e274",
+      "range": {
+        "startLine": 150,
+        "startChar": 22,
+        "endLine": 150,
+        "endChar": 41
+      },
+      "revId": "f3268cf8432aa764411c4b4abe9d487175384255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c16e8852_f6a99655",
