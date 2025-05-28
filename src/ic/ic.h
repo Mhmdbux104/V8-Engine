@@ -28,11 +28,17 @@ class IC {
  public:
   // Alias the inline cache state type to make the IC code more readable.
   using State = InlineCacheState;
+  static const int kInvalidBytecodeHintOffset = -1;
 
   // Construct the IC structure with the given number of extra
   // JavaScript frames on the stack.
   IC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
-     FeedbackSlotKind kind);
+     FeedbackSlotKind kind,
+     MaybeHandle<JSFunction> function_from_baseline_frame_ =
+         MaybeHandle<JSFunction>(),
+     MaybeHandle<BytecodeArray> bytecode_array_from_interpreter_frame_ =
+         MaybeHandle<BytecodeArray>(),
+     int bytecode_hint_offset = kInvalidBytecodeHintOffset);
   virtual ~IC() = default;
 
   State state() const { return state_; }
@@ -63,6 +69,9 @@ class IC {
   }
 
   static inline bool IsHandler(Tagged<MaybeObject> object);
+
+  InlineCacheHint GetInlineCacheHintPolymorphic();
+  InlineCacheHint GetInlineCacheHintMegamorphic();
 
   // Notify the IC system that a feedback has changed.
   static void OnFeedbackChanged(Isolate* isolate, Tagged<FeedbackVector> vector,
@@ -111,13 +120,19 @@ class IC {
   void UpdateMegamorphicCache(DirectHandle<Map> map, DirectHandle<Name> name,
                               const MaybeObjectDirectHandle& handler);
 
+  Builtin GetTargetBuiltin(InlineCacheHint hint);
+
+  void MaybePatchCode(InlineCacheHint hint);
+
   StubCache* stub_cache();
 
   void CopyICToMegamorphicCache(DirectHandle<Name> name);
   bool IsTransitionOfMonomorphicTarget(Tagged<Map> source_map,
                                        Tagged<Map> target_map);
-  void SetCache(DirectHandle<Name> name, Handle<Object> handler);
-  void SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler);
+  void SetCache(DirectHandle<Name> name, Handle<Object> handler,
+                InlineCacheHint hint = InlineCacheHint::kNone);
+  void SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler,
+                InlineCacheHint hint = InlineCacheHint::kNone);
   FeedbackSlotKind kind() const { return kind_; }
   bool IsGlobalIC() const { return IsLoadGlobalIC() || IsStoreGlobalIC(); }
   bool IsLoadIC() const { return IsLoadICKind(kind_); }
@@ -156,6 +171,16 @@ class IC {
   const FeedbackNexus* nexus() const { return &nexus_; }
   FeedbackNexus* nexus() { return &nexus_; }
 
+  MaybeHandle<JSFunction> function_from_baseline_frame() const {
+    return function_from_baseline_frame_;
+  }
+
+  MaybeHandle<BytecodeArray> bytecode_array_from_interpreter_frame() const {
+    return bytecode_array_from_interpreter_frame_;
+  }
+
+  int bytecode_hint_offset() const { return bytecode_hint_offset_; }
+
  private:
   void FindTargetMaps() {
     if (target_maps_set_) return;
@@ -173,6 +198,9 @@ class IC {
   MaybeHandle<Object> accessor_;
   MapHandles target_maps_;
   bool target_maps_set_;
+  MaybeHandle<JSFunction> function_from_baseline_frame_;
+  MaybeHandle<BytecodeArray> bytecode_array_from_interpreter_frame_;
+  int bytecode_hint_offset_;
 
   const char* slow_stub_reason_;
 
@@ -187,6 +215,22 @@ class LoadIC : public IC {
          FeedbackSlotKind kind)
       : IC(isolate, vector, slot, kind) {
     DCHECK(IsAnyLoad() || IsAnyHas());
+  }
+
+  LoadIC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
+         FeedbackSlotKind kind,
+         MaybeHandle<JSFunction> function_from_baseline_frame)
+      : IC(isolate, vector, slot, kind, function_from_baseline_frame) {
+    DCHECK(IsLoadIC());
+  }
+
+  LoadIC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
+         FeedbackSlotKind kind,
+         MaybeHandle<BytecodeArray> bytecode_array_from_interpreter_frame,
+         int bytecode_hint_offset)
+      : IC(isolate, vector, slot, kind, MaybeHandle<JSFunction>(),
+           bytecode_array_from_interpreter_frame, bytecode_hint_offset) {
+    DCHECK(IsLoadIC());
   }
 
   static bool ShouldThrowReferenceError(FeedbackSlotKind kind) {
@@ -208,7 +252,8 @@ class LoadIC : public IC {
   void UpdateCaches(LookupIterator* lookup);
 
  private:
-  MaybeObjectHandle ComputeHandler(LookupIterator* lookup);
+  MaybeObjectHandle ComputeHandler(LookupIterator* lookup,
+                                   InlineCacheHint* hint);
 
   friend class IC;
   friend class NamedLoadHandlerCompiler;
