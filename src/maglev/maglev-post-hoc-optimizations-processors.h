@@ -200,10 +200,14 @@ constexpr bool CanBeStoreToNonEscapedObject() {
   return CanBeStoreToNonEscapedObject(NodeBase::opcode_of<NodeT>);
 }
 
-template <bool kSweepUnreachableExceptionHandlers>
+template <bool kForceSweeping>
 class SweepUnreachableBasicBlocks {
  public:
-  void PreProcessGraph(Graph* graph) {}
+  void PreProcessGraph(Graph* graph) {
+    // Currently the maglev graph builder only produces unreachable blocks in
+    // late inlining or when a resumable loop becomes unreachable.
+    needs_sweeping_ = graph->may_have_unreachable_blocks() || kForceSweeping;
+  }
 
   template <typename NodeT>
   ProcessResult Process(NodeT* node, const ProcessingState& state) {
@@ -231,23 +235,24 @@ class SweepUnreachableBasicBlocks {
   }
 
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    if (V8_LIKELY(!needs_sweeping_)) {
+      return BlockProcessResult::kContinue;
+    }
     if (block->has_state() && block->state()->IsUnreachable()) {
       MarkDead(block);
       found_dead_ = true;
       return BlockProcessResult::kSkip;
     }
-    if constexpr (kSweepUnreachableExceptionHandlers) {
-      if (block->is_exception_handler_block()) {
-        if (!reachable_catch_blocks_.count(block->id())) {
-          maybe_dead_catch_blocks_.push_back(block);
-        }
+    if (block->is_exception_handler_block()) {
+      if (!reachable_catch_blocks_.count(block->id())) {
+        maybe_dead_catch_blocks_.push_back(block);
       }
-      for (auto handler : block->exception_handlers()) {
-        if (!handler->HasExceptionHandler()) continue;
-        if (handler->ShouldLazyDeopt()) continue;
-        BasicBlock* catch_block = handler->catch_block();
-        reachable_catch_blocks_.insert(catch_block->id());
-      }
+    }
+    for (auto handler : block->exception_handlers()) {
+      if (!handler->HasExceptionHandler()) continue;
+      if (handler->ShouldLazyDeopt()) continue;
+      BasicBlock* catch_block = handler->catch_block();
+      reachable_catch_blocks_.insert(catch_block->id());
     }
     return BlockProcessResult::kContinue;
   }
@@ -257,12 +262,14 @@ class SweepUnreachableBasicBlocks {
   void PostPhiProcessing() {}
 
   void PostProcessGraph(Graph* graph) {
-    if constexpr (kSweepUnreachableExceptionHandlers) {
-      for (BasicBlock* cur : maybe_dead_catch_blocks_) {
-        if (!reachable_catch_blocks_.count(cur->id())) {
-          MarkDead(cur);
-          found_dead_ = true;
-        }
+    if (!needs_sweeping_) {
+      DCHECK(!found_dead_);
+      return;
+    }
+    for (BasicBlock* cur : maybe_dead_catch_blocks_) {
+      if (!reachable_catch_blocks_.count(cur->id())) {
+        MarkDead(cur);
+        found_dead_ = true;
       }
     }
     if (found_dead_) {
@@ -272,6 +279,7 @@ class SweepUnreachableBasicBlocks {
   }
 
  private:
+  bool needs_sweeping_ = false;
   bool found_dead_ = false;
   absl::flat_hash_set<BasicBlock::Id> reachable_catch_blocks_;
   std::vector<BasicBlock*> maybe_dead_catch_blocks_;
