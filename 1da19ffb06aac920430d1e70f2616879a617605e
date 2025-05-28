@@ -16,6 +16,23 @@
       "message": "PTAL. This will probably auto close that issue. We should then re-open it and keep it open with lower prio and earmark to remove these lines here again once the issue gets fixed.",
       "revId": "1da19ffb06aac920430d1e70f2616879a617605e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "296600cc_b896839b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-28T05:08:36Z",
+      "side": 1,
+      "message": "Thanks, lgtm",
+      "revId": "1da19ffb06aac920430d1e70f2616879a617605e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
