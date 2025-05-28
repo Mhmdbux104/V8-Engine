@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5e21ff_8052e8d4",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T09:27:53Z",
+      "side": 1,
+      "message": "will this eventually replace TEMPORAL_GET?",
+      "range": {
+        "startLine": 148,
+        "startChar": 8,
+        "endLine": 148,
+        "endChar": 20
+      },
+      "revId": "53b73c2e19186c72037c15483c039dc6a4baceae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b65ac1f_0b0526a0",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T09:27:53Z",
+      "side": 1,
+      "message": "please be consistent whether you\u0027re shortening things with `using` or not",
+      "range": {
+        "startLine": 364,
+        "startChar": 23,
+        "endLine": 364,
+        "endChar": 34
+      },
+      "revId": "53b73c2e19186c72037c15483c039dc6a4baceae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
