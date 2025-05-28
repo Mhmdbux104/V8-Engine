@@ -16,6 +16,52 @@
       "message": "PTAL, thanks",
       "revId": "1dd425754387040ce454cf430ab81db8f3ff70c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbefb6ca_f5047564",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T15:31:51Z",
+      "side": 1,
+      "message": "will this truncate or Check the range of the index input?",
+      "range": {
+        "startLine": 2041,
+        "startChar": 10,
+        "endLine": 2041,
+        "endChar": 20
+      },
+      "revId": "1dd425754387040ce454cf430ab81db8f3ff70c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316254f5_4ff16672",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2055,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T15:31:51Z",
+      "side": 1,
+      "message": "should we just CheckedUint32Bounds without zero extending if both inputs are 32-bit?",
+      "range": {
+        "startLine": 2055,
+        "startChar": 37,
+        "endLine": 2055,
+        "endChar": 56
+      },
+      "revId": "1dd425754387040ce454cf430ab81db8f3ff70c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
