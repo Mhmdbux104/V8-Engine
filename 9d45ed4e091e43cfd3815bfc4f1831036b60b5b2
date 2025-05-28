@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d40ea069_c5e42d54",
+        "filename": "test/unittests/api/deserialize-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-05-28T06:52:05Z",
+      "side": 1,
+      "message": "There used to be a `Context::Scope` here and I had to remove it because it contains a `Local\u003cContext\u003e`, which is exactly what I was trying to avoid. Placing the scope in an optional doesn\u0027t change anything. I\u0027m afraid there\u0027s no good way for doing this.",
+      "parentUuid": "f6ce9fc5_97ae5ebe",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "9d45ed4e091e43cfd3815bfc4f1831036b60b5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aca5a1f4_2c2fd35a",
         "filename": "test/unittests/api/deserialize-unittest.cc",
         "patchSetId": 1
