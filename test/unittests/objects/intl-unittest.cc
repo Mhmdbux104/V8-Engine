@@ -149,7 +149,7 @@ TEST_F(IntlTest, GetStringOption) {
     // No value found
     std::unique_ptr<char[]> result = nullptr;
     Maybe<bool> found =
-        GetStringOption(i_isolate(), options, "foo", std::vector<const char*>{},
+        GetStringOption(i_isolate(), options, "foo", std::array<const char*>{},
                         "service", &result);
     CHECK(!found.FromJust());
     CHECK_NULL(result);
@@ -167,7 +167,7 @@ TEST_F(IntlTest, GetStringOption) {
     // Value found
     std::unique_ptr<char[]> result = nullptr;
     Maybe<bool> found =
-        GetStringOption(i_isolate(), options, "foo", std::vector<const char*>{},
+        GetStringOption(i_isolate(), options, "foo", std::array<const char*>{},
                         "service", &result);
     CHECK(found.FromJust());
     CHECK_NOT_NULL(result);
@@ -179,7 +179,7 @@ TEST_F(IntlTest, GetStringOption) {
     std::unique_ptr<char[]> result = nullptr;
     Maybe<bool> found =
         GetStringOption(i_isolate(), options, "foo",
-                        std::vector<const char*>{"bar"}, "service", &result);
+                        std::array<const char*>{"bar"}, "service", &result);
     CHECK(i_isolate()->has_exception());
     CHECK(found.IsNothing());
     CHECK_NULL(result);
@@ -191,7 +191,7 @@ TEST_F(IntlTest, GetStringOption) {
     std::unique_ptr<char[]> result = nullptr;
     Maybe<bool> found =
         GetStringOption(i_isolate(), options, "foo",
-                        std::vector<const char*>{"42"}, "service", &result);
+                        std::array<const char*>{"42"}, "service", &result);
     CHECK(found.FromJust());
     CHECK_NOT_NULL(result);
     CHECK_EQ(0, strcmp("42", result.get()));
