@@ -33,6 +33,74 @@
       "message": "lgtm from my side, thanks!\n\nJakob, PTAL at serializer",
       "revId": "b6e64cde7e54b5fdded8d1db7d58081a852ae30d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c48e623_cc3a0767",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 83
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-28T11:48:30Z",
+      "side": 1,
+      "message": "Change the `bool` to an enum please. Or alternatively two wrappers (..ForSerialization ..ForDeserialization).",
+      "revId": "b6e64cde7e54b5fdded8d1db7d58081a852ae30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d5b314_9be0acb2",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 83
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-28T11:48:30Z",
+      "side": 1,
+      "message": "What about a DCHECK that dst/src are gearbox builtins?",
+      "revId": "b6e64cde7e54b5fdded8d1db7d58081a852ae30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b4349d7_9efb6e92",
+        "filename": "src/objects/code.h",
+        "patchSetId": 83
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-28T11:48:30Z",
+      "side": 1,
+      "message": "Add a comment here as well please.",
+      "revId": "b6e64cde7e54b5fdded8d1db7d58081a852ae30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a2a437_7fda122e",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 83
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-05-28T11:48:30Z",
+      "side": 1,
+      "message": "Please add a comment here and in the deserializer explaining what we do and the reasoning behind it.",
+      "revId": "b6e64cde7e54b5fdded8d1db7d58081a852ae30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
