@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3155a84c_d1bda0b9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-28T08:58:14Z",
+      "side": 1,
+      "message": "They can alias. But we only need this analysis for clearing loaded_context_slots on a store. If a load aliases we just cache the same value twice, no harm.",
+      "parentUuid": "471ee01f_9c5ffc19",
+      "range": {
+        "startLine": 3504,
+        "startChar": 0,
+        "endLine": 3508,
+        "endChar": 3
+      },
+      "revId": "26da7cf2c7a7dc2d95a1461014d20ad395ba2c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bc2ecc8_412115ac",
