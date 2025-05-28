@@ -6,7 +6,7 @@
 
 #if V8_HAS_PKU_SUPPORT
 
-#include <pthread.h>  // For SetKeyForCurrentStack.
+#include <pthread.h>  // For SetKeyForCurrentThreadsStack.
 #include <sys/mman.h>  // For {mprotect()} protection macros.
 #undef MAP_TYPE  // Conflicts with MAP_TYPE in Torque-generated instance-types.h
 
@@ -149,12 +149,16 @@ void MemoryProtectionKey::SetDefaultPermissionsForAllKeysInSignalHandler() {
   // then perform a single WRPKRU instruction.
   for (int key = 0; key < kMaxAvailableKeys; key++) {
     if (g_active_keys[key]) {
-      SetPermissionsForKey(key, kDisableWrite);
+      // TODO(saelo): can we be more restrictive here and for example disable
+      // write access? It currently doesn't work because some tests use
+      // siglongjmp to return to "normal" code, but that doesn't correctly
+      // restore the PKEY state.
+      SetPermissionsForKey(key, kNoRestrictions);
     }
   }
 }
 
-bool MemoryProtectionKey::SetKeyForCurrentStack(int key) {
+bool MemoryProtectionKey::SetKeyForCurrentThreadsStack(int key) {
   DCHECK_NE(kNoMemoryProtectionKey, key);
 
   pthread_attr_t attr;
@@ -168,8 +172,15 @@ bool MemoryProtectionKey::SetKeyForCurrentStack(int key) {
   CHECK_EQ(pthread_attr_getstack(&attr, &stackaddr, &stacksize), 0);
   CHECK_EQ(pthread_attr_destroy(&attr), 0);
 
-  return pkey_mprotect(stackaddr, stacksize,
-                       PROT_READ | PROT_WRITE | PROT_GROWSDOWN, key) == 0;
+  int flags = PROT_READ | PROT_WRITE;
+  bool success = pkey_mprotect(stackaddr, stacksize, flags, key) == 0;
+  if (!success) {
+    // Retry with PROT_GROWSDOWN. This is typically required for the main
+    // thread's stack.
+    flags |= PROT_GROWSDOWN;
+    success = pkey_mprotect(stackaddr, stacksize, flags, key) == 0;
+  }
+  return success;
 }
 
 }  // namespace base

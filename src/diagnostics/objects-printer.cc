@@ -4384,6 +4384,7 @@ ODDBALL_LIST(AS_HELPER_DEF)
 #undef AS_HELPER_DEF
 
 V8_DEBUGGING_EXPORT extern "C" void _v8_internal_Print_Object(void* object) {
+  i::ExitSandbox();
   i::AllowHandleDereference allow_deref;
   i::AllowHandleUsageOnAllThreads allow_deref_all_threads;
   i::Print(GetObjectFromRaw(object));
@@ -4416,6 +4417,8 @@ V8_DEBUGGING_EXPORT extern "C" void _v8_internal_Print_StoreHandler(
 }
 
 V8_DEBUGGING_EXPORT extern "C" void _v8_internal_Print_Code(void* object) {
+  i::ExitSandbox();
+
   i::Address address = reinterpret_cast<i::Address>(object);
   i::Isolate* isolate = i::Isolate::Current();
 

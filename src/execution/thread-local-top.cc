@@ -7,6 +7,7 @@
 #include "src/base/sanitizer/msan.h"
 #include "src/execution/isolate.h"
 #include "src/execution/simulator.h"
+#include "src/sandbox/hardware-support.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/trap-handler/trap-handler.h"
@@ -54,6 +55,13 @@ void ThreadLocalTop::Initialize(Isolate* isolate) {
   thread_in_wasm_flag_address_ = reinterpret_cast<Address>(
       trap_handler::GetThreadInWasmThreadLocalAddress());
   is_on_central_stack_flag_ = true;
+
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  // TODO(saelo): can we do something better?
+  SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(
+      thread_in_wasm_flag_address_, sizeof(int));
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 #ifdef USE_SIMULATOR
   simulator_ = Simulator::current(isolate);

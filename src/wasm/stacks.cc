@@ -55,12 +55,20 @@ StackMemory::StackMemory() : owned_(true) {
     PrintF("Allocate stack #%d (limit: %p, base: %p, size: %zu)\n", id_, limit_,
            limit_ + size_, size_);
   }
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(
+      reinterpret_cast<Address>(this), sizeof(this));
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
 }
 
 // Overload to represent a view of the libc stack.
 StackMemory::StackMemory(uint8_t* limit, size_t size)
     : limit_(limit), size_(size), owned_(false) {
   id_ = 0;
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(
+      reinterpret_cast<Address>(this), sizeof(this));
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
 }
 
 StackMemory::StackSegment::StackSegment(size_t pages) {
@@ -77,6 +85,10 @@ StackMemory::StackSegment::StackSegment(size_t pages) {
     V8::FatalProcessOutOfMemory(nullptr,
                                 "StackMemory::StackSegment::StackSegment");
   }
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(
+      reinterpret_cast<Address>(limit_ + page_size), size_);
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
   limit_ += page_size;
 }
 
