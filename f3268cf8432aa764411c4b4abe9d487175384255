@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f6233e36_43ec994a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-28T14:34:29Z",
+      "side": 1,
+      "message": "Hmm, that date printing seems sensitive to timezone. Need to deal with that.\n\nOn the real differential fuzzer we also load the v8_mock.js, which kinda rips this out anyways. Maybe for this test here I should also just load this file.",
+      "revId": "f3268cf8432aa764411c4b4abe9d487175384255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "60f0a57c_40061f41",
         "filename": "test/mjsunit/tools/foozzie_printing.js",
         "patchSetId": 3
