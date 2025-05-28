@@ -39,6 +39,70 @@
       },
       "revId": "d54ab5466992635679c24fb8f4c9daaf786c826a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124f0793_9ec883a0",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-28T09:06:18Z",
+      "side": 1,
+      "message": "We can set_may_have_unreahcable blocks in the Maglev inliner.",
+      "parentUuid": "670166d8_7b92c6c1",
+      "range": {
+        "startLine": 203,
+        "startChar": 15,
+        "endLine": 203,
+        "endChar": 29
+      },
+      "revId": "d54ab5466992635679c24fb8f4c9daaf786c826a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a31691_86332798",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-28T09:06:18Z",
+      "side": 1,
+      "message": "Nit: unset the may_have_unreachable blocks here! It won\u0027t change much, but it makes the graph consistent...",
+      "revId": "d54ab5466992635679c24fb8f4c9daaf786c826a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76aae545_8c8e07f3",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-28T09:06:18Z",
+      "side": 1,
+      "message": "not needed anymore",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 31
+      },
+      "revId": "d54ab5466992635679c24fb8f4c9daaf786c826a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
