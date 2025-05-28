@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "429332d4_7cb725ad",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-28T10:29:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c541e1db_4affa147",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 29
+      },
+      "revId": "8acde039bdd4772ee183bcab1160bfc7fd77d754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b95695d5_c625f119",
@@ -94,6 +118,30 @@
       "writtenOn": "2025-05-28T08:51:19Z",
       "side": 1,
       "message": "nit: Isn\u0027t this never executed? Maybe we should throw instead.",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 60
+      },
+      "revId": "8acde039bdd4772ee183bcab1160bfc7fd77d754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "304cae59_5894014e",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-28T10:29:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b95695d5_c625f119",
       "range": {
         "startLine": 413,
         "startChar": 0,
