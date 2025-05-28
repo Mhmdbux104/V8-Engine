@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "63cca142cbd7507bea03601cd84adb7dda84bdea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc17b3f_7019c932",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T12:57:54Z",
+      "side": 1,
+      "message": "I wonder if we should Continue instead of Die for configurations where DCHECKs are supposed to be non-fatal (potential followup)",
+      "range": {
+        "startLine": 1547,
+        "startChar": 13,
+        "endLine": 1547,
+        "endChar": 33
+      },
+      "revId": "63cca142cbd7507bea03601cd84adb7dda84bdea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
