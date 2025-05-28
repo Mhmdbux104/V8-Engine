@@ -13,6 +13,7 @@
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
 #include "v8-memory-span.h"   // NOLINT(build/include_directory)
 #include "v8-object.h"        // NOLINT(build/include_directory)
+#include "v8-promise.h"       // NOLINT(build/include_directory)SS
 #include "v8config.h"         // NOLINT(build/include_directory)
 
 namespace v8 {
@@ -134,6 +135,7 @@ class V8_EXPORT WasmStreaming final {
       internal::kWasmWasmStreamingTag;
   class WasmStreamingImpl;
 
+  WasmStreaming(Isolate* isolate);
   explicit WasmStreaming(std::unique_ptr<WasmStreamingImpl> impl);
 
   ~WasmStreaming();
@@ -187,6 +189,9 @@ class V8_EXPORT WasmStreaming final {
    */
   void SetUrl(const char* url, size_t length);
 
+  bool FinishedWithFailure() const;
+
+  Local<WasmModuleObject> GetCompiledModule();
   /**
    * Unpacks a {WasmStreaming} object wrapped in a  {Managed} for the embedder.
    * Since the embedder is on the other side of the API, it cannot unpack the
