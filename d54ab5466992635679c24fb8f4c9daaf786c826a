@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9cb0826_65345f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-28T09:04:26Z",
+      "side": 1,
+      "message": "What about add support for the GraphProcessor to check if the NodeProcessor is enabled?\n\nBasically we can try to read `IsEnabled() (if the method exists, otherwise fallback to true) and run the node process.\n\nThe `SweepUnreachableBB` creates a method `IsEnabled` checking for the `may_have_unreachable_blocks` in the Maglev graph.",
+      "revId": "d54ab5466992635679c24fb8f4c9daaf786c826a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670166d8_7b92c6c1",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-05-28T09:04:26Z",
+      "side": 1,
+      "message": "Remove this!",
+      "range": {
+        "startLine": 203,
+        "startChar": 15,
+        "endLine": 203,
+        "endChar": 29
+      },
+      "revId": "d54ab5466992635679c24fb8f4c9daaf786c826a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
