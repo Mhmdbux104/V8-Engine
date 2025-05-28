@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3bca9f_d90971b5",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-28T12:47:25Z",
+      "side": 1,
+      "message": "Dropped.\n\nI had started with the same signature as other `Update*IC()` methods, and then forgot to trim it.\nI don\u0027t think we can perform any useful checks on the `handler`; it won\u0027t be generic yet, it\u0027ll encode how to fetch the property identified by `name`, but that could be anything.",
+      "parentUuid": "0e2b720b_99daa2c3",
+      "range": {
+        "startLine": 611,
+        "startChar": 33,
+        "endLine": 611,
+        "endChar": 71
+      },
+      "revId": "de65f3b5281b7a9cb399583ced4a11e46cd8a5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a5bd860_05a55ccb",
@@ -88,6 +112,30 @@
       "writtenOn": "2025-05-28T11:01:17Z",
       "side": 1,
       "message": "Hm, would it be nice to add a `addStructWithDescriptor` function that returns the struct and the descriptor and that sets up the indices correctly internally?\nIt could even enclose it in a rec group if we aren\u0027t in one already.",
+      "range": {
+        "startLine": 17,
+        "startChar": 55,
+        "endLine": 17,
+        "endChar": 56
+      },
+      "revId": "de65f3b5281b7a9cb399583ced4a11e46cd8a5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "857707b5_45cf9cb5",
+        "filename": "test/mjsunit/wasm/custom-descriptors-proxies.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-28T12:47:25Z",
+      "side": 1,
+      "message": "Nice idea for another CL :)",
+      "parentUuid": "2a5bd860_05a55ccb",
       "range": {
         "startLine": 17,
         "startChar": 55,
