@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3edf50_997dcd62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-05-28T10:30:42Z",
+      "side": 1,
+      "message": "Hi Deepti,\nPTAL, I think this is ready to be staged now. We\u0027ve had a few weeks of fuzzer coverage without any new issues.",
+      "revId": "9cb1cac085465868648944b328836ce57c129d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
