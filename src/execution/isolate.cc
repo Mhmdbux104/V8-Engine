@@ -7864,5 +7864,21 @@ void Isolate::PrintNumberStringCacheStats(const char* comment,
   PrintF("\n");
 }
 
+void Isolate::CreateRedZones() {
+  MemoryAllocator* memory_allocator = heap()->memory_allocator();
+  PageAllocator* data_page_allocator = memory_allocator->data_page_allocator();
+  data_page_allocator->CreateRedZone();
+  PageAllocator* code_page_allocator = memory_allocator->code_page_allocator();
+  if (code_page_allocator != data_page_allocator) {
+    code_page_allocator->CreateRedZone();
+  }
+  PageAllocator* trusted_page_allocator =
+      memory_allocator->trusted_page_allocator();
+  if (trusted_page_allocator != data_page_allocator) {
+    trusted_page_allocator->CreateRedZone();
+  }
+  has_red_zones_ = true;
+}
+
 }  // namespace internal
 }  // namespace v8

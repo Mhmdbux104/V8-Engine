@@ -9,6 +9,7 @@
 #include "src/base/bits.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/common/ptr-compr.h"
 
 namespace v8 {
 namespace base {
@@ -439,6 +440,31 @@ void RegionAllocator::Print(std::ostream& os) const {
   }
   os << "\n";
   os.flags(flags);
+}
+
+void RegionAllocator::CreateRedZone() {
+  Address red_zone_limit =
+      ::v8::internal::V8HeapCompressionSchemeImplBase::
+          GetPtrComprCageBaseAddress(whole_region_.begin()) +
+      kRedZoneSize;
+  for (Region* region : all_regions_) {
+    if (region->begin() >= red_zone_limit) {
+      return;
+    }
+
+    if (!region->is_free()) continue;
+
+    if (region->end() > red_zone_limit) {
+      size_t new_size = red_zone_limit - region->begin();
+      DCHECK_LT(new_size, region->size());
+      Split(region, new_size);
+    }
+    DCHECK_LE(region->end(), red_zone_limit);
+
+    // Mark region as excluded.
+    FreeListRemoveRegion(region);
+    region->set_state(RegionState::kExcluded);
+  }
 }
 
 }  // namespace base

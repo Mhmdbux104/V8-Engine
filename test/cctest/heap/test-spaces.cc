@@ -639,6 +639,7 @@ class FailingPageAllocator : public v8::PageAllocator {
   }
   bool DecommitPages(void* address, size_t length) override { return false; }
   bool SealPages(void* address, size_t length) override { return false; }
+  void CreateRedZone() override {}
 };
 }  // namespace
 

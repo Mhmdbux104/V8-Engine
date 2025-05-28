@@ -7,7 +7,9 @@
 #include <optional>
 
 #include "src/base/logging.h"
+#include "src/base/region-allocator.h"
 #include "src/common/globals.h"
+#include "src/common/ptr-compr.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/execution/vm-state.h"
 #include "src/heap/concurrent-marking.h"
@@ -324,7 +326,16 @@ bool MainAllocator::EnsureAllocation(int size_in_bytes,
   if (is_main_thread()) {
     vmstate.emplace(isolate_heap()->isolate());
   }
-  return allocator_policy_->EnsureAllocation(size_in_bytes, alignment, origin);
+  const bool result =
+      allocator_policy_->EnsureAllocation(size_in_bytes, alignment, origin);
+#ifdef V8_COMPRESS_POINTERS
+  DCHECK_IMPLIES(
+      result && isolate_heap()->isolate()->HasRedZones(),
+      top() >=
+          (V8HeapCompressionSchemeImplBase::GetPtrComprCageBaseAddress(top()) +
+           base::RegionAllocator::kRedZoneSize));
+#endif  // V8_COMPRESS_POINTERS
+  return result;
 }
 
 void MainAllocator::FreeLinearAllocationArea() {

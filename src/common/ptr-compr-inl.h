@@ -32,26 +32,6 @@ PtrComprCageBase::PtrComprCageBase(const LocalIsolate* isolate)
 // V8HeapCompressionSchemeImpl
 //
 
-constexpr Address kPtrComprCageBaseMask = ~(kPtrComprCageBaseAlignment - 1);
-
-// static
-template <typename Cage>
-constexpr Address V8HeapCompressionSchemeImpl<Cage>::GetPtrComprCageBaseAddress(
-    Address on_heap_addr) {
-  return RoundDown<kPtrComprCageBaseAlignment>(on_heap_addr);
-}
-
-// static
-template <typename Cage>
-Address V8HeapCompressionSchemeImpl<Cage>::GetPtrComprCageBaseAddress(
-    PtrComprCageBase cage_base) {
-  Address base = cage_base.address();
-  V8_ASSUME((base & kPtrComprCageBaseMask) == base);
-  base = reinterpret_cast<Address>(V8_ASSUME_ALIGNED(
-      reinterpret_cast<void*>(base), kPtrComprCageBaseAlignment));
-  return base;
-}
-
 // static
 template <typename Cage>
 void V8HeapCompressionSchemeImpl<Cage>::InitBase(Address base) {

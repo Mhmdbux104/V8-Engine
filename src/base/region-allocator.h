@@ -7,6 +7,7 @@
 
 #include <set>
 
+#include "include/v8-internal.h"
 #include "src/base/address-region.h"
 #include "src/base/utils/random-number-generator.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"  // nogncheck
@@ -30,6 +31,8 @@ class V8_BASE_EXPORT RegionAllocator final {
   using SplitMergeCallback = std::function<void(Address start, size_t size)>;
 
   static constexpr Address kAllocationFailure = static_cast<Address>(-1);
+
+  static constexpr size_t kRedZoneSize = 10 * ::v8::internal::MB;
 
   enum class RegionState {
     // The region can be allocated from.
@@ -145,6 +148,8 @@ class V8_BASE_EXPORT RegionAllocator final {
   size_t page_size() const { return page_size_; }
 
   void Print(std::ostream& os) const;
+
+  void CreateRedZone();
 
  private:
   class Region : public AddressRegion {

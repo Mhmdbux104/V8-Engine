@@ -4,12 +4,16 @@
 
 #include "src/heap/read-only-heap.h"
 
+#include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <cstring>
 
+#include "src/base/region-allocator.h"
 #include "src/common/globals.h"
 #include "src/common/ptr-compr-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk-metadata.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/read-only-spaces.h"
@@ -44,10 +48,11 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
                          bool can_rehash) {
   DCHECK_NOT_NULL(isolate);
   IsolateGroup* group = isolate->isolate_group();
+  ReadOnlyArtifacts* artifacts;
   group->mutex()->AssertHeld();
   if (read_only_snapshot_data != nullptr) {
     bool read_only_heap_created = false;
-    ReadOnlyArtifacts* artifacts = group->read_only_artifacts();
+    artifacts = group->read_only_artifacts();
     if (!artifacts) {
       artifacts = group->InitializeReadOnlyArtifacts();
       artifacts->InitializeChecksum(read_only_snapshot_data);
@@ -61,6 +66,16 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
 #ifdef V8_COMPRESS_POINTERS
       isolate->external_pointer_table().SetUpFromReadOnlyArtifacts(
           isolate->heap()->read_only_external_pointer_space(), artifacts);
+      // Verify that read only space resides within the cage's red zone.
+      const std::vector<ReadOnlyPageMetadata*>& read_only_pages =
+          artifacts->read_only_heap()->read_only_space()->pages();
+      Address red_zone_limit =
+          isolate->cage_base() + base::RegionAllocator::kRedZoneSize;
+      DCHECK(std::all_of(read_only_pages.begin(), read_only_pages.end(),
+                         [red_zone_limit](const ReadOnlyPageMetadata* page) {
+                           return reinterpret_cast<Address>(page->Chunk()) <
+                                  red_zone_limit;
+                         }));
 #endif  // V8_COMPRESS_POINTERS
     }
     artifacts->VerifyChecksum(read_only_snapshot_data, read_only_heap_created);
@@ -69,7 +84,7 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
     // This path should only be taken in mksnapshot, should only be run once
     // before tearing down the Isolate that holds this ReadOnlyArtifacts and
     // is not thread-safe.
-    ReadOnlyArtifacts* artifacts = group->read_only_artifacts();
+    artifacts = group->read_only_artifacts();
     CHECK(!artifacts);
     artifacts = group->InitializeReadOnlyArtifacts();
     CreateInitialHeapForBootstrapping(isolate, artifacts);
@@ -164,6 +179,8 @@ void ReadOnlyHeap::InitFromIsolate(Isolate* isolate) {
 #ifdef DEBUG
   artifacts->VerifyHeapAndSpaceRelationships(isolate);
 #endif
+
+  isolate->CreateRedZones();
 }
 
 ReadOnlyHeap::ReadOnlyHeap(ReadOnlySpace* ro_space)
