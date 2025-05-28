@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd2798d_e5e914c1",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-05-28T12:58:02Z",
+      "side": 1,
+      "message": "Igor just fixed this issue in https://chromium-review.googlesource.com/c/v8/v8/+/6593394",
+      "revId": "35f32f6c16b6fb86c550690fc4137275a3ac9a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
