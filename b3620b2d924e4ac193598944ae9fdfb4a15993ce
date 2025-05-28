@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da333f77_efac04f3",
+        "filename": "test/mjsunit/tools/foozzie_printing.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-28T14:23:16Z",
+      "side": 0,
+      "message": "This is the result of calling now a generic string conversion for a couple of object types. See comment in other file.",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "b3620b2d924e4ac193598944ae9fdfb4a15993ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d32c2b3_3ae7726c",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-28T14:23:16Z",
+      "side": 0,
+      "message": "This was unused.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 45
+      },
+      "revId": "b3620b2d924e4ac193598944ae9fdfb4a15993ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

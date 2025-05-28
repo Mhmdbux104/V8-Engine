@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc47153c_149c022a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-28T14:23:16Z",
+      "side": 1,
+      "message": "PTAL. Fuzzers find ways to run into problems. I guess it doesn\u0027t need to be perfect, but I try to minimize running into errors due to fuzzers being adamant.",
+      "revId": "f3268cf8432aa764411c4b4abe9d487175384255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f0a57c_40061f41",
+        "filename": "test/mjsunit/tools/foozzie_printing.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-28T14:23:16Z",
+      "side": 1,
+      "message": "The test was previously not great. I\u0027ve set a property that\u0027s readonly anyways to the same state as it already is.\n\nIn strings we also have the chars in the generic property list. Guess that\u0027s ok. Making this more beautiful might need more complicated code.\n\nI can here not just use the same filter as for arrays, as we can\u0027t easily distinguish between readonly index properties from the original string and additional properties.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "f3268cf8432aa764411c4b4abe9d487175384255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9f3535_fd9e92c3",
+        "filename": "test/mjsunit/tools/foozzie_printing.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-28T14:23:16Z",
+      "side": 1,
+      "message": "This is also a result of using the generic string conversion.",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "f3268cf8432aa764411c4b4abe9d487175384255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb140bd1_9e71238f",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-28T14:23:16Z",
+      "side": 1,
+      "message": "Here I didn\u0027t come up with a better way. Since the valueOf of each of the types can be invalidated and I have no generic way of calling the right one.\n\nI guess I could create 5 separate prettyPrint methods for the types in line 83. Not sure if worth it.",
+      "range": {
+        "startLine": 150,
+        "startChar": 22,
+        "endLine": 150,
+        "endChar": 41
+      },
+      "revId": "f3268cf8432aa764411c4b4abe9d487175384255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16e8852_f6a99655",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-28T14:23:16Z",
+      "side": 1,
+      "message": "Here it seems that Array.prototype.join works equal for all typed arrays. Or might there be a reason we\u0027d want specific ones from the respective types?",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 26
+      },
+      "revId": "f3268cf8432aa764411c4b4abe9d487175384255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
