@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0822ccd4_77661992",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4429,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-28T14:59:29Z",
+      "side": 1,
+      "message": "Ah, I forgot: Can we please add a flag for this which we check here (which is enabled by default)?\nThat would allow us to disable it if something goes wrong.",
+      "range": {
+        "startLine": 4429,
+        "startChar": 4,
+        "endLine": 4429,
+        "endChar": 57
+      },
+      "revId": "af53e092977863ab48a68575cb664b6170b32e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e134d941_047675e2",
         "filename": "test/mjsunit/wasm/memory-copy-inline.js",
         "patchSetId": 6
