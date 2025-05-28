@@ -46,6 +46,30 @@
       },
       "revId": "17aa045a0e75a14b78be575c95dacd66eede4ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1cdff9a_8a560640",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-28T16:24:59Z",
+      "side": 0,
+      "message": "Actually, is it fine if it stays batched up here? I\u0027ll try to do separate CLs in the future when I need to.\n\n\nIt\u0027ll be easier to make everything be consistent about `using` if I leave this change in.\n\n\nNote that the code for the old CAPI version is no longer vendored.",
+      "parentUuid": "d7e18b27_e2a1256f",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "17aa045a0e75a14b78be575c95dacd66eede4ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
