@@ -134,6 +134,7 @@ class V8_EXPORT WasmStreaming final {
       internal::kWasmWasmStreamingTag;
   class WasmStreamingImpl;
 
+  WasmStreaming(Isolate* isolate);
   explicit WasmStreaming(std::unique_ptr<WasmStreamingImpl> impl);
 
   ~WasmStreaming();
@@ -187,6 +188,9 @@ class V8_EXPORT WasmStreaming final {
    */
   void SetUrl(const char* url, size_t length);
 
+  bool FinishedWithFailure() const;
+
+  Local<WasmModuleObject> GetCompiledModule();
   /**
    * Unpacks a {WasmStreaming} object wrapped in a  {Managed} for the embedder.
    * Since the embedder is on the other side of the API, it cannot unpack the

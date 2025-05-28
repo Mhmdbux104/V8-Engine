@@ -107,6 +107,13 @@ class WasmStreaming::WasmStreamingImpl {
 
   void SetUrl(base::Vector<const char> url) { streaming_decoder_->SetUrl(url); }
 
+  bool FinishedWithFailure() const { return resolver_->FinishedWithFailure(); }
+
+  Local<WasmModuleObject> GetCompiledModule() {
+    i::HandleScope scope(i_isolate_);
+    return resolver_->GetCompiledModule();
+  }
+
  private:
   i::Isolate* const i_isolate_;
   const WasmEnabledFeatures enabled_features_;
@@ -117,6 +124,16 @@ class WasmStreaming::WasmStreamingImpl {
 WasmStreaming::WasmStreaming(std::unique_ptr<WasmStreamingImpl> impl)
     : impl_(std::move(impl)) {
   TRACE_EVENT0("v8.wasm", "wasm.InitializeStreaming");
+}
+
+bool WasmStreaming::FinishedWithFailure() const {
+  CHECK(impl_);
+  return impl_->FinishedWithFailure();
+}
+
+Local<WasmModuleObject> WasmStreaming::GetCompiledModule() {
+  CHECK(impl_);
+  return impl_->GetCompiledModule();
 }
 
 // The destructor is defined here because we have a unique_ptr with forward
@@ -497,6 +514,51 @@ class AsyncInstantiateCompileResultResolver
 
 constexpr char AsyncInstantiateCompileResultResolver::kGlobalPromiseHandle[];
 constexpr char AsyncInstantiateCompileResultResolver::kGlobalImportsHandle[];
+
+// This class resolves the result for ESM source phase import compilation.
+// It stores the compilation result as a member that will be retrieved by
+// the embedder.
+class SimpleCompilationResolver : public i::wasm::CompilationResultResolver {
+ public:
+  SimpleCompilationResolver(Isolate* isolate, const WasmStreaming* stream)
+      : isolate_(isolate) {}
+
+  void OnCompilationSucceeded(
+      i::DirectHandle<i::WasmModuleObject> result) override {
+    if (finished_) return;
+    finished_ = true;
+    module_ = Global<WasmModuleObject>(isolate_, Utils::ToLocal(result));
+    module_.AnnotateStrongRetainer(kGlobalWasmModuleObjectHandle);
+  }
+
+  void OnCompilationFailed(i::DirectHandle<i::JSAny> error_reason) override {
+    if (finished_) return;
+    finished_ = true;
+    error_reason_ = Global<Value>(isolate_, Utils::ToLocal(error_reason));
+    error_reason_.AnnotateStrongRetainer(kGlobalErrorReasonHandle);
+  }
+
+  bool FinishedWithFailure() const override {
+    return finished_ && !error_reason_.IsEmpty();
+  }
+
+  Local<WasmModuleObject> GetCompiledModule() const override {
+    if (finished_ && !module_.IsEmpty()) {
+      return module_.Get(isolate_);
+    }
+    return Local<WasmModuleObject>();
+  }
+
+ private:
+  static constexpr char kGlobalWasmModuleObjectHandle[] =
+      "SimpleCompilationResolver::module_";
+  static constexpr char kGlobalErrorReasonHandle[] =
+      "SimpleCompilationResolver::error_reason_";
+  bool finished_ = false;
+  Isolate* isolate_;
+  Global<WasmModuleObject> module_;
+  Global<Value> error_reason_;
+};
 
 // TODO(clemensb): Make this less inefficient.
 std::string ToString(const char* name) { return std::string(name); }
@@ -3960,4 +4022,12 @@ std::unique_ptr<WasmStreaming> StartStreamingForTesting(
 #undef EXTRACT_THIS
 
 }  // namespace internal
+
+WasmStreaming::WasmStreaming(Isolate* isolate) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto resolver = std::make_shared<SimpleCompilationResolver>(isolate, this);
+  impl_ = std::make_unique<WasmStreamingImpl>(i_isolate, "",
+                                              CompileTimeImports{}, resolver);
+}
+
 }  // namespace v8

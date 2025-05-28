@@ -28,6 +28,9 @@
 #include "src/zone/accounting-allocator.h"
 
 namespace v8 {
+
+class WasmModuleObject;
+
 namespace internal {
 
 class AsmWasmData;
@@ -59,6 +62,10 @@ class V8_EXPORT_PRIVATE CompilationResultResolver {
       DirectHandle<WasmModuleObject> result) = 0;
   virtual void OnCompilationFailed(DirectHandle<JSAny> error_reason) = 0;
   virtual ~CompilationResultResolver() = default;
+  virtual bool FinishedWithFailure() const { UNREACHABLE(); }
+  virtual Local<v8::WasmModuleObject> GetCompiledModule() const {
+    UNREACHABLE();
+  }
 };
 
 class V8_EXPORT_PRIVATE InstantiationResultResolver {
