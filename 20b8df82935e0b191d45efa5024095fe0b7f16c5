@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b824b4_fd78f14a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T23:11:29Z",
+      "side": 1,
+      "message": "```suggestion\n[temporal] Add more Instant APIs; add Duration\n```\n\nNo colon. :)",
+      "revId": "20b8df82935e0b191d45efa5024095fe0b7f16c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e9aab5_5fea990a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T23:11:29Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "20b8df82935e0b191d45efa5024095fe0b7f16c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9650eb41_c99a2984",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T23:11:29Z",
+      "side": 1,
+      "message": "```suggestion\n  if (std::isnan(digits_num) || std::isinf(Object::NumberValue(digits_num))) {\n```",
+      "revId": "20b8df82935e0b191d45efa5024095fe0b7f16c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
