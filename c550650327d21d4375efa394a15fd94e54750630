@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9457ef_902cd2a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T23:43:37Z",
+      "side": 1,
+      "message": "lgtm since you\u0027ve been doing this elsewhere, but could you please remind me how it can be a security bug to crash?",
+      "revId": "c550650327d21d4375efa394a15fd94e54750630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56fe7507_ffa0e832",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-28T23:43:37Z",
+      "side": 1,
+      "message": "It\u0027d be more idiomatic IMO to do\n\n```\nIntl::ResolvedLocale r;\nif (!maybe_resolve_locale.To(\u0026r)) {\n  // throw\n}\n```",
+      "revId": "c550650327d21d4375efa394a15fd94e54750630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
