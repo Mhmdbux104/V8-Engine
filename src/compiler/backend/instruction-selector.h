@@ -57,6 +57,7 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
     kEnableSwitchJumpTable
   };
   enum EnableTraceTurboJson { kDisableTraceTurboJson, kEnableTraceTurboJson };
+  enum EnsureDeterministicNan { kNoDeterministicNan, kEnsureDeterministicNan };
 
   class Features final {
    public:
@@ -77,14 +78,11 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
       EnableSwitchJumpTable enable_switch_jump_table, TickCounter* tick_counter,
       JSHeapBroker* broker, size_t* max_unoptimized_frame_height,
       size_t* max_pushed_argument_count,
-      SourcePositionMode source_position_mode = kCallSourcePositions,
-      Features features = SupportedFeatures(),
-      EnableScheduling enable_scheduling = v8_flags.turbo_instruction_scheduling
-                                               ? kEnableScheduling
-                                               : kDisableScheduling,
-      EnableRootsRelativeAddressing enable_roots_relative_addressing =
-          kDisableRootsRelativeAddressing,
-      EnableTraceTurboJson trace_turbo = kDisableTraceTurboJson);
+      SourcePositionMode source_position_mode, Features features,
+      EnableScheduling enable_scheduling,
+      EnableRootsRelativeAddressing enable_roots_relative_addressing,
+      EnableTraceTurboJson trace_turbo,
+      EnsureDeterministicNan ensure_deterministic_nan);
 
   ~InstructionSelector();
 
@@ -474,18 +472,13 @@ class InstructionSelectorT final : public TurboshaftAdapter {
       InstructionSelector::EnableSwitchJumpTable enable_switch_jump_table,
       TickCounter* tick_counter, JSHeapBroker* broker,
       size_t* max_unoptimized_frame_height, size_t* max_pushed_argument_count,
-      InstructionSelector::SourcePositionMode source_position_mode =
-          InstructionSelector::kCallSourcePositions,
-      Features features = SupportedFeatures(),
-      InstructionSelector::EnableScheduling enable_scheduling =
-          v8_flags.turbo_instruction_scheduling
-              ? InstructionSelector::kEnableScheduling
-              : InstructionSelector::kDisableScheduling,
+      InstructionSelector::SourcePositionMode source_position_mode,
+      Features features,
+      InstructionSelector::EnableScheduling enable_scheduling,
       InstructionSelector::EnableRootsRelativeAddressing
-          enable_roots_relative_addressing =
-              InstructionSelector::kDisableRootsRelativeAddressing,
-      InstructionSelector::EnableTraceTurboJson trace_turbo =
-          InstructionSelector::kDisableTraceTurboJson);
+          enable_roots_relative_addressing,
+      InstructionSelector::EnableTraceTurboJson trace_turbo,
+      InstructionSelector::EnsureDeterministicNan ensure_deterministic_nan);
 
   // Visit code for the entire graph with the included schedule.
   std::optional<BailoutReason> SelectInstructions();
@@ -1308,6 +1301,7 @@ class InstructionSelectorT final : public TurboshaftAdapter {
   bool instruction_selection_failed_;
   ZoneVector<std::pair<int, int>> instr_origins_;
   InstructionSelector::EnableTraceTurboJson trace_turbo_;
+  InstructionSelector::EnsureDeterministicNan ensure_deterministic_nan_;
   TickCounter* const tick_counter_;
   // The broker is only used for unparking the LocalHeap for diagnostic printing
   // for failed StaticAsserts.
