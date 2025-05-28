@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d05f23_6fcde8b2",
+        "filename": "test/unittests/api/deserialize-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-05-28T09:52:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bfdcb702_32d0bc5a",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "9d45ed4e091e43cfd3815bfc4f1831036b60b5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aca5a1f4_2c2fd35a",
