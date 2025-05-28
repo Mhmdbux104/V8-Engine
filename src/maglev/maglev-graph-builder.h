@@ -1486,7 +1486,7 @@ class MaglevGraphBuilder {
         interpreter::Register::function_closure());
   }
 
-  ValueNode* GetContext() const {
+  ValueNode* GetContext() {
     return current_interpreter_frame_.get(
         interpreter::Register::current_context());
   }
