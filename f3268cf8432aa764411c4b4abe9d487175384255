@@ -178,6 +178,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e7bc58c5_1999026e",
+        "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-28T15:19:43Z",
+      "side": 1,
+      "message": "Ok, trying with a specialization just for Date. The output is back to the previous version.",
+      "parentUuid": "dd4bfb8c_57989aa7",
+      "range": {
+        "startLine": 150,
+        "startChar": 22,
+        "endLine": 150,
+        "endChar": 41
+      },
+      "revId": "f3268cf8432aa764411c4b4abe9d487175384255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c16e8852_f6a99655",
         "filename": "tools/clusterfuzz/js_fuzzer/resources/differential_fuzz_library.js",
         "patchSetId": 3
