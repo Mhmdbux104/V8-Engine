@@ -33,6 +33,24 @@
       "message": "I am not so sure that this is the right way to fix that. I\u0027m currently looking into that, but if it prevents the issue at least temporarily until we have a proper fix, I\u0027m fine landing it.",
       "revId": "353dfbdbfae9c02c71c5d8c0bb8cbc9078aa0a4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2202a092_0ba4eb43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-28T08:09:05Z",
+      "side": 1,
+      "message": "Thanks! landing for now.",
+      "parentUuid": "040ba67d_f7de6bcf",
+      "revId": "353dfbdbfae9c02c71c5d8c0bb8cbc9078aa0a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
