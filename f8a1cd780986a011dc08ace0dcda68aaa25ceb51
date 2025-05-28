@@ -343,6 +343,24 @@
       "parentUuid": "ec8d7ee0_70f4db83",
       "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4745f6_029d1f44",
+        "filename": "test/mjsunit/wasm/wasm-code-coverage.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-28T07:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cf381a9_44d0df77",
+      "revId": "f8a1cd780986a011dc08ace0dcda68aaa25ceb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
