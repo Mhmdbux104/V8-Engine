@@ -2953,11 +2953,49 @@ void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
       int bias = 0;
       // On BE machines values with less than 8 bytes are right justified.
       // bias here is relative to the stack pointer.
-      if (arg.kind() == kI32 || arg.kind() == kF32) bias = -stack_bias;
+      if (arg.kind() == kF32) bias = -stack_bias;
       int offset =
           (kStackFrameExtraParamSlot + stack_args) * kSystemPointerSize;
       MemOperand dst{sp, offset + bias};
-      liftoff::StoreToMemory(this, dst, arg, r0, ip);
+      Register scratch1 = r0;
+      Register scratch2 = ip;
+      if (arg.is_reg()) {
+        switch (arg.kind()) {
+          case kI16:
+            extsh(scratch1, arg.reg().gp());
+            StoreU64(scratch1, dst, scratch1);
+            break;
+          case kI32:
+            extsw(scratch1, arg.reg().gp());
+            StoreU64(scratch1, dst, scratch1);
+            break;
+          case kI64:
+            StoreU64(arg.reg().gp(), dst, scratch1);
+            break;
+          case kF32:
+            StoreF32(arg.reg().fp(), dst, scratch1);
+            break;
+          case kF64:
+            StoreF64(arg.reg().fp(), dst, scratch1);
+            break;
+          case kS128:
+            StoreSimd128(arg.reg().fp().toSimd(), dst, scratch1);
+            break;
+          default:
+            UNREACHABLE();
+        }
+      } else if (arg.is_const()) {
+        mov(scratch2, Operand(static_cast<int64_t>(arg.i32_const())));
+        StoreU64(scratch2, dst, scratch1);
+      } else if (value_kind_size(arg.kind()) == 4) {
+        LoadU32(scratch2, liftoff::GetStackSlot(arg.offset()), scratch1);
+        extsh(scratch2, scratch2);
+        StoreU64(scratch2, dst, scratch1);
+      } else {
+        DCHECK_EQ(8, value_kind_size(arg.kind()));
+        LoadU64(scratch2, liftoff::GetStackSlot(arg.offset()), scratch1);
+        StoreU64(scratch2, dst, scratch1);
+      }
       ++stack_args;
     }
   }
