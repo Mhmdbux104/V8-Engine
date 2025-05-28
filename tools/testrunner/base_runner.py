@@ -632,6 +632,8 @@ class BaseTestRunner(object):
     """
     variables = dict(self.build_config.items())
     variables.update({
+        "all_arm64_features":
+            '--sim-arm64-optional-features=all' in self.options.extra_flags,
         "byteorder": sys.byteorder,
         "deopt_fuzzer": False,
         "device_type": context.device_type,
