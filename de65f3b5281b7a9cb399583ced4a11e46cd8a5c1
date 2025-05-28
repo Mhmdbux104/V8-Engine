@@ -33,6 +33,29 @@
       "message": "LGTM for src/compiler and the duplicated else logic.",
       "revId": "de65f3b5281b7a9cb399583ced4a11e46cd8a5c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5bd860_05a55ccb",
+        "filename": "test/mjsunit/wasm/custom-descriptors-proxies.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-05-28T11:01:17Z",
+      "side": 1,
+      "message": "Hm, would it be nice to add a `addStructWithDescriptor` function that returns the struct and the descriptor and that sets up the indices correctly internally?\nIt could even enclose it in a rec group if we aren\u0027t in one already.",
+      "range": {
+        "startLine": 17,
+        "startChar": 55,
+        "endLine": 17,
+        "endChar": 56
+      },
+      "revId": "de65f3b5281b7a9cb399583ced4a11e46cd8a5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
