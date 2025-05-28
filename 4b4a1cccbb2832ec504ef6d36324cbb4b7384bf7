@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "624414d9_f0d1b381",
+        "filename": "src/objects/js-proxy.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-28T12:34:03Z",
+      "side": 1,
+      "message": "Yes, at the cost of a fresh LGTM because now I need to touch more files.",
+      "parentUuid": "b94211cc_eb5fe37a",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "4b4a1cccbb2832ec504ef6d36324cbb4b7384bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61015058_904897b7",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-05-28T09:37:17Z",
       "side": 1,
       "message": "probably good to `CHECK` if we want to depend on this",
+      "range": {
+        "startLine": 2881,
+        "startChar": 2,
+        "endLine": 2881,
+        "endChar": 8
+      },
+      "revId": "4b4a1cccbb2832ec504ef6d36324cbb4b7384bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8808aea0_57ad6682",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2881,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-05-28T12:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61015058_904897b7",
       "range": {
         "startLine": 2881,
         "startChar": 2,
