@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ed6ed4_7c1e4d14",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-28T16:00:21Z",
+      "side": 1,
+      "message": "Yes I would prefer to keep this DCHECK here.",
+      "parentUuid": "ebf013af_1db38606",
+      "revId": "bd42875834bf483e2f906f1eed4e16361464ffe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1850d87_f5270688",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-28T14:32:02Z",
       "side": 1,
       "message": "Huh, why isn\u0027t this done by the caller directly? We do expose `code_ranges()`, so it\u0027s a simple equality check (you can even use `DCHECK_EQ`).",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "bd42875834bf483e2f906f1eed4e16361464ffe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cac2671_c1c9b5b7",
+        "filename": "src/wasm/wasm-code-coverage.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-28T16:00:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1850d87_f5270688",
       "range": {
         "startLine": 53,
         "startChar": 0,
