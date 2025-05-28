@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f1d08f_c71d68d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T09:23:25Z",
+      "side": 1,
+      "message": "General +1, some bikeshedding but consider all comments optional.",
+      "revId": "026bea7581ab2be0d3019e78f4814f09925c46d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11cb91f_19b977a2",
+        "filename": "src/common/globals.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2597,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T09:23:25Z",
+      "side": 1,
+      "message": "I wonder if this should be a name that implies \"Allow\" or \"Disallow\", e.g. `DisallowInBoundsSpeculation` (and `DisallowSpeculation` would become `DisallowAnySpeculation`), or `AllowSpeculationExceptBoundsCheck` or something",
+      "range": {
+        "startLine": 2597,
+        "startChar": 2,
+        "endLine": 2597,
+        "endChar": 14
+      },
+      "revId": "026bea7581ab2be0d3019e78f4814f09925c46d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d57443_703e1bf7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2616,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T09:23:25Z",
+      "side": 1,
+      "message": "Maybe these should (D)CHECK that it\u0027s not `kOutOfBounds` -- then we could keep `\u003d\u003d SpeculationMode::kDisallowSpeculation`",
+      "range": {
+        "startLine": 2616,
+        "startChar": 28,
+        "endLine": 2616,
+        "endChar": 29
+      },
+      "revId": "026bea7581ab2be0d3019e78f4814f09925c46d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266820f9_8b52638b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9672,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-28T09:23:25Z",
+      "side": 1,
+      "message": "I preferred having an encapsulated `CanSpeculate`, if you want to keep the explicit list of allowed speculation modes then maybe we could encapsulate them in a separate predicate? Though like I said above, checking against DisallowSpeculation doesn\u0027t feel wrong here.",
+      "range": {
+        "startLine": 9671,
+        "startChar": 6,
+        "endLine": 9672,
+        "endChar": 64
+      },
+      "revId": "026bea7581ab2be0d3019e78f4814f09925c46d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
