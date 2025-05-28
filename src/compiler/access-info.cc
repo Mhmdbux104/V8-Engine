@@ -393,10 +393,153 @@ ConstFieldInfo PropertyAccessInfo::GetConstFieldInfo() const {
 AccessInfoFactory::AccessInfoFactory(JSHeapBroker* broker, Zone* zone)
     : broker_(broker), type_cache_(TypeCache::Get()), zone_(zone) {}
 
+bool AccessInfoFactory::ObjectMayHaveElements(JSObjectRef obj,
+                                              MapRef map) const {
+  if (IsCustomElementsReceiverInstanceType(map.instance_type())) return true;
+  // Ruled out by non-"custom elements" receiver type:
+  DCHECK(!map.has_indexed_interceptor());
+  if (map.is_extensible()) return true;
+  OptionalFixedArrayBaseRef elements = obj.elements(broker(), kRelaxedLoad);
+  if (!elements.has_value()) return true;
+  return (elements.value() != broker()->empty_fixed_array() &&
+          elements.value() != broker()->empty_slow_element_dictionary());
+}
+
+bool AccessInfoFactory::ObjectMayHaveProperties(JSObjectRef obj,
+                                                MapRef map) const {
+  if (IsSpecialReceiverInstanceType(map.instance_type())) return true;
+  // Ruled out by non-"special" receiver type:
+  DCHECK(!map.has_named_interceptor());
+  if (map.is_extensible()) return true;
+  if (map.is_dictionary_map()) {
+    if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      Tagged<SwissNameDictionary> dict =
+          obj.object()->property_dictionary_swiss();
+      return dict->NumberOfElements() > 0;
+    } else {
+      Tagged<NameDictionary> dict = obj.object()->property_dictionary();
+      return dict->NumberOfElements() > 0;
+    }
+  } else {
+    return map.NumberOfOwnDescriptors() > 0;
+  }
+}
+
 std::optional<ElementAccessInfo> AccessInfoFactory::ComputeElementAccessInfo(
     MapRef map, AccessMode access_mode) const {
-  if (!map.CanInlineElementAccess()) return {};
-  return ElementAccessInfo({{map}, zone()}, map.elements_kind(), zone());
+  if (map.CanInlineElementAccess()) {
+    return ElementAccessInfo({{map}, zone()}, map.elements_kind(), zone());
+  }
+#if V8_ENABLE_WEBASSEMBLY
+  if (map.IsWasmObjectMap() &&
+      (access_mode == AccessMode::kLoad || access_mode == AccessMode::kStore)) {
+    // See if there is a Proxy on the prototype chain that will handle
+    // element accesses.
+    HeapObjectRef prototype = map.prototype(broker());
+    bool prototypes_may_have_properties = false;
+    while (true) {
+      if (prototype.IsNull()) return {};
+      MapRef proto_map = prototype.map(broker());
+      if (proto_map.is_access_check_needed()) return {};
+      if (proto_map.IsJSObjectMap()) {
+        // Any regular prototypes on the chain must be guaranteed not to have
+        // or later acquire any elements. We need to require this for both
+        // indexed and named mode.
+        if (ObjectMayHaveElements(prototype.AsJSObject(), proto_map)) return {};
+        // If we decide for named mode later (when inspecting the Proxy), we
+        // need to know whether prototypes contained any named properties.
+        prototypes_may_have_properties =
+            prototypes_may_have_properties ||
+            ObjectMayHaveProperties(prototype.AsJSObject(), proto_map);
+        // This prototype is okay. Continue walking the chain.
+        prototype = proto_map.prototype(broker());
+        continue;
+      }
+      if (proto_map.IsJSProxyMap()) {
+        JSProxyRef proxy = prototype.AsJSProxy();
+        if (proxy.is_revocable()) return {};
+
+        // Check the "handler". We do this first because the specific trap
+        // function we find determines what to require from the "target".
+        OptionalObjectRef maybe_handler = proxy.GetHandler(broker());
+        if (!maybe_handler.has_value()) return {};
+        if (!maybe_handler->IsJSObject()) return {};
+        JSObjectRef handler = maybe_handler.value().AsJSObject();
+        MapRef handler_map = handler.map(broker());
+        // We could implement support for dictionary-mode handlers, but it's
+        // probably not worth it.
+        if (handler_map.is_dictionary_map()) return {};
+        NameRef trap_name = access_mode == AccessMode::kLoad
+                                ? broker()->get_string()
+                                : broker()->set_string();
+        Tagged<DescriptorArray> descriptors =
+            *handler_map.instance_descriptors(broker()).object();
+        InternalIndex index = descriptors->Search(*trap_name.object(),
+                                                  *handler_map.object(), true);
+        if (index.is_not_found()) return {};
+        PropertyDetails details = descriptors->GetDetails(index);
+        // TODO(jkummerow): Use dependencies instead of requiring the trap
+        // to be impossible to ever disappear?
+        if (details.IsConfigurable() || !details.IsReadOnly()) return {};
+        Representation repr = details.representation();
+        if (!repr.IsHeapObject() && !repr.IsTagged()) return {};
+        FieldIndex field_index =
+            FieldIndex::ForDetails(*handler_map.object(), details);
+        OptionalObjectRef trap = handler.GetOwnFastConstantDataProperty(
+            broker(), repr, field_index, dependencies());
+        if (!trap.has_value()) return {};
+        ObjectRef trap_value = trap.value();
+
+        // Check that the trap is a Wasm function. We require that for spec
+        // compliance reasons: the JS-to-Wasm value conversion of parameters
+        // hides the fact that we're not emitting toString conversion operations
+        // for the property keys, which is in particular helpful when the
+        // Wasm function wants integer indices anyway.
+        if (!trap_value.IsHeapObject()) return {};
+        // Support for other callables is not implemented.
+        if (!trap_value.AsHeapObject().IsJSFunction()) return {};
+
+        SharedFunctionInfoRef sfi = trap_value.AsJSFunction().shared(broker());
+        Tagged<Object> trusted_data =
+            sfi.object()->GetTrustedData(broker()->local_isolate_or_isolate());
+        if (!IsWasmExportedFunctionData(trusted_data)) return {};
+        Tagged<WasmExportedFunctionData> wasm_data =
+            Cast<WasmExportedFunctionData>(trusted_data);
+        // Supporting receiver-is-first-param mode would require passing
+        // the Proxy's handler to the eventual building of the Call node.
+        if (wasm_data->receiver_is_first_param()) return {};
+        const wasm::CanonicalSig* wasm_signature = wasm_data->sig();
+        if (wasm_signature->parameter_count() < 2) return {};
+        wasm::CanonicalValueType key_type = wasm_signature->GetParam(1);
+
+        // Check the "target".
+        OptionalObjectRef maybe_target = proxy.GetTarget(broker());
+        if (!maybe_target.has_value()) return {};
+        if (!maybe_target->IsJSObject()) return {};
+        JSObjectRef target = maybe_target.value().AsJSObject();
+        MapRef target_map = target.map(broker());
+        if (ObjectMayHaveElements(target, target_map)) return {};
+        if (key_type == wasm::kWasmExternRef) {
+          if (prototypes_may_have_properties) return {};
+          if (ObjectMayHaveProperties(target, target_map)) return {};
+        } else if (key_type != wasm::kWasmI32) {
+          return {};
+        }
+        if (!target_map.prototype(broker()).IsNull()) return {};
+
+        // Finally: all good!
+        ElementAccessInfo result({{map}, zone()}, map.elements_kind(), zone());
+        result.set_accessor(trap);
+        result.set_target(maybe_target);
+        if (key_type == wasm::kWasmExternRef) result.set_string_keys(true);
+        return result;
+      }
+      // Nothing else can occur on prototype chains.
+      UNREACHABLE();
+    }
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
+  return {};
 }
 
 bool AccessInfoFactory::ComputeElementAccessInfos(

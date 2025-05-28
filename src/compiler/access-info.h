@@ -48,10 +48,20 @@ class ElementAccessInfo final {
     transition_sources_.push_back(map);
   }
 
+  bool string_keys() const { return string_keys_; }
+  void set_string_keys(bool string_keys) { string_keys_ = string_keys; }
+  OptionalObjectRef accessor() const { return accessor_; }
+  void set_accessor(OptionalObjectRef accessor) { accessor_ = accessor; }
+  OptionalObjectRef target() const { return target_; }
+  void set_target(OptionalObjectRef target) { target_ = target; }
+
  private:
   ElementsKind elements_kind_;
+  bool string_keys_{false};
   ZoneVector<MapRef> lookup_start_object_maps_;
   ZoneVector<MapRef> transition_sources_;
+  OptionalObjectRef accessor_;
+  OptionalObjectRef target_;
 };
 
 // This class encapsulates all information required to access a certain
@@ -293,6 +303,9 @@ class AccessInfoFactory final {
   bool TryLoadPropertyDetails(MapRef map, OptionalJSObjectRef maybe_holder,
                               NameRef name, InternalIndex* index_out,
                               PropertyDetails* details_out) const;
+
+  bool ObjectMayHaveElements(JSObjectRef obj, MapRef map) const;
+  bool ObjectMayHaveProperties(JSObjectRef obj, MapRef map) const;
 
   CompilationDependencies* dependencies() const;
   JSHeapBroker* broker() const { return broker_; }
