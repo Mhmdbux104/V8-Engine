@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4047311a_1d3d137b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2597,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-28T10:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a11cb91f_19b977a2",
+      "range": {
+        "startLine": 2597,
+        "startChar": 2,
+        "endLine": 2597,
+        "endChar": 14
+      },
+      "revId": "026bea7581ab2be0d3019e78f4814f09925c46d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64d57443_703e1bf7",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21435272_8d6ddf49",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2616,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-28T10:26:10Z",
+      "side": 1,
+      "message": "Unfortunately it\u0027s quite difficult to ensure in general that a certain builtin reduction never throws a certain deopt. There is nothing really to prevent the reduction here to do a bounds check for whatever reason. So the question is not if that speculation is allowed or not, but rather if the reduction has support for a mode where this speculation does not happen, but other speculations do. That\u0027s why I opted for inverting all these conditions.",
+      "parentUuid": "64d57443_703e1bf7",
+      "range": {
+        "startLine": 2616,
+        "startChar": 28,
+        "endLine": 2616,
+        "endChar": 29
+      },
+      "revId": "026bea7581ab2be0d3019e78f4814f09925c46d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "266820f9_8b52638b",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-05-28T09:23:25Z",
       "side": 1,
       "message": "I preferred having an encapsulated `CanSpeculate`, if you want to keep the explicit list of allowed speculation modes then maybe we could encapsulate them in a separate predicate? Though like I said above, checking against DisallowSpeculation doesn\u0027t feel wrong here.",
+      "range": {
+        "startLine": 9671,
+        "startChar": 6,
+        "endLine": 9672,
+        "endChar": 64
+      },
+      "revId": "026bea7581ab2be0d3019e78f4814f09925c46d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f885a0_c4f094da",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9672,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-05-28T10:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266820f9_8b52638b",
       "range": {
         "startLine": 9671,
         "startChar": 6,
