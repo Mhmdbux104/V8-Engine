@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5315883f_2a44e08b",
+        "filename": "test/unittests/api/deserialize-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-05-28T11:04:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aca5a1f4_2c2fd35a",
+      "range": {
+        "startLine": 326,
+        "startChar": 39,
+        "endLine": 326,
+        "endChar": 58
+      },
+      "revId": "9d45ed4e091e43cfd3815bfc4f1831036b60b5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4923178f_a2530601",
@@ -156,6 +180,30 @@
       "writtenOn": "2025-05-28T06:45:33Z",
       "side": 1,
       "message": "nit: Maybe `AsScriptOrigin`? Reading the code below, it\u0027s not always clear imo what `Get` gets.",
+      "range": {
+        "startLine": 334,
+        "startChar": 15,
+        "endLine": 334,
+        "endChar": 18
+      },
+      "revId": "9d45ed4e091e43cfd3815bfc4f1831036b60b5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c019c2_c39c71f1",
+        "filename": "test/unittests/api/deserialize-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-05-28T11:04:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4923178f_a2530601",
       "range": {
         "startLine": 334,
         "startChar": 15,
