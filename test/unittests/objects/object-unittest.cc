@@ -724,5 +724,50 @@ TEST_F(ObjectTest, AddDataPropertyNameCollisionDeprecatedMap) {
       "");
 }
 
+TEST_F(ObjectTest, CachedStringWrapper) {
+  v8::HandleScope scope(isolate());
+  Factory* factory = i_isolate()->factory();
+
+  DirectHandle<String> str1 = factory->prototype_string();
+  DirectHandle<String> str2 = factory->year_string();
+  DirectHandle<String> key = factory->length_string();
+
+  // Initially there are no cached string wrapper.
+  CHECK(IsSmi(*i_isolate()->cached_string_wrapper()));
+
+  {
+    LookupIterator outer_it(i_isolate(), str1, key);
+    CHECK(outer_it.IsFound());
+
+    {
+      LookupIterator inner_it(i_isolate(), str2, key);
+      CHECK(inner_it.IsFound());
+
+      // |inner_it| must use a different string wrapper object.
+      CHECK_NE(*outer_it.GetHolder<JSPrimitiveWrapper>(),
+               *inner_it.GetHolder<JSPrimitiveWrapper>());
+
+      auto str1_length =
+          Smi::ToInt(*Object::GetProperty(&outer_it).ToHandleChecked());
+      CHECK_EQ(str1_length, 9);
+
+      auto str2_length =
+          Smi::ToInt(*Object::GetProperty(&inner_it).ToHandleChecked());
+      CHECK_EQ(str2_length, 4);
+
+      str1_length =
+          Smi::ToInt(*Object::GetProperty(&outer_it).ToHandleChecked());
+      CHECK_EQ(str1_length, 9);
+    }
+    // |inner_it| should return it's string wrapper back to native context.
+    CHECK(IsJSPrimitiveWrapper(*i_isolate()->cached_string_wrapper()));
+
+    auto str1_length =
+        Smi::ToInt(*Object::GetProperty(&outer_it).ToHandleChecked());
+    CHECK_EQ(str1_length, 9);
+  }
+  CHECK(IsJSPrimitiveWrapper(*i_isolate()->cached_string_wrapper()));
+}
+
 }  // namespace internal
 }  // namespace v8

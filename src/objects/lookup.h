@@ -52,7 +52,7 @@ class PropertyKey {
 
 class V8_EXPORT_PRIVATE LookupIterator final {
  public:
-  enum Configuration {
+  enum Configuration : uint8_t {
     // Configuration bits.
     kInterceptor = 1 << 0,
     kPrototypeChain = 1 << 1,
@@ -65,7 +65,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
     DEFAULT = PROTOTYPE_CHAIN
   };
 
-  enum State {
+  enum State : uint8_t {
     // The property was not found by the iterator (this is a terminal state,
     // iteration should not continue after hitting a not-found state).
     NOT_FOUND,
@@ -138,6 +138,8 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   inline LookupIterator(Isolate* isolate, Configuration configuration,
                         DirectHandle<JSAny> receiver,
                         DirectHandle<Symbol> name);
+
+  inline ~LookupIterator();
 
   void Restart() {
     InterceptorState state = InterceptorState::kUninitialized;
@@ -290,7 +292,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                                       DirectHandle<JSAny> receiver,
                                       DirectHandle<Name> name);
 
-  enum class InterceptorState {
+  enum class InterceptorState : uint8_t {
     kUninitialized,
     kSkipNonMasking,
     kProcessNonMasking
@@ -348,22 +350,18 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                                                    DirectHandle<Name> name);
 
   template <bool is_element>
-  static MaybeDirectHandle<JSReceiver> GetRootForNonJSReceiver(
-      Isolate* isolate, DirectHandle<JSPrimitive> lookup_start_object,
-      DirectHandle<Name> name, size_t index, Configuration configuration);
+  MaybeDirectHandle<JSReceiver> GetRootForNonJSReceiver() const;
   template <bool is_element>
-  static inline MaybeDirectHandle<JSReceiver> GetRoot(
-      Isolate* isolate, DirectHandle<JSAny> lookup_start_object,
-      DirectHandle<Name> name, size_t index, Configuration configuration);
+  inline MaybeDirectHandle<JSReceiver> GetRoot() const;
 
   State NotFound(Tagged<JSReceiver> const holder) const;
 
   // If configuration_ becomes mutable, update
   // HolderIsReceiverOrHiddenPrototype.
-  const Configuration configuration_;
-  State state_ = NOT_FOUND;
-  bool has_property_ = false;
-  InterceptorState interceptor_state_ = InterceptorState::kUninitialized;
+  const Configuration configuration_ : 2;
+  State state_ : 4 = NOT_FOUND;
+  bool has_property_ : 1 = false;
+  InterceptorState interceptor_state_ : 2 = InterceptorState::kUninitialized;
   PropertyDetails property_details_ = PropertyDetails::Empty();
   Isolate* const isolate_;
   DirectHandle<Name> name_;
@@ -373,6 +371,9 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   const DirectHandle<JSAny> lookup_start_object_;
   const size_t index_;
   InternalIndex number_ = InternalIndex::NotFound();
+  // This lookup borrowed cached_string_wrapper object from current native
+  // context and it must be returned back at the end of lookup.
+  mutable DirectHandle<JSPrimitiveWrapper> cached_string_wrapper_;
 };
 
 // Similar to the LookupIterator, but for concurrent accesses from a background
