@@ -448,6 +448,11 @@ bool DeoptAllOsrLoopsContainingDeoptExit(Isolate* isolate,
     if (has_osr_code) {
       if (base::IsInRange(deopt_exit_offset.ToInt(), it.GetJumpTargetOffset(),
                           it.current_offset())) {
+        if (v8_flags.trace_feedback_serialization &&
+            !code->marked_for_deoptimization()) {
+          printf("%s %s %d", __func__, function->DebugNameCStr().get(),
+                 function->shared()->StartPosition());
+        }
         code->SetMarkedForDeoptimization(isolate,
                                          LazyDeoptimizeReason::kEagerDeopt);
         any_marked = true;
@@ -547,6 +552,11 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
                                  osr_offset, optimized_code->kind())) {
     function->ResetTieringRequests();
     if (!optimized_code->marked_for_deoptimization()) {
+      if (v8_flags.trace_feedback_serialization &&
+          !optimized_code->marked_for_deoptimization()) {
+        printf("%s %s %d", __func__, function->DebugNameCStr().get(),
+               function->shared()->StartPosition());
+      }
       optimized_code->SetMarkedForDeoptimization(
           isolate, LazyDeoptimizeReason::kEagerDeopt);
       any_marked = true;

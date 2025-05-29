@@ -462,6 +462,10 @@ void Deoptimizer::DeoptimizeAll(Isolate* isolate) {
   {
     DeoptimizableCodeIterator it(isolate);
     for (Tagged<Code> code = it.Next(); !code.is_null(); code = it.Next()) {
+      if (v8_flags.trace_feedback_serialization &&
+          !code->marked_for_deoptimization()) {
+        printf("%s", __func__);
+      }
       code->SetMarkedForDeoptimization(isolate,
                                        LazyDeoptimizeReason::kDebugger);
     }
@@ -485,6 +489,11 @@ void Deoptimizer::DeoptimizeFunction(Tagged<JSFunction> function,
     // Mark the code for deoptimization and unlink any functions that also
     // refer to that code. The code cannot be shared across native contexts,
     // so we only need to search one.
+    if (v8_flags.trace_feedback_serialization &&
+        !code->marked_for_deoptimization()) {
+      printf("%s %s %d", __func__, function->DebugNameCStr().get(),
+             function->shared()->StartPosition());
+    }
     code->SetMarkedForDeoptimization(isolate, reason);
 #ifndef V8_ENABLE_LEAPTIERING_BOOL
     // The code in the function's optimized code feedback vector slot might
@@ -513,6 +522,10 @@ void Deoptimizer::DeoptimizeAllOptimizedCodeWithFunction(
     DeoptimizableCodeIterator it(isolate);
     for (Tagged<Code> code = it.Next(); !code.is_null(); code = it.Next()) {
       if (code->Inlines(*function)) {
+        if (v8_flags.trace_feedback_serialization &&
+            !code->marked_for_deoptimization()) {
+          printf("%s", __func__);
+        }
         code->SetMarkedForDeoptimization(isolate,
                                          LazyDeoptimizeReason::kDebugger);
         any_marked = true;
@@ -1696,15 +1709,68 @@ void Deoptimizer::DoComputeOutputFrames() {
               DeoptExitIsInsideOsrLoop(
                   isolate(), function_, bytecode_offset_in_outermost_frame_,
                   compiled_code_->osr_offset(), compiled_code_->kind())))) {
-    if (v8_flags.profile_guided_optimization &&
-        function_->shared()->cached_tiering_decision() !=
-            CachedTieringDecision::kDelayMaglev) {
-      if (DeoptimizedMaglevvedCodeEarly(isolate(), function_, compiled_code_)) {
-        function_->shared()->set_cached_tiering_decision(
-            CachedTieringDecision::kDelayMaglev);
-      } else {
-        function_->shared()->set_cached_tiering_decision(
-            CachedTieringDecision::kNormal);
+    if (!function_->feedback_vector()->profiling() &&
+        function_->shared()->cached_tiering_decision_by_serialization() ==
+            CachedTieringDecisionBySerialization::kRightNowOptimize) {
+      Tagged<FixedUInt32Array> feedback_data =
+          Cast<FixedUInt32Array>(function_->shared()->feedback_data());
+      uint32_t first_feedback_data = feedback_data->get(0);
+      if (((first_feedback_data >> 20) & 1) == 0) {
+        if (((first_feedback_data >> 16) & 1) == 0) {
+          if (v8_flags.trace_feedback_serialization) {
+            static int abnormal_deopt_count = 0;
+            abnormal_deopt_count++;
+            printf("%s %s %d abnormal deopt count %d", __FILE__, __func__,
+                   __LINE__, abnormal_deopt_count);
+            if (IsScript(function_->shared()->script())) {
+              Tagged<Script> script =
+                  Cast<Script>(function_->shared()->script());
+              if (IsString(script->name())) {
+                printf(" %s", Cast<String>(script->name())->ToCString().get());
+              }
+            }
+            printf(" %s %d\n", function_->DebugNameCStr().get(),
+                   function_->shared()->StartPosition());
+          }
+          function_->feedback_vector()->set_profiling(true);
+          feedback_data->set(0, feedback_data->get(0) | 1 << 16);
+        } else {
+          function_->feedback_vector()->set_delay_deserialize(false);
+          function_->shared()->set_cached_tiering_decision_by_serialization(
+              CachedTieringDecisionBySerialization::kNormal);
+          function_->shared()->set_feedback_data(
+              *isolate()->factory()->undefined_value(), kReleaseStore);
+        }
+      }
+    } else {
+      if (function_->has_feedback_vector() &&
+          function_->feedback_vector()->profiling() &&
+          function_->shared()->feedback_data() !=
+              *isolate()->factory()->undefined_value()) {
+        Tagged<FixedUInt32Array> feedback_data =
+            Cast<FixedUInt32Array>(function_->shared()->feedback_data());
+        if (!feedback_data.is_null() && feedback_data->length() > 0) {
+          feedback_data->set(0, feedback_data->get(0) | 1 << 20);
+        }
+      }
+      if (v8_flags.profile_guided_optimization &&
+          function_->shared()->cached_tiering_decision() !=
+              CachedTieringDecision::kDelayMaglev) {
+        if (DeoptimizedMaglevvedCodeEarly(isolate(), function_,
+                                          compiled_code_)) {
+          function_->shared()->set_cached_tiering_decision(
+              CachedTieringDecision::kDelayMaglev);
+          if (function_->feedback_vector()->profiling() &&
+              function_->shared()->feedback_data() !=
+                  *isolate()->factory()->undefined_value()) {
+            Tagged<FixedUInt32Array> feedback_data =
+                Cast<FixedUInt32Array>(function_->shared()->feedback_data());
+            feedback_data->set(0, feedback_data->get(0) | (1 << 16));
+          }
+        } else {
+          function_->shared()->set_cached_tiering_decision(
+              CachedTieringDecision::kNormal);
+        }
       }
     }
     function_->ResetTieringRequests();
