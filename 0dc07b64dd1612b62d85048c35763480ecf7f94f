@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23602819_cfabb6a1",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-29T23:40:14Z",
+      "side": 1,
+      "message": "Here\u0027s the full list, without japanese-extended (which seems likely to be excluded)\n\nhttps://tc39.es/proposal-intl-era-monthcode/#table-eras",
+      "parentUuid": "637cf95a_fb09d8a2",
+      "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32fee1c8_37572fae",
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "The month codes look like M01, M02...M13, and M01L, M02L, .... So the maximum number is 25 for all extant calendars in ICU4X. Future calendars like the Hindu calendar may need additional month codes for things like \"merged\" months or split months.\n\nThey are bounded in size if you can manage a small-string optimization somewhere (this is also true of era codes).",
       "parentUuid": "32fee1c8_37572fae",
+      "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7db07c_4b8ebfbb",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-29T23:40:14Z",
+      "side": 1,
+      "message": "here\u0027s the full list\n\nhttps://tc39.es/proposal-intl-era-monthcode/#table-additional-month-codes",
+      "parentUuid": "b17baa86_15e267a8",
       "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
