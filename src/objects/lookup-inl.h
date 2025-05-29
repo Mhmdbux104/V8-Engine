@@ -133,6 +133,21 @@ LookupIterator::LookupIterator(Isolate* isolate, Configuration configuration,
   Start<false>();
 }
 
+LookupIterator::~LookupIterator() {
+  if (!cached_string_wrapper_.is_null()) {
+    // Clear value in the cached_string_wrapper in order to avoid potential
+    // memory leaks and return it back to respective native context.
+    ReadOnlyRoots roots(isolate_);
+    cached_string_wrapper_->set_value(roots.empty_string(), SKIP_WRITE_BARRIER);
+    Tagged<NativeContext> native_context =
+        cached_string_wrapper_->map()->map()->native_context();
+    // Return it back if another LookupIterator hasn't done it before.
+    if (IsSmi(native_context->cached_string_wrapper())) {
+      native_context->set_cached_string_wrapper(*cached_string_wrapper_);
+    }
+  }
+}
+
 PropertyKey::PropertyKey(Isolate* isolate, double index) {
   DCHECK_EQ(index, static_cast<uint64_t>(index));
 #if V8_TARGET_ARCH_32_BIT
@@ -379,17 +394,12 @@ LookupIterator::Configuration LookupIterator::ComputeConfiguration(
                                                 : configuration;
 }
 
-// static
 template <bool is_element>
-MaybeDirectHandle<JSReceiver> LookupIterator::GetRoot(
-    Isolate* isolate, DirectHandle<JSAny> lookup_start_object,
-    DirectHandle<Name> name, size_t index, Configuration configuration) {
-  if (IsJSReceiver(*lookup_start_object, isolate)) {
-    return Cast<JSReceiver>(lookup_start_object);
+MaybeDirectHandle<JSReceiver> LookupIterator::GetRoot() const {
+  if (IsJSReceiver(*lookup_start_object_, isolate_)) {
+    return Cast<JSReceiver>(lookup_start_object_);
   }
-  return GetRootForNonJSReceiver<is_element>(
-      isolate, Cast<JSPrimitive>(lookup_start_object), name, index,
-      configuration);
+  return GetRootForNonJSReceiver<is_element>();
 }
 
 template <class T>

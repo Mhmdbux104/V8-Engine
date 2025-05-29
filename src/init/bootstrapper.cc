@@ -2945,6 +2945,13 @@ void Genesis::InitializeGlobal(DirectHandle<JSGlobalObject> global_object,
     InstallFunctionAtSymbol(
         isolate_, prototype, factory->iterator_symbol(), "[Symbol.iterator]",
         Builtin::kStringPrototypeIterator, 0, kAdapt, DONT_ENUM);
+
+    // Cached string wrapper object will be created lazily by LookupIterator.
+    // See LookupIterator::GetRootForNonJSReceiver().
+    DirectHandle<JSPrimitiveWrapper> cached_string_wrapper =
+        Cast<JSPrimitiveWrapper>(isolate_->factory()->NewJSObject(string_fun));
+    cached_string_wrapper->set_value(*factory->empty_string());
+    native_context()->set_cached_string_wrapper(Smi::zero());
   }
 
   {  // --- S t r i n g I t e r a t o r ---
