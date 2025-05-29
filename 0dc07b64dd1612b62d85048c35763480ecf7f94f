@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd63736_b8b48827",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-29T23:44:06Z",
+      "side": 1,
+      "message": "A thing we could do is return fixed strings for the known codes and fall back to a String otherwise, both here and for month codes. I\u0027d rather do that in a separate CL\n\nI\u0027m not sure what the bar is for \"this enum-like string should be stuck into the canonical map\"\n\nnote that because the strings are bounded in size, they can be represented with integer types (u128 for era, u32 for month code) so with sufficient macro magic you can avoid a strcmp. This will take some more work on the temporal_capi side to expose",
+      "parentUuid": "23602819_cfabb6a1",
+      "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32fee1c8_37572fae",
