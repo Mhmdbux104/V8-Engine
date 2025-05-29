@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8428c46_ebc76ba3",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-29T23:34:31Z",
+      "side": 1,
+      "message": "good point; split it into CONVERT_INTEGER64 and CONVERT_SMI",
+      "parentUuid": "31145a78_a0661552",
+      "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd1533fb_ab54f036",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-05-29T23:15:28Z",
       "side": 1,
       "message": "Nit: `Smi` is so widely understood in V8 reading `SMALL_INTEGER` threw me. How about `CONVERT_SMI`?",
+      "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1db116_ba230206",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-29T23:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd1533fb_ab54f036",
       "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "637cf95a_fb09d8a2",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-29T23:34:31Z",
+      "side": 1,
+      "message": "hundreds: the Japanese calendar has a lot of eras, and adds a new one every time the emperor changes\n\nThough there\u0027s some discussion about whether the \"extended\" Japanese calendar needs to be shipped with browsers; if so the number would be in the tens. The set would still grow over time.",
+      "parentUuid": "4e01043e_dd138b82",
+      "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32fee1c8_37572fae",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-05-29T23:15:28Z",
       "side": 1,
       "message": "How big is the set of month codes?\n\nNormally, for builtins that return JS strings, we prefer to have canonical read-only strings [1] instead of allocating a new JS string each time the getter is called.\n\nDepending on how big the set is, might not be worth doing in this case. And I guess since it\u0027s represented as an ASCII string in the Rust object, you\u0027d need to strcmp first as well.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/heap-symbols.h;l\u003d567;drc\u003d1780f4cf4a6d6f918d2882cabc746ea36eeda73e",
+      "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17baa86_15e267a8",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-29T23:34:31Z",
+      "side": 1,
+      "message": "The month codes look like M01, M02...M13, and M01L, M02L, .... So the maximum number is 25 for all extant calendars in ICU4X. Future calendars like the Hindu calendar may need additional month codes for things like \"merged\" months or split months.\n\nThey are bounded in size if you can manage a small-string optimization somewhere (this is also true of era codes).",
+      "parentUuid": "32fee1c8_37572fae",
       "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
