@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3d14a6_8bf0748c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-29T21:53:02Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e86a14dff41162d9b9281f3f2a56a9237c88be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c64ddf21_25456dc3",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-05-27T20:50:59Z",
       "side": 1,
       "message": "OK this didn\u0027t work, I just assumed it would. Where is the list of assertions that can be used in these tests?",
+      "revId": "e86a14dff41162d9b9281f3f2a56a9237c88be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6cda047_99e60332",
+        "filename": "test/intl/date-format/month-far-future.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-29T21:53:02Z",
+      "side": 1,
+      "message": "Looks like `test/intl` uses https://source.chromium.org/chromium/chromium/src/+/main:v8/test/intl/assert.js;drc\u003d6bf3344f5d9940de1ab253f1817dcb99c641c9d3\n\nWhat was the reason for changing this from the `assertFalse`? `assertEquals` does a `deepEquals` under the hood, and since these are strings, you can just do `\u003d\u003d` or `\u003d\u003d\u003d`.",
+      "parentUuid": "c64ddf21_25456dc3",
       "revId": "e86a14dff41162d9b9281f3f2a56a9237c88be56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
