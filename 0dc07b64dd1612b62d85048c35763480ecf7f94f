@@ -159,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cc674c_911019d0",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-29T23:55:36Z",
+      "side": 1,
+      "message": "Yeah, maybe ranked by popularity somehow? In any case also no reason to optimize now.",
+      "parentUuid": "edd63736_b8b48827",
+      "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32fee1c8_37572fae",
@@ -208,6 +226,24 @@
       "side": 1,
       "message": "here\u0027s the full list\n\nhttps://tc39.es/proposal-intl-era-monthcode/#table-additional-month-codes",
       "parentUuid": "b17baa86_15e267a8",
+      "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1db801_fb0d7b72",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-29T23:55:36Z",
+      "side": 1,
+      "message": "Thanks. That may be worth optimizing. I think there\u0027s no reason to do it now, but maybe add a TODO.",
+      "parentUuid": "6b7db07c_4b8ebfbb",
       "revId": "0dc07b64dd1612b62d85048c35763480ecf7f94f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
