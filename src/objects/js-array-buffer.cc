@@ -4,6 +4,7 @@
 
 #include "src/objects/js-array-buffer.h"
 
+#include "src/common/assert-scope.h"
 #include "src/execution/protectors-inl.h"
 #include "src/logging/counters.h"
 #include "src/objects/js-array-buffer-inl.h"
@@ -294,24 +295,21 @@ void JSArrayBuffer::YoungMarkExtensionPromoted() {
   }
 }
 
-Handle<JSArrayBuffer> JSTypedArray::GetBuffer(Isolate* isolate) {
-  DirectHandle<JSTypedArray> self(*this, isolate);
-  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(self->GetElementsKind()));
-  Handle<JSArrayBuffer> array_buffer(Cast<JSArrayBuffer>(self->buffer()),
-                                     isolate);
+void JSTypedArray::MaterializeBackingStore(
+    Isolate* isolate, const DisallowGarbageCollection& no_gc) {
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(GetElementsKind()));
   if (!is_on_heap()) {
-    // Already is off heap, so return the existing buffer.
-    return array_buffer;
+    return;
   }
-  DCHECK(!array_buffer->is_resizable_by_js());
+
+  DCHECK(!buffer()->is_resizable_by_js());
 
   // The existing array buffer should be empty.
-  DCHECK(array_buffer->IsEmpty());
+  DCHECK(buffer()->IsEmpty());
 
   // Allocate a new backing store and attach it to the existing array buffer.
-  size_t byte_length = self->byte_length();
   auto backing_store =
-      BackingStore::Allocate(isolate, byte_length, SharedFlag::kNotShared,
+      BackingStore::Allocate(isolate, byte_length(), SharedFlag::kNotShared,
                              InitializedFlag::kUninitialized);
 
   if (!backing_store) {
@@ -319,17 +317,30 @@ Handle<JSArrayBuffer> JSTypedArray::GetBuffer(Isolate* isolate) {
   }
 
   // Copy the elements into the backing store of the array buffer.
-  if (byte_length > 0) {
-    memcpy(backing_store->buffer_start(), self->DataPtr(), byte_length);
+  if (byte_length() > 0) {
+    memcpy(backing_store->buffer_start(), DataPtr(), byte_length());
   }
 
   // Attach the backing store to the array buffer.
-  array_buffer->Setup(SharedFlag::kNotShared, ResizableFlag::kNotResizable,
-                      std::move(backing_store), isolate);
+  buffer()->Setup(SharedFlag::kNotShared, ResizableFlag::kNotResizable,
+                  std::move(backing_store), isolate);
 
   // Clear the elements of the typed array.
-  self->set_elements(ReadOnlyRoots(isolate).empty_byte_array());
-  self->SetOffHeapDataPtr(isolate, array_buffer->backing_store(), 0);
+  set_elements(ReadOnlyRoots(isolate).empty_byte_array());
+  SetOffHeapDataPtr(isolate, buffer()->backing_store(), 0);
+  DCHECK(!is_on_heap());
+}
+
+Handle<JSArrayBuffer> JSTypedArray::GetBuffer(Isolate* isolate) {
+  DirectHandle<JSTypedArray> self(*this, isolate);
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(self->GetElementsKind()));
+  Handle<JSArrayBuffer> array_buffer(Cast<JSArrayBuffer>(self->buffer()),
+                                     isolate);
+
+  {
+    DisallowGarbageCollection no_gc;
+    self->MaterializeBackingStore(isolate, no_gc);
+  }
   DCHECK(!self->is_on_heap());
 
   return array_buffer;

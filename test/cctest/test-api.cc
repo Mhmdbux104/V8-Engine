@@ -31339,6 +31339,36 @@ THREADED_TEST(Regress40643872) {
   CHECK_EQ(contents.size(), 0);
 }
 
+THREADED_TEST(ArrayBufferViewGetContentsMaterialized) {
+  if (i::JSTypedArray::kMaxSizeInHeap < 2) return;
+
+  LocalContext env;
+  v8::Isolate* isolate = env.isolate();
+  v8::HandleScope scope(isolate);
+
+  {
+    v8::Local<v8::Context> context = isolate->GetCurrentContext();
+    v8::Local<v8::String> key =
+        v8::String::NewFromUtf8Literal(isolate, "length");
+    v8::Local<v8::Number> value =
+        v8::Number::New(isolate, i::JSTypedArray::kMaxSizeInHeap);
+    context->Global()->Set(context, key, value).ToChecked();
+  }
+
+  v8::Local<v8::Uint8Array> ta =
+      CompileRun("new Uint8Array(length - 1)").As<v8::Uint8Array>();
+
+  uint8_t buffer[i::JSTypedArray::kMaxSizeInHeap];
+  v8::MemorySpan<uint8_t> storage(buffer);
+  v8::MemorySpan<uint8_t> contents = ta->GetContents(storage);
+  CHECK_EQ(contents.data(), buffer);
+  CHECK_EQ(contents.size(), i::JSTypedArray::kMaxSizeInHeap - 1);
+
+  contents = ta->GetContents(storage, true);
+  CHECK_NE(contents.data(), buffer);
+  CHECK_EQ(contents.size(), i::JSTypedArray::kMaxSizeInHeap - 1);
+}
+
 TEST(GettingHashSeed) {
   LocalContext env;
   v8::Isolate* isolate = env.isolate();

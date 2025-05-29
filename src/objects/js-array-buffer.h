@@ -346,6 +346,8 @@ class JSTypedArray
   ExternalArrayType type();
   V8_EXPORT_PRIVATE size_t element_size() const;
 
+  V8_EXPORT_PRIVATE void MaterializeBackingStore(
+      Isolate* isolate, const DisallowGarbageCollection& no_gc);
   V8_EXPORT_PRIVATE Handle<JSArrayBuffer> GetBuffer(Isolate* isolate);
 
   // The `DataPtr` is `base_ptr + external_pointer`, and `base_ptr` is nullptr

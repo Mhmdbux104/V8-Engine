@@ -446,9 +446,11 @@ class V8_EXPORT ArrayBufferView : public Object {
    * a view into the off-heap backing store is returned. The provided storage
    * should be at least as large as the maximum on-heap size of a TypedArray,
    * was defined in gn with `typed_array_max_size_in_heap`. The default value is
-   * 64 bytes.
+   * 64 bytes. If `materialize_backing_store` is true, any on-heap contents
+   * will be transferred to an off-heap backing store before being returned.
    */
-  v8::MemorySpan<uint8_t> GetContents(v8::MemorySpan<uint8_t> storage);
+  v8::MemorySpan<uint8_t> GetContents(v8::MemorySpan<uint8_t> storage,
+                                      bool materialize_backing_store = false);
 
   /**
    * Returns true if ArrayBufferView's backing ArrayBuffer has already been

@@ -58,6 +58,7 @@
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate-inl.h"
+#include "src/execution/isolate-utils-inl.h"
 #include "src/execution/messages.h"
 #include "src/execution/microtask-queue.h"
 #include "src/execution/simulator.h"
@@ -9172,21 +9173,28 @@ size_t v8::ArrayBufferView::CopyContents(void* dest, size_t byte_length) {
 }
 
 v8::MemorySpan<uint8_t> v8::ArrayBufferView::GetContents(
-    v8::MemorySpan<uint8_t> storage) {
+    v8::MemorySpan<uint8_t> storage, bool materialize_backing_store) {
   internal::DisallowGarbageCollection no_gc;
   auto self = Utils::OpenDirectHandle(this);
   if (self->IsDetachedOrOutOfBounds()) return {};
   if (internal::IsJSTypedArray(*self)) {
     i::Tagged<i::JSTypedArray> typed_array = i::Cast<i::JSTypedArray>(*self);
     if (typed_array->is_on_heap()) {
-      // The provided storage does not have enough capacity for the content of
-      // the TypedArray.
-      size_t bytes_to_copy = self->byte_length();
-      CHECK_LE(bytes_to_copy, storage.size());
-      const uint8_t* source =
-          reinterpret_cast<uint8_t*>(typed_array->DataPtr());
-      memcpy(reinterpret_cast<void*>(storage.data()), source, bytes_to_copy);
-      return {storage.data(), bytes_to_copy};
+      if (materialize_backing_store) {
+        i::Isolate* isolate;
+        i::GetIsolateFromHeapObject(typed_array, &isolate);
+        typed_array->MaterializeBackingStore(isolate, no_gc);
+        DCHECK(!typed_array->is_on_heap());
+      } else {
+        // The provided storage does not have enough capacity for the content of
+        // the TypedArray.
+        size_t bytes_to_copy = self->byte_length();
+        CHECK_LE(bytes_to_copy, storage.size());
+        const uint8_t* source =
+            reinterpret_cast<uint8_t*>(typed_array->DataPtr());
+        memcpy(reinterpret_cast<void*>(storage.data()), source, bytes_to_copy);
+        return {storage.data(), bytes_to_copy};
+      }
     }
     // The TypedArray already has off-heap storage, just return a view on it.
     return {reinterpret_cast<uint8_t*>(typed_array->DataPtr()),
