@@ -942,9 +942,34 @@ void BaselineCompiler::VisitMov() {
 }
 
 void BaselineCompiler::VisitGetNamedProperty() {
-  CallBuiltin<Builtin::kLoadICBaseline>(RegisterOperand(0),  // object
-                                        Constant<Name>(1),   // name
-                                        IndexAsTagged(2));   // slot
+  uint8_t flag = Flag8(3);
+  InlineCacheHint hint = static_cast<InlineCacheHint>(flag);
+  if (hint == InlineCacheHint::kLoadICInObjectNonDoubleField) {
+    CallBuiltin<Builtin::kLoadICInObjectNonDoubleFieldBaseline>(
+        RegisterOperand(0),  // object
+        Constant<Name>(1),   // name
+        IndexAsTagged(2));   // slot
+  } else if (hint == InlineCacheHint::kLoadICOutOfObjectNonDoubleField) {
+    CallBuiltin<Builtin::kLoadICOutOfObjectNonDoubleFieldBaseline>(
+        RegisterOperand(0),  // object
+        Constant<Name>(1),   // name
+        IndexAsTagged(2));   // slot
+  } else if (hint == InlineCacheHint::kLoadICConstantFromPrototype) {
+    CallBuiltin<Builtin::kLoadICConstantFromPrototypeBaseline>(
+        RegisterOperand(0),  // object
+        Constant<Name>(1),   // name
+        IndexAsTagged(2));   // slot
+  } else if (hint == InlineCacheHint::kLoadICPolymorphic ||
+             hint == InlineCacheHint::kLoadICMegamorphic) {
+    CallBuiltin<Builtin::kLoadICPolyOrMegaBaseline>(
+        RegisterOperand(0),  // object
+        Constant<Name>(1),   // name
+        IndexAsTagged(2));   // slot
+  } else {
+    CallBuiltin<Builtin::kLoadICBaseline>(RegisterOperand(0),  // object
+                                          Constant<Name>(1),   // name
+                                          IndexAsTagged(2));   // slot
+  }
 }
 
 void BaselineCompiler::VisitGetNamedPropertyFromSuper() {

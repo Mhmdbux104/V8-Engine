@@ -72,6 +72,8 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Returns the 32-bit unsigned intrinsic id immediate for bytecode operand
   // |operand_index| in the current bytecode.
   TNode<Uint32T> BytecodeOperandIntrinsicId(int operand_index);
+  // Returns the TaggedIndex bytecode offset of the operand at |operand_index|.
+  TNode<TaggedIndex> BytecodeOperandOffset(int operand_index);
   // Accumulator.
   TNode<Object> GetAccumulator();
   void SetAccumulator(TNode<Object> value);
@@ -318,6 +320,9 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Returns the offset from the BytecodeArrayPointer of the current bytecode.
   TNode<IntPtrT> BytecodeOffset();
 
+  // Returns a pointer to the current function's BytecodeArray object.
+  TNode<BytecodeArray> BytecodeArrayTaggedPointer();
+
  protected:
   Bytecode bytecode() const { return bytecode_; }
   static bool TargetSupportsUnalignedAccess();
@@ -333,8 +338,6 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   TNode<IntPtrT> LoadParameterCountWithoutReceiver();
 
  private:
-  // Returns a pointer to the current function's BytecodeArray object.
-  TNode<BytecodeArray> BytecodeArrayTaggedPointer();
 
   // Returns a pointer to first entry in the interpreter dispatch table.
   TNode<ExternalReference> DispatchTablePointer();
