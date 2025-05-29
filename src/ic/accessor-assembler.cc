@@ -3219,10 +3219,10 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
       try_polymorphic(this), miss(this, Label::kDeferred),
       no_feedback(this, Label::kDeferred);
 
+  GotoIf(IsUndefined(p->vector()), &no_feedback);
+
   TNode<Map> lookup_start_object_map =
       LoadReceiverMap(p->receiver_and_lookup_start_object());
-
-  GotoIf(IsUndefined(p->vector()), &no_feedback);
 
   // Check monomorphic case.
   TNode<HeapObjectReference> weak_lookup_start_object_map =

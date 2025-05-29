@@ -29,8 +29,7 @@ namespace v8::internal {
 template <bool is_element>
 void LookupIterator::Start() {
   // GetRoot might allocate if lookup_start_object_ is a string.
-  MaybeDirectHandle<JSReceiver> maybe_holder = GetRoot<is_element>(
-      isolate_, lookup_start_object_, name_, index_, configuration_);
+  MaybeDirectHandle<JSReceiver> maybe_holder = GetRoot<is_element>();
   if (!maybe_holder.ToHandle(&holder_)) {
     // This is an attempt to perform an own property lookup on a non-JSReceiver
     // that doesn't have any properties.
@@ -144,38 +143,67 @@ void LookupIterator::RecheckTypedArrayBounds() {
 
 // static
 template <bool is_element>
-MaybeDirectHandle<JSReceiver> LookupIterator::GetRootForNonJSReceiver(
-    Isolate* isolate, DirectHandle<JSPrimitive> lookup_start_object,
-    DirectHandle<Name> name, size_t index, Configuration configuration) {
+MaybeDirectHandle<JSReceiver> LookupIterator::GetRootForNonJSReceiver() const {
   // Strings are the only non-JSReceiver objects with properties (only elements
   // and 'length') directly on the wrapper. Hence we can skip generating
   // the wrapper for all other cases.
-  bool own_property_lookup = (configuration & kPrototypeChain) == 0;
-  if (IsString(*lookup_start_object, isolate)) {
+  bool own_property_lookup = (configuration_ & kPrototypeChain) == 0;
+  if (IsString(*lookup_start_object_, isolate_)) {
     if (own_property_lookup ||
-        (!is_element && *name == ReadOnlyRoots(isolate).length_string()) ||
+        (!is_element && *name_ == ReadOnlyRoots(isolate_).length_string()) ||
         (is_element &&
-         index < static_cast<size_t>(
-                     Cast<String>(*lookup_start_object)->length()))) {
-      // TODO(verwaest): Speed this up. Perhaps use a cached wrapper on the
-      // native context, ensuring that we don't leak it into JS?
-      DirectHandle<JSFunction> constructor = isolate->string_function();
-      DirectHandle<JSObject> result =
-          isolate->factory()->NewJSObject(constructor);
-      Cast<JSPrimitiveWrapper>(result)->set_value(*lookup_start_object);
-      return result;
+         index_ < static_cast<size_t>(
+                      Cast<String>(*lookup_start_object_)->length()))) {
+      // In case of own lookup or a full lookup which is guaranteed to succeed
+      // (i.e. "abc".length or "xyz"[2]) the primitive string will be a holder
+      // in terms of property lookup. For simplicity, LookupIterator requires
+      // the holder to be always a JSReceiver, so we need to wrap the
+      // primitive string to a JSPrimitiveWrapper object.
+      // Instead of creating a fresh wrapper for every lookup we reuse a cached
+      // wrapper object, this is fine because:
+      // 1) successful lookups on receiver will not "go" beyond calling
+      //    Accessors::StringLengthGetter or loading an element via
+      //    StringWrapperElementsAccessor, i.e. they don't leak the wrapper
+      //    object,
+      // 2) unsuccessful lookups on receiver will either finish with NotFound
+      //    or find a property on another holder up the prototype chain,
+      // 3) creation of wrapper objects is "visible" only to LookupIterator
+      //    users (it's fully V8 internal thing) and we rely on them to not
+      //    accidentally leak the holder.
+
+      DirectHandle<JSPrimitiveWrapper> wrapper;
+      auto maybe_cached_wrapper = isolate_->cached_string_wrapper();
+      if (IsSmi(*maybe_cached_wrapper)) {
+        DirectHandle<JSFunction> constructor = isolate_->string_function();
+        wrapper = Cast<JSPrimitiveWrapper>(
+            isolate_->factory()->NewJSObject(constructor));
+      } else {
+        wrapper = Cast<JSPrimitiveWrapper>(maybe_cached_wrapper);
+        auto native_context = isolate_->raw_native_context();
+        // Sanity check that cached wrapper belongs to current native context.
+        DCHECK(wrapper->map()->BelongsToSameNativeContextAs(native_context));
+        // In order to avoid potential issues with multiple LookupIterator
+        // instances using the same cached wrapper we borrow it from the
+        // native context and it will be returned back by LookupIterator
+        // destructor.
+        native_context->set_cached_string_wrapper(Smi::zero());
+        // Return this wrapper back once the lookup is done.
+        borrowed_cached_string_wrapper_ = wrapper;
+      }
+      wrapper->set_value(*lookup_start_object_);
+      return wrapper;
     }
   } else if (own_property_lookup) {
     // Signal that the lookup will not find anything.
     return {};
   }
   DirectHandle<HeapObject> root(
-      Object::GetPrototypeChainRootMap(*lookup_start_object, isolate)
-          ->prototype(isolate),
-      isolate);
-  if (IsNull(*root, isolate)) {
-    isolate->PushStackTraceAndDie(
-        reinterpret_cast<void*>((*lookup_start_object).ptr()));
+      Object::GetPrototypeChainRootMap(*lookup_start_object_, isolate_)
+          ->prototype(isolate_),
+      isolate_);
+  if (IsNull(*root, isolate_)) {
+    isolate_->PushStackTraceAndDie(
+        reinterpret_cast<void*>((*lookup_start_object_).ptr()));
   }
   return Cast<JSReceiver>(root);
 }
