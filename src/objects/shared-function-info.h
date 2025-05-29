@@ -503,6 +503,10 @@ class SharedFunctionInfo
   inline Tagged<HeapObject> script(PtrComprCageBase cage_base) const;
   inline bool has_script(AcquireLoadTag tag) const;
 
+  DECL_RELEASE_ACQUIRE_ACCESSORS(feedback_data, Tagged<HeapObject>)
+  inline Tagged<HeapObject> feedback_data() const;
+  inline Tagged<HeapObject> feedback_data(PtrComprCageBase cage_base) const;
+
   // True if the underlying script was parsed and compiled in REPL mode.
   inline bool is_repl_mode() const;
 
@@ -590,7 +594,12 @@ class SharedFunctionInfo
   DECL_BOOLEAN_ACCESSORS(private_name_lookup_skips_outer_class)
 
   // Indicates that the shared function info was live-edited.
-  DECL_BOOLEAN_ACCESSORS(live_edited)
+  //  DECL_BOOLEAN_ACCESSORS(live_edited)
+
+  CachedTieringDecisionBySerialization
+  cached_tiering_decision_by_serialization();
+  void set_cached_tiering_decision_by_serialization(
+      CachedTieringDecisionBySerialization decision);
 
   inline FunctionKind kind() const;
 
@@ -863,7 +872,7 @@ class SharedFunctionInfoWrapper : public TrustedObject {
   OBJECT_CONSTRUCTORS(SharedFunctionInfoWrapper, TrustedObject);
 };
 
-static constexpr int kStaticRootsSFISize = 48;
+static constexpr int kStaticRootsSFISize = 52;
 #ifdef V8_STATIC_ROOTS
 static_assert(SharedFunctionInfo::kSize == kStaticRootsSFISize);
 #endif  // V8_STATIC_ROOTS

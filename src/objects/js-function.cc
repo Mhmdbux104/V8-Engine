@@ -716,26 +716,62 @@ void JSFunction::CreateAndAttachFeedbackVector(
   DCHECK(function->raw_feedback_cell() !=
          *isolate->factory()->many_closures_cell());
   DCHECK_EQ(function->raw_feedback_cell()->value(), *feedback_vector);
+
+  if (function->shared()->cached_tiering_decision_by_serialization() ==
+      CachedTieringDecisionBySerialization::kRightNowOptimize) {
+    Handle<FixedUInt32Array> array = handle(
+        Cast<FixedUInt32Array>(function->shared()->feedback_data()), isolate);
+    uint32_t first_data = array->get(0);
+    if ((first_data & (1 << 16)) && ((first_data >> 8) & 0xFF) == 0) {
+      function->shared()->set_cached_tiering_decision_by_serialization(
+          CachedTieringDecisionBySerialization::kNormal);
+    } else if ((first_data >> 4) & 0xF) {
+      feedback_vector->set_delay_deserialize(true);
+      function->raw_feedback_cell()->set_interrupt_budget(
+          10 * ((1 << ((first_data >> 4) & 0xF)) - 1) *
+          function->shared()->GetBytecodeArray(isolate)->length());
+      return;
+    } else if (first_data >> 31) {
+      feedback_vector->set_delay_deserialize(true);
+      function->raw_feedback_cell()->set_interrupt_budget(
+          10 * function->shared()->GetBytecodeArray(isolate)->length());
+      return;
+    } else if (!feedback_vector->Deserialize(isolate, function)) {
+      first_data = array->get(0);
+      if ((first_data >> 30) & 1) {
+        feedback_vector->set_delay_deserialize(true);
+        function->raw_feedback_cell()->set_interrupt_budget(
+            10 * function->shared()->GetBytecodeArray(isolate)->length());
+        return;
+      } else {
+        if (v8_flags.trace_feedback_serialization) {
+          static int count = 0;
+          count++;
+          printf("Deserialize fail count %d", count);
+          if (IsScript(function->shared()->script())) {
+            Tagged<Script> script = Cast<Script>(function->shared()->script());
+            if (IsString(script->name())) {
+              printf(" %s", Cast<String>(script->name())->ToCString().get());
+            }
+          }
+          printf(" %s %d\n", function->DebugNameCStr().get(),
+                 function->shared()->StartPosition());
+        }
+        function->shared()->set_cached_tiering_decision_by_serialization(
+            CachedTieringDecisionBySerialization::kNormal);
+      }
+    }
+  }
+  if (function->shared()->cached_tiering_decision_by_serialization() ==
+      CachedTieringDecisionBySerialization::kRightNowOptimizePending) {
+    feedback_vector->set_profiling(true);
+  }
   function->SetInterruptBudget(isolate, BudgetModification::kRaise);
 
 #ifndef V8_ENABLE_LEAPTIERING
   DCHECK_EQ(v8_flags.log_function_events,
             feedback_vector->log_next_execution());
 #endif
-
-  if (v8_flags.profile_guided_optimization &&
-      v8_flags.profile_guided_optimization_for_empty_feedback_vector &&
-      function->feedback_vector()->length() == 0) {
-    if (function->shared()->cached_tiering_decision() ==
-        CachedTieringDecision::kEarlyMaglev) {
-      function->RequestOptimization(isolate, CodeKind::MAGLEV,
-                                    ConcurrencyMode::kConcurrent);
-    } else if (function->shared()->cached_tiering_decision() ==
-               CachedTieringDecision::kEarlyTurbofan) {
-      function->RequestOptimization(isolate, CodeKind::TURBOFAN_JS,
-                                    ConcurrencyMode::kConcurrent);
-    }
-  }
 }
 
 // static
@@ -773,7 +809,9 @@ void JSFunction::InitializeFeedbackCell(
       v8_flags.log_function_events ||
       !isolate->is_best_effort_code_coverage() ||
       function->shared()->cached_tiering_decision() !=
-          CachedTieringDecision::kPending;
+          CachedTieringDecision::kPending ||
+      function->shared()->cached_tiering_decision_by_serialization() !=
+          CachedTieringDecisionBySerialization::kPending;
 
   if (needs_feedback_vector) {
     CreateAndAttachFeedbackVector(isolate, function, is_compiled_scope);
