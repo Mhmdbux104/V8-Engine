@@ -406,7 +406,7 @@ declare_args() {
   v8_scriptormodule_legacy_lifetime = false
 
   # WebAssembly interpreter (DrumBrake)  build flag.
-  v8_enable_drumbrake = false
+  v8_enable_drumbrake = true
 
   # Enable Wasm interpreter tracing.
   v8_enable_drumbrake_tracing = false

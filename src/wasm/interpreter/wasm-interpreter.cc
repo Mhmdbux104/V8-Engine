@@ -11199,7 +11199,8 @@ RegMode WasmBytecodeGenerator::DoEncodeInstruction(const WasmInstruction& instr,
       EmitI32Const(instr.optional.index);
       ModuleTypeIndex sig_index =
           module_->functions[instr.optional.index].sig_index;
-      ValueType value_type = ValueType::Ref(module_->heap_type(sig_index));
+      ValueType value_type =
+          ValueType::Ref(sig_index, false, RefTypeKind::kFunction);
       RefPush(value_type);
       break;
     }
@@ -11231,7 +11232,7 @@ RegMode WasmBytecodeGenerator::DoEncodeInstruction(const WasmInstruction& instr,
       }
 
       ModuleTypeIndex type_index{instr.optional.index};
-      RefPush(ValueType::Ref(module_->heap_type(type_index)));
+      RefPush(ValueType::Ref(type_index, false, RefTypeKind::kStruct));
       break;
     }
 
@@ -11239,7 +11240,7 @@ RegMode WasmBytecodeGenerator::DoEncodeInstruction(const WasmInstruction& instr,
       EMIT_INSTR_HANDLER(s2s_StructNewDefault);
       EmitI32Const(instr.optional.index);
       ModuleTypeIndex type_index{instr.optional.index};
-      RefPush(ValueType::Ref(module_->heap_type(type_index)));
+      RefPush(ValueType::Ref(type_index, false, RefTypeKind::kStruct));
       break;
     }
 
@@ -11434,8 +11435,8 @@ RegMode WasmBytecodeGenerator::DoEncodeInstruction(const WasmInstruction& instr,
           UNREACHABLE();
       }
       // Push the new array.
-      RefPush(
-          ValueType::Ref(module_->heap_type(ModuleTypeIndex({array_index}))));
+      RefPush(ValueType::Ref(ModuleTypeIndex({array_index}), false,
+                             RefTypeKind::kArray));
       break;
     }
 
@@ -11478,8 +11479,8 @@ RegMode WasmBytecodeGenerator::DoEncodeInstruction(const WasmInstruction& instr,
         }
       }
       // Push the new array.
-      RefPush(
-          ValueType::Ref(module_->heap_type(ModuleTypeIndex({array_index}))));
+      RefPush(ValueType::Ref(ModuleTypeIndex({array_index}), false,
+                             RefTypeKind::kArray));
       break;
     }
 
@@ -11489,8 +11490,8 @@ RegMode WasmBytecodeGenerator::DoEncodeInstruction(const WasmInstruction& instr,
       I32Pop();
       // Push the new array.
       ModuleTypeIndex array_index{instr.optional.index};
-      RefPush(
-          ValueType::Ref(module_->heap_type(ModuleTypeIndex({array_index}))));
+      RefPush(ValueType::Ref(ModuleTypeIndex({array_index}), false,
+                             RefTypeKind::kArray));
       break;
     }
 
@@ -11504,8 +11505,8 @@ RegMode WasmBytecodeGenerator::DoEncodeInstruction(const WasmInstruction& instr,
       I32Pop();
       I32Pop();
       // Push the new array.
-      RefPush(
-          ValueType::Ref(module_->heap_type(ModuleTypeIndex({array_index}))));
+      RefPush(ValueType::Ref(ModuleTypeIndex({array_index}), false,
+                             RefTypeKind::kArray));
       break;
     }
 
@@ -11519,8 +11520,8 @@ RegMode WasmBytecodeGenerator::DoEncodeInstruction(const WasmInstruction& instr,
       I32Pop();
       I32Pop();
       // Push the new array.
-      RefPush(
-          ValueType::Ref(module_->heap_type(ModuleTypeIndex({array_index}))));
+      RefPush(ValueType::Ref(ModuleTypeIndex({array_index}), false,
+                             RefTypeKind::kArray));
       break;
     }
 

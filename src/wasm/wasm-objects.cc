@@ -1536,6 +1536,22 @@ void ImportedFunctionEntry::SetWasmToWrapper(
   }
 #endif  // V8_ENABLE_DRUMBRAKE
 
+#if V8_ENABLE_DRUMBRAKE
+  if (v8_flags.wasm_jitless) {
+    // Ignores wrapper_handle.
+    DirectHandle<WasmImportData> import_data =
+        isolate->factory()->NewWasmImportData(callable, suspend, instance_data_,
+                                              sig, false /*kShared*/);
+    {
+      DisallowGarbageCollection no_gc;
+      instance_data_->dispatch_table_for_imports()->SetForWrapper(
+          index_, *import_data, {}, sig_id, -1,
+          WasmDispatchTable::kExistingEntry);
+    }
+    instance_data_->imported_function_indices()->set(index_, -1);
+    return;
+  }
+#endif  // V8_ENABLE_DRUMBRAKE
   TRACE_IFT("Import callable 0x%" PRIxPTR "[%d] = {callable=0x%" PRIxPTR
             ", target=%p}\n",
             instance_data_->ptr(), index_, callable->ptr(),
