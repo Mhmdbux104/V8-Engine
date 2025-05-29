@@ -538,6 +538,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "538418c7_2af28d99",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4438,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-29T08:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74587e69_dea6b137",
+      "range": {
+        "startLine": 4438,
+        "startChar": 58,
+        "endLine": 4438,
+        "endChar": 68
+      },
+      "revId": "b6ff0ba0d43df4cb41fcc0da35164e528f40dd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72f1863b_5cee1e36",
