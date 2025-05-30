@@ -1743,8 +1743,32 @@ void InstructionSelector::VisitStackPointerGreaterThan(
                        temp_count, temps, cont);
 }
 
+<<<<<<< PATCH SET (d04505 [riscv] Optimize Comparezero)
+bool IsWord32Binop(const Operation& op) {
+  if (op.Is<WordBinopOp>()) {
+    const WordBinopOp& binop = op.Cast<WordBinopOp>();
+    switch (binop.kind) {
+      case WordBinopOp::Kind::kBitwiseAnd:
+        if (binop.rep.value() == WordRepresentation::Enum::kWord32) {
+          return true;
+        }
+        break;
+      default:
+        return false;
+    }
+  }
+  return false;
+}
+
+void InstructionSelectorT::VisitWordCompareZero(OpIndex user, OpIndex value,
+                                                FlagsContinuation* cont) {
+||||||| BASE
+void InstructionSelectorT::VisitWordCompareZero(OpIndex user, OpIndex value,
+                                                FlagsContinuation* cont) {
+=======
 void InstructionSelector::VisitWordCompareZero(OpIndex user, OpIndex value,
                                                FlagsContinuation* cont) {
+>>>>>>> BASE      (5790e3 [loong64][mips64][wasm] Wasm code coverage: Support Liftoff)
   // Try to combine with comparisons against 0 by simply inverting the branch.
   while (const ComparisonOp* equal =
              this->TryCast<Opmask::kWord32Equal>(value)) {
@@ -1855,15 +1879,16 @@ void InstructionSelector::VisitWordCompareZero(OpIndex user, OpIndex value,
   // 0.
   const ComparisonOp* comparison = this->Get(user).TryCast<ComparisonOp>();
 #ifdef V8_COMPRESS_POINTERS
-  if (comparison &&
-      comparison->rep.value() == RegisterRepresentation::Word64()) {
+  if ((comparison &&
+       comparison->rep.value() == RegisterRepresentation::Word64()) ||
+      IsWord32Binop(value_op)) {
     return EmitWordCompareZero(this, value, cont);
   } else {
     return EmitWord32CompareZero(this, value, cont);
   }
 #else
   if (comparison &&
-      comparison->rep.value() == RegisterRepresentation::Word32()) {
+       comparison->rep.value() == RegisterRepresentation::Word32()) {
     return EmitWord32CompareZero(this, value, cont);
   } else {
     return EmitWordCompareZero(this, value, cont);
@@ -2339,6 +2364,27 @@ void InstructionSelector::VisitF64x2Max(OpIndex node) {
              g.UseImmediate(m1));
 }
 
+<<<<<<< PATCH SET (d04505 [riscv] Optimize Comparezero)
+||||||| BASE
+//
+// void InstructionSelectorT::Comment(const std::string msg){
+//     RiscvOperandGeneratorT g(this);
+//     if (!v8_flags.code_comments) return;
+//     int64_t length = msg.length() + 1;
+//     char* zone_buffer =
+//     reinterpret_cast<char*>(this->isolate()->array_buffer_allocator()->Allocate(length));
+//     memset(zone_buffer, '\0', length);
+//     MemCopy(zone_buffer, msg.c_str(), length);
+//     using ptrsize_int_t =
+//         std::conditional_t<kSystemPointerSize == 8, int64_t, int32_t>;
+//     InstructionOperand operand = this->sequence()->AddImmediate(
+//         Constant{reinterpret_cast<ptrsize_int_t>(zone_buffer)});
+//     InstructionOperand inputs[2];
+//     inputs[0] = operand;
+//     inputs[1] = g.UseImmediate64(length);
+//     this->Emit(kArchComment, 0, nullptr, 1, inputs);
+// }
+=======
 //
 // void InstructionSelector::Comment(const std::string msg){
 //     RiscvOperandGenerator g(this);
@@ -2357,6 +2403,7 @@ void InstructionSelector::VisitF64x2Max(OpIndex node) {
 //     inputs[1] = g.UseImmediate64(length);
 //     this->Emit(kArchComment, 0, nullptr, 1, inputs);
 // }
+>>>>>>> BASE      (5790e3 [loong64][mips64][wasm] Wasm code coverage: Support Liftoff)
 
 // static
 MachineOperatorBuilder::Flags
