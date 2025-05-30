@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb30afd_591bd03c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-30T11:44:44Z",
+      "side": 1,
+      "message": "As discussed offline: Feel free to land it as is and we can think about the seperate operation yes/no again in a follow up Cl.",
+      "revId": "76fd177c2406692b78a78e653cb0716e3672e14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
