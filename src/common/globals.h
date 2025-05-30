@@ -1090,6 +1090,7 @@ class JSObject;
 class JSProxy;
 class JSBoundFunction;
 class JSWrappedFunction;
+class JSPrimitiveWrapper;
 class LocalIsolate;
 class MacroAssembler;
 class Map;
@@ -1201,6 +1202,8 @@ using MaybeObject = MaybeWeak<Object>;
 using HeapObjectReference = MaybeWeak<HeapObject>;
 
 using JSObjectOrUndefined = Union<JSObject, Undefined>;
+
+using JSPrimitiveWrapperOrSmi = Union<JSPrimitiveWrapper, Smi>;
 
 // Slots are either full-pointer slots or compressed slots depending on whether
 // pointer compression is enabled or not.
