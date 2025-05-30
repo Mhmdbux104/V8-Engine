@@ -16,6 +16,230 @@
       "message": "PTAL.",
       "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7118fc4_f8270299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T10:05:55Z",
+      "side": 1,
+      "message": "Initial comments",
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50eb92e0_1db1ecdb",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T10:05:55Z",
+      "side": 1,
+      "message": "I know there\u0027s an if just above it, but it\u0027s probably good to document that the only reason we\u0027re ok treating an empty elements as always empty is because the object is non-extensible.",
+      "range": {
+        "startLine": 402,
+        "startChar": 28,
+        "endLine": 402,
+        "endChar": 36
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de4d9f6_341ac9f9",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T10:05:55Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 413,
+        "startChar": 10,
+        "endLine": 413,
+        "endChar": 23
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a17a07_eb1c4f34",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T10:05:55Z",
+      "side": 1,
+      "message": "let\u0027s clarify the predicate as `ObjectMayHaveOwnProperties`",
+      "range": {
+        "startLine": 424,
+        "startChar": 15,
+        "endLine": 424,
+        "endChar": 37
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c85148_9352034a",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T10:05:55Z",
+      "side": 1,
+      "message": "I don\u0027t see a reference to \"named mode\" later, and it\u0027s not clear to me when named properties would be relevant to an element access, can you expand on this comment?",
+      "range": {
+        "startLine": 449,
+        "startChar": 11,
+        "endLine": 449,
+        "endChar": 72
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451d0263_bf5b20a8",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T10:05:55Z",
+      "side": 1,
+      "message": "more canonical would be using `broker()-\u003eGetPropertyAccessInfo` and doing the below for the case `access_info.IsFastDataConstant()`",
+      "range": {
+        "startLine": 475,
+        "startChar": 8,
+        "endLine": 478,
+        "endChar": 79
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790f49da_30714331",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T10:05:55Z",
+      "side": 1,
+      "message": "GetOwnFastConstantDataProperty already installs dependencies on constness for you so I think you don\u0027t need this at all",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 73
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a2eb45_45aee63f",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T10:05:55Z",
+      "side": 1,
+      "message": "this probably now deserves a \"kind\" field analogous to PropertyAccessInfo, and splitting up the fields by kind like in that class. In the future I could imagine us unioning together some of these fields for memory efficieny",
+      "range": {
+        "startLine": 63,
+        "startChar": 20,
+        "endLine": 63,
+        "endChar": 29
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d4d3cc_39b120e8",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T10:05:55Z",
+      "side": 1,
+      "message": "why Wasm-only?",
+      "range": {
+        "startLine": 1380,
+        "startChar": 4,
+        "endLine": 1380,
+        "endChar": 25
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d702c5a_3b17a366",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T10:05:55Z",
+      "side": 1,
+      "message": "the \"carefully check later\" here is a bit scary, it feels like we\u0027re punching a hole through invariants and it\u0027s not clear where \"later\" is. Is calling this function for WasmObjects avoidable entirely?",
+      "range": {
+        "startLine": 1225,
+        "startChar": 40,
+        "endLine": 1225,
+        "endChar": 49
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
