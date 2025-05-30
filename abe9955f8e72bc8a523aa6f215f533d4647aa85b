@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65b01ed_7d58325e",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-05-30T18:07:01Z",
+      "side": 1,
+      "message": "update a comments as well ? here and for SubOverflowWord",
+      "range": {
+        "startLine": 1082,
+        "startChar": 5,
+        "endLine": 1082,
+        "endChar": 18
+      },
+      "revId": "abe9955f8e72bc8a523aa6f215f533d4647aa85b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
