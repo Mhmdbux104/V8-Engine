@@ -54,6 +54,8 @@ class V8_BASE_EXPORT PageAllocator
 
   bool SealPages(void* address, size_t size) override;
 
+  void CreateRedZone() override {}
+
  private:
   friend class v8::base::SharedMemory;
 

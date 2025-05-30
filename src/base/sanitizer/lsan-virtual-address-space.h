@@ -74,6 +74,8 @@ class V8_BASE_EXPORT LsanVirtualAddressSpace final
     return vas_->DecommitPages(address, size);
   }
 
+  void CreateRedZone() override { vas_->CreateRedZone(); }
+
  private:
   std::unique_ptr<v8::VirtualAddressSpace> vas_;
 };

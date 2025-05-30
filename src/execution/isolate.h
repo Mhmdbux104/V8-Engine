@@ -2462,6 +2462,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void PrintNumberStringCacheStats(const char* comment, bool final_summary);
 
+  void CreateRedZones();
+  bool HasRedZones() const { return has_red_zones_; }
+
  private:
   explicit Isolate(IsolateGroup* isolate_group);
   ~Isolate();
@@ -2966,6 +2969,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 #endif
 
   bool is_frozen_ = false;
+
+  bool has_red_zones_ = false;
 
   friend class GlobalSafepoint;
   friend class heap::HeapTester;

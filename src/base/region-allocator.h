@@ -31,6 +31,8 @@ class V8_BASE_EXPORT RegionAllocator final {
 
   static constexpr Address kAllocationFailure = static_cast<Address>(-1);
 
+  static constexpr size_t kRedZoneSizeMB = 10;
+
   enum class RegionState {
     // The region can be allocated from.
     kFree,
@@ -145,6 +147,16 @@ class V8_BASE_EXPORT RegionAllocator final {
   size_t page_size() const { return page_size_; }
 
   void Print(std::ostream& os) const;
+
+#ifdef V8_COMPRESS_POINTERS
+  static constexpr Address GetRedZoneEndForAddress(Address address) {
+    constexpr size_t kPtrComprCageBaseAlignment = size_t{1} << 32;
+    Address red_zone_limit = RoundDown<kPtrComprCageBaseAlignment>(address) +
+                             (kRedZoneSizeMB * 1024 * 1024);
+    return red_zone_limit;
+  }
+  void CreateRedZone();
+#endif  // V8_COMPRESS_POINTERS
 
  private:
   class Region : public AddressRegion {

@@ -58,6 +58,8 @@ class V8_BASE_EXPORT VirtualAddressSpacePageAllocator
 
   bool SealPages(void* address, size_t size) override;
 
+  void CreateRedZone() override { vas_->CreateRedZone(); }
+
  private:
   // Client of this class must keep the VirtualAddressSpace alive during the
   // lifetime of this instance.
