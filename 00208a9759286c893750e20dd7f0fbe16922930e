@@ -16,6 +16,24 @@
       "message": "calendar was removed in https://chromium-review.googlesource.com/c/v8/v8/+/6508227\n\nthe timezone part is https://chromium-review.googlesource.com/c/v8/v8/+/6604643\n\nand the builtins-temporal-gen part is in https://chromium-review.googlesource.com/c/v8/v8/+/6604651\n\nI *think* this CL can be closed.",
       "revId": "00208a9759286c893750e20dd7f0fbe16922930e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8252542f_7039da54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1554813
+      },
+      "writtenOn": "2025-05-30T11:50:30Z",
+      "side": 1,
+      "message": "I could rebase after all of those three are landed and see if anything is left, but I think it\u0027s fine to close this. However, one thing that\u0027s not yet covered in another CL is removing the getISOFields methods.",
+      "parentUuid": "47635300_12b25fa6",
+      "revId": "00208a9759286c893750e20dd7f0fbe16922930e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
