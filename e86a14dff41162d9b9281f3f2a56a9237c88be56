@@ -69,6 +69,24 @@
       "parentUuid": "b6cda047_99e60332",
       "revId": "e86a14dff41162d9b9281f3f2a56a9237c88be56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1ab110_8fc50ef8",
+        "filename": "test/intl/date-format/month-far-future.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157920
+      },
+      "writtenOn": "2025-05-30T16:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e71c7ecd_b6c26f14",
+      "revId": "e86a14dff41162d9b9281f3f2a56a9237c88be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
