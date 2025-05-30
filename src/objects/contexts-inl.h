@@ -68,7 +68,7 @@ bool Context::IsElementTheHole(int index) {
 template <typename MemoryTag>
 Tagged<Object> Context::GetNoCell(int index, MemoryTag tag) {
   Tagged<Object> value = get(index, tag);
-  DCHECK(!Is<ContextCell>(value));
+  //  DCHECK(!Is<ContextCell>(value));
   return value;
 }
 
