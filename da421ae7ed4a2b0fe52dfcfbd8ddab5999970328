@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93622232_8c51e96e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 86
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-05-30T07:31:55Z",
+      "side": 1,
+      "message": "I have disabled the gearbox by default, if there is no more comments on this CL, we could go ahead and land it, thank you for your time to review!",
+      "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
