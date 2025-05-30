@@ -33,6 +33,24 @@
       "message": "How about short cutting it here:\n```\n  return Just(provided_relative_index \u003c 0 ? 0 : length);\n```",
       "revId": "0602bd07a404374b41b97e6f9b29321e4c666e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a23ee1f_5314179a",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-05-30T12:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126764e6_33886a53",
+      "revId": "0602bd07a404374b41b97e6f9b29321e4c666e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
