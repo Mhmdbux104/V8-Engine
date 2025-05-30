@@ -2945,6 +2945,8 @@ void Genesis::InitializeGlobal(DirectHandle<JSGlobalObject> global_object,
     InstallFunctionAtSymbol(
         isolate_, prototype, factory->iterator_symbol(), "[Symbol.iterator]",
         Builtin::kStringPrototypeIterator, 0, kAdapt, DONT_ENUM);
+
+    native_context()->set_cached_string_wrapper(Smi::zero());
   }
 
   {  // --- S t r i n g I t e r a t o r ---

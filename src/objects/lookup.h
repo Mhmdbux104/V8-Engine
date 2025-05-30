@@ -139,6 +139,8 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                         DirectHandle<JSAny> receiver,
                         DirectHandle<Symbol> name);
 
+  inline ~LookupIterator();
+
   void Restart() {
     InterceptorState state = InterceptorState::kUninitialized;
     IsElement() ? RestartInternal<true>(state) : RestartInternal<false>(state);
@@ -348,13 +350,9 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                                                    DirectHandle<Name> name);
 
   template <bool is_element>
-  static MaybeDirectHandle<JSReceiver> GetRootForNonJSReceiver(
-      Isolate* isolate, DirectHandle<JSPrimitive> lookup_start_object,
-      DirectHandle<Name> name, size_t index, Configuration configuration);
+  MaybeDirectHandle<JSReceiver> GetRootForNonJSReceiver() const;
   template <bool is_element>
-  static inline MaybeDirectHandle<JSReceiver> GetRoot(
-      Isolate* isolate, DirectHandle<JSAny> lookup_start_object,
-      DirectHandle<Name> name, size_t index, Configuration configuration);
+  inline MaybeDirectHandle<JSReceiver> GetRoot() const;
 
   State NotFound(Tagged<JSReceiver> const holder) const;
 
@@ -373,6 +371,9 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   const DirectHandle<JSAny> lookup_start_object_;
   const size_t index_;
   InternalIndex number_ = InternalIndex::NotFound();
+  // This lookup borrowed cached_string_wrapper object from current native
+  // context and it must be returned back at the end of lookup.
+  mutable DirectHandle<JSPrimitiveWrapper> cached_string_wrapper_;
 };
 
 // Similar to the LookupIterator, but for concurrent accesses from a background
