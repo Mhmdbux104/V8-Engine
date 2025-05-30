@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "affba4f5_6ad36c0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-30T22:10:49Z",
+      "side": 1,
+      "message": "Redirecting to Leszek.",
+      "revId": "3e5bb52c0c5d6bbdfc5fd323700ac9a8f06eb254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d29924_bf50c48d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2788,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-05-30T22:10:49Z",
+      "side": 1,
+      "message": "Would `string_view` be more idiomatic and also avoid allocation?",
+      "revId": "3e5bb52c0c5d6bbdfc5fd323700ac9a8f06eb254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
