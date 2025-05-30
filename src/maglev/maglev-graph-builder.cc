@@ -7401,6 +7401,45 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
         {lookup_start_object_map, lookup_start_object});
   }
 
+  // FIXME: here, maybe check how we're using the property? Peek bytecodes?
+
+  int start_offset = iterator_.current_offset();
+  int continuation_next_offset = 0;
+  if (!is_any_store) {
+    iterator_.Advance();
+    while (!iterator_.done()) {
+      bool ignore = false;
+      switch (iterator_.current_bytecode()) {
+#define CASE(op, ...) case interpreter::Bytecode::k##op:
+
+        SHORT_STAR_BYTECODE_LIST(CASE)
+        // Ignore these bytecodes.
+        ignore = true;
+        break;
+
+        CALL_PROPERTY_BYTECODES(CASE)
+        continuation_next_offset = iterator_.next_offset();
+        break;
+
+#undef CASE
+
+        default:
+          break;
+      }
+      iterator_.Advance();
+      if (ignore) {
+        continue;
+      }
+      break;
+    }
+  }
+
+  printf("found continuation? %d\n", continuation_next_offset);
+  iterator_.SetOffset(start_offset);
+
+  // FIXME: remember to set to continuation_offset since we've now generated the
+  // bytecodes inside the branches.
+
   for (int i = 0; i < access_info_count; i++) {
     compiler::PropertyAccessInfo const& access_info = access_infos[i];
     std::optional<MaglevSubGraphBuilder::Label> check_next_map;
@@ -7458,6 +7497,16 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
         }
 
         if (!is_any_store) {
+          if (continuation_next_offset > 0) {
+            // Fixme: how to use the value in the continuation???
+            while (iterator_.next_offset() < continuation_next_offset) {
+              iterator_.Advance();
+              VisitSingleBytecode();
+            }
+            iterator_.SetOffset(start_offset);
+          }
+          // FIXME: how to set the return value?
+
           sub_graph.set(*ret_val, result.value());
         }
         sub_graph.Goto(&*done);
@@ -7495,6 +7544,13 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
     }
     sub_graph.Goto(&*done);
   }
+
+  // FIXME: what to do with return values? Now this is returning the property...
+  // but what do we return? Does it always return what's in the accumulator?
+
+  // FIXME: what if some of the branches now generate DoneWithAbort? Isn't it a
+  // problem now, since we don't recognize it correctly and bail out from
+  // VisitBytecode()?
 
   if (done.has_value()) {
     RETURN_IF_ABORT(sub_graph.TrimPredecessorsAndBind(&*done));

@@ -3222,7 +3222,8 @@ class MaglevGraphBuilder {
   Graph* const graph_;
   compiler::BytecodeAnalysis bytecode_analysis_;
   interpreter::BytecodeArrayIterator iterator_;
-  SourcePositionTableIterator source_position_iterator_;
+  SourcePositionTableIterator
+      source_position_iterator_;  // FIXME: do we need to reset this too?
 
   // Change the number of predecessors when encountering a dead predecessor.
   // In case we are in a peeled iteration the decrement is undone after
