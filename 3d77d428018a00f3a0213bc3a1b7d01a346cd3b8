@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e856d7_9cdb63f7",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T08:50:11Z",
+      "side": 1,
+      "message": "explicitly word64, for the sake of readability?",
+      "range": {
+        "startLine": 2043,
+        "startChar": 38,
+        "endLine": 2043,
+        "endChar": 42
+      },
+      "revId": "3d77d428018a00f3a0213bc3a1b7d01a346cd3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e96774_dce411b5",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T08:50:11Z",
+      "side": 1,
+      "message": "can you annotate with a comment which of these is the length and index?",
+      "range": {
+        "startLine": 2043,
+        "startChar": 14,
+        "endLine": 2043,
+        "endChar": 26
+      },
+      "revId": "3d77d428018a00f3a0213bc3a1b7d01a346cd3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

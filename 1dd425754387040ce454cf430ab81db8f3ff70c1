@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78e3371_f7758395",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T08:50:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ad1bfdfb_ad07e0d0",
+      "range": {
+        "startLine": 2041,
+        "startChar": 10,
+        "endLine": 2041,
+        "endChar": 20
+      },
+      "revId": "1dd425754387040ce454cf430ab81db8f3ff70c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "316254f5_4ff16672",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "There is no way at this point to get the input representations (except for dangerous hacks which I would like to avoid).",
       "parentUuid": "316254f5_4ff16672",
+      "range": {
+        "startLine": 2055,
+        "startChar": 37,
+        "endLine": 2055,
+        "endChar": 56
+      },
+      "revId": "1dd425754387040ce454cf430ab81db8f3ff70c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801053e1_a28b846e",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2055,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-05-30T08:50:11Z",
+      "side": 1,
+      "message": "Ack, I meant in the initial change where both inputs were being checked as int32.",
+      "parentUuid": "54d32a2b_689f05d4",
       "range": {
         "startLine": 2055,
         "startChar": 37,
