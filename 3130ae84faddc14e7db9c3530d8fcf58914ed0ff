@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73cda563_23582918",
+        "filename": "test/fuzzer/wasm/interpreter/interpreter-fuzzer-common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-30T07:10:29Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "3130ae84faddc14e7db9c3530d8fcf58914ed0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
