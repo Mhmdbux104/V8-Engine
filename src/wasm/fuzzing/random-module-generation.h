@@ -25,6 +25,21 @@ namespace v8::internal::wasm::fuzzing {
 // ones.
 enum WasmModuleGenerationOption { kGenerateSIMD, kGenerateWasmGC };
 
+struct ExportData {
+  std::string name;
+  FunctionSig sig;
+  const ModuleTypeIndex sig_index;
+  std::string module_name;
+  uint32_t index = 0;
+
+  ExportData(std::string name, const FunctionSig* sig,
+             std::string module_name = "", uint32_t index = 0)
+      : name(std::move(name)),
+        sig(sig),
+        module_name(std::move(module_name)),
+        index(index) {}
+};
+
 struct WasmModuleGenerationOptions
     : public base::EnumSet<WasmModuleGenerationOption> {
   bool generate_simd() const { return contains(kGenerateSIMD); }
@@ -41,7 +56,9 @@ struct WasmModuleGenerationOptions
 // The bytes will be allocated in the zone.
 // Defined in random-module-generation.cc.
 V8_EXPORT_PRIVATE base::Vector<uint8_t> GenerateRandomWasmModule(
-    Zone*, WasmModuleGenerationOptions, base::Vector<const uint8_t> data);
+    Zone*, WasmModuleGenerationOptions, base::Vector<const uint8_t> data,
+    std::vector<ExportData>* exports = nullptr,
+    std::vector<ExportData>* imports = nullptr);
 
 V8_EXPORT_PRIVATE base::Vector<uint8_t> GenerateWasmModuleForInitExpressions(
     Zone*, base::Vector<const uint8_t> data, size_t* count);
