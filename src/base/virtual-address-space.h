@@ -89,6 +89,10 @@ class V8_BASE_EXPORT VirtualAddressSpace : public VirtualAddressSpaceBase {
 
   bool DecommitPages(Address address, size_t size) override;
 
+#ifdef V8_COMPRESS_POINTERS
+  void CreateRedZone() override {}
+#endif  // V8_COMPRESS_POINTERS
+
  private:
   void FreeSubspace(VirtualAddressSubspace* subspace) override;
 };
@@ -136,6 +140,13 @@ class V8_BASE_EXPORT VirtualAddressSubspace : public VirtualAddressSpaceBase {
   bool DiscardSystemPages(Address address, size_t size) override;
 
   bool DecommitPages(Address address, size_t size) override;
+
+#ifdef V8_COMPRESS_POINTERS
+  void CreateRedZone() override {
+    region_allocator_.CreateRedZone();
+    parent_space_->CreateRedZone();
+  }
+#endif  // V8_COMPRESS_POINTERS
 
  private:
   // The VirtualAddressSpace class creates instances of this class when
