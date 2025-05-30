@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e950e03_b13dfa31",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-05-30T18:10:23Z",
+      "side": 1,
+      "message": "What\u0027s the point of editing this line ?",
+      "revId": "beb2ea834ab52951a64ffcaa562076586e24bb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
