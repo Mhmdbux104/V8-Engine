@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47635300_12b25fa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-30T07:29:35Z",
+      "side": 1,
+      "message": "calendar was removed in https://chromium-review.googlesource.com/c/v8/v8/+/6508227\n\nthe timezone part is https://chromium-review.googlesource.com/c/v8/v8/+/6604643\n\nand the builtins-temporal-gen part is in https://chromium-review.googlesource.com/c/v8/v8/+/6604651\n\nI *think* this CL can be closed.",
+      "revId": "00208a9759286c893750e20dd7f0fbe16922930e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
