@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b56aa0d_24be68e1",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 16134,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-30T09:56:29Z",
+      "side": 1,
+      "message": "Oh how much I love reviewing this crap ...\n\nOnly need to keep track of the 300 lines above to have a clue what the condition for this block is ..",
+      "revId": "211a24823b445ca5e8d31515c50689c1a04d6183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1e60e3_18437849",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2585,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-05-30T09:56:29Z",
+      "side": 1,
+      "message": "My gut feeling says that this should maybe happen outside of the `StringComparison` operation. What do you think? What was the reason to add this as an option to `StringComparison`?",
+      "range": {
+        "startLine": 2571,
+        "startChar": 8,
+        "endLine": 2585,
+        "endChar": 9
+      },
+      "revId": "211a24823b445ca5e8d31515c50689c1a04d6183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
