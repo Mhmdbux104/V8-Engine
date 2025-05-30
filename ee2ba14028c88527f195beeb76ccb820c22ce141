@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d3cd8c_632f84fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-30T12:16:56Z",
+      "side": 1,
+      "message": "PTAL. I\u0027ll inspect the output of a linux release bot to confirm that the test is still running somewhere.",
+      "revId": "ee2ba14028c88527f195beeb76ccb820c22ce141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
