@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547b45cf_a3880610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-30T14:50:00Z",
+      "side": 1,
+      "message": "Looks good to me, but I don\u0027t have rights to approve it.",
+      "revId": "6556a7ee6be49c87c87a237e9a84cd024eb4bb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
