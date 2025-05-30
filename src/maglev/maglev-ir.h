@@ -4641,6 +4641,7 @@ class CheckedNumberOrOddballToFloat64
       : Base(bitfield, conversion_type) {}
 };
 
+#if 0
 class CheckedNumberOrOddballToHoleyFloat64
     : public CheckedNumberOrOddballToFloat64OrHoleyFloat64<
           CheckedNumberOrOddballToHoleyFloat64,
@@ -4652,6 +4653,32 @@ class CheckedNumberOrOddballToHoleyFloat64
   explicit CheckedNumberOrOddballToHoleyFloat64(
       uint64_t bitfield, TaggedToFloat64ConversionType conversion_type)
       : Base(bitfield, conversion_type) {}
+};
+#endif
+
+class CheckedNumberOrOddballToHoleyFloat64
+    : public FixedInputValueNodeT<1, CheckedNumberOrOddballToHoleyFloat64> {
+  using Base = FixedInputValueNodeT<1, CheckedNumberOrOddballToHoleyFloat64>;
+
+ public:
+  explicit CheckedNumberOrOddballToHoleyFloat64(uint64_t bitfield)
+      : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::EagerDeopt() |
+                                              OpProperties::HoleyFloat64() |
+                                              OpProperties::ConversionNode();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  Input& input() { return Node::input(0); }
+
+  DeoptimizeReason deoptimize_reason() const {
+    return DeoptimizeReason::kNotANumberOrOddball;
+  }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class CheckedNumberToInt32
@@ -4747,6 +4774,28 @@ class HoleyFloat64ToMaybeNanFloat64
 };
 
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#if 0
+class ConvertHoleyFloat64HoleToUndefined
+  : public FixedInputValueNodeT<1, ConvertHoleyFloat64HoleToUndefined> {
+  using Base = FixedInputValueNodeT<1, ConvertHoleyFloat64HoleToUndefined>;
+
+ public:
+  explicit ConvertHoleyFloat64HoleToUndefined(uint64_t bitfield)
+      : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties =
+    OpProperties::HoleyFloat64();
+  static constexpr typename Base::InputTypes
+      kInputTypes{ValueRepresentation::kHoleyFloat64};
+
+  Input& input() { return Node::input(0); }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+}
+#endif
+
 class Float64ToHoleyFloat64
     : public FixedInputValueNodeT<1, Float64ToHoleyFloat64> {
   using Base = FixedInputValueNodeT<1, Float64ToHoleyFloat64>;
@@ -4785,6 +4834,8 @@ class HoleyFloat64ToFloat64OrUndefined
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
+
+using ConvertHoleyFloat64HoleToUndefined = HoleyFloat64ToFloat64OrUndefined;
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
 class HoleyFloat64IsHole : public FixedInputValueNodeT<1, HoleyFloat64IsHole> {

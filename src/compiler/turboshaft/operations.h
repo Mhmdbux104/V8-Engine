@@ -4912,6 +4912,8 @@ struct ConvertJSPrimitiveToUntaggedOp
     kBit,
     kFloat64,
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+    // TODO(nicohartmann): Those seem to end up doing the same thing. Consider
+    // cleaning up.
     kFloat64OrUndefined,
     kFloat64WithSilencedNaNOrUndefined,
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
@@ -4974,6 +4976,7 @@ struct ConvertJSPrimitiveToUntaggedOrDeoptOp
     kAdditiveSafeInteger,
     kInt64,
     kFloat64,
+    kHoleyFloat64,
     kArrayIndex,
   };
   enum class JSPrimitiveKind : uint8_t {
@@ -5000,6 +5003,7 @@ struct ConvertJSPrimitiveToUntaggedOrDeoptOp
       case UntaggedKind::kInt64:
         return RepVector<RegisterRepresentation::Word64()>();
       case UntaggedKind::kFloat64:
+      case UntaggedKind::kHoleyFloat64:
         return RepVector<RegisterRepresentation::Float64()>();
       case UntaggedKind::kArrayIndex:
         return Is64() ? RepVector<RegisterRepresentation::Word64()>()
