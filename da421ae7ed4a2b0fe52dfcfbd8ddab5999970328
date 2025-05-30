@@ -16,6 +16,109 @@
       "message": "I have disabled the gearbox by default, if there is no more comments on this CL, we could go ahead and land it, thank you for your time to review!",
       "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4ff8f5_c57e01e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 86
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-30T09:10:49Z",
+      "side": 1,
+      "message": "lgtm with final suggestions in the comments",
+      "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4035530_656dbe62",
+        "filename": "src/objects/code.h",
+        "patchSetId": 86
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-30T09:10:49Z",
+      "side": 1,
+      "message": "Typo: `// These helper methods copy necessary contents ...`",
+      "range": {
+        "startLine": 322,
+        "startChar": 5,
+        "endLine": 322,
+        "endChar": 52
+      },
+      "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60223f5_9ec5c62a",
+        "filename": "src/objects/code.h",
+        "patchSetId": 86
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-30T09:10:49Z",
+      "side": 1,
+      "message": "instruction/meta data addresses.",
+      "range": {
+        "startLine": 324,
+        "startChar": 36,
+        "endLine": 324,
+        "endChar": 40
+      },
+      "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "200c63ec_895f845e",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 86
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-30T09:10:49Z",
+      "side": 1,
+      "message": "```\n// When gearbox is enabled, placeholder builtins dispatch to a variant\n// (either generic or ISX) based on whether the client\u0027s CPU supports\n// ISX feature.\n```\nDid you mean ISX in stead of ISA?",
+      "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840f13cd_49124e43",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 86
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-30T09:10:49Z",
+      "side": 1,
+      "message": "Typo: \n```\n// In order to ensure predictable state of placeholder builtins Code\n// objects after serialization we replace their fields with the contents\n// of kIllegal builtin.\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 66
+      },
+      "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

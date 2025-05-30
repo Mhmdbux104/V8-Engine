@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "039ca055_3a945768",
+        "filename": "BUILD.gn",
+        "patchSetId": 69
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-05-30T09:10:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "34070884_5a31b363",
+      "revId": "ec2852ea259203e277cb0e200a5f149cdbce666c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "203616e0_4041e456",
