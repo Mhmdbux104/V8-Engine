@@ -16,6 +16,23 @@
       "message": "PTAL. I\u0027ll inspect the output of a linux release bot to confirm that the test is still running somewhere.",
       "revId": "ee2ba14028c88527f195beeb76ccb820c22ce141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54798313_c1096809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-05-30T13:14:06Z",
+      "side": 1,
+      "message": "Verified it ran here:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8713446073269578177/+/u/Check/stdout",
+      "revId": "ee2ba14028c88527f195beeb76ccb820c22ce141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
