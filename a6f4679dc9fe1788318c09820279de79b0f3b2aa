@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307a7416_826cb27c",
+        "filename": "src/wasm/interpreter/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11203,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-30T07:05:13Z",
+      "side": 1,
+      "message": "All these changes should not be necessary, the existing code is correct.",
+      "range": {
+        "startLine": 11202,
+        "startChar": 0,
+        "endLine": 11203,
+        "endChar": 67
+      },
+      "revId": "a6f4679dc9fe1788318c09820279de79b0f3b2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc0ccf1_6b491cfb",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-30T07:05:13Z",
+      "side": 1,
+      "message": "This is a duplicate of the code above in lines 1522-1554.",
+      "range": {
+        "startLine": 1539,
+        "startChar": 0,
+        "endLine": 1555,
+        "endChar": 0
+      },
+      "revId": "a6f4679dc9fe1788318c09820279de79b0f3b2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ffbb25_8be4d4ab",
+        "filename": "test/mjsunit/wasm/wasm-interpreter.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-05-30T07:05:13Z",
+      "side": 1,
+      "message": "I don\u0027t understand: weren\u0027t all these new tests already added with this commit https://github.com/v8/v8/commit/7fc6c3af7d9301930c7383fb20cc63a6cba1617e#diff-aad9352b63a24a05d9b27ee49c149e0bebf48a05f55c5c3e5982f2ee90654aa4 ?",
+      "range": {
+        "startLine": 3379,
+        "startChar": 0,
+        "endLine": 3380,
+        "endChar": 60
+      },
+      "revId": "a6f4679dc9fe1788318c09820279de79b0f3b2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
