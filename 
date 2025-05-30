@@ -1,0 +1,14 @@
+# vim: ft=gitcommit
+# Enter a description of the change.
+# This will be displayed on the codereview site.
+# The first line will also be used as the subject of the review.
+#--------------------This line is 72 characters long--------------------
+[riscv] Fix add/sub overflow failed in pointer compression mode
+
+Change-Id: Iae2db2ca5c50f6cf1e9d92d22772bd7ae2a02168
+
+
+[riscv] Implement JumpIfObjectType
+
+Bug: 421202289
+Change-Id: I4a3dfd48916bab286029237ad5ef80d68cc7f39f
