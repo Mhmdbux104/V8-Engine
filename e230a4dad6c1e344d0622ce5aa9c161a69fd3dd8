@@ -16,6 +16,24 @@
       "message": "Seems correct. In https://chromium-review.googlesource.com/c/v8/v8/+/6505729 I additionally had to remove stuff related to these builtins from BUILD.bazel and src/objects/contexts.h. Are those taken care of already?",
       "revId": "e230a4dad6c1e344d0622ce5aa9c161a69fd3dd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9830b54a_e4183ede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-05-30T16:07:39Z",
+      "side": 1,
+      "message": "Fixed contexts.h. BUILD.bazel no longer references Temporal in non-commented code",
+      "parentUuid": "2838fb19_8f9955d8",
+      "revId": "e230a4dad6c1e344d0622ce5aa9c161a69fd3dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
