@@ -1580,6 +1580,8 @@ DEFINE_BOOL(turboshaft_string_concat_escape_analysis, true,
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_typed_optimizations,
                             "enable an additional Turboshaft phase that "
                             "performs optimizations based on type information")
+DEFINE_EXPERIMENTAL_FEATURE(turboshaft_precondition_optimization,
+                            "enable hoisting of (speculative) preconditions")
 #if V8_TARGET_ARCH_ARM64
 DEFINE_EXPERIMENTAL_FEATURE(experimental_wasm_simd_opt,
                             "enable optimizations for Webassembly SIMD")
