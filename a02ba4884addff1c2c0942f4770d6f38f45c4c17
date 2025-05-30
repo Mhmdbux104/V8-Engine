@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf689a0_70e2e63c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-05-30T09:21:22Z",
+      "side": 1,
+      "message": "Hey Matthias, I\u0027m pretty sure this is the way to go, but I don\u0027t understand why. Has size.op been removed, or not decoded, because it\u0027s only used in unreachable code?",
+      "revId": "a02ba4884addff1c2c0942f4770d6f38f45c4c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
