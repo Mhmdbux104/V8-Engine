@@ -16,6 +16,7 @@
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-regexp-inl.h"
+#include "src/objects/property-descriptor.h"
 #include "src/regexp/regexp-utils.h"
 #include "src/regexp/regexp.h"
 #include "src/strings/string-builder-inl.h"
@@ -1963,12 +1964,12 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
 
     global = IsContainFlag(isolate, flat_flag, "g", no_gc);
 
-    if (global) {
-      // b. If flags contains "u" or flags contains "v", let fullUnicode be
-      // true. Otherwise, let fullUnicode be false.
-      fullUnicode = IsContainFlag(isolate, flat_flag, "u", no_gc) ||
-                    IsContainFlag(isolate, flat_flag, "v", no_gc);
-    }
+    // if (global) {
+    //   // b. If flags contains "u" or flags contains "v", let fullUnicode be
+    //   // true. Otherwise, let fullUnicode be false.
+    //   fullUnicode = IsContainFlag(isolate, flat_flag, "u", no_gc) ||
+    //                 IsContainFlag(isolate, flat_flag, "v", no_gc);
+    // }
   }
 
   if (global) {
