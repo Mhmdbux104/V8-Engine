@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5320adcf_748f186a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-01T23:56:24Z",
+      "side": 1,
+      "message": "This change is undoing a change from https://chromium-review.googlesource.com/c/v8/v8/+/6581224 : Previously I was using the Maybe to signal nullability and handling errors differently. I thought I could remove it; turns out that \"unset\" is a valid result from this API and considered distinct from AUTO. To avoid merge conflicts I am just fixing it here as well, but I may open a separate CL for reviewability.\n\nI can excise this change from this CL if requested.",
+      "revId": "56a424d765f1f2ec379324bbf94074816c211f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
