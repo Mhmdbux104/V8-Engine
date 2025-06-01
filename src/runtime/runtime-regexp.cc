@@ -1884,22 +1884,74 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
 
 namespace {
 
+enum CachedFlags : unsigned int {
+  kUnknown = 0,
+  kFindG = 1 << 1,
+  kFindU = 1 << 2,
+  kFindV = 1 << 3
+};
+
+template <typename T, typename U>
+inline T AlignDown(T value, U alignment) {
+  return reinterpret_cast<T>(
+      (reinterpret_cast<uintptr_t>(value) & ~(alignment - 1)));
+}
+
+CachedFlags getCachedFlagFromChar(uint8_t c) {
+  switch (c) {
+    case 'g':
+      return kFindG;
+    case 'u':
+      return kFindU;
+    case 'v':
+      return kFindV;
+    default:
+      return kUnknown;
+  }
+}
+
 template <typename Char>
-inline bool IsContainFlagImpl(Isolate* isolate, base::Vector<const Char> flags,
-                              const char* target,
-                              DisallowGarbageCollection& no_gc) {
-  StringSearch<uint8_t, Char> search(isolate, base::OneByteVector(target));
-  return search.Search(flags, 0) >= 0;
+inline int FindContainFlagImpl(Isolate* isolate, base::Vector<const Char> flags,
+                               const char* target, unsigned int& cached_flags,
+                               int start_index,
+                               DisallowGarbageCollection& no_gc) {
+  const uint8_t pattern_first_char = target[0];
+  const int max_n = flags.length();
+  const uint8_t search_byte = pattern_first_char;
+  int pos = start_index;
+  do {
+    DCHECK_GE(max_n - pos, 0);
+    const Char* char_pos = reinterpret_cast<const Char*>(
+        memchr(flags.begin() + pos, search_byte, (max_n - pos) * sizeof(Char)));
+    if (char_pos == nullptr) return -1;
+    char_pos = AlignDown(char_pos, sizeof(Char));
+    pos = static_cast<int>(char_pos - flags.begin());
+
+    unsigned int key = getCachedFlagFromChar(pattern_first_char);
+    cached_flags |= key;
+    if (flags[pos] == static_cast<Char>(pattern_first_char)) {
+      return pos;
+    }
+  } while (++pos < max_n);
+
+  return -1;
 }
 
 inline bool IsContainFlag(Isolate* isolate, String::FlatContent& flags,
-                          const char* target,
-                          DisallowGarbageCollection& no_gc) {
-  return flags.IsOneByte()
-             ? IsContainFlagImpl<uint8_t>(isolate, flags.ToOneByteVector(),
-                                          target, no_gc)
-             : IsContainFlagImpl<base::uc16>(isolate, flags.ToUC16Vector(),
-                                             target, no_gc);
+                          const char* target, unsigned int& cached_flags,
+                          int& index, DisallowGarbageCollection& no_gc) {
+  if (cached_flags & getCachedFlagFromChar(target[0])) {
+    return true;
+  }
+
+  index =
+      flags.IsOneByte()
+          ? FindContainFlagImpl<uint8_t>(isolate, flags.ToOneByteVector(),
+                                         target, cached_flags, index, no_gc)
+          : FindContainFlagImpl<base::uc16>(isolate, flags.ToUC16Vector(),
+                                            target, cached_flags, index, no_gc);
+
+  return index >= 0;
 }
 
 }  // namespace
@@ -1960,14 +2012,17 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
   {
     DisallowGarbageCollection no_gc;
     String::FlatContent flat_flag = flag_str->GetFlatContent(no_gc);
+    unsigned int cached_flags = CachedFlags::kUnknown;
+    int index = 0;
 
-    global = IsContainFlag(isolate, flat_flag, "g", no_gc);
+    global = IsContainFlag(isolate, flat_flag, "g", cached_flags, index, no_gc);
 
     if (global) {
       // b. If flags contains "u" or flags contains "v", let fullUnicode be
       // true. Otherwise, let fullUnicode be false.
-      fullUnicode = IsContainFlag(isolate, flat_flag, "u", no_gc) ||
-                    IsContainFlag(isolate, flat_flag, "v", no_gc);
+      fullUnicode =
+          IsContainFlag(isolate, flat_flag, "u", cached_flags, index, no_gc) ||
+          IsContainFlag(isolate, flat_flag, "v", cached_flags, index, no_gc);
     }
   }
 
