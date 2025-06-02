@@ -2644,6 +2644,7 @@ class MaglevGraphBuilder {
       compiler::AccessMode access_mode,
       const ZoneVector<compiler::PropertyAccessInfo>& access_infos,
       GenericAccessFunc&& build_generic_access);
+  std::optional<int> FindPossibleContinuationForPolymorphicPropertyLoad();
 
   // Load elimination -- when loading or storing a simple property without
   // side effects, record its value, and allow that value to be reused on
