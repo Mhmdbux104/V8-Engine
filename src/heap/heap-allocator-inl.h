@@ -269,12 +269,30 @@ template <typename AllocateFunction, typename RetryFunction>
 auto HeapAllocator::AllocateRawWithRetryOrFailSlowPath(
     AllocateFunction&& Allocate, RetryFunction&& RetryAllocate,
     AllocationType allocation) {
-  if (auto result = AllocateRawWithLightRetrySlowPath(Allocate, RetryAllocate,
-                                                      allocation)) {
+  if (auto result = Allocate(allocation)) [[likely]] {
     return result;
   }
 
+  for (int i = 0; i < 2; i++) {
+    // Skip the heap limit check in the GC. The heap limit will be enforced in
+    // CollectAllAvailableGarbage() at the latest.
+    CollectGarbage(allocation, PerformHeapLimitCheck::kNo);
+
+    // As long as we are at or above the heap limit, we definitely need another
+    // GC.
+    if (heap_->ReachedHeapLimit()) {
+      continue;
+    }
+
+    if (auto result = RetryAllocate(allocation)) {
+      return result;
+    }
+  }
+
+  // Perform last resort GC. This call will clear more caches and perform more
+  // GCs. It will also enforce the heap limit if still violated.
   CollectAllAvailableGarbage(allocation);
+
   if (auto result = RetryAllocate(allocation)) {
     return result;
   }

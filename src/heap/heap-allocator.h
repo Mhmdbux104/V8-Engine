@@ -12,13 +12,13 @@
 #include "src/common/globals.h"
 #include "src/heap/allocation-result.h"
 #include "src/heap/main-allocator.h"
+#include "src/heap/perform-heap-limit-check.h"
 
 namespace v8 {
 namespace internal {
 
 class AllocationObserver;
 class CodeLargeObjectSpace;
-class Heap;
 class LocalHeap;
 class LinearAllocationArea;
 class MainAllocator;
@@ -178,7 +178,9 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
       int size, AllocationType allocation, AllocationOrigin origin,
       AllocationAlignment alignment, AllocationHint hint);
 
-  void CollectGarbage(AllocationType allocation);
+  void CollectGarbage(AllocationType allocation,
+                      PerformHeapLimitCheck perform_heap_limit_check =
+                          PerformHeapLimitCheck::kYes);
   void CollectAllAvailableGarbage(AllocationType allocation);
 
   V8_WARN_UNUSED_RESULT AllocationResult RetryAllocateRaw(
