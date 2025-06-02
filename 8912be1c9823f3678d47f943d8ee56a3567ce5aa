@@ -345,6 +345,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5336726c_605daaf5",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4487,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-02T15:04:43Z",
+      "side": 1,
+      "message": "Right, thanks for the example.",
+      "parentUuid": "2f5ab83d_ca31323d",
+      "range": {
+        "startLine": 4487,
+        "startChar": 42,
+        "endLine": 4487,
+        "endChar": 53
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b57a4fc4_41fd77ce",
@@ -382,6 +406,30 @@
       "side": 1,
       "message": "This should not be a problem, the set of code ranges should cover all the instructions in the function (eventually with count\u003d\u003d0).",
       "parentUuid": "b57a4fc4_41fd77ce",
+      "range": {
+        "startLine": 4489,
+        "startChar": 43,
+        "endLine": 4489,
+        "endChar": 48
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887fca21_f4a6cb2f",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4489,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-02T15:04:43Z",
+      "side": 1,
+      "message": "Just to make it clear, `it` can be `bytecode_disasm_offsets.end()` (e.g., if `start_offset` is the last instruction of the function), but `it` can never be `bytecode_disasm_offsets.begin()`, because `bytecode_disasm_offsets` smallest key will always be the first offset in the function (and we don\u0027t query anything smaller than that), right?\n\nIn that case, change this ternary operator to a `DCHECK_NE(it, bytecode_disasm_offsets.begin())` before this line and similarly when mapping `end_offset` below.",
+      "parentUuid": "d0567c43_b012c3e3",
       "range": {
         "startLine": 4489,
         "startChar": 43,

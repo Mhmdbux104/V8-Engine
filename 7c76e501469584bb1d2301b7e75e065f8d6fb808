@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49f8d11_064288ac",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4419,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-02T15:04:43Z",
+      "side": 1,
+      "message": "This seems unused, and once removed, `i_isolate` as well.",
+      "fixSuggestions": [
+        {
+          "fixId": "fd8324e3_34fa8f71",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/d8/d8.cc",
+              "range": {
+                "startLine": 4418,
+                "startChar": 0,
+                "endLine": 4420,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7c76e501469584bb1d2301b7e75e065f8d6fb808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
