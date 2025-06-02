@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d192f455_9fdf958c",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-02T18:24:33Z",
+      "side": 1,
+      "message": "This comment is a lie now, isn\u0027t it? By making the `DCHECK_EQ` a `DCHECK_LE`, the specific situation we\u0027re now permitting is the descriptors array to contain descriptors that don\u0027t belong to the map.\n\nI\u0027ll drop it.",
+      "range": {
+        "startLine": 659,
+        "startChar": 6,
+        "endLine": 660,
+        "endChar": 39
+      },
+      "revId": "548f6c81d4246736a7feafd7995fdf6f24ed1149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
