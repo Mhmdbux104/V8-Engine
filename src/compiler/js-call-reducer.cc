@@ -4428,6 +4428,17 @@ JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments(
     return NoChange();
   }
 
+  // Let's not add instructions to the graph (like e.g., CheckIfConstructor
+  // does) if the resulting call might be dead.
+  if (feedback.IsValid()) {
+    ProcessedFeedback const& call_feedback =
+        broker()->GetFeedbackForCall(feedback);
+    if (call_feedback.IsInsufficient()) {
+      return ReduceForInsufficientFeedback(
+          node, DeoptimizeReason::kInsufficientTypeFeedbackForCall);
+    }
+  }
+
   // Get to the actual frame state from which to extract the arguments;
   // we can only optimize this in case the {node} was already inlined into
   // some other function (and same for the {arguments_list}).
@@ -5956,7 +5967,11 @@ Reduction JSCallReducer::ReduceReturnReceiver(Node* node) {
 Reduction JSCallReducer::ReduceForInsufficientFeedback(
     Node* node, DeoptimizeReason reason) {
   DCHECK(node->opcode() == IrOpcode::kJSCall ||
-         node->opcode() == IrOpcode::kJSConstruct);
+         node->opcode() == IrOpcode::kJSCallWithSpread ||
+         node->opcode() == IrOpcode::kJSCallWithArrayLike ||
+         node->opcode() == IrOpcode::kJSConstruct ||
+         node->opcode() == IrOpcode::kJSConstructWithSpread ||
+         node->opcode() == IrOpcode::kJSConstructWithArrayLike);
   if (!(flags() & kBailoutOnUninitialized)) return NoChange();
 
   Node* effect = NodeProperties::GetEffectInput(node);
