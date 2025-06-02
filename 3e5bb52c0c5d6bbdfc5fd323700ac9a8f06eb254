@@ -33,6 +33,24 @@
       "message": "Would `string_view` be more idiomatic and also avoid allocation?",
       "revId": "3e5bb52c0c5d6bbdfc5fd323700ac9a8f06eb254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9067a5_9253eb87",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2788,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-02T00:16:59Z",
+      "side": 1,
+      "message": "Yes, however then it becomes more and more verbose to pass in the span. I\u0027d like to investigate this separately, ideally.\n\nThe basic problem is that if you are accepting a `span\u003cstring_view\u003e`; span did not have a constructor from initializer_list until very very recently, so you have to make an array, so then you have to do things like `std::array\u003cconst std::string_view, LENGTH\u003e{...}`. C++ relies a lot on its implicit conversions but the moment they fall apart you get stuck with piles and piles of explicit types.\n\nI might ask around about the best way to do this; but I think it\u0027s easier to do separately.",
+      "parentUuid": "c1d29924_bf50c48d",
+      "revId": "3e5bb52c0c5d6bbdfc5fd323700ac9a8f06eb254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
