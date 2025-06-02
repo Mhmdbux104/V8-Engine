@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb7d476_5fdacc32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-02T09:47:01Z",
+      "side": 1,
+      "message": "I don\u0027t think it would be a security bug, but it would be an unsightly crash. It\u0027s probably debatable whether throwing or crashing would be overall preferable, but at any rate being consistent is good.",
+      "parentUuid": "5f9457ef_902cd2a0",
+      "revId": "c550650327d21d4375efa394a15fd94e54750630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56fe7507_ffa0e832",
