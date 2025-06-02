@@ -55,11 +55,10 @@ SemiSpace::SemiSpace(Heap* heap, SemiSpaceId semispace)
     : Space(heap, NEW_SPACE, nullptr), id_(semispace) {}
 
 SemiSpace::~SemiSpace() {
-  const bool is_marking = heap_->isolate()->isolate_data()->is_marking();
   while (!memory_chunk_list_.Empty()) {
     MutablePageMetadata* page = memory_chunk_list_.front();
     memory_chunk_list_.Remove(page);
-    if (is_marking) {
+    if (id_ == kToSpace) {
       page->ClearLiveness();
     }
     heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, page);
@@ -702,6 +701,7 @@ size_t SemiSpaceNewSpace::AllocatedSinceLastGC() const {
 
 void SemiSpaceNewSpace::GarbageCollectionPrologue() {
   ResetParkedAllocationBuffers();
+  should_use_parked_allocation_buffers_ = true;
 }
 
 void SemiSpaceNewSpace::SwapSemiSpaces() {
@@ -781,6 +781,7 @@ std::optional<std::pair<Address, Address>> SemiSpaceNewSpace::Allocate(
     // We park unused allocation buffer space of allocations happening from the
     // mutator.
     if (v8_flags.allocation_buffer_parking &&
+        should_use_parked_allocation_buffers_ &&
         heap()->gc_state() == Heap::NOT_IN_GC &&
         remaining_in_page >= kAllocationBufferParkingThreshold) {
       parked_allocation_buffers_.push_back(
@@ -796,6 +797,7 @@ std::optional<std::pair<Address, Address>> SemiSpaceNewSpace::Allocate(
   }
 
   if (v8_flags.allocation_buffer_parking &&
+      should_use_parked_allocation_buffers_ &&
       AddParkedAllocationBuffer(size_in_bytes, alignment)) {
     Address start = allocation_top();
     Address end = to_space_.page_high();
