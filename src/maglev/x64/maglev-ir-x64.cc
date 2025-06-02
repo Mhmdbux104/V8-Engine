@@ -774,6 +774,21 @@ void HoleyFloat64ToMaybeNanFloat64::GenerateCode(MaglevAssembler* masm,
 }
 
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#if 0
+void ConvertHoleyFloat64HoleToUndefined::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineSameAsFirst(this);
+}
+void ConvertHoleyFloat64HoleToUndefined::GenerateCode(MaglevAssembler* masm,
+                                                 const ProcessingState& state) {
+  DoubleRegister value = ToDoubleRegister(input());
+  Label done;
+  __ JumpIfNotHoleNan(value, kScratchRegister, &done);
+  __ Move(value, UndefinedNan());
+  __ bind(&done);
+}
+#endif
+
 void Float64ToHoleyFloat64::SetValueLocationConstraints() {
   UseRegister(input());
   DefineSameAsFirst(this);
