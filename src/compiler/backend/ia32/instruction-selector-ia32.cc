@@ -993,13 +993,19 @@ void VisitAtomicExchange(InstructionSelectorT* selector, OpIndex node,
   InstructionOperand inputs[] = {
       value_operand, g.UseUniqueRegister(op.base()),
       g.GetEffectiveIndexOperand(op.index(), &addressing_mode)};
+  base::SmallVector<InstructionOperand, 2> temps;
+  if (opcode == kAtomicExchangeWithWriteBarrier) {
+    temps.push_back(g.TempRegister());
+    temps.push_back(g.TempRegister());
+  }
   InstructionOperand outputs[] = {
       (rep == MachineRepresentation::kWord8)
           // Using DefineSameAsFirst requires the register to be unallocated.
           ? g.DefineAsFixed(node, edx)
           : g.DefineSameAsFirst(node)};
   InstructionCode code = opcode | AddressingModeField::encode(addressing_mode);
-  selector->Emit(code, 1, outputs, arraysize(inputs), inputs);
+  selector->Emit(code, 1, outputs, arraysize(inputs), inputs, temps.size(),
+                 temps.data());
 }
 
 void VisitStoreCommon(InstructionSelectorT* selector,
@@ -2438,6 +2444,11 @@ void InstructionSelectorT::VisitWord32AtomicExchange(OpIndex node) {
     UNREACHABLE();
   }
   VisitAtomicExchange(this, node, opcode, type.representation());
+}
+
+void InstructionSelectorT::VisitTaggedAtomicExchange(OpIndex node) {
+  VisitAtomicExchange(this, node, kAtomicExchangeWithWriteBarrier,
+                      MachineRepresentation::kTagged);
 }
 
 void InstructionSelectorT::VisitWord32AtomicCompareExchange(OpIndex node) {
