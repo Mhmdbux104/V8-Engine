@@ -16,6 +16,58 @@
       "message": "Thanks, LGTM from my side.",
       "revId": "5160ce777f56c6a6d6bb1f69187a1c2c755960e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abaf29f8_52a0e05f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-02T10:39:02Z",
+      "side": 1,
+      "message": "LGTM with minor question.",
+      "revId": "5160ce777f56c6a6d6bb1f69187a1c2c755960e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd70c721_cf0295a1",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-02T10:39:02Z",
+      "side": 1,
+      "message": "Since you are disabling loop unrolling, do you also want to disable `wasm_loop_peeling`, or is that OK?",
+      "fixSuggestions": [
+        {
+          "fixId": "ef44ef49_03243d2e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/flags/flag-definitions.h",
+              "range": {
+                "startLine": 2112,
+                "startChar": 0,
+                "endLine": 2112,
+                "endChar": 0
+              },
+              "replacement": "DEFINE_NEG_IMPLICATION(wasm_code_coverage, wasm_loop_peeling)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5160ce777f56c6a6d6bb1f69187a1c2c755960e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
