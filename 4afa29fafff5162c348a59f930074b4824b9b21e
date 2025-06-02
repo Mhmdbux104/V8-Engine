@@ -16,6 +16,24 @@
       "message": "Is anything else expected from my side? Please let me know.",
       "revId": "4afa29fafff5162c348a59f930074b4824b9b21e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61399ed2_3f5846c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-02T15:07:20Z",
+      "side": 1,
+      "message": "There are some test/builds failing, see `v8_linux64_riscv64_pointer_compression_rel`, `v8_linux_riscv32_compile_rel`, and `v8_linux_riscv32_rel`.",
+      "parentUuid": "b0d6229b_aa893dfd",
+      "revId": "4afa29fafff5162c348a59f930074b4824b9b21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
