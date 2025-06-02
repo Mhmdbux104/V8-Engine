@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af7cbe96_914d3543",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-02T00:13:17Z",
+      "side": 1,
+      "message": "This should be renamed to `no_remoteexec` now.",
+      "range": {
+        "startLine": 969,
+        "startChar": 5,
+        "endLine": 969,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fb864f3e_b9a4db63",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/mb/mb_config.pyl",
+              "range": {
+                "startLine": 895,
+                "startChar": 0,
+                "endLine": 896,
+                "endChar": 0
+              },
+              "replacement": "        \u0027debug\u0027, \u0027shared\u0027, \u0027no_remoteexec\u0027, \u0027v8_enable_slow_dchecks\u0027,\n"
+            },
+            {
+              "path": "infra/mb/mb_config.pyl",
+              "range": {
+                "startLine": 969,
+                "startChar": 0,
+                "endLine": 970,
+                "endChar": 0
+              },
+              "replacement": "    \u0027no_remoteexec\u0027: {\n"
+            },
+            {
+              "path": "infra/mb/mb_config.pyl",
+              "range": {
+                "startLine": 1009,
+                "startChar": 0,
+                "endLine": 1010,
+                "endChar": 0
+              },
+              "replacement": "      \u0027mixins\u0027: [\u0027release\u0027, \u0027static\u0027, \u0027no_remoteexec\u0027],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3afcf06ab0212c197619d66ef9e57c939f46109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648c8b54_cacd674b",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-02T00:13:17Z",
+      "side": 1,
+      "message": "Siso is a replacement for Ninja. You don\u0027t need disable Siso when disabling remote execution.",
+      "range": {
+        "startLine": 970,
+        "startChar": 39,
+        "endLine": 970,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9eb4d613_65c72352",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/mb/mb_config.pyl",
+              "range": {
+                "startLine": 970,
+                "startChar": 0,
+                "endLine": 971,
+                "endChar": 0
+              },
+              "replacement": "      \u0027gn_args\u0027: \u0027use_remoteexec\u003dfalse\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3afcf06ab0212c197619d66ef9e57c939f46109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
