@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "108784eb863fb824c222a27b332780d6e910b37a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1ae354_d8ec2dec",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-02T08:48:16Z",
+      "side": 1,
+      "message": "element_size is a power of two, right? I think you can use `base::bits::RoundDown` for those.",
+      "range": {
+        "startLine": 471,
+        "startChar": 54,
+        "endLine": 471,
+        "endChar": 70
+      },
+      "revId": "108784eb863fb824c222a27b332780d6e910b37a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
