@@ -16,6 +16,23 @@
       "message": "Looks good to me, but I don\u0027t have rights to approve it.",
       "revId": "6556a7ee6be49c87c87a237e9a84cd024eb4bb03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26eb5cc_94538676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-02T08:57:37Z",
+      "side": 1,
+      "message": "non-Wasm owner\u0027s lgtm",
+      "revId": "6556a7ee6be49c87c87a237e9a84cd024eb4bb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
