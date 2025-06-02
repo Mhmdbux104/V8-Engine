@@ -16,6 +16,24 @@
       "message": "Hey Matthias, I\u0027m pretty sure this is the way to go, but I don\u0027t understand why. Has size.op been removed, or not decoded, because it\u0027s only used in unreachable code?",
       "revId": "a02ba4884addff1c2c0942f4770d6f38f45c4c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40411c79_d7463f64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-02T08:47:58Z",
+      "side": 1,
+      "message": "Hey Sam,\n\nthe issue is the different cases of unreachability:\n1) Wasm-Spec-unreachable: This only affects type validation in decoding and is irrelevant here.\n2) Wasm-decoder decides unreachable: Includes all spec-unreachable cases plus any other cases where the decoder already knows \"this cannot potentially be reachable e.g. because we had a cast that would always fail before. In these cases, the decoder stops calling the compiler, so we wouldn\u0027t even end up in the `MemoryCopy` case.\n3) The wasm-decoder doesn\u0027t know it\u0027s unreachable but the Turbofan compiler knows it\u0027s unreachable. This is a bit more complicated to reach but I think, something like this is already enough:\n```\nif (cond) {\n  return;\n} else {\n  return;\n}\nmemory.copy(...);\n```\nIn that case the spec says the memory.copy is reachable and our decoder doesn\u0027t track reachability on merge points either IIRC.\nBut Turboshaft knows it because it\u0027s creating a CFG and when it tries to create a new basic block for the `memory.copy`, it realizes that it doesn\u0027t have any predecessors. For simplicity, it doesn\u0027t even create a basic block.\n\nIn those cases, we are in the `__ generating_unreachable_operations()` and its inputs will be invalid (or can be invalid, I\u0027m not sure if we guarantee to always make them invalid or if we only pass them over and they are only invalid if the input also is unreachable and therefore not emitted). In either case, during graph building one can never rely on `__ toutpug_graph().Get(x)` to return a valid `OpIndex` and we\u0027d always need to protect ourselves against that case.\n\nCould you try to create an `mjsunit` test case for this scenario (e.g. with the two returns it should be not too difficult?)\nLet me know if you need / would like to have support on the wasm part for the repro. :)",
+      "parentUuid": "4bf689a0_70e2e63c",
+      "revId": "a02ba4884addff1c2c0942f4770d6f38f45c4c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
