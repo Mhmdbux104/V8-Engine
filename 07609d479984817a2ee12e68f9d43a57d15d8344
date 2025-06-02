@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6b3754_d595533c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-06-02T22:10:19Z",
+      "side": 1,
+      "message": "Leszek, PTAL. Thanks!\nIn the linked issue (found by fuzzer), this DCHECK was failing https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/string-inl.h;l\u003d1044 showing that `FlatContent` is moved/relocated somehow in `FromBase64` builtin. First I factored out error throwing (because apparently it could cause similar failures) but it did not solve this issue. I ended up moving `AllowGarbageCollection` scope out and the issue got resolved. I cannot think of any harmful side of this solution. Let me know if I missed something. \n(Please feel free to pass it to other reviewers. I need some time to learn who would be the best reviewer for each part of the code.)",
+      "revId": "07609d479984817a2ee12e68f9d43a57d15d8344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
