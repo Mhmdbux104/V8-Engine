@@ -16,6 +16,23 @@
       "message": "Not yet ready for review",
       "revId": "52d2944ce302e72e4a1c92ee740739012265c94e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9139a26_c2ac7b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-02T16:52:43Z",
+      "side": 1,
+      "message": "Actually, I\u0027m fine getting review preemptively from the people working on b/421567530, I promise I won\u0027t land this CL until https://chromium-review.googlesource.com/c/chromium/src/+/6612603 lands and makes its way into v8",
+      "revId": "52d2944ce302e72e4a1c92ee740739012265c94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
