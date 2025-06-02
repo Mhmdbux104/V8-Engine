@@ -4306,25 +4306,39 @@ class GraphBuildingNodeProcessor {
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
     ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind kind;
-    switch (node->conversion_type()) {
-      case maglev::TaggedToFloat64ConversionType::kOnlyNumber:
-        kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::kNumber;
-        break;
-      case maglev::TaggedToFloat64ConversionType::kNumberOrBoolean:
-        kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
-            kNumberOrBoolean;
-        break;
-      case maglev::TaggedToFloat64ConversionType::kNumberOrOddball:
-        kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
-            kNumberOrOddball;
-        break;
+    ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind untagged_kind =
+        ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kFloat64;
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+    if constexpr (std::is_same_v<
+                      NumberToFloat64Op,
+                      maglev::CheckedNumberOrOddballToHoleyFloat64>) {
+      kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
+          kNumberOrOddball;
+      untagged_kind =
+          ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kHoleyFloat64;
+    } else {
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+      switch (node->conversion_type()) {
+        case maglev::TaggedToFloat64ConversionType::kOnlyNumber:
+          kind =
+              ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::kNumber;
+          break;
+        case maglev::TaggedToFloat64ConversionType::kNumberOrBoolean:
+          kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
+              kNumberOrBoolean;
+          break;
+        case maglev::TaggedToFloat64ConversionType::kNumberOrOddball:
+          kind = ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
+              kNumberOrOddball;
+          break;
+      }
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     }
-    SetMap(node,
-           __ ConvertJSPrimitiveToUntaggedOrDeopt(
-               Map(node->input()), frame_state, kind,
-               ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kFloat64,
-               CheckForMinusZeroMode::kCheckForMinusZero,
-               node->eager_deopt_info()->feedback_to_update()));
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+    SetMap(node, __ ConvertJSPrimitiveToUntaggedOrDeopt(
+                     Map(node->input()), frame_state, kind, untagged_kind,
+                     CheckForMinusZeroMode::kCheckForMinusZero,
+                     node->eager_deopt_info()->feedback_to_update()));
     return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::UncheckedNumberOrOddballToFloat64* node,
@@ -5712,7 +5726,8 @@ class GraphBuildingNodeProcessor {
             ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind::
                 kHeapNumberOrUndefined,
             RegisterRepresentation::Float64(),
-            ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kDoubleOrHole,
+            ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
+                kDoubleOrUndefinedOrHole,
             CheckForMinusZeroMode::kCheckForMinusZero));
     if (done.has_incoming_jump()) {
       GOTO(done, as_obj);
