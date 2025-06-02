@@ -16,6 +16,23 @@
       "message": "The issue was approved to merge to M132 LTS. PTAL.",
       "revId": "cce92db46abc5709d8e24629a825d5aeb5e360b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1070968d_7aba4fd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357438
+      },
+      "writtenOn": "2025-06-02T16:23:43Z",
+      "side": 1,
+      "message": "LTS Sheriff: LGTM",
+      "revId": "cce92db46abc5709d8e24629a825d5aeb5e360b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
