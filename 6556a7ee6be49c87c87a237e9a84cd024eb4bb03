@@ -33,6 +33,23 @@
       "message": "non-Wasm owner\u0027s lgtm",
       "revId": "6556a7ee6be49c87c87a237e9a84cd024eb4bb03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "178cee03_694dc32e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-02T09:16:08Z",
+      "side": 1,
+      "message": "Rubber stamp interpreter related changes (as usual), but I do wonder why the tests got removed in `test/mjsunit/wasm/wasm-interpreter.js`?",
+      "revId": "6556a7ee6be49c87c87a237e9a84cd024eb4bb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
