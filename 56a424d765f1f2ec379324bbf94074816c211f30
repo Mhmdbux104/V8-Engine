@@ -52,6 +52,24 @@
       "parentUuid": "5ee63f07_db817300",
       "revId": "56a424d765f1f2ec379324bbf94074816c211f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a679a0_74b98f37",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-02T16:47:03Z",
+      "side": 1,
+      "message": "done!",
+      "parentUuid": "f0f44886_5cc41d7a",
+      "revId": "56a424d765f1f2ec379324bbf94074816c211f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
