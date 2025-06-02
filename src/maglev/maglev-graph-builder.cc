@@ -7439,6 +7439,39 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
         {lookup_start_object_map, lookup_start_object});
   }
 
+  int start_offset = iterator_.current_offset();
+  std::optional<int> continuation_offset;
+  if (!is_any_store) {
+    iterator_.Advance();
+    while (!iterator_.done()) {
+      bool ignore = false;
+      switch (iterator_.current_bytecode()) {
+#define CASE(op, ...) case interpreter::Bytecode::k##op:
+
+        SHORT_STAR_BYTECODE_LIST(CASE)
+        // Ignore these bytecodes.
+        ignore = true;
+        break;
+
+        CALL_PROPERTY_BYTECODES(CASE)
+        continuation_offset = iterator_.current_offset();
+        break;
+
+#undef CASE
+
+        default:
+          break;
+      }
+      iterator_.Advance();
+      if (ignore) {
+        continue;
+      }
+      break;
+    }
+  }
+
+  iterator_.SetOffset(start_offset);
+
   for (int i = 0; i < access_info_count; i++) {
     compiler::PropertyAccessInfo const& access_info = access_infos[i];
     std::optional<MaglevSubGraphBuilder::Label> check_next_map;
@@ -7496,7 +7529,24 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
         }
 
         if (!is_any_store) {
-          sub_graph.set(*ret_val, result.value());
+          if (continuation_offset) {
+            // Generate code for further bytecodes inside the polymorphic
+            // branch.
+
+            // First save the result of the property load in the accumulator.
+            SetAccumulator(result.value());
+
+            while (iterator_.current_offset() < *continuation_offset) {
+              iterator_.Advance();
+              VisitSingleBytecode();
+            }
+            sub_graph.set(*ret_val,
+                          current_interpreter_frame_.get(
+                              interpreter::Register::virtual_accumulator()));
+            iterator_.SetOffset(start_offset);
+          } else {
+            sub_graph.set(*ret_val, result.value());
+          }
         }
         sub_graph.Goto(&*done);
         break;
@@ -7536,6 +7586,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
 
   if (done.has_value()) {
     RETURN_IF_ABORT(sub_graph.TrimPredecessorsAndBind(&*done));
+    if (continuation_offset) {
+      iterator_.AdvanceTo(*continuation_offset);
+    }
     return is_any_store ? ReduceResult::Done() : sub_graph.get(*ret_val);
   } else {
     return ReduceResult::DoneWithAbort();

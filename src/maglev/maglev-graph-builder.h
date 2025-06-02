@@ -848,6 +848,7 @@ class MaglevGraphBuilder {
     } else {
       DCHECK_GT(source_position_iterator_.code_offset(), offset);
     }
+    // FIXME: this needs updating
   }
 
   void PrintVirtualObjects() {
