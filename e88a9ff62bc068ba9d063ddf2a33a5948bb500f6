@@ -16,6 +16,24 @@
       "message": "Hi Jakob,\n\nThe newly added test is failing this DCHECK on non pointer compressed builds, including on x64:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/map.cc;l\u003d717\n\n```\n#\n# Fatal error in ../../src/objects/map.cc, line 722\n# Debug check failed: result-\u003eNumberOfOwnDescriptors() \u003c\u003d result-\u003einstance_descriptors(cage_base, kRelaxedLoad) -\u003enumber_of_descriptors() (0 vs. -10716).\n#\n#\n```\nShould the test be skipped?",
       "revId": "e88a9ff62bc068ba9d063ddf2a33a5948bb500f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e06527_c5ada636",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-02T13:22:02Z",
+      "side": 1,
+      "message": "Hi Jakob, just wanted to follow up on this issue. You can use `--random-seed\u003d1649083498` to reproduce it consistently.",
+      "parentUuid": "72b4a8bc_48ef82f1",
+      "revId": "e88a9ff62bc068ba9d063ddf2a33a5948bb500f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
