@@ -390,7 +390,7 @@ class MachineOptimizationReducer : public Next {
     }
     if (float f32_k; rep == FloatRepresentation::Float32() &&
                      matcher_.MatchFloat32Constant(input, &f32_k)) {
-      if (std::isnan(f32_k) && !signalling_nan_possible) {
+      if (std::isnan(f32_k) && !ensure_deterministic_nan) {
         return __ Float32Constant(std::numeric_limits<float>::quiet_NaN());
       }
       switch (kind) {
@@ -454,7 +454,7 @@ class MachineOptimizationReducer : public Next {
       }
     } else if (double f64_k; rep == FloatRepresentation::Float64() &&
                              matcher_.MatchFloat64Constant(input, &f64_k)) {
-      if (std::isnan(f64_k) && !signalling_nan_possible) {
+      if (std::isnan(f64_k) && !ensure_deterministic_nan) {
         return __ Float64Constant(std::numeric_limits<double>::quiet_NaN());
       }
       switch (kind) {
@@ -579,7 +579,7 @@ class MachineOptimizationReducer : public Next {
 
     // Place constant on the right for commutative operators.
     if (FloatBinopOp::IsCommutative(kind) && matcher_.Is<ConstantOp>(lhs) &&
-        !matcher_.Is<ConstantOp>(rhs)) {
+        !matcher_.Is<ConstantOp>(rhs) && !ensure_deterministic_nan) {
       return ReduceFloatBinop(rhs, lhs, kind, rep);
     }
 
@@ -633,12 +633,29 @@ class MachineOptimizationReducer : public Next {
       }
     }
 
-    // lhs <op> NaN  =>  NaN
-    if (matcher_.MatchNaN(rhs) ||
-        (matcher_.MatchNaN(lhs) && kind != Kind::kPower)) {
+    // NaN <op> rhs  =>  NaN (except for Kind::kPower).
+    // lhs <op> NaN  =>  NaN (except for Wasm [*]).
+    //
+    // [*] The wasm spec allows nondeterminism on the NaN payload, but for
+    // differential fuzzing we want all our compilers to generate the same NaN
+    // (which is observable in Wasm). Hence skip this optimization in Wasm.
+    if (i::Float32 nan; (matcher_.MatchFloat32Constant(lhs, &nan) &&
+                         nan.is_nan() && kind != Kind::kPower) ||
+                        (matcher_.MatchFloat32Constant(rhs, &nan) &&
+                         nan.is_nan() && !ensure_deterministic_nan)) {
       // Return a quiet NaN since Wasm operations could have signalling NaN as
       // input but not as output.
-      return __ FloatConstant(std::numeric_limits<double>::quiet_NaN(), rep);
+      return __ Float32Constant(nan.make_nan_quiet());
+    }
+
+    // Same for float64.
+    if (i::Float64 nan; (matcher_.MatchFloat64Constant(lhs, &nan) &&
+                         nan.is_nan() && kind != Kind::kPower) ||
+                        (matcher_.MatchFloat64Constant(rhs, &nan) &&
+                         nan.is_nan() && !ensure_deterministic_nan)) {
+      // Return a quiet NaN since Wasm operations could have signalling NaN as
+      // input but not as output.
+      return __ Float64Constant(nan.make_nan_quiet());
     }
 
     if (matcher_.Is<ConstantOp>(rhs)) {
@@ -652,6 +669,8 @@ class MachineOptimizationReducer : public Next {
           return __ FloatAdd(lhs, lhs, rep);
         }
         // lhs * -1  =>  -lhs
+        // Note: FloatNegate does not set the quiet bit so we cannot use this if
+        // signalling nans can happen.
         if (!signalling_nan_possible && matcher_.MatchFloat(rhs, -1.0)) {
           return __ FloatNegate(lhs, rep);
         }
@@ -663,6 +682,8 @@ class MachineOptimizationReducer : public Next {
           return lhs;
         }
         // lhs / -1  =>  -lhs
+        // Note: FloatNegate does not set the quiet bit so we cannot use this if
+        // signalling nans can happen.
         if (!signalling_nan_possible && matcher_.MatchFloat(rhs, -1.0)) {
           return __ FloatNegate(lhs, rep);
         }
@@ -2885,9 +2906,13 @@ class MachineOptimizationReducer : public Next {
   JSHeapBroker* broker = __ data() -> broker();
   const OperationMatcher& matcher_ = __ matcher();
 #if V8_ENABLE_WEBASSEMBLY
+  // Note: `signalling_nan_possible` and `ensure_deterministic_nan` are always
+  // the same value; we introduce both to better express intent as use sites.
   const bool signalling_nan_possible = __ data() -> is_wasm();
+  const bool ensure_deterministic_nan = signalling_nan_possible;
 #else
   static constexpr bool signalling_nan_possible = false;
+  static constexpr bool ensure_deterministic_nan = false;
 #endif  // V8_ENABLE_WEBASSEMBLY
 };
 
