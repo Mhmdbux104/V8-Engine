@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b116bdb3_562aead9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-06-02T09:11:48Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "248e7905a8f808ff68ce251a5a72fa0273b1e8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c136a3_90ca41d7",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4513,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-06-02T09:11:48Z",
+      "side": 1,
+      "message": "I will remove this in a follow-up CV as well... there is really no reason to have two separate modes.",
+      "revId": "248e7905a8f808ff68ce251a5a72fa0273b1e8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9c7254_2eedda4b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4531,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-06-02T09:11:48Z",
+      "side": 1,
+      "message": "BEFORE:\n\n```\n----------------------------------------------------------------+-------------\nName                                                            | Value      \n----------------------------------------------------------------+-------------\nc:V8.CompileLazyMicroSeconds                                    |            1\nt:V8.CompileLazyMicroSeconds                                    |           19\n...\n\n----------------------------------------------------------------+-------------\n```\n\nAFTER:\n\n```\n----------------------------------------------------------------+------------\nName                                                            | Value      \n----------------------------------------------------------------+------------\nc:V8.CompileLazyMicroSeconds                                                1\nt:V8.CompileLazyMicroSeconds                                               13\n...\n```",
+      "range": {
+        "startLine": 4531,
+        "startChar": 15,
+        "endLine": 4531,
+        "endChar": 18
+      },
+      "revId": "248e7905a8f808ff68ce251a5a72fa0273b1e8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
