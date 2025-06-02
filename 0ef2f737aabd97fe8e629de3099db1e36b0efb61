@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac0b189_7186715f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-02T08:53:21Z",
+      "side": 1,
+      "message": "non-owner\u0027s lgtm\nNico, PTAL",
+      "revId": "0ef2f737aabd97fe8e629de3099db1e36b0efb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
