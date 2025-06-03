@@ -3144,8 +3144,33 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
   // changed and accessed independently of the iteration result.
   IteratorRecord iterator = BuildGetIteratorRecord(stmt->type());
   Register done = register_allocator()->NewRegister();
+  // This part should be moved to the start of slow_path
   builder()->LoadFalse();
   builder()->StoreAccumulatorInRegister(done);
+
+  BytecodeLabel slow_path;
+
+  if (v8_flags.for_of_optimization) {
+    Register underlying_array = register_allocator()->NewRegister();
+    Register array_index = register_allocator()->NewRegister();
+    Register is_js_array_iterator = register_allocator()->NewRegister();
+
+    // It is better to remove is_js_array_iterator and write into accumulator so
+    // you can easily jump
+    builder()->ForOfArrayIterator(iterator, underlying_array, array_index,
+                                  is_js_array_iterator);
+
+    // this was the slow/fast path implementation that we may not proceed
+    // is_js_array_iterator = register_allocator()->NewRegister();
+    // builder()
+    //     ->CallRuntime(Runtime::kCheckJSArrayIterator, iterator.object())
+    //     .StoreAccumulatorInRegister(is_js_array_iterator);
+
+    // builder()->CallRuntime(Runtime::kDebugPrint, is_js_array_iterator);
+  }
+
+  // Maybe we need to move everything inside TryFinally
+  builder()->Bind(&slow_path);
 
   BuildTryFinally(
       // Try block.
