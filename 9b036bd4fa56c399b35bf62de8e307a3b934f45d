@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5d6bf2_087a2f4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-06-03T08:23:05Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "9b036bd4fa56c399b35bf62de8e307a3b934f45d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df40e66b_95cbf0ab",
+        "filename": "tools/clusterfuzz/foozzie/v8_fuzz_flags.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-06-03T08:23:05Z",
+      "side": 1,
+      "message": "We keep this probability really low, since we generally compare in diff fuzz with the baseline, where all of these are passed. Each in isolation might still lead to some interesting coverage.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 7
+      },
+      "revId": "9b036bd4fa56c399b35bf62de8e307a3b934f45d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
