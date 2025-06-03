@@ -164,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b4cc9c_6a75c883",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 86
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-03T09:04:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a134a66d_3b53ea4a",
+      "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "840f13cd_49124e43",
