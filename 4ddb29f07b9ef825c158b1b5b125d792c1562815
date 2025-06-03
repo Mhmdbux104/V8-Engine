@@ -69,6 +69,24 @@
       "parentUuid": "3e9030ca_a8783da9",
       "revId": "4ddb29f07b9ef825c158b1b5b125d792c1562815",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7925fa2_dc4866ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-03T15:57:56Z",
+      "side": 1,
+      "message": "No worries, it wasn\u0027t meant as a criticism, just my opinion that I think it\u0027s cleaner to use the `Reland` functionality on the original CL (and then any actual fixes for relands that need fixing would go as new patch sets on top), that also provides proper linkage between the original land and the reland.\n\nYou\u0027re right that without ownership the rubber stamper doesn\u0027t do that much.",
+      "parentUuid": "546a1202_639ecc7f",
+      "revId": "4ddb29f07b9ef825c158b1b5b125d792c1562815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
