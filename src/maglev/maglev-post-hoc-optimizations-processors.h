@@ -230,6 +230,18 @@ class SweepUnreachableBasicBlocks {
         }
       }
     });
+    if (block->revisit_for_dead_block_sweeping()) {
+      for (auto handler : block->exception_handlers()) {
+        if (!handler->HasExceptionHandler()) continue;
+        if (handler->ShouldLazyDeopt()) continue;
+        BasicBlock* catch_block = handler->catch_block();
+        auto& count = reachable_catch_blocks_[catch_block->id()];
+        if (--count == 0) {
+          maybe_dead_catch_blocks_.push_back(catch_block);
+        }
+        DCHECK_GE(count, 0);
+      }
+    }
   }
 
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
@@ -240,7 +252,8 @@ class SweepUnreachableBasicBlocks {
       return BlockProcessResult::kSkip;
     }
     if (block->is_exception_handler_block()) {
-      if (!reachable_catch_blocks_.count(block->id())) {
+      auto it = reachable_catch_blocks_.find(block->id());
+      if (it == reachable_catch_blocks_.end() || it->second < 1) {
         maybe_dead_catch_blocks_.push_back(block);
       }
     }
@@ -248,7 +261,10 @@ class SweepUnreachableBasicBlocks {
       if (!handler->HasExceptionHandler()) continue;
       if (handler->ShouldLazyDeopt()) continue;
       BasicBlock* catch_block = handler->catch_block();
-      reachable_catch_blocks_.insert(catch_block->id());
+      reachable_catch_blocks_[catch_block->id()]++;
+      // Remember that this block contributed to the reachability count. In case
+      // it is found dead later we need to decrement again.
+      block->set_revisit_for_dead_block_sweeping();
     }
     return BlockProcessResult::kContinue;
   }
@@ -258,8 +274,11 @@ class SweepUnreachableBasicBlocks {
   void PostPhiProcessing() {}
 
   void PostProcessGraph(Graph* graph) {
-    for (BasicBlock* cur : maybe_dead_catch_blocks_) {
-      if (!reachable_catch_blocks_.count(cur->id())) {
+    while (!maybe_dead_catch_blocks_.empty()) {
+      BasicBlock* cur = maybe_dead_catch_blocks_.back();
+      maybe_dead_catch_blocks_.pop_back();
+      auto it = reachable_catch_blocks_.find(cur->id());
+      if (it == reachable_catch_blocks_.end() || it->second < 1) {
         MarkDead(cur);
         found_dead_ = true;
       }
@@ -274,7 +293,7 @@ class SweepUnreachableBasicBlocks {
  private:
   BasicBlock* entry_;
   bool found_dead_ = false;
-  absl::flat_hash_set<BasicBlock::Id> reachable_catch_blocks_;
+  absl::flat_hash_map<BasicBlock::Id, uint32_t> reachable_catch_blocks_;
   std::vector<BasicBlock*> maybe_dead_catch_blocks_;
 };
 
