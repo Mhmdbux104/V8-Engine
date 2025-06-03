@@ -52,6 +52,24 @@
       "parentUuid": "40411c79_d7463f64",
       "revId": "a02ba4884addff1c2c0942f4770d6f38f45c4c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75ad477_89755588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-03T15:12:49Z",
+      "side": 1,
+      "message": "This is spec-unreachable because `kExprBr, 0,` makes all following instructions in this block spec-unreachable (you could e.g. drop the local gets after it and it would still validate).\nI can try to craft a repro tomorrow. (Or you try it with the if else described above using the if instruction not br_if. (I\u0027m not 100% sure that this scenario does reproduce it though, I just *think* it does. :)))",
+      "parentUuid": "430ec9f3_177dce08",
+      "revId": "a02ba4884addff1c2c0942f4770d6f38f45c4c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
