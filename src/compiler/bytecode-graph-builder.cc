@@ -3867,6 +3867,30 @@ void BytecodeGraphBuilder::VisitForInStep() {
   environment()->BindRegister(index_reg, index, Environment::kAttachFrameState);
 }
 
+void BytecodeGraphBuilder::VisitForOfArrayIterator() {
+  PrepareEagerCheckpoint();
+  // Node* receiver =
+  //     environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  // FeedbackSource load_feedback =
+  //     CreateFeedbackSource(bytecode_iterator().GetIndexOperand(1));
+  // FeedbackSource call_feedback =
+  //     CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
+  // const Operator* op = javascript()->GetIterator(load_feedback,
+  // call_feedback);
+
+  // JSTypeHintLowering::LoweringResult lowering =
+  // TryBuildSimplifiedGetIterator(
+  //     op, receiver, load_feedback.slot, call_feedback.slot);
+  // if (lowering.IsExit()) return;
+
+  // DCHECK(!lowering.Changed());
+  // static_assert(JSGetIteratorNode::ReceiverIndex() == 0);
+  // static_assert(JSGetIteratorNode::FeedbackVectorIndex() == 1);
+  // DCHECK(IrOpcode::IsFeedbackCollectingOpcode(op->opcode()));
+  // Node* iterator = NewNode(op, receiver, feedback_vector_node());
+  // environment()->BindAccumulator(iterator, Environment::kAttachFrameState);
+}
+
 void BytecodeGraphBuilder::VisitGetIterator() {
   PrepareEagerCheckpoint();
   Node* receiver =

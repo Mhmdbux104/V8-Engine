@@ -3147,13 +3147,23 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
   builder()->LoadFalse();
   builder()->StoreAccumulatorInRegister(done);
 
+  Register is_js_array_iterator;
+  if (v8_flags.for_of_optimization) {
+    is_js_array_iterator = register_allocator()->NewRegister();
+    builder()
+        ->CallRuntime(Runtime::kCheckJSArrayIterator, iterator.object())
+        .StoreAccumulatorInRegister(is_js_array_iterator);
+
+    builder()->CallRuntime(Runtime::kDebugPrint, is_js_array_iterator);
+    // builder()->CallRuntime(Runtime::kDebugPrint, iterator.object());
+  }
+
   BuildTryFinally(
       // Try block.
       [&]() {
         LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt,
                                  feedback_spec());
         LoopScope loop_scope(this, &loop_builder);
-
         // This doesn't need a HoleCheckElisionScope because BuildTryFinally
         // already makes one for try blocks.
 

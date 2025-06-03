@@ -12,6 +12,7 @@
 #include "src/execution/messages.h"
 #include "src/handles/maybe-handles.h"
 #include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
+#include "src/objects/heap-object.h"
 #include "src/objects/map-updater.h"
 #include "src/objects/property-descriptor-object.h"
 #include "src/objects/property-descriptor.h"
@@ -1303,6 +1304,17 @@ RUNTIME_FUNCTION(Runtime_CreateIterResultObject) {
   DirectHandle<Object> done = args.at(1);
   return *isolate->factory()->NewJSIteratorResult(
       value, Object::BooleanValue(*done, isolate));
+}
+
+RUNTIME_FUNCTION(Runtime_CheckJSArrayIterator) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+
+  DirectHandle<Object> iterator = args.at(0);
+  if (IsJSArrayIterator(*iterator)) {
+    return ReadOnlyRoots(isolate).true_value();
+  }
+  return ReadOnlyRoots(isolate).false_value();
 }
 
 RUNTIME_FUNCTION(Runtime_CreateDataProperty) {
