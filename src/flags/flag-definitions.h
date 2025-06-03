@@ -468,8 +468,8 @@ DEFINE_BOOL_READONLY(conservative_stack_scanning, true,
 DEFINE_EXPERIMENTAL_FEATURE(conservative_stack_scanning,
                             "use conservative stack scanning")
 #endif  // V8_ENABLE_DIRECT_HANDLE
-DEFINE_IMPLICATION(conservative_stack_scanning,
-                   scavenger_conservative_object_pinning)
+// DEFINE_IMPLICATION(conservative_stack_scanning,
+//                    scavenger_conservative_object_pinning)
 
 #ifdef V8_ENABLE_DIRECT_HANDLE
 #define V8_ENABLE_DIRECT_HANDLE_BOOL true
