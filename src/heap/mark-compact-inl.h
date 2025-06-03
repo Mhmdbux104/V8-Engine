@@ -37,8 +37,10 @@ void MarkCompactCollector::MarkRootObject(
     Root root, Tagged<HeapObject> obj,
     MarkingHelper::WorklistTarget target_worklist) {
   DCHECK(ReadOnlyHeap::Contains(obj) || heap_->Contains(obj));
-  MarkingHelper::TryMarkAndPush(heap_, local_marking_worklists_.get(),
-                                marking_state_, target_worklist, obj);
+  if (!in_conservative_stack_scanning_) {
+    MarkingHelper::TryMarkAndPush(heap_, local_marking_worklists_.get(),
+                                  marking_state_, target_worklist, obj);
+  }
   if (V8_UNLIKELY(in_conservative_stack_scanning_)) {
     DCHECK_EQ(root, Root::kStackRoots);
     MemoryChunk* chunk = MemoryChunk::FromHeapObject(obj);
