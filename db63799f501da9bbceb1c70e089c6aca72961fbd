@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e959f1_5ba48160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-03T09:27:14Z",
+      "side": 1,
+      "message": "Nico, PTAL\nMarja, FYI, this is a followup to a suggestion you made in a PM",
+      "revId": "db63799f501da9bbceb1c70e089c6aca72961fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
