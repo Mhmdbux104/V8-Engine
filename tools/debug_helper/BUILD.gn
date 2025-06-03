@@ -14,6 +14,10 @@ config("internal_config") {
 
   configs = [ "../..:v8_tracing_config" ]
 
+  if (current_cpu == "arm64") {
+    cflags = [ "-ffixed-x25" ]
+  }
+
   include_dirs = [
     ".",
     "../..",

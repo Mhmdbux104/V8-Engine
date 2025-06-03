@@ -869,6 +869,10 @@ config("internal_config_base") {
     "$target_gen_dir",
     "$target_gen_dir/include",
   ]
+
+  if (current_cpu == "arm64") {
+    cflags = [ "-ffixed-x25" ]
+  }
 }
 
 config("internal_config") {
@@ -973,6 +977,9 @@ config("external_config") {
     if (!is_clang) {
       libs = [ "atomic" ]
     }
+  }
+  if (current_cpu == "arm64") {
+    cflags = [ "-ffixed-x25" ]
   }
 }
 
