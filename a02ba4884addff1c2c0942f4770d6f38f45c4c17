@@ -34,6 +34,24 @@
       "parentUuid": "4bf689a0_70e2e63c",
       "revId": "a02ba4884addff1c2c0942f4770d6f38f45c4c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430ec9f3_177dce08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-06-03T15:09:38Z",
+      "side": 1,
+      "message": "Many thanks for the detailed explanation, it makes sense. However, I am struggling to write a reproducer! I think the below code represents what you\u0027re describing, but it doesn\u0027t crash d8. What am I missing?\n\nkExprBlock, sig_v_v,\nkExprLocalGet, 0,\nkExprLocalGet, 1,\nkExprI32GtS,\nkExprBrIf, 0,\nkExprBr, 0,\nkExprLocalGet, 0,\nkExprLocalGet, 1,\n...wasmI32Const(64),\nkNumericPrefix, kExprMemoryCopy, 0, 0,\nkExprEnd,",
+      "parentUuid": "40411c79_d7463f64",
+      "revId": "a02ba4884addff1c2c0942f4770d6f38f45c4c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
