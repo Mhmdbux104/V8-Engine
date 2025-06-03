@@ -2431,6 +2431,19 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   std::shared_ptr<v8::TaskRunner> task_runner() const { return task_runner_; }
 
+<<<<<<< PATCH SET (14e038 [heap] Create 10MB redzone at the start of each cage)
+  void PrintNumberStringCacheStats(const char* comment, bool final_summary);
+
+#ifdef V8_COMPRESS_POINTERS
+  void CreateRedZones();
+  bool HasRedZones() const { return has_red_zones_; }
+#endif  // V8_COMPRESS_POINTERS
+
+||||||| BASE
+  void PrintNumberStringCacheStats(const char* comment, bool final_summary);
+
+=======
+>>>>>>> BASE      (7732a8 [maglev] Improve inlining printouts)
  private:
   explicit Isolate(IsolateGroup* isolate_group);
   ~Isolate();
@@ -2934,6 +2947,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 #endif
 
   bool is_frozen_ = false;
+
+  bool has_red_zones_ = false;
 
   friend class GlobalSafepoint;
   friend class heap::HeapTester;
