@@ -16,6 +16,46 @@
       "message": "Bots are green now, PTAL.",
       "revId": "31528fc3b10efbc0a59b84ba3b473d93f770ff5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261b521e_f6130455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-03T08:03:19Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "31528fc3b10efbc0a59b84ba3b473d93f770ff5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d53c2a0_adc0b96c",
+        "filename": "src/utils/boxed-float.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-03T08:03:19Z",
+      "side": 1,
+      "message": "Thumbs up for the `V8_WARN_UNUSED_RESULT`, but from the name alone it is not obvious that this function does not modify this object. Maybe `to_quiet_nan` or `silenced_nan` instead? But no strong opinion on the name, but we should at least mark this function `const` to make it a bit more obvious that this is not modifying the current object.\n\nSame for the `Float64` below.",
+      "range": {
+        "startLine": 50,
+        "startChar": 32,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "31528fc3b10efbc0a59b84ba3b473d93f770ff5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
