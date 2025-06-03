@@ -126,7 +126,8 @@ AllocationResult HeapAllocator::AllocateRawWithLightRetrySlowPath(
   return AllocateRawWithLightRetrySlowPath(Allocate, RetryAllocate, allocation);
 }
 
-void HeapAllocator::CollectGarbage(AllocationType allocation) {
+void HeapAllocator::CollectGarbage(
+    AllocationType allocation, PerformHeapLimitCheck perform_heap_limit_check) {
   if (IsSharedAllocationType(allocation)) {
     heap_->CollectGarbageShared(local_heap_,
                                 GarbageCollectionReason::kAllocationFailure);
@@ -134,7 +135,8 @@ void HeapAllocator::CollectGarbage(AllocationType allocation) {
     // On the main thread we can directly start the GC.
     AllocationSpace space_to_gc = AllocationTypeToGCSpace(allocation);
     heap_->CollectGarbage(space_to_gc,
-                          GarbageCollectionReason::kAllocationFailure);
+                          GarbageCollectionReason::kAllocationFailure,
+                          kNoGCCallbackFlags, perform_heap_limit_check);
   } else {
     // Request GC from main thread.
     heap_->CollectGarbageFromAnyThread(local_heap_);
@@ -444,6 +446,14 @@ bool HeapAllocator::ReachedAllocationTimeout() {
 }
 
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
+
+bool HeapAllocator::ReachedHeapLimit(AllocationType allocation) {
+  if (IsSharedAllocationType(allocation)) {
+    return heap_->isolate()->shared_space_isolate()->heap()->ReachedHeapLimit();
+  } else {
+    return heap_->ReachedHeapLimit();
+  }
+}
 
 }  // namespace internal
 }  // namespace v8
