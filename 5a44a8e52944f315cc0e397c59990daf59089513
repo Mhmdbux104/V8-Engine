@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d4f44000_46e9969e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-03T10:52:30Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5a44a8e52944f315cc0e397c59990daf59089513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "61953894_5481a2f4",
         "filename": "src/objects/map.cc",
         "patchSetId": 1
