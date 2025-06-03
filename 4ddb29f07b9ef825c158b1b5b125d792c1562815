@@ -16,6 +16,41 @@
       "message": "somehow didn\u0027t upload it right, trying to get this re-marked as a revert",
       "revId": "4ddb29f07b9ef825c158b1b5b125d792c1562815",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9030ca_a8783da9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-03T07:58:45Z",
+      "side": 1,
+      "message": "Hm, I don\u0027t agree with the plan to revert reverts to make relands rubber-stampable, even if the reland is unmodified (especially in cases where it\u0027s only unmmodified because the fix(es) landed separately).",
+      "parentUuid": "ee30fb31_40a4084f",
+      "revId": "4ddb29f07b9ef825c158b1b5b125d792c1562815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5475ae_5ede1d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-03T07:58:45Z",
+      "side": 1,
+      "message": "LGTM to reland.",
+      "revId": "4ddb29f07b9ef825c158b1b5b125d792c1562815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
