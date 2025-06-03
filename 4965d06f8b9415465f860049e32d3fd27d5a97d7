@@ -39,6 +39,30 @@
       },
       "revId": "4965d06f8b9415465f860049e32d3fd27d5a97d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40994394_db3f32ae",
+        "filename": "include/v8-object.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-06-03T11:56:12Z",
+      "side": 1,
+      "message": "Done, also for `GetHumanReadableName`.",
+      "parentUuid": "3e8437f6_9c6bb171",
+      "range": {
+        "startLine": 567,
+        "startChar": 56,
+        "endLine": 567,
+        "endChar": 66
+      },
+      "revId": "4965d06f8b9415465f860049e32d3fd27d5a97d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
