@@ -55,11 +55,10 @@ SemiSpace::SemiSpace(Heap* heap, SemiSpaceId semispace)
     : Space(heap, NEW_SPACE, nullptr), id_(semispace) {}
 
 SemiSpace::~SemiSpace() {
-  const bool is_marking = heap_->isolate()->isolate_data()->is_marking();
   while (!memory_chunk_list_.Empty()) {
     MutablePageMetadata* page = memory_chunk_list_.front();
     memory_chunk_list_.Remove(page);
-    if (is_marking) {
+    if (id_ == kToSpace) {
       page->ClearLiveness();
     }
     heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, page);
@@ -517,6 +516,9 @@ SemiSpaceNewSpace::AllocateOnNewPageBeyondCapacity(
 
 bool SemiSpaceNewSpace::AddParkedAllocationBuffer(
     int size_in_bytes, AllocationAlignment alignment) {
+  if (!should_use_parked_allocation_buffers_) {
+    return false;
+  }
   int parked_size = 0;
   Address start = 0;
   for (auto it = parked_allocation_buffers_.begin();
@@ -541,6 +543,7 @@ bool SemiSpaceNewSpace::AddParkedAllocationBuffer(
 
 void SemiSpaceNewSpace::ResetParkedAllocationBuffers() {
   parked_allocation_buffers_.clear();
+  should_use_parked_allocation_buffers_ = true;
 }
 
 int SemiSpaceNewSpace::GetSpaceRemainingOnCurrentPageForTesting() {
