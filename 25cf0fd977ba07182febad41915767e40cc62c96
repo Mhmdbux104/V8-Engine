@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81239e86_fcb421c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-03T03:15:05Z",
+      "side": 1,
+      "message": "I\u0027ve removed the DEPS update since the V8 DEPS roll should happen in less than an hour.",
+      "revId": "25cf0fd977ba07182febad41915767e40cc62c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
