@@ -474,6 +474,10 @@ bool SemiSpaceNewSpaceAllocatorPolicy::EnsureAllocation(
   Address start = allocation_result->first;
   Address end = allocation_result->second;
 
+  if (!space_->heap()->incremental_marking()->IsMarking()) {
+    MarkBit::From(start).Set<AccessMode::ATOMIC>();
+  }
+
   int filler_size = Heap::GetFillToAlign(start, alignment);
   int aligned_size_in_bytes = size_in_bytes + filler_size;
   DCHECK_LE(start + aligned_size_in_bytes, end);

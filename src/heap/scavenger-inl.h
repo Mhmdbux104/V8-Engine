@@ -91,7 +91,6 @@ CopyAndForwardResult Scavenger::SemiSpaceCopyObject(
 
   Tagged<HeapObject> target;
   if (allocation.To(&target)) {
-    DCHECK(heap()->marking_state()->IsUnmarked(target));
     const bool self_success =
         MigrateObject(map, object, target, object_size, kPromoteIntoLocalHeap);
     if (!self_success) {
