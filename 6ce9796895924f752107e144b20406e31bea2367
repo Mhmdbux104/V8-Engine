@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2abae6d_7578d7bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-03T07:04:59Z",
+      "side": 1,
+      "message": "FYI this seems to significantly regress `V8 C++:duration_avg`, see https://chromeperf.appspot.com/group_report?group_id\u003d2d8bb3c2-ed94-4058-aace-6c8728249c47.",
+      "revId": "6ce9796895924f752107e144b20406e31bea2367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
