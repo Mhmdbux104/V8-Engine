@@ -52,6 +52,24 @@
       "parentUuid": "61399ed2_3f5846c7",
       "revId": "4afa29fafff5162c348a59f930074b4824b9b21e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79c34b9_d530c0be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-06-03T08:13:45Z",
+      "side": 1,
+      "message": "Looks like the failures are caused by some other patch(es), not by 6562942.",
+      "parentUuid": "ef2bc972_145c8c5d",
+      "revId": "4afa29fafff5162c348a59f930074b4824b9b21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
