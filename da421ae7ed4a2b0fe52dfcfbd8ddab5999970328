@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb7f094_5da99cdc",
+        "filename": "src/objects/code.h",
+        "patchSetId": 86
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-06-03T05:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4035530_656dbe62",
+      "range": {
+        "startLine": 322,
+        "startChar": 5,
+        "endLine": 322,
+        "endChar": 52
+      },
+      "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f60223f5_9ec5c62a",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-05-30T09:10:49Z",
       "side": 1,
       "message": "instruction/meta data addresses.",
+      "range": {
+        "startLine": 324,
+        "startChar": 36,
+        "endLine": 324,
+        "endChar": 40
+      },
+      "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ed910b_23168df4",
+        "filename": "src/objects/code.h",
+        "patchSetId": 86
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-06-03T05:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f60223f5_9ec5c62a",
       "range": {
         "startLine": 324,
         "startChar": 36,
@@ -100,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a134a66d_3b53ea4a",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 86
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-06-03T05:44:56Z",
+      "side": 1,
+      "message": "No, I mean `ISA` (Instruction set architecture) here.",
+      "parentUuid": "200c63ec_895f845e",
+      "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "840f13cd_49124e43",
         "filename": "src/snapshot/read-only-serializer.cc",
         "patchSetId": 86
@@ -111,6 +177,30 @@
       "writtenOn": "2025-05-30T09:10:49Z",
       "side": 1,
       "message": "Typo: \n```\n// In order to ensure predictable state of placeholder builtins Code\n// objects after serialization we replace their fields with the contents\n// of kIllegal builtin.\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 66
+      },
+      "revId": "da421ae7ed4a2b0fe52dfcfbd8ddab5999970328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910ced22_19aadbec",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 86
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-06-03T05:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "840f13cd_49124e43",
       "range": {
         "startLine": 102,
         "startChar": 7,
