@@ -16,6 +16,7 @@ int SandboxHardwareSupport::sandbox_pkey_ =
     base::MemoryProtectionKey::kNoMemoryProtectionKey;
 int SandboxHardwareSupport::extension_pkey_ =
     base::MemoryProtectionKey::kNoMemoryProtectionKey;
+bool SandboxHardwareSupport::is_active_ = false;
 
 // static
 bool SandboxHardwareSupport::TryActivateBeforeThreadCreation() {
@@ -37,6 +38,28 @@ bool SandboxHardwareSupport::TryActivateBeforeThreadCreation() {
     return false;
   }
 
+  is_active_ = true;
+
+  DCHECK(IsActive());
+
+  EnableForCurrentThread();
+
+  return true;
+}
+
+// static
+bool SandboxHardwareSupport::IsActive() {
+  DCHECK_EQ(is_active_,
+            sandbox_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey);
+  DCHECK_EQ(is_active_, extension_pkey_ !=
+                            base::MemoryProtectionKey::kNoMemoryProtectionKey);
+  return is_active_;
+}
+
+// static
+void SandboxHardwareSupport::EnableForCurrentThread() {
+  if (!IsActive()) return;
+
   // Signal handlers may run without access to any non-default pkeys (for
   // example on older Linux kernels). As such, they must all be registered with
   // SA_ONSTACK and we must have an alternative stack available. Otherwise,
@@ -53,22 +76,8 @@ bool SandboxHardwareSupport::TryActivateBeforeThreadCreation() {
   // the extension_pkey_ to it here. For now, only the main thread should ever
   // execute sandboxed code, but in the future we might have to do the same for
   // other thread's stacks.
-  CHECK(base::MemoryProtectionKey::SetKeyForCurrentStack(extension_pkey_));
-
-  DCHECK(IsActive());
-  return true;
-}
-
-// static
-bool SandboxHardwareSupport::IsActive() {
-  DCHECK_IMPLIES(
-      sandbox_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey,
-      extension_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey &&
-          extension_pkey_ != sandbox_pkey_);
-  DCHECK_IMPLIES(
-      sandbox_pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey,
-      extension_pkey_ == base::MemoryProtectionKey::kNoMemoryProtectionKey);
-  return sandbox_pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey;
+  CHECK(
+      base::MemoryProtectionKey::SetKeyForCurrentThreadsStack(extension_pkey_));
 }
 
 // static
@@ -83,6 +92,8 @@ void SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(Address addr,
                                                                   size_t size) {
   if (!IsActive()) return;
 
+  // TODO(saelo): do we want to do this here?
+  addr = RoundDown(addr, 0x1000);
   CHECK(base::MemoryProtectionKey::SetPermissionsAndKey(
       {addr, size}, v8::PageAllocator::Permission::kReadWrite,
       extension_pkey_));
@@ -101,7 +112,9 @@ void SandboxHardwareSupport::RegisterReadOnlyMemoryInsideSandbox(
 
 // static
 void SandboxHardwareSupport::EnterSandboxedExecutionModeForCurrentThread() {
-  DCHECK(!CurrentThreadIsInSandboxedExecutionMode());
+  if (!IsActive()) return;
+
+  DCHECK_EQ(CurrentSandboxingMode(), CodeSandboxingMode::kUnsandboxed);
   base::MemoryProtectionKey::SetPermissionsForKey(
       base::MemoryProtectionKey::kDefaultProtectionKey,
       base::MemoryProtectionKey::Permission::kDisableWrite);
@@ -109,16 +122,22 @@ void SandboxHardwareSupport::EnterSandboxedExecutionModeForCurrentThread() {
 
 // static
 void SandboxHardwareSupport::ExitSandboxedExecutionModeForCurrentThread() {
+  if (!IsActive()) return;
+
   base::MemoryProtectionKey::SetPermissionsForKey(
       base::MemoryProtectionKey::kDefaultProtectionKey,
       base::MemoryProtectionKey::Permission::kNoRestrictions);
 }
 
 // static
-bool SandboxHardwareSupport::CurrentThreadIsInSandboxedExecutionMode() {
-  return base::MemoryProtectionKey::GetKeyPermission(
-             base::MemoryProtectionKey::kDefaultProtectionKey) ==
-         base::MemoryProtectionKey::Permission::kDisableWrite;
+CodeSandboxingMode SandboxHardwareSupport::CurrentSandboxingMode() {
+  if (base::MemoryProtectionKey::GetKeyPermission(
+          base::MemoryProtectionKey::kDefaultProtectionKey) ==
+      base::MemoryProtectionKey::Permission::kDisableWrite) {
+    return CodeSandboxingMode::kSandboxed;
+  } else {
+    return CodeSandboxingMode::kUnsandboxed;
+  }
 }
 
 #ifdef DEBUG

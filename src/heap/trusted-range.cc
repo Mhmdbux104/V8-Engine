@@ -69,6 +69,13 @@ bool TrustedRange::InitReservation(size_t requested) {
                                            PageAllocator::kNoAccess));
   }
 
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  // TODO(xxx): remove this workaround. Currently needed for the
+  // WasmToJSWrapper to be able to write the wrapper_budget (which can probably
+  // be moved into the sandbox?).
+  SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(base(), size());
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+
   return success;
 }
 

@@ -21,7 +21,14 @@ RegExpStackScope::~RegExpStackScope() {
   regexp_stack_->ResetIfEmpty();
 }
 
-RegExpStack::RegExpStack() : thread_local_(this) {}
+RegExpStack::RegExpStack() : thread_local_(this) {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  // TODO(XXX): determine if this is always safe to be corrupted by an attacker,
+  // and if so, move it into the sandbox.
+  SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(
+      reinterpret_cast<Address>(&static_stack_), kStaticStackSize);
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+}
 
 RegExpStack::~RegExpStack() { thread_local_.FreeAndInvalidate(); }
 
@@ -75,6 +82,12 @@ Address RegExpStack::EnsureCapacity(size_t size) {
   if (thread_local_.memory_size_ < size) {
     if (size < kMinimumDynamicStackSize) size = kMinimumDynamicStackSize;
     uint8_t* new_memory = NewArray<uint8_t>(size);
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+    // TODO(XXX): determine if this is always safe to be corrupted by an
+    // attacker, and if so, move it into the sandbox.
+    SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(
+        reinterpret_cast<Address>(new_memory), size);
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
     if (thread_local_.memory_size_ > 0) {
       // Copy original memory into top of new memory.
       MemCopy(new_memory + size - thread_local_.memory_size_,

@@ -123,7 +123,7 @@ class V8_BASE_EXPORT MemoryProtectionKey {
   //
   // This will attempt to determine the start and size of the current thread's
   // stack, then tag that memory with the given key.
-  static bool SetKeyForCurrentStack(int key);
+  static bool SetKeyForCurrentThreadsStack(int key);
 };
 
 }  // namespace base

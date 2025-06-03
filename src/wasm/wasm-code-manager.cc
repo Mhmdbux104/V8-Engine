@@ -998,6 +998,12 @@ NativeModule::NativeModule(WasmEnabledFeatures enabled_features,
 
     std::fill_n(tiering_budgets_.get(), module_->num_declared_functions,
                 v8_flags.wasm_tiering_budget);
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+    // TODO(XXX): move this array into the sandbox.
+    SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(
+        reinterpret_cast<Address>(tiering_budgets_.get()),
+        module_->num_declared_functions * sizeof(uint32_t));
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
   }
 
   if (v8_flags.wasm_jitless) return;
