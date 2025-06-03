@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc58b12_62f0ae88",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-03T07:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f63809_bd2f0787",
+      "revId": "3975e8d90ad5a31b0589d21fc365c013548f6ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b917e33_f2481145",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-06-03T05:54:31Z",
       "side": 1,
       "message": "Let\u0027s guard against overflow here too. I guess this source location is too far removed to check against \"max_length * 5\", but a DCHECK would be fine. Wdyt?",
+      "revId": "3975e8d90ad5a31b0589d21fc365c013548f6ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018ef034_d1907687",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-03T07:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b917e33_f2481145",
       "revId": "3975e8d90ad5a31b0589d21fc365c013548f6ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
