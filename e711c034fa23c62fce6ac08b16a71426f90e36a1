@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae98e094_81091a68",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-03T08:18:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "accdd967_fcfcd68f",
+      "range": {
+        "startLine": 200,
+        "startChar": 8,
+        "endLine": 200,
+        "endChar": 56
+      },
+      "revId": "e711c034fa23c62fce6ac08b16a71426f90e36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0164525d_608fe46a",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7adb998_2a436316",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-03T08:18:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0164525d_608fe46a",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 0
+      },
+      "revId": "e711c034fa23c62fce6ac08b16a71426f90e36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a720cea3_df1cb206",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-06-03T08:08:58Z",
       "side": 1,
       "message": "Nit: create a method in `bool IsUnreachable(BasicBlock* block)`.",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 66
+      },
+      "revId": "e711c034fa23c62fce6ac08b16a71426f90e36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84634324_eb2e24bf",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-03T08:18:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a720cea3_df1cb206",
       "range": {
         "startLine": 237,
         "startChar": 0,
