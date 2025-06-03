@@ -70,6 +70,24 @@
       "parentUuid": "5bb07f94_01b87ca0",
       "revId": "577e208deba3d1244f23832fc22728a4cae3c963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd26ac0b_94b17498",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-06-03T10:31:53Z",
+      "side": 1,
+      "message": "I\u0027m double checking that this is the only call site and sending you a CL for review shortly. Thanks!",
+      "parentUuid": "9c77932e_ecca91d0",
+      "revId": "577e208deba3d1244f23832fc22728a4cae3c963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
