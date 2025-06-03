@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d476168c_41887660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-03T10:03:31Z",
+      "side": 1,
+      "message": "Igor: PTAL.\n\nMilad: FYI.",
+      "revId": "5a44a8e52944f315cc0e397c59990daf59089513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61953894_5481a2f4",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-03T10:03:31Z",
+      "side": 1,
+      "message": "This check was reported failing at https://chromium-review.googlesource.com/c/v8/v8/+/6594352/comments/72b4a8bc_48ef82f1. It\u0027s simply not applicable to Wasm maps, which reuse the \"instance descriptors\" field since crrev.com/c/6383040, but previously weren\u0027t processed by this function.",
+      "range": {
+        "startLine": 716,
+        "startChar": 8,
+        "endLine": 716,
+        "endChar": 17
+      },
+      "revId": "5a44a8e52944f315cc0e397c59990daf59089513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e64082_ed5960de",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-03T10:03:31Z",
+      "side": 0,
+      "message": "This comment was a lie since crrev.com/c/2179322.",
+      "range": {
+        "startLine": 714,
+        "startChar": 6,
+        "endLine": 715,
+        "endChar": 39
+      },
+      "revId": "472a9aec721e55f98e07e29d32b7c8bc2f573262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
