@@ -488,6 +488,9 @@ bool SemiSpaceNewSpaceAllocatorPolicy::EnsureAllocation(
     limit = std::min(end, start + used);
   } else {
     limit = allocator_->ComputeLimit(start, end, aligned_size_in_bytes);
+    if (!space_->heap()->incremental_marking()->IsMarking()) {
+      MarkBit::From(start).Set<AccessMode::ATOMIC>();
+    }
   }
   CHECK_LE(limit, end);
 

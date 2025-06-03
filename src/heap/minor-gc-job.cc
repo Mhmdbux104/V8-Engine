@@ -11,6 +11,7 @@
 #include "src/flags/flags.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/scavenger.h"
 #include "src/init/v8.h"
 #include "src/tasks/cancelable-task.h"
 
@@ -69,21 +70,28 @@ class ScheduleMinorGCTaskObserver final : public AllocationObserver {
   }
 
   intptr_t GetNextStepSize() final {
+    static constexpr size_t kMaxstepSize = 64 * MB;
     const size_t new_space_threshold = YoungGenerationTaskTriggerSize(heap_);
     const size_t new_space_size = YoungGenerationSize(heap_);
     if (new_space_size < new_space_threshold) {
-      return new_space_threshold - new_space_size;
+      return std::min(kMaxstepSize, new_space_threshold - new_space_size);
     }
     // Force a step on next allocation.
     return 1;
   }
 
   void Step(int, Address, size_t) final {
+    if (YoungGenerationSize(heap_) < YoungGenerationTaskTriggerSize(heap_)) {
+      return;
+    }
     job_->TryScheduleTask();
     // Remove this observer. It will be re-added after a GC.
     heap_->allocator()->new_space_allocator()->RemoveAllocationObserver(this);
     DCHECK(was_added_to_space_);
     was_added_to_space_ = false;
+    if (!v8_flags.minor_ms) {
+      heap_->scavenger_collector_->Prepare();
+    }
   }
 
  private:

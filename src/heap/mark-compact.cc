@@ -67,6 +67,7 @@
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/remembered-set.h"
 #include "src/heap/safepoint.h"
+#include "src/heap/scavenger.h"
 #include "src/heap/slot-set.h"
 #include "src/heap/spaces-inl.h"
 #include "src/heap/sweeper.h"
@@ -412,6 +413,8 @@ void MarkCompactCollector::StartMarking(
   if (v8_flags.sticky_mark_bits) {
     heap()->Unmark();
   }
+
+  heap_->scavenger_collector_->CancelPreparation();
 
 #ifdef V8_COMPRESS_POINTERS
   heap_->young_external_pointer_space()->StartCompactingIfNeeded();
