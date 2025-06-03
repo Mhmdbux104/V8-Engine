@@ -892,7 +892,8 @@ void ScavengerCollector::CollectGarbage() {
       YoungGenerationConservativeStackVisitor stack_visitor(
           isolate_, &conservative_pinning_visitor);
       // Marker was already set by Heap::CollectGarbage.
-      heap_->IterateConservativeStackRoots(&stack_visitor, stack_scan_mode);
+      heap_->IterateConservativeStackRoots(isolate_, &stack_visitor,
+                                           stack_scan_mode);
       if (V8_UNLIKELY(v8_flags.stress_scavenger_conservative_object_pinning)) {
         TreatConservativelyVisitor handles_visitor(&stack_visitor, heap_);
         heap_->IterateRootsForPrecisePinning(&handles_visitor);

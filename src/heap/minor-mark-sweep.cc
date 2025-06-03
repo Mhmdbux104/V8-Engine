@@ -695,8 +695,7 @@ void MinorMarkSweepCollector::MarkRootsFromConservativeStack(
   TRACE_GC(heap_->tracer(), GCTracer::Scope::CONSERVATIVE_STACK_SCANNING);
 
   MinorMSConservativeStackVisitor stack_visitor(heap_->isolate(), root_visitor);
-
-  heap_->IterateConservativeStackRoots(&stack_visitor,
+  heap_->IterateConservativeStackRoots(heap_->isolate(), &stack_visitor,
                                        Heap::StackScanMode::kFull);
 }
 

@@ -96,7 +96,9 @@ LocalHeap::LocalHeap(Heap* heap, ThreadKind kind,
     Isolate::SetCurrent(heap_->isolate());
     LocalHeap::SetCurrent(this);
   }
+#ifdef USE_SIMULATOR
   stack_.SetScanSimulatorCallback(Isolate::IterateRegistersAndStackOfSimulator);
+#endif
 }
 
 LocalHeap::~LocalHeap() {
