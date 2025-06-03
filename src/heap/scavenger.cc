@@ -9,6 +9,7 @@
 #include <optional>
 #include <unordered_map>
 
+#include "src/base/logging.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate-inl.h"
@@ -48,6 +49,7 @@
 #include "src/objects/slots.h"
 #include "src/objects/transitions-inl.h"
 #include "src/utils/utils-inl.h"
+#include "v8-internal.h"
 
 namespace v8 {
 namespace internal {
@@ -303,7 +305,10 @@ void ScavengerCollector::JobTask::ConcurrentScavengePages(
 }
 
 ScavengerCollector::ScavengerCollector(Heap* heap)
-    : isolate_(heap->isolate()), heap_(heap), quarantined_page_sweeper_(heap) {}
+    : isolate_(heap->isolate()),
+      heap_(heap),
+      quarantined_page_sweeper_(heap),
+      preparation_job_(this) {}
 
 namespace {
 
@@ -393,12 +398,9 @@ class YoungGenerationConservativeStackVisitor
         [](const PageMetadata* page) {
           return page->marking_bitmap()->IsClean();
         }));
-    DCHECK(std::all_of(
-        isolate_->heap()->semi_space_new_space()->from_space().begin(),
-        isolate_->heap()->semi_space_new_space()->from_space().end(),
-        [](const PageMetadata* page) {
-          return page->marking_bitmap()->IsClean();
-        }));
+    USE(isolate_);
+    // from space should have markbits set as a partial object start bitmap from
+    // the preparation job.
   }
 
   ~YoungGenerationConservativeStackVisitor() {
@@ -408,10 +410,8 @@ class YoungGenerationConservativeStackVisitor
         [](const PageMetadata* page) {
           return page->marking_bitmap()->IsClean();
         }));
-    for (PageMetadata* page :
-         isolate_->heap()->semi_space_new_space()->from_space()) {
-      page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
-    }
+    // From space markbits will be cleared regardless of this visitor after CSS
+    // is done.
   }
 
  private:
@@ -775,19 +775,34 @@ size_t ScavengerCollector::QuarantinedPageSweeper::JobTask::SweepPage(
   Address start = page->area_start();
   std::sort(pinned_objects_on_page.begin(), pinned_objects_on_page.end());
   size_t filler_size_on_page = 0;
-  for (const auto& [object_adress, object_size] : pinned_objects_on_page) {
-    DCHECK_LE(start, object_adress);
-    if (start != object_adress) {
-      size_t filler_size = object_adress - start;
+  const bool should_set_markbits = chunk->IsToPage();
+  MarkingBitmap* bitmap = page->marking_bitmap();
+  DCHECK(bitmap->IsClean());
+  for (const auto& [object_address, object_size] : pinned_objects_on_page) {
+    if (should_set_markbits) {
+      MarkingBitmap::MarkBitFromAddress(bitmap, object_address)
+          .Set<AccessMode::NON_ATOMIC>();
+    }
+    DCHECK_LE(start, object_address);
+    if (start != object_address) {
+      size_t filler_size = object_address - start;
       free_space_handler(heap_, start, filler_size, should_zap_);
+      if (should_set_markbits) {
+        MarkingBitmap::MarkBitFromAddress(bitmap, start)
+            .Set<AccessMode::NON_ATOMIC>();
+      }
       filler_size_on_page += filler_size;
     }
-    start = object_adress + object_size;
+    start = object_address + object_size;
   }
   Address end = page->area_end();
   if (start != end) {
     size_t filler_size = end - start;
     free_space_handler(heap_, start, filler_size, should_zap_);
+    if (should_set_markbits) {
+      MarkingBitmap::MarkBitFromAddress(bitmap, start)
+          .Set<AccessMode::NON_ATOMIC>();
+    }
     filler_size_on_page += filler_size;
   }
   return filler_size_on_page;
@@ -814,6 +829,8 @@ void ScavengerCollector::CollectGarbage() {
 
   DCHECK(surviving_new_large_objects_.empty());
   DCHECK(!quarantined_page_sweeper_.IsSweeping());
+
+  preparation_job_.Stop();
 
   SemiSpaceNewSpace* new_space = SemiSpaceNewSpace::From(heap_->new_space());
   new_space->GarbageCollectionPrologue();
@@ -898,6 +915,10 @@ void ScavengerCollector::CollectGarbage() {
         heap_->IterateRootsForPrecisePinning(&handles_visitor);
       }
     }
+    for (PageMetadata* page : new_space->from_space()) {
+      page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
+    }
+
     const bool is_using_precise_pinning =
         heap_->ShouldUsePrecisePinningForMinorGC();
     if (is_using_precise_pinning) {
@@ -1349,6 +1370,118 @@ void ScavengerCollector::ClearOldEphemerons() {
     } else {
       ++it;
     }
+  }
+}
+
+ScavengerCollector::PreparationJob::JobTask::JobTask(Heap* heap)
+    : heap_(heap),
+      current_page_(heap_->semi_space_new_space()
+                        ->to_space()
+                        .first_non_quarantined_page()),
+      new_space_top_(heap->allocator()
+                         ->new_space_allocator()
+                         ->GetOriginalTopAndLimit()
+                         .first),
+      trace_id_(reinterpret_cast<uint64_t>(this) ^
+                heap_->tracer()->CurrentEpoch(GCTracer::Scope::SCAVENGER)) {
+  CHECK_NE(new_space_top_, kNullAddress);
+}
+
+void ScavengerCollector::PreparationJob::JobTask::Run(JobDelegate* delegate) {
+  DCHECK(!delegate->IsJoiningThread());
+  TRACE_GC_EPOCH_WITH_FLOW(
+      heap_->tracer(), GCTracer::Scope::SCAVENGER_BACKGROUND_PREPARATION,
+      ThreadKind::kBackground, trace_id(),
+      TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
+  DCHECK(!is_done_.load(std::memory_order_relaxed));
+  PtrComprCageBase cage_base(heap_->isolate());
+  while (current_page_) {
+    if (delegate->ShouldYield()) {
+      TRACE_GC_NOTE("Scavenger preparation job preempted");
+      return;
+    }
+    DCHECK(current_page_->Chunk()->IsToPage());
+    MarkingBitmap* bitmap = current_page_->marking_bitmap();
+    Address current_object = current_page_->area_start();
+    while (current_object < current_page_->area_end()) {
+      MarkingBitmap::MarkBitFromAddress(bitmap, current_object)
+          .Set<AccessMode::NON_ATOMIC>();
+      DCHECK_IMPLIES(current_page_->ContainsLimit(new_space_top_),
+                     current_object <= new_space_top_);
+      if (current_object == new_space_top_) {
+        TRACE_GC_NOTE("Scavenger preparation job finished");
+        is_done_.store(true, std::memory_order_relaxed);
+        return;
+      }
+      Tagged<HeapObject> obj(HeapObject::FromAddress(current_object));
+      MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
+      const int size = obj->SizeFromMap(map_word.ToMap());
+      DCHECK_LT(0, size);
+      current_object += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
+      DCHECK_LE(current_object, current_page_->area_end());
+    }
+    current_page_ = current_page_->next_page();
+  }
+  UNREACHABLE();
+}
+
+void ScavengerCollector::PreparationJob::Start() {
+  DCHECK(!job_handle_ || !job_handle_->IsValid());
+
+  if (collector_->heap_->incremental_marking()->IsMarking()) {
+    return;
+  }
+
+  SemiSpaceNewSpace* new_space = collector_->heap_->semi_space_new_space();
+
+  static constexpr size_t kMinAvailableSize = 0;  // MB;
+  if (new_space->Available() < kMinAvailableSize) {
+    return;
+  }
+
+  static constexpr size_t kMinNewSpaceCapacity = 0;  // 8 * MB;
+  if (new_space->TotalCapacity() < kMinNewSpaceCapacity) {
+    return;
+  }
+
+  new_space->DisableParkedAllocationBuffersUntilNextGC();
+
+  auto job = std::make_unique<JobTask>(collector_->heap_);
+  job_trace_id_ = job->trace_id();
+  TRACE_GC_NOTE_WITH_FLOW("Scavenger preparation job started", job_trace_id_,
+                          TRACE_EVENT_FLAG_FLOW_OUT);
+  job_handle_ = V8::GetCurrentPlatform()->PostJob(v8::TaskPriority::kBestEffort,
+                                                  std::move(job));
+}
+
+void ScavengerCollector::PreparationJob::Stop() {
+  if (!job_handle_ || !job_handle_->IsValid()) {
+    return;
+  }
+  TRACE_GC_NOTE_WITH_FLOW("Scavenger preparation job stopped", job_trace_id_,
+                          TRACE_EVENT_FLAG_FLOW_IN);
+  job_handle_->Cancel();
+}
+
+void ScavengerCollector::PreparationJob::Cancel() {
+  if (v8_flags.minor_ms || !collector_->heap_->new_space()) {
+    DCHECK(!job_handle_ || !job_handle_->IsValid());
+    return;
+  }
+  if (collector_->heap_->incremental_marking()->IsMarking()) {
+    DCHECK(!job_handle_ || !job_handle_->IsValid());
+    // Don't clear markbits if incremental marking is running.
+    return;
+  }
+  Stop();
+  // This method is only called for starting mark compact GC and tear down.
+  TRACE_GC(collector_->heap_->tracer(),
+           GCTracer::Scope::MC_MARK_CLEAR_NEW_SPACE_MARKBITS);
+  SemiSpace& to_space = collector_->heap_->semi_space_new_space()->to_space();
+  PageMetadata* page = to_space.first_page();
+  while (page) {
+    page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
+    page = page->next_page();
   }
 }
 
