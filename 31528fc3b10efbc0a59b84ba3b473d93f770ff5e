@@ -56,6 +56,30 @@
       },
       "revId": "31528fc3b10efbc0a59b84ba3b473d93f770ff5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a2b218_50ee4187",
+        "filename": "src/utils/boxed-float.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-03T08:32:04Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "9d53c2a0_adc0b96c",
+      "range": {
+        "startLine": 50,
+        "startChar": 32,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "31528fc3b10efbc0a59b84ba3b473d93f770ff5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
