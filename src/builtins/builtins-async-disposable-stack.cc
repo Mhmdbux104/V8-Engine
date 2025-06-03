@@ -99,6 +99,9 @@ BUILTIN(AsyncDisposeFromSyncDispose) {
         .ToHandleChecked();
   } else {
     Tagged<Object> exception = isolate->exception();
+    if (isolate->is_execution_terminating()) {
+      return ReadOnlyRoots(isolate).exception();
+    }
     if (!isolate->is_catchable_by_javascript(exception)) {
       return {};
     }
