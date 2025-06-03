@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b24624_c976e42c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-03T08:54:11Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "e898cdb5011f8fcb98a56bcabde7556d8c913c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810c77ad_26cd22ba",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2917,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-03T08:54:11Z",
+      "side": 1,
+      "message": "nit: `at`",
+      "range": {
+        "startLine": 2917,
+        "startChar": 64,
+        "endLine": 2917,
+        "endChar": 66
+      },
+      "revId": "e898cdb5011f8fcb98a56bcabde7556d8c913c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe585a5e_2cb02cdf",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-03T08:54:11Z",
+      "side": 1,
+      "message": "That\u0027s not what the code below does though, is it? IIUC, if both `rhs` and `lhs` are quiet NaNs, then according this comment `rhs` should be returned, but the code below would return `lhs`.",
+      "range": {
+        "startLine": 186,
+        "startChar": 55,
+        "endLine": 187,
+        "endChar": 47
+      },
+      "revId": "e898cdb5011f8fcb98a56bcabde7556d8c913c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
