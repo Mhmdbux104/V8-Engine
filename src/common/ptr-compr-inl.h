@@ -27,21 +27,21 @@ PtrComprCageBase::PtrComprCageBase(const LocalIsolate* isolate)
     : address_(isolate->cage_base()) {}
 
 //
-// V8HeapCompressionSchemeImpl
+// V8HeapCompressionSchemeImplBase
 //
+
+#ifdef V8_COMPRESS_POINTERS
 
 constexpr Address kPtrComprCageBaseMask = ~(kPtrComprCageBaseAlignment - 1);
 
 // static
-template <typename Cage>
-constexpr Address V8HeapCompressionSchemeImpl<Cage>::GetPtrComprCageBaseAddress(
+constexpr Address V8HeapCompressionSchemeImplBase::GetPtrComprCageBaseAddress(
     Address on_heap_addr) {
   return RoundDown<kPtrComprCageBaseAlignment>(on_heap_addr);
 }
 
 // static
-template <typename Cage>
-Address V8HeapCompressionSchemeImpl<Cage>::GetPtrComprCageBaseAddress(
+Address V8HeapCompressionSchemeImplBase::GetPtrComprCageBaseAddress(
     PtrComprCageBase cage_base) {
   Address base = cage_base.address();
   V8_ASSUME((base & kPtrComprCageBaseMask) == base);
@@ -49,6 +49,12 @@ Address V8HeapCompressionSchemeImpl<Cage>::GetPtrComprCageBaseAddress(
       reinterpret_cast<void*>(base), kPtrComprCageBaseAlignment));
   return base;
 }
+
+#endif  // V8_COMPRESS_POINTERS
+
+//
+// V8HeapCompressionSchemeImpl
+//
 
 // static
 template <typename Cage>
@@ -298,14 +304,6 @@ V8_INLINE PtrComprCageBase GetPtrComprCageBase() {
 //
 // V8HeapCompressionSchemeImpl
 //
-
-// static
-template <typename Cage>
-constexpr Address V8HeapCompressionSchemeImpl<Cage>::GetPtrComprCageBaseAddress(
-    Address on_heap_addr) {
-  UNREACHABLE();
-  return {};
-}
 
 // static
 template <typename Cage>
