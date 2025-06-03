@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4574a5a_dfea2370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-03T11:33:04Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4965d06f8b9415465f860049e32d3fd27d5a97d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e8437f6_9c6bb171",
+        "filename": "include/v8-object.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-03T11:33:04Z",
+      "side": 1,
+      "message": "How about providing a nullptr implementation?",
+      "range": {
+        "startLine": 567,
+        "startChar": 56,
+        "endLine": 567,
+        "endChar": 66
+      },
+      "revId": "4965d06f8b9415465f860049e32d3fd27d5a97d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
