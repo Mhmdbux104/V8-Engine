@@ -35,6 +35,7 @@
 #include "src/heap/heap-allocator.h"
 #include "src/heap/marking-state.h"
 #include "src/heap/minor-gc-job.h"
+#include "src/heap/perform-heap-limit-check.h"
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/sweeper.h"
 #include "src/init/heap-symbols.h"
@@ -212,8 +213,6 @@ DEFINE_OPERATORS_FOR_FLAGS(GCFlags)
 class Heap final {
  public:
   enum class HeapGrowingMode { kSlow, kConservative, kMinimal, kDefault };
-
-  enum class PerformHeapLimitCheck { kYes, kNo };
 
   enum HeapState {
     NOT_IN_GC,
