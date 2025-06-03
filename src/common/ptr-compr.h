@@ -19,15 +19,20 @@ class Sandbox;
 // This is just a collection of common compression scheme related functions.
 // Each pointer compression cage then has its own compression scheme, which
 // mainly differes in the cage base address they use.
-template <typename Cage>
-class V8HeapCompressionSchemeImpl {
+
+class V8HeapCompressionSchemeImplBase {
  public:
+#ifdef V8_COMPRESS_POINTERS
   V8_INLINE static constexpr Address GetPtrComprCageBaseAddress(
       Address on_heap_addr);
-
   V8_INLINE static Address GetPtrComprCageBaseAddress(
       PtrComprCageBase cage_base);
+#endif  // V8_COMPRESS_POINTERS
+};
 
+template <typename Cage>
+class V8HeapCompressionSchemeImpl : public V8HeapCompressionSchemeImplBase {
+ public:
   // Compresses full-pointer representation of a tagged value to on-heap
   // representation.
   // Must only be used for compressing object pointers since this function
