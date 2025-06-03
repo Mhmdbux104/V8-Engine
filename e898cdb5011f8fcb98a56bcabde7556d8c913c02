@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64b318f_b0cfbd83",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2917,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-03T09:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "810c77ad_26cd22ba",
+      "range": {
+        "startLine": 2917,
+        "startChar": 64,
+        "endLine": 2917,
+        "endChar": 66
+      },
+      "revId": "e898cdb5011f8fcb98a56bcabde7556d8c913c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe585a5e_2cb02cdf",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-03T08:54:11Z",
       "side": 1,
       "message": "That\u0027s not what the code below does though, is it? IIUC, if both `rhs` and `lhs` are quiet NaNs, then according this comment `rhs` should be returned, but the code below would return `lhs`.",
+      "range": {
+        "startLine": 186,
+        "startChar": 55,
+        "endLine": 187,
+        "endChar": 47
+      },
+      "revId": "e898cdb5011f8fcb98a56bcabde7556d8c913c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c85760fd_d3cc390e",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-03T09:40:23Z",
+      "side": 1,
+      "message": "Ah, right, I changed the code again after writing the comment. Fixed the comment.",
+      "parentUuid": "fe585a5e_2cb02cdf",
       "range": {
         "startLine": 186,
         "startChar": 55,
