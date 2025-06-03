@@ -428,6 +428,15 @@ NodeProperties::InferMapsResult NodeProperties::InferMapsUnsafe(
   }
   InferMapsResult result = kReliableMaps;
   while (true) {
+#ifdef DEBUG
+    InferMapsResult prev_result = result;
+    bool write_might_change_aliasing_maps = true;
+#define WRITE_CANNOT_CHANGE_ALIASING_MAPS() \
+  write_might_change_aliasing_maps = false
+#else
+#define WRITE_CANNOT_CHANGE_ALIASING_MAPS() static_assert(false)
+#endif
+
     switch (effect->opcode()) {
       case IrOpcode::kTypeGuard: {
         DCHECK_EQ(1, effect->op()->EffectInputCount());
@@ -483,6 +492,7 @@ NodeProperties::InferMapsResult NodeProperties::InferMapsUnsafe(
                                           .initial_map(broker)};
           return result;
         }
+        WRITE_CANNOT_CHANGE_ALIASING_MAPS();
         break;
       }
       case IrOpcode::kStoreField: {
@@ -502,6 +512,8 @@ NodeProperties::InferMapsResult NodeProperties::InferMapsUnsafe(
           // Without alias analysis we cannot tell whether this
           // StoreField[map] affects {receiver} or not.
           result = kUnreliableMaps;
+        } else {
+          WRITE_CANNOT_CHANGE_ALIASING_MAPS();
         }
         break;
       }
@@ -510,6 +522,7 @@ NodeProperties::InferMapsResult NodeProperties::InferMapsUnsafe(
       case IrOpcode::kStoreElement:
       case IrOpcode::kStoreTypedElement: {
         // These never change the map of objects.
+        WRITE_CANNOT_CHANGE_ALIASING_MAPS();
         break;
       }
       case IrOpcode::kFinishRegion: {
@@ -517,6 +530,8 @@ NodeProperties::InferMapsResult NodeProperties::InferMapsUnsafe(
         // to update the {receiver} that we are looking for, if the
         // {receiver} matches the current {effect}.
         if (IsSame(receiver, effect)) receiver = GetValueInput(effect, 0);
+        // This never change the map of objects.
+        WRITE_CANNOT_CHANGE_ALIASING_MAPS();
         break;
       }
       case IrOpcode::kEffectPhi: {
@@ -547,6 +562,16 @@ NodeProperties::InferMapsResult NodeProperties::InferMapsUnsafe(
         break;
       }
     }
+
+#undef WRITE_CANNOT_CHANGE_ALIASING_MAPS
+#ifdef DEBUG
+    if (effect->op()->HasProperty(Operator::kNoWrite) ||
+        !write_might_change_aliasing_maps) {
+      DCHECK_EQ(result, prev_result);
+    } else {
+      DCHECK_EQ(result, kUnreliableMaps);
+    }
+#endif
 
     // Stop walking the effect chain once we hit the definition of
     // the {receiver} along the {effect}s.
