@@ -5727,8 +5727,11 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
 
   mark_compact_collector_.reset(new MarkCompactCollector(this));
 
-  scavenger_collector_.reset(new ScavengerCollector(this));
-  minor_mark_sweep_collector_.reset(new MinorMarkSweepCollector(this));
+  if (v8_flags.minor_ms) {
+    minor_mark_sweep_collector_.reset(new MinorMarkSweepCollector(this));
+  } else {
+    scavenger_collector_.reset(new ScavengerCollector(this));
+  }
   ephemeron_remembered_set_.reset(new EphemeronRememberedSet());
 
   incremental_marking_.reset(
