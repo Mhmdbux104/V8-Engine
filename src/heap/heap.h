@@ -1053,7 +1053,8 @@ class Heap final {
   void IterateConservativeStackRoots(
       RootVisitor* root_visitor,
       IterateRootsMode roots_mode = IterateRootsMode::kMainIsolate);
-  void IterateConservativeStackRoots(::heap::base::StackVisitor* stack_visitor,
+  void IterateConservativeStackRoots(Isolate* main_isolate,
+                                     ::heap::base::StackVisitor* stack_visitor,
                                      StackScanMode stack_scan_mode);
 
   void IterateRootsForPrecisePinning(RootVisitor* visitor);

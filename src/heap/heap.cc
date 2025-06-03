@@ -4955,12 +4955,12 @@ void Heap::IterateConservativeStackRoots(RootVisitor* root_visitor,
                               : isolate();
 
   ConservativeStackVisitor stack_visitor(main_isolate, root_visitor);
-
-  IterateConservativeStackRoots(&stack_visitor, stack_scan_mode);
+  IterateConservativeStackRoots(main_isolate, &stack_visitor, stack_scan_mode);
 }
 
 void Heap::IterateConservativeStackRoots(
-    ::heap::base::StackVisitor* stack_visitor, StackScanMode stack_scan_mode) {
+    Isolate* main_isolate, ::heap::base::StackVisitor* stack_visitor,
+    StackScanMode stack_scan_mode) {
   DCHECK(IsGCWithStack());
   DCHECK_NE(stack_scan_mode, StackScanMode::kNone);
 
@@ -4974,7 +4974,8 @@ void Heap::IterateConservativeStackRoots(
 
   DCHECK_EQ(stack_scan_mode, StackScanMode::kFull);
   if (IsGCWithMainThreadStack()) {
-    stack().IteratePointersUntilMarker(stack_visitor);
+    stack().IteratePointersUntilMarker(
+        stack_visitor, main_isolate->CalculateExcludedStackRanges());
   }
   stack().IterateBackgroundStacks(stack_visitor);
 }
