@@ -33,6 +33,24 @@
       "message": "LGTM though I never fully understood the utility of these scopes and in this case it\u0027s even more questionable that one needs an extra `AVX` scope if there already is an `AVX2` scope? Isn\u0027t `AVX2` an extension of `AVX`? :)",
       "revId": "27e6da120eafa171c922b813f6749ec6230eda80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808f687a_69bba437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-06-03T08:51:20Z",
+      "side": 1,
+      "message": ":) It\u0027s confusing. Intel AVX2 extends Intel AVX by promoting most of the 128-bit SIMD integer instructions with 256-bit numeric processing capabilities. In v8, AVX/AVX2 features can be turned on/off individually, avx2_scope does not imply avx_scope, we have to add avx_scope if AVX instructions are used.",
+      "parentUuid": "55c10112_4f2dffd2",
+      "revId": "27e6da120eafa171c922b813f6749ec6230eda80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
