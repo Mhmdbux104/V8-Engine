@@ -16,6 +16,29 @@
       "message": "Thanks for cleaning this up!\nLGTM.",
       "revId": "24c124cc91cc9fffc969257f693d79d2d8f0d83d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417c897b_a5be6763",
+        "filename": "tools/clusterfuzz/foozzie/v8_fuzz_flags.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-06-03T08:28:34Z",
+      "side": 1,
+      "message": "Btw, --always-turbofan is passed as a hard-coded experiment. I\u0027m also planning to make these more flexible, but that also requires a fuzzer change.",
+      "range": {
+        "startLine": 2,
+        "startChar": 9,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "24c124cc91cc9fffc969257f693d79d2d8f0d83d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
