@@ -142,8 +142,14 @@ class BasicBlock {
   }
 
   bool is_dead() const { return is_dead_; }
-
   void mark_dead() { is_dead_ = true; }
+
+  bool revisit_for_dead_block_sweeping() const {
+    return revisit_for_dead_block_sweeping_;
+  }
+  void set_revisit_for_dead_block_sweeping() {
+    revisit_for_dead_block_sweeping_ = true;
+  }
 
   Phi::List* phis() const {
     DCHECK(has_phi());
@@ -338,6 +344,7 @@ class BasicBlock {
   bool deferred_ : 1 = false;
   bool is_start_block_of_switch_case_ : 1 = false;
   bool is_dead_ : 1 = false;
+  bool revisit_for_dead_block_sweeping_ : 1 = false;
 
   Id id_ = kInvalidBlockId;
 
