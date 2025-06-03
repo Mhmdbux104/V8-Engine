@@ -34,6 +34,24 @@
       "parentUuid": "f7ce4c5e_a82a56d5",
       "revId": "577e208deba3d1244f23832fc22728a4cae3c963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb07f94_01b87ca0",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-06-03T10:28:27Z",
+      "side": 1,
+      "message": "You\u0027re right, that got me confused.\n`SmallVector::erase(p)` now erases just one element.\n`DirectHandleSmallVector::erase(i)` erases all elements from `i` to the end.\nThat\u0027s confusing, I think.\nIt is correct, though.\nIt may be better to align the behaviour of the two `erase` methods and change the call site in 2 above.",
+      "parentUuid": "a0812ce2_87800464",
+      "revId": "577e208deba3d1244f23832fc22728a4cae3c963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
