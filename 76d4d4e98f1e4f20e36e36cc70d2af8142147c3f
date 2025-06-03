@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "76d4d4e98f1e4f20e36e36cc70d2af8142147c3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36de33d4_c3ec46db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-03T08:32:02Z",
+      "side": 1,
+      "message": "Thanks for improving this area. I understand it\u0027s a little annoying to implement but I think this can actually move the needle.",
+      "revId": "76d4d4e98f1e4f20e36e36cc70d2af8142147c3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7626d15f_eaa0a34e",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-03T08:32:02Z",
+      "side": 1,
+      "message": "I wonder if we should change those as well. They are used for BG code allocation IIUC.",
+      "range": {
+        "startLine": 252,
+        "startChar": 42,
+        "endLine": 252,
+        "endChar": 75
+      },
+      "revId": "76d4d4e98f1e4f20e36e36cc70d2af8142147c3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431d31b3_b8171bf7",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-03T08:32:02Z",
+      "side": 1,
+      "message": "I think we should put this behind a flag, then\na) imply the flag from code flushing to fix the experiment\nb) also separately measure this via Finch. People are interested in OOMs and this may actually move the needle.\n\nThoughts?",
+      "range": {
+        "startLine": 276,
+        "startChar": 2,
+        "endLine": 276,
+        "endChar": 5
+      },
+      "revId": "76d4d4e98f1e4f20e36e36cc70d2af8142147c3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddeb365_7ae773b4",
+        "filename": "src/heap/perform-heap-limit-check.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-03T08:32:02Z",
+      "side": 1,
+      "message": "You could alos move this to globals.h which already contains the allocation types needed for the GC call.",
+      "range": {
+        "startLine": 10,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "76d4d4e98f1e4f20e36e36cc70d2af8142147c3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
