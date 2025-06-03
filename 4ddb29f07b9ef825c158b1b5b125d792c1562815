@@ -51,6 +51,24 @@
       "message": "LGTM to reland.",
       "revId": "4ddb29f07b9ef825c158b1b5b125d792c1562815",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546a1202_639ecc7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-03T15:14:43Z",
+      "side": 1,
+      "message": "I\u0027m still new to the norms here; but my impression was that something being marked by Rubber Stamper doesn\u0027t actually have any major effect since the bot is not in OWNERS. The bot-commit label just makes it clear that this is a pure reland, which is useful in this case since I don\u0027t want people to re-review the full code; I just want them to certify that this follows the plan that was discussed.",
+      "parentUuid": "3e9030ca_a8783da9",
+      "revId": "4ddb29f07b9ef825c158b1b5b125d792c1562815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
