@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "3975e8d90ad5a31b0589d21fc365c013548f6ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f90038_fd081bb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-03T05:54:31Z",
+      "side": 1,
+      "message": "Thanks! lgtm.",
+      "revId": "3975e8d90ad5a31b0589d21fc365c013548f6ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f63809_bd2f0787",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-03T05:54:31Z",
+      "side": 1,
+      "message": "```suggestion\n  // The maximum growth-factor is 5 (for \\u2028 and \\u2029). Make sure that we\n```",
+      "revId": "3975e8d90ad5a31b0589d21fc365c013548f6ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b917e33_f2481145",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-03T05:54:31Z",
+      "side": 1,
+      "message": "Let\u0027s guard against overflow here too. I guess this source location is too far removed to check against \"max_length * 5\", but a DCHECK would be fine. Wdyt?",
+      "revId": "3975e8d90ad5a31b0589d21fc365c013548f6ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
