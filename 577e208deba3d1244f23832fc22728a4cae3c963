@@ -16,6 +16,24 @@
       "message": "(Sorry for seeing this late, I was OOO.)\nMy only concern is that this version of `erase` changes behaviour.  \nIt used to erase everything from `pos` to the end, and now it erases a single element (as it should have, admittedly).  \nHowever, it is used here [1], which is used here [2], which is probably not working as intended now...\nI don\u0027t think it is used elsewhere, unless I\u0027m missing something.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/handles/handles.h;drc\u003d736622ed7d9cf605750afa417b3f4e681eef686c;l\u003d1111\n[2]: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ic/ic.cc;drc\u003d736622ed7d9cf605750afa417b3f4e681eef686c;l\u003d1461",
       "revId": "577e208deba3d1244f23832fc22728a4cae3c963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0812ce2_87800464",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-03T08:36:09Z",
+      "side": 1,
+      "message": "I changed the `DirectHandleSmallVector::erase` you refer to in 1 to erase from the position to the end of the underlying vector. Isn\u0027t that what happend before my change? I am pretty sure I changed all previous uses of the 1-argument `SmallVector::erase` to now properly call `vec.erase(it, vec.end())`. Can you please clarify what you think is not correct anymore? Thanks",
+      "parentUuid": "f7ce4c5e_a82a56d5",
+      "revId": "577e208deba3d1244f23832fc22728a4cae3c963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
