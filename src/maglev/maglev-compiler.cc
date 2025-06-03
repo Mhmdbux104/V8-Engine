@@ -197,7 +197,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
                  "V8.Maglev.DeadCodeMarking");
     if (graph->may_have_unreachable_blocks()) {
       GraphMultiProcessor<SweepUnreachableBasicBlocks, AnyUseMarkingProcessor>
-          processor;
+          processor(SweepUnreachableBasicBlocks{graph});
       processor.ProcessGraph(graph);
     } else {
       GraphProcessor<AnyUseMarkingProcessor> processor;

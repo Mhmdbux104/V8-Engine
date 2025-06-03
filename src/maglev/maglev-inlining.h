@@ -132,6 +132,8 @@ class MaglevInliner {
     // Truncate the basic block and remove the generic call node.
     ZoneVector<Node*> rem_nodes_in_call_block =
         call_block->Split(call_node, zone());
+    call_block->ForEachSuccessor(
+        [&](BasicBlock* successor) { successor->set_predecessor(nullptr); });
 
     // Create a new compilation unit.
     MaglevCompilationUnit* inner_unit = MaglevCompilationUnit::NewInner(
@@ -316,7 +318,7 @@ class MaglevInliner {
 
   void RemoveUnreachableBlocks() {
     graph_->set_may_have_unreachable_blocks();
-    GraphProcessor<SweepUnreachableBasicBlocks>().ProcessGraph(graph_);
+    GraphProcessor<SweepUnreachableBasicBlocks>(graph_).ProcessGraph(graph_);
   }
 };
 
