@@ -16,6 +16,92 @@
       "message": "ptal",
       "revId": "e711c034fa23c62fce6ac08b16a71426f90e36a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af5f85b_2cced983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-03T08:08:58Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "e711c034fa23c62fce6ac08b16a71426f90e36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "accdd967_fcfcd68f",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-03T08:08:58Z",
+      "side": 1,
+      "message": "Nit: You don\u0027t actually need to pass the graph, you could grab it in PreProcessGraph.",
+      "range": {
+        "startLine": 200,
+        "startChar": 8,
+        "endLine": 200,
+        "endChar": 56
+      },
+      "revId": "e711c034fa23c62fce6ac08b16a71426f90e36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0164525d_608fe46a",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-03T08:08:58Z",
+      "side": 1,
+      "message": "nit: You could do `graph_(nullptr)` and then in `PreProcessGraph` do `graph_ \u003d graph`.\n\nOtherwise, at least do a `DCEHCK_EQ(graph_, graph)`.\n\nYou could also save the prologue basic block instead of the graph itself.\n\n`BasicBlock* prologue_ \u003d *graph_-\u003ebegin();`",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 0
+      },
+      "revId": "e711c034fa23c62fce6ac08b16a71426f90e36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a720cea3_df1cb206",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-03T08:08:58Z",
+      "side": 1,
+      "message": "Nit: create a method in `bool IsUnreachable(BasicBlock* block)`.",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 66
+      },
+      "revId": "e711c034fa23c62fce6ac08b16a71426f90e36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
