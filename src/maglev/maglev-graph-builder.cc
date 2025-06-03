@@ -7457,7 +7457,25 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
         {lookup_start_object_map, lookup_start_object});
   }
 
+  int start_offset = iterator_.current_offset();
+  SourcePositionTableIterator::IndexAndPositionState
+      start_source_position_iterator_state =
+          source_position_iterator_.GetState();
+  std::optional<int> continuation_end_offset;
+  if (!is_any_store) {
+    continuation_end_offset =
+        FindPossibleContinuationForPolymorphicPropertyLoad();
+  }
+
+  // printf("start offset is %d\n", start_offset);
   for (int i = 0; i < access_info_count; i++) {
+    // printf("resettng to start offset\n");
+    //  Reset the state before generating the next polymorphic arm, in case a
+    //  continuation in the previous arm changed it.
+    iterator_.SetOffset(start_offset);
+    source_position_iterator_.RestoreState(
+        start_source_position_iterator_state);
+
     compiler::PropertyAccessInfo const& access_info = access_infos[i];
     std::optional<MaglevSubGraphBuilder::Label> check_next_map;
     MaybeReduceResult map_check_result;
@@ -7475,6 +7493,14 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
       DCHECK_NE(i, number_map_index_for_smi);
       // We know from known possible maps that this branch is not reachable,
       // so don't emit any code for it.
+      // printf("map check is done with abort\n");
+      if (continuation_end_offset) {
+        // Also don't generate any code for the continuation, just advance
+        // through it.
+        while (iterator_.current_offset() < *continuation_end_offset) {
+          UpdateSourceAndBytecodePosition(iterator_.current_offset());
+        }
+      }
       continue;
     }
     if (i == number_map_index_for_smi) {
@@ -7484,6 +7510,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
     }
 
     MaybeReduceResult result;
+    // printf("building, is store: %d\n", is_any_store);
     if (is_any_store) {
       result = TryBuildPropertyStore(receiver, lookup_start_object,
                                      feedback.name(), access_info, access_mode);
@@ -7491,7 +7518,6 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
       result = TryBuildPropertyLoad(receiver, lookup_start_object,
                                     feedback.name(), access_info);
     }
-
     switch (result.kind()) {
       case MaybeReduceResult::kDoneWithValue:
       case MaybeReduceResult::kDoneWithoutValue:
@@ -7514,13 +7540,32 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
         }
 
         if (!is_any_store) {
-          sub_graph.set(*ret_val, result.value());
+          if (continuation_end_offset) {
+            // Generate code for further bytecodes inside the polymorphic
+            // branch.
+
+            // First save the result of the property load in the accumulator.
+            SetAccumulator(result.value());
+
+            BuildContinuationForPolymorphicPropertyLoad(
+                *continuation_end_offset);
+
+            sub_graph.set(*ret_val,
+                          current_interpreter_frame_.get(
+                              interpreter::Register::virtual_accumulator()));
+            // printf("built continuation, now offset is %d\n",
+                   iterator_.current_offset());
+          } else {
+            sub_graph.set(*ret_val, result.value());
+          }
         }
         sub_graph.Goto(&*done);
         break;
       case MaybeReduceResult::kDoneWithAbort:
+        // printf("got abort\n");
         break;
       case MaybeReduceResult::kFail:
+        // printf("got Fail\n");
         if (!generic_access.has_value()) {
           // Conservatively assume that all remaining branches can go into the
           // generic path, as we have to initialize the predecessors upfront.
@@ -7543,20 +7588,90 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
     MaybeReduceResult generic_result = build_generic_access();
     DCHECK(generic_result.IsDone());
     DCHECK_EQ(generic_result.IsDoneWithValue(), !is_any_store);
-    if (!done.has_value()) {
-      return is_any_store ? ReduceResult::Done() : generic_result.value();
-    }
-    if (!is_any_store) {
-      sub_graph.set(*ret_val, generic_result.value());
+
+    if (continuation_end_offset) {
+      DCHECK(!is_any_store);
+      SetAccumulator(generic_result.value());
+      BuildContinuationForPolymorphicPropertyLoad(*continuation_end_offset);
+      if (!done.has_value()) {
+        return current_interpreter_frame_.get(
+            interpreter::Register::virtual_accumulator());
+      }
+      sub_graph.set(*ret_val,
+                    current_interpreter_frame_.get(
+                        interpreter::Register::virtual_accumulator()));
+    } else {
+      if (!done.has_value()) {
+        return is_any_store ? ReduceResult::Done() : generic_result.value();
+      }
+      if (!is_any_store) {
+        sub_graph.set(*ret_val, generic_result.value());
+      }
     }
     sub_graph.Goto(&*done);
   }
 
   if (done.has_value()) {
+    // FIXME: this too
     RETURN_IF_ABORT(sub_graph.TrimPredecessorsAndBind(&*done));
+    if (continuation_end_offset) {
+      DCHECK_EQ(iterator_.current_offset(), *continuation_end_offset);
+    }
     return is_any_store ? ReduceResult::Done() : sub_graph.get(*ret_val);
   } else {
+    // FIXME: add a test which fails if this is not done.
+    // FIXME: when do we end up here?
+    iterator_.SetOffset(start_offset);
+    source_position_iterator_.RestoreState(
+        start_source_position_iterator_state);
+
     return ReduceResult::DoneWithAbort();
+  }
+}
+
+std::optional<int>
+MaglevGraphBuilder::FindPossibleContinuationForPolymorphicPropertyLoad() {
+  int start_offset = iterator_.current_offset();
+  std::optional<int> continuation_end_offset;
+  iterator_.Advance();
+  while (!iterator_.done()) {
+    bool ignore = false;
+    switch (iterator_.current_bytecode()) {
+#define CASE(op, ...) case interpreter::Bytecode::k##op:
+
+      SHORT_STAR_BYTECODE_LIST(CASE)
+      // Ignore these bytecodes.
+      ignore = true;
+      break;
+
+      // Restriction: the bytecodes which can end the continuation must write
+      // their result in the accumulator.
+      // TODO(marja): Remove this restriction. VisitGetNamedProperty can't
+      // assume it should call SetAccumulator after TryBuildLoadNamedProperty.
+      CALL_PROPERTY_BYTECODES(CASE)
+      continuation_end_offset = iterator_.current_offset();
+      break;
+
+#undef CASE
+
+      default:
+        break;
+    }
+    iterator_.Advance();
+    if (ignore) {
+      continue;
+    }
+    break;
+  }
+  iterator_.SetOffset(start_offset);
+  return continuation_end_offset;
+}
+
+void MaglevGraphBuilder::BuildContinuationForPolymorphicPropertyLoad(
+    int continuation_end_offset) {
+  while (iterator_.current_offset() < continuation_end_offset) {
+    iterator_.Advance();
+    VisitSingleBytecode();
   }
 }
 
@@ -7742,6 +7857,7 @@ ReduceResult MaglevGraphBuilder::VisitGetNamedProperty() {
   ValueNode* context = GetContext();
   SetAccumulator(
       AddNewNode<LoadNamedGeneric>({context, object}, name, feedback_source));
+  // FIXME: the generic load needs to get the continuation too.
   return ReduceResult::Done();
 }
 
