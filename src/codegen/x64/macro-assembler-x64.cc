@@ -478,6 +478,65 @@ void MacroAssembler::RecordWriteField(Register object, int offset,
   }
 }
 
+void MacroAssembler::EnterSandbox() {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  pushq(rax);
+  pushq(rcx);
+  pushq(rdx);
+
+  xorq(rcx, rcx);
+  xorq(rdx, rdx);
+
+  const int pkey = 0;
+  const int PKEY_DISABLE_WRITE = 2;
+
+  if (v8_flags.debug_code) {
+    // Check that we are not in sandboxed mode.
+    rdpkru();
+    andl(rax, Immediate(0b11 << (pkey * 2)));
+    Assert(zero, AbortReason::kUnexpectedSandboxMode);
+  }
+
+  rdpkru();
+  orq(rax, Immediate((PKEY_DISABLE_WRITE) << (pkey * 2)));
+  wrpkru();
+
+  popq(rdx);
+  popq(rcx);
+  popq(rax);
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+}
+
+void MacroAssembler::ExitSandbox() {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  pushq(rax);
+  pushq(rcx);
+  pushq(rdx);
+
+  xorq(rcx, rcx);
+  xorq(rdx, rdx);
+
+  const int pkey = 0;
+  const int PKEY_DISABLE_WRITE = 2;
+
+  if (v8_flags.debug_code) {
+    // Check that we are in sandboxed mode.
+    rdpkru();
+    andl(rax, Immediate(0b11 << (pkey * 2)));
+    cmpl(rax, Immediate(PKEY_DISABLE_WRITE));
+    Assert(equal, AbortReason::kUnexpectedSandboxMode);
+  }
+
+  rdpkru();
+  andq(rax, Immediate(~(0b11 << (pkey * 2))));
+  wrpkru();
+
+  popq(rdx);
+  popq(rcx);
+  popq(rax);
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+}
+
 void MacroAssembler::EncodeSandboxedPointer(Register value) {
   ASM_CODE_COMMENT(this);
 #ifdef V8_ENABLE_SANDBOX
