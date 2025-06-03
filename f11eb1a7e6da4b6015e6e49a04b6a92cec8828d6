@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "f11eb1a7e6da4b6015e6e49a04b6a92cec8828d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e721f137_086fc287",
+        "filename": "include/v8-object.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-03T08:04:46Z",
+      "side": 1,
+      "message": "Can we mark them as deprecate soon already in this CL? I think this would only depend on V8 tests which would anyways nice to change.",
+      "range": {
+        "startLine": 615,
+        "startChar": 24,
+        "endLine": 615,
+        "endChar": 28
+      },
+      "revId": "f11eb1a7e6da4b6015e6e49a04b6a92cec8828d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
