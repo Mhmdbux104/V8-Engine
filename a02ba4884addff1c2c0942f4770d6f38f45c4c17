@@ -70,6 +70,24 @@
       "parentUuid": "430ec9f3_177dce08",
       "revId": "a02ba4884addff1c2c0942f4770d6f38f45c4c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2c9b8c_58b0fb46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-04T10:13:33Z",
+      "side": 1,
+      "message": "I figured out that our decoder is unfortunately a bit smarter than I anticipated.\nHowever, inlining is always a good solution:\n```\n// Flags: --no-liftoff\n\nd8.file.execute(\"test/mjsunit/wasm/wasm-module-builder.js\");\n\n(function TestInlinedMemcpyUnreachableInCFG() {\n  let builder \u003d new WasmModuleBuilder();\n  builder.addMemory(1, 1);\n  let tag \u003d builder.addTag(kSig_v_v);\n  let callee \u003d builder.addFunction(\"callee\", kSig_v_v).addBody([\n    kExprUnreachable,\n  ]);\n  builder.addFunction(\"main\", makeSig([kWasmI32], []))\n    .addBody([\n        kExprCallFunction, callee.index,\n        kExprLocalGet, 0,\n        kExprLocalGet, 0,\n        kExprI32Const, 0,\n        kNumericPrefix, kExprMemoryCopy, 0, 0,\n    ])\n    .exportFunc();\n\n  let wasm \u003d builder.instantiate().exports;\n  wasm.main(0);\n})();\n```",
+      "parentUuid": "b75ad477_89755588",
+      "revId": "a02ba4884addff1c2c0942f4770d6f38f45c4c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
