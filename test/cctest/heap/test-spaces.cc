@@ -339,6 +339,7 @@ TEST(SemiSpaceNewSpace) {
 
 TEST(PagedNewSpace) {
   if (v8_flags.single_generation) return;
+  v8_flags.minor_ms = true;
   ManualGCScope manual_gc_scope;
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();

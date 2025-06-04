@@ -55,11 +55,10 @@ SemiSpace::SemiSpace(Heap* heap, SemiSpaceId semispace)
     : Space(heap, NEW_SPACE, nullptr), id_(semispace) {}
 
 SemiSpace::~SemiSpace() {
-  const bool is_marking = heap_->isolate()->isolate_data()->is_marking();
   while (!memory_chunk_list_.Empty()) {
     MutablePageMetadata* page = memory_chunk_list_.front();
     memory_chunk_list_.Remove(page);
-    if (is_marking) {
+    if (id_ == kToSpace) {
       page->ClearLiveness();
     }
     heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, page);
@@ -134,6 +133,9 @@ void SemiSpace::RewindPages(int num_pages) {
   size_t uncommitted_physical_memory = 0;
   while (num_pages > 0) {
     MutablePageMetadata* last = last_page();
+    if (id_ == kToSpace) {
+      last->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
+    }
     CHECK_NOT_NULL(last);
     uncommitted_physical_memory += last->CommittedPhysicalMemory();
     memory_chunk_list_.Remove(last);
@@ -313,6 +315,7 @@ void SemiSpace::VerifyPageMetadata() const {
                                           : MemoryChunk::FROM_PAGE));
     CHECK(chunk->IsFlagSet(MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING));
     CHECK(!chunk->IsQuarantined());
+    CHECK_IMPLIES(is_from_space, page->IsLivenessClear());
     if (!is_from_space) {
       // The pointers-from-here-are-interesting flag isn't updated dynamically
       // on from-space pages, so it might be out of sync with the marking state.
