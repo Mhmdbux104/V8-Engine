@@ -8692,6 +8692,8 @@ ReduceResult MaglevGraphBuilder::BuildInlineFunction(
 
 bool MaglevGraphBuilder::CanInlineCall(compiler::SharedFunctionInfoRef shared,
                                        float call_frequency) {
+  float baseline_call_frequency =
+      known_node_aspects().UpdateMaxCallFrequency(call_frequency);
   if (graph()->total_inlined_bytecode_size() >
       max_inlined_bytecode_size_cumulative()) {
     compilation_unit_->info()->set_could_not_inline_all_candidates();
@@ -8725,7 +8727,9 @@ bool MaglevGraphBuilder::CanInlineCall(compiler::SharedFunctionInfoRef shared,
     TRACE_CANNOT_INLINE("use unsupported NewTargetOrGenerator register");
     return false;
   }
-  if (call_frequency < min_inlining_frequency()) {
+  if (call_frequency < min_inlining_frequency() ||
+      call_frequency <
+          baseline_call_frequency * min_relative_inlining_frequency()) {
     TRACE_CANNOT_INLINE("call frequency (" << call_frequency
                                            << ") < minimum threshold ("
                                            << min_inlining_frequency() << ")");
