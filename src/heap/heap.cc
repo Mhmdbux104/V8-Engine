@@ -1788,6 +1788,10 @@ void Heap::CollectGarbage(AllocationSpace space,
     }
   }
 
+  if (!v8_flags.minor_ms) {
+    scavenger_collector_->PrepareForNextScavenge();
+  }
+
   if (perform_heap_limit_check == PerformHeapLimitCheck::kYes) {
     CheckHeapLimitReached();
   }
