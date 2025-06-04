@@ -68,12 +68,22 @@ class V8_EXPORT_PRIVATE SandboxHardwareSupport {
   // When in sandboxed execution mode, out-of-sandbox memory is no longer
   // writable by the current thread (with the exception of "extension" memory
   // registered via RegisterUnsafeSandboxExtensionMemory). This is achieved by
-  // removing write access for the default PKEY (key zero).
+  // removing write access for the out-of-sandbox key.
   static void EnterSandboxedExecutionModeForCurrentThread();
   static void ExitSandboxedExecutionModeForCurrentThread();
 
   // Returns the sandboxing mode of the current thread.
+  //
+  // If sandbox hardware support is not active, this will always return
+  // CodeSandboxingMode::kUnsandboxed.
   static CodeSandboxingMode CurrentSandboxingMode();
+
+  // Returns whether the current sandboxing mode matches the given mode.
+  //
+  // If sandbox hardware support is not active, this will always return true.
+  // As such, this method can be used in for example DCHECKs without having to
+  // first check if sandbox hardware support is active.
+  static bool CurrentSandboxingModeIs(CodeSandboxingMode expected_mode);
 
   // For use in generated code.
   static Address sandboxed_mode_pkey_mask_address() {
@@ -134,8 +144,6 @@ class V8_EXPORT_PRIVATE SandboxHardwareSupport {
 // If hardware sandbox support is active, this will disallow write access to
 // non-sandbox memory for the current thread until ExitSandbox() is called.
 // The exception to this is memory registered via
-// RegisterUnsafeSandboxExtensionMemory, which at the moment for example
-// includes the main thread's stack memory.
 inline void EnterSandbox() {
 #ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
   SandboxHardwareSupport::EnterSandboxedExecutionModeForCurrentThread();
@@ -150,6 +158,25 @@ inline void ExitSandbox() {
   SandboxHardwareSupport::ExitSandboxedExecutionModeForCurrentThread();
 #endif
 }
+
+// Scope object to enter sandboxed execution mode during its lifetime.
+class V8_NODISCARD V8_ALLOW_UNUSED SandboxedExecutionScope {
+ public:
+  SandboxedExecutionScope() { EnterSandbox(); }
+  ~SandboxedExecutionScope() { ExitSandbox(); }
+
+  SandboxedExecutionScope(const SandboxedExecutionScope&) = delete;
+  SandboxedExecutionScope& operator=(const SandboxedExecutionScope&) = delete;
+};
+
+class V8_NODISCARD V8_ALLOW_UNUSED ExitSandboxScope {
+ public:
+  ExitSandboxScope() { ExitSandbox(); }
+  ~ExitSandboxScope() { EnterSandbox(); }
+
+  ExitSandboxScope(const ExitSandboxScope&) = delete;
+  ExitSandboxScope& operator=(const ExitSandboxScope&) = delete;
+};
 
 // Scope object to document and enforce that code does not access in-sandbox
 // data. This provides a certain level of guarantees that code cannot be
