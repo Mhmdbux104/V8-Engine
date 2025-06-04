@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d57442_59565b0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-04T16:08:06Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "9f988fb0c73d14b48a59979fa0641fcd1eb529ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa35dd8b_66bc6961",
@@ -58,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0eaa74_66f9d2cc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-04T16:08:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa35dd8b_66bc6961",
+      "range": {
+        "startLine": 2193,
+        "startChar": 11,
+        "endLine": 2193,
+        "endChar": 39
+      },
+      "revId": "9f988fb0c73d14b48a59979fa0641fcd1eb529ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20261826_aeb93318",
@@ -71,6 +112,30 @@
       "writtenOn": "2025-06-04T14:34:16Z",
       "side": 1,
       "message": "Can we have a utility for this logic that\u0027s merged with the HeapAllocator version?",
+      "range": {
+        "startLine": 2205,
+        "startChar": 2,
+        "endLine": 2205,
+        "endChar": 4
+      },
+      "revId": "9f988fb0c73d14b48a59979fa0641fcd1eb529ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8b503a_bd1688aa",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-04T16:08:06Z",
+      "side": 1,
+      "message": "Probably, I didn\u0027t think it was worth it though. We would need lambdas for at least CollectGarbage and the allocation. I guess also for ReachedHeapLimit. And since I didn\u0027t expect this code to change much, I thought it would be easier like this.",
+      "parentUuid": "20261826_aeb93318",
       "range": {
         "startLine": 2205,
         "startChar": 2,
