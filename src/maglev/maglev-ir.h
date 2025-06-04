@@ -4460,7 +4460,8 @@ class SmiCountLeadingZeros
  public:
   explicit SmiCountLeadingZeros(uint64_t bitfield) : Base(bitfield) {}
 
-  static constexpr OpProperties kProperties = OpProperties::Int32();
+  static constexpr OpProperties kProperties =
+      OpProperties::EagerDeopt() | OpProperties::Int32();
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};

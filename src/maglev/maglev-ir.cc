@@ -4952,13 +4952,35 @@ void Int32CountLeadingZeros::GenerateCode(MaglevAssembler* masm,
 void SmiCountLeadingZeros::SetValueLocationConstraints() {
   UseRegister(input());
   DefineAsRegister(this);
+  set_temporaries_needed(1);
+  set_double_temporaries_needed(1);
 }
 void SmiCountLeadingZeros::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState&) {
   Register in = ToRegister(input());
   Register out = ToRegister(result());
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register scratch = temps.Acquire();
+  DoubleRegister double_value = temps.AcquireDouble();
+  Label is_not_smi, done;
+
+  __ JumpIfNotSmi(in, &is_not_smi);
+
   __ SmiToInt32(out, in);
   __ CountLeadingZerosInt32(out, out);
+  __ Jump(&done, Label::Distance::kNear);
+
+  __ bind(&is_not_smi);
+  // Check if HeapNumber, deopt otherwise.
+  __ CompareMapWithRootAndEmitEagerDeoptIf(in, RootIndex::kHeapNumberMap,
+                                           scratch, kNotEqual,
+                                           DeoptimizeReason::kNotANumber, this);
+  // If heap number, get double value.
+  __ LoadHeapNumberValue(double_value, in);
+  __ TruncateDoubleToInt32(out, double_value);
+  __ CountLeadingZerosInt32(out, out);
+
+  __ bind(&done);
 }
 
 void Float64CountLeadingZeros::SetValueLocationConstraints() {
