@@ -440,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97192104_53cd010c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4489,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-06-04T08:12:31Z",
+      "side": 1,
+      "message": "You are right, that code was too defensive.",
+      "parentUuid": "887fca21_f4a6cb2f",
+      "range": {
+        "startLine": 4489,
+        "startChar": 43,
+        "endLine": 4489,
+        "endChar": 48
+      },
+      "revId": "8912be1c9823f3678d47f943d8ee56a3567ce5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b274282e_505fe567",
