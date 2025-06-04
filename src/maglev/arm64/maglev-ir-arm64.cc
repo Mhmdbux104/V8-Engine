@@ -238,6 +238,52 @@ void CheckFloat64SameValue::GenerateCode(MaglevAssembler* masm,
     __ CompareFloat64AndJumpIf(double_scratch, target, kNotEqual, fail, fail);
   }
 }
+void Int32Add::SetValueLocationConstraints() {
+  UseRegister(left_input());
+  if (TryGetAddImmediateInt32ConstantInput(this, kRightIndex)) {
+    UseAny(right_input());
+  } else {
+    UseRegister(right_input());
+  }
+  DefineAsRegister(this);
+}
+
+void Int32Add::GenerateCode(MaglevAssembler* masm,
+                            const ProcessingState& state) {
+  Register left = ToRegister(left_input()).W();
+  Register out = ToRegister(result()).W();
+  if (!right_input().operand().IsRegister()) {
+    auto right_const = TryGetInt32ConstantInput(kRightIndex);
+    DCHECK(right_const);
+    __ Add(out, left, *right_const);
+  } else {
+    Register right = ToRegister(right_input()).W();
+    __ Add(out, left, right);
+  }
+}
+
+void Int32Sub::SetValueLocationConstraints() {
+  UseRegister(left_input());
+  if (TryGetAddImmediateInt32ConstantInput(this, kRightIndex)) {
+    UseAny(right_input());
+  } else {
+    UseRegister(right_input());
+  }
+  DefineAsRegister(this);
+}
+void Int32Sub::GenerateCode(MaglevAssembler* masm,
+                            const ProcessingState& state) {
+  Register left = ToRegister(left_input()).W();
+  Register out = ToRegister(result()).W();
+  if (!right_input().operand().IsRegister()) {
+    auto right_const = TryGetInt32ConstantInput(kRightIndex);
+    DCHECK(right_const);
+    __ Sub(out, left, *right_const);
+  } else {
+    Register right = ToRegister(right_input()).W();
+    __ Sub(out, left, right);
+  }
+}
 
 void Int32AddWithOverflow::SetValueLocationConstraints() {
   UseRegister(left_input());

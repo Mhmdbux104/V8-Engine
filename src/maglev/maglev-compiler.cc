@@ -178,7 +178,24 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
         PrintGraph(std::cout, compilation_info, graph);
       }
     }
-  }
+
+#ifdef DEBUG
+    {
+      GraphProcessor<MaglevGraphVerifier, /* visit_identity_nodes */ true>
+          verifier(compilation_info);
+      verifier.ProcessGraph(graph);
+    }
+#endif
+
+    if (v8_flags.maglev_truncation) {
+      GraphProcessor<TruncateProcessor> truncate(&graph_builder);
+      truncate.ProcessGraph(graph);
+
+      if (is_tracing_enabled && v8_flags.print_maglev_graphs) {
+        std::cout << "\nAfter truncation" << std::endl;
+        PrintGraph(std::cout, compilation_info, graph);
+      }
+    }
 
 #ifdef DEBUG
   {
@@ -187,6 +204,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
     verifier.ProcessGraph(graph);
   }
 #endif
+  }
 
   {
     // Post-hoc optimisation:

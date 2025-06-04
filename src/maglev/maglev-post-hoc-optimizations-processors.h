@@ -6,6 +6,7 @@
 #define V8_MAGLEV_MAGLEV_POST_HOC_OPTIMIZATIONS_PROCESSORS_H_
 
 #include "absl/container/flat_hash_set.h"
+#include "src/base/logging.h"
 #include "src/compiler/heap-refs.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-graph-builder.h"
@@ -14,6 +15,7 @@
 #include "src/maglev/maglev-graph.h"
 #include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
+#include "src/numbers/conversions.h"
 #include "src/objects/js-function.h"
 
 namespace v8::internal::maglev {
@@ -199,6 +201,142 @@ template <typename NodeT>
 constexpr bool CanBeStoreToNonEscapedObject() {
   return CanBeStoreToNonEscapedObject(NodeBase::opcode_of<NodeT>);
 }
+
+class TruncateProcessor {
+ public:
+  explicit TruncateProcessor(MaglevGraphBuilder* builder) : builder_(builder) {}
+
+#define TRACE(...)                                               \
+  do {                                                           \
+    if (v8_flags.trace_maglev_truncation) {                      \
+      std::cout << "[truncation]: " << __VA_ARGS__ << std::endl; \
+    }                                                            \
+  } while (false);
+
+  void PreProcessGraph(Graph* graph) {}
+  void PostProcessBasicBlock(BasicBlock* block) {}
+  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockProcessResult::kContinue;
+  }
+  void PostPhiProcessing() {}
+
+  template <typename NodeT>
+  ProcessResult Process(NodeT* node, const ProcessingState& state) {
+    return ProcessResult::kContinue;
+  }
+
+#define BITWISE_BINOP_PROCESS(Name)                                 \
+  ProcessResult Process(Name* node, const ProcessingState& state) { \
+    TruncateInput(node, 0);                                         \
+    TruncateInput(node, 1);                                         \
+    return ProcessResult::kContinue;                                \
+  }
+  BITWISE_BINOP_PROCESS(Int32BitwiseAnd)
+  BITWISE_BINOP_PROCESS(Int32BitwiseOr)
+  BITWISE_BINOP_PROCESS(Int32BitwiseXor)
+  BITWISE_BINOP_PROCESS(Int32ShiftLeft)
+  BITWISE_BINOP_PROCESS(Int32ShiftRight)
+  BITWISE_BINOP_PROCESS(Int32ShiftRightLogical)
+
+  ProcessResult Process(Int32BitwiseNot* node, const ProcessingState& state) {
+    TruncateInput(node, 0);
+    return ProcessResult::kContinue;
+  }
+
+  void TruncateInput(ValueNode* node, int index) {
+    ValueNode* input = node->input(index).node();
+    if (CanTruncate(input)) {
+      node->change_input(index, Truncate(input));
+    }
+  }
+
+  void UnsafeTruncateInput(ValueNode* node, int index) {
+    ValueNode* input = node->input(index).node();
+    node->change_input(index, Truncate(input));
+  }
+
+  bool CanTruncate(ValueNode* node) {
+    switch (node->opcode()) {
+      case Opcode::kChangeInt32ToFloat64:
+      case Opcode::kFloat64Constant:
+        return true;
+      case Opcode::kRootConstant: {
+        Tagged<Object> root_object = builder_->local_isolate()->root(
+            node->Cast<RootConstant>()->index());
+        return IsOddball(root_object, builder_->local_isolate());
+      }
+      case Opcode::kCheckedTruncateFloat64ToInt32:
+      case Opcode::kCheckedTruncateFloat64ToUint32:
+      case Opcode::kTruncateFloat64ToInt32:
+      // case Opcode::kTruncateUint32ToInt32:
+      case Opcode::kTruncateNumberOrOddballToInt32:
+      case Opcode::kCheckedTruncateNumberOrOddballToInt32: {
+        if (node->use_count() != 1) {
+          TRACE("conversion node " << node->opcode() << " has many uses");
+          return false;
+        }
+        return CanTruncate(node->input(0).node());
+      }
+      case Opcode::kFloat64Add:
+      case Opcode::kFloat64Subtract:
+        if (node->use_count() != 1) {
+          TRACE(node->opcode() << " has many uses");
+          return false;
+        }
+        return CanTruncate(node->input(0).node()) &&
+               CanTruncate(node->input(1).node());
+      default:
+        return false;
+    }
+  }
+
+  ValueNode* Truncate(ValueNode* node) {
+    switch (node->opcode()) {
+      case Opcode::kChangeInt32ToFloat64:
+        return node->input(0).node();
+      case Opcode::kCheckedTruncateFloat64ToInt32:
+      case Opcode::kCheckedTruncateFloat64ToUint32:
+      case Opcode::kTruncateFloat64ToInt32:
+      case Opcode::kTruncateUint32ToInt32:
+      case Opcode::kTruncateNumberOrOddballToInt32:
+      case Opcode::kCheckedTruncateNumberOrOddballToInt32:
+      case Opcode::kCheckedNumberToInt32:
+      case Opcode::kCheckedUint32ToInt32:
+        return Truncate(node->input(0).node());
+      case Opcode::kFloat64Constant:
+        return builder_->GetInt32Constant(
+            DoubleToInt32(node->Cast<Float64Constant>()->value().get_scalar()));
+      case Opcode::kRootConstant: {
+        Tagged<Object> root_object = builder_->local_isolate()->root(
+            node->Cast<RootConstant>()->index());
+        CHECK(IsOddball(root_object, builder_->local_isolate()));
+        return builder_->GetInt32Constant(
+            DoubleToInt32(Cast<Oddball>(root_object)->to_number_raw()));
+      }
+      case Opcode::kFloat64Add:
+        UnsafeTruncateInput(node, 0);
+        UnsafeTruncateInput(node, 1);
+        node->OverwriteWith<Int32Add>();
+        node->InitializeRegisterData();
+        return node;
+      case Opcode::kFloat64Subtract:
+        UnsafeTruncateInput(node, 0);
+        UnsafeTruncateInput(node, 1);
+        node->OverwriteWith<Int32Sub>();
+        node->InitializeRegisterData();
+        return node;
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  void PostProcessGraph(Graph* graph) {}
+
+#undef TRACE
+
+ private:
+  MaglevGraphBuilder* builder_;
+};
 
 class AnyUseMarkingProcessor {
  public:
