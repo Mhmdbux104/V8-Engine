@@ -2869,7 +2869,7 @@ bool TranslatedState::DoUpdateFeedback(DeoptimizeReason reason) {
       DEOPTIMIZE_IN_BUILTIN_REASON_LIST(CASE)
 #undef CASE
       default:
-        nexus.SetSpeculationMode(SpeculationMode::kDisallowSpeculation);
+        nexus.NextSpeculationMode(SpeculationMode::kDisallowSpeculationSetOnce);
     }
     return true;
   }
