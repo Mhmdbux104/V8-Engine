@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415cb9ac_597f1f6e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-04T11:00:01Z",
+      "side": 1,
+      "message": "unnecessary cast?",
+      "range": {
+        "startLine": 243,
+        "startChar": 16,
+        "endLine": 243,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9996b755_fab88043",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/js-temporal-objects.cc",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "    return Just(temporal_rs::ArithmeticOverflow::Constrain);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "95a47b5f9f7eead808eb1283391fbc69b2c71b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d013a484_5457cbb8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-04T11:00:01Z",
+      "side": 1,
+      "message": "worth adding a `requires` clause for \"is integer\"? Or, given the TODO below to be more permissive with time record inputs, you make this return a double and do the conversion to `IntegerType` as a `saturating_cast` at the callsite.",
+      "revId": "95a47b5f9f7eead808eb1283391fbc69b2c71b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5b63b5_5cc67609",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-04T11:00:01Z",
+      "side": 1,
+      "message": "why `trunc` and not just the `static_cast`? \n\nActually, consider using `Object::IntegerValue` instead of this whole thing -- for `!std::isfinite` it will return the non-finite value which you can still check after for the exception.",
+      "range": {
+        "startLine": 307,
+        "startChar": 44,
+        "endLine": 307,
+        "endChar": 49
+      },
+      "revId": "95a47b5f9f7eead808eb1283391fbc69b2c71b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
