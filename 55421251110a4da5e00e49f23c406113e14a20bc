@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65aa9c60_0dc2cd42",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4967,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-04T15:20:20Z",
+      "side": 1,
+      "message": "How is this possible if we check do a `CheckType(arg, NodeType::kSmi)` before emitting the node?",
+      "range": {
+        "startLine": 4967,
+        "startChar": 0,
+        "endLine": 4967,
+        "endChar": 35
+      },
+      "revId": "55421251110a4da5e00e49f23c406113e14a20bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5681b6_dc2d16b3",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4464,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-04T15:20:20Z",
+      "side": 1,
+      "message": "If you\u0027re going to speculate, then change TryReduceMathClz32 to emit this node after the check CanSpeculate.",
+      "range": {
+        "startLine": 4464,
+        "startChar": 1,
+        "endLine": 4464,
+        "endChar": 33
+      },
+      "revId": "55421251110a4da5e00e49f23c406113e14a20bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
