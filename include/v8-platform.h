@@ -674,6 +674,11 @@ class PageAllocator {
    * and RemapSharedPages must also be overridden.
    */
   virtual bool CanAllocateSharedPages() { return false; }
+
+#ifdef V8_COMPRESS_POINTERS
+  // TODO(omerkatz): Make pure virtual.
+  virtual void CreateRedZone() {}
+#endif  // V8_COMPRESS_POINTERS
 };
 
 /**
@@ -1069,6 +1074,11 @@ class VirtualAddressSpace {
    */
   virtual V8_WARN_UNUSED_RESULT bool DecommitPages(Address address,
                                                    size_t size) = 0;
+
+#ifdef V8_COMPRESS_POINTERS
+  // TODO(omerkatz): Make pure virtual.
+  virtual void CreateRedZone() {}
+#endif  // V8_COMPRESS_POINTERS
 
  private:
   const size_t page_size_;
