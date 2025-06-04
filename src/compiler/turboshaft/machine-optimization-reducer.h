@@ -588,7 +588,9 @@ class MachineOptimizationReducer : public Next {
         rep == FloatRepresentation::Float32() &&
         matcher_.MatchFloat32Constant(lhs, &k1) &&
         matcher_.MatchFloat32Constant(rhs, &k2) &&
-        (!ensure_deterministic_nan || (!std::isnan(k1) && !std::isnan(k2)))) {
+        (!ensure_deterministic_nan || (!std::isnan(k1) && !std::isnan(k2))) &&
+        (!ensure_deterministic_nan ||
+         (!(std::isinf(k1) && std::isinf(k2) && k1 != k2)))) {
       switch (kind) {
         case Kind::kAdd:
           return __ Float32Constant(k1 + k2);
@@ -614,7 +616,9 @@ class MachineOptimizationReducer : public Next {
         rep == FloatRepresentation::Float64() &&
         matcher_.MatchFloat64Constant(lhs, &k1) &&
         matcher_.MatchFloat64Constant(rhs, &k2) &&
-        (!ensure_deterministic_nan || (!std::isnan(k1) && !std::isnan(k2)))) {
+        (!ensure_deterministic_nan || (!std::isnan(k1) && !std::isnan(k2))) &&
+        (!ensure_deterministic_nan ||
+         (!(std::isinf(k1) && std::isinf(k2) && k1 != k2)))) {
       switch (kind) {
         case Kind::kAdd:
           return __ Float64Constant(k1 + k2);
