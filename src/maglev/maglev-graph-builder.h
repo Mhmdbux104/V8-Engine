@@ -343,14 +343,20 @@ class MaglevGraphBuilder {
     return it->second;
   }
 
-  Int32Constant* GetInt32Constant(int32_t constant) {
-    auto it = graph_->int32().find(constant);
-    if (it == graph_->int32().end()) {
-      Int32Constant* node = CreateNewConstantNode<Int32Constant>(0, constant);
-      graph_->int32().emplace(constant, node);
+  static Int32Constant* GetInt32Constant(MaglevGraphBuilder* builder,
+                                         int32_t constant) {
+    auto it = builder->graph()->int32().find(constant);
+    if (it == builder->graph()->int32().end()) {
+      Int32Constant* node =
+          builder->CreateNewConstantNode<Int32Constant>(0, constant);
+      builder->graph()->int32().emplace(constant, node);
       return node;
     }
     return it->second;
+  }
+
+  Int32Constant* GetInt32Constant(int32_t constant) {
+    return GetInt32Constant(this, constant);
   }
 
   IntPtrConstant* GetIntPtrConstant(intptr_t constant) {
