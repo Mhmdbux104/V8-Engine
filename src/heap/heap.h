@@ -21,6 +21,7 @@
 #include "include/v8-isolate.h"
 #include "src/base/atomic-utils.h"
 #include "src/base/enum-set.h"
+#include "src/base/macros.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/platform.h"
@@ -594,6 +595,8 @@ class Heap final {
   // Performs GC after background allocation failure.
   void CollectGarbageForBackground(LocalHeap* local_heap);
 
+  void CollectGarbageForMinorGCTask();
+
   //
   // Support for the API.
   //
@@ -975,6 +978,11 @@ class Heap final {
       const GCCallbackFlags gc_callback_flags = kNoGCCallbackFlags,
       PerformHeapLimitCheck check_heap_limit_reached =
           PerformHeapLimitCheck::kYes);
+
+  V8_EXPORT_PRIVATE void CollectGarbageWithRetries(
+      AllocationSpace space, GCFlags gc_flags,
+      GarbageCollectionReason gc_reason,
+      const GCCallbackFlags gc_callback_flags = kNoGCCallbackFlags);
 
   // Performs a full garbage collection.
   V8_EXPORT_PRIVATE void CollectAllGarbage(
