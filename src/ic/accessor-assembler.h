@@ -32,6 +32,10 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateLoadGlobalIC_NoFeedback();
   void GenerateLoadICTrampoline();
   void GenerateLoadICBaseline();
+  void GenerateLoadICInObjectNonDoubleFieldBaseline();
+  void GenerateLoadICOutOfObjectNonDoubleFieldBaseline();
+  void GenerateLoadICConstantFromPrototypeBaseline();
+  void GenerateLoadICPolyOrMegaBaseline();
   void GenerateLoadICTrampoline_Megamorphic();
   void GenerateLoadSuperIC();
   void GenerateLoadSuperICBaseline();
@@ -220,6 +224,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   // Specialized LoadIC for inlined bytecode handler, hand-tuned to omit frame
   // construction on common paths.
   void LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
+                              TNode<BytecodeArray> bytecode_array,
+                              TNode<TaggedIndex> hint_offset,
                               ExitPoint* exit_point);
 
   // Loads dataX field from the DataHandler object.
@@ -341,7 +347,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
 
   // LoadIC contains the full LoadIC logic, while LoadIC_Noninlined contains
   // logic not inlined into Ignition bytecode handlers.
-  void LoadIC(const LoadICParameters* p);
+  void LoadIC(const LoadICParameters* p, bool from_baseline = false);
 
   // Can be used in the receiver != lookup_start_object case.
   void LoadIC_Noninlined(const LoadICParameters* p,
