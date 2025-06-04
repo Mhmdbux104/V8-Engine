@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ec1fd8_c18e181b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-04T01:50:41Z",
+      "side": 0,
+      "message": "This stuff is unused. We may need to reintroduce it later depending on some upstream decisions, but won\u0027t just yet; we\u0027re using temporal_rs::PartialDate etc for this.",
+      "revId": "576420b0a82ce72b90eceb8c94dff2e18df87500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
