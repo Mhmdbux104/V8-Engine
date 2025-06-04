@@ -483,7 +483,7 @@ declare_args() {
   v8_enable_experimental_tsa_builtins = false
 
   # Use the experimental encoding of undefined in double values.
-  v8_enable_experimental_undefined_double = false
+  v8_enable_experimental_undefined_double = true
 
   v8_dcheck_always_on = dcheck_always_on
 
