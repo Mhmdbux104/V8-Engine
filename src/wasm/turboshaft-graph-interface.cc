@@ -8935,8 +8935,14 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   using InliningIdField = PositionField::Next<uint8_t, kInliningIdFieldSize>;
 
   OpIndex WasmPositionToOpIndex(WasmCodePosition position, int inlining_id) {
-    return OpIndex::FromOffset(PositionField::encode(position) |
-                               InliningIdField::encode(inlining_id));
+    // We assume that the first graph is always generation 0.
+    static constexpr int32_t kGenerationBit = 0;
+#ifdef DEBUG
+    DCHECK_EQ(kGenerationBit, __ output_graph().generation_mod2());
+#endif  // DEBUG
+    return OpIndex::FromOffset(
+        PositionField::encode(position) | InliningIdField::encode(inlining_id),
+        kGenerationBit);
   }
 
   SourcePosition OpIndexToSourcePosition(OpIndex index) {
