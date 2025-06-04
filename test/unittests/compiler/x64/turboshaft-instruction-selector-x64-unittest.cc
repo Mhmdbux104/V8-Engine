@@ -20,7 +20,7 @@ namespace v8::internal::compiler::turboshaft {
 // -----------------------------------------------------------------------------
 // Conversions.
 
-TEST_F(TurboshaftInstructionSelectorTest, ChangeFloat32ToFloat64WithParameter) {
+TEST_F(TurboshaftInstructionSelectorest, ChangeFloat32ToFloat64WithParameter) {
   StreamBuilder m(this, MachineType::Float64(), MachineType::Float32());
   m.Return(m.ChangeFloat32ToFloat64(m.Parameter(0)));
   Stream s = m.Build();
@@ -30,7 +30,7 @@ TEST_F(TurboshaftInstructionSelectorTest, ChangeFloat32ToFloat64WithParameter) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, ChangeInt32ToInt64WithParameter) {
+TEST_F(TurboshaftInstructionSelectorest, ChangeInt32ToInt64WithParameter) {
   StreamBuilder m(this, MachineType::Int64(), MachineType::Int32());
   m.Return(m.ChangeInt32ToInt64(m.Parameter(0)));
   Stream s = m.Build();
@@ -38,7 +38,7 @@ TEST_F(TurboshaftInstructionSelectorTest, ChangeInt32ToInt64WithParameter) {
   EXPECT_EQ(kX64Movsxlq, s[0]->arch_opcode());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, ChangeUint32ToFloat64WithParameter) {
+TEST_F(TurboshaftInstructionSelectorest, ChangeUint32ToFloat64WithParameter) {
   StreamBuilder m(this, MachineType::Float64(), MachineType::Uint32());
   m.Return(m.ChangeUint32ToFloat64(m.Parameter(0)));
   Stream s = m.Build();
@@ -46,7 +46,7 @@ TEST_F(TurboshaftInstructionSelectorTest, ChangeUint32ToFloat64WithParameter) {
   EXPECT_EQ(kSSEUint32ToFloat64, s[0]->arch_opcode());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, ChangeUint32ToUint64WithParameter) {
+TEST_F(TurboshaftInstructionSelectorest, ChangeUint32ToUint64WithParameter) {
   StreamBuilder m(this, MachineType::Uint64(), MachineType::Uint32());
   m.Return(m.ChangeUint32ToUint64(m.Parameter(0)));
   Stream s = m.Build();
@@ -54,7 +54,7 @@ TEST_F(TurboshaftInstructionSelectorTest, ChangeUint32ToUint64WithParameter) {
   EXPECT_EQ(kX64Movl, s[0]->arch_opcode());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest,
+TEST_F(TurboshaftInstructionSelectorest,
        TruncateFloat64ToFloat32WithParameter) {
   StreamBuilder m(this, MachineType::Float32(), MachineType::Float64());
   m.Return(m.TruncateFloat64ToFloat32(m.Parameter(0)));
@@ -65,7 +65,7 @@ TEST_F(TurboshaftInstructionSelectorTest,
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, TruncateInt64ToInt32WithParameter) {
+TEST_F(TurboshaftInstructionSelectorest, TruncateInt64ToInt32WithParameter) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int64());
   m.Return(m.TruncateWord64ToWord32(m.Parameter(0)));
   Stream s = m.Build();
@@ -73,7 +73,7 @@ TEST_F(TurboshaftInstructionSelectorTest, TruncateInt64ToInt32WithParameter) {
   EXPECT_EQ(kX64Movl, s[0]->arch_opcode());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, SelectWord32) {
+TEST_F(TurboshaftInstructionSelectorest, SelectWord32) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex cond = m.Int32Constant(1);
@@ -87,7 +87,7 @@ TEST_F(TurboshaftInstructionSelectorTest, SelectWord32) {
   EXPECT_TRUE(s.IsSameAsInput(s[0]->Output(), 2));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, SelectWord64) {
+TEST_F(TurboshaftInstructionSelectorest, SelectWord64) {
   StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
                   MachineType::Int64());
   OpIndex cond = m.Int32Constant(1);
@@ -128,7 +128,7 @@ static const LoadWithToInt64Extension kLoadWithToInt64Extensions[] = {
 // about subobject-linkage can be avoided by placing the class generated
 // by TEST_P in the anoynmous namespace as well.
 using TurboshaftInstructionSelectorChangeInt32ToInt64Test =
-    TurboshaftInstructionSelectorTestWithParam<LoadWithToInt64Extension>;
+    TurboshaftInstructionSelectorestWithParam<LoadWithToInt64Extension>;
 
 TEST_P(TurboshaftInstructionSelectorChangeInt32ToInt64Test,
        ChangeInt32ToInt64WithLoad) {
@@ -142,7 +142,7 @@ TEST_P(TurboshaftInstructionSelectorChangeInt32ToInt64Test,
 
 }  // namespace
 
-INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorest,
                          TurboshaftInstructionSelectorChangeInt32ToInt64Test,
                          ::testing::ValuesIn(kLoadWithToInt64Extensions));
 
@@ -182,7 +182,7 @@ static const MemoryAccess kMemoryAccesses[] = {
 // about subobject-linkage can be avoided by placing the class generated
 // by TEST_P in the anoynmous namespace as well.
 using TurboshaftInstructionSelectorMemoryAccessTest =
-    TurboshaftInstructionSelectorTestWithParam<MemoryAccess>;
+    TurboshaftInstructionSelectorestWithParam<MemoryAccess>;
 
 TEST_P(TurboshaftInstructionSelectorMemoryAccessTest, LoadWithParameters) {
   const MemoryAccess memacc = GetParam();
@@ -212,7 +212,7 @@ TEST_P(TurboshaftInstructionSelectorMemoryAccessTest, StoreWithParameters) {
 
 }  // namespace
 
-INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorest,
                          TurboshaftInstructionSelectorMemoryAccessTest,
                          ::testing::ValuesIn(kMemoryAccesses));
 
@@ -261,7 +261,7 @@ const BinaryOperation kWord32BinaryOperations[] = {
 // about subobject-linkage can be avoided by placing the class generated
 // by TEST_P in the anoynmous namespace as well.
 using TurboshaftInstructionSelectorChangeUint32ToUint64Test =
-    TurboshaftInstructionSelectorTestWithParam<BinaryOperation>;
+    TurboshaftInstructionSelectorestWithParam<BinaryOperation>;
 
 TEST_P(TurboshaftInstructionSelectorChangeUint32ToUint64Test,
        ChangeUint32ToUint64) {
@@ -277,7 +277,7 @@ TEST_P(TurboshaftInstructionSelectorChangeUint32ToUint64Test,
 
 }  // namespace
 
-INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorest,
                          TurboshaftInstructionSelectorChangeUint32ToUint64Test,
                          ::testing::ValuesIn(kWord32BinaryOperations));
 
@@ -340,7 +340,7 @@ const MachInst2 kCanElideChangeUint32ToUint64[] = {
 // about subobject-linkage can be avoided by placing the class generated
 // by TEST_P in the anoynmous namespace as well.
 using TurboshaftInstructionSelectorElidedChangeUint32ToUint64Test =
-    TurboshaftInstructionSelectorTestWithParam<MachInst2>;
+    TurboshaftInstructionSelectorestWithParam<MachInst2>;
 
 TEST_P(TurboshaftInstructionSelectorElidedChangeUint32ToUint64Test, Parameter) {
   const MachInst2 binop = GetParam();
@@ -359,12 +359,12 @@ TEST_P(TurboshaftInstructionSelectorElidedChangeUint32ToUint64Test, Parameter) {
 }  // namespace
 
 INSTANTIATE_TEST_SUITE_P(
-    TurboshaftInstructionSelectorTest,
+    TurboshaftInstructionSelectorest,
     TurboshaftInstructionSelectorElidedChangeUint32ToUint64Test,
     ::testing::ValuesIn(kCanElideChangeUint32ToUint64));
 
 // ChangeUint32ToUint64AfterLoad
-TEST_F(TurboshaftInstructionSelectorTest, ChangeUint32ToUint64AfterLoad) {
+TEST_F(TurboshaftInstructionSelectorest, ChangeUint32ToUint64AfterLoad) {
   // For each case, make sure the `ChangeUint32ToUint64` node turned into a
   // no-op.
 
@@ -425,7 +425,7 @@ TEST_F(TurboshaftInstructionSelectorTest, ChangeUint32ToUint64AfterLoad) {
 // -----------------------------------------------------------------------------
 // TruncateInt64ToInt32.
 
-TEST_F(TurboshaftInstructionSelectorTest, TruncateInt64ToInt32WithWord64Sar) {
+TEST_F(TurboshaftInstructionSelectorest, TruncateInt64ToInt32WithWord64Sar) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int64());
   OpIndex const p = m.Parameter(0);
   OpIndex const t = m.TruncateWord64ToWord32(
@@ -442,7 +442,7 @@ TEST_F(TurboshaftInstructionSelectorTest, TruncateInt64ToInt32WithWord64Sar) {
   EXPECT_EQ(s.ToVreg(t), s.ToVreg(s[0]->OutputAt(0)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, TruncateInt64ToInt32WithWord64Shr) {
+TEST_F(TurboshaftInstructionSelectorest, TruncateInt64ToInt32WithWord64Shr) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int64());
   OpIndex const p = m.Parameter(0);
   OpIndex const t = m.TruncateWord64ToWord32(
@@ -462,7 +462,7 @@ TEST_F(TurboshaftInstructionSelectorTest, TruncateInt64ToInt32WithWord64Shr) {
 // -----------------------------------------------------------------------------
 // Addition.
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddWithInt32ParametersLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddWithInt32ParametersLea) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -479,7 +479,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddWithInt32ParametersLea) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(0)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddConstantAsLeaSingle) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddConstantAsLeaSingle) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
   OpIndex const c0 = m.Int32Constant(15);
@@ -500,7 +500,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddConstantAsLeaSingle) {
   EXPECT_TRUE(s[0]->InputAt(1)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddConstantAsAdd) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddConstantAsAdd) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
   OpIndex const c0 = m.Int32Constant(1);
@@ -517,7 +517,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddConstantAsAdd) {
   EXPECT_TRUE(s[0]->InputAt(1)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddConstantAsLeaDouble) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddConstantAsLeaDouble) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
   OpIndex const c0 = m.Int32Constant(15);
@@ -533,7 +533,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddConstantAsLeaDouble) {
   EXPECT_TRUE(s[0]->InputAt(1)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddSimpleAsAdd) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddSimpleAsAdd) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -554,7 +554,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddSimpleAsAdd) {
   EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddSimpleAsLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddSimpleAsLea) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -571,7 +571,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddSimpleAsLea) {
   EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled2Mul) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled2Mul) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -587,7 +587,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled2Mul) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddCommutedScaled2Mul) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddCommutedScaled2Mul) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -603,7 +603,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddCommutedScaled2Mul) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled2Shl) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled2Shl) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -619,7 +619,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled2Shl) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddCommutedScaled2Shl) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddCommutedScaled2Shl) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -635,7 +635,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddCommutedScaled2Shl) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled4Mul) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled4Mul) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -651,7 +651,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled4Mul) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled4Shl) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled4Shl) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -667,7 +667,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled4Shl) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled8Mul) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled8Mul) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -683,7 +683,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled8Mul) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled8Shl) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled8Shl) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -699,7 +699,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled8Shl) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled2MulWithConstant) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled2MulWithConstant) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -717,7 +717,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled2MulWithConstant) {
   EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest,
+TEST_F(TurboshaftInstructionSelectorest,
        Int32AddScaled2MulWithConstantShuffle1) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -736,7 +736,7 @@ TEST_F(TurboshaftInstructionSelectorTest,
   EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest,
+TEST_F(TurboshaftInstructionSelectorest,
        Int32AddScaled2MulWithConstantShuffle2) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -755,7 +755,7 @@ TEST_F(TurboshaftInstructionSelectorTest,
   EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest,
+TEST_F(TurboshaftInstructionSelectorest,
        Int32AddScaled2MulWithConstantShuffle3) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -774,7 +774,7 @@ TEST_F(TurboshaftInstructionSelectorTest,
   EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest,
+TEST_F(TurboshaftInstructionSelectorest,
        Int32AddScaled2MulWithConstantShuffle4) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -793,7 +793,7 @@ TEST_F(TurboshaftInstructionSelectorTest,
   EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest,
+TEST_F(TurboshaftInstructionSelectorest,
        Int32AddScaled2MulWithConstantShuffle5) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -812,7 +812,7 @@ TEST_F(TurboshaftInstructionSelectorTest,
   EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled2ShlWithConstant) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled2ShlWithConstant) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -830,7 +830,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled2ShlWithConstant) {
   EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled4MulWithConstant) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled4MulWithConstant) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -848,7 +848,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled4MulWithConstant) {
   EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled4ShlWithConstant) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled4ShlWithConstant) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -866,7 +866,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled4ShlWithConstant) {
   EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled8MulWithConstant) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled8MulWithConstant) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -884,7 +884,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled8MulWithConstant) {
   EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled8ShlWithConstant) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled8ShlWithConstant) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -902,7 +902,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled8ShlWithConstant) {
   EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32SubConstantAsSub) {
+TEST_F(TurboshaftInstructionSelectorest, Int32SubConstantAsSub) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
   OpIndex const c0 = m.Int32Constant(-1);
@@ -918,7 +918,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32SubConstantAsSub) {
   EXPECT_TRUE(s[0]->InputAt(1)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32SubConstantAsLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32SubConstantAsLea) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
   OpIndex const c0 = m.Int32Constant(-1);
@@ -935,7 +935,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32SubConstantAsLea) {
   EXPECT_TRUE(s[0]->InputAt(1)->IsImmediate());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled2Other) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddScaled2Other) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32(), MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -960,7 +960,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddScaled2Other) {
   EXPECT_EQ(s.ToVreg(a1), s.ToVreg(s[1]->OutputAt(0)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32AddMinNegativeDisplacement) {
+TEST_F(TurboshaftInstructionSelectorest, Int32AddMinNegativeDisplacement) {
   // This test case is simplified from a Wasm fuzz test in
   // https://crbug.com/1091892. The key here is that we match on a
   // sequence like: Word32Add(Word32Sub(-524288, -2147483648), -26048), which
@@ -995,7 +995,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32AddMinNegativeDisplacement) {
 // -----------------------------------------------------------------------------
 // Multiplication.
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32MulWithInt32MulWithParameters) {
+TEST_F(TurboshaftInstructionSelectorest, Int32MulWithInt32MulWithParameters) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -1016,7 +1016,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32MulWithInt32MulWithParameters) {
   EXPECT_EQ(s.ToVreg(m0), s.ToVreg(s[1]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32MulOverflownBits) {
+TEST_F(TurboshaftInstructionSelectorest, Int32MulOverflownBits) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
   OpIndex const p0 = m.Parameter(0);
@@ -1036,7 +1036,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32MulOverflownBits) {
   EXPECT_TRUE(s.IsFixed(s[0]->OutputAt(0), rdx));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Uint32MulOverflownBits) {
+TEST_F(TurboshaftInstructionSelectorest, Uint32MulOverflownBits) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
                   MachineType::Uint32());
   OpIndex const p0 = m.Parameter(0);
@@ -1056,7 +1056,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Uint32MulOverflownBits) {
   EXPECT_TRUE(s.IsFixed(s[0]->OutputAt(0), rdx));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32Mul2BecomesLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32Mul2BecomesLea) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
                   MachineType::Uint32());
   OpIndex const p0 = m.Parameter(0);
@@ -1072,7 +1072,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32Mul2BecomesLea) {
   EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32Mul3BecomesLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32Mul3BecomesLea) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
                   MachineType::Uint32());
   OpIndex const p0 = m.Parameter(0);
@@ -1088,7 +1088,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32Mul3BecomesLea) {
   EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32Mul4BecomesLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32Mul4BecomesLea) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
                   MachineType::Uint32());
   OpIndex const p0 = m.Parameter(0);
@@ -1103,7 +1103,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32Mul4BecomesLea) {
   EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(0)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32Mul5BecomesLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32Mul5BecomesLea) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
                   MachineType::Uint32());
   OpIndex const p0 = m.Parameter(0);
@@ -1119,7 +1119,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32Mul5BecomesLea) {
   EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32Mul8BecomesLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32Mul8BecomesLea) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
                   MachineType::Uint32());
   OpIndex const p0 = m.Parameter(0);
@@ -1134,7 +1134,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32Mul8BecomesLea) {
   EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(0)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32Mul9BecomesLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32Mul9BecomesLea) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
                   MachineType::Uint32());
   OpIndex const p0 = m.Parameter(0);
@@ -1156,7 +1156,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32Mul9BecomesLea) {
 // -----------------------------------------------------------------------------
 // Word32ShiftLeft.
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32Shl1BecomesLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32Shl1BecomesLea) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
                   MachineType::Uint32());
   OpIndex const p0 = m.Parameter(0);
@@ -1172,7 +1172,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32Shl1BecomesLea) {
   EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32Shl2BecomesLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32Shl2BecomesLea) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
                   MachineType::Uint32());
   OpIndex const p0 = m.Parameter(0);
@@ -1187,7 +1187,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32Shl2BecomesLea) {
   EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(0)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Int32Shl4BecomesLea) {
+TEST_F(TurboshaftInstructionSelectorest, Int32Shl4BecomesLea) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
                   MachineType::Uint32());
   OpIndex const p0 = m.Parameter(0);
@@ -1205,7 +1205,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32Shl4BecomesLea) {
 // -----------------------------------------------------------------------------
 // Binops with a memory operand.
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadCmp32) {
+TEST_F(TurboshaftInstructionSelectorest, LoadCmp32) {
   {
     // Word32Equal(Load[Int8](p0, p1), Int32Constant(0)) -> cmpb [p0,p1], 0
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int64(),
@@ -1328,7 +1328,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadCmp32) {
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadAnd32) {
+TEST_F(TurboshaftInstructionSelectorest, LoadAnd32) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int64());
   OpIndex const p0 = m.Parameter(0);
@@ -1343,7 +1343,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadAnd32) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadOr32) {
+TEST_F(TurboshaftInstructionSelectorest, LoadOr32) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int64());
   OpIndex const p0 = m.Parameter(0);
@@ -1358,7 +1358,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadOr32) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadXor32) {
+TEST_F(TurboshaftInstructionSelectorest, LoadXor32) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int64());
   OpIndex const p0 = m.Parameter(0);
@@ -1373,7 +1373,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadXor32) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadAdd32) {
+TEST_F(TurboshaftInstructionSelectorest, LoadAdd32) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int64());
   OpIndex const p0 = m.Parameter(0);
@@ -1387,7 +1387,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadAdd32) {
   EXPECT_EQ(kX64Lea32, s[1]->arch_opcode());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadSub32) {
+TEST_F(TurboshaftInstructionSelectorest, LoadSub32) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int64());
   OpIndex const p0 = m.Parameter(0);
@@ -1402,7 +1402,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadSub32) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadAnd64) {
+TEST_F(TurboshaftInstructionSelectorest, LoadAnd64) {
   StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
                   MachineType::Int64());
   OpIndex const p0 = m.Parameter(0);
@@ -1417,7 +1417,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadAnd64) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadOr64) {
+TEST_F(TurboshaftInstructionSelectorest, LoadOr64) {
   StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
                   MachineType::Int64());
   OpIndex const p0 = m.Parameter(0);
@@ -1432,7 +1432,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadOr64) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadXor64) {
+TEST_F(TurboshaftInstructionSelectorest, LoadXor64) {
   StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
                   MachineType::Int64());
   OpIndex const p0 = m.Parameter(0);
@@ -1447,7 +1447,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadXor64) {
   EXPECT_EQ(s.ToVreg(p1), s.ToVreg(s[0]->InputAt(1)));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadAdd64) {
+TEST_F(TurboshaftInstructionSelectorest, LoadAdd64) {
   StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
                   MachineType::Int64());
   OpIndex const p0 = m.Parameter(0);
@@ -1461,7 +1461,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadAdd64) {
   EXPECT_EQ(kX64Lea, s[1]->arch_opcode());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadSub64) {
+TEST_F(TurboshaftInstructionSelectorest, LoadSub64) {
   StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
                   MachineType::Int64());
   OpIndex const p0 = m.Parameter(0);
@@ -1479,7 +1479,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadSub64) {
 // -----------------------------------------------------------------------------
 // Floating point operations.
 
-TEST_F(TurboshaftInstructionSelectorTest, Float32Abs) {
+TEST_F(TurboshaftInstructionSelectorest, Float32Abs) {
   {
     StreamBuilder m(this, MachineType::Float32(), MachineType::Float32());
     OpIndex const p0 = m.Parameter(0);
@@ -1511,7 +1511,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Float32Abs) {
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Float64Abs) {
+TEST_F(TurboshaftInstructionSelectorest, Float64Abs) {
   {
     StreamBuilder m(this, MachineType::Float64(), MachineType::Float64());
     OpIndex const p0 = m.Parameter(0);
@@ -1543,7 +1543,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Float64Abs) {
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Float64BinopArithmetic) {
+TEST_F(TurboshaftInstructionSelectorest, Float64BinopArithmetic) {
   {
     StreamBuilder m(this, MachineType::Float64(), MachineType::Float64(),
                     MachineType::Float64());
@@ -1576,7 +1576,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Float64BinopArithmetic) {
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Float32BinopArithmeticWithLoad) {
+TEST_F(TurboshaftInstructionSelectorest, Float32BinopArithmeticWithLoad) {
   {
     StreamBuilder m(this, MachineType::Float32(), MachineType::Float32(),
                     MachineType::Int64(), MachineType::Int64());
@@ -1629,7 +1629,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Float32BinopArithmeticWithLoad) {
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Float64BinopArithmeticWithLoad) {
+TEST_F(TurboshaftInstructionSelectorest, Float64BinopArithmeticWithLoad) {
   {
     StreamBuilder m(this, MachineType::Float64(), MachineType::Float64(),
                     MachineType::Int64(), MachineType::Int64());
@@ -1707,7 +1707,7 @@ const OverflowBinopOp kOverflowBinaryOperationsForBranchFusion[] = {
     {TSBinop::kInt64MulCheckOverflow, "Int64MulCheckOverflow", kX64Imul, true}};
 
 using TurboshaftInstructionSelectorBranchIfOverflowTest =
-    TurboshaftInstructionSelectorTestWithParam<OverflowBinopOp>;
+    TurboshaftInstructionSelectorestWithParam<OverflowBinopOp>;
 
 TEST_P(TurboshaftInstructionSelectorBranchIfOverflowTest,
        BranchIfZeroWithParameters) {
@@ -1793,14 +1793,14 @@ TEST_P(TurboshaftInstructionSelectorBranchIfOverflowTest,
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    TurboshaftInstructionSelectorTest,
+    TurboshaftInstructionSelectorest,
     TurboshaftInstructionSelectorBranchIfOverflowTest,
     ::testing::ValuesIn(kOverflowBinaryOperationsForBranchFusion));
 
 // -----------------------------------------------------------------------------
 // Miscellaneous.
 
-TEST_F(TurboshaftInstructionSelectorTest,
+TEST_F(TurboshaftInstructionSelectorest,
        Word64ShiftLeftWithChangeInt32ToInt64) {
   TRACED_FORRANGE(int32_t, x, 32, 63) {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int32());
@@ -1820,7 +1820,7 @@ TEST_F(TurboshaftInstructionSelectorTest,
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest,
+TEST_F(TurboshaftInstructionSelectorest,
        Word64ShiftLeftWithChangeUint32ToUint64) {
   TRACED_FORRANGE(int32_t, x, 32, 63) {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Uint32());
@@ -1840,7 +1840,7 @@ TEST_F(TurboshaftInstructionSelectorTest,
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Word32BitwiseAndWith0xFF) {
+TEST_F(TurboshaftInstructionSelectorest, Word32BitwiseAndWith0xFF) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
     OpIndex const p0 = m.Parameter(0);
@@ -1856,7 +1856,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Word32BitwiseAndWith0xFF) {
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Word64BitwiseAndWith0xFFFFFFFF) {
+TEST_F(TurboshaftInstructionSelectorest, Word64BitwiseAndWith0xFFFFFFFF) {
   {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
     OpIndex const p0 = m.Parameter(0);
@@ -1872,7 +1872,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Word64BitwiseAndWith0xFFFFFFFF) {
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Word64BitwiseAndWith0xFFFF) {
+TEST_F(TurboshaftInstructionSelectorest, Word64BitwiseAndWith0xFFFF) {
   {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
     OpIndex const p0 = m.Parameter(0);
@@ -1888,7 +1888,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Word64BitwiseAndWith0xFFFF) {
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Word64BitwiseAndWith0xFF) {
+TEST_F(TurboshaftInstructionSelectorest, Word64BitwiseAndWith0xFF) {
   {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
     OpIndex const p0 = m.Parameter(0);
@@ -1904,7 +1904,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Word64BitwiseAndWith0xFF) {
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Word64BitwiseAndWithInt64FitsUint32) {
+TEST_F(TurboshaftInstructionSelectorest, Word64BitwiseAndWithInt64FitsUint32) {
   {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
     OpIndex const p0 = m.Parameter(0);
@@ -1920,7 +1920,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Word64BitwiseAndWithInt64FitsUint32) {
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest,
+TEST_F(TurboshaftInstructionSelectorest,
        Word64BitwiseAndWithInt64DontFitsUint32) {
   {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
@@ -1937,7 +1937,7 @@ TEST_F(TurboshaftInstructionSelectorTest,
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Word32BitwiseAndWith0xFFFF) {
+TEST_F(TurboshaftInstructionSelectorest, Word32BitwiseAndWith0xFFFF) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
     OpIndex const p0 = m.Parameter(0);
@@ -1953,7 +1953,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Word32BitwiseAndWith0xFFFF) {
   }
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, Word32Clz) {
+TEST_F(TurboshaftInstructionSelectorest, Word32Clz) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32());
   OpIndex const p0 = m.Parameter(0);
   OpIndex const n = m.Word32CountLeadingZeros(p0);
@@ -1967,7 +1967,7 @@ TEST_F(TurboshaftInstructionSelectorTest, Word32Clz) {
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, LoadAndWord64ShiftRight32) {
+TEST_F(TurboshaftInstructionSelectorest, LoadAndWord64ShiftRight32) {
   {
     StreamBuilder m(this, MachineType::Uint64(), MachineType::Uint64());
     OpIndex const p0 = m.Parameter(0);
@@ -2022,7 +2022,7 @@ TEST_F(TurboshaftInstructionSelectorTest, LoadAndWord64ShiftRight32) {
 // -----------------------------------------------------------------------------
 // SIMD.
 
-TEST_F(TurboshaftInstructionSelectorTest, SIMDSplatZero) {
+TEST_F(TurboshaftInstructionSelectorest, SIMDSplatZero) {
   // Test optimization for splat of contant 0.
   // {i8x16,i16x8,i32x4,i64x2}.splat(const(0)) -> v128.zero().
   // Optimizations for f32x4.splat and f64x2.splat not implemented since it
@@ -2279,7 +2279,7 @@ static constexpr ArchShuffle kArchShuffles[] = {
 };
 
 using TurboshaftInstructionSelectorSIMDArchShuffleTest =
-    TurboshaftInstructionSelectorTestWithParam<ArchShuffle>;
+    TurboshaftInstructionSelectorestWithParam<ArchShuffle>;
 
 TEST_P(TurboshaftInstructionSelectorSIMDArchShuffleTest, SIMDArchShuffle) {
   MachineType type = MachineType::Simd128();
@@ -2298,7 +2298,7 @@ TEST_P(TurboshaftInstructionSelectorSIMDArchShuffleTest, SIMDArchShuffle) {
   }
 }
 
-INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorest,
                          TurboshaftInstructionSelectorSIMDArchShuffleTest,
                          ::testing::ValuesIn(kArchShuffles));
 
@@ -2319,7 +2319,7 @@ static constexpr ArchShuffle256 kArchShuffles256[] = {
      2}};
 
 using TurboshaftInstructionSelectorSIMDArchShuffle256Test =
-    TurboshaftInstructionSelectorTestWithParam<ArchShuffle256>;
+    TurboshaftInstructionSelectorestWithParam<ArchShuffle256>;
 
 TEST_P(TurboshaftInstructionSelectorSIMDArchShuffle256Test,
        SIMDArchShuffle256) {
@@ -2340,7 +2340,7 @@ TEST_P(TurboshaftInstructionSelectorSIMDArchShuffle256Test,
   }
 }
 
-INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorest,
                          TurboshaftInstructionSelectorSIMDArchShuffle256Test,
                          ::testing::ValuesIn(kArchShuffles256));
 
@@ -2368,7 +2368,7 @@ static constexpr ShuffleWithZeroInput kShuffleWithZeroInput[] = {
 };
 
 using TurboshaftInstructionSelectorSIMDShuffleWithZeroInputTest =
-    TurboshaftInstructionSelectorTestWithParam<ShuffleWithZeroInput>;
+    TurboshaftInstructionSelectorestWithParam<ShuffleWithZeroInput>;
 
 TEST_P(TurboshaftInstructionSelectorSIMDShuffleWithZeroInputTest,
        SIMDShuffleWithZeroInputTest) {
@@ -2391,7 +2391,7 @@ TEST_P(TurboshaftInstructionSelectorSIMDShuffleWithZeroInputTest,
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    TurboshaftInstructionSelectorTest,
+    TurboshaftInstructionSelectorest,
     TurboshaftInstructionSelectorSIMDShuffleWithZeroInputTest,
     ::testing::ValuesIn(kShuffleWithZeroInput));
 
@@ -2419,7 +2419,7 @@ static constexpr SwizzleConstants kSwizzleConstants[] = {
 };
 
 using TurboshaftInstructionSelectorSIMDSwizzleConstantTest =
-    TurboshaftInstructionSelectorTestWithParam<SwizzleConstants>;
+    TurboshaftInstructionSelectorestWithParam<SwizzleConstants>;
 
 TEST_P(TurboshaftInstructionSelectorSIMDSwizzleConstantTest,
        SimdSwizzleConstant) {
@@ -2436,11 +2436,11 @@ TEST_P(TurboshaftInstructionSelectorSIMDSwizzleConstantTest,
   ASSERT_EQ(1U, s[0]->OutputCount());
 }
 
-INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorest,
                          TurboshaftInstructionSelectorSIMDSwizzleConstantTest,
                          ::testing::ValuesIn(kSwizzleConstants));
 
-TEST_F(TurboshaftInstructionSelectorTest,
+TEST_F(TurboshaftInstructionSelectorest,
        F64x2PromoteLowF32x4WithS128Load64Zero) {
   StreamBuilder m(this, MachineType::Simd128(), MachineType::Int64());
   V<Simd128> const load = m.Simd128LoadTransform(
@@ -2457,7 +2457,7 @@ TEST_F(TurboshaftInstructionSelectorTest,
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-TEST_F(TurboshaftInstructionSelectorTest, SIMDF32x4SConvert) {
+TEST_F(TurboshaftInstructionSelectorest, SIMDF32x4SConvert) {
   // Test optimization for F32x4UConvertI32x4.
   // If the input of F32x4UConvertI32x4 is zero-extend from I16x8,
   // F32x4SConvertI32x4 can be used, it's more efficient.

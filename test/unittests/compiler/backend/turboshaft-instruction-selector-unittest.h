@@ -125,13 +125,13 @@ enum class TSUnop { UNOP_LIST(DECL) };
 
 #undef DECL
 
-class TurboshaftInstructionSelectorTest : public TestWithNativeContextAndZone {
+class TurboshaftInstructionSelectorest : public TestWithNativeContextAndZone {
  public:
   using BaseAssembler = TSAssembler<LoadStoreSimplificationReducer,
                                     InstructionSelectionNormalizationReducer>;
 
-  TurboshaftInstructionSelectorTest();
-  ~TurboshaftInstructionSelectorTest() override;
+  TurboshaftInstructionSelectorest();
+  ~TurboshaftInstructionSelectorest() override;
 
   ZoneStats zone_stats_{this->zone()->allocator()};
 
@@ -156,7 +156,7 @@ class TurboshaftInstructionSelectorTest : public TestWithNativeContextAndZone {
 
   class StreamBuilder final : public BaseAssembler {
    public:
-    StreamBuilder(TurboshaftInstructionSelectorTest* test,
+    StreamBuilder(TurboshaftInstructionSelectorest* test,
                   MachineType return_type)
         : BaseAssembler(test->data(), test->graph(), test->graph(),
                         test->zone()),
@@ -165,7 +165,7 @@ class TurboshaftInstructionSelectorTest : public TestWithNativeContextAndZone {
       Init();
     }
 
-    StreamBuilder(TurboshaftInstructionSelectorTest* test,
+    StreamBuilder(TurboshaftInstructionSelectorest* test,
                   MachineType return_type, MachineType parameter0_type)
         : BaseAssembler(test->data(), test->graph(), test->graph(),
                         test->zone()),
@@ -175,7 +175,7 @@ class TurboshaftInstructionSelectorTest : public TestWithNativeContextAndZone {
       Init();
     }
 
-    StreamBuilder(TurboshaftInstructionSelectorTest* test,
+    StreamBuilder(TurboshaftInstructionSelectorest* test,
                   MachineType return_type, MachineType parameter0_type,
                   MachineType parameter1_type)
         : BaseAssembler(test->data(), test->graph(), test->graph(),
@@ -186,7 +186,7 @@ class TurboshaftInstructionSelectorTest : public TestWithNativeContextAndZone {
       Init();
     }
 
-    StreamBuilder(TurboshaftInstructionSelectorTest* test,
+    StreamBuilder(TurboshaftInstructionSelectorest* test,
                   MachineType return_type, MachineType parameter0_type,
                   MachineType parameter1_type, MachineType parameter2_type)
         : BaseAssembler(test->data(), test->graph(), test->graph(),
@@ -487,7 +487,7 @@ class TurboshaftInstructionSelectorTest : public TestWithNativeContextAndZone {
       Bind(start_block);
     }
 
-    TurboshaftInstructionSelectorTest* test_;
+    TurboshaftInstructionSelectorest* test_;
     CallDescriptor* call_descriptor_;
   };
 
@@ -626,8 +626,8 @@ class TurboshaftInstructionSelectorTest : public TestWithNativeContextAndZone {
 };
 
 template <typename T>
-class TurboshaftInstructionSelectorTestWithParam
-    : public TurboshaftInstructionSelectorTest,
+class TurboshaftInstructionSelectorestWithParam
+    : public TurboshaftInstructionSelectorest,
       public ::testing::WithParamInterface<T> {};
 
 }  // namespace v8::internal::compiler::turboshaft

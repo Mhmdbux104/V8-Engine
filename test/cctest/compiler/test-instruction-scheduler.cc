@@ -12,7 +12,7 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
-using FlagsContinuation = FlagsContinuationT;
+using FlagsContinuation = FlagsContinuation;
 
 // Create InstructionBlocks with a single block.
 InstructionBlocks* CreateSingleBlock(Zone* zone) {

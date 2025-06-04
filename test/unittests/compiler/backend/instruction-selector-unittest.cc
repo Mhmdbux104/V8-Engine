@@ -19,15 +19,15 @@ namespace compiler {
 
 // TODO(391750831): This needs to be ported to Turboshaft.
 #if 0
-InstructionSelectorTest::InstructionSelectorTest()
+InstructionSelectorest::InstructionSelectorest()
     : TestWithNativeContextAndZone(kCompressGraphZone),
       rng_(v8_flags.random_seed) {}
 
-InstructionSelectorTest::~InstructionSelectorTest() = default;
+InstructionSelectorest::~InstructionSelectorest() = default;
 
-InstructionSelectorTest::Stream InstructionSelectorTest::StreamBuilder::Build(
+InstructionSelectorest::Stream InstructionSelectorest::StreamBuilder::Build(
     InstructionSelector::Features features,
-    InstructionSelectorTest::StreamBuilderMode mode,
+    InstructionSelectorest::StreamBuilderMode mode,
     InstructionSelector::SourcePositionMode source_position_mode) {
   Schedule* schedule = ExportForTest();
   if (v8_flags.trace_turbo) {
@@ -118,13 +118,13 @@ InstructionSelectorTest::Stream InstructionSelectorTest::StreamBuilder::Build(
   return s;
 }
 
-int InstructionSelectorTest::Stream::ToVreg(const Node* node) const {
+int InstructionSelectorest::Stream::ToVreg(const Node* node) const {
   VirtualRegisters::const_iterator i = virtual_registers_.find(node->id());
   CHECK(i != virtual_registers_.end());
   return i->second;
 }
 
-bool InstructionSelectorTest::Stream::IsFixed(const InstructionOperand* operand,
+bool InstructionSelectorest::Stream::IsFixed(const InstructionOperand* operand,
                                               Register reg) const {
   if (!operand->IsUnallocated()) return false;
   const UnallocatedOperand* unallocated = UnallocatedOperand::cast(operand);
@@ -132,14 +132,14 @@ bool InstructionSelectorTest::Stream::IsFixed(const InstructionOperand* operand,
   return unallocated->fixed_register_index() == reg.code();
 }
 
-bool InstructionSelectorTest::Stream::IsSameAsFirst(
+bool InstructionSelectorest::Stream::IsSameAsFirst(
     const InstructionOperand* operand) const {
   if (!operand->IsUnallocated()) return false;
   const UnallocatedOperand* unallocated = UnallocatedOperand::cast(operand);
   return unallocated->HasSameAsInputPolicy();
 }
 
-bool InstructionSelectorTest::Stream::IsSameAsInput(
+bool InstructionSelectorest::Stream::IsSameAsInput(
     const InstructionOperand* operand, int input_index) const {
   if (!operand->IsUnallocated()) return false;
   const UnallocatedOperand* unallocated = UnallocatedOperand::cast(operand);
@@ -147,7 +147,7 @@ bool InstructionSelectorTest::Stream::IsSameAsInput(
          unallocated->input_index() == input_index;
 }
 
-bool InstructionSelectorTest::Stream::IsUsedAtStart(
+bool InstructionSelectorest::Stream::IsUsedAtStart(
     const InstructionOperand* operand) const {
   if (!operand->IsUnallocated()) return false;
   const UnallocatedOperand* unallocated = UnallocatedOperand::cast(operand);
@@ -155,7 +155,7 @@ bool InstructionSelectorTest::Stream::IsUsedAtStart(
 }
 
 const FrameStateFunctionInfo*
-InstructionSelectorTest::StreamBuilder::GetFrameStateFunctionInfo(
+InstructionSelectorest::StreamBuilder::GetFrameStateFunctionInfo(
     uint16_t parameter_count, int local_count) {
   const uint16_t max_arguments = 0;
   return common()->CreateFrameStateFunctionInfo(
@@ -166,7 +166,7 @@ InstructionSelectorTest::StreamBuilder::GetFrameStateFunctionInfo(
 // -----------------------------------------------------------------------------
 // Return.
 
-TARGET_TEST_F(InstructionSelectorTest, ReturnFloat32Constant) {
+TARGET_TEST_F(InstructionSelectorest, ReturnFloat32Constant) {
   const float kValue = 4.2f;
   StreamBuilder m(this, MachineType::Float32());
   m.Return(m.Float32Constant(kValue));
@@ -179,7 +179,7 @@ TARGET_TEST_F(InstructionSelectorTest, ReturnFloat32Constant) {
   EXPECT_EQ(2U, s[1]->InputCount());
 }
 
-TARGET_TEST_F(InstructionSelectorTest, ReturnParameter) {
+TARGET_TEST_F(InstructionSelectorest, ReturnParameter) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
   m.Return(m.Parameter(0));
   Stream s = m.Build(kAllInstructions);
@@ -190,7 +190,7 @@ TARGET_TEST_F(InstructionSelectorTest, ReturnParameter) {
   EXPECT_EQ(2U, s[1]->InputCount());
 }
 
-TARGET_TEST_F(InstructionSelectorTest, ReturnZero) {
+TARGET_TEST_F(InstructionSelectorest, ReturnZero) {
   StreamBuilder m(this, MachineType::Int32());
   m.Return(m.Int32Constant(0));
   Stream s = m.Build(kAllInstructions);
@@ -206,7 +206,7 @@ TARGET_TEST_F(InstructionSelectorTest, ReturnZero) {
 // -----------------------------------------------------------------------------
 // Conversions.
 
-TARGET_TEST_F(InstructionSelectorTest, TruncateFloat64ToWord32WithParameter) {
+TARGET_TEST_F(InstructionSelectorest, TruncateFloat64ToWord32WithParameter) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Float64());
   m.Return(m.TruncateFloat64ToWord32(m.Parameter(0)));
   Stream s = m.Build(kAllInstructions);
@@ -221,7 +221,7 @@ TARGET_TEST_F(InstructionSelectorTest, TruncateFloat64ToWord32WithParameter) {
 // -----------------------------------------------------------------------------
 // Parameters.
 
-TARGET_TEST_F(InstructionSelectorTest, DoubleParameter) {
+TARGET_TEST_F(InstructionSelectorest, DoubleParameter) {
   StreamBuilder m(this, MachineType::Float64(), MachineType::Float64());
   Node* param = m.Parameter(0);
   m.Return(param);
@@ -229,7 +229,7 @@ TARGET_TEST_F(InstructionSelectorTest, DoubleParameter) {
   EXPECT_TRUE(s.IsDouble(param));
 }
 
-TARGET_TEST_F(InstructionSelectorTest, ReferenceParameter) {
+TARGET_TEST_F(InstructionSelectorest, ReferenceParameter) {
   StreamBuilder m(this, MachineType::AnyTagged(), MachineType::AnyTagged());
   Node* param = m.Parameter(0);
   m.Return(param);
@@ -240,7 +240,7 @@ TARGET_TEST_F(InstructionSelectorTest, ReferenceParameter) {
 // -----------------------------------------------------------------------------
 // FinishRegion.
 
-TARGET_TEST_F(InstructionSelectorTest, FinishRegion) {
+TARGET_TEST_F(InstructionSelectorest, FinishRegion) {
   StreamBuilder m(this, MachineType::AnyTagged(), MachineType::AnyTagged());
   Node* param = m.Parameter(0);
   Node* finish =
@@ -261,7 +261,7 @@ TARGET_TEST_F(InstructionSelectorTest, FinishRegion) {
 // Phi.
 
 using InstructionSelectorPhiTest =
-    InstructionSelectorTestWithParam<MachineType>;
+    InstructionSelectorestWithParam<MachineType>;
 
 TARGET_TEST_P(InstructionSelectorPhiTest, Doubleness) {
   const MachineType type = GetParam();
@@ -302,7 +302,7 @@ TARGET_TEST_P(InstructionSelectorPhiTest, Referenceness) {
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    InstructionSelectorTest, InstructionSelectorPhiTest,
+    InstructionSelectorest, InstructionSelectorPhiTest,
     ::testing::Values(MachineType::Float64(), MachineType::Int8(),
                       MachineType::Uint8(), MachineType::Int16(),
                       MachineType::Uint16(), MachineType::Int32(),
@@ -313,7 +313,7 @@ INSTANTIATE_TEST_SUITE_P(
 // -----------------------------------------------------------------------------
 // ValueEffect.
 
-TARGET_TEST_F(InstructionSelectorTest, ValueEffect) {
+TARGET_TEST_F(InstructionSelectorest, ValueEffect) {
   StreamBuilder m1(this, MachineType::Int32(), MachineType::Pointer());
   Node* p1 = m1.Parameter(0);
   m1.Return(m1.Load(MachineType::Int32(), p1, m1.Int32Constant(0)));
@@ -339,7 +339,7 @@ TARGET_TEST_F(InstructionSelectorTest, ValueEffect) {
 // -----------------------------------------------------------------------------
 // Calls with deoptimization.
 
-TARGET_TEST_F(InstructionSelectorTest, CallJSFunctionWithDeopt) {
+TARGET_TEST_F(InstructionSelectorest, CallJSFunctionWithDeopt) {
   StreamBuilder m(this, MachineType::AnyTagged(), MachineType::AnyTagged(),
                   MachineType::AnyTagged(), MachineType::AnyTagged());
 
@@ -403,7 +403,7 @@ TARGET_TEST_F(InstructionSelectorTest, CallJSFunctionWithDeopt) {
   // TODO(jarin) Check deoptimization table.
 }
 
-TARGET_TEST_F(InstructionSelectorTest, CallStubWithDeopt) {
+TARGET_TEST_F(InstructionSelectorest, CallStubWithDeopt) {
   StreamBuilder m(this, MachineType::AnyTagged(), MachineType::AnyTagged(),
                   MachineType::AnyTagged(), MachineType::AnyTagged());
 
@@ -497,7 +497,7 @@ TARGET_TEST_F(InstructionSelectorTest, CallStubWithDeopt) {
   EXPECT_EQ(index, s.size());
 }
 
-TARGET_TEST_F(InstructionSelectorTest, CallStubWithDeoptRecursiveFrameState) {
+TARGET_TEST_F(InstructionSelectorest, CallStubWithDeoptRecursiveFrameState) {
   StreamBuilder m(this, MachineType::AnyTagged(), MachineType::AnyTagged(),
                   MachineType::AnyTagged(), MachineType::AnyTagged());
 

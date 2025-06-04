@@ -249,7 +249,7 @@ const MachInst2 kCanElideChangeUint32ToUint64[] = {
 
 }  // namespace
 
-using InstructionSelectorFPCmpTest = InstructionSelectorTestWithParam<FPCmp>;
+using InstructionSelectorFPCmpTest = InstructionSelectorestWithParam<FPCmp>;
 
 TEST_P(InstructionSelectorFPCmpTest, Parameter) {
   const FPCmp cmp = GetParam();
@@ -265,14 +265,14 @@ TEST_P(InstructionSelectorFPCmpTest, Parameter) {
   EXPECT_EQ(cmp.cond, s[0]->flags_condition());
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest, InstructionSelectorFPCmpTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest, InstructionSelectorFPCmpTest,
                          ::testing::ValuesIn(kFPCmpInstructions));
 
 // ----------------------------------------------------------------------------
 // Arithmetic compare instructions integers
 // ----------------------------------------------------------------------------
 
-using InstructionSelectorCmpTest = InstructionSelectorTestWithParam<IntCmp>;
+using InstructionSelectorCmpTest = InstructionSelectorestWithParam<IntCmp>;
 
 TEST_P(InstructionSelectorCmpTest, Parameter) {
   const IntCmp cmp = GetParam();
@@ -287,15 +287,14 @@ TEST_P(InstructionSelectorCmpTest, Parameter) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest, InstructionSelectorCmpTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest, InstructionSelectorCmpTest,
                          ::testing::ValuesIn(kCmpInstructions));
 
 // ----------------------------------------------------------------------------
 // Shift instructions.
 // ----------------------------------------------------------------------------
 
-using InstructionSelectorShiftTest =
-    InstructionSelectorTestWithParam<MachInst2>;
+using InstructionSelectorShiftTest = InstructionSelectorestWithParam<MachInst2>;
 
 TEST_P(InstructionSelectorShiftTest, Immediate) {
   const MachInst2 dpi = GetParam();
@@ -314,10 +313,10 @@ TEST_P(InstructionSelectorShiftTest, Immediate) {
   }
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest, InstructionSelectorShiftTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest, InstructionSelectorShiftTest,
                          ::testing::ValuesIn(kShiftInstructions));
 
-TEST_F(InstructionSelectorTest, Word32ShrWithWord32AndWithImmediate) {
+TEST_F(InstructionSelectorest, Word32ShrWithWord32AndWithImmediate) {
   // The available shift operand range is `0 <= imm < 32`, but we also test
   // that immediates outside this range are handled properly (modulo-32).
   TRACED_FORRANGE(int32_t, shift, -32, 63) {
@@ -356,7 +355,7 @@ TEST_F(InstructionSelectorTest, Word32ShrWithWord32AndWithImmediate) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word64ShrWithWord64AndWithImmediate) {
+TEST_F(InstructionSelectorest, Word64ShrWithWord64AndWithImmediate) {
   // The available shift operand range is `0 <= imm < 64`, but we also test
   // that immediates outside this range are handled properly (modulo-64).
   TRACED_FORRANGE(int32_t, shift, -64, 127) {
@@ -397,7 +396,7 @@ TEST_F(InstructionSelectorTest, Word64ShrWithWord64AndWithImmediate) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word32AndToClearBits) {
+TEST_F(InstructionSelectorest, Word32AndToClearBits) {
   TRACED_FORRANGE(int32_t, shift, 1, 31) {
     int32_t mask = ~((1 << shift) - 1);
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
@@ -422,7 +421,7 @@ TEST_F(InstructionSelectorTest, Word32AndToClearBits) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word64AndToClearBits) {
+TEST_F(InstructionSelectorest, Word64AndToClearBits) {
   TRACED_FORRANGE(int32_t, shift, 1, 31) {
     int64_t mask = ~((1 << shift) - 1);
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
@@ -452,7 +451,7 @@ TEST_F(InstructionSelectorTest, Word64AndToClearBits) {
 // ----------------------------------------------------------------------------
 
 using InstructionSelectorLogicalTest =
-    InstructionSelectorTestWithParam<MachInst2>;
+    InstructionSelectorestWithParam<MachInst2>;
 
 TEST_P(InstructionSelectorLogicalTest, Parameter) {
   const MachInst2 dpi = GetParam();
@@ -466,11 +465,10 @@ TEST_P(InstructionSelectorLogicalTest, Parameter) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
-                         InstructionSelectorLogicalTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest, InstructionSelectorLogicalTest,
                          ::testing::ValuesIn(kLogicalInstructions));
 
-TEST_F(InstructionSelectorTest, Word64XorMinusOneWithParameter) {
+TEST_F(InstructionSelectorest, Word64XorMinusOneWithParameter) {
   {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
     m.Return(m.Word64Xor(m.Parameter(0), m.Int64Constant(-1)));
@@ -491,7 +489,7 @@ TEST_F(InstructionSelectorTest, Word64XorMinusOneWithParameter) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word32XorMinusOneWithParameter) {
+TEST_F(InstructionSelectorest, Word32XorMinusOneWithParameter) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
     m.Return(m.Word32Xor(m.Parameter(0), m.Int32Constant(-1)));
@@ -512,7 +510,7 @@ TEST_F(InstructionSelectorTest, Word32XorMinusOneWithParameter) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word64XorMinusOneWithWord64Or) {
+TEST_F(InstructionSelectorest, Word64XorMinusOneWithWord64Or) {
   {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
     m.Return(m.Word64Xor(m.Word64Or(m.Parameter(0), m.Parameter(0)),
@@ -535,7 +533,7 @@ TEST_F(InstructionSelectorTest, Word64XorMinusOneWithWord64Or) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word32XorMinusOneWithWord32Or) {
+TEST_F(InstructionSelectorest, Word32XorMinusOneWithWord32Or) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
     m.Return(m.Word32Xor(m.Word32Or(m.Parameter(0), m.Parameter(0)),
@@ -558,7 +556,7 @@ TEST_F(InstructionSelectorTest, Word32XorMinusOneWithWord32Or) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word32AndWithImmediateWithWord32Shr) {
+TEST_F(InstructionSelectorest, Word32AndWithImmediateWithWord32Shr) {
   // The available shift operand range is `0 <= imm < 32`, but we also test
   // that immediates outside this range are handled properly (modulo-32).
   TRACED_FORRANGE(int32_t, shift, -32, 63) {
@@ -596,7 +594,7 @@ TEST_F(InstructionSelectorTest, Word32AndWithImmediateWithWord32Shr) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word32ShlWithWord32And) {
+TEST_F(InstructionSelectorest, Word32ShlWithWord32And) {
   TRACED_FORRANGE(int32_t, shift, 0, 30) {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
     Node* const p0 = m.Parameter(0);
@@ -614,7 +612,7 @@ TEST_F(InstructionSelectorTest, Word32ShlWithWord32And) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word64ShlWithWord64And) {
+TEST_F(InstructionSelectorest, Word64ShlWithWord64And) {
   TRACED_FORRANGE(int32_t, shift, 0, 62) {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
     Node* const p0 = m.Parameter(0);
@@ -632,7 +630,7 @@ TEST_F(InstructionSelectorTest, Word64ShlWithWord64And) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word32SarWithWord32Shl) {
+TEST_F(InstructionSelectorest, Word32SarWithWord32Shl) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
     Node* const p0 = m.Parameter(0);
@@ -683,7 +681,7 @@ TEST_F(InstructionSelectorTest, Word32SarWithWord32Shl) {
 // ----------------------------------------------------------------------------
 
 using InstructionSelectorMulDivTest =
-    InstructionSelectorTestWithParam<MachInst2>;
+    InstructionSelectorestWithParam<MachInst2>;
 
 TEST_P(InstructionSelectorMulDivTest, Parameter) {
   const MachInst2 dpi = GetParam();
@@ -697,14 +695,14 @@ TEST_P(InstructionSelectorMulDivTest, Parameter) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest, InstructionSelectorMulDivTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest, InstructionSelectorMulDivTest,
                          ::testing::ValuesIn(kMulDivInstructions));
 
 // ----------------------------------------------------------------------------
 // MOD instructions.
 // ----------------------------------------------------------------------------
 
-using InstructionSelectorModTest = InstructionSelectorTestWithParam<MachInst2>;
+using InstructionSelectorModTest = InstructionSelectorestWithParam<MachInst2>;
 
 TEST_P(InstructionSelectorModTest, Parameter) {
   const MachInst2 dpi = GetParam();
@@ -718,7 +716,7 @@ TEST_P(InstructionSelectorModTest, Parameter) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest, InstructionSelectorModTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest, InstructionSelectorModTest,
                          ::testing::ValuesIn(kModInstructions));
 
 // ----------------------------------------------------------------------------
@@ -726,7 +724,7 @@ INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest, InstructionSelectorModTest,
 // ----------------------------------------------------------------------------
 
 using InstructionSelectorFPArithTest =
-    InstructionSelectorTestWithParam<MachInst2>;
+    InstructionSelectorestWithParam<MachInst2>;
 
 TEST_P(InstructionSelectorFPArithTest, Parameter) {
   const MachInst2 fpa = GetParam();
@@ -739,15 +737,14 @@ TEST_P(InstructionSelectorFPArithTest, Parameter) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
-                         InstructionSelectorFPArithTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest, InstructionSelectorFPArithTest,
                          ::testing::ValuesIn(kFPArithInstructions));
 
 // ----------------------------------------------------------------------------
 // Integer arithmetic
 // ----------------------------------------------------------------------------
 using InstructionSelectorIntArithTwoTest =
-    InstructionSelectorTestWithParam<MachInst2>;
+    InstructionSelectorestWithParam<MachInst2>;
 
 TEST_P(InstructionSelectorIntArithTwoTest, Parameter) {
   const MachInst2 intpa = GetParam();
@@ -761,7 +758,7 @@ TEST_P(InstructionSelectorIntArithTwoTest, Parameter) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest,
                          InstructionSelectorIntArithTwoTest,
                          ::testing::ValuesIn(kAddSubInstructions));
 
@@ -770,7 +767,7 @@ INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
 // ----------------------------------------------------------------------------
 
 using InstructionSelectorIntArithOneTest =
-    InstructionSelectorTestWithParam<MachInst1>;
+    InstructionSelectorestWithParam<MachInst1>;
 
 TEST_P(InstructionSelectorIntArithOneTest, Parameter) {
   const MachInst1 intpa = GetParam();
@@ -784,7 +781,7 @@ TEST_P(InstructionSelectorIntArithOneTest, Parameter) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest,
                          InstructionSelectorIntArithOneTest,
                          ::testing::ValuesIn(kAddSubOneInstructions));
 
@@ -793,7 +790,7 @@ INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
 // ----------------------------------------------------------------------------
 
 using InstructionSelectorConversionTest =
-    InstructionSelectorTestWithParam<Conversion>;
+    InstructionSelectorestWithParam<Conversion>;
 
 TEST_P(InstructionSelectorConversionTest, Parameter) {
   const Conversion conv = GetParam();
@@ -806,11 +803,11 @@ TEST_P(InstructionSelectorConversionTest, Parameter) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest,
                          InstructionSelectorConversionTest,
                          ::testing::ValuesIn(kConversionInstructions));
 
-TEST_F(InstructionSelectorTest, ChangesFromToSmi) {
+TEST_F(InstructionSelectorest, ChangesFromToSmi) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
     m.Return(m.TruncateInt64ToInt32(
@@ -834,7 +831,7 @@ TEST_F(InstructionSelectorTest, ChangesFromToSmi) {
   }
 }
 
-TEST_F(InstructionSelectorTest, ChangeFloat64ToInt32OfChangeFloat32ToFloat64) {
+TEST_F(InstructionSelectorest, ChangeFloat64ToInt32OfChangeFloat32ToFloat64) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Float32());
     m.Return(m.ChangeFloat64ToInt32(m.ChangeFloat32ToFloat64(m.Parameter(0))));
@@ -848,8 +845,7 @@ TEST_F(InstructionSelectorTest, ChangeFloat64ToInt32OfChangeFloat32ToFloat64) {
   }
 }
 
-TEST_F(InstructionSelectorTest,
-       TruncateFloat64ToFloat32OfChangeInt32ToFloat64) {
+TEST_F(InstructionSelectorest, TruncateFloat64ToFloat32OfChangeInt32ToFloat64) {
   {
     StreamBuilder m(this, MachineType::Float32(), MachineType::Int32());
     m.Return(
@@ -863,7 +859,7 @@ TEST_F(InstructionSelectorTest,
   }
 }
 
-TEST_F(InstructionSelectorTest, CombineShiftsWithMul) {
+TEST_F(InstructionSelectorest, CombineShiftsWithMul) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
     m.Return(m.Int32Mul(m.Word64Sar(m.Parameter(0), m.Int32Constant(32)),
@@ -877,7 +873,7 @@ TEST_F(InstructionSelectorTest, CombineShiftsWithMul) {
   }
 }
 
-TEST_F(InstructionSelectorTest, CombineShiftsWithDivMod) {
+TEST_F(InstructionSelectorest, CombineShiftsWithDivMod) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
     m.Return(m.Int32Div(m.Word64Sar(m.Parameter(0), m.Int32Constant(32)),
@@ -902,7 +898,7 @@ TEST_F(InstructionSelectorTest, CombineShiftsWithDivMod) {
   }
 }
 
-TEST_F(InstructionSelectorTest, ChangeInt32ToInt64AfterLoad) {
+TEST_F(InstructionSelectorest, ChangeInt32ToInt64AfterLoad) {
   // For each case, test that the conversion is merged into the load
   // operation.
   // ChangeInt32ToInt64(Load_Uint8) -> Ld_bu
@@ -986,7 +982,7 @@ TEST_F(InstructionSelectorTest, ChangeInt32ToInt64AfterLoad) {
 }
 
 using InstructionSelectorElidedChangeUint32ToUint64Test =
-    InstructionSelectorTestWithParam<MachInst2>;
+    InstructionSelectorestWithParam<MachInst2>;
 
 TEST_P(InstructionSelectorElidedChangeUint32ToUint64Test, Parameter) {
   const MachInst2 binop = GetParam();
@@ -1002,11 +998,11 @@ TEST_P(InstructionSelectorElidedChangeUint32ToUint64Test, Parameter) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest,
                          InstructionSelectorElidedChangeUint32ToUint64Test,
                          ::testing::ValuesIn(kCanElideChangeUint32ToUint64));
 
-TEST_F(InstructionSelectorTest, ChangeUint32ToUint64AfterLoad) {
+TEST_F(InstructionSelectorest, ChangeUint32ToUint64AfterLoad) {
   // For each case, make sure the `ChangeUint32ToUint64` node turned into a
   // no-op.
 
@@ -1077,7 +1073,7 @@ struct MemoryAccessImm {
   MachineType type;
   ArchOpcode load_opcode;
   ArchOpcode store_opcode;
-  bool (InstructionSelectorTest::Stream::*val_predicate)(
+  bool (InstructionSelectorest::Stream::*val_predicate)(
       const InstructionOperand*) const;
   const int32_t immediates[40];
 };
@@ -1090,7 +1086,7 @@ struct MemoryAccessImm1 {
   MachineType type;
   ArchOpcode load_opcode;
   ArchOpcode store_opcode;
-  bool (InstructionSelectorTest::Stream::*val_predicate)(
+  bool (InstructionSelectorest::Stream::*val_predicate)(
       const InstructionOperand*) const;
   const int32_t immediates[5];
 };
@@ -1103,7 +1099,7 @@ struct MemoryAccessImm2 {
   MachineType type;
   ArchOpcode store_opcode;
   ArchOpcode store_opcode_unaligned;
-  bool (InstructionSelectorTest::Stream::*val_predicate)(
+  bool (InstructionSelectorest::Stream::*val_predicate)(
       const InstructionOperand*) const;
   const int32_t immediates[40];
 };
@@ -1116,7 +1112,7 @@ const MemoryAccessImm kMemoryAccessesImm[] = {
     {MachineType::Int8(),
      kLoong64Ld_b,
      kLoong64St_b,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-4095, -3340, -3231, -3224, -3088, -1758, -1203, -123, -117, -91,
       -89,   -87,   -86,   -82,   -44,   -23,   -3,    0,    7,    10,
       39,    52,    69,    71,    91,    92,    107,   109,  115,  124,
@@ -1124,7 +1120,7 @@ const MemoryAccessImm kMemoryAccessesImm[] = {
     {MachineType::Uint8(),
      kLoong64Ld_bu,
      kLoong64St_b,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-4095, -3340, -3231, -3224, -3088, -1758, -1203, -123, -117, -91,
       -89,   -87,   -86,   -82,   -44,   -23,   -3,    0,    7,    10,
       39,    52,    69,    71,    91,    92,    107,   109,  115,  124,
@@ -1132,7 +1128,7 @@ const MemoryAccessImm kMemoryAccessesImm[] = {
     {MachineType::Int16(),
      kLoong64Ld_h,
      kLoong64St_h,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-4095, -3340, -3231, -3224, -3088, -1758, -1203, -123, -117, -91,
       -89,   -87,   -86,   -82,   -44,   -23,   -3,    0,    7,    10,
       39,    52,    69,    71,    91,    92,    107,   109,  115,  124,
@@ -1140,7 +1136,7 @@ const MemoryAccessImm kMemoryAccessesImm[] = {
     {MachineType::Uint16(),
      kLoong64Ld_hu,
      kLoong64St_h,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-4095, -3340, -3231, -3224, -3088, -1758, -1203, -123, -117, -91,
       -89,   -87,   -86,   -82,   -44,   -23,   -3,    0,    7,    10,
       39,    52,    69,    71,    91,    92,    107,   109,  115,  124,
@@ -1148,7 +1144,7 @@ const MemoryAccessImm kMemoryAccessesImm[] = {
     {MachineType::Int32(),
      kLoong64Ld_w,
      kLoong64St_w,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-4095, -3340, -3231, -3224, -3088, -1758, -1203, -123, -117, -91,
       -89,   -87,   -86,   -82,   -44,   -23,   -3,    0,    7,    10,
       39,    52,    69,    71,    91,    92,    107,   109,  115,  124,
@@ -1156,7 +1152,7 @@ const MemoryAccessImm kMemoryAccessesImm[] = {
     {MachineType::Float32(),
      kLoong64Fld_s,
      kLoong64Fst_s,
-     &InstructionSelectorTest::Stream::IsDouble,
+     &InstructionSelectorest::Stream::IsDouble,
      {-4095, -3340, -3231, -3224, -3088, -1758, -1203, -123, -117, -91,
       -89,   -87,   -86,   -82,   -44,   -23,   -3,    0,    7,    10,
       39,    52,    69,    71,    91,    92,    107,   109,  115,  124,
@@ -1164,7 +1160,7 @@ const MemoryAccessImm kMemoryAccessesImm[] = {
     {MachineType::Float64(),
      kLoong64Fld_d,
      kLoong64Fst_d,
-     &InstructionSelectorTest::Stream::IsDouble,
+     &InstructionSelectorest::Stream::IsDouble,
      {-4095, -3340, -3231, -3224, -3088, -1758, -1203, -123, -117, -91,
       -89,   -87,   -86,   -82,   -44,   -23,   -3,    0,    7,    10,
       39,    52,    69,    71,    91,    92,    107,   109,  115,  124,
@@ -1172,7 +1168,7 @@ const MemoryAccessImm kMemoryAccessesImm[] = {
     {MachineType::Int64(),
      kLoong64Ld_d,
      kLoong64St_d,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-4095, -3340, -3231, -3224, -3088, -1758, -1203, -123, -117, -91,
       -89,   -87,   -86,   -82,   -44,   -23,   -3,    0,    7,    10,
       39,    52,    69,    71,    91,    92,    107,   109,  115,  124,
@@ -1182,48 +1178,48 @@ const MemoryAccessImm1 kMemoryAccessImmMoreThan16bit[] = {
     {MachineType::Int8(),
      kLoong64Ld_b,
      kLoong64St_b,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-65000, -55000, 32777, 55000, 65000}},
     {MachineType::Uint8(),
      kLoong64Ld_bu,
      kLoong64St_b,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-65000, -55000, 32777, 55000, 65000}},
     {MachineType::Int16(),
      kLoong64Ld_h,
      kLoong64St_h,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-65000, -55000, 32777, 55000, 65000}},
     {MachineType::Uint16(),
      kLoong64Ld_hu,
      kLoong64St_h,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-65000, -55000, 32777, 55000, 65000}},
     {MachineType::Int32(),
      kLoong64Ld_w,
      kLoong64St_w,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-65000, -55000, 32777, 55000, 65000}},
     {MachineType::Float32(),
      kLoong64Fld_s,
      kLoong64Fst_s,
-     &InstructionSelectorTest::Stream::IsDouble,
+     &InstructionSelectorest::Stream::IsDouble,
      {-65000, -55000, 32777, 55000, 65000}},
     {MachineType::Float64(),
      kLoong64Fld_d,
      kLoong64Fst_d,
-     &InstructionSelectorTest::Stream::IsDouble,
+     &InstructionSelectorest::Stream::IsDouble,
      {-65000, -55000, 32777, 55000, 65000}},
     {MachineType::Int64(),
      kLoong64Ld_d,
      kLoong64St_d,
-     &InstructionSelectorTest::Stream::IsInteger,
+     &InstructionSelectorest::Stream::IsInteger,
      {-65000, -55000, 32777, 55000, 65000}}};
 
 }  // namespace
 
 using InstructionSelectorMemoryAccessTest =
-    InstructionSelectorTestWithParam<MemoryAccess>;
+    InstructionSelectorestWithParam<MemoryAccess>;
 
 TEST_P(InstructionSelectorMemoryAccessTest, LoadWithParameters) {
   const MemoryAccess memacc = GetParam();
@@ -1249,7 +1245,7 @@ TEST_P(InstructionSelectorMemoryAccessTest, StoreWithParameters) {
   EXPECT_EQ(kMode_MRI, s[0]->addressing_mode());
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest,
                          InstructionSelectorMemoryAccessTest,
                          ::testing::ValuesIn(kMemoryAccesses));
 
@@ -1258,7 +1254,7 @@ INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
 // ----------------------------------------------------------------------------
 
 using InstructionSelectorMemoryAccessImmTest =
-    InstructionSelectorTestWithParam<MemoryAccessImm>;
+    InstructionSelectorestWithParam<MemoryAccessImm>;
 
 TEST_P(InstructionSelectorMemoryAccessImmTest, LoadWithImmediateIndex) {
   const MemoryAccessImm memacc = GetParam();
@@ -1347,7 +1343,7 @@ TEST_P(InstructionSelectorMemoryAccessImmTest, StoreZero) {
   }
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest,
                          InstructionSelectorMemoryAccessImmTest,
                          ::testing::ValuesIn(kMemoryAccessesImm));
 
@@ -1356,7 +1352,7 @@ INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
 // ----------------------------------------------------------------------------
 
 using InstructionSelectorMemoryAccessImmMoreThan16bitTest =
-    InstructionSelectorTestWithParam<MemoryAccessImm1>;
+    InstructionSelectorestWithParam<MemoryAccessImm1>;
 
 TEST_P(InstructionSelectorMemoryAccessImmMoreThan16bitTest,
        LoadWithImmediateIndex) {
@@ -1391,7 +1387,7 @@ TEST_P(InstructionSelectorMemoryAccessImmMoreThan16bitTest,
   }
 }
 
-INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorest,
                          InstructionSelectorMemoryAccessImmMoreThan16bitTest,
                          ::testing::ValuesIn(kMemoryAccessImmMoreThan16bit));
 
@@ -1399,7 +1395,7 @@ INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
 // kLoong64Cmp with zero testing.
 // ----------------------------------------------------------------------------
 
-TEST_F(InstructionSelectorTest, Word32EqualWithZero) {
+TEST_F(InstructionSelectorest, Word32EqualWithZero) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
     m.Return(m.Word32Equal(m.Parameter(0), m.Int32Constant(0)));
@@ -1426,7 +1422,7 @@ TEST_F(InstructionSelectorTest, Word32EqualWithZero) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word64EqualWithZero) {
+TEST_F(InstructionSelectorest, Word64EqualWithZero) {
   {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
     m.Return(m.Word64Equal(m.Parameter(0), m.Int64Constant(0)));
@@ -1453,7 +1449,7 @@ TEST_F(InstructionSelectorTest, Word64EqualWithZero) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word32Clz) {
+TEST_F(InstructionSelectorest, Word32Clz) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32());
   Node* const p0 = m.Parameter(0);
   Node* const n = m.Word32Clz(p0);
@@ -1467,7 +1463,7 @@ TEST_F(InstructionSelectorTest, Word32Clz) {
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
 }
 
-TEST_F(InstructionSelectorTest, Word64Clz) {
+TEST_F(InstructionSelectorest, Word64Clz) {
   StreamBuilder m(this, MachineType::Uint64(), MachineType::Uint64());
   Node* const p0 = m.Parameter(0);
   Node* const n = m.Word64Clz(p0);
@@ -1481,7 +1477,7 @@ TEST_F(InstructionSelectorTest, Word64Clz) {
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
 }
 
-TEST_F(InstructionSelectorTest, Float32Abs) {
+TEST_F(InstructionSelectorest, Float32Abs) {
   StreamBuilder m(this, MachineType::Float32(), MachineType::Float32());
   Node* const p0 = m.Parameter(0);
   Node* const n = m.Float32Abs(p0);
@@ -1495,7 +1491,7 @@ TEST_F(InstructionSelectorTest, Float32Abs) {
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
 }
 
-TEST_F(InstructionSelectorTest, Float64Abs) {
+TEST_F(InstructionSelectorest, Float64Abs) {
   StreamBuilder m(this, MachineType::Float64(), MachineType::Float64());
   Node* const p0 = m.Parameter(0);
   Node* const n = m.Float64Abs(p0);
@@ -1509,7 +1505,7 @@ TEST_F(InstructionSelectorTest, Float64Abs) {
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
 }
 
-TEST_F(InstructionSelectorTest, Float64Max) {
+TEST_F(InstructionSelectorest, Float64Max) {
   StreamBuilder m(this, MachineType::Float64(), MachineType::Float64(),
                   MachineType::Float64());
   Node* const p0 = m.Parameter(0);
@@ -1524,7 +1520,7 @@ TEST_F(InstructionSelectorTest, Float64Max) {
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
 }
 
-TEST_F(InstructionSelectorTest, Float64Min) {
+TEST_F(InstructionSelectorest, Float64Min) {
   StreamBuilder m(this, MachineType::Float64(), MachineType::Float64(),
                   MachineType::Float64());
   Node* const p0 = m.Parameter(0);
@@ -1539,7 +1535,7 @@ TEST_F(InstructionSelectorTest, Float64Min) {
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
 }
 
-TEST_F(InstructionSelectorTest, LoadAndShiftRight) {
+TEST_F(InstructionSelectorest, LoadAndShiftRight) {
   {
     int32_t immediates[] = {-256, -255, -3,   -2,   -1,    0,    1,
                             2,    3,    255,  256,  260,   4096, 4100,
@@ -1564,7 +1560,7 @@ TEST_F(InstructionSelectorTest, LoadAndShiftRight) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word32ReverseBytes) {
+TEST_F(InstructionSelectorest, Word32ReverseBytes) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
     m.Return(m.Word32ReverseBytes(m.Parameter(0)));
@@ -1576,7 +1572,7 @@ TEST_F(InstructionSelectorTest, Word32ReverseBytes) {
   }
 }
 
-TEST_F(InstructionSelectorTest, Word64ReverseBytes) {
+TEST_F(InstructionSelectorest, Word64ReverseBytes) {
   {
     StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
     m.Return(m.Word64ReverseBytes(m.Parameter(0)));

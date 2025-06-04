@@ -18,10 +18,10 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
-class InstructionSelectorTest : public TestWithNativeContextAndZone {
+class InstructionSelectorest : public TestWithNativeContextAndZone {
  public:
-  InstructionSelectorTest();
-  ~InstructionSelectorTest() override;
+  InstructionSelectorest();
+  ~InstructionSelectorest() override;
 
   base::RandomNumberGenerator* rng() { return &rng_; }
 
@@ -35,14 +35,14 @@ class InstructionSelectorTest : public TestWithNativeContextAndZone {
 
   class StreamBuilder final : public RawMachineAssembler {
    public:
-    StreamBuilder(InstructionSelectorTest* test, MachineType return_type)
+    StreamBuilder(InstructionSelectorest* test, MachineType return_type)
         : RawMachineAssembler(test->isolate(),
                               test->zone()->New<TFGraph>(test->zone()),
                               MakeCallDescriptor(test->zone(), return_type),
                               MachineType::PointerRepresentation(),
                               MachineOperatorBuilder::kAllOptionalOps),
           test_(test) {}
-    StreamBuilder(InstructionSelectorTest* test, MachineType return_type,
+    StreamBuilder(InstructionSelectorest* test, MachineType return_type,
                   MachineType parameter0_type)
         : RawMachineAssembler(
               test->isolate(), test->zone()->New<TFGraph>(test->zone()),
@@ -51,7 +51,7 @@ class InstructionSelectorTest : public TestWithNativeContextAndZone {
               MachineOperatorBuilder::kAllOptionalOps,
               InstructionSelector::AlignmentRequirements()),
           test_(test) {}
-    StreamBuilder(InstructionSelectorTest* test, MachineType return_type,
+    StreamBuilder(InstructionSelectorest* test, MachineType return_type,
                   MachineType parameter0_type, MachineType parameter1_type)
         : RawMachineAssembler(
               test->isolate(), test->zone()->New<TFGraph>(test->zone()),
@@ -60,7 +60,7 @@ class InstructionSelectorTest : public TestWithNativeContextAndZone {
               MachineType::PointerRepresentation(),
               MachineOperatorBuilder::kAllOptionalOps),
           test_(test) {}
-    StreamBuilder(InstructionSelectorTest* test, MachineType return_type,
+    StreamBuilder(InstructionSelectorest* test, MachineType return_type,
                   MachineType parameter0_type, MachineType parameter1_type,
                   MachineType parameter2_type)
         : RawMachineAssembler(
@@ -172,7 +172,7 @@ class InstructionSelectorTest : public TestWithNativeContextAndZone {
       return MakeSimpleCallDescriptor(zone, builder.Get());
     }
 
-    InstructionSelectorTest* test_;
+    InstructionSelectorest* test_;
   };
 
   class Stream final {
@@ -301,8 +301,8 @@ class InstructionSelectorTest : public TestWithNativeContextAndZone {
 };
 
 template <typename T>
-class InstructionSelectorTestWithParam
-    : public InstructionSelectorTest,
+class InstructionSelectorestWithParam
+    : public InstructionSelectorest,
       public ::testing::WithParamInterface<T> {};
 
 }  // namespace compiler

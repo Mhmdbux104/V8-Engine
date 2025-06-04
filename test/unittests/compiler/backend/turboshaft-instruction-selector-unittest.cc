@@ -18,17 +18,16 @@
 
 namespace v8::internal::compiler::turboshaft {
 
-TurboshaftInstructionSelectorTest::TurboshaftInstructionSelectorTest()
+TurboshaftInstructionSelectorest::TurboshaftInstructionSelectorest()
     : TestWithNativeContextAndZone(kCompressGraphZone),
       rng_(v8_flags.random_seed) {}
 
-TurboshaftInstructionSelectorTest::~TurboshaftInstructionSelectorTest() =
-    default;
+TurboshaftInstructionSelectorest::~TurboshaftInstructionSelectorest() = default;
 
-TurboshaftInstructionSelectorTest::Stream
-TurboshaftInstructionSelectorTest::StreamBuilder::Build(
+TurboshaftInstructionSelectorest::Stream
+TurboshaftInstructionSelectorest::StreamBuilder::Build(
     InstructionSelector::Features features,
-    TurboshaftInstructionSelectorTest::StreamBuilderMode mode,
+    TurboshaftInstructionSelectorest::StreamBuilderMode mode,
     InstructionSelector::SourcePositionMode source_position_mode) {
   if (v8_flags.trace_turbo) {
     StdoutStream{} << "=== Graph before instruction selection ===" << std::endl
@@ -133,13 +132,13 @@ TurboshaftInstructionSelectorTest::StreamBuilder::Build(
   return s;
 }
 
-int TurboshaftInstructionSelectorTest::Stream::ToVreg(OpIndex index) const {
+int TurboshaftInstructionSelectorest::Stream::ToVreg(OpIndex index) const {
   VirtualRegisters::const_iterator i = virtual_registers_.find(index.id());
   CHECK(i != virtual_registers_.end());
   return i->second;
 }
 
-bool TurboshaftInstructionSelectorTest::Stream::IsFixed(
+bool TurboshaftInstructionSelectorest::Stream::IsFixed(
     const InstructionOperand* operand, Register reg) const {
   if (!operand->IsUnallocated()) return false;
   const UnallocatedOperand* unallocated = UnallocatedOperand::cast(operand);
@@ -147,14 +146,14 @@ bool TurboshaftInstructionSelectorTest::Stream::IsFixed(
   return unallocated->fixed_register_index() == reg.code();
 }
 
-bool TurboshaftInstructionSelectorTest::Stream::IsSameAsFirst(
+bool TurboshaftInstructionSelectorest::Stream::IsSameAsFirst(
     const InstructionOperand* operand) const {
   if (!operand->IsUnallocated()) return false;
   const UnallocatedOperand* unallocated = UnallocatedOperand::cast(operand);
   return unallocated->HasSameAsInputPolicy();
 }
 
-bool TurboshaftInstructionSelectorTest::Stream::IsSameAsInput(
+bool TurboshaftInstructionSelectorest::Stream::IsSameAsInput(
     const InstructionOperand* operand, int input_index) const {
   if (!operand->IsUnallocated()) return false;
   const UnallocatedOperand* unallocated = UnallocatedOperand::cast(operand);
@@ -162,7 +161,7 @@ bool TurboshaftInstructionSelectorTest::Stream::IsSameAsInput(
          unallocated->input_index() == input_index;
 }
 
-bool TurboshaftInstructionSelectorTest::Stream::IsUsedAtStart(
+bool TurboshaftInstructionSelectorest::Stream::IsUsedAtStart(
     const InstructionOperand* operand) const {
   if (!operand->IsUnallocated()) return false;
   const UnallocatedOperand* unallocated = UnallocatedOperand::cast(operand);
@@ -170,7 +169,7 @@ bool TurboshaftInstructionSelectorTest::Stream::IsUsedAtStart(
 }
 
 const FrameStateFunctionInfo*
-TurboshaftInstructionSelectorTest::StreamBuilder::GetFrameStateFunctionInfo(
+TurboshaftInstructionSelectorest::StreamBuilder::GetFrameStateFunctionInfo(
     uint16_t parameter_count, int local_count) {
   const uint16_t max_arguments = 0;
   return test_->zone()->New<FrameStateFunctionInfo>(
@@ -181,7 +180,7 @@ TurboshaftInstructionSelectorTest::StreamBuilder::GetFrameStateFunctionInfo(
 // -----------------------------------------------------------------------------
 // Return.
 
-TARGET_TEST_F(TurboshaftInstructionSelectorTest, ReturnFloat32Constant) {
+TARGET_TEST_F(TurboshaftInstructionSelectorest, ReturnFloat32Constant) {
   const float kValue = 4.2f;
   StreamBuilder m(this, MachineType::Float32());
   m.Return(m.Float32Constant(kValue));
@@ -194,7 +193,7 @@ TARGET_TEST_F(TurboshaftInstructionSelectorTest, ReturnFloat32Constant) {
   EXPECT_EQ(2U, s[1]->InputCount());
 }
 
-TARGET_TEST_F(TurboshaftInstructionSelectorTest, ReturnParameter) {
+TARGET_TEST_F(TurboshaftInstructionSelectorest, ReturnParameter) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
   m.Return(m.Parameter(0));
   Stream s = m.Build(kAllInstructions);
@@ -205,7 +204,7 @@ TARGET_TEST_F(TurboshaftInstructionSelectorTest, ReturnParameter) {
   EXPECT_EQ(2U, s[1]->InputCount());
 }
 
-TARGET_TEST_F(TurboshaftInstructionSelectorTest, ReturnZero) {
+TARGET_TEST_F(TurboshaftInstructionSelectorest, ReturnZero) {
   StreamBuilder m(this, MachineType::Int32());
   m.Return(m.Int32Constant(0));
   Stream s = m.Build(kAllInstructions);
@@ -221,7 +220,7 @@ TARGET_TEST_F(TurboshaftInstructionSelectorTest, ReturnZero) {
 // -----------------------------------------------------------------------------
 // Conversions.
 
-TARGET_TEST_F(TurboshaftInstructionSelectorTest,
+TARGET_TEST_F(TurboshaftInstructionSelectorest,
               TruncateFloat64ToWord32WithParameter) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Float64());
   m.Return(m.JSTruncateFloat64ToWord32(m.Parameter(0)));
@@ -237,7 +236,7 @@ TARGET_TEST_F(TurboshaftInstructionSelectorTest,
 // -----------------------------------------------------------------------------
 // Parameters.
 
-TARGET_TEST_F(TurboshaftInstructionSelectorTest, DoubleParameter) {
+TARGET_TEST_F(TurboshaftInstructionSelectorest, DoubleParameter) {
   StreamBuilder m(this, MachineType::Float64(), MachineType::Float64());
   OpIndex param = m.Parameter(0);
   m.Return(param);
@@ -245,7 +244,7 @@ TARGET_TEST_F(TurboshaftInstructionSelectorTest, DoubleParameter) {
   EXPECT_TRUE(s.IsDouble(param));
 }
 
-TARGET_TEST_F(TurboshaftInstructionSelectorTest, ReferenceParameter) {
+TARGET_TEST_F(TurboshaftInstructionSelectorest, ReferenceParameter) {
   StreamBuilder m(this, MachineType::AnyTagged(), MachineType::AnyTagged());
   OpIndex param = m.Parameter(0);
   m.Return(param);
@@ -257,7 +256,7 @@ TARGET_TEST_F(TurboshaftInstructionSelectorTest, ReferenceParameter) {
 // Phi.
 
 using TurboshaftInstructionSelectorPhiTest =
-    TurboshaftInstructionSelectorTestWithParam<MachineType>;
+    TurboshaftInstructionSelectorestWithParam<MachineType>;
 
 TARGET_TEST_P(TurboshaftInstructionSelectorPhiTest, Doubleness) {
   const MachineType type = GetParam();
@@ -298,7 +297,7 @@ TARGET_TEST_P(TurboshaftInstructionSelectorPhiTest, Referenceness) {
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    TurboshaftInstructionSelectorTest, TurboshaftInstructionSelectorPhiTest,
+    TurboshaftInstructionSelectorest, TurboshaftInstructionSelectorPhiTest,
     ::testing::Values(MachineType::Float64(), MachineType::Int8(),
                       MachineType::Uint8(), MachineType::Int16(),
                       MachineType::Uint16(), MachineType::Int32(),
@@ -312,7 +311,7 @@ INSTANTIATE_TEST_SUITE_P(
 // -----------------------------------------------------------------------------
 // Calls with deoptimization.
 
-TARGET_TEST_F(TurboshaftInstructionSelectorTest, CallJSFunctionWithDeopt) {
+TARGET_TEST_F(TurboshaftInstructionSelectorest, CallJSFunctionWithDeopt) {
   StreamBuilder m(this, MachineType::AnyTagged(), MachineType::AnyTagged(),
                   MachineType::AnyTagged(), MachineType::AnyTagged());
 
@@ -368,7 +367,7 @@ TARGET_TEST_F(TurboshaftInstructionSelectorTest, CallJSFunctionWithDeopt) {
   // TODO(jarin) Check deoptimization table.
 }
 
-TARGET_TEST_F(InstructionSelectorTest, CallStubWithDeopt) {
+TARGET_TEST_F(InstructionSelectorest, CallStubWithDeopt) {
   StreamBuilder m(this, MachineType::AnyTagged(), MachineType::AnyTagged(),
                   MachineType::AnyTagged(), MachineType::AnyTagged());
 
@@ -462,7 +461,7 @@ TARGET_TEST_F(InstructionSelectorTest, CallStubWithDeopt) {
   EXPECT_EQ(index, s.size());
 }
 
-TARGET_TEST_F(InstructionSelectorTest, CallStubWithDeoptRecursiveFrameState) {
+TARGET_TEST_F(InstructionSelectorest, CallStubWithDeoptRecursiveFrameState) {
   StreamBuilder m(this, MachineType::AnyTagged(), MachineType::AnyTagged(),
                   MachineType::AnyTagged(), MachineType::AnyTagged());
 
