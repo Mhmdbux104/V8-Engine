@@ -79,10 +79,20 @@ WritableJitAllocation::WritableJitAllocation(
       allocation_(size, type),
       enforce_write_api_(enforce_write_api) {}
 
+WritableJitAllocation::WritableJitAllocation(Address addr)
+    : address_(addr),
+      allocation_(4, ThreadIsolation::JitAllocationType::kInstructionStream) {}
+
 // static
 WritableJitAllocation WritableJitAllocation::ForNonExecutableMemory(
     Address addr, size_t size, ThreadIsolation::JitAllocationType type) {
   return WritableJitAllocation(addr, size, type, false);
+}
+
+// static
+WritableJitAllocation WritableJitAllocation::ForPatchableBaselineJIT(
+    Address addr) {
+  return WritableJitAllocation(addr);
 }
 
 std::optional<RwxMemoryWriteScope>

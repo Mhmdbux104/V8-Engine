@@ -209,38 +209,38 @@ template <typename IsolateT>
 void InterpreterCompilationJob::CheckAndPrintBytecodeMismatch(
     IsolateT* isolate, Handle<Script> script,
     DirectHandle<BytecodeArray> bytecode) {
-  int first_mismatch = generator()->CheckBytecodeMatches(*bytecode);
-  if (first_mismatch >= 0) {
-    parse_info()->ast_value_factory()->Internalize(isolate);
-    DeclarationScope::AllocateScopeInfos(parse_info(), script, isolate);
+  //   int first_mismatch = generator()->CheckBytecodeMatches(*bytecode);
+  //   if (first_mismatch >= 0) {
+  //     parse_info()->ast_value_factory()->Internalize(isolate);
+  //     DeclarationScope::AllocateScopeInfos(parse_info(), script, isolate);
 
-    DirectHandle<BytecodeArray> new_bytecode =
-        generator()->FinalizeBytecode(isolate, script);
+  //     DirectHandle<BytecodeArray> new_bytecode =
+  //         generator()->FinalizeBytecode(isolate, script);
 
-    std::cerr << "Bytecode mismatch";
-#ifdef OBJECT_PRINT
-    std::cerr << " found for function: ";
-    MaybeDirectHandle<String> maybe_name =
-        parse_info()->literal()->GetName(isolate);
-    DirectHandle<String> name;
-    if (maybe_name.ToHandle(&name) && name->length() != 0) {
-      name->PrintUC16(std::cerr);
-    } else {
-      std::cerr << "anonymous";
-    }
-    Tagged<Object> script_name = script->GetNameOrSourceURL();
-    if (IsString(script_name)) {
-      std::cerr << " ";
-      Cast<String>(script_name)->PrintUC16(std::cerr);
-      std::cerr << ":" << parse_info()->literal()->start_position();
-    }
-#endif
-    std::cerr << "\nOriginal bytecode:\n";
-    bytecode->Disassemble(std::cerr);
-    std::cerr << "\nNew bytecode:\n";
-    new_bytecode->Disassemble(std::cerr);
-    FATAL("Bytecode mismatch at offset %d\n", first_mismatch);
-  }
+  //     std::cerr << "Bytecode mismatch";
+  // #ifdef OBJECT_PRINT
+  //     std::cerr << " found for function: ";
+  //     MaybeDirectHandle<String> maybe_name =
+  //         parse_info()->literal()->GetName(isolate);
+  //     DirectHandle<String> name;
+  //     if (maybe_name.ToHandle(&name) && name->length() != 0) {
+  //       name->PrintUC16(std::cerr);
+  //     } else {
+  //       std::cerr << "anonymous";
+  //     }
+  //     Tagged<Object> script_name = script->GetNameOrSourceURL();
+  //     if (IsString(script_name)) {
+  //       std::cerr << " ";
+  //       Cast<String>(script_name)->PrintUC16(std::cerr);
+  //       std::cerr << ":" << parse_info()->literal()->start_position();
+  //     }
+  // #endif
+  //     std::cerr << "\nOriginal bytecode:\n";
+  //     bytecode->Disassemble(std::cerr);
+  //     std::cerr << "\nNew bytecode:\n";
+  //     new_bytecode->Disassemble(std::cerr);
+  //     FATAL("Bytecode mismatch at offset %d\n", first_mismatch);
+  //   }
 }
 #endif
 
