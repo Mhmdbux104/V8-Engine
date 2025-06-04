@@ -6,6 +6,7 @@
 
 #include <iomanip>
 
+#include "src/flags/flags.h"
 #include "src/interpreter/interpreter-intrinsics.h"
 #include "src/objects/contexts.h"
 #include "src/objects/objects-inl.h"
@@ -105,7 +106,7 @@ std::ostream& BytecodeDecoder::Decode(std::ostream& os,
   }
 
   // Prepare to print bytecode and operands as hex digits.
-  if (with_hex) {
+  if (with_hex && !v8_flags.enable_bytecode_inspector) {
     std::ios saved_format(nullptr);
     saved_format.copyfmt(saved_format);
     os.fill('0');
@@ -124,6 +125,10 @@ std::ostream& BytecodeDecoder::Decode(std::ostream& os,
   }
 
   os << Bytecodes::ToString(bytecode, operand_scale);
+  if (v8_flags.enable_bytecode_inspector) {
+    os << ",";
+    return os;
+  }
 
   // Operands for the debug break are from the original instruction.
   if (Bytecodes::IsDebugBreak(bytecode)) return os;
