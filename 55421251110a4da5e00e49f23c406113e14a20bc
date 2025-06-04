@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "246c8959_2ed9f76e",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4967,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-06-04T15:35:59Z",
+      "side": 1,
+      "message": "Honestly, I don\u0027t know - such behaviour is reproducible only with ASAN debug build.",
+      "parentUuid": "65aa9c60_0dc2cd42",
+      "range": {
+        "startLine": 4967,
+        "startChar": 0,
+        "endLine": 4967,
+        "endChar": 35
+      },
+      "revId": "55421251110a4da5e00e49f23c406113e14a20bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a5681b6_dc2d16b3",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 1
