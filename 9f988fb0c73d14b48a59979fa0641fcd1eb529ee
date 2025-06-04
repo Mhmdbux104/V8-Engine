@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "9f988fb0c73d14b48a59979fa0641fcd1eb529ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb77733_1edd90f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-04T14:34:16Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9f988fb0c73d14b48a59979fa0641fcd1eb529ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa35dd8b_66bc6961",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-04T14:34:16Z",
+      "side": 1,
+      "message": "fwiw, this helper didn\u0027t really help me. It may as well have the GCWithRetry logic from the task.",
+      "range": {
+        "startLine": 2193,
+        "startChar": 11,
+        "endLine": 2193,
+        "endChar": 39
+      },
+      "revId": "9f988fb0c73d14b48a59979fa0641fcd1eb529ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20261826_aeb93318",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-04T14:34:16Z",
+      "side": 1,
+      "message": "Can we have a utility for this logic that\u0027s merged with the HeapAllocator version?",
+      "range": {
+        "startLine": 2205,
+        "startChar": 2,
+        "endLine": 2205,
+        "endChar": 4
+      },
+      "revId": "9f988fb0c73d14b48a59979fa0641fcd1eb529ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
