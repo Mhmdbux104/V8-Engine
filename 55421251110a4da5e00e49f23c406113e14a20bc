@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0aae6fca_08e962a2",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4967,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-04T15:40:19Z",
+      "side": 1,
+      "message": "Can you check which node is? Maybe an int32? Or a float64 constant that fits on a smi?",
+      "parentUuid": "246c8959_2ed9f76e",
+      "range": {
+        "startLine": 4967,
+        "startChar": 0,
+        "endLine": 4967,
+        "endChar": 35
+      },
+      "revId": "55421251110a4da5e00e49f23c406113e14a20bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a5681b6_dc2d16b3",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 1
