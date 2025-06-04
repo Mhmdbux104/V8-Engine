@@ -393,12 +393,9 @@ class YoungGenerationConservativeStackVisitor
         [](const PageMetadata* page) {
           return page->marking_bitmap()->IsClean();
         }));
-    DCHECK(std::all_of(
-        isolate_->heap()->semi_space_new_space()->from_space().begin(),
-        isolate_->heap()->semi_space_new_space()->from_space().end(),
-        [](const PageMetadata* page) {
-          return page->marking_bitmap()->IsClean();
-        }));
+    USE(isolate_);
+    // from space should have markbits set as a partial object start bitmap from
+    // the preparation job.
   }
 
   ~YoungGenerationConservativeStackVisitor() {
@@ -408,10 +405,8 @@ class YoungGenerationConservativeStackVisitor
         [](const PageMetadata* page) {
           return page->marking_bitmap()->IsClean();
         }));
-    for (PageMetadata* page :
-         isolate_->heap()->semi_space_new_space()->from_space()) {
-      page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
-    }
+    // From space markbits will be cleared regardless of this visitor after CSS
+    // is done.
   }
 
  private:
@@ -775,14 +770,14 @@ size_t ScavengerCollector::QuarantinedPageSweeper::JobTask::SweepPage(
   Address start = page->area_start();
   std::sort(pinned_objects_on_page.begin(), pinned_objects_on_page.end());
   size_t filler_size_on_page = 0;
-  for (const auto& [object_adress, object_size] : pinned_objects_on_page) {
-    DCHECK_LE(start, object_adress);
-    if (start != object_adress) {
-      size_t filler_size = object_adress - start;
+  for (const auto& [object_address, object_size] : pinned_objects_on_page) {
+    DCHECK_LE(start, object_address);
+    if (start != object_address) {
+      size_t filler_size = object_address - start;
       free_space_handler(heap_, start, filler_size, should_zap_);
       filler_size_on_page += filler_size;
     }
-    start = object_adress + object_size;
+    start = object_address + object_size;
   }
   Address end = page->area_end();
   if (start != end) {
@@ -898,6 +893,10 @@ void ScavengerCollector::CollectGarbage() {
         heap_->IterateRootsForPrecisePinning(&handles_visitor);
       }
     }
+    for (PageMetadata* page : new_space->from_space()) {
+      page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
+    }
+
     const bool is_using_precise_pinning =
         heap_->ShouldUsePrecisePinningForMinorGC();
     if (is_using_precise_pinning) {

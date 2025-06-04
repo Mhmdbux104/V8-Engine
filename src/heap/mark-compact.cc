@@ -413,6 +413,12 @@ void MarkCompactCollector::StartMarking(
     heap()->Unmark();
   }
 
+  if (!v8_flags.minor_ms) {
+    for (PageMetadata* page : *heap_->semi_space_new_space()) {
+      page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
+    }
+  }
+
 #ifdef V8_COMPRESS_POINTERS
   heap_->young_external_pointer_space()->StartCompactingIfNeeded();
   heap_->old_external_pointer_space()->StartCompactingIfNeeded();
