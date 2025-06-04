@@ -16,6 +16,121 @@
       "message": "PTAL",
       "revId": "d52473ab953826bac49189dbd44fc64e579d2b7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e2224c_58ce8203",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-04T15:19:11Z",
+      "side": 1,
+      "message": "This now means that pooled memory has it\u0027s malloc\u0027ed memory freed whereas before that was not the case?",
+      "range": {
+        "startLine": 349,
+        "startChar": 18,
+        "endLine": 349,
+        "endChar": 43
+      },
+      "revId": "d52473ab953826bac49189dbd44fc64e579d2b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8bd2f8f_65ac7af7",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-04T15:19:11Z",
+      "side": 1,
+      "message": "How do you know that from the pool above?",
+      "range": {
+        "startLine": 381,
+        "startChar": 16,
+        "endLine": 381,
+        "endChar": 45
+      },
+      "revId": "d52473ab953826bac49189dbd44fc64e579d2b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7bb06a5_862eedc4",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-04T15:19:11Z",
+      "side": 1,
+      "message": "constexpr?",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 9
+      },
+      "revId": "d52473ab953826bac49189dbd44fc64e579d2b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd7ebf0_2c517330",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-04T15:19:11Z",
+      "side": 1,
+      "message": "Lets avoid threading through the GCPrologue name and so on here.\n\nI.e., move up the GC logic in here and merely havea call to release the large pool that\u0027s called from the GC side.",
+      "range": {
+        "startLine": 440,
+        "startChar": 15,
+        "endLine": 440,
+        "endChar": 40
+      },
+      "revId": "d52473ab953826bac49189dbd44fc64e579d2b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac35d398_c22262f2",
+        "filename": "src/heap/page-pool.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-04T15:19:11Z",
+      "side": 1,
+      "message": "How about naming those ReleaseLocal, ReleaseShared, and ReleaseAll to be similar to the new ReleaseAll from the large pages?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "d52473ab953826bac49189dbd44fc64e579d2b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
