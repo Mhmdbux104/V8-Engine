@@ -670,6 +670,54 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
     }
   }
 
+  void BuildWasmToContWrapper() {
+    int wasm_count = static_cast<int>(sig_->parameter_count());
+
+    __ Bind(__ NewBlock());
+    V<HeapObject> funcref = __ Parameter(0, RegisterRepresentation::Tagged());
+    V<Context> native_context = __ Load(funcref, LoadOp::Kind::TaggedBase(),
+                                        MemoryRepresentation::TaggedPointer(),
+                                        WasmImportData::kNativeContextOffset);
+
+    auto [old_sp, old_limit] = BuildSwitchToTheCentralStackIfNeeded();
+    BuildModifyThreadInWasmFlag(__ phase_zone(), false);
+    V<Object> suspended_value = LOAD_ROOT(UndefinedValue);
+    suspended_value =
+        BuildSuspend(suspended_value, funcref, &old_sp, old_limit);
+
+    base::SmallVector<OpIndex, 16> args(wasm_count + 1);
+    args[0] = funcref;
+    for (int i = 0; i < wasm_count; ++i) {
+      args[i + 1] = suspended_value;
+    }
+
+    const int rets_count = static_cast<int>(sig_->return_count());
+    base::SmallVector<OpIndex, 1> rets(rets_count);
+
+    {
+      ModifyThreadInWasmFlagScope modify_thread_in_wasm_flag_builder(this,
+                                                                     Asm());
+      V<WasmInternalFunction> internal =
+          V<WasmInternalFunction>::Cast(__ LoadProtectedPointerField(
+              funcref, LoadOp::Kind::TaggedBase().Immutable(),
+              WasmFuncRef::kTrustedInternalOffset));
+      auto [target, implicit_arg] = BuildFunctionTargetAndImplicitArg(internal);
+      BuildCallWasmFromWrapper(__ phase_zone(), sig_, target, implicit_arg,
+                               base::VectorOf(args), base::VectorOf(rets));
+    }
+    BuildModifyThreadInWasmFlag(__ phase_zone(), true);
+    BuildSwitchBackFromCentralStack(old_sp, old_limit);
+
+    if (sig_->return_count() == 0) {
+      __ Return(LOAD_ROOT(
+          UndefinedValue));  // This value will be ignored by the caller
+    } else if (sig_->return_count() == 1) {
+      __ Return(rets[0]);
+    } else {
+      __ Return(__ Word32Constant(0), base::VectorOf(rets));
+    }
+  }
+
   void BuildCapiCallWrapper() {
     __ Bind(__ NewBlock());
     base::SmallVector<OpIndex, 8> incoming_params;
