@@ -670,6 +670,54 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
     }
   }
 
+  void BuildWasmToContWrapper() {
+    int wasm_count = static_cast<int>(sig_->parameter_count());
+
+    __ Bind(__ NewBlock());
+    V<HeapObject> funcref = __ Parameter(0, RegisterRepresentation::Tagged());
+    V<Context> native_context = __ Load(funcref, LoadOp::Kind::TaggedBase(),
+                                        MemoryRepresentation::TaggedPointer(),
+                                        WasmImportData::kNativeContextOffset);
+
+    auto [old_sp, old_limit] = BuildSwitchToTheCentralStackIfNeeded();
+    BuildModifyThreadInWasmFlag(__ phase_zone(), false);
+    V<Object> suspended_value = LOAD_ROOT(UndefinedValue);
+    suspended_value =
+        BuildSuspend(suspended_value, funcref, &old_sp, old_limit);
+
+    base::SmallVector<OpIndex, 16> args(wasm_count + 1);
+    args[0] = funcref;
+    for (int i = 0; i < wasm_count; ++i) {
+      args[i + 1] = suspended_value;
+    }
+
+    const int rets_count = static_cast<int>(sig_->return_count());
+    base::SmallVector<OpIndex, 1> rets(rets_count);
+
+    {
+      ModifyThreadInWasmFlagScope modify_thread_in_wasm_flag_builder(this,
+                                                                     Asm());
+      V<WasmInternalFunction> internal =
+          V<WasmInternalFunction>::Cast(__ LoadProtectedPointerField(
+              funcref, LoadOp::Kind::TaggedBase().Immutable(),
+              WasmFuncRef::kTrustedInternalOffset));
+      auto [target, implicit_arg] = BuildFunctionTargetAndImplicitArg(internal);
+      BuildCallWasmFromWrapper(__ phase_zone(), sig_, target, implicit_arg,
+                               base::VectorOf(args), base::VectorOf(rets));
+    }
+    BuildModifyThreadInWasmFlag(__ phase_zone(), true);
+    BuildSwitchBackFromCentralStack(old_sp, old_limit);
+
+    if (sig_->return_count() == 0) {
+      __ Return(LOAD_ROOT(
+          UndefinedValue));  // This value will be ignored by the caller
+    } else if (sig_->return_count() == 1) {
+      __ Return(rets[0]);
+    } else {
+      __ Return(__ Word32Constant(0), base::VectorOf(rets));
+    }
+  }
+
   void BuildCapiCallWrapper() {
     __ Bind(__ NewBlock());
     base::SmallVector<OpIndex, 8> incoming_params;
@@ -1223,6 +1271,50 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
                                         native_context};
     __ Call(promise_then, OpIndex::Invalid(), base::VectorOf(args),
             then_call_desc);
+
+    OpIndex suspend = GetTargetForBuiltinCall(Builtin::kWasmSuspend);
+    auto* suspend_call_descriptor =
+        GetBuiltinCallDescriptor(Builtin::kWasmSuspend, __ graph_zone());
+    BuildSwitchBackFromCentralStack(*old_sp, old_limit);
+    V<Object> resolved =
+        __ Call<Object>(suspend, {suspender}, suspend_call_descriptor);
+    old_sp_var = BuildSwitchToTheCentralStack(old_limit);
+    result = resolved;
+
+    *old_sp = old_sp_var;
+    return result;
+  }
+
+  V<Object> BuildWasmFxSuspend(V<Object> value, V<Object> import_data,
+                               V<WordPtr>* old_sp, V<WordPtr> old_limit) {
+    ScopedVar<Object> result(this, value);
+    ScopedVar<WordPtr> old_sp_var(this, *old_sp);
+
+    OpIndex native_context = __ Load(import_data, LoadOp::Kind::TaggedBase(),
+                                     MemoryRepresentation::TaggedPointer(),
+                                     WasmImportData::kNativeContextOffset);
+
+    OpIndex suspender = LOAD_ROOT(ActiveSuspender);
+    IF (__ TaggedEqual(suspender, LOAD_ROOT(UndefinedValue))) {
+      V<Smi> error = __ SmiConstant(Smi::FromInt(
+          static_cast<int32_t>(MessageTemplate::kWasmSuspendError)));
+      CallRuntime(__ phase_zone(), Runtime::kThrowWasmSuspendError, {error},
+                  native_context);
+      __ Unreachable();
+    }
+
+    // If {old_sp} is null, it must be that we were on the central stack
+    // before entering suspend, which means that there are JS
+    // frames in the current suspender. JS frames cannot be suspended, so
+    // trap.
+    OpIndex has_js_frames = __ WordPtrEqual(__ IntPtrConstant(0), *old_sp);
+    IF (has_js_frames) {
+      V<Smi> error = __ SmiConstant(Smi::FromInt(
+          static_cast<int32_t>(MessageTemplate::kWasmSuspendJSFrames)));
+      CallRuntime(__ phase_zone(), Runtime::kThrowWasmSuspendError, {error},
+                  native_context);
+      __ Unreachable();
+    }
 
     OpIndex suspend = GetTargetForBuiltinCall(Builtin::kWasmSuspend);
     auto* suspend_call_descriptor =
