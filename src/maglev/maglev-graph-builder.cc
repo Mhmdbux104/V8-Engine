@@ -8692,6 +8692,7 @@ ReduceResult MaglevGraphBuilder::BuildInlineFunction(
 
 bool MaglevGraphBuilder::CanInlineCall(compiler::SharedFunctionInfoRef shared,
                                        float call_frequency) {
+  known_node_aspects().UpdateMaxCallFrequency(call_frequency);
   if (graph()->total_inlined_bytecode_size() >
       max_inlined_bytecode_size_cumulative()) {
     compilation_unit_->info()->set_could_not_inline_all_candidates();
@@ -8773,7 +8774,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
     return {};
   }
 
-  float feedback_frequency = 0.0f;
+  float feedback_frequency = known_node_aspects().max_call_frequency();
   if (feedback_source.IsValid()) {
     compiler::ProcessedFeedback const& feedback =
         broker()->GetFeedbackForCall(feedback_source);
@@ -8793,6 +8794,15 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
     TRACE_CANNOT_INLINE("inlining depth (" << inlining_depth()
                                            << ") >= max-depth ("
                                            << max_inline_depth() << ")");
+    return {};
+  }
+
+  float threshold = known_node_aspects().max_call_frequency() *
+                    min_relative_inlining_frequency();
+  if (call_frequency < threshold) {
+    TRACE_CANNOT_INLINE("relative call frequency (" << call_frequency
+                                                    << ") < minimum threshold ("
+                                                    << threshold << ")");
     return {};
   }
 
