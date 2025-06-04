@@ -3147,6 +3147,27 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
   builder()->LoadFalse();
   builder()->StoreAccumulatorInRegister(done);
 
+  BytecodeLabel not_js_array_iterator_path, visit_body;
+
+  if (v8_flags.for_of_optimization) {
+    Register underlying_array = register_allocator()->NewRegister();
+    Register array_index = register_allocator()->NewRegister();
+    Register is_js_array_iterator = register_allocator()->NewRegister();
+
+    // It is better to remove is_js_array_iterator and write into accumulator so
+    // you can easily jump
+    builder()->ForOfArrayIterator(iterator, underlying_array, array_index,
+                                  is_js_array_iterator);
+
+    // this was the slow/fast path implementation that we may not proceed
+    // is_js_array_iterator = register_allocator()->NewRegister();
+    // builder()
+    //     ->CallRuntime(Runtime::kCheckJSArrayIterator, iterator.object())
+    //     .StoreAccumulatorInRegister(is_js_array_iterator);
+
+    // builder()->CallRuntime(Runtime::kDebugPrint, is_js_array_iterator);
+  }
+
   BuildTryFinally(
       // Try block.
       [&]() {
@@ -3159,6 +3180,17 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
 
         builder()->LoadTrue().StoreAccumulatorInRegister(done);
 
+        if (v8_flags.for_of_optimization) {
+          builder()
+              ->LoadAccumulatorWithRegister(is_js_array_iterator)
+              .JumpIfFalse(&not_js_array_iterator_path);
+
+          // value = underlying_array[i++]
+          // Jump to visitBody
+          // if i == underlying_array.length then exit
+        }
+
+        builder()->Bind(&not_js_array_iterator_path);
         {
           RegisterAllocationScope allocation_scope(this);
           Register next_result = register_allocator()->NewRegister();
@@ -3194,6 +3226,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
                           LookupHoistingMode::kNormal);
         }
 
+        builder()->Bind(&visit_body);
         VisitIterationBody(stmt, &loop_builder);
       },
       // Finally block.
