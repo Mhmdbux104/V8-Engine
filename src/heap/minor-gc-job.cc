@@ -178,7 +178,7 @@ void MinorGCJob::Task::RunInternal() {
     return;
   }
 
-  heap->CollectGarbage(NEW_SPACE, GarbageCollectionReason::kTask);
+  heap->CollectGarbageForMinorGCTask();
 }
 
 }  // namespace v8::internal
