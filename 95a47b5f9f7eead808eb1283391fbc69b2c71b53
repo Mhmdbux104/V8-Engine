@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6424a6_12bfc9ae",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-04T15:54:17Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to work; it complains about `Maybe\u003cArithmeticOverflow::Value\u003e` instead of `Maybe\u003cArithmeticOverflow\u003e`.\n\nDiplomat\u0027s enums are currently implemented as `class Foo { enum Value {...variants}, Foo(Value); operator Value();}` since otherwise you cannot have methods on enum classes`. It\u0027s unclear to me why the conversion ctor is not applied onto Maybe, I suspect the type inference infers the Just as a `Just\u003cValue\u003e` instead of inheriting it from the return type as `Maybe\u003cArithmeticOverflow\u003e`.",
+      "parentUuid": "415cb9ac_597f1f6e",
+      "range": {
+        "startLine": 243,
+        "startChar": 16,
+        "endLine": 243,
+        "endChar": 49
+      },
+      "revId": "95a47b5f9f7eead808eb1283391fbc69b2c71b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d013a484_5457cbb8",
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "818a1b31_81bc3655",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-04T15:54:17Z",
+      "side": 1,
+      "message": "I mostly wanted to centralize the TODO but I can hoist it out. I\u0027ll have to do that eventually.",
+      "parentUuid": "d013a484_5457cbb8",
+      "revId": "95a47b5f9f7eead808eb1283391fbc69b2c71b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a5b63b5_5cc67609",
@@ -72,6 +114,30 @@
       "writtenOn": "2025-06-04T11:00:01Z",
       "side": 1,
       "message": "why `trunc` and not just the `static_cast`? \n\nActually, consider using `Object::IntegerValue` instead of this whole thing -- for `!std::isfinite` it will return the non-finite value which you can still check after for the exception.",
+      "range": {
+        "startLine": 307,
+        "startChar": 44,
+        "endLine": 307,
+        "endChar": 49
+      },
+      "revId": "95a47b5f9f7eead808eb1283391fbc69b2c71b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c5cbdf_47364fed",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-04T15:54:17Z",
+      "side": 1,
+      "message": "trunc is more explicit, mostly. I didn\u0027t recall the exact semantics of static_cast around truncation (whether it truncs or floors). Seems like it truncs, so I\u0027ll switch over to that.\n\nLooks like Object::IntegerValue would indeed work here! I\u0027ll switch it over, I wasn\u0027t sure of the exact semantics.",
+      "parentUuid": "0a5b63b5_5cc67609",
       "range": {
         "startLine": 307,
         "startChar": 44,
