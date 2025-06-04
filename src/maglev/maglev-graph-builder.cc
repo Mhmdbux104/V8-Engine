@@ -4747,7 +4747,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kFloat64ToBoolean:
     case Opcode::kFloat64Ieee754Unary:
     case Opcode::kInt32CountLeadingZeros:
-    case Opcode::kSmiCountLeadingZeros:
+    case Opcode::kTaggedCountLeadingZeros:
     case Opcode::kFloat64CountLeadingZeros:
     case Opcode::kCheckedSmiIncrement:
     case Opcode::kCheckedSmiDecrement:
@@ -11012,7 +11012,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceMathClz32(
   }
   DCHECK_EQ(arg_repr, ValueRepresentation::kTagged);
   if (CheckType(arg, NodeType::kSmi)) {
-    return AddNewNode<SmiCountLeadingZeros>({arg});
+    return AddNewNode<TaggedCountLeadingZeros>({arg});
   }
 
   if (!CanSpeculateCall()) {
