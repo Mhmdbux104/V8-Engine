@@ -1986,9 +1986,7 @@ constexpr uint64_t kHoleNanInt64 =
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 constexpr uint64_t kUndefinedNanInt64 =
     (static_cast<uint64_t>(kUndefinedNanUpper32) << 32) | kUndefinedNanLower32;
-#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
-#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 // TODO(nicohartmann): Use proper constants.
 inline bool IsUndefinedNan(double d) {
   uint64_t b;
@@ -1997,6 +1995,12 @@ inline bool IsUndefinedNan(double d) {
 }
 inline double UndefinedNan() {
   uint64_t b = kUndefinedNanInt64;
+  double d;
+  std::memcpy(&d, &b, sizeof(double));
+  return d;
+}
+inline double HoleNan() {
+  uint64_t b = kHoleNanInt64;
   double d;
   std::memcpy(&d, &b, sizeof(double));
   return d;
