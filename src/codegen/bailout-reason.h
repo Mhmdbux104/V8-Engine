@@ -43,6 +43,7 @@ namespace internal {
   V(kMissingBytecodeArray, "Missing bytecode array from function")             \
   V(kObjectNotTagged, "The object is not tagged")                              \
   V(kObjectTagged, "The object is tagged")                                     \
+  V(kObjectNotHeapNumber, "The object is not a heap number")                   \
   V(kOffsetOutOfRange, "Offset out of range")                                  \
   V(kOperandIsASmi, "Operand is a smi")                                        \
   V(kOperandIsASmiAndNotABoundFunction,                                        \

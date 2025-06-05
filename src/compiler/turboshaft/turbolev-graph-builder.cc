@@ -3970,7 +3970,7 @@ class GraphBuildingNodeProcessor {
     SetMap(node, __ Word32CountLeadingZeros(Map(node->input())));
     return maglev::ProcessResult::kContinue;
   }
-  maglev::ProcessResult Process(maglev::SmiCountLeadingZeros* node,
+  maglev::ProcessResult Process(maglev::TaggedCountLeadingZeros* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, __ Word32CountLeadingZeros(__ UntagSmi(Map(node->input()))));
     return maglev::ProcessResult::kContinue;
