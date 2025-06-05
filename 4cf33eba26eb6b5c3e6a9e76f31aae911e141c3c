@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed50a57b_d376fe10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T17:01:22Z",
+      "side": 1,
+      "message": "Test coverage is provided by https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/wasm/custom-descriptors-proxies.js.\nI\u0027ve added another test for the case with read-only elements on the prototype.",
+      "parentUuid": "0e030554_2a163edc",
+      "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ae6feef_e002491a",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3536e82e_c21a5f78",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T17:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ae6feef_e002491a",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82fdb38c_880addfb",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-06-05T11:23:23Z",
       "side": 1,
       "message": "\"are not a problem\" isn\u0027t quite right, more \"are not a problem if those read-only elements are empty, which is required for the optimisation\" or something along those lines.\n\nWhy do you need to change this at all actually? AFAICT it\u0027s only used in the IC, does it block the optimization? What happens if there _are_ non-empty read-only elements in the WasmObject\u0027s prototype chain?",
+      "range": {
+        "startLine": 1226,
+        "startChar": 25,
+        "endLine": 1226,
+        "endChar": 42
+      },
+      "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79113005_48959a72",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T17:01:22Z",
+      "side": 1,
+      "message": "If I don\u0027t update this method, then the KeyedStoreIC won\u0027t record a map for Wasm object receivers; instead the entire IC will switch to generic/megamorphic state.\nIf I avoid calling this for Wasm object receivers, I need to duplicate this block (lines 1223-1229) into three places, as discussed on the previous patch set.\nIf there are non-empty read-only elements on the prototype chain, the compiler won\u0027t apply the optimization.\n\nI\u0027ve rephrased the comment again.",
+      "parentUuid": "82fdb38c_880addfb",
       "range": {
         "startLine": 1226,
         "startChar": 25,

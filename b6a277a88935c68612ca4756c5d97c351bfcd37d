@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8809330a_b75186ce",
+        "filename": "test/mjsunit/wasm/custom-descriptors-proxies.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T17:01:22Z",
+      "side": 1,
+      "message": "We\u0027ll add something roughly like this (and/or other convenience functions) to `wasm-module-builder.js` once the design of that part of the proposal has stabilized a bit more. For now, I have to assume that I\u0027ll soon have to rewrite all tests that set up custom sections, so I don\u0027t want to over-engineer it; it just needs to be good enough for the short term.",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "b6a277a88935c68612ca4756c5d97c351bfcd37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
