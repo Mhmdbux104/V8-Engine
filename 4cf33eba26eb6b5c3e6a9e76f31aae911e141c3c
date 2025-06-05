@@ -16,6 +16,52 @@
       "message": "Thanks for the review! I\u0027ve addressed your comments, and the Maglev stress tests should be green now.",
       "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae6feef_e002491a",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-05T11:23:23Z",
+      "side": 1,
+      "message": "optional: how about making all of these a single setter that sets everything all at once? Or maybe even a separate (static?) constructor for `ElementAccessInfo`?",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82fdb38c_880addfb",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-05T11:23:23Z",
+      "side": 1,
+      "message": "\"are not a problem\" isn\u0027t quite right, more \"are not a problem if those read-only elements are empty, which is required for the optimisation\" or something along those lines.\n\nWhy do you need to change this at all actually? AFAICT it\u0027s only used in the IC, does it block the optimization? What happens if there _are_ non-empty read-only elements in the WasmObject\u0027s prototype chain?",
+      "range": {
+        "startLine": 1226,
+        "startChar": 25,
+        "endLine": 1226,
+        "endChar": 42
+      },
+      "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

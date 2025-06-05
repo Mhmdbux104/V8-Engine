@@ -364,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5d5515_40b60dcc",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-05T11:23:23Z",
+      "side": 1,
+      "message": "I like it, thanks.",
+      "parentUuid": "d57a4d31_1d756d35",
+      "range": {
+        "startLine": 63,
+        "startChar": 20,
+        "endLine": 63,
+        "endChar": 29
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97d4d3cc_39b120e8",
@@ -448,6 +472,30 @@
       "side": 1,
       "message": "Avoiding the call would mean duplicating the Wasm object check to the three places this function is called, so I don\u0027t think that would be prettier, especially with the `#if`. I\u0027ve reworded the comment. OK?",
       "parentUuid": "3d702c5a_3b17a366",
+      "range": {
+        "startLine": 1225,
+        "startChar": 40,
+        "endLine": 1225,
+        "endChar": 49
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845a0275_416c4fad",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-05T11:23:23Z",
+      "side": 1,
+      "message": "Makes sense, thanks",
+      "parentUuid": "70d4a7ae_b014bb7e",
       "range": {
         "startLine": 1225,
         "startChar": 40,
