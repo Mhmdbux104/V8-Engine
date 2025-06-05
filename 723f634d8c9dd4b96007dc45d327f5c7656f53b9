@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f17f548_20ceed5a",
+        "filename": "src/common/globals.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-05T13:18:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "878f48ac_551bfb66",
+      "range": {
+        "startLine": 2003,
+        "startChar": 0,
+        "endLine": 2006,
+        "endChar": 11
+      },
+      "revId": "723f634d8c9dd4b96007dc45d327f5c7656f53b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc68d14d_e02f43ff",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-06-05T12:25:52Z",
       "side": 1,
       "message": "Shouldn\u0027t `to_number()` for an oddball return the undefined nan?",
+      "range": {
+        "startLine": 1954,
+        "startChar": 43,
+        "endLine": 1954,
+        "endChar": 56
+      },
+      "revId": "723f634d8c9dd4b96007dc45d327f5c7656f53b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106d3cbe_4fd331ec",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-05T13:18:33Z",
+      "side": 1,
+      "message": "Yes it does. And what\u0027s wrong with that?",
+      "parentUuid": "bc68d14d_e02f43ff",
       "range": {
         "startLine": 1954,
         "startChar": 43,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5ae7f71_8b900d41",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-05T13:18:33Z",
+      "side": 1,
+      "message": "We need to silence NaNs coming from heap numbers whenever we convert to `HoleyFloat64` representation.",
+      "parentUuid": "ff0af0f9_e86932ea",
+      "range": {
+        "startLine": 1803,
+        "startChar": 0,
+        "endLine": 1803,
+        "endChar": 28
+      },
+      "revId": "723f634d8c9dd4b96007dc45d327f5c7656f53b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "301aef52_4ed4a972",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 17
@@ -117,6 +189,30 @@
       "writtenOn": "2025-06-05T12:25:52Z",
       "side": 1,
       "message": "I am confused with this name. Wdym?\nConvertHoleyFloat64ToUndefined?\nOr\nConvertHoleyFloat64ToHoleNanOrUndefinedNan?\nOr\nConvertFloat64HoleToUndefined?",
+      "range": {
+        "startLine": 4770,
+        "startChar": 6,
+        "endLine": 4770,
+        "endChar": 40
+      },
+      "revId": "723f634d8c9dd4b96007dc45d327f5c7656f53b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6096fe0_3ab8de61",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 4770,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-05T13:18:33Z",
+      "side": 1,
+      "message": "What this function does is it converts the double hole nan (`kHoleNanInt64`) to the undefined nan (`kUndefinedNanInt64`) and keeps everything else unchanged. Or said differently, it converts the (within the `HoleyFloat64` representation) the `Hole` to `Undefined`. Do you prefer a different name?",
+      "parentUuid": "301aef52_4ed4a972",
       "range": {
         "startLine": 4770,
         "startChar": 6,
