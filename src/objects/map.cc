@@ -1220,6 +1220,13 @@ bool Map::ShouldCheckForReadOnlyElementsInPrototypeChain(Isolate* isolate) {
   // If this map has TypedArray elements kind, we won't look at the prototype
   // chain, so we can return early.
   if (IsTypedArrayElementsKind(elements_kind())) return false;
+#if V8_ENABLE_WEBASSEMBLY
+  // Wasm objects never have own elements, but they may have elements accessors
+  // on their prototype chain (via Proxies), for which read-only elements on
+  // the prototype chain are not a problem. Since we want to support these
+  // cases with ICs, don't bail out.
+  if (InstanceTypeChecker::IsWasmObject(instance_type())) return false;
+#endif  // V8_ENABLE_WEBASSEMBLY
 
   for (PrototypeIterator iter(isolate, *this); !iter.IsAtEnd();
        iter.Advance()) {
