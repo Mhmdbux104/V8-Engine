@@ -1225,14 +1225,7 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   void Round_d(VRegister dst, VRegister src, Register scratch,
                VRegister v_scratch);
 
-  void CanonicalizeFloat64NaN(FPURegister src) {
-    fcvt_d_l(kScratchDoubleReg, zero_reg);
-    fadd_d(src, kScratchDoubleReg, src);
-  }
-  void CanonicalizeFloat32NaN(FPURegister src) {
-    fcvt_s_w(kScratchDoubleReg, zero_reg);
-    fadd_s(src, kScratchDoubleReg, src);
-  }
+  void FaddS(FPURegister dst, FPURegister lhs, FPURegister rhs);
   // -------------------------------------------------------------------------
   // Smi utilities.
 

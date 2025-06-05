@@ -1454,7 +1454,8 @@ void MaglevAssembler::JumpIfByte(Condition cc, Register value, int32_t byte,
 }
 
 void MaglevAssembler::Float64SilenceNan(DoubleRegister value) {
-  CanonicalizeFloat64NaN(value);
+  fcvt_d_l(kScratchDoubleReg, zero_reg);
+  fadd_d(value, value, kScratchDoubleReg);
 }
 
 void MaglevAssembler::JumpIfHoleNan(DoubleRegister value, Register scratch,
