@@ -8773,7 +8773,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
     return {};
   }
 
-  float feedback_frequency = 0.0f;
+  // Ensure we don't exclude small functions just because of inlining frequency.
+  float feedback_frequency = min_inlining_frequency() + 0.01;
   if (feedback_source.IsValid()) {
     compiler::ProcessedFeedback const& feedback =
         broker()->GetFeedbackForCall(feedback_source);
@@ -8781,6 +8782,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
         feedback.IsInsufficient() ? 0.0f : feedback.AsCall().frequency();
   }
   float call_frequency = feedback_frequency * GetCurrentCallFrequency();
+  known_node_aspects().UpdateBaselineCallFrequency(call_frequency);
 
   if (!CanInlineCall(shared, call_frequency)) return {};
   if (ShouldEagerInlineCall(shared)) {
@@ -8793,6 +8795,15 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
     TRACE_CANNOT_INLINE("inlining depth (" << inlining_depth()
                                            << ") >= max-depth ("
                                            << max_inline_depth() << ")");
+    return {};
+  }
+
+  float threshold = known_node_aspects().baseline_call_frequency() *
+                    min_relative_inlining_frequency();
+  if (call_frequency < threshold) {
+    TRACE_CANNOT_INLINE("relative call frequency (" << call_frequency
+                                                    << ") < minimum threshold ("
+                                                    << threshold << ")");
     return {};
   }
 
