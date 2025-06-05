@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe9d7552_4a89ffaa",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-05T14:23:19Z",
+      "side": 1,
+      "message": "Yes; but I\u0027d like to try in a followup.\n\nI wasn\u0027t sure how much I should be changing the \"v8 stdlib\".\n\nI can definitely make Maybe work more with move semantics, but we\u0027ll still need a new `MAYBE_MOVE_RETURN_ON_EXCEPTION_VALUE` macro.",
+      "parentUuid": "b686d6b1_ed11d18d",
+      "range": {
+        "startLine": 138,
+        "startChar": 33,
+        "endLine": 139,
+        "endChar": 13
+      },
+      "revId": "39061826dd8f874703706c994581a7eae0a1e01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7999303_b7bd0c4d",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee49b7d_1d932d53",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-05T14:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7999303_b7bd0c4d",
+      "range": {
+        "startLine": 148,
+        "startChar": 46,
+        "endLine": 148,
+        "endChar": 51
+      },
+      "revId": "39061826dd8f874703706c994581a7eae0a1e01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "643e8ce1_bdb15d50",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-06-05T08:57:40Z",
       "side": 1,
       "message": "On `else` path this variable might be left uninitialized.",
+      "range": {
+        "startLine": 1630,
+        "startChar": 4,
+        "endLine": 1630,
+        "endChar": 14
+      },
+      "revId": "39061826dd8f874703706c994581a7eae0a1e01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfc22d9_cffd1eb4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-05T14:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "643e8ce1_bdb15d50",
       "range": {
         "startLine": 1630,
         "startChar": 4,
