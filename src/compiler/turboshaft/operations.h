@@ -321,6 +321,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   IF_WASM(V, TrapIf)                         \
   IF_WASM(V, LoadStackPointer)               \
   IF_WASM(V, SetStackPointer)                \
+  IF_WASM(V, MemoryCopy)                     \
   V(Phi)                                     \
   V(FrameState)                              \
   V(Call)                                    \
@@ -1347,6 +1348,7 @@ class V8_EXPORT_PRIVATE SupportedOperations {
   static void Initialize();
   static bool IsUnalignedLoadSupported(MemoryRepresentation repr);
   static bool IsUnalignedStoreSupported(MemoryRepresentation repr);
+  // Unaligned Load and Store support for all MemoryRepresentations.
   static bool HasFullUnalignedSupport();
   SUPPORTED_OPERATIONS_LIST(DECLARE_GETTER)
 
@@ -3923,6 +3925,37 @@ struct TrapIfOp : OperationT<TrapIfOp> {
     }
   }
   auto options() const { return std::tuple{negated, trap_id}; }
+};
+
+struct MemoryCopyOp : FixedArityOperationT<3, MemoryCopyOp> {
+  OpEffects Effects() const {
+    // Depends on one or more bounds checks.
+    return OpEffects().CanReadMemory().CanWriteMemory().CanDependOnChecks();
+  }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::WordPtr(),
+                          MaybeRegisterRepresentation::WordPtr(),
+                          MaybeRegisterRepresentation::WordPtr()>();
+  }
+
+  MemoryCopyOp(OpIndex src_base, OpIndex dst_base, OpIndex num_bytes)
+      : Base(src_base, dst_base, num_bytes) {}
+
+  template <typename Fn, typename Mapper>
+  V8_INLINE auto Explode(Fn fn, Mapper& mapper) const {
+    return fn(mapper.Map(src_base()), mapper.Map(dst_base()),
+              mapper.Map(num_bytes()));
+  }
+
+  std::tuple<> options() const { return {}; }
+
+  V<WordPtr> src_base() const { return input<WordPtr>(0); }
+  V<WordPtr> dst_base() const { return input<WordPtr>(1); }
+  V<WordPtr> num_bytes() const { return input<WordPtr>(2); }
 };
 #endif  // V8_ENABLE_WEBASSEMBLY
 
@@ -9346,6 +9379,8 @@ inline OpEffects Operation::Effects() const {
       return Cast<Simd128LaneMemoryOp>().Effects();
     case Opcode::kSimd128LoadTransform:
       return Cast<Simd128LoadTransformOp>().Effects();
+    case Opcode::kMemoryCopy:
+      return Cast<MemoryCopyOp>().Effects();
 #if V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
     case Opcode::kSimd128LoadPairDeinterleave:
       return Cast<Simd128LoadPairDeinterleaveOp>().Effects();
