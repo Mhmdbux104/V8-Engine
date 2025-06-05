@@ -155,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ed41122_a1c20427",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-05T13:45:03Z",
+      "side": 1,
+      "message": "I see. So it provides the undefined nan, but we are looking to get a `Float64` constant here, in which this pattern specifically needs to be silenced, well ... thinking about it, ... maybe we don\u0027t need to silence actually as long as we reliably silence on conversion to `HoleyFloat64`.",
+      "parentUuid": "2bc7a017_fab1ea52",
+      "range": {
+        "startLine": 1954,
+        "startChar": 43,
+        "endLine": 1954,
+        "endChar": 56
+      },
+      "revId": "723f634d8c9dd4b96007dc45d327f5c7656f53b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff0af0f9_e86932ea",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 17
@@ -214,6 +238,30 @@
       "side": 1,
       "message": "I see that you\u0027re doing this. My question is: we didn\u0027t seem to do that before, did we? Why do we need to do that?",
       "parentUuid": "c5ae7f71_8b900d41",
+      "range": {
+        "startLine": 1803,
+        "startChar": 0,
+        "endLine": 1803,
+        "endChar": 28
+      },
+      "revId": "723f634d8c9dd4b96007dc45d327f5c7656f53b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f46ad7f_af74ef11",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-05T13:45:03Z",
+      "side": 1,
+      "message": "So typically, we do silence only on stores into arrays, and it used to be that we had a conversion from Tagged to HoleyFloat64 and then later this went through a silencing. Now the problem is, though, that we do have the undefined nan (as part of the `HoleyFloat64` representation), which must not be silenced, because we want to store it into an array to represent an `undefined`, so the silencing now needs to happen only for numbers (which we do need to silence so that if they happen to contain a nan with the same bit pattern, that this is not accidentally interpreted as an undefined value). In order for us to only do this for the number part of `NumberOrOddball` it has to happen as part of this conversion now, instead of in the following.",
+      "parentUuid": "2e53ddf7_8183e1c1",
       "range": {
         "startLine": 1803,
         "startChar": 0,
