@@ -6089,7 +6089,8 @@ Reduction JSCallReducer::ReduceArrayPrototypeAt(Node* node) {
 Reduction JSCallReducer::ReduceArrayPrototypePush(Node* node) {
   JSCallNode n(node);
   CallParameters const& p = n.Parameters();
-  if (p.speculation_mode() != SpeculationMode::kAllowSpeculation) {
+  if (p.speculation_mode() != SpeculationMode::kAllowSpeculation &&
+      p.speculation_mode() != SpeculationMode::kDisallowSpeculationSetOnce) {
     return NoChange();
   }
 
