@@ -14705,7 +14705,8 @@ ReduceResult MaglevGraphBuilder::VisitJumpLoop() {
   const FeedbackSlot feedback_slot = iterator_.GetSlotOperand(2);
   int target = iterator_.GetJumpTargetOffset();
 
-  if (ShouldEmitInterruptBudgetChecks()) {
+  bool is_a_loop = !in_peeled_iteration() || in_optimistic_peeling_iteration();
+  if (ShouldEmitInterruptBudgetChecks() && is_a_loop) {
     int reduction = relative_jump_bytecode_offset *
                     v8_flags.osr_from_maglev_interrupt_scale_factor;
     AddNewNode<ReduceInterruptBudgetForLoop>({GetFeedbackCell()},
@@ -14714,7 +14715,7 @@ ReduceResult MaglevGraphBuilder::VisitJumpLoop() {
     AddNewNode<HandleNoHeapWritesInterrupt>({});
   }
 
-  if (ShouldEmitOsrInterruptBudgetChecks()) {
+  if (ShouldEmitOsrInterruptBudgetChecks() && is_a_loop) {
     AddNewNode<TryOnStackReplacement>(
         {GetClosure()}, loop_offset, feedback_slot,
         BytecodeOffset(iterator_.current_offset()), compilation_unit_);
