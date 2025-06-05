@@ -16,6 +16,52 @@
       "message": "PTAL at this purely automatic renaming. Thanks!",
       "revId": "f01a75ddc20d3d2d80524b2b59c39e475334cccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4bcef9_7502922f",
+        "filename": "test/cctest/compiler/test-instruction-scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-05T08:41:15Z",
+      "side": 1,
+      "message": "This should be removed I guess.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "f01a75ddc20d3d2d80524b2b59c39e475334cccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a922f02e_0b6fc98e",
+        "filename": "test/unittests/compiler/arm/instruction-selector-arm-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-05T08:41:15Z",
+      "side": 1,
+      "message": "Please do a replace all of `InstructionSelectorest` with `InstructionSelectorTest`. :)",
+      "range": {
+        "startLine": 147,
+        "startChar": 35,
+        "endLine": 147,
+        "endChar": 57
+      },
+      "revId": "f01a75ddc20d3d2d80524b2b59c39e475334cccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
