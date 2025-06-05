@@ -16,6 +16,24 @@
       "message": "Ooops, I missed that. Thanks!",
       "revId": "342039aeee03e69faf189148579c9db44998499a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371fb812_6afe4fa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-05T11:58:27Z",
+      "side": 1,
+      "message": "Not a problem.",
+      "parentUuid": "284724bc_1dfd73c0",
+      "revId": "342039aeee03e69faf189148579c9db44998499a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
