@@ -474,6 +474,14 @@ struct KnownNodeAspects {
     if (effect_epoch_ < kEffectEpochOverflow) effect_epoch_++;
   }
 
+  void UpdateBaselineCallFrequency(float frequency) {
+    baseline_call_frequency_ =
+        std::max(std::min(1.f, frequency), baseline_call_frequency_);
+  }
+  // An rough estimate of the baseline call frequency of the current execution
+  // path. (i.e., after 0.3 early exits this would be 0.7).
+  float baseline_call_frequency() { return baseline_call_frequency_; }
+
   explicit KnownNodeAspects(Zone* zone)
       : any_map_for_any_node_is_unstable(false),
         loaded_constant_properties(zone),
@@ -491,6 +499,8 @@ struct KnownNodeAspects {
   // conservative about updating the state on stores.
   ContextSlotLoadsAlias may_have_aliasing_contexts_;
   uint32_t effect_epoch_;
+
+  float baseline_call_frequency_ = 0.0;
 
   NodeInfos node_infos;
 

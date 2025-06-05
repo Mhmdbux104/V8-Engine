@@ -51,6 +51,8 @@ void KnownNodeAspects::Merge(const KnownNodeAspects& other, Zone* zone) {
   if (effect_epoch_ != other.effect_epoch_) {
     effect_epoch_ = std::max(effect_epoch_, other.effect_epoch_) + 1;
   }
+  baseline_call_frequency_ =
+      std::max(baseline_call_frequency_, other.baseline_call_frequency_);
   DestructivelyIntersect(
       available_expressions, other.available_expressions,
       [&](const AvailableExpression& lhs, const AvailableExpression& rhs) {
@@ -307,6 +309,7 @@ KnownNodeAspects::KnownNodeAspects(const KnownNodeAspects& other,
       available_expressions.emplace(e);
     }
   }
+  baseline_call_frequency_ = other.baseline_call_frequency_;
 }
 
 namespace {
