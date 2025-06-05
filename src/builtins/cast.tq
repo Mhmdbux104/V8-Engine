@@ -620,6 +620,28 @@ Cast<FastJSArrayForReadWithNoCustomIteration>(
   return %RawDownCast<FastJSArrayForReadWithNoCustomIteration>(a);
 }
 
+Cast<JSArrayForFastToString>(
+    implicit context: Context)(o: HeapObject): JSArrayForFastToString
+    labels CastError {
+  if (IsForceSlowPath()) goto CastError;
+
+  const map: Map = o.map;
+
+  // Ensure it's a JSArray which doesn't have any properties except "length".
+  if (!IsJSArrayMap(map) || map.bit_field3.number_of_own_descriptors != 1) {
+    goto CastError;
+  }
+  dcheck(TaggedEqual(
+      %RawDownCast<DescriptorArray>(map.instance_descriptors)
+          .descriptors[0]
+          .key,
+      kLengthString));
+
+  // Verify that the prototype is the unmodified initial array prototype.
+  if (!IsPrototypeUnmodifiedInitialArrayPrototype(map)) goto CastError;
+  return %RawDownCast<JSArrayForFastToString>(o);
+}
+
 Cast<JSSetWithNoCustomIteration>(
     implicit context: Context)(o: HeapObject): JSSetWithNoCustomIteration
     labels CastError {
