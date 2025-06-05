@@ -72,7 +72,12 @@ MaybeDirectHandle<String> StringReplaceOneCharWithString(
     return MaybeDirectHandle<String>();
   }
   recursion_limit--;
+#if false
+  // TODO: Re-enable with Nary support.
   if (IsConsString(*subject)) {
+#else
+  if ((false)) {
+#endif
     Tagged<ConsString> cons = Cast<ConsString>(*subject);
     DirectHandle<String> first(cons->first(), isolate);
     DirectHandle<String> second(cons->second(), isolate);
@@ -155,6 +160,7 @@ RUNTIME_FUNCTION(Runtime_StringSubstring) {
 
 RUNTIME_FUNCTION(Runtime_StringAdd) {
   // This is used by Wasm.
+  // TODO: .. but not only.
   SaveAndClearThreadInWasmFlag non_wasm_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -162,6 +168,21 @@ RUNTIME_FUNCTION(Runtime_StringAdd) {
   DirectHandle<String> str2 = args.at<String>(1);
   RETURN_RESULT_OR_FAILURE(isolate,
                            isolate->factory()->NewConsString(str1, str2));
+}
+
+RUNTIME_FUNCTION(Runtime_StringAdd_MutateInputStringBuilder) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  DirectHandle<String> str1 = args.at<String>(0);
+  DirectHandle<String> str2 = args.at<String>(1);
+#if V8_STRING_BUILDER_NARY_BOOL
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      isolate->factory()->NewConsString_MutateInputStringBuilder(str1, str2));
+#else
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           isolate->factory()->NewConsString(str1, str2));
+#endif
 }
 
 namespace {

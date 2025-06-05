@@ -538,7 +538,7 @@ DEFINE_BOOL(force_emit_interrupt_budget_checks, false,
             "force emit tier-up logic from all non-turbofan code, even if it "
             "is the top enabled tier")
 #ifdef V8_ENABLE_MAGLEV
-DEFINE_BOOL(maglev, true, "enable the maglev optimizing compiler")
+DEFINE_BOOL(maglev, false, "enable the maglev optimizing compiler")
 #if !ENABLE_MAGLEV
 // Enable Maglev on Future for platforms in which it's not enabled by default
 // (eg, Android).
@@ -1234,7 +1234,7 @@ DEFINE_BOOL(print_deopt_stress, false, "print number of possible deopt points")
 // Flags for TurboFan.
 #ifdef V8_ENABLE_TURBOFAN
 #define V8_ENABLE_TURBOFAN_BOOL true
-DEFINE_BOOL(turbofan, true, "use the Turbofan optimizing compiler")
+DEFINE_BOOL(turbofan, false, "use the Turbofan optimizing compiler")
 // TODO(leszeks): Temporary alias until we make sure all our infra is passing
 // --turbofan instead of --opt.
 DEFINE_ALIAS_BOOL(opt, turbofan)
@@ -2323,7 +2323,7 @@ DEFINE_BOOL(
 // Disabling compaction with stack implies also disabling code space compaction
 // with stack.
 DEFINE_NEG_NEG_IMPLICATION(compact_with_stack, compact_code_space_with_stack)
-DEFINE_BOOL(shortcut_strings_with_stack, true,
+DEFINE_BOOL(shortcut_strings_with_stack, false,
             "Shortcut Strings during GC with stack")
 DEFINE_BOOL(stress_compaction, false,
             "Stress GC compaction to flush out bugs with moving objects")
@@ -2962,6 +2962,10 @@ DEFINE_BOOL(trace_read_only_promotion_verbose, false,
             "trace the read-only promotion pass")
 DEFINE_WEAK_IMPLICATION(trace_read_only_promotion_verbose,
                         trace_read_only_promotion)
+
+DEFINE_BOOL(trace_string_builder, false, "trace_string_builder")
+DEFINE_BOOL(string_builder_always_mutate_lhs, false,
+            "string_builder_always_mutate_lhs")
 
 // Testing flags test/cctest/test-{flags,api,serialization}.cc
 DEFINE_BOOL(testing_bool_flag, true, "testing_bool_flag")

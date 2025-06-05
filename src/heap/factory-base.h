@@ -346,9 +346,16 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
       int length, AllocationType allocation = AllocationType::kYoung,
       AllocationHint hint = AllocationHint());
   // Create a new cons string object which consists of a pair of strings.
+  // TODO: Move this to String::Concat or so.
   template <template <typename> typename HandleType>
     requires(std::is_convertible_v<HandleType<String>, DirectHandle<String>>)
   V8_WARN_UNUSED_RESULT HandleType<String>::MaybeType NewConsString(
+      HandleType<String> left, HandleType<String> right,
+      AllocationType allocation = AllocationType::kYoung);
+  template <template <typename> typename HandleType>
+    requires(std::is_convertible_v<HandleType<String>, DirectHandle<String>>)
+  V8_WARN_UNUSED_RESULT HandleType<String>::MaybeType
+  NewConsString_MutateInputStringBuilder(
       HandleType<String> left, HandleType<String> right,
       AllocationType allocation = AllocationType::kYoung);
 
@@ -407,6 +414,12 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
                                        DirectHandle<Code> code,
                                        JSDispatchTable::Space* space);
 #endif
+
+  // TODO: Expose this in a less ad-hoc way.
+  V8_INLINE Tagged<HeapObject> NewWithImmortalMap_ForStringBuilder(
+      Tagged<Map> map, AllocationType allocation) {
+    return NewWithImmortalMap(map, allocation);
+  }
 
  protected:
   // Must be large enough to fit any double, int, or size_t.

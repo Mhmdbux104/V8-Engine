@@ -2093,13 +2093,47 @@ TNode<Union<Null, JSArray>> RegExpBuiltinsAssembler::RegExpMatchGlobal(
 
 TNode<String> RegExpBuiltinsAssembler::AppendStringSlice(
     TNode<Context> context, TNode<String> to_string, TNode<String> from_string,
+    TNode<Smi> slice_start, TNode<Smi> slice_end,
+    TVariable<BoolT>* var_is_first_slice) {
+  // TODO(jgruber): Consider inlining parts of this function.
+  CSA_DCHECK(this, SmiLessThanOrEqual(slice_start, slice_end));
+
+  TVARIABLE(String, var_result, to_string);
+  Label if_is_first_slice(this), out(this);
+
+  GotoIf(SmiEqual(slice_start, slice_end), &out);
+
+  TNode<String> slice = CAST(CallBuiltin(Builtin::kSubString, context,
+                                         from_string, slice_start, slice_end));
+  GotoIf(var_is_first_slice->value(), &if_is_first_slice,
+         GotoHint::kFallthrough);
+
+  // Not the first slice.
+  var_result = CAST(CallBuiltin(Builtin::kStringAdd_MutateInputStringBuilder,
+                                context, to_string, slice));
+  Goto(&out);
+
+  BIND(&if_is_first_slice);
+  var_result = CAST(
+      CallBuiltin(Builtin::kStringAdd_CheckNone, context, to_string, slice));
+  *var_is_first_slice = Int32FalseConstant();
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
+}
+
+TNode<String>
+RegExpBuiltinsAssembler::AppendStringSlice_MutateInputStringBuilder(
+    TNode<Context> context, TNode<String> to_string, TNode<String> from_string,
     TNode<Smi> slice_start, TNode<Smi> slice_end) {
   // TODO(jgruber): Consider inlining this.
+  // TODO: Unused, remove.
   CSA_DCHECK(this, SmiLessThanOrEqual(slice_start, slice_end));
   TNode<String> slice = CAST(CallBuiltin(Builtin::kSubString, context,
                                          from_string, slice_start, slice_end));
-  return CAST(
-      CallBuiltin(Builtin::kStringAdd_CheckNone, context, to_string, slice));
+  return CAST(CallBuiltin(Builtin::kStringAdd_MutateInputStringBuilder, context,
+                          to_string, slice));
 }
 
 TNode<String> RegExpBuiltinsAssembler::RegExpReplaceGlobalSimpleString(
@@ -2118,8 +2152,10 @@ TNode<String> RegExpBuiltinsAssembler::RegExpReplaceGlobalSimpleString(
 
   TVARIABLE(String, var_result, EmptyStringConstant());
   TVARIABLE(Smi, var_last_match_end, SmiConstant(0));
+  TVARIABLE(BoolT, var_is_first_slice, Int32TrueConstant());
 
-  VariableList merge_vars({&var_result, &var_last_match_end}, zone());
+  VariableList merge_vars(
+      {&var_result, &var_last_match_end, &var_is_first_slice}, zone());
   RegExpExecInternal_Batched(
       context, regexp, subject, data, merge_vars,
       [&](TNode<IntPtrT> num_matches_in_batch) {},
@@ -2130,15 +2166,25 @@ TNode<String> RegExpBuiltinsAssembler::RegExpReplaceGlobalSimpleString(
 
         // Append the slice between this and the previous match.
         var_result = AppendStringSlice(context, var_result.value(), subject,
-                                       var_last_match_end.value(), start);
+                                       var_last_match_end.value(), start,
+                                       &var_is_first_slice);
 
         // Append the replace_string.
         {
-          Label next(this);
+          Label if_is_first_slice(this), next(this);
           GotoIf(SmiEqual(replace_string_length, SmiConstant(0)), &next);
+          GotoIf(var_is_first_slice.value(), &if_is_first_slice,
+                 GotoHint::kFallthrough);
 
+          var_result =
+              CAST(CallBuiltin(Builtin::kStringAdd_MutateInputStringBuilder,
+                               context, var_result.value(), replace_string));
+          Goto(&next);
+
+          BIND(&if_is_first_slice);
           var_result = CAST(CallBuiltin(Builtin::kStringAdd_CheckNone, context,
                                         var_result.value(), replace_string));
+          var_is_first_slice = Int32FalseConstant();
           Goto(&next);
 
           BIND(&next);
@@ -2147,9 +2193,9 @@ TNode<String> RegExpBuiltinsAssembler::RegExpReplaceGlobalSimpleString(
         var_last_match_end = end;
       });
 
-  var_result = AppendStringSlice(context, var_result.value(), subject,
-                                 var_last_match_end.value(),
-                                 LoadStringLengthAsSmi(subject));
+  var_result = AppendStringSlice(
+      context, var_result.value(), subject, var_last_match_end.value(),
+      LoadStringLengthAsSmi(subject), &var_is_first_slice);
   return var_result.value();
 }
 

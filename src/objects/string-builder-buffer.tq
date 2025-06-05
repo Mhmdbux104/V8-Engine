@@ -1,0 +1,13 @@
+// Copyright 2024 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/objects/string-builder-buffer.h'
+
+@doNotGenerateCast
+@cppObjectLayoutDefinition
+extern class StringBuilderBuffer extends String {
+  start_index: uint32;
+  end_index: uint32;
+  buffer: ByteArray;
+}
