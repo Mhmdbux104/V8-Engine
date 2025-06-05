@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb517fc_6bdf772e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-05T09:41:48Z",
+      "side": 1,
+      "message": "LGTM, thanks for cleaning up *all the things*! :)",
+      "revId": "45dcce7aa9b0d3b3400918ff9bb2952b147d1c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
