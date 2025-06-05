@@ -2856,7 +2856,7 @@ void TranslatedState::VerifyMaterializedObjects() {
 #endif
 }
 
-bool TranslatedState::DoUpdateFeedback(DeoptimizeReason reason) {
+bool TranslatedState::DoUpdateFeedback(DeoptimizeReason reason, CodeKind kind) {
   if (!feedback_vector_handle_.is_null()) {
     CHECK(!feedback_slot_.IsInvalid());
     isolate()->CountUsage(v8::Isolate::kDeoptimizerDisableSpeculation);
@@ -2869,7 +2869,10 @@ bool TranslatedState::DoUpdateFeedback(DeoptimizeReason reason) {
       DEOPTIMIZE_IN_BUILTIN_REASON_LIST(CASE)
 #undef CASE
       default:
-        nexus.SetSpeculationMode(SpeculationMode::kDisallowSpeculation);
+        nexus.NextSpeculationMode(
+            kind == CodeKind::TURBOFAN_JS
+                ? SpeculationMode::kDisallowSpeculation
+                : SpeculationMode::kDisallowSpeculationSetOnce);
     }
     return true;
   }

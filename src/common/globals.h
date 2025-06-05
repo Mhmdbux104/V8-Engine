@@ -2604,6 +2604,7 @@ enum class CachedTieringDecision : int32_t {
 enum class SpeculationMode {
   kAllowSpeculation = 0,
   kDisallowBoundsCheckSpeculation = 1,
+  kDisallowSpeculationSetOnce = 2,
   kDisallowSpeculation = 3
 };
 enum class CallFeedbackContent { kTarget, kReceiver };
@@ -2615,6 +2616,8 @@ inline std::ostream& operator<<(std::ostream& os,
       return os << "SpeculationMode::kAllowSpeculation";
     case SpeculationMode::kDisallowBoundsCheckSpeculation:
       return os << "SpeculationMode::kDisallowBoundsCheckSpeculation";
+    case SpeculationMode::kDisallowSpeculationSetOnce:
+      return os << "SpeculationMode::kDisallowSpeculationSetOnce";
     case SpeculationMode::kDisallowSpeculation:
       return os << "SpeculationMode::kDisallowSpeculation";
   }

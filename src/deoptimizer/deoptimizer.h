@@ -126,7 +126,7 @@ class Deoptimizer : public Malloced {
   ~Deoptimizer();
 
   void MaterializeHeapObjects();
-  void ProcessDeoptReason(DeoptimizeReason reason);
+  void ProcessDeoptReason(DeoptimizeReason reason, CodeKind kind);
 
   static void ComputeOutputFrames(Deoptimizer* deoptimizer);
 

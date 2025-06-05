@@ -494,7 +494,7 @@ class TranslatedState {
             int actual_argument_count);
 
   void VerifyMaterializedObjects();
-  bool DoUpdateFeedback(DeoptimizeReason reason);
+  bool DoUpdateFeedback(DeoptimizeReason reason, CodeKind kind);
 
  private:
   friend TranslatedValue;

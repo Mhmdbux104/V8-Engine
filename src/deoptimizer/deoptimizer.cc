@@ -2948,8 +2948,8 @@ void Deoptimizer::MaterializeHeapObjects() {
       static_cast<Address>(stack_fp_));
 }
 
-void Deoptimizer::ProcessDeoptReason(DeoptimizeReason reason) {
-  bool feedback_updated = translated_state_.DoUpdateFeedback(reason);
+void Deoptimizer::ProcessDeoptReason(DeoptimizeReason reason, CodeKind kind) {
+  bool feedback_updated = translated_state_.DoUpdateFeedback(reason, kind);
   if (verbose_tracing_enabled() && feedback_updated) {
     FILE* file = trace_scope()->file();
     Deoptimizer::DeoptInfo info = Deoptimizer::GetDeoptInfo();
