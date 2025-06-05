@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a584cd1_68391222",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4967,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-06-05T10:55:16Z",
+      "side": 1,
+      "message": "Modified testcase:\n```\n$ cat issue-420356925.js \nfor (let v0 \u003d 0; v0 \u003c 5; v0++) {\n    console.log(\"v0: \" + v0);\n    const v2 \u003d Math.clz32(v0);\n    console.log(\"v2: \" + v2);\n    Math.acos(Math);\n    const v4 \u003d %OptimizeOsr();\n    for (let i6 \u003d 3; i6; i6 \u003d i6 - 1) {\n    }\n    v0 \u003c\u003c\u003d v2;\n}\n```\nwithout changes in `TaggedCountLeadingZeros::GenerateCode` fails as follows:\n```\n$ out/x64.debug/d8 --fuzzing --fuzzing --allow-natives-syntax --disable-abortjs --disable-in-process-stack-traces --fuzzing  --jitless issue-420356925.js 2\u003e\u00261 |head -10\nv0: 0\nv2: 32\nv0: 1\nv2: 31\nv0: -2147483647\nv2: 0\nv0: -2147483646\nv2: 0\nv0: -2147483645\nv2: 0\n$ out/x64.debug/d8 --fuzzing --fuzzing --allow-natives-syntax --disable-abortjs --disable-in-process-stack-traces --fuzzing  issue-420356925.js 2\u003e\u00261 |head -10\nv0: 0\nv2: 32\nv0: 1\nv2: 31\nv0: -2147483647\nabort: Operand is not a smi\n\n\u003d\u003d\u003d\u003d JS stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n    0: ExitFrame [pc: 0x7fa3318bff3d]\n\n```",
+      "parentUuid": "0aae6fca_08e962a2",
+      "range": {
+        "startLine": 4967,
+        "startChar": 0,
+        "endLine": 4967,
+        "endChar": 35
+      },
+      "revId": "55421251110a4da5e00e49f23c406113e14a20bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a5681b6_dc2d16b3",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 1
