@@ -944,7 +944,7 @@ inline void MaglevAssembler::EmitEagerDeoptStress(Label* target) {
   // TODO(olivf): On arm `--deopt-every-n-times` is currently not supported.
   // Supporting it would require to implement this method, additionally handle
   // deopt branches in Cbz, and handle all cases where we fall through to the
-  // deopt branch (like Int32Divide).
+  // deopt branch (like Int32DivideWithTruncation).
 }
 
 inline void MaglevAssembler::JumpIf(Condition cond, Label* target,
