@@ -474,6 +474,12 @@ struct KnownNodeAspects {
     if (effect_epoch_ < kEffectEpochOverflow) effect_epoch_++;
   }
 
+  void UpdateMaxCallFrequency(float frequency) {
+    max_call_frequency_ =
+        std::min(std::max(frequency, max_call_frequency_), 1.f);
+  }
+  float max_call_frequency() { return max_call_frequency_; }
+
   explicit KnownNodeAspects(Zone* zone)
       : any_map_for_any_node_is_unstable(false),
         loaded_constant_properties(zone),
@@ -491,6 +497,8 @@ struct KnownNodeAspects {
   // conservative about updating the state on stores.
   ContextSlotLoadsAlias may_have_aliasing_contexts_;
   uint32_t effect_epoch_;
+
+  float max_call_frequency_ = 0.0;
 
   NodeInfos node_infos;
 
