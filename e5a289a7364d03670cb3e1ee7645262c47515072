@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dec0856_b19bbae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-05T14:33:54Z",
+      "side": 1,
+      "message": "Almost good... I missed that in the previous review.",
+      "revId": "e5a289a7364d03670cb3e1ee7645262c47515072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b7fc8a_c85d6fed",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3975,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-05T14:33:54Z",
+      "side": 1,
+      "message": "This is wrong. The implementation should match TaggedCountLeadingZeros::GenerateCode",
+      "range": {
+        "startLine": 3975,
+        "startChar": 0,
+        "endLine": 3975,
+        "endChar": 78
+      },
+      "revId": "e5a289a7364d03670cb3e1ee7645262c47515072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
