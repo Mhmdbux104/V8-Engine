@@ -32,6 +32,7 @@
 #include "src/compiler/turboshaft/typed-optimizations-phase.h"
 
 #if V8_ENABLE_WEBASSEMBLY
+#include "src/compiler/turboshaft/wasm-block-code-coverage-phase.h"
 #include "src/compiler/turboshaft/wasm-in-js-inlining-phase.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
