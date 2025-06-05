@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cc94e2_73f2ef6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-06-05T14:26:17Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "093a7980_ac7aa1ab",
+      "revId": "83e6c67b87041f1299785906f56c3e59b1e22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b5fcdf9_b594aafb",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-05T12:38:27Z",
       "side": 1,
       "message": "Use kNumber",
+      "range": {
+        "startLine": 11019,
+        "startChar": 31,
+        "endLine": 11019,
+        "endChar": 35
+      },
+      "revId": "83e6c67b87041f1299785906f56c3e59b1e22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e51bf97b_a97bf0a4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 11019,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-06-05T14:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b5fcdf9_b594aafb",
       "range": {
         "startLine": 11019,
         "startChar": 31,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5873b14e_eccfc381",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4977,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-06-05T14:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c33efe63_e1063a03",
+      "range": {
+        "startLine": 4975,
+        "startChar": 0,
+        "endLine": 4977,
+        "endChar": 80
+      },
+      "revId": "83e6c67b87041f1299785906f56c3e59b1e22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "421109a4_176b7451",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-06-05T12:38:27Z",
       "side": 1,
       "message": "No need for deopt. See other comments.",
+      "range": {
+        "startLine": 4464,
+        "startChar": 5,
+        "endLine": 4464,
+        "endChar": 33
+      },
+      "revId": "83e6c67b87041f1299785906f56c3e59b1e22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf5f8f0_500cd32f",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4464,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-06-05T14:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421109a4_176b7451",
       "range": {
         "startLine": 4464,
         "startChar": 5,
