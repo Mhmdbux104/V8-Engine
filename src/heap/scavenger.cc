@@ -431,12 +431,8 @@ class YoungGenerationConservativeStackVisitor
     DCHECK_EQ(map_word, object->map_word(kRelaxedLoad));
     if (map_word.IsForwardingAddress()) {
       DCHECK(HeapLayout::IsSelfForwarded(object));
-      DCHECK(
-          MarkingBitmap::MarkBitFromAddress(bitmap, object->address()).Get());
       return false;
     }
-    MarkingBitmap::MarkBitFromAddress(bitmap, object->address())
-        .Set<AccessMode::NON_ATOMIC>();
     return true;
   }
 
@@ -444,6 +440,8 @@ class YoungGenerationConservativeStackVisitor
                                 MarkingBitmap* bitmap) {
     DCHECK_EQ(object_size, object->Size());
     Address object_address = object->address();
+    MarkingBitmap::MarkBitFromAddress(bitmap, object_address)
+        .Set<AccessMode::NON_ATOMIC>();
     if (object_address + object_size <
         PageMetadata::FromHeapObject(object)->area_end()) {
       MarkingBitmap::MarkBitFromAddress(bitmap, object_address + object_size)
