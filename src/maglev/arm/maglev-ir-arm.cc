@@ -788,12 +788,12 @@ void Float64ToHoleyFloat64::GenerateCode(MaglevAssembler* masm,
   __ VFPCanonicalizeNaN(ToDoubleRegister(result()), ToDoubleRegister(input()));
 }
 
-void HoleyFloat64ToFloat64OrUndefined::SetValueLocationConstraints() {
+void ConvertHoleyFloat64HoleToUndefined::SetValueLocationConstraints() {
   UseRegister(input());
   DefineSameAsFirst(this);
   set_temporaries_needed(1);
 }
-void HoleyFloat64ToFloat64OrUndefined::GenerateCode(
+void ConvertHoleyFloat64HoleToUndefined::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   DoubleRegister value = ToDoubleRegister(input());
   Label done;
