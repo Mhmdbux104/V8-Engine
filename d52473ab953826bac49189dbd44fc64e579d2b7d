@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b3956e_18ec70f4",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-05T12:49:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f5052eb_fd3be2e3",
+      "range": {
+        "startLine": 349,
+        "startChar": 18,
+        "endLine": 349,
+        "endChar": 43
+      },
+      "revId": "d52473ab953826bac49189dbd44fc64e579d2b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8bd2f8f_65ac7af7",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "AddLarge() removes all large pages from the vector which got successfully added to the pool. I\u0027ve added comments to make this more clear.",
       "parentUuid": "a8bd2f8f_65ac7af7",
+      "range": {
+        "startLine": 381,
+        "startChar": 16,
+        "endLine": 381,
+        "endChar": 45
+      },
+      "revId": "d52473ab953826bac49189dbd44fc64e579d2b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be36e93_b6853e50",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-05T12:49:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d56a74dc_22fc0426",
       "range": {
         "startLine": 381,
         "startChar": 16,
@@ -173,6 +221,30 @@
       "side": 1,
       "message": "*runtime flag - not random flag.",
       "parentUuid": "d2ef5de2_8181e589",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 9
+      },
+      "revId": "d52473ab953826bac49189dbd44fc64e579d2b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff3d88f_682f8f26",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-05T12:49:22Z",
+      "side": 1,
+      "message": "Ah, right, but then it should also not be  `kLargePageReleaseTaskDelayInSeconds` but rather `large_page_release_...` :)",
+      "parentUuid": "fd9a2ff3_e62fbc7c",
       "range": {
         "startLine": 415,
         "startChar": 4,

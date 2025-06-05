@@ -16,6 +16,138 @@
       "message": "Updated the CL. PTALA",
       "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02490dbb_6ae5e436",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-05T12:49:22Z",
+      "side": 1,
+      "message": "See below for fragmentation question. I think this needs resolving still. Otherwise, this is great.",
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65945638_3df42ec2",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-05T12:49:22Z",
+      "side": 1,
+      "message": "TryAllocate....",
+      "range": {
+        "startLine": 601,
+        "startChar": 17,
+        "endLine": 601,
+        "endChar": 55
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2206d670_6bcaff24",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-05T12:49:22Z",
+      "side": 1,
+      "message": "This can cause really bad fragmentation over time . Wdyt about:\na) limiting the amount of fragmentation that we allow\nb) decommitting the tail end that is unused",
+      "range": {
+        "startLine": 202,
+        "startChar": 48,
+        "endLine": 202,
+        "endChar": 54
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47bc13a1_319aa938",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-05T12:49:22Z",
+      "side": 1,
+      "message": "nit: Is there a good proxy for DCHECK that there\u0027s no malloc\u0027ed memory on the chunk anymore?",
+      "range": {
+        "startLine": 375,
+        "startChar": 2,
+        "endLine": 375,
+        "endChar": 11
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab542e98_61d847e1",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-05T12:49:22Z",
+      "side": 1,
+      "message": "no need for explicit",
+      "range": {
+        "startLine": 393,
+        "startChar": 2,
+        "endLine": 393,
+        "endChar": 10
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6546e8c1_3eef8d2c",
+        "filename": "src/heap/page-pool.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-05T12:49:22Z",
+      "side": 1,
+      "message": "nit: Btw, any reason in particular this is not using the other `PoolImpl` other than `RemoveLarge()` ? Why not treat them the same way (except for eager releasing) and implement a subclass with a special `RemoveLarge()`?",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
