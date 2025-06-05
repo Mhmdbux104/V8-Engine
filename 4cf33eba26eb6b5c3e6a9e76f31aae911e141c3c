@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee14ded_d2d7d113",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T10:54:19Z",
+      "side": 1,
+      "message": "Thanks for the review! I\u0027ve addressed your comments, and the Maglev stress tests should be green now.",
+      "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

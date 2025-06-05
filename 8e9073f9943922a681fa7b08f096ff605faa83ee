@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b43f91e_6868a902",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T10:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50eb92e0_1db1ecdb",
+      "range": {
+        "startLine": 402,
+        "startChar": 28,
+        "endLine": 402,
+        "endChar": 36
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3de4d9f6_341ac9f9",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-05-30T10:05:55Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 413,
+        "startChar": 10,
+        "endLine": 413,
+        "endChar": 23
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0471cef_48cf0cf1",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T10:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3de4d9f6_341ac9f9",
       "range": {
         "startLine": 413,
         "startChar": 10,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81cc7377_d5a8400b",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T10:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a17a07_eb1c4f34",
+      "range": {
+        "startLine": 424,
+        "startChar": 15,
+        "endLine": 424,
+        "endChar": 37
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6c85148_9352034a",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-05-30T10:05:55Z",
       "side": 1,
       "message": "I don\u0027t see a reference to \"named mode\" later, and it\u0027s not clear to me when named properties would be relevant to an element access, can you expand on this comment?",
+      "range": {
+        "startLine": 449,
+        "startChar": 11,
+        "endLine": 449,
+        "endChar": 72
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "392edde2_fa98cc7e",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T10:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c85148_9352034a",
       "range": {
         "startLine": 449,
         "startChar": 11,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8612eaca_1aff50de",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T10:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451d0263_bf5b20a8",
+      "range": {
+        "startLine": 475,
+        "startChar": 8,
+        "endLine": 478,
+        "endChar": 79
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "790f49da_30714331",
@@ -163,6 +283,30 @@
       "writtenOn": "2025-05-30T10:05:55Z",
       "side": 1,
       "message": "GetOwnFastConstantDataProperty already installs dependencies on constness for you so I think you don\u0027t need this at all",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 73
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e8abaa_ae47a006",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T10:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "790f49da_30714331",
       "range": {
         "startLine": 481,
         "startChar": 0,
@@ -198,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d57a4d31_1d756d35",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T10:54:19Z",
+      "side": 1,
+      "message": "As discussed offline: introduced a named (and commented, and DCHECKed) predicate for the \"proxy on prototype\" case. WDYT, does that provide enough clarity?",
+      "parentUuid": "13a2eb45_45aee63f",
+      "range": {
+        "startLine": 63,
+        "startChar": 20,
+        "endLine": 63,
+        "endChar": 29
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97d4d3cc_39b120e8",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 1
@@ -209,6 +377,30 @@
       "writtenOn": "2025-05-30T10:05:55Z",
       "side": 1,
       "message": "why Wasm-only?",
+      "range": {
+        "startLine": 1380,
+        "startChar": 4,
+        "endLine": 1380,
+        "endChar": 25
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "736a11aa_3b016d99",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T10:54:19Z",
+      "side": 1,
+      "message": "Because `IsWasmObjectMap` is not defined otherwise. I could make the `#if`\u0027ed region smaller, but then non-Wasm builds would waste time fetching/checking a few things before then unconditionally returning `false` anyway.\n\nAdded a comment to educate our future selves :)",
+      "parentUuid": "97d4d3cc_39b120e8",
       "range": {
         "startLine": 1380,
         "startChar": 4,
@@ -232,6 +424,30 @@
       "writtenOn": "2025-05-30T10:05:55Z",
       "side": 1,
       "message": "the \"carefully check later\" here is a bit scary, it feels like we\u0027re punching a hole through invariants and it\u0027s not clear where \"later\" is. Is calling this function for WasmObjects avoidable entirely?",
+      "range": {
+        "startLine": 1225,
+        "startChar": 40,
+        "endLine": 1225,
+        "endChar": 49
+      },
+      "revId": "8e9073f9943922a681fa7b08f096ff605faa83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d4a7ae_b014bb7e",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-05T10:54:19Z",
+      "side": 1,
+      "message": "Avoiding the call would mean duplicating the Wasm object check to the three places this function is called, so I don\u0027t think that would be prettier, especially with the `#if`. I\u0027ve reworded the comment. OK?",
+      "parentUuid": "3d702c5a_3b17a366",
       "range": {
         "startLine": 1225,
         "startChar": 40,
