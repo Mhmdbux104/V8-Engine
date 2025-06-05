@@ -1220,6 +1220,13 @@ bool Map::ShouldCheckForReadOnlyElementsInPrototypeChain(Isolate* isolate) {
   // If this map has TypedArray elements kind, we won't look at the prototype
   // chain, so we can return early.
   if (IsTypedArrayElementsKind(elements_kind())) return false;
+#if V8_ENABLE_WEBASSEMBLY
+  // For Wasm objects, ICs will use a slow handler, but we do want them to
+  // record the Wasm object's map (so the compiler can use it), so don't
+  // bail out here (which would install the generic stub and hence not record
+  // any feedback).
+  if (InstanceTypeChecker::IsWasmObject(instance_type())) return false;
+#endif  // V8_ENABLE_WEBASSEMBLY
 
   for (PrototypeIterator iter(isolate, *this); !iter.IsAtEnd();
        iter.Advance()) {
