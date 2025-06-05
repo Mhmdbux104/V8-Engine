@@ -4648,6 +4648,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kLoadHoleyFixedDoubleArrayElementCheckedNotHole:
     case Opcode::kLoadSignedIntDataViewElement:
     case Opcode::kLoadDoubleDataViewElement:
+    case Opcode::kLoadDataViewByteLength:
     case Opcode::kLoadTypedArrayLength:
     case Opcode::kLoadSignedIntTypedArrayElement:
     case Opcode::kLoadUnsignedIntTypedArrayElement:
@@ -9971,6 +9972,23 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildStoreDataView(
   return GetRootConstant(RootIndex::kUndefinedValue);
 }
 
+MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeGetByteLength(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  // TODO(olivf): Add Turbolev support.
+  if (is_turbolev()) return {};
+  if (!CanSpeculateCall()) return {};
+  if (!broker()->dependencies()->DependOnArrayBufferDetachingProtector()) {
+    // TODO(victorgomes): Add checks whether the array has been detached.
+    return {};
+  }
+  // TODO(victorgomes): Add data view to known types.
+  ValueNode* receiver = GetValueOrUndefined(args.receiver());
+  AddNewNode<CheckInstanceType>({receiver}, CheckType::kCheckHeapObject,
+                                JS_DATA_VIEW_TYPE, JS_DATA_VIEW_TYPE);
+  // TODO(v8:11111): Optimize for JS_RAB_GSAB_DATA_VIEW_TYPE too.
+  ValueNode* raw_length = AddNewNode<LoadDataViewByteLength>({receiver});
+  return AddNewNode<IntPtrToNumber>({raw_length});
+}
 MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeGetInt8(
     compiler::JSFunctionRef target, CallArguments& args) {
   return TryBuildLoadDataView<LoadSignedIntDataViewElement>(

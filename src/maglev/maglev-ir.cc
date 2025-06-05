@@ -3000,6 +3000,27 @@ void StoreTrustedPointerFieldWithWriteBarrier::GenerateCode(
 #endif
 }
 
+void LoadDataViewByteLength::SetValueLocationConstraints() {
+  UseRegister(receiver_input());
+  DefineAsRegister(this);
+}
+
+void LoadDataViewByteLength::GenerateCode(MaglevAssembler* masm,
+                                          const ProcessingState& state) {
+  MemOperand receiver_op = masm->ToMemOperand(receiver_input());
+  Register result_reg = ToRegister(result());
+
+  if (v8_flags.debug_code) {
+    MaglevAssembler::TemporaryRegisterScope temps(masm);
+    Register scratch = temps.AcquireScratch();
+    __ Move(scratch, receiver_op);
+    __ AssertObjectType(scratch, JS_DATA_VIEW_TYPE,
+                        AbortReason::kUnexpectedValue);
+  }
+  __ LoadUnsignedField(result_reg, receiver_op,
+                       JSDataView::kRawByteLengthOffset);
+}
+
 void LoadSignedIntDataViewElement::SetValueLocationConstraints() {
   UseRegister(object_input());
   UseRegister(index_input());

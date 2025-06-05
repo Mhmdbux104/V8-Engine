@@ -221,6 +221,7 @@ class ExceptionHandlerInfo;
   V(LoadFixedDoubleArrayElement)                    \
   V(LoadHoleyFixedDoubleArrayElement)               \
   V(LoadHoleyFixedDoubleArrayElementCheckedNotHole) \
+  V(LoadDataViewByteLength)                         \
   V(LoadSignedIntDataViewElement)                   \
   V(LoadDoubleDataViewElement)                      \
   V(LoadTypedArrayLength)                           \
@@ -8580,6 +8581,25 @@ class StoreFixedDoubleArrayElement
   Input& elements_input() { return input(kElementsIndex); }
   Input& index_input() { return input(kIndexIndex); }
   Input& value_input() { return input(kValueIndex); }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class LoadDataViewByteLength
+    : public FixedInputValueNodeT<1, LoadDataViewByteLength> {
+  using Base = FixedInputValueNodeT<1, LoadDataViewByteLength>;
+
+ public:
+  explicit LoadDataViewByteLength(uint64_t bitfield) : Base(bitfield) {}
+  static constexpr OpProperties kProperties =
+      OpProperties::CanRead() | OpProperties::IntPtr();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  static constexpr int kReceiverIndex = 0;
+  Input& receiver_input() { return input(kReceiverIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
