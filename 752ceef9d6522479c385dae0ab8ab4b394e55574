@@ -83,6 +83,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f04bc26_9ea1cd79",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-05T13:04:10Z",
+      "side": 1,
+      "message": "Decommitting the unused tail end will happen at the next full GC.",
+      "parentUuid": "2206d670_6bcaff24",
+      "range": {
+        "startLine": 202,
+        "startChar": 48,
+        "endLine": 202,
+        "endChar": 54
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e38baa_e0b1f96e",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-05T13:04:10Z",
+      "side": 1,
+      "message": "This will always happen at the next full GC because of right-trimming, see [0]. My hope was that this is enough.\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d921;drc\u003d38f3437efb256f835326a0f20a84683b8700d633",
+      "parentUuid": "2206d670_6bcaff24",
+      "range": {
+        "startLine": 202,
+        "startChar": 48,
+        "endLine": 202,
+        "endChar": 54
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47bc13a1_319aa938",
         "filename": "src/heap/page-pool.cc",
         "patchSetId": 44
