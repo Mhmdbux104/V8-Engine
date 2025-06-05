@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "093a7980_ac7aa1ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-05T12:38:27Z",
+      "side": 1,
+      "message": "Okay, it seems we have a bug when checking NodeType::kSmi. I\u0027ll create an issue and assigned it to me. Otherwise the rest LGTM.",
+      "revId": "83e6c67b87041f1299785906f56c3e59b1e22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5fcdf9_b594aafb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 11019,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-05T12:38:27Z",
+      "side": 1,
+      "message": "Use kNumber",
+      "range": {
+        "startLine": 11019,
+        "startChar": 31,
+        "endLine": 11019,
+        "endChar": 35
+      },
+      "revId": "83e6c67b87041f1299785906f56c3e59b1e22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c33efe63_e1063a03",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4977,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-05T12:38:27Z",
+      "side": 1,
+      "message": "Use an assert, since we know this should be a number.\nSomething like\n```\n  if (v8_flags.debug_code) {\n    __ AssertObjectType(in, HEAP_NUMBER_TYPE,\n                        AbortReason::kNotAHeapNumber);\n  }\n```",
+      "range": {
+        "startLine": 4975,
+        "startChar": 0,
+        "endLine": 4977,
+        "endChar": 80
+      },
+      "revId": "83e6c67b87041f1299785906f56c3e59b1e22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421109a4_176b7451",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4464,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-05T12:38:27Z",
+      "side": 1,
+      "message": "No need for deopt. See other comments.",
+      "range": {
+        "startLine": 4464,
+        "startChar": 5,
+        "endLine": 4464,
+        "endChar": 33
+      },
+      "revId": "83e6c67b87041f1299785906f56c3e59b1e22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
