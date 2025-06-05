@@ -1112,6 +1112,8 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* GetIterator(FeedbackSource const& load_feedback,
                               FeedbackSource const& call_feedback);
 
+  const Operator* ForOfArrayIterator(FeedbackSource const& feedback);
+
  private:
   Zone* zone() const { return zone_; }
 

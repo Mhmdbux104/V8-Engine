@@ -1090,6 +1090,16 @@ const Operator* JSOperatorBuilder::GetIterator(
       access);                                            // parameter
 }
 
+// What are these parameters?
+const Operator* JSOperatorBuilder::ForOfArrayIterator(
+    FeedbackSource const& feedback) {
+  return zone()->New<Operator1<ForOfArrayIteratorParameters>>(   // --
+      IrOpcode::kJSForOfArrayIterator, Operator::kNoProperties,  // opcode
+      "JSForOfArrayIterator",                                    // name
+      2, 1, 1, 1, 1, 2,                                          // counts
+      feedback);                                                 // parameter
+}
+
 const Operator* JSOperatorBuilder::HasProperty(FeedbackSource const& feedback) {
   PropertyAccess access(LanguageMode::kSloppy, feedback);
   return zone()->New<Operator1<PropertyAccess>>(          // --
