@@ -371,14 +371,16 @@ struct KnownNodeAspects {
       kName = 0,
       kElements,
       kTypedArrayLength,
+      kDataViewByteLength,
       // TODO(leszeks): We could probably share kStringLength with
       // kTypedArrayLength if needed.
       kStringLength
     };
-    static constexpr int kTypeMask = 0x3;
+    static constexpr int kTypeMask = 0x7;
     static_assert((kName & ~kTypeMask) == 0);
     static_assert((kElements & ~kTypeMask) == 0);
     static_assert((kTypedArrayLength & ~kTypeMask) == 0);
+    static_assert((kDataViewByteLength & ~kTypeMask) == 0);
     static_assert((kStringLength & ~kTypeMask) == 0);
 
     static LoadedPropertyMapKey Elements() {
@@ -387,6 +389,10 @@ struct KnownNodeAspects {
 
     static LoadedPropertyMapKey TypedArrayLength() {
       return LoadedPropertyMapKey(kTypedArrayLength);
+    }
+
+    static LoadedPropertyMapKey DataViewByteLength() {
+      return LoadedPropertyMapKey(kDataViewByteLength);
     }
 
     static LoadedPropertyMapKey StringLength() {

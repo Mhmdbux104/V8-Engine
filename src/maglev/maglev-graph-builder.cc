@@ -7599,6 +7599,9 @@ void MaglevGraphBuilder::RecordKnownProperty(
         case KnownNodeAspects::LoadedPropertyMapKey::kTypedArrayLength:
           std::cout << "TypedArray length";
           break;
+        case KnownNodeAspects::LoadedPropertyMapKey::kDataViewByteLength:
+          std::cout << "DataView byteLength";
+          break;
         case KnownNodeAspects::LoadedPropertyMapKey::kStringLength:
           std::cout << "String length";
           break;
@@ -7622,6 +7625,9 @@ void MaglevGraphBuilder::RecordKnownProperty(
         break;
       case KnownNodeAspects::LoadedPropertyMapKey::kTypedArrayLength:
         std::cout << "TypedArray length";
+        break;
+      case KnownNodeAspects::LoadedPropertyMapKey::kDataViewByteLength:
+        std::cout << "DataView byteLength";
         break;
       case KnownNodeAspects::LoadedPropertyMapKey::kStringLength:
         std::cout << "String length";
@@ -9971,6 +9977,25 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildStoreDataView(
   return GetRootConstant(RootIndex::kUndefinedValue);
 }
 
+MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeGetByteLength(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  ValueNode* receiver = args[0];
+  RETURN_IF_DONE(TryFindLoadedProperty(
+      known_node_aspects().loaded_constant_properties, receiver,
+      KnownNodeAspects::LoadedPropertyMapKey::DataViewByteLength()));
+
+  MaybeReduceResult result = TryBuildCallKnownJSFunction(
+      target, GetRootConstant(RootIndex::kUndefinedValue), args,
+      current_speculation_feedback_);
+
+  if (result.IsDoneWithValue()) {
+    RecordKnownProperty(
+        receiver, KnownNodeAspects::LoadedPropertyMapKey::DataViewByteLength(),
+        result.value(), true, compiler::AccessMode::kLoad);
+  }
+
+  return result;
+}
 MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeGetInt8(
     compiler::JSFunctionRef target, CallArguments& args) {
   return TryBuildLoadDataView<LoadSignedIntDataViewElement>(
