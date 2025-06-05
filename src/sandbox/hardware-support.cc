@@ -101,6 +101,8 @@ void SandboxHardwareSupport::RegisterReadOnlyMemoryInsideSandbox(
 
 // static
 void SandboxHardwareSupport::EnterSandboxedExecutionModeForCurrentThread() {
+  if (!IsActive()) return;
+
   DCHECK_EQ(CurrentSandboxingMode(), CodeSandboxingMode::kUnsandboxed);
   base::MemoryProtectionKey::SetPermissionsForKey(
       out_of_sandbox_pkey_,
@@ -109,6 +111,8 @@ void SandboxHardwareSupport::EnterSandboxedExecutionModeForCurrentThread() {
 
 // static
 void SandboxHardwareSupport::ExitSandboxedExecutionModeForCurrentThread() {
+  if (!IsActive()) return;
+
   DCHECK_EQ(CurrentSandboxingMode(), CodeSandboxingMode::kSandboxed);
   base::MemoryProtectionKey::SetPermissionsForKey(
       out_of_sandbox_pkey_,
@@ -117,12 +121,24 @@ void SandboxHardwareSupport::ExitSandboxedExecutionModeForCurrentThread() {
 
 // static
 CodeSandboxingMode SandboxHardwareSupport::CurrentSandboxingMode() {
-  if (base::MemoryProtectionKey::GetKeyPermission(out_of_sandbox_pkey_) ==
-      base::MemoryProtectionKey::Permission::kDisableWrite) {
+  if (!IsActive()) return CodeSandboxingMode::kUnsandboxed;
+
+  auto key_permissions =
+      base::MemoryProtectionKey::GetKeyPermission(out_of_sandbox_pkey_);
+  if (key_permissions == base::MemoryProtectionKey::Permission::kDisableWrite) {
     return CodeSandboxingMode::kSandboxed;
   } else {
+    DCHECK_EQ(key_permissions,
+              base::MemoryProtectionKey::Permission::kNoRestrictions);
     return CodeSandboxingMode::kUnsandboxed;
   }
+}
+
+// static
+bool SandboxHardwareSupport::CurrentSandboxingModeIs(
+    CodeSandboxingMode expected_mode) {
+  if (!IsActive()) return true;
+  return CurrentSandboxingMode() == expected_mode;
 }
 
 #ifdef DEBUG
