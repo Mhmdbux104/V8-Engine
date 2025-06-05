@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeeb63eb_3a1959db",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-05T13:56:25Z",
+      "side": 1,
+      "message": "+1 to the second sentence.",
+      "parentUuid": "5ed41122_a1c20427",
+      "range": {
+        "startLine": 1954,
+        "startChar": 43,
+        "endLine": 1954,
+        "endChar": 56
+      },
+      "revId": "723f634d8c9dd4b96007dc45d327f5c7656f53b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff0af0f9_e86932ea",
@@ -262,6 +286,30 @@
       "side": 1,
       "message": "So typically, we do silence only on stores into arrays, and it used to be that we had a conversion from Tagged to HoleyFloat64 and then later this went through a silencing. Now the problem is, though, that we do have the undefined nan (as part of the `HoleyFloat64` representation), which must not be silenced, because we want to store it into an array to represent an `undefined`, so the silencing now needs to happen only for numbers (which we do need to silence so that if they happen to contain a nan with the same bit pattern, that this is not accidentally interpreted as an undefined value). In order for us to only do this for the number part of `NumberOrOddball` it has to happen as part of this conversion now, instead of in the following.",
       "parentUuid": "2e53ddf7_8183e1c1",
+      "range": {
+        "startLine": 1803,
+        "startChar": 0,
+        "endLine": 1803,
+        "endChar": 28
+      },
+      "revId": "723f634d8c9dd4b96007dc45d327f5c7656f53b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e042e63b_7e02f895",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-05T13:56:25Z",
+      "side": 1,
+      "message": "I see... Thanks! I understand, the problem now is that we might be silencing too much, right? But fair enough...",
+      "parentUuid": "5f46ad7f_af74ef11",
       "range": {
         "startLine": 1803,
         "startChar": 0,
