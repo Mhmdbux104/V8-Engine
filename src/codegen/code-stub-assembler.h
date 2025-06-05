@@ -2870,6 +2870,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsPromiseReactionJobTask(TNode<HeapObject> object);
   TNode<BoolT> IsPrototypeInitialArrayPrototype(TNode<Context> context,
                                                 TNode<Map> map);
+  TNode<BoolT> IsPrototypeUnmodifiedInitialArrayPrototype(
+      TNode<Context> context, TNode<Map> map);
   TNode<BoolT> IsPrototypeTypedArrayPrototype(TNode<Context> context,
                                               TNode<Map> map);
 

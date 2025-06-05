@@ -7833,6 +7833,33 @@ TNode<BoolT> CodeStubAssembler::IsPrototypeInitialArrayPrototype(
   return TaggedEqual(proto, initial_array_prototype);
 }
 
+TNode<BoolT> CodeStubAssembler::IsPrototypeUnmodifiedInitialArrayPrototype(
+    TNode<Context> context, TNode<Map> map) {
+  TVARIABLE(BoolT, var_result, Int32FalseConstant());
+  Label done(this);
+
+  TNode<NativeContext> native_context = LoadNativeContext(context);
+
+  // Check initial Array.prototype's validity cell.
+  TNode<Cell> validity_cell = Cast(LoadContextElementNoCell(
+      native_context, Context::INITIAL_ARRAY_PROTOTYPE_VALIDITY_CELL_INDEX));
+  TNode<Object> cell_value = LoadCellValue(validity_cell);
+  GotoIfNot(TaggedEqual(cell_value, SmiConstant(Map::kPrototypeChainValid)),
+            &done);
+
+  // Check that map's prototype is the initial Array.prototype.
+  TNode<Object> initial_array_prototype = LoadContextElementNoCell(
+      native_context, Context::INITIAL_ARRAY_PROTOTYPE_INDEX);
+  TNode<HeapObject> proto = LoadMapPrototype(map);
+  GotoIfNot(TaggedEqual(proto, initial_array_prototype), &done);
+
+  var_result = Int32TrueConstant();
+  Goto(&done);
+
+  BIND(&done);
+  return var_result.value();
+}
+
 TNode<BoolT> CodeStubAssembler::IsPrototypeTypedArrayPrototype(
     TNode<Context> context, TNode<Map> map) {
   const TNode<NativeContext> native_context = LoadNativeContext(context);
