@@ -2963,6 +2963,8 @@ DEFINE_BOOL(trace_read_only_promotion_verbose, false,
 DEFINE_WEAK_IMPLICATION(trace_read_only_promotion_verbose,
                         trace_read_only_promotion)
 
+DEFINE_BOOL(trace_string_builder, false, "trace_string_builder")
+
 // Testing flags test/cctest/test-{flags,api,serialization}.cc
 DEFINE_BOOL(testing_bool_flag, true, "testing_bool_flag")
 DEFINE_MAYBE_BOOL(testing_maybe_bool_flag, "testing_maybe_bool_flag")

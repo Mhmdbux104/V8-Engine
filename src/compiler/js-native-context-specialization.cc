@@ -359,9 +359,12 @@ Handle<String> JSNativeContextSpecialization::Concatenate(
   // otherwise.
   // TODO(dmercadier): ideally, we would like to get rid of this constant, and
   // always flatten. This requires some care to avoid the quadratic worst-case.
-  constexpr int32_t kConstantStringFlattenMaxSize = 100;
 
   int32_t length = left->length() + right->length();
+
+  // TODO: Impl this.
+#if false
+  constexpr int32_t kConstantStringFlattenMaxSize = 100;
   if (length > kConstantStringFlattenMaxSize) {
     // The generational write-barrier doesn't work in background threads, so,
     // if {left} or {right} are in the young generation, we would have to copy
@@ -381,6 +384,7 @@ Handle<String> JSNativeContextSpecialization::Concatenate(
           .ToHandleChecked();
     }
   }
+#endif
 
   // If one of the string is not in readonly space, then we need a
   // SharedStringAccessGuardIfNeeded before accessing its content.
@@ -483,6 +487,7 @@ Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
           StringCanSafelyBeRead(rhs, right))) {
       // One of {lhs} or {rhs} is not safe to be read in the background.
 
+#if false
       if (left->length() + right->length() > ConsString::kMinLength &&
           (!LocalHeap::Current() || (!HeapLayout::InYoungGeneration(*left) &&
                                      !HeapLayout::InYoungGeneration(*right)))) {
@@ -508,6 +513,9 @@ Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
         // create the ConsString.
         return NoChange();
       }
+#else
+      return NoChange();
+#endif
     }
 
     Handle<String> concatenated = Concatenate(left, right);

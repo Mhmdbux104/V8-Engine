@@ -6,6 +6,7 @@
 #define V8_OBJECTS_INSTANCE_TYPE_H_
 
 #include "include/v8-internal.h"
+#include "src/common/globals.h"
 #include "src/objects/objects-definitions.h"
 #include "torque-generated/instance-types.h"
 
@@ -33,7 +34,16 @@ enum StringRepresentationTag {
   kConsStringTag = 0x1,
   kExternalStringTag = 0x2,
   kSlicedStringTag = 0x3,
-  kThinStringTag = 0x5
+  kThinStringTag = 0x5,
+// TODO: Only 0x7 is available as an 'indirect' tag.
+#if V8_STRING_BUILDER_NARY_BOOL
+  kStringBuilderNaryTag = 0x7,
+  kStringBuilderBufferTag = 0x4,
+#else
+  // TODO: Actually, SBB's probably shouldn't count as 'indirect' anyways.
+  kStringBuilderNaryTag = 0x7,
+  kStringBuilderBufferTag = 0x4,
+#endif
 };
 const uint32_t kIsIndirectStringMask = 1 << 0;
 const uint32_t kIsIndirectStringTag = 1 << 0;
@@ -43,13 +53,8 @@ static_assert((kConsStringTag & kIsIndirectStringMask) == kIsIndirectStringTag);
 static_assert((kSlicedStringTag & kIsIndirectStringMask) ==
               kIsIndirectStringTag);
 static_assert((kThinStringTag & kIsIndirectStringMask) == kIsIndirectStringTag);
-const uint32_t kThinStringTagBit = 1 << 2;
-// Assert that the kThinStringTagBit is only used in kThinStringTag.
-static_assert((kSeqStringTag & kThinStringTagBit) == 0);
-static_assert((kConsStringTag & kThinStringTagBit) == 0);
-static_assert((kExternalStringTag & kThinStringTagBit) == 0);
-static_assert((kSlicedStringTag & kThinStringTagBit) == 0);
-static_assert((kThinStringTag & kThinStringTagBit) == kThinStringTagBit);
+static_assert((kStringBuilderNaryTag & kIsIndirectStringMask) != 0);
+static_assert((kStringBuilderBufferTag & kIsIndirectStringMask) == 0);
 
 // For strings, bit 3 indicates whether the string consists of two-byte
 // characters or one-byte characters.
@@ -153,6 +158,14 @@ enum InstanceType : uint16_t {
       kTwoByteStringTag | kThinStringTag | kNotInternalizedTag,
   THIN_ONE_BYTE_STRING_TYPE =
       kOneByteStringTag | kThinStringTag | kNotInternalizedTag,
+  STRING_BUILDER_NARY_TWO_BYTE_TYPE =
+      kTwoByteStringTag | kStringBuilderNaryTag | kNotInternalizedTag,
+  STRING_BUILDER_NARY_ONE_BYTE_TYPE =
+      kOneByteStringTag | kStringBuilderNaryTag | kNotInternalizedTag,
+  STRING_BUILDER_BUFFER_TWO_BYTE_TYPE =
+      kTwoByteStringTag | kStringBuilderBufferTag | kNotInternalizedTag,
+  STRING_BUILDER_BUFFER_ONE_BYTE_TYPE =
+      kOneByteStringTag | kStringBuilderBufferTag | kNotInternalizedTag,
   SHARED_SEQ_TWO_BYTE_STRING_TYPE = SEQ_TWO_BYTE_STRING_TYPE | kSharedStringTag,
   SHARED_SEQ_ONE_BYTE_STRING_TYPE = SEQ_ONE_BYTE_STRING_TYPE | kSharedStringTag,
   SHARED_EXTERNAL_TWO_BYTE_STRING_TYPE =
@@ -342,6 +355,11 @@ V8_INLINE bool IsSeqString(Tagged<Map>);
 V8_INLINE bool IsConsString(Tagged<Map>);
 V8_INLINE bool IsSlicedString(Tagged<Map>);
 V8_INLINE bool IsThinString(Tagged<Map>);
+#if V8_STRING_BUILDER_NARY_BOOL
+V8_INLINE bool IsStringBuilderNary(Tagged<Map>);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+V8_INLINE bool IsStringBuilderBuffer(Tagged<Map>);
+#endif
 V8_INLINE bool IsOneByteString(Tagged<Map>);
 V8_INLINE bool IsTwoByteString(Tagged<Map>);
 }  // namespace InstanceTypeChecker

@@ -29,6 +29,8 @@
 #include "src/objects/oddball.h"
 #include "src/objects/ordered-hash-table.h"
 #include "src/objects/shared-function-info.h"
+#include "src/objects/string-builder-buffer.h"
+#include "src/objects/string-builder-nary.h"
 #include "src/objects/synthetic-module-inl.h"
 #include "src/objects/torque-defined-classes.h"
 #include "src/objects/visitors.h"
