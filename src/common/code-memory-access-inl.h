@@ -79,11 +79,27 @@ WritableJitAllocation::WritableJitAllocation(
       allocation_(size, type),
       enforce_write_api_(enforce_write_api) {}
 
+#if V8_TARGET_ARCH_X64
+WritableJitAllocation::WritableJitAllocation(Address addr, size_t size)
+    : address_(addr),
+      write_scope_("WritableJitAllocation"),
+      allocation_(size,
+                  ThreadIsolation::JitAllocationType::kInstructionStream) {}
+#endif
+
 // static
 WritableJitAllocation WritableJitAllocation::ForNonExecutableMemory(
     Address addr, size_t size, ThreadIsolation::JitAllocationType type) {
   return WritableJitAllocation(addr, size, type, false);
 }
+
+#if V8_TARGET_ARCH_X64
+// static
+WritableJitAllocation WritableJitAllocation::ForPatchableBaselineJIT(
+    Address addr, size_t size) {
+  return WritableJitAllocation(addr, size);
+}
+#endif
 
 std::optional<RwxMemoryWriteScope>
 WritableJitAllocation::WriteScopeForApiEnforcement() const {
