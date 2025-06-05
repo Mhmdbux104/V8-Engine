@@ -1225,6 +1225,7 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   void Round_d(VRegister dst, VRegister src, Register scratch,
                VRegister v_scratch);
 
+  void FaddS(FPURegister dst, FPURegister lhs, FPURegister rhs);
   void CanonicalizeFloat64NaN(FPURegister src) {
     fcvt_d_l(kScratchDoubleReg, zero_reg);
     fadd_d(src, kScratchDoubleReg, src);
