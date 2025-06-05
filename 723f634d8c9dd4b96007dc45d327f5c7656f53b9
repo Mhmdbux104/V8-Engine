@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bc7a017_fab1ea52",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-05T13:33:04Z",
+      "side": 1,
+      "message": "Nothing wrong with that. But if it does, why do we need the code above? Wound\u0027t to_number_raw return the float64 undefined nan already?",
+      "parentUuid": "106d3cbe_4fd331ec",
+      "range": {
+        "startLine": 1954,
+        "startChar": 43,
+        "endLine": 1954,
+        "endChar": 56
+      },
+      "revId": "723f634d8c9dd4b96007dc45d327f5c7656f53b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff0af0f9_e86932ea",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 17
@@ -178,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e53ddf7_8183e1c1",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-05T13:33:04Z",
+      "side": 1,
+      "message": "I see that you\u0027re doing this. My question is: we didn\u0027t seem to do that before, did we? Why do we need to do that?",
+      "parentUuid": "c5ae7f71_8b900d41",
+      "range": {
+        "startLine": 1803,
+        "startChar": 0,
+        "endLine": 1803,
+        "endChar": 28
+      },
+      "revId": "723f634d8c9dd4b96007dc45d327f5c7656f53b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "301aef52_4ed4a972",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 17
@@ -213,6 +261,30 @@
       "side": 1,
       "message": "What this function does is it converts the double hole nan (`kHoleNanInt64`) to the undefined nan (`kUndefinedNanInt64`) and keeps everything else unchanged. Or said differently, it converts the (within the `HoleyFloat64` representation) the `Hole` to `Undefined`. Do you prefer a different name?",
       "parentUuid": "301aef52_4ed4a972",
+      "range": {
+        "startLine": 4770,
+        "startChar": 6,
+        "endLine": 4770,
+        "endChar": 40
+      },
+      "revId": "723f634d8c9dd4b96007dc45d327f5c7656f53b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17915ef5_86a42919",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 4770,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-05T13:33:04Z",
+      "side": 1,
+      "message": "I think the name is quite confusing.\n\nSo I guess if we had different types as I suggested, than what you are doing here is a ChangeHF64ToUF64, right?\n\nMaybe it should simply be `ConvertHoleyNanToUndefinedNan`?",
+      "parentUuid": "d6096fe0_3ab8de61",
       "range": {
         "startLine": 4770,
         "startChar": 6,
