@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5f9880_45e7524e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-05T20:37:37Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/6624774\n\nManaged to do it without needing a new macro that is very different.",
+      "parentUuid": "c21c9892_5ff84926",
+      "range": {
+        "startLine": 138,
+        "startChar": 33,
+        "endLine": 139,
+        "endChar": 13
+      },
+      "revId": "39061826dd8f874703706c994581a7eae0a1e01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7999303_b7bd0c4d",
