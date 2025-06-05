@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ea2102_e9c0bc0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-05T11:16:17Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\nI\u0027ve changed the nan/inf values under value-helper and it caused some new test failures which this CL also fixes. Failures were due to handling \"inf + -inf\" which is platform specific as well.",
+      "revId": "87d0c365c2938cfa545df8fc835a3d81d779dc33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

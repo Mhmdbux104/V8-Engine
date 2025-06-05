@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee0ede8_35f15152",
+        "filename": "src/utils/boxed-float.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-05T11:16:17Z",
+      "side": 0,
+      "message": "This was failing because `result_for_non_nan` calling `f32_binop_add` could return a NaN.",
+      "revId": "276ba47549e34ee15a7a08cb4dc63639217d85db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
