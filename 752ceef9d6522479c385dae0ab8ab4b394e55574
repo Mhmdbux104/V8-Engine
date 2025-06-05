@@ -194,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a156bc_5cbbdc20",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-05T15:15:21Z",
+      "side": 1,
+      "message": "I had one at the call site already. I also added it to the comment below.",
+      "parentUuid": "3f9e1c75_3d895e38",
+      "range": {
+        "startLine": 202,
+        "startChar": 48,
+        "endLine": 202,
+        "endChar": 54
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47bc13a1_319aa938",
@@ -301,6 +325,30 @@
       "writtenOn": "2025-06-05T12:49:22Z",
       "side": 1,
       "message": "nit: Btw, any reason in particular this is not using the other `PoolImpl` other than `RemoveLarge()` ? Why not treat them the same way (except for eager releasing) and implement a subclass with a special `RemoveLarge()`?",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382f841a_20088b9f",
+        "filename": "src/heap/page-pool.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-05T15:15:21Z",
+      "side": 1,
+      "message": "I guess we could do this. Personally I would prefer a new class though because both `Add` and `Remove` need separate implementations anyways and the rest of the methods is quite trivial. Another reason is that because we don\u0027t really have local pools for large pages. But this is up to you.",
+      "parentUuid": "6546e8c1_3eef8d2c",
       "range": {
         "startLine": 119,
         "startChar": 8,
