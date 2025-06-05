@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e40e720_04fd4c09",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-05T13:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65945638_3df42ec2",
+      "range": {
+        "startLine": 601,
+        "startChar": 17,
+        "endLine": 601,
+        "endChar": 55
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2206d670_6bcaff24",
@@ -195,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25a54082_c90d42e3",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-05T13:16:56Z",
+      "side": 1,
+      "message": "The best proxy I found was `ContainsAnySlots()` which I DCHECK now.",
+      "parentUuid": "47bc13a1_319aa938",
+      "range": {
+        "startLine": 375,
+        "startChar": 2,
+        "endLine": 375,
+        "endChar": 11
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab542e98_61d847e1",
         "filename": "src/heap/page-pool.cc",
         "patchSetId": 44
@@ -206,6 +254,30 @@
       "writtenOn": "2025-06-05T12:49:22Z",
       "side": 1,
       "message": "no need for explicit",
+      "range": {
+        "startLine": 393,
+        "startChar": 2,
+        "endLine": 393,
+        "endChar": 10
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2af91a_bf012cab",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-05T13:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab542e98_61d847e1",
       "range": {
         "startLine": 393,
         "startChar": 2,
