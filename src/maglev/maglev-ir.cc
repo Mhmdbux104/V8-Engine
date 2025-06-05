@@ -4957,6 +4957,7 @@ void SmiCountLeadingZeros::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState&) {
   Register in = ToRegister(input());
   Register out = ToRegister(result());
+  __ DebugBreak();
   __ SmiToInt32(out, in);
   __ CountLeadingZerosInt32(out, out);
 }
