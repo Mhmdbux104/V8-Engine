@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "270acb74_94db0f9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-05T13:06:57Z",
+      "side": 1,
+      "message": "lgtm % rest of the comments\n\nGreat stuff!",
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65945638_3df42ec2",
@@ -119,6 +136,30 @@
       "side": 1,
       "message": "This will always happen at the next full GC because of right-trimming, see [0]. My hope was that this is enough.\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d921;drc\u003d38f3437efb256f835326a0f20a84683b8700d633",
       "parentUuid": "2206d670_6bcaff24",
+      "range": {
+        "startLine": 202,
+        "startChar": 48,
+        "endLine": 202,
+        "endChar": 54
+      },
+      "revId": "752ceef9d6522479c385dae0ab8ab4b394e55574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9e1c75_3d895e38",
+        "filename": "src/heap/page-pool.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-05T13:06:57Z",
+      "side": 1,
+      "message": "Perfect, please add a comment here or on the caller size of `Remove()`.",
+      "parentUuid": "8f04bc26_9ea1cd79",
       "range": {
         "startLine": 202,
         "startChar": 48,
