@@ -1009,7 +1009,11 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     __ Mov(x22, x19);
     __ Mov(x23, x19);
     __ Mov(x24, x19);
+#if defined(V8_HOST_ARCH_ARM64)
+    // Don't touch x25 as that's used for Oilpan's base pointer.
+#else
     __ Mov(x25, x19);
+#endif
 #ifndef V8_COMPRESS_POINTERS
     __ Mov(x28, x19);
 #endif

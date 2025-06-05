@@ -36,16 +36,30 @@ enum class WriteBarrierSlotType {
 #define CPPGC_REQUIRE_CONSTANT_INIT
 #endif  // defined(__clang__)
 
+#if defined(V8_HOST_ARCH_ARM64)
+register uintptr_t global_base asm("x25");
+#endif
+
 class V8_EXPORT CageBaseGlobal final {
  public:
   V8_INLINE CPPGC_CONST static uintptr_t Get() {
     CPPGC_DCHECK(IsBaseConsistent());
+#if defined(V8_HOST_ARCH_ARM64)
+    return global_base;
+#else
     return g_base_.base;
+#endif
   }
 
   V8_INLINE CPPGC_CONST static bool IsSet() {
     CPPGC_DCHECK(IsBaseConsistent());
-    return (g_base_.base & ~kLowerHalfWordMask) != 0;
+    const uintptr_t base =
+#if defined(V8_HOST_ARCH_ARM64)
+        global_base;
+#else
+        g_base_.base;
+#endif
+    return (base & ~kLowerHalfWordMask) != 0;
   }
 
  private:
@@ -53,15 +67,24 @@ class V8_EXPORT CageBaseGlobal final {
   static constexpr uintptr_t kLowerHalfWordMask =
       (api_constants::kCagedHeapReservationAlignment - 1);
 
+#if !defined(V8_HOST_ARCH_ARM64)
+
   static union alignas(api_constants::kCachelineSize) Base {
     uintptr_t base;
     char cache_line[api_constants::kCachelineSize];
   } g_base_ CPPGC_REQUIRE_CONSTANT_INIT;
+#endif
 
   CageBaseGlobal() = delete;
 
   V8_INLINE static bool IsBaseConsistent() {
-    return kLowerHalfWordMask == (g_base_.base & kLowerHalfWordMask);
+    const uintptr_t base =
+#if defined(V8_HOST_ARCH_ARM64)
+        global_base;
+#else
+        g_base_.base;
+#endif
+    return kLowerHalfWordMask == (base & kLowerHalfWordMask);
   }
 
   friend class CageBaseGlobalUpdater;

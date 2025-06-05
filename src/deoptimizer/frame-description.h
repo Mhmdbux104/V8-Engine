@@ -12,6 +12,10 @@
 #include "src/execution/frame-constants.h"
 #include "src/utils/boxed-float.h"
 
+#if defined(V8_HOST_ARCH_ARM64)
+#include "include/cppgc/internal/member-storage.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -219,6 +223,12 @@ class FrameDescription {
     USE(isolate_);
     // Zap all the registers.
     for (int r = 0; r < Register::kNumRegisters; r++) {
+#if defined(V8_HOST_ARCH_ARM64)
+      if (r == 25) {
+        SetRegister(r, cppgc::internal::global_base);
+        continue;
+      }
+#endif
       // TODO(jbramley): It isn't safe to use kZapUint32 here. If the register
       // isn't used before the next safepoint, the GC will try to scan it as a
       // tagged value. kZapUint32 looks like a valid tagged pointer, but it

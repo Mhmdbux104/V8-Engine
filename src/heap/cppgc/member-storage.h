@@ -15,15 +15,25 @@ class CageBaseGlobalUpdater final {
  public:
   CageBaseGlobalUpdater() = delete;
   static void UpdateCageBase(uintptr_t cage_base) {
-    CPPGC_DCHECK(CageBaseGlobal::IsBaseConsistent());
+    // CPPGC_DCHECK(CageBaseGlobal::IsBaseConsistent());
     CPPGC_DCHECK(0u == (cage_base & CageBaseGlobal::kLowerHalfWordMask));
+#if defined(V8_HOST_ARCH_ARM64)
+    global_base = cage_base | CageBaseGlobal::kLowerHalfWordMask;
+#else
     CageBaseGlobal::g_base_.base =
         cage_base | CageBaseGlobal::kLowerHalfWordMask;
+#endif
   }
 
   static uintptr_t GetCageBase() {
     CPPGC_DCHECK(CageBaseGlobal::IsBaseConsistent());
-    return CageBaseGlobal::g_base_.base & ~CageBaseGlobal::kLowerHalfWordMask;
+    const uintptr_t base =
+#if defined(V8_HOST_ARCH_ARM64)
+        global_base;
+#else
+        CageBaseGlobal::g_base_.base;
+#endif
+    return base & ~CageBaseGlobal::kLowerHalfWordMask;
   }
 };
 #endif  // defined(CPPGC_POINTER_COMPRESSION)

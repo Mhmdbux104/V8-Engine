@@ -116,7 +116,9 @@ CagedHeap::CagedHeap(PageAllocator& platform_allocator,
 
 #if defined(CPPGC_POINTER_COMPRESSION)
   // With pointer compression only single heap per thread is allowed.
-  CHECK(!CageBaseGlobal::IsSet());
+  // TODO(mlippautz): Cannot call IsSet() as that would require a base to be set
+  // up already. With using a fixed register we only initialize the base in
+  // `UpdateCageBase()` below. CHECK(!CageBaseGlobal::IsSet());
   CageBaseGlobalUpdater::UpdateCageBase(CagedHeapBase::g_heap_base_);
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 

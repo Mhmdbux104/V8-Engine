@@ -29,10 +29,11 @@ namespace internal {
 
 // x18 is the platform register and is reserved for the use of platform ABIs.
 // It is known to be reserved by the OS at least on Windows and iOS.
+// x25 is used by Oilpan as register storing the cage base.
 #define ALWAYS_ALLOCATABLE_GENERAL_REGISTERS(R)                  \
   R(x0)  R(x1)  R(x2)  R(x3)  R(x4)  R(x5)  R(x6)  R(x7)  \
   R(x8)  R(x9)  R(x10) R(x11) R(x12) R(x13) R(x14) R(x15) \
-         R(x19) R(x20) R(x21) R(x22) R(x23) R(x24) R(x25) \
+         R(x19) R(x20) R(x21) R(x22) R(x23) R(x24) \
   R(x27)
 
 #ifdef V8_COMPRESS_POINTERS

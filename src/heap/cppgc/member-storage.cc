@@ -12,10 +12,12 @@
 namespace cppgc {
 namespace internal {
 
+#if !defined(V8_HOST_ARCH_ARM64)
 #if defined(CPPGC_POINTER_COMPRESSION)
 alignas(api_constants::kCachelineSize) CageBaseGlobal::Base
     CageBaseGlobal::g_base_ = {CageBaseGlobal::kLowerHalfWordMask};
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
+#endif
 
 // Debugging helpers.
 
