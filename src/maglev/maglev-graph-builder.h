@@ -481,6 +481,13 @@ class MaglevGraphBuilder {
       return v8_flags.max_maglev_inlined_bytecode_size_small;
     }
   }
+  float min_relative_inlining_frequency() {
+    if (is_turbolev()) {
+      return 0.f;
+    } else {
+      return v8_flags.min_maglev_relative_inlining_frequency;
+    }
+  }
   float min_inlining_frequency() {
     if (is_turbolev()) {
       return v8_flags.min_inlining_frequency;
