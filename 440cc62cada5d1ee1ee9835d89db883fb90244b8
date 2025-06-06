@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "440cc62cada5d1ee1ee9835d89db883fb90244b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f96fcd9a_df6018ea",
+        "filename": "src/deoptimizer/x64/deoptimizer-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T13:31:03Z",
+      "side": 1,
+      "message": "before we land this -- did you look into patching immediately after the fast C call, and allowing the stack to be unbalanced? If we could do that, then we wouldn\u0027t need this special casing.",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 42
+      },
+      "revId": "440cc62cada5d1ee1ee9835d89db883fb90244b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
