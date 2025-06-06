@@ -193,6 +193,30 @@
       },
       "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07eef9ab_36f463d3",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T12:13:09Z",
+      "side": 1,
+      "message": "\u003e Well, arguably the layering violation is the fact that this function is on Map::* while it\u0027s only called from KeyedStoreIC::* \n\nThat\u0027s not a layering violation, that\u0027s encapsulation. Before your Wasm insertion, this was a predicate stating \"is there something along the prototype chain that might have read-only elements\", which is a property of the Map and it\u0027s prototype, not a property of the cache. The fact that it has only one user doesn\u0027t make it a layering violation.\n\n\u003e There have been IC changes, they\u0027ve been split out into a separate CL that landed recently: https://chromium-review.googlesource.com/c/v8/v8/+/6594352/5/src/ic/ic.cc\n\nThe one-map-many-names IC change is, I think, irrelevant here, no? It\u0027s not about handling read-only prototype elements, it\u0027s about handling key polymorphism?\n\n\u003e that link answers your question where the runtime handling in ICs is: `KeyedStoreIC::StoreElementHandler` in `ic.cc` around line 2428 [...] The key behavioral change we need to make is to switch from \"the entire IC switches to generic state\" (fallback of `KeyedStoreIC::Store` if no other update was performed) to \"this map uses the slow handler\"\n\nThis makes sense, and suggests to me that `KeyedStoreIC::StoreElementHandler` would be a better place for the `ShouldCheckForReadOnlyElementsInPrototypeChain` check, which could force JS maps with read-only elements in the prototype chain to be handled via a slow handler. You\u0027re right that you need to switch from \"whole IC is generic\" to \"this map is generic\", what I\u0027ve been repeatedly saying is that it makes no sense for this to be a special Wasm-only carve-out, because there\u0027s nothing in the Wasm-ness of an object that makes it more or less suitable for slightly more or less generic handling.\n\nI assume you\u0027re trying to avoid a JS performance regression here by being surgical; I would posit that since there\u0027s no obvious reason why this would be unwanted for JS, we should try to avoid carveouts differentiating JS and Wasm until there\u0027s concrete performance evidence for making them different (like there seemingly was for one-map-many-names generic handlers).\n\n\u003e the other alternative is to move the logic that permits Wasm objects to `ic.cc`, which is more verbose because it would duplicate it to two more places inside `UpdateStoreElement` and its callees\n\nAssuming we keep the Wasm carve-out, one of those calls is a DCHECK verifying the same condition, with a comment saying \"The only case when could keep using non-slow element store handler for a fast array with potentially read-only elements is when it\u0027s an initializing store to array literal\" -- this comment already looks out of date with this behaviour change, so changing that caller seems necessary anyway (and the change would be not to amend the predicate, but to add \"IsWasmObject\" as an extra possibility on the RHS of the implication, which is much clearer). If we don\u0027t keep the Wasm carve-out then I think that entire DCHECK caller disappears.\n\nThe other call is in `StoreElementPolymorphicHandlers`, where the `ShouldCheckForReadOnlyElementsInPrototypeChain` currently forces this branch of the polymorphic handler into the desired Slow mode, and otherwise we search for elements kinds transitions. Is it your intention that Wasm objects are special in skipping shortcutting into the slow handler, and have to first look up transitions before taking the existing path that will mark them as slow anyway? If not, then you don\u0027t need to update this callsite, and I\u0027d argue that this would have been exactly the kind of unexpected consequence (albeit harmless) of sticking an unrelated test into this predicate.\n\n\u003e I don\u0027t see a particular correctness issue hiding here\n\nI agree now that I see where Wasm objects with read only elements in their prototype are handled; the fact that this wasn\u0027t obvious in code review is still a problem.\n\n\u003e The entire IC code is a collection of special cases, because picking out optimizable special cases is what ICs do.\n\nThis is reductionist and unhelpful. Yes, there\u0027s a lot of complexity in ICs, and a lot of special casing. Indeed, this is the reason why I\u0027m pushing back here, to avoid unnecessary additional complexity.",
+      "parentUuid": "3910b540_f33d5dfe",
+      "range": {
+        "startLine": 1226,
+        "startChar": 25,
+        "endLine": 1226,
+        "endChar": 42
+      },
+      "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
