@@ -145,6 +145,30 @@
       },
       "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87bfb91_ebf47475",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T08:27:37Z",
+      "side": 1,
+      "message": "I still find it weird to have this here; you\u0027re thinking of a surgical optimisation for Wasm specifically, while I\u0027m thinking \"what if we ever wanted to apply this optimisation to JS objects with element proxies too\", because then this predicate would become unconditionally false. It\u0027s not a problem with the phrasing of the comment, it\u0027s a problem with the layering violation of checking for Wasm here specifically where Wasm-ness doesn\u0027t affect read-only-elements-ness. Even if you were to hoist this to the three call-sites, it would still be weird, because it would it would still be a special case for Wasm objects that isn\u0027t related to their Wasm-ness.\n\nI\u0027m also still very suspicious of this being such a surgical change, just here, without any IC changes, and that there\u0027s some correctness issue hiding because of it; yes, we need to record the map for the optimising compiler, and the optimising compiler won\u0027t apply the optimisation if there are non-empty read-only elements, but where\u0027s the runtime handling in the IC? We\u0027re not doing the normal read-only elements bailout here, so what handler are we installing and running? If it works for Wasm objects why doesn\u0027t it work for JS objects, and if it does work for them too, why do we bother with this predicate at all?",
+      "parentUuid": "79113005_48959a72",
+      "range": {
+        "startLine": 1226,
+        "startChar": 25,
+        "endLine": 1226,
+        "endChar": 42
+      },
+      "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
