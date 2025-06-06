@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b77d0d_8ef1c46c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-06T07:45:21Z",
+      "side": 1,
+      "message": "You\u0027d need to specify the size; you can either write `std::array{}` or `std::array\u003cT, N\u003e{}`, you can\u0027t ask C++ to infer only one of the parameters. Here we need the explicit type since string literals are `char*` by default, so `to_array` works.\n\nAn alternative would be to use `\"ciel\"sv` style `string_view` literals. It looks equally ugly :(",
+      "parentUuid": "db23750b_095a0a7c",
+      "range": {
+        "startLine": 1656,
+        "startChar": 11,
+        "endLine": 1656,
+        "endChar": 19
+      },
+      "revId": "607a483a0f5d796a928bea26f2ed8ed570817d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "602e04bc_0689ab9d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-06T07:28:58Z",
       "side": 1,
       "message": "maybe unrelated, but why is this initializer_list and not array?",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "607a483a0f5d796a928bea26f2ed8ed570817d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e94df6_f802b2af",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-06T07:45:21Z",
+      "side": 1,
+      "message": "They\u0027re mostly equivalent in this context. `initializer_list` has the benefit of not needing a length specified.\n\nThis could be switched over to `const auto ... \u003d std::to_array\u003cconst std::string_view\u003e` for consistency, though.",
+      "parentUuid": "602e04bc_0689ab9d",
       "range": {
         "startLine": 62,
         "startChar": 6,
