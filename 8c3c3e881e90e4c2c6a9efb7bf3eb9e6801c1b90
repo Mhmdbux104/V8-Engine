@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17090cc6_d651a65d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-06T09:06:46Z",
+      "side": 1,
+      "message": "This comment does not make much sense. In line 3698 we do exactly that, we call `next()` until `!has_next()` and then we call `length()`.\n\nCan we make `length()` `const`, add a `DCHECK(!has_next())` to it and change the one other place where we use it to do the `while (has_next()) next();` outside of the `length()` invocation, please?\n\nI would guess that nobody expects `myObj.length()` to do any modifications to `myObj`.",
+      "revId": "8c3c3e881e90e4c2c6a9efb7bf3eb9e6801c1b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
