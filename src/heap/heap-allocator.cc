@@ -12,6 +12,7 @@
 #include "src/heap/large-page-metadata.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/page-metadata.h"
+#include "src/heap/scavenger.h"
 #include "src/logging/counters.h"
 #include "src/objects/heap-object.h"
 #include "src/utils/utils.h"
@@ -318,6 +319,18 @@ void HeapAllocator::FreeLinearAllocationAreas() {
 
 void HeapAllocator::PublishPendingAllocations() {
   if (new_space_allocator_) {
+    if (!v8_flags.minor_ms) {
+      Address top = new_space_allocator_->top();
+      if (top != kNullAddress) {
+        Address original_top =
+            new_space_allocator_->GetOriginalTopAndLimit().first;
+        DCHECK_NE(original_top, kNullAddress);
+        if (top != original_top) {
+          heap_->scavenger_collector_->RegisterNewSegmentForPreparation(
+              {original_top, top});
+        }
+      }
+    }
     new_space_allocator_->MoveOriginalTopForward();
   }
 
