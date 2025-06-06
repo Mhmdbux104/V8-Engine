@@ -16,6 +16,23 @@
       "message": "@syg, can you PTAL?\n\n/cc @manishearth as FYI",
       "revId": "faba9373bf57f6d8d84fd05337d24d7badaafc69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97be7d05_ecce0d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-06T18:49:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "faba9373bf57f6d8d84fd05337d24d7badaafc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
