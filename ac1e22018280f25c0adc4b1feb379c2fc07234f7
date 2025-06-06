@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1482002d_4db8f30d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-06T14:49:33Z",
+      "side": 1,
+      "message": "PTAL :)",
+      "revId": "ac1e22018280f25c0adc4b1feb379c2fc07234f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6bd9f94_fdc3673e",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4953,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-06T14:49:33Z",
+      "side": 1,
+      "message": "Just added this (same below for `Array`). This is consistent with the `AtomicRMW` Turboshaft operation that also has mostly binops with the exception of the compare exchange.",
+      "range": {
+        "startLine": 4953,
+        "startChar": 25,
+        "endLine": 4953,
+        "endChar": 48
+      },
+      "revId": "ac1e22018280f25c0adc4b1feb379c2fc07234f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d4c41b_4b56a7f4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6373,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-06T14:49:33Z",
+      "side": 1,
+      "message": "This one has quite a few ia32-specific parts, so it might be an option to make ia32 a completely separate implementation as well (see also `ArrayAtomicCompareExchange` where this was necessary).",
+      "range": {
+        "startLine": 6373,
+        "startChar": 1,
+        "endLine": 6373,
+        "endChar": 23
+      },
+      "revId": "ac1e22018280f25c0adc4b1feb379c2fc07234f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db77fea4_47875209",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6449,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-06T14:49:33Z",
+      "side": 1,
+      "message": "This will require large changes, so I don\u0027t include reference types in this CL.",
+      "range": {
+        "startLine": 6449,
+        "startChar": 6,
+        "endLine": 6449,
+        "endChar": 19
+      },
+      "revId": "ac1e22018280f25c0adc4b1feb379c2fc07234f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
