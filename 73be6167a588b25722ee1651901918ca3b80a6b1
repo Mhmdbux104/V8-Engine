@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39645c05_8ed2197a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T13:11:38Z",
+      "side": 1,
+      "message": "make sure to disable before landing (and put behind maglev-future instead I guess)",
+      "range": {
+        "startLine": 599,
+        "startChar": 31,
+        "endLine": 599,
+        "endChar": 35
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c82e69_f53a6683",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T13:11:38Z",
+      "side": 1,
+      "message": "const despite mutating `graph_`?",
+      "range": {
+        "startLine": 346,
+        "startChar": 52,
+        "endLine": 346,
+        "endChar": 57
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f3bc4d_d9569b1d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T13:11:38Z",
+      "side": 1,
+      "message": "I wonder if we should rename all of these to `WithTruncation`, so that it\u0027s unambiguous",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 12
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd502c8_a8661d8d",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T13:11:38Z",
+      "side": 1,
+      "message": "what if, instead of a backwards walk here, we did something similar to the decompression optimisation, and added a CanTruncate bit to ValueNode that is updated during graph building? Then you wouldn\u0027t have to limit yourself to single uses.",
+      "range": {
+        "startLine": 262,
+        "startChar": 7,
+        "endLine": 262,
+        "endChar": 18
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc6585e_98f78cb5",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T13:11:38Z",
+      "side": 1,
+      "message": "don\u0027t you also need to check for `int32`ness?",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 20
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9a0383_b311fbf2",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T13:11:38Z",
+      "side": 1,
+      "message": "is this correct? What if you have `(1 / (1 / 10)) | 0`? These are all integers but there\u0027s non-truncatable intermediate values.",
+      "range": {
+        "startLine": 289,
+        "startChar": 19,
+        "endLine": 289,
+        "endChar": 33
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
