@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a55323_ef474e70",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T09:04:00Z",
+      "side": 1,
+      "message": "I think you have to add an `LINT.IfChange` block there too, I don\u0027t think this works on function names",
+      "range": {
+        "startLine": 738,
+        "startChar": 56,
+        "endLine": 738,
+        "endChar": 102
+      },
+      "revId": "2f1949c45aa68802174c675c5c0f1e981e0f0b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
