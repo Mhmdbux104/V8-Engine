@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db23750b_095a0a7c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T07:28:58Z",
+      "side": 1,
+      "message": "throughout: would a `std::array\u003cconst std::string_view\u003e{...}` constructor work?",
+      "range": {
+        "startLine": 1656,
+        "startChar": 11,
+        "endLine": 1656,
+        "endChar": 19
+      },
+      "revId": "607a483a0f5d796a928bea26f2ed8ed570817d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "602e04bc_0689ab9d",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-06T07:28:58Z",
+      "side": 1,
+      "message": "maybe unrelated, but why is this initializer_list and not array?",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "607a483a0f5d796a928bea26f2ed8ed570817d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
