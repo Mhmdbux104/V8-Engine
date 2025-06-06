@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a3dc88_3a74a58c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130134
+      },
+      "writtenOn": "2025-06-06T18:04:16Z",
+      "side": 1,
+      "message": "@syg, can you PTAL?\n\n/cc @manishearth as FYI",
+      "revId": "faba9373bf57f6d8d84fd05337d24d7badaafc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
