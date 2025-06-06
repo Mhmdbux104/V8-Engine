@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84394136_fb085e66",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4422,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-06T09:23:19Z",
+      "side": 1,
+      "message": "Why \"js\"?",
+      "revId": "98e74b38c7f768442aabb46fcd8122f5d74a7d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d169b95_53e44ebc",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4448,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-06T09:23:19Z",
+      "side": 1,
+      "message": "What is this?",
+      "range": {
+        "startLine": 4448,
+        "startChar": 40,
+        "endLine": 4448,
+        "endChar": 43
+      },
+      "revId": "98e74b38c7f768442aabb46fcd8122f5d74a7d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c7d7be_0642eee8",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4451,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-06T09:23:19Z",
+      "side": 1,
+      "message": "How large is `kMaxPath` usually?\nShould we maybe allocate this on the heap instead, e.g. by constructing a `std::string`?",
+      "revId": "98e74b38c7f768442aabb46fcd8122f5d74a7d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87ba964_651f0538",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4536,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-06T09:23:19Z",
+      "side": 1,
+      "message": "I think this should print some output so the user knows that something has been written out (and where).",
+      "revId": "98e74b38c7f768442aabb46fcd8122f5d74a7d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
