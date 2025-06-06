@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee551f4a_7951ad3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-06T15:25:18Z",
+      "side": 1,
+      "message": "Removing the `VALIDATE` in `has_next()` causes several test failures (some examples: falling off the end while decoding a table entry, and some type error before starting to decode the first entry). I started handling them in the callers but in the end it seems more complicated and not worth it so I reverted that change.\nI also changed two more places in unit tests where we now need to explicitly consume the table to read its length.",
+      "revId": "fb68854b8416e7cec2306e97724fb4895d3488ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
