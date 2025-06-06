@@ -22,6 +22,30 @@
       },
       "revId": "2f1949c45aa68802174c675c5c0f1e981e0f0b32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3a8163_98e7c4a6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-06-06T09:36:41Z",
+      "side": 1,
+      "message": "Thanks! With Duckie I figured out how to do it.",
+      "parentUuid": "75a55323_ef474e70",
+      "range": {
+        "startLine": 738,
+        "startChar": 56,
+        "endLine": 738,
+        "endChar": 102
+      },
+      "revId": "2f1949c45aa68802174c675c5c0f1e981e0f0b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
