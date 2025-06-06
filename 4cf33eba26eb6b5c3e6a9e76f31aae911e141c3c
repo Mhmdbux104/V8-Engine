@@ -217,6 +217,30 @@
       },
       "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f97331_3914856e",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-06T20:43:55Z",
+      "side": 1,
+      "message": "OK, I\u0027ve moved the logic to `ic.cc`.\n\nI agree that for the third use site it doesn\u0027t matter much whether we change the logic or not. The DCHECK and its comment are still accurate for JSObjects, so I\u0027ve moved it after the `if (!IsJSObject) {}` block.\n\nFWIW, my guiding star was mostly to reuse the existing infrastructure as much as possible. For example, I wouldn\u0027t want to break (or reinvent) the polymorphic state handling. I just wanted the existing system to handle one more kind of object without bailing out, but handle it the same way (modulo choosing the right handler, of course) as all other objects are handled too.",
+      "parentUuid": "07eef9ab_36f463d3",
+      "range": {
+        "startLine": 1226,
+        "startChar": 25,
+        "endLine": 1226,
+        "endChar": 42
+      },
+      "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
