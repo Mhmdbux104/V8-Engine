@@ -1,0 +1,21 @@
+Generated during 'gn gen' by //BUILD.gn.
+
+### siso.gni ###
+use_siso=false
+
+### rbe.gni ###
+use_remoteexec=false
+use_reclient=false
+
+### compiler.gni ###
+clang_need_input_root_absolute_path=false
+clang_need_input_root_absolute_path_for_objc=false
+
+#### get_concurrent_links.py ####
+per_link_gb=8 reserve_gb=0 secondary_per_link_gb=0
+# cgroup /user.slice/user-825414.slice/user@825414.service/app.slice/vte-spawn-d99974db-02f1-41d0-a207-4cd942d59ef0.scope memory.max=max
+# cgroup memory.max exception invalid literal for int() with base 10: 'max'
+# cgroup cpuset.cpus not found
+# cpu_count from multiprocessing 14
+cpu_count=14 cpu_cap=14 mem_total_gb=62.3GiB adjusted_mem_total_gb=62.3GiB
+concurrent_links=7  (reason: RAM)

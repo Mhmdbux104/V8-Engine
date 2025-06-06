@@ -1,0 +1,70 @@
+defines = -DUSE_UDEV -DUSE_AURA=1 -DUSE_GLIB=1 -DUSE_OZONE=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_GNU_SOURCE -DCR_CLANG_REVISION=\"llvmorg-21-init-11777-gfd3fecfc-1\" -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE -DCOMPONENT_BUILD -D_LIBCPP_INSTRUMENTED_WITH_ASAN=0 -DCR_LIBCXX_REVISION=0e242589e53523da3fc2df7ee965f9534550dec5 -DCR_SYSROOT_KEY=20250129T203412Z-1 -D_DEBUG -DDYNAMIC_ANNOTATIONS_ENABLED=1 -DCENTIPEDE_DISABLE_RIEGELI -DFUZZTEST_NO_LEGACY_COVERAGE -DGTEST_API_= -DGTEST_HAS_POSIX_RE=0 -DGTEST_LANG_CXX11=1 -DGTEST_HAS_TR1_TUPLE=0 -DABSL_CONSUME_DLL -DABSL_FLAGS_STRIP_NAMES=0 -DGOOGLE_PROTOBUF_NO_RTTI -DHAVE_PTHREAD -DPROTOBUF_USE_DLLS -DUNIT_TEST
+include_dirs = -I.. -Igen -I../buildtools/third_party/libc++ -I../third_party/fuzztest/src -I../third_party/googletest/custom -I../third_party/googletest/src/googletest/include -I../third_party/abseil-cpp -I../third_party/re2/src -I../third_party/protobuf/src
+cflags = -Wall -Wextra -Wimplicit-fallthrough -Wextra-semi -Wunreachable-code-aggressive -Wthread-safety -Wgnu -Wno-gnu-anonymous-struct -Wno-gnu-conditional-omitted-operand -Wno-gnu-include-next -Wno-gnu-label-as-value -Wno-gnu-redeclared-enum -Wno-gnu-statement-expression -Wno-gnu-zero-variadic-macro-arguments -Wno-zero-length-array -Wno-missing-field-initializers -Wno-unused-parameter -Wno-psabi -Wloop-analysis -Wno-unneeded-internal-declaration -Wno-cast-function-type -Wno-thread-safety-reference-return -Wno-nontrivial-memcall -Wshadow -Werror -fno-delete-null-pointer-checks -fno-strict-overflow -fno-ident -fno-strict-aliasing -fstack-protector -funwind-tables -fPIC -pthread -fcolor-diagnostics -fmerge-all-constants -fno-sized-deallocation -fcrash-diagnostics-dir=../tools/clang/crashreports -mllvm -instcombine-lower-dbg-declare=0 -mllvm -split-threshold-for-reg-with-hint=0 -ffp-contract=off -Wa,--crel,--allow-experimental-crel -fcomplete-member-pointers --target=x86_64-unknown-linux-gnu -msse3 -Wno-builtin-macro-redefined -D__DATE__= -D__TIME__= -D__TIMESTAMP__= -ffile-compilation-dir=. -no-canonical-prefixes -ftrivial-auto-var-init=pattern -fno-omit-frame-pointer -gdwarf-4 -g2 -gdwarf-aranges -gsplit-dwarf -ggnu-pubnames -Xclang -fuse-ctor-homing -fvisibility=hidden -Wheader-hygiene -Wstring-conversion -Wtautological-overlap-compare -Xclang -add-plugin -Xclang find-bad-constructs -Xclang -plugin-arg-find-bad-constructs -Xclang span-ctor-from-string-literal -Xclang -plugin-arg-find-bad-constructs -Xclang raw-ref-template-as-trivial-member -Xclang -plugin-arg-find-bad-constructs -Xclang raw-span-template-as-trivial-member -Xclang -plugin-arg-find-bad-constructs -Xclang check-stack-allocated -Xclang -plugin-arg-find-bad-constructs -Xclang check-ipc -Xclang -add-plugin -Xclang raw-ptr-plugin -Xclang -plugin-arg-raw-ptr-plugin -Xclang check-raw-ptr-to-stack-allocated -Xclang -plugin-arg-raw-ptr-plugin -Xclang disable-check-raw-ptr-to-stack-allocated-error -Xclang -plugin-arg-raw-ptr-plugin -Xclang raw-ptr-exclude-path=../third_party/dawn/ -Xclang -plugin-arg-raw-ptr-plugin -Xclang raw-ptr-exclude-path=../build/config/clang/chrome/test/fuzzing/webidl_fuzzing/ -O2 -fdata-sections -ffunction-sections -fno-unique-section-names -fno-math-errno -Wno-unused-private-field -Wno-unreachable-code-return -Wno-unused-but-set-variable -Wno-shadow -Wno-unused-const-variable -Wno-unused-function -Wno-inconsistent-missing-override -Wno-unused-lambda-capture -Wno-c++98-compat-extra-semi -Wno-deprecated-declarations -msse4.2 -Wno-sign-compare
+cflags_cc = -Wno-invalid-offsetof -Wenum-compare-conditional -Wno-nullability-completeness -std=c++20 -Wno-trigraphs -gsimple-template-names -fno-exceptions -fno-rtti -nostdinc++ -isystem../third_party/libc++/src/include -isystem../third_party/libc++abi/src/include --sysroot=../build/linux/debian_bullseye_amd64-sysroot -fvisibility-inlines-hidden
+label_name = fuzztest_internal
+target_out_dir = obj/third_party/fuzztest
+target_output_name = fuzztest_internal
+
+build obj/third_party/fuzztest/fuzztest_internal/fuzztest_macros.o: cxx ../third_party/fuzztest/src/fuzztest/fuzztest_macros.cc || phony/build/chromeos_buildflags
+  source_file_part = fuzztest_macros.cc
+  source_name_part = fuzztest_macros
+build obj/third_party/fuzztest/fuzztest_internal/configuration.o: cxx ../third_party/fuzztest/src/fuzztest/internal/configuration.cc || phony/build/chromeos_buildflags
+  source_file_part = configuration.cc
+  source_name_part = configuration
+build obj/third_party/fuzztest/fuzztest_internal/corpus_database.o: cxx ../third_party/fuzztest/src/fuzztest/internal/corpus_database.cc || phony/build/chromeos_buildflags
+  source_file_part = corpus_database.cc
+  source_name_part = corpus_database
+build obj/third_party/fuzztest/fuzztest_internal/coverage.o: cxx ../third_party/fuzztest/src/fuzztest/internal/coverage.cc || phony/build/chromeos_buildflags
+  source_file_part = coverage.cc
+  source_name_part = coverage
+build obj/third_party/fuzztest/fuzztest_internal/in_grammar_impl.o: cxx ../third_party/fuzztest/src/fuzztest/internal/domains/in_grammar_impl.cc || phony/build/chromeos_buildflags
+  source_file_part = in_grammar_impl.cc
+  source_name_part = in_grammar_impl
+build obj/third_party/fuzztest/fuzztest_internal/in_regexp_impl.o: cxx ../third_party/fuzztest/src/fuzztest/internal/domains/in_regexp_impl.cc || phony/build/chromeos_buildflags
+  source_file_part = in_regexp_impl.cc
+  source_name_part = in_regexp_impl
+build obj/third_party/fuzztest/fuzztest_internal/regexp_dfa.o: cxx ../third_party/fuzztest/src/fuzztest/internal/domains/regexp_dfa.cc || phony/build/chromeos_buildflags
+  source_file_part = regexp_dfa.cc
+  source_name_part = regexp_dfa
+build obj/third_party/fuzztest/fuzztest_internal/fixture_driver.o: cxx ../third_party/fuzztest/src/fuzztest/internal/fixture_driver.cc || phony/build/chromeos_buildflags
+  source_file_part = fixture_driver.cc
+  source_name_part = fixture_driver
+build obj/third_party/fuzztest/fuzztest_internal/fuzzing_bit_gen.o: cxx ../third_party/fuzztest/src/fuzztest/internal/fuzzing_bit_gen.cc || phony/build/chromeos_buildflags
+  source_file_part = fuzzing_bit_gen.cc
+  source_name_part = fuzzing_bit_gen
+build obj/third_party/fuzztest/fuzztest_internal/googletest_adaptor.o: cxx ../third_party/fuzztest/src/fuzztest/internal/googletest_adaptor.cc || phony/build/chromeos_buildflags
+  source_file_part = googletest_adaptor.cc
+  source_name_part = googletest_adaptor
+build obj/third_party/fuzztest/fuzztest_internal/io.o: cxx ../third_party/fuzztest/src/fuzztest/internal/io.cc || phony/build/chromeos_buildflags
+  source_file_part = io.cc
+  source_name_part = io
+build obj/third_party/fuzztest/fuzztest_internal/logging.o: cxx ../third_party/fuzztest/src/fuzztest/internal/logging.cc || phony/build/chromeos_buildflags
+  source_file_part = logging.cc
+  source_name_part = logging
+build obj/third_party/fuzztest/fuzztest_internal/register_fuzzing_mocks.o: cxx ../third_party/fuzztest/src/fuzztest/internal/register_fuzzing_mocks.cc || phony/build/chromeos_buildflags
+  source_file_part = register_fuzzing_mocks.cc
+  source_name_part = register_fuzzing_mocks
+build obj/third_party/fuzztest/fuzztest_internal/registry.o: cxx ../third_party/fuzztest/src/fuzztest/internal/registry.cc || phony/build/chromeos_buildflags
+  source_file_part = registry.cc
+  source_name_part = registry
+build obj/third_party/fuzztest/fuzztest_internal/runtime.o: cxx ../third_party/fuzztest/src/fuzztest/internal/runtime.cc || phony/build/chromeos_buildflags
+  source_file_part = runtime.cc
+  source_name_part = runtime
+build obj/third_party/fuzztest/fuzztest_internal/seed_seq.o: cxx ../third_party/fuzztest/src/fuzztest/internal/seed_seq.cc || phony/build/chromeos_buildflags
+  source_file_part = seed_seq.cc
+  source_name_part = seed_seq
+build obj/third_party/fuzztest/fuzztest_internal/serialization.o: cxx ../third_party/fuzztest/src/fuzztest/internal/serialization.cc || phony/build/chromeos_buildflags
+  source_file_part = serialization.cc
+  source_name_part = serialization
+build obj/third_party/fuzztest/fuzztest_internal/status.o: cxx ../third_party/fuzztest/src/fuzztest/internal/status.cc || phony/build/chromeos_buildflags
+  source_file_part = status.cc
+  source_name_part = status
+build obj/third_party/fuzztest/fuzztest_internal/subprocess.o: cxx ../third_party/fuzztest/src/fuzztest/internal/subprocess.cc || phony/build/chromeos_buildflags
+  source_file_part = subprocess.cc
+  source_name_part = subprocess
+build obj/third_party/fuzztest/fuzztest_internal/type_support.o: cxx ../third_party/fuzztest/src/fuzztest/internal/type_support.cc || phony/build/chromeos_buildflags
+  source_file_part = type_support.cc
+  source_name_part = type_support
+
+build phony/third_party/fuzztest/fuzztest_internal: phony obj/third_party/fuzztest/fuzztest_internal/fuzztest_macros.o obj/third_party/fuzztest/fuzztest_internal/configuration.o obj/third_party/fuzztest/fuzztest_internal/corpus_database.o obj/third_party/fuzztest/fuzztest_internal/coverage.o obj/third_party/fuzztest/fuzztest_internal/in_grammar_impl.o obj/third_party/fuzztest/fuzztest_internal/in_regexp_impl.o obj/third_party/fuzztest/fuzztest_internal/regexp_dfa.o obj/third_party/fuzztest/fuzztest_internal/fixture_driver.o obj/third_party/fuzztest/fuzztest_internal/fuzzing_bit_gen.o obj/third_party/fuzztest/fuzztest_internal/googletest_adaptor.o obj/third_party/fuzztest/fuzztest_internal/io.o obj/third_party/fuzztest/fuzztest_internal/logging.o obj/third_party/fuzztest/fuzztest_internal/register_fuzzing_mocks.o obj/third_party/fuzztest/fuzztest_internal/registry.o obj/third_party/fuzztest/fuzztest_internal/runtime.o obj/third_party/fuzztest/fuzztest_internal/seed_seq.o obj/third_party/fuzztest/fuzztest_internal/serialization.o obj/third_party/fuzztest/fuzztest_internal/status.o obj/third_party/fuzztest/fuzztest_internal/subprocess.o obj/third_party/fuzztest/fuzztest_internal/type_support.o || phony/third_party/fuzztest/common ./libthird_party_abseil-cpp_absl.so.TOC obj/third_party/re2/libre2.a ./libthird_party_protobuf_protobuf_lite.so.TOC obj/testing/gtest/libgtest.a phony/third_party/abseil-cpp/absl_full phony/third_party/googletest/gtest
