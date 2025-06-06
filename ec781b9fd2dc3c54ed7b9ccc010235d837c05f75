@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "ec781b9fd2dc3c54ed7b9ccc010235d837c05f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69fe17f0_b1fdb03f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-06T18:01:40Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ec781b9fd2dc3c54ed7b9ccc010235d837c05f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e730fc3d_5200c31c",
+        "filename": "test/mjsunit/array-tostring-stack-overflow.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-06T18:01:40Z",
+      "side": 1,
+      "message": "nit: consider using `--stack-size` to lower the stack size, then reduce the number of iterations here to speed up the test.",
+      "range": {
+        "startLine": 6,
+        "startChar": 15,
+        "endLine": 6,
+        "endChar": 20
+      },
+      "revId": "ec781b9fd2dc3c54ed7b9ccc010235d837c05f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
