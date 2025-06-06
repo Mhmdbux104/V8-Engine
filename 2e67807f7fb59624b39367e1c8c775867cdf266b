@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096e82b8_4093238d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-06T18:37:07Z",
+      "side": 1,
+      "message": "PTAL.\n\nIf you prefer, I can also just drop that `CSA_DCHECK`; I\u0027m not sure how much value it adds.",
+      "revId": "2e67807f7fb59624b39367e1c8c775867cdf266b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
