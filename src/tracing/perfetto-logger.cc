@@ -323,7 +323,7 @@ void PerfettoLogger::CodeCreateEvent(CodeTag tag,
                                      DirectHandle<Name> name) {
   DisallowGarbageCollection no_gc;
   if (!IsString(*name)) return;
-  CodeCreateEvent(tag, abstract_code, Cast<String>(*name)->ToCString().get());
+  CodeCreateEvent(tag, abstract_code, Cast<String>(*name)->ToStdString());
 }
 
 void PerfettoLogger::CodeCreateEvent(CodeTag tag,
@@ -357,8 +357,8 @@ void PerfettoLogger::CodeCreateEvent(CodeTag tag,
 #if V8_ENABLE_WEBASSEMBLY
 void PerfettoLogger::CodeCreateEvent(CodeTag tag, const wasm::WasmCode* code,
                                      wasm::WasmName name,
-                                     const char* source_url, int code_offset,
-                                     int script_id) {
+                                     std::string_view source_url,
+                                     int code_offset, int script_id) {
   DisallowGarbageCollection no_gc;
 
   CodeDataSource::Trace(
