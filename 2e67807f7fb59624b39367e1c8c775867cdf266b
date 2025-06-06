@@ -16,6 +16,41 @@
       "message": "PTAL.\n\nIf you prefer, I can also just drop that `CSA_DCHECK`; I\u0027m not sure how much value it adds.",
       "revId": "2e67807f7fb59624b39367e1c8c775867cdf266b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c172f9c0_96205583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-06T18:45:21Z",
+      "side": 1,
+      "message": "I\u0027m fine with keeping it.",
+      "parentUuid": "096e82b8_4093238d",
+      "revId": "2e67807f7fb59624b39367e1c8c775867cdf266b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a874de0_2f113ddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-06T18:45:21Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2e67807f7fb59624b39367e1c8c775867cdf266b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
