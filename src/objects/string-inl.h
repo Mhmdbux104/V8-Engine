@@ -708,8 +708,8 @@ bool String::IsEqualTo(base::Vector<const Char> str, Isolate* isolate) const {
 
 template <String::EqualityType kEqType>
 bool String::IsEqualTo(std::string_view str, Isolate* isolate) const {
-  return IsEqualTo<kEqType, char>(base::Vector<const char>(str.data(), str.size()),
-                                     isolate);
+  return IsEqualTo<kEqType, char>(
+      base::Vector<const char>(str.data(), str.size()), isolate);
 }
 
 template <String::EqualityType kEqType, typename Char>
