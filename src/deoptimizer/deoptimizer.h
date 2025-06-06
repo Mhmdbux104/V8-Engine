@@ -180,6 +180,10 @@ class Deoptimizer : public Malloced {
   // when Shadow Stack is enabled.
   static void PatchToJump(Address pc, Address new_pc);
 
+  // Overwrites the code range from start to end with trapping instructions. The
+  // RelocIterator is needed to avoid overwriting GC-relevant reloc info.
+  static void ZapCode(Address start, Address end, RelocIterator& it);
+
  private:
   void QueueValueForMaterialization(Address output_address, Tagged<Object> obj,
                                     const TranslatedFrame::iterator& iterator);
