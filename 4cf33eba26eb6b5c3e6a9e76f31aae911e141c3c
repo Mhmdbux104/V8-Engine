@@ -169,6 +169,30 @@
       },
       "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3910b540_f33d5dfe",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-06T09:35:33Z",
+      "side": 1,
+      "message": "Well, arguably the layering violation is the fact that this function is on `Map::*` while it\u0027s only called from `KeyedStoreIC::*` IC configuration logic and is very specifically targeted at making the specific decision that ICs need to make.\n\nThere have been IC changes, they\u0027ve been split out into a separate CL that landed recently: https://chromium-review.googlesource.com/c/v8/v8/+/6594352/5/src/ic/ic.cc but when I created those split CLs I missed the fact that without this change here, those `ic.cc` changes are not quite enough, and put this snippet into the wrong CL. So that link answers your question where the runtime handling in ICs is: `KeyedStoreIC::StoreElementHandler` in `ic.cc` around line 2428:\n```\n  if (!IsJSObjectMap(*receiver_map)) {\n    \n    // ...\n\n    return StoreHandler::StoreSlow(isolate(), store_mode);\n  }\n```\n\nThe key behavioral change we need to make is to switch from \"the entire IC switches to generic state\" (fallback of `KeyedStoreIC::Store` if no other update was performed) to \"this map uses the slow handler\" (which is what `KeyedStoreIC::UpdateStoreElement` does for `!IsJSObjectMap()`, see above), and the key hurdle we must get past to achieve that is around line 2703:\n```\n        } else if (old_receiver_map-\u003ehas_dictionary_elements() ||\n                   !old_receiver_map\n                        -\u003eShouldCheckForReadOnlyElementsInPrototypeChain(\n                            isolate())) {\n          // We should go generic if receiver isn\u0027t a dictionary, but our\n          // prototype chain does have dictionary elements. This ensures that\n          // other non-dictionary receivers in the polymorphic case benefit\n          // from fast path keyed stores.\n          DirectHandle\u003cHeapObject\u003e receiver \u003d Cast\u003cHeapObject\u003e(object);\n          UpdateStoreElement(old_receiver_map, store_mode,\n                             handle(receiver-\u003emap(), isolate()));\n        } else {\n          set_slow_stub_reason(\"prototype with potentially read-only elements\");\n        }\n```\nSince Wasm maps don\u0027t have dictionary elements (first part of the `||` condition), one obvious alternative is to make this function return `false` for them; the other alternative is to move the logic that permits Wasm objects to `ic.cc`, which is more verbose because it would duplicate it to two more places inside `UpdateStoreElement` and its callees, but if you prefer that for layering reasons I can certainly do that.\n\nI don\u0027t see a particular correctness issue hiding here; we could totally use the slow handler for JS objects with read-only elements on their prototypes; without corresponding compiler work that likely wouldn\u0027t provide any benefit though (and might even be slower, not sure). For Wasm objects, the status quo is to throw unconditionally, so using the slow handler to do something other than throwing (no matter how slowly) isn\u0027t a regression.\n\nThe entire IC code is a collection of special cases, because picking out optimizable special cases is what ICs do.",
+      "parentUuid": "e87bfb91_ebf47475",
+      "range": {
+        "startLine": 1226,
+        "startChar": 25,
+        "endLine": 1226,
+        "endChar": 42
+      },
+      "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
