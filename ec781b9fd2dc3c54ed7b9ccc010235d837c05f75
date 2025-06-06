@@ -56,6 +56,30 @@
       },
       "revId": "ec781b9fd2dc3c54ed7b9ccc010235d837c05f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f80b2e_836286b1",
+        "filename": "test/mjsunit/array-tostring-stack-overflow.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-06T18:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e730fc3d_5200c31c",
+      "range": {
+        "startLine": 6,
+        "startChar": 15,
+        "endLine": 6,
+        "endChar": 20
+      },
+      "revId": "ec781b9fd2dc3c54ed7b9ccc010235d837c05f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
