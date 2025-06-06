@@ -2644,6 +2644,11 @@ class MaglevGraphBuilder {
       compiler::AccessMode access_mode,
       const ZoneVector<compiler::PropertyAccessInfo>& access_infos,
       GenericAccessFunc&& build_generic_access);
+  void FindContinuationForPolymorphicPropertyLoad(
+      std::optional<int>* last_continuation_offset,
+      std::optional<int>* offset_after_continuation);
+  void BuildContinuationForPolymorphicPropertyLoad(
+      int offset_after_continuation);
 
   // Load elimination -- when loading or storing a simple property without
   // side effects, record its value, and allow that value to be reused on
