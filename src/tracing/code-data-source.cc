@@ -233,7 +233,7 @@ uint64_t CodeDataSourceIncrementalState::InternJsFunction(
 
 #if V8_ENABLE_WEBASSEMBLY
 uint64_t CodeDataSourceIncrementalState::InternWasmScript(
-    Isolate& isolate, int script_id, const std::string& url,
+    Isolate& isolate, int script_id, std::string_view url,
     wasm::NativeModule* native_module) {
   auto [it, was_inserted] = scripts_.emplace(
       CodeDataSourceIncrementalState::ScriptUniqueId{isolate.id(), script_id},
