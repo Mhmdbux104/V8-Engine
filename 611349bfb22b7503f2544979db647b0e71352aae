@@ -22,6 +22,30 @@
       },
       "revId": "611349bfb22b7503f2544979db647b0e71352aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed79e2b9_daec297c",
+        "filename": "src/codegen/external-reference-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-06-06T13:41:23Z",
+      "side": 1,
+      "message": "Good point.  A new version is uploaded, which feels cleaner.",
+      "parentUuid": "40a84fdf_b0bdfbbf",
+      "range": {
+        "startLine": 131,
+        "startChar": 18,
+        "endLine": 131,
+        "endChar": 23
+      },
+      "revId": "611349bfb22b7503f2544979db647b0e71352aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
