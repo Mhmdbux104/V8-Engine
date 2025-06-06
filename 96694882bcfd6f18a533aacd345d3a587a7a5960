@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0f8499_a11e1e13",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-06T16:37:43Z",
+      "side": 1,
+      "message": "Ah yeah, I always disable this for debugging, and then forget to undo the change... thanks!",
+      "parentUuid": "4ce24320_0e6f502d",
+      "range": {
+        "startLine": 349,
+        "startChar": 4,
+        "endLine": 349,
+        "endChar": 6
+      },
+      "revId": "96694882bcfd6f18a533aacd345d3a587a7a5960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0adc90d2_6097421a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-06T13:36:46Z",
       "side": 1,
       "message": "here and above probably want a TODO(username/bug)?",
+      "range": {
+        "startLine": 1184,
+        "startChar": 10,
+        "endLine": 1184,
+        "endChar": 11
+      },
+      "revId": "96694882bcfd6f18a533aacd345d3a587a7a5960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d6221b_8c58e2a1",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-06T16:37:43Z",
+      "side": 1,
+      "message": "Ah yes, I\u0027ll file a bug, thanks!",
+      "parentUuid": "0adc90d2_6097421a",
       "range": {
         "startLine": 1184,
         "startChar": 10,
