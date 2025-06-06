@@ -81,7 +81,7 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
         LocalIsolate* isolate);
 
 #ifdef DEBUG
-int BytecodeArrayWriter::CheckBytecodeMatches(Tagged<BytecodeArray> bytecode) {
+int BytecodeArrayWriter::CheckBytecodeMatches(Handle<BytecodeArray> bytecode) {
   int mismatches = false;
   int bytecode_size = static_cast<int>(bytecodes()->size());
   const uint8_t* bytecode_ptr = &bytecodes()->front();
@@ -90,8 +90,15 @@ int BytecodeArrayWriter::CheckBytecodeMatches(Tagged<BytecodeArray> bytecode) {
   // If there's a mismatch only in the length of the bytecode (very unlikely)
   // then the first mismatch will be the first extra bytecode.
   int first_mismatch = std::min(bytecode_size, bytecode->length());
+  BytecodeArrayIterator it(bytecode);
   for (int i = 0; i < first_mismatch; ++i) {
     if (bytecode_ptr[i] != bytecode->get(i)) {
+      it.AdvanceBefore(i);
+      if (it.IsBytecodeWithInlineCacheHint() &&
+          i == it.InlineCacheHintOffset()) {
+        // We allow mismatch at inline cache hint byte.
+        continue;
+      }
       mismatches = true;
       first_mismatch = i;
       break;
