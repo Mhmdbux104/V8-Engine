@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a625f2_fc1e3bd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-06T11:59:11Z",
+      "side": 1,
+      "message": "Maglev LGTM! Darius could you have a look at the TS part?",
+      "revId": "3e95379b4d3a30fef6874053534a7d35b57fbc26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec36abb_ff163195",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3986,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-06T11:59:11Z",
+      "side": 1,
+      "message": "We don\u0027t what to deopt! We want to assert!\n\nActually, I don\u0027t know the best way to do that in TS. Maybe Darius could help.",
+      "range": {
+        "startLine": 3982,
+        "startChar": 0,
+        "endLine": 3986,
+        "endChar": 58
+      },
+      "revId": "3e95379b4d3a30fef6874053534a7d35b57fbc26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22716c80_edd72fc4",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3990,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-06T11:59:11Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 3990,
+        "startChar": 0,
+        "endLine": 3990,
+        "endChar": 28
+      },
+      "revId": "3e95379b4d3a30fef6874053534a7d35b57fbc26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
