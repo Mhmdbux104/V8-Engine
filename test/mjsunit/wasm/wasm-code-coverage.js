@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --wasm-code-coverage --wasm-staging
-// Flags: --liftoff --no-wasm-tier-up
 
 d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
@@ -11,17 +10,11 @@ function DoCoverageResultsMatchExpectations(result, expectation) {
   if (result.length != expectation.length) return false;
 
   for (let i = 0; i < result.length; i++) {
-    if ((result[i].start != expectation[i].start) ||
-      (result[i].end != expectation[i].end)) {
+    if (result[i].start != expectation[i].start ||
+      result[i].end != expectation[i].end ||
+      result[i].count != expectation[i].count) {
       return false;
     }
-
-    if ((i == result.length - 1) && (result[i].start == result[i].end)) {
-      // Ignore differences in the counters for the final 'end' instruction.
-    } else
-      if (result[i].count != expectation[i].count) {
-        return false;
-      }
   }
 
   return true;
@@ -33,8 +26,12 @@ function GetCoverage() {
   return wasmScriptsCoverage[wasmScriptsCoverage.length - 1];
 }
 
-function TestCoverage(name, source, expectation) {
-  eval('(' + source + ')();');
+function TestCoverage(name, source, expectation, tf_expectation) {
+  var wasm_function = eval('(' + source + ')();');
+  if (tf_expectation && wasm_function && %IsTurboFanFunction(wasm_function)) {
+    expectation = tf_expectation;
+  }
+
   var covData = GetCoverage();
   const mismatch = !DoCoverageResultsMatchExpectations(covData, expectation);
   if (mismatch) {
@@ -654,17 +651,63 @@ function testCoverageWithNewEH() {
   instance = builder.instantiate({});
   assertEquals(23, instance.exports.main(0));
   assertEquals(42, instance.exports.main(1));
+  return instance.exports.main;
 }
+// Here the numbers from TurboFan are different than those from Liftoff.
+// Turboshaft generates the graph below. Block M3 corresponds to the 'if'
+// instruction at offset 12, and blocks B5, B6, M7 and B8 all correspond to the
+// 'throw' instruction at offset 14. But block B8 is problematic, because it
+// does not belong to the 'true' branch of the 'if'. If we instrument block B8,
+// we end up with a coverage counter for the 'throw' block that is incremented
+// even when the 'if' condition is false, which is not what we want.
+//
+//          +----+
+//          | M0 | [0, 0]
+//          +----+
+//   +--------+--------+
+//   v                 v
+// +----+            +----+
+// | B1 | [0, 0]     | B2 | [0, 0]
+// +----+            +----+
+//                     v
+//                   +----+
+//                   | M3 | [0, 13]
+//                   +----+
+//            +--------+--------------------+
+//            v(T)                          v(F)
+//          +----+                        +----+
+//          | B4 | [5, 7]                 | B8 | [14, 14]
+//          +----+                        +----+
+//   v--------+---------v                   v
+// +----+             +----+              +----+
+// | B5 | [14, 14]    | B6 | [16, 16]     | M9 | [17, 19]
+// +----+             +----+              +----+
+//   v                  v                   v
+// +----+             +----+               ...
+// | M7 | [14, 14]    | M10| [19, 19]
+// +----+             +----+
+//                      v
+//                     ...
+//
 TestCoverage(
   "test coverage with new exception handling",
   testCoverageWithNewEH.toString(),
+  // Liftoff
   [{ "start": 0, "end": 13, "count": 2 },
-  { "start": 14, "end": 15, "count": 1 },
+  { "start": 14, "end": 15, "count": 1 },  // <--
   { "start": 16, "end": 16, "count": 0 },
   { "start": 17, "end": 19, "count": 1 },
   { "start": 20, "end": 21, "count": 1 },
   { "start": 22, "end": 22, "count": 0 },
-  { "start": 23, "end": 25, "count": 1 }]
+  { "start": 23, "end": 25, "count": 1 }],
+  // TurboFan
+  [{ "start": 0, "end": 13, "count": 2 },
+  { "start": 14, "end": 15, "count": 2 },  // <--
+  { "start": 16, "end": 16, "count": 0 },
+  { "start": 17, "end": 19, "count": 1 },
+  { "start": 20, "end": 21, "count": 1 },
+  { "start": 22, "end": 22, "count": 0 },
+  { "start": 23, "end": 25, "count": 1 }],
 );
 
 function testCoverageWithComplexCode() {
@@ -750,7 +793,7 @@ TestCoverage(
   { "start": 53, "end": 56, "count": 1 },
   { "start": 57, "end": 60, "count": 1 },
   { "start": 61, "end": 67, "count": 1 },
-  { "start": 68, "end": 68, "count": 1 }]
+  { "start": 68, "end": 68, "count": 2 }]
 );
 
 function testCoverageWithSequenceOfBlocks() {
