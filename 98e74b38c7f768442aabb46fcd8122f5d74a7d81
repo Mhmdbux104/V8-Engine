@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e6257cd_3c188206",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4422,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-06-08T09:49:50Z",
+      "side": 1,
+      "message": "The idea is that with the `lcov` argument, `d8 ... --lcov foo.lcov --wasm-code-coverage` creates two lcov files, `foo.lcov` represents the coverage for JS scripts and `foo.wasm.lcov` contains coverage data for WebAssembly modules.",
+      "parentUuid": "84394136_fb085e66",
+      "revId": "98e74b38c7f768442aabb46fcd8122f5d74a7d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d169b95_53e44ebc",
         "filename": "src/d8/d8.cc",
         "patchSetId": 7
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-06T09:23:19Z",
       "side": 1,
       "message": "What is this?",
+      "range": {
+        "startLine": 4448,
+        "startChar": 40,
+        "endLine": 4448,
+        "endChar": 43
+      },
+      "revId": "98e74b38c7f768442aabb46fcd8122f5d74a7d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30de3e78_aab51fbf",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4448,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-06-08T09:49:50Z",
+      "side": 1,
+      "message": "Typo.",
+      "parentUuid": "5d169b95_53e44ebc",
       "range": {
         "startLine": 4448,
         "startChar": 40,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "445ad3df_b60c2cb1",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4451,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-06-08T09:49:50Z",
+      "side": 1,
+      "message": "kMaxPath is 260 characters on Windows and 4096 chars on Linux.\nIt should not be a problem to allocate it on the stack, this is done usually, even in the same file in `GetWorkingDirectory()` line 1072.",
+      "parentUuid": "77c7d7be_0642eee8",
+      "revId": "98e74b38c7f768442aabb46fcd8122f5d74a7d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f87ba964_651f0538",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-06-06T09:23:19Z",
       "side": 1,
       "message": "I think this should print some output so the user knows that something has been written out (and where).",
+      "revId": "98e74b38c7f768442aabb46fcd8122f5d74a7d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce9774c_40c49670",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4536,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-06-08T09:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f87ba964_651f0538",
       "revId": "98e74b38c7f768442aabb46fcd8122f5d74a7d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
