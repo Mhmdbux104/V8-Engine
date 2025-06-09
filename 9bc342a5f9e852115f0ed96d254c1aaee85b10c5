@@ -22,6 +22,30 @@
       },
       "revId": "9bc342a5f9e852115f0ed96d254c1aaee85b10c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e18e94_730de312",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-09T22:54:44Z",
+      "side": 1,
+      "message": "Sure, tracked in b/401065166. I don\u0027t really have sub-issues for the initial implementation work.",
+      "parentUuid": "724a6df2_79664720",
+      "range": {
+        "startLine": 9,
+        "startChar": 57,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "9bc342a5f9e852115f0ed96d254c1aaee85b10c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
