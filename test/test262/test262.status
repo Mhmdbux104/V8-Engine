@@ -1285,4 +1285,30 @@
 }],
 # End roll-watcher patch
 ####
+
+####
+# import test262@f41447492bae00ca12920b7146b2788bd47183e9
+[ALWAYS, {
+  'annexB/built-ins/RegExp/RegExp-leading-escape-BMP': [SKIP],
+  'intl402/Collator/prototype/resolvedOptions/resolved-case-first-unicode-extensions-and-options': [SKIP],
+  'intl402/Collator/prototype/resolvedOptions/resolved-collation-unicode-extensions-and-options': [SKIP],
+  'intl402/Collator/prototype/resolvedOptions/resolved-numeric-unicode-extensions-and-options': [SKIP],
+  'intl402/DateTimeFormat/prototype/resolvedOptions/resolved-calendar-unicode-extensions-and-options': [SKIP],
+  'intl402/DateTimeFormat/prototype/resolvedOptions/resolved-numbering-system-unicode-extensions-and-options': [SKIP],
+  'intl402/DurationFormat/prototype/resolvedOptions/resolved-numbering-system-unicode-extensions-and-options': [SKIP],
+  'intl402/Locale/constructor-getter-order': [SKIP],
+  'intl402/Locale/constructor-options-throwing-getters': [SKIP],
+  'intl402/Locale/constructor-options-variants-invalid': [SKIP],
+  'intl402/Locale/constructor-options-variants-valid': [SKIP],
+  'intl402/Locale/getters-grandfathered': [SKIP],
+  'intl402/Locale/getters-missing': [SKIP],
+  'intl402/Locale/prototype/variants/name': [SKIP],
+  'intl402/Locale/prototype/variants/prop-desc': [SKIP],
+  'intl402/NumberFormat/prototype/resolvedOptions/resolved-numbering-system-unicode-extensions-and-options': [SKIP],
+  'intl402/RelativeTimeFormat/prototype/resolvedOptions/resolved-numbering-system-unicode-extensions-and-options': [SKIP],
+  'language/comments/S7.4_A5': [SKIP],
+  'language/comments/S7.4_A6': [SKIP],
+}],
+# end import test262@f41447492bae00ca12920b7146b2788bd47183e9
+###
 ]
