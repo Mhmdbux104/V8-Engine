@@ -18,6 +18,7 @@
 #include "src/codegen/compiler.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/debug/debug.h"
+#include "src/execution/frames.h"
 #include "src/handles/global-handles-inl.h"
 #include "src/logging/counters-scopes.h"
 #include "src/logging/metrics.h"
@@ -2731,6 +2732,20 @@ void AsyncCompileJob::PrepareRuntimeObjects() {
       WasmModuleObject::New(isolate_, native_module_, script);
 
   module_object_ = isolate_->global_handles()->Create(*module_object);
+}
+
+void CompileContWrappers(const WasmModule* module) {
+  for (const TypeDefinition& def : module->types) {
+    if (def.kind == TypeDefinition::kCont) {
+      ModuleTypeIndex contfun_typeid = def.cont_type->contfun_typeindex();
+      CanonicalTypeIndex contfun_typeindex =
+          module->canonical_sig_id(contfun_typeid);
+      const CanonicalSig* sig =
+          wasm::GetTypeCanonicalizer()->LookupFunctionSignature(
+              contfun_typeindex);
+      compiler::CompileWasmNewContWrapper(sig);
+    }
+  }
 }
 
 // This function assumes that it is executed in a HandleScope, and that a
