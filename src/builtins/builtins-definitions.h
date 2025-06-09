@@ -764,11 +764,15 @@ namespace internal {
   CPP(JsonIsRawJson, JSParameterCount(1))                                      \
                                                                                \
   /* ICs */                                                                    \
+  TFH(LoadICGenericBaseline, LoadBaseline)                                     \
   TFH(LoadIC, LoadWithVector)                                                  \
   TFH(LoadIC_Megamorphic, LoadWithVector)                                      \
   TFH(LoadIC_Noninlined, LoadWithVector)                                       \
   TFH(LoadICTrampoline, Load)                                                  \
   TFH(LoadICBaseline, LoadBaseline)                                            \
+  TFH(LoadICInObjectNonDoubleFieldBaseline, LoadBaseline)                      \
+  TFH(LoadICOutOfObjectNonDoubleFieldBaseline, LoadBaseline)                   \
+  TFH(LoadICConstantFromPrototypeBaseline, LoadBaseline)                       \
   TFH(LoadICTrampoline_Megamorphic, Load)                                      \
   TFH(LoadSuperIC, LoadWithReceiverAndVector)                                  \
   TFH(LoadSuperICBaseline, LoadWithReceiverBaseline)                           \
