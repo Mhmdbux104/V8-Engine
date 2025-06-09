@@ -33,6 +33,40 @@
       "message": "Adding Nico for machine-optimization-reducer.",
       "revId": "87d0c365c2938cfa545df8fc835a3d81d779dc33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78a4945_ce972d6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-09T20:07:17Z",
+      "side": 1,
+      "message": "Thanks, Milan!\nThis is looking great, two questions below.",
+      "revId": "87d0c365c2938cfa545df8fc835a3d81d779dc33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf287bc4_a710846d",
+        "filename": "src/execution/ppc/simulator-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3568,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-09T20:07:17Z",
+      "side": 1,
+      "message": "Is this the same as `std::numeric_limits\u003cdouble\u003e::quiet_NaN()`? If so, that would be easier to read IMO.\nSame below and for s390.",
+      "revId": "87d0c365c2938cfa545df8fc835a3d81d779dc33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
