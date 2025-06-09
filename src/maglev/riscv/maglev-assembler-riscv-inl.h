@@ -1453,6 +1453,13 @@ void MaglevAssembler::JumpIfByte(Condition cc, Register value, int32_t byte,
   MacroAssembler::Branch(target, cc, value, Operand(byte), distance);
 }
 
+void MaglevAssembler::Float64SilenceNan(DoubleRegister value) {
+  li(kScratchReg2, Operand(kDQuietNanMask));
+  fmv_x_d(kScratchReg, value);
+  Or(kScratchReg, kScratchReg, Operand(kScratchReg2));
+  fmv_d_x(value, kScratchReg);
+}
+
 void MaglevAssembler::JumpIfHoleNan(DoubleRegister value, Register scratch,
                                     Label* target, Label::Distance distance) {
   // TODO(leszeks): Right now this only accepts Zone-allocated target labels.
