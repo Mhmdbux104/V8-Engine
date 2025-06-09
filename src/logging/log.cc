@@ -2561,6 +2561,10 @@ void ExistingCodeLogger::LogCodeObject(Tagged<AbstractCode> object) {
       description = "A C to Wasm entry stub";
       tag = CodeTag::kStub;
       break;
+    case CodeKind::WASM_NEW_CONT_FUNCTION:
+      description = "A Wasm wrapper for coroutines";
+      tag = CodeTag::kStub;
+      break;
   }
   CALL_CODE_EVENT_HANDLER(CodeCreateEvent(tag, abstract_code, description))
 }

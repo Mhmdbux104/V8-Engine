@@ -18,6 +18,7 @@
 #include "src/codegen/compiler.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/debug/debug.h"
+#include "src/execution/frames.h"
 #include "src/handles/global-handles-inl.h"
 #include "src/logging/counters-scopes.h"
 #include "src/logging/metrics.h"
@@ -2733,6 +2734,20 @@ void AsyncCompileJob::PrepareRuntimeObjects() {
   module_object_ = isolate_->global_handles()->Create(*module_object);
 }
 
+void CompileContWrappers(const WasmModule* module) {
+  for (const TypeDefinition& def : module->types) {
+    if (def.kind == TypeDefinition::kCont) {
+      ModuleTypeIndex contfun_typeid = def.cont_type->contfun_typeindex();
+      CanonicalTypeIndex contfun_typeindex =
+          module->canonical_sig_id(contfun_typeid);
+      const CanonicalSig* sig =
+          wasm::GetTypeCanonicalizer()->LookupFunctionSignature(
+              contfun_typeindex);
+      compiler::CompileWasmNewContWrapper(sig);
+    }
+  }
+}
+
 // This function assumes that it is executed in a HandleScope, and that a
 // context is set on the isolate.
 void AsyncCompileJob::FinishCompile(bool is_after_cache_hit) {
@@ -2743,6 +2758,9 @@ void AsyncCompileJob::FinishCompile(bool is_after_cache_hit) {
   }
   const WasmModule* module = native_module_->module();
   auto compilation_state = Impl(native_module_->compilation_state());
+
+  // TODO(388533754) Needs to move to async pipeline
+  CompileContWrappers(module);
 
   // Update the compilation state with feature detected during module decoding
   // and (potentially) validation. We will publish all features below, in the

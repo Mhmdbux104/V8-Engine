@@ -878,6 +878,7 @@ StackFrame::Type SafeStackFrameType(StackFrame::Type candidate) {
     case StackFrame::WASM_LIFTOFF_SETUP:
     case StackFrame::WASM_TO_JS:
     case StackFrame::WASM_SEGMENT_START:
+    case StackFrame::WASM_CONT_START:
 #if V8_ENABLE_DRUMBRAKE
     case StackFrame::C_WASM_ENTRY:
     case StackFrame::WASM_INTERPRETER_ENTRY:
@@ -990,6 +991,8 @@ StackFrame::Type StackFrameIterator::ComputeStackFrameType(
       }
 #endif  // V8_ENABLE_DRUMBRAKE
       return StackFrame::TURBOFAN_STUB_WITH_CONTEXT;
+    case CodeKind::WASM_NEW_CONT_FUNCTION:
+      return StackFrame::WASM_CONT_START;
     case CodeKind::C_WASM_ENTRY:
       return StackFrame::C_WASM_ENTRY;
     case CodeKind::WASM_TO_JS_FUNCTION:
