@@ -12,6 +12,7 @@
 #include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/wasm-assembler-helpers.h"
 #include "src/execution/isolate-data.h"
+#include "src/objects/code-kind.h"
 #include "src/objects/object-list-macros.h"
 #include "src/wasm/turboshaft-graph-interface.h"
 #include "src/wasm/wasm-engine.h"
@@ -670,6 +671,44 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
     }
   }
 
+  void BuildWasmToContWrapper() {
+    int wasm_count = static_cast<int>(sig_->parameter_count());
+
+    __ Bind(__ NewBlock());
+    V<HeapObject> funcref = __ Parameter(0, RegisterRepresentation::Tagged());
+    V<Context> native_context = __ Load(funcref, LoadOp::Kind::TaggedBase(),
+                                        MemoryRepresentation::TaggedPointer(),
+                                        WasmImportData::kNativeContextOffset);
+
+    base::SmallVector<OpIndex, 16> args(wasm_count + 1);
+    for (int i = 0; i < wasm_count; ++i) {
+      RegisterRepresentation rep = RepresentationFor(sig_->GetParam(i));
+      args[i] = (__ Parameter(1 + i, rep));
+    }
+
+    const int rets_count = static_cast<int>(sig_->return_count());
+    base::SmallVector<OpIndex, 1> rets(rets_count);
+
+    {
+      V<WasmInternalFunction> internal =
+          V<WasmInternalFunction>::Cast(__ LoadProtectedPointerField(
+              funcref, LoadOp::Kind::TaggedBase().Immutable(),
+              WasmFuncRef::kTrustedInternalOffset));
+      auto [target, implicit_arg] = BuildFunctionTargetAndImplicitArg(internal);
+      BuildCallWasmFromWrapper(__ phase_zone(), sig_, target, implicit_arg,
+                               base::VectorOf(args), base::VectorOf(rets));
+    }
+
+    if (sig_->return_count() == 0) {
+      __ Return(LOAD_ROOT(
+          UndefinedValue));  // This value will be ignored by the caller
+    } else if (sig_->return_count() == 1) {
+      __ Return(rets[0]);
+    } else {
+      __ Return(__ Word32Constant(0), base::VectorOf(rets));
+    }
+  }
+
   void BuildCapiCallWrapper() {
     __ Bind(__ NewBlock());
     base::SmallVector<OpIndex, 8> incoming_params;
@@ -1237,6 +1276,50 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
     return result;
   }
 
+  V<Object> BuildWasmFxSuspend(V<Object> value, V<Object> import_data,
+                               V<WordPtr>* old_sp, V<WordPtr> old_limit) {
+    ScopedVar<Object> result(this, value);
+    ScopedVar<WordPtr> old_sp_var(this, *old_sp);
+
+    OpIndex native_context = __ Load(import_data, LoadOp::Kind::TaggedBase(),
+                                     MemoryRepresentation::TaggedPointer(),
+                                     WasmImportData::kNativeContextOffset);
+
+    OpIndex suspender = LOAD_ROOT(ActiveSuspender);
+    IF (__ TaggedEqual(suspender, LOAD_ROOT(UndefinedValue))) {
+      V<Smi> error = __ SmiConstant(Smi::FromInt(
+          static_cast<int32_t>(MessageTemplate::kWasmSuspendError)));
+      CallRuntime(__ phase_zone(), Runtime::kThrowWasmSuspendError, {error},
+                  native_context);
+      __ Unreachable();
+    }
+
+    // If {old_sp} is null, it must be that we were on the central stack
+    // before entering suspend, which means that there are JS
+    // frames in the current suspender. JS frames cannot be suspended, so
+    // trap.
+    OpIndex has_js_frames = __ WordPtrEqual(__ IntPtrConstant(0), *old_sp);
+    IF (has_js_frames) {
+      V<Smi> error = __ SmiConstant(Smi::FromInt(
+          static_cast<int32_t>(MessageTemplate::kWasmSuspendJSFrames)));
+      CallRuntime(__ phase_zone(), Runtime::kThrowWasmSuspendError, {error},
+                  native_context);
+      __ Unreachable();
+    }
+
+    OpIndex suspend = GetTargetForBuiltinCall(Builtin::kWasmSuspend);
+    auto* suspend_call_descriptor =
+        GetBuiltinCallDescriptor(Builtin::kWasmSuspend, __ graph_zone());
+    BuildSwitchBackFromCentralStack(*old_sp, old_limit);
+    V<Object> resolved =
+        __ Call<Object>(suspend, {suspender}, suspend_call_descriptor);
+    old_sp_var = BuildSwitchToTheCentralStack(old_limit);
+    result = resolved;
+
+    *old_sp = old_sp_var;
+    return result;
+  }
+
   V<FixedArray> BuildMultiReturnFixedArrayFromIterable(OpIndex iterable,
                                                        V<Context> context) {
     V<Smi> length = __ SmiConstant(Smi::FromIntptr(sig_->return_count()));
@@ -1312,17 +1395,24 @@ void BuildWasmWrapper(compiler::turboshaft::PipelineData* data,
   Zone zone(allocator, ZONE_NAME);
   WasmGraphBuilderBase::Assembler assembler(data, graph, graph, &zone);
   WasmWrapperTSGraphBuilder builder(&zone, assembler, sig);
-  if (wrapper_info.code_kind == CodeKind::JS_TO_WASM_FUNCTION) {
-    builder.BuildJSToWasmWrapper(wrapper_info.receiver_is_first_param);
-  } else if (wrapper_info.code_kind == CodeKind::WASM_TO_JS_FUNCTION) {
-    builder.BuildWasmToJSWrapper(wrapper_info.import_kind,
-                                 wrapper_info.expected_arity,
-                                 wrapper_info.suspend);
-  } else if (wrapper_info.code_kind == CodeKind::WASM_TO_CAPI_FUNCTION) {
-    builder.BuildCapiCallWrapper();
-  } else {
-    // TODO(thibaudm): Port remaining wrappers.
-    UNREACHABLE();
+  switch (wrapper_info.code_kind) {
+    case CodeKind::JS_TO_WASM_FUNCTION:
+      builder.BuildJSToWasmWrapper(wrapper_info.receiver_is_first_param);
+      return;
+    case CodeKind::WASM_TO_JS_FUNCTION:
+      builder.BuildWasmToJSWrapper(wrapper_info.import_kind,
+                                   wrapper_info.expected_arity,
+                                   wrapper_info.suspend);
+      return;
+    case CodeKind::WASM_TO_CAPI_FUNCTION:
+      builder.BuildCapiCallWrapper();
+      return;
+    case v8::internal::CodeKind::WASM_NEW_CONT_FUNCTION:
+      builder.BuildWasmToContWrapper();
+      return;
+    default:
+      // TODO(thibaudm): Port remaining wrappers.
+      UNREACHABLE();
   }
 }
 
