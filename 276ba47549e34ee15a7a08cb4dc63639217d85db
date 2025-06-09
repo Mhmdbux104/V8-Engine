@@ -34,6 +34,24 @@
       "parentUuid": "0ee0ede8_35f15152",
       "revId": "276ba47549e34ee15a7a08cb4dc63639217d85db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660699d7_6518b470",
+        "filename": "src/utils/boxed-float.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-09T21:40:27Z",
+      "side": 0,
+      "message": "It\u0027s being called here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/wasm/test-run-wasm.cc;l\u003d191\nI\u0027ve changed it now to use `Float32::FromBits` and not use the constructor (also added a comment).",
+      "parentUuid": "c1f6c437_8a5c2c1f",
+      "revId": "276ba47549e34ee15a7a08cb4dc63639217d85db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
