@@ -88,6 +88,15 @@ class V8_EXPORT_PRIVATE BytecodeArrayIterator {
   void SetOffset(int offset);
   void Reset();
 
+#ifdef DEBUG
+  // Advance to the bytecode at or right before the given offset.
+  void AdvanceBefore(int offset);
+
+  bool IsBytecodeWithInlineCacheHint();
+
+  int InlineCacheHintOffset();
+#endif
+
   // Whether the given offset is reachable in this bytecode array.
   static bool IsValidOffset(Handle<BytecodeArray> bytecode_array, int offset);
 
