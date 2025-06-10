@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b8fb8a7_83befe31",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-10T15:26:32Z",
+      "side": 1,
+      "message": "Good point! I\u0027ve left some comments. It\u0027s probably not (yet) worth optimizing this much since the implementation might change quite a bit still. But definitely worth remembering this.",
+      "parentUuid": "0147cd58_c39fcf38",
+      "revId": "1aec81a4b0e4f6ee5ad7d3496ad24c725399ff04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "506f4794_fa647829",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ba30b3_f335a38b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-10T15:26:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "506f4794_fa647829",
+      "revId": "1aec81a4b0e4f6ee5ad7d3496ad24c725399ff04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "189e17e5_600de457",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-06-10T13:54:57Z",
       "side": 1,
       "message": "I wonder wouldn\u0027t it be better to do the switch on C++ side in `BUILTIN/RUNTIME_FUNCTION` macros? This will simplify the CEntry/masm machinery and hopefully make the switch on C++ less expensive code-wise.",
+      "revId": "1aec81a4b0e4f6ee5ad7d3496ad24c725399ff04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b654ad_5bee0612",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4243,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-10T15:26:32Z",
+      "side": 1,
+      "message": "Ah yeah that might also be an option. It will depend a bit on whether we eventually want to use dedicated trampoline builtins for switching the sandboxing mode, in which case this probably wouldn\u0027t work. I\u0027ve updated the comment!",
+      "parentUuid": "189e17e5_600de457",
       "revId": "1aec81a4b0e4f6ee5ad7d3496ad24c725399ff04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
