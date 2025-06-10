@@ -50,6 +50,24 @@
       "message": "Please add \n```\n  sandbox_ \u003d nullptr;\n  region_alloc_.release();\n```\n\nto make use-after-teardown crash.",
       "revId": "959c547b6a8bd1f165ab0324e3951f86f9a10a6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c6f6b7_348f2a86",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 3945697
+      },
+      "writtenOn": "2025-06-10T16:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006da53e_e87ca66d",
+      "revId": "959c547b6a8bd1f165ab0324e3951f86f9a10a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
