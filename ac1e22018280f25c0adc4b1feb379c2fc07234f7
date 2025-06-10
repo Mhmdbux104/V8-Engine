@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "035c2381_5fe5a038",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4953,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-10T15:14:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c6bd9f94_fdc3673e",
+      "range": {
+        "startLine": 4953,
+        "startChar": 25,
+        "endLine": 4953,
+        "endChar": 48
+      },
+      "revId": "ac1e22018280f25c0adc4b1feb379c2fc07234f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92d4c41b_4b56a7f4",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b7fb909_24a75875",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6373,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-10T15:14:19Z",
+      "side": 1,
+      "message": "I think I\u0027d prefer defragmenting the `#if`s at least. AFAICS everything from here until line 6446 could be one massive `#if/#else/#endif`, and you\u0027d only have to duplicate four lines (6485-6388) into both branches.",
+      "parentUuid": "92d4c41b_4b56a7f4",
+      "range": {
+        "startLine": 6373,
+        "startChar": 1,
+        "endLine": 6373,
+        "endChar": 23
+      },
+      "revId": "ac1e22018280f25c0adc4b1feb379c2fc07234f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db77fea4_47875209",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2025-06-06T14:49:33Z",
       "side": 1,
       "message": "This will require large changes, so I don\u0027t include reference types in this CL.",
+      "range": {
+        "startLine": 6449,
+        "startChar": 6,
+        "endLine": 6449,
+        "endChar": 19
+      },
+      "revId": "ac1e22018280f25c0adc4b1feb379c2fc07234f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071ada87_b72b4d36",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6449,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-10T15:14:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "db77fea4_47875209",
       "range": {
         "startLine": 6449,
         "startChar": 6,

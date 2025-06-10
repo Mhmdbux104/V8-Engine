@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48846169_90f79a63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-10T15:14:19Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f490701a_a3cd9900",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6383,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-10T15:14:19Z",
+      "side": 1,
+      "message": "nit: for small blocks it\u0027s hardly necessary, but as a general rule it\u0027s nice to comment the condition ending here, i.e. `#endif  // V8_TARGET_ARCH_IA32`, especially if you make the block bigger.",
+      "range": {
+        "startLine": 6383,
+        "startChar": 1,
+        "endLine": 6383,
+        "endChar": 6
+      },
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eaccbf9_a6d46196",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6395,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-10T15:14:19Z",
+      "side": 1,
+      "message": "What if we\u0027re on ia32? Isn\u0027t it a problem that we\u0027re already past line 6377, so this assignment has no effect?\nI suppose you\u0027re relying on ia32 never installing a trap handler and hence never using implicit checks. Please add a `DCHECK(!implicit_check);  // No trap handler on 32-bit.` before line 6377. And (if you don\u0027t merge all the `#if`s anyway) perhaps consider moving this block (6390-6396) after 6398 to clarify that it\u0027s intentionally being skipped on ia32.",
+      "range": {
+        "startLine": 6395,
+        "startChar": 6,
+        "endLine": 6395,
+        "endChar": 28
+      },
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02656969_7d20d75e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6626,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-10T15:14:19Z",
+      "side": 1,
+      "message": "Can\u0027t this be a `DCHECK`?",
+      "range": {
+        "startLine": 6626,
+        "startChar": 4,
+        "endLine": 6626,
+        "endChar": 71
+      },
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09f2612_1b6cdb9c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6634,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-10T15:14:19Z",
+      "side": 1,
+      "message": "Is this ever true?",
+      "range": {
+        "startLine": 6634,
+        "startChar": 8,
+        "endLine": 6634,
+        "endChar": 73
+      },
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e48a19_075e468e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6659,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-10T15:14:19Z",
+      "side": 1,
+      "message": "nit: please add a comment: `// index, array.`",
+      "range": {
+        "startLine": 6659,
+        "startChar": 20,
+        "endLine": 6659,
+        "endChar": 21
+      },
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2622131_2392d8bb",
+        "filename": "test/mjsunit/wasm/shared-everything/atomic-instructions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-10T15:14:19Z",
+      "side": 1,
+      "message": "nit: 80col would be nice... but it\u0027s just a test, I\u0027m willing to let it pass",
+      "range": {
+        "startLine": 515,
+        "startChar": 80,
+        "endLine": 515,
+        "endChar": 82
+      },
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
