@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1e5a357d_08b2476e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-10T15:14:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "443704ec_cfcb1036",
+      "range": {
+        "startLine": 14,
+        "startChar": 29,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a7aadd3b_b1fecb91",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 13
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1e08c2_fd535f89",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-10T15:14:25Z",
+      "side": 1,
+      "message": "As discussed offline, this isn\u0027t currently possible because we use these functions also from code that doesn\u0027t have the root register available. I\u0027ve left a TODO here though that explains the situation.",
+      "parentUuid": "95f34457_0bfd1126",
+      "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce39500e_619a4d92",
@@ -88,6 +130,24 @@
       "writtenOn": "2025-06-10T12:53:05Z",
       "side": 1,
       "message": "... and here we could do just\n`andl(rax, ExternalReferenceAsOperand(IsolateFieldId::sandboxed_mode_pkey_mask));\n`",
+      "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc5c1e7_0dd55e2c",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-10T15:14:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ce39500e_619a4d92",
       "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "440152c7_f83daa5a",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-10T15:14:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "287c35dc_899b1e9a",
+      "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa9f297d_46f9b985",
@@ -122,6 +200,30 @@
       "writtenOn": "2025-06-10T12:53:05Z",
       "side": 1,
       "message": "Is there a named constant for this somewhere in the headers?",
+      "range": {
+        "startLine": 61,
+        "startChar": 76,
+        "endLine": 61,
+        "endChar": 77
+      },
+      "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b15149c_7bfc4aff",
+        "filename": "src/sandbox/hardware-support.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-10T15:14:25Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like that. I\u0027ve now moved this code into base::MemoryProtectionKey as that seems like the better place, and it\u0027s now in a per-architecture #ifdef block so that we will have to update it when there\u0027s support for memory protection keys on other architecture (e.g. ARM).",
+      "parentUuid": "fa9f297d_46f9b985",
       "range": {
         "startLine": 61,
         "startChar": 76,
