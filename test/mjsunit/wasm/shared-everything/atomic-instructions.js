@@ -441,21 +441,26 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
     let anyRefT = is_shared
       ? wasmRefNullType(kWasmAnyRef).shared()
       : wasmRefNullType(kWasmAnyRef);
+    let eqRefT = is_shared
+      ? wasmRefNullType(kWasmEqRef).shared()
+      : wasmRefNullType(kWasmEqRef);
     let struct = builder.addStruct({
       fields: [
         makeField(kWasmI32, true),
         makeField(kWasmI64, true),
         makeField(anyRefT, true),
+        makeField(eqRefT, true),
       ],
       is_shared,
     });
     let producer_sig = makeSig(
-      [kWasmI32, kWasmI64, anyRefT], [wasmRefType(struct)]);
+      [kWasmI32, kWasmI64, anyRefT, eqRefT], [wasmRefType(struct)]);
     builder.addFunction("newStruct", producer_sig)
       .addBody([
         kExprLocalGet, 0,
         kExprLocalGet, 1,
         kExprLocalGet, 2,
+        kExprLocalGet, 3,
         kGCPrefix, kExprStructNew, struct])
       .exportFunc();
     builder.addFunction("atomicAdd32",
@@ -582,11 +587,18 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
         kAtomicPrefix, kExprStructAtomicExchange, kAtomicSeqCst, struct, 2,
       ])
       .exportFunc();
-
-    // TODO(mliedtke): Add atomicCompareExchangeRef tests!
+    builder.addFunction("atomicCompareExchangeRef",
+        makeSig([wasmRefNullType(struct), eqRefT, eqRefT], [eqRefT]))
+      .addBody([
+        kExprLocalGet, 0,
+        kExprLocalGet, 1,
+        kExprLocalGet, 2,
+        kAtomicPrefix, kExprStructAtomicCompareExchange, kAtomicSeqCst, struct, 3,
+      ])
+      .exportFunc();
 
     let wasm = builder.instantiate().exports;
-    let structObj = wasm.newStruct(42, -42n, "initial value");
+    let structObj = wasm.newStruct(42, -42n, "initial value", 42);
     assertEquals(42, wasm.atomicAdd32(structObj, 24));
     assertEquals(66, wasm.atomicAdd32(structObj, -1));
     assertEquals(65, wasm.atomicAdd32(structObj, 1));
@@ -618,7 +630,13 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
     assertEquals(true, wasm.atomicExchangeRef(structObj, structObj));
     assertEquals(structObj, wasm.atomicExchangeRef(structObj, structObj));
 
-    structObj = wasm.newStruct(0b1101 << 16, 0b1101n << 35n, "initial value");
+    assertEquals(42, wasm.atomicCompareExchangeRef(structObj, 42, 123));
+    assertEquals(123, wasm.atomicCompareExchangeRef(structObj, null, null)); // nop
+    assertEquals(123, wasm.atomicCompareExchangeRef(structObj, 123, structObj));
+    assertEquals(structObj, wasm.atomicCompareExchangeRef(structObj, structObj, -123));
+    assertEquals(-123, wasm.atomicCompareExchangeRef(structObj, 0, 0));
+
+    structObj = wasm.newStruct(0b1101 << 16, 0b1101n << 35n, "initial value", 1);
     assertEquals(0b1101 << 16, wasm.atomicAnd32(structObj, 0b1011 << 16));
     assertEquals(0b1001 << 16, wasm.atomicOr32(structObj, 0b0011 << 16));
     assertEquals(0b1011 << 16, wasm.atomicXor32(structObj, 0b0110 << 16));
@@ -645,6 +663,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
     assertTraps(kTrapNull, () => wasm.atomicExchange64(null, 0n));
     assertTraps(kTrapNull, () => wasm.atomicCompareExchange64(null, 0n, 0n));
     assertTraps(kTrapNull, () => wasm.atomicExchangeRef(null, 0));
+    assertTraps(kTrapNull, () => wasm.atomicCompareExchangeRef(null, 0, 0));
   }
 })();
 
