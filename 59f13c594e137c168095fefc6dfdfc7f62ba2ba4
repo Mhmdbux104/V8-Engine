@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f52141_9a29c1e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-10T06:54:18Z",
+      "side": 1,
+      "message": "Ah, the v8 roll has gotten to the point of the temporal_capi revert, but not the reland. I\u0027ll have to wait till the morning to land this.",
+      "revId": "59f13c594e137c168095fefc6dfdfc7f62ba2ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
