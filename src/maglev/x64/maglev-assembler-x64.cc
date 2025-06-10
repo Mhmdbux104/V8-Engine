@@ -234,12 +234,19 @@ void MaglevAssembler::StringCharCodeOrCodePointAt(
 
     static_assert(StringTypeRange::kSlicedString.second + Map::kSize ==
                   StringTypeRange::kThinString.first);
+    /*
     // No need to check for thin strings, they're the last string map.
     static_assert(StringTypeRange::kThinString.second ==
                   InstanceTypeChecker::kStringMapUpperBound);
+                  */
+    // TODO: StringBuilder
+    CompareInt32AndJumpIf(map, StringTypeRange::kThinString.second,
+                          kUnsignedGreaterThan, deferred_runtime_call);
+
     // Fallthrough to thin string.
 #else
     // TODO(victorgomes): Add fast path for external strings.
+    // TODO: StringBuilder
     Register representation = kScratchRegister;
     movl(representation, instance_type);
     andl(representation, Immediate(kStringRepresentationMask));

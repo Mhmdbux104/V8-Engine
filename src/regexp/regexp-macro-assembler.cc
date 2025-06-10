@@ -395,6 +395,7 @@ int NativeRegExpMacroAssembler::Match(DirectHandle<IrRegExpData> regexp_data,
     subject_ptr = slice->parent();
     slice_offset = slice->offset();
   }
+  DCHECK(!StringShape(subject_ptr).IsStringBuilderNary());
   if (StringShape(subject_ptr).IsThin()) {
     subject_ptr = Cast<ThinString>(subject_ptr)->actual();
   }

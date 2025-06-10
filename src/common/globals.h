@@ -69,6 +69,20 @@ namespace internal {
 #endif
 #endif
 
+#if defined(V8_STRING_BUILDER_NARY)
+#define V8_STRING_BUILDER_NARY_BOOL true
+#define V8_STRING_BUILDER_BUFFER_BOOL false
+#define V8_STRING_BUILDER_CONS_BOOL false
+#elif defined(V8_STRING_BUILDER_BUFFER)
+#define V8_STRING_BUILDER_NARY_BOOL false
+#define V8_STRING_BUILDER_BUFFER_BOOL true
+#define V8_STRING_BUILDER_CONS_BOOL false
+#else
+#define V8_STRING_BUILDER_NARY_BOOL false
+#define V8_STRING_BUILDER_BUFFER_BOOL false
+#define V8_STRING_BUILDER_CONS_BOOL true
+#endif
+
 #if USE_SIMULATOR
 #define USE_SIMULATOR_BOOL true
 #else

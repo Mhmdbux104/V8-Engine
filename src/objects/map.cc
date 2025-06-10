@@ -92,6 +92,12 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
 
       case kThinStringTag:
         return kVisitThinString;
+
+      case kStringBuilderNaryTag:
+        return kVisitStringBuilderNary;
+
+      case kStringBuilderBufferTag:
+        return kVisitStringBuilderBuffer;
     }
     UNREACHABLE();
   }

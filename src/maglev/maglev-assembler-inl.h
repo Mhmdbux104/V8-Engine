@@ -1062,8 +1062,8 @@ inline void MaglevAssembler::LoadThinStringValue(Register result,
     Register scratch = temps.AcquireScratch();
     LoadInstanceType(scratch, string);
     Label ok;
-    static_assert(base::bits::CountPopulation(kThinStringTagBit) == 1);
-    TestInt32AndJumpIfAnySet(scratch, kThinStringTagBit, &ok);
+    AndInt32(scratch, kStringRepresentationMask);
+    CompareInt32AndJumpIf(scratch, kThinStringTag, kEqual, &ok);
     Abort(AbortReason::kUnexpectedValue);
     bind(&ok);
   }
