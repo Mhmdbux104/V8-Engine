@@ -16,6 +16,23 @@
       "message": "The bug was approved to merge back to M132. PTAL.",
       "revId": "555dcc70a14531b1bfdc1c527d44fee85ff5d129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732e954a_8111f596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559997
+      },
+      "writtenOn": "2025-06-10T09:20:36Z",
+      "side": 1,
+      "message": "LTS Sheriff LGTM.",
+      "revId": "555dcc70a14531b1bfdc1c527d44fee85ff5d129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
