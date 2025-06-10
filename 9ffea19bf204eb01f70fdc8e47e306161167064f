@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b558ff7_2198fafa",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T15:56:47Z",
+      "side": 1,
+      "message": "Re-add a code that I removed.",
+      "parentUuid": "77306237_d9061a9d",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 34
+      },
+      "revId": "9ffea19bf204eb01f70fdc8e47e306161167064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4db7bedd_91e4a43d",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-06-10T14:49:51Z",
       "side": 1,
       "message": "worth a documentation comment",
+      "range": {
+        "startLine": 334,
+        "startChar": 15,
+        "endLine": 334,
+        "endChar": 21
+      },
+      "revId": "9ffea19bf204eb01f70fdc8e47e306161167064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecbe1ff_efede1fe",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T15:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4db7bedd_91e4a43d",
       "range": {
         "startLine": 334,
         "startChar": 15,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf50bbb0_85bbb843",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T15:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8697a930_f7d0085a",
+      "range": {
+        "startLine": 341,
+        "startChar": 7,
+        "endLine": 341,
+        "endChar": 13
+      },
+      "revId": "9ffea19bf204eb01f70fdc8e47e306161167064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c431f450_7d30bfb6",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-06-10T14:49:51Z",
       "side": 1,
       "message": "never happens?",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 62
+      },
+      "revId": "9ffea19bf204eb01f70fdc8e47e306161167064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0a6f08_fc8cb545",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T15:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c431f450_7d30bfb6",
       "range": {
         "startLine": 385,
         "startChar": 0,

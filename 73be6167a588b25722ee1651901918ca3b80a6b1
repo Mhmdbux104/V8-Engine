@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e55d2f3_79f7dd65",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T15:56:47Z",
+      "side": 1,
+      "message": "Okay, I am removing the WithTruncation then...",
+      "parentUuid": "94657e89_e15183cc",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 12
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cd502c8_a8661d8d",
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "Yeah, bitwise already semantically truncates its inputs.",
       "parentUuid": "b7b5ad0b_dc8b9022",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 20
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46f8d75_611aa026",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T15:56:47Z",
+      "side": 1,
+      "message": "Yeah, I know, but I\u0027ll add here for completeness, or later if non-eager inlining produce a constant, or something...",
+      "parentUuid": "da96b0b7_315a72cc",
       "range": {
         "startLine": 265,
         "startChar": 0,
