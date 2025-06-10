@@ -33,6 +33,41 @@
       "message": "LGTM, thanks :)\n\nCan you maybe add a repro though?",
       "revId": "5bb6559f21ee9e04f37efe224702ca0e60e73fa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab9f299_51c8eb58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T07:57:33Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5bb6559f21ee9e04f37efe224702ca0e60e73fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d09a88_f3754325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T07:57:33Z",
+      "side": 1,
+      "message": "Discussed offline: the minimal repro is too big and clunky.",
+      "parentUuid": "dd511d63_3caca07b",
+      "revId": "5bb6559f21ee9e04f37efe224702ca0e60e73fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
