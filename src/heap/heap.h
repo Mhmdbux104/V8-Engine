@@ -341,6 +341,9 @@ class Heap final {
   static size_t OldGenerationToSemiSpaceRatio();
   static size_t OldGenerationToSemiSpaceRatioLowMemory();
 
+  static size_t DefaulMinHeapSize();
+  static size_t DefaulMaxHeapSize();
+
   // Calculates the maximum amount of filler that could be required by the
   // given alignment.
   V8_EXPORT_PRIVATE static int GetMaximumFillToAlign(
@@ -1311,7 +1314,7 @@ class Heap final {
       size_t young_generation_size);
   V8_EXPORT_PRIVATE static size_t MinYoungGenerationSize();
   V8_EXPORT_PRIVATE static size_t MinOldGenerationSize();
-  V8_EXPORT_PRIVATE static size_t MaxOldGenerationSize(
+  V8_EXPORT_PRIVATE static size_t MaxOldGenerationSizeFromPhysicalMemory(
       uint64_t physical_memory);
 
   // Returns the capacity of the heap in bytes w/o growing. Heap grows when

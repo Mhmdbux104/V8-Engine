@@ -230,9 +230,10 @@ size_t Heap::HeapSizeFromPhysicalMemory(uint64_t physical_memory) {
                             kHeapLimitMultiplier;
   old_generation =
       std::min(old_generation,
-               static_cast<uint64_t>(MaxOldGenerationSize(physical_memory)));
+               static_cast<uint64_t>(
+                   MaxOldGenerationSizeFromPhysicalMemory(physical_memory)));
   old_generation =
-      std::max({old_generation, static_cast<uint64_t>(V8HeapTrait::kMinSize)});
+      std::max({old_generation, static_cast<uint64_t>(DefaulMinHeapSize())});
   old_generation = RoundUp(old_generation, PageMetadata::kPageSize);
 
   size_t young_generation = YoungGenerationSizeFromOldGenerationSize(
@@ -285,8 +286,8 @@ size_t Heap::AllocatorLimitOnMaxOldGenerationSize() {
 #endif
 }
 
-size_t Heap::MaxOldGenerationSize(uint64_t physical_memory) {
-  size_t max_size = V8HeapTrait::kMaxSize;
+size_t Heap::MaxOldGenerationSizeFromPhysicalMemory(uint64_t physical_memory) {
+  size_t max_size = DefaulMaxHeapSize();
   // Increase the heap size from 2GB to 4GB for 64-bit systems with physical
   // memory at least 16GB. The threshold is set to 15GB to accommodate for some
   // memory being reserved by the hardware.
@@ -5052,13 +5053,23 @@ size_t Heap::DefaultMaxSemiSpaceSize() {
 }
 
 // static
+size_t Heap::DefaulMinHeapSize() {
+  return 128u * Heap::kHeapLimitMultiplier * MB;
+}
+
+// static
+size_t Heap::DefaulMaxHeapSize() {
+  return 1024u * Heap::kHeapLimitMultiplier * MB;
+}
+
+// static
 size_t Heap::OldGenerationToSemiSpaceRatio() {
   DCHECK(!v8_flags.minor_ms);
   // Compute a ration such that when old gen max capacity is set to the highest
   // supported value, young gen max capacity would also be set to the max.
   const size_t max_semi_space_size = DefaultMaxSemiSpaceSize();
   DCHECK_GT(max_semi_space_size, 0);
-  return V8HeapTrait::kMaxSize / max_semi_space_size;
+  return DefaulMaxHeapSize() / max_semi_space_size;
 }
 
 // static
