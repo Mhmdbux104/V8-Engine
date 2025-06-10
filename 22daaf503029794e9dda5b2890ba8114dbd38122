@@ -33,6 +33,24 @@
       "message": "I see you\u0027ve been bitten by the deoptimizer weird indexes...\nLGTM!",
       "revId": "22daaf503029794e9dda5b2890ba8114dbd38122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e11fd1_85e3b0b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-10T13:54:09Z",
+      "side": 1,
+      "message": "The saddest part is that I\u0027ve already had bugs with deoptimizer indices before, but apparently didn\u0027t learn from my mistakes :\u0027(",
+      "parentUuid": "9fcdc688_1efe0122",
+      "revId": "22daaf503029794e9dda5b2890ba8114dbd38122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
