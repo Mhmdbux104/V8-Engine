@@ -16,6 +16,23 @@
       "message": "PTAL! :)",
       "revId": "22daaf503029794e9dda5b2890ba8114dbd38122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcdc688_1efe0122",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T13:50:04Z",
+      "side": 1,
+      "message": "I see you\u0027ve been bitten by the deoptimizer weird indexes...\nLGTM!",
+      "revId": "22daaf503029794e9dda5b2890ba8114dbd38122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
