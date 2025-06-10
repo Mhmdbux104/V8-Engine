@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e97a38c_d09184df",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4451,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-10T06:48:34Z",
+      "side": 1,
+      "message": "I think what Clemens meant (and an earlier comment by me had touched on as well) is to allocate it not in a fixed-size buffer, such that the error handling here won\u0027t be necessary (or will be done implicitly).",
+      "parentUuid": "445ad3df_b60c2cb1",
+      "revId": "98e74b38c7f768442aabb46fcd8122f5d74a7d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f87ba964_651f0538",
         "filename": "src/d8/d8.cc",
         "patchSetId": 7
