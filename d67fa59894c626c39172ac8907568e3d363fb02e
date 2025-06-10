@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e263731_79eb7392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-06-10T07:31:24Z",
+      "side": 1,
+      "message": "This is the CL for patching bytecode/baseline code optimization as we discussed in the last few months.\n\nCurrently this CL only supports patching one kind of bytecode/builtin (GetNamedProperty/LoadICBaseline), and we observed a +0.4% improvement for Speedometer3 on pinpoint win-11-perf and a 0.1% improvement on mac-m1. We also observed a larger improvement (~0.9%) on our local device.\n\nwin-11:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/1159c364110000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/1616eb64110000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/14035419110000\n\nmac-m1:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/1309eb64110000\n\nMore details can be found in this document:\nhttps://docs.google.com/document/d/1tmbaX-kHzTyWGkw3iBYOSqu6PJ8jLWa5GBs15cBY5tk/edit?tab\u003dt.0#heading\u003dh.f4ro0lawnaml",
+      "revId": "d67fa59894c626c39172ac8907568e3d363fb02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
