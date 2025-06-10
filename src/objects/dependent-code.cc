@@ -145,6 +145,7 @@ bool DependentCode::MarkCodeForDeoptimization(
       // deopt reason. Only one group is reported to avoid string concatenation.
       DependencyGroup first_group = static_cast<DependencyGroup>(
           1 << base::bits::CountTrailingZeros32(groups & deopt_groups));
+      if (v8_flags.trace_feedback_serialization) printf("%s", __func__);
       code->SetMarkedForDeoptimization(
           isolate,
           DependentCode::DependencyGroupToLazyDeoptReason(first_group));

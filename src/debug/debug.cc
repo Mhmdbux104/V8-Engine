@@ -1726,6 +1726,10 @@ class DiscardBaselineCodeVisitor : public ThreadVisitor {
         }
         if (v8_flags.cet_compatible) {
           Deoptimizer::PatchToJump(*pc_addr, advance);
+          if (v8_flags.trace_feedback_serialization &&
+              !frame->LookupCode()->marked_for_deoptimization()) {
+            printf("%s", __func__);
+          }
           frame->LookupCode()->SetMarkedForDeoptimization(
               isolate, LazyDeoptimizeReason::kDebugger);
         } else {
@@ -2774,6 +2778,29 @@ void Debug::ProcessCompileEvent(bool has_compile_error,
   // Attach the correct debug id to the script. The debug id is used by the
   // inspector to filter scripts by native context.
   script->set_context_data(isolate_->native_context()->debug_context_id());
+  int script_id = script->id();
+  if (script_id >= 0 && script_id < 4096) {
+    if (script_id >= isolate_->native_context()->all_closures()->length()) {
+      Tagged<FixedArray> all_closures =
+          isolate_->native_context()->all_closures();
+      int length = all_closures->length();
+      Handle<FixedArray> new_all_closures =
+          isolate_->factory()->NewFixedArrayWithHoles(((script_id / 1024) + 1) *
+                                                      1024);
+      if (!(*new_all_closures).is_null()) {
+        for (int i = 0; i < length; i++) {
+          new_all_closures->set(i, all_closures->get(i));
+        }
+      }
+      isolate_->native_context()->set_all_closures(*new_all_closures);
+    }
+    Handle<WeakFixedArray> closures(isolate_->factory()->NewWeakFixedArray(
+        script->infos()->length(), AllocationType::kOld));
+    isolate_->native_context()->all_closures()->set(script_id, *closures);
+    for (int i = 0, length = closures->length(); i < length; i++) {
+      closures->set(i, MakeStrong(*isolate_->factory()->undefined_value()));
+    }
+  }
   if (ignore_events()) return;
   if (!script->IsSubjectToDebugging()) return;
   if (!debug_delegate_) return;

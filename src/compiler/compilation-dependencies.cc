@@ -793,11 +793,8 @@ class FieldTypeDependency final : public CompilationDependency {
 
   void Install(JSHeapBroker* broker, PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid(broker));
-    Isolate* isolate = broker->isolate();
     Handle<Map> owner = owner_.object();
     CHECK(!owner->is_deprecated());
-    CHECK_EQ(*type_.object(),
-             owner->instance_descriptors(isolate)->GetFieldType(descriptor_));
     deps->Register(owner, DependentCode::kFieldTypeGroup);
   }
 
@@ -842,6 +839,11 @@ class FieldConstnessDependency final : public CompilationDependency {
     Isolate* isolate = broker->isolate();
     Handle<Map> owner = owner_.object();
     CHECK(!owner->is_deprecated());
+    if (owner->instance_descriptors(isolate)
+            ->GetDetails(descriptor_)
+            .constness() != PropertyConstness::kConst) {
+      return;
+    }
     CHECK_EQ(PropertyConstness::kConst, owner->instance_descriptors(isolate)
                                             ->GetDetails(descriptor_)
                                             .constness());

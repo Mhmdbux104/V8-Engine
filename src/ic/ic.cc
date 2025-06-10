@@ -2256,6 +2256,18 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
     }
     DirectHandle<Object> handler =
         StoreElementHandler(monomorphic_map, store_mode);
+    Tagged<NativeContext> native_context = isolate()->raw_native_context();
+    if ((*receiver_map == native_context->js_array_holey_smi_elements_map() &&
+         (*new_receiver_map == native_context->js_array_holey_elements_map() ||
+          *new_receiver_map ==
+              native_context->js_array_holey_double_elements_map())) ||
+        (*receiver_map == native_context->js_array_packed_smi_elements_map() &&
+         (*new_receiver_map == native_context->js_array_packed_elements_map() ||
+          *new_receiver_map ==
+              native_context->js_array_packed_double_elements_map()))) {
+      nexus()->vector()->set_smi_elements_to_non_smi_elements_state(
+          SmiElementsToNonSmiElementsState::kTrue);
+    }
     return ConfigureVectorState(DirectHandle<Name>(), monomorphic_map, handler);
   }
 
