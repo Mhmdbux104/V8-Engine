@@ -336,6 +336,13 @@ class V8_EXPORT_PRIVATE CallDescriptor final
 
   EncodedCSignature ToEncodedCSignature() const;
 
+  bool IsForRuntimeFunctionCall() const {
+    return runtime_function_id_.has_value();
+  }
+  Runtime::FunctionId runtime_function_id() const {
+    return runtime_function_id_.value();
+  }
+
  private:
   void ComputeParamCounts() const;
 
@@ -359,6 +366,10 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   const char* const debug_name_;
 
   uint64_t signature_hash_;
+
+  // If this is a descriptor for a call to a runtime function,
+  // {runtime_function_id_} will contain the corresponding ID.
+  std::optional<Runtime::FunctionId> runtime_function_id_;
 
   mutable std::optional<size_t> gp_param_count_;
   mutable std::optional<size_t> fp_param_count_;
