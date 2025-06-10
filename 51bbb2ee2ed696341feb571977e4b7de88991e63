@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc3d0b9a_cd9e73aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-10T12:49:22Z",
+      "side": 1,
+      "message": "LGTM from my side, modulo Nico\u0027s comment which I support :)",
+      "revId": "51bbb2ee2ed696341feb571977e4b7de88991e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f56bea55_74e187a7",
