@@ -6,6 +6,7 @@
 #define V8_HEAP_SCAVENGER_H_
 
 #include <atomic>
+#include <utility>
 
 #include "src/base/platform/condition-variable.h"
 #include "src/heap/base/worklist.h"
@@ -249,6 +250,12 @@ class ScavengerCollector {
 
   void CompleteSweepingQuarantinedPagesIfNeeded();
 
+  void PrepareForNextScavenge() { preparation_.Start(); }
+  void CancelPreparationForNextScavenge() { preparation_.Stop(); }
+  void RegisterNewSegmentForPreparation(std::pair<Address, Address> segment) {
+    preparation_.PushSegment(segment);
+  }
+
  private:
   class JobTask : public v8::JobTask {
    public:
@@ -353,6 +360,53 @@ class ScavengerCollector {
     std::unique_ptr<JobHandle> job_handle_;
   };
 
+  class PreparationForNextScavenge {
+   public:
+    using Segment = std::pair<Address, Address>;
+
+    explicit PreparationForNextScavenge(ScavengerCollector* collector)
+        : collector_(collector) {}
+    ~PreparationForNextScavenge() { Stop(); }
+
+    void Start();
+    void Stop();
+
+    void PushSegment(Segment segment);
+
+   private:
+    static constexpr Segment kNoSegments = {kNullAddress, kNullAddress};
+
+    class JobTask : public v8::JobTask {
+     public:
+      explicit JobTask(PreparationForNextScavenge& preparation);
+
+      void Run(JobDelegate* delegate) override;
+
+      size_t GetMaxConcurrency(size_t worker_count) const override {
+        static constexpr size_t kMaxConcurrency = 4;
+        return std::min(kMaxConcurrency,
+                        worker_count + preparation_.num_segments_.load(
+                                           std::memory_order_relaxed));
+      }
+
+      uint64_t trace_id() const { return trace_id_; }
+
+     private:
+      PreparationForNextScavenge& preparation_;
+      Heap* const heap_;
+      const uint64_t trace_id_;
+    };
+
+    Segment PopSegment();
+
+    ScavengerCollector* const collector_;
+    std::vector<Segment> segments_;
+    base::Mutex mutex_;
+    std::unique_ptr<JobHandle> job_handle_;
+    uint64_t job_trace_id_;
+    std::atomic_size_t num_segments_;
+  };
+
   void MergeSurvivingNewLargeObjects(
       const SurvivingNewLargeObjectsMap& objects);
 
@@ -378,6 +432,7 @@ class ScavengerCollector {
   SurvivingNewLargeObjectsMap surviving_new_large_objects_;
   std::atomic<size_t> estimate_concurrency_{0};
   QuarantinedPageSweeper quarantined_page_sweeper_;
+  PreparationForNextScavenge preparation_;
 
   friend class Scavenger;
 };

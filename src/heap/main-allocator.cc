@@ -19,6 +19,7 @@
 #include "src/heap/new-spaces.h"
 #include "src/heap/page-metadata-inl.h"
 #include "src/heap/paged-spaces.h"
+#include "src/heap/scavenger.h"
 #include "src/heap/spaces.h"
 
 namespace v8 {
@@ -449,7 +450,9 @@ Heap* AllocatorPolicy::isolate_heap() const {
 bool SemiSpaceNewSpaceAllocatorPolicy::EnsureAllocation(
     int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin) {
   std::optional<base::MutexGuard> guard;
-  if (allocator_->in_gc()) guard.emplace(space_->mutex());
+  if (allocator_->in_gc()) {
+    guard.emplace(space_->mutex());
+  }
 
   FreeLinearAllocationAreaUnsynchronized();
 
@@ -521,6 +524,18 @@ void SemiSpaceNewSpaceAllocatorPolicy::
 
   Address current_top = allocator_->top();
   Address current_limit = allocator_->limit();
+
+  DCHECK_NE(current_top, kNullAddress);
+  if (allocator_->SupportsPendingAllocation()) {
+    DCHECK(!allocator_->in_gc());
+    Address original_top =
+        allocator_->linear_area_original_data().GetTopAndLimit().first;
+    DCHECK_NE(original_top, kNullAddress);
+    if (current_top != original_top) {
+      space_->heap_->scavenger_collector_->RegisterNewSegmentForPreparation(
+          {original_top, current_top});
+    }
+  }
 
   allocator_->AdvanceAllocationObservers();
   allocator_->ResetLab(kNullAddress, kNullAddress, kNullAddress);

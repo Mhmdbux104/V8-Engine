@@ -8,7 +8,9 @@
 #include <atomic>
 #include <optional>
 #include <unordered_map>
+#include <utility>
 
+#include "src/base/debug/stack_trace.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate-inl.h"
@@ -29,6 +31,7 @@
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/memory-chunk-layout.h"
+#include "src/heap/memory-chunk-metadata.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata-inl.h"
 #include "src/heap/mutable-page-metadata.h"
@@ -303,7 +306,10 @@ void ScavengerCollector::JobTask::ConcurrentScavengePages(
 }
 
 ScavengerCollector::ScavengerCollector(Heap* heap)
-    : isolate_(heap->isolate()), heap_(heap), quarantined_page_sweeper_(heap) {}
+    : isolate_(heap->isolate()),
+      heap_(heap),
+      quarantined_page_sweeper_(heap),
+      preparation_(this) {}
 
 namespace {
 
@@ -393,12 +399,9 @@ class YoungGenerationConservativeStackVisitor
         [](const PageMetadata* page) {
           return page->marking_bitmap()->IsClean();
         }));
-    DCHECK(std::all_of(
-        isolate_->heap()->semi_space_new_space()->from_space().begin(),
-        isolate_->heap()->semi_space_new_space()->from_space().end(),
-        [](const PageMetadata* page) {
-          return page->marking_bitmap()->IsClean();
-        }));
+    USE(isolate_);
+    // from space should have markbits set as a partial object start bitmap from
+    // the preparation job.
   }
 
   ~YoungGenerationConservativeStackVisitor() {
@@ -408,10 +411,8 @@ class YoungGenerationConservativeStackVisitor
         [](const PageMetadata* page) {
           return page->marking_bitmap()->IsClean();
         }));
-    for (PageMetadata* page :
-         isolate_->heap()->semi_space_new_space()->from_space()) {
-      page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
-    }
+    // From space markbits will be cleared regardless of this visitor after CSS
+    // is done.
   }
 
  private:
@@ -444,9 +445,10 @@ class YoungGenerationConservativeStackVisitor
                                 MarkingBitmap* bitmap) {
     DCHECK_EQ(object_size, object->Size());
     Address object_address = object->address();
-    if (object_address + object_size <
+    if (object_address + ALIGN_TO_ALLOCATION_ALIGNMENT(object_size) <
         PageMetadata::FromHeapObject(object)->area_end()) {
-      MarkingBitmap::MarkBitFromAddress(bitmap, object_address + object_size)
+      MarkingBitmap::MarkBitFromAddress(
+          bitmap, object_address + ALIGN_TO_ALLOCATION_ALIGNMENT(object_size))
           .Set<AccessMode::NON_ATOMIC>();
     }
   }
@@ -775,19 +777,34 @@ size_t ScavengerCollector::QuarantinedPageSweeper::JobTask::SweepPage(
   Address start = page->area_start();
   std::sort(pinned_objects_on_page.begin(), pinned_objects_on_page.end());
   size_t filler_size_on_page = 0;
-  for (const auto& [object_adress, object_size] : pinned_objects_on_page) {
-    DCHECK_LE(start, object_adress);
-    if (start != object_adress) {
-      size_t filler_size = object_adress - start;
+  const bool should_set_markbits = chunk->IsToPage();
+  MarkingBitmap* bitmap = page->marking_bitmap();
+  DCHECK(bitmap->IsClean());
+  for (const auto& [object_address, object_size] : pinned_objects_on_page) {
+    if (should_set_markbits) {
+      MarkingBitmap::MarkBitFromAddress(bitmap, object_address)
+          .Set<AccessMode::NON_ATOMIC>();
+    }
+    DCHECK_LE(start, object_address);
+    if (start != object_address) {
+      size_t filler_size = object_address - start;
       free_space_handler(heap_, start, filler_size, should_zap_);
+      if (should_set_markbits) {
+        MarkingBitmap::MarkBitFromAddress(bitmap, start)
+            .Set<AccessMode::NON_ATOMIC>();
+      }
       filler_size_on_page += filler_size;
     }
-    start = object_adress + object_size;
+    start = object_address + object_size;
   }
   Address end = page->area_end();
   if (start != end) {
     size_t filler_size = end - start;
     free_space_handler(heap_, start, filler_size, should_zap_);
+    if (should_set_markbits) {
+      MarkingBitmap::MarkBitFromAddress(bitmap, start)
+          .Set<AccessMode::NON_ATOMIC>();
+    }
     filler_size_on_page += filler_size;
   }
   return filler_size_on_page;
@@ -814,6 +831,8 @@ void ScavengerCollector::CollectGarbage() {
 
   DCHECK(surviving_new_large_objects_.empty());
   DCHECK(!quarantined_page_sweeper_.IsSweeping());
+
+  preparation_.Stop();
 
   SemiSpaceNewSpace* new_space = SemiSpaceNewSpace::From(heap_->new_space());
   new_space->GarbageCollectionPrologue();
@@ -898,6 +917,10 @@ void ScavengerCollector::CollectGarbage() {
         heap_->IterateRootsForPrecisePinning(&handles_visitor);
       }
     }
+    for (PageMetadata* page : new_space->from_space()) {
+      page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
+    }
+
     const bool is_using_precise_pinning =
         heap_->ShouldUsePrecisePinningForMinorGC();
     if (is_using_precise_pinning) {
@@ -1350,6 +1373,137 @@ void ScavengerCollector::ClearOldEphemerons() {
       ++it;
     }
   }
+}
+
+ScavengerCollector::PreparationForNextScavenge::JobTask::JobTask(
+    PreparationForNextScavenge& preparation)
+    : preparation_(preparation),
+      heap_(preparation_.collector_->heap_),
+      trace_id_(reinterpret_cast<uint64_t>(this) ^
+                heap_->tracer()->CurrentEpoch(GCTracer::Scope::SCAVENGER)) {}
+
+void ScavengerCollector::PreparationForNextScavenge::JobTask::Run(
+    JobDelegate* delegate) {
+  // DCHECK(!delegate->IsJoiningThread());
+  TRACE_GC_EPOCH_WITH_FLOW(
+      heap_->tracer(), GCTracer::Scope::SCAVENGER_BACKGROUND_PREPARATION,
+      ThreadKind::kBackground, trace_id(),
+      TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
+  PtrComprCageBase cage_base(heap_->isolate());
+  while (true) {
+    if (delegate->ShouldYield()) {
+      TRACE_GC_NOTE("Scavenger preparation job preempted");
+      return;
+    }
+    const Segment segment = preparation_.PopSegment();
+    if (segment == kNoSegments) {
+      return;
+    }
+    Address start = segment.first;
+    DCHECK_NE(start, kNullAddress);
+    MemoryChunk* chunk = MemoryChunk::FromAddress(start);
+    DCHECK(chunk->IsToPage());
+    MutablePageMetadata* page =
+        static_cast<MutablePageMetadata*>(chunk->Metadata());
+    Address end = segment.second;
+    DCHECK_NE(end, kNullAddress);
+    DCHECK(page->ContainsLimit(end));
+    MarkingBitmap* bitmap = page->marking_bitmap();
+    Address current_object = start;
+    while (current_object < end) {
+      MarkingBitmap::MarkBitFromAddress(bitmap, current_object)
+          .Set<AccessMode::ATOMIC>();
+      Tagged<HeapObject> obj(HeapObject::FromAddress(current_object));
+      MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
+      const int size = obj->SizeFromMap(map_word.ToMap());
+      DCHECK_LT(0, size);
+      current_object += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
+    }
+    if (current_object != chunk->Metadata()->area_end()) {
+      MarkingBitmap::MarkBitFromAddress(bitmap, current_object)
+          .Set<AccessMode::ATOMIC>();
+    }
+  }
+  UNREACHABLE();
+}
+
+void ScavengerCollector::PreparationForNextScavenge::Start() {
+  if (job_handle_ && job_handle_->IsValid()) {
+    return;
+  }
+
+  if (collector_->heap_->incremental_marking()->IsMarking()) {
+    return;
+  }
+
+  DCHECK(segments_.empty());
+
+  SemiSpaceNewSpace* new_space = collector_->heap_->semi_space_new_space();
+  Address age_mark = new_space->age_mark();
+  PageMetadata* page = new_space->to_space().first_non_quarantined_page();
+  while (page &&
+         page->Chunk()->IsFlagSet(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK)) {
+    if (page->ContainsLimit(age_mark)) {
+      segments_.push_back({page->area_start(), age_mark});
+    } else {
+      segments_.push_back({page->area_start(), page->area_end()});
+    }
+    page = page->next_page();
+  }
+
+  num_segments_.store(segments_.size(), std::memory_order_relaxed);
+
+  auto job = std::make_unique<JobTask>(*this);
+  job_trace_id_ = job->trace_id();
+  TRACE_GC_NOTE_WITH_FLOW("Scavenger preparation job started", job_trace_id_,
+                          TRACE_EVENT_FLAG_FLOW_OUT);
+  job_handle_ = V8::GetCurrentPlatform()->PostJob(v8::TaskPriority::kBestEffort,
+                                                  std::move(job));
+}
+
+void ScavengerCollector::PreparationForNextScavenge::Stop() {
+  if (!job_handle_ || !job_handle_->IsValid()) {
+    return;
+  }
+  TRACE_GC_NOTE_WITH_FLOW("Scavenger preparation job stopped", job_trace_id_,
+                          TRACE_EVENT_FLAG_FLOW_IN);
+  job_handle_->Join();
+  segments_.clear();
+}
+
+void ScavengerCollector::PreparationForNextScavenge::PushSegment(
+    Segment segment) {
+  DCHECK_NE(segment.first, kNullAddress);
+  DCHECK_NE(segment.second, kNullAddress);
+  DCHECK_LT(segment.first, segment.second);
+  if (!job_handle_ || !job_handle_->IsValid()) {
+    return;
+  }
+  {
+    base::MutexGuard guard(mutex_);
+    DCHECK_EQ(num_segments_, segments_.size());
+    segments_.push_back(segment);
+    num_segments_.fetch_add(1, std::memory_order_relaxed);
+  }
+  job_handle_->NotifyConcurrencyIncrease();
+}
+
+ScavengerCollector::PreparationForNextScavenge::Segment
+ScavengerCollector::PreparationForNextScavenge::PopSegment() {
+  if (num_segments_.load(std::memory_order_relaxed) == 0) {
+    return kNoSegments;
+  }
+  base::MutexGuard guard(mutex_);
+  DCHECK_EQ(num_segments_, segments_.size());
+  if (segments_.empty()) {
+    DCHECK_EQ(0, num_segments_.load(std::memory_order_relaxed));
+    return kNoSegments;
+  }
+  DCHECK_GT(num_segments_.load(std::memory_order_relaxed), 0);
+  num_segments_.fetch_sub(1, std::memory_order_relaxed);
+  Segment segment = segments_.back();
+  segments_.pop_back();
+  return segment;
 }
 
 void Scavenger::Finalize() {

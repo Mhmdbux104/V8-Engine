@@ -71,6 +71,7 @@
 #include "src/heap/parked-scope.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/safepoint.h"
+#include "src/heap/scavenger.h"
 #include "src/ic/stub-cache.h"
 #include "src/init/bootstrapper.h"
 #include "src/init/setup-isolate.h"
@@ -5972,6 +5973,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 #endif  // defined(V8_USE_PERFETTO)
 
   initialized_ = true;
+
+  if (!v8_flags.minor_ms && heap_.new_space()) {
+    heap_.scavenger_collector_->PrepareForNextScavenge();
+  }
 
   return true;
 }
