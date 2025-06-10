@@ -4591,8 +4591,9 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableStringFromCodePointAt(string, index);
   }
 
-  V<String> StringSubstring(V<String> string, V<Word32> start, V<Word32> end) {
-    return ReduceIfReachableStringSubstring(string, start, end);
+  V<String> StringSubstring(V<String> string, V<Word32> start, V<Word32> end,
+                            StringSubstringMode mode) {
+    return ReduceIfReachableStringSubstring(string, start, end, mode);
   }
 
   V<String> StringConcat(V<Smi> length, V<String> left, V<String> right) {

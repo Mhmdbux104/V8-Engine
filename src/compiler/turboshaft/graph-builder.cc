@@ -1941,9 +1941,11 @@ OpIndex GraphBuilder::Process(
       return __ StringFromCodePointAt(Map(node->InputAt(0)),
                                       Map(node->InputAt(1)));
 
-    case IrOpcode::kStringSubstring:
+    case IrOpcode::kStringSubstring: {
+      StringSubstringMode mode = OpParameter<StringSubstringMode>(node->op());
       return __ StringSubstring(Map(node->InputAt(0)), Map(node->InputAt(1)),
-                                Map(node->InputAt(2)));
+                                Map(node->InputAt(2)), mode);
+    }
 
     case IrOpcode::kStringConcat:
       return __ StringConcat(Map(node->InputAt(0)), Map(node->InputAt(1)),

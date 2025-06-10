@@ -15,6 +15,7 @@
 #include "src/compiler/common-operator.h"
 #include "src/compiler/graph-reducer.h"
 #include "src/compiler/linkage.h"
+#include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
 // For TNode types.
 #include "src/compiler/allocation-builder-inl.h"
@@ -453,11 +454,12 @@ TNode<Number> JSGraphAssembler::NumberBitwiseOr(TNode<Number> lhs,
       graph()->NewNode(simplified()->NumberBitwiseOr(), lhs, rhs));
 }
 
-TNode<String> JSGraphAssembler::StringSubstring(TNode<String> string,
+TNode<String> JSGraphAssembler::StringSubstring(StringSubstringMode mode,
+                                                TNode<String> string,
                                                 TNode<Number> from,
                                                 TNode<Number> to) {
-  return AddNode<String>(graph()->NewNode(
-      simplified()->StringSubstring(), string, from, to, effect(), control()));
+  return AddNode<String>(
+      graph()->NewNode(simplified()->StringSubstring(mode), string, from, to));
 }
 
 TNode<Boolean> JSGraphAssembler::ObjectIsCallable(TNode<Object> value) {

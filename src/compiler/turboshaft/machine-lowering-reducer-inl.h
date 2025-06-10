@@ -2592,10 +2592,47 @@ class MachineLoweringReducer : public Next {
 #endif  // V8_INTL_SUPPORT
 
   V<String> REDUCE(StringSubstring)(V<String> string, V<Word32> start,
-                                    V<Word32> end) {
-    V<WordPtr> s = __ ChangeInt32ToIntPtr(start);
-    V<WordPtr> e = __ ChangeInt32ToIntPtr(end);
-    return __ CallBuiltin_StringSubstring(isolate_, string, s, e);
+                                    V<Word32> end, StringSubstringMode mode) {
+    Label<String> done(this);
+    ScopedVar<Word32> s(this, start);
+    ScopedVar<Word32> e(this, end);
+    switch (mode) {
+      case StringSubstringMode::kEmptyIfFromMoreThanTo: {
+        GOTO_IF(__ Int32LessThanOrEqual(end, start), done,
+                __ EmptyStringConstant());
+        break;
+      }
+      case StringSubstringMode::kSwapIfFromMoreThanTo: {
+        IF (UNLIKELY(__ Int32LessThanOrEqual(end, start))) {
+          GOTO_IF(__ Word32Equal(s, e), done, __ EmptyStringConstant());
+          s = end;
+          e = start;
+        }
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+
+    // Invariant: s < e.
+
+    // If e < 0 (we end before the string starts), empty string.
+    GOTO_IF(__ Int32LessThanOrEqual(e, 0), done, __ EmptyStringConstant());
+    // If string.length <= s (we start after the string ends), empty string.
+    V<Word32> string_length = __ StringLength(string);
+    GOTO_IF(__ Int32LessThanOrEqual(string_length, s), done,
+            __ EmptyStringConstant());
+
+    // Otherwise, clamp s and e to 0 and string.length, respectively.
+    s = __ Word32Select(__ Int32LessThan(s, 0), 0, s);
+    e = __ Word32Select(__ Int32LessThan(string_length, e), string_length, e);
+
+    GOTO(done, __ CallBuiltin_StringSubstring(isolate_, string,
+                                              __ ChangeInt32ToIntPtr(s),
+                                              __ ChangeInt32ToIntPtr(e)));
+
+    BIND(done, result);
+    return result;
   }
 
   V<String> REDUCE(StringConcat)(V<Smi> length, V<String> left,

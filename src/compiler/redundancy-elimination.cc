@@ -7,6 +7,7 @@
 #include "src/compiler/common-operator.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/node-properties.h"
+#include "src/compiler/operator.h"
 #include "src/compiler/simplified-operator.h"
 
 namespace v8 {
@@ -50,7 +51,6 @@ Reduction RedundancyElimination::Reduce(Node* node) {
     case IrOpcode::kStringCharCodeAt:
     case IrOpcode::kStringCodePointAt:
     case IrOpcode::kStringFromCodePointAt:
-    case IrOpcode::kStringSubstring:
 #define SIMPLIFIED_OP(Opcode) case IrOpcode::k##Opcode:
       SIMPLIFIED_CHECKED_OP_LIST(SIMPLIFIED_OP)
       SIMPLIFIED_BIGINT_BINOP_LIST(SIMPLIFIED_OP)
