@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94657e89_e15183cc",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-10T14:49:51Z",
+      "side": 1,
+      "message": "Hm, but then by that reasoning, TF also calls division `Int32Div` (and there\u0027s no way to do integer division without either truncation or rounding). With simple architectural Int32Add we\u0027re either truncating overflow, or know that we will never overflow. I\u0027m ok with not adding explicit `WithTrunction` but it should be consistent.",
+      "parentUuid": "28c575b7_b37794fc",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 12
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cd502c8_a8661d8d",
         "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
         "patchSetId": 9
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "I think you\u0027re right for the arith operation inputs. I added a IsIntN function to check int-ness.\n\nFor bitwise operators it should be fine, right? We can truncate the value to int32, since that\u0027s what the operator will do.",
       "parentUuid": "afc6585e_98f78cb5",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 20
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da96b0b7_315a72cc",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-10T14:49:51Z",
+      "side": 1,
+      "message": "Yeah, bitwise already semantically truncates its inputs.",
+      "parentUuid": "b7b5ad0b_dc8b9022",
       "range": {
         "startLine": 265,
         "startChar": 0,

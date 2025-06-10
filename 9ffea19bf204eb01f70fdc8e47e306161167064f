@@ -16,6 +16,115 @@
       "message": "PTAL again!",
       "revId": "9ffea19bf204eb01f70fdc8e47e306161167064f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b6958a_0e4f0fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-10T14:49:51Z",
+      "side": 1,
+      "message": "I\u0027m surprised there aren\u0027t any tests that failed with the previous issues and the one I mentioned here, probably worth adding",
+      "revId": "9ffea19bf204eb01f70fdc8e47e306161167064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77306237_d9061a9d",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-10T14:49:51Z",
+      "side": 1,
+      "message": "can this case ever be true now?",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 34
+      },
+      "revId": "9ffea19bf204eb01f70fdc8e47e306161167064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db7bedd_91e4a43d",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-10T14:49:51Z",
+      "side": 1,
+      "message": "worth a documentation comment",
+      "range": {
+        "startLine": 334,
+        "startChar": 15,
+        "endLine": 334,
+        "endChar": 21
+      },
+      "revId": "9ffea19bf204eb01f70fdc8e47e306161167064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8697a930_f7d0085a",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-10T14:49:51Z",
+      "side": 1,
+      "message": "this check for the range, but not the int-ness, so e.g. `0.5` will succeed (and thus `(0.5 + 0.5) | 0` will truncate the add to zero).",
+      "range": {
+        "startLine": 341,
+        "startChar": 7,
+        "endLine": 341,
+        "endChar": 13
+      },
+      "revId": "9ffea19bf204eb01f70fdc8e47e306161167064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c431f450_7d30bfb6",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-10T14:49:51Z",
+      "side": 1,
+      "message": "never happens?",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 62
+      },
+      "revId": "9ffea19bf204eb01f70fdc8e47e306161167064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
