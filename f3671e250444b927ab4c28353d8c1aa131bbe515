@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8633eb_a214e367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-10T06:30:41Z",
+      "side": 1,
+      "message": "Consider:\n\n```\nlet arr \u003d [...];\nif (debug) {\n  arr.map(DebugPrint);\n}\n...\n```\n\nIn such a case, deopting in the `if` instead of inlining .map is probably better, since it would allow eliding the array with escape analysis, and it would avoid the opaque call to DebugPrint that would require Load Elimination to wipe its state.\n\nThat being said, I can believe in the majority of cases, inlining a builtin won\u0027t produce a subgraph that contains opaque calls or too many side effects that would block optimizations... Maybe a more precise approach would be to white-list specific builtins or blacklist specific builtins? Might be too much trouble for not much gains though.",
+      "parentUuid": "ae99c6da_c87c1e90",
+      "revId": "f3671e250444b927ab4c28353d8c1aa131bbe515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cf9e0b4_31cce034",
