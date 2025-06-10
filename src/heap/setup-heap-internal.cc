@@ -45,6 +45,8 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/smi.h"
 #include "src/objects/source-text-module.h"
+#include "src/objects/string-builder-buffer.h"
+#include "src/objects/string-builder-nary.h"
 #include "src/objects/string.h"
 #include "src/objects/synthetic-module.h"
 #include "src/objects/template-objects-inl.h"
@@ -1013,6 +1015,15 @@ bool Heap::CreateImportantReadOnlyObjects() {
       *factory->NewHeapNumber<AllocationType::kReadOnly>(-0.0));
   DCHECK(std::signbit(Object::NumberValue(roots.minus_zero_value())));
 
+  return true;
+}
+
+bool Heap::CreateReadOnlyObjects() {
+  HandleScope initial_objects_handle_scope(isolate());
+  Factory* factory = isolate()->factory();
+  ReadOnlyRoots roots(this);
+  Tagged<HeapObject> obj;
+
   set_nan_value(*factory->NewHeapNumber<AllocationType::kReadOnly>(
       std::numeric_limits<double>::quiet_NaN()));
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
@@ -1037,15 +1048,6 @@ bool Heap::CreateImportantReadOnlyObjects() {
       *factory->NewHeapNumber<AllocationType::kReadOnly>(kSmiMinValue));
   set_smi_max_value_plus_one(
       *factory->NewHeapNumber<AllocationType::kReadOnly>(0.0 - kSmiMinValue));
-
-  return true;
-}
-
-bool Heap::CreateReadOnlyObjects() {
-  HandleScope initial_objects_handle_scope(isolate());
-  Factory* factory = isolate()->factory();
-  ReadOnlyRoots roots(this);
-  Tagged<HeapObject> obj;
 
   {
     AllocationResult alloc =

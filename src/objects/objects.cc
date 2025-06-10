@@ -95,6 +95,8 @@
 #include "src/objects/property-details.h"
 #include "src/objects/prototype.h"
 #include "src/objects/slots-atomic-inl.h"
+#include "src/objects/string-builder-buffer.h"
+#include "src/objects/string-builder-nary.h"
 #include "src/objects/string-comparator.h"
 #include "src/objects/string-set-inl.h"
 #include "src/objects/struct-inl.h"

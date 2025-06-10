@@ -233,7 +233,11 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
   TNode<String> AppendStringSlice(TNode<Context> context,
                                   TNode<String> to_string,
                                   TNode<String> from_string,
-                                  TNode<Smi> slice_start, TNode<Smi> slice_end);
+                                  TNode<Smi> slice_start, TNode<Smi> slice_end,
+                                  TVariable<BoolT>* var_is_first_slice);
+  TNode<String> AppendStringSlice_MutateInputStringBuilder(
+      TNode<Context> context, TNode<String> to_string,
+      TNode<String> from_string, TNode<Smi> slice_start, TNode<Smi> slice_end);
   TNode<String> RegExpReplaceGlobalSimpleString(TNode<Context> context,
                                                 TNode<JSRegExp> regexp,
                                                 TNode<String> subject,
