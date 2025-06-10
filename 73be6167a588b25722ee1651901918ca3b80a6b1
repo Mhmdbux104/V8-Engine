@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0ea244_05c7c0a4",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T13:48:10Z",
+      "side": 1,
+      "message": "Yes, that was my plan.",
+      "parentUuid": "39645c05_8ed2197a",
+      "range": {
+        "startLine": 599,
+        "startChar": 31,
+        "endLine": 599,
+        "endChar": 35
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87c82e69_f53a6683",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-06T13:11:38Z",
       "side": 1,
       "message": "const despite mutating `graph_`?",
+      "range": {
+        "startLine": 346,
+        "startChar": 52,
+        "endLine": 346,
+        "endChar": 57
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41681f05_ae0d5ddf",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T13:48:10Z",
+      "side": 1,
+      "message": "Sorry, this was some other experiment...",
+      "parentUuid": "87c82e69_f53a6683",
       "range": {
         "startLine": 346,
         "startChar": 52,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28c575b7_b37794fc",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T13:48:10Z",
+      "side": 1,
+      "message": "Not sure if I agree. The Int32DivideWithTruncation has a different semantics, since we are truncating non numeric results.\n\nInt32Add is the simple architecture int32add. For this same reason, TF calls it Int32Add and TS calls it Word32Add. (I guess going even further to not differentiate Int32 and Uint32).",
+      "parentUuid": "30f3bc4d_d9569b1d",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 12
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cd502c8_a8661d8d",
         "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
         "patchSetId": 9
@@ -83,6 +155,30 @@
       "writtenOn": "2025-06-06T13:11:38Z",
       "side": 1,
       "message": "what if, instead of a backwards walk here, we did something similar to the decompression optimisation, and added a CanTruncate bit to ValueNode that is updated during graph building? Then you wouldn\u0027t have to limit yourself to single uses.",
+      "range": {
+        "startLine": 262,
+        "startChar": 7,
+        "endLine": 262,
+        "endChar": 18
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb410db4_bd632559",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T13:48:10Z",
+      "side": 1,
+      "message": "I like the idea and I was thinking to do this as well. But let\u0027s first land a simplified version. I added a TODO.",
+      "parentUuid": "7cd502c8_a8661d8d",
       "range": {
         "startLine": 262,
         "startChar": 7,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b5ad0b_dc8b9022",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T13:48:10Z",
+      "side": 1,
+      "message": "I think you\u0027re right for the arith operation inputs. I added a IsIntN function to check int-ness.\n\nFor bitwise operators it should be fine, right? We can truncate the value to int32, since that\u0027s what the operator will do.",
+      "parentUuid": "afc6585e_98f78cb5",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 20
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef9a0383_b311fbf2",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-06-06T13:11:38Z",
       "side": 1,
       "message": "is this correct? What if you have `(1 / (1 / 10)) | 0`? These are all integers but there\u0027s non-truncatable intermediate values.",
+      "range": {
+        "startLine": 289,
+        "startChar": 19,
+        "endLine": 289,
+        "endChar": 33
+      },
+      "revId": "73be6167a588b25722ee1651901918ca3b80a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b6c16d_9bf044e8",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T13:48:10Z",
+      "side": 1,
+      "message": "Thanks for finding this issue. So I separated CanTruncate with IsIntN.\n\nI also removed the division in nested operators, since we cannot guarantee that the result of a division is an int.",
+      "parentUuid": "ef9a0383_b311fbf2",
       "range": {
         "startLine": 289,
         "startChar": 19,
