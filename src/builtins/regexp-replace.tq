@@ -187,6 +187,18 @@ transitioning builtin RegExpReplace(
           RegExpReplaceFastGlobalCallable(regexp, string, replaceFn) :
           StringReplaceNonGlobalRegExpWithFunction(string, regexp, replaceFn);
     }
+    case (replaceString: String): {
+      try {
+        if (StringIndexOf(
+                replaceString, SingleCharacterStringConstant('$'), 0) != -1) {
+          goto Runtime;
+        }
+
+        return RegExpReplaceFastString(regexp, string, replaceString);
+      } label Runtime deferred {
+        return RegExpReplaceRT(context, regexp, string, replaceString);
+      }
+    }
     case (JSAny): {
       const stableRegexp: JSRegExp = regexp;
       const replaceString: String = ToString_Inline(replaceValue);
