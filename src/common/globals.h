@@ -2561,6 +2561,13 @@ inline std::ostream& operator<<(std::ostream& os, TieringState marker) {
 
 #endif  // !V8_ENABLE_LEAPTIERING
 
+enum class SmiElementsToNonSmiElementsState : int32_t {
+  kPending,
+  kTrue,
+  kFalse,
+  kComposited,
+};
+
 // State machine:
 // S(tate)0: kPending
 // S1: kEarlySparkplug
@@ -2589,6 +2596,12 @@ enum class CachedTieringDecision : int32_t {
   kDelayMaglev,
   kEarlyMaglev,
   kEarlyTurbofan,
+  kNormal,
+};
+
+enum class CachedTieringDecisionBySerialization : int32_t {
+  kPending,
+  kRightNowOptimize,
   kNormal,
 };
 

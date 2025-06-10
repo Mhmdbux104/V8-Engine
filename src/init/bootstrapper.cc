@@ -6080,7 +6080,7 @@ bool Genesis::InstallABunchOfRandomThings() {
 
   auto fast_template_instantiations_cache =
       isolate()->factory()->NewFixedArrayWithHoles(
-          TemplateInfo::kFastTemplateInstantiationsCacheSize);
+          TemplateInfo::kFastTemplateInstantiationsCacheSize * 2);
   native_context()->set_fast_template_instantiations_cache(
       *fast_template_instantiations_cache);
 
@@ -6510,6 +6510,9 @@ bool Genesis::InstallABunchOfRandomThings() {
         OrderedHashSet::Allocate(isolate(), 0).ToHandleChecked();
     native_context()->set_atomics_waitasync_promises(*promises);
   }
+
+  native_context()->set_all_closures(
+      *isolate()->factory()->NewFixedArrayWithHoles(1024));
 
   return true;
 }
