@@ -3199,6 +3199,10 @@ class TurboshaftAssemblerOpInterface
   void WasmStackCheck(WasmStackCheckOp::Kind kind) {
     ReduceIfReachableWasmStackCheck(kind);
   }
+
+  void MemoryCopy(OpIndex dst_base, OpIndex src_base, OpIndex num_bytes) {
+    ReduceIfReachableMemoryCopy(dst_base, src_base, num_bytes);
+  }
 #endif
 
   void JSStackCheck(V<Context> context,
