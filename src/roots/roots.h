@@ -177,6 +177,10 @@ class RootVisitor;
   V(Map, cons_one_byte_string_map, ConsOneByteStringMap)                       \
   V(Map, thin_two_byte_string_map, ThinTwoByteStringMap)                       \
   V(Map, thin_one_byte_string_map, ThinOneByteStringMap)                       \
+  V(Map, string_builder_nary_two_byte_map, StringBuilderNaryTwoByteMap)        \
+  V(Map, string_builder_nary_one_byte_map, StringBuilderNaryOneByteMap)        \
+  V(Map, string_builder_buffer_two_byte_map, StringBuilderBufferTwoByteMap)    \
+  V(Map, string_builder_buffer_one_byte_map, StringBuilderBufferOneByteMap)    \
   V(Map, sliced_two_byte_string_map, SlicedTwoByteStringMap)                   \
   V(Map, sliced_one_byte_string_map, SlicedOneByteStringMap)                   \
   V(Map, external_two_byte_string_map, ExternalTwoByteStringMap)               \

@@ -578,7 +578,13 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(
   const Char* chars;
 
   SharedStringAccessGuardIfNeeded access_guard(isolate);
+#if V8_STRING_BUILDER_NARY_BOOL
+  if (IsStringBuilderNary(source, isolate)) {
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#error TODO
+#else
   if (IsConsString(source, isolate)) {
+#endif
     DCHECK(!source->IsFlat());
     buffer.Reset(length);
     String::WriteToFlat(source, buffer.Data(), 0, length, access_guard);
@@ -655,8 +661,19 @@ Address StringTable::TryStringToIndexOrLookupExisting(Isolate* isolate,
     Tagged<SlicedString> sliced = Cast<SlicedString>(source);
     start = sliced->offset();
     source = sliced->parent();
+#if V8_STRING_BUILDER_NARY_BOOL
+  } else if (IsStringBuilderNary(source)) {
+    std::optional<Tagged<String>> maybe_flat =
+        Cast<StringBuilderNary>(source)->TryGetFlat();
+    if (maybe_flat.has_value()) {
+      source = maybe_flat.value();
+    }
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#error TODO
+#else
   } else if (IsConsString(source) && source->IsFlat()) {
     source = Cast<ConsString>(source)->first();
+#endif
   }
   if (IsThinString(source)) {
     source = Cast<ThinString>(source)->actual();

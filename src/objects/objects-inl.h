@@ -455,6 +455,16 @@ DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsThinString) {
   return StringShape(Cast<String>(obj)->map()).IsThin();
 }
 
+DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsStringBuilderNary) {
+  if (!IsString(obj, cage_base)) return false;
+  return StringShape(Cast<String>(obj)->map()).IsStringBuilderNary();
+}
+
+DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsStringBuilderBuffer) {
+  if (!IsString(obj, cage_base)) return false;
+  return StringShape(Cast<String>(obj)->map()).IsStringBuilderBuffer();
+}
+
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsSlicedString) {
   if (!IsString(obj, cage_base)) return false;
   return StringShape(Cast<String>(obj)->map()).IsSliced();

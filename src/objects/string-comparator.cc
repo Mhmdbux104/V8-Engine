@@ -12,6 +12,17 @@ namespace internal {
 void StringComparator::State::Init(
     Tagged<String> string,
     const SharedStringAccessGuardIfNeeded& access_guard) {
+#if V8_STRING_BUILDER_NARY_BOOL
+  Tagged<StringBuilderNary> composite_string =
+      String::VisitFlat(this, string, 0, access_guard);
+  iter_.Reset(composite_string);
+  if (!composite_string.is_null()) {
+    string = iter_.Next();
+    String::VisitFlat(this, string, 0, access_guard);
+  }
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#error TODO
+#else
   Tagged<ConsString> cons_string =
       String::VisitFlat(this, string, 0, access_guard);
   iter_.Reset(cons_string);
@@ -23,6 +34,7 @@ void StringComparator::State::Init(
     DCHECK_EQ(offset, 0);
     String::VisitFlat(this, string, 0, access_guard);
   }
+#endif
 }
 
 void StringComparator::State::Advance(
@@ -39,9 +51,15 @@ void StringComparator::State::Advance(
     return;
   }
   // Advance state.
+#if V8_STRING_BUILDER_NARY_BOOL
+  Tagged<String> next = iter_.Next();
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#error TODO
+#else
   int offset;
   Tagged<String> next = iter_.Next(&offset);
   DCHECK_EQ(0, offset);
+#endif
   DCHECK(!next.is_null());
   String::VisitFlat(this, next, 0, access_guard);
 }

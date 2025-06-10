@@ -40,11 +40,15 @@ namespace internal {
   V(EXTERNAL_TWO_BYTE_STRING_TYPE)                       \
   V(SLICED_TWO_BYTE_STRING_TYPE)                         \
   V(THIN_TWO_BYTE_STRING_TYPE)                           \
+  V(STRING_BUILDER_NARY_TWO_BYTE_TYPE)                   \
+  V(STRING_BUILDER_BUFFER_TWO_BYTE_TYPE)                 \
   V(SEQ_ONE_BYTE_STRING_TYPE)                            \
   V(CONS_ONE_BYTE_STRING_TYPE)                           \
   V(EXTERNAL_ONE_BYTE_STRING_TYPE)                       \
   V(SLICED_ONE_BYTE_STRING_TYPE)                         \
   V(THIN_ONE_BYTE_STRING_TYPE)                           \
+  V(STRING_BUILDER_NARY_ONE_BYTE_TYPE)                   \
+  V(STRING_BUILDER_BUFFER_ONE_BYTE_TYPE)                 \
   V(UNCACHED_EXTERNAL_TWO_BYTE_STRING_TYPE)              \
   V(UNCACHED_EXTERNAL_ONE_BYTE_STRING_TYPE)              \
   V(SHARED_SEQ_TWO_BYTE_STRING_TYPE)                     \
@@ -128,7 +132,17 @@ namespace internal {
   V(THIN_TWO_BYTE_STRING_TYPE, sizeof(ThinString), thin_two_byte_string,       \
     ThinTwoByteString)                                                         \
   V(THIN_ONE_BYTE_STRING_TYPE, sizeof(ThinString), thin_one_byte_string,       \
-    ThinOneByteString)
+    ThinOneByteString)                                                         \
+                                                                               \
+  V(STRING_BUILDER_NARY_TWO_BYTE_TYPE, sizeof(StringBuilderNary),              \
+    string_builder_nary_two_byte, StringBuilderNaryTwoByte)                    \
+  V(STRING_BUILDER_NARY_ONE_BYTE_TYPE, sizeof(StringBuilderNary),              \
+    string_builder_nary_one_byte, StringBuilderNaryOneByte)                    \
+                                                                               \
+  V(STRING_BUILDER_BUFFER_TWO_BYTE_TYPE, sizeof(StringBuilderBuffer),          \
+    string_builder_buffer_two_byte, StringBuilderBufferTwoByte)                \
+  V(STRING_BUILDER_BUFFER_ONE_BYTE_TYPE, sizeof(StringBuilderBuffer),          \
+    string_builder_buffer_one_byte, StringBuilderBufferOneByte)
 
 // A struct is a simple object a set of object-valued fields.  Including an
 // object type in this causes the compiler to generate most of the boilerplate

@@ -7971,12 +7971,28 @@ TNode<BoolT> CodeStubAssembler::IsSeqOneByteStringInstanceType(
       Int32Constant(kSeqOneByteStringTag));
 }
 
+TNode<BoolT> CodeStubAssembler::IsThinStringInstanceType(
+    TNode<Int32T> instance_type) {
+  CSA_DCHECK(this, IsStringInstanceType(instance_type));
+  return Word32Equal(
+      Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
+      Int32Constant(kThinStringTag));
+}
+
 TNode<BoolT> CodeStubAssembler::IsConsStringInstanceType(
     TNode<Int32T> instance_type) {
   CSA_DCHECK(this, IsStringInstanceType(instance_type));
   return Word32Equal(
       Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
       Int32Constant(kConsStringTag));
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderNaryInstanceType(
+    TNode<Int32T> instance_type) {
+  CSA_DCHECK(this, IsStringInstanceType(instance_type));
+  return Word32Equal(
+      Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
+      Int32Constant(kStringBuilderNaryTag));
 }
 
 TNode<BoolT> CodeStubAssembler::IsIndirectStringInstanceType(
@@ -8918,6 +8934,7 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
   Label if_isexternal(this);
   Label if_issliced(this);
   Label if_isthin(this);
+  Label if_isnary(this);
   Label out(this);
 
 #if V8_STATIC_ROOTS_BOOL
@@ -8951,11 +8968,37 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
             map_bits, Int32Constant(StringTypeRange::kExternalString.second)),
         &if_isexternal);
 
+#if V8_STRING_BUILDER_NARY_BOOL
+    GotoIf(
+        Word32Equal(map_bits,
+                    Int32Constant(StringTypeRange::kStringBuilderNary.first)),
+        &if_isnary);
+    GotoIf(
+        Word32Equal(map_bits,
+                    Int32Constant(StringTypeRange::kStringBuilderNary.second)),
+        &if_isnary);
     static_assert(StringTypeRange::kExternalString.second + Map::kSize ==
                   StringTypeRange::kConsString.first);
     GotoIf(Uint32LessThanOrEqual(
                map_bits, Int32Constant(StringTypeRange::kConsString.second)),
            &if_iscons);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#error TODO
+#else
+    static_assert(StringTypeRange::kExternalString.second + Map::kSize ==
+                  StringTypeRange::kConsString.first);
+    GotoIf(Uint32LessThanOrEqual(
+               map_bits, Int32Constant(StringTypeRange::kConsString.second)),
+           &if_iscons);
+    GotoIf(
+        Word32Equal(map_bits,
+                    Int32Constant(StringTypeRange::kStringBuilderNary.first)),
+        &if_isnary);
+    GotoIf(
+        Word32Equal(map_bits,
+                    Int32Constant(StringTypeRange::kStringBuilderNary.second)),
+        &if_isnary);
+#endif
 
     static_assert(StringTypeRange::kConsString.second + Map::kSize ==
                   StringTypeRange::kSlicedString.first);
@@ -8963,19 +9006,37 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
                map_bits, Int32Constant(StringTypeRange::kSlicedString.second)),
            &if_issliced);
 
+    /*
     static_assert(StringTypeRange::kSlicedString.second + Map::kSize ==
                   StringTypeRange::kThinString.first);
     // No need to check for thin strings, they're the last string map.
     static_assert(StringTypeRange::kThinString.second ==
                   InstanceTypeChecker::kStringMapUpperBound);
     Goto(&if_isthin);
+    */
+
+    static_assert(StringTypeRange::kSlicedString.second + Map::kSize ==
+                  StringTypeRange::kThinString.first);
+    GotoIf(Uint32LessThanOrEqual(
+               map_bits, Int32Constant(StringTypeRange::kThinString.second)),
+           &if_isthin);
+
+    // No need to check for string builders strings, they're the last string
+    // map; and they're mutually exclusive in a build config.
+    static_assert(StringTypeRange::kThinString.second + Map::kSize ==
+                  StringTypeRange::kStringBuilderNary.first);
+    static_assert(StringTypeRange::kStringBuilderBuffer.second ==
+                  InstanceTypeChecker::kStringMapUpperBound);
+    Goto(&if_isnary);
+
 #else
+    // TODO: StringBuffers.
     int32_t values[] = {
         kSeqStringTag,    kConsStringTag, kExternalStringTag,
-        kSlicedStringTag, kThinStringTag,
+        kSlicedStringTag, kThinStringTag, kStringBuilderNaryTag,
     };
     Label* labels[] = {
-        &out, &if_iscons, &if_isexternal, &if_issliced, &if_isthin,
+        &out, &if_iscons, &if_isexternal, &if_issliced, &if_isthin, &if_isnary,
     };
     static_assert(arraysize(values) == arraysize(labels));
 
@@ -9004,6 +9065,28 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
 #endif
 
     Goto(&dispatch);
+  }
+
+  // StringBuilderNary.  Check whether it is flat, then fetch first part.
+  BIND(&if_isnary);
+  {
+#if V8_STRING_BUILDER_NARY_BOOL
+    TNode<String> string = var_string_.value();
+    TNode<BufferT> b =
+        LoadObjectField<BufferT>(string, offsetof(StringBuilderNary, buffer_));
+    GotoIfNot(IsString(b), if_bailout);
+    var_string_ = CAST(b);
+
+#if V8_STATIC_ROOTS_BOOL
+    var_map_ = LoadMap(var_string_.value());
+#else
+    var_instance_type_ = LoadInstanceType(var_string_.value());
+#endif
+
+    Goto(&dispatch);
+#else
+    Unreachable();
+#endif
   }
 
   // Sliced string. Fetch parent and correct start index by offset.
@@ -10165,8 +10248,7 @@ void CodeStubAssembler::TryToName(TNode<Object> key, Label* if_keyisindex,
                    raw_hash_field, Name::HashFieldType::kIntegerIndex),
                if_bailout);
 
-        static_assert(base::bits::CountPopulation(kThinStringTagBit) == 1);
-        GotoIf(IsSetWord32(var_instance_type.value(), kThinStringTagBit),
+        GotoIf(IsThinStringInstanceType(var_instance_type.value()),
                &if_thinstring);
 
         // Check if the hash field encodes a forwarding index.

@@ -139,7 +139,13 @@ struct kUniqueMapRangeOfStringType {
       StaticReadOnlyRoot::kExternalOneByteStringMap};
   static constexpr TaggedAddressRange kIndirectString = {
       StaticReadOnlyRoot::kConsTwoByteStringMap,
-      StaticReadOnlyRoot::kThinOneByteStringMap};
+      StaticReadOnlyRoot::kStringBuilderBufferOneByteMap};
+  static constexpr TaggedAddressRange kStringBuilderNary = {
+      StaticReadOnlyRoot::kStringBuilderNaryTwoByteMap,
+      StaticReadOnlyRoot::kStringBuilderNaryOneByteMap};
+  static constexpr TaggedAddressRange kStringBuilderBuffer = {
+      StaticReadOnlyRoot::kStringBuilderBufferTwoByteMap,
+      StaticReadOnlyRoot::kStringBuilderBufferOneByteMap};
 };
 
 // This one is very sneaky. String maps are laid out sequentially, and
@@ -413,6 +419,54 @@ V8_INLINE bool IsThinString(Tagged<Map> map_object) {
   return IsThinString(map_object->instance_type());
 #endif
 }
+
+#if V8_STRING_BUILDER_NARY_BOOL
+V8_INLINE constexpr bool IsStringBuilderNary(InstanceType instance_type) {
+  return (instance_type & kStringRepresentationMask) == kStringBuilderNaryTag;
+}
+
+V8_INLINE bool IsStringBuilderNary(Tagged<Map> map_object) {
+#if V8_STATIC_ROOTS_BOOL
+  return CheckInstanceMapRange(kUniqueMapRangeOfStringType::kStringBuilderNary,
+                               map_object);
+#else
+  return IsStringBuilderNary(map_object->instance_type());
+#endif
+}
+
+V8_INLINE constexpr bool IsStringBuilderBuffer(InstanceType instance_type) {
+  return false;
+}
+V8_INLINE bool IsStringBuilderBuffer(Tagged<Map> map_object) { return false; }
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+V8_INLINE constexpr bool IsStringBuilderNary(InstanceType instance_type) {
+  return false;
+}
+
+V8_INLINE bool IsStringBuilderNary(Tagged<Map> map_object) { return false; }
+
+V8_INLINE constexpr bool IsStringBuilderBuffer(InstanceType instance_type) {
+  return (instance_type & kStringRepresentationMask) == kStringBuilderBufferTag;
+}
+V8_INLINE bool IsStringBuilderBuffer(Tagged<Map> map_object) {
+#if V8_STATIC_ROOTS_BOOL
+  return CheckInstanceMapRange(
+      kUniqueMapRangeOfStringType::kStringBuilderBuffer, map_object);
+#else
+  return IsStringBuilderBuffer(map_object->instance_type());
+#endif
+}
+#else
+V8_INLINE constexpr bool IsStringBuilderNary(InstanceType instance_type) {
+  return false;
+}
+
+V8_INLINE bool IsStringBuilderNary(Tagged<Map> map_object) { return false; }
+V8_INLINE constexpr bool IsStringBuilderBuffer(InstanceType instance_type) {
+  return false;
+}
+V8_INLINE bool IsStringBuilderBuffer(Tagged<Map> map_object) { return false; }
+#endif
 
 V8_INLINE constexpr bool IsOneByteString(InstanceType instance_type) {
   DCHECK(IsString(instance_type));

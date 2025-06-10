@@ -7,6 +7,7 @@
 
 #include "src/base/logging.h"
 #include "src/common/globals.h"
+#include "src/objects/string-builder-nary.h"
 #include "src/objects/string.h"
 #include "src/utils/utils.h"
 
@@ -38,7 +39,13 @@ class StringComparator {
     void Advance(int consumed,
                  const SharedStringAccessGuardIfNeeded& access_guard);
 
+#if V8_STRING_BUILDER_NARY_BOOL
+    StringBuilderNaryIterator iter_;
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+    // TODO: None needed.
+#else
     ConsStringIterator iter_;
+#endif
     bool is_one_byte_;
     int length_;
     union {

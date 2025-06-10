@@ -21,6 +21,8 @@
 #include "src/objects/instance-type.h"
 #include "src/objects/map.h"
 #include "src/objects/oddball.h"
+#include "src/objects/string-builder-buffer-inl.h"
+#include "src/objects/string-builder-nary-inl.h"
 #include "src/objects/string-comparator.h"
 #include "src/objects/string-inl.h"
 #include "src/objects/tagged.h"
@@ -682,11 +684,22 @@ String::FlatContent String::SlowGetFlatContent(
   uint32_t offset = 0;
 
   // Extract cons- and sliced strings.
+#if V8_STRING_BUILDER_NARY_BOOL
+  if (shape.IsStringBuilderNary()) {
+    Tagged<StringBuilderNary> nary = Cast<StringBuilderNary>(string);
+    std::optional<Tagged<String>> maybe_flat = nary->TryGetFlat();
+    if (!maybe_flat.has_value()) return FlatContent(no_gc);
+    string = maybe_flat.value();
+    shape = StringShape(string);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#error TODO
+#else
   if (shape.IsCons()) {
     Tagged<ConsString> cons = Cast<ConsString>(string);
     if (!cons->IsFlat()) return FlatContent(no_gc);
     string = cons->first();
     shape = StringShape(string);
+#endif
   } else if (shape.IsSliced()) {
     Tagged<SlicedString> slice = Cast<SlicedString>(string);
     offset = slice->offset();
@@ -877,6 +890,29 @@ void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
               start += offset;
               return false;
             },
+#if V8_STRING_BUILDER_NARY_BOOL
+            [&](Tagged<StringBuilderNary> nary) {
+              std::optional<Tagged<String>> maybe_flat = nary->TryGetFlat();
+              if (maybe_flat.has_value()) {
+                source = maybe_flat.value();
+                return false;
+              }
+              // TODO(jgruber): Apparently this function can be instantiated
+              // with a signed sink type. Sanitize it here. Ultimately we
+              // should fix the callers.
+              auto unsigned_sink =
+                  reinterpret_cast<std::make_unsigned_t<SinkCharT>*>(sink);
+              NAry::WriteToFlat(nary, unsigned_sink, start, length,
+                                access_guard);
+              return true;
+            },
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+            [&](Tagged<StringBuilderNary> nary) {
+              CopyChars(sink, str->GetChars(no_gc, access_guard) + start,
+                        length);
+              return true;
+            },
+#endif
             [&](Tagged<ThinString> thin_string) {
               source = thin_string->actual();
               return false;
@@ -926,7 +962,15 @@ SinkCharT* WriteNonConsToFlat2(Tagged<String> src, StringShape shape,
                  return WriteNonConsToFlat2(actual, StringShape{actual}, dst,
                                             src_index, length, aguard, no_gc);
                },
+#if V8_STRING_BUILDER_NARY_BOOL
+               [&](Tagged<StringBuilderNary>) -> SinkCharT* { UNREACHABLE(); },
                [&](Tagged<ConsString>) -> SinkCharT* { UNREACHABLE(); }});
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+               [&](Tagged<StringBuilderNary>) -> SinkCharT* { UNREACHABLE(); },
+               [&](Tagged<ConsString>) -> SinkCharT* { UNREACHABLE(); }});
+#else
+               [&](Tagged<ConsString>) -> SinkCharT* { UNREACHABLE(); }});
+#endif
 }
 
 enum WriteToFlatImplVariant {
@@ -1815,7 +1859,13 @@ uint32_t HashString(Tagged<String> string, size_t start, uint32_t length,
   std::unique_ptr<Char[]> buffer;
   const Char* chars;
 
+#if V8_STRING_BUILDER_NARY_BOOL
+  if (IsStringBuilderNary(string)) {
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#error TODO
+#else
   if (IsConsString(string)) {
+#endif
     DCHECK_EQ(0, start);
     DCHECK(!string->IsFlat());
     buffer.reset(new Char[length]);
@@ -1857,10 +1907,21 @@ uint32_t String::ComputeAndSetRawHash(
     string = sliced->parent();
     shape = StringShape(string);
   }
+#if V8_STRING_BUILDER_NARY_BOOL
+  std::optional<Tagged<String>> maybe_flat;
+  if (shape.IsStringBuilderNary() &&
+      (maybe_flat = Cast<StringBuilderNary>(string)->TryGetFlat())) {
+    string = maybe_flat.value();
+    shape = StringShape(string);
+  }
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#error TODO
+#else
   if (shape.IsCons() && string->IsFlat()) {
     string = Cast<ConsString>(string)->first();
     shape = StringShape(string);
   }
+#endif
   if (shape.IsThin()) {
     string = Cast<ThinString>(string)->actual();
     shape = StringShape(string);

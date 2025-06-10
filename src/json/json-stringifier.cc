@@ -2701,6 +2701,15 @@ FastJsonStringifier<Char>::SerializeJSPrimitiveWrapper(
                 // unwrapping.
                 return UNDEFINED;
               },
+#if V8_STRING_BUILDER_NARY_BOOL
+              [&](Tagged<StringBuilderNary> nary) {
+                // TODO
+                UNREACHABLE();
+                return SLOW_PATH;
+              },
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#error TODO
+#endif
               [&](Tagged<ConsString> str) { return SLOW_PATH; },
               [&](Tagged<SlicedString> str) { return SLOW_PATH; }});
       if (V8_LIKELY(result != UNDEFINED)) return result;

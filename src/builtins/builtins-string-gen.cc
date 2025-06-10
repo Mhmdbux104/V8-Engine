@@ -433,16 +433,154 @@ TNode<String> StringBuiltinsAssembler::StringFromSingleUTF16EncodedCodePoint(
   return var_result.value();
 }
 
+class NaryAssembler : public CodeStubAssembler {
+ public:
+  explicit NaryAssembler(compiler::CodeAssemblerState* state)
+      : CodeStubAssembler(state) {}
+
+  TNode<StringBuilderNary> AllocateUninitialized(TNode<Uint32T> encoding,
+                                                 TNode<Uint32T> length,
+                                                 TNode<Uint16T> start_index,
+                                                 TNode<Uint16T> end_index,
+                                                 TNode<BufferT> buffer);
+
+  /*
+Tagged<Map> map = encoding == kOneByte
+                    ? roots.string_builder_nary_one_byte_map()
+                    : roots.string_builder_nary_two_byte_map();
+// TODO: Figure out Cast / CastTraits, also below.
+Tagged<StringBuilderNary> result = UncheckedCast<StringBuilderNary>(
+  isolate->factory()->NewWithImmortalMap_ForStringBuilder(map, allocation));
+
+DisallowGarbageCollection no_gc;
+WriteBarrierMode write_barrier_mode = result->GetWriteBarrierMode(no_gc);
+result->set_raw_hash_field(String::kEmptyHashField);
+result->set_length(length);
+result->start_index_ = start_index;
+result->end_index_ = end_index;
+result->set_buffer(*buffer, write_barrier_mode);
+   */
+
+  TNode<BoolT> IsAppendableAt(TNode<BufferT> buffer, TNode<Uint16T> index,
+                              TNode<Uint16T> current_start_index,
+                              TNode<Uint16T> current_end_index) {
+    return Int32TrueConstant();
+  }
+
+  /*
+  DCHECK_EQ(current_start_index, start_index(buffer));
+  DCHECK_EQ(current_end_index, end_index(buffer));
+  // SList is never empty. To make iteration easier, ensure there's always one
+  // empty slot between end and start.
+  return index == current_end_index &&
+         ((index + 1) & index_mask(buffer)) != current_start_index;
+         */
+  TNode<Uint16T> LoadEndIndex(TNode<StringBuilderNary> sbn) {
+    return LoadObjectField<Uint16T>(sbn,
+                                    offsetof(StringBuilderNary, end_index_));
+  }
+
+  TNode<BufferT> LoadBuffer(TNode<StringBuilderNary> sbn) {
+    return LoadObjectField<BufferT>(sbn, offsetof(StringBuilderNary, buffer_));
+  }
+
+  TNode<Uint16T> LoadBufferEndIndex(TNode<StringList> b) {
+    TNode<Smi> v = CAST(LoadFixedArrayElement(b, SList::kEndIndexIndex));
+    return UncheckedCast<Uint16T>(SmiToInt32(v));
+  }
+
+  TNode<Uint16T> LoadBufferStartIndex(TNode<StringList> b) {
+    TNode<Smi> v = CAST(LoadFixedArrayElement(b, SList::kStartIndexIndex));
+    return UncheckedCast<Uint16T>(SmiToInt32(v));
+  }
+};
+
 TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
                                                           TNode<String> left,
                                                           TNode<String> right) {
+#if V8_STRING_BUILDER_NARY_BOOL
+  CSA_DCHECK(this,
+             Word32NotEqual(LoadStringLengthAsWord32(left), Uint32Constant(0)));
+  CSA_DCHECK(
+      this, Word32NotEqual(LoadStringLengthAsWord32(right), Uint32Constant(0)));
+  CSA_DCHECK(this,
+             Uint32LessThanOrEqual(length, Uint32Constant(String::kMaxLength)));
+  CSA_DCHECK(this, Uint32GreaterThanOrEqual(
+                       length, Uint32Constant(StringBuilderNary::kMinLength)));
+
+  NaryAssembler nasm(state());
+
+  Label if_lhs_is_nary(this), if_rhs_is_nary(this), if_neither_are_nary(this);
+  GotoIf(IsStringBuilderNaryInstanceType(LoadInstanceType(left)),
+         &if_lhs_is_nary);
+  GotoIf(IsStringBuilderNaryInstanceType(LoadInstanceType(right)),
+         &if_rhs_is_nary);
+  Goto(&if_neither_are_nary);
+
+  BIND(&if_lhs_is_nary);
+  {
+    /*
+  // Append-to-l.
+  auto lhs = *l;
+  const uint32_t lhs_length = lhs->length();
+  Tagged<StringList> b = lhs->buffer();
+  uint16_t start_index = lhs->start_index();
+  uint16_t end_index = lhs->end_index();
+  WriteBarrierMode mode = UPDATE_WRITE_BARRIER;
+  if (V8_UNLIKELY(!SList::IsAppendableAt(b, end_index))) {
+    if (V8_LIKELY(allocation == AllocationType::kYoung)) {
+      mode = SKIP_WRITE_BARRIER;
+    }
+    b = SList::New(isolate, l, SList::GrowthStrategy(b), allocation);
+    start_index = 0;
+    end_index = 1;
+  }
+  auto rhs = *r;
+  SList::Append(b, rhs, end_index, mode);
+  uint32_t length = lhs_length + rhs->length();
+  return StringBuilderNary::New(isolate, handle(b, isolate), length,
+                                start_index, end_index + 1, encoding,
+                                allocation);
+                                */
+
+    /* TODO
+    Label if_is_appendable(this);
+    TNode<StringBuilderNary> lhs = CAST(left);
+    TNode<Uint16T> end_index = nasm.LoadEndIndex(lhs);
+    TVARIABLE(BufferT, var_buffer, nasm.LoadBuffer(lhs));
+    TNode<Uint16T> buffer_end_index =
+        nasm.LoadBufferEndIndex(var_buffer.value());
+    TNode<Uint16T> buffer_start_index =
+        nasm.LoadBufferStartIndex(var_buffer.value());
+
+    GotoIf(nasm.IsAppendableAt(var_buffer.value(), end_index,
+                               buffer_start_index, buffer_end_index),
+           &if_is_appendable);
+           */
+
+    // Not? Allocate new buffer, then append
+    Unreachable();
+  }
+
+  BIND(&if_rhs_is_nary);
+  Unreachable();
+  // Fits? If so, just prepend.
+  // Not? Allocate new buffer, then prepend
+  BIND(&if_neither_are_nary);
+  // Allocate a new buffer and set both sides.
+
+  Unreachable();
+  return EmptyStringConstant();
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  Unreachable();
+  return EmptyStringConstant();
+#else
   // Added string can be a cons string.
   Comment("Allocating ConsString");
   TVARIABLE(String, first, left);
   TNode<Int32T> left_instance_type = LoadInstanceType(left);
   Label handle_right(this);
-  static_assert(base::bits::CountPopulation(kThinStringTagBit) == 1);
-  GotoIfNot(IsSetWord32(left_instance_type, kThinStringTagBit), &handle_right);
+  GotoIfNot(IsThinStringInstanceType(left_instance_type), &handle_right);
   {
     first = LoadObjectField<String>(left, offsetof(ThinString, actual_));
     Goto(&handle_right);
@@ -452,7 +590,7 @@ TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
   TVARIABLE(String, second, right);
   TNode<Int32T> right_instance_type = LoadInstanceType(right);
   Label allocate(this);
-  GotoIfNot(IsSetWord32(right_instance_type, kThinStringTagBit), &allocate);
+  GotoIfNot(IsThinStringInstanceType(right_instance_type), &allocate);
   {
     second = LoadObjectField<String>(right, offsetof(ThinString, actual_));
     Goto(&allocate);
@@ -479,11 +617,12 @@ TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
   StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, second_),
                                  second.value());
   return CAST(result);
+#endif
 }
 
 TNode<String> StringBuiltinsAssembler::StringAdd(
     TNode<ContextOrEmptyContext> context, TNode<String> left,
-    TNode<String> right) {
+    TNode<String> right, bool mutate_input_string_builder) {
   CSA_DCHECK(this, IsZeroOrContext(context));
 
   TVARIABLE(String, result);
@@ -503,6 +642,17 @@ TNode<String> StringBuiltinsAssembler::StringAdd(
 
   BIND(&cons);
   {
+#if V8_STRING_BUILDER_NARY_BOOL
+    // TODO
+    Goto(&runtime);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+    // TODO
+    Goto(&runtime);
+#else
+    // TODO: Just for comparability while we don't have CSA paths above,
+    // construct the CS in runtime.
+    Goto(&runtime);
+    /*
     TNode<Uint32T> new_length = Uint32Add(left_length, right_length);
 
     // If new length is greater than String::kMaxLength, goto runtime to
@@ -578,10 +728,15 @@ TNode<String> StringBuiltinsAssembler::StringAdd(
                                 right_instance_type, &non_cons);
       Goto(&runtime);
     }
+  */
+#endif
   }
   BIND(&runtime);
   {
-    result = CAST(CallRuntime(Runtime::kStringAdd, context, left, right));
+    auto target = mutate_input_string_builder
+                      ? Runtime::kStringAdd_MutateInputStringBuilder
+                      : Runtime::kStringAdd;
+    result = CAST(CallRuntime(target, context, left, right));
     Goto(&done);
   }
 
@@ -595,6 +750,16 @@ void StringBuiltinsAssembler::BranchIfCanDerefIndirectString(
   TNode<Int32T> representation =
       Word32And(instance_type, Int32Constant(kStringRepresentationMask));
   GotoIf(Word32Equal(representation, Int32Constant(kThinStringTag)), can_deref);
+#if V8_STRING_BUILDER_NARY_BOOL
+  GotoIf(Word32NotEqual(representation, Int32Constant(kStringBuilderNaryTag)),
+         cannot_deref);
+  // See also ToDirectStringAssembler::TryToDirect.
+  TNode<BufferT> b =
+      LoadObjectField<BufferT>(string, offsetof(StringBuilderNary, buffer_));
+  Branch(IsString(b), can_deref, cannot_deref);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#error TODO
+#else
   GotoIf(Word32NotEqual(representation, Int32Constant(kConsStringTag)),
          cannot_deref);
   // Cons string.
@@ -602,6 +767,7 @@ void StringBuiltinsAssembler::BranchIfCanDerefIndirectString(
       LoadObjectField<String>(string, offsetof(ConsString, second_));
   GotoIf(IsEmptyString(rhs), can_deref);
   Goto(cannot_deref);
+#endif
 }
 
 void StringBuiltinsAssembler::DerefIndirectString(TVariable<String>* var_string,
@@ -616,10 +782,30 @@ void StringBuiltinsAssembler::DerefIndirectString(TVariable<String>* var_string,
   BIND(&can_deref);
 #endif  // DEBUG
 
+#if V8_STRING_BUILDER_NARY_BOOL
+  Label if_isthin(this), out(this);
+  GotoIf(IsThinStringInstanceType(instance_type), &if_isthin);
+
+  CSA_DCHECK(this, IsStringBuilderNaryInstanceType(instance_type));
+  // See also ToDirectStringAssembler::TryToDirect.
+  *var_string = CAST(LoadObjectField<BufferT>(
+      var_string->value(), offsetof(StringBuilderNary, buffer_)));
+  Goto(&out);
+
+  BIND(&if_isthin);
+  *var_string = LoadObjectField<String>(var_string->value(),
+                                        offsetof(ThinString, actual_));
+  Goto(&out);
+
+  BIND(&out);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#error TODO
+#else
   static_assert(static_cast<int>(offsetof(ThinString, actual_)) ==
                 static_cast<int>(offsetof(ConsString, first_)));
   *var_string = LoadObjectField<String>(var_string->value(),
                                         offsetof(ThinString, actual_));
+#endif
 }
 
 void StringBuiltinsAssembler::MaybeDerefIndirectString(
@@ -666,6 +852,7 @@ TNode<String> StringBuiltinsAssembler::DerefIndirectString(
   Label deref(this);
   BranchIfCanDerefIndirectString(string, instance_type, &deref, cannot_deref);
   BIND(&deref);
+  // TODO
   static_assert(static_cast<int>(offsetof(ThinString, actual_)) ==
                 static_cast<int>(offsetof(ConsString, first_)));
   return LoadObjectField<String>(string, offsetof(ThinString, actual_));
@@ -678,6 +865,15 @@ TF_BUILTIN(StringAdd_CheckNone, StringBuiltinsAssembler) {
       UncheckedParameter<ContextOrEmptyContext>(Descriptor::kContext);
   CSA_DCHECK(this, IsZeroOrContext(context));
   Return(StringAdd(context, left, right));
+}
+
+TF_BUILTIN(StringAdd_MutateInputStringBuilder, StringBuiltinsAssembler) {
+  auto left = Parameter<String>(Descriptor::kLeft);
+  auto right = Parameter<String>(Descriptor::kRight);
+  TNode<ContextOrEmptyContext> context =
+      UncheckedParameter<ContextOrEmptyContext>(Descriptor::kContext);
+  CSA_DCHECK(this, IsZeroOrContext(context));
+  Return(StringAdd(context, left, right, true));
 }
 
 TF_BUILTIN(SubString, StringBuiltinsAssembler) {
@@ -1296,6 +1492,8 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
 
   // Fast-path single-char {search}, long cons {receiver}, and simple string
   // {replace}.
+  // TODO: Re-enable once we have Nary support.
+  /*
   {
     Label next(this);
 
@@ -1322,6 +1520,7 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
 
     BIND(&next);
   }
+  */
 
   // TODO(jgruber): Extend StringIndexOf to handle two-byte strings and
   // longer substrings - we can handle up to 8 chars (one-byte) / 4 chars

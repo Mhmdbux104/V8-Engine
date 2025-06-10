@@ -683,9 +683,13 @@ Reduction JSTypedLowering::GenerateStringAddition(
   // TODO(bmeurer): Ideally this should always use StringConcat and decide to
   // optimize to NewConsString later during SimplifiedLowering, but for that
   // to work we need to know that it's safe to create a ConsString.
+#if false
   Operator const* const op = should_create_cons_string
                                  ? simplified()->NewConsString()
                                  : simplified()->StringConcat();
+#else
+  Operator const* const op = simplified()->StringConcat();
+#endif
   Node* value = graph()->NewNode(op, length, left, right);
   ReplaceWithValue(node, value, *effect, *control);
   return Replace(value);
