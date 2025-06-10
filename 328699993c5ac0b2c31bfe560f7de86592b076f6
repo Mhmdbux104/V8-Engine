@@ -50,6 +50,23 @@
       "message": "leszeks, ptal @ interpreter\n\n(there\u0027s still a bug in this CL but I\u0027m trying to make the fuzzer find it.. the thing is behind a flag now)",
       "revId": "328699993c5ac0b2c31bfe560f7de86592b076f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9917fc_2ec67101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-10T15:20:15Z",
+      "side": 1,
+      "message": "interpreter lgtm",
+      "revId": "328699993c5ac0b2c31bfe560f7de86592b076f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
