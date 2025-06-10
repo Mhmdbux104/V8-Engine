@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "443704ec_cfcb1036",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-10T12:53:05Z",
+      "side": 1,
+      "message": "Typo.",
+      "range": {
+        "startLine": 14,
+        "startChar": 29,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a7aadd3b_b1fecb91",
@@ -14,6 +37,97 @@
       "writtenOn": "2025-06-06T09:33:41Z",
       "side": 1,
       "message": "Ok I think now this and the follow-up CL are ready! \\o/",
+      "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "129e14de_73af6de9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-10T12:53:05Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f34457_0bfd1126",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-10T12:53:05Z",
+      "side": 1,
+      "message": "We could simplify the code by caching the `sandboxed_mode_pkey_mask_` in the IsolateData. This would remove one indirection on load of the flag value and ...",
+      "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce39500e_619a4d92",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-10T12:53:05Z",
+      "side": 1,
+      "message": "... and here we could do just\n`andl(rax, ExternalReferenceAsOperand(IsolateFieldId::sandboxed_mode_pkey_mask));\n`",
+      "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287c35dc_899b1e9a",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-10T12:53:05Z",
+      "side": 1,
+      "message": "... and here just\n`orl(rax, ExternalReferenceAsOperand(IsolateFieldId::sandboxed_mode_pkey_mask));\n`\n\nalso avoiding the need to push/pop `rbx`.",
+      "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9f297d_46f9b985",
+        "filename": "src/sandbox/hardware-support.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-10T12:53:05Z",
+      "side": 1,
+      "message": "Is there a named constant for this somewhere in the headers?",
+      "range": {
+        "startLine": 61,
+        "startChar": 76,
+        "endLine": 61,
+        "endChar": 77
+      },
       "revId": "2adbdd8754d3ea8004ac141214aca8a4393185cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
