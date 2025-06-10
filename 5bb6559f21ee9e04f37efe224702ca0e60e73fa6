@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "5bb6559f21ee9e04f37efe224702ca0e60e73fa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd511d63_3caca07b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-10T07:19:48Z",
+      "side": 1,
+      "message": "LGTM, thanks :)\n\nCan you maybe add a repro though?",
+      "revId": "5bb6559f21ee9e04f37efe224702ca0e60e73fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
