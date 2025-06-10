@@ -16,6 +16,138 @@
       "message": "ptal\n\nI\u0027m suspecting this still has a bug, since some pinpoint runs fail. I\u0027m hoping the fuzzer would help me find what it is.\n\n(I\u0027m putting this behind a flag; but this was after I got the pinpoint runs which surprisingly show no richards improvement, so, the flag was not the reason.)",
       "revId": "edbc62f0fe3d32f618abcd992339da7ee6c2d9cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e0490b_31c1c6f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T09:22:46Z",
+      "side": 1,
+      "message": "Interesting CL...",
+      "revId": "edbc62f0fe3d32f618abcd992339da7ee6c2d9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8210e0_b7c2fb8b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7465,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T09:22:46Z",
+      "side": 1,
+      "message": "Nit: I would create a struct for this.\nLike `struct MaglevPolyCallOffset { int last_continuation_; int after_continuation_; }`\n\nYou can then make FindContinuationForPolymorphicPropertyLoad to return a proper struct, instead of passing pointers.\n\nThe two variable would be also tied to the same std::optional.",
+      "range": {
+        "startLine": 7464,
+        "startChar": 0,
+        "endLine": 7465,
+        "endChar": 47
+      },
+      "revId": "edbc62f0fe3d32f618abcd992339da7ee6c2d9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "922426c6_a550b017",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7477,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T09:22:46Z",
+      "side": 1,
+      "message": "Did you not already did this in FindContinuationForPolymorphicPropertyLoad ?",
+      "range": {
+        "startLine": 7477,
+        "startChar": 14,
+        "endLine": 7477,
+        "endChar": 23
+      },
+      "revId": "edbc62f0fe3d32f618abcd992339da7ee6c2d9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51698e99_ca6d8a36",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7658,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T09:22:46Z",
+      "side": 1,
+      "message": "Before advancing, check if we really are in GetNamedProperty.",
+      "range": {
+        "startLine": 7658,
+        "startChar": 0,
+        "endLine": 7658,
+        "endChar": 22
+      },
+      "revId": "edbc62f0fe3d32f618abcd992339da7ee6c2d9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc924bc_8f92fc69",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7664,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T09:22:46Z",
+      "side": 1,
+      "message": "Actually with your while loop, you\u0027re allowing any number of bytecodes before GetNamedProeprty and Sta-REG.\nMaybe write a comment about that!",
+      "range": {
+        "startLine": 7664,
+        "startChar": 3,
+        "endLine": 7664,
+        "endChar": 12
+      },
+      "revId": "edbc62f0fe3d32f618abcd992339da7ee6c2d9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993f0fb3_48904a86",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7673,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-10T09:22:46Z",
+      "side": 1,
+      "message": "Nit: I would swap the order here. It makes it clearer when we should finish.\n```\nbool done \u003d false;\nwhile (!iterator_.done() \u0026\u0026 !done) {\n...\n#define CASE(Name, ...)                                                \\\n  case interpreter::Bytecode::k##Name:                                 \\\n    done \u003d true;                                                       \\\n    if (iterator_.GetRegisterOperand(0) \u003d\u003d loaded_property_register) { \\\n...\n```\n\nActually should we stop the loop for every call property? or only if the loaded prop register is the the same of the register operand 0?",
+      "range": {
+        "startLine": 7672,
+        "startChar": 0,
+        "endLine": 7673,
+        "endChar": 21
+      },
+      "revId": "edbc62f0fe3d32f618abcd992339da7ee6c2d9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
