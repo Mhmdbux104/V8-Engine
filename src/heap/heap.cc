@@ -128,6 +128,7 @@
 #include "src/tracing/trace-event.h"
 #include "src/utils/utils-inl.h"
 #include "src/utils/utils.h"
+#include "v8-internal.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-engine.h"
@@ -1788,6 +1789,10 @@ void Heap::CollectGarbage(AllocationSpace space,
     }
   }
 
+  if (!v8_flags.minor_ms && new_space()) {
+    scavenger_collector_->PrepareForNextScavenge();
+  }
+
   if (perform_heap_limit_check == PerformHeapLimitCheck::kYes) {
     CheckHeapLimitReached();
   }
@@ -2306,6 +2311,16 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
 
   std::vector<Isolate*> paused_clients =
       PauseConcurrentThreadsInClients(collector);
+
+  if (collector == GarbageCollector::SCAVENGER) {
+    Address original_top =
+        heap_allocator_->new_space_allocator()->GetOriginalTopAndLimit().first;
+    Address top = heap_allocator_->new_space_allocator()->top();
+    if ((top != kNullAddress) && (top != original_top)) {
+      scavenger_collector_->RegisterNewSegmentForPreparation(
+          {original_top, top});
+    }
+  }
 
   FreeLinearAllocationAreas();
 

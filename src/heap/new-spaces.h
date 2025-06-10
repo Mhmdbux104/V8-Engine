@@ -108,6 +108,14 @@ class SemiSpace final : public Space {
     return PageMetadata::cast(memory_chunk_list_.back());
   }
 
+  PageMetadata* first_non_quarantined_page() {
+    PageMetadata* page = first_page();
+    for (size_t i = 0; i < quarantined_pages_count_; ++i) {
+      page = page->next_page();
+    }
+    return page;
+  }
+
   const PageMetadata* first_page() const final {
     return reinterpret_cast<const PageMetadata*>(memory_chunk_list_.front());
   }
