@@ -55,6 +55,7 @@ class SandboxedArrayBufferAllocator {
   SandboxedArrayBufferAllocator(const SandboxedArrayBufferAllocator&) = delete;
   SandboxedArrayBufferAllocator& operator=(
       const SandboxedArrayBufferAllocator&) = delete;
+  ~SandboxedArrayBufferAllocator() = default;
 
   void LazyInitialize(Sandbox* sandbox);
 
@@ -65,11 +66,11 @@ class SandboxedArrayBufferAllocator {
   // within the pointer compression cage.
   v8::PageAllocator* page_allocator();
 
-  ~SandboxedArrayBufferAllocator();
-
   void* Allocate(size_t length);
 
   void Free(void* data);
+
+  void TearDown();
 
  private:
   // Use a region allocator with a "page size" of 128 bytes as a reasonable
