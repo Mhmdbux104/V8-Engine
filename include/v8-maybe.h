@@ -16,7 +16,7 @@ namespace v8 {
 
 namespace api_internal {
 // Called when ToChecked is called on an empty Maybe.
-V8_EXPORT void FromJustIsNothing();
+[[noreturn]] V8_EXPORT void FromJustIsNothing();
 }  // namespace api_internal
 
 /**
