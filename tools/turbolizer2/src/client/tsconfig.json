@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "outDir": "../../dist/client/",
+    "moduleResolution": "nodenext",
+    "strict": true
+  },
+  "include": ["**/*.ts"]
+}
