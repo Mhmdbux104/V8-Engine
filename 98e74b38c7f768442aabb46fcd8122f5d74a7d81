@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a4d9d4_44ed1a1d",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4422,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-11T10:33:00Z",
+      "side": 1,
+      "message": "Ah, thanks, that makes sense.",
+      "parentUuid": "9e6257cd_3c188206",
+      "revId": "98e74b38c7f768442aabb46fcd8122f5d74a7d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d169b95_53e44ebc",
