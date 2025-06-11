@@ -56,6 +56,30 @@
       },
       "revId": "b78d725b36079e9a3c74b7ef065c1344792a279b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4c1e5f_2eedb702",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-11T06:35:54Z",
+      "side": 1,
+      "message": "Why not indeed; done :)",
+      "parentUuid": "dc5e37a8_e6c16e10",
+      "range": {
+        "startLine": 339,
+        "startChar": 2,
+        "endLine": 344,
+        "endChar": 3
+      },
+      "revId": "b78d725b36079e9a3c74b7ef065c1344792a279b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
