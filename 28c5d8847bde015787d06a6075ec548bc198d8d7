@@ -22,6 +22,30 @@
       },
       "revId": "28c5d8847bde015787d06a6075ec548bc198d8d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a6b755_aef38bfd",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-11T17:15:31Z",
+      "side": 1,
+      "message": "Will fix in my next CL.",
+      "parentUuid": "1b48ba90_8497fa8b",
+      "range": {
+        "startLine": 303,
+        "startChar": 22,
+        "endLine": 303,
+        "endChar": 29
+      },
+      "revId": "28c5d8847bde015787d06a6075ec548bc198d8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
