@@ -349,9 +349,6 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
   chunk_metadata->ReleaseAllAllocatedMemory();
 
   switch (mode) {
-    case FreeMode::kImmediately:
-      PerformFreeMemory(chunk_metadata);
-      break;
     case FreeMode::kPool:
       // Ensure that we only ever put pages with their markbits cleared into the
       // pool. This is necessary because `PreFreeMemory` doesn't clear the
@@ -361,8 +358,16 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
       DCHECK_EQ(chunk_metadata->size(),
                 static_cast<size_t>(MutablePageMetadata::kPageSize));
       DCHECK_EQ(chunk->executable(), NOT_EXECUTABLE);
-      // The chunks added to this queue will be cached until memory reducing GC.
-      pool()->Add(isolate_, chunk_metadata);
+      if (v8_flags.page_pool) {
+        // The chunks added to this queue will be cached until memory reducing
+        // GC.
+        pool()->Add(isolate_, chunk_metadata);
+      } else {
+        PerformFreeMemory(chunk_metadata);
+      }
+      break;
+    case FreeMode::kImmediately:
+      PerformFreeMemory(chunk_metadata);
       break;
   }
 }
