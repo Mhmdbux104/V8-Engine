@@ -16,6 +16,46 @@
       "message": "PTAL :)",
       "revId": "b78d725b36079e9a3c74b7ef065c1344792a279b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0d0139_217efcd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-11T06:25:20Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b78d725b36079e9a3c74b7ef065c1344792a279b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5e37a8_e6c16e10",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-11T06:25:20Z",
+      "side": 1,
+      "message": "nit: An alternative would be one function `std::optional\u003cRuntime::FunctionId\u003e runtime_function_id() const`, but this is also perfectly fine.",
+      "range": {
+        "startLine": 339,
+        "startChar": 2,
+        "endLine": 344,
+        "endChar": 3
+      },
+      "revId": "b78d725b36079e9a3c74b7ef065c1344792a279b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
