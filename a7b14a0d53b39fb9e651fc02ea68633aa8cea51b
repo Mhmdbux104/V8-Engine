@@ -34,6 +34,24 @@
       "parentUuid": "4bec1f31_07f928f1",
       "revId": "a7b14a0d53b39fb9e651fc02ea68633aa8cea51b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17af889d_80b90792",
+        "filename": "test/mjsunit/wasm/shared-everything/atomic-instructions.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-11T11:37:49Z",
+      "side": 1,
+      "message": "Thank you for the information. So to confirm, all of the Wasm struct.atomic.set / struct.atomic.get and struct.atomic.xchg operations are native ordered and not little endian enforced?\n\nWould you want me to extend `LiftoffAssembler::AtomicLoad` to include your suggestions?",
+      "parentUuid": "1edb8f63_593862c6",
+      "revId": "a7b14a0d53b39fb9e651fc02ea68633aa8cea51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
