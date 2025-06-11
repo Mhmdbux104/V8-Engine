@@ -573,11 +573,11 @@ void MaglevGraphBuilder::BranchBuilder::SetAccumulatorInBranch(
   DCHECK_EQ(mode(), kBytecodeJumpTarget);
   auto& data = data_.bytecode_target;
   if (branch_specialization_mode_ == BranchSpecializationMode::kAlwaysBoolean) {
-    builder_->SetAccumulatorInBranch(builder_->GetBooleanConstant(
+    builder_->SetAccumulatorInBranch(builder_->graph()->AddBooleanConstant(
         data.patch_accumulator_scope->jump_type_ == jump_type));
   } else if (data.patch_accumulator_scope->jump_type_ == jump_type) {
-    builder_->SetAccumulatorInBranch(
-        builder_->GetRootConstant(data.patch_accumulator_scope->root_index_));
+    builder_->SetAccumulatorInBranch(builder_->graph()->AddRootConstant(
+        data.patch_accumulator_scope->root_index_));
   } else {
     builder_->SetAccumulatorInBranch(data.patch_accumulator_scope->node_);
   }
@@ -1091,8 +1091,8 @@ void MaglevGraphBuilder::BuildRegisterFrameInitialization(
     compiler::JSFunctionRef function = compiler::MakeRefAssumeMemoryFence(
         broker(), broker()->CanonicalPersistentHandle(
                       compilation_unit_->info()->toplevel_function()));
-    closure = GetConstant(function);
-    context = GetConstant(function.context(broker()));
+    closure = graph()->AddConstant(function);
+    context = graph()->AddConstant(function.context(broker()));
   }
   InitializeRegister(interpreter::Register::current_context(), context);
   InitializeRegister(interpreter::Register::function_closure(), closure);
@@ -1116,7 +1116,8 @@ void MaglevGraphBuilder::BuildRegisterFrameInitialization(
   }
 
   // TODO(leszeks): Don't emit if not needed.
-  ValueNode* undefined_value = GetRootConstant(RootIndex::kUndefinedValue);
+  ValueNode* undefined_value =
+      graph()->AddRootConstant(RootIndex::kUndefinedValue);
   if (new_target_or_generator_register.is_valid()) {
     int new_target_index = new_target_or_generator_register.index();
     for (; register_index < new_target_index; register_index++) {
@@ -1541,7 +1542,7 @@ ValueNode* MaglevGraphBuilder::GetTaggedValue(
 
   if (Int32Constant* as_int32_constant = value->TryCast<Int32Constant>();
       as_int32_constant && Smi::IsValid(as_int32_constant->value())) {
-    return GetSmiConstant(as_int32_constant->value());
+    return graph()->AddSmiConstant(as_int32_constant->value());
   }
 
   NodeInfo* node_info = GetOrCreateInfoFor(value);
@@ -1700,10 +1701,11 @@ ValueNode* MaglevGraphBuilder::GetTruncatedInt32ForToNumber(
       if (!object.IsHeapNumber()) break;
       int32_t truncated_value = DoubleToInt32(object.AsHeapNumber().value());
       if (!Smi::IsValid(truncated_value)) break;
-      return GetInt32Constant(truncated_value);
+      return graph()->AddInt32Constant(truncated_value);
     }
     case Opcode::kSmiConstant:
-      return GetInt32Constant(value->Cast<SmiConstant>()->value().value());
+      return graph()->AddInt32Constant(
+          value->Cast<SmiConstant>()->value().value());
     case Opcode::kRootConstant: {
       Tagged<Object> root_object =
           local_isolate_->root(value->Cast<RootConstant>()->index());
@@ -1712,13 +1714,13 @@ ValueNode* MaglevGraphBuilder::GetTruncatedInt32ForToNumber(
           DoubleToInt32(Cast<Oddball>(root_object)->to_number_raw());
       // All oddball ToNumber truncations are valid Smis.
       DCHECK(Smi::IsValid(truncated_value));
-      return GetInt32Constant(truncated_value);
+      return graph()->AddInt32Constant(truncated_value);
     }
     case Opcode::kFloat64Constant: {
       int32_t truncated_value =
           DoubleToInt32(value->Cast<Float64Constant>()->value().get_scalar());
       if (!Smi::IsValid(truncated_value)) break;
-      return GetInt32Constant(truncated_value);
+      return graph()->AddInt32Constant(truncated_value);
     }
 
     // We could emit unconditional eager deopts for other kinds of constant, but
@@ -1858,7 +1860,7 @@ ValueNode* MaglevGraphBuilder::GetInt32(ValueNode* value,
 
   // Process constants first to avoid allocating NodeInfo for them.
   if (auto cst = TryGetInt32Constant(value)) {
-    return GetInt32Constant(cst.value());
+    return graph()->AddInt32Constant(cst.value());
   }
   // We could emit unconditional eager deopts for other kinds of constant, but
   // it's not necessary, the appropriate checking conversion nodes will deopt.
@@ -1985,7 +1987,7 @@ ValueNode* MaglevGraphBuilder::GetHoleyFloat64(ValueNode* value,
 
   // Process constants first to avoid allocating NodeInfo for them.
   if (auto cst = TryGetHoleyFloat64Constant(value)) {
-    return GetFloat64Constant(cst.value());
+    return graph()->AddFloat64Constant(cst.value());
   }
 
   NodeInfo* node_info = GetOrCreateInfoFor(value);
@@ -2022,7 +2024,7 @@ ValueNode* MaglevGraphBuilder::GetFloat64ForToNumber(
 
   // Process constants first to avoid allocating NodeInfo for them.
   if (auto cst = TryGetFloat64Constant(value, conversion_type)) {
-    return GetFloat64Constant(cst.value());
+    return graph()->AddFloat64Constant(cst.value());
   }
   // We could emit unconditional eager deopts for other kinds of constant, but
   // it's not necessary, the appropriate checking conversion nodes will deopt.
@@ -2133,7 +2135,8 @@ ValueNode* MaglevGraphBuilder::GetUint8ClampedForToNumber(ValueNode* value) {
           {AddNewNode<IntPtrToNumber>({value})});
     case ValueRepresentation::kTagged: {
       if (SmiConstant* constant = value->TryCast<SmiConstant>()) {
-        return GetInt32Constant(ClampToUint8(constant->value().value()));
+        return graph()->AddInt32Constant(
+            ClampToUint8(constant->value().value()));
       }
       NodeInfo* info = known_node_aspects().TryGetInfoFor(value);
       if (info && info->alternative().int32()) {
@@ -2152,7 +2155,7 @@ ValueNode* MaglevGraphBuilder::GetUint8ClampedForToNumber(ValueNode* value) {
       return AddNewNode<Float64ToUint8Clamped>({value});
     case ValueRepresentation::kInt32:
       if (Int32Constant* constant = value->TryCast<Int32Constant>()) {
-        return GetInt32Constant(ClampToUint8(constant->value()));
+        return graph()->AddInt32Constant(ClampToUint8(constant->value()));
       }
       return AddNewNode<Int32ToUint8Clamped>({value});
     case ValueRepresentation::kUint32:
@@ -2293,7 +2296,7 @@ template <Operation kOperation>
 void MaglevGraphBuilder::BuildGenericBinarySmiOperationNode() {
   ValueNode* left = GetAccumulator();
   int constant = iterator_.GetImmediateOperand(0);
-  ValueNode* right = GetSmiConstant(constant);
+  ValueNode* right = graph()->AddSmiConstant(constant);
   FeedbackSlot slot_index = GetSlotOperand(1);
   SetAccumulator(AddNewNode<GenericNodeForOperation<kOperation>>(
       {left, right}, compiler::FeedbackSource{feedback(), slot_index}));
@@ -2306,15 +2309,15 @@ MaybeReduceResult MaglevGraphBuilder::TryFoldInt32UnaryOperation(
   if (!cst.has_value()) return {};
   switch (kOperation) {
     case Operation::kBitwiseNot:
-      return GetInt32Constant(~cst.value());
+      return graph()->AddInt32Constant(~cst.value());
     case Operation::kIncrement:
       if (cst.value() < INT32_MAX) {
-        return GetInt32Constant(cst.value() + 1);
+        return graph()->AddInt32Constant(cst.value() + 1);
       }
       return {};
     case Operation::kDecrement:
       if (cst.value() > INT32_MIN) {
-        return GetInt32Constant(cst.value() - 1);
+        return graph()->AddInt32Constant(cst.value() - 1);
       }
       return {};
     case Operation::kNegate:
@@ -2322,7 +2325,7 @@ MaybeReduceResult MaglevGraphBuilder::TryFoldInt32UnaryOperation(
         return {};
       }
       if (cst.value() != INT32_MIN) {
-        return GetInt32Constant(-cst.value());
+        return graph()->AddInt32Constant(-cst.value());
       }
       return {};
     default:
@@ -2374,7 +2377,7 @@ MaybeReduceResult MaglevGraphBuilder::TryFoldInt32BinaryOperation(
       int64_t result = static_cast<int64_t>(cst_left.value()) +
                        static_cast<int64_t>(cst_right);
       if (result >= INT32_MIN && result <= INT32_MAX) {
-        return GetInt32Constant(static_cast<int32_t>(result));
+        return graph()->AddInt32Constant(static_cast<int32_t>(result));
       }
       return {};
     }
@@ -2382,7 +2385,7 @@ MaybeReduceResult MaglevGraphBuilder::TryFoldInt32BinaryOperation(
       int64_t result = static_cast<int64_t>(cst_left.value()) -
                        static_cast<int64_t>(cst_right);
       if (result >= INT32_MIN && result <= INT32_MAX) {
-        return GetInt32Constant(static_cast<int32_t>(result));
+        return graph()->AddInt32Constant(static_cast<int32_t>(result));
       }
       return {};
     }
@@ -2390,7 +2393,7 @@ MaybeReduceResult MaglevGraphBuilder::TryFoldInt32BinaryOperation(
       int64_t result = static_cast<int64_t>(cst_left.value()) *
                        static_cast<int64_t>(cst_right);
       if (result >= INT32_MIN && result <= INT32_MAX) {
-        return GetInt32Constant(static_cast<int32_t>(result));
+        return graph()->AddInt32Constant(static_cast<int32_t>(result));
       }
       return {};
     }
@@ -2401,20 +2404,21 @@ MaybeReduceResult MaglevGraphBuilder::TryFoldInt32BinaryOperation(
       // TODO(v8:7700): Constant fold division.
       return {};
     case Operation::kBitwiseAnd:
-      return GetInt32Constant(cst_left.value() & cst_right);
+      return graph()->AddInt32Constant(cst_left.value() & cst_right);
     case Operation::kBitwiseOr:
-      return GetInt32Constant(cst_left.value() | cst_right);
+      return graph()->AddInt32Constant(cst_left.value() | cst_right);
     case Operation::kBitwiseXor:
-      return GetInt32Constant(cst_left.value() ^ cst_right);
+      return graph()->AddInt32Constant(cst_left.value() ^ cst_right);
     case Operation::kShiftLeft:
-      return GetInt32Constant(cst_left.value()
-                              << (static_cast<uint32_t>(cst_right) % 32));
+      return graph()->AddInt32Constant(
+          cst_left.value() << (static_cast<uint32_t>(cst_right) % 32));
     case Operation::kShiftRight:
-      return GetInt32Constant(cst_left.value() >>
-                              (static_cast<uint32_t>(cst_right) % 32));
+      return graph()->AddInt32Constant(cst_left.value() >>
+                                       (static_cast<uint32_t>(cst_right) % 32));
     case Operation::kShiftRightLogical:
-      return GetUint32Constant(static_cast<uint32_t>(cst_left.value()) >>
-                               (static_cast<uint32_t>(cst_right) % 32));
+      return graph()->AddUint32Constant(
+          static_cast<uint32_t>(cst_left.value()) >>
+          (static_cast<uint32_t>(cst_right) % 32));
     default:
       UNREACHABLE();
   }
@@ -2477,7 +2481,7 @@ ReduceResult MaglevGraphBuilder::BuildInt32BinarySmiOperationNode() {
   }
   PROCESS_AND_RETURN_IF_DONE(
       TryFoldInt32BinaryOperation<kOperation>(left, constant), SetAccumulator);
-  ValueNode* right = GetInt32Constant(constant);
+  ValueNode* right = graph()->AddInt32Constant(constant);
   using OpNodeT = Int32NodeFor<kOperation>;
   SetAccumulator(AddNewNode<OpNodeT>({left, right}));
   return ReduceResult::Done();
@@ -2503,16 +2507,16 @@ MaglevGraphBuilder::BuildTruncatingInt32BinarySmiOperationNodeForToNumber(
   }
   PROCESS_AND_RETURN_IF_DONE(
       TryFoldInt32BinaryOperation<kOperation>(left, constant), SetAccumulator);
-  ValueNode* right = GetInt32Constant(constant);
+  ValueNode* right = graph()->AddInt32Constant(constant);
   SetAccumulator(AddNewNode<Int32NodeFor<kOperation>>({left, right}));
   return ReduceResult::Done();
 }
 
 ValueNode* MaglevGraphBuilder::GetNumberConstant(double constant) {
   if (IsSmiDouble(constant)) {
-    return GetInt32Constant(FastD2I(constant));
+    return graph()->AddInt32Constant(FastD2I(constant));
   }
-  return GetFloat64Constant(constant);
+  return graph()->AddFloat64Constant(constant);
 }
 
 template <Operation kOperation>
@@ -2580,7 +2584,7 @@ ReduceResult MaglevGraphBuilder::BuildFloat64BinarySmiOperationNodeForToNumber(
       TryFoldFloat64BinaryOperationForToNumber<kOperation>(conversion_type,
                                                            left, constant),
       SetAccumulator);
-  ValueNode* right = GetFloat64Constant(constant);
+  ValueNode* right = graph()->AddFloat64Constant(constant);
   SetAccumulator(AddNewNode<Float64NodeFor<kOperation>>({left, right}));
   return ReduceResult::Done();
 }
@@ -2602,11 +2606,12 @@ ReduceResult MaglevGraphBuilder::BuildFloat64UnaryOperationNodeForToNumber(
       SetAccumulator(AddNewNode<Float64Negate>({value}));
       break;
     case Operation::kIncrement:
-      SetAccumulator(AddNewNode<Float64Add>({value, GetFloat64Constant(1)}));
+      SetAccumulator(
+          AddNewNode<Float64Add>({value, graph()->AddFloat64Constant(1)}));
       break;
     case Operation::kDecrement:
       SetAccumulator(
-          AddNewNode<Float64Subtract>({value, GetFloat64Constant(1)}));
+          AddNewNode<Float64Subtract>({value, graph()->AddFloat64Constant(1)}));
       break;
     default:
       UNREACHABLE();
@@ -2712,12 +2717,14 @@ ValueNode* MaglevGraphBuilder::BuildNewConsStringMap(ValueNode* left,
             TryGetConstant(broker(), local_isolate(), input)) {
       bool two_byte = maybe_constant->map(broker()).IsTwoByteStringMap();
       return {true, two_byte,
-              GetRootConstant(two_byte ? RootIndex::kConsTwoByteStringMap
-                                       : RootIndex::kConsOneByteStringMap)};
+              graph()->AddRootConstant(two_byte
+                                           ? RootIndex::kConsTwoByteStringMap
+                                           : RootIndex::kConsOneByteStringMap)};
     }
     switch (input->opcode()) {
       case Opcode::kNumberToString:
-        return {true, false, GetRootConstant(RootIndex::kConsOneByteStringMap)};
+        return {true, false,
+                graph()->AddRootConstant(RootIndex::kConsOneByteStringMap)};
       case Opcode::kInlinedAllocation: {
         VirtualObject* cons = input->Cast<InlinedAllocation>()->object();
         if (cons->type() == VirtualObject::kConsString) {
@@ -2739,14 +2746,14 @@ ValueNode* MaglevGraphBuilder::BuildNewConsStringMap(ValueNode* left,
   auto right_info = GetIsTwoByteAndMap(right);
   if (left_info.static_map) {
     if (left_info.is_two_byte) {
-      return GetRootConstant(RootIndex::kConsTwoByteStringMap);
+      return graph()->AddRootConstant(RootIndex::kConsTwoByteStringMap);
     }
     // If left is known non-twobyte, then the result only depends on right.
     if (right_info.static_map) {
       if (right_info.is_two_byte) {
-        return GetRootConstant(RootIndex::kConsTwoByteStringMap);
+        return graph()->AddRootConstant(RootIndex::kConsTwoByteStringMap);
       } else {
-        return GetRootConstant(RootIndex::kConsOneByteStringMap);
+        return graph()->AddRootConstant(RootIndex::kConsOneByteStringMap);
       }
     }
     if (right_info.result_map) {
@@ -2871,7 +2878,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
     // TODO(olivf): Add unconditional deopt support to the Select builder
     // instead of disabling unconditional deopt it here.
     MaybeReduceResult too_long = TryBuildCheckInt32Condition(
-        new_length, GetInt32Constant(String::kMaxLength),
+        new_length, graph()->AddInt32Constant(String::kMaxLength),
         AssertCondition::kUnsignedLessThanEqual,
         DeoptimizeReason::kStringTooLarge,
         /* allow_unconditional_deopt */ false);
@@ -2890,7 +2897,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
       [&](auto& builder) {
         if (left_min_length > 0) return BranchResult::kAlwaysFalse;
         return BuildBranchIfInt32Compare(builder, Operation::kEqual,
-                                         left_length, GetInt32Constant(0));
+                                         left_length,
+                                         graph()->AddInt32Constant(0));
       },
       [&] { return right; },
       [&] {
@@ -2899,7 +2907,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
               if (right_min_length > 0) return BranchResult::kAlwaysFalse;
               return BuildBranchIfInt32Compare(builder, Operation::kEqual,
                                                right_length,
-                                               GetInt32Constant(0));
+                                               graph()->AddInt32Constant(0));
             },
             [&] { return left; }, [&] { return BuildConsString(); });
       });
@@ -3117,7 +3125,7 @@ bool MaglevGraphBuilder::TryReduceCompareEqualAgainstConstant() {
       if (const_other) {
         auto bool_other = const_other->TryGetBooleanValue(broker());
         if (bool_other.has_value()) {
-          SetAccumulator(GetBooleanConstant(constant == *bool_other));
+          SetAccumulator(graph()->AddBooleanConstant(constant == *bool_other));
           return;
         }
       }
@@ -3151,7 +3159,7 @@ bool MaglevGraphBuilder::TryReduceCompareEqualAgainstConstant() {
         } else {
           // The constant number is neither equal to `ToNumber(true)` nor
           // `ToNumber(false)`.
-          SetAccumulator(GetBooleanConstant(false));
+          SetAccumulator(graph()->AddBooleanConstant(false));
         }
         return true;
       }
@@ -3184,7 +3192,7 @@ bool MaglevGraphBuilder::TryReduceCompareEqualAgainstConstant() {
           ValueRepresentation::kTagged ||
       right->properties().value_representation() !=
           ValueRepresentation::kTagged) {
-    SetAccumulator(GetBooleanConstant(false));
+    SetAccumulator(graph()->AddBooleanConstant(false));
   } else {
     SetAccumulator(BuildTaggedEqual(left, right));
   }
@@ -3213,7 +3221,7 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
     if (left->Is<Int32Constant>() && right->Is<Int32Constant>()) {
       int left_value = left->Cast<Int32Constant>()->value();
       int right_value = right->Cast<Int32Constant>()->value();
-      SetAccumulator(GetBooleanConstant(
+      SetAccumulator(graph()->AddBooleanConstant(
           OperationValue<kOperation>(left_value, right_value)));
       return true;
     }
@@ -3222,11 +3230,11 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
 
   auto TryConstantFoldEqual = [&](ValueNode* left, ValueNode* right) {
     if (left == right) {
-      SetAccumulator(
-          GetBooleanConstant(kOperation == Operation::kEqual ||
-                             kOperation == Operation::kStrictEqual ||
-                             kOperation == Operation::kLessThanOrEqual ||
-                             kOperation == Operation::kGreaterThanOrEqual));
+      SetAccumulator(graph()->AddBooleanConstant(
+          kOperation == Operation::kEqual ||
+          kOperation == Operation::kStrictEqual ||
+          kOperation == Operation::kLessThanOrEqual ||
+          kOperation == Operation::kGreaterThanOrEqual));
       return true;
     }
     return false;
@@ -3316,7 +3324,7 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
         double left_value = left->Cast<Float64Constant>()->value().get_scalar();
         double right_value =
             right->Cast<Float64Constant>()->value().get_scalar();
-        SetAccumulator(GetBooleanConstant(
+        SetAccumulator(graph()->AddBooleanConstant(
             OperationValue<kOperation>(left_value, right_value)));
         return ReduceResult::Done();
       }
@@ -3330,7 +3338,7 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
       ValueNode *left, *right;
       if (IsRegisterEqualToAccumulator(0)) {
         left = right = GetInternalizedString(iterator_.GetRegisterOperand(0));
-        SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
+        SetAccumulator(graph()->AddRootConstant(RootIndex::kTrueValue));
         return ReduceResult::Done();
       }
       left = GetInternalizedString(iterator_.GetRegisterOperand(0));
@@ -3452,36 +3460,36 @@ ReduceResult MaglevGraphBuilder::VisitLdar() {
 }
 
 ReduceResult MaglevGraphBuilder::VisitLdaZero() {
-  SetAccumulator(GetSmiConstant(0));
+  SetAccumulator(graph()->AddSmiConstant(0));
   return ReduceResult::Done();
 }
 ReduceResult MaglevGraphBuilder::VisitLdaSmi() {
   int constant = iterator_.GetImmediateOperand(0);
-  SetAccumulator(GetSmiConstant(constant));
+  SetAccumulator(graph()->AddSmiConstant(constant));
   return ReduceResult::Done();
 }
 ReduceResult MaglevGraphBuilder::VisitLdaUndefined() {
-  SetAccumulator(GetRootConstant(RootIndex::kUndefinedValue));
+  SetAccumulator(graph()->AddRootConstant(RootIndex::kUndefinedValue));
   return ReduceResult::Done();
 }
 ReduceResult MaglevGraphBuilder::VisitLdaNull() {
-  SetAccumulator(GetRootConstant(RootIndex::kNullValue));
+  SetAccumulator(graph()->AddRootConstant(RootIndex::kNullValue));
   return ReduceResult::Done();
 }
 ReduceResult MaglevGraphBuilder::VisitLdaTheHole() {
-  SetAccumulator(GetRootConstant(RootIndex::kTheHoleValue));
+  SetAccumulator(graph()->AddRootConstant(RootIndex::kTheHoleValue));
   return ReduceResult::Done();
 }
 ReduceResult MaglevGraphBuilder::VisitLdaTrue() {
-  SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
+  SetAccumulator(graph()->AddRootConstant(RootIndex::kTrueValue));
   return ReduceResult::Done();
 }
 ReduceResult MaglevGraphBuilder::VisitLdaFalse() {
-  SetAccumulator(GetRootConstant(RootIndex::kFalseValue));
+  SetAccumulator(graph()->AddRootConstant(RootIndex::kFalseValue));
   return ReduceResult::Done();
 }
 ReduceResult MaglevGraphBuilder::VisitLdaConstant() {
-  SetAccumulator(GetConstant(GetRefOperand<HeapObject>(0)));
+  SetAccumulator(graph()->AddConstant(GetRefOperand<HeapObject>(0)));
   return ReduceResult::Done();
 }
 
@@ -3519,7 +3527,7 @@ bool MaglevGraphBuilder::TrySpecializeLoadContextSlotToFunctionContext(
 
   // Fold the load of the immutable slot.
 
-  SetAccumulator(GetConstant(slot_value));
+  SetAccumulator(graph()->AddConstant(slot_value));
   return true;
 }
 
@@ -3549,24 +3557,24 @@ ValueNode* MaglevGraphBuilder::TrySpecializeLoadContextSlot(
             context_node, offset);
       }
       broker()->dependencies()->DependOnContextCell(slot_ref, state);
-      return GetConstant(*constant);
+      return graph()->AddConstant(*constant);
     }
     case ContextCell::kSmi: {
       broker()->dependencies()->DependOnContextCell(slot_ref, state);
       ValueNode* value = BuildLoadTaggedField(
-          GetConstant(slot_ref), offsetof(ContextCell, tagged_value_));
+          graph()->AddConstant(slot_ref), offsetof(ContextCell, tagged_value_));
       EnsureType(value, NodeType::kSmi);
       return value;
     }
     case ContextCell::kInt32:
       broker()->dependencies()->DependOnContextCell(slot_ref, state);
       return AddNewNode<LoadInt32>(
-          {GetConstant(slot_ref)},
+          {graph()->AddConstant(slot_ref)},
           static_cast<int>(offsetof(ContextCell, double_value_)));
     case ContextCell::kFloat64:
       broker()->dependencies()->DependOnContextCell(slot_ref, state);
       return AddNewNode<LoadFloat64>(
-          {GetConstant(slot_ref)},
+          {graph()->AddConstant(slot_ref)},
           static_cast<int>(offsetof(ContextCell, double_value_)));
     case ContextCell::kDetached:
       return BuildLoadTaggedField<LoadTaggedFieldForContextSlotNoCells>(
@@ -3620,7 +3628,7 @@ bool MaglevGraphBuilder::ContextMayAlias(
   if (!scope_info.has_value()) {
     return true;
   }
-  auto other = graph()->TryGetScopeInfo(context, broker());
+  auto other = graph()->TryGetScopeInfo(context);
   if (!other.has_value()) {
     return true;
   }
@@ -3677,20 +3685,20 @@ MaybeReduceResult MaglevGraphBuilder::TrySpecializeStoreContextSlot(
       RETURN_IF_ABORT(BuildCheckSmi(value));
       broker()->dependencies()->DependOnContextCell(slot_ref, state);
       *store = BuildStoreTaggedFieldNoWriteBarrier(
-          GetConstant(slot_ref), value, offsetof(ContextCell, tagged_value_),
-          StoreTaggedMode::kDefault);
+          graph()->AddConstant(slot_ref), value,
+          offsetof(ContextCell, tagged_value_), StoreTaggedMode::kDefault);
       return ReduceResult::Done();
     case ContextCell::kInt32:
       EnsureInt32(value, true);
       *store = AddNewNode<StoreInt32>(
-          {GetConstant(slot_ref), value},
+          {graph()->AddConstant(slot_ref), value},
           static_cast<int>(offsetof(ContextCell, double_value_)));
       broker()->dependencies()->DependOnContextCell(slot_ref, state);
       return ReduceResult::Done();
     case ContextCell::kFloat64:
       RETURN_IF_ABORT(BuildCheckNumber(value));
       *store = AddNewNode<StoreFloat64>(
-          {GetConstant(slot_ref), value},
+          {graph()->AddConstant(slot_ref), value},
           static_cast<int>(offsetof(ContextCell, double_value_)));
       broker()->dependencies()->DependOnContextCell(slot_ref, state);
       return ReduceResult::Done();
@@ -3740,7 +3748,7 @@ ReduceResult MaglevGraphBuilder::StoreAndCacheContextSlot(
   if (known_node_aspects().may_have_aliasing_contexts() ==
       KnownNodeAspects::ContextSlotLoadsAlias::kYes) {
     compiler::OptionalScopeInfoRef scope_info =
-        graph()->TryGetScopeInfo(context, broker());
+        graph()->TryGetScopeInfo(context);
     for (auto& cache : loaded_context_slots) {
       if (std::get<int>(cache.first) == offset &&
           std::get<ValueNode*>(cache.first) != context) {
@@ -3929,10 +3937,10 @@ ValueNode* MaglevGraphBuilder::BuildTaggedEqual(ValueNode* lhs,
   ValueNode* tagged_lhs = GetTaggedValue(lhs);
   ValueNode* tagged_rhs = GetTaggedValue(rhs);
   if (tagged_lhs == tagged_rhs) {
-    return GetBooleanConstant(true);
+    return graph()->AddBooleanConstant(true);
   }
   if (HaveDisjointTypes(tagged_lhs, tagged_rhs)) {
-    return GetBooleanConstant(false);
+    return graph()->AddBooleanConstant(false);
   }
   // TODO(victorgomes): We could retrieve the HeapObjectRef in Constant and
   // compare them.
@@ -3940,14 +3948,14 @@ ValueNode* MaglevGraphBuilder::BuildTaggedEqual(ValueNode* lhs,
       tagged_lhs->opcode() == tagged_rhs->opcode()) {
     // Constants nodes are canonicalized, except for the node holding
     // HeapObjectRef, so equal constants should have been handled above.
-    return GetBooleanConstant(false);
+    return graph()->AddBooleanConstant(false);
   }
   return AddNewNode<TaggedEqual>({tagged_lhs, tagged_rhs});
 }
 
 ValueNode* MaglevGraphBuilder::BuildTaggedEqual(ValueNode* lhs,
                                                 RootIndex rhs_index) {
-  return BuildTaggedEqual(lhs, GetRootConstant(rhs_index));
+  return BuildTaggedEqual(lhs, graph()->AddRootConstant(rhs_index));
 }
 
 ReduceResult MaglevGraphBuilder::VisitTestReferenceEqual() {
@@ -3963,17 +3971,17 @@ ValueNode* MaglevGraphBuilder::BuildTestUndetectable(ValueNode* value) {
     return AddNewNode<HoleyFloat64IsHole>({value});
   } else if (value->properties().value_representation() !=
              ValueRepresentation::kTagged) {
-    return GetBooleanConstant(false);
+    return graph()->AddBooleanConstant(false);
   }
 
   if (auto maybe_constant = TryGetConstant(value)) {
     auto map = maybe_constant.value().map(broker());
-    return GetBooleanConstant(map.is_undetectable());
+    return graph()->AddBooleanConstant(map.is_undetectable());
   }
 
   NodeType node_type;
   if (CheckType(value, NodeType::kSmi, &node_type)) {
-    return GetBooleanConstant(false);
+    return graph()->AddBooleanConstant(false);
   }
 
   auto it = known_node_aspects().FindInfo(value);
@@ -3991,7 +3999,7 @@ ValueNode* MaglevGraphBuilder::BuildTestUndetectable(ValueNode* value) {
                                (!first_is_undetectable && !is_undetectable);
                       });
       if (all_the_same_value) {
-        return GetBooleanConstant(first_is_undetectable);
+        return graph()->AddBooleanConstant(first_is_undetectable);
       }
     }
   }
@@ -4092,7 +4100,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceTypeOf(
 MaybeReduceResult MaglevGraphBuilder::TryReduceTypeOf(ValueNode* value) {
   return TryReduceTypeOf(value,
                          [&](TypeOfLiteralFlag _, RootIndex idx) -> ValueNode* {
-                           return GetRootConstant(idx);
+                           return graph()->AddRootConstant(idx);
                          });
 }
 
@@ -4102,13 +4110,13 @@ ReduceResult MaglevGraphBuilder::VisitTestTypeOf() {
   TypeOfLiteralFlag literal =
       interpreter::TestTypeOfFlags::Decode(GetFlag8Operand(0));
   if (literal == TypeOfLiteralFlag::kOther) {
-    SetAccumulator(GetRootConstant(RootIndex::kFalseValue));
+    SetAccumulator(graph()->AddRootConstant(RootIndex::kFalseValue));
     return ReduceResult::Done();
   }
   ValueNode* value = GetAccumulator();
   auto GetResult = [&](TypeOfLiteralFlag expected, RootIndex _) {
-    return GetRootConstant(literal == expected ? RootIndex::kTrueValue
-                                               : RootIndex::kFalseValue);
+    return graph()->AddRootConstant(
+        literal == expected ? RootIndex::kTrueValue : RootIndex::kFalseValue);
   };
   PROCESS_AND_RETURN_IF_DONE(TryReduceTypeOf(value, GetResult), SetAccumulator);
 
@@ -4120,7 +4128,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildScriptContextStore(
     const compiler::GlobalAccessFeedback& global_access_feedback) {
   DCHECK(global_access_feedback.IsScriptContextSlot());
   if (global_access_feedback.immutable()) return {};
-  auto script_context = GetConstant(global_access_feedback.script_context());
+  auto script_context =
+      graph()->AddConstant(global_access_feedback.script_context());
   return StoreAndCacheContextSlot(
       script_context, global_access_feedback.slot_index(), GetAccumulator(),
       ContextMode::kHasContextCells);
@@ -4183,7 +4192,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyCellStore(
       } else {
         RETURN_IF_ABORT(GetSmiValue(value));
       }
-      ValueNode* property_cell_node = GetConstant(property_cell.AsHeapObject());
+      ValueNode* property_cell_node =
+          graph()->AddConstant(property_cell.AsHeapObject());
       BuildStoreTaggedField(property_cell_node, value,
                             PropertyCell::kValueOffset,
                             StoreTaggedMode::kDefault);
@@ -4193,7 +4203,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyCellStore(
       // Record a code dependency on the cell, and just deoptimize if the
       // property ever becomes read-only.
       broker()->dependencies()->DependOnGlobalProperty(property_cell);
-      ValueNode* property_cell_node = GetConstant(property_cell.AsHeapObject());
+      ValueNode* property_cell_node =
+          graph()->AddConstant(property_cell.AsHeapObject());
       BuildStoreTaggedField(property_cell_node, GetAccumulator(),
                             PropertyCell::kValueOffset,
                             StoreTaggedMode::kDefault);
@@ -4213,14 +4224,15 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildScriptContextConstantLoad(
       global_access_feedback.script_context().get(
           broker(), global_access_feedback.slot_index());
   if (!maybe_slot_value) return {};
-  return GetConstant(maybe_slot_value.value());
+  return graph()->AddConstant(maybe_slot_value.value());
 }
 
 MaybeReduceResult MaglevGraphBuilder::TryBuildScriptContextLoad(
     const compiler::GlobalAccessFeedback& global_access_feedback) {
   DCHECK(global_access_feedback.IsScriptContextSlot());
   RETURN_IF_DONE(TryBuildScriptContextConstantLoad(global_access_feedback));
-  auto script_context = GetConstant(global_access_feedback.script_context());
+  auto script_context =
+      graph()->AddConstant(global_access_feedback.script_context());
   ContextSlotMutability mutability =
       global_access_feedback.immutable() ? kImmutable : kMutable;
   return LoadAndCacheContextSlot(script_context,
@@ -4251,7 +4263,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyCellLoad(
   DCHECK_EQ(PropertyKind::kData, property_details.kind());
 
   if (!property_details.IsConfigurable() && property_details.IsReadOnly()) {
-    return GetConstant(property_cell_value);
+    return graph()->AddConstant(property_cell_value);
   }
 
   // Record a code dependency on the cell if we can benefit from the
@@ -4265,10 +4277,11 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyCellLoad(
   // Load from constant/undefined global property can be constant-folded.
   if (property_cell_type == PropertyCellType::kConstant ||
       property_cell_type == PropertyCellType::kUndefined) {
-    return GetConstant(property_cell_value);
+    return graph()->AddConstant(property_cell_value);
   }
 
-  ValueNode* property_cell_node = GetConstant(property_cell.AsHeapObject());
+  ValueNode* property_cell_node =
+      graph()->AddConstant(property_cell.AsHeapObject());
   return BuildLoadTaggedField(property_cell_node, PropertyCell::kValueOffset);
 }
 
@@ -4346,17 +4359,18 @@ ReduceResult MaglevGraphBuilder::VisitStaGlobal() {
 
 ReduceResult MaglevGraphBuilder::VisitLdaLookupSlot() {
   // LdaLookupSlot <name_index>
-  ValueNode* name = GetConstant(GetRefOperand<Name>(0));
+  ValueNode* name = graph()->AddConstant(GetRefOperand<Name>(0));
   SetAccumulator(BuildCallRuntime(Runtime::kLoadLookupSlot, {name}).value());
   return ReduceResult::Done();
 }
 
 ReduceResult MaglevGraphBuilder::VisitLdaLookupContextSlotNoCell() {
   // LdaLookupContextSlot <name_index> <feedback_slot> <depth>
-  ValueNode* name = GetConstant(GetRefOperand<Name>(0));
-  ValueNode* slot = GetTaggedIndexConstant(iterator_.GetIndexOperand(1));
+  ValueNode* name = graph()->AddConstant(GetRefOperand<Name>(0));
+  ValueNode* slot =
+      graph()->AddTaggedIndexConstant(iterator_.GetIndexOperand(1));
   ValueNode* depth =
-      GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
+      graph()->AddTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
   SetAccumulator(BuildCallBuiltin<Builtin::kLookupContextNoCellTrampoline>(
       {name, depth, slot}));
   return ReduceResult::Done();
@@ -4364,10 +4378,11 @@ ReduceResult MaglevGraphBuilder::VisitLdaLookupContextSlotNoCell() {
 
 ReduceResult MaglevGraphBuilder::VisitLdaLookupContextSlot() {
   // LdaLookupContextSlot <name_index> <feedback_slot> <depth>
-  ValueNode* name = GetConstant(GetRefOperand<Name>(0));
-  ValueNode* slot = GetTaggedIndexConstant(iterator_.GetIndexOperand(1));
+  ValueNode* name = graph()->AddConstant(GetRefOperand<Name>(0));
+  ValueNode* slot =
+      graph()->AddTaggedIndexConstant(iterator_.GetIndexOperand(1));
   ValueNode* depth =
-      GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
+      graph()->AddTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
   SetAccumulator(
       BuildCallBuiltin<Builtin::kLookupContextTrampoline>({name, depth, slot}));
   return ReduceResult::Done();
@@ -4375,7 +4390,7 @@ ReduceResult MaglevGraphBuilder::VisitLdaLookupContextSlot() {
 
 bool MaglevGraphBuilder::CheckContextExtensions(size_t depth) {
   compiler::OptionalScopeInfoRef maybe_scope_info =
-      graph()->TryGetScopeInfo(GetContext(), broker());
+      graph()->TryGetScopeInfo(GetContext());
   if (!maybe_scope_info.has_value()) return false;
   compiler::ScopeInfoRef scope_info = maybe_scope_info.value();
   for (uint32_t d = 0; d < depth; d++) {
@@ -4422,13 +4437,14 @@ ReduceResult MaglevGraphBuilder::VisitLdaLookupGlobalSlot() {
     compiler::FeedbackSource feedback_source{feedback(), slot};
     return BuildLoadGlobal(name, feedback_source, TypeofMode::kNotInside);
   } else {
-    ValueNode* name_node = GetConstant(name);
-    ValueNode* slot = GetTaggedIndexConstant(iterator_.GetIndexOperand(1));
-    ValueNode* depth =
-        GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
+    ValueNode* name_node = graph()->AddConstant(name);
+    ValueNode* slot =
+        graph()->AddTaggedIndexConstant(iterator_.GetIndexOperand(1));
+    ValueNode* depth = graph()->AddTaggedIndexConstant(
+        iterator_.GetUnsignedImmediateOperand(2));
     ValueNode* result;
     if (is_inline()) {
-      ValueNode* vector = GetConstant(feedback());
+      ValueNode* vector = graph()->AddConstant(feedback());
       result = BuildCallBuiltin<Builtin::kLookupGlobalIC>(
           {name_node, depth, slot, vector});
     } else {
@@ -4442,7 +4458,7 @@ ReduceResult MaglevGraphBuilder::VisitLdaLookupGlobalSlot() {
 
 ReduceResult MaglevGraphBuilder::VisitLdaLookupSlotInsideTypeof() {
   // LdaLookupSlotInsideTypeof <name_index>
-  ValueNode* name = GetConstant(GetRefOperand<Name>(0));
+  ValueNode* name = graph()->AddConstant(GetRefOperand<Name>(0));
   SetAccumulator(
       BuildCallRuntime(Runtime::kLoadLookupSlotInsideTypeof, {name}).value());
   return ReduceResult::Done();
@@ -4450,10 +4466,11 @@ ReduceResult MaglevGraphBuilder::VisitLdaLookupSlotInsideTypeof() {
 
 ReduceResult MaglevGraphBuilder::VisitLdaLookupContextSlotNoCellInsideTypeof() {
   // LdaLookupContextSlotInsideTypeof <name_index> <context_slot> <depth>
-  ValueNode* name = GetConstant(GetRefOperand<Name>(0));
-  ValueNode* slot = GetTaggedIndexConstant(iterator_.GetIndexOperand(1));
+  ValueNode* name = graph()->AddConstant(GetRefOperand<Name>(0));
+  ValueNode* slot =
+      graph()->AddTaggedIndexConstant(iterator_.GetIndexOperand(1));
   ValueNode* depth =
-      GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
+      graph()->AddTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
   SetAccumulator(
       BuildCallBuiltin<Builtin::kLookupContextNoCellInsideTypeofTrampoline>(
           {name, depth, slot}));
@@ -4462,10 +4479,11 @@ ReduceResult MaglevGraphBuilder::VisitLdaLookupContextSlotNoCellInsideTypeof() {
 
 ReduceResult MaglevGraphBuilder::VisitLdaLookupContextSlotInsideTypeof() {
   // LdaLookupContextSlotInsideTypeof <name_index> <context_slot> <depth>
-  ValueNode* name = GetConstant(GetRefOperand<Name>(0));
-  ValueNode* slot = GetTaggedIndexConstant(iterator_.GetIndexOperand(1));
+  ValueNode* name = graph()->AddConstant(GetRefOperand<Name>(0));
+  ValueNode* slot =
+      graph()->AddTaggedIndexConstant(iterator_.GetIndexOperand(1));
   ValueNode* depth =
-      GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
+      graph()->AddTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
   SetAccumulator(
       BuildCallBuiltin<Builtin::kLookupContextInsideTypeofTrampoline>(
           {name, depth, slot}));
@@ -4474,13 +4492,14 @@ ReduceResult MaglevGraphBuilder::VisitLdaLookupContextSlotInsideTypeof() {
 
 ReduceResult MaglevGraphBuilder::VisitLdaLookupGlobalSlotInsideTypeof() {
   // LdaLookupGlobalSlotInsideTypeof <name_index> <context_slot> <depth>
-  ValueNode* name = GetConstant(GetRefOperand<Name>(0));
-  ValueNode* slot = GetTaggedIndexConstant(iterator_.GetIndexOperand(1));
+  ValueNode* name = graph()->AddConstant(GetRefOperand<Name>(0));
+  ValueNode* slot =
+      graph()->AddTaggedIndexConstant(iterator_.GetIndexOperand(1));
   ValueNode* depth =
-      GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
+      graph()->AddTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
   ValueNode* result;
   if (is_inline()) {
-    ValueNode* vector = GetConstant(feedback());
+    ValueNode* vector = graph()->AddConstant(feedback());
     result = BuildCallBuiltin<Builtin::kLookupGlobalICInsideTypeof>(
         {name, depth, slot, vector});
   } else {
@@ -4510,7 +4529,7 @@ Runtime::FunctionId StaLookupSlotFunction(uint8_t sta_lookup_slot_flags) {
 ReduceResult MaglevGraphBuilder::VisitStaLookupSlot() {
   // StaLookupSlot <name_index> <flags>
   ValueNode* value = GetAccumulator();
-  ValueNode* name = GetConstant(GetRefOperand<Name>(0));
+  ValueNode* name = graph()->AddConstant(GetRefOperand<Name>(0));
   uint32_t flags = GetFlag8Operand(1);
   EscapeContext();
   SetAccumulator(
@@ -4770,7 +4789,6 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kUpdateJSArrayLength:
     case Opcode::kVirtualObject:
     case Opcode::kGetContinuationPreservedEmbedderData:
-    case Opcode::kExternalConstant:
     case Opcode::kFloat64Constant:
     case Opcode::kInt32Constant:
     case Opcode::kUint32Constant:
@@ -4886,7 +4904,7 @@ void MaglevGraphBuilder::SetKnownValue(ValueNode* node, compiler::ObjectRef ref,
     DCHECK(!NodeTypeIs(known_info->type(), NodeType::kAnyHeapObject));
   }
   known_info->IntersectType(new_node_type);
-  known_info->alternative().set_checked_value(GetConstant(ref));
+  known_info->alternative().set_checked_value(graph()->AddConstant(ref));
 }
 
 NodeType MaglevGraphBuilder::CheckTypes(ValueNode* node,
@@ -5422,12 +5440,13 @@ ReduceResult MaglevGraphBuilder::BuildCompareMaps(
     for (size_t map_index = 1; map_index < relevant_maps.size(); map_index++) {
       sub_graph->GotoIfTrue<BranchIfReferenceEqual>(
           &*map_matched,
-          {object_map, GetConstant(relevant_maps.at(map_index))});
+          {object_map, graph()->AddConstant(relevant_maps.at(map_index))});
     }
   }
   if_not_matched.emplace(sub_graph, 1);
   sub_graph->GotoIfFalse<BranchIfReferenceEqual>(
-      &*if_not_matched, {object_map, GetConstant(relevant_maps.at(0))});
+      &*if_not_matched,
+      {object_map, graph()->AddConstant(relevant_maps.at(0))});
   if (map_matched.has_value()) {
     sub_graph->Goto(&*map_matched);
     sub_graph->Bind(&*map_matched);
@@ -5455,7 +5474,7 @@ ReduceResult MaglevGraphBuilder::BuildTransitionElementsKindAndCompareMaps(
   DCHECK(!V8_MAP_PACKING_BOOL);
   if_not_matched.emplace(sub_graph, 1);
   sub_graph->GotoIfFalse<BranchIfReferenceEqual>(
-      &*if_not_matched, {new_map, GetConstant(transition_target)});
+      &*if_not_matched, {new_map, graph()->AddConstant(transition_target)});
   // After the branch, object's map is transition_target.
   DCHECK(transition_target.IsJSReceiverMap());
   known_info->SetPossibleMaps(
@@ -5729,9 +5748,9 @@ ValueNode* MaglevGraphBuilder::BuildLoadFixedArrayElement(ValueNode* elements,
     if (index >= 0 && static_cast<uint32_t>(index) < fixed_array_ref.length()) {
       compiler::OptionalObjectRef maybe_value =
           fixed_array_ref.TryGet(broker(), index);
-      if (maybe_value) return GetConstant(*maybe_value);
+      if (maybe_value) return graph()->AddConstant(*maybe_value);
     } else {
-      return GetRootConstant(RootIndex::kTheHoleValue);
+      return graph()->AddRootConstant(RootIndex::kTheHoleValue);
     }
   }
   if (CanTrackObjectChanges(elements, TrackObjectMode::kLoad)) {
@@ -5744,12 +5763,12 @@ ValueNode* MaglevGraphBuilder::BuildLoadFixedArrayElement(ValueNode* elements,
       if (index >= 0 && index < length.value()) {
         return vobject->get(FixedArray::OffsetOfElementAt(index));
       } else {
-        return GetRootConstant(RootIndex::kTheHoleValue);
+        return graph()->AddRootConstant(RootIndex::kTheHoleValue);
       }
     }
   }
   if (index < 0 || index >= FixedArray::kMaxLength) {
-    return GetRootConstant(RootIndex::kTheHoleValue);
+    return graph()->AddRootConstant(RootIndex::kTheHoleValue);
   }
   return AddNewNode<LoadTaggedField>({elements},
                                      FixedArray::OffsetOfElementAt(index));
@@ -5785,16 +5804,16 @@ ValueNode* MaglevGraphBuilder::BuildLoadFixedDoubleArrayElement(
     compiler::FixedDoubleArrayRef elements_array = vobject->double_elements();
     if (index >= 0 && static_cast<uint32_t>(index) < elements_array.length()) {
       Float64 value = elements_array.GetFromImmutableFixedDoubleArray(index);
-      return GetFloat64Constant(value.get_scalar());
+      return graph()->AddFloat64Constant(value.get_scalar());
     } else {
-      return GetRootConstant(RootIndex::kTheHoleValue);
+      return graph()->AddRootConstant(RootIndex::kTheHoleValue);
     }
   }
   if (index < 0 || index >= FixedArray::kMaxLength) {
-    return GetRootConstant(RootIndex::kTheHoleValue);
+    return graph()->AddRootConstant(RootIndex::kTheHoleValue);
   }
   return AddNewNode<LoadFixedDoubleArrayElement>(
-      {elements, GetInt32Constant(index)});
+      {elements, graph()->AddInt32Constant(index)});
 }
 
 ValueNode* MaglevGraphBuilder::BuildLoadFixedDoubleArrayElement(
@@ -5968,20 +5987,20 @@ ValueNode* MaglevGraphBuilder::BuildLoadField(
       std::optional<Float64> constant =
           TryFoldLoadConstantDoubleField(constant_holder.value(), access_info);
       if (constant.has_value()) {
-        return GetFloat64Constant(constant.value());
+        return graph()->AddFloat64Constant(constant.value());
       }
     } else {
       compiler::OptionalObjectRef constant =
           TryFoldLoadConstantDataField(constant_holder.value(), access_info);
       if (constant.has_value()) {
-        return GetConstant(constant.value());
+        return graph()->AddConstant(constant.value());
       }
     }
   }
   // Resolve property holder.
   ValueNode* load_source;
   if (access_info.holder().has_value()) {
-    load_source = GetConstant(access_info.holder().value());
+    load_source = graph()->AddConstant(access_info.holder().value());
   } else {
     load_source = lookup_start_object;
   }
@@ -6051,11 +6070,12 @@ ValueNode* MaglevGraphBuilder::BuildLoadJSFunctionFeedbackCell(
   DCHECK(NodeTypeIs(GetType(closure), NodeType::kJSFunction));
   if (auto constant = TryGetConstant(broker(), local_isolate(), closure)) {
     if (constant->IsJSFunction()) {
-      return GetConstant(constant->AsJSFunction().raw_feedback_cell(broker()));
+      return graph()->AddConstant(
+          constant->AsJSFunction().raw_feedback_cell(broker()));
     }
   }
   if (auto fast_closure = closure->TryCast<FastCreateClosure>()) {
-    return GetConstant(fast_closure->feedback_cell());
+    return graph()->AddConstant(fast_closure->feedback_cell());
   }
   return BuildLoadTaggedField(closure, JSFunction::kFeedbackCellOffset);
 }
@@ -6064,7 +6084,7 @@ ValueNode* MaglevGraphBuilder::BuildLoadJSFunctionContext(ValueNode* closure) {
   DCHECK(NodeTypeIs(GetType(closure), NodeType::kJSFunction));
   if (auto constant = TryGetConstant(broker(), local_isolate(), closure)) {
     if (constant->IsJSFunction()) {
-      return GetConstant(constant->AsJSFunction().context(broker()));
+      return graph()->AddConstant(constant->AsJSFunction().context(broker()));
     }
   }
   ValueNode* context =
@@ -6232,7 +6252,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
     case compiler::PropertyAccessInfo::kInvalid:
       UNREACHABLE();
     case compiler::PropertyAccessInfo::kNotFound:
-      return GetRootConstant(RootIndex::kUndefinedValue);
+      return graph()->AddRootConstant(RootIndex::kUndefinedValue);
     case compiler::PropertyAccessInfo::kDataField:
     case compiler::PropertyAccessInfo::kFastDataConstant: {
       ValueNode* result =
@@ -6246,14 +6266,15 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
       compiler::OptionalObjectRef constant =
           TryFoldLoadDictPrototypeConstant(access_info);
       if (!constant.has_value()) return {};
-      return GetConstant(constant.value());
+      return graph()->AddConstant(constant.value());
     }
     case compiler::PropertyAccessInfo::kFastAccessorConstant:
     case compiler::PropertyAccessInfo::kDictionaryProtoAccessorConstant:
       return TryBuildPropertyGetterCall(access_info, receiver,
                                         lookup_start_object);
     case compiler::PropertyAccessInfo::kModuleExport: {
-      ValueNode* cell = GetConstant(access_info.constant().value().AsCell());
+      ValueNode* cell =
+          graph()->AddConstant(access_info.constant().value().AsCell());
       return BuildLoadTaggedField<LoadTaggedFieldForProperty>(
           cell, Cell::kValueOffset, name);
     }
@@ -6369,7 +6390,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
       }
       compiler::HeapObjectRef prototype =
           broker()->dependencies()->DependOnPrototypeProperty(function);
-      return GetConstant(prototype);
+      return graph()->AddConstant(prototype);
     }
     inferred_maps = compiler::ZoneRefSet<Map>(constant_map);
   } else if (feedback.maps().empty()) {
@@ -6389,11 +6410,11 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
       switch (access_mode) {
         case compiler::AccessMode::kLoad:
           return BuildCallBuiltin<Builtin::kLoadIC_Megamorphic>(
-              {GetTaggedValue(receiver), GetConstant(feedback.name())},
+              {GetTaggedValue(receiver), graph()->AddConstant(feedback.name())},
               feedback_source);
         case compiler::AccessMode::kStore:
           return BuildCallBuiltin<Builtin::kStoreIC_Megamorphic>(
-              {GetTaggedValue(receiver), GetConstant(feedback.name()),
+              {GetTaggedValue(receiver), graph()->AddConstant(feedback.name()),
                GetTaggedValue(GetAccumulator())},
               feedback_source);
         case compiler::AccessMode::kDefine:
@@ -6489,7 +6510,7 @@ ValueNode* MaglevGraphBuilder::GetInt32ElementIndex(ValueNode* object) {
     case ValueRepresentation::kTagged:
       NodeType old_type;
       if (SmiConstant* constant = object->TryCast<SmiConstant>()) {
-        return GetInt32Constant(constant->value().value());
+        return graph()->AddInt32Constant(constant->value().value());
       } else if (CheckType(object, NodeType::kSmi, &old_type)) {
         auto& alternative = GetOrCreateInfoFor(object)->alternative();
         return alternative.get_or_set_int32(
@@ -6526,7 +6547,7 @@ ReduceResult MaglevGraphBuilder::GetUint32ElementIndex(ValueNode* object) {
         if (value < 0) {
           return EmitUnconditionalDeopt(DeoptimizeReason::kNotUint32);
         }
-        return GetUint32Constant(value);
+        return graph()->AddUint32Constant(value);
       }
       return AddNewNode<CheckedInt32ToUint32>({GetInt32ElementIndex(object)});
     case ValueRepresentation::kInt32:
@@ -6535,7 +6556,7 @@ ReduceResult MaglevGraphBuilder::GetUint32ElementIndex(ValueNode* object) {
         if (value < 0) {
           return EmitUnconditionalDeopt(DeoptimizeReason::kNotUint32);
         }
-        return GetUint32Constant(value);
+        return graph()->AddUint32Constant(value);
       }
       return AddNewNode<CheckedInt32ToUint32>({object});
     case ValueRepresentation::kUint32:
@@ -6548,7 +6569,7 @@ ReduceResult MaglevGraphBuilder::GetUint32ElementIndex(ValueNode* object) {
           return EmitUnconditionalDeopt(DeoptimizeReason::kNotUint32);
         }
         if (Smi::IsValid(uint32_value)) {
-          return GetUint32Constant(uint32_value);
+          return graph()->AddUint32Constant(uint32_value);
         }
       }
       [[fallthrough]];
@@ -6605,7 +6626,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementAccessOnString(
           return BuildBranchIfUint32Compare(builder, Operation::kLessThan,
                                             positive_index, uint32_length);
         },
-        emit_load, [&] { return GetRootConstant(RootIndex::kUndefinedValue); });
+        emit_load,
+        [&] { return graph()->AddRootConstant(RootIndex::kUndefinedValue); });
   } else {
     RETURN_IF_ABORT(TryBuildCheckInt32Condition(
         index, length, AssertCondition::kUnsignedLessThan,
@@ -6749,7 +6771,7 @@ ReduceResult MaglevGraphBuilder::BuildLoadTypedArrayLength(
           size_t length = const_typed_array.length(broker());
           static_assert(ArrayBuffer::kMaxByteLength <=
                         std::numeric_limits<intptr_t>::max());
-          return GetIntPtrConstant(static_cast<intptr_t>(length));
+          return graph()->AddIntPtrConstant(static_cast<intptr_t>(length));
         }
       }
     }
@@ -7023,7 +7045,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementLoadOnJSArrayOrJSObject(
           return BuildBranchIfUint32Compare(builder, Operation::kLessThan,
                                             positive_index, uint32_length);
         },
-        emit_load, [&] { return GetRootConstant(RootIndex::kUndefinedValue); });
+        emit_load,
+        [&] { return graph()->AddRootConstant(RootIndex::kUndefinedValue); });
   } else {
     RETURN_IF_ABORT(TryBuildCheckInt32Condition(
         index, length, AssertCondition::kUnsignedLessThan,
@@ -7106,10 +7129,10 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementStoreOnJSArrayOrJSObject(
           IsHoleyElementsKind(elements_kind)
               ? AddNewNode<Int32AddWithOverflow>(
                     {elements_array_length,
-                     GetInt32Constant(JSObject::kMaxGap)})
-          : is_jsarray
-              ? AddNewNode<Int32AddWithOverflow>({length, GetInt32Constant(1)})
-              : elements_array_length;
+                     graph()->AddInt32Constant(JSObject::kMaxGap)})
+          : is_jsarray ? AddNewNode<Int32AddWithOverflow>(
+                             {length, graph()->AddInt32Constant(1)})
+                       : elements_array_length;
       RETURN_IF_ABORT(TryBuildCheckInt32Condition(
           index, limit, AssertCondition::kUnsignedLessThan,
           DeoptimizeReason::kOutOfBounds));
@@ -7893,7 +7916,7 @@ ValueNode* MaglevGraphBuilder::BuildLoadStringLength(ValueNode* string) {
   }
   if (auto const_string = TryGetConstant(broker(), local_isolate(), string)) {
     if (const_string->IsString()) {
-      return GetInt32Constant(const_string->AsString().length());
+      return graph()->AddInt32Constant(const_string->AsString().length());
     }
   }
   if (MaybeReduceResult result = TryFindLoadedProperty(
@@ -7964,50 +7987,12 @@ ReduceResult MaglevGraphBuilder::VisitGetNamedProperty() {
   return ReduceResult::Done();
 }
 
-ValueNode* MaglevGraphBuilder::GetConstant(compiler::ObjectRef ref) {
-  if (ref.IsSmi()) return GetSmiConstant(ref.AsSmi());
-  compiler::HeapObjectRef constant = ref.AsHeapObject();
-
-  if (IsThinString(*constant.object())) {
-    constant = MakeRefAssumeMemoryFence(
-        broker(), Cast<ThinString>(*constant.object())->actual());
-  }
-
-  auto root_index = broker()->FindRootIndex(constant);
-  if (root_index.has_value()) {
-    return GetRootConstant(*root_index);
-  }
-
-  auto it = graph_->constants().find(constant);
-  if (it == graph_->constants().end()) {
-    Constant* node = CreateNewConstantNode<Constant>(0, constant);
-    graph_->constants().emplace(constant, node);
-    return node;
-  }
-  return it->second;
-}
-
-ValueNode* MaglevGraphBuilder::GetTrustedConstant(compiler::HeapObjectRef ref,
-                                                  IndirectPointerTag tag) {
-#ifdef V8_ENABLE_SANDBOX
-  auto it = graph_->trusted_constants().find(ref);
-  if (it == graph_->trusted_constants().end()) {
-    TrustedConstant* node = CreateNewConstantNode<TrustedConstant>(0, ref, tag);
-    graph_->trusted_constants().emplace(ref, node);
-    return node;
-  }
-  SBXCHECK_EQ(it->second->tag(), tag);
-  return it->second;
-#else
-  return GetConstant(ref);
-#endif
-}
-
 MaybeReduceResult MaglevGraphBuilder::GetConstantSingleCharacterStringFromCode(
     uint16_t code) {
   // Only handle the one-byte character case, which accesses roots.
   if (code <= String::kMaxOneByteCharCode) {
-    return GetRootConstant(RootsTable::SingleCharacterStringIndex(code));
+    return graph()->AddRootConstant(
+        RootsTable::SingleCharacterStringIndex(code));
   }
   return {};
 }
@@ -8211,7 +8196,7 @@ ValueNode* MaglevGraphBuilder::GetContextAtDepth(ValueNode* context,
         FunctionContextSpecialization::TryToRef(compilation_unit_, context,
                                                 &depth);
     if (maybe_ref.has_value()) {
-      context = GetConstant(maybe_ref.value());
+      context = graph()->AddConstant(maybe_ref.value());
     }
   }
 
@@ -8229,7 +8214,7 @@ ReduceResult MaglevGraphBuilder::VisitStaModuleVariable() {
   if (V8_UNLIKELY(cell_index < 0)) {
     // TODO(verwaest): Make this fail as well.
     return BuildCallRuntime(Runtime::kAbort,
-                            {GetSmiConstant(static_cast<int>(
+                            {graph()->AddSmiConstant(static_cast<int>(
                                 AbortReason::kUnsupportedModuleOperation))});
   }
 
@@ -8390,7 +8375,7 @@ ReduceResult MaglevGraphBuilder::VisitDefineKeyedOwnProperty() {
   // DefineKeyedOwnProperty <object> <key> <flags> <slot>
   ValueNode* object = LoadRegister(0);
   ValueNode* key = LoadRegister(1);
-  ValueNode* flags = GetSmiConstant(GetFlag8Operand(2));
+  ValueNode* flags = graph()->AddSmiConstant(GetFlag8Operand(2));
   FeedbackSlot slot = GetSlotOperand(3);
   compiler::FeedbackSource feedback_source{feedback(), slot};
 
@@ -8447,9 +8432,9 @@ ReduceResult MaglevGraphBuilder::VisitDefineKeyedOwnPropertyInLiteral() {
   ValueNode* object = LoadRegister(0);
   ValueNode* name = LoadRegister(1);
   ValueNode* value = GetAccumulator();
-  ValueNode* flags = GetSmiConstant(GetFlag8Operand(2));
-  ValueNode* slot = GetTaggedIndexConstant(GetSlotOperand(3).ToInt());
-  ValueNode* feedback_vector = GetConstant(feedback());
+  ValueNode* flags = graph()->AddSmiConstant(GetFlag8Operand(2));
+  ValueNode* slot = graph()->AddTaggedIndexConstant(GetSlotOperand(3).ToInt());
+  ValueNode* feedback_vector = graph()->AddConstant(feedback());
   return BuildCallRuntime(Runtime::kDefineKeyedOwnPropertyInLiteral,
                           {object, name, value, flags, feedback_vector, slot});
 }
@@ -8461,7 +8446,7 @@ ReduceResult MaglevGraphBuilder::VisitAdd_StringConstant_Internalize() {
   ValueNode* left = LoadRegister(0);
   ValueNode* right = GetAccumulator();
   FeedbackNexus nexus = FeedbackNexusForOperand(1);
-  ValueNode* slot = GetSmiConstant(nexus.slot().ToInt());
+  ValueNode* slot = graph()->AddSmiConstant(nexus.slot().ToInt());
   using ASVariant = AddStringConstantAndInternalizeVariant;
   uint8_t flags = GetFlag8Operand(2);
   CHECK(flags == static_cast<uint8_t>(ASVariant::kLhsIsStringConstant) ||
@@ -8474,7 +8459,7 @@ ReduceResult MaglevGraphBuilder::VisitAdd_StringConstant_Internalize() {
         Builtin::kAddLhsIsStringConstantInternalizeWithVector;
     static constexpr auto kTargetR =
         Builtin::kAddRhsIsStringConstantInternalizeWithVector;
-    ValueNode* vector = GetConstant(feedback());
+    ValueNode* vector = graph()->AddConstant(feedback());
     result =
         as_variant == ASVariant::kLhsIsStringConstant
             ? BuildCallBuiltin<kTargetL>(
@@ -8589,7 +8574,7 @@ ValueNode* MaglevGraphBuilder::BuildLogicalNot(ValueNode* value) {
   switch (value->opcode()) {
 #define CASE(Name)                                         \
   case Opcode::k##Name: {                                  \
-    return GetBooleanConstant(                             \
+    return graph()->AddBooleanConstant(                    \
         !value->Cast<Name>()->ToBoolean(local_isolate())); \
   }
     CONSTANT_VALUE_NODE_LIST(CASE)
@@ -8617,17 +8602,17 @@ ReduceResult MaglevGraphBuilder::VisitTypeOf() {
           DeoptimizeReason::kInsufficientTypeFeedbackForTypeOf);
     case TypeOfFeedback::kNumber:
       RETURN_IF_ABORT(BuildCheckNumber(value));
-      SetAccumulator(GetRootConstant(RootIndex::knumber_string));
+      SetAccumulator(graph()->AddRootConstant(RootIndex::knumber_string));
       return ReduceResult::Done();
     case TypeOfFeedback::kString:
       RETURN_IF_ABORT(BuildCheckString(value));
-      SetAccumulator(GetRootConstant(RootIndex::kstring_string));
+      SetAccumulator(graph()->AddRootConstant(RootIndex::kstring_string));
       return ReduceResult::Done();
     case TypeOfFeedback::kFunction:
       AddNewNode<CheckDetectableCallable>({value},
                                           GetCheckType(GetType(value)));
       EnsureType(value, NodeType::kCallable);
-      SetAccumulator(GetRootConstant(RootIndex::kfunction_string));
+      SetAccumulator(graph()->AddRootConstant(RootIndex::kfunction_string));
       return ReduceResult::Done();
     default:
       break;
@@ -8664,7 +8649,7 @@ ReduceResult MaglevGraphBuilder::VisitGetSuperConstructor() {
     compiler::MapRef map = constant->map(broker());
     if (map.is_stable()) {
       broker()->dependencies()->DependOnStableMap(map);
-      ValueNode* map_proto = GetConstant(map.prototype(broker()));
+      ValueNode* map_proto = graph()->AddConstant(map.prototype(broker()));
       StoreRegister(iterator_.GetRegisterOperand(0), map_proto);
       return ReduceResult::Done();
     }
@@ -8733,7 +8718,7 @@ bool MaglevGraphBuilder::TryBuildFindNonDefaultConstructorOrConstruct(
       if (kind == FunctionKind::kDefaultBaseConstructor) {
         // Store the result register first, so that a lazy deopt in
         // `FastNewObject` writes `true` to this register.
-        StoreRegister(result.first, GetBooleanConstant(true));
+        StoreRegister(result.first, graph()->AddBooleanConstant(true));
 
         ValueNode* object;
         if (new_target_function && new_target_function->IsJSFunction() &&
@@ -8747,12 +8732,13 @@ bool MaglevGraphBuilder::TryBuildFindNonDefaultConstructorOrConstruct(
           // has to store result.second.
           LazyDeoptResultLocationScope new_location(this, result.second, 1);
           object = BuildCallBuiltin<Builtin::kFastNewObject>(
-              {GetConstant(current_function), GetTaggedValue(new_target)});
+              {graph()->AddConstant(current_function),
+               GetTaggedValue(new_target)});
         }
         StoreRegister(result.second, object);
       } else {
-        StoreRegister(result.first, GetBooleanConstant(false));
-        StoreRegister(result.second, GetConstant(current));
+        StoreRegister(result.first, graph()->AddBooleanConstant(false));
+        StoreRegister(result.second, graph()->AddConstant(current));
       }
 
       broker()->dependencies()->DependOnStablePrototypeChain(
@@ -8846,7 +8832,7 @@ ReduceResult MaglevGraphBuilder::BuildInlineFunction(
 
   // Set remaining arguments.
   RootConstant* undefined_constant =
-      GetRootConstant(RootIndex::kUndefinedValue);
+      graph()->AddRootConstant(RootIndex::kUndefinedValue);
   int args_count = static_cast<int>(caller_details_->arguments.size()) - 1;
   int formal_parameter_count = compilation_unit_->parameter_count() - 1;
   for (int i = 0; i < formal_parameter_count; i++) {
@@ -9139,12 +9125,12 @@ bool CanInlineArrayIteratingBuiltin(compiler::JSHeapBroker* broker,
 
 MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIsArray(
     compiler::JSFunctionRef target, CallArguments& args) {
-  if (args.count() == 0) return GetBooleanConstant(false);
+  if (args.count() == 0) return graph()->AddBooleanConstant(false);
 
   ValueNode* node = args[0];
 
   if (CheckType(node, NodeType::kJSArray)) {
-    return GetBooleanConstant(true);
+    return graph()->AddBooleanConstant(true);
   }
 
   auto node_info = known_node_aspects().TryGetInfoFor(node);
@@ -9164,7 +9150,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIsArray(
     }
     if ((has_array_map ^ has_other_map) && !has_proxy_map) {
       if (has_array_map) node_info->IntersectType(NodeType::kJSArray);
-      return GetBooleanConstant(has_array_map);
+      return graph()->AddBooleanConstant(has_array_map);
     }
   }
 
@@ -9256,7 +9242,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayForEach(
     return builtin_result;
   }
   DCHECK(builtin_result.IsDoneWithoutValue());
-  return GetRootConstant(RootIndex::kUndefinedValue);
+  return graph()->AddRootConstant(RootIndex::kUndefinedValue);
 }
 
 MaybeReduceResult MaglevGraphBuilder::TryReduceArrayMap(
@@ -9415,7 +9401,8 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIteratingBuiltin(
   }
 
   ValueNode* this_arg =
-      args.count() > 1 ? args[1] : GetRootConstant(RootIndex::kUndefinedValue);
+      args.count() > 1 ? args[1]
+                       : graph()->AddRootConstant(RootIndex::kUndefinedValue);
 
   ValueNode* original_length = BuildLoadJSArrayLength(receiver);
 
@@ -9428,8 +9415,8 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIteratingBuiltin(
     // ThrowIfNotCallable is wrapped in a lazy_deopt_scope to make sure the
     // exception has the right call stack.
     const DeoptFrameScope& lazy_deopt_scope = get_lazy_deopt_scope(
-        target, receiver, callback, this_arg, GetSmiConstant(0),
-        GetSmiConstant(0), original_length);
+        target, receiver, callback, this_arg, graph()->AddSmiConstant(0),
+        graph()->AddSmiConstant(0), original_length);
     AddNewNode<ThrowIfNotCallable>({callback});
   });
 
@@ -9450,7 +9437,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIteratingBuiltin(
   // index = 0
   // bind loop_header
   // ```
-  sub_builder.set(var_index, GetSmiConstant(0));
+  sub_builder.set(var_index, graph()->AddSmiConstant(0));
   sub_builder.set(var_length, original_length);
   MaglevSubGraphBuilder::LoopLabel loop_header =
       sub_builder.BeginLoop({&var_index, &var_length});
@@ -9723,7 +9710,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIteratorPrototypeNext(
       },
       [&] {
         ValueNode* int32_index = GetInt32(uint32_index);
-        subgraph.set(is_done, GetBooleanConstant(false));
+        subgraph.set(is_done, graph()->AddBooleanConstant(false));
         DCHECK(
             iterator->get(JSArrayIterator::kKindOffset)->Is<Int32Constant>());
         IterationKind iteration_kind = static_cast<IterationKind>(
@@ -9750,7 +9737,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIteratorPrototypeNext(
         }
         // Add 1 to index
         ValueNode* next_index = AddNewNode<Int32AddWithOverflow>(
-            {int32_index, GetInt32Constant(1)});
+            {int32_index, graph()->AddInt32Constant(1)});
         EnsureType(next_index, NodeType::kSmi);
         // Update [[NextIndex]]
         BuildStoreTaggedFieldNoWriteBarrier(receiver, next_index,
@@ -9760,8 +9747,9 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIteratorPrototypeNext(
       },
       [&] {
         // Index is greater or equal than length.
-        subgraph.set(is_done, GetBooleanConstant(true));
-        subgraph.set(ret_value, GetRootConstant(RootIndex::kUndefinedValue));
+        subgraph.set(is_done, graph()->AddBooleanConstant(true));
+        subgraph.set(ret_value,
+                     graph()->AddRootConstant(RootIndex::kUndefinedValue));
         if (!IsTypedArrayElementsKind(elements_kind)) {
           // Mark the {iterator} as exhausted by setting the [[NextIndex]] to a
           // value that will never pass the length check again (aka the maximum
@@ -9773,9 +9761,9 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIteratorPrototypeNext(
           // This is not necessary for JSTypedArray's, since the length of those
           // cannot change later and so if we were ever out of bounds for them
           // we will stay out-of-bounds forever.
-          BuildStoreTaggedField(receiver, GetFloat64Constant(kMaxUInt32),
-                                JSArrayIterator::kNextIndexOffset,
-                                StoreTaggedMode::kDefault);
+          BuildStoreTaggedField(
+              receiver, graph()->AddFloat64Constant(kMaxUInt32),
+              JSArrayIterator::kNextIndexOffset, StoreTaggedMode::kDefault);
         }
         return ReduceResult::Done();
       }));
@@ -9853,7 +9841,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstantStringAt(
         // Otherwise, this is hole-like access, so guard against elements on the
         // prototype to return undefined.
         if (broker()->dependencies()->DependOnNoElementsProtector()) {
-          return GetRootConstant(RootIndex::kUndefinedValue);
+          return graph()->AddRootConstant(RootIndex::kUndefinedValue);
         }
         // If the no elements protector is invalidated, unconditionally deopt.
         // This shouldn't trigger a deopt look because the feedback should
@@ -9861,7 +9849,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstantStringAt(
         return EmitUnconditionalDeopt(DeoptimizeReason::kOutOfBounds);
       case StringAtOOBMode::kCharAt: {
         // OOB for charAt is always the empty string.
-        return GetRootConstant(RootIndex::kempty_string);
+        return graph()->AddRootConstant(RootIndex::kempty_string);
       }
     }
     UNREACHABLE();
@@ -9884,7 +9872,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCharAt(
   ValueNode* index;
   if (args.count() == 0) {
     // Index is the undefined object. ToIntegerOrInfinity(undefined) = 0.
-    index = GetInt32Constant(0);
+    index = graph()->AddInt32Constant(0);
   } else {
     index = GetInt32ElementIndex(args[0]);
   }
@@ -9922,7 +9910,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCharAt(
               AddNewNode<UnsafeInt32ToUint32>({length}));
         },
         [&]() -> ValueNode* { return GetCharAt(); },
-        [&]() { return GetRootConstant(RootIndex::kempty_string); });
+        [&]() { return graph()->AddRootConstant(RootIndex::kempty_string); });
   }
 
   DCHECK_EQ(current_speculation_mode_, SpeculationMode::kAllowSpeculation);
@@ -9941,7 +9929,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCharCodeAt(
   ValueNode* index;
   if (args.count() == 0) {
     // Index is the undefined object. ToIntegerOrInfinity(undefined) = 0.
-    index = GetInt32Constant(0);
+    index = graph()->AddInt32Constant(0);
   } else {
     index = GetInt32ElementIndex(args[0]);
   }
@@ -9954,7 +9942,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCharCodeAt(
       int idx = index->Cast<Int32Constant>()->value();
       if (idx >= 0 && static_cast<uint32_t>(idx) < str.length()) {
         if (std::optional<uint16_t> value = str.GetChar(broker(), idx)) {
-          return GetSmiConstant(*value);
+          return graph()->AddSmiConstant(*value);
         }
       }
     }
@@ -9991,7 +9979,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCharCodeAt(
               AddNewNode<UnsafeInt32ToUint32>({length}));
         },
         [&]() -> ValueNode* { return GetCharCodeAt(); },
-        [&]() { return GetRootConstant(RootIndex::kNanValue); });
+        [&]() { return graph()->AddRootConstant(RootIndex::kNanValue); });
   }
 
   RETURN_IF_ABORT(TryBuildCheckInt32Condition(
@@ -10009,7 +9997,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCodePointAt(
   ValueNode* index;
   if (args.count() == 0) {
     // Index is the undefined object. ToIntegerOrInfinity(undefined) = 0.
-    index = GetInt32Constant(0);
+    index = graph()->AddInt32Constant(0);
   } else {
     index = GetInt32ElementIndex(args[0]);
   }
@@ -10048,7 +10036,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCodePointAt(
               AddNewNode<UnsafeInt32ToUint32>({length}));
         },
         [&]() -> ValueNode* { return GetCodePointAt(); },
-        [&]() { return GetRootConstant(RootIndex::kUndefinedValue); });
+        [&]() { return graph()->AddRootConstant(RootIndex::kUndefinedValue); });
   }
 
   RETURN_IF_ABORT(TryBuildCheckInt32Condition(
@@ -10088,7 +10076,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeLocaleCompareIntl(
     compiler::HeapObjectRef locales = maybe_locales.value();
     if (locales.equals(undefined_ref)) {
       locales_handle = factory->undefined_value();
-      locales_node = GetRootConstant(RootIndex::kUndefinedValue);
+      locales_node = graph()->AddRootConstant(RootIndex::kUndefinedValue);
     } else {
       if (!locales.IsString()) return {};
       compiler::StringRef sref = locales.AsString();
@@ -10100,7 +10088,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeLocaleCompareIntl(
     }
   } else {
     locales_handle = factory->undefined_value();
-    locales_node = GetRootConstant(RootIndex::kUndefinedValue);
+    locales_node = graph()->AddRootConstant(RootIndex::kUndefinedValue);
   }
 
   if (args.count() > 2) {
@@ -10118,7 +10106,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeLocaleCompareIntl(
     return {};
   }
   return BuildCallBuiltin<Builtin::kStringFastLocaleCompare>(
-      {GetConstant(target),
+      {graph()->AddConstant(target),
        GetTaggedValue(GetValueOrUndefined(args.receiver())),
        GetTaggedValue(args[0]), GetTaggedValue(locales_node)});
 }
@@ -10138,7 +10126,7 @@ MaglevGraphBuilder::TryReduceSetContinuationPreservedEmbedderData(
   if (args.count() == 0) return {};
 
   AddNewNode<SetContinuationPreservedEmbedderData>({args[0]});
-  return GetRootConstant(RootIndex::kUndefinedValue);
+  return graph()->AddRootConstant(RootIndex::kUndefinedValue);
 }
 #endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
 
@@ -10156,9 +10144,10 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildLoadDataView(
                                 JS_DATA_VIEW_TYPE, JS_DATA_VIEW_TYPE);
   // TODO(v8:11111): Optimize for JS_RAB_GSAB_DATA_VIEW_TYPE too.
   ValueNode* offset =
-      args[0] ? GetInt32ElementIndex(args[0]) : GetInt32Constant(0);
+      args[0] ? GetInt32ElementIndex(args[0]) : graph()->AddInt32Constant(0);
   AddNewNode<CheckJSDataViewBounds>({receiver, offset}, type);
-  ValueNode* is_little_endian = args[1] ? args[1] : GetBooleanConstant(false);
+  ValueNode* is_little_endian =
+      args[1] ? args[1] : graph()->AddBooleanConstant(false);
   return AddNewNode<LoadNode>({receiver, offset, is_little_endian}, type);
 }
 
@@ -10176,13 +10165,14 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildStoreDataView(
                                 JS_DATA_VIEW_TYPE, JS_DATA_VIEW_TYPE);
   // TODO(v8:11111): Optimize for JS_RAB_GSAB_DATA_VIEW_TYPE too.
   ValueNode* offset =
-      args[0] ? GetInt32ElementIndex(args[0]) : GetInt32Constant(0);
+      args[0] ? GetInt32ElementIndex(args[0]) : graph()->AddInt32Constant(0);
   AddNewNode<CheckJSDataViewBounds>({receiver, offset},
                                     ExternalArrayType::kExternalFloat64Array);
   ValueNode* value = getValue(args[1]);
-  ValueNode* is_little_endian = args[2] ? args[2] : GetBooleanConstant(false);
+  ValueNode* is_little_endian =
+      args[2] ? args[2] : graph()->AddBooleanConstant(false);
   AddNewNode<StoreNode>({receiver, offset, value, is_little_endian}, type);
-  return GetRootConstant(RootIndex::kUndefinedValue);
+  return graph()->AddRootConstant(RootIndex::kUndefinedValue);
 }
 
 MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeGetInt8(
@@ -10193,8 +10183,9 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeGetInt8(
 MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeSetInt8(
     compiler::JSFunctionRef target, CallArguments& args) {
   return TryBuildStoreDataView<StoreSignedIntDataViewElement>(
-      args, ExternalArrayType::kExternalInt8Array,
-      [&](ValueNode* value) { return value ? value : GetInt32Constant(0); });
+      args, ExternalArrayType::kExternalInt8Array, [&](ValueNode* value) {
+        return value ? value : graph()->AddInt32Constant(0);
+      });
 }
 MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeGetInt16(
     compiler::JSFunctionRef target, CallArguments& args) {
@@ -10204,8 +10195,9 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeGetInt16(
 MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeSetInt16(
     compiler::JSFunctionRef target, CallArguments& args) {
   return TryBuildStoreDataView<StoreSignedIntDataViewElement>(
-      args, ExternalArrayType::kExternalInt16Array,
-      [&](ValueNode* value) { return value ? value : GetInt32Constant(0); });
+      args, ExternalArrayType::kExternalInt16Array, [&](ValueNode* value) {
+        return value ? value : graph()->AddInt32Constant(0);
+      });
 }
 MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeGetInt32(
     compiler::JSFunctionRef target, CallArguments& args) {
@@ -10215,8 +10207,9 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeGetInt32(
 MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeSetInt32(
     compiler::JSFunctionRef target, CallArguments& args) {
   return TryBuildStoreDataView<StoreSignedIntDataViewElement>(
-      args, ExternalArrayType::kExternalInt32Array,
-      [&](ValueNode* value) { return value ? value : GetInt32Constant(0); });
+      args, ExternalArrayType::kExternalInt32Array, [&](ValueNode* value) {
+        return value ? value : graph()->AddInt32Constant(0);
+      });
 }
 MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeGetFloat64(
     compiler::JSFunctionRef target, CallArguments& args) {
@@ -10237,7 +10230,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeSetFloat64(
         return value ? GetFloat64ForToNumber(
                            value, NodeType::kNumberOrOddball,
                            TaggedToFloat64ConversionType::kNumberOrOddball)
-                     : GetFloat64Constant(silenced_nan);
+                     : graph()->AddFloat64Constant(silenced_nan);
       });
 }
 
@@ -10442,11 +10435,11 @@ MaglevGraphBuilder::BuildJSArrayBuiltinMapSwitchOnElementsKind(
         do_push.emplace(&sub_graph, static_cast<int>(maps.size()));
         for (size_t map_index = 1; map_index < maps.size(); map_index++) {
           sub_graph.GotoIfTrue<BranchIfReferenceEqual>(
-              &*do_push, {receiver_map, GetConstant(maps[map_index])});
+              &*do_push, {receiver_map, graph()->AddConstant(maps[map_index])});
         }
       }
       sub_graph.GotoIfFalse<BranchIfReferenceEqual>(
-          &check_next_map, {receiver_map, GetConstant(maps[0])});
+          &check_next_map, {receiver_map, graph()->AddConstant(maps[0])});
       if (do_push.has_value()) {
         sub_graph.Goto(&*do_push);
         sub_graph.Bind(&*do_push);
@@ -10848,7 +10841,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePop(
 
   // If the array is empty, skip the pop and return undefined.
   sub_graph.GotoIfTrue<BranchIfReferenceEqual>(
-      &empty_array, {old_array_length_smi, GetSmiConstant(0)});
+      &empty_array, {old_array_length_smi, graph()->AddSmiConstant(0)});
 
   ValueNode* elements_array = BuildLoadElements(receiver);
   ValueNode* new_array_length_smi =
@@ -10876,13 +10869,14 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePop(
                                                new_array_length);
       BuildStoreFixedDoubleArrayElement(
           writable_elements_array, new_array_length,
-          GetFloat64Constant(Float64::FromBits(kHoleNanInt64)));
+          graph()->AddFloat64Constant(Float64::FromBits(kHoleNanInt64)));
     } else {
       DCHECK(IsSmiElementsKind(kind) || IsObjectElementsKind(kind));
       value =
           BuildLoadFixedArrayElement(writable_elements_array, new_array_length);
-      BuildStoreFixedArrayElement(writable_elements_array, new_array_length,
-                                  GetRootConstant(RootIndex::kTheHoleValue));
+      BuildStoreFixedArrayElement(
+          writable_elements_array, new_array_length,
+          graph()->AddRootConstant(RootIndex::kTheHoleValue));
     }
 
     if (IsHoleyElementsKind(kind)) {
@@ -10897,8 +10891,9 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePop(
       index_to_elements_kind, build_array_pop));
 
   sub_graph.Bind(&empty_array);
-  sub_graph.set(var_new_array_length, GetSmiConstant(0));
-  sub_graph.set(var_value, GetRootConstant(RootIndex::kUndefinedValue));
+  sub_graph.set(var_new_array_length, graph()->AddSmiConstant(0));
+  sub_graph.set(var_value,
+                graph()->AddRootConstant(RootIndex::kUndefinedValue));
   sub_graph.Goto(&*do_return);
 
   sub_graph.Bind(&*do_return);
@@ -10960,7 +10955,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceObjectPrototypeHasOwnProperty(
           DeoptimizeReason::kWrongMapDynamic);
       current_for_in_state.receiver_needs_map_check = false;
     }
-    return GetRootConstant(RootIndex::kTrueValue);
+    return graph()->AddRootConstant(RootIndex::kTrueValue);
   }
 
   // We can also optimize for this case below:
@@ -11017,11 +11012,11 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceObjectPrototypeHasOwnProperty(
   for (InternalIndex key_index : InternalIndex::Range(nof)) {
     compiler::NameRef receiver_key =
         descriptor_array.GetPropertyKey(broker(), key_index);
-    ValueNode* lhs = GetConstant(receiver_key);
-    sub_graph.set(var_result, GetRootConstant(RootIndex::kTrueValue));
+    ValueNode* lhs = graph()->AddConstant(receiver_key);
+    sub_graph.set(var_result, graph()->AddRootConstant(RootIndex::kTrueValue));
     sub_graph.GotoIfTrue<BranchIfReferenceEqual>(&done, {lhs, args[0]});
   }
-  sub_graph.set(var_result, GetRootConstant(RootIndex::kFalseValue));
+  sub_graph.set(var_result, graph()->AddRootConstant(RootIndex::kFalseValue));
   sub_graph.Goto(&done);
   sub_graph.Bind(&done);
   return sub_graph.get(var_result);
@@ -11052,7 +11047,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceGetProto(ValueNode* object) {
     }
     DCHECK(!map.IsPrimitiveMap() && map.IsJSReceiverMap());
   }
-  return GetConstant(proto);
+  return graph()->AddConstant(proto);
 }
 
 MaybeReduceResult MaglevGraphBuilder::TryReduceObjectPrototypeGetProto(
@@ -11080,7 +11075,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceMathRound(
 MaybeReduceResult MaglevGraphBuilder::TryReduceNumberParseInt(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (args.count() == 0) {
-    return GetRootConstant(RootIndex::kNanValue);
+    return graph()->AddRootConstant(RootIndex::kNanValue);
   }
   if (args.count() != 1) {
     if (RootConstant* root_cst = args[1]->TryCast<RootConstant>()) {
@@ -11121,7 +11116,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceNumberParseInt(
 MaybeReduceResult MaglevGraphBuilder::TryReduceMathAbs(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (args.count() == 0) {
-    return GetRootConstant(RootIndex::kNanValue);
+    return graph()->AddRootConstant(RootIndex::kNanValue);
   }
   ValueNode* arg = args[0];
 
@@ -11167,7 +11162,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceMathCeil(
 MaybeReduceResult MaglevGraphBuilder::DoTryReduceMathRound(
     CallArguments& args, Float64Round::Kind kind) {
   if (args.count() == 0) {
-    return GetRootConstant(RootIndex::kNanValue);
+    return graph()->AddRootConstant(RootIndex::kNanValue);
   }
   ValueNode* arg = args[0];
   auto arg_repr = arg->value_representation();
@@ -11209,7 +11204,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayConstructor(
 MaybeReduceResult MaglevGraphBuilder::TryReduceMathClz32(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (args.count() < 1) {
-    return GetInt32Constant(32);
+    return graph()->AddInt32Constant(32);
   }
 
   if (!IsSupported(CpuOperation::kMathClz32)) {
@@ -11250,7 +11245,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceMathClz32(
 MaybeReduceResult MaglevGraphBuilder::TryReduceStringConstructor(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (args.count() == 0) {
-    return GetRootConstant(RootIndex::kempty_string);
+    return graph()->AddRootConstant(RootIndex::kempty_string);
   }
 
   return BuildToString(args[0], ToString::kConvertSymbol);
@@ -11269,7 +11264,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceMathPow(
     if (args.count() == 1 && args[0]->properties().is_tagged()) {
       return {};
     }
-    return GetRootConstant(RootIndex::kNanValue);
+    return graph()->AddRootConstant(RootIndex::kNanValue);
   }
   if (!CanSpeculateCall()) return {};
   // If both arguments are tagged, it is cheaper to call Math.Pow builtin,
@@ -11290,7 +11285,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceMathPow(
   MaybeReduceResult MaglevGraphBuilder::TryReduce##MathName(                  \
       compiler::JSFunctionRef target, CallArguments& args) {                  \
     if (args.count() < 1) {                                                   \
-      return GetRootConstant(RootIndex::kNanValue);                           \
+      return graph()->AddRootConstant(RootIndex::kNanValue);                  \
     }                                                                         \
     if (!CanSpeculateCall()) {                                                \
       ValueRepresentation rep = args[0]->properties().value_representation(); \
@@ -11339,13 +11334,13 @@ ValueNode* MaglevGraphBuilder::GetConvertReceiver(
     compiler::SharedFunctionInfoRef shared, const CallArguments& args) {
   if (shared.native() || shared.language_mode() == LanguageMode::kStrict) {
     if (args.receiver_mode() == ConvertReceiverMode::kNullOrUndefined) {
-      return GetRootConstant(RootIndex::kUndefinedValue);
+      return graph()->AddRootConstant(RootIndex::kUndefinedValue);
     } else {
       return args.receiver();
     }
   }
   if (args.receiver_mode() == ConvertReceiverMode::kNullOrUndefined) {
-    return GetConstant(
+    return graph()->AddConstant(
         broker()->target_native_context().global_proxy_object(broker()));
   }
   ValueNode* receiver = args.receiver();
@@ -11354,7 +11349,7 @@ ValueNode* MaglevGraphBuilder::GetConvertReceiver(
           TryGetConstant(receiver)) {
     compiler::HeapObjectRef constant = maybe_constant.value();
     if (constant.IsNullOrUndefined()) {
-      return GetConstant(
+      return graph()->AddConstant(
           broker()->target_native_context().global_proxy_object(broker()));
     }
   }
@@ -11570,10 +11565,11 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildCallKnownApiFunction(
       kFunctionTemplateInfo + kArgc + kContext + args.count_with_receiver(),
       [&](CallBuiltin* call_builtin) {
         int arg_index = 0;
-        call_builtin->set_arg(arg_index++, GetConstant(function_template_info));
+        call_builtin->set_arg(arg_index++,
+                              graph()->AddConstant(function_template_info));
         call_builtin->set_arg(
-            arg_index++,
-            GetInt32Constant(JSParameterCount(static_cast<int>(args.count()))));
+            arg_index++, graph()->AddInt32Constant(
+                             JSParameterCount(static_cast<int>(args.count()))));
 
         call_builtin->set_arg(arg_index++, GetTaggedValue(receiver));
         for (int i = 0; i < static_cast<int>(args.count()); i++) {
@@ -11593,9 +11589,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
   compiler::SharedFunctionInfoRef shared = function.shared(broker());
   RETURN_IF_DONE(TryBuildCallKnownApiFunction(function, shared, args));
 
-  ValueNode* closure = GetConstant(function);
+  ValueNode* closure = graph()->AddConstant(function);
   compiler::ContextRef context = function.context(broker());
-  ValueNode* context_node = GetConstant(context);
+  ValueNode* context_node = graph()->AddConstant(context);
   MaybeReduceResult res;
   if (MaglevIsTopTier() && TargetIsCurrentCompilingUnit(function) &&
       !graph_->is_osr()) {
@@ -11786,7 +11782,7 @@ ValueNode* MaglevGraphBuilder::BuildConvertHoleToUndefined(ValueNode* node) {
   compiler::OptionalHeapObjectRef maybe_constant = TryGetConstant(node);
   if (maybe_constant) {
     return maybe_constant.value().IsTheHole()
-               ? GetRootConstant(RootIndex::kUndefinedValue)
+               ? graph()->AddRootConstant(RootIndex::kUndefinedValue)
                : node;
   }
   return AddNewNode<ConvertHoleToUndefined>({node});
@@ -11814,7 +11810,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceCallForConstant(
     return {};
   }
   compiler::SharedFunctionInfoRef shared = target.shared(broker());
-  ValueNode* target_node = GetConstant(target);
+  ValueNode* target_node = graph()->AddConstant(target);
   // Do not reduce calls to functions with break points.
   if (!shared.HasBreakInfo(broker())) {
     if (IsClassConstructor(shared.kind())) {
@@ -11825,7 +11821,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceCallForConstant(
     DCHECK(IsCallable(*target.object()));
     RETURN_IF_DONE(TryReduceBuiltin(target, shared, args, feedback_source));
     RETURN_IF_DONE(TryBuildCallKnownJSFunction(
-        target, GetRootConstant(RootIndex::kUndefinedValue), args,
+        target, graph()->AddRootConstant(RootIndex::kUndefinedValue), args,
         feedback_source));
   }
   return BuildGenericCall(target_node, Call::TargetType::kJSFunction, args);
@@ -11920,7 +11916,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceCallForNewClosure(
     }
     RETURN_IF_DONE(TryBuildCallKnownJSFunction(
         target_context, target_node,
-        GetRootConstant(RootIndex::kUndefinedValue),
+        graph()->AddRootConstant(RootIndex::kUndefinedValue),
 #ifdef V8_ENABLE_LEAPTIERING
         dispatch_handle,
 #endif
@@ -11939,7 +11935,7 @@ MaglevGraphBuilder::TryReduceFunctionPrototypeApplyCallWithReceiver(
   if (maybe_receiver.has_value()) {
     RETURN_IF_ABORT(BuildCheckValueByReference(
         function, maybe_receiver.value(), DeoptimizeReason::kWrongCallTarget));
-    function = GetConstant(maybe_receiver.value());
+    function = graph()->AddConstant(maybe_receiver.value());
   }
 
   SaveCallSpeculationScope saved(this);
@@ -12032,7 +12028,7 @@ ReduceResult MaglevGraphBuilder::BuildCallWithFeedback(
         PROCESS_AND_RETURN_IF_DONE(
             TryBuildCallKnownJSFunction(
                 context, target_node,
-                GetRootConstant(RootIndex::kUndefinedValue),
+                graph()->AddRootConstant(RootIndex::kUndefinedValue),
 #ifdef V8_ENABLE_LEAPTIERING
                 feedback_cell.dispatch_handle(),
 #endif
@@ -12099,7 +12095,7 @@ ReduceResult MaglevGraphBuilder::ReduceCallWithArrayLikeForArgumentsObject(
       arg_list.push_back(args[i]);
     }
     for (uint32_t i = 0; i < elements.length(); i++) {
-      arg_list.push_back(GetConstant(*elements.TryGet(broker(), i)));
+      arg_list.push_back(graph()->AddConstant(*elements.TryGet(broker(), i)));
     }
     CallArguments new_args(ConvertReceiverMode::kAny, std::move(arg_list));
     return ReduceCall(target_node, new_args, feedback_source);
@@ -12330,7 +12326,7 @@ ReduceResult MaglevGraphBuilder::VisitCallRuntime() {
 ReduceResult MaglevGraphBuilder::VisitCallJSRuntime() {
   // Get the function to call from the native context.
   compiler::NativeContextRef native_context = broker()->target_native_context();
-  ValueNode* context = GetConstant(native_context);
+  ValueNode* context = graph()->AddConstant(native_context);
   uint32_t slot = iterator_.GetNativeContextIndexOperand(0);
   ValueNode* callee = LoadAndCacheContextSlot(context, slot, kMutable,
                                               ContextMode::kNoContextCells);
@@ -12389,7 +12385,7 @@ ReduceResult MaglevGraphBuilder::
     VisitIntrinsicCopyDataPropertiesWithExcludedPropertiesOnStack(
         interpreter::RegisterList args) {
   SmiConstant* excluded_property_count =
-      GetSmiConstant(args.register_count() - 1);
+      graph()->AddSmiConstant(args.register_count() - 1);
   int kContext = 1;
   int kExcludedPropertyCount = 1;
   CallBuiltin* call_builtin = AddNewNode<CallBuiltin>(
@@ -12456,11 +12452,12 @@ ReduceResult MaglevGraphBuilder::VisitIntrinsicGeneratorClose(
     interpreter::RegisterList args) {
   DCHECK_EQ(args.register_count(), 1);
   ValueNode* generator = current_interpreter_frame_.get(args[0]);
-  ValueNode* value = GetSmiConstant(JSGeneratorObject::kGeneratorClosed);
+  ValueNode* value =
+      graph()->AddSmiConstant(JSGeneratorObject::kGeneratorClosed);
   BuildStoreTaggedFieldNoWriteBarrier(generator, value,
                                       JSGeneratorObject::kContinuationOffset,
                                       StoreTaggedMode::kDefault);
-  SetAccumulator(GetRootConstant(RootIndex::kUndefinedValue));
+  SetAccumulator(graph()->AddRootConstant(RootIndex::kUndefinedValue));
   return ReduceResult::Done();
 }
 
@@ -12547,8 +12544,8 @@ ValueNode* MaglevGraphBuilder::BuildGenericConstruct(
       [&](Construct* construct) {
         int arg_index = 0;
         // Add undefined receiver.
-        construct->set_arg(arg_index++,
-                           GetRootConstant(RootIndex::kUndefinedValue));
+        construct->set_arg(
+            arg_index++, graph()->AddRootConstant(RootIndex::kUndefinedValue));
         for (size_t i = 0; i < args.count(); i++) {
           construct->set_arg(arg_index++, GetTaggedValue(args[i]));
         }
@@ -12565,8 +12562,8 @@ ReduceResult MaglevGraphBuilder::BuildAndAllocateKeyValueArray(
   compiler::MapRef map =
       broker()->target_native_context().js_array_packed_elements_map(broker());
   VirtualObject* array;
-  GET_VALUE_OR_ABORT(
-      array, CreateJSArray(map, map.instance_size(), GetInt32Constant(2)));
+  GET_VALUE_OR_ABORT(array, CreateJSArray(map, map.instance_size(),
+                                          graph()->AddInt32Constant(2)));
   array->set(JSArray::kElementsOffset, elements);
   ValueNode* allocation = BuildInlinedAllocation(array, AllocationType::kYoung);
   return allocation;
@@ -12584,11 +12581,11 @@ ReduceResult MaglevGraphBuilder::BuildAndAllocateJSArray(
   for (int i = 0; i < slack_tracking_prediction.inobject_property_count();
        i++) {
     array->set(map.GetInObjectPropertyOffset(i),
-               GetRootConstant(RootIndex::kUndefinedValue));
+               graph()->AddRootConstant(RootIndex::kUndefinedValue));
   }
   array->ClearSlots(map.GetInObjectPropertyOffset(
                         slack_tracking_prediction.inobject_property_count()),
-                    GetRootConstant(RootIndex::kOnePointerFillerMap));
+                    graph()->AddRootConstant(RootIndex::kOnePointerFillerMap));
   ValueNode* allocation = BuildInlinedAllocation(array, allocation_type);
   return allocation;
 }
@@ -12620,7 +12617,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildAndAllocateJSGeneratorObject(
   if (FixedArray::SizeFor(length) > kMaxRegularHeapObjectSize) {
     return {};
   }
-  auto undefined = GetRootConstant(RootIndex::kUndefinedValue);
+  auto undefined = graph()->AddRootConstant(RootIndex::kUndefinedValue);
   VirtualObject* register_file =
       CreateFixedArray(broker()->fixed_array_map(), length);
   for (int i = 0; i < length; i++) {
@@ -12644,7 +12641,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildAndAllocateJSGeneratorObject(
   generator->ClearSlots(
       initial_map.GetInObjectPropertyOffset(
           slack_tracking_prediction.inobject_property_count()),
-      GetRootConstant(RootIndex::kOnePointerFillerMap));
+      graph()->AddRootConstant(RootIndex::kOnePointerFillerMap));
 
   ValueNode* allocation =
       BuildInlinedAllocation(generator, AllocationType::kYoung);
@@ -12669,11 +12666,11 @@ compiler::OptionalMapRef GetArrayConstructorInitialMap(
 
 ValueNode* MaglevGraphBuilder::BuildElementsArray(int length) {
   if (length == 0) {
-    return GetRootConstant(RootIndex::kEmptyFixedArray);
+    return graph()->AddRootConstant(RootIndex::kEmptyFixedArray);
   }
   VirtualObject* elements =
       CreateFixedArray(broker()->fixed_array_map(), length);
-  auto hole = GetRootConstant(RootIndex::kTheHoleValue);
+  auto hole = graph()->AddRootConstant(RootIndex::kTheHoleValue);
   for (int i = 0; i < length; i++) {
     elements->set(FixedArray::OffsetOfElementAt(i), hole);
   }
@@ -12719,14 +12716,15 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
 
   if (args.count() == 0) {
     return BuildAndAllocateJSArray(
-        initial_map, GetSmiConstant(0),
+        initial_map, graph()->AddSmiConstant(0),
         BuildElementsArray(JSArray::kPreallocatedArrayElements),
         slack_tracking_prediction, allocation_type);
   }
 
   if (maybe_length.has_value() && *maybe_length >= 0 &&
       *maybe_length < JSArray::kInitialMaxFastElementArray) {
-    return BuildAndAllocateJSArray(initial_map, GetSmiConstant(*maybe_length),
+    return BuildAndAllocateJSArray(initial_map,
+                                   graph()->AddSmiConstant(*maybe_length),
                                    BuildElementsArray(*maybe_length),
                                    slack_tracking_prediction, allocation_type);
   }
@@ -12738,9 +12736,9 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
   if (args.count() == 1 && can_inline_call) {
     return SelectReduction(
         [&](auto& builder) {
-          return BuildBranchIfInt32Compare(builder,
-                                           Operation::kGreaterThanOrEqual,
-                                           args[0], GetInt32Constant(0));
+          return BuildBranchIfInt32Compare(
+              builder, Operation::kGreaterThanOrEqual, args[0],
+              graph()->AddInt32Constant(0));
         },
         [&] {
           ValueNode* elements =
@@ -12750,7 +12748,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
                                          allocation_type);
         },
         [&] {
-          ValueNode* error = GetSmiConstant(
+          ValueNode* error = graph()->AddSmiConstant(
               static_cast<int>(MessageTemplate::kInvalidArrayLength));
           return BuildCallRuntime(Runtime::kThrowRangeError, {error});
         });
@@ -12805,7 +12803,8 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructGeneric(
   }
 
   if (IsDerivedConstructor(shared_function_info.kind())) {
-    ValueNode* implicit_receiver = GetRootConstant(RootIndex::kTheHoleValue);
+    ValueNode* implicit_receiver =
+        graph()->AddRootConstant(RootIndex::kTheHoleValue);
     args.set_receiver(implicit_receiver);
     ValueNode* call_result;
     {
@@ -12987,8 +12986,8 @@ ReduceResult MaglevGraphBuilder::VisitConstructWithSpread() {
       [&](ConstructWithSpread* construct) {
         int arg_index = 0;
         // Add undefined receiver.
-        construct->set_arg(arg_index++,
-                           GetRootConstant(RootIndex::kUndefinedValue));
+        construct->set_arg(
+            arg_index++, graph()->AddRootConstant(RootIndex::kUndefinedValue));
         for (int i = 0; i < args.register_count(); i++) {
           construct->set_arg(arg_index++, GetTaggedValue(args[i]));
         }
@@ -13126,7 +13125,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastHasInPrototypeChain(
   auto in_prototype_chain = InferHasInPrototypeChain(object, prototype);
   if (in_prototype_chain == kMayBeInPrototypeChain) return {};
 
-  return GetBooleanConstant(in_prototype_chain == kIsInPrototypeChain);
+  return graph()->AddBooleanConstant(in_prototype_chain == kIsInPrototypeChain);
 }
 
 ReduceResult MaglevGraphBuilder::BuildHasInPrototypeChain(
@@ -13156,7 +13155,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastOrdinaryHasInstance(
     // If we can't build a fast instance-of, build a slow one with the
     // partial optimisation of using the bound target function constant.
     return BuildCallBuiltin<Builtin::kInstanceOf>(
-        {GetTaggedValue(object), GetConstant(bound_target_function)});
+        {GetTaggedValue(object), graph()->AddConstant(bound_target_function)});
   }
 
   if (callable.IsJSFunction()) {
@@ -13188,7 +13187,7 @@ ReduceResult MaglevGraphBuilder::BuildOrdinaryHasInstance(
   return BuildCallBuiltin<Builtin::kOrdinaryHasInstance>(
       {callable_node_if_not_constant
            ? GetTaggedValue(callable_node_if_not_constant)
-           : GetConstant(callable),
+           : graph()->AddConstant(callable),
        GetTaggedValue(object)});
 }
 
@@ -13226,7 +13225,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
         broker()->dependencies()->DependOnStableMap(receiver_map);
       } else {
         RETURN_IF_ABORT(BuildCheckMaps(
-            GetConstant(callable),
+            graph()->AddConstant(callable),
             base::VectorOf(access_info.lookup_start_object_maps())));
       }
     }
@@ -13265,7 +13264,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
                                      DeoptimizeReason::kWrongValue));
       callable_node = callable_node_if_not_constant;
     } else {
-      callable_node = GetConstant(callable);
+      callable_node = graph()->AddConstant(callable);
     }
     RETURN_IF_ABORT(BuildCheckMaps(
         callable_node, base::VectorOf(access_info.lookup_start_object_maps())));
@@ -13300,8 +13299,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
             call_result,
             TryReduceCallForConstant(has_instance_field->AsJSFunction(), args));
       } else {
-        call_result = BuildGenericCall(GetConstant(*has_instance_field),
-                                       Call::TargetType::kAny, args);
+        call_result =
+            BuildGenericCall(graph()->AddConstant(*has_instance_field),
+                             Call::TargetType::kAny, args);
       }
       // TODO(victorgomes): Propagate the case if we need to soft deopt.
     }
@@ -13315,8 +13315,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
 template <bool flip>
 ValueNode* MaglevGraphBuilder::BuildToBoolean(ValueNode* value) {
   if (IsConstantNode(value->opcode())) {
-    return GetBooleanConstant(FromConstantToBool(local_isolate(), value) ^
-                              flip);
+    return graph()->AddBooleanConstant(
+        FromConstantToBool(local_isolate(), value) ^ flip);
   }
 
   switch (value->value_representation()) {
@@ -13364,9 +13364,9 @@ ValueNode* MaglevGraphBuilder::BuildToBoolean(ValueNode* value) {
   }
   ValueNode* falsy_value = nullptr;
   if (CheckType(value, NodeType::kString)) {
-    falsy_value = GetRootConstant(RootIndex::kempty_string);
+    falsy_value = graph()->AddRootConstant(RootIndex::kempty_string);
   } else if (CheckType(value, NodeType::kSmi)) {
-    falsy_value = GetSmiConstant(0);
+    falsy_value = graph()->AddSmiConstant(0);
   }
   if (falsy_value != nullptr) {
     return AddNewNode<std::conditional_t<flip, TaggedEqual, TaggedNotEqual>>(
@@ -13631,8 +13631,8 @@ ReduceResult MaglevGraphBuilder::VisitCreateEmptyArrayLiteral() {
   // Initial JSArray map shouldn't have any in-object properties.
   SBXCHECK_EQ(map.GetInObjectProperties(), 0);
   VirtualObject* array;
-  GET_VALUE_OR_ABORT(
-      array, CreateJSArray(map, map.instance_size(), GetSmiConstant(0)));
+  GET_VALUE_OR_ABORT(array, CreateJSArray(map, map.instance_size(),
+                                          graph()->AddSmiConstant(0)));
   SetAccumulator(BuildInlinedAllocation(array, AllocationType::kYoung));
   return ReduceResult::Done();
 }
@@ -13706,7 +13706,8 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
   if (boilerplate_map.IsJSArrayMap()) {
     MaybeReduceResult fast_array = CreateJSArray(
         boilerplate_map, boilerplate_map.instance_size(),
-        GetConstant(boilerplate.AsJSArray().GetBoilerplateLength(broker())));
+        graph()->AddConstant(
+            boilerplate.AsJSArray().GetBoilerplateLength(broker())));
     CHECK(fast_array.HasValue());
     fast_literal = fast_array.value()->Cast<VirtualObject>();
   } else {
@@ -13772,7 +13773,7 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
       DCHECK_IMPLIES(property_details.representation().IsSmi() &&
                          !boilerplate_value.IsSmi(),
                      IsUninitialized(*boilerplate_value.object()));
-      fast_literal->set(offset, GetConstant(boilerplate_value));
+      fast_literal->set(offset, graph()->AddConstant(boilerplate_value));
     }
     index++;
   }
@@ -13783,7 +13784,8 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
     // TODO(wenyuzhao): Fix incorrect MachineType when V8_MAP_PACKING is
     // enabled.
     int offset = boilerplate_map.GetInObjectPropertyOffset(index);
-    fast_literal->set(offset, GetRootConstant(RootIndex::kOnePointerFillerMap));
+    fast_literal->set(
+        offset, graph()->AddRootConstant(RootIndex::kOnePointerFillerMap));
   }
 
   DCHECK_EQ(JSObject::kElementsOffset, JSArray::kElementsOffset);
@@ -13800,7 +13802,7 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
       return {};
     }
     fast_literal->set(JSObject::kElementsOffset,
-                      GetConstant(boilerplate_elements));
+                      graph()->AddConstant(boilerplate_elements));
   } else {
     // Compute the elements to store first (might have effects).
     if (boilerplate_elements.IsFixedDoubleArray()) {
@@ -13831,7 +13833,7 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
           elements->set(FixedArray::OffsetOfElementAt(i), *object);
         } else {
           elements->set(FixedArray::OffsetOfElementAt(i),
-                        GetConstant(*element_value));
+                        graph()->AddConstant(*element_value));
         }
       }
 
@@ -13859,7 +13861,7 @@ VirtualObject* MaglevGraphBuilder::CreateVirtualObject(
   VirtualObject* vobject = NodeBase::New<VirtualObject>(
       zone(), 0, map, NewObjectId(), slot_count, slots);
   std::fill_n(slots, slot_count,
-              GetRootConstant(RootIndex::kOnePointerFillerMap));
+              graph()->AddRootConstant(RootIndex::kOnePointerFillerMap));
   return vobject;
 }
 
@@ -13895,11 +13897,11 @@ VirtualObject* MaglevGraphBuilder::CreateJSObject(compiler::MapRef map) {
   SBXCHECK_GE(slot_count, 3);
   VirtualObject* object = CreateVirtualObject(map, slot_count);
   object->set(JSObject::kPropertiesOrHashOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   object->set(JSObject::kElementsOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   object->ClearSlots(JSObject::kElementsOffset,
-                     GetRootConstant(RootIndex::kOnePointerFillerMap));
+                     graph()->AddRootConstant(RootIndex::kOnePointerFillerMap));
   return object;
 }
 
@@ -13910,15 +13912,15 @@ ReduceResult MaglevGraphBuilder::CreateJSArray(compiler::MapRef map,
   SBXCHECK_GE(slot_count, 4);
   VirtualObject* object = CreateVirtualObject(map, slot_count);
   object->set(JSArray::kPropertiesOrHashOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   // Either the value is a Smi already, or we force a conversion to Smi and
   // cache the value in its alternative representation node.
   RETURN_IF_ABORT(GetSmiValue(length));
   object->set(JSArray::kElementsOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   object->set(JSArray::kLengthOffset, length);
   object->ClearSlots(JSArray::kLengthOffset,
-                     GetRootConstant(RootIndex::kOnePointerFillerMap));
+                     graph()->AddRootConstant(RootIndex::kOnePointerFillerMap));
   return object;
 }
 
@@ -13928,13 +13930,13 @@ VirtualObject* MaglevGraphBuilder::CreateJSArrayIterator(
   SBXCHECK_EQ(slot_count, 6);
   VirtualObject* object = CreateVirtualObject(map, slot_count);
   object->set(JSArrayIterator::kPropertiesOrHashOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   object->set(JSArrayIterator::kElementsOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   object->set(JSArrayIterator::kIteratedObjectOffset, iterated_object);
-  object->set(JSArrayIterator::kNextIndexOffset, GetInt32Constant(0));
+  object->set(JSArrayIterator::kNextIndexOffset, graph()->AddInt32Constant(0));
   object->set(JSArrayIterator::kKindOffset,
-              GetInt32Constant(static_cast<int>(kind)));
+              graph()->AddInt32Constant(static_cast<int>(kind)));
   return object;
 }
 
@@ -13948,11 +13950,11 @@ VirtualObject* MaglevGraphBuilder::CreateJSConstructor(
       CreateVirtualObject(constructor.initial_map(broker()), slot_count);
   SBXCHECK_GE(slot_count, 3);
   object->set(JSObject::kPropertiesOrHashOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   object->set(JSObject::kElementsOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   object->ClearSlots(JSObject::kElementsOffset,
-                     GetRootConstant(RootIndex::kOnePointerFillerMap));
+                     graph()->AddRootConstant(RootIndex::kOnePointerFillerMap));
   return object;
 }
 
@@ -13960,9 +13962,9 @@ VirtualObject* MaglevGraphBuilder::CreateFixedArray(compiler::MapRef map,
                                                     int length) {
   int slot_count = FixedArray::SizeFor(length) / kTaggedSize;
   VirtualObject* array = CreateVirtualObject(map, slot_count);
-  array->set(offsetof(FixedArray, length_), GetInt32Constant(length));
+  array->set(offsetof(FixedArray, length_), graph()->AddInt32Constant(length));
   array->ClearSlots(offsetof(FixedArray, length_),
-                    GetRootConstant(RootIndex::kOnePointerFillerMap));
+                    graph()->AddRootConstant(RootIndex::kOnePointerFillerMap));
   return array;
 }
 
@@ -13971,9 +13973,9 @@ VirtualObject* MaglevGraphBuilder::CreateContext(
     ValueNode* previous_context, std::optional<ValueNode*> extension) {
   int slot_count = FixedArray::SizeFor(length) / kTaggedSize;
   VirtualObject* context = CreateVirtualObject(map, slot_count);
-  context->set(Context::kLengthOffset, GetInt32Constant(length));
+  context->set(Context::kLengthOffset, graph()->AddInt32Constant(length));
   context->set(Context::OffsetOfElementAt(Context::SCOPE_INFO_INDEX),
-               GetConstant(scope_info));
+               graph()->AddConstant(scope_info));
   context->set(Context::OffsetOfElementAt(Context::PREVIOUS_INDEX),
                previous_context);
   int index = Context::PREVIOUS_INDEX + 1;
@@ -13984,7 +13986,7 @@ VirtualObject* MaglevGraphBuilder::CreateContext(
   }
   for (; index < length; index++) {
     context->set(Context::OffsetOfElementAt(index),
-                 GetRootConstant(RootIndex::kUndefinedValue));
+                 graph()->AddRootConstant(RootIndex::kUndefinedValue));
   }
   EnsureType(context, NodeType::kContext);
   return context;
@@ -13999,7 +14001,7 @@ VirtualObject* MaglevGraphBuilder::CreateArgumentsObject(
   SBXCHECK_EQ(slot_count, callee.has_value() ? 5 : 4);
   VirtualObject* arguments = CreateVirtualObject(map, slot_count);
   arguments->set(JSArray::kPropertiesOrHashOffset,
-                 GetRootConstant(RootIndex::kEmptyFixedArray));
+                 graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   arguments->set(JSArray::kElementsOffset, elements);
   CHECK(length->Is<Int32Constant>() || length->Is<ArgumentsLength>() ||
         length->Is<RestLength>());
@@ -14018,7 +14020,7 @@ VirtualObject* MaglevGraphBuilder::CreateMappedArgumentsElements(
   int slot_count = SloppyArgumentsElements::SizeFor(mapped_count) / kTaggedSize;
   VirtualObject* elements = CreateVirtualObject(map, slot_count);
   elements->set(offsetof(SloppyArgumentsElements, length_),
-                GetInt32Constant(mapped_count));
+                graph()->AddInt32Constant(mapped_count));
   elements->set(offsetof(SloppyArgumentsElements, context_), context);
   elements->set(offsetof(SloppyArgumentsElements, arguments_),
                 unmapped_elements);
@@ -14031,16 +14033,18 @@ VirtualObject* MaglevGraphBuilder::CreateRegExpLiteralObject(
   int slot_count = JSRegExp::Size() / kTaggedSize;
   VirtualObject* regexp = CreateVirtualObject(map, slot_count);
   regexp->set(JSRegExp::kPropertiesOrHashOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   regexp->set(JSRegExp::kElementsOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   regexp->set(JSRegExp::kDataOffset,
-              GetTrustedConstant(literal.data(broker()),
-                                 kRegExpDataIndirectPointerTag));
-  regexp->set(JSRegExp::kSourceOffset, GetConstant(literal.source(broker())));
-  regexp->set(JSRegExp::kFlagsOffset, GetInt32Constant(literal.flags()));
+              graph()->AddTrustedConstant(literal.data(broker()),
+                                          kRegExpDataIndirectPointerTag));
+  regexp->set(JSRegExp::kSourceOffset,
+              graph()->AddConstant(literal.source(broker())));
+  regexp->set(JSRegExp::kFlagsOffset,
+              graph()->AddInt32Constant(literal.flags()));
   regexp->set(JSRegExp::kLastIndexOffset,
-              GetInt32Constant(JSRegExp::kInitialLastIndexValue));
+              graph()->AddInt32Constant(JSRegExp::kInitialLastIndexValue));
   return regexp;
 }
 
@@ -14054,23 +14058,25 @@ VirtualObject* MaglevGraphBuilder::CreateJSGeneratorObject(
   SBXCHECK_GE(slot_count, instance_type == JS_GENERATOR_OBJECT_TYPE ? 10 : 12);
   VirtualObject* object = CreateVirtualObject(map, slot_count);
   object->set(JSGeneratorObject::kPropertiesOrHashOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   object->set(JSGeneratorObject::kElementsOffset,
-              GetRootConstant(RootIndex::kEmptyFixedArray));
+              graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   object->set(JSGeneratorObject::kContextOffset, context);
   object->set(JSGeneratorObject::kFunctionOffset, closure);
   object->set(JSGeneratorObject::kReceiverOffset, receiver);
   object->set(JSGeneratorObject::kInputOrDebugPosOffset,
-              GetRootConstant(RootIndex::kUndefinedValue));
+              graph()->AddRootConstant(RootIndex::kUndefinedValue));
   object->set(JSGeneratorObject::kResumeModeOffset,
-              GetInt32Constant(JSGeneratorObject::kNext));
-  object->set(JSGeneratorObject::kContinuationOffset,
-              GetInt32Constant(JSGeneratorObject::kGeneratorExecuting));
+              graph()->AddInt32Constant(JSGeneratorObject::kNext));
+  object->set(
+      JSGeneratorObject::kContinuationOffset,
+      graph()->AddInt32Constant(JSGeneratorObject::kGeneratorExecuting));
   object->set(JSGeneratorObject::kParametersAndRegistersOffset, register_file);
   if (instance_type == JS_ASYNC_GENERATOR_OBJECT_TYPE) {
     object->set(JSAsyncGeneratorObject::kQueueOffset,
-                GetRootConstant(RootIndex::kUndefinedValue));
-    object->set(JSAsyncGeneratorObject::kIsAwaitingOffset, GetInt32Constant(0));
+                graph()->AddRootConstant(RootIndex::kUndefinedValue));
+    object->set(JSAsyncGeneratorObject::kIsAwaitingOffset,
+                graph()->AddInt32Constant(0));
   }
   return object;
 }
@@ -14082,9 +14088,9 @@ VirtualObject* MaglevGraphBuilder::CreateJSIteratorResult(compiler::MapRef map,
   int slot_count = JSIteratorResult::kSize / kTaggedSize;
   VirtualObject* iter_result = CreateVirtualObject(map, slot_count);
   iter_result->set(JSIteratorResult::kPropertiesOrHashOffset,
-                   GetRootConstant(RootIndex::kEmptyFixedArray));
+                   graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   iter_result->set(JSIteratorResult::kElementsOffset,
-                   GetRootConstant(RootIndex::kEmptyFixedArray));
+                   graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   iter_result->set(JSIteratorResult::kValueOffset, value);
   iter_result->set(JSIteratorResult::kDoneOffset, done);
   return iter_result;
@@ -14096,11 +14102,12 @@ VirtualObject* MaglevGraphBuilder::CreateJSStringIterator(compiler::MapRef map,
   int slot_count = JSStringIterator::kHeaderSize / kTaggedSize;
   VirtualObject* string_iter = CreateVirtualObject(map, slot_count);
   string_iter->set(JSStringIterator::kPropertiesOrHashOffset,
-                   GetRootConstant(RootIndex::kEmptyFixedArray));
+                   graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   string_iter->set(JSStringIterator::kElementsOffset,
-                   GetRootConstant(RootIndex::kEmptyFixedArray));
+                   graph()->AddRootConstant(RootIndex::kEmptyFixedArray));
   string_iter->set(JSStringIterator::kStringOffset, string);
-  string_iter->set(JSStringIterator::kIndexOffset, GetInt32Constant(0));
+  string_iter->set(JSStringIterator::kIndexOffset,
+                   graph()->AddInt32Constant(0));
   return string_iter;
 }
 
@@ -14168,7 +14175,7 @@ InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocationForConsString(
   BuildInitializeStore(allocation, vobject->cons_string().map,
                        HeapObject::kMapOffset);
   AddNewNode<StoreInt32>(
-      {allocation, GetInt32Constant(Name::kEmptyHashField)},
+      {allocation, graph()->AddInt32Constant(Name::kEmptyHashField)},
       static_cast<int>(offsetof(ConsString, raw_hash_field_)));
   AddNewNode<StoreInt32>({allocation, vobject->cons_string().length},
                          static_cast<int>(offsetof(ConsString, length_)));
@@ -14190,8 +14197,9 @@ InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocationForHeapNumber(
   AddNonEscapingUses(allocation, 2);
   BuildStoreMap(allocation, broker()->heap_number_map(),
                 StoreMap::Kind::kInlinedAllocation);
-  AddNewNode<StoreFloat64>({allocation, GetFloat64Constant(vobject->number())},
-                           static_cast<int>(offsetof(HeapNumber, value_)));
+  AddNewNode<StoreFloat64>(
+      {allocation, graph()->AddFloat64Constant(vobject->number())},
+      static_cast<int>(offsetof(HeapNumber, value_)));
   return allocation;
 }
 
@@ -14206,13 +14214,13 @@ MaglevGraphBuilder::BuildInlinedAllocationForDoubleFixedArray(
   BuildStoreMap(allocation, broker()->fixed_double_array_map(),
                 StoreMap::Kind::kInlinedAllocation);
   AddNewNode<StoreTaggedFieldNoWriteBarrier>(
-      {allocation, GetSmiConstant(length)},
+      {allocation, graph()->AddSmiConstant(length)},
       static_cast<int>(offsetof(FixedDoubleArray, length_)),
       StoreTaggedMode::kDefault);
   for (int i = 0; i < length; ++i) {
     AddNewNode<StoreFloat64>(
         {allocation,
-         GetFloat64Constant(
+         graph()->AddFloat64Constant(
              vobject->double_elements().GetFromImmutableFixedDoubleArray(i))},
         FixedDoubleArray::OffsetOfElementAt(i));
   }
@@ -14280,7 +14288,7 @@ ValueNode* MaglevGraphBuilder::BuildInlinedArgumentsElements(int start_index,
                                                              int length) {
   DCHECK(is_inline());
   if (length == 0) {
-    return GetRootConstant(RootIndex::kEmptyFixedArray);
+    return graph()->AddRootConstant(RootIndex::kEmptyFixedArray);
   }
   VirtualObject* elements =
       CreateFixedArray(broker()->fixed_array_map(), length);
@@ -14295,14 +14303,14 @@ ValueNode* MaglevGraphBuilder::BuildInlinedUnmappedArgumentsElements(
     int mapped_count) {
   int length = argument_count_without_receiver();
   if (length == 0) {
-    return GetRootConstant(RootIndex::kEmptyFixedArray);
+    return graph()->AddRootConstant(RootIndex::kEmptyFixedArray);
   }
   VirtualObject* unmapped_elements =
       CreateFixedArray(broker()->fixed_array_map(), length);
   int i = 0;
   for (; i < mapped_count; i++) {
     unmapped_elements->set(FixedArray::OffsetOfElementAt(i),
-                           GetRootConstant(RootIndex::kTheHoleValue));
+                           graph()->AddRootConstant(RootIndex::kTheHoleValue));
   }
   for (; i < length; i++) {
     unmapped_elements->set(FixedArray::OffsetOfElementAt(i),
@@ -14323,7 +14331,7 @@ VirtualObject* MaglevGraphBuilder::BuildVirtualArgumentsObject() {
           ValueNode* elements = BuildInlinedArgumentsElements(0, length);
           return CreateArgumentsObject(
               broker()->target_native_context().sloppy_arguments_map(broker()),
-              GetInt32Constant(length), elements, GetClosure());
+              graph()->AddInt32Constant(length), elements, GetClosure());
         } else {
           ArgumentsLength* length = AddNewNode<ArgumentsLength>({});
           EnsureType(length, NodeType::kSmi);
@@ -14358,12 +14366,12 @@ VirtualObject* MaglevGraphBuilder::BuildVirtualArgumentsObject() {
               GetContext(), unmapped_elements);
           for (int i = 0; i < mapped_count; i++, param_idx_in_ctxt--) {
             elements->set(SloppyArgumentsElements::OffsetOfElementAt(i),
-                          GetInt32Constant(param_idx_in_ctxt));
+                          graph()->AddInt32Constant(param_idx_in_ctxt));
           }
           return CreateArgumentsObject(
               broker()->target_native_context().fast_aliased_arguments_map(
                   broker()),
-              GetInt32Constant(length), elements, GetClosure());
+              graph()->AddInt32Constant(length), elements, GetClosure());
         } else {
           ArgumentsLength* length = AddNewNode<ArgumentsLength>({});
           EnsureType(length, NodeType::kSmi);
@@ -14372,15 +14380,16 @@ VirtualObject* MaglevGraphBuilder::BuildVirtualArgumentsObject() {
           VirtualObject* elements = CreateMappedArgumentsElements(
               broker()->sloppy_arguments_elements_map(), param_count,
               GetContext(), unmapped_elements);
-          ValueNode* the_hole_value = GetConstant(broker()->the_hole_value());
+          ValueNode* the_hole_value =
+              graph()->AddConstant(broker()->the_hole_value());
           for (int i = 0; i < param_count; i++, param_idx_in_ctxt--) {
             ValueNode* value = Select(
                 [&](auto& builder) {
-                  return BuildBranchIfInt32Compare(builder,
-                                                   Operation::kLessThan,
-                                                   GetInt32Constant(i), length);
+                  return BuildBranchIfInt32Compare(
+                      builder, Operation::kLessThan,
+                      graph()->AddInt32Constant(i), length);
                 },
-                [&] { return GetSmiConstant(param_idx_in_ctxt); },
+                [&] { return graph()->AddSmiConstant(param_idx_in_ctxt); },
                 [&] { return the_hole_value; });
             elements->set(SloppyArgumentsElements::OffsetOfElementAt(i), value);
           }
@@ -14396,7 +14405,7 @@ VirtualObject* MaglevGraphBuilder::BuildVirtualArgumentsObject() {
         ValueNode* elements = BuildInlinedArgumentsElements(0, length);
         return CreateArgumentsObject(
             broker()->target_native_context().strict_arguments_map(broker()),
-            GetInt32Constant(length), elements);
+            graph()->AddInt32Constant(length), elements);
       } else {
         ArgumentsLength* length = AddNewNode<ArgumentsLength>({});
         EnsureType(length, NodeType::kSmi);
@@ -14417,7 +14426,7 @@ VirtualObject* MaglevGraphBuilder::BuildVirtualArgumentsObject() {
         return CreateArgumentsObject(
             broker()->target_native_context().js_array_packed_elements_map(
                 broker()),
-            GetInt32Constant(length), elements);
+            graph()->AddInt32Constant(length), elements);
       } else {
         ArgumentsLength* length = AddNewNode<ArgumentsLength>({});
         EnsureType(length, NodeType::kSmi);
@@ -14515,8 +14524,8 @@ ReduceResult MaglevGraphBuilder::VisitCreateEmptyObjectLiteral() {
 ReduceResult MaglevGraphBuilder::VisitCloneObject() {
   // CloneObject <source_idx> <flags> <feedback_slot>
   ValueNode* source = LoadRegister(0);
-  ValueNode* flags =
-      GetSmiConstant(interpreter::CreateObjectLiteralFlags::FlagsBits::decode(
+  ValueNode* flags = graph()->AddSmiConstant(
+      interpreter::CreateObjectLiteralFlags::FlagsBits::decode(
           GetFlag8Operand(1)));
   FeedbackSlot slot = GetSlotOperand(2);
   compiler::FeedbackSource feedback_source{feedback(), slot};
@@ -14529,7 +14538,7 @@ ReduceResult MaglevGraphBuilder::VisitGetTemplateObject() {
   // GetTemplateObject <descriptor_idx> <literal_idx>
   compiler::SharedFunctionInfoRef shared_function_info =
       compilation_unit_->shared_function_info();
-  ValueNode* description = GetConstant(GetRefOperand<HeapObject>(0));
+  ValueNode* description = graph()->AddConstant(GetRefOperand<HeapObject>(0));
   FeedbackSlot slot = GetSlotOperand(1);
   compiler::FeedbackSource feedback_source{feedback(), slot};
 
@@ -14541,7 +14550,7 @@ ReduceResult MaglevGraphBuilder::VisitGetTemplateObject() {
     return ReduceResult::Done();
   }
   compiler::JSArrayRef template_object = feedback.AsTemplateObject().value();
-  SetAccumulator(GetConstant(template_object));
+  SetAccumulator(graph()->AddConstant(template_object));
   return ReduceResult::Done();
 }
 
@@ -14589,7 +14598,8 @@ ReduceResult MaglevGraphBuilder::VisitCreateBlockContext() {
                                  map, scope_info, scope_info.ContextLength()),
                              done);
   // Fallback.
-  done(BuildCallRuntime(Runtime::kPushBlockContext, {GetConstant(scope_info)})
+  done(BuildCallRuntime(Runtime::kPushBlockContext,
+                        {graph()->AddConstant(scope_info)})
            .value());
   return ReduceResult::Done();
 }
@@ -14651,7 +14661,8 @@ ReduceResult MaglevGraphBuilder::VisitCreateEvalContext() {
     done(AddNewNode<CreateFunctionContext>({GetContext()}, info, slot_count,
                                            ScopeType::EVAL_SCOPE));
   } else {
-    done(BuildCallRuntime(Runtime::kNewFunctionContext, {GetConstant(info)})
+    done(BuildCallRuntime(Runtime::kNewFunctionContext,
+                          {graph()->AddConstant(info)})
              .value());
   }
   return ReduceResult::Done();
@@ -15362,7 +15373,8 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfToBooleanTrue(
   }
   if (CheckType(node, NodeType::kSmi)) {
     builder.SwapTargets();
-    return builder.Build<BranchIfReferenceEqual>({node, GetSmiConstant(0)});
+    return builder.Build<BranchIfReferenceEqual>(
+        {node, graph()->AddSmiConstant(0)});
   }
   if (CheckType(node, NodeType::kString)) {
     builder.SwapTargets();
@@ -15727,7 +15739,7 @@ ReduceResult MaglevGraphBuilder::VisitReturn() {
         FinishBlock<Jump>({}, &jump_targets_[inline_exit_offset()]);
     // The context is dead by now, set it to optimized out to avoid creating
     // unnecessary phis.
-    SetContext(GetRootConstant(RootIndex::kOptimizedOut));
+    SetContext(graph()->AddRootConstant(RootIndex::kOptimizedOut));
     MergeIntoInlinedReturnFrameState(block);
   }
   return ReduceResult::Done();
@@ -15741,7 +15753,7 @@ ReduceResult MaglevGraphBuilder::VisitThrowReferenceErrorIfHole() {
   // Avoid the check if we know it is not the hole.
   if (IsConstantNode(value->opcode())) {
     if (IsTheHoleValue(value)) {
-      ValueNode* constant = GetConstant(name);
+      ValueNode* constant = graph()->AddConstant(name);
       return BuildCallRuntime(Runtime::kThrowAccessedUninitializedVariable,
                               {constant});
     }
@@ -15845,7 +15857,8 @@ ReduceResult MaglevGraphBuilder::VisitSwitchOnGeneratorState() {
   ValueNode* generator = maybe_generator;
   ValueNode* state =
       BuildLoadTaggedField(generator, JSGeneratorObject::kContinuationOffset);
-  ValueNode* new_state = GetSmiConstant(JSGeneratorObject::kGeneratorExecuting);
+  ValueNode* new_state =
+      graph()->AddSmiConstant(JSGeneratorObject::kGeneratorExecuting);
   BuildStoreTaggedFieldNoWriteBarrier(generator, new_state,
                                       JSGeneratorObject::kContinuationOffset,
                                       StoreTaggedMode::kDefault);
@@ -15898,9 +15911,10 @@ ReduceResult MaglevGraphBuilder::VisitSuspendGenerator() {
         }
         const compiler::BytecodeLivenessState* liveness = GetOutLiveness();
         for (int i = 0; i < args.register_count(); ++i) {
-          ValueNode* value = liveness->RegisterIsLive(args[i].index())
-                                 ? GetTaggedValue(args[i])
-                                 : GetRootConstant(RootIndex::kOptimizedOut);
+          ValueNode* value =
+              liveness->RegisterIsLive(args[i].index())
+                  ? GetTaggedValue(args[i])
+                  : graph()->AddRootConstant(RootIndex::kOptimizedOut);
           node->set_parameters_and_registers(arg_index++, value);
         }
       },
@@ -15922,7 +15936,7 @@ ReduceResult MaglevGraphBuilder::VisitResumeGenerator() {
     // Check if register count is invalid, that is, larger than the
     // register file length.
     ValueNode* array_length = BuildLoadFixedArrayLength(array);
-    ValueNode* register_size = GetInt32Constant(
+    ValueNode* register_size = graph()->AddInt32Constant(
         parameter_count_without_receiver() + registers.register_count());
     AddNewNode<AssertInt32>(
         {register_size, array_length}, AssertCondition::kLessThanEqual,
@@ -15931,7 +15945,7 @@ ReduceResult MaglevGraphBuilder::VisitResumeGenerator() {
 
   const compiler::BytecodeLivenessState* liveness =
       GetOutLivenessFor(next_offset());
-  RootConstant* stale = GetRootConstant(RootIndex::kStaleRegister);
+  RootConstant* stale = graph()->AddRootConstant(RootIndex::kStaleRegister);
   for (int i = 0; i < registers.register_count(); ++i) {
     interpreter::Register reg = registers[i];
     if (liveness->RegisterIsLive(reg.index())) {
@@ -15959,8 +15973,9 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceGetIterator(
   {
     DeoptFrameScope deopt_continuation(
         this, Builtin::kGetIteratorWithFeedbackLazyDeoptContinuation, {},
-        base::VectorOf<ValueNode*>({receiver, GetSmiConstant(call_slot_index),
-                                    GetConstant(feedback())}));
+        base::VectorOf<ValueNode*>({receiver,
+                                    graph()->AddSmiConstant(call_slot_index),
+                                    graph()->AddConstant(feedback())}));
     MaybeReduceResult result_load =
         TryBuildLoadNamedProperty(receiver, iterator_symbol, load_feedback);
     if (result_load.IsDoneWithAbort() || result_load.IsFail()) {
@@ -16024,7 +16039,8 @@ ReduceResult MaglevGraphBuilder::VisitDebugger() {
 
 ReduceResult MaglevGraphBuilder::VisitIncBlockCounter() {
   ValueNode* closure = GetClosure();
-  ValueNode* coverage_array_slot = GetSmiConstant(iterator_.GetIndexOperand(0));
+  ValueNode* coverage_array_slot =
+      graph()->AddSmiConstant(iterator_.GetIndexOperand(0));
   BuildCallBuiltin<Builtin::kIncBlockCounter>(
       {GetTaggedValue(closure), coverage_array_slot});
   return ReduceResult::Done();
