@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bec1f31_07f928f1",
+        "filename": "test/mjsunit/wasm/shared-everything/atomic-instructions.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-11T00:08:20Z",
+      "side": 1,
+      "message": "Hi Matthias,\nThis is failing on big endian. Since Wasm is little endian enforced we manually reverse bytes when we do any memory ops during Wasm execution. On s390x Liftoff `AtomicLoad()` calls `Load()` which loads a 32 bit value in reverse here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/baseline/s390/liftoff-assembler-s390-inl.h;l\u003d537\n\nBut `42` in this case seems to be stored on machine native order and it\u0027s not little endian enforced, then we load it in reverse and the test fails. Would you know where this push is happening and should we enforce LE store on it?",
+      "revId": "a7b14a0d53b39fb9e651fc02ea68633aa8cea51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
