@@ -322,11 +322,11 @@ class WasmLoweringReducer : public Next {
 
     V<WordPtr> offset =
         __ WordPtrConstant(field_offset(type, field_index) - kHeapObjectTag);
-    return __ AtomicRMW(__ BitcastTaggedToWordPtr(object), offset, value,
-                        bin_op, repr.ToRegisterRepresentation(), repr,
-                        implicit_null_check
-                            ? MemoryAccessKind::kProtectedByTrapHandler
-                            : MemoryAccessKind::kNormal);
+    return __ AtomicRMW(
+        object, offset, value, bin_op, repr.ToRegisterRepresentation(), repr,
+        implicit_null_check ? MemoryAccessKind::kProtectedByTrapHandler
+                            : MemoryAccessKind::kNormal,
+        RegisterRepresentation::Tagged());
   }
 
   V<Any> REDUCE(ArrayGet)(V<WasmArrayNullable> array, V<Word32> index,
@@ -369,9 +369,9 @@ class WasmLoweringReducer : public Next {
     V<WordPtr> offset = __ WordPtrAdd(
         index_scaled,
         __ WordPtrConstant(WasmArray::kHeaderSize - kHeapObjectTag));
-    return __ AtomicRMW(__ BitcastTaggedToWordPtr(array), offset, value, bin_op,
-                        repr.ToRegisterRepresentation(), repr,
-                        MemoryAccessKind::kNormal);
+    return __ AtomicRMW(
+        array, offset, value, bin_op, repr.ToRegisterRepresentation(), repr,
+        MemoryAccessKind::kNormal, RegisterRepresentation::Tagged());
   }
 
   V<Word32> REDUCE(ArrayLength)(V<WasmArrayNullable> array,
