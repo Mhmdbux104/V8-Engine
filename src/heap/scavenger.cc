@@ -28,6 +28,7 @@
 #include "src/heap/large-page-metadata-inl.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/marking.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata-inl.h"
@@ -393,12 +394,7 @@ class YoungGenerationConservativeStackVisitor
         [](const PageMetadata* page) {
           return page->marking_bitmap()->IsClean();
         }));
-    DCHECK(std::all_of(
-        isolate_->heap()->semi_space_new_space()->from_space().begin(),
-        isolate_->heap()->semi_space_new_space()->from_space().end(),
-        [](const PageMetadata* page) {
-          return page->marking_bitmap()->IsClean();
-        }));
+    USE(isolate_);
   }
 
   ~YoungGenerationConservativeStackVisitor() {
@@ -408,10 +404,6 @@ class YoungGenerationConservativeStackVisitor
         [](const PageMetadata* page) {
           return page->marking_bitmap()->IsClean();
         }));
-    for (PageMetadata* page :
-         isolate_->heap()->semi_space_new_space()->from_space()) {
-      page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
-    }
   }
 
  private:
@@ -870,6 +862,25 @@ void ScavengerCollector::CollectGarbage() {
           }
         });
 
+    PtrComprCageBase cage_base(heap_->isolate());
+    for (PageMetadata* page : new_space->from_space()) {
+      MarkingBitmap* marking_bitmap = page->marking_bitmap();
+      Address current_object = page->area_start();
+      while (current_object < page->area_end()) {
+        Tagged<HeapObject> obj(HeapObject::FromAddress(current_object));
+        MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
+        Tagged<Map> map = map_word.ToMap();
+        if (!IsFreeSpaceOrFillerMap(map)) {
+          MarkingBitmap::MarkBitFromAddress(marking_bitmap, current_object)
+              .Set<AccessMode::NON_ATOMIC>();
+        }
+        const int size = obj->SizeFromMap(map);
+        DCHECK_LT(0, size);
+        current_object += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
+        DCHECK_LE(current_object, page->area_end());
+      }
+    }
+
     const Heap::StackScanMode stack_scan_mode =
         heap_->ConservativeStackScanningModeForMinorGC();
     DCHECK_IMPLIES(stack_scan_mode == Heap::StackScanMode::kSelective,
@@ -906,6 +917,10 @@ void ScavengerCollector::CollectGarbage() {
       ClearStaleLeftTrimmedPointerVisitor left_trim_visitor(
           heap_, &precise_pinning_visitor);
       heap_->IterateRootsForPrecisePinning(&left_trim_visitor);
+    }
+
+    for (PageMetadata* page : new_space->from_space()) {
+      page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
     }
 
     // Scavenger treats all weak roots except for global handles as strong.
