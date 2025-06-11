@@ -1198,7 +1198,7 @@ DEFINE_BOOL(concurrent_recompilation_front_running, true,
             "move compile jobs to the front if recompilation is requested "
             "multiple times")
 DEFINE_UINT(
-    concurrent_turbofan_max_threads, 4,
+    concurrent_turbofan_max_threads, 1,
     "max number of threads that concurrent Turbofan can use (0 for unbounded)")
 DEFINE_BOOL(
     stress_concurrent_inlining, false,
