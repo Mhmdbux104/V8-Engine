@@ -237,7 +237,7 @@ declare_args() {
   # Enable gearbox (instruction set extension) for builtins, the gearbox
   # feature only supports x64 arch yet.
   # Sets -DV8_BUILTINS_GEARBOX
-  v8_enable_builtins_gearbox = false
+  v8_enable_builtins_gearbox = true
 
   # Enables various testing features.
   v8_enable_test_features = ""
@@ -1340,8 +1340,8 @@ config("features") {
   # it's related to the deserializer, when pointer compression is disable, it
   # will not call PostProcessCode method, which is the bottleneck for Gearbox
   # try to fix it later.
-  if (v8_builtins_profiling_log_file == "" && v8_enable_pointer_compression &&
-      v8_enable_builtins_gearbox && v8_current_cpu == "x64") {
+  if (v8_enable_pointer_compression && v8_enable_builtins_gearbox &&
+      v8_current_cpu == "x64") {
     defines += [ "V8_BUILTINS_GEARBOX" ]
   }
   if (v8_enable_short_builtin_calls) {

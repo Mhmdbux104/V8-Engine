@@ -1464,7 +1464,7 @@ DEFINE_NEG_IMPLICATION(reorder_builtins, concurrent_builtin_generation)
 DEFINE_BOOL(abort_on_bad_builtin_profile_data, false,
             "flag for mksnapshot, abort if builtins profile can't be applied")
 DEFINE_BOOL(
-    warn_about_builtin_profile_data, false,
+    warn_about_builtin_profile_data, true,
     "flag for mksnapshot, emit warnings when applying builtin profile data")
 DEFINE_STRING(
     dump_builtins_hashes_to_file, nullptr,

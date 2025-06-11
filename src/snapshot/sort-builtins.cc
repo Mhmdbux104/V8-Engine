@@ -316,6 +316,26 @@ std::vector<Builtin> BuiltinsSorter::SortBuiltins(
     Cluster* cls = clusters_.at(i);
     for (size_t j = 0; j < cls->targets_.size(); j++) {
       Builtin builtin = cls->targets_[j];
+#if V8_ENABLE_GEARBOX
+      if (Builtins::IsGearboxPlaceholder(builtin)) {
+        // We insert two vraiants into builtin_order instead of the placeholder
+        // if we enable gearbox.
+        Builtin isx_variant =
+            Builtins::GetISXVariantFromGearboxPlaceholder(builtin);
+        Builtin generic_variant =
+            Builtins::GetGenericVariantFromGearboxPlaceholder(builtin);
+        CHECK(AddBuiltinIfNotProcessed(isx_variant, builtin_order,
+                                       processed_builtins));
+        CHECK(AddBuiltinIfNotProcessed(generic_variant, builtin_order,
+                                       processed_builtins));
+        continue;
+      } else if (Builtins::IsGenericVariant(builtin) ||
+                 Builtins::IsISXVariant(builtin)) {
+        // we didn't insert variants, because we already insert it when we
+        // iterate over the placeholder.
+        continue;
+      }
+#endif  // V8_ENABLE_GEARBOX
       CHECK(
           AddBuiltinIfNotProcessed(builtin, builtin_order, processed_builtins));
     }

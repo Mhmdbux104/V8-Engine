@@ -188,6 +188,19 @@ class Builtins {
     }
   }
 
+  static inline constexpr Builtin GetISXVariantFromGearboxPlaceholder(
+      Builtin builtin) {
+    DCHECK(IsGearboxPlaceholder(builtin));
+    return --builtin;
+  }
+
+  static inline constexpr Builtin GetGenericVariantFromGearboxPlaceholder(
+      Builtin builtin) {
+    DCHECK(IsGearboxPlaceholder(builtin));
+    --builtin;
+    return --builtin;
+  }
+
   // Now we just use only SSE4_1 as the condition for enabling ISX.
   static inline bool CpuHasISXSupport() {
     return CpuFeatures::IsSupported(SSE4_1);
