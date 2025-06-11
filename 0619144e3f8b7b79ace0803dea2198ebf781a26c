@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadc087e_9bac18af",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-11T23:55:03Z",
+      "side": 1,
+      "message": "This is the followup from https://chromium-review.googlesource.com/c/v8/v8/+/6632763",
+      "revId": "0619144e3f8b7b79ace0803dea2198ebf781a26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
