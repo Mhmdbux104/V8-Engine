@@ -285,6 +285,10 @@ bool SLPTree::HasInputDependencies(const NodeGroup& node_group) {
       if (input == start) {
         return true;
       } else if (input > start) {
+        if (!IsSideEffectFree(start, input)) {
+          return true;
+        }
+
         // We should ensure that there is no back edge.
         DCHECK_LT(input, to_visit_node);
         to_visit.push(input);
@@ -789,13 +793,24 @@ bool SLPTree::TryMatchExtendIntToF32x4(const NodeGroup& node_group,
   return true;
 }
 
+OpEffects RefineEffects(Operation& op) {
+  OpEffects effects = op.Effects();
+  const WordBinopOp* word_binop = op.template TryCast<WordBinopOp>();
+  if (word_binop && word_binop->kind != WordBinopOp::Kind::kSignedDiv &&
+      word_binop->kind != WordBinopOp::Kind::kUnsignedDiv) {
+    // WordBinop consumes control flow effect to avoid division by 0.
+    effects.consumes.control_flow = false;
+  }
+  return effects;
+}
+
 bool SLPTree::IsSideEffectFree(OpIndex first, OpIndex second) {
   DCHECK_LE(first.offset(), second.offset());
   if (first == second) return true;
-  OpEffects effects = graph().Get(second).Effects();
+  const OpEffects effects = RefineEffects(graph().Get(second));
   OpIndex prev_node = graph().PreviousIndex(second);
   while (prev_node != first) {
-    OpEffects prev_effects = graph().Get(prev_node).Effects();
+    const OpEffects prev_effects = RefineEffects(graph().Get(prev_node));
     if ((graph().Get(second).IsProtectedLoad() &&
          graph().Get(prev_node).IsProtectedLoad())
             ? CannotSwapProtectedLoads(prev_effects, effects)

@@ -1148,15 +1148,16 @@ class WasmRevecReducer : public UniformReducerAdapter<WasmRevecReducer, Next> {
     return GetExtractOpIfNeeded(pnode, ig_index, og_index);
   }
 
-  void ReduceInputsOfOp(OpIndex cur_index, OpIndex op_index) {
-    // Reduce all the operations of op_index's input tree, which should be
-    // bigger than the cur_index. The traversal is done in a DFS manner
-    // to make sure all inputs are emitted before the use.
+  void CollectUnvisitedInputs(OpIndex op_index, ZoneSet<OpIndex>& order) {
+    // Collect all the operations in op_index's input tree that are not reduced
+    // yet in current block. The traversal is done in a DFS manner to visit the
+    // inputs in order.
     const Block* current_input_block = Asm().current_input_block();
     std::stack<OpIndex> inputs;
     ZoneUnorderedSet<OpIndex> visited(Asm().phase_zone());
     inputs.push(op_index);
 
+    // Find inputs and sort inputs in order.
     while (!inputs.empty()) {
       OpIndex idx = inputs.top();
       if (visited.find(idx) != visited.end()) {
@@ -1167,7 +1168,9 @@ class WasmRevecReducer : public UniformReducerAdapter<WasmRevecReducer, Next> {
       const Operation& op = __ input_graph().Get(idx);
       bool has_unvisited_inputs = false;
       for (OpIndex input : op.inputs()) {
-        if (input > cur_index && visited.find(input) == visited.end()) {
+        if (current_input_block->Contains(input) &&
+            visited.find(input) == visited.end() &&
+            !Asm().template MapToNewGraph<true>(input).valid()) {
           inputs.push(input);
           has_unvisited_inputs = true;
         }
@@ -1176,12 +1179,7 @@ class WasmRevecReducer : public UniformReducerAdapter<WasmRevecReducer, Next> {
       if (!has_unvisited_inputs) {
         inputs.pop();
         visited.insert(idx);
-
-        // op_index will be reduced later.
-        if (idx == op_index) continue;
-
-        DCHECK(!Asm().input_graph().Get(idx).template Is<PhiOp>());
-        Asm().template VisitOpAndUpdateMapping<false>(idx, current_input_block);
+        order.insert(idx);
       }
     }
   }
@@ -1191,6 +1189,12 @@ class WasmRevecReducer : public UniformReducerAdapter<WasmRevecReducer, Next> {
                                       OpIndex* og_index) {
     std::array<OpIndex, 2> v;
     DCHECK_EQ(pnode->nodes().size(), 2);
+
+    // The input of a force-packing node may be part of another ForcePackNode
+    // and be visited earlier. Collect together all inputs and packing nodes to
+    // keep original reduce order.
+    ZoneSet<OpIndex> order(Asm().phase_zone());
+
     // The operation order in pnode is determined by the store or reduce
     // seed when build the SLPTree. It is not quaranteed to align with
     // the visiting order in each basic block from input graph. E.g. we
@@ -1208,18 +1212,33 @@ class WasmRevecReducer : public UniformReducerAdapter<WasmRevecReducer, Next> {
 
       if (v[i].valid()) continue;
 
-      if (cur_index != ig_index) {
-        ReduceInputsOfOp(ig_index, cur_index);
-      }
-      const Op& op = Asm().input_graph().Get(cur_index).template Cast<Op>();
-      v[i] = Continuation{this}.ReduceInputGraph(cur_index, op);
+      // Collect unviisted inputs with cur_index in order.
+      CollectUnvisitedInputs(cur_index, order);
+    }
 
-      if (cur_index == ig_index) {
-        *og_index = v[i];
+    const auto get_lane = [=](OpIndex node) {
+      auto it = std::find(pnode->nodes().begin(), pnode->nodes().end(), node);
+      if (it == pnode->nodes().end()) return -1;
+      return base::checked_cast<int>(it - pnode->nodes().begin());
+    };
+
+    for (auto cur_index : order) {
+      const int lane = get_lane(cur_index);
+      if (lane < 0) {
+        const Block* current_input_block = Asm().current_input_block();
+        __ template VisitOpAndUpdateMapping<false>(cur_index,
+                                                   current_input_block);
       } else {
-        // We have to create the mapping as cur_index may exist in other
-        // IntersectPackNode and reduce again.
-        __ CreateOldToNewMapping(cur_index, v[i]);
+        const Op& op = Asm().input_graph().Get(cur_index).template Cast<Op>();
+        v[lane] = Continuation{this}.ReduceInputGraph(cur_index, op);
+
+        if (cur_index == ig_index) {
+          *og_index = v[lane];
+        } else {
+          // We have to create the mapping as cur_index may exist in other
+          // IntersectPackNode and reduce again.
+          __ CreateOldToNewMapping(cur_index, v[lane]);
+        }
       }
     }
 
