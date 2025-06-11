@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c03cb22e_4e4c3ca2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-11T08:35:56Z",
+      "side": 1,
+      "message": "`\u003c\u003d`/`\u003e\u003d`?",
+      "range": {
+        "startLine": 349,
+        "startChar": 11,
+        "endLine": 349,
+        "endChar": 12
+      },
+      "revId": "7251884937bc83ed78b549bc6c1012ee4ab76faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
