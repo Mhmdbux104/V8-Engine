@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff08ad11_16ccb4b6",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-11T13:42:34Z",
+      "side": 1,
+      "message": "@mfarazma@redhat.com: Do we have 32 bit big-endian platforms? :(",
+      "range": {
+        "startLine": 418,
+        "startChar": 9,
+        "endLine": 418,
+        "endChar": 23
+      },
+      "revId": "2e663d07c1e26a51372b72967cea6bba6dea0493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

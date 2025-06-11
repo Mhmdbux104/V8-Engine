@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "550f8bc8_f5adf52f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-11T13:42:34Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: PTAL. This just makes the late load elimination slightly better but the most important thing is that this information about taggedness / whether the operation works on-heap or off-heap is strictly needed by any big-endian platform.",
+      "revId": "75f1741059243f1d34504c8442267eaffe4bb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d640b31b_7eb13809",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3130,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-11T13:42:34Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: How terrible would you say would this be?\nThe alternative is we still have the input as a `RegisterRepresentation::WordPtr` and only have an extra boolean flag `is_linear_memory` or something like that that can be used by big-endian platforms and that we can make use of in late load elimination. I acknowledge that for late load elimination if we want to do something smart (see the modified `TODO` in that file), we\u0027d need to be careful how to make sure that these \"maybe aliasing\" things are aligned correctly so that a store and an atomicrmw that alias are detected as aliasing...",
+      "range": {
+        "startLine": 3129,
+        "startChar": 2,
+        "endLine": 3130,
+        "endChar": 65
+      },
+      "revId": "75f1741059243f1d34504c8442267eaffe4bb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
