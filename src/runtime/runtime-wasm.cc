@@ -1345,8 +1345,9 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateSuspender) {
   // Update the suspender state.
   FullObjectSlot active_suspender_slot =
       isolate->roots_table().slot(RootIndex::kActiveSuspender);
-  suspender->set_parent(
-      Cast<UnionOf<Undefined, WasmSuspenderObject>>(*active_suspender_slot));
+  if (!IsSmi(*active_suspender_slot)) {
+    suspender->set_parent(Cast<WasmSuspenderObject>(*active_suspender_slot));
+  }
   suspender->set_stack(isolate, target_stack.get());
   active_suspender_slot.store(*suspender);
 
