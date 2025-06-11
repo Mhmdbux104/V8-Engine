@@ -16,6 +16,23 @@
       "message": "Hi Darius, PTAL!",
       "revId": "c845969627d139c688d27c3dde665fcbb2e149f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89de8fd_3d6d39f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-11T07:37:48Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c845969627d139c688d27c3dde665fcbb2e149f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
