@@ -22,6 +22,30 @@
       },
       "revId": "2e663d07c1e26a51372b72967cea6bba6dea0493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c6be253_bc17f118",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-11T13:44:11Z",
+      "side": 1,
+      "message": "No we only support 64-bit platforms.",
+      "parentUuid": "ff08ad11_16ccb4b6",
+      "range": {
+        "startLine": 418,
+        "startChar": 9,
+        "endLine": 418,
+        "endChar": 23
+      },
+      "revId": "2e663d07c1e26a51372b72967cea6bba6dea0493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
