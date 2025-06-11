@@ -1162,6 +1162,9 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
   size_t old_size = old_buffer->GetByteLength();
   DCHECK_EQ(0, old_size % wasm::kWasmPageSize);
   size_t old_pages = old_size / wasm::kWasmPageSize;
+  // Bail out early if we are not actually trying to grow.
+  if (pages == 0) return old_pages;
+
   size_t max_pages = memory_object->is_memory64() ? wasm::max_mem64_pages()
                                                   : wasm::max_mem32_pages();
   if (memory_object->has_maximum_pages()) {
@@ -1232,7 +1235,7 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
   DCHECK(!memory_object->array_buffer()->is_resizable_by_js());
 
   // Trying to grow in-place without actually growing must always succeed.
-  DCHECK_IMPLIES(try_grow_in_place, old_pages < new_pages);
+  DCHECK_LT(old_pages, new_pages);
 
   // Try allocating a new backing store and copying.
   // To avoid overall quadratic complexity of many small grow operations, we
