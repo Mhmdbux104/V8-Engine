@@ -241,6 +241,30 @@
       },
       "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "614cae59_f026bb12",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-11T13:48:50Z",
+      "side": 1,
+      "message": "Thanks, this reads a lot better to me! I appreciate you wanting to keep this reasonably surgical and reuse existing machinery, it\u0027s a good guiding star overall; indeed, I think you\u0027ve found a good place here for that surgical insertion.",
+      "parentUuid": "b3f97331_3914856e",
+      "range": {
+        "startLine": 1226,
+        "startChar": 25,
+        "endLine": 1226,
+        "endChar": 42
+      },
+      "revId": "4cf33eba26eb6b5c3e6a9e76f31aae911e141c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
