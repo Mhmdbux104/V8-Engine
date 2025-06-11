@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbe806e_fb6408ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-11T14:06:58Z",
+      "side": 1,
+      "message": "Thanks for the thorough review!",
+      "revId": "89891300739602c8b62cef931130b7f82dd9622b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45569f37_41e8c1a3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6393,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-11T14:06:58Z",
+      "side": 1,
+      "message": "Please don\u0027t ask me why `git cl format` decided to add a third space... :D",
+      "range": {
+        "startLine": 6393,
+        "startChar": 5,
+        "endLine": 6393,
+        "endChar": 8
+      },
+      "revId": "89891300739602c8b62cef931130b7f82dd9622b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

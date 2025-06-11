@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f75b528_b57cb741",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6383,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-11T14:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f490701a_a3cd9900",
+      "range": {
+        "startLine": 6383,
+        "startChar": 1,
+        "endLine": 6383,
+        "endChar": 6
+      },
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eaccbf9_a6d46196",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-10T15:14:19Z",
       "side": 1,
       "message": "What if we\u0027re on ia32? Isn\u0027t it a problem that we\u0027re already past line 6377, so this assignment has no effect?\nI suppose you\u0027re relying on ia32 never installing a trap handler and hence never using implicit checks. Please add a `DCHECK(!implicit_check);  // No trap handler on 32-bit.` before line 6377. And (if you don\u0027t merge all the `#if`s anyway) perhaps consider moving this block (6390-6396) after 6398 to clarify that it\u0027s intentionally being skipped on ia32.",
+      "range": {
+        "startLine": 6395,
+        "startChar": 6,
+        "endLine": 6395,
+        "endChar": 28
+      },
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf79b17_62baeea9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6395,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-11T14:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eaccbf9_a6d46196",
       "range": {
         "startLine": 6395,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5077a3_6d737454",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6626,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-11T14:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02656969_7d20d75e",
+      "range": {
+        "startLine": 6626,
+        "startChar": 4,
+        "endLine": 6626,
+        "endChar": 71
+      },
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b09f2612_1b6cdb9c",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c66bf0_924b2381",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6634,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-11T14:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09f2612_1b6cdb9c",
+      "range": {
+        "startLine": 6634,
+        "startChar": 8,
+        "endLine": 6634,
+        "endChar": 73
+      },
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93e48a19_075e468e",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-06-10T15:14:19Z",
       "side": 1,
       "message": "nit: please add a comment: `// index, array.`",
+      "range": {
+        "startLine": 6659,
+        "startChar": 20,
+        "endLine": 6659,
+        "endChar": 21
+      },
+      "revId": "0a4cb77ec16de0b42d4e23a7cd2036b870709004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ccfe200_ece3d28b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6659,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-11T14:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93e48a19_075e468e",
       "range": {
         "startLine": 6659,
         "startChar": 20,
