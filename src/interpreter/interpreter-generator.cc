@@ -24,6 +24,7 @@
 #include "src/interpreter/interpreter-intrinsics-generator.h"
 #include "src/objects/cell.h"
 #include "src/objects/js-generator.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/oddball.h"
 #include "src/objects/shared-function-info.h"
@@ -3273,6 +3274,40 @@ IGNITION_HANDLER(ForInStep, InterpreterAssembler) {
   TNode<Smi> one = SmiConstant(1);
   TNode<Smi> result = SmiAdd(index, one);
   StoreRegisterAtOperandIndex(result, 0);
+  Dispatch();
+}
+
+// ForOfArrayIterator <iterator>
+//
+// If the iterator is JSArrayIterator, get the underlying array and next index
+// and store in registers.
+IGNITION_HANDLER(ForOfArrayIterator, InterpreterAssembler) {
+  TNode<Object> iterator = LoadRegisterAtOperandIndex(0);
+
+  Label if_not_array_iterator(this), done(this);
+
+  TNode<BoolT> is_array_iterator = IsJSArrayIterator(CAST(iterator));
+  GotoIfNot(is_array_iterator, &if_not_array_iterator);
+
+  TNode<JSArrayIterator> array_iterator =
+      UncheckedCast<JSArrayIterator>(iterator);
+  TNode<JSArray> underlying_array = LoadObjectField<JSArray>(
+      array_iterator, JSArrayIterator::kIteratedObjectOffset);
+  TNode<Number> current_index = LoadObjectField<Number>(
+      array_iterator, JSArrayIterator::kNextIndexOffset);
+
+  StoreRegisterAtOperandIndex(underlying_array, 0);
+  StoreRegisterAtOperandIndex(current_index, 1);
+  StoreRegisterAtOperandIndex(TrueConstant(), 2);
+  Goto(&done);
+
+  BIND(&if_not_array_iterator);
+  SetAccumulator(iterator);
+  StoreRegisterAtOperandIndex(iterator, 0);
+  StoreRegisterAtOperandIndex(SmiConstant(0), 1);
+  StoreRegisterAtOperandIndex(FalseConstant(), 2);
+
+  BIND(&done);
   Dispatch();
 }
 
