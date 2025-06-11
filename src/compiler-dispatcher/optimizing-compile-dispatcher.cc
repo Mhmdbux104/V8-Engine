@@ -26,6 +26,158 @@
 namespace v8 {
 namespace internal {
 
+class SingleThreadedJobHandle : public JobHandle {
+ public:
+  explicit SingleThreadedJobHandle(std::unique_ptr<JobTask> job_task)
+      : job_task_(std::move(job_task)) {}
+  ~SingleThreadedJobHandle() override { DCHECK_EQ(nullptr, job_task_); }
+
+  SingleThreadedJobHandle(const SingleThreadedJobHandle&) = delete;
+  SingleThreadedJobHandle& operator=(const SingleThreadedJobHandle&) = delete;
+
+  void NotifyConcurrencyIncrease() override;
+
+  void Join() override {
+    {
+      base::MutexGuard guard(&mutex_);
+      forbid_posting_ = true;
+    }
+    WaitUntilDrained();
+    job_task_ = nullptr;
+  }
+
+  void Cancel() override {
+    {
+      base::MutexGuard guard(&mutex_);
+      forbid_posting_ = true;
+      is_canceled_ = true;
+    }
+    WaitUntilDrained();
+    job_task_ = nullptr;
+  }
+
+  void CancelAndDetach() override { FATAL("NOT REACHED"); }
+  bool IsActive() override {
+    base::MutexGuard guard(&mutex_);
+    return worker_active_;
+  }
+  bool IsValid() override { return job_task_ != nullptr; }
+
+  bool UpdatePriorityEnabled() const override { return false; }
+
+  void UpdatePriority(TaskPriority) override { FATAL("NOT REACHED"); }
+
+ private:
+  friend class SingleThreadedJobWorker;
+
+  bool IsCanceled() {
+    base::MutexGuard guard(&mutex_);
+    return is_canceled_;
+  }
+
+  bool DidRunTask() {
+    base::MutexGuard guard(&mutex_);
+    if (is_canceled_) return false;
+    bool any_tasks_left = job_task_->GetMaxConcurrency(0) > 0;
+    if (!any_tasks_left) {
+      // Work is done for now, stop the worker.
+      worker_active_ = false;
+      worker_released_condition_.NotifyOne();
+      return false;
+    }
+    // More work to do, keep running.
+    return true;
+  }
+
+  void WaitUntilDrained() {
+    base::MutexGuard guard(&mutex_);
+    while (worker_active_) {
+      worker_released_condition_.Wait(&mutex_);
+    }
+  }
+
+  std::unique_ptr<JobTask> job_task_;
+
+  // All members below are protected by |mutex_|.
+  base::Mutex mutex_;
+  bool forbid_posting_ = false;
+  bool is_canceled_ = false;
+  bool worker_active_ = false;
+  base::ConditionVariable worker_released_condition_;
+
+  static TaskRunner& GetTaskRunner() {
+    static TaskRunner* g_instance = CreateTaskRunner();
+    return *g_instance;
+  }
+
+  static TaskRunner* CreateTaskRunner() {
+    TaskPriority priority = TaskPriority::kUserVisible;
+    std::shared_ptr<TaskRunner>* leaked_task_runner =
+        new std::shared_ptr<TaskRunner>();
+    std::shared_ptr<TaskRunner> task_runner =
+        V8::GetCurrentPlatform()->GetSingleThreadedTaskRunner(
+            priority, "V8TFCompilation");
+    std::swap(task_runner, *leaked_task_runner);
+    return leaked_task_runner->get();
+  }
+};
+
+class SingleThreadedJobWorker : public Task {
+ public:
+  explicit SingleThreadedJobWorker(SingleThreadedJobHandle* handle)
+      : handle_(handle) {}
+  ~SingleThreadedJobWorker() override = default;
+
+  void Run() override {
+    if (handle_->IsCanceled()) return;
+    do {
+      // Scope of |delegate| must not outlive DidRunTask() so that associated
+      // state is freed before the worker becomes inactive.
+      JobDelegate delegate(handle_);
+      handle_->job_task_->Run(&delegate);
+    } while (handle_->DidRunTask());
+  }
+
+ private:
+  class JobDelegate : public v8::JobDelegate {
+   public:
+    explicit JobDelegate(SingleThreadedJobHandle* handle) : handle_(handle) {}
+    ~JobDelegate() = default;
+
+    void NotifyConcurrencyIncrease() override { FATAL("NOT REACHED"); }
+
+    bool ShouldYield() override {
+      // After {ShouldYield} returned true, the job is expected to return and
+      // not call {ShouldYield} again. This resembles a similar DCHECK in the
+      // gin platform.
+      DCHECK(!was_told_to_yield_);
+      was_told_to_yield_ |= handle_->IsCanceled();
+      return was_told_to_yield_;
+    }
+
+    uint8_t GetTaskId() override { FATAL("NOT REACHED"); }
+
+    bool IsJoiningThread() const override { FATAL("NOT REACHED"); }
+
+   private:
+    SingleThreadedJobHandle* handle_;
+    bool was_told_to_yield_ = false;
+  };
+
+  SingleThreadedJobHandle* const handle_;
+};
+
+void SingleThreadedJobHandle::NotifyConcurrencyIncrease() {
+  {
+    base::MutexGuard guard(&mutex_);
+    CHECK(!forbid_posting_);
+    if (worker_active_) return;
+    worker_active_ = true;
+  }
+
+  GetTaskRunner().PostTask(std::make_unique<SingleThreadedJobWorker>(this));
+}
+
 class OptimizingCompileTaskExecutor::CompileTask : public v8::JobTask {
  public:
   explicit CompileTask(OptimizingCompileTaskExecutor* task_executor)
@@ -33,9 +185,9 @@ class OptimizingCompileTaskExecutor::CompileTask : public v8::JobTask {
 
   void Run(JobDelegate* delegate) override {
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.TurbofanTask");
-    DCHECK_LT(delegate->GetTaskId(), task_executor_->task_states_.size());
+    // DCHECK_LT(delegate->GetTaskId(), task_executor_->task_states_.size());
     OptimizingCompileTaskState& task_state =
-        task_executor_->task_states_[delegate->GetTaskId()];
+        task_executor_->task_states_[/*delegate->GetTaskId()*/0];
     bool should_yield = delegate->ShouldYield();
 
     while (!should_yield) {
@@ -116,8 +268,8 @@ void OptimizingCompileTaskExecutor::EnsureStarted() {
 
     task_states_ =
         base::OwnedVector<OptimizingCompileTaskState>::New(max_tasks);
-    job_handle_ = V8::GetCurrentPlatform()->PostJob(
-        kTaskPriority, std::make_unique<CompileTask>(this));
+    job_handle_ = std::make_unique<SingleThreadedJobHandle>(
+        std::make_unique<CompileTask>(this));
   }
 }
 
