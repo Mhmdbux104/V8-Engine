@@ -16,6 +16,161 @@
       "message": "PTAL, thanks",
       "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb2bd25_bc3a9f6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-11T12:26:12Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7114f11_d7c08c93",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3698,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-11T12:26:12Z",
+      "side": 1,
+      "message": "Might also be worth having a combined Float64IsUndefinedOrHole operation, although maybe it\u0027s not so important because branch elimination should remove the extraneous nan check and double-diamond elimination should also remove the extraction of the bit pattern maybe? Not sure for that last part",
+      "range": {
+        "startLine": 3696,
+        "startChar": 1,
+        "endLine": 3698,
+        "endChar": 78
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1999630c_9dd57668",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-11T12:26:12Z",
+      "side": 1,
+      "message": "```suggestion\n                ZoneLabelRef is_undefined, ZoneLabelRef is_not_undefined) {\n```",
+      "range": {
+        "startLine": 962,
+        "startChar": 56,
+        "endLine": 962,
+        "endChar": 67
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6af4525_86a34fbd",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-11T12:26:12Z",
+      "side": 1,
+      "message": "```suggestion\n             value, scratch, is_undefined, is_not_undefined));\n```",
+      "range": {
+        "startLine": 968,
+        "startChar": 43,
+        "endLine": 968,
+        "endChar": 54
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479ef5f2_919217bb",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-11T12:26:12Z",
+      "side": 1,
+      "message": "```suggestion\n                ZoneLabelRef is_undefined, ZoneLabelRef is_not_undefined) {\n```",
+      "range": {
+        "startLine": 1171,
+        "startChar": 56,
+        "endLine": 1171,
+        "endChar": 67
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516875f4_b9f22e5d",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-11T12:26:12Z",
+      "side": 1,
+      "message": "```suggestion\n             value, scratch, is_undefined, is_not_undefined));\n```",
+      "range": {
+        "startLine": 1177,
+        "startChar": 43,
+        "endLine": 1177,
+        "endChar": 54
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a641e413_701ec954",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7315,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-11T12:26:12Z",
+      "side": 1,
+      "message": "It would probably be worth to create a `JumpIfHoleOrUndefinedNaN` helper, because currently I\u0027m guessing that both JumpIfUndefinedNan and JumpIfHoleNan do repeated computations.\n\nCould be left as a follow-up, but then add maybe a TODO.",
+      "range": {
+        "startLine": 7313,
+        "startChar": 0,
+        "endLine": 7315,
+        "endChar": 70
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
