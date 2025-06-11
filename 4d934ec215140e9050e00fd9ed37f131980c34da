@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4331196_061f674a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-11T13:51:52Z",
+      "side": 1,
+      "message": "Thanks for fixing!",
+      "revId": "4d934ec215140e9050e00fd9ed37f131980c34da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a690973_8f3db246",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-06-11T13:49:59Z",
       "side": 1,
       "message": "Sorry about that... It will never happen that there are 10^19 scripts in a page, but it still wrong.",
+      "range": {
+        "startLine": 4439,
+        "startChar": 43,
+        "endLine": 4439,
+        "endChar": 46
+      },
+      "revId": "4d934ec215140e9050e00fd9ed37f131980c34da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8aae08c_50cf6c4f",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4439,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-11T13:51:52Z",
+      "side": 1,
+      "message": "We could also switch to C++-style string concatenation to avoid such issues, but this simple fix is also fine.",
+      "parentUuid": "5a690973_8f3db246",
       "range": {
         "startLine": 4439,
         "startChar": 43,
