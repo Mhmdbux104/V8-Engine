@@ -52,6 +52,24 @@
       "parentUuid": "1edb8f63_593862c6",
       "revId": "a7b14a0d53b39fb9e651fc02ea68633aa8cea51b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014e16bf_9ca9db98",
+        "filename": "test/mjsunit/wasm/shared-everything/atomic-instructions.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-11T11:50:22Z",
+      "side": 1,
+      "message": "\u003e So to confirm, all of the Wasm struct.atomic.set / struct.atomic.get and struct.atomic.xchg operations are native ordered and not little endian enforced?\n\nYes, that is correct. (And the same applies to `array.atomic.*` and basically anything that I upload these weeks / months tagged with `[wasm][shared]` though once I\u0027m done with the atomic compare exchange, there shouldn\u0027t be many more new instructions.)\n\n\u003e Would you want me to extend `LiftoffAssembler::AtomicLoad` to include your suggestions?\n\nYes, as it doesn\u0027t change anything for little-endian-platforms, it would be great if you did that, so you can also confirm that this indeed solves the issue. :)\nIf I don\u0027t forget, I\u0027ll CC you on the CL that will add the missing information to the `AtomicRMWOp` for Turbofan / Turboshaft once I have it ready.\nThis shouldn\u0027t be needed to port this CL or the follow-up CLs for reference fields (https://chromium-review.googlesource.com/c/v8/v8/+/6521909) and packed fields and the following `[struct|array].atomic.set` operations over to to big endian.",
+      "parentUuid": "17af889d_80b90792",
+      "revId": "a7b14a0d53b39fb9e651fc02ea68633aa8cea51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
