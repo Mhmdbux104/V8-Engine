@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc28a334_b05af730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-11T01:45:36Z",
+      "side": 1,
+      "message": "Thank you, I\u0027ve added a new helper function.",
+      "parentUuid": "bc3d0b9a_cd9e73aa",
+      "revId": "51bbb2ee2ed696341feb571977e4b7de88991e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f56bea55_74e187a7",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-10T08:00:16Z",
       "side": 1,
       "message": "These conditions are getting harder and harder to understand. Can we maybe put those into a helper function (e.g. `CanFoldFloatConstants` or something) and then check the conditions there, ideally with a short comment of what conditions are checked and why.",
+      "range": {
+        "startLine": 591,
+        "startChar": 8,
+        "endLine": 593,
+        "endChar": 59
+      },
+      "revId": "51bbb2ee2ed696341feb571977e4b7de88991e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ff078f_4c9244a7",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-11T01:45:36Z",
+      "side": 1,
+      "message": "Makes sense, please let me know if you like me to move the new function out of the `detail` scope.",
+      "parentUuid": "f56bea55_74e187a7",
       "range": {
         "startLine": 591,
         "startChar": 8,
