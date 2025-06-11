@@ -80,7 +80,7 @@ class SamplingHeapProfiler;
 
 namespace api_internal {
 // Called when ToLocalChecked is called on an empty Local.
-V8_EXPORT void ToLocalEmpty();
+V8_EXPORT [[noreturn]] void ToLocalEmpty();
 
 #ifdef V8_ENABLE_CHECKS
 template <typename T, typename V = Value>

@@ -682,10 +682,12 @@ i::Address* Eternalize(Isolate* v8_isolate, Value* value) {
 
 void FromJustIsNothing() {
   Utils::ApiCheck(false, "v8::FromJust", "Maybe value is Nothing");
+  UNREACHABLE();
 }
 
 void ToLocalEmpty() {
   Utils::ApiCheck(false, "v8::ToLocalChecked", "Empty MaybeLocal");
+  UNREACHABLE();
 }
 
 void InternalFieldOutOfBounds(int index) {
@@ -7261,6 +7263,7 @@ void v8::Context::SetPromiseHooks(Local<Function> init_hook,
 #else   // V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS
   Utils::ApiCheck(false, "v8::Context::SetPromiseHook",
                   "V8 was compiled without JavaScript Promise hooks");
+  UNREACHABLE();
 #endif  // V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS
 }
 
