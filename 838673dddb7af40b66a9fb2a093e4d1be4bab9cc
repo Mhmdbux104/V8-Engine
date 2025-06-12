@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebb96b84_0f7afe3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-06-12T14:06:23Z",
+      "side": 1,
+      "message": "Ack, thanks for the explanation.\nAs a suggestion: maybe it might be possible to write a test that does this using the MemoryCorruption API (in v8/test/mjsunit/sandbox/)",
+      "parentUuid": "0df71df2_4f0b6a17",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "838673dddb7af40b66a9fb2a093e4d1be4bab9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b90b0cfc_1e31dcec",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
