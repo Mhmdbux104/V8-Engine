@@ -94,6 +94,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
     kWasmFunction,
     kWasmToCapiWrapper,
     kWasmToJsWrapper,
+    kWasmNewContWrapper,
 #if V8_ENABLE_DRUMBRAKE
     kInterpreterEntry,
 #endif  // V8_ENABLE_DRUMBRAKE
