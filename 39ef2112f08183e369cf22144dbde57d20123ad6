@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca339c80_089f859f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-06-12T12:38:03Z",
+      "side": 1,
+      "message": "Let\u0027s land this and have a look how it goes. I\u0027ll check this evening. Worst case, some node builds in CI are a bit slow...",
+      "revId": "39ef2112f08183e369cf22144dbde57d20123ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
