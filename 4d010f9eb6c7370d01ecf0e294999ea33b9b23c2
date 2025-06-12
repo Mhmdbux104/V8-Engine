@@ -34,6 +34,24 @@
       "parentUuid": "ed47de34_bd2c83ea",
       "revId": "4d010f9eb6c7370d01ecf0e294999ea33b9b23c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6a5672_c20a2387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-12T09:35:30Z",
+      "side": 1,
+      "message": "\u003e This should fix it: https://crrev.com/c/6636622\n\nThat CL requires +1 from V8 folks. Please help submit it if you are a V8 committer.",
+      "parentUuid": "24f453e8_8994d353",
+      "revId": "4d010f9eb6c7370d01ecf0e294999ea33b9b23c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
