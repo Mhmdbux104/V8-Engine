@@ -52,6 +52,24 @@
       "parentUuid": "4d5d2543_214cee9d",
       "revId": "63aa443d5349e90fc9658da525c2077366ae2cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573f936c_c317af78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-12T09:12:46Z",
+      "side": 1,
+      "message": "\u003e https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8712284443026254497/+/u/build/read_gn_logs.txt/gn_logs.txt#L8578_7\n\nI guess this is a wrong information. This revision doesn\u0027t produce gn_logs.txt? I guess it comes from a previous build.\n\nI set `use_reclient\u003dfalse` explicitly.",
+      "parentUuid": "bf24ea03_87584810",
+      "revId": "63aa443d5349e90fc9658da525c2077366ae2cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
