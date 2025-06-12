@@ -6901,6 +6901,8 @@ int Shell::Main(int argc, char* argv[]) {
 
       result = 0;
 
+      Shell::InitializeDefaultCounters(isolate);
+
       if (options.trace_enabled) {
         platform::tracing::TraceConfig* trace_config;
         if (options.trace_config) {
@@ -7070,6 +7072,16 @@ int Shell::Main(int argc, char* argv[]) {
 #endif
 
   return result;
+}
+
+void Shell::InitializeDefaultCounters(Isolate* v8_isolate) {
+  if (!options.dump_counters && !options.dump_counters_nvp) return;
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto counters = i_isolate->counters();
+  // Force-initialize common counters that are used in our benchmarks
+  // and thus should always be printed if --dump-counters is used.
+  counters->deopts()->Get();
+  counters->maps_created()->Get();
 }
 
 }  // namespace v8
