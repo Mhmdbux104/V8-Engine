@@ -22,6 +22,23 @@
       },
       "revId": "838673dddb7af40b66a9fb2a093e4d1be4bab9cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b90271_06562f09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-12T07:58:19Z",
+      "side": 1,
+      "message": "Clemens, PTAL at the directories that you own. I\u0027ll add the missing owners later.",
+      "revId": "838673dddb7af40b66a9fb2a093e4d1be4bab9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
