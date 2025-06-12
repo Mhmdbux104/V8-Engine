@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58cdb23b_6793e5df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-12T14:16:01Z",
+      "side": 1,
+      "message": "Sounds like a good idea, I\u0027ll give it a try.",
+      "parentUuid": "ebb96b84_0f7afe3c",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "838673dddb7af40b66a9fb2a093e4d1be4bab9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b90b0cfc_1e31dcec",
