@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d8c548_4da69b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-12T10:05:23Z",
+      "side": 1,
+      "message": "PTAL. ClusterFuzz says I missed adding that check.\n\nWe may decide to look into optimizations for \"has\" in the future, but that\u0027d be a separate effort and needs a motivating use case.",
+      "revId": "f0d060fe19410e6850c72d4c6c74814fd905e40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
