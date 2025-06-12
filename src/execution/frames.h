@@ -126,6 +126,7 @@ class StackHandler {
   IF_WASM(V, WASM_EXIT, WasmExitFrame)                                    \
   IF_WASM(V, WASM_LIFTOFF_SETUP, WasmLiftoffSetupFrame)                   \
   IF_WASM(V, WASM_SEGMENT_START, WasmSegmentStartFrame)                   \
+  IF_WASM(V, WASM_CONT_START, WasmContStartFrame)                         \
   V(INTERPRETED, InterpretedFrame)                                        \
   V(BASELINE, BaselineFrame)                                              \
   V(MAGLEV, MaglevFrame)                                                  \
@@ -1316,6 +1317,23 @@ class WasmSegmentStartFrame : public WasmFrame {
 
  protected:
   inline explicit WasmSegmentStartFrame(StackFrameIteratorBase* iterator);
+
+ private:
+  friend class StackFrameIteratorBase;
+};
+
+// WasmContStartFrame is a special wrapper frame that marks the beginning of a
+// new coroutine. It is similar to WasmSegmentStartFrame except that it
+// indicates a new coroutine rather than a new stack segment. It requires
+// special handling on return: to unlink the stack and mark it moribund.
+class WasmContStartFrame : public WasmFrame {
+ public:
+  // type() intentionally returns WASM frame type because WasmCoStartFrame
+  // behaves exactly like regular WasmFrame in all scenarios.
+  Type type() const override { return WASM; }
+
+ protected:
+  inline explicit WasmContStartFrame(StackFrameIteratorBase* iterator);
 
  private:
   friend class StackFrameIteratorBase;
