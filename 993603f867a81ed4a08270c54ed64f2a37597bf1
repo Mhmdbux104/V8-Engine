@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0032d0fe_1fb5bbae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-12T15:42:51Z",
+      "side": 1,
+      "message": "Examples of hurdles:\n- we use hashing to verify that the snapshot embedded blob matches the current Isolate\u0027s configuration.\n- we have DCHECKs verifying that string hashing at mksnapshot time (when flags aren\u0027t in effect yet) and hashing done later are consistent.\n\nI first tried a very general approach, but due to such issues gave up on it and decided to go about it incrementally. I\u0027d like to rely on experts on the respective areas to apply this new infrastructure to hashing schemes they think would benefit from the extra test/fuzz coverage.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 56
+      },
+      "revId": "993603f867a81ed4a08270c54ed64f2a37597bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ca7325_72159fd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-12T15:42:51Z",
+      "side": 1,
+      "message": "Igor: PTAL (since you are conveniently a src/base/OWNER).\n\nMichael: FYI.",
+      "revId": "993603f867a81ed4a08270c54ed64f2a37597bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
