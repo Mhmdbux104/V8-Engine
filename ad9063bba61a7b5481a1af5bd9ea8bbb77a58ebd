@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6585fc5c_f9d669a4",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3698,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-12T12:21:16Z",
+      "side": 1,
+      "message": "Yeah I thought about that, too. I was planning to get this a bit closer to shipping and see what we do mostly (either individual checks or mostly combined checks) and then adjust accordingly.",
+      "parentUuid": "e7114f11_d7c08c93",
+      "range": {
+        "startLine": 3696,
+        "startChar": 1,
+        "endLine": 3698,
+        "endChar": 78
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1999630c_9dd57668",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-06-11T12:26:12Z",
       "side": 1,
       "message": "```suggestion\n                ZoneLabelRef is_undefined, ZoneLabelRef is_not_undefined) {\n```",
+      "range": {
+        "startLine": 962,
+        "startChar": 56,
+        "endLine": 962,
+        "endChar": 67
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5e6790_cadaa809",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-12T12:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1999630c_9dd57668",
       "range": {
         "startLine": 962,
         "startChar": 56,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "875e28bd_9f4c609c",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-12T12:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6af4525_86a34fbd",
+      "range": {
+        "startLine": 968,
+        "startChar": 43,
+        "endLine": 968,
+        "endChar": 54
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "479ef5f2_919217bb",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-06-11T12:26:12Z",
       "side": 1,
       "message": "```suggestion\n                ZoneLabelRef is_undefined, ZoneLabelRef is_not_undefined) {\n```",
+      "range": {
+        "startLine": 1171,
+        "startChar": 56,
+        "endLine": 1171,
+        "endChar": 67
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af9459c_3fe02082",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-12T12:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "479ef5f2_919217bb",
       "range": {
         "startLine": 1171,
         "startChar": 56,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c8868a_e7bcf037",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-12T12:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "516875f4_b9f22e5d",
+      "range": {
+        "startLine": 1177,
+        "startChar": 43,
+        "endLine": 1177,
+        "endChar": 54
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a641e413_701ec954",
@@ -163,6 +283,30 @@
       "writtenOn": "2025-06-11T12:26:12Z",
       "side": 1,
       "message": "It would probably be worth to create a `JumpIfHoleOrUndefinedNaN` helper, because currently I\u0027m guessing that both JumpIfUndefinedNan and JumpIfHoleNan do repeated computations.\n\nCould be left as a follow-up, but then add maybe a TODO.",
+      "range": {
+        "startLine": 7313,
+        "startChar": 0,
+        "endLine": 7315,
+        "endChar": 70
+      },
+      "revId": "ad9063bba61a7b5481a1af5bd9ea8bbb77a58ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2482888d_7a6d0e64",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7315,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-12T12:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a641e413_701ec954",
       "range": {
         "startLine": 7313,
         "startChar": 0,
