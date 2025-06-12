@@ -16,6 +16,138 @@
       "message": "Hi Darius/Matthias, PTAL, Thanks!",
       "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "082d3650_af5155a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-12T08:26:41Z",
+      "side": 1,
+      "message": "Thanks for all the test cases, see my comments, I\u0027d appreciate a bit more descriptions of why these cases aren\u0027t revectorizable, it isn\u0027t very obvious for someone like me who isn\u0027t very familiar with the revectorization. :)",
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f943636_6269dd7f",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-12T08:26:41Z",
+      "side": 1,
+      "message": "So, would we also expect to have a `TSSimd256VerifyScope::VerifyHaveOpcode\u003ccompiler::turboshaft::Opcode::kSimd256Binop\u003e` for an I64x4 operation or something like that in this test case similar to the test case below?",
+      "range": {
+        "startLine": 5146,
+        "startChar": 32,
+        "endLine": 5146,
+        "endChar": 45
+      },
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13150bf4_40d6ba12",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5221,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-12T08:26:41Z",
+      "side": 1,
+      "message": "I think this comment is a bit misleading.\nThe input are 2 `I8x16` operations, that get merged to an `I8x32`.\nEach of the input\u0027s `i8x16` operations however could also be expressed by the `I32x4` operation with the provided shuffle arguments described in the comment, correct?",
+      "range": {
+        "startLine": 5221,
+        "startChar": 7,
+        "endLine": 5221,
+        "endChar": 12
+      },
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8306848_b5a55cd5",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5533,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-12T08:26:41Z",
+      "side": 1,
+      "message": "So why does this fail? Do the 256 bit shuffles need the same shuflfe indices for the upper and lower half?",
+      "range": {
+        "startLine": 5533,
+        "startChar": 34,
+        "endLine": 5533,
+        "endChar": 55
+      },
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a02d99_c8c735f8",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5603,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-12T08:26:41Z",
+      "side": 1,
+      "message": "Does this mean we only revectorize if the original input is a load operation?",
+      "range": {
+        "startLine": 5603,
+        "startChar": 23,
+        "endLine": 5603,
+        "endChar": 45
+      },
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae4a9da_46a8d557",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5710,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-12T08:26:41Z",
+      "side": 1,
+      "message": "Why is this not revectorizable?",
+      "range": {
+        "startLine": 5710,
+        "startChar": 34,
+        "endLine": 5710,
+        "endChar": 55
+      },
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
