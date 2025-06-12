@@ -84,6 +84,7 @@ class CounterCollection {
 };
 
 using CounterMap = std::unordered_map<std::string, Counter*>;
+using PerformanceMarkMap = std::unordered_map<std::string, double>;
 
 class SourceGroup {
  public:
@@ -578,6 +579,8 @@ class Shell : public i::AllStatic {
 
   static void PerformanceNow(const v8::FunctionCallbackInfo<v8::Value>& info);
   static void PerformanceMark(const v8::FunctionCallbackInfo<v8::Value>& info);
+  static bool LookupPerformanceMark(Isolate* isolate, v8::Local<String> name,
+                                    double* result);
   static void PerformanceMeasure(
       const v8::FunctionCallbackInfo<v8::Value>& info);
   static void PerformanceMeasureMemory(
@@ -798,6 +801,8 @@ class Shell : public i::AllStatic {
       profiler_end_callback_;
 
   static const char* stringify_source_;
+  static PerformanceMarkMap* performance_mark_map_;
+  static base::Mutex performance_mark_mutex_;
   static CounterMap* counter_map_;
   static base::Mutex counter_mutex_;
   // We statically allocate a set of local counters to be used if we
