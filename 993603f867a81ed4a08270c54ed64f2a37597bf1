@@ -39,6 +39,23 @@
       "message": "Igor: PTAL (since you are conveniently a src/base/OWNER).\n\nMichael: FYI.",
       "revId": "993603f867a81ed4a08270c54ed64f2a37597bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ab2833_19d4967a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-12T16:17:57Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "993603f867a81ed4a08270c54ed64f2a37597bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
