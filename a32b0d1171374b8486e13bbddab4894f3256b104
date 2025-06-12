@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e4ec83_513bdaa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-12T12:38:01Z",
+      "side": 1,
+      "message": "Thanks for the review, landing.\n@mfarazma@redhat.com: With this, it should be easier then to pick the correct strategy for endianness during ISel/CodeGen, let me know if you encounter any issues. :)",
+      "revId": "a32b0d1171374b8486e13bbddab4894f3256b104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

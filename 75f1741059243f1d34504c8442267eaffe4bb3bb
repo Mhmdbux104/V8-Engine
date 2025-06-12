@@ -63,6 +63,30 @@
       },
       "revId": "75f1741059243f1d34504c8442267eaffe4bb3bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f32ba70_79484e15",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3130,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-12T12:38:01Z",
+      "side": 1,
+      "message": "\u003e Another option would be to do the untagging in LoadStoreSimplificationReducer.\n\nThe problem is that `base` in this case already is in some cases a `base + constant_offset`. So we wouldn\u0027t want to convert this to `(base + constant_offset) - 1` or we\u0027d need to add more optimizing reducers to that phase...\n\n\u003e Regarding the additional is_linear_memory flag\n\nWhat I was proposing was that we\u0027d not change the register representation in that case but just make it a flag and keep the bit cast for the base. So the size of this operation would remain the same as the `base_rep` would disappear again then.\nIf you don\u0027t mind keeping the current solution, let\u0027s do that. We can discuss how to improve the late load elimination for these operations to not \"invalidate everything\" at some point in the future then but that\u0027s very low priority. We\u0027ll need months for having a full shared-objects prototype and there are so many other things that are more relevant than missing out on some load elimination because a function contains such new `rmw` operation.",
+      "parentUuid": "ac630d85_78338dc4",
+      "range": {
+        "startLine": 3129,
+        "startChar": 2,
+        "endLine": 3130,
+        "endChar": 65
+      },
+      "revId": "75f1741059243f1d34504c8442267eaffe4bb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
