@@ -50,6 +50,23 @@
       "message": "Marja, PTAL.  \nIt seems I need an owner stamp for d8.cc.\nThanks!",
       "revId": "52e1ea1967002c5b5b5652b9b962fd9972595f8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d124a8_442324a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-06-12T10:59:05Z",
+      "side": 1,
+      "message": "owner +1 since igor already reviewed",
+      "revId": "52e1ea1967002c5b5b5652b9b962fd9972595f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
