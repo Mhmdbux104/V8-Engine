@@ -16,6 +16,24 @@
       "message": "I unified the implementation of the tiering check in both wrappers. Let me know if you don\u0027t like that or would prefer a different implementation!",
       "revId": "daea14bfb174b6b9e6df8b3d9134995b39f72d27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200a263e_fa3a5a52",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-12T17:40:17Z",
+      "side": 1,
+      "message": "Unification is nice.",
+      "parentUuid": "6967102f_c51dc10a",
+      "revId": "daea14bfb174b6b9e6df8b3d9134995b39f72d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
