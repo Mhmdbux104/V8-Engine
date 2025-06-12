@@ -39,6 +39,30 @@
       },
       "revId": "75f1741059243f1d34504c8442267eaffe4bb3bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac630d85_78338dc4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3130,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-12T12:16:38Z",
+      "side": 1,
+      "message": "Yea, not ideal... But not necessarily easy to fix :/\n\nAnother option would be to do the untagging in LoadStoreSimplificationReducer.\n\nRegarding the additional is_linear_memory flag: note that this would make the operation 8 bytes larger, which is a bit sad (but not a huge problem either).\n\nI don\u0027t mind keeping what you currently have.",
+      "parentUuid": "d640b31b_7eb13809",
+      "range": {
+        "startLine": 3129,
+        "startChar": 2,
+        "endLine": 3130,
+        "endChar": 65
+      },
+      "revId": "75f1741059243f1d34504c8442267eaffe4bb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
