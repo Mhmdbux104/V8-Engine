@@ -6399,7 +6399,7 @@ v8::Persistent<v8::Message> message_from_rethrow_callback_;
 void RethrowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
   {
     v8::TryCatch try_catch(info.GetIsolate());
-    info.GetIsolate()->ThrowError(v8_str("Error"));
+    info.GetIsolate()->ThrowError("Error");
     CHECK(try_catch.HasCaught());
     CHECK(!try_catch.Message().IsEmpty());
     message_from_rethrow_callback_.Reset(info.GetIsolate(),
