@@ -395,6 +395,15 @@ void ThrowError(Isolate* isolate, const char (&message)[N]) {
   isolate->ThrowError(message);
 }
 
+void ThrowError(Isolate* isolate, const std::string& message) {
+  if (isolate->IsExecutionTerminating()) return;
+  Local<String> exception =
+      String::NewFromUtf8(isolate,
+                          message.substr(0, String::kMaxLength).c_str())
+          .ToLocalChecked();
+  isolate->ThrowException(exception);
+}
+
 void ThrowError(Isolate* isolate, Local<String> message) {
   if (isolate->IsExecutionTerminating()) return;
   isolate->ThrowError(message);
@@ -530,6 +539,8 @@ class ExternalOwningOneByteStringResource
 };
 
 // static variables:
+PerformanceMarkMap* Shell::performance_mark_map_;
+base::Mutex Shell::performance_mark_mutex_;
 CounterMap* Shell::counter_map_;
 base::Mutex Shell::counter_mutex_;
 base::OS::MemoryMappedFile* Shell::counters_file_ = nullptr;
@@ -1203,14 +1214,14 @@ MaybeLocal<Object> Shell::FetchModuleSource(Local<Module> referrer,
   std::shared_ptr<ModuleEmbedderData> module_data =
       GetModuleDataFromContext(context);
   if (!file) {
-    std::string msg = "d8: Error reading module from " + module_specifier;
+    std::ostringstream msg;
+    msg << "d8: Error reading module from " << module_specifier;
     if (!referrer.IsEmpty()) {
       std::string referrer_specifier =
           module_data->GetModuleSpecifier(referrer);
-      msg += "\n    imported by " + referrer_specifier;
+      msg << "\n    imported by " + referrer_specifier;
     }
-    ThrowError(isolate,
-               v8::String::NewFromUtf8(isolate, msg.c_str()).ToLocalChecked());
+    ThrowError(isolate, msg.str());
     return MaybeLocal<Object>();
   }
 
@@ -1272,14 +1283,14 @@ MaybeLocal<Module> Shell::FetchModuleTree(Local<Module> referrer,
   std::shared_ptr<ModuleEmbedderData> module_data =
       GetModuleDataFromContext(context);
   if (source_text.IsEmpty()) {
-    std::string msg = "d8: Error reading module from " + module_specifier;
+    std::ostringstream msg;
+    msg << "d8: Error reading module from " << module_specifier;
     if (!referrer.IsEmpty()) {
       std::string referrer_specifier =
           module_data->GetModuleSpecifier(referrer);
-      msg += "\n    imported by " + referrer_specifier;
+      msg << "\n    imported by " + referrer_specifier;
     }
-    ThrowError(isolate,
-               v8::String::NewFromUtf8(isolate, msg.c_str()).ToLocalChecked());
+    ThrowError(isolate, msg.str());
     return MaybeLocal<Module>();
   }
 
@@ -2061,15 +2072,15 @@ int PerIsolateData::RealmFind(Local<Context> context) {
 
 int PerIsolateData::RealmIndexOrThrow(
     const v8::FunctionCallbackInfo<v8::Value>& info, int arg_offset) {
+  Isolate* isolate = info.GetIsolate();
   if (info.Length() < arg_offset || !info[arg_offset]->IsNumber()) {
-    ThrowError(info.GetIsolate(), "Invalid argument");
+    ThrowError(isolate, "Invalid argument");
     return -1;
   }
-  int index = info[arg_offset]
-                  ->Int32Value(info.GetIsolate()->GetCurrentContext())
-                  .FromMaybe(-1);
+  int index =
+      info[arg_offset]->Int32Value(isolate->GetCurrentContext()).FromMaybe(-1);
   if (index < 0 || index >= realm_count_ || realms_[index].IsEmpty()) {
-    ThrowError(info.GetIsolate(), "Invalid realm index");
+    ThrowError(isolate, "Invalid realm index");
     return -1;
   }
   return index;
@@ -2134,12 +2145,17 @@ void Shell::PerformanceMark(const v8::FunctionCallbackInfo<v8::Value>& info) {
   Local<Context> context = isolate->GetCurrentContext();
 
   if (info.Length() < 1 || !info[0]->IsString()) {
-    ThrowError(info.GetIsolate(), "Invalid 'name' argument");
+    ThrowError(isolate, "Invalid 'name' argument");
     return;
   }
   Local<String> name = info[0].As<String>();
-
   double timestamp = GetTimestamp();
+
+  {
+    String::Utf8Value utf8_name(isolate, name);
+    base::MutexGuard mutex_guard(&performance_mark_mutex_);
+    (*performance_mark_map_)[*utf8_name] = timestamp;
+  }
 
   Local<Object> performance_entry = Object::New(isolate);
   performance_entry
@@ -2171,6 +2187,22 @@ void Shell::PerformanceMark(const v8::FunctionCallbackInfo<v8::Value>& info) {
 #endif
 }
 
+bool Shell::LookupPerformanceMark(Isolate* isolate, v8::Local<String> name,
+                                  double* result) {
+  String::Utf8Value utf8_name(isolate, name);
+  base::MutexGuard mutex_guard(&performance_mark_mutex_);
+  if ((*performance_mark_map_).find(*utf8_name) !=
+      (*performance_mark_map_).end()) {
+    *result = (*performance_mark_map_)[*utf8_name];
+    return true;
+  }
+  std::ostringstream msg;
+  msg << "Invalid performance.mark \"";
+  msg << (*utf8_name) << "\" does not exist";
+  ThrowError(isolate, msg.str());
+  return false;
+}
+
 // performance.measure() records and returns a PerformanceEntry with a duration
 // since a given mark, or since zero.
 void Shell::PerformanceMeasure(
@@ -2180,25 +2212,43 @@ void Shell::PerformanceMeasure(
   Local<Context> context = isolate->GetCurrentContext();
 
   if (info.Length() < 1 || !info[0]->IsString()) {
-    ThrowError(info.GetIsolate(), "Invalid 'name' argument");
+    ThrowError(isolate, "Invalid 'name' argument");
     return;
   }
-  v8::Local<String> name = info[0].As<String>();
 
+  v8::Local<String> name = info[0].As<String>();
   double start_timestamp = 0;
-  if (info.Length() >= 2) {
+  double end_timestamp = 0;
+
 #ifdef V8_OS_LINUX
-    if (options.scope_linux_perf_to_mark_measure) {
-      SendPerfControlCommand("disable");
-    }
+  if (options.scope_linux_perf_to_mark_measure) {
+    SendPerfControlCommand("disable");
+  }
 #endif
 
-    Local<Value> start_mark = info[1].As<Value>();
-    if (!start_mark->IsObject()) {
-      ThrowError(info.GetIsolate(),
-                 "Invalid 'startMark' argument: Not an Object");
+  Local<Value> start_mark = info[1].As<Value>();
+  if (start_mark->IsString()) {
+    if (!LookupPerformanceMark(isolate, start_mark.As<String>(),
+                               &start_timestamp)) {
       return;
     }
+    if (info.Length() == 3) {
+      Local<Value> end_mark = info[2].As<Value>();
+      if (!end_mark->IsString()) {
+        ThrowError(isolate, "Expect string as end mark.");
+        return;
+      } else if (!LookupPerformanceMark(isolate, end_mark.As<String>(),
+                                        &end_timestamp)) {
+        return;
+      }
+    }
+  } else if (!start_mark->IsObject()) {
+    ThrowError(isolate, "Invalid 'startMark' argument: Not an Object");
+    return;
+  } else if (info.Length() > 2) {
+    ThrowError(isolate, "Too many arguments");
+    return;
+  } else {
     Local<Value> start_time_field;
     if (!start_mark.As<Object>()
              ->Get(context, String::NewFromUtf8Literal(isolate, "startTime"))
@@ -2206,18 +2256,13 @@ void Shell::PerformanceMeasure(
       return;
     }
     if (!start_time_field->IsNumber()) {
-      ThrowError(info.GetIsolate(),
+      ThrowError(isolate,
                  "Invalid 'startMark' argument: No numeric 'startTime' field");
       return;
     }
     start_timestamp = start_time_field.As<Number>()->Value();
+    end_timestamp = GetTimestamp();
   }
-  if (info.Length() > 2) {
-    ThrowError(info.GetIsolate(), "Too many arguments");
-    return;
-  }
-
-  double end_timestamp = GetTimestamp();
 
   if (options.trace_enabled) {
     size_t hash = base::hash_combine(name->GetIdentityHash(), start_timestamp,
@@ -2279,10 +2324,9 @@ void Shell::PerformanceMeasureMemory(
   }
   Local<v8::Promise::Resolver> promise_resolver =
       v8::Promise::Resolver::New(context).ToLocalChecked();
-  info.GetIsolate()->MeasureMemory(
-      v8::MeasureMemoryDelegate::Default(isolate, context, promise_resolver,
-                                         mode),
-      v8::MeasureMemoryExecution::kEager);
+  isolate->MeasureMemory(v8::MeasureMemoryDelegate::Default(
+                             isolate, context, promise_resolver, mode),
+                         v8::MeasureMemoryExecution::kEager);
   info.GetReturnValue().Set(promise_resolver->GetPromise());
 }
 
@@ -2302,7 +2346,7 @@ void Shell::RealmOwner(const v8::FunctionCallbackInfo<v8::Value>& info) {
   Isolate* isolate = info.GetIsolate();
   PerIsolateData* data = PerIsolateData::Get(isolate);
   if (info.Length() < 1 || !info[0]->IsObject()) {
-    ThrowError(info.GetIsolate(), "Invalid argument");
+    ThrowError(isolate, "Invalid argument");
     return;
   }
   Local<Object> object =
@@ -2314,7 +2358,7 @@ void Shell::RealmOwner(const v8::FunctionCallbackInfo<v8::Value>& info) {
   }
   Local<Context> creation_context;
   if (!object->GetCreationContext(isolate).ToLocal(&creation_context)) {
-    ThrowError(info.GetIsolate(), "object doesn't have creation context");
+    ThrowError(isolate, "object doesn't have creation context");
     return;
   }
   int index = data->RealmFind(creation_context);
@@ -2326,7 +2370,8 @@ void Shell::RealmOwner(const v8::FunctionCallbackInfo<v8::Value>& info) {
 // (Note that properties of global objects cannot be read/written cross-realm.)
 void Shell::RealmGlobal(const v8::FunctionCallbackInfo<v8::Value>& info) {
   DCHECK(i::ValidateCallbackInfo(info));
-  PerIsolateData* data = PerIsolateData::Get(info.GetIsolate());
+  Isolate* isolate = info.GetIsolate();
+  PerIsolateData* data = PerIsolateData::Get(isolate);
   int index = data->RealmIndexOrThrow(info, 0);
   if (index == -1) return;
   // TODO(chromium:324812): Ideally Context::Global should never return raw
@@ -2335,10 +2380,10 @@ void Shell::RealmGlobal(const v8::FunctionCallbackInfo<v8::Value>& info) {
   // following is a workaround till we fix Context::Global so we don't leak
   // global objects.
   Local<Object> global =
-      Local<Context>::New(info.GetIsolate(), data->realms_[index])->Global();
+      Local<Context>::New(isolate, data->realms_[index])->Global();
   i::DirectHandle<i::Object> i_global = Utils::OpenDirectHandle(*global);
   if (IsJSGlobalObject(*i_global)) {
-    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
     i::DirectHandle<i::JSObject> i_global_proxy(
         i::Cast<i::JSGlobalObject>(i_global)->global_proxy(), i_isolate);
     global = Utils::ToLocal(i_global_proxy);
@@ -2423,7 +2468,7 @@ void Shell::RealmNavigate(const v8::FunctionCallbackInfo<v8::Value>& info) {
   if (index == -1) return;
   if (index == 0 || index == data->realm_current_ ||
       index == data->realm_switch_) {
-    ThrowError(info.GetIsolate(), "Invalid realm index");
+    ThrowError(isolate, "Invalid realm index");
     return;
   }
 
@@ -2453,7 +2498,7 @@ void Shell::RealmDetachGlobal(const v8::FunctionCallbackInfo<v8::Value>& info) {
   if (index == -1) return;
   if (index == 0 || index == data->realm_current_ ||
       index == data->realm_switch_) {
-    ThrowError(info.GetIsolate(), "Invalid realm index");
+    ThrowError(isolate, "Invalid realm index");
     return;
   }
 
@@ -2471,7 +2516,7 @@ void Shell::RealmDispose(const v8::FunctionCallbackInfo<v8::Value>& info) {
   if (index == -1) return;
   if (index == 0 || index == data->realm_current_ ||
       index == data->realm_switch_) {
-    ThrowError(info.GetIsolate(), "Invalid realm index");
+    ThrowError(isolate, "Invalid realm index");
     return;
   }
   DisposeRealm(info, index);
@@ -2896,27 +2941,27 @@ void Shell::TriggerOnProfileEndListener(Isolate* isolate, std::string profile) {
 
 void WriteToFile(FILE* file, const v8::FunctionCallbackInfo<v8::Value>& info,
                  int first_arg_index = 0) {
+  Isolate* isolate = info.GetIsolate();
   for (int i = first_arg_index; i < info.Length(); i++) {
-    HandleScope handle_scope(info.GetIsolate());
+    HandleScope handle_scope(isolate);
     if (i != first_arg_index) {
       fprintf(file, " ");
     }
 
     // Explicitly catch potential exceptions in toString().
-    v8::TryCatch try_catch(info.GetIsolate());
+    v8::TryCatch try_catch(isolate);
     Local<Value> arg = info[i];
     Local<String> str_obj;
 
     if (arg->IsSymbol()) {
-      arg = arg.As<Symbol>()->Description(info.GetIsolate());
+      arg = arg.As<Symbol>()->Description(isolate);
     }
-    if (!arg->ToString(info.GetIsolate()->GetCurrentContext())
-             .ToLocal(&str_obj)) {
+    if (!arg->ToString(isolate->GetCurrentContext()).ToLocal(&str_obj)) {
       try_catch.ReThrow();
       return;
     }
 
-    v8::String::Utf8Value str(info.GetIsolate(), str_obj);
+    v8::String::Utf8Value str(isolate, str_obj);
     size_t n = fwrite(*str, sizeof(**str), str.length(), file);
     if (n != str.length()) {
       printf("Error in fwrite\n");
@@ -2956,9 +3001,10 @@ void Shell::WriteStdout(const v8::FunctionCallbackInfo<v8::Value>& info) {
 // separated by space.
 void Shell::WriteFile(const v8::FunctionCallbackInfo<v8::Value>& info) {
   DCHECK(i::ValidateCallbackInfo(info));
-  String::Utf8Value file_name(info.GetIsolate(), info[0]);
+  Isolate* isolate = info.GetIsolate();
+  String::Utf8Value file_name(isolate, info[0]);
   if (*file_name == nullptr) {
-    ThrowError(info.GetIsolate(), "Error converting filename to string");
+    ThrowError(isolate, "Error converting filename to string");
     return;
   }
   FILE* file;
@@ -2966,7 +3012,7 @@ void Shell::WriteFile(const v8::FunctionCallbackInfo<v8::Value>& info) {
       (info[1]->IsArrayBuffer() || info[1]->IsArrayBufferView())) {
     file = base::Fopen(*file_name, "wb");
     if (file == nullptr) {
-      ThrowError(info.GetIsolate(), "Error opening file");
+      ThrowError(isolate, "Error opening file");
       return;
     }
 
@@ -2987,7 +3033,7 @@ void Shell::WriteFile(const v8::FunctionCallbackInfo<v8::Value>& info) {
   } else {
     file = base::Fopen(*file_name, "w");
     if (file == nullptr) {
-      ThrowError(info.GetIsolate(), "Error opening file");
+      ThrowError(isolate, "Error opening file");
       return;
     }
     WriteToFile(file, info, 1);
@@ -2997,31 +3043,33 @@ void Shell::WriteFile(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
 void Shell::ReadFile(const v8::FunctionCallbackInfo<v8::Value>& info) {
   DCHECK(i::ValidateCallbackInfo(info));
-  String::Utf8Value file_name(info.GetIsolate(), info[0]);
+  Isolate* isolate = info.GetIsolate();
+  String::Utf8Value file_name(isolate, info[0]);
   if (*file_name == nullptr) {
-    ThrowError(info.GetIsolate(), "Error converting filename to string");
+    ThrowError(isolate, "Error converting filename to string");
     return;
   }
   if (info.Length() == 2) {
-    String::Utf8Value format(info.GetIsolate(), info[1]);
+    String::Utf8Value format(isolate, info[1]);
     if (*format && std::strcmp(*format, "binary") == 0) {
       ReadBuffer(info);
       return;
     }
   }
   Local<String> source;
-  if (!ReadFile(info.GetIsolate(), *file_name).ToLocal(&source)) return;
+  if (!ReadFile(isolate, *file_name).ToLocal(&source)) return;
   info.GetReturnValue().Set(source);
 }
 
 #if V8_TARGET_OS_LINUX && V8_ENABLE_WEBASSEMBLY
 void Shell::CreateWasmMemoryMapDescriptor(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
+  Isolate* isolate = info.GetIsolate();
   CHECK(i::v8_flags.experimental_wasm_memory_control);
   DCHECK(i::ValidateCallbackInfo(info));
-  String::Utf8Value file_name(info.GetIsolate(), info[0]);
+  String::Utf8Value file_name(isolate, info[0]);
   if (*file_name == nullptr) {
-    ThrowError(info.GetIsolate(), "Error converting filename to string");
+    ThrowError(isolate, "Error converting filename to string");
     return;
   }
 
@@ -3029,8 +3077,7 @@ void Shell::CreateWasmMemoryMapDescriptor(
 
   WasmMemoryMapDescriptor::WasmFileDescriptor wasm_fd =
       static_cast<WasmMemoryMapDescriptor::WasmFileDescriptor>(file_descriptor);
-  info.GetReturnValue().Set(
-      v8::WasmMemoryMapDescriptor::New(info.GetIsolate(), wasm_fd));
+  info.GetReturnValue().Set(v8::WasmMemoryMapDescriptor::New(isolate, wasm_fd));
 }
 #endif  // V8_TARGET_OS_LINUX
 
@@ -3083,22 +3130,18 @@ void Shell::ExecuteFile(const v8::FunctionCallbackInfo<v8::Value>& info) {
     if (*file_name == nullptr) {
       std::ostringstream oss;
       oss << "Cannot convert file[" << i << "] name to string.";
-      ThrowError(
-          isolate,
-          String::NewFromUtf8(isolate, oss.str().c_str()).ToLocalChecked());
+      ThrowError(isolate, oss.str());
       return;
     }
     Local<String> source;
     if (!ReadFile(isolate, *file_name).ToLocal(&source)) return;
     if (!ExecuteString(
-            info.GetIsolate(), source,
+            isolate, source,
             String::NewFromUtf8(isolate, *file_name).ToLocalChecked(),
             options.quiet_load ? kNoReportExceptions : kReportExceptions)) {
       std::ostringstream oss;
       oss << "Error executing file: \"" << *file_name << '"';
-      ThrowError(
-          isolate,
-          String::NewFromUtf8(isolate, oss.str().c_str()).ToLocalChecked());
+      ThrowError(isolate, oss.str());
       return;
     }
   }
@@ -3142,11 +3185,11 @@ void Shell::SetTimeout(const v8::FunctionCallbackInfo<v8::Value>& info) {
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
 void Shell::GetContinuationPreservedEmbedderData(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  Local<Data> data =
-      info.GetIsolate()->GetContinuationPreservedEmbedderDataV2();
+  Isolate* isolate = info.GetIsolate();
+  Local<Data> data = isolate->GetContinuationPreservedEmbedderDataV2();
   DCHECK(!data.IsEmpty());
   if (!data->IsValue()) {
-    data = Undefined(info.GetIsolate());
+    data = Undefined(isolate);
   }
   DCHECK(!data.IsEmpty());
   info.GetReturnValue().Set(Local<Value>::Cast(data));
@@ -3591,10 +3634,9 @@ void Shell::WorkerTerminateAndWait(
 }
 
 void Shell::QuitOnce(v8::FunctionCallbackInfo<v8::Value>* info) {
-  int exit_code = (*info)[0]
-                      ->Int32Value(info->GetIsolate()->GetCurrentContext())
-                      .FromMaybe(0);
   Isolate* isolate = info->GetIsolate();
+  int exit_code =
+      (*info)[0]->Int32Value(isolate->GetCurrentContext()).FromMaybe(0);
   ResetOnProfileEndListener(isolate);
 
   // As we exit the process anyway, we do not dispose the platform and other
@@ -3642,7 +3684,7 @@ void Shell::TerminateNow(const v8::FunctionCallbackInfo<v8::Value>& info) {
   auto v8_isolate = info.GetIsolate();
   if (!v8_isolate->IsExecutionTerminating()) {
     // Force a termination exception for immediate termination.
-    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
     i_isolate->TerminateExecution();
   }
 }
@@ -4643,6 +4685,7 @@ void Shell::OnExit(v8::Isolate* isolate, bool dispose) {
   if (dispose) {
     delete counters_file_;
     delete counter_map_;
+    delete performance_mark_map_;
   }
 }
 
@@ -4864,10 +4907,7 @@ std::unique_ptr<base::OS::MemoryMappedFile> Shell::ReadFileData(
     if (should_throw) {
       std::ostringstream oss;
       oss << "Error loading file: " << name;
-      ThrowError(isolate,
-                 v8::String::NewFromUtf8(
-                     isolate, oss.str().substr(0, String::kMaxLength).c_str())
-                     .ToLocalChecked());
+      ThrowError(isolate, oss.str());
     }
     return nullptr;
   }
@@ -6793,6 +6833,7 @@ int Shell::Main(int argc, char* argv[]) {
       base::SysInfo::AmountOfPhysicalMemory(),
       base::SysInfo::AmountOfVirtualMemory());
 
+  Shell::performance_mark_map_ = new PerformanceMarkMap();
   Shell::counter_map_ = new CounterMap();
   if (options.dump_counters || options.dump_counters_nvp ||
       i::v8_flags.trace_number_string_cache ||
