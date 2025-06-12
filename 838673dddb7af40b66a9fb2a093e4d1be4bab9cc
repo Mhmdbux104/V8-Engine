@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "64941d7f_d5d188b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-12T10:06:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b90b0cfc_1e31dcec",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "838673dddb7af40b66a9fb2a093e4d1be4bab9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "54b90271_06562f09",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -37,6 +61,40 @@
       "writtenOn": "2025-06-12T07:58:19Z",
       "side": 1,
       "message": "Clemens, PTAL at the directories that you own. I\u0027ll add the missing owners later.",
+      "revId": "838673dddb7af40b66a9fb2a093e4d1be4bab9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57efcec_d68dcf73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-12T10:06:34Z",
+      "side": 1,
+      "message": "Nice, LGTM with one question.",
+      "revId": "838673dddb7af40b66a9fb2a093e4d1be4bab9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c332e7_b1dbbc99",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-12T10:06:34Z",
+      "side": 1,
+      "message": "Is there a good reason to call this `trusted_suspender` and not just `suspender`?\nOther examples in this file either use `trusted_data`, which is the name of the class (WasmTrustedInstanceData), so this is different, or we use the `trusted_` prefix because we also define a macro without that prefix to access the value from torque.\n\nSo in this case shouldn\u0027t it just be `suspender`?",
       "revId": "838673dddb7af40b66a9fb2a093e4d1be4bab9cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
