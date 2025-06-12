@@ -16,6 +16,24 @@
       "message": "Let\u0027s land this and have a look how it goes. I\u0027ll check this evening. Worst case, some node builds in CI are a bit slow...",
       "revId": "39ef2112f08183e369cf22144dbde57d20123ad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3caf7a1f_ab4e4465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-12T13:15:55Z",
+      "side": 1,
+      "message": "Thank you for submitting it!\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20node.js%20integration%20ng/37741/overview completed with remote execution enabled as expected.",
+      "parentUuid": "ca339c80_089f859f",
+      "revId": "39ef2112f08183e369cf22144dbde57d20123ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
