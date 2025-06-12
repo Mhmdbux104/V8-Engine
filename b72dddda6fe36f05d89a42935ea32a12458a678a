@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3558871a_8ad28641",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-12T08:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "930d4771_a0941582",
+      "range": {
+        "startLine": 286,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 4
+      },
+      "revId": "b72dddda6fe36f05d89a42935ea32a12458a678a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eda2d15a_cd59aff0",
@@ -94,6 +118,30 @@
       "writtenOn": "2025-06-12T07:33:08Z",
       "side": 1,
       "message": "Maybe some comment around adding the permissions?",
+      "range": {
+        "startLine": 511,
+        "startChar": 2,
+        "endLine": 511,
+        "endChar": 5
+      },
+      "revId": "b72dddda6fe36f05d89a42935ea32a12458a678a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e448d5_966e6b9b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-12T08:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eda2d15a_cd59aff0",
       "range": {
         "startLine": 511,
         "startChar": 2,
@@ -127,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c0e6de_90414697",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-12T08:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6e5e02_f5733138",
+      "range": {
+        "startLine": 548,
+        "startChar": 2,
+        "endLine": 548,
+        "endChar": 6
+      },
+      "revId": "b72dddda6fe36f05d89a42935ea32a12458a678a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "957dea81_e1fdaa4d",
@@ -140,6 +212,30 @@
       "writtenOn": "2025-06-12T07:33:08Z",
       "side": 1,
       "message": "How will this be used in production?",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "b72dddda6fe36f05d89a42935ea32a12458a678a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78f4134_bffa1c46",
+        "filename": "src/sandbox/hardware-support.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-12T08:12:11Z",
+      "side": 1,
+      "message": "As discussed offline, for now, not at all.\nI think if we\u0027d ship pkey-based sandboxing, then the out-of-sandbox key will be the default key (key 0) to make sure that all other memory is inaccessible. Then we won\u0027t need this function (see comment).",
+      "parentUuid": "957dea81_e1fdaa4d",
       "range": {
         "startLine": 49,
         "startChar": 14,
