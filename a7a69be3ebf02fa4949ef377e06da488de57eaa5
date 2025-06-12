@@ -34,6 +34,23 @@
       "parentUuid": "ae13c4aa_f63b0523",
       "revId": "a7a69be3ebf02fa4949ef377e06da488de57eaa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33f162b_1033af02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2025-06-12T13:33:29Z",
+      "side": 1,
+      "message": "Thanks! Looks like it needs one more stamp in order to cq+2 it. Do you have someone around who could do that?",
+      "revId": "a7a69be3ebf02fa4949ef377e06da488de57eaa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
