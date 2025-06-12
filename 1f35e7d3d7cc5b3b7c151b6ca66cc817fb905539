@@ -63,6 +63,30 @@
       },
       "revId": "1f35e7d3d7cc5b3b7c151b6ca66cc817fb905539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54dcfa51_19eeea76",
+        "filename": "test/mjsunit/regress/regress-424205788.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-12T12:52:47Z",
+      "side": 1,
+      "message": "Lol, I assumed that you would uncomment it :D",
+      "parentUuid": "aa640cb5_dfa9da55",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "1f35e7d3d7cc5b3b7c151b6ca66cc817fb905539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
