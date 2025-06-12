@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "024af135e5220baa95779ce11582a8239628c3ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c435ded_0a76f386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-12T09:29:48Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "024af135e5220baa95779ce11582a8239628c3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16623280_66df176e",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-12T09:29:48Z",
+      "side": 1,
+      "message": "This should maybe be static methods on ValueNode now.",
+      "range": {
+        "startLine": 586,
+        "startChar": 0,
+        "endLine": 591,
+        "endChar": 3
+      },
+      "revId": "024af135e5220baa95779ce11582a8239628c3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
