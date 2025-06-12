@@ -52,6 +52,24 @@
       "parentUuid": "24f453e8_8994d353",
       "revId": "4d010f9eb6c7370d01ecf0e294999ea33b9b23c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3950d5a2_ea91deec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-12T09:47:58Z",
+      "side": 1,
+      "message": "That fix was merged. Please retry CQ.",
+      "parentUuid": "8e6a5672_c20a2387",
+      "revId": "4d010f9eb6c7370d01ecf0e294999ea33b9b23c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
