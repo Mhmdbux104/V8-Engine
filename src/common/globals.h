@@ -668,7 +668,8 @@ constexpr size_t kExternalAllocationSoftLimit =
 // account.
 //
 // Current value: half of the page size.
-constexpr int kMaxRegularHeapObjectSize = (1 << (kPageSizeBits - 1));
+constexpr int kMaxRegularHeapObjectSize = (1 << 17);
+static_assert(kMaxRegularHeapObjectSize <= kRegularPageSize / 2);
 
 constexpr int kBitsPerByte = 8;
 constexpr int kBitsPerByteLog2 = 3;

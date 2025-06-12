@@ -77,7 +77,7 @@ constexpr int kPageSizeBits = kHugePageBits;
 // so we keep the V8 page size at 256k. Nonetheless, we need to make sure we
 // don't decrease it further in the future due to reserving 3 OS pages for every
 // executable V8 page.
-constexpr int kPageSizeBits = 18;
+constexpr int kPageSizeBits = 21;
 #endif
 
 constexpr int kRegularPageSize = 1 << kPageSizeBits;

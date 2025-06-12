@@ -18,7 +18,7 @@ class ActiveSystemPages final {
  public:
   // Defines the maximum number of system pages that can be tracked in one
   // instance.
-  static constexpr size_t kMaxPages = 64;
+  static constexpr size_t kMaxPages = 512;
 
   // Initializes the set of active pages to the system pages for the header.
   V8_EXPORT_PRIVATE size_t Init(size_t header_size, size_t page_size_bits,

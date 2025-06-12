@@ -63,7 +63,7 @@ bool TrustedRange::InitReservation(size_t requested) {
     // initialized and fields are left empty. To mitigate these, we make the
     // first pages of trusted space inaccessible so that any access is
     // guaranteed to crash safely.
-    size_t guard_region_size = 1 * MB;
+    constexpr size_t guard_region_size = 2 * MB;
     DCHECK(IsAligned(guard_region_size, page_allocator_->AllocatePageSize()));
     CHECK(page_allocator_->AllocatePagesAt(base(), guard_region_size,
                                            PageAllocator::kNoAccess));

@@ -59,8 +59,7 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout final {
   }
 
   static constexpr int MaxRegularCodeObjectSize() {
-    constexpr int kMaxRegularCodeObjectSize = static_cast<int>(
-        RoundDown(AllocatableMemoryInCodePage() / 2, kTaggedSize));
+    constexpr int kMaxRegularCodeObjectSize = kMaxRegularHeapObjectSize;
     static_assert(kMaxRegularCodeObjectSize <= kMaxRegularHeapObjectSize);
     return kMaxRegularCodeObjectSize;
   }
