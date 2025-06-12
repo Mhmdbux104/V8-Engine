@@ -16,6 +16,24 @@
       "message": "What do you think?",
       "revId": "a7a69be3ebf02fa4949ef377e06da488de57eaa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591f28de_300dd6b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-12T13:25:28Z",
+      "side": 1,
+      "message": "lgtm, we anyways rely on clang-cl.exe as supported compiler",
+      "parentUuid": "ae13c4aa_f63b0523",
+      "revId": "a7a69be3ebf02fa4949ef377e06da488de57eaa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
