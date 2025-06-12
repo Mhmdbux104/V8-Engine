@@ -2952,7 +2952,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
             } else {
               CpuFeatureScope avx_scope(masm(), AVX);
               __ vpcmpeqq(dst, dst, dst);
-              __ vpsllq(dst, dst, uint8_t{31});
+              __ vpsllq(dst, dst, uint8_t{63});
               __ vxorpd(dst, dst, src);
             }
             break;
