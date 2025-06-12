@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0df71df2_4f0b6a17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-12T13:00:29Z",
+      "side": 1,
+      "message": "One of two things can happen:\n\nEither the new suspender points to a non-suspended stack. Resuming it would violate a strong JSPI invariant and directly lead to stack corruption, so this is now protected against by tracking and checking the state of the stacks before switching [1].\n\nOr the new suspender points to a different suspended stack. This is more tricky because JSPI does not enforce any particular order for resumption (it depends on the order in which the Promises get fulfilled), so we don\u0027t have any check in place in this case. The wrong stack will be resumed. But I believe that this is not exploitable because 1) the stack is in the correct state to be resumed and 2) the resume builtin is signature-agnostic, it forwards a single tagged value in the return register, the result of the Promise. So in other words it should work out as if the Promises had simply been fulfilled in a different order.\n\nI don\u0027t think that we can do much better than that. Note that moving WasmResumeData to trusted space would just shift the problem: the attacker could swap the trusted WasmResumeData itself from the Promise\u0027s callback.\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/5938097",
+      "parentUuid": "77617908_f3f2777b",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "838673dddb7af40b66a9fb2a093e4d1be4bab9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b90b0cfc_1e31dcec",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
