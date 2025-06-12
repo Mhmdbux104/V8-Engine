@@ -157,8 +157,7 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
       if (node->is_loop_phi() && !node->is_backedge_offset(i)) {
         BasicBlock* pred = node->merge_state()->predecessor_at(i);
         if (CanHoistUntaggingTo(pred)) {
-          auto static_type = StaticTypeForNode(
-              builder_->broker(), builder_->local_isolate(), input);
+          auto static_type = node->GetStaticType(builder_->broker());
           if (NodeTypeIs(static_type, NodeType::kSmi)) {
             input_reprs.Add(ValueRepresentation::kInt32);
             hoist_untagging[i] = HoistType::kLoopEntryUnchecked;
@@ -648,10 +647,8 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
       switch (repr) {
         case ValueRepresentation::kInt32:
           if (!deopt_frame) {
-            DCHECK(
-                NodeTypeIs(StaticTypeForNode(builder_->broker(),
-                                             builder_->local_isolate(), input),
-                           NodeType::kSmi));
+            DCHECK(NodeTypeIs(input->GetStaticType(builder_->broker()),
+                              NodeType::kSmi));
             untagged = AddNodeAtBlockEnd(
                 NodeBase::New<UnsafeSmiUntag>(builder_->zone(), {input}),
                 block);
@@ -671,10 +668,8 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
         case ValueRepresentation::kFloat64:
         case ValueRepresentation::kHoleyFloat64:
           if (!deopt_frame) {
-            DCHECK(
-                NodeTypeIs(StaticTypeForNode(builder_->broker(),
-                                             builder_->local_isolate(), input),
-                           NodeType::kNumber));
+            DCHECK(NodeTypeIs(input->GetStaticType(builder_->broker()),
+                              NodeType::kNumber));
             untagged = AddNodeAtBlockEnd(
                 NodeBase::New<UncheckedNumberOrOddballToFloat64>(
                     builder_->zone(), {input},
