@@ -97,6 +97,24 @@
       "message": "Is there a good reason to call this `trusted_suspender` and not just `suspender`?\nOther examples in this file either use `trusted_data`, which is the name of the class (WasmTrustedInstanceData), so this is different, or we use the `trusted_` prefix because we also define a macro without that prefix to access the value from torque.\n\nSo in this case shouldn\u0027t it just be `suspender`?",
       "revId": "838673dddb7af40b66a9fb2a093e4d1be4bab9cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87051c7_14b80e89",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-12T11:20:53Z",
+      "side": 1,
+      "message": "I see one other place where we already use the `trusted_` prefix without any better justification: WasmTableObject\u0027s `trusted_dispatch_table` (points to a `WasmDispatchTable`).\nI like that it makes it a bit more explicit that the field is a trusted pointer when using the accessors. If anything, I would prefer to rename the class to `WasmTrustedSuspenderObject`.",
+      "parentUuid": "09c332e7_b1dbbc99",
+      "revId": "838673dddb7af40b66a9fb2a093e4d1be4bab9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
