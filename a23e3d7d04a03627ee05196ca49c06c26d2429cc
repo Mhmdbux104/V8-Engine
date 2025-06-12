@@ -16,6 +16,24 @@
       "message": "PTAL",
       "revId": "a23e3d7d04a03627ee05196ca49c06c26d2429cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5685c1_88ea4f97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-12T09:33:15Z",
+      "side": 1,
+      "message": "It seems Windows/Mac also look fine.\nI lost a vote on \"Code-Review\". Please give another +1.",
+      "parentUuid": "21a5059b_a4f65b0d",
+      "revId": "a23e3d7d04a03627ee05196ca49c06c26d2429cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
