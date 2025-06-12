@@ -6448,13 +6448,15 @@ class LiftoffCompiler {
 #endif  // V8_TARGET_ARCH_IA32
 
     if (is_reference(field_kind)) {
-      UNIMPLEMENTED();
+      __ AtomicCompareExchangeTaggedPointer(obj.gp(), no_reg, offset,
+                                            expected_value, new_value,
+                                            result_reg, pinned);
     } else {
       __ AtomicCompareExchange(obj.gp(), no_reg, offset, expected_value,
                                new_value, result_reg,
                                StoreType::ForValueKind(field_kind), false);
-      __ PushRegister(field_kind, result_reg);
     }
+    __ PushRegister(field_kind, result_reg);
   }
 
   void ArrayAtomicRMW(FullDecoder* decoder, WasmOpcode opcode,
