@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db18db3b_465cf02a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-12T15:24:30Z",
+      "side": 1,
+      "message": "PTAL. I don\u0027t see the improvement I expected on pinpoint, but inspection of graphs shows that this optimisation does kick in, so I still think it\u0027s \"good\" in an absolute sense.",
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e65af39_279b8ac4",
