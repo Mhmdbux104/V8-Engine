@@ -16,6 +16,24 @@
       "message": "Hmm, it\u0027s weird. Bots suddenly stop building in the middle without particular reasons. Does anyone know if the trybots are fine?",
       "revId": "4d010f9eb6c7370d01ecf0e294999ea33b9b23c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f453e8_8994d353",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-12T07:15:25Z",
+      "side": 1,
+      "message": "This should fix it: https://crrev.com/c/6636622",
+      "parentUuid": "ed47de34_bd2c83ea",
+      "revId": "4d010f9eb6c7370d01ecf0e294999ea33b9b23c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
