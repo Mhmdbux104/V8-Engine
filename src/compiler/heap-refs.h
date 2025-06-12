@@ -1186,6 +1186,9 @@ class StringRef : public NameRef {
   std::optional<uint16_t> GetChar(JSHeapBroker* broker, uint32_t index) const;
   std::optional<double> ToNumber(JSHeapBroker* broker);
   std::optional<double> ToInt(JSHeapBroker* broker, int radix);
+  // Returns ThinString::actual() for ThinStrings, a self reference for all
+  // other strings.
+  StringRef GetActual(JSHeapBroker* broker);
 
   V8_EXPORT_PRIVATE bool IsSeqString() const;
   bool IsExternalString() const;
