@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00628049_3f4a6fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-12T15:24:10Z",
+      "side": 1,
+      "message": "PTAL. I don\u0027t see the improvement I expected on pinpoint, but inspection of graphs shows that this optimisation does kick in, so I still think it\u0027s \"good\" in an absolute sense.",
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e65af39_279b8ac4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-12T15:24:10Z",
+      "side": 1,
+      "message": "this could move to StringSubstring as a new mode maybe, on reflection I\u0027m not sure this addition can ever overflow assuming a non-negative length.",
+      "range": {
+        "startLine": 1318,
+        "startChar": 2,
+        "endLine": 1319,
+        "endChar": 79
+      },
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130a9727_194011a6",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-12T15:24:10Z",
+      "side": 1,
+      "message": "maybe there should be a `PreferCMove` which auto decays to `Branch` if `cmov` isn\u0027t available",
+      "range": {
+        "startLine": 2628,
+        "startChar": 68,
+        "endLine": 2628,
+        "endChar": 74
+      },
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "718730a1_78647e4e",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2630,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-12T15:24:10Z",
+      "side": 1,
+      "message": "the inputs are `V` instead of `ConstOrV`, I didn\u0027t dare to change it because there\u0027s still an `OpIndex` overload.",
+      "range": {
+        "startLine": 2630,
+        "startChar": 45,
+        "endLine": 2630,
+        "endChar": 59
+      },
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
