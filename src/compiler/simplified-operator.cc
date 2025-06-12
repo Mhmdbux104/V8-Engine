@@ -951,7 +951,6 @@ bool operator==(AssertNotNullParameters const& lhs,
   V(StringCharCodeAt, Operator::kNoProperties, 2, 1)      \
   V(StringCodePointAt, Operator::kNoProperties, 2, 1)     \
   V(StringFromCodePointAt, Operator::kNoProperties, 2, 1) \
-  V(StringSubstring, Operator::kNoProperties, 3, 1)       \
   V(DateNow, Operator::kNoProperties, 0, 1)               \
   V(DoubleArrayMax, Operator::kNoProperties, 1, 1)        \
   V(DoubleArrayMin, Operator::kNoProperties, 1, 1)
@@ -1479,6 +1478,18 @@ struct SimplifiedOperatorGlobalCache final {
   NumberSilenceNanOperator<SilenceNanMode::kPreserveUndefined>
       kNumberSilenceNanPreserveUndefinedOperator;
 
+  template <StringSubstringMode kMode>
+  struct StringSubstringOperator final : public Operator1<StringSubstringMode> {
+    StringSubstringOperator()
+        : Operator1<StringSubstringMode>(IrOpcode::kStringSubstring,
+                                         Operator::kPure, "StringSubstring", 3,
+                                         0, 0, 1, 0, 0, kMode) {}
+  };
+  StringSubstringOperator<StringSubstringMode::kEmptyIfFromMoreThanTo>
+      kStringSubstringEmptyIfFromMoreThanToOperator;
+  StringSubstringOperator<StringSubstringMode::kSwapIfFromMoreThanTo>
+      kStringSubstringSwapIfFromMoreThanToOperator;
+
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
   struct GetContinuationPreservedEmbedderDataOperator : public Operator {
     GetContinuationPreservedEmbedderDataOperator()
@@ -1595,6 +1606,16 @@ const Operator* SimplifiedOperatorBuilder::CheckBounds(
   }
   return zone()->New<SimplifiedOperatorGlobalCache::CheckBoundsOperator>(
       feedback, flags);
+}
+
+const Operator* SimplifiedOperatorBuilder::StringSubstring(
+    StringSubstringMode mode) {
+  switch (mode) {
+    case StringSubstringMode::kEmptyIfFromMoreThanTo:
+      return &cache_.kStringSubstringEmptyIfFromMoreThanToOperator;
+    case StringSubstringMode::kSwapIfFromMoreThanTo:
+      return &cache_.kStringSubstringSwapIfFromMoreThanToOperator;
+  }
 }
 
 bool IsCheckedWithFeedback(const Operator* op) {
@@ -2307,6 +2328,15 @@ bool operator==(FastApiCallParameters const& lhs,
   return lhs.c_function() == rhs.c_function() &&
          lhs.feedback() == rhs.feedback() &&
          lhs.descriptor() == rhs.descriptor();
+}
+
+std::ostream& operator<<(std::ostream& os, StringSubstringMode mode) {
+  switch (mode) {
+    case StringSubstringMode::kEmptyIfFromMoreThanTo:
+      return os << "EmptyIfFromMoreThanTo";
+    case StringSubstringMode::kSwapIfFromMoreThanTo:
+      return os << "SwapIfFromMoreThanTo";
+  }
 }
 
 const Operator* SimplifiedOperatorBuilder::NewDoubleElements(

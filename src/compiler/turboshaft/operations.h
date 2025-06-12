@@ -5665,6 +5665,8 @@ struct StringFromCodePointAtOp
 };
 
 struct StringSubstringOp : FixedArityOperationT<3, StringSubstringOp> {
+  StringSubstringMode mode;
+
   static constexpr OpEffects effects =
       OpEffects()
           // String content is immutable, the allocated result does not have
@@ -5687,11 +5689,11 @@ struct StringSubstringOp : FixedArityOperationT<3, StringSubstringOp> {
   V<Word32> start() const { return Base::input<Word32>(1); }
   V<Word32> end() const { return Base::input<Word32>(2); }
 
-  StringSubstringOp(V<String> string, V<Word32> start, V<Word32> end)
-      : Base(string, start, end) {}
+  StringSubstringOp(V<String> string, V<Word32> start, V<Word32> end,
+                    StringSubstringMode mode)
+      : Base(string, start, end), mode(mode) {}
 
-
-  auto options() const { return std::tuple{}; }
+  auto options() const { return std::tuple{mode}; }
 };
 
 struct StringConcatOp : FixedArityOperationT<3, StringConcatOp> {

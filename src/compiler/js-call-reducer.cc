@@ -80,6 +80,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
       std::unordered_set<Node*>* generated_calls_with_array_like_or_spread);
   TNode<Object> ReduceMathUnary(const Operator* op);
   TNode<Object> ReduceMathBinary(const Operator* op);
+  TNode<String> ReduceStringPrototypeSubstr();
   TNode<String> ReduceStringPrototypeSubstring();
   TNode<Boolean> ReduceStringPrototypeStartsWith();
   TNode<Boolean> ReduceStringPrototypeStartsWith(
@@ -943,6 +944,41 @@ TNode<Object> JSCallReducerAssembler::ReduceMathBinary(const Operator* op) {
       graph()->NewNode(op, left_number, right_number));
 }
 
+TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSubstr() {
+  TNode<Object> receiver = ReceiverInput();
+  TNode<Object> start = Argument(0);
+  TNode<Object> length = ArgumentOrUndefined(1);
+
+  TNode<String> receiver_string = CheckString(receiver);
+  TNode<Number> receiver_length = StringLength(receiver_string);
+
+  TNode<Number> zero = ZeroConstant();
+
+  TNode<Number> start_smi = CheckSmi(start);
+  TNode<Number> from =
+      Select<Number>(NumberLessThan(start_smi, zero),
+                     NumberAdd(start_smi, receiver_length), start_smi);
+
+  if (ArgumentCount() <= 1) {
+    // Substr with a single argument is equivalent to slice.
+    return StringSubstring(
+        StringSubstringMode::kEmptyIfFromMoreThanTo, receiver_string,
+        TypeGuard(Type::SignedSmall(), from), receiver_length);
+  }
+
+  // Make sure that `from` is positive so that adding the length to it is valid.
+  from = NumberMax(from, zero);
+
+  TNode<Number> length_smi = CheckSmi(length);
+  TNode<Number> to = Select<Number>(NumberLessThan(length_smi, zero), from,
+                                    NumberAdd(from, length_smi));
+
+  // The substring mode doesn't matter here, `from` is known to be smaller than
+  // `to`.
+  return StringSubstring(StringSubstringMode::kEmptyIfFromMoreThanTo,
+                         receiver_string, from, to);
+}
+
 TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSubstring() {
   TNode<Object> receiver = ReceiverInput();
   TNode<Object> start = Argument(0);
@@ -953,19 +989,10 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSubstring() {
 
   TNode<Number> length = StringLength(receiver_string);
 
-  TNode<Number> end_smi = SelectIf<Number>(IsUndefined(end))
-                              .Then(_ { return length; })
-                              .Else(_ { return CheckSmi(end); })
-                              .ExpectFalse()
-                              .Value();
+  TNode<Number> end_smi = ArgumentCount() > 1 ? CheckSmi(end) : length;
 
-  TNode<Number> zero = TNode<Number>::UncheckedCast(ZeroConstant());
-  TNode<Number> finalStart = NumberMin(NumberMax(start_smi, zero), length);
-  TNode<Number> finalEnd = NumberMin(NumberMax(end_smi, zero), length);
-  TNode<Number> from = NumberMin(finalStart, finalEnd);
-  TNode<Number> to = NumberMax(finalStart, finalEnd);
-
-  return StringSubstring(receiver_string, from, to);
+  return StringSubstring(StringSubstringMode::kSwapIfFromMoreThanTo,
+                         receiver_string, start_smi, end_smi);
 }
 
 TNode<Boolean> JSCallReducerAssembler::ReduceStringPrototypeStartsWith(
@@ -1285,39 +1312,25 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSlice() {
     }
   }
 
-  TNode<Number> start_smi = CheckSmi(start);
-  TNode<Number> end_smi = SelectIf<Number>(IsUndefined(end))
-                              .Then(_ { return length; })
-                              .Else(_ { return CheckSmi(end); })
-                              .ExpectFalse()
-                              .Value();
-
   TNode<Number> zero = ZeroConstant();
-  TNode<Number> from_untyped =
-      SelectIf<Number>(NumberLessThan(start_smi, zero))
-          .Then(_ { return NumberMax(NumberAdd(length, start_smi), zero); })
-          .Else(_ { return NumberMin(start_smi, length); })
-          .ExpectFalse()
-          .Value();
-  // {from} is always in non-negative Smi range, but our typer cannot figure
-  // that out yet.
-  TNode<Smi> from = TypeGuardUnsignedSmall(from_untyped);
 
-  TNode<Number> to_untyped =
-      SelectIf<Number>(NumberLessThan(end_smi, zero))
-          .Then(_ { return NumberMax(NumberAdd(length, end_smi), zero); })
-          .Else(_ { return NumberMin(end_smi, length); })
-          .ExpectFalse()
-          .Value();
-  // {to} is always in non-negative Smi range, but our typer cannot figure that
-  // out yet.
-  TNode<Smi> to = TypeGuardUnsignedSmall(to_untyped);
+  TNode<Number> start_smi = CheckSmi(start);
+  TNode<Number> from = Select<Number>(NumberLessThan(start_smi, zero),
+                                      NumberAdd(length, start_smi), start_smi);
+  from = TypeGuard(Type::SignedSmall(), from);
 
-  return SelectIf<String>(NumberLessThan(from, to))
-      .Then(_ { return StringSubstring(receiver_string, from, to); })
-      .Else(_ { return EmptyStringConstant(); })
-      .ExpectTrue()
-      .Value();
+  TNode<Number> to;
+  if (ArgumentCount() > 1) {
+    TNode<Number> end_smi = CheckSmi(end);
+    to = Select<Number>(NumberLessThan(end_smi, zero),
+                        NumberAdd(length, end_smi), end_smi);
+    to = TypeGuard(Type::SignedSmall(), to);
+  } else {
+    to = length;
+  }
+
+  return StringSubstring(StringSubstringMode::kEmptyIfFromMoreThanTo,
+                         receiver_string, from, to);
 }
 
 TNode<Object> JSCallReducerAssembler::ReduceJSCallMathMinMaxWithArrayLike(
@@ -5814,97 +5827,9 @@ Reduction JSCallReducer::ReduceStringPrototypeSubstr(Node* node) {
     return NoChange();
   }
 
-  Effect effect = n.effect();
-  Control control = n.control();
-  Node* receiver = n.receiver();
-  Node* start = n.Argument(0);
-  Node* end = n.ArgumentOrUndefined(1, jsgraph());
-
-  receiver = effect = graph()->NewNode(simplified()->CheckString(p.feedback()),
-                                       receiver, effect, control);
-
-  start = effect = graph()->NewNode(simplified()->CheckSmi(p.feedback()), start,
-                                    effect, control);
-
-  Node* length = graph()->NewNode(simplified()->StringLength(), receiver);
-
-  // Replace {end} argument with {length} if it is undefined.
-  {
-    Node* check = graph()->NewNode(simplified()->ReferenceEqual(), end,
-                                   jsgraph()->UndefinedConstant());
-    Node* branch =
-        graph()->NewNode(common()->Branch(BranchHint::kFalse), check, control);
-
-    Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
-    Node* etrue = effect;
-    Node* vtrue = length;
-
-    Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
-    Node* efalse = effect;
-    Node* vfalse = efalse = graph()->NewNode(
-        simplified()->CheckSmi(p.feedback()), end, efalse, if_false);
-
-    control = graph()->NewNode(common()->Merge(2), if_true, if_false);
-    effect = graph()->NewNode(common()->EffectPhi(2), etrue, efalse, control);
-    end = graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
-                           vtrue, vfalse, control);
-  }
-
-  Node* initStart = graph()->NewNode(
-      common()->Select(MachineRepresentation::kTagged, BranchHint::kFalse),
-      graph()->NewNode(simplified()->NumberLessThan(), start,
-                       jsgraph()->ZeroConstant()),
-      graph()->NewNode(
-          simplified()->NumberMax(),
-          graph()->NewNode(simplified()->NumberAdd(), length, start),
-          jsgraph()->ZeroConstant()),
-      start);
-  // The select above guarantees that initStart is non-negative, but
-  // our typer can't figure that out yet.
-  initStart = effect = graph()->NewNode(
-      common()->TypeGuard(Type::UnsignedSmall()), initStart, effect, control);
-
-  Node* resultLength = graph()->NewNode(
-      simplified()->NumberMin(),
-      graph()->NewNode(simplified()->NumberMax(), end,
-                       jsgraph()->ZeroConstant()),
-      graph()->NewNode(simplified()->NumberSubtract(), length, initStart));
-
-  // The the select below uses {resultLength} only if {resultLength > 0},
-  // but our typer can't figure that out yet.
-  Node* to = effect = graph()->NewNode(
-      common()->TypeGuard(Type::UnsignedSmall()),
-      graph()->NewNode(simplified()->NumberAdd(), initStart, resultLength),
-      effect, control);
-
-  Node* result_string = nullptr;
-  // Return empty string if {from} is smaller than {to}.
-  {
-    Node* check = graph()->NewNode(simplified()->NumberLessThan(),
-                                   jsgraph()->ZeroConstant(), resultLength);
-
-    Node* branch =
-        graph()->NewNode(common()->Branch(BranchHint::kTrue), check, control);
-
-    Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
-    Node* etrue = effect;
-    Node* vtrue = etrue =
-        graph()->NewNode(simplified()->StringSubstring(), receiver, initStart,
-                         to, etrue, if_true);
-
-    Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
-    Node* efalse = effect;
-    Node* vfalse = jsgraph()->EmptyStringConstant();
-
-    control = graph()->NewNode(common()->Merge(2), if_true, if_false);
-    effect = graph()->NewNode(common()->EffectPhi(2), etrue, efalse, control);
-    result_string =
-        graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
-                         vtrue, vfalse, control);
-  }
-
-  ReplaceWithValue(node, result_string, effect, control);
-  return Replace(result_string);
+  JSCallReducerAssembler a(this, node);
+  Node* subgraph = a.ReduceStringPrototypeSubstr();
+  return ReplaceWithSubgraph(&a, subgraph);
 }
 
 Reduction JSCallReducer::ReduceJSConstructWithArrayLike(Node* node) {

@@ -3920,7 +3920,7 @@ class RepresentationSelector {
         return;
       }
       case IrOpcode::kStringSubstring: {
-        ProcessInput<T>(node, 0, UseInfo::AnyTagged());
+        ProcessInput<T>(node, 0, UseInfo::TaggedPointer());
         ProcessInput<T>(node, 1, UseInfo::TruncatingWord32());
         ProcessInput<T>(node, 2, UseInfo::TruncatingWord32());
         ProcessRemainingInputs<T>(node, 3);

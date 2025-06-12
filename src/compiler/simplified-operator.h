@@ -780,6 +780,22 @@ size_t hash_value(FastApiCallParameters const&);
 
 bool operator==(FastApiCallParameters const&, FastApiCallParameters const&);
 
+// A descriptor for string substring.
+enum class StringSubstringMode : uint8_t {
+  // String.prototype.slice like behaviour:
+  //   * end < start ==> empty string
+  kEmptyIfFromMoreThanTo,
+  // String.prototype.substring like behaviour:
+  //   * end < start ==> swap start and end
+  kSwapIfFromMoreThanTo,
+};
+
+inline size_t hash_value(StringSubstringMode mode) {
+  return static_cast<uint8_t>(mode);
+}
+
+std::ostream& operator<<(std::ostream&, StringSubstringMode);
+
 #if V8_ENABLE_WEBASSEMBLY
 struct AssertNotNullParameters {
   wasm::ValueType type;
@@ -967,7 +983,7 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* StringWrapperLength();
   const Operator* StringToLowerCaseIntl();
   const Operator* StringToUpperCaseIntl();
-  const Operator* StringSubstring();
+  const Operator* StringSubstring(StringSubstringMode mode);
 
   const Operator* TypedArrayLength(ElementsKind elements_kind);
 

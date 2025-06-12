@@ -1027,8 +1027,8 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
   TNode<Number> NumberBitwiseOr(TNode<Number> lhs, TNode<Number> rhs);
   TNode<Number> NumberDivide(TNode<Number> lhs, TNode<Number> rhs);
   TNode<Number> NumberFloor(TNode<Number> value);
-  TNode<String> StringSubstring(TNode<String> string, TNode<Number> from,
-                                TNode<Number> to);
+  TNode<String> StringSubstring(StringSubstringMode mode, TNode<String> string,
+                                TNode<Number> from, TNode<Number> to);
   TNode<Boolean> ObjectIsCallable(TNode<Object> value);
   TNode<Boolean> ObjectIsSmi(TNode<Object> value);
   TNode<Boolean> ObjectIsUndetectable(TNode<Object> value);
@@ -1425,6 +1425,14 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
     return {this, cond, true};
   }
   template <typename T>
+  TNode<T> Select(TNode<Boolean> cond, TNode<T> true_value,
+                  TNode<T> false_value, BranchHint hint = BranchHint::kNone) {
+    return TNode<T>::UncheckedCast(AddNode(
+        graph()->NewNode(common()->Select(MachineRepresentationOf<T>::value,
+                                          hint, BranchSemantics::kJS),
+                         cond, true_value, false_value)));
+  }
+  template <typename T>
   IfBuilder1<T, Word32T> MachineSelectIf(TNode<Word32T> cond) {
     return {this, cond, false};
   }
@@ -1433,8 +1441,8 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
                          TNode<T> false_value,
                          BranchHint hint = BranchHint::kNone) {
     return TNode<T>::UncheckedCast(AddNode(
-        graph()->NewNode(common()->Select(T::kMachineRepresentation, hint,
-                                          BranchSemantics::kMachine),
+        graph()->NewNode(common()->Select(MachineRepresentationOf<T>::value,
+                                          hint, BranchSemantics::kMachine),
                          cond, true_value, false_value)));
   }
 
