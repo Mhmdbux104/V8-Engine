@@ -70,6 +70,30 @@
       },
       "revId": "2e663d07c1e26a51372b72967cea6bba6dea0493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0005cd_22946616",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-12T11:26:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "724fa008_a54b2160",
+      "range": {
+        "startLine": 418,
+        "startChar": 9,
+        "endLine": 418,
+        "endChar": 23
+      },
+      "revId": "2e663d07c1e26a51372b72967cea6bba6dea0493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
