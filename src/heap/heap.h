@@ -209,6 +209,13 @@ class V8_EXPORT_PRIVATE ConservativePinningScope {
 using GCFlags = base::Flags<GCFlag, uint8_t>;
 DEFINE_OPERATORS_FOR_FLAGS(GCFlags)
 
+struct ComputedHeapLimits {
+  size_t max_young_generation_size_in_bytes = 0;
+  size_t max_old_generation_size_in_bytes = 0;
+  size_t initial_young_generation_size_in_bytes = 0;
+  size_t initial_old_generation_size_in_bytes = 0;
+};
+
 class Heap final {
  public:
   enum class HeapGrowingMode { kSlow, kConservative, kMinimal, kDefault };
@@ -329,6 +336,10 @@ class Heap final {
   V8_EXPORT_PRIVATE static size_t OldGenerationLowMemory();
 
   V8_EXPORT_PRIVATE static size_t HeapLimitMultiplier();
+
+  V8_EXPORT_PRIVATE static ComputedHeapLimits
+  ComputeLimitsFromResourceConstraints(
+      const v8::ResourceConstraints& constraints);
 
   static size_t DefaultMinSemiSpaceSize();
   V8_EXPORT_PRIVATE static size_t DefaultMaxSemiSpaceSize();

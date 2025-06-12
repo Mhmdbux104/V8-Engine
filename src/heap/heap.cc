@@ -5106,15 +5106,50 @@ size_t Heap::OldGenerationToSemiSpaceRatioLowMemory() {
          (v8_flags.minor_ms ? 2 : 1);
 }
 
+// static
+ComputedHeapLimits Heap::ComputeLimitsFromResourceConstraints(
+    const v8::ResourceConstraints& constraints) {
+  ComputedHeapLimits limits;
+
+  if (constraints.physical_memory_size_in_bytes() > 0) {
+    size_t heap_size = i::Heap::HeapSizeFromPhysicalMemory(
+        constraints.physical_memory_size_in_bytes());
+    i::Heap::GenerationSizesFromHeapSize(
+        heap_size, &limits.max_young_generation_size_in_bytes,
+        &limits.max_old_generation_size_in_bytes);
+  } else if (constraints.maximum_heap_size_in_bytes() > 0) {
+    i::Heap::GenerationSizesFromHeapSize(
+        constraints.maximum_heap_size_in_bytes(),
+        &limits.max_young_generation_size_in_bytes,
+        &limits.max_old_generation_size_in_bytes);
+  }
+
+  if (constraints.initial_heap_size_in_bytes() > 0) {
+    i::Heap::GenerationSizesFromHeapSize(
+        constraints.initial_heap_size_in_bytes(),
+        &limits.initial_young_generation_size_in_bytes,
+        &limits.initial_old_generation_size_in_bytes);
+  }
+
+  return limits;
+}
+
 void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
                          v8::CppHeap* cpp_heap) {
   CHECK(!configured_);
+
+  const ComputedHeapLimits limits =
+      Heap::ComputeLimitsFromResourceConstraints(constraints);
+
   // Initialize max_semi_space_size_.
   {
     max_semi_space_size_ = DefaultMaxSemiSpaceSize();
     if (constraints.max_young_generation_size_in_bytes() > 0) {
       max_semi_space_size_ = SemiSpaceSizeFromYoungGenerationSize(
           constraints.max_young_generation_size_in_bytes());
+    } else if (limits.max_young_generation_size_in_bytes > 0) {
+      max_semi_space_size_ = SemiSpaceSizeFromYoungGenerationSize(
+          limits.max_young_generation_size_in_bytes);
     }
     if (v8_flags.max_semi_space_size > 0) {
       max_semi_space_size_ =
@@ -5157,6 +5192,8 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
     size_t max_old_generation_size = 700ul * (kSystemPointerSize / 4) * MB;
     if (constraints.max_old_generation_size_in_bytes() > 0) {
       max_old_generation_size = constraints.max_old_generation_size_in_bytes();
+    } else if (limits.max_old_generation_size_in_bytes > 0) {
+      max_old_generation_size = limits.max_old_generation_size_in_bytes;
     }
     if (v8_flags.max_old_space_size > 0) {
       max_old_generation_size =
@@ -5207,6 +5244,9 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
     if (constraints.initial_young_generation_size_in_bytes() > 0) {
       initial_semispace_size_ = SemiSpaceSizeFromYoungGenerationSize(
           constraints.initial_young_generation_size_in_bytes());
+    } else if (limits.initial_young_generation_size_in_bytes) {
+      initial_semispace_size_ = SemiSpaceSizeFromYoungGenerationSize(
+          limits.initial_young_generation_size_in_bytes);
     }
     if (v8_flags.initial_heap_size > 0) {
       size_t young_generation, old_generation;
@@ -5262,6 +5302,9 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
     if (constraints.initial_old_generation_size_in_bytes() > 0) {
       initial_old_generation_size_ =
           constraints.initial_old_generation_size_in_bytes();
+    } else if (limits.initial_old_generation_size_in_bytes > 0) {
+      initial_old_generation_size_ =
+          limits.initial_old_generation_size_in_bytes;
     }
   }
   initial_old_generation_size_ =

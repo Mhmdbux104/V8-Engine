@@ -510,20 +510,9 @@ void ResourceConstraints::ConfigureDefaultsFromHeapSize(
   if (maximum_heap_size_in_bytes == 0) {
     return;
   }
-  size_t young_generation, old_generation;
-  i::Heap::GenerationSizesFromHeapSize(maximum_heap_size_in_bytes,
-                                       &young_generation, &old_generation);
-  set_max_young_generation_size_in_bytes(
-      std::max(young_generation, i::Heap::MinYoungGenerationSize()));
-  set_max_old_generation_size_in_bytes(
-      std::max(old_generation, i::Heap::MinOldGenerationSize()));
-  if (initial_heap_size_in_bytes > 0) {
-    i::Heap::GenerationSizesFromHeapSize(initial_heap_size_in_bytes,
-                                         &young_generation, &old_generation);
-    // We do not set lower bounds for the initial sizes.
-    set_initial_young_generation_size_in_bytes(young_generation);
-    set_initial_old_generation_size_in_bytes(old_generation);
-  }
+  maximum_heap_size_ = maximum_heap_size_in_bytes;
+  initial_heap_size_ = initial_heap_size_in_bytes;
+
   if (i::kPlatformRequiresCodeRange) {
     set_code_range_size_in_bytes(
         std::min(i::kMaximalCodeRangeSize, maximum_heap_size_in_bytes));
@@ -532,12 +521,7 @@ void ResourceConstraints::ConfigureDefaultsFromHeapSize(
 
 void ResourceConstraints::ConfigureDefaults(uint64_t physical_memory,
                                             uint64_t virtual_memory_limit) {
-  size_t heap_size = i::Heap::HeapSizeFromPhysicalMemory(physical_memory);
-  size_t young_generation, old_generation;
-  i::Heap::GenerationSizesFromHeapSize(heap_size, &young_generation,
-                                       &old_generation);
-  set_max_young_generation_size_in_bytes(young_generation);
-  set_max_old_generation_size_in_bytes(old_generation);
+  physical_memory_size_ = physical_memory;
 
   if (virtual_memory_limit > 0 && i::kPlatformRequiresCodeRange) {
     set_code_range_size_in_bytes(
