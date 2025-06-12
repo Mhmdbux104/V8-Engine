@@ -6835,14 +6835,7 @@ int Shell::Main(int argc, char* argv[]) {
       base::SysInfo::AmountOfPhysicalMemory(),
       base::SysInfo::AmountOfVirtualMemory());
 
-  Shell::counter_map_ = new CounterMap();
-  if (options.dump_counters || options.dump_counters_nvp ||
-      i::v8_flags.trace_number_string_cache ||
-      i::TracingFlags::is_gc_stats_enabled()) {
-    create_params.counter_lookup_callback = LookupCounter;
-    create_params.create_histogram_callback = CreateHistogram;
-    create_params.add_histogram_sample_callback = AddHistogramSample;
-  }
+  Shell::MainPrepareCounters(&create_params);
 
 #if V8_ENABLE_WEBASSEMBLY
   if (V8_TRAP_HANDLER_SUPPORTED && options.wasm_trap_handler) {
@@ -6900,6 +6893,8 @@ int Shell::Main(int argc, char* argv[]) {
 #endif  // V8_FUZZILLI
 
       result = 0;
+
+      Shell::InitializeDefaultCounters(isolate);
 
       if (options.trace_enabled) {
         platform::tracing::TraceConfig* trace_config;
@@ -7070,6 +7065,28 @@ int Shell::Main(int argc, char* argv[]) {
 #endif
 
   return result;
+}
+
+void Shell::MainPrepareCounters(Isolate::CreateParams* create_params) {
+  Shell::counter_map_ = new CounterMap();
+  if (!options.dump_counters && !options.dump_counters_nvp &&
+      !i::v8_flags.trace_number_string_cache &&
+      !i::TracingFlags::is_gc_stats_enabled()) {
+    return;
+  }
+  create_params->counter_lookup_callback = LookupCounter;
+  create_params->create_histogram_callback = CreateHistogram;
+  create_params->add_histogram_sample_callback = AddHistogramSample;
+}
+
+void Shell::InitializeDefaultCounters(Isolate* v8_isolate) {
+  if (!options.dump_counters && !options.dump_counters_nvp) return;
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto counters = i_isolate->counters();
+  // Force-initialize common counters that are used in our benchmarks
+  // and thus should always be printed if --dump-counters is used.
+  counters->deopts()->Get();
+  counters->maps_created()->Get();
 }
 
 }  // namespace v8
