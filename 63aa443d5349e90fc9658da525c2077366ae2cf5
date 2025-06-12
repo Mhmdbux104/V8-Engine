@@ -34,6 +34,24 @@
       "parentUuid": "d5f4ef84_d7a6eb8b",
       "revId": "63aa443d5349e90fc9658da525c2077366ae2cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf24ea03_87584810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-12T08:48:38Z",
+      "side": 1,
+      "message": "Gclient config also looks fine.\n\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8712284443026254497/+/u/initialization/bot_update/stdout#L224_1\n\n\u003e      download_remoteexec_cfg \u003d True",
+      "parentUuid": "4d5d2543_214cee9d",
+      "revId": "63aa443d5349e90fc9658da525c2077366ae2cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
