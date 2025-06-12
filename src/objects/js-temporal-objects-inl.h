@@ -22,6 +22,7 @@
 #include "temporal_rs/PlainMonthDay.hpp"
 #include "temporal_rs/PlainTime.hpp"
 #include "temporal_rs/PlainYearMonth.hpp"
+#include "temporal_rs/ZonedDateTime.hpp"
 
 namespace v8 {
 namespace internal {
@@ -90,6 +91,8 @@ ACCESSORS(JSTemporalPlainTime, time, Tagged<Managed<temporal_rs::PlainTime>>,
           kTimeOffset)
 ACCESSORS(JSTemporalPlainYearMonth, year_month,
           Tagged<Managed<temporal_rs::PlainYearMonth>>, kYearMonthOffset)
+ACCESSORS(JSTemporalZonedDateTime, zoned_date_time,
+          Tagged<Managed<temporal_rs::ZonedDateTime>>, kZonedDateTimeOffset)
 
 }  // namespace internal
 }  // namespace v8
