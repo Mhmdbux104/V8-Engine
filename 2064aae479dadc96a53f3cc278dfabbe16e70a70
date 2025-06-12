@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "284ded45_56023404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-12T12:24:13Z",
+      "side": 1,
+      "message": "Stamping as 2nd reviewer; Matthias\u0027 LGTM is enough imo",
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f943636_6269dd7f",
