@@ -327,12 +327,14 @@ class WasmLoweringReducer : public Next {
                                 ? MemoryAccessKind::kProtectedByTrapHandler
                                 : MemoryAccessKind::kNormal;
     if (bin_op == StructAtomicRMWOp::BinOp::kCompareExchange) {
-      return __ AtomicCompareExchange(
-          __ BitcastTaggedToWordPtr(object), offset, expected.value(), value,
-          repr.ToRegisterRepresentation(), repr, kind);
+      return __ AtomicCompareExchange(__ BitcastTaggedToWordPtr(object), offset,
+                                      expected.value(), value,
+                                      repr.ToRegisterRepresentation(), repr,
+                                      kind, RegisterRepresentation::Tagged());
     } else {
       return __ AtomicRMW(__ BitcastTaggedToWordPtr(object), offset, value,
-                          bin_op, repr.ToRegisterRepresentation(), repr, kind);
+                          bin_op, repr.ToRegisterRepresentation(), repr, kind,
+                          RegisterRepresentation::Tagged());
     }
   }
 
@@ -380,11 +382,13 @@ class WasmLoweringReducer : public Next {
     if (bin_op == StructAtomicRMWOp::BinOp::kCompareExchange) {
       return __ AtomicCompareExchange(
           __ BitcastTaggedToWordPtr(array), offset, expected.value(), value,
-          repr.ToRegisterRepresentation(), repr, MemoryAccessKind::kNormal);
+          repr.ToRegisterRepresentation(), repr, MemoryAccessKind::kNormal,
+          RegisterRepresentation::Tagged());
     } else {
       return __ AtomicRMW(__ BitcastTaggedToWordPtr(array), offset, value,
                           bin_op, repr.ToRegisterRepresentation(), repr,
-                          MemoryAccessKind::kNormal);
+                          MemoryAccessKind::kNormal,
+                          RegisterRepresentation::Tagged());
     }
   }
 
