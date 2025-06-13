@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4068fc50_1802da7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-13T09:10:16Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org: PTAL. This came up here: https://chromium-review.googlesource.com/c/v8/v8/+/6634404/comment/a2ccfc9d_c1290111/",
+      "revId": "01ba6414d87ffa15342f9b2d5a931f20995c38d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
