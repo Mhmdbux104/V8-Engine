@@ -16,6 +16,24 @@
       "message": "PTAL!\nThe ExitSandbox+EnterSandbox stuff is a pretty hacky workaround. Maybe you see an easy way to solve this properly, but I think for now a workaround is fine. The hardware sandboxing prototype is super new, and trusted space is literally the first piece of memory that we\u0027re removing access to (see follow-up CL). So probably there will be quite a few more changes anyway.\nIf we need to write to this field from that piece of code, then the correct fix would probably be to mark this entire builtin as a trusted/unsandboxed, or to call a runtime function for the \"trusted\" operations.",
       "revId": "dd168c15a42287585fa276c29d87552730fc4c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f86f67_edc34c5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-13T07:50:29Z",
+      "side": 1,
+      "message": "LGTM, thanks for the quick fix!\nThere is already a runtime call for every stack switch (`Isolate::SwitchStack`), so I think that we can move the suspender write in there to avoid the Exit/EnterSandbox. I\u0027ll give that a try as a follow-up.",
+      "parentUuid": "0813e2f3_b08da45f",
+      "revId": "dd168c15a42287585fa276c29d87552730fc4c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
