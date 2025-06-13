@@ -17,6 +17,23 @@
       "tag": "mailMessageId\u003d\u003cCAK-v\u003dg0zTKgJ1Y6PLH6ABbeCKQL4-byFyqmUq8e6GsvU2UPuzQ@mail.gmail.com\u003e",
       "revId": "91205381f429df66b26c54007235a31c492d24a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb3c975_572a76ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-06-13T17:33:52Z",
+      "side": 1,
+      "message": "Would you mind reviewing and submitting patch to CQ?",
+      "revId": "91205381f429df66b26c54007235a31c492d24a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
