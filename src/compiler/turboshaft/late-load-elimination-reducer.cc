@@ -258,6 +258,10 @@ void LateLoadEliminationAnalyzer::ProcessBlock(const Block& block,
         // We explicitly break for those operations that have can_write effects
         // but don't actually write, or cannot interfere with load elimination.
         break;
+      case Opcode::kWasmIncCoverageCounter:
+        UNREACHABLE();  // THe operation should have been lowered before, by
+                        // WasmLoweringReducer.
+
       default:
         // Operations that `can_write` should invalidate the state. All such
         // operations should be already handled above, which means that we don't
