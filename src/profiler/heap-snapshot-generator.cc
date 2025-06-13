@@ -1984,7 +1984,11 @@ void V8HeapExplorer::ExtractInstructionStreamReferences(
 
 void V8HeapExplorer::ExtractCellReferences(HeapEntry* entry,
                                            Tagged<Cell> cell) {
-  SetInternalReference(entry, "value", cell->value(), Cell::kValueOffset);
+  Tagged<MaybeObject> maybe_value = cell->maybe_value();
+  Tagged<HeapObject> heap_object;
+  if (maybe_value.GetHeapObject(&heap_object)) {
+    SetWeakReference(entry, "value", heap_object, Cell::kMaybeValueOffset);
+  }
 }
 
 void V8HeapExplorer::ExtractFeedbackCellReferences(
