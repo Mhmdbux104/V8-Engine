@@ -481,7 +481,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       Zone* zone, CompilationEnv* env, Assembler& assembler,
       std::unique_ptr<AssumptionsJournal>* assumptions,
       ZoneVector<WasmInliningPosition>* inlining_positions, int func_index,
-      bool shared, const WireBytesStorage* wire_bytes)
+      bool shared, const WireBytesStorage* wire_bytes,
+      WasmFunctionCoverageData* coverage_data)
       : WasmGraphBuilderBase(zone, assembler),
         mode_(kRegular),
         block_phis_(zone),
@@ -498,6 +499,14 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         is_inlined_tail_call_(false) {
     DCHECK_NOT_NULL(env_);
     DCHECK_NOT_NULL(env_->module);
+
+    if (v8_flags.wasm_code_coverage) {
+      DCHECK_NOT_NULL(coverage_data);
+      coverage_code_ranges_ = coverage_data->code_ranges();
+      coverage_current_code_range_ = coverage_code_ranges_.begin();
+      coverage_count_array_addr_ =
+          reinterpret_cast<Address>(coverage_data->counters().data());
+    }
   }
 
   // For inlined functions.
@@ -530,6 +539,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     DCHECK_NE(mode_, kRegular);
     DCHECK_EQ(return_block == nullptr, mode == kInlinedTailCall);
     DCHECK_EQ(catch_block != nullptr, mode == kInlinedWithCatch);
+
+    DCHECK(!v8_flags.wasm_code_coverage);
   }
 
   void StartFunction(FullDecoder* decoder) {
@@ -678,9 +689,33 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   void OnFirstError(FullDecoder*) {}
 
-  void NextInstruction(FullDecoder* decoder, WasmOpcode) {
+  void EmitCoverageInstrumentationIfReachable(FullDecoder* decoder,
+                                              WasmOpcode opcode) {
+    if (!decoder->control_at(0)->reachable()) return;
+
+    if (coverage_current_code_range_ == coverage_code_ranges_.end()) return;
+
+    while (coverage_current_code_range_->end < decoder->position()) {
+      ++coverage_current_code_range_;
+    }
+    if (coverage_current_code_range_->start <= decoder->position()) {
+      // Emit code coverage instrumentation.
+      Address counter_addr =
+          coverage_count_array_addr_ +
+          (coverage_current_code_range_ - coverage_code_ranges_.begin()) *
+              sizeof(uint32_t);
+      __ WasmIncCoverageCounter(counter_addr);
+      ++coverage_current_code_range_;
+    }
+  }
+
+  void NextInstruction(FullDecoder* decoder, WasmOpcode opcode) {
     __ SetCurrentOrigin(
         WasmPositionToOpIndex(decoder->position(), inlining_id_));
+
+    if (V8_UNLIKELY(v8_flags.wasm_code_coverage && (opcode != kExprLoop))) {
+      EmitCoverageInstrumentationIfReachable(decoder, opcode);
+    }
   }
 
   // ******** Control Flow ********
@@ -733,6 +768,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     TSBlock* loop_merge = NewBlockWithPhis(decoder, &block->start_merge);
     block->merge_block = loop_merge;
     block->false_or_loop_or_catch_block = loop;
+
+    if (V8_UNLIKELY(v8_flags.wasm_code_coverage)) {
+      EmitCoverageInstrumentationIfReachable(decoder, kExprLoop);
+    }
   }
 
   void If(FullDecoder* decoder, const Value& cond, Control* if_block) {
@@ -9142,6 +9181,20 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 #else
   const int graph_generation_bit_ = 0;
 #endif
+
+  // A precalculated set of code ranges that define the basic blocks in the
+  // current function. Note that the NativeModule can be deleted during the
+  // compilation, but these code ranges are kept alive via a shared_ptr in the
+  // CompilationEnv.
+  base::Vector<const WasmCodeRange> coverage_code_ranges_;
+  // Points to the current WasmCodeRange during compilation, it's used to decide
+  // whether we are in a new basic block and we need to emit coverage
+  // instrumentation.
+  const WasmCodeRange* coverage_current_code_range_ = nullptr;
+  // Points to the start of an array of uint32_t counters that represent the
+  // coverage count for each basic block in the function. We emit
+  // instrumentation code to increase the counter with {emit_inc_i32_at}.
+  Address coverage_count_array_addr_ = 0;
 };
 
 V8_EXPORT_PRIVATE void BuildTSGraph(
@@ -9149,7 +9202,8 @@ V8_EXPORT_PRIVATE void BuildTSGraph(
     CompilationEnv* env, WasmDetectedFeatures* detected, Graph& graph,
     const FunctionBody& func_body, const WireBytesStorage* wire_bytes,
     std::unique_ptr<AssumptionsJournal>* assumptions,
-    ZoneVector<WasmInliningPosition>* inlining_positions, int func_index) {
+    ZoneVector<WasmInliningPosition>* inlining_positions, int func_index,
+    WasmFunctionCoverageData* coverage_data) {
   DCHECK(env->module->function_was_validated(func_index));
   Zone zone(allocator, ZONE_NAME);
   WasmGraphBuilderBase::Assembler assembler(data, graph, graph, &zone);
@@ -9157,7 +9211,7 @@ V8_EXPORT_PRIVATE void BuildTSGraph(
                   TurboshaftGraphBuildingInterface>
       decoder(&zone, env->module, env->enabled_features, detected, func_body,
               &zone, env, assembler, assumptions, inlining_positions,
-              func_index, func_body.is_shared, wire_bytes);
+              func_index, func_body.is_shared, wire_bytes, coverage_data);
   decoder.Decode();
   // The function was already validated, so graph building must always succeed.
   DCHECK(decoder.ok());
