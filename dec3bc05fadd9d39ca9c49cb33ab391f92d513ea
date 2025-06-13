@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77db623e_61ef158c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-13T16:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef30d41_3edd60b3",
+      "revId": "dec3bc05fadd9d39ca9c49cb33ab391f92d513ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c33ae6d_149c2539",
@@ -92,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1967055c_2fbadcd3",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-13T16:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ae7f00_1011b3d8",
+      "range": {
+        "startLine": 1646,
+        "startChar": 69,
+        "endLine": 1646,
+        "endChar": 75
+      },
+      "revId": "dec3bc05fadd9d39ca9c49cb33ab391f92d513ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "766030bf_d0f4d535",
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d23478_79f4596f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-13T16:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "766030bf_d0f4d535",
+      "revId": "dec3bc05fadd9d39ca9c49cb33ab391f92d513ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ac719ba_1b1bd214",
@@ -122,6 +182,24 @@
       "writtenOn": "2025-06-13T15:31:59Z",
       "side": 1,
       "message": "Ditto: consider loading instance type once and then checking it.",
+      "revId": "dec3bc05fadd9d39ca9c49cb33ab391f92d513ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4453a33_2dbdef44",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-13T16:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ac719ba_1b1bd214",
       "revId": "dec3bc05fadd9d39ca9c49cb33ab391f92d513ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
