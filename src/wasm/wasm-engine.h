@@ -52,6 +52,7 @@ struct ModuleWireBytes;
 class StreamingDecoder;
 class WasmEnabledFeatures;
 class WasmOrphanedGlobalHandle;
+class WasmContWrapperCache;
 
 class V8_EXPORT_PRIVATE CompilationResultResolver {
  public:
@@ -552,6 +553,10 @@ V8_EXPORT_PRIVATE WasmCodeManager* GetWasmCodeManager();
 // Returns a reference to the WasmImportWrapperCache shared by the entire
 // process.
 V8_EXPORT_PRIVATE WasmImportWrapperCache* GetWasmImportWrapperCache();
+
+// Returns a reference to the WasmContWrapperCache shared by the entire
+// process.
+V8_EXPORT_PRIVATE WasmContWrapperCache* GetWasmContWrapperCache();
 
 V8_EXPORT_PRIVATE CanonicalTypeNamesProvider* GetCanonicalTypeNamesProvider();
 

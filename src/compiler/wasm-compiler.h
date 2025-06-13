@@ -76,6 +76,10 @@ V8_EXPORT_PRIVATE wasm::WasmCompilationResult CompileWasmImportCallWrapper(
 wasm::WasmCompilationResult CompileWasmCapiCallWrapper(
     const wasm::CanonicalSig*);
 
+// Compile a wrapper for new continuations
+wasm::WasmCompilationResult CompileWasmNewContWrapper(
+    const wasm::CanonicalSig* sig);
+
 bool IsFastCallSupportedSignature(const v8::CFunctionInfo*);
 // Compiles a wrapper to call a Fast API function from Wasm.
 wasm::WasmCompilationResult CompileWasmJSFastCallWrapper(
