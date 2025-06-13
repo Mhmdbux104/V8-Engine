@@ -63,6 +63,30 @@
       },
       "revId": "55dd0e9af28567bb83ba1e805380bb76e9bcf699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d290a4e7_77835495",
+        "filename": "src/objects/cell.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-13T15:18:59Z",
+      "side": 1,
+      "message": "And for `ValidityCell` use case we\u0027ll need to store a weak reference to native context/`JSObject` or some sentinel value indicating that the cell is invalidated.\n\nSo, unless we wouldn\u0027t need a new state we could use a cleared weak value for the latter.",
+      "parentUuid": "31e9fbc3_5ec009b9",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "55dd0e9af28567bb83ba1e805380bb76e9bcf699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
