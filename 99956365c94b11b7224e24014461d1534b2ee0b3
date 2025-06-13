@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff3a6d0_eaf4855e",
+        "filename": "src/heap/heap-controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-13T10:28:06Z",
+      "side": 1,
+      "message": "I think it\u0027s great that you are implementing this in a way that we can easily follow along that nothing changes. I really think we should refactor this into a regular object in a follow up then though where we only compute these once and store it in a controller.",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "99956365c94b11b7224e24014461d1534b2ee0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b8b613_3d421360",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5046,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-13T10:28:06Z",
+      "side": 1,
+      "message": "I don\u0027t think we should have an unconditional high-end-android flag and we should always rely on a threshold. 0GB can be used to enable it for all devices, no?",
+      "range": {
+        "startLine": 5046,
+        "startChar": 15,
+        "endLine": 5046,
+        "endChar": 31
+      },
+      "revId": "99956365c94b11b7224e24014461d1534b2ee0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9978fd04_bf5b441f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-13T10:28:06Z",
+      "side": 1,
+      "message": "Do you want msan to catch uninitialized reads here? Otherwise initialize with 0 to get at least a sane value.",
+      "range": {
+        "startLine": 2498,
+        "startChar": 11,
+        "endLine": 2498,
+        "endChar": 27
+      },
+      "revId": "99956365c94b11b7224e24014461d1534b2ee0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
