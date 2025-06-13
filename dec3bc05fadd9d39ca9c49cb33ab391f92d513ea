@@ -159,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61253a7c_289548ca",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-13T19:51:09Z",
+      "side": 1,
+      "message": "Done in https://chromium-review.googlesource.com/c/v8/v8/+/6642529 . Not fully happy with the implementation, but it can be iterated on.",
+      "parentUuid": "8477c328_4181de7e",
+      "revId": "dec3bc05fadd9d39ca9c49cb33ab391f92d513ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59ae7f00_1011b3d8",
