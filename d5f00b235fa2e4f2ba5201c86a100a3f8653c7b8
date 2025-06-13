@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "317866ae_63495b40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-13T12:33:54Z",
+      "side": 1,
+      "message": "lgtm, lets clean up the accessors in a follow up",
+      "revId": "d5f00b235fa2e4f2ba5201c86a100a3f8653c7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214e5e18_7dacaa0e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-13T12:33:54Z",
+      "side": 1,
+      "message": "unconditionally",
+      "range": {
+        "startLine": 956,
+        "startChar": 60,
+        "endLine": 956,
+        "endChar": 63
+      },
+      "revId": "d5f00b235fa2e4f2ba5201c86a100a3f8653c7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc7dc40_71dce33b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5050,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-13T12:33:54Z",
+      "side": 1,
+      "message": "Lets add parens",
+      "range": {
+        "startLine": 5050,
+        "startChar": 9,
+        "endLine": 5050,
+        "endChar": 24
+      },
+      "revId": "d5f00b235fa2e4f2ba5201c86a100a3f8653c7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

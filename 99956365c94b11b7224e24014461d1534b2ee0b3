@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9bca2f_cc0e323f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5046,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-13T12:33:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "27d79b06_3040d452",
+      "range": {
+        "startLine": 5046,
+        "startChar": 15,
+        "endLine": 5046,
+        "endChar": 31
+      },
+      "revId": "99956365c94b11b7224e24014461d1534b2ee0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9978fd04_bf5b441f",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I want to prevent that someone uses `physical_memory()` before this field is initialized in `ConfigureHeap`. That\u0027s why I added the DCHECK in that getter. So relying on MSAN doesn\u0027t seem strictly necessary - we should always use the getter anyways. But since we can\u0027t easily prevent direct access to the field easily - I would keep this as uninitialized.",
       "parentUuid": "9978fd04_bf5b441f",
+      "range": {
+        "startLine": 2498,
+        "startChar": 11,
+        "endLine": 2498,
+        "endChar": 27
+      },
+      "revId": "99956365c94b11b7224e24014461d1534b2ee0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06de80fe_e657282c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-13T12:33:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "86dec3f4_caa4b893",
       "range": {
         "startLine": 2498,
         "startChar": 11,
