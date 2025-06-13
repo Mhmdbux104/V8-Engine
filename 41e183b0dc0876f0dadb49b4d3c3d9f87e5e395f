@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "41e183b0dc0876f0dadb49b4d3c3d9f87e5e395f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28fe46a_fe4197e5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7298,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-13T11:30:14Z",
+      "side": 1,
+      "message": "Do we need to exclude this case as well? Since GeNamedProperty is the loop header, the 3 bytecodes are in the same block. Shouldn\u0027t this be okay?",
+      "range": {
+        "startLine": 7294,
+        "startChar": 0,
+        "endLine": 7298,
+        "endChar": 0
+      },
+      "revId": "41e183b0dc0876f0dadb49b4d3c3d9f87e5e395f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb25642_05552c30",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7310,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-13T11:30:14Z",
+      "side": 1,
+      "message": "This only takes care of loop headers. What happens if there is a branch jumping in here?",
+      "range": {
+        "startLine": 7308,
+        "startChar": 0,
+        "endLine": 7310,
+        "endChar": 3
+      },
+      "revId": "41e183b0dc0876f0dadb49b4d3c3d9f87e5e395f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
