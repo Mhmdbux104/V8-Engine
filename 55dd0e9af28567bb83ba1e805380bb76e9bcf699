@@ -39,6 +39,30 @@
       },
       "revId": "55dd0e9af28567bb83ba1e805380bb76e9bcf699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e9fbc3_5ec009b9",
+        "filename": "src/objects/cell.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-13T15:15:06Z",
+      "side": 1,
+      "message": "Currently there are only two uses of `Cell`: as a prototype chain validity cell in ICs and as a storage for some `Smi` counter in `Wasm`. \n\nI was thinking about adding a separate `ValidityCell` class but decided to postpone that until the dust settles.",
+      "parentUuid": "1edfa6cb_4e744cae",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "55dd0e9af28567bb83ba1e805380bb76e9bcf699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
