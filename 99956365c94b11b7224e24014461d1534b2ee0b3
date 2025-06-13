@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3209a3_ebbd064c",
+        "filename": "src/heap/heap-controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-13T12:09:21Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "7ff3a6d0_eaf4855e",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "99956365c94b11b7224e24014461d1534b2ee0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96b8b613_3d421360",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27d79b06_3040d452",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5046,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-13T12:09:21Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve updated the CL to change this. I still kept the --high-end-android branch though because it is already used.",
+      "parentUuid": "96b8b613_3d421360",
+      "range": {
+        "startLine": 5046,
+        "startChar": 15,
+        "endLine": 5046,
+        "endChar": 31
+      },
+      "revId": "99956365c94b11b7224e24014461d1534b2ee0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9978fd04_bf5b441f",
         "filename": "src/heap/heap.h",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-13T10:28:06Z",
       "side": 1,
       "message": "Do you want msan to catch uninitialized reads here? Otherwise initialize with 0 to get at least a sane value.",
+      "range": {
+        "startLine": 2498,
+        "startChar": 11,
+        "endLine": 2498,
+        "endChar": 27
+      },
+      "revId": "99956365c94b11b7224e24014461d1534b2ee0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86dec3f4_caa4b893",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-13T12:09:21Z",
+      "side": 1,
+      "message": "I want to prevent that someone uses `physical_memory()` before this field is initialized in `ConfigureHeap`. That\u0027s why I added the DCHECK in that getter. So relying on MSAN doesn\u0027t seem strictly necessary - we should always use the getter anyways. But since we can\u0027t easily prevent direct access to the field easily - I would keep this as uninitialized.",
+      "parentUuid": "9978fd04_bf5b441f",
       "range": {
         "startLine": 2498,
         "startChar": 11,
