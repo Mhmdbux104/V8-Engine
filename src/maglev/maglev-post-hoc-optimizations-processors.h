@@ -200,6 +200,238 @@ constexpr bool CanBeStoreToNonEscapedObject() {
   return CanBeStoreToNonEscapedObject(NodeBase::opcode_of<NodeT>);
 }
 
+class TruncationProcessor {
+ public:
+  explicit TruncationProcessor(Graph* graph) : graph_(graph) {}
+
+  constexpr static int kMaxInteger64Log2 = 64;
+  constexpr static int kMaxSafeIntegerLog2 = 53;
+
+#define TRACE(...)                                               \
+  do {                                                           \
+    if (v8_flags.trace_maglev_truncation) {                      \
+      std::cout << "[truncation]: " << __VA_ARGS__ << std::endl; \
+    }                                                            \
+  } while (false);
+#define PRINT(node) \
+  PrintNodeLabel(graph_->graph_labeller(), node) << ": " << node->opcode()
+
+  void PreProcessGraph(Graph* graph) {}
+  void PostProcessBasicBlock(BasicBlock* block) {}
+  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockProcessResult::kContinue;
+  }
+  void PostPhiProcessing() {}
+
+  template <typename NodeT>
+  ProcessResult Process(NodeT* node, const ProcessingState& state) {
+    return ProcessResult::kContinue;
+  }
+
+#define BITWISE_BINOP_PROCESS(Name)                                 \
+  ProcessResult Process(Name* node, const ProcessingState& state) { \
+    TruncateInput(node, 0);                                         \
+    TruncateInput(node, 1);                                         \
+    return ProcessResult::kContinue;                                \
+  }
+  BITWISE_BINOP_PROCESS(Int32BitwiseAnd)
+  BITWISE_BINOP_PROCESS(Int32BitwiseOr)
+  BITWISE_BINOP_PROCESS(Int32BitwiseXor)
+  BITWISE_BINOP_PROCESS(Int32ShiftLeft)
+  BITWISE_BINOP_PROCESS(Int32ShiftRight)
+  BITWISE_BINOP_PROCESS(Int32ShiftRightLogical)
+
+  ProcessResult Process(Int32BitwiseNot* node, const ProcessingState& state) {
+    TruncateInput(node, 0);
+    return ProcessResult::kContinue;
+  }
+
+  void TruncateInput(ValueNode* node, int index) {
+    ValueNode* input = node->input(index).node();
+    if (CanTruncate(input)) {
+      node->change_input(index, Truncate(input));
+    }
+  }
+
+  void UnsafeTruncateInput(ValueNode* node, int index) {
+    ValueNode* input = node->input(index).node();
+    node->change_input(index, Truncate(input));
+  }
+
+  // TODO(victorgomes): CanTruncate could be calculated during graph building.
+  bool CanTruncate(ValueNode* node) {
+    switch (node->opcode()) {
+      // Constants
+      case Opcode::kConstant:
+        return node->Cast<Constant>()->object().IsHeapNumber();
+      case Opcode::kRootConstant:
+        return IsOddball(GetRootConstant(node));
+      case Opcode::kFloat64Constant:
+        return true;
+      // Conversion nodes
+      case Opcode::kChangeInt32ToFloat64:
+        return true;
+      case Opcode::kCheckedTruncateFloat64ToInt32:
+      case Opcode::kTruncateFloat64ToInt32:
+      case Opcode::kCheckedTruncateNumberOrOddballToInt32:
+      case Opcode::kTruncateNumberOrOddballToInt32:
+      case Opcode::kCheckedNumberToInt32:
+        if (node->use_count() != 1) {
+          TRACE("conversion node " << PRINT(node) << " has many uses");
+          return false;
+        }
+        return CanTruncate(node->input(0).node());
+      // Arithmetic pure operations
+      case Opcode::kFloat64Add:
+      case Opcode::kFloat64Subtract:
+        return IsIntN(node, kMaxSafeIntegerLog2);
+      // TODO(victorgomes): We need to guarantee that the multiplication
+      // produces a safe integer. case Opcode::kFloat64Multiply:
+      case Opcode::kFloat64Divide:
+        if (node->use_count() != 1) {
+          TRACE(PRINT(node) << " has many uses");
+          return false;
+        }
+        // The operation can be truncated if the numerator is a safe integer.
+        // The denominator can be any integer.
+        return IsIntN(node->input(0).node(), kMaxSafeIntegerLog2) &&
+               IsIntN(node->input(1).node(), kMaxInteger64Log2);
+      default:
+        return false;
+    }
+  }
+
+  bool IsIntN(ValueNode* node, int nbits) {
+    if (nbits <= 0) return false;
+    switch (node->opcode()) {
+      // Constants
+      case Opcode::kConstant:
+        return node->Cast<Constant>()->object().IsHeapNumber() &&
+               IsIntN(node->Cast<Constant>()->object().AsHeapNumber().value(),
+                      nbits);
+      case Opcode::kRootConstant:
+        return IsOddball(GetRootConstant(node)) &&
+               IsIntN(Cast<Oddball>(GetRootConstant(node))->to_number_raw(),
+                      nbits);
+      case Opcode::kFloat64Constant:
+        return IsIntN(node->Cast<Float64Constant>()->value().get_scalar(),
+                      nbits);
+      // Conversion nodes
+      case Opcode::kChangeInt32ToFloat64:
+        return nbits >= 32;
+      case Opcode::kCheckedTruncateFloat64ToInt32:
+      case Opcode::kTruncateFloat64ToInt32:
+      case Opcode::kCheckedTruncateNumberOrOddballToInt32:
+      case Opcode::kTruncateNumberOrOddballToInt32:
+      case Opcode::kCheckedNumberToInt32:
+        if (node->use_count() != 1) {
+          TRACE("conversion node " << PRINT(node) << " has many uses");
+          return false;
+        }
+        return IsIntN(node->input(0).node(), nbits);
+      // Arithmetic pure operations
+      case Opcode::kFloat64Add:
+      case Opcode::kFloat64Subtract:
+        if (node->use_count() != 1) {
+          TRACE(PRINT(node) << " has many uses");
+          return false;
+        }
+        // Integer addition/subtraction can be represented with one more bit
+        // than its inputs.
+        return IsIntN(node->input(0).node(), nbits - 1) &&
+               IsIntN(node->input(1).node(), nbits - 1);
+      default:
+        return false;
+    }
+  }
+
+  bool IsIntN(double value, int nbits) {
+    DCHECK_LE(nbits, 64);
+    if (nbits == 64) return true;
+    if (nbits <= 0) return false;
+    double limit = 1LL << (nbits - 1);
+    return -limit <= value && value < limit && std::trunc(value) == value;
+  }
+
+  ValueNode* Truncate(ValueNode* node) {
+    switch (node->opcode()) {
+      // Constants
+      case Opcode::kConstant:
+        DCHECK(node->Cast<Constant>()->object().IsHeapNumber());
+        return GetTruncatedInt32Constant(
+            node->Cast<Constant>()->object().AsHeapNumber().value());
+      case Opcode::kRootConstant:
+        DCHECK(IsOddball(GetRootConstant(node)));
+        return GetTruncatedInt32Constant(
+            Cast<Oddball>(GetRootConstant(node))->to_number_raw());
+      case Opcode::kFloat64Constant:
+        return GetTruncatedInt32Constant(
+            node->Cast<Float64Constant>()->value().get_scalar());
+      // Conversion nodes
+      case Opcode::kChangeInt32ToFloat64:
+        TRACE("bypassing conversion node " << PRINT(node));
+        return node->input(0).node();
+      case Opcode::kCheckedTruncateFloat64ToInt32:
+      case Opcode::kTruncateFloat64ToInt32: {
+        TRACE("bypassing conversion node " << PRINT(node));
+        ValueNode* input = node->input(0).node();
+        node->change_input(0, graph_->GetFloat64Constant(0));
+        return Truncate(input);
+      }
+      case Opcode::kCheckedTruncateNumberOrOddballToInt32:
+      case Opcode::kTruncateNumberOrOddballToInt32:
+      case Opcode::kCheckedNumberToInt32: {
+        TRACE("bypassing conversion node " << PRINT(node));
+        ValueNode* input = node->input(0).node();
+        node->change_input(0, graph_->GetSmiConstant(0));
+        return Truncate(input);
+      }
+      // Arithmetic pure operations
+      case Opcode::kFloat64Add:
+        return OverwriteWith<Int32Add>(node);
+      case Opcode::kFloat64Subtract:
+        return OverwriteWith<Int32Subtract>(node);
+      // case Opcode::kFloat64Multiply:
+      //   return OverwriteWith<Int32Multiply>(node);
+      case Opcode::kFloat64Divide:
+        return OverwriteWith<Int32Divide>(node);
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  template <typename NodeT>
+  ValueNode* OverwriteWith(ValueNode* node) {
+    TRACE("overwriting " << PRINT(node));
+    UnsafeTruncateInput(node, 0);
+    UnsafeTruncateInput(node, 1);
+    node->OverwriteWith<NodeT>();
+    // TODO(victorgomes): I don't think we should initialize register data in
+    // the value node constructor, maybe choose a less prone place for it,
+    // before register allocation.
+    node->InitializeRegisterData();
+    TRACE("   with " << PRINT(node));
+    return node;
+  }
+
+  ValueNode* GetTruncatedInt32Constant(double constant) {
+    return graph_->GetInt32Constant(DoubleToInt32(constant));
+  }
+
+  Tagged<Object> GetRootConstant(ValueNode* node) {
+    return graph_->broker()->local_isolate()->root(
+        node->Cast<RootConstant>()->index());
+  }
+
+  void PostProcessGraph(Graph* graph) {}
+
+#undef PRINT
+#undef TRACE
+
+ private:
+  Graph* graph_;
+};
+
 class AnyUseMarkingProcessor {
  public:
   void PreProcessGraph(Graph* graph) {}
