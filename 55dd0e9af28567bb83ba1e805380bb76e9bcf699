@@ -87,6 +87,53 @@
       },
       "revId": "55dd0e9af28567bb83ba1e805380bb76e9bcf699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4b7767_c4826db2",
+        "filename": "src/objects/cell.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-13T15:23:24Z",
+      "side": 1,
+      "message": "I think it would be nice to statically partition into strong and weak cells as a follow up.\n\nDynamic weakness is just really annoying to deal with",
+      "parentUuid": "31e9fbc3_5ec009b9",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "55dd0e9af28567bb83ba1e805380bb76e9bcf699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "554fd6e3_8bfb8230",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1990,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-13T15:23:24Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this conditionally set a strong or weak ref depending on how the cell was set up?\n\nRight now it will show up as weak ref even though it may be retaining.",
+      "range": {
+        "startLine": 1990,
+        "startChar": 4,
+        "endLine": 1990,
+        "endChar": 20
+      },
+      "revId": "55dd0e9af28567bb83ba1e805380bb76e9bcf699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
