@@ -233,6 +233,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e965e8_45361ab8",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-13T09:04:58Z",
+      "side": 1,
+      "message": "I don\u0027t know, it is nice to have them together I think. Let\u0027s think about it and maybe split the processors later in a different CL.\n\nRe the comment: Done.",
+      "parentUuid": "8af55bde_5ecf1afb",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 27
+      },
+      "revId": "77018810766bad521cd627667e65725d9c408ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ffbf349_101b0302",
@@ -246,6 +270,30 @@
       "writtenOn": "2025-06-13T08:11:17Z",
       "side": 1,
       "message": "V8_UNLIKELY? Or, define TRACE only in DEBUG mode and make it a nop otherwise.",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 40
+      },
+      "revId": "77018810766bad521cd627667e65725d9c408ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faeedd6b_34fbd603",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-13T09:04:58Z",
+      "side": 1,
+      "message": "Good idea.",
+      "parentUuid": "5ffbf349_101b0302",
       "range": {
         "startLine": 212,
         "startChar": 8,
@@ -275,6 +323,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "86869c97_ef31538b",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-13T09:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2333bb73_88e68d61",
+      "revId": "77018810766bad521cd627667e65725d9c408ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a941ca15_12b9ccac",
         "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
         "patchSetId": 17
@@ -286,6 +352,30 @@
       "writtenOn": "2025-06-13T08:11:17Z",
       "side": 1,
       "message": "This means that we don\u0027t truncate in cases where a node has multiple uses but all of them are truncating; slightly sad. But this can be improved later if we deem it necessary :)",
+      "range": {
+        "startLine": 279,
+        "startChar": 11,
+        "endLine": 279,
+        "endChar": 35
+      },
+      "revId": "77018810766bad521cd627667e65725d9c408ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f063ff03_d03ba511",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-13T09:04:58Z",
+      "side": 1,
+      "message": "Correct. I am landing this initially like that, I think we get _most_ of the improvements. But one of the ideas is to have \"CanTruncate\" to be calculate on-demand during graph building, there, we could deal with multiple uses.",
+      "parentUuid": "a941ca15_12b9ccac",
       "range": {
         "startLine": 279,
         "startChar": 11,
@@ -309,6 +399,30 @@
       "writtenOn": "2025-06-13T08:11:17Z",
       "side": 1,
       "message": "Is this to remove uses of the untruncated input? A comment would be useful. Also, is there a reason not to do in in ChangeInt32ToFloat64 above?",
+      "range": {
+        "startLine": 378,
+        "startChar": 8,
+        "endLine": 378,
+        "endChar": 61
+      },
+      "revId": "77018810766bad521cd627667e65725d9c408ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "676130a3_79fc951c",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-13T09:04:58Z",
+      "side": 1,
+      "message": "Well spot it! This is actually not really needed it. The nodes will have 0 uses and it will be discarded in the dead elimination pass. However the input of the node will change (with overwrite), changing the representation type. This will crash in the graph verifier. This just guarantees that the input of these dead nodes are valid. Node that in ChangeInt32ToFloat64 we don\u0027t truncate the input, so the input of ChangeInt32ToFloat64 does not change. \n\nI added a comment and put #ifdef DEBUG around it, since it only matters if we run the verifier.",
+      "parentUuid": "6762090d_d44040e0",
       "range": {
         "startLine": 378,
         "startChar": 8,
