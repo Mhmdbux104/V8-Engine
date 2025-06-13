@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "347e373b_c699a44e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-06-13T07:53:15Z",
+      "side": 1,
+      "message": "Yes, I will add comments.",
+      "parentUuid": "082d3650_af5155a4",
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f943636_6269dd7f",
@@ -65,6 +83,30 @@
       "writtenOn": "2025-06-12T08:26:41Z",
       "side": 1,
       "message": "So, would we also expect to have a `TSSimd256VerifyScope::VerifyHaveOpcode\u003ccompiler::turboshaft::Opcode::kSimd256Binop\u003e` for an I64x4 operation or something like that in this test case similar to the test case below?",
+      "range": {
+        "startLine": 5146,
+        "startChar": 32,
+        "endLine": 5146,
+        "endChar": 45
+      },
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb22b18_4a01559e",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-06-13T07:53:15Z",
+      "side": 1,
+      "message": "Here the default arguments is used, it will try to find AnySimd256Op, if revec fail ,no Simd256Op will not generated, neither for kExprI64x2Add nor others(splat, shuffle), specifying parameters explicitly is more clear.",
+      "parentUuid": "6f943636_6269dd7f",
       "range": {
         "startLine": 5146,
         "startChar": 32,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee30a754_c8c336cd",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5221,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-06-13T07:53:15Z",
+      "side": 1,
+      "message": "Yes, it\u0027s misleading, here the shuffle indices are special, it will match i32x4 shuffle in the backend. I will delete this comment.",
+      "parentUuid": "13150bf4_40d6ba12",
+      "range": {
+        "startLine": 5221,
+        "startChar": 7,
+        "endLine": 5221,
+        "endChar": 12
+      },
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8306848_b5a55cd5",
@@ -111,6 +177,30 @@
       "writtenOn": "2025-06-12T08:26:41Z",
       "side": 1,
       "message": "So why does this fail? Do the 256 bit shuffles need the same shuflfe indices for the upper and lower half?",
+      "range": {
+        "startLine": 5533,
+        "startChar": 34,
+        "endLine": 5533,
+        "endChar": 55
+      },
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784148b6_916e68b8",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5533,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-06-13T07:53:15Z",
+      "side": 1,
+      "message": "ShuffleToS256Load8x8U try to match load8x8, zero extend to u32x4 pattern.\nMultiple conditions need to be met.\n\na \u003d S128Load8x8U(ptr),\nb \u003d S128Zero,\nc \u003d S128Shuffle(a, b, s1)\nd \u003d S128Shuffle(a, b, s2)\nwhere\ns1 \u003d {0,x,x,x, 1,x,x,x, 2,x,x,x, 3,x,x,x}\ns2 \u003d {4,x,x,x, 5,x,x,x, 6,x,x,x, 7,x,x,x}\nx \u003e\u003d 16.\n\nSo a is S128Load8x8U, b is zero const, a!\u003db, in this test case, a\u003d\u003db, it will fail. For shuffle indices s1/s2, it should in above form.",
+      "parentUuid": "f8306848_b5a55cd5",
       "range": {
         "startLine": 5533,
         "startChar": 34,
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60d3849_0e6933cc",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5603,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-06-13T07:53:15Z",
+      "side": 1,
+      "message": "Yes, a is S128Load8x8U",
+      "parentUuid": "70a02d99_c8c735f8",
+      "range": {
+        "startLine": 5603,
+        "startChar": 23,
+        "endLine": 5603,
+        "endChar": 45
+      },
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ae4a9da_46a8d557",
@@ -157,6 +271,30 @@
       "writtenOn": "2025-06-12T08:26:41Z",
       "side": 1,
       "message": "Why is this not revectorizable?",
+      "range": {
+        "startLine": 5710,
+        "startChar": 34,
+        "endLine": 5710,
+        "endChar": 55
+      },
+      "revId": "2064aae479dadc96a53f3cc278dfabbe16e70a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1baddb13_ff2d5518",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5710,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-06-13T07:53:15Z",
+      "side": 1,
+      "message": "We already have revec pass test cases before. Here I didn\u0027t combine the new added failure cases with the previous pass cases(needs more effort, we may do this latter). Here b, s1, s2 are not fit to the pattern, so all will fail.",
+      "parentUuid": "4ae4a9da_46a8d557",
       "range": {
         "startLine": 5710,
         "startChar": 34,
