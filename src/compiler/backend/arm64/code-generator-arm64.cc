@@ -811,11 +811,10 @@ void Shuffle2Helper(MacroAssembler* masm, Arm64OperandConverter i,
   if (dst == src0 || dst == src1) {
     UseScratchRegisterScope scope(masm);
     VRegister temp = scope.AcquireV(f);
+    masm->Mov(temp, dst);
     if (dst == src0) {
-      masm->Mov(temp, src0);
       src0 = temp;
-    } else if (dst == src1) {
-      masm->Mov(temp, src1);
+    } else {
       src1 = temp;
     }
   }
@@ -3219,6 +3218,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       int lanes = i.InputInt32(1);
       int index = i.InputInt32(2);
       switch (lanes) {
+        case 2:
+          __ Dup(dst.V2D(), src.V2D(), index);
+          break;
         case 4:
           __ Dup(dst.V4S(), src.V4S(), index);
           break;
@@ -3294,6 +3296,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kArm64S64x2Shuffle: {
       Shuffle2Helper(masm(), i, kFormat2D);
+      break;
+    }
+    case kArm64S64x2Reverse: {
+      Simd128Register dst = i.OutputSimd128Register().V16B(),
+                      src = i.InputSimd128Register(0).V16B();
+      __ Ext(dst, dst, src, 8);
       break;
     }
       SIMD_BINOP_CASE(kArm64S64x2UnzipLeft, Uzp1, 2D);

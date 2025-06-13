@@ -121,3 +121,66 @@ d8.file.execute('test/mjsunit/value-helper.js');
     }
   }
 })();
+
+function I64x2Test(config) {
+  print(config.name);
+  const builder = new WasmModuleBuilder();
+  builder.addFunction("scalar", kSig_l_ll).addBody([
+    kExprLocalGet, 0,
+    kExprLocalGet, 1,
+    kExprI64Add,
+  ]).exportFunc();
+  builder.addFunction("simd", kSig_l_llll).addLocals(kWasmS128, 1).addBody([
+    kExprLocalGet, 0,
+    kSimdPrefix, kExprI64x2Splat,                     // [local0, local0]
+    kExprLocalGet, 1,
+    kSimdPrefix, kExprI64x2ReplaceLane, 1,            // [local0, local1]
+    kExprLocalGet, 2,
+    kSimdPrefix, kExprI64x2Splat,                     // [local2, local2]
+    kExprLocalGet, 3,
+    kSimdPrefix, kExprI64x2ReplaceLane, 1,            // [local2, local3]
+    kSimdPrefix, kExprI8x16Shuffle,
+    ...config.lane0,
+    ...config.lane1,
+    kExprLocalTee, 4,
+    kSimdPrefix, kExprI64x2ExtractLane, 0,
+    kExprLocalGet, 4,
+    kSimdPrefix, kExprI64x2ExtractLane, 1,
+    kExprI64Add,
+  ]).exportFunc();
+  const wasm = builder.instantiate().exports;
+  for (let idxa = 0; idxa < uint64_array.length; ++idxa) {
+    for (let idxb = 0; idxb < uint64_array.length; ++idxb) {
+      const args = [uint64_array[idxa],
+                    uint64_array[idxb],
+                    uint64_array[(idxb + 1) % uint64_array.length],
+                    uint64_array[(idxa + 1) % uint64_array.length]];
+      const expected = BigInt.asUintN(64, wasm.scalar(args[config.idx0], args[config.idx1]));
+      const result = BigInt.asUintN(64, wasm.simd(...args));
+      assertEquals(expected, result);
+    }
+  }
+}
+
+const shfl_lane0 = [0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07];
+const shfl_lane1 = [0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f];
+const shfl_lane2 = [0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17];
+const shfl_lane3 = [0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f];
+
+const lanes = [ shfl_lane0, shfl_lane1, shfl_lane2, shfl_lane3 ];
+
+const tests = [];
+for (let hi = 0; hi < 4; hi++) {
+  for (let lo = 0; lo < 4; lo++) {
+    tests.push({
+      name: `I64x2_L${hi}L${lo}`,
+      idx0: hi,
+      idx1: lo,
+      lane0: lanes[hi],
+      lane1: lanes[lo],
+    });
+  }
+}
+(function I64x2TestAll() {
+  tests.forEach(I64x2Test)
+})();
