@@ -16,6 +16,29 @@
       "message": "LGTM",
       "revId": "55dd0e9af28567bb83ba1e805380bb76e9bcf699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1edfa6cb_4e744cae",
+        "filename": "src/objects/cell.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-13T15:04:03Z",
+      "side": 1,
+      "message": "Would it be an option to create a WeakCell that\u0027s always weakly treated instead? (I haven\u0027t checked the actual use)\n\nI think it\u0027s a nice property to immediately see that a Cell is holding something strongly and it would be great to statically see the difference.\n\nThe only reason we should use MaybeWeak is when we really need dynamic weakness.",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "55dd0e9af28567bb83ba1e805380bb76e9bcf699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
