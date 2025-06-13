@@ -16,6 +16,23 @@
       "message": "lgtm\n\nSamuel: Maybe we should have a separate HW sandbox buildflag? I wonder if that\u0027s cleaner than individual gating on some of the platform methods. Thoughts?",
       "revId": "46b62d407fcb2f14eb1b0baec9d7ecd270d975df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18259532_ccc006cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3766762
+      },
+      "writtenOn": "2025-06-13T15:10:04Z",
+      "side": 1,
+      "message": "+leszeks for a second CR+1",
+      "revId": "46b62d407fcb2f14eb1b0baec9d7ecd270d975df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
