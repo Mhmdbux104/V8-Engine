@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8477c328_4181de7e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-13T17:16:30Z",
+      "side": 1,
+      "message": "Mind if I attempt this in a followup? I have some ideas, but I\u0027m seeing challenges with all of them, and I don\u0027t want to hold everything else up.",
+      "parentUuid": "24c3e501_22a1d1db",
+      "revId": "dec3bc05fadd9d39ca9c49cb33ab391f92d513ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59ae7f00_1011b3d8",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 7
