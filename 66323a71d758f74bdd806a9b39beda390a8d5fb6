@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e352f55b_36194fa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-13T10:20:51Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "66323a71d758f74bdd806a9b39beda390a8d5fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5183559f_d755e9b6",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-06-13T10:17:29Z",
       "side": 1,
       "message": "What exactly is the point of this sentinel, if it is the same value as `kPrototypeChainValid`? Or is this just an intermediate step and the value will change in the future?",
+      "range": {
+        "startLine": 542,
+        "startChar": 31,
+        "endLine": 542,
+        "endChar": 54
+      },
+      "revId": "66323a71d758f74bdd806a9b39beda390a8d5fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf57359_faaf5d79",
+        "filename": "src/objects/map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-13T10:20:51Z",
+      "side": 1,
+      "message": "Answered by looking at the next CL :)",
+      "parentUuid": "5183559f_d755e9b6",
       "range": {
         "startLine": 542,
         "startChar": 31,
