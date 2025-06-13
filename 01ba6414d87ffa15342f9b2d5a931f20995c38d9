@@ -16,6 +16,23 @@
       "message": "@nicohartmann@chromium.org: PTAL. This came up here: https://chromium-review.googlesource.com/c/v8/v8/+/6634404/comment/a2ccfc9d_c1290111/",
       "revId": "01ba6414d87ffa15342f9b2d5a931f20995c38d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c328c2e_8fa53b70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-13T09:16:59Z",
+      "side": 1,
+      "message": "LGTM when int issues in tests are fixed. Thank you",
+      "revId": "01ba6414d87ffa15342f9b2d5a931f20995c38d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
