@@ -158,6 +158,30 @@
       },
       "revId": "55dd0e9af28567bb83ba1e805380bb76e9bcf699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3295cb_7ae765c1",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1990,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-13T15:40:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d161bb93_b4278ed5",
+      "range": {
+        "startLine": 1990,
+        "startChar": 4,
+        "endLine": 1990,
+        "endChar": 20
+      },
+      "revId": "55dd0e9af28567bb83ba1e805380bb76e9bcf699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
