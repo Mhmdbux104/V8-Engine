@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb296bcb_8c738a5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-13T13:37:00Z",
+      "side": 1,
+      "message": "Please remove one empty line.",
+      "revId": "3fc166bf29ea4a16b7d4c53e9158c3aa7b00513b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a21b2d0_34f2e250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-13T13:37:00Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "3fc166bf29ea4a16b7d4c53e9158c3aa7b00513b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
