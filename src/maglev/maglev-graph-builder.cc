@@ -7292,6 +7292,10 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
     return {};
   }
 
+  if (bytecode_analysis().IsLoopHeader(iterator_.current_offset())) {
+    return {};
+  }
+
   interpreter::Register loaded_property_register =
       interpreter::Register::virtual_accumulator();
 
@@ -7301,6 +7305,10 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
   // CallProperty REG ...
 
   iterator_.Advance();
+  if (bytecode_analysis().IsLoopHeader(iterator_.current_offset())) {
+    return {};
+  }
+
   switch (iterator_.current_bytecode()) {
 #define CASE(Name, ...)                                                       \
   case interpreter::Bytecode::k##Name:                                        \
@@ -7315,6 +7323,10 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
   }
 
   iterator_.Advance();
+  if (bytecode_analysis().IsLoopHeader(iterator_.current_offset())) {
+    return {};
+  }
+
   switch (iterator_.current_bytecode()) {
 #define CASE(Name, ...)                                                \
   case interpreter::Bytecode::k##Name:                                 \
