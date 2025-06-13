@@ -50,6 +50,75 @@
       "message": "lgtm; only looking at the test since leszeks@ already reviewed the code",
       "revId": "77018810766bad521cd627667e65725d9c408ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77d3bd7_fcfdf5a8",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3951,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-13T07:40:36Z",
+      "side": 1,
+      "message": "nit: just `0`",
+      "range": {
+        "startLine": 3951,
+        "startChar": 37,
+        "endLine": 3951,
+        "endChar": 57
+      },
+      "revId": "77018810766bad521cd627667e65725d9c408ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac01bde_9e71aec2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-13T07:40:36Z",
+      "side": 1,
+      "message": "Maybe make it experimental for a few weeks and let the fuzzers fuzz it through maglev_future?",
+      "range": {
+        "startLine": 608,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 11
+      },
+      "revId": "77018810766bad521cd627667e65725d9c408ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd58415_4774f960",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-13T07:40:36Z",
+      "side": 1,
+      "message": "I haven\u0027t looked at the whole CL yet, but this feels unrelated to truncations, in which case it would be better do add it to maglev_future in a different CL",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 69
+      },
+      "revId": "77018810766bad521cd627667e65725d9c408ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
