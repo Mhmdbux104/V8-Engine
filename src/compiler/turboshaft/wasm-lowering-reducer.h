@@ -38,6 +38,17 @@ class WasmLoweringReducer : public Next {
     return LowerGlobalSetOrGet(instance, value, global, GlobalMode::kStore);
   }
 
+  OpIndex REDUCE(WasmIncCoverageCounter)(Address address) {
+    V<WordPtr> counter_address =
+        __ WordPtrConstant(reinterpret_cast<uintptr_t>(address));
+    V<Word32> value =
+        __ LoadOffHeap(counter_address, 0, MemoryRepresentation::Uint32());
+    V<Word32> incremented_value = __ Word32Add(value, 1);
+    __ StoreOffHeap(counter_address, incremented_value,
+                    MemoryRepresentation::Uint32(), 0);
+    return OpIndex::Invalid();
+  }
+
   OpIndex REDUCE(RootConstant)(RootIndex index) {
     OpIndex roots = __ LoadRootRegister();
     // We load the value as a pointer here and not as a TaggedPointer because
