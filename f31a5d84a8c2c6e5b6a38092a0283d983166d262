@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0d4425_d41c7ce5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543407
+      },
+      "writtenOn": "2025-06-14T20:40:06Z",
+      "side": 1,
+      "message": "This CL is flagged for most of the renderer hangs that is seen with build 7238 with macOS. On build 7238 latest in Canary, not being able open any websites or webui. So wanted to check if this is likely the case for the regressions seen in Canary with macOS.",
+      "revId": "f31a5d84a8c2c6e5b6a38092a0283d983166d262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
