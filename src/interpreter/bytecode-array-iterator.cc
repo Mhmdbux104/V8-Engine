@@ -80,6 +80,26 @@ void BytecodeArrayIterator::Reset() {
   UpdateOperandScale();
 }
 
+#ifdef DEBUG
+void BytecodeArrayIterator::AdvanceBefore(int offset) {
+  DCHECK_GE(offset, current_offset());
+  while (current_offset() + current_bytecode_size() <= offset &&
+         cursor_ < end_) {
+    Advance();
+  }
+}
+
+bool BytecodeArrayIterator::IsBytecodeWithInlineCacheHint() {
+  return current_bytecode() == Bytecode::kGetNamedProperty;
+}
+
+int BytecodeArrayIterator::InlineCacheHintOffset() {
+  DCHECK(IsBytecodeWithInlineCacheHint());
+  // The last byte is the inline cache hint.
+  return current_offset() + current_bytecode_size() - 1;
+}
+#endif
+
 // protected
 void BytecodeArrayIterator::SetOffsetUnchecked(int offset) {
   DCHECK_GE(offset, 0);
