@@ -33,6 +33,23 @@
       "message": "src/compiler LGTM",
       "revId": "845fe53cc885441a71c7bb437fa392a86123faa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50eecf3_ec7565c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-06-15T06:29:59Z",
+      "side": 1,
+      "message": "Thanks for your review and suggestions, folks: can we please proceed further with integration? (since the issue is under radar, please see https://issues.chromium.org/issues/420356925#comment11.)",
+      "revId": "845fe53cc885441a71c7bb437fa392a86123faa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
