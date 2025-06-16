@@ -141,6 +141,7 @@
 #include "src/utils/detachable-vector.h"
 #include "src/utils/identity-map.h"
 #include "src/utils/version.h"
+#include "third_party/simdutf/simdutf.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
@@ -5694,18 +5695,18 @@ int String::Utf8Length(Isolate* v8_isolate) const {
   i::DisallowGarbageCollection no_gc;
   i::String::FlatContent flat = str->GetFlatContent(no_gc);
   DCHECK(flat.IsFlat());
-  int utf8_length = 0;
   if (flat.IsOneByte()) {
-    for (uint8_t c : flat.ToOneByteVector()) {
-      utf8_length += c >> 7;
-    }
-    utf8_length += length;
-  } else {
-    int last_character = unibrow::Utf16::kNoPreviousCharacter;
-    for (uint16_t c : flat.ToUC16Vector()) {
-      utf8_length += unibrow::Utf8::Length(c, last_character);
-      last_character = c;
-    }
+    auto vec = flat.ToOneByteVector();
+    return static_cast<int>(simdutf::utf8_length_from_latin1(
+        reinterpret_cast<const char*>(vec.begin()), vec.size()));
+  }
+
+  // TODO(419496232): Use simdutf once upstream bug is resolved.
+  int utf8_length = 0;
+  int last_character = unibrow::Utf16::kNoPreviousCharacter;
+  for (uint16_t c : flat.ToUC16Vector()) {
+    utf8_length += unibrow::Utf8::Length(c, last_character);
+    last_character = c;
   }
   return utf8_length;
 }
