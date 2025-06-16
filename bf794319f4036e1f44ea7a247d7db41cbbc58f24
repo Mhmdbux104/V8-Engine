@@ -33,6 +33,24 @@
       "message": "Bots seem to be red! Please fix. Otherwise, LGTM!",
       "revId": "bf794319f4036e1f44ea7a247d7db41cbbc58f24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56505d2a_bca1b74f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2025-06-16T10:15:33Z",
+      "side": 1,
+      "message": "Mea culpa: fixed, thanks.",
+      "parentUuid": "3f44037e_1b2f8306",
+      "revId": "bf794319f4036e1f44ea7a247d7db41cbbc58f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
