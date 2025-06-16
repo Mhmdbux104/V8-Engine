@@ -16,6 +16,46 @@
       "message": "Igor, can you PTAL? Shu was the main reviewer but he isn\u0027t here anymore :/",
       "revId": "bd96de59020c76060b2eb330c1fd929fe28beb2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d277d1c_8f31a184",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-16T10:49:02Z",
+      "side": 1,
+      "message": "IIUC the `kMaxSafeInteger` should also work for typed arrays (`JSArrayBuffer::kMaxByteLength` is \u003c\u003d than `kMaxSafeInteger` in any configuration) and it shouldn\u0027t be necessary to special case them.",
+      "range": {
+        "startLine": 1512,
+        "startChar": 7,
+        "endLine": 1512,
+        "endChar": 62
+      },
+      "revId": "bd96de59020c76060b2eb330c1fd929fe28beb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6924e5_49bcf054",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-16T10:49:02Z",
+      "side": 1,
+      "message": "This root doesn\u0027t seem to be used.",
+      "revId": "bd96de59020c76060b2eb330c1fd929fe28beb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
