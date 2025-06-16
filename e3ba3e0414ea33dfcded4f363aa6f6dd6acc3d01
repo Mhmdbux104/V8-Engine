@@ -16,6 +16,23 @@
       "message": "ptal, another flag which we should finally land",
       "revId": "e3ba3e0414ea33dfcded4f363aa6f6dd6acc3d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cae2de9_bc4ee04d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-16T14:01:03Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "e3ba3e0414ea33dfcded4f363aa6f6dd6acc3d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
