@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71222054_c8f82106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-16T10:40:45Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e65af39_279b8ac4",
@@ -53,6 +70,99 @@
         "startChar": 2,
         "endLine": 1319,
         "endChar": 79
+      },
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63207a5e_6f1ff8b6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-16T10:40:45Z",
+      "side": 1,
+      "message": "Agreed, I don\u0027t see this addition ever overflowing either. Have you checked that the Turbofan typer isn\u0027t indeed able to figure this out? It should know the range of `length`, but maybe it doesn\u0027t realize that `start_smi` is negative (because control-flow...).",
+      "parentUuid": "3e65af39_279b8ac4",
+      "range": {
+        "startLine": 1318,
+        "startChar": 2,
+        "endLine": 1319,
+        "endChar": 79
+      },
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68373b15_ce2940a6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-16T10:40:45Z",
+      "side": 1,
+      "message": "This could still be `TypeGuardUnsignedSmall` I think",
+      "range": {
+        "startLine": 1320,
+        "startChar": 9,
+        "endLine": 1320,
+        "endChar": 46
+      },
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95bca10_163cf857",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2597,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-16T10:40:45Z",
+      "side": 1,
+      "message": "Please rename to something more explicit.",
+      "range": {
+        "startLine": 2597,
+        "startChar": 22,
+        "endLine": 2597,
+        "endChar": 23
+      },
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8079d53_b14d0482",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2614,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-16T10:40:45Z",
+      "side": 1,
+      "message": "I\u0027d just remove the `default`.",
+      "range": {
+        "startLine": 2613,
+        "startChar": 6,
+        "endLine": 2614,
+        "endChar": 22
       },
       "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -83,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23916905_b911094d",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-16T10:40:45Z",
+      "side": 1,
+      "message": "Indeed, why not :)",
+      "parentUuid": "130a9727_194011a6",
+      "range": {
+        "startLine": 2628,
+        "startChar": 68,
+        "endLine": 2628,
+        "endChar": 74
+      },
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "718730a1_78647e4e",
         "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
         "patchSetId": 2
@@ -94,6 +228,30 @@
       "writtenOn": "2025-06-12T15:24:10Z",
       "side": 1,
       "message": "the inputs are `V` instead of `ConstOrV`, I didn\u0027t dare to change it because there\u0027s still an `OpIndex` overload.",
+      "range": {
+        "startLine": 2630,
+        "startChar": 45,
+        "endLine": 2630,
+        "endChar": 59
+      },
+      "revId": "dd2dcc131b2aa475fb8b8087651d7fc9c7d1d1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "697bbaa6_b45550b4",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2630,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-16T10:40:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "718730a1_78647e4e",
       "range": {
         "startLine": 2630,
         "startChar": 45,
