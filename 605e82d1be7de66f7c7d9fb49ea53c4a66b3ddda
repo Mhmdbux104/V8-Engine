@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aabb7a0c_46fc3705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-16T09:34:05Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "605e82d1be7de66f7c7d9fb49ea53c4a66b3ddda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b359d1_694e13cb",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-16T09:34:05Z",
+      "side": 1,
+      "message": "I actually meant one new line, not two. Could you please remove these extra empty lines say, in a follow-up?",
+      "revId": "605e82d1be7de66f7c7d9fb49ea53c4a66b3ddda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64687205_cd7e6b93",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-16T09:34:05Z",
+      "side": 1,
+      "message": "Nit: just to be complete:\n`// 3. Else,`",
+      "revId": "605e82d1be7de66f7c7d9fb49ea53c4a66b3ddda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
