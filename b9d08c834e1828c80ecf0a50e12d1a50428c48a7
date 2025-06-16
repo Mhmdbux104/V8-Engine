@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea99750f_68cf7ed3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-06-16T15:36:50Z",
+      "side": 1,
+      "message": "I fixed the merge conflict in the first revision of the patchset.",
+      "revId": "b9d08c834e1828c80ecf0a50e12d1a50428c48a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
