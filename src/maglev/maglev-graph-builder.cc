@@ -14715,9 +14715,18 @@ ReduceResult MaglevGraphBuilder::VisitJumpLoop() {
   }
 
   if (ShouldEmitOsrInterruptBudgetChecks()) {
-    AddNewNode<TryOnStackReplacement>(
-        {GetClosure()}, loop_offset, feedback_slot,
-        BytecodeOffset(iterator_.current_offset()), compilation_unit_);
+    // TODO(olivf) OSR'ing from inlined loops is something we might want, but
+    // can't with our current osr-from-maglev implementation. The reason is that
+    // we OSR up by first going down to the interpreter. For inlined loops this
+    // means we would deoptimize to the caller and then probably end up in the
+    // same maglev osr code again, before reaching the turbofan OSR code in the
+    // callee. The solution is to support osr from maglev without
+    // deoptimization.
+    if (!is_inline()) {
+      AddNewNode<TryOnStackReplacement>(
+          {GetClosure()}, loop_offset, feedback_slot,
+          BytecodeOffset(iterator_.current_offset()), compilation_unit_);
+    }
   }
 
   bool is_peeled_loop = loop_headers_to_peel_.Contains(target);
