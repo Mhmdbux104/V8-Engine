@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2353fecc_f4312f60",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "How about DCHECKing the assumption?\n\n```\n// This assumes that the caller didn\u0027t pin any additional registers.\n// {expected} and {new_value} are no longer needed; we need to unpin\n// them so that enough registers are available for the write barrier.\nLiftoffRegList new_pinned{dst_addr, new_value_for_write_barrier, result_reg};\nDCHECK(pinned.MaskOut(new_pinned).MaskOut({expected, new_value}).is_empty());\npinned \u003d new_pinned;\n```",
+      "parentUuid": "cb3e9016_6566e33c",
+      "range": {
+        "startLine": 1377,
+        "startChar": 2,
+        "endLine": 1379,
+        "endChar": 77
+      },
+      "revId": "b12674b66a2bc7baa3ebe86cf893ab4050cb85af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c0693d7_2fd73a2a",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64-inl.h",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-13T16:10:21Z",
       "side": 1,
       "message": "Should I adapt `ClearRegister` to always update `pinned`? That seems like the cleaner fix and hopefully won\u0027t cause issues anywhere else...",
+      "range": {
+        "startLine": 1062,
+        "startChar": 0,
+        "endLine": 1069,
+        "endChar": 42
+      },
+      "revId": "b12674b66a2bc7baa3ebe86cf893ab4050cb85af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa3836a_4b953c1b",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "SGTM, but I\u0027d suggest doing that as a separate CL. From a quick look, existing uses of `ClearRegister` don\u0027t care one way or the other: they never look at the `pinned` list again.",
+      "parentUuid": "7c0693d7_2fd73a2a",
       "range": {
         "startLine": 1062,
         "startChar": 0,

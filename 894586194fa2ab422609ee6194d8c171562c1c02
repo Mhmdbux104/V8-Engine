@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc4a574_8d998e26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07ac2f6_5260d6f7",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3503,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `3`? If I\u0027m reading the instruction selector right, input 2 is the old/expected value.",
+      "range": {
+        "startLine": 3503,
+        "startChar": 39,
+        "endLine": 3503,
+        "endChar": 40
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea70a651_1e2d633b",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "For the benefit of anyone comparing platform backends, please add an explanation like:\n\n```\nContrary to x64, the instruction sequence we emit on arm64 always writes\nan uncompressed value into the output register, so we can unconditionally\ndecompress it.\n```",
+      "range": {
+        "startLine": 2489,
+        "startChar": 11,
+        "endLine": 2489,
+        "endChar": 14
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b631ab0_7762f112",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2494,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "Why do other platforms not care about this flag?",
+      "range": {
+        "startLine": 2494,
+        "startChar": 10,
+        "endLine": 2494,
+        "endChar": 41
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4dd2a07_e1800a0c",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2498,
+        "startChar": 39,
+        "endLine": 2498,
+        "endChar": 40
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b10476_fdf029d1",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3655,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "`1`, no?",
+      "range": {
+        "startLine": 3655,
+        "startChar": 44,
+        "endLine": 3655,
+        "endChar": 45
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "426eb4aa_ac0b2955",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7087,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "The other way around, no? If the expected value matches, then `rax` isn\u0027t touched. If the expected value mismatches, then the actual current value is put into `rax`, and we need to decompress it.",
+      "range": {
+        "startLine": 7086,
+        "startChar": 23,
+        "endLine": 7087,
+        "endChar": 59
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a5b8c8_af85dbd0",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7089,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "Doesn\u0027t the `else`-branch need a `movq(written_value, i.InputRegister(1))`?",
+      "range": {
+        "startLine": 7089,
+        "startChar": 13,
+        "endLine": 7089,
+        "endChar": 14
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3b9e9c_32cc67c5",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "nit: I\u0027d do this first (before 1620) since it\u0027s the fastest check.",
+      "range": {
+        "startLine": 1622,
+        "startChar": 2,
+        "endLine": 1622,
+        "endChar": 35
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe81651_56337842",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "`eq` and `kZero` (line 1621) are aliases for each other, please pick one and stick with it.",
+      "range": {
+        "startLine": 1624,
+        "startChar": 16,
+        "endLine": 1624,
+        "endChar": 18
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50a057f_18f92568",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1407,
+        "startChar": 2,
+        "endLine": 1407,
+        "endChar": 35
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aba0ae9_0f9b23dd",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T13:22:08Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1409,
+        "startChar": 16,
+        "endLine": 1409,
+        "endChar": 18
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
