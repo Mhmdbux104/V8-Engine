@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddad5090_76107eac",
+        "filename": "src/maglev/riscv/maglev-ir-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-06-16T16:52:10Z",
+      "side": 1,
+      "message": "Maybe Add32 ( and Sub32 later) is better here ? rest LGTM",
+      "revId": "2fa44b0188fdffc7a937d9859d7cdfb7916c4a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
