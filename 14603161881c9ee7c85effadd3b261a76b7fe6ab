@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c5ef9a_4532e098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-06-16T15:10:31Z",
+      "side": 1,
+      "message": "Hello and thank you for the review! I do not have the necessary rights to submit anything to the commit queue.",
+      "revId": "14603161881c9ee7c85effadd3b261a76b7fe6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
