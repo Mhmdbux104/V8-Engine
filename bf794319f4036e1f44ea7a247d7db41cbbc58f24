@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f1fef5_2d199283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-16T09:15:23Z",
+      "side": 1,
+      "message": "Victor, need a 2nd +1 please, yours was lost in the rebase :)\n(and please +2 while you\u0027re at it: Yuri doesn\u0027t have +2 powers I think)",
+      "revId": "bf794319f4036e1f44ea7a247d7db41cbbc58f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
