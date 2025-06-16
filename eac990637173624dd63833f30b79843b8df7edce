@@ -16,6 +16,24 @@
       "message": "Shall we wait until comments on that CL are resolved?",
       "revId": "eac990637173624dd63833f30b79843b8df7edce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa95b17a_3f963c5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-16T06:08:55Z",
+      "side": 1,
+      "message": "If you\u0027d like; I definitely plan to apply any suggestions on the base CL onto this one as well. It has also already been through a round of review and had its comments addressed, either in the CL or in a separate followup CL.",
+      "parentUuid": "893085f8_3d2ab5c3",
+      "revId": "eac990637173624dd63833f30b79843b8df7edce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
