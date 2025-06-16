@@ -80,6 +80,18 @@ enum StringAddFlags {
 
 std::ostream& operator<<(std::ostream& os, const StringAddFlags& flags);
 
+// Type hint for Inline Cache.
+enum class InlineCacheHint : uint8_t {
+  kNone,
+  kLoadICInObjectNonDoubleField,
+  kLoadICOutOfObjectNonDoubleField,
+  kLoadICConstantFromPrototype,
+  // kLoadICGeneric is used for ICs that are not specialized for a specific
+  // handler, including monomorphic ICs excluding the above, polymorphic ICs,
+  // and megamorphic ICs.
+  kLoadICGeneric
+};
+
 }  // namespace internal
 }  // namespace v8
 
