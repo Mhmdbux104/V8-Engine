@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0eacd36_c4b26d61",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-16T16:43:21Z",
+      "side": 1,
+      "message": "`git cl format` squashes the line into the previous one if you only do one new line, this was the source of the previous nit.",
+      "parentUuid": "71b359d1_694e13cb",
+      "revId": "605e82d1be7de66f7c7d9fb49ea53c4a66b3ddda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64687205_cd7e6b93",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-16T09:34:05Z",
       "side": 1,
       "message": "Nit: just to be complete:\n`// 3. Else,`",
+      "revId": "605e82d1be7de66f7c7d9fb49ea53c4a66b3ddda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f4784c_3d5db056",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-16T16:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64687205_cd7e6b93",
       "revId": "605e82d1be7de66f7c7d9fb49ea53c4a66b3ddda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
