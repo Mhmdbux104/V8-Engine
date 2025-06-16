@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa5b0c3a_743b7620",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-16T16:44:33Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "35678b48c418147c145e6fc0f2f5a8d1f262b60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98833399_e4c7dff9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-16T16:44:33Z",
+      "side": 1,
+      "message": "This will be removed later on if unused but should we maybe still only generate it if `bytes_to_copy % kSimd128Size !\u003d 0`?\n\nEdit: I don\u0027t know how much we think it matters, but if we have e.g. a `memory.init(size\u003d129)`, we wouldn\u0027t really need all this and we could directly write the `value` in the 1 byte store operation. I don\u0027t know how much we care given that probably the whole arithmetic overhead is probably negligible compared to the memory operations? And hopefully `memory.init(size\u003d1)` isn\u0027t really a typical pattern?",
+      "range": {
+        "startLine": 4505,
+        "startChar": 4,
+        "endLine": 4509,
+        "endChar": 75
+      },
+      "revId": "35678b48c418147c145e6fc0f2f5a8d1f262b60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c9c6ac_be2fb2c6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4527,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-16T16:44:33Z",
+      "side": 1,
+      "message": "What\u0027s the reason to skip `Uint64` here but not in `memory.copy`?",
+      "range": {
+        "startLine": 4519,
+        "startChar": 0,
+        "endLine": 4527,
+        "endChar": 5
+      },
+      "revId": "35678b48c418147c145e6fc0f2f5a8d1f262b60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb06d7c_b7edeff6",
+        "filename": "test/mjsunit/wasm/memory-fill-inline.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-16T16:44:33Z",
+      "side": 1,
+      "message": "We should also test that `dst - 1` is not the fill value (or in this case test that it is the value of the previous fill as we move the dst by one byte on every iteration) as long as `dst \u003e 0` and similarly assert that we also didn\u0027t write more elements to the right of the fill (i.e. `assertEquals(0, array[dst + num_bytes]);`).",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "35678b48c418147c145e6fc0f2f5a8d1f262b60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
