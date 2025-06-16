@@ -760,17 +760,17 @@ class ModuleEmbedderData {
     return specifier_it->second;
   }
 
-  Local<Module> GetModule(
+  MaybeLocal<Module> GetModule(
       std::pair<std::string, ModuleType> module_specifier_and_type) {
     auto module_it = module_map.find(module_specifier_and_type);
-    CHECK(module_it != module_map.end());
+    if (module_it == module_map.end()) return {};
     return module_it->second.Get(isolate_);
   }
 
-  Local<Object> GetModuleSource(
+  MaybeLocal<Object> GetModuleSource(
       std::pair<std::string, ModuleType> module_specifier_and_type) {
     auto module_source_it = module_source_map.find(module_specifier_and_type);
-    CHECK(module_source_it != module_source_map.end());
+    if (module_source_it != module_source_map.end()) return {};
     return module_source_it->second.Get(isolate_);
   }
 
@@ -1662,6 +1662,7 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
 
   TryCatch try_catch(isolate);
   try_catch.SetVerbose(true);
+  bool module_already_in_map = false;
 
   {
     HandleScope handle_scope(isolate);
@@ -1710,6 +1711,7 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
             std::make_pair(absolute_path, module_type));
         if (module_it != module_data->module_source_map.end()) {
           module_source = module_it->second.Get(isolate);
+          module_already_in_map = true;
         } else if (!FetchModuleSource(Local<Module>(), realm, absolute_path,
                                       module_type)
                         .ToLocal(&module_source)) {
@@ -1729,6 +1731,7 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
             std::make_pair(absolute_path, module_type));
         if (module_it != module_data->module_map.end()) {
           root_module = module_it->second.Get(isolate);
+          module_already_in_map = true;
         } else if (!FetchModuleTree(Local<Module>(), realm, absolute_path,
                                     module_type)
                         .ToLocal(&root_module)) {
@@ -1754,11 +1757,13 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
   }
 
   if (global_result_promise.IsEmpty()) {
-    HandleScope handle_scope(isolate);
-    Local<Context> realm = global_realm.Get(isolate);
-    Local<Promise::Resolver> resolver = global_resolver.Get(isolate);
-    RejectPromiseIfExecutionIsNotTerminating(isolate, realm, resolver,
-                                             try_catch);
+    if (!module_already_in_map) {
+      HandleScope handle_scope(isolate);
+      Local<Context> realm = global_realm.Get(isolate);
+      Local<Promise::Resolver> resolver = global_resolver.Get(isolate);
+      RejectPromiseIfExecutionIsNotTerminating(isolate, realm, resolver,
+                                               try_catch);
+    }
     return;
   }
 
