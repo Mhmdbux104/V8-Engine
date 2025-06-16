@@ -99,6 +99,16 @@ DirectHandle<Number> FactoryBase<Impl>::NewNumberFromInt64(int64_t value) {
 
 template <typename Impl>
 template <AllocationType allocation>
+DirectHandle<Number> FactoryBase<Impl>::NewNumberFromUInt64(uint64_t value) {
+  if (value <= std::numeric_limits<int32_t>::max() &&
+      Smi::IsValid(static_cast<int32_t>(value))) {
+    return direct_handle(Smi::FromInt(static_cast<int32_t>(value)), isolate());
+  }
+  return NewHeapNumber<allocation>(static_cast<double>(value));
+}
+
+template <typename Impl>
+template <AllocationType allocation>
 Handle<HeapNumber> FactoryBase<Impl>::NewHeapNumber(double value) {
   Handle<HeapNumber> heap_number = NewHeapNumber<allocation>();
   heap_number->set_value(value);
