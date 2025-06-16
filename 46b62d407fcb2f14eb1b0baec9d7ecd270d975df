@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5842ce32_53fe703a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-16T08:49:01Z",
+      "side": 1,
+      "message": "I think you can drop the v8: and chromium: prefixes here",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "46b62d407fcb2f14eb1b0baec9d7ecd270d975df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "68194a1a_b8fcc96c",
@@ -31,6 +54,24 @@
       "writtenOn": "2025-06-13T15:10:04Z",
       "side": 1,
       "message": "+leszeks for a second CR+1",
+      "revId": "46b62d407fcb2f14eb1b0baec9d7ecd270d975df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc14f91_2449b58b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-16T08:49:01Z",
+      "side": 1,
+      "message": "We have V8_ENABLE_SANDBOX_HARDWARE_SUPPORT, but this helper function is also used elsewhere (e.g. for sandbox testing mode).",
+      "parentUuid": "68194a1a_b8fcc96c",
       "revId": "46b62d407fcb2f14eb1b0baec9d7ecd270d975df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
