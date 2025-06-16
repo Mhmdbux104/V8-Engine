@@ -667,6 +667,12 @@ size_t hash_value(GetIteratorParameters const& p) {
 
 size_t hash_value(ForInMode const& mode) { return static_cast<uint8_t>(mode); }
 
+ForOfArrayIteratorParameters const& ForOfArrayIteratorParametersOf(
+    const Operator* op) {
+  DCHECK(op->opcode() == IrOpcode::kJSForOfArrayIterator);
+  return OpParameter<ForOfArrayIteratorParameters>(op);
+}
+
 std::ostream& operator<<(std::ostream& os, ForInMode const& mode) {
   switch (mode) {
     case ForInMode::kUseEnumCacheKeysAndIndices:
@@ -1091,6 +1097,17 @@ const Operator* JSOperatorBuilder::GetIterator(
       "JSGetIterator",                                    // name
       2, 1, 1, 1, 1, 2,                                   // counts
       access);                                            // parameter
+}
+
+// What are these parameters?
+const Operator* JSOperatorBuilder::ForOfArrayIterator(
+    FeedbackSource const& feedback) {
+  return zone()->New<Operator1<ForOfArrayIteratorParameters>>(   // --
+      IrOpcode::kJSForOfArrayIterator, Operator::kNoProperties,  // opcode
+      "JSForOfArrayIterator",                                    // name
+      1, 1, 1, 3, 1, 1,                                          // counts
+      ForOfArrayIteratorParameters{array, index,
+                                   is_js_array_iterator});  // parameter
 }
 
 const Operator* JSOperatorBuilder::HasProperty(FeedbackSource const& feedback) {

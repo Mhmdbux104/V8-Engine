@@ -3146,6 +3146,46 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
     VisitForAccumulatorValue(stmt->subject());
   }
 
+  /////////////// You need to change the existing code to this format
+
+  // builder()->ForOfPrepare(...);  // get the iterator
+
+  // // Set up loop counter
+  // Register index = register_allocator()->NewRegister();
+  // builder()->LoadLiteral(Smi::zero());
+  // builder()->StoreAccumulatorInRegister(index);
+
+  // // The loop
+  // {
+  //   LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt,
+  //                            feedback_spec());
+  //   LoopScope loop_scope(this, &loop_builder);
+  //   HoleCheckElisionScope elider(this);
+  //   builder()->SetExpressionAsStatementPosition(stmt->each(),
+  //                                               /*is_breakable= */ false);
+
+  //   builder()->ForOfNext(
+  //       ...);  // Do we need ForOfNext AND ForOfPrepare or one of them is
+  //              // enough? I think ForOfNext is enough.
+  //   loop_builder.ContinueIfUndefined();
+
+  //   {
+  //     EffectResultScope scope(this);
+
+  //     builder()->SetExpressionAsStatementPosition(stmt->each());
+  //     AssignmentLhsData lhs_data = PrepareAssignmentLhs(
+  //         stmt->each(), AccumulatorPreservingMode::kPreserve);
+  //     builder()->SetExpressionPosition(stmt->each());
+  //     BuildAssignment(lhs_data, Token::kAssign, LookupHoistingMode::kNormal);
+  //   }
+
+  //   {
+  //     VisitIterationBody(stmt, &loop_builder);
+  //     builder()->ForOfStep(index);  // incrementing index
+  //   }
+  // }
+  ///////////////
+
   // Store the iterator in a dedicated register so that it can be closed on
   // exit, and the 'done' value in a dedicated register so that it can be
   // changed and accessed independently of the iteration result.
@@ -3153,6 +3193,27 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
   Register done = register_allocator()->NewRegister();
   builder()->LoadFalse();
   builder()->StoreAccumulatorInRegister(done);
+
+  Register underlying_array = register_allocator()->NewRegister();
+  Register array_index = register_allocator()->NewRegister();
+  Register is_js_array_iterator = register_allocator()->NewRegister();
+  FeedbackSlot slot = feedback_spec()->AddKeyedLoadICSlot();
+  BytecodeLabel not_js_array_iterator_path, visit_body;
+
+  if (v8_flags.for_of_optimization) {
+    // It is better to remove is_js_array_iterator and write into accumulator so
+    // you can easily jump
+    builder()->ForOfArrayIterator(iterator, underlying_array, array_index,
+                                  is_js_array_iterator);
+
+    // this was the slow/fast path implementation that we may not proceed
+    // is_js_array_iterator = register_allocator()->NewRegister();
+    // builder()
+    //     ->CallRuntime(Runtime::kCheckJSArrayIterator, iterator.object())
+    //     .StoreAccumulatorInRegister(is_js_array_iterator);
+
+    // builder()->CallRuntime(Runtime::kDebugPrint, is_js_array_iterator);
+  }
 
   BuildTryFinally(
       // Try block.
@@ -3166,6 +3227,25 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
 
         builder()->LoadTrue().StoreAccumulatorInRegister(done);
 
+        if (v8_flags.for_of_optimization) {
+          builder()
+              ->LoadAccumulatorWithRegister(is_js_array_iterator)
+              .JumpIfFalse(&not_js_array_iterator_path);
+
+          // value = underlying_array[i++]
+          // what is feedback slot here and in other places?
+          builder()
+              ->LoadAccumulatorWithRegister(array_index)
+              .LoadKeyedProperty(underlying_array, slot)
+              .JumpIfNotUndefined(&visit_body);
+
+          builder()
+              ->LoadLiteral(Smi::FromInt(1))
+              .  // Add to array_index
+              .  // if i == underlying_array.length then exit
+        }
+
+        builder()->Bind(&not_js_array_iterator_path);
         {
           RegisterAllocationScope allocation_scope(this);
           Register next_result = register_allocator()->NewRegister();
@@ -3201,6 +3281,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
                           LookupHoistingMode::kNormal);
         }
 
+        builder()->Bind(&visit_body);
         VisitIterationBody(stmt, &loop_builder);
       },
       // Finally block.

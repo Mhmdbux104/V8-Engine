@@ -1,0 +1,24 @@
+{
+    "owners": ["jarin@chromium.org", "mvstanton@chromium.org"],
+    "name": "JSTests",
+    "run_count": 3,
+    "run_count_arm": 1,
+    "run_count_arm64": 1,
+    "timeout": 120,
+    "timeout_arm64": 240,
+    "units": "score",
+    "total": true,
+    "resources": ["base.js"],
+    "tests": [
+      {
+        "name": "ArrayIterators",
+        "path": ["ArrayIterators"],
+        "main": "run.js",
+        "resources": ["forof.js"],
+        "results_regexp": "^%s\\-ArrayIterators\\(Score\\): (.+)$",
+        "tests": [
+          {"name": "ForOf"}
+        ]
+      }
+    ]
+  }
