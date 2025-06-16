@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e18cb5_31f9b34a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-16T10:56:24Z",
+      "side": 1,
+      "message": "FYI: there\u0027s a shorter version: https://crrev.com/c/6635961",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 72
+      },
+      "revId": "deaeb1df3848874577de7e4dc4e40d8450abc71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0378eb70_9c293482",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-16T10:56:24Z",
+      "side": 1,
+      "message": "Nit: please make sure the line fits within 72 chars.",
+      "revId": "deaeb1df3848874577de7e4dc4e40d8450abc71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5397daad_e8662e15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-16T10:56:24Z",
+      "side": 1,
+      "message": "indeed, the logic is a bit too complicated for a macro list.\nI\u0027m fine with both keeping it the old way and landing this CL it case you see this change useful.\nlgtm",
+      "revId": "deaeb1df3848874577de7e4dc4e40d8450abc71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5740b7f3_71541f56",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-16T10:56:24Z",
+      "side": 1,
+      "message": "Nit: it is not necessary to declare it here, we can declare it in `if` bodies.",
+      "revId": "deaeb1df3848874577de7e4dc4e40d8450abc71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
