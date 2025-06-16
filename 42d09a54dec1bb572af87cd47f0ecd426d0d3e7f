@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8e6ee2_f3936acc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T15:18:21Z",
+      "side": 1,
+      "message": "PTAL, and please enjoy the negative line count :-)",
+      "revId": "42d09a54dec1bb572af87cd47f0ecd426d0d3e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630070a7_c532e8bc",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7881,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T15:18:21Z",
+      "side": 1,
+      "message": "There\u0027s a `uintptr` in `MemoryTracingInfo`, so to avoid UB on the C++ side it seems appropriate to use proper alignment here.",
+      "range": {
+        "startLine": 7881,
+        "startChar": 17,
+        "endLine": 7881,
+        "endChar": 35
+      },
+      "revId": "42d09a54dec1bb572af87cd47f0ecd426d0d3e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "530f8826_55c8a0a5",
+        "filename": "test/message/wasm-trace-memory.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T15:18:21Z",
+      "side": 1,
+      "message": "This function is new, the others are just reformatted.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 73
+      },
+      "revId": "42d09a54dec1bb572af87cd47f0ecd426d0d3e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2060275_831b05b8",
+        "filename": "test/message/wasm-trace-memory.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-16T15:18:21Z",
+      "side": 1,
+      "message": "Adding another memory to the module shifts all the module-relative bytecode offsets.",
+      "range": {
+        "startLine": 1,
+        "startChar": 26,
+        "endLine": 1,
+        "endChar": 28
+      },
+      "revId": "42d09a54dec1bb572af87cd47f0ecd426d0d3e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
