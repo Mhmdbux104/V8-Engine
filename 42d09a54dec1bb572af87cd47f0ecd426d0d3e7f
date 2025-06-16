@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5f3cd4a1_dddff982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-16T17:09:49Z",
+      "side": 1,
+      "message": "LGTM with a comment / nit.",
+      "revId": "42d09a54dec1bb572af87cd47f0ecd426d0d3e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "630070a7_c532e8bc",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 1
@@ -36,6 +53,29 @@
         "startChar": 17,
         "endLine": 7881,
         "endChar": 35
+      },
+      "revId": "42d09a54dec1bb572af87cd47f0ecd426d0d3e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea0ced0_7364ab8e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7882,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-16T17:09:49Z",
+      "side": 1,
+      "message": "Can we use `alignof` instead?\n\n```suggestion\n    V\u003cWordPtr\u003e info \u003d __ StackSlot(sizeof(MemoryTracingInfo), alignof(MemoryTracingInfo));\n```\n\nCould you also explain what the comment is about? What does the alignment value have to do with smis? That the pointer to the stack slot needs to end with a zero, so it looks like a smi? Do we store that anywhere where the GC could think that it\u0027s a smi? We can\u0027t really because a raw pointer is larger than a compressed one? #confused",
+      "range": {
+        "startLine": 7881,
+        "startChar": 4,
+        "endLine": 7882,
+        "endChar": 70
       },
       "revId": "42d09a54dec1bb572af87cd47f0ecd426d0d3e7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
