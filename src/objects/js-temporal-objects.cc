@@ -1008,6 +1008,51 @@ Maybe<temporal_rs::AnyCalendarKind> GetTemporalCalendarIdentifierWithISODefault(
   return ToTemporalCalendarIdentifier(isolate, calendar);
 }
 
+struct OwnedRelativeTo {
+  std::optional<std::unique_ptr<temporal_rs::PlainDate>> date;
+  std::optional<std::unique_ptr<temporal_rs::ZonedDateTime>> zoned;
+
+  operator temporal_rs::RelativeTo() const& {
+    auto ret = temporal_rs::RelativeTo{
+        .date = nullptr,
+        .zoned = nullptr,
+    };
+    if (date.has_value()) {
+      ret.date = date.value().get();
+    }
+    if (zoned.has_value()) {
+      ret.zoned = zoned.value().get();
+    }
+    return ret;
+  }
+};
+
+// #sec-temporal-gettemporalrelativetooption
+// Also handles the undefined case from GetOptionsObject
+Maybe<OwnedRelativeTo> GetTemporalRelativeToOptionHandleUndefined(
+    Isolate* isolate, DirectHandle<Object> options) {
+  OwnedRelativeTo ret;
+
+  // Default is empty
+  if (IsUndefined(*options)) return Just(std::move(ret));
+
+  if (IsJSReceiver(*options)) {
+    // (GetOptionsObject) 3. Throw a TypeError exception.
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
+                                 Nothing<OwnedRelativeTo>());
+  }
+
+  // 1. Let value be ?Get(options, "relativeTo").
+  DirectHandle<Object> value;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, value,
+      JSReceiver::GetProperty(isolate, Cast<JSReceiver>(value),
+                              isolate->factory()->relativeTo_string()),
+      Nothing<OwnedRelativeTo>());
+
+  return Just(std::move(ret));
+}
+
 constexpr temporal_rs::ToStringRoundingOptions kToStringAuto =
     temporal_rs::ToStringRoundingOptions{
         .precision = temporal_rs::Precision{.is_minute = false,
@@ -2267,7 +2312,31 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::Constructor(
 MaybeDirectHandle<Smi> JSTemporalDuration::Compare(
     Isolate* isolate, DirectHandle<Object> one_obj,
     DirectHandle<Object> two_obj, DirectHandle<Object> options_obj) {
-  UNIMPLEMENTED();
+  const char method_name[] = "Temporal.Duration.compare";
+  DirectHandle<JSTemporalDuration> one;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, one,
+      temporal::ToTemporalDuration(isolate, one_obj, method_name));
+  DirectHandle<JSTemporalDuration> two;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, two,
+      temporal::ToTemporalDuration(isolate, two_obj, method_name));
+
+  temporal::OwnedRelativeTo relative_to;
+
+  MAYBE_MOVE_RETURN_ON_EXCEPTION_VALUE(
+      isolate, relative_to,
+      temporal::GetTemporalRelativeToOptionHandleUndefined(isolate,
+                                                           options_obj),
+      kNullMaybeHandle);
+
+  int8_t comparison = 0;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, comparison,
+      ExtractRustResult(isolate, one->duration()->raw()->compare(
+                                     *two->duration()->raw(), relative_to)),
+      kNullMaybeHandle);
+  return direct_handle(Smi::FromInt(comparison), isolate);
 }
 
 // #sec-temporal.duration.from
