@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baf238f5_57e93454",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-16T07:45:44Z",
+      "side": 1,
+      "message": "Here is the comment",
+      "range": {
+        "startLine": 438,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 17
+      },
+      "revId": "54f35128dc005dfdb1ff962809b9d2fdd9f9fc36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba0e3ad1_d1c95a5d",
         "filename": "src/regexp/regexp-parser.cc",
         "patchSetId": 1
@@ -31,6 +54,24 @@
       "writtenOn": "2025-06-16T05:33:01Z",
       "side": 1,
       "message": "Thanks! Could you please also add some documentation for `non_participating_capture_group_interval`, including \"what is it\" and open/closed states.",
+      "revId": "54f35128dc005dfdb1ff962809b9d2fdd9f9fc36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5cba536_bf056795",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-16T07:45:44Z",
+      "side": 1,
+      "message": "There is where the member is declared (line 438)",
+      "parentUuid": "ba0e3ad1_d1c95a5d",
       "revId": "54f35128dc005dfdb1ff962809b9d2fdd9f9fc36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
