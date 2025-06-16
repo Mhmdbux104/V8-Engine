@@ -46,6 +46,30 @@
       },
       "revId": "7d236afabb3223990daf9e8ca95f3dc9bf30b528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739393f4_f5fc7bb9",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-06-16T15:35:38Z",
+      "side": 1,
+      "message": "That said, I went with option 1, and perhaps there is a compiler option to avoid the footgun.",
+      "parentUuid": "e1259c6b_a9dfae3a",
+      "range": {
+        "startLine": 854,
+        "startChar": 60,
+        "endLine": 854,
+        "endChar": 67
+      },
+      "revId": "7d236afabb3223990daf9e8ca95f3dc9bf30b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
