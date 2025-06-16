@@ -979,7 +979,7 @@ DEFINE_INT(invocation_count_for_feedback_allocation, 8,
 DEFINE_INT(invocation_count_for_maglev, 1000,
            "invocation count required for optimizing with Maglev")
 #else
-DEFINE_INT(invocation_count_for_maglev, 400,
+DEFINE_INT(invocation_count_for_maglev, 500,
            "invocation count required for optimizing with Maglev")
 #endif  // ANDROID
 DEFINE_INT(invocation_count_for_maglev_osr, 100,
@@ -1204,7 +1204,7 @@ DEFINE_BOOL(maglev_overwrite_budget, false,
 DEFINE_WEAK_IMPLICATION(maglev, maglev_overwrite_budget)
 DEFINE_NEG_IMPLICATION(stress_concurrent_inlining, maglev_overwrite_budget)
 DEFINE_WEAK_VALUE_IMPLICATION(maglev_overwrite_budget,
-                              invocation_count_for_turbofan, 12000)
+                              invocation_count_for_turbofan, 18000)
 DEFINE_BOOL(maglev_overwrite_osr_budget, false,
             "whether maglev resets the OSR interrupt budget")
 DEFINE_WEAK_IMPLICATION(maglev_osr, maglev_overwrite_osr_budget)
@@ -1651,7 +1651,7 @@ DEFINE_BOOL(profile_guided_optimization_for_empty_feedback_vector, true,
             "profile guided optimization for empty feedback vector")
 DEFINE_INT(invocation_count_for_early_optimization, 30,
            "invocation count threshold for early optimization")
-DEFINE_INT(invocation_count_for_maglev_with_delay, 600,
+DEFINE_INT(invocation_count_for_maglev_with_delay, 700,
            "invocation count for maglev for functions which according to "
            "profile_guided_optimization are likely to deoptimize before "
            "reaching this invocation count")

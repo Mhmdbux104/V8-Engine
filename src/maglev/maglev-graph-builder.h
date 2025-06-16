@@ -589,13 +589,17 @@ class MaglevGraphBuilder {
   void SetKnownValue(ValueNode* node, compiler::ObjectRef constant,
                      NodeType new_node_type);
   bool ShouldEmitInterruptBudgetChecks() {
-    if (is_inline()) {
-      return false;
-    }
     if (is_turbolev()) {
       // As the top-tier compiler, Turboshaft doesn't need interrupt budget
       // checks.
       return false;
+    }
+    if (is_inline()) {
+      // For inlined code we only subtract budget if there is a possibility of
+      // triggering OSR.
+      if (!IsInsideLoop() || !ShouldEmitOsrInterruptBudgetChecks()) {
+        return false;
+      }
     }
     return v8_flags.force_emit_interrupt_budget_checks || v8_flags.turbofan;
   }
@@ -611,14 +615,7 @@ class MaglevGraphBuilder {
     if (!OptimizingCompileDispatcher::Enabled()) {
       return false;
     }
-    // TODO(olivf) OSR'ing from inlined loops is something we might want, but
-    // can't with our current osr-from-maglev implementation. The reason is that
-    // we OSR up by first going down to the interpreter. For inlined loops this
-    // means we would deoptimize to the caller and then probably end up in the
-    // same maglev osr code again, before reaching the turbofan OSR code in the
-    // callee. The solution is to support osr from maglev without
-    // deoptimization.
-    return !is_inline();
+    return true;
   }
   bool MaglevIsTopTier() const { return !v8_flags.turbofan && v8_flags.maglev; }
   BasicBlock* CreateEdgeSplitBlock(BasicBlockRef& jump_targets,
