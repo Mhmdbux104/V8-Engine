@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c04a430_a531a721",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-16T14:43:40Z",
+      "side": 1,
+      "message": "Unfortunately, I think this adds a footgun to our API as double can\u0027t capture the full 64-bit integer range which may cause confusion down the line when retrieving the value again. Right now the embedder has to \"accept\" via cast to `double` in `New()`.\n\n(Yes, we violate this ourselves on `ReturnValue` due to a mistake from myself where I introduced the same footgun and realized too late...)\n\nHow about the following:\n1. Restrict `New()` to `int32_t` and smaller. This is a safe range to add. (You could even add 16-bit versions and below that are known to safely be stored as SMIs even avoiding some checks. It\u0027s probably hard to call because of C++ implicit conversions to `int` but maybe you don\u0027t care.)\n2. Add `NewApproximate()` or `NewTruncatingToDouble()` (or similar naming) versions for `int64_t`/`uint64_t` to signal that these may be lossy.\n3. Have a factory method on your embedding side that dispatches properly to either method depending on the type. This way you accept the contract again that the 64-bit integer may be truncated.",
+      "range": {
+        "startLine": 854,
+        "startChar": 60,
+        "endLine": 854,
+        "endChar": 67
+      },
+      "revId": "7d236afabb3223990daf9e8ca95f3dc9bf30b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
