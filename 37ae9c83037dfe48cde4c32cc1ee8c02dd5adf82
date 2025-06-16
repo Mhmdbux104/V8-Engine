@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c7bdce_d9d2c3ef",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-16T17:12:06Z",
+      "side": 1,
+      "message": "I\u0027m unhappy with the number of toggles we need here, but I\u0027m not sure if we can do better.\n\nAt best SIMPLE_SETTER and MOVING_SETTER can be collapsed into a single moving setter, I think.",
+      "revId": "37ae9c83037dfe48cde4c32cc1ee8c02dd5adf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
