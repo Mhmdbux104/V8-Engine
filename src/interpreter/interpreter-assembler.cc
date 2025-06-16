@@ -676,6 +676,12 @@ TNode<Uint32T> InterpreterAssembler::BytecodeOperandIntrinsicId(
   return BytecodeUnsignedOperand(operand_index, operand_size);
 }
 
+TNode<TaggedIndex> InterpreterAssembler::BytecodeOperandOffset(
+    int operand_index) {
+  return IntPtrToTaggedIndex(
+      IntPtrAdd(BytecodeOffset(), OperandOffset(operand_index)));
+}
+
 TNode<Object> InterpreterAssembler::LoadConstantPoolEntry(TNode<WordT> index) {
   TNode<TrustedFixedArray> constant_pool = CAST(LoadProtectedPointerField(
       BytecodeArrayTaggedPointer(), BytecodeArray::kConstantPoolOffset));
