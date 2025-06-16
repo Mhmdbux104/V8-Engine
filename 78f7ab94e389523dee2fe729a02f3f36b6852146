@@ -16,6 +16,23 @@
       "message": "This should be reviewed by a compiler owner. Nico?",
       "revId": "78f7ab94e389523dee2fe729a02f3f36b6852146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30691951_fe6a6ede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-16T15:19:12Z",
+      "side": 1,
+      "message": "LGTM, thank you",
+      "revId": "78f7ab94e389523dee2fe729a02f3f36b6852146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
