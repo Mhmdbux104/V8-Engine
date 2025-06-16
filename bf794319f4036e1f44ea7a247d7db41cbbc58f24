@@ -16,6 +16,23 @@
       "message": "Victor, need a 2nd +1 please, yours was lost in the rebase :)\n(and please +2 while you\u0027re at it: Yuri doesn\u0027t have +2 powers I think)",
       "revId": "bf794319f4036e1f44ea7a247d7db41cbbc58f24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f44037e_1b2f8306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-16T10:01:54Z",
+      "side": 1,
+      "message": "Bots seem to be red! Please fix. Otherwise, LGTM!",
+      "revId": "bf794319f4036e1f44ea7a247d7db41cbbc58f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
