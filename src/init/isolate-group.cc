@@ -468,20 +468,72 @@ void* SandboxedArrayBufferAllocator::Allocate(size_t length) {
   return mem;
 }
 
+void* SandboxedArrayBufferAllocator::AllocateUninitialized(size_t length) {
+  return Allocate(length);
+}
+
 void SandboxedArrayBufferAllocator::Free(void* data) {
   base::MutexGuard guard(&mutex_);
   region_alloc_->FreeRegion(reinterpret_cast<Address>(data));
 }
 
-PageAllocator* SandboxedArrayBufferAllocator::page_allocator() {
-  return sandbox_->page_allocator();
+#if defined(V8_USE_PA_BACKED_SANDBOX_FOR_ARRAY_BUFFER_ALLOCATOR)
+void PABackedSandboxedArrayBufferAllocator::LazyInitialize() {
+  partition_alloc::PartitionOptions opts;
+  opts.backup_ref_ptr = partition_alloc::PartitionOptions::kDisabled;
+  opts.use_configurable_pool = partition_alloc::PartitionOptions::kAllowed;
+
+  // TODO(crbug.com/333443437): Remove this user-configurable toggle and
+  // default all buckets to "small" single-slot spans.
+  opts.use_small_single_slot_spans =
+      partition_alloc::PartitionOptions::kEnabled;
+
+  partition_.emplace(std::move(opts));
 }
 
-SandboxedArrayBufferAllocator*
+void* PABackedSandboxedArrayBufferAllocator::Allocate(size_t length) override {
+  constexpr partition_alloc::AllocFlags flags =
+      partition_alloc::AllocFlags::kZeroFill |
+      partition_alloc::AllocFlags::kReturnNull;
+  return AllocateInternal<flags>(length);
+}
+
+void* PABackedSandboxedArrayBufferAllocator::AllocateUninitialized(
+    size_t length) override {
+  constexpr partition_alloc::AllocFlags flags =
+      partition_alloc::AllocFlags::kReturnNull;
+  return AllocateInternal<flags>(length);
+}
+
+template <parition_alloc::AllocFlags flags>
+void* PABackedSandboxedArrayBufferAllocator::AllocateInternal(size_t length) {
+  // The V8 sandbox requires all ArrayBuffer backing stores to be allocated
+  // inside the sandbox address space. This isn't guaranteed if allocation
+  // override hooks (which are e.g. used by GWP-ASan) are enabled or if a
+  // memory tool (e.g. ASan) overrides malloc, so disable both.
+  constexpr auto new_flags = flags |
+                             partition_alloc::AllocFlags::kNoOverrideHooks |
+                             partition_alloc::AllocFlags::kNoMemoryToolOverride;
+  return partition_->root()->AllocInline<new_flags>(
+      length, "PABackedSandboxedArrayBufferAllocator");
+}
+
+void PABackedSandboxedArrayBufferAllocator::Free(void* data) override {
+  partition_->root()->Free<partition_alloc::FreeFlags::kNoMemoryToolOverride>(
+      data);
+}
+#endif  // defined(V8_USE_PA_BACKED_SANDBOX_FOR_ARRAY_BUFFER_ALLOCATOR)
+
+SandboxedArrayBufferAllocatorBase*
 IsolateGroup::GetSandboxedArrayBufferAllocator() {
   // TODO(342905186): Consider initializing it during IsolateGroup
   // initialization instead of doing it lazily.
+  //
+#if defined(V8_USE_PA_BACKED_SANDBOX_FOR_ARRAY_BUFFER_ALLOCATOR)
+  backend_allocator_.LazyInitialize();
+#else
   backend_allocator_.LazyInitialize(sandbox());
+#endif
   return &backend_allocator_;
 }
 
