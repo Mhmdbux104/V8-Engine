@@ -33,6 +33,24 @@
       "message": "I\u0027ve looked at BuildAppendJSArray and I don\u0027t quite see why the kinds that this CL changes matter. Could you explain?",
       "revId": "055a61b5dfb465b54ba0c55cfbbc2598d088fa5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874fb4f6_0d485b5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-17T07:54:18Z",
+      "side": 1,
+      "message": "The `ElementsKind` passed here is passed forward to `TryStoreArrayElement` (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/code-stub-assembler.cc;l\u003d4208;drc\u003dd8adf4bb1787e8f4153fde024a695554fde788a1) and specifies which elements can be stored without having to bailout (e.g. to transition the array). So far we used to only distinguish (`SMI` vs `DOUBLE` vs `ELEMENT`) and holeyness made now difference, but now we need to distinguish between `PACKED_DOUBLE`and `HOLEY_DOUBLE` because the latter allows `undefined` to be stored, while the former has to bailout in that case (and trigger transition to `HOLEY`).\n\nI did notice though that I did have a bug in that CL by passing `PACKED` in both cases, which is obviously not what we want then.",
+      "parentUuid": "266b87c5_45fae0a0",
+      "revId": "055a61b5dfb465b54ba0c55cfbbc2598d088fa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
