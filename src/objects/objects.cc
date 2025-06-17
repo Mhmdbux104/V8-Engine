@@ -2093,6 +2093,14 @@ int HeapObject::SizeFromMap(Tagged<Map> map) const {
   UNREACHABLE();
 }
 
+SafeHeapObjectSize HeapObject::SafeSizeFromMap(Tagged<Map> map) const {
+  const int unsafe_size = SizeFromMap(map);
+  // The uint32_t cast may convert a negative number into any index within 4G.
+  // Subsequently converting this size to other unsigned sizes is safe as
+  // there's just extensions with zeros.
+  return SafeHeapObjectSize(static_cast<uint32_t>(unsafe_size));
+}
+
 bool HeapObject::NeedsRehashing(PtrComprCageBase cage_base) const {
   return NeedsRehashing(map(cage_base)->instance_type());
 }

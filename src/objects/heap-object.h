@@ -145,6 +145,11 @@ struct ObjectTraits {
 
 enum InSharedSpace : bool { kInSharedSpace = true, kNotInSharedSpace = false };
 
+// A safe HeapObject size is a uint32_t that's guaranteed to yield in OOB within
+// the sandbox. The alias exists to force appropriate conversions at the
+// callsites when V8 cannot enable stricter compiler flags in general.
+using SafeHeapObjectSize = base::StrongAlias<class HeapObjectSizeTag, uint32_t>;
+
 // HeapObject is the superclass for all classes describing heap allocated
 // objects.
 class HeapObject : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
@@ -238,6 +243,7 @@ class HeapObject : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   // Useful when the map pointer field is used for other purposes.
   // GC internal.
   V8_EXPORT_PRIVATE int SizeFromMap(Tagged<Map> map) const;
+  V8_EXPORT_PRIVATE SafeHeapObjectSize SafeSizeFromMap(Tagged<Map> map) const;
 
   template <class T>
   inline T ReadField(size_t offset) const
