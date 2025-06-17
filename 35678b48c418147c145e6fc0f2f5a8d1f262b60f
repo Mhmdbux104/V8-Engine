@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d502a61a_414b877f",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-06-17T07:43:19Z",
+      "side": 1,
+      "message": "I figured the scalar operations would be removed quite quickly in the reducers, so skipping the check and reducing logic here wouldn\u0027t really matter. If you feel strongly then I don\u0027t mind making the change. For the lower bound of the expected size, code coming out of LLVM should have a lower bound of 32 bytes, but maybe there are some corner cases.",
+      "parentUuid": "98833399_e4c7dff9",
+      "range": {
+        "startLine": 4505,
+        "startChar": 4,
+        "endLine": 4509,
+        "endChar": 75
+      },
+      "revId": "35678b48c418147c145e6fc0f2f5a8d1f262b60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99c9c6ac_be2fb2c6",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 1
@@ -54,6 +78,54 @@
       "writtenOn": "2025-06-16T16:44:33Z",
       "side": 1,
       "message": "What\u0027s the reason to skip `Uint64` here but not in `memory.copy`?",
+      "range": {
+        "startLine": 4519,
+        "startChar": 0,
+        "endLine": 4527,
+        "endChar": 5
+      },
+      "revId": "35678b48c418147c145e6fc0f2f5a8d1f262b60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf8b226_dc6b3c71",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4527,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-06-17T07:43:19Z",
+      "side": 1,
+      "message": "For ease...",
+      "parentUuid": "99c9c6ac_be2fb2c6",
+      "range": {
+        "startLine": 4519,
+        "startChar": 0,
+        "endLine": 4527,
+        "endChar": 5
+      },
+      "revId": "35678b48c418147c145e6fc0f2f5a8d1f262b60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30615858_198b77f1",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4527,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-06-17T07:43:19Z",
+      "side": 1,
+      "message": "For ease... The compiler errors suggested that we can only do truncating stores using word inputs, is that true? It meant I built up a word64 value and then also performed truncation, and selection, for smaller types. The extra logic didn\u0027t seem worth it.",
+      "parentUuid": "99c9c6ac_be2fb2c6",
       "range": {
         "startLine": 4519,
         "startChar": 0,
