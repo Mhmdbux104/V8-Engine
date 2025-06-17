@@ -6,7 +6,7 @@
 
 var result;
 // Hopefully a larger number of ".." than the current directory level.
-import("../".repeat(42)).then(
+import("../".repeat(42) + 'this-module-does-not-exist.js').then(
     () => assertUnreachable('Should have failed due to non-existing module'),
     error => result = error.message);
 
