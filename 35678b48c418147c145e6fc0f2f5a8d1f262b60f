@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70f2109_a3984705",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-17T07:57:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d502a61a_414b877f",
+      "range": {
+        "startLine": 4505,
+        "startChar": 4,
+        "endLine": 4509,
+        "endChar": 75
+      },
+      "revId": "35678b48c418147c145e6fc0f2f5a8d1f262b60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99c9c6ac_be2fb2c6",
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "For ease... The compiler errors suggested that we can only do truncating stores using word inputs, is that true? It meant I built up a word64 value and then also performed truncation, and selection, for smaller types. The extra logic didn\u0027t seem worth it.",
       "parentUuid": "99c9c6ac_be2fb2c6",
+      "range": {
+        "startLine": 4519,
+        "startChar": 0,
+        "endLine": 4527,
+        "endChar": 5
+      },
+      "revId": "35678b48c418147c145e6fc0f2f5a8d1f262b60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82eaf2d_96e7c8c3",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4527,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-17T07:57:03Z",
+      "side": 1,
+      "message": "\u003e It meant I built up a word64 value and then also performed truncation, and selection, for smaller types. The extra logic didn\u0027t seem worth it.\n\nYes, if you refer to truncation to 16 and 8 bits, that should only be possible with 32 bit inputs I think. Fine for me to skip `Uint64` here.",
+      "parentUuid": "dbf8b226_dc6b3c71",
       "range": {
         "startLine": 4519,
         "startChar": 0,
