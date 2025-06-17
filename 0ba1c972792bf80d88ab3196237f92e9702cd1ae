@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4aa10ec_1e86040d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-17T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f24946_4dff9840",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18e7bc63_38579a92",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-17T05:25:03Z",
       "side": 1,
       "message": "Please add {}",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c35d99_465f8dba",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-17T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e7bc63_38579a92",
       "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03aa4d4_02170f32",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-17T07:42:29Z",
+      "side": 1,
+      "message": "good catch, somehow i\u0027ve not hit this issue whilst testing so far. huh.",
+      "parentUuid": "5f73a5dd_eed36732",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "495ceef3_7a116697",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-06-17T05:25:03Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afa21bb_e0a8f7bd",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-17T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "495ceef3_7a116697",
       "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a5a8e42_4ef627a3",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-17T07:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1da42124_562443f5",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "106d6b23_759c4b8c",
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d41907_f7662b0a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-17T07:42:29Z",
+      "side": 1,
+      "message": "Oh, didn\u0027t know that ctor existed, thanks! I might do a cleanup pass at some point.\n\nI think I may just need to add some more error macros, too.",
+      "parentUuid": "106d6b23_759c4b8c",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e0d98c1_1cf0211f",
@@ -133,6 +241,24 @@
       "writtenOn": "2025-06-17T05:25:03Z",
       "side": 1,
       "message": "q: I\u0027ve seen this general method structure several times now. Do you think it\u0027d make sense to create a wrapper?",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7ac107_67c19e03",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-17T07:42:29Z",
+      "side": 1,
+      "message": "I thought about it! There\u0027s not *much* variation in the string branch, but we already have a helper in use there. There\u0027s a lot of variation in the object branch: they all convert from different objects, they all use PrepareCalendarFields differently, the timezone stuff is messy, etc. I don\u0027t think it would be a clear cut win.\n\nThe Equals/Compare/From impls, though, I\u0027m considering writing a macro helper for. At some point I plan to do a pass where I try to consolidate similar-looking impls.",
+      "parentUuid": "3e0d98c1_1cf0211f",
       "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
