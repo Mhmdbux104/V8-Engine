@@ -16,6 +16,23 @@
       "message": "@mliedtke@chromium.org, PTAL src/wasm. I just moved CallRuntime from src/wasm to assembler.h and renamed it WasmCallRuntime.",
       "revId": "7524c38b1e52a1dde1ab612ce45178b6f77960e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da6f0e2a_34237ba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-17T08:08:50Z",
+      "side": 1,
+      "message": "LGTM for src/wasm",
+      "revId": "7524c38b1e52a1dde1ab612ce45178b6f77960e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
