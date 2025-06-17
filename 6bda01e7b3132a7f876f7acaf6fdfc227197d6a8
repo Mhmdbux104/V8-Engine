@@ -16,6 +16,24 @@
       "message": "I don\u0027t quite understand the issue here. Why is the #ifdef inside the function not enough, and why doesn\u0027t the fix need to remove the function also from the header file? Fine to land the fix from my PoV though, but I\u0027m not an Owner.",
       "revId": "6bda01e7b3132a7f876f7acaf6fdfc227197d6a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71521dc_1dcbbbdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-06-17T09:31:44Z",
+      "side": 1,
+      "message": "Here\u0027s the error message without this change:\n\n```\n../../src/codegen/external-reference.cc:308:38: error: out-of-line definition of \u0027sandboxed_mode_pkey_mask_address\u0027 does not match any declaration in \u0027v8::internal::ExternalReference\u0027\n  308 | ExternalReference E\u0027xternalReference::sandboxed_mode_pkey_mask_address() {\n      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n../../src/codegen/external-reference.h:538:7: note: ExternalReference defined here\n  538 | class ExternalReference {\n      |       ^~~~~~~~~~~~~~~~~\n```\n\nHere\u0027s the args.gn:\n\nis_debug \u003d false\ntarget_cpu \u003d \"x64\"\nv8_enable_sandbox \u003d true\nv8_enable_pointer_compression \u003d true\nv8_enable_pointer_compression_shared_cage \u003d false\nv8_enable_external_code_space \u003d true",
+      "parentUuid": "6efd9d79_77878f19",
+      "revId": "6bda01e7b3132a7f876f7acaf6fdfc227197d6a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
