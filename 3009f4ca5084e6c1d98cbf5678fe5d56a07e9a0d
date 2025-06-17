@@ -33,6 +33,24 @@
       "message": "Just checking, are the steps prior to step 3 unobservable? Maybe add that to the comment here.",
       "revId": "3009f4ca5084e6c1d98cbf5678fe5d56a07e9a0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd33311_cdd82f18",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-17T07:34:33Z",
+      "side": 1,
+      "message": "Yep! And done; added more explicit comments on each instance of this.",
+      "parentUuid": "9fae63f6_8d567cc0",
+      "revId": "3009f4ca5084e6c1d98cbf5678fe5d56a07e9a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
