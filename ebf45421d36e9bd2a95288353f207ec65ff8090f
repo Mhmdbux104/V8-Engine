@@ -16,6 +16,24 @@
       "message": "Is this should be left shift?",
       "revId": "ebf45421d36e9bd2a95288353f207ec65ff8090f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104c2fd3_65d8a6f1",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-06-17T08:50:19Z",
+      "side": 1,
+      "message": "right, it should be left",
+      "parentUuid": "e40b3336_61b69562",
+      "revId": "ebf45421d36e9bd2a95288353f207ec65ff8090f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
