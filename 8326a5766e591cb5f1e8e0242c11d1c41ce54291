@@ -16,6 +16,23 @@
       "message": "Hi Darius and Matthias, PTAL, Thanks!",
       "revId": "8326a5766e591cb5f1e8e0242c11d1c41ce54291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703a164f_756513c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-17T09:58:52Z",
+      "side": 1,
+      "message": "LGTM, but add a test case if possible :)",
+      "revId": "8326a5766e591cb5f1e8e0242c11d1c41ce54291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
