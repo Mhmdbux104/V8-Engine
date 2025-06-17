@@ -557,9 +557,6 @@ class MaglevGraphBuilder {
   void SetKnownValue(ValueNode* node, compiler::ObjectRef constant,
                      NodeType new_node_type);
   bool ShouldEmitInterruptBudgetChecks() {
-    if (is_inline()) {
-      return false;
-    }
     if (is_turbolev()) {
       // As the top-tier compiler, Turboshaft doesn't need interrupt budget
       // checks.
