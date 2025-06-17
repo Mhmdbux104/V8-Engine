@@ -594,7 +594,7 @@ IGNITION_HANDLER(StaLookupSlot, InterpreterAssembler) {
   }
 }
 
-// GetNamedProperty <object> <name_index> <slot>
+// GetNamedProperty <object> <name_index> <slot> <hint>
 //
 // Calls the LoadIC at FeedBackVector slot <slot> for <object> and the name at
 // constant pool entry <name_index>.
@@ -613,6 +613,10 @@ IGNITION_HANDLER(GetNamedProperty, InterpreterAssembler) {
   };
   LazyNode<Context> lazy_context = [=, this] { return GetContext(); };
 
+  // Load the bytecode array and hint offset.
+  TNode<TaggedIndex> raw_hint_offset = BytecodeOperandOffset(3);
+  TNode<BytecodeArray> bytecode_array = BytecodeArrayTaggedPointer();
+
   Label done(this);
   TVARIABLE(Object, var_result);
   ExitPoint exit_point(this, &done, &var_result);
@@ -620,7 +624,8 @@ IGNITION_HANDLER(GetNamedProperty, InterpreterAssembler) {
   AccessorAssembler::LazyLoadICParameters params(lazy_context, recv, lazy_name,
                                                  lazy_slot, feedback_vector);
   AccessorAssembler accessor_asm(state());
-  accessor_asm.LoadIC_BytecodeHandler(&params, &exit_point);
+  accessor_asm.LoadIC_BytecodeHandler(&params, bytecode_array, raw_hint_offset,
+                                      &exit_point);
 
   BIND(&done);
   {
