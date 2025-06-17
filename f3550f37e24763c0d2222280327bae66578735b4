@@ -16,6 +16,40 @@
       "message": "PTAL!",
       "revId": "f3550f37e24763c0d2222280327bae66578735b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44dca15a_56b0e195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-17T10:39:52Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "f3550f37e24763c0d2222280327bae66578735b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4863fdec_7fee94e5",
+        "filename": "src/maglev/arm/maglev-ir-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-17T10:39:52Z",
+      "side": 1,
+      "message": "You forgot a `__ bind(*do_division)` here. It\u0027s a bit unfortunate that not bots caught it, but I guess that our ARM bots (\u0026 simulators) support SUDIV... Can we disable SUDIV with a flag for the simulators so that we can have a test that goes through this path?",
+      "revId": "f3550f37e24763c0d2222280327bae66578735b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
