@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a383538_843695bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-17T14:34:07Z",
+      "side": 1,
+      "message": "almost there...",
+      "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5848ad2d_ce509b7a",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-17T14:34:07Z",
+      "side": 1,
+      "message": "Instead of adding a duplicate check on this path, please define this as `TVARIABLE(Number, var_max_length, NumberConstant(kMaxSafeInteger));`",
+      "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea64414_aaa4d49b",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-17T14:34:07Z",
+      "side": 1,
+      "message": "... and set it here for the JSArray case:\n`var_max_length \u003d NumberConstant(kMaxUInt32));`.",
+      "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709a83cb_32512ce0",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-17T14:34:07Z",
+      "side": 1,
+      "message": "And then just `var_max_length.value()`.",
+      "range": {
+        "startLine": 1563,
+        "startChar": 44,
+        "endLine": 1563,
+        "endChar": 54
+      },
+      "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ffd0f1f_6d8e5ffb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 6775,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-17T14:34:07Z",
+      "side": 1,
+      "message": "Since we\u0027ll be storing `kMaxSafeInteger` to `next_index` field we shouldn\u0027t reduce the range to `JSArrayBuffer::kMaxByteLength` for typed arrays.",
+      "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f3120d_ffb47854",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 6924,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-17T14:34:07Z",
+      "side": 1,
+      "message": "If you fix the `index_access.type` above then you can use `index_access.type.Max()` here which makes both then and else bodies the same.",
+      "range": {
+        "startLine": 6924,
+        "startChar": 36,
+        "endLine": 6924,
+        "endChar": 65
+      },
+      "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
