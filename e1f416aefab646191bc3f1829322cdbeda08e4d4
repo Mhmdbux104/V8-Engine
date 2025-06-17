@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e054195_f43ea750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-06-17T14:57:32Z",
+      "side": 1,
+      "message": "PTAL when you\u0027re back.  \nExplanation is here: https://issues.chromium.org/issues/424836763#comment2",
+      "revId": "e1f416aefab646191bc3f1829322cdbeda08e4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
