@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5d6ae9_0eca303e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-17T16:13:43Z",
+      "side": 1,
+      "message": "PTAL (I\u0027ll land it once the Chromium CL lands)",
+      "revId": "13124699e0ac309a5cceafe17650c14fb376718e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
