@@ -16,6 +16,24 @@
       "message": "Do you have a bug? IIUC the change is good and and correct but we need some more context on what failed when and where.",
       "revId": "c6fe531409d2ed8486f09115e3f99d4e936390f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cebc74b_65efeedd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-06-17T15:05:43Z",
+      "side": 1,
+      "message": "See https://github.com/cloudflare/workerd/pull/4328",
+      "parentUuid": "ac439b59_b81e34fc",
+      "revId": "c6fe531409d2ed8486f09115e3f99d4e936390f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
