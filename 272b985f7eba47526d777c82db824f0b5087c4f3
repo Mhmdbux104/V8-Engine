@@ -16,6 +16,23 @@
       "message": "The bug was approved to merge this fix to M132. PTAL.",
       "revId": "272b985f7eba47526d777c82db824f0b5087c4f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ce2be1_1517816b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390894
+      },
+      "writtenOn": "2025-06-17T08:03:32Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "272b985f7eba47526d777c82db824f0b5087c4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
