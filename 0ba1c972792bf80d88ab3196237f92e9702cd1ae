@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de0e29a_37d1ce22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-17T05:25:03Z",
+      "side": 1,
+      "message": "Please add some more detail (it also helps for the review).",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f24946_4dff9840",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-17T05:25:03Z",
+      "side": 1,
+      "message": "Looks like this file needs a git-cl format run",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e7bc63_38579a92",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-17T05:25:03Z",
+      "side": 1,
+      "message": "Please add {}",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f73a5dd_eed36732",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-17T05:25:03Z",
+      "side": 1,
+      "message": "!IsJSReceiver ?",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "495ceef3_7a116697",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-17T05:25:03Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da42124_562443f5",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-17T05:25:03Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106d6b23_759c4b8c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-17T05:25:03Z",
+      "side": 1,
+      "message": "Optional suggestion: instead of restating the full type here and in similar spots, just `{}` is fine too.",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0d98c1_1cf0211f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-17T05:25:03Z",
+      "side": 1,
+      "message": "q: I\u0027ve seen this general method structure several times now. Do you think it\u0027d make sense to create a wrapper?",
+      "revId": "0ba1c972792bf80d88ab3196237f92e9702cd1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
