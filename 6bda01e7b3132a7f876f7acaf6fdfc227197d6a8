@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6efd9d79_77878f19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-17T09:16:21Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand the issue here. Why is the #ifdef inside the function not enough, and why doesn\u0027t the fix need to remove the function also from the header file? Fine to land the fix from my PoV though, but I\u0027m not an Owner.",
+      "revId": "6bda01e7b3132a7f876f7acaf6fdfc227197d6a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
