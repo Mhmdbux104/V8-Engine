@@ -83,6 +83,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f18c8a42_370032c9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7882,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-17T10:37:51Z",
+      "side": 1,
+      "message": "Done.\nWe pass the pointer to the stack-allocated struct in a stack slot to the runtime function, and all runtime function arguments are assumed to be tagged, so looking like a Smi is just right. There\u0027s no compression involved.",
+      "parentUuid": "8ea0ced0_7364ab8e",
+      "range": {
+        "startLine": 7881,
+        "startChar": 4,
+        "endLine": 7882,
+        "endChar": 70
+      },
+      "revId": "42d09a54dec1bb572af87cd47f0ecd426d0d3e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "530f8826_55c8a0a5",
         "filename": "test/message/wasm-trace-memory.js",
         "patchSetId": 1
