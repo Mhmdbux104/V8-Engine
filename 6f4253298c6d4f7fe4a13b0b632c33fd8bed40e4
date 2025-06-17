@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72ace18_aeb22f92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-17T13:02:58Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "6f4253298c6d4f7fe4a13b0b632c33fd8bed40e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5169e6ad_4fe18cc7",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2256,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-17T13:02:58Z",
+      "side": 1,
+      "message": "nit: If this is initialized to `GetTimestamp()`, one can remove lines 2281 and 2302 (and from https://developer.mozilla.org/en-US/docs/Web/API/Performance/measure#return_value 0 is never a default value for it anyway).",
+      "revId": "6f4253298c6d4f7fe4a13b0b632c33fd8bed40e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff7b328_8bd07a90",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-17T13:02:58Z",
+      "side": 1,
+      "message": "To double-check: We keep this for backwards-compatibility with existing d8-users, but it\u0027s not spec compliant, right? In particular, this path is not the `measureOptions` argument of `Performance.measure()` (https://developer.mozilla.org/en-US/docs/Web/API/Performance/measure#measureoptions), since that would have an optional `start` property, whereas we look for a required `startTime` property here.\n\nCan you add a comment making this explicit? (Something along the lines of `// Legacy d8 behavior, not spec-compliant, because we expect a PerformanceMark-like object here, not the measureOptions argument as per the spec.`)\n\nAnd if there are plans to deprecate this eventually (not sure?), maybe also add a `TODO(424157327): Eventually remove this not spec-compliant legacy behavior.`",
+      "revId": "6f4253298c6d4f7fe4a13b0b632c33fd8bed40e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3432d5fc_6ec7a8fa",
+        "filename": "test/mjsunit/d8/performance-mark.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-17T13:02:58Z",
+      "side": 1,
+      "message": "nit: could be simplified to just `0`",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "6f4253298c6d4f7fe4a13b0b632c33fd8bed40e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
