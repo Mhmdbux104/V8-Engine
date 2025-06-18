@@ -665,6 +665,19 @@ class V8_EXPORT Object : public Value {
                              const BasicTracedReference<Object>& wrapper,
                              Wrappable* wrappable, CppHeapPointerTag tag);
 
+  // Version of Wrap() function for v8::Context::Global() objects.
+  // Unlike the functions above it wraps both JSGlobalProxy and its hidden
+  // prototype (JSGlobalObject or remote object).
+  static V8_INLINE void WrapGlobal(v8::Isolate* isolate,
+                                   const v8::Local<v8::Object>& wrapper,
+                                   Wrappable* wrappable, CppHeapPointerTag tag);
+
+  // Checks that wrappables set on JSGlobalProxy and its hidden prototype are
+  // the same.
+  static V8_INLINE bool CheckGlobalWrappable(
+      v8::Isolate* isolate, const v8::Local<v8::Object>& wrapper,
+      CppHeapPointerTagRange tag_range);
+
   /**
    * HasOwnProperty() is like JavaScript's
    * Object.prototype.hasOwnProperty().
@@ -902,6 +915,13 @@ class V8_EXPORT Object : public Value {
                       CppHeapPointerTagRange tag_range);
   static void Wrap(v8::Isolate* isolate, internal::Address wrapper_obj,
                    CppHeapPointerTag tag, void* wrappable);
+
+  static void WrapGlobal(v8::Isolate* isolate, internal::Address wrapper_obj,
+                         CppHeapPointerTag tag, void* wrappable);
+
+  static bool CheckGlobalWrappable(v8::Isolate* isolate,
+                                   internal::Address wrapper_obj,
+                                   CppHeapPointerTagRange tag_range);
 
   Object();
   static void CheckCast(Value* obj);
@@ -1166,6 +1186,23 @@ void Object::Wrap(v8::Isolate* isolate,
   auto obj =
       internal::ValueHelper::ValueAsAddress(wrapper.template value<Object>());
   Wrap(isolate, obj, tag, wrappable);
+}
+
+// static
+void Object::WrapGlobal(v8::Isolate* isolate,
+                        const v8::Local<v8::Object>& wrapper,
+                        v8::Object::Wrappable* wrappable,
+                        CppHeapPointerTag tag) {
+  auto obj = internal::ValueHelper::ValueAsAddress(*wrapper);
+  WrapGlobal(isolate, obj, tag, wrappable);
+}
+
+// static
+bool Object::CheckGlobalWrappable(v8::Isolate* isolate,
+                                  const v8::Local<v8::Object>& wrapper,
+                                  CppHeapPointerTagRange tag_range) {
+  auto obj = internal::ValueHelper::ValueAsAddress(*wrapper);
+  return CheckGlobalWrappable(isolate, obj, tag_range);
 }
 
 Private* Private::Cast(Data* data) {
