@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "183c04f7_28556128",
+        "filename": ".gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T23:15:26Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/6654558",
+      "parentUuid": "74ff4a96_4f805c5f",
+      "revId": "e1c6879f6d01da8e3e7fcd0df74928f6d5646139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9f090d74_9f5443db",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
