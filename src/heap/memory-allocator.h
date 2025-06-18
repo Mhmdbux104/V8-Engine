@@ -10,17 +10,11 @@
 #include <optional>
 #include <set>
 #include <unordered_set>
-#include <utility>
 
 #include "include/v8-platform.h"
-#include "src/base/bounded-page-allocator.h"
-#include "src/base/export-template.h"
-#include "src/base/hashing.h"
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
-#include "src/base/platform/semaphore.h"
 #include "src/common/globals.h"
-#include "src/heap/code-range.h"
 #include "src/heap/large-page-metadata.h"
 #include "src/heap/memory-chunk-metadata.h"
 #include "src/heap/mutable-page-metadata.h"
@@ -28,8 +22,7 @@
 #include "src/tasks/cancelable-task.h"
 #include "src/utils/allocation.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 namespace heap {
 class TestMemoryAllocatorScope;
@@ -40,26 +33,35 @@ class Isolate;
 class ReadOnlyPageMetadata;
 class PagePool;
 
-// ----------------------------------------------------------------------------
-// A space acquires chunks of memory from the operating system. The memory
-// allocator allocates and deallocates pages for the paged heap spaces and large
-// pages for large object space.
-class MemoryAllocator {
+// `MemoryAllocator` provides infrastructure to allocate and release pages of
+// different kinds. It sits between higher level V8 spaces and
+// the OS or a memory pool.  It is designed to be Isolate-local which means that
+// pages never get reused across Isolates.
+class MemoryAllocator final {
  public:
   enum class AllocationMode {
-    // Regular allocation path. Does not use pool.
+    // Regular allocation path. Does not use pooled or delayed pages.
     kRegular,
-
-    // Uses the pool for allocation first.
-    kUsePool,
+    // Try allocating a page from delayed and pooled pages before allocating a
+    // new page.
+    kTryDelayedAndPooled,
   };
 
   enum class FreeMode {
     // Frees page immediately on the main thread.
     kImmediately,
-
-    // Pool page.
+    // Allows the page to be pooled. Pooling may fail for various reasons. E.g.,
+    // the page pool may be disabled or some pooling quotas may be reached.
     kPool,
+    // Requires that freeing the page is delayed until `ReleaseDelayedPages()`
+    // is called. Such pages can be reused for allocation but since they are not
+    // shared globally the caller is guaranteed that the pages stays around
+    // temporarily. This is necessary for e.g. pointers updating that needs
+    // freed pages to still stay around.
+    kDelayThenRelease,
+    // Same as `kDelayThenRelease` with the difference that pages are pooled
+    // instead of released after delaying.
+    kDelayThenPool,
   };
 
   // Initialize page sizes field in V8::Initialize.
@@ -75,16 +77,21 @@ class MemoryAllocator {
     return commit_page_size_bits_;
   }
 
+  static void DeleteMemoryChunk(MutablePageMetadata* metadata);
+
   V8_EXPORT_PRIVATE MemoryAllocator(Isolate* isolate,
                                     v8::PageAllocator* code_page_allocator,
                                     v8::PageAllocator* trusted_page_allocator,
-                                    size_t max_capacity);
+                                    PagePool* page_pool, size_t max_capacity);
+
+  MemoryAllocator(const MemoryAllocator&) = delete;
+  MemoryAllocator& operator=(const MemoryAllocator&) = delete;
 
   V8_EXPORT_PRIVATE void TearDown();
 
-  // Allocates a Page from the allocator. AllocationMode is used to indicate
-  // whether pooled allocation, which only works for MemoryChunk::kPageSize,
-  // should be tried first.
+  // Allocates a Page from the allocator. `AllocationMode` is used to indicate
+  // whether pooled allocation, which only works for pages of size
+  // `kRegularPageSize`.
   V8_EXPORT_PRIVATE PageMetadata* AllocatePage(
       MemoryAllocator::AllocationMode alloc_mode, Space* space,
       Executability executable);
@@ -103,9 +110,10 @@ class MemoryAllocator {
       ::v8::PageAllocator::SharedMemory* shared_memory, Address new_address);
 
   V8_EXPORT_PRIVATE void Free(MemoryAllocator::FreeMode mode,
-                              MutablePageMetadata* chunk);
+                              MutablePageMetadata* page_metadata);
   void FreeReadOnlyPage(ReadOnlyPageMetadata* chunk);
-  void FreeLargePagesPooled(std::vector<LargePageMetadata*> pages);
+
+  void ReleaseDelayedPages();
 
   // Returns allocated spaces in bytes.
   size_t Size() const { return size_; }
@@ -188,8 +196,6 @@ class MemoryAllocator {
     }
   }
 
-  PagePool* pool() { return pool_; }
-
   void UnregisterReadOnlyPage(ReadOnlyPageMetadata* page);
 
   Address HandleAllocationFailure(Executability executable);
@@ -220,8 +226,6 @@ class MemoryAllocator {
   // Releases all pooled chunks for this isolate immediately.
   V8_EXPORT_PRIVATE void ReleasePooledChunksImmediately();
 
-  static void DeleteMemoryChunk(MutablePageMetadata* metadata);
-
  private:
   // Used to store all data about MemoryChunk allocation, e.g. in
   // AllocateUninitializedChunk.
@@ -238,6 +242,8 @@ class MemoryAllocator {
 
   // Computes the size of a MemoryChunk from the size of the object_area.
   static size_t ComputeChunkSize(size_t area_size, AllocationSpace space);
+
+  PagePool* pool() { return pool_; }
 
   // Internal allocation method for all pages/memory chunks. Returns data about
   // the uninitialized memory region.
@@ -283,8 +289,8 @@ class MemoryAllocator {
 
   // See AllocatePage for public interface. Note that currently we only
   // support pools for NOT_EXECUTABLE pages of size MemoryChunk::kPageSize.
-  std::optional<MemoryChunkAllocationResult> AllocateUninitializedPageFromPool(
-      Space* space);
+  std::optional<MemoryChunkAllocationResult>
+  AllocateUninitializedPageFromDelayedOrPool(Space* space);
 
   std::optional<MemoryChunkAllocationResult>
   TryAllocateUninitializedLargePageFromPool(Space* space, size_t chunk_size);
@@ -418,16 +424,27 @@ class MemoryAllocator {
 
   mutable base::Mutex chunks_mutex_;
 
+  // Delayed pages that can be returned with `ReleaseDelayedPages()`. Until
+  // returned they are kept locally to this allocator essentially making them
+  // private to this Isolate. This is useful for callers that want to eventually
+  // free memory but want to keep the memory Isolate-local until it is returned.
+  //
+  // Set of regular pages that are delayed then pool. Delayed pages can be
+  // immediately reused for allocations.
+  std::vector<MutablePageMetadata*> delayed_then_pooled_pages_;
+  // Set of large delayed then pooled pages. Delayed pages cannot be reused (not
+  // implemented).
+  std::vector<LargePageMetadata*> delayed_then_pooled_large_pages_;
+  // Set of delayed then released pages. No reuse is possible here.
+  std::vector<MutablePageMetadata*> delayed_then_released_pages_;
+
   V8_EXPORT_PRIVATE static size_t commit_page_size_;
   V8_EXPORT_PRIVATE static size_t commit_page_size_bits_;
 
   friend class heap::TestCodePageAllocatorScope;
   friend class heap::TestMemoryAllocatorScope;
-
-  DISALLOW_IMPLICIT_CONSTRUCTORS(MemoryAllocator);
 };
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal
 
 #endif  // V8_HEAP_MEMORY_ALLOCATOR_H_
