@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5b47b1_34854c99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T14:08:46Z",
+      "side": 1,
+      "message": "To save myself (or anyone else) a bit of time next time they think \"hey, we probably don\u0027t need Variables here\" :D",
+      "revId": "36c84dfd661ca0c0b533d39c6700d3e407b107fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
