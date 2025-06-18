@@ -22,6 +22,47 @@
       },
       "revId": "c82dd8278f2c8818050849b09b993af1a8a5f46d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe844ec_215f570a",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 4285,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-18T12:47:01Z",
+      "side": 0,
+      "message": "Oops good catch, guess I removed the wrong file...",
+      "parentUuid": "0441de40_3f934610",
+      "range": {
+        "startLine": 4285,
+        "startChar": 4,
+        "endLine": 4285,
+        "endChar": 34
+      },
+      "revId": "c82dd8278f2c8818050849b09b993af1a8a5f46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862d58d3_a82673e2",
+        "filename": "test/mjsunit/wasm/deopt/deopt-signal-handler.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-18T12:47:01Z",
+      "side": 0,
+      "message": "I just removed this comment as it was referencing the `g_thread_in_wasm_code` flag, but I\u0027m not sure if this entire test even still makes sense now.",
+      "revId": "c82dd8278f2c8818050849b09b993af1a8a5f46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
