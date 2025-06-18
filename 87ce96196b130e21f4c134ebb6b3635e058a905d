@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a61fcd_c87f18f7",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb16e84_6cb075d8",
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d91b3af5_9509e317",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff4a9a8_d8b87bc8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d91b3af5_9509e317",
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d43e9a69_f23314fa",
@@ -65,6 +101,30 @@
       "writtenOn": "2025-06-18T20:17:07Z",
       "side": 1,
       "message": "Nit: did you mean Step 3-6? Step 1 is observable because get property operation might cause arbitrary JS code execution (for example, in case requested property is an accessor).",
+      "range": {
+        "startLine": 2704,
+        "startChar": 48,
+        "endLine": 2704,
+        "endChar": 73
+      },
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7b65e5_aba0724a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2704,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d43e9a69_f23314fa",
       "range": {
         "startLine": 2704,
         "startChar": 48,
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3921f1d8_68d504ad",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bba3f0c8_64f084ad",
+      "range": {
+        "startLine": 2723,
+        "startChar": 6,
+        "endLine": 2723,
+        "endChar": 10
+      },
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b4cc1a3_57fa29f2",
@@ -117,6 +201,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04ddb221_71c12e17",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2769,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:39:45Z",
+      "side": 1,
+      "message": "I want things to be explicit at the caller (makes it easy to compare with the spec), so I instead defined kAllDateFlags which simplifies these instances, at least.\n\n(\"all flags\" doesn\u0027t really give you an idea of what the full set of flags is, but \"all date flags\" is relatively unambiguous)",
+      "parentUuid": "3b4cc1a3_57fa29f2",
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac09fc6d_7a670da1",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 3
@@ -128,6 +230,30 @@
       "writtenOn": "2025-06-18T20:17:07Z",
       "side": 1,
       "message": "Nit here and below: this is not necessary, default constructor does the same.",
+      "range": {
+        "startLine": 2811,
+        "startChar": 65,
+        "endLine": 2811,
+        "endChar": 75
+      },
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae060a1_9ac8e174",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2811,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac09fc6d_7a670da1",
       "range": {
         "startLine": 2811,
         "startChar": 65,
@@ -161,6 +287,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce159b2_511f1bc3",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2859,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36531716_09c4ca98",
+      "range": {
+        "startLine": 2859,
+        "startChar": 65,
+        "endLine": 2859,
+        "endChar": 75
+      },
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f057531_23020913",
@@ -178,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eac7215_52da8253",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:39:45Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m mostly blindly following the preexisting codebase norms since there are a lot of them. Over time I\u0027ve been discovering that these preexisting norms are not actually great or desired :)\n\nI think I\u0027ll handle this in a separate CL.",
+      "parentUuid": "9f057531_23020913",
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7659b365_be1d3f5b",
@@ -191,6 +359,30 @@
       "writtenOn": "2025-06-18T20:17:07Z",
       "side": 1,
       "message": "type system?",
+      "range": {
+        "startLine": 3228,
+        "startChar": 17,
+        "endLine": 3228,
+        "endChar": 25
+      },
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70ec7b2_7427be2e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3228,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7659b365_be1d3f5b",
       "range": {
         "startLine": 3228,
         "startChar": 17,
@@ -224,6 +416,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1426e1b_879c81ba",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3280,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "669eb717_e3dfb6ee",
+      "range": {
+        "startLine": 3279,
+        "startChar": 32,
+        "endLine": 3280,
+        "endChar": 53
+      },
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa62a57b_bfaddbb5",
@@ -237,6 +453,24 @@
       "writtenOn": "2025-06-18T20:17:07Z",
       "side": 1,
       "message": "Nit: did you run `git cl format`? This line is too long.",
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d20628c_901260d2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3289,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:39:45Z",
+      "side": 1,
+      "message": "Probably didn\u0027t run it for the Total stuff.",
+      "parentUuid": "fa62a57b_bfaddbb5",
       "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
