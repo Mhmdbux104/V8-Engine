@@ -665,6 +665,14 @@ class V8_EXPORT Object : public Value {
                              const BasicTracedReference<Object>& wrapper,
                              Wrappable* wrappable, CppHeapPointerTag tag);
 
+  // Version of Wrap() function for v8::Context::Global() objects.
+  // Unlike the functions above it wraps both JSGlobalProxy and its hidden
+  // prototype (JSGlobalObject or remote object).
+  static V8_INLINE void WrapGlobal(v8::Isolate* isolate,
+                                   const v8::Local<v8::Object>& wrapper,
+                                   Wrappable* wrappable, CppHeapPointerTag tag,
+                                   CppHeapPointerTagRange tag_range);
+
   /**
    * HasOwnProperty() is like JavaScript's
    * Object.prototype.hasOwnProperty().
@@ -902,6 +910,12 @@ class V8_EXPORT Object : public Value {
                       CppHeapPointerTagRange tag_range);
   static void Wrap(v8::Isolate* isolate, internal::Address wrapper_obj,
                    CppHeapPointerTag tag, void* wrappable);
+
+  // Wraps JSGlobalProxy. Unlike Wrap() it wraps both JSGlobalProxy and its
+  // hidden prototype (JSGlobalObject or remote object).
+  static void WrapGlobal(v8::Isolate* isolate, internal::Address wrapper_obj,
+                         CppHeapPointerTag tag,
+                         CppHeapPointerTagRange tag_range, void* wrappable);
 
   Object();
   static void CheckCast(Value* obj);
@@ -1166,6 +1180,15 @@ void Object::Wrap(v8::Isolate* isolate,
   auto obj =
       internal::ValueHelper::ValueAsAddress(wrapper.template value<Object>());
   Wrap(isolate, obj, tag, wrappable);
+}
+
+// static
+void Object::WrapGlobal(v8::Isolate* isolate,
+                        const v8::Local<v8::Object>& wrapper,
+                        v8::Object::Wrappable* wrappable, CppHeapPointerTag tag,
+                        CppHeapPointerTagRange tag_range) {
+  auto obj = internal::ValueHelper::ValueAsAddress(*wrapper);
+  WrapGlobal(isolate, obj, tag, tag_range, wrappable);
 }
 
 Private* Private::Cast(Data* data) {

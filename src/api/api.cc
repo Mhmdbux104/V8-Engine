@@ -6327,6 +6327,38 @@ void v8::Object::Wrap(v8::Isolate* isolate, i::Address wrapper_obj,
                            tag);
 }
 
+// static
+void v8::Object::WrapGlobal(v8::Isolate* isolate, i::Address wrapper_obj,
+                            CppHeapPointerTag tag,
+                            CppHeapPointerTagRange tag_range, void* wrappable) {
+  auto global_proxy = i::Cast<i::JSObject>(i::Tagged<i::Object>(wrapper_obj));
+  CHECK(i::IsJSGlobalProxy(global_proxy));
+  auto prototype = global_proxy->map()->prototype();
+  // Hidden prototype must be either JSGlobalObject or remote object.
+  CHECK(i::IsJSSpecialObject(prototype));
+  auto hidden_prototype = i::Cast<i::JSSpecialObject>(prototype);
+  DCHECK(i::IsJSGlobalObject(hidden_prototype) ||
+         i::IsNull(hidden_prototype->map()->map()->native_context_or_null()));
+
+  if (wrappable == nullptr) {
+    // Sanity check when clearing: make sure that the wrappable was the same
+    // for JSGlobalProxy and its hiddent prototype.
+    CHECK_EQ(i::CppHeapObjectWrapper(global_proxy)
+                 .GetCppHeapWrappable(reinterpret_cast<i::Isolate*>(isolate),
+                                      tag_range),
+             i::CppHeapObjectWrapper(hidden_prototype)
+                 .GetCppHeapWrappable(reinterpret_cast<i::Isolate*>(isolate),
+                                      tag_range));
+  }
+
+  i::CppHeapObjectWrapper(global_proxy)
+      .SetCppHeapWrappable(reinterpret_cast<i::Isolate*>(isolate), wrappable,
+                           tag);
+  i::CppHeapObjectWrapper(hidden_prototype)
+      .SetCppHeapWrappable(reinterpret_cast<i::Isolate*>(isolate), wrappable,
+                           tag);
+}
+
 // --- E n v i r o n m e n t ---
 
 void v8::V8::InitializePlatform(Platform* platform) {
