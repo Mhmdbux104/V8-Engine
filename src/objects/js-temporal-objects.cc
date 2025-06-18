@@ -1500,6 +1500,63 @@ Maybe<std::optional<IntegerType>> GetSingleTimeRecordField(
   }
 }
 
+// #sec-temporal-ispartialtemporalobject
+Maybe<bool> IsPartialTemporalObject(Isolate* isolate,
+                                    DirectHandle<Object> value) {
+  // 1. If value is not an Object, return false.
+  if (!IsHeapObject(*value)) {
+    return Just(false);
+  }
+  InstanceType instance_type =
+      Cast<HeapObject>(*value)->map(isolate)->instance_type();
+
+  if (!InstanceTypeChecker::IsJSReceiver(instance_type)) {
+    return Just(false);
+  }
+
+  auto value_recvr = Cast<JSReceiver>(value);
+
+  // 2. If value has an [[InitializedTemporalDate]],
+  // [[InitializedTemporalDateTime]], [[InitializedTemporalMonthDay]],
+  // [[InitializedTemporalTime]], [[InitializedTemporalYearMonth]], or
+  // [[InitializedTemporalZonedDateTime]] internal slot, return false.
+  if (InstanceTypeChecker::IsJSTemporalPlainDate(instance_type) ||
+          InstanceTypeChecker::IsJSTemporalPlainDateTime(instance_type),
+      InstanceTypeChecker::IsJSTemporalPlainMonthDay(instance_type) ||
+          InstanceTypeChecker::IsJSTemporalPlainTime(instance_type) ||
+          InstanceTypeChecker::IsJSTemporalPlainYearMonth(instance_type) ||
+          InstanceTypeChecker::IsJSTemporalZonedDateTime(instance_type)) {
+    return Just(false);
+  }
+
+  // 3. Let calendarProperty be ? Get(value, "calendar").
+  DirectHandle<Object> cal;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, cal,
+      JSReceiver::GetProperty(isolate, value_recvr,
+                              isolate->factory()->calendar_string()),
+      {});
+  // 4. If calendarProperty is not undefined, return false.
+  if (!IsUndefined(*cal)) {
+    return Just(false);
+  }
+
+  // 5. Let timeZoneProperty be ? Get(value, "timeZone").
+  DirectHandle<Object> tz;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, tz,
+      JSReceiver::GetProperty(isolate, value_recvr,
+                              isolate->factory()->timeZone_string()),
+      {});
+  // 6. If timeZoneProperty is not undefined, return false.
+  if (!IsUndefined(*tz)) {
+    return Just(false);
+  }
+  // 7. return true
+
+  return Just(true);
+}
+
 // #sec-temporal-totemporaltimerecord
 Maybe<temporal_rs::PartialTime> ToTemporalTimeRecord(
     Isolate* isolate, DirectHandle<JSReceiver> time_like,
@@ -4236,7 +4293,18 @@ MaybeDirectHandle<Smi> JSTemporalPlainTime::Compare(
 MaybeDirectHandle<Oddball> JSTemporalPlainTime::Equals(
     Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
     DirectHandle<Object> other_obj) {
-  UNIMPLEMENTED();
+  const char method_name[] = "Temporal.PlainTime.prototype.equals";
+
+  // 3. Set other to ? ToTemporalTime(other).
+  DirectHandle<JSTemporalPlainTime> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other,
+      temporal::ToTemporalTime(isolate, other_obj, std::nullopt, method_name));
+
+  // Rest of the steps handled in Rust
+  auto equals = temporal_time->time()->raw()->equals(*other->time()->raw());
+
+  return isolate->factory()->ToBoolean(equals);
 }
 
 // #sec-temporal.plaintime.prototype.round
@@ -4251,7 +4319,44 @@ MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
     Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
     DirectHandle<Object> temporal_time_like_obj,
     DirectHandle<Object> options_obj) {
-  UNIMPLEMENTED();
+  const char method_name[] = "Temporal.PlainTime.prototype.with";
+
+  // 3. If ? IsPartialTemporalObject(temporalTimeLike) is false, throw a
+  // TypeError exception.
+  bool is_partial = false;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, is_partial,
+      temporal::IsPartialTemporalObject(isolate, temporal_time_like_obj), {});
+
+  if (!is_partial) {
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
+  }
+
+  // 4. Let partialTime be ? ToTemporalTimeRecord(temporalTimeLike, partial).
+  temporal_rs::PartialTime partial_time = temporal::kNullPartialTime;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, partial_time,
+      temporal::ToTemporalTimeRecord(isolate,
+                                     Cast<JSObject>(temporal_time_like_obj),
+                                     method_name, kPartial),
+      {});
+
+  // Intervening steps handled by Rust, but are not externally observable
+
+  // 17. Let resolvedOptions be ? GetOptionsObject(options).
+  // 18. Let overflow be ? GetTemporalOverflowOption(resolvedOptions).
+
+  temporal_rs::ArithmeticOverflow overflow;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, overflow,
+      temporal::ToTemporalOverflowHandleUndefined(isolate, options_obj,
+                                                  method_name),
+      {});
+
+  // Handled by Rust
+  return ConstructRustWrappingType<JSTemporalPlainTime>(
+      isolate, CONSTRUCTOR(plain_time), CONSTRUCTOR(plain_time),
+      temporal_time->time()->raw()->with(partial_time, overflow));
 }
 
 // #sec-temporal.now.plaintimeiso
