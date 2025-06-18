@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5548ed86_e9d4a765",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-18T15:47:04Z",
+      "side": 1,
+      "message": "Yep that\u0027s right. I changed the order to keep the flow as-is",
+      "parentUuid": "ca41069c_c767dffe",
+      "revId": "075a479cc27c98ac37214ef8ed5e6278008dac99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13577143_8704d65e",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 40
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-18T15:06:06Z",
       "side": 1,
       "message": "Please run `git cl format` to shift these lines two spaces to the left.",
+      "range": {
+        "startLine": 6910,
+        "startChar": 0,
+        "endLine": 6919,
+        "endChar": 0
+      },
+      "revId": "075a479cc27c98ac37214ef8ed5e6278008dac99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714dd215_33174ec4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 6919,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-18T15:47:04Z",
+      "side": 1,
+      "message": "Oh wow. It was not checked since there was no git diff here haha done :]",
+      "parentUuid": "13577143_8704d65e",
       "range": {
         "startLine": 6910,
         "startChar": 0,

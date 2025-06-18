@@ -106,6 +106,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a034013_9792ac47",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-18T15:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3fea19f_c1338963",
+      "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a87ef7_1e9086bf",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-18T15:47:04Z",
+      "side": 1,
+      "message": "Oh wow, thanks! That\u0027s much better ;) PTAL",
+      "parentUuid": "e3fea19f_c1338963",
+      "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "709a83cb_32512ce0",
@@ -202,6 +238,24 @@
       "side": 1,
       "message": "We shouldn\u0027t change this type cache item since it describes valid range for `JSTypeArray::length` values (completely unrelated to `JSArrayIterator::index` range of values).\n\nI was suggesting to change this to\n```\n  if (!IsTypedArrayElementsKind(elements_kind)) {\n    index_access.type \u003d TypeCache::Get()-\u003ekJSArrayLengthType;\n  }\n```\nsince `AccessBuilder::ForJSArrayIteratorNextIndex()` already returns a type with range `[0, kMaxSafeInteger]`.",
       "parentUuid": "9690686c_c75b5405",
+      "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0721212_48215303",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 6775,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-18T15:47:04Z",
+      "side": 1,
+      "message": "Thanks ;)",
+      "parentUuid": "20e9328f_34820341",
       "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
