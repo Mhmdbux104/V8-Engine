@@ -110,10 +110,9 @@ class V8_EXPORT_PRIVATE TypeCache final {
   Type const kJSArrayLengthType = Type::Unsigned32();
 
   // The JSArrayBuffer::byte_length property is limited to safe integer range
-  // per specification, but on 32-bit architectures is implemented as uint32_t
-  // field, so it's in the [0, kMaxUInt32] range in that case.
-  Type const kJSArrayBufferByteLengthType =
-      CreateRange(0.0, JSArrayBuffer::kMaxByteLength);
+  // per specification,
+  // so it's in the [0, kPositiveSafeInteger] range.
+  Type const kJSArrayBufferByteLengthType = kPositiveSafeInteger;
 
   // The type for the JSArrayBufferView::byte_length property is the same as
   // JSArrayBuffer::byte_length above.
