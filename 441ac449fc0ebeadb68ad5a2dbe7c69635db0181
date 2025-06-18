@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3fea19f_c1338963",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-18T14:06:43Z",
+      "side": 1,
+      "message": "I\u0027m suggesting to avoid `IsJSArray(array)` on line 1469 because at line 1480 we\u0027ll do the same check again.\n\nWe can avoid double checking by \n1) duplicating the range check for JSArray and non-JSArray paths:\n  - for JSArray case, `GotoIf(Uint32GreaterThanOrEqual(index32, Uint32Constant(kMaxUInt32), \u0026allocate_iterator_result);` (around line 1492). This would also be a much simpler check than generic `BranchIfNumberGreaterThanOrEqual(..)`.\n  - for all the other cases: `GotoIfNumberGreaterThanOrEqual(index, NumberConstant(kMaxSafeInteger), \u0026allocate_iterator_result);` at line 1481.\n  \n2) making `max_length` a variable (`var_max_length`) which is initialized with `kMaxSafeInteger` by default and on `if_array` path it\u0027ll be updated to `kMaxUInt32` (exactly the same as in your code). We can use this variable later on `set_done` path.",
+      "parentUuid": "87f764dd_2648ab8c",
+      "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "709a83cb_32512ce0",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 36
@@ -124,6 +142,24 @@
       "side": 1,
       "message": "Humm, I\u0027ve changed TypeCache but it seems CI failures on 32bit arch.. So I added a condition to take different size by arch. PTAL",
       "parentUuid": "1ffd0f1f_6d8e5ffb",
+      "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e9328f_34820341",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 6775,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-18T14:06:43Z",
+      "side": 1,
+      "message": "We shouldn\u0027t change this type cache item since it describes valid range for `JSTypeArray::length` values (completely unrelated to `JSArrayIterator::index` range of values).\n\nI was suggesting to change this to\n```\n  if (!IsTypedArrayElementsKind(elements_kind)) {\n    index_access.type \u003d TypeCache::Get()-\u003ekJSArrayLengthType;\n  }\n```\nsince `AccessBuilder::ForJSArrayIteratorNextIndex()` already returns a type with range `[0, kMaxSafeInteger]`.",
+      "parentUuid": "9690686c_c75b5405",
       "revId": "441ac449fc0ebeadb68ad5a2dbe7c69635db0181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
