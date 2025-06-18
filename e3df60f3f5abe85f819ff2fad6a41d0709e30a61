@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d816f89_ed12fcaa",
+        "filename": "test/unittests/compiler/csa-load-elimination-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-18T14:15:09Z",
+      "side": 0,
+      "message": "Didn\u0027t port these, as I don\u0027t think they are useful. The first three just check that nothing happens and the rest is just specific about constants but LLE shouldn\u0027t particularly care what the stored value is.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 1
+      },
+      "revId": "e3df60f3f5abe85f819ff2fad6a41d0709e30a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
