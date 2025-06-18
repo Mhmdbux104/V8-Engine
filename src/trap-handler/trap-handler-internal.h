@@ -16,6 +16,40 @@ namespace v8 {
 namespace internal {
 namespace trap_handler {
 
+#if defined(V8_OS_AIX)
+// `thread_local` does not link on AIX:
+// https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100641
+extern __thread int g_thread_in_trap_handler;
+#else
+extern thread_local int g_thread_in_trap_handler;
+#endif
+
+// Simple mechanism to guard against nested faults and deadlocks in the trap
+// handler. When we enter the trap handler, we use this scope to set the
+// thread-local g_thread_in_trap_handler variable. This allows us to detect
+// nested faults and bail out early in such a case to avoid recursive faulting.
+// Furthermore, we also require the variable to be set whenever one of the
+// locks used by the trap handler is taken, which ensures that we cannot
+// deadlock in the handler (because it will bail out before taking the lock).
+class ThreadInTrapHandlerScope {
+ public:
+  ThreadInTrapHandlerScope() {
+    if (g_thread_in_trap_handler) {
+      is_nested_fault_ = true;
+    }
+    g_thread_in_trap_handler = true;
+  }
+  ~ThreadInTrapHandlerScope() { g_thread_in_trap_handler = false; }
+
+  ThreadInTrapHandlerScope(const ThreadInTrapHandlerScope&) = delete;
+  void operator=(const ThreadInTrapHandlerScope&) = delete;
+
+  bool IsNestedFault() const { return is_nested_fault_; }
+
+ private:
+  bool is_nested_fault_ = false;
+};
+
 // This describes a chunk of code that the trap handler will be able to handle
 // faults in. {base} points to the beginning of the chunk, and {size} is the
 // number of bytes in the code chunk. The remainder of the struct is a list of

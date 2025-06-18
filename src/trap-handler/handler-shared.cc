@@ -27,9 +27,9 @@ namespace trap_handler {
 // We declare this as int rather than bool as a workaround for a glibc bug, in
 // which the dynamic loader cannot handle executables whose TLS area is only
 // 1 byte in size; see https://sourceware.org/bugzilla/show_bug.cgi?id=14898.
-thread_local int g_thread_in_wasm_code;
+thread_local int g_thread_in_trap_handler;
 
-static_assert(sizeof(g_thread_in_wasm_code) > 1,
+static_assert(sizeof(g_thread_in_trap_handler) > 1,
               "sizeof(thread_local_var) must be > 1, see "
               "https://sourceware.org/bugzilla/show_bug.cgi?id=14898");
 
@@ -49,7 +49,11 @@ std::atomic_flag SandboxRecordsLock::spinlock_;
 #endif
 
 MetadataLock::MetadataLock() {
-  if (g_thread_in_wasm_code) {
+  // This lock is taken from inside the trap handler. As such, we must only
+  // take this lock if the g_thread_in_trap_handler flag is set (in which case
+  // the trap handler will bail out early). Otherwise, we risk a deadlock if a
+  // thread causes a segfault while holding this lock.
+  if (!g_thread_in_trap_handler) {
     abort();
   }
 
@@ -58,7 +62,11 @@ MetadataLock::MetadataLock() {
 }
 
 MetadataLock::~MetadataLock() {
-  if (g_thread_in_wasm_code) {
+  // This lock is taken from inside the trap handler. As such, we must only
+  // take this lock if the g_thread_in_trap_handler flag is set (in which case
+  // the trap handler will bail out early). Otherwise, we risk a deadlock if a
+  // thread causes a segfault while holding this lock.
+  if (!g_thread_in_trap_handler) {
     abort();
   }
 
@@ -66,11 +74,27 @@ MetadataLock::~MetadataLock() {
 }
 
 SandboxRecordsLock::SandboxRecordsLock() {
+  // This lock is taken from inside the trap handler. As such, we must only
+  // take this lock if the g_thread_in_trap_handler flag is set (in which case
+  // the trap handler will bail out early). Otherwise, we risk a deadlock if a
+  // thread causes a segfault while holding this lock.
+  if (!g_thread_in_trap_handler) {
+    abort();
+  }
+
   while (spinlock_.test_and_set(std::memory_order_acquire)) {
   }
 }
 
 SandboxRecordsLock::~SandboxRecordsLock() {
+  // This lock is taken from inside the trap handler. As such, we must only
+  // take this lock if the g_thread_in_trap_handler flag is set (in which case
+  // the trap handler will bail out early). Otherwise, we risk a deadlock if a
+  // thread causes a segfault while holding this lock.
+  if (!g_thread_in_trap_handler) {
+    abort();
+  }
+
   spinlock_.clear(std::memory_order_release);
 }
 
