@@ -1471,29 +1471,6 @@ void Deoptimizer::GetWasmStackSlotsCounts(const wasm::FunctionSig* sig,
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-namespace {
-
-bool DeoptimizedMaglevvedCodeEarly(Isolate* isolate,
-                                   Tagged<JSFunction> function,
-                                   Tagged<Code> code) {
-  if (!code->is_maglevved()) return false;
-  if (function->GetRequestedOptimizationIfAny(isolate) ==
-      CodeKind::TURBOFAN_JS) {
-    // We request turbofan after consuming the invocation_count_for_turbofan
-    // budget which is greater than
-    // invocation_count_for_maglev_with_delay.
-    return false;
-  }
-  int current_invocation_budget =
-      function->raw_feedback_cell()->interrupt_budget() /
-      function->shared()->GetBytecodeArray(isolate)->length();
-  return current_invocation_budget >=
-         v8_flags.invocation_count_for_turbofan -
-             v8_flags.invocation_count_for_maglev_with_delay;
-}
-
-}  // namespace
-
 // We rely on this function not causing a GC.  It is called from generated code
 // without having a real stack frame in place.
 void Deoptimizer::DoComputeOutputFrames() {
@@ -1700,16 +1677,9 @@ void Deoptimizer::DoComputeOutputFrames() {
               DeoptExitIsInsideOsrLoop(
                   isolate(), function_, bytecode_offset_in_outermost_frame_,
                   compiled_code_->osr_offset(), compiled_code_->kind())))) {
-    if (v8_flags.profile_guided_optimization &&
-        function_->shared()->cached_tiering_decision() !=
-            CachedTieringDecision::kDelayMaglev) {
-      if (DeoptimizedMaglevvedCodeEarly(isolate(), function_, compiled_code_)) {
-        function_->shared()->set_cached_tiering_decision(
-            CachedTieringDecision::kDelayMaglev);
-      } else {
-        function_->shared()->set_cached_tiering_decision(
-            CachedTieringDecision::kNormal);
-      }
+    if (v8_flags.profile_guided_optimization) {
+      function_->shared()->set_cached_tiering_decision(
+          CachedTieringDecision::kDelayMaglev);
     }
     function_->ResetTieringRequests();
     // This allows us to quickly re-spawn a new compilation request even if
