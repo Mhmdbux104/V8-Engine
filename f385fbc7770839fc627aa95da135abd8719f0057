@@ -154,6 +154,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f7608b1d_c5938991",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T09:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2652ccde_e832561a",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 665,
+        "endChar": 1
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "953a4f61_b2f2c848",
         "filename": "src/maglev/maglev-phi-representation-selector.cc",
         "patchSetId": 3
@@ -212,6 +236,30 @@
       "writtenOn": "2025-06-18T07:30:25Z",
       "side": 1,
       "message": "I think that this would be clearer ad a `DCHECk_EQ(add_new_node_mode_, AddNewNodeMode::kBufferred)` in the `case BasicBlockPosition::kStart`",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 70
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b31e48e_a9e79ecc",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T09:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ea5afb_822c3fe7",
       "range": {
         "startLine": 169,
         "startChar": 0,
@@ -292,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b6c8b8_7c23742a",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T09:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "485979ba_311b89e8",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cb4bc87_52ad7078",
@@ -339,6 +411,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a502a8_84a2d006",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T09:10:02Z",
+      "side": 1,
+      "message": "I copied the class ScopedModification for now, we should unify it in a follow up.",
+      "parentUuid": "22b5556d_892a37eb",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e88eaf97_072ee000",
@@ -352,6 +448,30 @@
       "writtenOn": "2025-06-18T07:30:25Z",
       "side": 1,
       "message": "Maybe `DCHECK_EQ(add_new_node_mode_, AddNewNodeMode::kBuffer)` before this?",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 53
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daf17ca_18619b53",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T09:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e88eaf97_072ee000",
       "range": {
         "startLine": 100,
         "startChar": 4,
@@ -399,6 +519,30 @@
       "side": 1,
       "message": "Old stuff, I gave up and forgot to rename it... Thanks!",
       "parentUuid": "2f6f83ec_2882d09e",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 48
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dbf89b8_3be25018",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T09:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cdaf53f_cd41d0d0",
       "range": {
         "startLine": 113,
         "startChar": 2,
