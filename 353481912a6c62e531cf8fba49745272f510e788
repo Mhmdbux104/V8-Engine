@@ -39,6 +39,30 @@
       },
       "revId": "353481912a6c62e531cf8fba49745272f510e788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c1a3169_ce56e59b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5544,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-06-18T13:39:10Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t write the code I meant to write..\nThis is fixed now: I meant to make ShouldExpandOldGenerationOnSlowAllocation more strict under external_memory_accounted_in_global_limit because moving the accounting of external memory to global limit effectively makes ShouldExpandOldGenerationOnSlowAllocation more lenient otherwise.",
+      "parentUuid": "bd55002a_5d694932",
+      "range": {
+        "startLine": 5544,
+        "startChar": 14,
+        "endLine": 5544,
+        "endChar": 15
+      },
+      "revId": "353481912a6c62e531cf8fba49745272f510e788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
