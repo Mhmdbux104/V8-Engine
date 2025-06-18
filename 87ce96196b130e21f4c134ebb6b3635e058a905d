@@ -346,6 +346,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "236bd3cb_56e94b36",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:43:31Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/6652515",
+      "parentUuid": "6eac7215_52da8253",
+      "revId": "87ce96196b130e21f4c134ebb6b3635e058a905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7659b365_be1d3f5b",
