@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71cf96e5_b9fd3876",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T13:35:57Z",
+      "side": 1,
+      "message": "No, this was wrong(ish). It actually does not matter, because the macro-assembler ignores if it is X or W. The arch has only smull with X as the first input, so we have a DCHECK.\n\nI introduced that in the Truncate pass CL, but the bots didn\u0027t get it, because we only run arm64 on release mode.",
+      "parentUuid": "5cd15e8c_f5789aad",
+      "range": {
+        "startLine": 298,
+        "startChar": 38,
+        "endLine": 298,
+        "endChar": 39
+      },
+      "revId": "8b3cb136e09abe3a75ac9b0a566983e926185393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95eaec22_24ec09b4",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-06-18T13:09:40Z",
       "side": 1,
       "message": "This will lead to a Phi with Tagged representation that cannot be untagged to Int32. Feedback guarantees that this hasn\u0027t happened so far, so maybe deopt here instead?",
+      "range": {
+        "startLine": 2404,
+        "startChar": 25,
+        "endLine": 2404,
+        "endChar": 69
+      },
+      "revId": "8b3cb136e09abe3a75ac9b0a566983e926185393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b2a25f_3736c240",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T13:35:57Z",
+      "side": 1,
+      "message": "Good idea! We don\u0027t even need Select!",
+      "parentUuid": "95eaec22_24ec09b4",
       "range": {
         "startLine": 2404,
         "startChar": 25,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4578062c_324c315d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2437,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T13:35:57Z",
+      "side": 1,
+      "message": "No, this is not debug code. We need to deopt if the result is not an integer. TS is doing it as well (I don\u0027t know where, but if you try a simple example it will generate this as well).",
+      "parentUuid": "a1c7d803_c0140cdc",
+      "range": {
+        "startLine": 2434,
+        "startChar": 7,
+        "endLine": 2437,
+        "endChar": 69
+      },
+      "revId": "8b3cb136e09abe3a75ac9b0a566983e926185393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e562d895_1c02b91c",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-06-18T13:09:40Z",
       "side": 1,
       "message": "Should this use `base::bits::SignedAddOverflow32` instead?",
+      "range": {
+        "startLine": 2465,
+        "startChar": 6,
+        "endLine": 2469,
+        "endChar": 7
+      },
+      "revId": "8b3cb136e09abe3a75ac9b0a566983e926185393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942235c6_7d438e4f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2469,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T13:35:57Z",
+      "side": 1,
+      "message": "Nice! Done.",
+      "parentUuid": "e562d895_1c02b91c",
       "range": {
         "startLine": 2465,
         "startChar": 6,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed9c0d1_33ae61fa",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2477,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T13:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b60d694_c60e8fbe",
+      "range": {
+        "startLine": 2473,
+        "startChar": 6,
+        "endLine": 2477,
+        "endChar": 7
+      },
+      "revId": "8b3cb136e09abe3a75ac9b0a566983e926185393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bdca9bc_0c7b9d94",
@@ -163,6 +283,30 @@
       "writtenOn": "2025-06-18T13:09:40Z",
       "side": 1,
       "message": "`base::bits::SignedMulOverflow32`",
+      "range": {
+        "startLine": 2481,
+        "startChar": 6,
+        "endLine": 2485,
+        "endChar": 7
+      },
+      "revId": "8b3cb136e09abe3a75ac9b0a566983e926185393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66dca9d_1e6f0dae",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-18T13:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bdca9bc_0c7b9d94",
       "range": {
         "startLine": 2481,
         "startChar": 6,
