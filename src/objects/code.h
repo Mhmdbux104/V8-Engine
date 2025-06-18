@@ -306,6 +306,8 @@ class Code : public ExposedTrustedObject {
 
   inline void SetMarkedForDeoptimization(Isolate* isolate,
                                          LazyDeoptimizeReason reason);
+  void UpdateStatusBeforeMarkedForDeoptimization(Isolate* isolate,
+                                                 LazyDeoptimizeReason reason);
   void TraceMarkForDeoptimization(Isolate* isolate,
                                   LazyDeoptimizeReason reason);
 

@@ -334,6 +334,74 @@ void Code::DisassembleOnlyCode(const char* name, std::ostream& os,
 
 #endif  // ENABLE_DISASSEMBLER
 
+void Code::UpdateStatusBeforeMarkedForDeoptimization(
+    Isolate* isolate, LazyDeoptimizeReason reason) {
+  if (!marked_for_deoptimization() &&
+      IsDeoptimizationData(this->deoptimization_data())) {
+    Tagged<SharedFunctionInfo> shared =
+        Cast<DeoptimizationData>(this->deoptimization_data())
+            ->GetSharedFunctionInfo();
+    if (v8_flags.trace_feedback_serialization) {
+      static int count = 0, maglev_count = 0, turbofan_count = 0;
+      count++;
+      printf(" %s ", __func__);
+      if (is_maglevved()) {
+        maglev_count++;
+        printf("maglev");
+      } else {
+        turbofan_count++;
+        printf("turbofan");
+      }
+      printf(" count %d %d %d %d %s %d %s %d %d ", count, maglev_count,
+             turbofan_count,
+             IsScript(shared->script()) ? Cast<Script>(shared->script())->id()
+                                        : -1,
+             shared->DebugNameCStr().get(), shared->StartPosition(),
+             DeoptimizeReasonToString(reason), inlined_bytecode_size(),
+             !osr_offset().IsNone());
+      ShortPrint(*this);
+      printf("\n");
+    }
+    if (shared->cached_tiering_decision_by_serialization() ==
+        CachedTieringDecisionBySerialization::kRightNowOptimize) {
+      Tagged<FixedUInt32Array> feedback_data =
+          Cast<FixedUInt32Array>(shared->feedback_data());
+      uint32_t first_feedback_data = feedback_data->get(0);
+      if (((first_feedback_data >> 24) & 3) != 1) {
+        if (v8_flags.trace_feedback_serialization) {
+          static int abnormal_deopt_count = 0;
+          abnormal_deopt_count++;
+          printf("%s %s %d abnormal opt count %d", __FILE__, __func__, __LINE__,
+                 abnormal_deopt_count);
+          if (IsScript(shared->script())) {
+            Tagged<Script> script = Cast<Script>(shared->script());
+            if (IsString(script->name())) {
+              printf(" %s", Cast<String>(script->name())->ToCString().get());
+            }
+          }
+          printf(" %d %s %d\n",
+                 IsScript(shared->script())
+                     ? Cast<Script>(shared->script())->id()
+                     : -1,
+                 shared->DebugNameCStr().get(), shared->StartPosition());
+        }
+        shared->set_cached_tiering_decision_by_serialization(
+            CachedTieringDecisionBySerialization::kRightNowOptimizePending);
+        feedback_data->set(0, feedback_data->get(0) | 1 << 16);
+      }
+    } else if (shared->cached_tiering_decision_by_serialization() <
+                   CachedTieringDecisionBySerialization::kRightNowOptimize &&
+               shared->feedback_data() !=
+                   *isolate->factory()->undefined_value()) {
+      Tagged<FixedUInt32Array> feedback_data =
+          Cast<FixedUInt32Array>(shared->feedback_data());
+      if (!feedback_data.is_null() && feedback_data->length() > 0) {
+        feedback_data->set(0, feedback_data->get(0) | 1 << 24);
+      }
+    }
+  }
+}
+
 void Code::TraceMarkForDeoptimization(Isolate* isolate,
                                       LazyDeoptimizeReason reason) {
   Deoptimizer::TraceMarkForDeoptimization(isolate, *this, reason);

@@ -3221,6 +3221,7 @@ void MarkCompactCollector::MarkDependentCodeForDeoptimization() {
             heap_, non_atomic_marking_state_, object) &&
         !code->embedded_objects_cleared()) {
       if (!code->marked_for_deoptimization()) {
+        if (v8_flags.trace_feedback_serialization) printf("%s", __func__);
         code->SetMarkedForDeoptimization(heap_->isolate(),
                                          LazyDeoptimizeReason::kWeakObjects);
         have_code_to_deoptimize_ = true;
