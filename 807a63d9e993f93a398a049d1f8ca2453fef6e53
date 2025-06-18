@@ -33,6 +33,23 @@
       "message": "lgtm, thanks!",
       "revId": "807a63d9e993f93a398a049d1f8ca2453fef6e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc7a39b_bad5c07d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T21:28:01Z",
+      "side": 1,
+      "message": "may the `jj rebase` bonanza begin....",
+      "revId": "807a63d9e993f93a398a049d1f8ca2453fef6e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
