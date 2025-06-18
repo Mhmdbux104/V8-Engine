@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5c72ae_5808acde",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2437,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T13:53:03Z",
+      "side": 1,
+      "message": "Ah indeed, I got confused because things are more separated in Turboshaft/Turbofan, and by the time this optimization is applied, the input is just a Int32Div (that doesn\u0027t care about overflows / imprecision), which is followed by some code (multiply + check) that checks that there was no precision loss.",
+      "parentUuid": "4578062c_324c315d",
+      "range": {
+        "startLine": 2434,
+        "startChar": 7,
+        "endLine": 2437,
+        "endChar": 69
+      },
+      "revId": "8b3cb136e09abe3a75ac9b0a566983e926185393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e562d895_1c02b91c",
