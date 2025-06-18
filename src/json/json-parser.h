@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "include/v8-callbacks.h"
+#include "include/v8-script.h"
 #include "src/base/small-vector.h"
 #include "src/base/strings.h"
 #include "src/common/high-allocation-throughput-scope.h"
@@ -164,13 +165,14 @@ class JsonParser final {
   }
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> Parse(
-      Isolate* isolate, Handle<String> source, Handle<Object> reviver) {
+      Isolate* isolate, Handle<String> source, Handle<Object> reviver,
+      std::optional<ScriptOrigin> origin = std::nullopt) {
     HighAllocationThroughputScope high_throughput_scope(
         V8::GetCurrentPlatform());
     Handle<Object> result;
     MaybeHandle<Object> val_node;
     {
-      JsonParser parser(isolate, source);
+      JsonParser parser(isolate, source, origin);
       ASSIGN_RETURN_ON_EXCEPTION(isolate, result, parser.ParseJson(reviver));
       val_node = parser.parsed_val_node_;
     }
@@ -210,7 +212,8 @@ class JsonParser final {
     uint32_t elements;
   };
 
-  JsonParser(Isolate* isolate, Handle<String> source);
+  JsonParser(Isolate* isolate, Handle<String> source,
+             std::optional<ScriptOrigin> origin = std::nullopt);
   ~JsonParser();
 
   // Parse a string containing a single JSON value.
@@ -421,6 +424,8 @@ class JsonParser final {
   // The parsed value's source to be passed to the reviver, if the reviver is
   // callable.
   MaybeHandle<Object> parsed_val_node_;
+  // Script origin for error reporting
+  std::optional<ScriptOrigin> script_origin_;
 
   SmallVector<Handle<Object>> element_stack_;
   SmallVector<JsonProperty> property_stack_;
