@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca41069c_c767dffe",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-18T15:06:06Z",
+      "side": 1,
+      "message": "IIUC this should be done before the array length check if we follow the logic from your earlier versions of your CL. This way we\u0027ll skip over unnecessary operations for the case of exhausted iterator.",
+      "revId": "075a479cc27c98ac37214ef8ed5e6278008dac99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13577143_8704d65e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 6919,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-18T15:06:06Z",
+      "side": 1,
+      "message": "Please run `git cl format` to shift these lines two spaces to the left.",
+      "range": {
+        "startLine": 6910,
+        "startChar": 0,
+        "endLine": 6919,
+        "endChar": 0
+      },
+      "revId": "075a479cc27c98ac37214ef8ed5e6278008dac99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

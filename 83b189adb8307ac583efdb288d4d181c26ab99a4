@@ -104,6 +104,24 @@
       "parentUuid": "38bcb216_095fbbd4",
       "revId": "83b189adb8307ac583efdb288d4d181c26ab99a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bdc3368_51fe105c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-18T15:06:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e99ff68d_d8cb0244",
+      "revId": "83b189adb8307ac583efdb288d4d181c26ab99a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
