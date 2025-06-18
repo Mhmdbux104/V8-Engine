@@ -34,6 +34,23 @@
       "message": "Would you mind reviewing and submitting patch to CQ?",
       "revId": "91205381f429df66b26c54007235a31c492d24a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bd85bb_94c089bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-18T11:45:44Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "91205381f429df66b26c54007235a31c492d24a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
