@@ -16,6 +16,115 @@
       "message": "adding jkummerow@ since Clemens is OOO",
       "revId": "56d3794cf9f4f1ef9703df03528093a84eeb985f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420e103c_619c7bba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-18T19:21:26Z",
+      "side": 1,
+      "message": "LGTM with minor comments. Didn\u0027t look at `*/wasm/interpreter/*`.",
+      "revId": "56d3794cf9f4f1ef9703df03528093a84eeb985f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b0b2114_abd7afd7",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-18T19:21:26Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a DCHECK (or perhaps FATAL) rather than silent early return?",
+      "range": {
+        "startLine": 1131,
+        "startChar": 4,
+        "endLine": 1132,
+        "endChar": 13
+      },
+      "revId": "56d3794cf9f4f1ef9703df03528093a84eeb985f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c13886b_467f2b24",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-18T19:21:26Z",
+      "side": 1,
+      "message": "This can be `1`, as for `wanted_kind \u003d\u003d kWasmVoid` we would have taken the branch at line 1159 and returned in line 1164.\n\nFeel free to fix it in line 1240 as well, where you copied this from :)",
+      "range": {
+        "startLine": 1167,
+        "startChar": 37,
+        "endLine": 1167,
+        "endChar": 69
+      },
+      "revId": "56d3794cf9f4f1ef9703df03528093a84eeb985f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921038fb_e867bd74",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3941,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-18T19:21:26Z",
+      "side": 1,
+      "message": "Please give this a more descriptive name to indicate what it does. One idea would be to flip its meaning and call it `reference_existing_types`.",
+      "range": {
+        "startLine": 3941,
+        "startChar": 50,
+        "endLine": 3941,
+        "endChar": 69
+      },
+      "revId": "56d3794cf9f4f1ef9703df03528093a84eeb985f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90625539_b2789dc5",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4507,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-18T19:21:26Z",
+      "side": 1,
+      "message": "Please pull this out to have a chance to give it a name:\n```\nbool reference_existing_types \u003d module_exports \u003d\u003d nullptr;\ngen_module.Generate...(..., reference_existing_types);\n```",
+      "range": {
+        "startLine": 4507,
+        "startChar": 6,
+        "endLine": 4507,
+        "endChar": 35
+      },
+      "revId": "56d3794cf9f4f1ef9703df03528093a84eeb985f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
