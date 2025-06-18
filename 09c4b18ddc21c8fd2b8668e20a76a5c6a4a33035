@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc67c0b9_775cf0bf",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T23:05:55Z",
+      "side": 1,
+      "message": "ooh, neat",
+      "parentUuid": "f04086a3_f78f0343",
+      "revId": "09c4b18ddc21c8fd2b8668e20a76a5c6a4a33035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9975141_8c224507",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-06-18T21:31:21Z",
       "side": 1,
       "message": "... you can remove `CalendarFieldsFlags` calls here and everywhere below.\n\nBTW, adding `using enum CalendarFieldsFlag;` would also make the code less wordy and you can revert adding a `kAllDateFlags` value if you prefer.",
+      "range": {
+        "startLine": 1604,
+        "startChar": 4,
+        "endLine": 1604,
+        "endChar": 24
+      },
+      "revId": "09c4b18ddc21c8fd2b8668e20a76a5c6a4a33035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee56ce76_7d28b820",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T23:05:55Z",
+      "side": 1,
+      "message": "oh, I forgot you can do scoped `using`s\n\n(I dislike using enums unscoped since there\u0027s a lot of ambiguity, but a `using` can stay scoped to a function where it\u0027s fine.)",
+      "parentUuid": "b9975141_8c224507",
       "range": {
         "startLine": 1604,
         "startChar": 4,
