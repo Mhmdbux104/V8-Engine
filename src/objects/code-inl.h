@@ -520,6 +520,7 @@ void Code::set_marked_for_deoptimization(bool flag) {
 
 inline void Code::SetMarkedForDeoptimization(Isolate* isolate,
                                              LazyDeoptimizeReason reason) {
+  UpdateStatusBeforeMarkedForDeoptimization(isolate, reason);
   set_marked_for_deoptimization(true);
   // Eager deopts are already logged by the deoptimizer.
   if (reason != LazyDeoptimizeReason::kEagerDeopt &&

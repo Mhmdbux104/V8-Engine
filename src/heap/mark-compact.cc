@@ -3037,6 +3037,19 @@ void MarkCompactCollector::ClearNonLiveReferences() {
                           code->kind() == CodeKind::TURBOFAN_JS);
                    entry.SetCodeAndEntrypointPointer(
                        compile_lazy.ptr(), compile_lazy->instruction_start());
+                   if ((code->kind() == CodeKind::MAGLEV ||
+                        code->kind() == CodeKind::TURBOFAN_JS) &&
+                       IsDeoptimizationData(code->deoptimization_data())) {
+                     Tagged<SharedFunctionInfo> shared =
+                         Cast<DeoptimizationData>(code->deoptimization_data())
+                             ->GetSharedFunctionInfo();
+                     if (shared->cached_tiering_decision_by_serialization() ==
+                         CachedTieringDecisionBySerialization::
+                             kRightNowOptimize) {
+                       shared->set_cached_tiering_decision_by_serialization(
+                           CachedTieringDecisionBySerialization::kNormal);
+                     }
+                   }
                  }
                });
   }
@@ -3221,6 +3234,7 @@ void MarkCompactCollector::MarkDependentCodeForDeoptimization() {
             heap_, non_atomic_marking_state_, object) &&
         !code->embedded_objects_cleared()) {
       if (!code->marked_for_deoptimization()) {
+        if (v8_flags.trace_feedback_serialization) printf("%s", __func__);
         code->SetMarkedForDeoptimization(heap_->isolate(),
                                          LazyDeoptimizeReason::kWeakObjects);
         have_code_to_deoptimize_ = true;

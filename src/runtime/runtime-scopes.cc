@@ -704,6 +704,33 @@ RUNTIME_FUNCTION(Runtime_NewRestParameter) {
   return *result;
 }
 
+RUNTIME_FUNCTION(Runtime_PostFastNewClosure) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<JSFunction> function = args.at<JSFunction>(0);
+  Handle<SharedFunctionInfo> shared = handle(function->shared(), isolate);
+  if (IsScript(shared->script())) {
+    int script_id = Cast<Script>(shared->script())->id();
+    if (script_id < 4096) {
+      Tagged<Object> object =
+          isolate->raw_native_context()->all_closures()->get(script_id);
+      if (object != ReadOnlyRoots(isolate).empty_weak_fixed_array() &&
+          IsWeakFixedArray(object)) {
+        Tagged<WeakFixedArray> closures = Cast<WeakFixedArray>(object);
+        Tagged<MaybeObject> maybe_object =
+            closures->get(shared->function_literal_id(kRelaxedLoad));
+        Tagged<HeapObject> heap_object;
+        if (maybe_object.GetHeapObjectIfStrong(&heap_object) &&
+            heap_object == *isolate->factory()->undefined_value()) {
+          closures->set(shared->function_literal_id(kRelaxedLoad),
+                        MakeWeak(*function));
+        }
+      }
+    }
+  }
+  return args[0];
+}
+
 RUNTIME_FUNCTION(Runtime_NewClosure) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
