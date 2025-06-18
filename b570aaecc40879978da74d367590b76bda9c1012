@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1095fc_e4c85897",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2848,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-18T20:58:52Z",
+      "side": 1,
+      "message": "I am curious about what people think of this type of abstraction. I think it works well here, since the \"needs to be implemented in C++\" part of the spec has exactly the same steps for each type. Hopefully we can use this to simplify things like DifferenceTemporalFoo as well.",
+      "revId": "b570aaecc40879978da74d367590b76bda9c1012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
