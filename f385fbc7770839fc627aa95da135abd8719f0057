@@ -16,6 +16,253 @@
       "message": "Darius, PTA(first)L.",
       "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d39c79_f3dc1b5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T07:30:25Z",
+      "side": 1,
+      "message": "Overall, looks good, comments are mostly nits :)",
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7bcee49_95977c66",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T07:30:25Z",
+      "side": 1,
+      "message": "Why did this stay here while GetTaggedValue moved to the MaglevReducer?",
+      "range": {
+        "startLine": 1546,
+        "startChar": 33,
+        "endLine": 1546,
+        "endChar": 44
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ec6a8d_717fd3b4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T07:30:25Z",
+      "side": 1,
+      "message": "Similar question: why did this stay while TryGetInt32Constant moved?",
+      "range": {
+        "startLine": 1738,
+        "startChar": 44,
+        "endLine": 1738,
+        "endChar": 64
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2652ccde_e832561a",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T07:30:25Z",
+      "side": 1,
+      "message": "nit: might make sense to move to the .cc file, as this isn\u0027t performance critical at all.",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 665,
+        "endChar": 1
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953a4f61_b2f2c848",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T07:30:25Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of this kind of manual bookkeeping. I guess that for MaglevPhiRepresentationSelector, the MaglevReducer could be a processor passed to the GraphProcessor which does its own bookkeeping, but this doesn\u0027t work for graph building \u0026 inlining so...\n\nYea, I don\u0027t have a better suggestion, so LGTM I guess :D",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ea5afb_822c3fe7",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T07:30:25Z",
+      "side": 1,
+      "message": "I think that this would be clearer ad a `DCHECk_EQ(add_new_node_mode_, AddNewNodeMode::kBufferred)` in the `case BasicBlockPosition::kStart`",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 70
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015aaf53_7e7e4467",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T07:30:25Z",
+      "side": 1,
+      "message": "The MaglevReducer contains a lot more things than PhiRepresentationSelection needs. I hope that those things won\u0027t get instanciated and increase V8 binary size...\n\nWhat do you think about splitting the MaglevReducer into 2 parts: a basic one that just adds news nodes to the graph, and an advanced one that inherits from the basic one and add additional stuff on top like CSE, GetInt32, GetTaggedValue \u0026 co?\nMaybe it doesn\u0027t work because the basic would need to be aware of the advanced one and call back to it to do some things? idk, just an idea.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485979ba_311b89e8",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T07:30:25Z",
+      "side": 1,
+      "message": "Can you move to private?",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb4bc87_52ad7078",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T07:30:25Z",
+      "side": 1,
+      "message": "I suggest borrowing ScopedModification from Turboshaft (which you could move to base) and do\n\n```\nScopedModification\u003cBasicBlock*\u003e set_current_block(\u0026current_block_, block)\n```\n\nSo that you don\u0027t have to manually record and restore the old value.\n\nYou could also do the same thing for add_new_node_mode_ to save a line, but given that you always set it to kBuffered afterward, the ScopedModification thingy is a bit overkill.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88eaf97_072ee000",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T07:30:25Z",
+      "side": 1,
+      "message": "Maybe `DCHECK_EQ(add_new_node_mode_, AddNewNodeMode::kBuffer)` before this?",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 53
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6f83ec_2882d09e",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-06-18T07:30:25Z",
+      "side": 1,
+      "message": "I don\u0027t get the `AtEnd` suffixes",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 48
+      },
+      "revId": "f385fbc7770839fc627aa95da135abd8719f0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
