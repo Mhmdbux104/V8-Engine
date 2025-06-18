@@ -1586,6 +1586,9 @@ DEFINE_BOOL(turboshaft_loop_unrolling, true,
             "enable Turboshaft's loop unrolling")
 DEFINE_BOOL(turboshaft_string_concat_escape_analysis, true,
             "enable Turboshaft's escape analysis for string concatenation")
+// TODO: mark experimental before landing.
+DEFINE_BOOL(turboshaft_string_builder, true,
+            "enable Turboshaft's string builder optimizer")
 
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_typed_optimizations,
                             "enable an additional Turboshaft phase that "
