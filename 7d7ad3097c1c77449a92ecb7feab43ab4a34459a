@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923e9f3c_f3a25112",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3144,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-06-18T09:55:23Z",
+      "side": 1,
+      "message": "nit: can you add a base test that serializes a JSError that is not a custom host-object.",
+      "range": {
+        "startLine": 3144,
+        "startChar": 0,
+        "endLine": 3144,
+        "endChar": 71
+      },
+      "revId": "7d7ad3097c1c77449a92ecb7feab43ab4a34459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597a55ce_5c84b2dd",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-06-18T09:55:23Z",
+      "side": 1,
+      "message": "Let\u0027s check as well that we successfully injected a new message when calling our custom implementation in ReadHostObject\n\n```\n  ExpectScriptTrue(\"result.a.message \u003d\u003d\u003d \u0027test\u0027\");\n```",
+      "range": {
+        "startLine": 3176,
+        "startChar": 0,
+        "endLine": 3176,
+        "endChar": 46
+      },
+      "revId": "7d7ad3097c1c77449a92ecb7feab43ab4a34459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
