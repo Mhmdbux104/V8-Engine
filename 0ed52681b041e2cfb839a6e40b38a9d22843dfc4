@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d6b639_765874ed",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5710,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-18T21:15:29Z",
+      "side": 1,
+      "message": "1) Now it becomes a duplicate of `String::Utf8LengthV2()` modulo empty string check and types.\n2) I don\u0027t think it makes sense to optimize an already deprecated function which is prepared for deletion since M134. \nGiven that it\u0027s been deprecated for 5 releases already, I\u0027d rather suggest to delete it.",
+      "revId": "0ed52681b041e2cfb839a6e40b38a9d22843dfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
