@@ -123,11 +123,14 @@ class V8_EXPORT_PRIVATE TypeCache final {
   // JSArrayBuffer::byte_length above.
   Type const kJSArrayBufferViewByteOffsetType = kJSArrayBufferByteLengthType;
 
-  // The JSTypedArray::length property always contains an untagged number in
-  // the range [0, JSTypedArray::kMaxByteLength].
+// The JSTypedArray::length property always contains an untagged number in
+// the range [0, kMaxSafeInteger].
+#if defined(V8_HOST_ARCH_64_BIT)
+  Type const kJSTypedArrayLengthType = kPositiveSafeInteger;
+#else
   Type const kJSTypedArrayLengthType =
       CreateRange(0.0, JSTypedArray::kMaxByteLength);
-
+#endif
   // The String::length property always contains a smi in the range
   // [0, String::kMaxLength].
   Type const kStringLengthType = CreateRange(0.0, String::kMaxLength);
