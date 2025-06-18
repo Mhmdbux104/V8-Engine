@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "353481912a6c62e531cf8fba49745272f510e788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd55002a_5d694932",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5544,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-18T08:15:29Z",
+      "side": 1,
+      "message": "This essentially allows us to bypass the V8 limit completely  as long as there\u0027s other memory available (in e.g. Blink). \n\nThis is in the spirit of the global limit but a big change on its own. It also means that we can probably reach max heap size without triggering incremental GCs.\n\nThe change should not be conflated with the other experiment as it doesn\u0027t seem to have anything to do with ABs. If anything, ABs accounting to V8\u0027s used size will make us fall through more often on HEAD and less often in the experiment.\n\nIf you want to proceed here please think about the consequences as well. We don\u0027t want to trade for more atomic full GCs. Maybe we are fine via some other mechanism but at the top of my head I don\u0027t think we are.",
+      "range": {
+        "startLine": 5544,
+        "startChar": 14,
+        "endLine": 5544,
+        "endChar": 15
+      },
+      "revId": "353481912a6c62e531cf8fba49745272f510e788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
