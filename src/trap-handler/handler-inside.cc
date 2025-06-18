@@ -33,6 +33,15 @@ namespace trap_handler {
 
 #if V8_TRAP_HANDLER_SUPPORTED
 
+// We declare this as int rather than bool as a workaround for a glibc bug, in
+// which the dynamic loader cannot handle executables whose TLS area is only
+// 1 byte in size; see https://sourceware.org/bugzilla/show_bug.cgi?id=14898.
+thread_local int g_thread_in_trap_handler;
+
+static_assert(sizeof(g_thread_in_trap_handler) > 1,
+              "sizeof(thread_local_var) must be > 1, see "
+              "https://sourceware.org/bugzilla/show_bug.cgi?id=14898");
+
 // This function contains the platform independent portions of fault
 // classification.
 bool IsFaultAddressCovered(uintptr_t fault_addr) {
@@ -41,9 +50,9 @@ bool IsFaultAddressCovered(uintptr_t fault_addr) {
   // Taking locks in the trap handler is risky because a fault in the trap
   // handler itself could lead to a deadlock when attempting to acquire the
   // lock again. We guard against this case with g_thread_in_wasm_code. The
-  // lock may only be taken when not executing Wasm code (an assert in
-  // MetadataLock's constructor ensures this). The trap handler will bail
-  // out before trying to take the lock if g_thread_in_wasm_code is not set.
+  // lock may only be taken when the flag is set (an assert in MetadataLock's
+  // constructor ensures this), in which case the trap handler will bail out
+  // before trying to take the lock.
   MetadataLock lock_holder;
 
   for (size_t i = 0; i < gNumCodeObjects; ++i) {
