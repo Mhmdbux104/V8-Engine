@@ -124,9 +124,8 @@ class V8_EXPORT_PRIVATE TypeCache final {
   Type const kJSArrayBufferViewByteOffsetType = kJSArrayBufferByteLengthType;
 
   // The JSTypedArray::length property always contains an untagged number in
-  // the range [0, JSTypedArray::kMaxByteLength].
-  Type const kJSTypedArrayLengthType =
-      CreateRange(0.0, JSTypedArray::kMaxByteLength);
+  // the range [0, kMaxSafeInteger].
+  Type const kJSTypedArrayLengthType = kPositiveSafeInteger;
 
   // The String::length property always contains a smi in the range
   // [0, String::kMaxLength].
