@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd73d077_5675e0de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-19T10:10:39Z",
+      "side": 1,
+      "message": "Hello Deepti, PTAL again, I lost your +1 by fixing a couple of minor issues, see comments below.",
+      "revId": "705b4c009bb6cfb8cc6f3d987800e77221b941f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aece20d_0b448b66",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-19T10:10:39Z",
+      "side": 1,
+      "message": "We check that each wasm feature has a use counter, but I don\u0027t think it makes a lot of sense for growable stacks (it should have probably been a regular V8 flag rather than a wasm feature flag), so I added an exception for it.",
+      "range": {
+        "startLine": 1761,
+        "startChar": 0,
+        "endLine": 1765,
+        "endChar": 0
+      },
+      "revId": "705b4c009bb6cfb8cc6f3d987800e77221b941f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298abc8c_06e93d46",
+        "filename": "test/inspector/debugger/wasm-jspi-async-stack.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-19T10:10:39Z",
+      "side": 0,
+      "message": "This contradicted the value implied by growable stacks.",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 47
+      },
+      "revId": "99965ab37ecb2af29257d93fa9444b93d083b647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
