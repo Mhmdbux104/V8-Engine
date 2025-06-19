@@ -141,6 +141,7 @@
 #include "src/utils/detachable-vector.h"
 #include "src/utils/identity-map.h"
 #include "src/utils/version.h"
+#include "third_party/simdutf/simdutf.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
@@ -5684,30 +5685,6 @@ bool String::ContainsOnlyOneByte() const {
   if (str->IsOneByteRepresentation()) return true;
   ContainsOnlyOneByteHelper helper;
   return helper.Check(*str);
-}
-
-int String::Utf8Length(Isolate* v8_isolate) const {
-  auto str = Utils::OpenDirectHandle(this);
-  str = i::String::Flatten(reinterpret_cast<i::Isolate*>(v8_isolate), str);
-  int length = str->length();
-  if (length == 0) return 0;
-  i::DisallowGarbageCollection no_gc;
-  i::String::FlatContent flat = str->GetFlatContent(no_gc);
-  DCHECK(flat.IsFlat());
-  int utf8_length = 0;
-  if (flat.IsOneByte()) {
-    for (uint8_t c : flat.ToOneByteVector()) {
-      utf8_length += c >> 7;
-    }
-    utf8_length += length;
-  } else {
-    int last_character = unibrow::Utf16::kNoPreviousCharacter;
-    for (uint16_t c : flat.ToUC16Vector()) {
-      utf8_length += unibrow::Utf8::Length(c, last_character);
-      last_character = c;
-    }
-  }
-  return utf8_length;
 }
 
 size_t String::Utf8LengthV2(Isolate* v8_isolate) const {
