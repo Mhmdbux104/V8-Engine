@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5933cdc_ec14c584",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-19T15:34:12Z",
+      "side": 1,
+      "message": "Please put it before `Change-Id` line at line 9, the `Bug` belongs to commit message while `Change-Id` (and a bunch of other stuff that will be added during commit) is gerrit metadata.",
+      "revId": "70f109cfbc76882ccb6aade7e64c651487de4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5fce973_e4b85102",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-19T15:34:12Z",
+      "side": 1,
+      "message": "lgtm with one more nit",
+      "revId": "70f109cfbc76882ccb6aade7e64c651487de4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
