@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40eaea8_443936a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-06-19T18:54:29Z",
+      "side": 1,
+      "message": "This particular change broke ARM debug mode for us: https://github.com/cloudflare/workerd/actions/runs/15764220435/job/44437334948?pr\u003d4294#step:11:1054",
+      "revId": "c7387c77792baf109fb80792aa768195569a334b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
