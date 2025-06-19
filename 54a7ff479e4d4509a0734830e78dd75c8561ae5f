@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1b97ea_52f2d686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-19T08:12:35Z",
+      "side": 1,
+      "message": "Clemens, can you take a look at the spelling fixes in the RISC-V specific parts of the Wasm serialization code?",
+      "revId": "54a7ff479e4d4509a0734830e78dd75c8561ae5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
