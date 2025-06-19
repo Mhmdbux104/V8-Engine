@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95b481d_e9b3465d",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-19T08:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc75d16_ccb03e68",
+      "range": {
+        "startLine": 386,
+        "startChar": 3,
+        "endLine": 386,
+        "endChar": 13
+      },
+      "revId": "9ccce2ec78523e589eabd57f5a3f379ca7e52e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b541f31_fdb6440f",
@@ -71,6 +95,24 @@
       "writtenOn": "2025-06-19T08:18:05Z",
       "side": 1,
       "message": "Since we are already using `override`, should we add it here?\n\n\n```suggestion\n  int pc_offset_for_safepoint() const override { return pc_offset_for_safepoint_; }\n```",
+      "revId": "9ccce2ec78523e589eabd57f5a3f379ca7e52e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e273945_bdb54b88",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-19T08:27:24Z",
+      "side": 1,
+      "message": "It isn\u0027t a virtual method :)",
+      "parentUuid": "3b541f31_fdb6440f",
       "revId": "9ccce2ec78523e589eabd57f5a3f379ca7e52e17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
