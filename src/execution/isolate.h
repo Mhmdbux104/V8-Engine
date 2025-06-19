@@ -61,6 +61,7 @@
 
 #ifdef V8_INTL_SUPPORT
 #include "unicode/uversion.h"  // Define U_ICU_NAMESPACE.
+
 namespace U_ICU_NAMESPACE {
 class UMemory;
 }  // namespace U_ICU_NAMESPACE
