@@ -188,7 +188,8 @@ class V8_EXPORT String : public Name {
    *    terminator.  For WriteUtf8: The number of bytes copied to the buffer
    *    including the null terminator (if written).
    */
-  enum WriteOptions {
+  enum V8_ENUM_DEPRECATE_SOON(
+      "This enum is no longer used and will be removed soon") WriteOptions {
     NO_OPTIONS = 0,
     HINT_MANY_WRITES_EXPECTED = 1,
     NO_NULL_TERMINATION = 2,
@@ -198,20 +199,6 @@ class V8_EXPORT String : public Name {
     // output.
     REPLACE_INVALID_UTF8 = 8
   };
-
-  // 16-bit character codes.
-  V8_DEPRECATED("Use WriteV2 instead.")
-  int Write(Isolate* isolate, uint16_t* buffer, int start = 0, int length = -1,
-            int options = NO_OPTIONS) const;
-  // One byte characters.
-  V8_DEPRECATED("Use WriteOneByteV2 instead.")
-  int WriteOneByte(Isolate* isolate, uint8_t* buffer, int start = 0,
-                   int length = -1, int options = NO_OPTIONS) const;
-  // UTF-8 encoded characters.
-  V8_DEPRECATED("Use WriteUtf8V2 instead.")
-  int WriteUtf8(Isolate* isolate, char* buffer, int length = -1,
-                int* nchars_ref = nullptr, int options = NO_OPTIONS) const;
-
   struct WriteFlags {
     enum {
       kNone = 0,
