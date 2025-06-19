@@ -2940,13 +2940,20 @@ MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalPlainTime(
       isolate, CONSTRUCTOR(duration), CONSTRUCTOR(duration), std::move(diff));
 }
 
+
+template <typename RustType>
+using TemporalDifferenceOperation = TemporalAllocatedResult<temporal_rs::Duration> (RustType::*)(
+    const RustType&, temporal_rs::DifferenceSettings) const;
+
 // https://tc39.es/proposal-temporal/#sec-temporal-differencetemporalplaindate
-MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalPlainDate(
-    Isolate* isolate, DifferenceOperation operation,
-    DirectHandle<JSTemporalPlainDate> handle, DirectHandle<Object> other_obj,
+template<typename JSType>
+MaybeDirectHandle<JSTemporalDuration> GenericDifferenceTemporal(
+    Isolate* isolate, TemporalDifferenceOperation<typename JSType::RustType> operation,
+    UnitGroup group, Unit fallback_smallest_unit,
+    DirectHandle<JSType> handle, DirectHandle<Object> other_obj,
     DirectHandle<Object> options, const char* method_name) {
   // 1. Set other to ?ToTemporalDate(other).
-  DirectHandle<JSTemporalPlainDate> other;
+  DirectHandle<JSType> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other,
       temporal::ToTemporalDate(isolate, other_obj, std::nullopt, method_name));
@@ -2956,12 +2963,12 @@ MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalPlainDate(
                                                   .rounding_mode = std::nullopt,
                                                   .increment = std::nullopt};
 
-  auto this_rust = handle->date()->raw();
-  auto other_rust = other->date()->raw();
+  auto& this_rust = handle->wrapped_rust();
+  auto& other_rust = other->wrapped_rust();
 
   // 2. If CalendarEquals(temporalDate.[[Calendar]], other.[[Calendar]]) is
   // false, throw a RangeError exception.
-  if (this_rust->calendar().kind() != other_rust->calendar().kind()) {
+  if (this_rust.calendar().kind() != other_rust.calendar().kind()) {
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR());
   }
 
@@ -2971,106 +2978,13 @@ MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalPlainDate(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, settings,
       temporal::GetDifferenceSettingsWithoutChecks(
-          isolate, options, UnitGroup::kDate, Unit::Day, method_name),
+          isolate, options, group, fallback_smallest_unit, method_name),
       DirectHandle<JSTemporalDuration>());
 
   // Remaining steps handled by temporal_rs
   // operation negation (step 6) is also handled in temporal_rs
 
-  auto diff = operation == kUntil ? this_rust->until(*other_rust, settings)
-                                  : this_rust->since(*other_rust, settings);
-
-  return ConstructRustWrappingType<JSTemporalDuration>(
-      isolate, CONSTRUCTOR(duration), CONSTRUCTOR(duration), std::move(diff));
-}
-
-// https://tc39.es/proposal-temporal/#sec-temporal-differencetemporalplaindatetime
-MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
-    Isolate* isolate, DifferenceOperation operation,
-    DirectHandle<JSTemporalPlainDateTime> handle,
-    DirectHandle<Object> other_obj, DirectHandle<Object> options,
-    const char* method_name) {
-  // 1. Set other to ?ToTemporalDate(other).
-  DirectHandle<JSTemporalPlainDateTime> other;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, other,
-      temporal::ToTemporalDateTime(isolate, other_obj, std::nullopt,
-                                   method_name));
-
-  auto settings = temporal_rs::DifferenceSettings{.largest_unit = std::nullopt,
-                                                  .smallest_unit = std::nullopt,
-                                                  .rounding_mode = std::nullopt,
-                                                  .increment = std::nullopt};
-
-  auto this_rust = handle->date_time()->raw();
-  auto other_rust = other->date_time()->raw();
-
-  // 2. If CalendarEquals(dateTime.[[Calendar]], other.[[Calendar]]) is false,
-  // throw a RangeError exception.
-  if (this_rust->calendar().kind() != other_rust->calendar().kind()) {
-    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR());
-  }
-
-  // 3. Let resolvedOptions be ? GetOptionsObject(options).
-  // 4. Let settings be ? GetDifferenceSettings(operation, resolvedOptions,
-  // date, « », day, day).
-  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, settings,
-      temporal::GetDifferenceSettingsWithoutChecks(
-          isolate, options, UnitGroup::kDateTime, Unit::Nanosecond,
-          method_name),
-      kNullMaybeHandle);
-
-  // Remaining steps handled by temporal_rs
-  // operation negation (step 6) is also handled in temporal_rs
-
-  auto diff = operation == kUntil ? this_rust->until(*other_rust, settings)
-                                  : this_rust->since(*other_rust, settings);
-
-  return ConstructRustWrappingType<JSTemporalDuration>(
-      isolate, CONSTRUCTOR(duration), CONSTRUCTOR(duration), std::move(diff));
-}
-
-// https://tc39.es/proposal-temporal/#sec-temporal-differencetemporalplainyearmonth
-MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalPlainYearMonth(
-    Isolate* isolate, DifferenceOperation operation,
-    DirectHandle<JSTemporalPlainYearMonth> handle,
-    DirectHandle<Object> other_obj, DirectHandle<Object> options,
-    const char* method_name) {
-  // 1. Set other to ?ToTemporalYearMonth(other).
-  DirectHandle<JSTemporalPlainYearMonth> other;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, other,
-      temporal::ToTemporalYearMonth(isolate, other_obj, std::nullopt,
-                                    method_name));
-
-  auto settings = temporal_rs::DifferenceSettings{.largest_unit = std::nullopt,
-                                                  .smallest_unit = std::nullopt,
-                                                  .rounding_mode = std::nullopt,
-                                                  .increment = std::nullopt};
-
-  auto this_rust = handle->year_month()->raw();
-  auto other_rust = other->year_month()->raw();
-  // 2. Let calendar be yearMonth.[[Calendar]].
-  // 3. If CalendarEquals(temporalDate.[[Calendar]], other.[[Calendar]]) is
-  // false, throw a RangeError exception.
-  if (this_rust->calendar().kind() != other_rust->calendar().kind()) {
-    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR());
-  }
-  // 4. Let resolvedOptions be ? GetOptionsObject(options).
-  // 5. Let settings be ? GetDifferenceSettings(operation, resolvedOptions,
-  // date, « », day, day).
-  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, settings,
-      temporal::GetDifferenceSettingsWithoutChecks(
-          isolate, options, UnitGroup::kDate, Unit::Day, method_name),
-      DirectHandle<JSTemporalDuration>());
-
-  // Remaining steps handled by temporal_rs
-  // operation negation (step 6) is also handled in temporal_rs
-
-  auto diff = operation == kUntil ? this_rust->until(*other_rust, settings)
-                                  : this_rust->since(*other_rust, settings);
+  auto diff = (this_rust.*operation)(other_rust, settings);
 
   return ConstructRustWrappingType<JSTemporalDuration>(
       isolate, CONSTRUCTOR(duration), CONSTRUCTOR(duration), std::move(diff));
@@ -3644,8 +3558,8 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainDate::Until(
   TEMPORAL_ENTER_FUNC();
   const char method_name[] = "Temporal.PlainDate.prototype.until";
 
-  return temporal::DifferenceTemporalPlainDate(
-      isolate, temporal::DifferenceOperation::kUntil, handle, other, options,
+  return temporal::GenericDifferenceTemporal(
+      isolate, &temporal_rs::PlainDate::until, UnitGroup::kDate, Unit::Day, handle, other, options,
       method_name);
 }
 
@@ -3656,8 +3570,8 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainDate::Since(
   TEMPORAL_ENTER_FUNC();
   const char method_name[] = "Temporal.PlainDate.prototype.since";
 
-  return temporal::DifferenceTemporalPlainDate(
-      isolate, temporal::DifferenceOperation::kSince, handle, other, options,
+  return temporal::GenericDifferenceTemporal(
+      isolate, &temporal_rs::PlainDate::since, UnitGroup::kDate, Unit::Day, handle, other, options,
       method_name);
 }
 
@@ -4079,8 +3993,8 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainDateTime::Until(
   TEMPORAL_ENTER_FUNC();
   const char method_name[] = "Temporal.PlainDateTime.prototype.until";
 
-  return temporal::DifferenceTemporalPlainDateTime(
-      isolate, temporal::DifferenceOperation::kUntil, handle, other, options,
+  return temporal::GenericDifferenceTemporal(
+      isolate, &temporal_rs::PlainDateTime::until, UnitGroup::kDateTime, Unit::Nanosecond, handle, other, options,
       method_name);
 }
 
@@ -4091,8 +4005,8 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainDateTime::Since(
   TEMPORAL_ENTER_FUNC();
   const char method_name[] = "Temporal.PlainDateTime.prototype.since";
 
-  return temporal::DifferenceTemporalPlainDateTime(
-      isolate, temporal::DifferenceOperation::kSince, handle, other, options,
+  return temporal::GenericDifferenceTemporal(
+      isolate, &temporal_rs::PlainDateTime::since, UnitGroup::kDateTime, Unit::Nanosecond, handle, other, options,
       method_name);
 }
 
@@ -4411,8 +4325,8 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainYearMonth::Until(
   TEMPORAL_ENTER_FUNC();
   const char method_name[] = "Temporal.PlainYearMonth.prototype.until";
 
-  return temporal::DifferenceTemporalPlainYearMonth(
-      isolate, temporal::DifferenceOperation::kUntil, handle, other, options,
+  return temporal::GenericDifferenceTemporal(
+      isolate, &temporal_rs::PlainYearMonth::until, UnitGroup::kDate, Unit::Day, handle, other, options,
       method_name);
 }
 
@@ -4423,8 +4337,8 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainYearMonth::Since(
   TEMPORAL_ENTER_FUNC();
   const char method_name[] = "Temporal.PlainYearMonth.prototype.since";
 
-  return temporal::DifferenceTemporalPlainYearMonth(
-      isolate, temporal::DifferenceOperation::kSince, handle, other, options,
+  return temporal::GenericDifferenceTemporal(
+      isolate, &temporal_rs::PlainYearMonth::since, UnitGroup::kDate, Unit::Day, handle, other, options,
       method_name);
 }
 
@@ -4941,16 +4855,22 @@ MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Subtract(
 MaybeDirectHandle<JSTemporalDuration> JSTemporalZonedDateTime::Until(
     Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> handle,
     DirectHandle<Object> other, DirectHandle<Object> options) {
+  const char method_name[] = "Temporal.ZonedDateTime.prototype.since";
   TEMPORAL_ENTER_FUNC();
-  UNIMPLEMENTED();
+  return temporal::GenericDifferenceTemporal(
+      isolate, &temporal_rs::ZonedDateTime::until, UnitGroup::kDateTime, Unit::Nanosecond, handle, other, options,
+      method_name);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.zoneddatetime.prototype.since
 MaybeDirectHandle<JSTemporalDuration> JSTemporalZonedDateTime::Since(
     Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> handle,
     DirectHandle<Object> other, DirectHandle<Object> options) {
+  const char method_name[] = "Temporal.ZonedDateTime.prototype.since";
   TEMPORAL_ENTER_FUNC();
-  UNIMPLEMENTED();
+  return temporal::GenericDifferenceTemporal(
+      isolate, &temporal_rs::ZonedDateTime::since, UnitGroup::kDateTime, Unit::Nanosecond, handle, other, options,
+      method_name);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.now.instant
