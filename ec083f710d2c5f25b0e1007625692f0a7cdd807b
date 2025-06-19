@@ -34,6 +34,24 @@
       "parentUuid": "6c49eff5_2380a596",
       "revId": "ec083f710d2c5f25b0e1007625692f0a7cdd807b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64a44da_8219c2e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-19T16:07:56Z",
+      "side": 1,
+      "message": "Another option is to wait a bit until we synchronize our Node branch with Node ToT. It hasn\u0027t been done for a while, so it should probably happen soon.",
+      "parentUuid": "6c49eff5_2380a596",
+      "revId": "ec083f710d2c5f25b0e1007625692f0a7cdd807b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
