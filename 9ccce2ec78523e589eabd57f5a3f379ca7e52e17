@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b596a7_312abd67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-19T06:40:14Z",
+      "side": 1,
+      "message": "Leszek, could you review the change to the shared AssemblerBase class in src/codegen/assembler.h?",
+      "revId": "9ccce2ec78523e589eabd57f5a3f379ca7e52e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
