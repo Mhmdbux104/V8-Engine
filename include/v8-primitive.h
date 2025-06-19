@@ -137,13 +137,6 @@ class V8_EXPORT String : public Name {
   int Length() const;
 
   /**
-   * Returns the number of bytes in the UTF-8 encoded
-   * representation of this string.
-   */
-  V8_DEPRECATED("Use Utf8LengthV2 instead.")
-  int Utf8Length(Isolate* isolate) const;
-
-  /**
    * Returns the number of bytes needed for the Utf8 encoding of this string.
    */
   size_t Utf8LengthV2(Isolate* isolate) const;
@@ -252,7 +245,7 @@ class V8_EXPORT String : public Name {
    * the end of the buffer. If null termination is requested, the output buffer
    * will always be null terminated even if not all characters fit. In that
    * case, the capacity must be at least one. The required size of the output
-   * buffer can be determined using Utf8Length().
+   * buffer can be determined using Utf8LengthV2().
    *
    * \param buffer The buffer into which the string will be written.
    * \param capacity The number of bytes available in the output buffer.
