@@ -43,6 +43,10 @@
 #include "src/tracing/tracing-category-observer.h"
 #include "src/utils/ostreams.h"
 
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+#include "src/common/code-memory-access.h"
+#endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/struct-types.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -2805,7 +2809,18 @@ RUNTIME_FUNCTION(Runtime_LoadIC_Miss) {
   if (IsLoadICKind(kind)) {
     LoadIC ic(isolate, vector, vector_slot, kind);
     ic.UpdateState(receiver, key);
-    RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
+    MaybeDirectHandle<Object> result = ic.Load(receiver, key);
+    const Address entry = Isolate::c_entry_fp(isolate->thread_local_top());
+    Address* pc_address =
+        reinterpret_cast<Address*>(entry + ExitFrameConstants::kCallerPCOffset);
+    Address pc = StackFrame::ReadPC(pc_address) - 4;
+    Address current = Assembler::target_address_at(pc, kNullAddress);
+
+    WritableJitAllocation jit_allocation =
+        WritableJitAllocation::ForPatchableBaselineJIT(pc, 4);
+    Assembler::set_target_address_at(pc, kNullAddress, current, &jit_allocation,
+                                     FLUSH_ICACHE_IF_NEEDED);
+    RETURN_RESULT_OR_FAILURE(isolate, result);
 
   } else if (IsLoadGlobalICKind(kind)) {
     DCHECK_EQ(isolate->native_context()->global_proxy(), *receiver);
