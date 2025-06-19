@@ -3034,10 +3034,12 @@ void MarkCompactCollector::ClearNonLiveReferences() {
                    // probably do want to delete the optimized code, so that is
                    // working as intended. It does mean, however, that we cannot
                    // DCHECK here that we only see baseline code.
-                   DCHECK(code->kind() == CodeKind::FOR_TESTING ||
-                          code->kind() == CodeKind::BASELINE ||
-                          code->kind() == CodeKind::MAGLEV ||
-                          code->kind() == CodeKind::TURBOFAN_JS);
+                   CodeKind kind = code->kind();
+                   DCHECK(kind == CodeKind::FOR_TESTING ||
+                          kind == CodeKind::BASELINE ||
+                          kind == CodeKind::MAGLEV ||
+                          kind == CodeKind::TURBOFAN_JS ||
+                          code->is_interpreter_trampoline_builtin());
                    entry.SetCodeAndEntrypointPointer(
                        compile_lazy.ptr(), compile_lazy->instruction_start());
                  }
