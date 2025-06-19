@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "644aee4f_1cb7671d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-19T15:30:08Z",
+      "side": 1,
+      "message": "Nit: `[api] Remove deprecated v8::String::Utf8Length() method`",
+      "revId": "c37c82c78ed833246715a436caa453c3aed2fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce23c01_084942b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-19T15:30:08Z",
+      "side": 1,
+      "message": "Bug: 373485796",
+      "revId": "c37c82c78ed833246715a436caa453c3aed2fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "855639a3_e024cfed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-19T15:30:08Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "c37c82c78ed833246715a436caa453c3aed2fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
