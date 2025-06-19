@@ -64,7 +64,6 @@ class MaglevReducer {
  public:
   MaglevReducer(BaseT* base, Graph* graph,
                 MaglevCompilationUnit* compilation_unit = nullptr)
-    requires ReducerBase<BaseT>
       : base_(base),
         graph_(graph),
         zone_(graph->zone()),
@@ -74,6 +73,10 @@ class MaglevReducer {
         new_nodes_at_start_(zone()),
         new_nodes_at_end_(zone()),
         is_cse_enabled_(v8_flags.maglev_cse) {
+    // TODO(miladfarca): Use `requires ReducerBase<BaseT>` when all compilers
+    // support it.
+    static_assert(ReducerBase<BaseT>,
+                  "BaseT does not satisfy ReducerBase concept");
     new_nodes_at_start_.reserve(8);
     new_nodes_at_end_.reserve(32);
   }
