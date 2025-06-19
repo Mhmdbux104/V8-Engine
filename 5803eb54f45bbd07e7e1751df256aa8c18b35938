@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08544775_623d0d4e",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-19T15:27:46Z",
+      "side": 0,
+      "message": "Please add `V8_ENUM_DEPRECATE_SOON(..)` with respective message instead of deleting it.\nThe enum removal should also follow the deprecation process.",
+      "revId": "5803eb54f45bbd07e7e1751df256aa8c18b35938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

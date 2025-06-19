@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4eb6bb7_eace43d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-19T15:27:46Z",
+      "side": 1,
+      "message": "Nit: `[api] Remove deprecated v8::String::WriteXXX() methods`",
+      "revId": "35dba301c1cfd200c675d71e162ad11560ad64c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbbfffa_637d6e69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-19T15:27:46Z",
+      "side": 1,
+      "message": "Bug: 373485796",
+      "revId": "35dba301c1cfd200c675d71e162ad11560ad64c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
