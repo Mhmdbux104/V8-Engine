@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9fac04_90b208f4",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2025-06-19T15:31:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b0b2114_abd7afd7",
+      "range": {
+        "startLine": 1131,
+        "startChar": 4,
+        "endLine": 1132,
+        "endChar": 13
+      },
+      "revId": "56d3794cf9f4f1ef9703df03528093a84eeb985f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c13886b_467f2b24",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-06-18T19:21:26Z",
       "side": 1,
       "message": "This can be `1`, as for `wanted_kind \u003d\u003d kWasmVoid` we would have taken the branch at line 1159 and returned in line 1164.\n\nFeel free to fix it in line 1240 as well, where you copied this from :)",
+      "range": {
+        "startLine": 1167,
+        "startChar": 37,
+        "endLine": 1167,
+        "endChar": 69
+      },
+      "revId": "56d3794cf9f4f1ef9703df03528093a84eeb985f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce682fa_f0d7c825",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2025-06-19T15:31:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c13886b_467f2b24",
       "range": {
         "startLine": 1167,
         "startChar": 37,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fca7b4c_535dbad3",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3941,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2025-06-19T15:31:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "921038fb_e867bd74",
+      "range": {
+        "startLine": 3941,
+        "startChar": 50,
+        "endLine": 3941,
+        "endChar": 69
+      },
+      "revId": "56d3794cf9f4f1ef9703df03528093a84eeb985f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90625539_b2789dc5",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-06-18T19:21:26Z",
       "side": 1,
       "message": "Please pull this out to have a chance to give it a name:\n```\nbool reference_existing_types \u003d module_exports \u003d\u003d nullptr;\ngen_module.Generate...(..., reference_existing_types);\n```",
+      "range": {
+        "startLine": 4507,
+        "startChar": 6,
+        "endLine": 4507,
+        "endChar": 35
+      },
+      "revId": "56d3794cf9f4f1ef9703df03528093a84eeb985f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e69238f2_9b932b45",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4507,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2025-06-19T15:31:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90625539_b2789dc5",
       "range": {
         "startLine": 4507,
         "startChar": 6,
