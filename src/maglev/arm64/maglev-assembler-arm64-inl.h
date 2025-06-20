@@ -247,7 +247,13 @@ inline void PushIteratorReverse(MaglevAssembler* masm,
   } else {
     PushAllReverse(masm, args...);
   }
+  int next_veneer_pool_check = 0;
   while (iter != end) {
+    if (next_veneer_pool_check == 0) {
+      masm->CheckVeneerPool(false, true);
+      next_veneer_pool_check = 1000;
+    }
+    next_veneer_pool_check--;
     value_type val1 = *iter;
     ++iter;
     value_type val2 = *iter;
