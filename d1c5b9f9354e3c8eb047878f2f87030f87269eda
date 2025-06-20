@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1cdfa3_7b269a86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-20T07:58:08Z",
+      "side": 1,
+      "message": "looks good, just nits",
+      "revId": "d1c5b9f9354e3c8eb047878f2f87030f87269eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ea82f2_f2d0e894",
+        "filename": "src/objects/js-temporal-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-20T07:58:08Z",
+      "side": 1,
+      "message": "1) Just `isolate()-\u003enative_context()`.\n\n2) This implementation requires including context-inl.h but .h files are not allowed to include -inl.h files (to issues with circular header dependencies). Please move function definitions to js-temporal-objects-inl.h file.",
+      "range": {
+        "startLine": 43,
+        "startChar": 25,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "d1c5b9f9354e3c8eb047878f2f87030f87269eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
